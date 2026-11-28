@@ -41,8 +41,8 @@ for a in 'fm':   # plus de neutre (28 nov. 2026)
 # ---- toise (28 nov. 2026) : silhouettes des 6 âges côte à côte, pieds sur la même ligne ----
 # Référence de PROPORTIONS pour ChatGPT (les mascottes actuelles ont toutes la même grosse tête : inutilisables pour ça).
 # (thème, libellé, hauteur relative, hauteur en têtes, part des jambes) — mêmes valeurs que M_PROP de console/Code.gs.
-TAILLE = [('petits', 'Petits', .50, 2, .25), ('lecteurs', 'Lecteurs', .60, 2.5, .30), ('explorateurs', 'Explorateurs', .70, 3, .33),
-          ('college', 'Collège', .82, 3.5, .36), ('lycee-gothique', 'Lycée', .96, 4, .38), ('parent', 'Parent', .96, 4, .38)]
+TAILLE = [('petits', 'Petits', .50, 2, .25), ('lecteurs', 'Lecteurs', .60, 2.4, .28), ('explorateurs', 'Explorateurs', .70, 2.7, .31),
+          ('college', 'Collège', .82, 3, .34), ('lycee-gothique', 'Lycée', .96, 3.4, .36), ('parent', 'Parent', .96, 3.4, .36)]
 TH_T = {'f': 'TOISE FÉMININ — proportions', 'm': 'TOISE MASCULIN — proportions'}
 H, CW, SOL = 640, 250, 80
 # vraies têtes découpées dans les références (polygone autour de la part de socca), posées à la bonne taille sur chaque silhouette
@@ -68,7 +68,7 @@ for a in 'fm':
         ep = hw * {'petits': .58, 'lecteurs': .52, 'explorateurs': .52, 'college': .56, 'lycee-gothique': .62, 'parent': .68}[k]   # épaules (carrure d'adulte au parent)
         jambes = Ht * jb; tronc_b = y0 - jambes; tronc_h = top + h
         # repères de tête (graduations à gauche)
-        for u in range(int(n) + 1):
+        for u in range(int(n) + 1):  # graduations par tête entière
             y = top + u * h; d.line([(cx - CW * .45, y), (cx - CW * .38, y)], fill=(170, 170, 170), width=2)
         # jambes et pieds
         jl = max(8, ep * .34)
