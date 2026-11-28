@@ -926,9 +926,10 @@ function client_() {
       prompt: 'Modifie l\'image Accueil validée (si c\'est une nouvelle conversation, c\'est l\'image jointe).\nNouvelle pose et expression : ' + po[2] + conf + '.\nNom : ' + nom };
     var joindre = [{ u: IMG + 'reference/toise-' + allure + '.png', t: 'la toise : les proportions de chaque âge' }, { u: IMG + th[0] + '-' + allure + '/accueil.webp', t: 'la mascotte actuelle « ' + court + ' »' }];
     return { nom: nom, dossier: dos, titre: titre, joindre: joindre, actuelle: IMG + dos + '/accueil.webp',
+      correction: 'Garde exactement la même image, mais réduis la tête d\'environ 30 % (corps, tenue, pose et taille totale inchangés) : la hauteur totale doit faire ' + String(pr[0]).replace('.', ',') + ' fois la hauteur de la tête, comme sur la toise.',
       prompt: 'Nouvelle mascotte : « ' + titre + ' », allure ' + (allure === 'f' ? 'féminine' : 'masculine') + '.\nImage 1 = la toise. Image 2 = la mascotte actuelle « ' + court + ' » (tête et tenue seulement).\n' +
         'Pose : de face, ' + (th[0] === 'parent' ? po[2].replace('grand sourire', 'sourire posé') : po[2]) + '.\n' +
-        'Proportions : silhouette « ' + court.replace('Lycée gothique', 'Lycée') + ' » de la toise : ' + String(pr[0]).replace('.', ',') + ' têtes de haut, jambes ≈ ' + pr[1] + ' % de la hauteur. Âge : ' + th[3] + '.\n' +
+        'Tête : à la taille de la tête de la toise (1/' + String(pr[0]).replace('.', ',') + ' de la hauteur totale, bord croustillant compris), PAS à la taille de l\'image 2.\n' + 'Proportions : silhouette « ' + court.replace('Lycée gothique', 'Lycée') + ' » de la toise : ' + String(pr[0]).replace('.', ',') + ' têtes de haut, jambes ≈ ' + pr[1] + ' % de la hauteur. Âge : ' + th[3] + '.\n' +
         'Tenue : ' + th[2] + (th[0] === 'petits' ? '' : ' ; SANS le foulard rouge noué à la taille de l\'image 2') + '. Mêmes couleurs que l\'image 2.' +
         (sa ? '\nSaison « ' + sa[1] + ' » : ajoute UNIQUEMENT ' + sa[2].join(' + ') + ' ; ni robe, ni costume, ni déguisement.' : '') + '\nNom : ' + nom };
   }
@@ -1007,7 +1008,7 @@ function client_() {
       (C.img !== imgs[imgs.length - 1][0] ? ' <button type="button" class="btn" id="m-suivante">Image suivante →</button>' : '') + '</div>' +
       '<h3>3. Donne les images à Claude</h3><p>Enregistre chaque image sous son nom (' + tous.map(function (n) { return '<code>' + esc(n) + '</code>'; }).join(', ') + '), donne-les ensemble à Claude (même échelle) avec ce message :</p>' + zone('m-claude', msgClaude, 4) +
       '<div class="actions"><button type="button" class="btn" id="m-copier-claude">' + I('upload') + ' Copier le message pour Claude</button> <span id="m-copie-claude" class="petit" role="status"></span></div>' +
-      '<p class="petit">Image ratée : « Refais exactement la même image, mais corrige : … » (une seule correction à la fois). Ne passe à l\'image suivante qu\'avec un accueil parfait : les autres en héritent.</p></div>';
+      (P.joindre.length ? '<p class="petit"><b>Tête trop grosse ?</b> Plutôt que tout refaire, demande dans la même conversation : <i>« ' + esc(P.correction) + ' »</i> (à répéter si besoin).</p>' : '') + '<p class="petit">Image ratée : « Refais exactement la même image, mais corrige : … » (une seule correction à la fois). Ne passe à l\'image suivante qu\'avec un accueil parfait : les autres en héritent.</p></div>';
     var copier = function (t, ok) { var a = document.createElement('textarea'); a.value = t; a.style.position = 'fixed'; a.style.opacity = '0'; document.body.appendChild(a); a.select(); var r = false; try { r = document.execCommand('copy'); } catch (e) {} a.remove(); if (!r && navigator.clipboard) navigator.clipboard.writeText(t).then(ok); else if (r) ok(); };
     $('m-copier-projet').onclick = function () { copier(M_PROJET, function () { $('m-copie-projet').textContent = '✅ Instructions copiées'; }); };
     $('m-copier').onclick = function () { copier(P.prompt, function () { $('m-copie').textContent = '✅ Prompt copié'; }); };

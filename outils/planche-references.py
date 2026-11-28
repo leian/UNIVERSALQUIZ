@@ -45,8 +45,16 @@ TAILLE = [('petits', 'Petits', .50, 2, .25), ('lecteurs', 'Lecteurs', .60, 2.5, 
           ('college', 'Collège', .82, 3.5, .36), ('lycee-gothique', 'Lycée', .96, 4, .38), ('parent', 'Parent', .96, 4, .38)]
 TH_T = {'f': 'TOISE FÉMININ — proportions', 'm': 'TOISE MASCULIN — proportions'}
 H, CW, SOL = 640, 250, 80
+# vraies têtes découpées dans les références (polygone autour de la part de socca), posées à la bonne taille sur chaque silhouette
+TETE_POLY = {'f': ('socca-f-nouvelle.png', [(78, 78), (330, 26), (448, 40), (258, 276)]), 'm': ('socca-m.png', [(190, 18), (90, 270), (300, 270)])}
+def tete_reelle(a):
+    src, poly = TETE_POLY[a]
+    im = Image.open(os.path.join(RACINE, 'docs', 'themes', 'reference', src)).convert('RGBA')
+    m = Image.new('L', im.size, 0); ImageDraw.Draw(m).polygon(poly, fill=255)
+    o = Image.new('RGBA', im.size, (0, 0, 0, 0)); o.paste(im, (0, 0), m); return o.crop(o.getbbox())
 JAUNE, TRAIT, CORPS = (247, 190, 60), (70, 40, 25), (200, 205, 215)
 for a in 'fm':
+    TETE = tete_reelle(a)
     out = Image.new('RGB', (CW * len(TAILLE), HAUT + H + SOL), 'white'); d = ImageDraw.Draw(out)
     gros = ImageFont.truetype(F, 30) if os.path.exists(F) else font
     w = d.textlength(TH_T[a], font=gros); d.text(((CW * len(TAILLE) - w) / 2, 12), TH_T[a], fill=(200, 16, 46), font=gros)
@@ -75,10 +83,8 @@ for a in 'fm':
             x = cx + sx * (ep / 2 + bl / 2)
             d.rounded_rectangle([x - bl / 2, tronc_h, x + bl / 2, tronc_h + (tronc_b - tronc_h) * 1.0], radius=bl / 2, fill=CORPS, outline=TRAIT, width=2)
         # tête = part de socca (féminin : pointe en BAS ; masculin : pointe en HAUT)
-        tri = [(cx - hw / 2, top), (cx + hw / 2, top), (cx, top + h)] if a == 'f' else [(cx, top), (cx + hw / 2, top + h), (cx - hw / 2, top + h)]
-        d.polygon(tri, fill=JAUNE, outline=TRAIT, width=3)
-        ey = top + h * (.38 if a == 'f' else .62); er = max(3, h * .07)
-        for sx in (-1, 1): d.ellipse([cx + sx * hw * .14 - er, ey - er, cx + sx * hw * .14 + er, ey + er], fill=TRAIT)
+        tt = TETE.resize((max(1, round(TETE.width * h / TETE.height)), round(h)), Image.LANCZOS)   # hauteur de la tête = 1 tête
+        out.paste(tt, (round(cx - tt.width / 2), round(top)), tt)
         w = d.textlength(nom, font=font); d.text((cx - w / 2, y0 + 12), nom, fill=(40, 30, 26), font=font)
         lib = ('%g têtes · jambes %d %%' % (n, round(jb * 100))).replace('.', ',')
         w = d.textlength(lib, font=petit); d.text((cx - w / 2, y0 + 46), lib, fill=(110, 110, 110), font=petit)
