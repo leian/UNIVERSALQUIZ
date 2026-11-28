@@ -1,0 +1,19 @@
+{
+ "accessoires": [
+  {"id": "bonnet-noel", "saison": "noel", "place": "tete", "nom": "bonnet de Noël rouge à pompon blanc"},
+  {"id": "cadeau", "saison": "noel", "place": "cote", "nom": "petit cadeau emballé rouge avec un nœud doré"},
+  {"id": "bonnet-laine", "saison": "hiver", "place": "tete", "nom": "bonnet en laine bleu clair à pompon"},
+  {"id": "bonhomme-neige", "saison": "hiver", "place": "cote", "nom": "petit bonhomme de neige souriant"},
+  {"id": "oreilles-lapin", "saison": "paques", "place": "tete", "nom": "serre-tête à oreilles de lapin blanches et roses"},
+  {"id": "panier-oeufs", "saison": "paques", "place": "cote", "nom": "petit panier d'œufs de Pâques colorés"},
+  {"id": "couronne-fleurs", "saison": "printemps", "place": "tete", "nom": "couronne de petites fleurs roses et blanches"},
+  {"id": "arrosoir", "saison": "printemps", "place": "cote", "nom": "petit arrosoir vert"},
+  {"id": "chapeau-paille", "saison": "ete", "place": "tete", "nom": "chapeau de paille à ruban rouge"},
+  {"id": "seau-pelle", "saison": "ete", "place": "cote", "nom": "seau de plage bleu avec une pelle"},
+  {"id": "crayon", "saison": "rentree", "place": "cote", "nom": "gros crayon à papier jaune posé debout"},
+  {"id": "chapeau-sorciere", "saison": "halloween", "place": "tete", "nom": "chapeau de sorcière violet foncé, gentil"},
+  {"id": "citrouille", "saison": "halloween", "place": "cote", "nom": "citrouille-lanterne souriante (pas effrayante)"},
+  {"id": "couronne-feuilles", "saison": "automne", "place": "tete", "nom": "couronne de feuilles d'automne rousses"},
+  {"id": "feuilles", "saison": "automne", "place": "cote", "nom": "petit tas de feuilles mortes avec un champignon"}
+ ]
+}

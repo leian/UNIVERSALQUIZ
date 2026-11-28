@@ -426,6 +426,31 @@ function apiBibliotheque() {
   return { ok: true, quiz: i.quiz, retires: Array.isArray(i.retires) ? i.retires : [] };
 }
 
+/* ---------------- Saisons composées : mascotte + accessoires (outils/saisons.py, .github/workflows/saisons.yml) ---------------- */
+const DOS_ACC_ = 'docs/themes/accessoires-saison/';
+function apiSaisonsDonnees() {
+  exiger_();
+  const lireJ = function (n, d) { const f = lireFichier_(DOS_ACC_ + n); return { j: f ? JSON.parse(f.texte) : d, sha: f && f.sha }; };
+  const liste = github_('get', '/contents/' + DOS_ACC_.replace(/\/$/, '') + '?ref=main');
+  const dispo = liste.code === 200 && Array.isArray(liste.j) ? liste.j.filter(function (x) { return /\.png$/.test(x.name); }).map(function (x) { return x.name.replace(/\.png$/, ''); }) : [];
+  return { ok: true, catalogue: lireJ('catalogue.json', { accessoires: [] }).j, auto: lireJ('auto.json', {}).j, reglages: lireJ('reglages.json', {}).j, dispo: dispo, jeton: !!PropertiesService.getScriptProperties().getProperty('GITHUB_JETON') };
+}
+/* cle = '<thème>-<allure>/<pose>' ; places = { id: [cx, cy, largeur, rotation] } (null = tout redevient automatique) */
+function apiSaisonsEnregistrer(cle, places) {
+  exiger_();
+  if (!PropertiesService.getScriptProperties().getProperty('GITHUB_JETON')) return { erreur: 'Ajoute d\'abord le jeton GitHub (onglet Réglages).' };
+  if (!/^[a-z-]+-[fm]\/(accueil|bravo)$/.test(String(cle))) return { erreur: 'Mascotte inconnue.' };
+  const f = lireFichier_(DOS_ACC_ + 'reglages.json'), reg = f ? JSON.parse(f.texte) : {};
+  const propre = {};
+  Object.keys(places || {}).forEach(function (id) {
+    const p = places[id];
+    if (/^[a-z-]{2,30}$/.test(id) && Array.isArray(p) && p.length === 4 && p.every(function (v) { return typeof v === 'number' && isFinite(v) && Math.abs(v) < 2000; })) propre[id] = p.map(function (v) { return Math.round(v); });
+  });
+  if (Object.keys(propre).length) reg[cle] = propre; else delete reg[cle];
+  ecrireFichier_(DOS_ACC_ + 'reglages.json', jsonJoli_(reg), f && f.sha, 'Saisons : placement corrigé (' + cle + ')');
+  return { ok: true, reglages: reg };
+}
+
 /* d = { id, titre, matiere, classes: [], icone, description, texte, proposition, remplacer } */
 function apiPublier(d) {
   exiger_();
@@ -724,7 +749,7 @@ function pageHtml_() {
   return '<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><base target="_top"><link rel="stylesheet" href="' + PAGES + 'polices/polices.css"><style>' + CSS_ + '</style></head><body>' +
     '<header class="tete"><img src="' + PAGES + 'icone-96.png" width="40" height="40" alt=""><span class="marque">Socca<em>Quiz</em></span><span class="badge">Console</span></header>' +
     '<nav class="onglets" id="onglets" role="tablist">' +
-    [['propositions', 'inbox', 'Propositions'], ['erreurs', 'flag', 'Erreurs'], ['aide', 'aide', 'Aide'], ['stats', 'chart', 'Statistiques'], ['mascottes', 'star', 'Mascottes'], ['recompenses', 'gift', 'Récompenses'], ['bibliotheque', 'book', 'Bibliothèque'], ['invitations', 'mail', 'Invitations'], ['liens', 'link', 'Liens'], ['reglages', 'settings', 'Réglages']]
+    [['propositions', 'inbox', 'Propositions'], ['erreurs', 'flag', 'Erreurs'], ['aide', 'aide', 'Aide'], ['stats', 'chart', 'Statistiques'], ['mascottes', 'star', 'Mascottes'], ['saisons', 'star', 'Saisons'], ['recompenses', 'gift', 'Récompenses'], ['bibliotheque', 'book', 'Bibliothèque'], ['invitations', 'mail', 'Invitations'], ['liens', 'link', 'Liens'], ['reglages', 'settings', 'Réglages']]
       .map((o, i) => '<button type="button" role="tab" class="onglet' + (i ? '' : ' on') + '" data-o="' + o[0] + '"><i data-ic="' + o[1] + '"></i> ' + o[2] + (o[0] === 'propositions' ? ' <span class="nb" id="nb-prop" hidden></span>' : o[0] === 'erreurs' ? ' <span class="nb" id="nb-err" hidden></span>' : o[0] === 'aide' ? ' <span class="nb" id="nb-aide" hidden></span>' : '') + '</button>').join('') +
     '</nav><main id="contenu"><p class="petit">Chargement…</p></main>' +
     '<script>var LIENS = ' + liens + ';(' + client_.toString() + ')();</script></body></html>';
@@ -841,14 +866,14 @@ function client_() {
     if (!ETAT) { c.innerHTML = '<p class="petit">Chargement…</p>'; return; }
     if (edition && edition.erreur) return editeurErreur(c);
     if (edition) return editeur(c);
-    ({ propositions: vuePropositions, erreurs: vueErreurs, aide: vueAide, stats: vueStats, mascottes: vueMascottes, recompenses: vueRecompenses, bibliotheque: vueBibliotheque, invitations: vueInvitations, liens: vueLiens, reglages: vueReglages }[onglet])(c);
+    ({ propositions: vuePropositions, erreurs: vueErreurs, aide: vueAide, stats: vueStats, mascottes: vueMascottes, saisons: vueSaisons, recompenses: vueRecompenses, bibliotheque: vueBibliotheque, invitations: vueInvitations, liens: vueLiens, reglages: vueReglages }[onglet])(c);
   }
 
 
   /* ---------- Mascottes : prompts ChatGPT pour redessiner une mascotte ou une posture (au féminin, au masculin, neutre) ---------- */
   var IMG = 'https:\/\/leian.github.io/UNIVERSALQUIZ/themes/';
-  var M_THEMES = [['petits', 'Petits (maternelle)', 'bonnet à pompon, foulard rouge noué au cou', 'tout-petit de 3 à 5 ans : très petite et toute ronde, 2 têtes de haut (la part de socca fait la MOITIÉ de sa hauteur), part de socca courte et bien arrondie aux coins, bras et jambes courts et potelés, petites mains rondes, très grands yeux brillants, joues roses, petit nez, expressions naïves et émerveillées'], ['lecteurs', 'Lecteurs (CP-CE1)', 'cartable sur le dos, livre ouvert à la main, t-shirt blanc, short bleu, baskets', 'enfant de 6 à 7 ans : encore petite et ronde, 2,4 têtes de haut, coins de la socca arrondis, bras et jambes un peu plus longs que chez les tout-petits, grands yeux, légères joues roses, expressions enjouées'],
-    ['explorateurs', 'Explorateurs (CE2-CM2)', 'chapeau d\'explorateur, sac à dos, loupe à la main, chemisette claire, short beige à poches, chaussures de marche', 'enfant de 8 à 10 ans : 2,7 têtes de haut, corps plus long et plus tonique, bras et jambes de longueur normale, yeux un peu moins grands, plus de joues roses, air curieux et dynamique'], ['college', 'Collège', 'sweat à capuche bleu, casque audio autour du cou, short en jean, baskets, skateboard à côté (accueil seulement)', 'ado de 11 à 14 ans : plus grande et élancée, 3 têtes de haut, part de socca plus longue aux coins plus nets, jambes un peu plus longues qu\'en primaire, yeux en amande moins ronds, pas de joues roses, expressions d\'ado (sourire en coin, regard malicieux, un peu de nonchalance)'],
+  var M_THEMES = [['petits', 'Petits (maternelle)', 'foulard rouge noué au cou, tête nue (aucun couvre-chef)', 'tout-petit de 3 à 5 ans : très petite et toute ronde, 2 têtes de haut (la part de socca fait la MOITIÉ de sa hauteur), part de socca courte et bien arrondie aux coins, bras et jambes courts et potelés, petites mains rondes, très grands yeux brillants, joues roses, petit nez, expressions naïves et émerveillées'], ['lecteurs', 'Lecteurs (CP-CE1)', 'cartable sur le dos, livre ouvert à la main, t-shirt blanc, short bleu, baskets', 'enfant de 6 à 7 ans : encore petite et ronde, 2,4 têtes de haut, coins de la socca arrondis, bras et jambes un peu plus longs que chez les tout-petits, grands yeux, légères joues roses, expressions enjouées'],
+    ['explorateurs', 'Explorateurs (CE2-CM2)', 'tête nue (aucun couvre-chef), sac à dos, loupe à la main, chemisette claire, short beige à poches, chaussures de marche', 'enfant de 8 à 10 ans : 2,7 têtes de haut, corps plus long et plus tonique, bras et jambes de longueur normale, yeux un peu moins grands, plus de joues roses, air curieux et dynamique'], ['college', 'Collège', 'sweat à capuche bleu, casque audio autour du cou, short en jean, baskets, skateboard à côté (accueil seulement)', 'ado de 11 à 14 ans : plus grande et élancée, 3 têtes de haut, part de socca plus longue aux coins plus nets, jambes un peu plus longues qu\'en primaire, yeux en amande moins ronds, pas de joues roses, expressions d\'ado (sourire en coin, regard malicieux, un peu de nonchalance)'],
     ['lycee-gothique', 'Lycée gothique', 'veste noire style cuir, t-shirt violet avec une lune, bracelets noirs, pantalon noir, bottes noires', 'grand ado de 15 à 18 ans : la plus élancée des mascottes d\'élèves, 3,4 têtes de haut, épaules plus larges, jambes d\'ado (sans excès), traits du visage plus fins et plus affirmés, yeux en amande, attitude assurée et un peu mystérieuse ; sans longs cils'],
     ['parent', 'Parent', 'costume bleu marine complet (veste ET pantalon assortis), chemise blanche, cravate rouge, chaussures de ville noires, tasse de café à la main', 'adulte : proportions d\'adulte, 3,4 têtes de haut, MÊME TAILLE que la mascotte du lycée mais plus mûre (épaules et carrure d\'adulte), silhouette droite et posée, visage d\'adulte : yeux plus petits et en amande (pas de grands yeux ronds d\'enfant), sourcils fins, une ou deux rides légères au coin des yeux, petit sourire posé bouche fermée ou à peine ouverte, tête plus petite par rapport au corps qu\'un enfant, jambes d\'épaisseur normale avec un vrai pantalon, gestes mesurés ; rien d\'enfantin']];
   /* proportions mesurées en « hauteurs de tête » : la mascotte grandit régulièrement, l'adulte est la plus grande ; jambes jamais démesurées */
@@ -911,7 +936,7 @@ function client_() {
   var M_IMAGES = [['accueil', 'Accueil', 'fait coucou d\'une main, grand sourire'], ['bravo', 'Bravo', 'explose de joie, les deux bras levés, quelques confettis autour'],
     ['encouragement', 'Encouragement', 'sourire doux et bienveillant, pouce levé'], ['reflexion', 'Réflexion', 'une main au menton, regard vers le haut, petit point d\'interrogation au-dessus de la tête']];
   /* instructions à coller une fois dans un Projet ChatGPT « SoccaQuiz mascottes » : les prompts ci-dessous les supposent */
-  var M_PROJET = 'Tu dessines la mascotte de SoccaQuiz, une appli de révision pour enfants : une part de socca niçoise avec des bras et des jambes jaunes, style dessin animé mignon, trait brun foncé, couleurs vives, ton drôle et bienveillant.\n\nRÈGLES PERMANENTES, pour chaque image :\n- UNE seule image par demande, carrée 1024 × 1024, fond blanc uni, la mascotte entière en pied, centrée, avec de la marge (rien ne touche le bord).\n- Aucun texte, aucun cadre, aucune ombre au sol, aucun décor. Aucune personne réelle, aucun logo, aucun personnage connu.\n- Une tête, deux bras, deux mains, deux jambes ; rien de coupé, rien qui flotte.\n- Un seul couvre-chef au plus, un seul bas, une seule paire de chaussures, un seul accessoire autour du cou.\n- JAMAIS de foulard ni de vêtement rouge noué autour de la taille (ça ressemble à une couche), même si une image jointe en montre un : le bas, c\'est celui de la tenue décrite (short, pantalon…). Seule exception : les petits, foulard rouge noué au COU.\n- Allure féminine : socca pointe vers le BAS, grand bord croustillant en HAUT, barrette étoile dorée dans le coin, cils. Allure masculine : socca pointe vers le HAUT, bord croustillant en BAS, sourcils un peu épais, petit épi au sommet (sauf sous un couvre-chef).\n- Proportions : toujours celles de la TOISE quand je la joins (des petits, 2 têtes de haut, au lycée et au parent, environ 3,4 têtes, de même taille ; jambes jamais longues ni filiformes). Une mascotte jointe ne sert que pour la tête et la tenue, jamais pour les proportions.\n- Quand je demande de MODIFIER une image : garde exactement le même personnage, la même tenue, les mêmes couleurs, proportions, taille et cadrage ; ne change que ce que je demande.\n- Écris dans ton message (jamais dans l\'image) le nom de fichier que je te donne.\n- Si une image que j\'annonce manque, dis-le et attends.';
+  var M_PROJET = 'Tu dessines la mascotte de SoccaQuiz, une appli de révision pour enfants : une part de socca niçoise avec des bras et des jambes jaunes, style dessin animé mignon, trait brun foncé, couleurs vives, ton drôle et bienveillant.\n\nRÈGLES PERMANENTES, pour chaque image :\n- UNE seule image par demande, carrée 1024 × 1024, fond blanc uni, la mascotte entière en pied, centrée, avec de la marge (rien ne touche le bord).\n- Aucun texte, aucun cadre, aucune ombre au sol, aucun décor. Aucune personne réelle, aucun logo, aucun personnage connu.\n- Une tête, deux bras, deux mains, deux jambes ; rien de coupé, rien qui flotte.\n- Mascottes de base : TÊTE NUE, aucun couvre-chef ni rien sur la tête (les accessoires de saison seront posés dessus ensuite). Un seul bas, une seule paire de chaussures, un seul accessoire autour du cou.\n- JAMAIS de foulard ni de vêtement rouge noué autour de la taille (ça ressemble à une couche), même si une image jointe en montre un : le bas, c\'est celui de la tenue décrite (short, pantalon…). Seule exception : les petits, foulard rouge noué au COU.\n- Allure féminine : socca pointe vers le BAS, grand bord croustillant en HAUT, barrette étoile dorée dans le coin, cils. Allure masculine : socca pointe vers le HAUT, bord croustillant en BAS, sourcils un peu épais, petit épi au sommet (sauf sous un couvre-chef).\n- Proportions : toujours celles de la TOISE quand je la joins (des petits, 2 têtes de haut, au lycée et au parent, environ 3,4 têtes, de même taille ; jambes jamais longues ni filiformes). Une mascotte jointe ne sert que pour la tête et la tenue, jamais pour les proportions.\n- Quand je demande de MODIFIER une image : garde exactement le même personnage, la même tenue, les mêmes couleurs, proportions, taille et cadrage ; ne change que ce que je demande.\n- Écris dans ton message (jamais dans l\'image) le nom de fichier que je te donne.\n- Si une image que j\'annonce manque, dis-le et attends.';
   /* une image à la fois (28 nov. 2026) : accueil d'abord (toise + mascotte actuelle), puis les autres par modification de l'accueil */
   var M_IMAGES = [['accueil', 'Accueil', 'fait coucou d\'une main, grand sourire'], ['bravo', 'Bravo', 'explose de joie, les deux bras levés, quelques confettis autour'],
     ['encouragement', 'Encouragement', 'sourire doux et bienveillant, pouce levé'], ['reflexion', 'Réflexion', 'une main au menton, regard vers le haut, petit point d\'interrogation au-dessus de la tête']];
@@ -954,7 +979,7 @@ function client_() {
     c.innerHTML = '<div class="box"><h2>' + I('star') + 'Générateur de mascottes et de postures</h2>' +
       '<p class="petit">Choisis ce qu\'il faut redessiner : la console prépare le prompt pour ChatGPT. Avec « Tous » ou « Toutes », un seul prompt fait dessiner toutes les planches d\'une traite (si ChatGPT s\'arrête en route, écris-lui « continue »).</p>' +
       '<div class="chiffres" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))">' +
-      '<label>Quoi<br>' + sel('m-type', [['theme', 'Mascotte d\'un thème (4 images)'], ['saison', 'Costume de saison (2 images)'], ['pose', 'Posture du collège (animation, 6 images)']], C.type) + '</label>' +
+      '<label>Quoi<br>' + sel('m-type', [['theme', 'Mascotte d\'un thème (4 images)'], ['pose', 'Posture du collège (animation, 6 images)']], C.type) + '</label>' +
       '<label>Lequel<br>' + sel('m-quoi', [[TOUS, tousLib]].concat(liste.map(function (x) { return [x[0], x[1]]; })), C.quoi) + '</label>' +
       (C.type === 'saison' ? '<label>Classe<br>' + sel('m-classe', [[TOUS, 'Toutes les classes']].concat(M_THEMES.map(function (x) { return [x[0], x[1]]; })), C.classe) + '</label>' : '') +
       '<label>Allure<br>' + sel('m-allure', [['f', M_ALLURES.f[0]], ['m', M_ALLURES.m[0]], [TOUS, 'Les deux allures']], C.allure) + '</label></div>' +
@@ -979,8 +1004,74 @@ function client_() {
   }
 
 
+  /* ---------- Saisons : accessoires posés sur les mascottes de base (outils/saisons.py), placement corrigé à la main ---------- */
+  var SA = { d: null, saison: 'noel', allure: 'f', pose: 'accueil', theme: 'lecteurs', sel: 0, v: Date.now() };
+  var SA_THEMES = [['petits', 'Petits'], ['lecteurs', 'Lecteurs'], ['explorateurs', 'Explorateurs'], ['college', 'Collège'], ['lycee-gothique', 'Lycée'], ['parent', 'Parent']];
+  var SA_SAISONS = [['noel', 'Noël'], ['hiver', 'Hiver'], ['paques', 'Pâques'], ['printemps', 'Printemps'], ['ete', 'Été'], ['rentree', 'Rentrée'], ['halloween', 'Halloween'], ['automne', 'Automne']];
+  function saPlace(cle, id) { var r = SA.d.reglages[cle], a = SA.d.auto[cle]; return (r && r[id]) || (a && a[id]) || null; }
+  function saScene(theme, E, HAUT, edit) {
+    var cle = theme + '-' + SA.allure + '/' + SA.pose, acc = SA.d.catalogue.accessoires.filter(function (a) { return a.saison === SA.saison; });
+    return '<div class="sa-scene" data-th="' + theme + '" style="position:relative;width:' + 384 * E + 'px;height:' + (384 + HAUT) * E + 'px;background:var(--bg);border-radius:12px;overflow:hidden;touch-action:none;' + (edit ? '' : 'cursor:pointer') + '">' +
+      '<img src="' + esc(IMG + theme + '-' + SA.allure + '/' + SA.pose + '.webp?v=' + SA.v) + '" alt="" style="position:absolute;left:0;top:' + HAUT * E + 'px;width:' + 384 * E + 'px;height:' + 384 * E + 'px;pointer-events:none">' +
+      acc.map(function (a, i) {
+        var p = saPlace(cle, a.id); if (!p || SA.d.dispo.indexOf(a.id) < 0) return '';
+        return '<img data-acc="' + i + '" src="' + esc(IMG + 'accessoires-saison/' + a.id + '.png?v=' + SA.v) + '" alt="" draggable="false" style="position:absolute;left:' + p[0] * E + 'px;top:' + (HAUT + p[1]) * E + 'px;width:' + p[2] * E + 'px;transform:translate(-50%,-50%) rotate(' + p[3] + 'deg);' + (edit ? (i === SA.sel ? 'outline:2px dashed var(--rouge);cursor:move' : 'opacity:.85;pointer-events:none') : 'pointer-events:none') + '">';
+      }).join('') + '</div>';
+  }
+  function vueSaisons(c) {
+    if (!SA.d) { c.innerHTML = MSG + '<div class="box"><p class="petit">Lecture des accessoires sur GitHub…</p></div>'; appel('apiSaisonsDonnees', [], function (d) { SA.d = d; vueSaisons(c); }); return; }
+    var d = SA.d, cat = d.catalogue.accessoires, acc = cat.filter(function (a) { return a.saison === SA.saison; });
+    var manque = cat.filter(function (a) { return d.dispo.indexOf(a.id) < 0; });
+    var prompt = 'Dessine UNE seule image carrée, fond blanc uni, partagée en une grille INVISIBLE de 4 colonnes × 4 lignes de cases égales (pas de traits de grille).\nDans chaque case, bien centré et avec beaucoup de marge, UN seul objet, dans cet ordre (ligne par ligne, de gauche à droite) :\n' +
+      cat.map(function (a, i) { return (i + 1) + '. ' + a.nom + (a.place === 'tete' ? ' (vu de face, prêt à poser sur une tête)' : ''); }).join('\n') + '\n' + (cat.length < 16 ? (cat.length + 1) + (cat.length < 15 ? ' à 16' : '') + '. case vide.\n' : '') +
+      'Style : celui de la mascotte jointe (dessin animé mignon, trait brun foncé épais, couleurs vives). Objets seuls : aucun personnage, aucun texte, aucune ombre au sol, aucun cadre. Les couvre-chefs ont à peu près tous la même largeur.';
+    var msgClaude = 'Intègre la planche d\'accessoires de saison jointe (accessoires-saison.png) : python3 outils/saisons.py planche <fichier>, regarde l\'aperçu des mascottes composées, refuse un accessoire raté, puis tests, commit et push.';
+    var zone = function (id, t, r) { return '<textarea id="' + id + '" readonly rows="' + r + '" style="width:100%;font:inherit;font-size:.85rem;padding:10px;border-radius:10px;border:1px solid var(--line)">' + esc(t) + '</textarea>'; };
+    var sel = function (id, opts, val) { return '<select id="' + id + '">' + opts.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (o[0] === val ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') + '</select>'; };
+    var cleSel = SA.theme + '-' + SA.allure + '/' + SA.pose, E = Math.max(.6, Math.min(1.1, ((c.clientWidth || 500) - 60) / 384)), HAUT = 110;
+    var a = acc[SA.sel] || acc[0], p = a && saPlace(cleSel, a.id), corrige = !!(d.reglages[cleSel] && a && d.reglages[cleSel][a.id]);
+    c.innerHTML = MSG + '<div class="box"><h2>' + I('star') + 'Mascottes de saison</h2><p class="petit">Les costumes de saison ne sont plus dessinés un par un : chaque mascotte de base reçoit les accessoires de la saison (couvre-chef sur la tête, objet posé à côté). GitHub refait toutes les images du site tout seul, 2 à 3 minutes après chaque correction enregistrée ici ou chaque nouvelle mascotte de base.</p>' +
+      '<details' + (manque.length ? ' open' : '') + '><summary><b>1. Les accessoires (' + (cat.length - manque.length) + ' / ' + cat.length + ' dessinés)</b></summary>' +
+      '<p>' + cat.map(function (x) { return '<span style="display:inline-block;width:86px;margin:0 6px 8px 0;text-align:center;vertical-align:top"><img src="' + esc(IMG + 'accessoires-saison/' + x.id + '.png?v=' + SA.v) + '" alt="" style="width:64px;height:64px;object-fit:contain;background:var(--bg);border-radius:8px" onerror="this.style.visibility=\'hidden\'"><br><span class="petit">' + esc(x.nom.split(' ').slice(0, 3).join(' ')) + (d.dispo.indexOf(x.id) < 0 ? ' — à dessiner' : '') + '</span></span>'; }).join('') + '</p>' +
+      '<p class="petit">Dans ChatGPT (Projet « SoccaQuiz mascottes ») : joins <a href="' + esc(IMG + 'lecteurs-f/accueil.webp') + '" target="_blank" rel="noopener" download>cette mascotte</a> (pour le style) et colle ce prompt. Enregistre l\'image sous <code>accessoires-saison.png</code> et donne-la à Claude.</p>' + zone('sa-prompt', prompt, 8) +
+      '<div class="actions"><button type="button" class="btn principal" id="sa-copier">' + I('upload') + ' Copier le prompt</button> <button type="button" class="btn" id="sa-copier-claude">' + I('upload') + ' Copier le message pour Claude</button> <span id="sa-copie" class="petit" role="status"></span></div></details></div>' +
+      '<div class="box"><h3>2. Vérifier et corriger</h3><div class="chiffres" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">' +
+      '<label>Saison<br>' + sel('sa-saison', SA_SAISONS, SA.saison) + '</label><label>Allure<br>' + sel('sa-allure', [['f', 'Au féminin'], ['m', 'Au masculin']], SA.allure) + '</label><label>Image<br>' + sel('sa-pose', [['accueil', 'Accueil'], ['bravo', 'Bravo']], SA.pose) + '</label></div>' +
+      (acc.some(function (x) { return d.dispo.indexOf(x.id) < 0; }) ? '<p class="petit">⚠️ Il manque des accessoires de cette saison : elle n\'apparaîtra pas sur le site tant qu\'ils ne sont pas dessinés.</p>' : '') +
+      '<p class="petit">Touche une mascotte pour corriger ses accessoires.</p><div style="display:flex;flex-wrap:wrap;gap:8px">' + SA_THEMES.map(function (t) { return '<div style="text-align:center' + (t[0] === SA.theme ? ';outline:3px solid var(--rouge);border-radius:12px' : '') + '">' + saScene(t[0], .36, HAUT, false) + '<span class="petit">' + t[1] + (d.reglages[t[0] + '-' + SA.allure + '/' + SA.pose] ? ' ✎' : '') + '</span></div>'; }).join('') + '</div>' +
+      (a ? '<h3>' + esc(SA_THEMES.filter(function (t) { return t[0] === SA.theme; })[0][1]) + ' — ' + esc(SA.pose) + '</h3>' +
+        '<div class="actions">' + acc.map(function (x, i) { return '<button type="button" class="btn' + (i === SA.sel ? ' principal' : '') + '" data-sa-acc="' + i + '">' + esc(x.nom.split(' ').slice(0, 3).join(' ')) + '</button>'; }).join(' ') + '</div>' +
+        '<div style="margin:8px auto;width:' + 384 * E + 'px">' + saScene(SA.theme, E, HAUT, true) + '</div>' +
+        (p ? '<div class="chiffres" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"><label>Taille : <b id="sa-tv">' + p[2] + '</b><br><input type="range" id="sa-taille" min="20" max="380" value="' + p[2] + '"></label><label>Rotation : <b id="sa-rv">' + p[3] + '°</b><br><input type="range" id="sa-rot" min="-45" max="45" value="' + p[3] + '"></label></div>' +
+          '<p class="petit">Fais glisser l\'accessoire encadré pour le déplacer. ' + (corrige ? 'Placement corrigé à la main.' : 'Placement automatique.') + '</p>' : '<p class="petit">Accessoire pas encore dessiné.</p>') +
+        '<div class="actions"><button type="button" class="btn principal" id="sa-enreg">' + I('upload') + ' Enregistrer cette mascotte</button> <button type="button" class="btn" id="sa-auto">Remettre la place automatique</button> <span id="sa-etat" class="petit" role="status"></span></div>' : '') + '</div>';
+    var copier = function (t, ok) { var x = document.createElement('textarea'); x.value = t; x.style.position = 'fixed'; x.style.opacity = '0'; document.body.appendChild(x); x.select(); var r = false; try { r = document.execCommand('copy'); } catch (e) {} x.remove(); if (!r && navigator.clipboard) navigator.clipboard.writeText(t).then(ok); else if (r) ok(); };
+    $('sa-copier').onclick = function () { copier(prompt, function () { $('sa-copie').textContent = '✅ Prompt copié'; }); };
+    $('sa-copier-claude').onclick = function () { copier(msgClaude, function () { $('sa-copie').textContent = '✅ Message copié'; }); };
+    [['sa-saison', 'saison'], ['sa-allure', 'allure'], ['sa-pose', 'pose']].forEach(function (x) { $(x[0]).onchange = function () { SA[x[1]] = this.value; SA.sel = 0; vueSaisons(c); }; });
+    Array.prototype.forEach.call(c.querySelectorAll('.sa-scene:not([data-edit])'), function (s) { if (s.parentNode.style.margin) return; s.onclick = function () { SA.theme = s.getAttribute('data-th'); SA.sel = 0; vueSaisons(c); }; });
+    Array.prototype.forEach.call(c.querySelectorAll('[data-sa-acc]'), function (b) { b.onclick = function () { SA.sel = +b.getAttribute('data-sa-acc'); vueSaisons(c); }; });
+    if (!a) return;
+    var reg = function () { var r = d.reglages[cleSel] = d.reglages[cleSel] || {}; acc.forEach(function (x) { if (!r[x.id]) { var q = saPlace(cleSel, x.id); if (q) r[x.id] = q.slice(); } }); return r; };
+    $('sa-auto').onclick = function () { if (d.reglages[cleSel]) delete d.reglages[cleSel][a.id]; if (d.reglages[cleSel] && !Object.keys(d.reglages[cleSel]).length) delete d.reglages[cleSel]; vueSaisons(c); $('sa-etat').textContent = 'Place automatique : pense à enregistrer.'; };
+    $('sa-enreg').onclick = function () {
+      var b = this; b.disabled = true; $('sa-etat').textContent = 'Enregistrement…';
+      appel('apiSaisonsEnregistrer', [cleSel, d.reglages[cleSel] || null], function (r) { d.reglages = r.reglages; b.disabled = false; $('sa-etat').textContent = '✅ Enregistré : les images du site seront refaites par GitHub d\'ici 2 à 3 minutes.'; }, function (m) { b.disabled = false; $('sa-etat').textContent = ''; erreur(m); });
+    };
+    if (!p) return;
+    $('sa-taille').oninput = function () { var r = reg(); r[a.id][2] = +this.value; $('sa-tv').textContent = this.value; maj(); };
+    $('sa-rot').oninput = function () { var r = reg(); r[a.id][3] = +this.value; $('sa-rv').textContent = this.value + '°'; maj(); };
+    var el = c.querySelector('[data-sa-acc]') && c.querySelectorAll('.sa-scene')[SA_THEMES.length].querySelector('[data-acc="' + SA.sel + '"]'), depart = null;
+    function maj() { var q = saPlace(cleSel, a.id); if (!el || !q) return; el.style.left = q[0] * E + 'px'; el.style.top = (HAUT + q[1]) * E + 'px'; el.style.width = q[2] * E + 'px'; el.style.transform = 'translate(-50%,-50%) rotate(' + q[3] + 'deg)'; }
+    if (!el) return;
+    el.addEventListener('pointerdown', function (e) { e.preventDefault(); el.setPointerCapture(e.pointerId); depart = { x: e.clientX, y: e.clientY, p: saPlace(cleSel, a.id).slice() }; });
+    el.addEventListener('pointermove', function (e) { if (!depart) return; var r = reg(); r[a.id][0] = Math.round(depart.p[0] + (e.clientX - depart.x) / E); r[a.id][1] = Math.round(depart.p[1] + (e.clientY - depart.y) / E); maj(); });
+    el.addEventListener('pointerup', function () { depart = null; $('sa-etat').textContent = 'Modifié : pense à enregistrer.'; });
+  }
+
   function vueMascottesImage(c) {
-    var C = M_CHOIX, liste = C.type === 'theme' ? M_THEMES : M_SAISONS;
+    var C = M_CHOIX; if (C.type === 'saison') C.type = 'theme';
+    var liste = M_THEMES;
     if (!liste.some(function (x) { return x[0] === C.quoi; })) C.quoi = liste[0][0];
     if (!M_THEMES.some(function (x) { return x[0] === C.classe; })) C.classe = M_THEMES[0][0];
     if (C.allure !== 'f' && C.allure !== 'm') C.allure = 'f';
@@ -993,9 +1084,9 @@ function client_() {
     var zone = function (id, t, r) { return '<textarea id="' + id + '" readonly rows="' + r + '" style="width:100%;font:inherit;font-size:.9rem;padding:10px;border-radius:10px;border:1px solid var(--line)">' + esc(t) + '</textarea>'; };
     c.innerHTML = '<div class="box"><h2>' + I('star') + 'Générateur de mascottes et de postures</h2>' +
       '<details class="petit" style="margin-bottom:10px"><summary><b>À faire une seule fois : le Projet ChatGPT « SoccaQuiz mascottes »</b></summary><p>Dans ChatGPT : <b>Projets → Nouveau projet</b> « SoccaQuiz mascottes », puis <b>Instructions</b> → colle le texte ci-dessous. Ouvre ensuite chaque conversation <b>dans ce projet</b> : les prompts ci-dessous supposent ces règles. Les images restent à joindre au message de l\'Accueil (ChatGPT ne regarde pas vraiment les images rangées dans un projet).</p>' + zone('m-projet', M_PROJET, 8) + '<div class="actions"><button type="button" class="btn" id="m-copier-projet">' + I('upload') + ' Copier les instructions du Projet</button> <span id="m-copie-projet" role="status"></span></div></details>' +
-      '<p class="petit">Une image par prompt. Ouvre <b>une conversation ChatGPT par mascotte</b> (dans le Projet) : d\'abord l\'<b>Accueil</b> (avec la toise et la mascotte actuelle), refais-le jusqu\'à ce qu\'il soit bon, puis, dans la même conversation, les autres images, qui modifient cet accueil.</p>' +
+      '<p class="petit">Les costumes de saison se font maintenant dans l\'onglet <b>Saisons</b> (accessoires posés sur ces mascottes).</p><p class="petit">Une image par prompt. Ouvre <b>une conversation ChatGPT par mascotte</b> (dans le Projet) : d\'abord l\'<b>Accueil</b> (avec la toise et la mascotte actuelle), refais-le jusqu\'à ce qu\'il soit bon, puis, dans la même conversation, les autres images, qui modifient cet accueil.</p>' +
       '<div class="chiffres" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))">' +
-      '<label>Quoi<br>' + sel('m-type', [['theme', 'Mascotte d\'un thème (4 images)'], ['saison', 'Costume de saison (2 images)'], ['pose', 'Posture du collège (animation, 6 images)']], C.type) + '</label>' +
+      '<label>Quoi<br>' + sel('m-type', [['theme', 'Mascotte d\'un thème (4 images)'], ['pose', 'Posture du collège (animation, 6 images)']], C.type) + '</label>' +
       '<label>' + (C.type === 'saison' ? 'Saison' : 'Thème') + '<br>' + sel('m-quoi', liste.map(function (x) { return [x[0], x[1]]; }), C.quoi) + '</label>' +
       (C.type === 'saison' ? '<label>Classe<br>' + sel('m-classe', M_THEMES.map(function (x) { return [x[0], x[1]]; }), C.classe) + '</label>' : '') +
       '<label>Allure<br>' + sel('m-allure', [['f', M_ALLURES.f[0]], ['m', M_ALLURES.m[0]]], C.allure) + '</label>' +

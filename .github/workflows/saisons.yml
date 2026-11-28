@@ -1,0 +1,41 @@
+# Refait les mascottes de saison COMPOSÉES (mascotte du thème + accessoires) quand la console enregistre une
+# correction (docs/themes/accessoires-saison/reglages.json), quand des accessoires ou des mascottes de base changent,
+# ou à la main (Actions → Run workflow). Voir outils/saisons.py.
+# Les images vont dans docs/themes/saisons/ (GitHub Pages) ; si une saison devient complète, DESSINS_PRETS_ de
+# src/Code.gs change et le relais est republié (un commit fait avec GITHUB_TOKEN ne déclenche pas les autres workflows).
+name: Composer les mascottes de saison
+
+on:
+  push:
+    branches: [main]
+    paths: ['docs/themes/accessoires-saison/reglages.json', 'docs/themes/accessoires-saison/catalogue.json', 'docs/themes/accessoires-saison/*.png',
+            'docs/themes/*-f/accueil.webp', 'docs/themes/*-f/bravo.webp', 'docs/themes/*-m/accueil.webp', 'docs/themes/*-m/bravo.webp', 'outils/saisons.py']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+  pages: write
+
+concurrency:
+  group: saisons
+  cancel-in-progress: false
+
+jobs:
+  composer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5   # v4.3.1
+      - run: pip install --quiet pillow
+      - run: python3 outils/saisons.py composer
+      - name: Enregistrer les images
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -A docs/themes/saisons docs/themes/accessoires-saison/auto.json src/Code.gs
+          if git diff --cached --quiet; then echo "Rien de nouveau."; exit 0; fi
+          code=$(git diff --cached --name-only -- src/Code.gs)
+          git -c user.name="SoccaQuiz (saisons)" -c user.email="soccaquiz@gmail.com" commit -q -m "Saisons : mascottes recomposées"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
+          if [ -n "$code" ]; then gh workflow run relais.yml --ref main || true; fi
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" >/dev/null 2>&1 || true
