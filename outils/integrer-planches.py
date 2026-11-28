@@ -4,6 +4,9 @@
   python3 outils/integrer-planches.py <planche.png> [<planche.png> …]
 
 Le NOM du fichier dit ce que c'est (c'est le nom donné par la console) :
+  <thème>-<f|m>-<image>.png              UNE image d'un thème (prompt « une image à la fois » de la console, 28 nov. 2026)
+  <saison>-<thème>-<f|m>-<image>.png     UNE image d'un costume de saison (image = accueil, bravo, encouragement, reflexion ;
+                                         saison : accueil, bravo). Les images d'un même dossier données ensemble gardent la même échelle.
   <thème>[-f|-m].png            mascotte d'un thème, planche 2×2 → docs/themes/<thème>[-f|-m]/
                                 (accueil, bravo, encouragement, reflexion)
   <saison>-<thème>[-f|-m].png   costume de saison d'une classe, planche 2×1
@@ -42,8 +45,20 @@ CODE = os.path.join(RACINE, 'src', 'Code.gs')
 MOTIF = re.compile(r'^const DESSINS_PRETS_ = (\{.*\});$', re.M)
 
 
+IMAGES = ['accueil', 'bravo', 'encouragement', 'reflexion']
+
+
 def comprendre(nom):
     b = re.sub(r'\.(png|jpe?g|webp)$', '', os.path.basename(nom).lower())
+    mi = re.match(r'^(.+)-(f|m)-(' + '|'.join(IMAGES) + r')$', b)
+    if mi:
+        base, allure, img = mi.groups()
+        if base in THEMES:
+            return ('image', base, allure, (None, img))
+        for s in SAISONS:
+            if base.startswith(s + '-') and base[len(s) + 1:] in THEMES and img in IMAGES[:2]:
+                return ('image', base[len(s) + 1:], allure, (s, img))
+        return None
     if b in ('autocollants', 'curiosites'):
         return ('grille', None, 'n', b)
     mp = re.match(r'^poupee-(f|m|n)$', b)
@@ -101,7 +116,36 @@ def main():
     code = open(CODE, encoding='utf-8').read()
     dessins = json.loads(MOTIF.search(code).group(1))
     apercus = []
+    sys.path.insert(0, ICI)
+    from importlib import import_module
+    dp = import_module('decouper-planche')
+    groupes = {}
     for f, (genre, theme, allure, quoi) in plan:
+        if genre == 'image':
+            saison, img = quoi
+            rel = os.path.join('saisons', saison + '-' + theme + '-' + allure) if saison else theme + '-' + allure
+            groupes.setdefault(rel, []).append((img, f, saison, theme, allure))
+    for rel, liste in groupes.items():
+        dossier = os.path.join(RACINE, 'docs', 'themes', rel); os.makedirs(dossier, exist_ok=True)
+        ims = []
+        for img, f, saison, theme, allure in liste:
+            im = dp.fond_transparent(Image.open(f)); ims.append((img, im.crop(im.getbbox() or (0, 0, *im.size))))
+        k = min(376 / max(im.size) for _, im in ims)        # même échelle pour les images données ensemble
+        for img, im in ims:
+            im = im.resize((max(1, round(im.width * k)), max(1, round(im.height * k))), Image.LANCZOS)
+            c = Image.new('RGBA', (384, 384), (0, 0, 0, 0)); c.paste(im, ((384 - im.width) // 2, 380 - im.height), im)
+            sortie = os.path.join(dossier, img + '.webp'); c.save(sortie, 'WEBP', quality=88); apercus.append(sortie)
+        saison, theme, allure = liste[0][2], liste[0][3], liste[0][4]
+        print('✓', rel, '—', ', '.join(i for i, _ in ims))
+        if saison:
+            if all(os.path.exists(os.path.join(dossier, n + '.webp')) for n in IMAGES[:2]):
+                l = dessins['saisons'].setdefault(theme + '-' + allure, [])
+                if saison not in l: l.append(saison)
+                l.sort(key=SAISONS.index)
+            else:
+                print('  (saison pas encore activée : il manque', ' et '.join(n for n in IMAGES[:2] if not os.path.exists(os.path.join(dossier, n + '.webp'))) + ')')
+    for f, (genre, theme, allure, quoi) in plan:
+        if genre == 'image': continue
         suf = '' if allure == 'n' else '-' + allure
         if genre == 'theme':
             dossier = os.path.join(RACINE, 'docs', 'themes', theme + suf)

@@ -37,3 +37,49 @@ for a in 'fm':   # plus de neutre (28 nov. 2026)
             out.paste(im, (x + (C - im.width) // 2, y + L + (C - im.height) // 2 - 6), im)
         w = d.textlength(lab, font=font); d.text((x + (C - w) / 2, y + 8), lab, fill=(40, 30, 26), font=font)
     sortie = t('reference/planche-' + a + '.png'); out.save(sortie, optimize=True); print('→', os.path.normpath(sortie))
+
+# ---- toise (28 nov. 2026) : silhouettes des 6 âges côte à côte, pieds sur la même ligne ----
+# Référence de PROPORTIONS pour ChatGPT (les mascottes actuelles ont toutes la même grosse tête : inutilisables pour ça).
+# (thème, libellé, hauteur relative, hauteur en têtes, part des jambes) — mêmes valeurs que M_PROP de console/Code.gs.
+TAILLE = [('petits', 'Petits', .50, 2, .25), ('lecteurs', 'Lecteurs', .60, 2.5, .30), ('explorateurs', 'Explorateurs', .70, 3, .33),
+          ('college', 'Collège', .82, 3.5, .36), ('lycee-gothique', 'Lycée', .96, 4, .38), ('parent', 'Parent', .96, 4, .38)]
+TH_T = {'f': 'TOISE FÉMININ — proportions', 'm': 'TOISE MASCULIN — proportions'}
+H, CW, SOL = 640, 250, 80
+JAUNE, TRAIT, CORPS = (247, 190, 60), (70, 40, 25), (200, 205, 215)
+for a in 'fm':
+    out = Image.new('RGB', (CW * len(TAILLE), HAUT + H + SOL), 'white'); d = ImageDraw.Draw(out)
+    gros = ImageFont.truetype(F, 30) if os.path.exists(F) else font
+    w = d.textlength(TH_T[a], font=gros); d.text(((CW * len(TAILLE) - w) / 2, 12), TH_T[a], fill=(200, 16, 46), font=gros)
+    y0 = HAUT + H
+    d.line([(0, y0), (CW * len(TAILLE), y0)], fill=(150, 150, 150), width=3)
+    petit = ImageFont.truetype(F, 18) if os.path.exists(F) else font
+    for i, (k, nom, r, n, jb) in enumerate(TAILLE):
+        cx = i * CW + CW // 2; Ht = H * r; h = Ht / n; top = y0 - Ht
+        adulte = n >= 3.5
+        hw = h * 1.05                                     # largeur de la socca
+        ep = hw * {'petits': .58, 'lecteurs': .52, 'explorateurs': .52, 'college': .56, 'lycee-gothique': .62, 'parent': .68}[k]   # épaules (carrure d'adulte au parent)
+        jambes = Ht * jb; tronc_b = y0 - jambes; tronc_h = top + h
+        # repères de tête (graduations à gauche)
+        for u in range(int(n) + 1):
+            y = top + u * h; d.line([(cx - CW * .45, y), (cx - CW * .38, y)], fill=(170, 170, 170), width=2)
+        # jambes et pieds
+        jl = max(8, ep * .34)
+        for sx in (-1, 1):
+            x = cx + sx * ep * .28
+            d.rounded_rectangle([x - jl / 2, tronc_b - 4, x + jl / 2, y0 - 6], radius=jl / 2, fill=CORPS, outline=TRAIT, width=2)
+            d.ellipse([x - jl * .9 + sx * jl * .3, y0 - 14, x + jl * .9 + sx * jl * .3, y0], fill=CORPS, outline=TRAIT, width=2)
+        # tronc (sous la tête) et bras
+        d.rounded_rectangle([cx - ep / 2, tronc_h - 6, cx + ep / 2, tronc_b + 4], radius=min(18, ep / 3), fill=CORPS, outline=TRAIT, width=2)
+        bl = jl * .8
+        for sx in (-1, 1):
+            x = cx + sx * (ep / 2 + bl / 2)
+            d.rounded_rectangle([x - bl / 2, tronc_h, x + bl / 2, tronc_h + (tronc_b - tronc_h) * 1.0], radius=bl / 2, fill=CORPS, outline=TRAIT, width=2)
+        # tête = part de socca (féminin : pointe en BAS ; masculin : pointe en HAUT)
+        tri = [(cx - hw / 2, top), (cx + hw / 2, top), (cx, top + h)] if a == 'f' else [(cx, top), (cx + hw / 2, top + h), (cx - hw / 2, top + h)]
+        d.polygon(tri, fill=JAUNE, outline=TRAIT, width=3)
+        ey = top + h * (.38 if a == 'f' else .62); er = max(3, h * .07)
+        for sx in (-1, 1): d.ellipse([cx + sx * hw * .14 - er, ey - er, cx + sx * hw * .14 + er, ey + er], fill=TRAIT)
+        w = d.textlength(nom, font=font); d.text((cx - w / 2, y0 + 12), nom, fill=(40, 30, 26), font=font)
+        lib = ('%g têtes · jambes %d %%' % (n, round(jb * 100))).replace('.', ',')
+        w = d.textlength(lib, font=petit); d.text((cx - w / 2, y0 + 46), lib, fill=(110, 110, 110), font=petit)
+    sortie = os.path.join(RACINE, 'docs', 'themes', 'reference', 'toise-' + a + '.png'); out.save(sortie, optimize=True); print('→', os.path.normpath(sortie))

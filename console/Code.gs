@@ -847,13 +847,13 @@ function client_() {
 
   /* ---------- Mascottes : prompts ChatGPT pour redessiner une mascotte ou une posture (au féminin, au masculin, neutre) ---------- */
   var IMG = 'https:\/\/leian.github.io/UNIVERSALQUIZ/themes/';
-  var M_THEMES = [['petits', 'Petits (maternelle)', 'bonnet à pompon, foulard rouge noué au cou', 'tout-petit de 3 à 5 ans : très petite et toute ronde, la tête (la part de socca) fait la MOITIÉ de sa hauteur, part de socca courte et bien arrondie aux coins, bras et jambes courts et potelés, petites mains rondes, très grands yeux brillants, joues roses, petit nez, expressions naïves et émerveillées'], ['lecteurs', 'Lecteurs (CP-CE1)', 'cartable sur le dos, livre ouvert à la main', 'enfant de 6 à 7 ans : encore petite et ronde, la tête fait un peu moins de la moitié de sa hauteur, coins de la socca arrondis, bras et jambes un peu plus longs que chez les tout-petits, grands yeux, légères joues roses, expressions enjouées'],
-    ['explorateurs', 'Explorateurs (CE2-CM2)', 'chapeau d\'explorateur, sac à dos, loupe à la main', 'enfant de 8 à 10 ans : la tête fait environ 40 % de sa hauteur, corps plus long et plus tonique, bras et jambes de longueur normale, yeux un peu moins grands, plus de joues roses, air curieux et dynamique'], ['college', 'Collège', 'sweat à capuche bleu, casque audio autour du cou, skateboard à côté (accueil seulement)', 'ado de 11 à 14 ans : plus grande et élancée, la tête fait environ un tiers de sa hauteur, part de socca plus longue aux coins plus nets, jambes un peu plus longues qu\'en primaire, yeux en amande moins ronds, pas de joues roses, expressions d\'ado (sourire en coin, regard malicieux, un peu de nonchalance)'],
-    ['lycee-gothique', 'Lycée gothique', 'veste noire style cuir, t-shirt violet avec une lune, bracelets noirs, bottes noires', 'grand ado de 15 à 18 ans : la plus élancée des mascottes d\'élèves, la tête fait environ un quart de sa hauteur, épaules plus larges, jambes d\'ado (sans excès), traits du visage plus fins et plus affirmés, yeux en amande, attitude assurée et un peu mystérieuse ; sans longs cils'],
-    ['parent', 'Parent', 'tenue de bureau de l\'image 2, tasse de café à la main', 'adulte : proportions d\'adulte, la tête fait environ un quart de sa hauteur, silhouette droite et posée, traits calmes et bienveillants, sourire rassurant, gestes mesurés']];
+  var M_THEMES = [['petits', 'Petits (maternelle)', 'bonnet à pompon, foulard rouge noué au cou', 'tout-petit de 3 à 5 ans : très petite et toute ronde, 2 têtes de haut (la part de socca fait la MOITIÉ de sa hauteur), part de socca courte et bien arrondie aux coins, bras et jambes courts et potelés, petites mains rondes, très grands yeux brillants, joues roses, petit nez, expressions naïves et émerveillées'], ['lecteurs', 'Lecteurs (CP-CE1)', 'cartable sur le dos, livre ouvert à la main', 'enfant de 6 à 7 ans : encore petite et ronde, 2,5 têtes de haut, coins de la socca arrondis, bras et jambes un peu plus longs que chez les tout-petits, grands yeux, légères joues roses, expressions enjouées'],
+    ['explorateurs', 'Explorateurs (CE2-CM2)', 'chapeau d\'explorateur, sac à dos, loupe à la main', 'enfant de 8 à 10 ans : 3 têtes de haut, corps plus long et plus tonique, bras et jambes de longueur normale, yeux un peu moins grands, plus de joues roses, air curieux et dynamique'], ['college', 'Collège', 'sweat à capuche bleu, casque audio autour du cou, skateboard à côté (accueil seulement)', 'ado de 11 à 14 ans : plus grande et élancée, 3,5 têtes de haut, part de socca plus longue aux coins plus nets, jambes un peu plus longues qu\'en primaire, yeux en amande moins ronds, pas de joues roses, expressions d\'ado (sourire en coin, regard malicieux, un peu de nonchalance)'],
+    ['lycee-gothique', 'Lycée gothique', 'veste noire style cuir, t-shirt violet avec une lune, bracelets noirs, bottes noires', 'grand ado de 15 à 18 ans : la plus élancée des mascottes d\'élèves, 4 têtes de haut, épaules plus larges, jambes d\'ado (sans excès), traits du visage plus fins et plus affirmés, yeux en amande, attitude assurée et un peu mystérieuse ; sans longs cils'],
+    ['parent', 'Parent', 'tenue de bureau de l\'image 2, tasse de café à la main', 'adulte : proportions d\'adulte, 4 têtes de haut, MÊME TAILLE que la mascotte du lycée mais plus mûre (épaules et carrure d\'adulte), silhouette droite et posée, une ou deux rides légères au coin des yeux, traits calmes et bienveillants, sourire rassurant, gestes mesurés']];
   /* proportions mesurées en « hauteurs de tête » : la mascotte grandit régulièrement, l'adulte est la plus grande ; jambes jamais démesurées */
-  var M_PROP = { petits: [2, 25], lecteurs: [2.5, 30], explorateurs: [3, 33], college: [3.5, 36], 'lycee-gothique': [4, 38], parent: [4.5, 40] };
-  var M_ECHELLE = 'Petits (2 têtes) < Lecteurs (2,5) < Explorateurs (3) < Collège (3,5) < Lycée (4) < Parent (4,5)';
+  var M_PROP = { petits: [2, 25], lecteurs: [2.5, 30], explorateurs: [3, 33], college: [3.5, 36], 'lycee-gothique': [4, 38], parent: [4, 38] };
+  var M_ECHELLE = 'Petits (2 têtes) < Lecteurs (2,5) < Explorateurs (3) < Collège (3,5) < Lycée (4) = Parent (4)';
   /* saisons : 1 à 2 accessoires imposés, identiques pour toutes les classes */
   var M_SAISONS = [['noel', 'Noël', ['bonnet de Noël rouge à pompon blanc', 'petit cadeau emballé tenu à la main']], ['hiver', 'Hiver', ['bonnet en laine bleu clair', 'moufles assorties']], ['paques', 'Pâques', ['serre-tête à oreilles de lapin', 'petit panier d\'œufs colorés à la main']], ['printemps', 'Printemps', ['couronne de petites fleurs', 'petit arrosoir à la main']], ['ete', 'Été', ['chapeau de paille', 'lunettes de soleil']], ['rentree', 'Rentrée', ['gros crayon à papier tenu à la main']], ['halloween', 'Halloween (gentil, pas effrayant)', ['chapeau de sorcière violet foncé', 'citrouille-lanterne souriante à la main']], ['automne', 'Automne', ['parapluie jaune à la main', 'feuille d\'érable rousse accrochée au vêtement']]];
   var M_POSES = [['six-seven', '67 (Six-Seven)', 'Les deux mains tendues devant, paumes vers le haut, qui montent et descendent en alternance comme une balance qui pèse deux options, air faussement sérieux.'],
@@ -889,7 +889,7 @@ function client_() {
     var suf = allure === 'n' ? '' : '-' + allure, A = M_ALLURES[allure], tete = { t: 'la tête de la mascotte (' + A[2] + ')', u: IMG + 'reference/' + A[1], c: 'Tête' };
     var th = M_THEMES.filter(function (x) { return x[0] === classe; })[0] || M_THEMES[0];
     var garder = 'la tête de l\'image 1 (même forme générale, même texture, mêmes couleurs, même style de trait' + (allure === 'f' ? ', même barrette étoile, mêmes cils' : allure === 'm' ? ', mêmes sourcils, même épi' : '') + ' ; l\'expression change selon la case ; ignore ses vêtements)';
-    var age = function (t) { var pr = M_PROP[t[0]] || M_PROP.petits; return '\nÂGE ET SILHOUETTE — ' + t[3] + '. La mascotte grandit avec la classe : l\'image 1 ne donne que la forme de la tête et le style, adapte les proportions, la taille de la tête par rapport au corps et les traits du visage à cet âge (ne recopie pas les proportions de l\'image 1 ni de l\'image 2 si elles ne correspondent pas).\nPROPORTIONS À RESPECTER — hauteur totale = ' + String(pr[0]).replace('.', ',') + ' fois la hauteur de la tête ; jambes (de l\'entrejambe au sol, chaussures comprises) = environ ' + pr[1] + ' % de la hauteur totale, jamais plus : pas de jambes de mannequin ni filiformes, cuisses et mollets d\'épaisseur normale. Échelle commune des mascottes : ' + M_ECHELLE + '.' + (t[0] === 'parent' ? ' C\'est la plus grande et la plus mûre de toutes : plus grande que la mascotte du lycée, épaules et carrure d\'adulte, jamais plus petite ni plus enfantine qu\'un élève.' : '') + '\nSENS DE LA SOCCA — ' + (allure === 'f' ? 'pointe vers le BAS et grand bord croustillant en HAUT (comme l\'image 1), à tous les âges, même si l\'image 2 montre une socca pointe en haut.' : 'pointe vers le HAUT et bord croustillant en BAS (comme l\'image 1), à tous les âges, même si une autre image montre une socca pointe en bas.'); };
+    var age = function (t) { var pr = M_PROP[t[0]] || M_PROP.petits; return '\nÂGE ET SILHOUETTE — ' + t[3] + '. La mascotte grandit avec la classe : l\'image 1 ne donne que la forme de la tête et le style, adapte les proportions, la taille de la tête par rapport au corps et les traits du visage à cet âge (ne recopie pas les proportions de l\'image 1 ni de l\'image 2 si elles ne correspondent pas).\nPROPORTIONS À RESPECTER — hauteur totale = ' + String(pr[0]).replace('.', ',') + ' fois la hauteur de la tête ; jambes (de l\'entrejambe au sol, chaussures comprises) = environ ' + pr[1] + ' % de la hauteur totale, jamais plus : pas de jambes de mannequin ni filiformes, cuisses et mollets d\'épaisseur normale. Échelle commune des mascottes : ' + M_ECHELLE + '.' + (t[0] === 'parent' ? ' Même taille que la mascotte du lycée, mais visiblement adulte : carrure d\'adulte, une ou deux rides légères, jamais plus petite ni plus enfantine qu\'un élève.' : '') + '\nSENS DE LA SOCCA — ' + (allure === 'f' ? 'pointe vers le BAS et grand bord croustillant en HAUT (comme l\'image 1), à tous les âges, même si l\'image 2 montre une socca pointe en haut.' : 'pointe vers le HAUT et bord croustillant en BAS (comme l\'image 1), à tous les âges, même si une autre image montre une socca pointe en bas.'); };
     if (type === 'theme') {
       var t = M_THEMES.filter(function (x) { return x[0] === quoi; })[0], d = quoi + suf;
       return { nom: d + '.png', dossier: d, titre: t[1], images: [tete, { t: 'la mascotte actuelle de ce thème, avec sa tenue', u: IMG + d + '/accueil.webp', c: t[1].replace(/ \(.*/, '') }],
@@ -907,9 +907,33 @@ function client_() {
       actuelles: [IMG + dp + '/' + quoi + '.webp'],
       tache: 'Dessine une planche de 6 images qui forment une petite animation en boucle (environ 1 seconde) de la mascotte, avec ' + garder + ' et la tenue de l\'image 2 (sans le skateboard), qui fait la posture « ' + po[1] + ' » : ' + po[2] + age(M_THEMES[3]) + '\nFormat paysage 1536 × 1024, fond blanc uni, 3 colonnes × 2 lignes lues de gauche à droite puis de haut en bas ; d\'une case à l\'autre, seuls le geste et l\'expression changent un peu ; la 6e image enchaîne sur la 1re. Pour des élèves de 11 à 15 ans.' };
   }
+  /* une image à la fois (28 nov. 2026) : accueil d'abord (toise + mascotte actuelle), puis les autres par modification de l'accueil */
+  var M_IMAGES = [['accueil', 'Accueil', 'fait coucou d\'une main, grand sourire'], ['bravo', 'Bravo', 'explose de joie, les deux bras levés, quelques confettis autour'],
+    ['encouragement', 'Encouragement', 'sourire doux et bienveillant, pouce levé'], ['reflexion', 'Réflexion', 'une main au menton, regard vers le haut, petit point d\'interrogation au-dessus de la tête']];
+  function mImage(type, quoi, classe, allure, img) {
+    var th = M_THEMES.filter(function (x) { return x[0] === (type === 'saison' ? classe : quoi); })[0] || M_THEMES[0];
+    var sa = type === 'saison' ? M_SAISONS.filter(function (x) { return x[0] === quoi; })[0] : null;
+    var po = M_IMAGES.filter(function (x) { return x[0] === img; })[0], pr = M_PROP[th[0]];
+    var dos = (sa ? 'saisons/' + sa[0] + '-' : '') + th[0] + '-' + allure, nom = (sa ? sa[0] + '-' : '') + th[0] + '-' + allure + '-' + img + '.png';
+    var titre = (sa ? sa[1].replace(/ \(.*/, '') + ' — ' : '') + th[1].replace(/ \(.*/, '');
+    var conf = sa && img === 'bravo' ? ' (confettis aux couleurs de la saison)' : '';
+    var fin = '\nUNE SEULE image carrée 1024 × 1024, fond blanc uni, la mascotte entière en pied, centrée, avec de la marge (rien ne touche le bord). Aucun texte, aucun cadre, aucune ombre au sol. Deux bras, deux mains, deux jambes. Aucune personne réelle, aucun logo, aucun personnage connu.\nDans ton message (pas dans l\'image), écris au-dessus de l\'image : ' + nom;
+    if (img !== 'accueil') return { nom: nom, dossier: dos, titre: titre, joindre: [], actuelle: IMG + dos + '/' + img + '.webp',
+      prompt: 'Modifie l\'image « Accueil » validée de cette conversation (si je t\'en ai ouvert une nouvelle, je te la joins : c\'est la seule image jointe).\nGarde EXACTEMENT le même personnage : même tête, même tenue, mêmes accessoires, mêmes couleurs, mêmes proportions, même taille et même cadrage.\nChange UNIQUEMENT la pose et l\'expression : ' + po[2] + conf + '.' + fin };
+    var sens = allure === 'f' ? 'pointe vers le BAS, grand bord croustillant en HAUT, barrette étoile dorée visible' : 'pointe vers le HAUT, bord croustillant en BAS, petit épi au sommet (sauf sous un couvre-chef)';
+    var joindre = [{ u: IMG + 'reference/toise-' + allure + '.png', t: 'la toise : les proportions de chaque âge' }, { u: IMG + th[0] + '-' + allure + '/accueil.webp', t: 'la mascotte actuelle « ' + th[1].replace(/ \(.*/, '') + ' »' }];
+    return { nom: nom, dossier: dos, titre: titre, joindre: joindre, actuelle: IMG + dos + '/accueil.webp',
+      prompt: 'Je t\'ai joint 2 images. Si l\'une manque, dis-le et attends.\nImage 1 = la TOISE : silhouettes des proportions, des petits au parent.\nImage 2 = la mascotte actuelle « ' + th[1].replace(/ \(.*/, '') + ' » : prends-y UNIQUEMENT la tête (forme, texture, style de trait) et la tenue ; PAS ses proportions.\n\n' +
+        'Dessine la mascotte « ' + titre + ' », de face, qui ' + po[2] + '.\n' +
+        'PROPORTIONS : exactement celles de la silhouette « ' + th[1].replace(/ \(.*/, '').replace('Lycée gothique', 'Lycée') + ' » de l\'image 1 : ' + String(pr[0]).replace('.', ',') + ' têtes de haut, jambes ≈ ' + pr[1] + ' % de la hauteur (pas plus), membres d\'épaisseur normale. Âge : ' + th[3] + '.\n' +
+        'TÊTE : part de socca, ' + sens + '.\n' +
+        'TENUE : celle de l\'image 2 (' + th[2] + '), mêmes couleurs, bras et jambes jaunes.' +
+        (sa ? '\nSAISON « ' + sa[1] + ' » : ajoute UNIQUEMENT ' + sa[2].join(' + ') + '. Rien d\'autre : ni robe, ni costume, ni déguisement ; un accessoire ne remplace une pièce de la tenue que s\'il prend sa place (couvre-chef, objet en main). Un seul couvre-chef au plus.' : '\nUn seul couvre-chef au plus, un seul bas, une seule paire de chaussures.') + fin };
+  }
   function mLiens(pl) { return pl.images.map(function (im, k) { return 'Image ' + (k + 1) + ' = case « ' + im.c + ' » de la ' + M_PLANCHE[pl.allure] + ' — ' + im.t; }).join('\n'); }
   function vueMascottes(c) {
     var C = M_CHOIX, TOUS = '*';
+    if (C.type !== 'pose') return vueMascottesImage(c);
     var liste = C.type === 'theme' ? M_THEMES : C.type === 'saison' ? M_SAISONS : M_POSES;
     if (C.quoi !== TOUS && !liste.some(function (x) { return x[0] === C.quoi; })) C.quoi = liste[0][0];
     var quois = C.quoi === TOUS ? liste.map(function (x) { return x[0]; }) : [C.quoi];
@@ -951,6 +975,46 @@ function client_() {
     $('m-allure').onchange = function () { C.allure = this.value; vueMascottes(c); };
   }
 
+
+  function vueMascottesImage(c) {
+    var C = M_CHOIX, liste = C.type === 'theme' ? M_THEMES : M_SAISONS;
+    if (!liste.some(function (x) { return x[0] === C.quoi; })) C.quoi = liste[0][0];
+    if (!M_THEMES.some(function (x) { return x[0] === C.classe; })) C.classe = M_THEMES[0][0];
+    if (C.allure !== 'f' && C.allure !== 'm') C.allure = 'f';
+    var imgs = C.type === 'saison' ? M_IMAGES.slice(0, 2) : M_IMAGES;
+    if (!imgs.some(function (x) { return x[0] === C.img; })) C.img = 'accueil';
+    var P = mImage(C.type, C.quoi, C.classe, C.allure, C.img);
+    var tous = imgs.map(function (x) { return mImage(C.type, C.quoi, C.classe, C.allure, x[0]).nom; });
+    var msgClaude = 'Intègre ces images de mascotte dans SoccaQuiz (' + P.titre + ', ' + M_ALLURES[C.allure][0].toLowerCase() + ') : suis « Intégrer des planches de mascottes » de CLAUDE.md (python3 outils/integrer-planches.py avec les fichiers joints, images séparées, aperçu à regarder, tests, commit et push). Refuse une image ratée et dis-moi laquelle refaire.';
+    var sel = function (id, opts, val) { return '<select id="' + id + '">' + opts.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (o[0] === val ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') + '</select>'; };
+    var zone = function (id, t, r) { return '<textarea id="' + id + '" readonly rows="' + r + '" style="width:100%;font:inherit;font-size:.9rem;padding:10px;border-radius:10px;border:1px solid var(--line)">' + esc(t) + '</textarea>'; };
+    c.innerHTML = '<div class="box"><h2>' + I('star') + 'Générateur de mascottes et de postures</h2>' +
+      '<p class="petit">Une image par prompt. Ouvre <b>une conversation ChatGPT par mascotte</b> : d\'abord l\'<b>Accueil</b> (avec la toise et la mascotte actuelle), refais-le jusqu\'à ce qu\'il soit bon, puis, dans la même conversation, les autres images, qui modifient cet accueil.</p>' +
+      '<div class="chiffres" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))">' +
+      '<label>Quoi<br>' + sel('m-type', [['theme', 'Mascotte d\'un thème (4 images)'], ['saison', 'Costume de saison (2 images)'], ['pose', 'Posture du collège (animation, 6 images)']], C.type) + '</label>' +
+      '<label>' + (C.type === 'saison' ? 'Saison' : 'Thème') + '<br>' + sel('m-quoi', liste.map(function (x) { return [x[0], x[1]]; }), C.quoi) + '</label>' +
+      (C.type === 'saison' ? '<label>Classe<br>' + sel('m-classe', M_THEMES.map(function (x) { return [x[0], x[1]]; }), C.classe) + '</label>' : '') +
+      '<label>Allure<br>' + sel('m-allure', [['f', M_ALLURES.f[0]], ['m', M_ALLURES.m[0]]], C.allure) + '</label>' +
+      '<label>Image<br>' + sel('m-img', imgs.map(function (x, k) { return [x[0], (k + 1) + '. ' + x[1]]; }), C.img) + '</label></div>' +
+      (P.joindre.length ? '<h3>1. Joins ces 2 images</h3><p>ChatGPT ne peut pas ouvrir les liens : enregistre-les et joins-les avec le prompt.</p><p>' + P.joindre.map(function (j, k) { return '<a href="' + esc(j.u) + '" target="_blank" rel="noopener" download style="display:inline-block;margin:0 8px 8px 0;text-align:center"><img src="' + esc(j.u) + '" alt="" style="height:110px;max-width:260px;object-fit:contain;background:var(--bg);border-radius:10px;display:block" onerror="this.replaceWith(document.createTextNode(\'(pas encore dessinée)\'))"><span class="petit">Image ' + (k + 1) + ' — ' + esc(j.t) + '</span></a>'; }).join('') + '</p>'
+        : '<h3>1. Rien à joindre</h3><p class="petit">À envoyer dans la conversation où l\'Accueil a été validé. Nouvelle conversation : joins seulement l\'image d\'accueil validée.</p>') +
+      '<p class="petit">Image actuelle : <img src="' + esc(P.actuelle) + '" alt="" style="height:70px;vertical-align:middle;background:var(--bg);border-radius:8px" onerror="this.replaceWith(document.createTextNode(\'(pas encore dessinée)\'))"></p>' +
+      '<h3>2. Colle ce prompt</h3>' + zone('m-prompt', P.prompt, 12) +
+      '<div class="actions"><button type="button" class="btn principal" id="m-copier">' + I('upload') + ' Copier le prompt</button> <span id="m-copie" class="petit" role="status"></span>' +
+      (C.img !== imgs[imgs.length - 1][0] ? ' <button type="button" class="btn" id="m-suivante">Image suivante →</button>' : '') + '</div>' +
+      '<h3>3. Donne les images à Claude</h3><p>Enregistre chaque image sous son nom (' + tous.map(function (n) { return '<code>' + esc(n) + '</code>'; }).join(', ') + '), donne-les ensemble à Claude (même échelle) avec ce message :</p>' + zone('m-claude', msgClaude, 4) +
+      '<div class="actions"><button type="button" class="btn" id="m-copier-claude">' + I('upload') + ' Copier le message pour Claude</button> <span id="m-copie-claude" class="petit" role="status"></span></div>' +
+      '<p class="petit">Image ratée : « Refais exactement la même image, mais corrige : … » (une seule correction à la fois). Ne passe à l\'image suivante qu\'avec un accueil parfait : les autres en héritent.</p></div>';
+    var copier = function (t, ok) { var a = document.createElement('textarea'); a.value = t; a.style.position = 'fixed'; a.style.opacity = '0'; document.body.appendChild(a); a.select(); var r = false; try { r = document.execCommand('copy'); } catch (e) {} a.remove(); if (!r && navigator.clipboard) navigator.clipboard.writeText(t).then(ok); else if (r) ok(); };
+    $('m-copier').onclick = function () { copier(P.prompt, function () { $('m-copie').textContent = '✅ Prompt copié'; }); };
+    $('m-copier-claude').onclick = function () { copier(msgClaude, function () { $('m-copie-claude').textContent = '✅ Message copié'; }); };
+    if ($('m-suivante')) $('m-suivante').onclick = function () { var k = imgs.map(function (x) { return x[0]; }).indexOf(C.img); C.img = imgs[k + 1][0]; vueMascottes(c); };
+    $('m-type').onchange = function () { C.type = this.value; vueMascottes(c); };
+    $('m-quoi').onchange = function () { C.quoi = this.value; C.img = 'accueil'; vueMascottes(c); };
+    if ($('m-classe')) $('m-classe').onchange = function () { C.classe = this.value; C.img = 'accueil'; vueMascottes(c); };
+    $('m-allure').onchange = function () { C.allure = this.value; C.img = 'accueil'; vueMascottes(c); };
+    $('m-img').onchange = function () { C.img = this.value; vueMascottes(c); };
+  }
 
   /* ---------- Récompenses : prompts pour les récompenses de chaque niveau, et placement des accessoires des petits ---------- */
   var R_ACC = [['chapeau de chef', 206, 45, 167, 132], ['couronne', 204, 45, 148, 122], ['casquette', 204, 56, 135, 111], ['écharpe', 209, 268, 228, 137],
