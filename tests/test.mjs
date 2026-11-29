@@ -625,8 +625,23 @@ try {
   for (const [a, b] of parI) { await page.locator('.memo-carte').nth(a).click(); await page.locator('.memo-carte').nth(b).click(); }
   ok(nbCartes === 8 && /Toutes les paires trouvées en 4 coups/.test(await page.locator('.memo').innerText()), 'jeu des paires : 8 cartes, toutes les paires trouvées, rien d\'enregistré — ' + nbCartes);
   await page.locator('button.btn-famille', { hasText: 'Retour au quiz' }).click();
+  // banque de mots : un texte à trous du quiz posé en première question (indépendant du tirage au hasard)
   await page.locator('.start-btn').click();
-  let banqueOk = false, rattrape = false, total0 = 0, ratee = false;
+  await page.evaluate(() => { const e = MoteurQuiz._etat(), g = e.questions.find(q => q.type === 'trous'); e.shuffled[e.cur] = Object.assign({}, g); MoteurQuiz.rafraichir(); });
+  let banqueOk = false;
+  {
+    const trous = await page.locator('button.ex-trou').count(), tuiles = await page.locator('.ex-banque .ex-puce').count();
+    await page.locator('.ex-banque .ex-puce').first().click({ timeout: 3000 });
+    const plein = await page.locator('button.ex-trou.plein').count();
+    await page.locator('button.ex-trou.plein').first().click({ timeout: 3000 });
+    const vide = await page.locator('button.ex-trou.plein').count();
+    await page.locator('.ex-banque .ex-puce').first().click({ timeout: 3000 });
+    await page.locator('.ex-valider').click({ timeout: 3000 });
+    banqueOk = trous === 1 && tuiles >= 3 && plein === 1 && vide === 0 && await page.locator('.next-btn').count() === 1;
+  }
+  await page.evaluate(() => MoteurQuiz.home());
+  await page.locator('.start-btn').click();
+  let rattrape = false, total0 = 0, ratee = false;
   const trace = [];
   for (let i = 0; i < 40; i++) {
     trace.push(await page.evaluate(() => [...document.querySelectorAll('.opt-btn, .ex-puce, .ex-valider, .next-btn, .ex-banque, .result-card')].map(e => e.className.split(' ')[0]).join(',')));
@@ -635,16 +650,7 @@ try {
     if (t && !total0) total0 = +t[1];
     if (t && ratee && +t[1] > total0) rattrape = true;
     if (await page.locator('.next-btn').count()) { await page.locator('.next-btn').click({ timeout: 3000 }); continue; }
-    if (await page.locator('.ex-banque').count()) {
-      const trous = await page.locator('button.ex-trou').count(), tuiles = await page.locator('.ex-banque .ex-puce').count();
-      await page.locator('.ex-banque .ex-puce').first().click({ timeout: 3000 });
-      const plein = await page.locator('button.ex-trou.plein').count();
-      await page.locator('button.ex-trou.plein').first().click({ timeout: 3000 });
-      const vide = await page.locator('button.ex-trou.plein').count();
-      if (trous === 1 && tuiles >= 3 && plein === 1 && vide === 0) banqueOk = true;
-      for (let k = 0; k < trous; k++) await page.locator('.ex-banque .ex-puce').first().click({ timeout: 3000 });
-      await page.locator('.ex-valider').click({ timeout: 3000 }); continue;
-    }
+    if (!ratee) { await page.evaluate(() => MoteurQuiz.repondre(null, false, '—')); ratee = true; continue; }   // 1re question ratée exprès
     if (await page.locator('.opt-btn:not([disabled])').count()) {
       // un QCM raté exprès (dernier choix ≠ bonne réponse le plus souvent) : la question doit revenir
       await page.locator('.opt-btn:not([disabled])').last().click({ timeout: 3000 });
@@ -654,8 +660,8 @@ try {
     // autre exercice (« Relie »…) : réponse donnée directement, juste, pour avancer
     await page.evaluate(() => MoteurQuiz.repondre(null, true, '—')); continue;
   }
-  ok(banqueOk, 'texte à trous en primaire : étiquettes à toucher (bonne réponse + mauvaises du quiz), un trou se remplit et se vide d\'un toucher' + (banqueOk ? '' : ' — ' + trace.join(' | ')));
-  ok(!ratee || rattrape, 'question ratée : elle revient plus loin dans la partie (une question de plus au compteur) — ' + JSON.stringify({ ratee, total0 }));
+  ok(banqueOk, 'texte à trous en primaire : étiquettes à toucher (bonne réponse + mauvaises du quiz), un trou se remplit et se vide d\'un toucher, puis Valider');
+  ok(ratee && rattrape, 'question ratée : elle revient plus loin dans la partie (une question de plus au compteur) — ' + JSON.stringify({ ratee, total0 }));
   await page.evaluate(() => document.documentElement.removeAttribute('data-theme'));
   await page.goto(BASE + '/exec?page=ajouter');
   const suspDR = await page.evaluate(() => window.__suspects('T|Les spécialités niçoises|x|autre|🍽️|👨‍🍳\nS|Quel légume donne son nom au gratin de courge ?|Courge|x\nS|Traduis Lou mesclun en français.|Mesclun|x\nV|La trucha figure parmi les spécialités.|V|x\nG|Le vent [soufflera] les feuilles. (souffler, futur)|x\nQ|Quel est le pluriel de « cheval » ?|chevaux|chevals|chevaus|x').map(x => x.i));
