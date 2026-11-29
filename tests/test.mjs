@@ -627,8 +627,18 @@ try {
   await page.goto(BASE + '/exec?page=ajouter');
   const htmlQuiz = await (await fetch(BASE + '/exec?page=quiz_exemple_capitales')).text();
   ok(await page.locator('#g-avec-cle').isVisible() && !htmlQuiz.includes('Ab8TEST'), 'Gemini : clé gardée par le site, absente des pages de quiz');
-  await page.setInputFiles('#g-photos', [{ name: 'p1.png', mimeType: 'image/png', buffer: PNG }, { name: 'p2.png', mimeType: 'image/png', buffer: PNG }]);
-  await page.waitForFunction(() => !document.getElementById('g-creer').disabled);
+  // deux boutons : appareil photo (capture) et photos du téléphone ; les photos s'ajoutent, « Retirer les photos » vide
+  ok(await page.locator('#g-camera[capture="environment"]').count() === 1 && await page.locator('#g-photos[multiple]:not([capture])').count() === 1
+     && await page.locator('#p-camera[capture="environment"]').count() === 1, 'photos : « Prendre une photo » (appareil photo) et « Photos du téléphone » (galerie), sur Gemini et pour les autres IA');
+  await page.setInputFiles('#g-camera', [{ name: 'c1.png', mimeType: 'image/png', buffer: PNG }]);
+  await page.waitForFunction(() => document.querySelectorAll('#g-vignettes img').length === 1 && !document.getElementById('g-vider').hidden);
+  await page.locator('#g-vider').click();
+  ok(await page.locator('#g-vignettes img').count() === 0 && await page.locator('#g-creer').isDisabled(), 'photos : « Retirer les photos » repart de zéro');
+  await page.setInputFiles('#g-camera', [{ name: 'p1.png', mimeType: 'image/png', buffer: PNG }]);
+  await page.waitForFunction(() => document.querySelectorAll('#g-vignettes img').length === 1);
+  await page.setInputFiles('#g-photos', [{ name: 'p2.png', mimeType: 'image/png', buffer: PNG }]);
+  await page.waitForFunction(() => document.querySelectorAll('#g-vignettes img').length === 2 && !document.getElementById('g-creer').disabled);
+  ok(true, 'photos : une photo prise puis une photo de la galerie s\'ajoutent (2 photos)');
   await page.locator('#g-creer').click();
   await page.locator('#g-resultat .ok').waitFor({ timeout: 8000 });
   const gen = appels.filter(a => /generateContent/.test(a.u));

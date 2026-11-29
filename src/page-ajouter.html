@@ -44,6 +44,7 @@ main{position:relative}.lien-aide{position:absolute;top:4px;right:0;display:grid
 input[type=file]{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip:rect(0 0 0 0)}
 input[type=file]:focus-visible + .choix{outline:3px solid #e8a83a;outline-offset:2px}
 input[type=file]:disabled + .choix{opacity:.6;cursor:wait}
+.choix-photos{display:flex;flex-wrap:wrap;gap:8px}
 .choix{display:inline-flex;align-items:center;gap:6px;font:600 1rem system-ui,sans-serif;border-radius:999px;padding:10px 18px;cursor:pointer;background:var(--card);color:var(--ink);border:2px solid var(--line)}
 ol.pas{margin:6px 0;padding-left:22px}ol.pas li{margin:4px 0}
 /* étape 3 : trois temps numérotés, un seul bouton principal */
@@ -135,9 +136,13 @@ a.btn.brille::after{content:"";position:absolute;top:0;left:-60%;width:40%;heigh
       <p class="petit">La clé est gratuite et sans carte bancaire. En Europe, Google n'utilise pas les photos envoyées avec la clé gratuite pour améliorer ses produits ; ailleurs, il peut le faire. La clé Gemini est réservée à l'adulte qui la crée : l'enfant n'a jamais accès à Gemini.</p>
     </div>
     <div id="g-avec-cle" class="cache">
-      <input type="file" id="g-photos" accept="image/*" multiple>
-      <label class="choix" for="g-photos">📷 Choisir les photos</label>
-      <p class="petit">Une leçon, ou une simple photo (un plat, des animaux…). Cadre sans le nom de ton enfant ni celui de l'école.</p>
+      <div class="choix-photos">
+        <input type="file" id="g-camera" accept="image/*" capture="environment">
+        <label class="choix" for="g-camera">📷 Prendre une photo</label>
+        <input type="file" id="g-photos" accept="image/*" multiple>
+        <label class="choix" for="g-photos">🖼️ Photos du téléphone</label>
+      </div>
+      <p class="petit">Une leçon, ou une simple photo (un plat, des animaux…). Cadre sans le nom de ton enfant ni celui de l'école. Plusieurs pages ? Prends-les une par une : elles s'ajoutent. <a href="#" id="g-vider" hidden>Retirer les photos</a></p>
       <div id="g-vignettes" class="vignettes"></div>
       <button class="btn" id="g-creer" type="button" disabled>✨ Créer le quiz avec Gemini</button>
       <p class="petit"><a href="#" id="g-changer">Changer de clé Gemini</a></p>
@@ -150,8 +155,13 @@ a.btn.brille::after{content:"";position:absolute;top:0;left:-60%;width:40%;heigh
     <ol class="ia-pas">
       <li id="partage" hidden><b>Choisis les photos, puis envoie-les à une IA</b> : elle reçoit les photos et la demande déjà écrite, en une fois.
         <div>
-          <input type="file" id="p-photos" accept="image/*" multiple>
-          <label class="choix" for="p-photos">📷 Choisir les photos</label>
+          <div class="choix-photos">
+            <input type="file" id="p-camera" accept="image/*" capture="environment">
+            <label class="choix" for="p-camera">📷 Prendre une photo</label>
+            <input type="file" id="p-photos" accept="image/*" multiple>
+            <label class="choix" for="p-photos">🖼️ Photos du téléphone</label>
+          </div>
+          <p class="petit">Plusieurs pages ? Prends-les une par une : elles s'ajoutent. <a href="#" id="p-vider" hidden>Retirer les photos</a></p>
           <div id="p-vignettes" class="vignettes"></div>
           <button class="btn" id="partager" type="button" disabled>📤 Envoyer à une IA</button>
           <p class="petit">Ton téléphone propose ses applis : choisis ChatGPT, Claude, Mistral, Grok ou Gemini (l'appli doit être installée).</p>
@@ -420,9 +430,10 @@ V|La lave est de la roche fondue.|V|…</pre></div></li>
     const li = $('ouvrir-ia'); li.hidden = true;
     const d = $('partage-autre'); d.appendChild(li.querySelector('.ias')); d.appendChild($('copie-ok'));
   }
-  $('p-photos').addEventListener('change', async ev => {
-    const input = ev.target, tous = Array.from(input.files || []), fichiers = tous.slice(0, MAX_PHOTOS), info = $('partage-info');
-    fichiersPartage = []; $('p-vignettes').innerHTML = ''; $('partager').disabled = true; input.disabled = true;
+  // photo prise (appareil photo) ou choisie (galerie) : elle s'ajoute aux précédentes, jusqu'à MAX_PHOTOS
+  async function ajouterPartage(ev) {
+    const input = ev.target, tous = Array.from(input.files || []), fichiers = tous.slice(0, Math.max(0, MAX_PHOTOS - fichiersPartage.length)), info = $('partage-info');
+    $('partager').disabled = true; $('p-photos').disabled = $('p-camera').disabled = true;
     const ecartees = [];
     for (let i = 0; i < fichiers.length; i++) {
       info.textContent = 'Préparation des photos ' + (i + 1) + '/' + fichiers.length + '…';
@@ -433,13 +444,17 @@ V|La lave est de la roche fondue.|V|…</pre></div></li>
         $('p-vignettes').insertAdjacentHTML('beforeend', '<img alt="Photo ' + fichiersPartage.length + '" src="' + p + '">');
       } catch (e) { ecartees.push(fichiers[i]); }
     }
-    input.value = ''; input.disabled = false;
+    input.value = ''; $('p-photos').disabled = $('p-camera').disabled = false;
     const m = [];
-    if (tous.length > MAX_PHOTOS) m.push('Seules les ' + MAX_PHOTOS + ' premières photos sont gardées.');
+    if (tous.length > fichiers.length) m.push('Au plus ' + MAX_PHOTOS + ' photos : les suivantes ne sont pas gardées.');
     if (ecartees.length) m.push((ecartees.length > 1 ? 'Photos écartées, illisibles par ce navigateur : ' : 'Photo écartée, illisible par ce navigateur : ') + ecartees.map(f => f.name).join(', ') + '.');
     info.textContent = m.join(' ');
     $('partager').disabled = !fichiersPartage.length;
-  });
+    $('p-vider').hidden = !fichiersPartage.length;
+  }
+  $('p-photos').addEventListener('change', ajouterPartage);
+  $('p-camera').addEventListener('change', ajouterPartage);
+  $('p-vider').addEventListener('click', e => { e.preventDefault(); fichiersPartage = []; $('p-vignettes').innerHTML = ''; $('partager').disabled = true; $('p-vider').hidden = true; $('partage-info').textContent = ''; });
   $('partager').addEventListener('click', async () => {
     const info = $('partage-info'), texte = messageCourt();
     if (!fichiersPartage.length) return;
@@ -512,12 +527,13 @@ V|La lave est de la roche fondue.|V|…</pre></div></li>
     return parImage(fichier);
   }
   const estHeic = f => /\.hei[cf]$/i.test(f.name || '') || /image\/hei[cf]/i.test(f.type || '');
-  function choixPhotos(actif) { $('g-photos').disabled = !actif; }
-  $('g-photos').addEventListener('change', async ev => {
+  function choixPhotos(actif) { $('g-photos').disabled = $('g-camera').disabled = !actif; $('g-vider').hidden = !photos.length; }
+  // photo prise (appareil photo) ou choisie (galerie) : elle s'ajoute aux précédentes, jusqu'à MAX_PHOTOS
+  async function ajouterPhotos(ev) {
     if (creation) return;
     const res = $('g-resultat'), b = $('g-creer'), input = ev.target;
-    const tous = Array.from(input.files || []), fichiers = tous.slice(0, MAX_PHOTOS);
-    photos = []; $('g-vignettes').innerHTML = ''; b.disabled = true; choixPhotos(false);
+    const tous = Array.from(input.files || []), fichiers = tous.slice(0, Math.max(0, MAX_PHOTOS - photos.length));
+    b.disabled = true; choixPhotos(false);
     // chaque photo est traitée à part : une photo illisible n'empêche pas de garder les autres
     const ecartees = [];
     for (let i = 0; i < fichiers.length; i++) {
@@ -530,15 +546,18 @@ V|La lave est de la roche fondue.|V|…</pre></div></li>
     }
     input.value = ''; choixPhotos(true);
     const m = [];
-    if (tous.length > MAX_PHOTOS) m.push('Seules les ' + MAX_PHOTOS + ' premières photos sont gardées.');
+    if (tous.length > fichiers.length) m.push('Au plus ' + MAX_PHOTOS + ' photos : les suivantes ne sont pas gardées.');
     if (ecartees.length) {
       m.push((ecartees.length > 1 ? 'Photos écartées, illisibles par ce navigateur : ' : 'Photo écartée, illisible par ce navigateur : ') + ecartees.map(f => f.name).join(', ') + '.');
       if (ecartees.some(estHeic)) m.push('Format HEIC non lu par ce navigateur : choisis la photo depuis l\'iPhone, ou règle Réglages › Appareil photo › Formats › « Le plus compatible ».');
     }
-    res.innerHTML = !tous.length ? '<p class="petit">Aucune photo choisie.</p>'
+    res.innerHTML = !tous.length ? (photos.length ? '' : '<p class="petit">Aucune photo choisie.</p>')
       : m.length ? '<div class="' + (photos.length ? 'petit' : 'ko') + '">' + m.map(h).join('<br>') + '</div>' : '';
     b.disabled = !photos.length;
-  });
+  }
+  $('g-photos').addEventListener('change', ajouterPhotos);
+  $('g-camera').addEventListener('change', ajouterPhotos);
+  $('g-vider').addEventListener('click', e => { e.preventDefault(); if (creation) return; photos = []; $('g-vignettes').innerHTML = ''; $('g-creer').disabled = true; $('g-resultat').innerHTML = ''; choixPhotos(true); });
 
   // appel à Google avec une limite de temps (90 s pour Gemini) : sans réponse, on abandonne et on le dit
   const TROP_LONG = 'Gemini met trop de temps à répondre. Réessaie, ou utilise une autre IA ci-dessous.';
