@@ -152,5 +152,19 @@
       73,
       0
     ]
+  },
+  "explorateurs-f/bravo": {
+    "bonhomme-neige": [
+      335,
+      324,
+      99,
+      0
+    ],
+    "bonnet-laine": [
+      153,
+      -24,
+      136,
+      -14
+    ]
   }
 }
