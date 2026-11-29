@@ -78,22 +78,22 @@
     ]
   },
   "parent-f/accueil": {
-    "bonhomme-neige": [
-      304,
-      324,
-      99,
-      0
-    ],
     "bonnet-noel": [
-      198,
-      -6,
-      221,
-      -3
+      213,
+      -24,
+      194,
+      -7
     ],
     "cadeau": [
       278,
       324,
       113,
+      0
+    ],
+    "bonhomme-neige": [
+      304,
+      324,
+      99,
       0
     ],
     "bonnet-laine": [
@@ -449,30 +449,30 @@
   },
   "parent-f/reflexion": {
     "cadeau": [
-      247,
+      278,
       324,
       113,
       0
     ],
     "bonnet-noel": [
-      184,
-      27,
-      150,
-      -3
+      213,
+      -24,
+      194,
+      -7
     ]
   },
   "parent-f/encouragement": {
+    "bonnet-noel": [
+      213,
+      -24,
+      194,
+      -7
+    ],
     "cadeau": [
-      272,
+      278,
       324,
       113,
       0
-    ],
-    "bonnet-noel": [
-      198,
-      -11,
-      212,
-      -3
     ]
   },
   "petits-f/reflexion": {
@@ -533,16 +533,16 @@
   },
   "parent-f/bravo": {
     "cadeau": [
-      271,
+      278,
       324,
       113,
       0
     ],
     "bonnet-noel": [
-      202,
-      -10,
-      205,
-      -3
+      213,
+      -24,
+      194,
+      -7
     ]
   },
   "petits-f/encouragement": {
