@@ -11,7 +11,8 @@
 Fichiers (docs/themes/accessoires-saison/, servis par GitHub Pages) :
   catalogue.json  liste des accessoires { id, saison, place: tete|cote, nom }
   auto.json       places calculées : { "<thème>-<allure>/<pose>": { "<id>": [cx, cy, largeur, rotation] } }
-  reglages.json   corrections manuelles de la console (même forme ; remplacent auto.json accessoire par accessoire)
+  reglages.json   corrections manuelles de la console (même forme ; remplacent auto.json accessoire par accessoire ;
+                  largeur négative = accessoire retiré de cette image, sa taille est gardée pour le remettre)
 Coordonnées en pixels de la case 384 × 384 de la mascotte (y négatif = au-dessus de la case).
 Une saison est activée sur le site seulement quand accueil ET bravo existent pour ce thème et cette allure.
 Lancé aussi par .github/workflows/saisons.yml quand la console enregistre une correction.
@@ -120,7 +121,7 @@ def composer():
                     places = []
                     for a in (x for x in cat if x['saison'] == s):
                         p = (reg.get(cle) or {}).get(a['id']) or auto[cle][a['id']]
-                        places.append((a, p))
+                        if p[2] > 0: places.append((a, p))            # largeur négative = retiré de cette image (console)
                     sortie = os.path.join(T, 'saisons', s + '-' + th + '-' + al)
                     os.makedirs(sortie, exist_ok=True)
                     composer_une(base, places).save(os.path.join(sortie, pose + '.webp'), 'WEBP', quality=88)

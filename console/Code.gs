@@ -1014,7 +1014,7 @@ function client_() {
     return '<div class="sa-scene" data-th="' + theme + '" style="position:relative;width:' + 384 * E + 'px;height:' + (384 + HAUT) * E + 'px;background:var(--bg);border-radius:12px;overflow:hidden;touch-action:none;' + (edit ? '' : 'cursor:pointer') + '">' +
       '<img src="' + esc(IMG + theme + '-' + SA.allure + '/' + SA.pose + '.webp?v=' + SA.v) + '" alt="" style="position:absolute;left:0;top:' + HAUT * E + 'px;width:' + 384 * E + 'px;height:' + 384 * E + 'px;pointer-events:none">' +
       acc.map(function (a, i) {
-        var p = saPlace(cle, a.id); if (!p || SA.d.dispo.indexOf(a.id) < 0) return '';
+        var p = saPlace(cle, a.id); if (!p || p[2] <= 0 || SA.d.dispo.indexOf(a.id) < 0) return '';
         return '<img data-acc="' + i + '" src="' + esc(IMG + 'accessoires-saison/' + a.id + '.png?v=' + SA.v) + '" alt="" draggable="false" style="position:absolute;left:' + p[0] * E + 'px;top:' + (HAUT + p[1]) * E + 'px;width:' + p[2] * E + 'px;transform:translate(-50%,-50%) rotate(' + p[3] + 'deg);' + (edit ? (i === SA.sel ? 'outline:2px dashed var(--rouge);cursor:move' : 'opacity:.85;pointer-events:none') : 'pointer-events:none') + '">';
       }).join('') + '</div>';
   }
@@ -1040,11 +1040,11 @@ function client_() {
       (acc.some(function (x) { return d.dispo.indexOf(x.id) < 0; }) ? '<p class="petit">⚠️ Il manque des accessoires de cette saison : elle n\'apparaîtra pas sur le site tant qu\'ils ne sont pas dessinés.</p>' : '') +
       '<p class="petit">Touche une mascotte pour corriger ses accessoires.</p><div style="display:flex;flex-wrap:wrap;gap:8px">' + SA_THEMES.map(function (t) { return '<div style="text-align:center' + (t[0] === SA.theme ? ';outline:3px solid var(--rouge);border-radius:12px' : '') + '">' + saScene(t[0], .36, HAUT, false) + '<span class="petit">' + t[1] + (d.reglages[t[0] + '-' + SA.allure + '/' + SA.pose] ? ' ✎' : '') + '</span></div>'; }).join('') + '</div>' +
       (a ? '<h3>' + esc(SA_THEMES.filter(function (t) { return t[0] === SA.theme; })[0][1]) + ' — ' + esc(SA.pose) + '</h3>' +
-        '<div class="actions">' + acc.map(function (x, i) { return '<button type="button" class="btn' + (i === SA.sel ? ' principal' : '') + '" data-sa-acc="' + i + '">' + esc(x.nom.split(' ').slice(0, 3).join(' ')) + '</button>'; }).join(' ') + '</div>' +
+        '<div class="actions">' + acc.map(function (x, i) { var q = saPlace(cleSel, x.id), vu = !q || q[2] > 0; return '<span style="display:inline-flex;align-items:center;gap:4px;margin-right:10px"><input type="checkbox" data-sa-vu="' + i + '"' + (vu ? ' checked' : '') + ' title="Afficher cet accessoire sur cette image"><button type="button" class="btn' + (i === SA.sel ? ' principal' : '') + '" data-sa-acc="' + i + '"' + (vu ? '' : ' style="text-decoration:line-through;opacity:.6"') + '>' + esc(x.nom.split(' ').slice(0, 3).join(' ')) + '</button></span>'; }).join('') + '</div><p class="petit">Case décochée = accessoire retiré de cette image (pense à enregistrer).</p>' +
         '<div style="margin:8px auto;width:' + 384 * E + 'px">' + saScene(SA.theme, E, HAUT, true) + '</div>' +
-        (p ? '<div class="chiffres" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"><label>Taille : <b id="sa-tv">' + p[2] + '</b><br><input type="range" id="sa-taille" min="20" max="380" value="' + p[2] + '"></label><label>Rotation : <b id="sa-rv">' + p[3] + '°</b><br><input type="range" id="sa-rot" min="-45" max="45" value="' + p[3] + '"></label></div>' +
-          '<p class="petit">Fais glisser l\'accessoire encadré pour le déplacer. ' + (corrige ? 'Placement corrigé à la main.' : 'Placement automatique.') + '</p>' : '<p class="petit">Accessoire pas encore dessiné.</p>') +
-        '<div class="actions"><button type="button" class="btn principal" id="sa-enreg">' + I('upload') + ' Enregistrer cette mascotte</button> <button type="button" class="btn" id="sa-auto">Remettre la place automatique</button> <span id="sa-etat" class="petit" role="status"></span></div>' : '') + '</div>';
+        (p && p[2] > 0 ? '<div class="chiffres" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"><label>Taille : <b id="sa-tv">' + p[2] + '</b><br><input type="range" id="sa-taille" min="20" max="380" value="' + p[2] + '"></label><label>Rotation : <b id="sa-rv">' + p[3] + '°</b><br><input type="range" id="sa-rot" min="-45" max="45" value="' + p[3] + '"></label></div>' +
+          '<p class="petit">Fais glisser l\'accessoire encadré pour le déplacer. ' + (corrige ? 'Placement corrigé à la main.' : 'Placement automatique.') + '</p>' : '<p class="petit">' + (p ? 'Accessoire retiré de cette image : coche sa case pour le remettre.' : 'Accessoire pas encore dessiné.') + '</p>') +
+        '<div class="actions"><button type="button" class="btn principal" id="sa-enreg">' + I('upload') + ' Enregistrer cette mascotte</button> <button type="button" class="btn" id="sa-auto">Remettre la place automatique</button>' + (SA.pose === 'accueil' ? ' <button type="button" class="btn" id="sa-dupl">Copier ces places sur le Bravo</button>' : '') + ' <span id="sa-etat" class="petit" role="status"></span></div>' : '') + '</div>';
     var copier = function (t, ok) { var x = document.createElement('textarea'); x.value = t; x.style.position = 'fixed'; x.style.opacity = '0'; document.body.appendChild(x); x.select(); var r = false; try { r = document.execCommand('copy'); } catch (e) {} x.remove(); if (!r && navigator.clipboard) navigator.clipboard.writeText(t).then(ok); else if (r) ok(); };
     $('sa-copier').onclick = function () { copier(prompt, function () { $('sa-copie').textContent = '✅ Prompt copié'; }); };
     $('sa-copier-claude').onclick = function () { copier(msgClaude, function () { $('sa-copie').textContent = '✅ Message copié'; }); };
@@ -1054,6 +1054,17 @@ function client_() {
     if (!a) return;
     var reg = function () { var r = d.reglages[cleSel] = d.reglages[cleSel] || {}; acc.forEach(function (x) { if (!r[x.id]) { var q = saPlace(cleSel, x.id); if (q) r[x.id] = q.slice(); } }); return r; };
     $('sa-auto').onclick = function () { if (d.reglages[cleSel]) delete d.reglages[cleSel][a.id]; if (d.reglages[cleSel] && !Object.keys(d.reglages[cleSel]).length) delete d.reglages[cleSel]; vueSaisons(c); $('sa-etat').textContent = 'Place automatique : pense à enregistrer.'; };
+    Array.prototype.forEach.call(c.querySelectorAll('[data-sa-vu]'), function (k) { k.onchange = function () {
+      var x = acc[+k.getAttribute('data-sa-vu')], r = reg(); if (!r[x.id]) return;
+      r[x.id][2] = (k.checked ? 1 : -1) * Math.abs(r[x.id][2] || 100); SA.sel = +k.getAttribute('data-sa-vu'); vueSaisons(c); $('sa-etat').textContent = 'Modifié : pense à enregistrer.'; }; });
+    if ($('sa-dupl')) $('sa-dupl').onclick = function () {
+      var b = this, cleB = SA.theme + '-' + SA.allure + '/bravo', places = {};
+      acc.forEach(function (x) { var q = saPlace(cleSel, x.id); if (q) places[x.id] = q.slice(); });
+      b.disabled = true; $('sa-etat').textContent = 'Enregistrement de l\'Accueil et du Bravo…';
+      appel('apiSaisonsEnregistrer', [cleSel, d.reglages[cleSel] || null], function () {
+        appel('apiSaisonsEnregistrer', [cleB, places], function (r) { d.reglages = r.reglages; b.disabled = false; $('sa-etat').textContent = '✅ Places de l\'Accueil copiées sur le Bravo et enregistrées : GitHub refait les images d\'ici 2 à 3 minutes.'; }, function (m) { b.disabled = false; $('sa-etat').textContent = ''; erreur(m); });
+      }, function (m) { b.disabled = false; $('sa-etat').textContent = ''; erreur(m); });
+    };
     $('sa-enreg').onclick = function () {
       var b = this; b.disabled = true; $('sa-etat').textContent = 'Enregistrement…';
       appel('apiSaisonsEnregistrer', [cleSel, d.reglages[cleSel] || null], function (r) { d.reglages = r.reglages; b.disabled = false; $('sa-etat').textContent = '✅ Enregistré : les images du site seront refaites par GitHub d\'ici 2 à 3 minutes.'; }, function (m) { b.disabled = false; $('sa-etat').textContent = ''; erreur(m); });
