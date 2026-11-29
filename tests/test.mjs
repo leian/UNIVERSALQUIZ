@@ -275,6 +275,16 @@ try {
     return { poids, notions, txt, ecrits: e.shuffled.filter(q => q._ecrit).length, n: e.shuffled.length };
   });
   ok(mo.poids[0] === 0.6 && mo.poids[5] === 4 && mo.poids[8] === 4.2, 'tirage : QCM réussi 2 fois dans une notion maîtrisée 0,6 ; ratée la dernière fois 4 ; nouvelle dans une notion fragile 4,2 — ' + mo.poids.join(' '));
+  const af = await page.evaluate(() => {
+    const qs = MoteurQuiz._etat().questions, f = MoteurQuiz._autreForme;
+    const qcm = qs.find(q => (q.type || 'qcm') === 'qcm'), ecr = qs.find(q => q.type === 'input' || q.type === 'saisie');
+    const a = qcm && f(qcm), b = ecr && f(ecr);
+    const c = f({ type: 'trous', texte: 'Paris est la capitale de la [France].', cat: qcm.cat });
+    return { a: a && [a.opts.join('/'), a.a, /Réponse proposée/.test(a.q)], b: b && [b.opts.length, b.opts.includes(b.a)], c: c && [c.type, c.opts.includes('France'), /_____/.test(c.q)] };
+  });
+  ok(af.a && /^(Vrai\/Faux|Faux\/Vrai)$/.test(af.a[0]) && af.a[2], 'autre forme : un QCM devient vrai ou faux (« Réponse proposée ») — ' + JSON.stringify(af));
+  ok(!af.b || af.b[0] >= 3 && af.b[1], 'autre forme : une réponse à écrire devient un QCM (mauvais choix pris dans le quiz)');
+  ok(af.c && af.c[0] === 'qcm' && af.c[1] && af.c[2], 'autre forme : un texte à un trou devient un QCM');
   ok(mo.notions === 3 && /1 sur 3 maîtrisée/.test(mo.txt) && /En progrès/.test(mo.txt) && /Découverte/.test(mo.txt), 'accueil du quiz : niveau de chaque notion');
   ok(mo.ecrits >= 1 && mo.ecrits <= Math.ceil(mo.n / 3), `passage à l'écrit : ${mo.ecrits} QCM réussis 2 fois reviennent en réponse à écrire (un tiers au plus)`);
   await page.evaluate(() => { const e = MoteurQuiz._etat(); for (let i = 0; i < e.shuffled.length && !e.shuffled[e.cur]._ecrit; i++) { MoteurQuiz.answer ? null : 0; } });

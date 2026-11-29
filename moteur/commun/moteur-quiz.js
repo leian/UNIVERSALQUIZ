@@ -334,6 +334,56 @@
     return e;
   }
 
+  // autre forme d'une question déjà vue (rejouer un quiz sans revoir les mêmes exercices) :
+  // texte à trous d'un seul trou ou réponse écrite → QCM (mauvais choix pris dans les réponses du quiz), QCM → vrai ou faux.
+  // Même clé (_orig) : la maîtrise et les questions ratées restent celles de la question d'origine.
+  const estNombre = s => /^-?\d+(?:[.,]\d+)?$/.test(String(s).trim());
+  function leurres(bonne, cat, accepte) {
+    const num = estNombre(bonne), vus = new Set([forme(bonne)]), res = [];
+    const ajouter = v => { v = String(v == null ? '' : v).trim(); const f = forme(v); if (!v || vus.has(f) || /[<>]/.test(v) || dessin(v) || estNombre(v) !== num || accepte(v)) return; if (!num && (v.length > bonne.length * 2 + 8 || bonne.length > v.length * 2 + 8)) return; vus.add(f); res.push(v); };
+    const reponses = q => typeDe(q) === 'trous' ? trousDe(q).filter(p => p.rep).map(p => p.rep[0]) : typeDe(q) === 'input' ? [q.a != null ? q.a : (q.ans || [])[0]] : typeDe(q) === 'qcm' ? [q.a, ...(q.opts || [])] : [];
+    const pool = C.questions.filter(q => q && typeof q === 'object');
+    shuffle(pool.filter(q => q.cat === cat)).concat(shuffle(pool.filter(q => q.cat !== cat))).forEach(q => reponses(q).forEach(ajouter));
+    if (num && res.length < 3) { const n = parseFloat(String(bonne).replace(',', '.')); [n + 1, n - 1, n * 10, n + 10, n * 2, n + 2].forEach(x => res.length < 3 && ajouter(String(Math.round(x * 100) / 100).replace('.', String(bonne).includes(',') ? ',' : '.'))); }
+    return res.slice(0, profil().choix ? profil().choix - 1 : 3);
+  }
+  function versAutreForme(p) {
+    if (C.verifier || C.optionHTML || C.texteQuestion || C.html || p.dire || p._ecrit) return null;
+    const t = typeDe(p._orig || p), R = regles(p), cat = p.cat;
+    if (t === 'trous') {
+      const parts = trousDe(p), trous = parts.filter(x => x.rep);
+      if (trous.length !== 1) return null;
+      const bonne = trous[0].rep[0], l = leurres(bonne, cat, v => comparer(trous[0].rep, v, R) === 1);
+      if (l.length < 2) return null;
+      const phrase = parts.map(x => x.txt != null ? x.txt : '_____').join('');
+      const q = Object.assign({}, p, { type: 'qcm', q: (p.q ? p.q + '<br>' : 'Complète : ') + phrase, opts: shuffle([bonne, ...l]), a: bonne, _varie: true });
+      delete q.texte; return q;
+    }
+    if (t === 'input') {
+      const bonne = String(p.a != null ? p.a : (p.ans || [])[0] || '').trim();
+      if (!bonne || p.both || p.disp || /[<>]/.test(bonne) || dessin(bonne)) return null;
+      const l = leurres(bonne, cat, v => comparer(reponsesAcceptees(p), v, R) === 1);
+      if (l.length < 2) return null;
+      const u = p.unit ? ' ' + p.unit : '';
+      return Object.assign({}, p, { type: 'qcm', opts: shuffle([bonne, ...l].map(x => x + u)), a: bonne + u, _varie: true });
+    }
+    if (t === 'qcm' && p.type === 'qcm' && Array.isArray(p.opts) && typeof p.a === 'string' && !dessin(p.a) && !SANS_CHOIX_IMPOSSIBLE.test(texteDe(p.q))) {
+      const faux = p.opts.filter(o => o !== p.a && typeof o === 'string' && !dessin(o));
+      if (faux.length < 2 || /[<>]/.test(p.a)) return null;
+      const vrai = Math.random() < 0.5, prop = vrai ? p.a : faux[Math.floor(Math.random() * faux.length)];
+      return Object.assign({}, p, { q: p.q + '<br>Réponse proposée : <b>' + prop + '</b>', opts: shuffle(['Vrai', 'Faux']), a: vrai ? 'Vrai' : 'Faux',
+        exp: (vrai ? '' : 'La bonne réponse est « ' + p.a + ' ». ') + (p.exp || ''), _varie: true });
+    }
+    return null;
+  }
+  // une question déjà jouée change de forme une fois sur deux (la première fois : sa forme d'origine)
+  function varier(p) {
+    if (!etatQuestion(p) || Math.random() >= 0.5) return null;
+    const v = versAutreForme(p);
+    if (v) Object.defineProperty(v, '_orig', { value: p._orig || p, enumerable: false, configurable: true });
+    return v;
+  }
+
   function hexToRgb(h) { h = h.replace('#', ''); if (h.length === 3) h = h.split('').map(c => c + c).join(''); const n = parseInt(h, 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
   function mix(hex, t, base) { const a = hexToRgb(hex), b = base || [255, 255, 255]; return '#' + a.map((v, i) => Math.round(v * (1 - t) + b[i] * t).toString(16).padStart(2, '0')).join(''); }
   function appliquerCouleur(c) {
@@ -488,7 +538,15 @@
     const base = liste || (C.preparer ? C.preparer(n) : shuffle(tirer(C.questions, n)));
     // partie normale : jusqu'à un tiers des QCM déjà réussis 2 fois de suite passent à l'écrit
     let ecrits = 0; const maxEcrits = liste ? 0 : Math.ceil(base.length / 3);
-    shuffled = base.map(q => { const p = preparerQuestion(q); if (ecrits < maxEcrits && versEcrit(p)) { ecrits++; return enEcrit(p); } return p; });
+    // et jusqu'à un tiers des questions déjà jouées changent de forme (trous ou écrit → QCM, QCM → vrai ou faux)
+    let varies = 0; const maxVaries = liste || mode !== 'normal' ? 0 : Math.ceil(base.length / 3);
+    shuffled = base.map(q => {
+      const p = preparerQuestion(q);
+      if (ecrits < maxEcrits && versEcrit(p)) { ecrits++; return enEcrit(p); }
+      const v = varies < maxVaries ? varier(p) : null;
+      if (v) { varies++; return v; }
+      return p;
+    });
     cur = 0; answers = []; selected = null; indicesVus = new Set();
     state = 'q';
     if (window.Suivi) Suivi.debut();
@@ -1618,6 +1676,6 @@
     angle: s => `<span class="ang">${s}</span>`,           // notation d'angle avec chapeau
     shuffle, norm, esc, forme, comparer: (attendus, v, q) => comparer([].concat(attendus), v, regles(q || {})),
     _etat: () => ({ state, shuffled, cur, answers, selected, duel, pool: C ? C.questions.length : 0, questions: C ? C.questions : [] }),
-    _poids: q => poidsQuestion(q), _cle: q => cleQuestion(q), _ressemblance: ressemblance      // pour les tests
+    _poids: q => poidsQuestion(q), _autreForme: q => versAutreForme(preparerQuestion(q)), _cle: q => cleQuestion(q), _ressemblance: ressemblance      // pour les tests
   };
 })();
