@@ -96,5 +96,19 @@
       66,
       0
     ]
+  },
+  "explorateurs-m/accueil": {
+    "bonhomme-neige": [
+      311,
+      324,
+      99,
+      0
+    ],
+    "bonnet-laine": [
+      190,
+      34,
+      76,
+      0
+    ]
   }
 }
