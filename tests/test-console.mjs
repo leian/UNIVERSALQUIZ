@@ -324,5 +324,35 @@ ok(/http-equiv="refresh" content="0; url=https:\/\/app\.soccaquiz\.fr\/connexion
   ok(/Réservé/.test(refus) && /Copier le code/.test(page) && /« <b>Propositions<\/b> »/.test(page) && /raw\.githubusercontent\.com/.test(page) && /Réception « Propositions »/.test(page) && /soccaquiz\.fr\/aide\.html/.test(page.replace(/\\\//g, '/'))
     && !/\balert\(/.test((page.match(/<script>([\s\S]*)<\/script>/) || [])[1].replace(/else alert\(m\)/, '')), 'liens : raccourcis « Copier le code », rappel « Console et Propositions », nouveaux liens');
 }
+// onglets Mascottes et Récompenses affichés dans un vrai navigateur (google.script.run simulé) : aucune erreur
+{
+  let chromium = null; for (const m of ['playwright', process.env.PLAYWRIGHT || '/opt/npm-tools/node_modules/playwright/index.mjs']) { try { ({ chromium } = await import(m)); break; } catch (e) {} }
+  if (chromium) {
+    const br = await chromium.launch(), pg = await br.newPage(), err = [];
+    pg.on('pageerror', e => err.push(String(e)));
+        await pg.route('**/*', r => r.request().url().startsWith('http') ? r.fulfill({ status: 404, body: '' }) : r.continue());
+    const stub = "(" + ((etat) => { const fab = () => { let ok = null; const run = new Proxy({}, { get: (t, k) => k === 'withSuccessHandler' ? (f) => { ok = f; return run; } : k === 'withFailureHandler' ? () => run : () => setTimeout(() => ok && ok(k === 'apiEtat' ? etat : {}), 0) }); return run; }; window.google = { script: { get run() { return fab(); } } }; }).toString() + ")(" + JSON.stringify(ctx.apiEtat()).replace(/</g, '\\u003c') + ");";
+    await pg.setContent(ctx.doGet({ parameter: {} }).h.replace(/<head>/i, () => '<head><script>' + stub + '<\/script>'));
+    await pg.waitForTimeout(300);
+    const vu = await pg.evaluate(async () => {
+      const t = ms => new Promise(r => setTimeout(r, ms)), clic = s => { const e = document.querySelector(s); if (e) e.click(); return !!e; }, val = (s, v) => { const e = document.querySelector(s); if (!e) throw new Error('absent : ' + s + ' — ' + document.body.textContent.slice(0, 400)); e.value = v; e.onchange && e.onchange.call(e); };
+      const r = {}; await t(100);
+      clic('[data-o="mascottes"]'); await t(50);
+      r.m = /Mascottes de base/.test(document.body.textContent) && !document.querySelector('#m-type') && /toise-f\.png/.test(document.body.innerHTML);
+      val('#m-img', 'bravo'); await t(20); r.m2 = /Modifie l.image Accueil/.test(document.querySelector('#m-prompt').value);
+      clic('[data-o="recompenses"]'); await t(50);
+      r.p = /petits-f\/accueil\.webp/.test(document.body.innerHTML);
+      val('#r-type', 'posture'); await t(20);
+      clic('[data-idee="0"]'); await t(20);
+      r.n = /Le dab/.test(document.querySelector('#r-prompt').value) && /le-dab-f\.png/.test(document.body.textContent) && /college-f\/accueil\.webp/.test(document.body.innerHTML) && /POSES/.test(document.querySelector('#r-claude').value);
+      val('#r-pose', 'sigma'); await t(20);
+      r.e = /Sigma Boy/.test(document.querySelector('#r-prompt').value) && /sigma-f\.png/.test(document.body.textContent) && !/POSES/.test(document.querySelector('#r-claude').value);
+      return r;
+    });
+    await br.close();
+    ok(!err.length && vu.m && vu.m2, 'console, onglet Mascottes : mascottes de base seulement (toise + mascotte actuelle, puis modifications) — ' + err.join(' / '));
+    ok(!err.length && vu.p && vu.n && vu.e, 'console, onglet Récompenses : socca à habiller d\'après la mascotte des petits, posture nouvelle (idées) ou à redessiner — ' + JSON.stringify(vu));
+  }
+}
 console.log(echecs ? '[console] ' + echecs + ' échec(s)' : '[console] tout est vert');
 process.exit(echecs ? 1 : 0);
