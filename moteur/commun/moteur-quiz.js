@@ -1399,10 +1399,12 @@
     setTimeout(() => { const b = d.querySelector('.mq-q-btns .mq-q-non'); if (b) b.focus(); }, 30);
     return false;
   }
-  // le lien « Espace parent » en bas de page (ajouté par le pont) : même confirmation (écouteur posé avant ceux du pont)
+  // le logo en haut à gauche et le lien « Espace parent » en bas de page (ajouté par le pont) : confirmation demandée ici,
+  // à la capture sur window, AVANT l'écouteur du pont (capture sur document) qui sinon change de page tout de suite
+  // (appli app.soccaquiz.fr : SQ.aller) sans attendre le onclick du logo
   try {
     window.addEventListener('click', e => {
-      const a = e.target && e.target.closest ? e.target.closest('#porte-parent a') : null;
+      const a = e.target && e.target.closest ? e.target.closest('#porte-parent a, a.btn-myquiz') : null;
       if (a && enPartie() && !sortieOk) quitterQuiz({ preventDefault: () => e.preventDefault(), stopPropagation: () => e.stopPropagation(), stopImmediatePropagation: () => e.stopImmediatePropagation(), currentTarget: a, target: a });
     }, true);
   } catch (e) {}

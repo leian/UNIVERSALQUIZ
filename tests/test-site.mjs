@@ -72,6 +72,14 @@ try {
   ok(await page.evaluate(() => window.__pasRecharge === 1), 'quiz ouvert sans recharger l\'appli');
 
   await f.locator('.start-btn').click();
+  // logo en haut à gauche pendant la partie : la fenêtre « Quitter le quiz ? » attend la réponse (le pont ne change pas de page avant)
+  await f.locator('a.btn-myquiz.ib').first().click();
+  await page.waitForTimeout(400);
+  const attend = location => location === '#quiz_exemple_capitales';
+  const avantReponse = attend(await page.evaluate(() => location.hash)) && await f.locator('#mq-quitter.visible').count() === 1;
+  await f.locator('#mq-quitter .mq-q-btns .mq-q-non').click();
+  ok(avantReponse && attend(await page.evaluate(() => location.hash)) && await f.locator('#mq-quitter.visible').count() === 0,
+    'partie en cours dans l\'appli : le logo ouvre « Quitter le quiz ? » sans changer de page ; « Continuer » reste dans le quiz');
   for (let i = 0; i < 300; i++) {
     if (await f.locator('.result-card').count()) break;
     if (await f.locator('.next-btn').count()) { await f.locator('.next-btn').click(); continue; }
