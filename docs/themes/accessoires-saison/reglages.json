@@ -26,17 +26,17 @@
     ]
   },
   "lecteurs-f/accueil": {
-    "bonnet-laine": [
-      202,
-      -23,
-      210,
-      0
-    ],
     "cadeau": [
       286,
       325,
       110,
       0
+    ],
+    "bonnet-noel": [
+      212,
+      -23,
+      245,
+      -8
     ],
     "bonhomme-neige": [
       310,
@@ -44,11 +44,11 @@
       96,
       0
     ],
-    "bonnet-noel": [
-      205,
-      -9,
-      268,
-      -3
+    "bonnet-laine": [
+      202,
+      -23,
+      210,
+      0
     ]
   },
   "college-f/accueil": {
