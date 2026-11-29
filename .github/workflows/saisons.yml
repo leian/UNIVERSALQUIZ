@@ -9,7 +9,7 @@ on:
   push:
     branches: [main]
     paths: ['docs/themes/accessoires-saison/reglages.json', 'docs/themes/accessoires-saison/catalogue.json', 'docs/themes/accessoires-saison/*.png',
-            'docs/themes/*-f/accueil.webp', 'docs/themes/*-f/bravo.webp', 'docs/themes/*-m/accueil.webp', 'docs/themes/*-m/bravo.webp', 'outils/saisons.py']
+            'docs/themes/*-f/*.webp', 'docs/themes/*-m/*.webp', 'outils/saisons.py']
   workflow_dispatch:
 
 permissions:

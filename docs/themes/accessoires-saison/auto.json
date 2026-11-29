@@ -183,6 +183,190 @@
    0
   ]
  },
+ "college-f/encouragement": {
+  "arrosoir": [
+   328,
+   324,
+   154,
+   0
+  ],
+  "bonhomme-neige": [
+   301,
+   324,
+   99,
+   0
+  ],
+  "bonnet-laine": [
+   213,
+   -31,
+   191,
+   0
+  ],
+  "bonnet-noel": [
+   213,
+   -14,
+   191,
+   0
+  ],
+  "cadeau": [
+   307,
+   324,
+   113,
+   0
+  ],
+  "chapeau-paille": [
+   213,
+   -8,
+   191,
+   0
+  ],
+  "chapeau-sorciere": [
+   213,
+   -20,
+   191,
+   0
+  ],
+  "citrouille": [
+   309,
+   324,
+   116,
+   0
+  ],
+  "couronne-feuilles": [
+   213,
+   2,
+   191,
+   0
+  ],
+  "couronne-fleurs": [
+   213,
+   -5,
+   191,
+   0
+  ],
+  "crayon": [
+   271,
+   324,
+   40,
+   0
+  ],
+  "feuilles": [
+   328,
+   334,
+   154,
+   0
+  ],
+  "oreilles-lapin": [
+   213,
+   -34,
+   191,
+   0
+  ],
+  "panier-oeufs": [
+   308,
+   324,
+   113,
+   0
+  ],
+  "seau-pelle": [
+   296,
+   324,
+   90,
+   0
+  ]
+ },
+ "college-f/reflexion": {
+  "arrosoir": [
+   336,
+   324,
+   154,
+   0
+  ],
+  "bonhomme-neige": [
+   308,
+   324,
+   98,
+   0
+  ],
+  "bonnet-laine": [
+   208,
+   -21,
+   154,
+   0
+  ],
+  "bonnet-noel": [
+   208,
+   -6,
+   154,
+   0
+  ],
+  "cadeau": [
+   315,
+   324,
+   112,
+   0
+  ],
+  "chapeau-paille": [
+   208,
+   -1,
+   154,
+   0
+  ],
+  "chapeau-sorciere": [
+   208,
+   -11,
+   154,
+   0
+  ],
+  "citrouille": [
+   317,
+   324,
+   115,
+   0
+  ],
+  "couronne-feuilles": [
+   208,
+   6,
+   154,
+   0
+  ],
+  "couronne-fleurs": [
+   208,
+   1,
+   154,
+   0
+  ],
+  "crayon": [
+   279,
+   324,
+   40,
+   0
+  ],
+  "feuilles": [
+   336,
+   334,
+   154,
+   0
+  ],
+  "oreilles-lapin": [
+   208,
+   -22,
+   154,
+   0
+  ],
+  "panier-oeufs": [
+   315,
+   324,
+   112,
+   0
+  ],
+  "seau-pelle": [
+   303,
+   324,
+   89,
+   0
+  ]
+ },
  "college-m/accueil": {
   "arrosoir": [
    342,
@@ -364,6 +548,190 @@
    297,
    324,
    90,
+   0
+  ]
+ },
+ "college-m/encouragement": {
+  "arrosoir": [
+   405,
+   320,
+   152,
+   0
+  ],
+  "bonhomme-neige": [
+   377,
+   320,
+   97,
+   0
+  ],
+  "bonnet-laine": [
+   139,
+   24,
+   128,
+   0
+  ],
+  "bonnet-noel": [
+   139,
+   36,
+   128,
+   0
+  ],
+  "cadeau": [
+   384,
+   320,
+   110,
+   0
+  ],
+  "chapeau-paille": [
+   139,
+   40,
+   128,
+   0
+  ],
+  "chapeau-sorciere": [
+   139,
+   32,
+   128,
+   0
+  ],
+  "citrouille": [
+   386,
+   320,
+   114,
+   0
+  ],
+  "couronne-feuilles": [
+   139,
+   47,
+   128,
+   0
+  ],
+  "couronne-fleurs": [
+   139,
+   42,
+   128,
+   0
+  ],
+  "crayon": [
+   349,
+   320,
+   39,
+   0
+  ],
+  "feuilles": [
+   406,
+   329,
+   154,
+   0
+  ],
+  "oreilles-lapin": [
+   139,
+   23,
+   128,
+   0
+  ],
+  "panier-oeufs": [
+   384,
+   320,
+   111,
+   0
+  ],
+  "seau-pelle": [
+   373,
+   320,
+   88,
+   0
+  ]
+ },
+ "college-m/reflexion": {
+  "arrosoir": [
+   417,
+   320,
+   152,
+   0
+  ],
+  "bonhomme-neige": [
+   389,
+   320,
+   97,
+   0
+  ],
+  "bonnet-laine": [
+   196,
+   62,
+   40,
+   0
+  ],
+  "bonnet-noel": [
+   196,
+   66,
+   40,
+   0
+  ],
+  "cadeau": [
+   396,
+   320,
+   110,
+   0
+  ],
+  "chapeau-paille": [
+   196,
+   67,
+   40,
+   0
+  ],
+  "chapeau-sorciere": [
+   196,
+   65,
+   40,
+   0
+  ],
+  "citrouille": [
+   398,
+   320,
+   113,
+   0
+  ],
+  "couronne-feuilles": [
+   196,
+   69,
+   40,
+   0
+  ],
+  "couronne-fleurs": [
+   196,
+   68,
+   40,
+   0
+  ],
+  "crayon": [
+   361,
+   320,
+   39,
+   0
+  ],
+  "feuilles": [
+   418,
+   329,
+   154,
+   0
+  ],
+  "oreilles-lapin": [
+   196,
+   62,
+   40,
+   0
+  ],
+  "panier-oeufs": [
+   396,
+   320,
+   111,
+   0
+  ],
+  "seau-pelle": [
+   385,
+   320,
+   87,
    0
   ]
  },
@@ -551,6 +919,190 @@
    0
   ]
  },
+ "explorateurs-f/encouragement": {
+  "arrosoir": [
+   340,
+   325,
+   152,
+   0
+  ],
+  "bonhomme-neige": [
+   312,
+   325,
+   97,
+   0
+  ],
+  "bonnet-laine": [
+   161,
+   0,
+   105,
+   0
+  ],
+  "bonnet-noel": [
+   161,
+   10,
+   105,
+   0
+  ],
+  "cadeau": [
+   319,
+   325,
+   110,
+   0
+  ],
+  "chapeau-paille": [
+   161,
+   14,
+   105,
+   0
+  ],
+  "chapeau-sorciere": [
+   161,
+   7,
+   105,
+   0
+  ],
+  "citrouille": [
+   321,
+   325,
+   114,
+   0
+  ],
+  "couronne-feuilles": [
+   161,
+   19,
+   105,
+   0
+  ],
+  "couronne-fleurs": [
+   161,
+   15,
+   105,
+   0
+  ],
+  "crayon": [
+   284,
+   325,
+   39,
+   0
+  ],
+  "feuilles": [
+   341,
+   334,
+   154,
+   0
+  ],
+  "oreilles-lapin": [
+   161,
+   -1,
+   105,
+   0
+  ],
+  "panier-oeufs": [
+   319,
+   325,
+   111,
+   0
+  ],
+  "seau-pelle": [
+   308,
+   325,
+   88,
+   0
+  ]
+ },
+ "explorateurs-f/reflexion": {
+  "arrosoir": [
+   339,
+   325,
+   152,
+   0
+  ],
+  "bonhomme-neige": [
+   311,
+   325,
+   96,
+   0
+  ],
+  "bonnet-laine": [
+   144,
+   2,
+   106,
+   0
+  ],
+  "bonnet-noel": [
+   144,
+   12,
+   106,
+   0
+  ],
+  "cadeau": [
+   318,
+   325,
+   110,
+   0
+  ],
+  "chapeau-paille": [
+   144,
+   15,
+   106,
+   0
+  ],
+  "chapeau-sorciere": [
+   144,
+   9,
+   106,
+   0
+  ],
+  "citrouille": [
+   320,
+   325,
+   113,
+   0
+  ],
+  "couronne-feuilles": [
+   144,
+   21,
+   106,
+   0
+  ],
+  "couronne-fleurs": [
+   144,
+   17,
+   106,
+   0
+  ],
+  "crayon": [
+   283,
+   325,
+   39,
+   0
+  ],
+  "feuilles": [
+   340,
+   334,
+   154,
+   0
+  ],
+  "oreilles-lapin": [
+   144,
+   1,
+   106,
+   0
+  ],
+  "panier-oeufs": [
+   318,
+   325,
+   110,
+   0
+  ],
+  "seau-pelle": [
+   307,
+   325,
+   87,
+   0
+  ]
+ },
  "explorateurs-m/accueil": {
   "arrosoir": [
    339,
@@ -732,6 +1284,190 @@
    308,
    324,
    90,
+   0
+  ]
+ },
+ "explorateurs-m/encouragement": {
+  "arrosoir": [
+   364,
+   319,
+   152,
+   0
+  ],
+  "bonhomme-neige": [
+   336,
+   319,
+   97,
+   0
+  ],
+  "bonnet-laine": [
+   173,
+   -17,
+   243,
+   0
+  ],
+  "bonnet-noel": [
+   173,
+   6,
+   243,
+   0
+  ],
+  "cadeau": [
+   343,
+   319,
+   110,
+   0
+  ],
+  "chapeau-paille": [
+   173,
+   14,
+   243,
+   0
+  ],
+  "chapeau-sorciere": [
+   173,
+   -2,
+   243,
+   0
+  ],
+  "citrouille": [
+   345,
+   319,
+   114,
+   0
+  ],
+  "couronne-feuilles": [
+   173,
+   26,
+   243,
+   0
+  ],
+  "couronne-fleurs": [
+   173,
+   17,
+   243,
+   0
+  ],
+  "crayon": [
+   308,
+   319,
+   39,
+   0
+  ],
+  "feuilles": [
+   365,
+   328,
+   154,
+   0
+  ],
+  "oreilles-lapin": [
+   173,
+   -19,
+   243,
+   0
+  ],
+  "panier-oeufs": [
+   343,
+   319,
+   111,
+   0
+  ],
+  "seau-pelle": [
+   332,
+   319,
+   88,
+   0
+  ]
+ },
+ "explorateurs-m/reflexion": {
+  "arrosoir": [
+   396,
+   319,
+   152,
+   0
+  ],
+  "bonhomme-neige": [
+   368,
+   319,
+   97,
+   0
+  ],
+  "bonnet-laine": [
+   188,
+   -14,
+   235,
+   0
+  ],
+  "bonnet-noel": [
+   188,
+   8,
+   235,
+   0
+  ],
+  "cadeau": [
+   375,
+   319,
+   110,
+   0
+  ],
+  "chapeau-paille": [
+   188,
+   16,
+   235,
+   0
+  ],
+  "chapeau-sorciere": [
+   188,
+   0,
+   235,
+   0
+  ],
+  "citrouille": [
+   377,
+   319,
+   114,
+   0
+  ],
+  "couronne-feuilles": [
+   188,
+   27,
+   235,
+   0
+  ],
+  "couronne-fleurs": [
+   188,
+   19,
+   235,
+   0
+  ],
+  "crayon": [
+   340,
+   319,
+   39,
+   0
+  ],
+  "feuilles": [
+   397,
+   328,
+   154,
+   0
+  ],
+  "oreilles-lapin": [
+   188,
+   -16,
+   235,
+   0
+  ],
+  "panier-oeufs": [
+   375,
+   319,
+   111,
+   0
+  ],
+  "seau-pelle": [
+   364,
+   319,
+   88,
    0
   ]
  },
@@ -919,6 +1655,190 @@
    0
   ]
  },
+ "lecteurs-f/encouragement": {
+  "arrosoir": [
+   374,
+   324,
+   154,
+   0
+  ],
+  "bonhomme-neige": [
+   346,
+   324,
+   99,
+   0
+  ],
+  "bonnet-laine": [
+   226,
+   -31,
+   201,
+   0
+  ],
+  "bonnet-noel": [
+   226,
+   -12,
+   201,
+   0
+  ],
+  "cadeau": [
+   353,
+   324,
+   112,
+   0
+  ],
+  "chapeau-paille": [
+   226,
+   -6,
+   201,
+   0
+  ],
+  "chapeau-sorciere": [
+   226,
+   -19,
+   201,
+   0
+  ],
+  "citrouille": [
+   355,
+   324,
+   116,
+   0
+  ],
+  "couronne-feuilles": [
+   226,
+   4,
+   201,
+   0
+  ],
+  "couronne-fleurs": [
+   226,
+   -3,
+   201,
+   0
+  ],
+  "crayon": [
+   317,
+   324,
+   40,
+   0
+  ],
+  "feuilles": [
+   374,
+   334,
+   154,
+   0
+  ],
+  "oreilles-lapin": [
+   226,
+   -33,
+   201,
+   0
+  ],
+  "panier-oeufs": [
+   353,
+   324,
+   113,
+   0
+  ],
+  "seau-pelle": [
+   342,
+   324,
+   89,
+   0
+  ]
+ },
+ "lecteurs-f/reflexion": {
+  "arrosoir": [
+   353,
+   323,
+   154,
+   0
+  ],
+  "bonhomme-neige": [
+   325,
+   323,
+   99,
+   0
+  ],
+  "bonnet-laine": [
+   206,
+   -33,
+   201,
+   0
+  ],
+  "bonnet-noel": [
+   206,
+   -14,
+   201,
+   0
+  ],
+  "cadeau": [
+   332,
+   323,
+   112,
+   0
+  ],
+  "chapeau-paille": [
+   206,
+   -8,
+   201,
+   0
+  ],
+  "chapeau-sorciere": [
+   206,
+   -21,
+   201,
+   0
+  ],
+  "citrouille": [
+   334,
+   323,
+   116,
+   0
+  ],
+  "couronne-feuilles": [
+   206,
+   2,
+   201,
+   0
+  ],
+  "couronne-fleurs": [
+   206,
+   -5,
+   201,
+   0
+  ],
+  "crayon": [
+   296,
+   323,
+   40,
+   0
+  ],
+  "feuilles": [
+   353,
+   333,
+   154,
+   0
+  ],
+  "oreilles-lapin": [
+   206,
+   -35,
+   201,
+   0
+  ],
+  "panier-oeufs": [
+   332,
+   323,
+   113,
+   0
+  ],
+  "seau-pelle": [
+   321,
+   323,
+   89,
+   0
+  ]
+ },
  "lecteurs-m/accueil": {
   "arrosoir": [
    331,
@@ -1100,6 +2020,190 @@
    307,
    324,
    90,
+   0
+  ]
+ },
+ "lecteurs-m/encouragement": {
+  "arrosoir": [
+   387,
+   318,
+   153,
+   0
+  ],
+  "bonhomme-neige": [
+   359,
+   318,
+   98,
+   0
+  ],
+  "bonnet-laine": [
+   188,
+   23,
+   125,
+   0
+  ],
+  "bonnet-noel": [
+   188,
+   34,
+   125,
+   0
+  ],
+  "cadeau": [
+   366,
+   318,
+   111,
+   0
+  ],
+  "chapeau-paille": [
+   188,
+   38,
+   125,
+   0
+  ],
+  "chapeau-sorciere": [
+   188,
+   30,
+   125,
+   0
+  ],
+  "citrouille": [
+   367,
+   318,
+   114,
+   0
+  ],
+  "couronne-feuilles": [
+   188,
+   44,
+   125,
+   0
+  ],
+  "couronne-fleurs": [
+   188,
+   40,
+   125,
+   0
+  ],
+  "crayon": [
+   330,
+   318,
+   40,
+   0
+  ],
+  "feuilles": [
+   387,
+   328,
+   154,
+   0
+  ],
+  "oreilles-lapin": [
+   188,
+   21,
+   125,
+   0
+  ],
+  "panier-oeufs": [
+   366,
+   318,
+   111,
+   0
+  ],
+  "seau-pelle": [
+   354,
+   318,
+   88,
+   0
+  ]
+ },
+ "lecteurs-m/reflexion": {
+  "arrosoir": [
+   446,
+   318,
+   153,
+   0
+  ],
+  "bonhomme-neige": [
+   418,
+   318,
+   98,
+   0
+  ],
+  "bonnet-laine": [
+   197,
+   52,
+   40,
+   0
+  ],
+  "bonnet-noel": [
+   197,
+   56,
+   40,
+   0
+  ],
+  "cadeau": [
+   424,
+   318,
+   111,
+   0
+  ],
+  "chapeau-paille": [
+   197,
+   57,
+   40,
+   0
+  ],
+  "chapeau-sorciere": [
+   197,
+   55,
+   40,
+   0
+  ],
+  "citrouille": [
+   426,
+   318,
+   114,
+   0
+  ],
+  "couronne-feuilles": [
+   197,
+   59,
+   40,
+   0
+  ],
+  "couronne-fleurs": [
+   197,
+   58,
+   40,
+   0
+  ],
+  "crayon": [
+   389,
+   318,
+   40,
+   0
+  ],
+  "feuilles": [
+   446,
+   328,
+   154,
+   0
+  ],
+  "oreilles-lapin": [
+   197,
+   52,
+   40,
+   0
+  ],
+  "panier-oeufs": [
+   425,
+   318,
+   111,
+   0
+  ],
+  "seau-pelle": [
+   413,
+   318,
+   88,
    0
   ]
  },
@@ -1287,6 +2391,190 @@
    0
   ]
  },
+ "lycee-gothique-f/encouragement": {
+  "arrosoir": [
+   355,
+   324,
+   154,
+   0
+  ],
+  "bonhomme-neige": [
+   327,
+   324,
+   99,
+   0
+  ],
+  "bonnet-laine": [
+   210,
+   -24,
+   183,
+   0
+  ],
+  "bonnet-noel": [
+   210,
+   -7,
+   183,
+   0
+  ],
+  "cadeau": [
+   334,
+   324,
+   112,
+   0
+  ],
+  "chapeau-paille": [
+   210,
+   -1,
+   183,
+   0
+  ],
+  "chapeau-sorciere": [
+   210,
+   -12,
+   183,
+   0
+  ],
+  "citrouille": [
+   336,
+   324,
+   116,
+   0
+  ],
+  "couronne-feuilles": [
+   210,
+   8,
+   183,
+   0
+  ],
+  "couronne-fleurs": [
+   210,
+   2,
+   183,
+   0
+  ],
+  "crayon": [
+   298,
+   324,
+   40,
+   0
+  ],
+  "feuilles": [
+   355,
+   334,
+   154,
+   0
+  ],
+  "oreilles-lapin": [
+   210,
+   -26,
+   183,
+   0
+  ],
+  "panier-oeufs": [
+   334,
+   324,
+   113,
+   0
+  ],
+  "seau-pelle": [
+   323,
+   324,
+   89,
+   0
+  ]
+ },
+ "lycee-gothique-f/reflexion": {
+  "arrosoir": [
+   356,
+   324,
+   154,
+   0
+  ],
+  "bonhomme-neige": [
+   328,
+   324,
+   99,
+   0
+  ],
+  "bonnet-laine": [
+   202,
+   -31,
+   180,
+   0
+  ],
+  "bonnet-noel": [
+   202,
+   -15,
+   180,
+   0
+  ],
+  "cadeau": [
+   335,
+   324,
+   112,
+   0
+  ],
+  "chapeau-paille": [
+   202,
+   -9,
+   180,
+   0
+  ],
+  "chapeau-sorciere": [
+   202,
+   -21,
+   180,
+   0
+  ],
+  "citrouille": [
+   337,
+   324,
+   116,
+   0
+  ],
+  "couronne-feuilles": [
+   202,
+   0,
+   180,
+   0
+  ],
+  "couronne-fleurs": [
+   202,
+   -7,
+   180,
+   0
+  ],
+  "crayon": [
+   299,
+   324,
+   40,
+   0
+  ],
+  "feuilles": [
+   356,
+   334,
+   154,
+   0
+  ],
+  "oreilles-lapin": [
+   202,
+   -33,
+   180,
+   0
+  ],
+  "panier-oeufs": [
+   335,
+   324,
+   113,
+   0
+  ],
+  "seau-pelle": [
+   324,
+   324,
+   89,
+   0
+  ]
+ },
  "lycee-gothique-m/accueil": {
   "arrosoir": [
    344,
@@ -1471,6 +2759,190 @@
    0
   ]
  },
+ "lycee-gothique-m/encouragement": {
+  "arrosoir": [
+   341,
+   321,
+   154,
+   0
+  ],
+  "bonhomme-neige": [
+   313,
+   321,
+   98,
+   0
+  ],
+  "bonnet-laine": [
+   162,
+   23,
+   133,
+   0
+  ],
+  "bonnet-noel": [
+   162,
+   35,
+   133,
+   0
+  ],
+  "cadeau": [
+   320,
+   321,
+   112,
+   0
+  ],
+  "chapeau-paille": [
+   162,
+   39,
+   133,
+   0
+  ],
+  "chapeau-sorciere": [
+   162,
+   31,
+   133,
+   0
+  ],
+  "citrouille": [
+   321,
+   321,
+   115,
+   0
+  ],
+  "couronne-feuilles": [
+   162,
+   46,
+   133,
+   0
+  ],
+  "couronne-fleurs": [
+   162,
+   41,
+   133,
+   0
+  ],
+  "crayon": [
+   284,
+   321,
+   40,
+   0
+  ],
+  "feuilles": [
+   341,
+   331,
+   154,
+   0
+  ],
+  "oreilles-lapin": [
+   162,
+   21,
+   133,
+   0
+  ],
+  "panier-oeufs": [
+   320,
+   321,
+   112,
+   0
+  ],
+  "seau-pelle": [
+   308,
+   321,
+   89,
+   0
+  ]
+ },
+ "lycee-gothique-m/reflexion": {
+  "arrosoir": [
+   406,
+   321,
+   154,
+   0
+  ],
+  "bonhomme-neige": [
+   378,
+   321,
+   98,
+   0
+  ],
+  "bonnet-laine": [
+   194,
+   22,
+   136,
+   0
+  ],
+  "bonnet-noel": [
+   194,
+   34,
+   136,
+   0
+  ],
+  "cadeau": [
+   385,
+   321,
+   112,
+   0
+  ],
+  "chapeau-paille": [
+   194,
+   39,
+   136,
+   0
+  ],
+  "chapeau-sorciere": [
+   194,
+   30,
+   136,
+   0
+  ],
+  "citrouille": [
+   386,
+   321,
+   115,
+   0
+  ],
+  "couronne-feuilles": [
+   194,
+   46,
+   136,
+   0
+  ],
+  "couronne-fleurs": [
+   194,
+   41,
+   136,
+   0
+  ],
+  "crayon": [
+   349,
+   321,
+   40,
+   0
+  ],
+  "feuilles": [
+   406,
+   331,
+   154,
+   0
+  ],
+  "oreilles-lapin": [
+   194,
+   20,
+   136,
+   0
+  ],
+  "panier-oeufs": [
+   385,
+   321,
+   112,
+   0
+  ],
+  "seau-pelle": [
+   373,
+   321,
+   89,
+   0
+  ]
+ },
  "parent-f/accueil": {
   "arrosoir": [
    331,
@@ -1650,6 +3122,190 @@
   ],
   "seau-pelle": [
    292,
+   324,
+   90,
+   0
+  ]
+ },
+ "parent-f/encouragement": {
+  "arrosoir": [
+   357,
+   324,
+   154,
+   0
+  ],
+  "bonhomme-neige": [
+   329,
+   324,
+   99,
+   0
+  ],
+  "bonnet-laine": [
+   220,
+   -31,
+   198,
+   0
+  ],
+  "bonnet-noel": [
+   220,
+   -13,
+   198,
+   0
+  ],
+  "cadeau": [
+   336,
+   324,
+   112,
+   0
+  ],
+  "chapeau-paille": [
+   220,
+   -6,
+   198,
+   0
+  ],
+  "chapeau-sorciere": [
+   220,
+   -19,
+   198,
+   0
+  ],
+  "citrouille": [
+   338,
+   324,
+   116,
+   0
+  ],
+  "couronne-feuilles": [
+   220,
+   4,
+   198,
+   0
+  ],
+  "couronne-fleurs": [
+   220,
+   -4,
+   198,
+   0
+  ],
+  "crayon": [
+   300,
+   324,
+   40,
+   0
+  ],
+  "feuilles": [
+   357,
+   334,
+   154,
+   0
+  ],
+  "oreilles-lapin": [
+   220,
+   -33,
+   198,
+   0
+  ],
+  "panier-oeufs": [
+   336,
+   324,
+   113,
+   0
+  ],
+  "seau-pelle": [
+   325,
+   324,
+   89,
+   0
+  ]
+ },
+ "parent-f/reflexion": {
+  "arrosoir": [
+   354,
+   324,
+   154,
+   0
+  ],
+  "bonhomme-neige": [
+   327,
+   324,
+   99,
+   0
+  ],
+  "bonnet-laine": [
+   214,
+   -26,
+   161,
+   0
+  ],
+  "bonnet-noel": [
+   214,
+   -11,
+   161,
+   0
+  ],
+  "cadeau": [
+   333,
+   324,
+   113,
+   0
+  ],
+  "chapeau-paille": [
+   214,
+   -6,
+   161,
+   0
+  ],
+  "chapeau-sorciere": [
+   214,
+   -16,
+   161,
+   0
+  ],
+  "citrouille": [
+   335,
+   324,
+   116,
+   0
+  ],
+  "couronne-feuilles": [
+   214,
+   2,
+   161,
+   0
+  ],
+  "couronne-fleurs": [
+   214,
+   -4,
+   161,
+   0
+  ],
+  "crayon": [
+   297,
+   324,
+   40,
+   0
+  ],
+  "feuilles": [
+   354,
+   334,
+   154,
+   0
+  ],
+  "oreilles-lapin": [
+   214,
+   -28,
+   161,
+   0
+  ],
+  "panier-oeufs": [
+   334,
+   324,
+   113,
+   0
+  ],
+  "seau-pelle": [
+   322,
    324,
    90,
    0
@@ -1839,6 +3495,190 @@
    0
   ]
  },
+ "parent-m/encouragement": {
+  "arrosoir": [
+   401,
+   322,
+   153,
+   0
+  ],
+  "bonhomme-neige": [
+   373,
+   322,
+   98,
+   0
+  ],
+  "bonnet-laine": [
+   192,
+   23,
+   133,
+   0
+  ],
+  "bonnet-noel": [
+   192,
+   35,
+   133,
+   0
+  ],
+  "cadeau": [
+   380,
+   322,
+   111,
+   0
+  ],
+  "chapeau-paille": [
+   192,
+   39,
+   133,
+   0
+  ],
+  "chapeau-sorciere": [
+   192,
+   31,
+   133,
+   0
+  ],
+  "citrouille": [
+   381,
+   322,
+   114,
+   0
+  ],
+  "couronne-feuilles": [
+   192,
+   46,
+   133,
+   0
+  ],
+  "couronne-fleurs": [
+   192,
+   41,
+   133,
+   0
+  ],
+  "crayon": [
+   344,
+   322,
+   40,
+   0
+  ],
+  "feuilles": [
+   401,
+   331,
+   154,
+   0
+  ],
+  "oreilles-lapin": [
+   192,
+   21,
+   133,
+   0
+  ],
+  "panier-oeufs": [
+   380,
+   322,
+   111,
+   0
+  ],
+  "seau-pelle": [
+   368,
+   322,
+   88,
+   0
+  ]
+ },
+ "parent-m/reflexion": {
+  "arrosoir": [
+   413,
+   321,
+   154,
+   0
+  ],
+  "bonhomme-neige": [
+   385,
+   321,
+   98,
+   0
+  ],
+  "bonnet-laine": [
+   172,
+   23,
+   136,
+   0
+  ],
+  "bonnet-noel": [
+   172,
+   35,
+   136,
+   0
+  ],
+  "cadeau": [
+   392,
+   321,
+   111,
+   0
+  ],
+  "chapeau-paille": [
+   172,
+   40,
+   136,
+   0
+  ],
+  "chapeau-sorciere": [
+   172,
+   31,
+   136,
+   0
+  ],
+  "citrouille": [
+   393,
+   321,
+   115,
+   0
+  ],
+  "couronne-feuilles": [
+   172,
+   47,
+   136,
+   0
+  ],
+  "couronne-fleurs": [
+   172,
+   42,
+   136,
+   0
+  ],
+  "crayon": [
+   356,
+   321,
+   40,
+   0
+  ],
+  "feuilles": [
+   413,
+   331,
+   154,
+   0
+  ],
+  "oreilles-lapin": [
+   172,
+   21,
+   136,
+   0
+  ],
+  "panier-oeufs": [
+   392,
+   321,
+   112,
+   0
+  ],
+  "seau-pelle": [
+   380,
+   321,
+   88,
+   0
+  ]
+ },
  "petits-f/accueil": {
   "arrosoir": [
    309,
@@ -2018,6 +3858,190 @@
   ],
   "seau-pelle": [
    359,
+   324,
+   90,
+   0
+  ]
+ },
+ "petits-f/encouragement": {
+  "arrosoir": [
+   332,
+   324,
+   154,
+   0
+  ],
+  "bonhomme-neige": [
+   305,
+   324,
+   99,
+   0
+  ],
+  "bonnet-laine": [
+   160,
+   4,
+   76,
+   0
+  ],
+  "bonnet-noel": [
+   160,
+   11,
+   76,
+   0
+  ],
+  "cadeau": [
+   311,
+   324,
+   113,
+   0
+  ],
+  "chapeau-paille": [
+   160,
+   13,
+   76,
+   0
+  ],
+  "chapeau-sorciere": [
+   160,
+   8,
+   76,
+   0
+  ],
+  "citrouille": [
+   313,
+   324,
+   116,
+   0
+  ],
+  "couronne-feuilles": [
+   160,
+   17,
+   76,
+   0
+  ],
+  "couronne-fleurs": [
+   160,
+   14,
+   76,
+   0
+  ],
+  "crayon": [
+   275,
+   324,
+   40,
+   0
+  ],
+  "feuilles": [
+   332,
+   334,
+   154,
+   0
+  ],
+  "oreilles-lapin": [
+   160,
+   3,
+   76,
+   0
+  ],
+  "panier-oeufs": [
+   312,
+   324,
+   113,
+   0
+  ],
+  "seau-pelle": [
+   300,
+   324,
+   90,
+   0
+  ]
+ },
+ "petits-f/reflexion": {
+  "arrosoir": [
+   350,
+   324,
+   154,
+   0
+  ],
+  "bonhomme-neige": [
+   323,
+   324,
+   99,
+   0
+  ],
+  "bonnet-laine": [
+   162,
+   3,
+   77,
+   0
+  ],
+  "bonnet-noel": [
+   162,
+   10,
+   77,
+   0
+  ],
+  "cadeau": [
+   329,
+   324,
+   113,
+   0
+  ],
+  "chapeau-paille": [
+   162,
+   13,
+   77,
+   0
+  ],
+  "chapeau-sorciere": [
+   162,
+   8,
+   77,
+   0
+  ],
+  "citrouille": [
+   331,
+   324,
+   116,
+   0
+  ],
+  "couronne-feuilles": [
+   162,
+   17,
+   77,
+   0
+  ],
+  "couronne-fleurs": [
+   162,
+   14,
+   77,
+   0
+  ],
+  "crayon": [
+   293,
+   324,
+   40,
+   0
+  ],
+  "feuilles": [
+   350,
+   334,
+   154,
+   0
+  ],
+  "oreilles-lapin": [
+   162,
+   2,
+   77,
+   0
+  ],
+  "panier-oeufs": [
+   330,
+   324,
+   113,
+   0
+  ],
+  "seau-pelle": [
+   318,
    324,
    90,
    0
@@ -2204,6 +4228,190 @@
    313,
    324,
    90,
+   0
+  ]
+ },
+ "petits-m/encouragement": {
+  "arrosoir": [
+   371,
+   319,
+   151,
+   0
+  ],
+  "bonhomme-neige": [
+   344,
+   319,
+   96,
+   0
+  ],
+  "bonnet-laine": [
+   166,
+   16,
+   158,
+   0
+  ],
+  "bonnet-noel": [
+   166,
+   31,
+   158,
+   0
+  ],
+  "cadeau": [
+   351,
+   319,
+   109,
+   0
+  ],
+  "chapeau-paille": [
+   166,
+   36,
+   158,
+   0
+  ],
+  "chapeau-sorciere": [
+   166,
+   25,
+   158,
+   0
+  ],
+  "citrouille": [
+   352,
+   319,
+   112,
+   0
+  ],
+  "couronne-feuilles": [
+   166,
+   44,
+   158,
+   0
+  ],
+  "couronne-fleurs": [
+   166,
+   38,
+   158,
+   0
+  ],
+  "crayon": [
+   316,
+   319,
+   39,
+   0
+  ],
+  "feuilles": [
+   373,
+   328,
+   154,
+   0
+  ],
+  "oreilles-lapin": [
+   166,
+   14,
+   158,
+   0
+  ],
+  "panier-oeufs": [
+   351,
+   319,
+   110,
+   0
+  ],
+  "seau-pelle": [
+   339,
+   319,
+   87,
+   0
+  ]
+ },
+ "petits-m/reflexion": {
+  "arrosoir": [
+   410,
+   319,
+   151,
+   0
+  ],
+  "bonhomme-neige": [
+   383,
+   319,
+   96,
+   0
+  ],
+  "bonnet-laine": [
+   174,
+   13,
+   170,
+   0
+  ],
+  "bonnet-noel": [
+   174,
+   29,
+   170,
+   0
+  ],
+  "cadeau": [
+   390,
+   319,
+   109,
+   0
+  ],
+  "chapeau-paille": [
+   174,
+   34,
+   170,
+   0
+  ],
+  "chapeau-sorciere": [
+   174,
+   23,
+   170,
+   0
+  ],
+  "citrouille": [
+   391,
+   319,
+   112,
+   0
+  ],
+  "couronne-feuilles": [
+   174,
+   43,
+   170,
+   0
+  ],
+  "couronne-fleurs": [
+   174,
+   37,
+   170,
+   0
+  ],
+  "crayon": [
+   355,
+   319,
+   39,
+   0
+  ],
+  "feuilles": [
+   412,
+   328,
+   154,
+   0
+  ],
+  "oreilles-lapin": [
+   174,
+   11,
+   170,
+   0
+  ],
+  "panier-oeufs": [
+   390,
+   319,
+   110,
+   0
+  ],
+  "seau-pelle": [
+   378,
+   319,
+   87,
    0
   ]
  }

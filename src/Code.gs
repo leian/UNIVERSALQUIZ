@@ -1419,7 +1419,7 @@ function styleSaison_(cfg, page) {
   const cle = th + (cfg.genreEffectif === 'f' || cfg.genreEffectif === 'm' ? '-' + cfg.genreEffectif : '');
   if ((SAISONS_THEMES[cle] || []).indexOf(cfg.saison) < 0) return '';
   const base = 'https:\/\/leian.github.io/UNIVERSALQUIZ/themes/saisons/' + cfg.saison + '-' + cle + '/';
-  return 'html body .m-accueil{background-image:url("' + base + 'accueil.webp")!important}html body .m-bravo{background-image:url("' + base + 'bravo.webp")!important}';
+  return ['accueil', 'bravo', 'encouragement', 'reflexion'].map(function (p) { return 'html body .m-' + p + '{background-image:url("' + base + p + '.webp")!important}'; }).join('');
 }
 const SAISONS_GENRE = { f: ['noel', 'hiver', 'paques', 'printemps', 'ete', 'rentree', 'automne', 'halloween'], m: ['noel', 'hiver', 'paques', 'printemps', 'ete', 'rentree', 'automne', 'halloween'] };
 const GENRES_DESSINES = DESSINS_GENRE.f.concat(DESSINS_GENRE.m.filter(t => DESSINS_GENRE.f.indexOf(t) < 0));   // thèmes où le réglage est proposé

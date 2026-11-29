@@ -4,7 +4,7 @@
   python3 outils/saisons.py planche <accessoires.png>   découpe la planche 4×4 de ChatGPT (ordre du catalogue)
                                                         → docs/themes/accessoires-saison/<id>.png, puis compose
   python3 outils/saisons.py composer                    recalcule les places automatiques (auto.json) et refait
-                                                        docs/themes/saisons/<saison>-<thème>-<f|m>/{accueil,bravo}.webp
+                                                        docs/themes/saisons/<saison>-<thème>-<f|m>/{accueil,bravo,encouragement,reflexion}.webp
                                                         pour chaque saison dont tous les accessoires existent ;
                                                         met à jour DESSINS_PRETS_.saisons de src/Code.gs
 
@@ -28,7 +28,7 @@ dp = import_module('decouper-planche')
 T = os.path.join(RACINE, 'docs', 'themes')
 ACC = os.path.join(T, 'accessoires-saison')
 THEMES = ['petits', 'lecteurs', 'explorateurs', 'college', 'lycee-gothique', 'parent']
-POSES = ['accueil', 'bravo']
+POSES = ['accueil', 'bravo', 'encouragement', 'reflexion']
 CASE = 384
 MOTIF = re.compile(r'^const DESSINS_PRETS_ = (\{.*\});$', re.M)
 
@@ -133,7 +133,7 @@ def composer():
     for k, ss in faites.items():
         l = d['saisons'].setdefault(k, [])
         for s, poses in ss.items():
-            if set(POSES) <= poses and s not in l: l.append(s)
+            if {'accueil', 'bravo'} <= poses and s not in l: l.append(s)
         ordre = [x for x in dict.fromkeys(a['saison'] for a in cat)]
         l.sort(key=lambda s: ordre.index(s) if s in ordre else 99)
     if json.dumps(d, sort_keys=True) != avant:

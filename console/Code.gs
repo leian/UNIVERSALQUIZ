@@ -439,15 +439,20 @@ function apiSaisonsDonnees() {
 function apiSaisonsEnregistrer(cle, places) {
   exiger_();
   if (!PropertiesService.getScriptProperties().getProperty('GITHUB_JETON')) return { erreur: 'Ajoute d\'abord le jeton GitHub (onglet Réglages).' };
-  if (!/^[a-z-]+-[fm]\/(accueil|bravo)$/.test(String(cle))) return { erreur: 'Mascotte inconnue.' };
+  /* cle seule + places, ou { cle: places, … } pour enregistrer plusieurs images en une fois (un seul commit) */
+  const lot = typeof cle === 'object' && cle ? cle : {}; if (typeof cle === 'string') lot[cle] = places;
+  const cles = Object.keys(lot);
+  if (!cles.length || cles.some(function (k) { return !/^[a-z-]+-[fm]\/(accueil|bravo|encouragement|reflexion)$/.test(k); })) return { erreur: 'Mascotte inconnue.' };
   const f = lireFichier_(DOS_ACC_ + 'reglages.json'), reg = f ? JSON.parse(f.texte) : {};
-  const propre = {};
-  Object.keys(places || {}).forEach(function (id) {
-    const p = places[id];
-    if (/^[a-z-]{2,30}$/.test(id) && Array.isArray(p) && p.length === 4 && p.every(function (v) { return typeof v === 'number' && isFinite(v) && Math.abs(v) < 2000; })) propre[id] = p.map(function (v) { return Math.round(v); });
+  cles.forEach(function (k) {
+    const propre = {};
+    Object.keys(lot[k] || {}).forEach(function (id) {
+      const p = lot[k][id];
+      if (/^[a-z-]{2,30}$/.test(id) && Array.isArray(p) && p.length === 4 && p.every(function (v) { return typeof v === 'number' && isFinite(v) && Math.abs(v) < 2000; })) propre[id] = p.map(function (v) { return Math.round(v); });
+    });
+    if (Object.keys(propre).length) reg[k] = propre; else delete reg[k];
   });
-  if (Object.keys(propre).length) reg[cle] = propre; else delete reg[cle];
-  ecrireFichier_(DOS_ACC_ + 'reglages.json', jsonJoli_(reg), f && f.sha, 'Saisons : placement corrigé (' + cle + ')');
+  ecrireFichier_(DOS_ACC_ + 'reglages.json', jsonJoli_(reg), f && f.sha, 'Saisons : placement corrigé (' + cles.join(', ') + ')');
   return { ok: true, reglages: reg };
 }
 
@@ -1018,7 +1023,9 @@ function client_() {
         return '<img data-acc="' + i + '" src="' + esc(IMG + 'accessoires-saison/' + a.id + '.png?v=' + SA.v) + '" alt="" draggable="false" style="position:absolute;left:' + p[0] * E + 'px;top:' + (HAUT + p[1]) * E + 'px;width:' + p[2] * E + 'px;transform:translate(-50%,-50%) rotate(' + p[3] + 'deg);' + (edit ? (i === SA.sel ? 'outline:2px dashed var(--rouge);cursor:move' : 'opacity:.85;pointer-events:none') : 'pointer-events:none') + '">';
       }).join('') + '</div>';
   }
+  document.addEventListener('keydown', function (e) { if (SA.touche) SA.touche(e); });
   function vueSaisons(c) {
+    SA.touche = null;
     if (!SA.d) { c.innerHTML = MSG + '<div class="box"><p class="petit">Lecture des accessoires sur GitHub…</p></div>'; appel('apiSaisonsDonnees', [], function (d) { SA.d = d; vueSaisons(c); }); return; }
     var d = SA.d, cat = d.catalogue.accessoires, acc = cat.filter(function (a) { return a.saison === SA.saison; });
     var manque = cat.filter(function (a) { return d.dispo.indexOf(a.id) < 0; });
@@ -1036,15 +1043,15 @@ function client_() {
       '<p class="petit">Dans ChatGPT (Projet « SoccaQuiz mascottes ») : joins <a href="' + esc(IMG + 'lecteurs-f/accueil.webp') + '" target="_blank" rel="noopener" download>cette mascotte</a> (pour le style) et colle ce prompt. Enregistre l\'image sous <code>accessoires-saison.png</code> et donne-la à Claude.</p>' + zone('sa-prompt', prompt, 8) +
       '<div class="actions"><button type="button" class="btn principal" id="sa-copier">' + I('upload') + ' Copier le prompt</button> <button type="button" class="btn" id="sa-copier-claude">' + I('upload') + ' Copier le message pour Claude</button> <span id="sa-copie" class="petit" role="status"></span></div></details></div>' +
       '<div class="box"><h3>2. Vérifier et corriger</h3><div class="chiffres" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">' +
-      '<label>Saison<br>' + sel('sa-saison', SA_SAISONS, SA.saison) + '</label><label>Allure<br>' + sel('sa-allure', [['f', 'Au féminin'], ['m', 'Au masculin']], SA.allure) + '</label><label>Image<br>' + sel('sa-pose', [['accueil', 'Accueil'], ['bravo', 'Bravo']], SA.pose) + '</label></div>' +
+      '<label>Saison<br>' + sel('sa-saison', SA_SAISONS, SA.saison) + '</label><label>Allure<br>' + sel('sa-allure', [['f', 'Au féminin'], ['m', 'Au masculin']], SA.allure) + '</label><label>Image<br>' + sel('sa-pose', [['accueil', 'Accueil'], ['bravo', 'Bravo'], ['encouragement', 'Encouragement'], ['reflexion', 'Réflexion']], SA.pose) + '</label></div>' +
       (acc.some(function (x) { return d.dispo.indexOf(x.id) < 0; }) ? '<p class="petit">⚠️ Il manque des accessoires de cette saison : elle n\'apparaîtra pas sur le site tant qu\'ils ne sont pas dessinés.</p>' : '') +
       '<p class="petit">Touche une mascotte pour corriger ses accessoires.</p><div style="display:flex;flex-wrap:wrap;gap:8px">' + SA_THEMES.map(function (t) { return '<div style="text-align:center' + (t[0] === SA.theme ? ';outline:3px solid var(--rouge);border-radius:12px' : '') + '">' + saScene(t[0], .36, HAUT, false) + '<span class="petit">' + t[1] + (d.reglages[t[0] + '-' + SA.allure + '/' + SA.pose] ? ' ✎' : '') + '</span></div>'; }).join('') + '</div>' +
       (a ? '<h3>' + esc(SA_THEMES.filter(function (t) { return t[0] === SA.theme; })[0][1]) + ' — ' + esc(SA.pose) + '</h3>' +
         '<div class="actions">' + acc.map(function (x, i) { var q = saPlace(cleSel, x.id), vu = !q || q[2] > 0; return '<span style="display:inline-flex;align-items:center;gap:4px;margin-right:10px"><input type="checkbox" data-sa-vu="' + i + '"' + (vu ? ' checked' : '') + ' title="Afficher cet accessoire sur cette image"><button type="button" class="btn' + (i === SA.sel ? ' principal' : '') + '" data-sa-acc="' + i + '"' + (vu ? '' : ' style="text-decoration:line-through;opacity:.6"') + '>' + esc(x.nom.split(' ').slice(0, 3).join(' ')) + '</button></span>'; }).join('') + '</div><p class="petit">Case décochée = accessoire retiré de cette image (pense à enregistrer).</p>' +
         '<div style="margin:8px auto;width:' + 384 * E + 'px">' + saScene(SA.theme, E, HAUT, true) + '</div>' +
         (p && p[2] > 0 ? '<div class="chiffres" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"><label>Taille : <b id="sa-tv">' + p[2] + '</b><br><input type="range" id="sa-taille" min="20" max="380" value="' + p[2] + '"></label><label>Rotation : <b id="sa-rv">' + p[3] + '°</b><br><input type="range" id="sa-rot" min="-45" max="45" value="' + p[3] + '"></label></div>' +
-          '<p class="petit">Fais glisser l\'accessoire encadré pour le déplacer. ' + (corrige ? 'Placement corrigé à la main.' : 'Placement automatique.') + '</p>' : '<p class="petit">' + (p ? 'Accessoire retiré de cette image : coche sa case pour le remettre.' : 'Accessoire pas encore dessiné.') + '</p>') +
-        '<div class="actions"><button type="button" class="btn principal" id="sa-enreg">' + I('upload') + ' Enregistrer cette mascotte</button> <button type="button" class="btn" id="sa-auto">Remettre la place automatique</button>' + (SA.pose === 'accueil' ? ' <button type="button" class="btn" id="sa-dupl">Copier ces places sur le Bravo</button>' : '') + ' <span id="sa-etat" class="petit" role="status"></span></div>' : '') + '</div>';
+          '<p class="petit">Fais glisser l\'accessoire encadré pour le déplacer, ou utilise les flèches du clavier (Maj + flèche : 10 fois plus loin). ' + (corrige ? 'Placement corrigé à la main.' : 'Placement automatique.') + '</p>' : '<p class="petit">' + (p ? 'Accessoire retiré de cette image : coche sa case pour le remettre.' : 'Accessoire pas encore dessiné.') + '</p>') +
+        '<div class="actions"><button type="button" class="btn principal" id="sa-enreg">' + I('upload') + ' Enregistrer cette mascotte</button> <button type="button" class="btn" id="sa-auto">Remettre la place automatique</button>' + ' <button type="button" class="btn" id="sa-dupl">Copier ces places sur les 3 autres images</button>' + ' <span id="sa-etat" class="petit" role="status"></span></div>' : '') + '</div>';
     var copier = function (t, ok) { var x = document.createElement('textarea'); x.value = t; x.style.position = 'fixed'; x.style.opacity = '0'; document.body.appendChild(x); x.select(); var r = false; try { r = document.execCommand('copy'); } catch (e) {} x.remove(); if (!r && navigator.clipboard) navigator.clipboard.writeText(t).then(ok); else if (r) ok(); };
     $('sa-copier').onclick = function () { copier(prompt, function () { $('sa-copie').textContent = '✅ Prompt copié'; }); };
     $('sa-copier-claude').onclick = function () { copier(msgClaude, function () { $('sa-copie').textContent = '✅ Message copié'; }); };
@@ -1058,12 +1065,11 @@ function client_() {
       var x = acc[+k.getAttribute('data-sa-vu')], r = reg(); if (!r[x.id]) return;
       r[x.id][2] = (k.checked ? 1 : -1) * Math.abs(r[x.id][2] || 100); SA.sel = +k.getAttribute('data-sa-vu'); vueSaisons(c); $('sa-etat').textContent = 'Modifié : pense à enregistrer.'; }; });
     if ($('sa-dupl')) $('sa-dupl').onclick = function () {
-      var b = this, cleB = SA.theme + '-' + SA.allure + '/bravo', places = {};
+      var b = this, places = {}, lot = {};
       acc.forEach(function (x) { var q = saPlace(cleSel, x.id); if (q) places[x.id] = q.slice(); });
-      b.disabled = true; $('sa-etat').textContent = 'Enregistrement de l\'Accueil et du Bravo…';
-      appel('apiSaisonsEnregistrer', [cleSel, d.reglages[cleSel] || null], function () {
-        appel('apiSaisonsEnregistrer', [cleB, places], function (r) { d.reglages = r.reglages; b.disabled = false; $('sa-etat').textContent = '✅ Places de l\'Accueil copiées sur le Bravo et enregistrées : GitHub refait les images d\'ici 2 à 3 minutes.'; }, function (m) { b.disabled = false; $('sa-etat').textContent = ''; erreur(m); });
-      }, function (m) { b.disabled = false; $('sa-etat').textContent = ''; erreur(m); });
+      ['accueil', 'bravo', 'encouragement', 'reflexion'].forEach(function (p) { var k = SA.theme + '-' + SA.allure + '/' + p; lot[k] = Object.assign({}, d.reglages[k] || {}, JSON.parse(JSON.stringify(places))); });
+      b.disabled = true; $('sa-etat').textContent = 'Enregistrement des 4 images…';
+      appel('apiSaisonsEnregistrer', [lot], function (r) { d.reglages = r.reglages; b.disabled = false; $('sa-etat').textContent = '✅ Places copiées sur les 4 images (Accueil, Bravo, Encouragement, Réflexion) et enregistrées : GitHub refait les images d\'ici 2 à 3 minutes.'; }, function (m) { b.disabled = false; $('sa-etat').textContent = ''; erreur(m); });
     };
     $('sa-enreg').onclick = function () {
       var b = this; b.disabled = true; $('sa-etat').textContent = 'Enregistrement…';
@@ -1078,6 +1084,13 @@ function client_() {
     el.addEventListener('pointerdown', function (e) { e.preventDefault(); el.setPointerCapture(e.pointerId); depart = { x: e.clientX, y: e.clientY, p: saPlace(cleSel, a.id).slice() }; });
     el.addEventListener('pointermove', function (e) { if (!depart) return; var r = reg(); r[a.id][0] = Math.round(depart.p[0] + (e.clientX - depart.x) / E); r[a.id][1] = Math.round(depart.p[1] + (e.clientY - depart.y) / E); maj(); });
     el.addEventListener('pointerup', function () { depart = null; $('sa-etat').textContent = 'Modifié : pense à enregistrer.'; });
+    /* flèches du clavier : 1 pixel (10 avec Maj) ; ignorées dans un champ, une liste ou un curseur */
+    SA.touche = function (e) {
+      var dir = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+      if (!dir || !document.body.contains(el) || /^(INPUT|SELECT|TEXTAREA)$/.test((e.target && e.target.tagName) || '')) return;
+      e.preventDefault(); var r = reg(), pas = e.shiftKey ? 10 : 1;
+      r[a.id][0] += dir[0] * pas; r[a.id][1] += dir[1] * pas; maj(); $('sa-etat').textContent = 'Modifié : pense à enregistrer.';
+    };
   }
 
   function vueMascottesImage(c) {
