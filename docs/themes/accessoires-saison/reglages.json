@@ -40,5 +40,19 @@
       149,
       -18
     ]
+  },
+  "parent-f/accueil": {
+    "bonhomme-neige": [
+      304,
+      324,
+      99,
+      0
+    ],
+    "bonnet-laine": [
+      184,
+      -27,
+      155,
+      -17
+    ]
   }
 }
