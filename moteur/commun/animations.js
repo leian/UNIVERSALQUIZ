@@ -167,7 +167,8 @@
     const p = E.gagnees[Math.floor(Math.random() * E.gagnees.length)];
     const comp = document.querySelector('.q-compagnon .compagnon');
     if (comp) {
-      comp.style.backgroundImage = 'url("' + p.src + '")';
+      // !important : le costume de saison (styleSaison_ du serveur) remplace sinon la bande, étirée sur 6 images
+      comp.style.setProperty('background-image', 'url("' + p.src + '")', 'important');
       comp.classList.add('fx-pose-en-cours');
       defiler(comp, 2);                                  // reste ensuite sur la 1re image de la posture
       return true;
