@@ -312,16 +312,34 @@
     ]
   },
   "petits-f/bravo": {
+    "bonhomme-neige": [
+      332,
+      324,
+      99,
+      0
+    ],
+    "chapeau-sorciere": [
+      166,
+      0,
+      219,
+      -6
+    ],
+    "bonnet-noel": [
+      189,
+      19,
+      181,
+      -3
+    ],
     "cadeau": [
       338,
       324,
       113,
       0
     ],
-    "bonhomme-neige": [
-      332,
+    "citrouille": [
+      372,
       324,
-      99,
+      116,
       0
     ],
     "bonnet-laine": [
@@ -329,12 +347,6 @@
       -1,
       114,
       -5
-    ],
-    "bonnet-noel": [
-      189,
-      19,
-      181,
-      -3
     ]
   },
   "lecteurs-f/bravo": {
