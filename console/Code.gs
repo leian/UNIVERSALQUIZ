@@ -1051,7 +1051,7 @@ function client_() {
         '<div style="margin:8px auto;width:' + 384 * E + 'px">' + saScene(SA.theme, E, HAUT, true) + '</div>' +
         (p && p[2] > 0 ? '<div class="chiffres" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"><label>Taille : <b id="sa-tv">' + p[2] + '</b><br><input type="range" id="sa-taille" min="20" max="380" value="' + p[2] + '"></label><label>Rotation : <b id="sa-rv">' + p[3] + '°</b><br><input type="range" id="sa-rot" min="-45" max="45" value="' + p[3] + '"></label></div>' +
           '<p class="petit">Fais glisser l\'accessoire encadré pour le déplacer, ou utilise les flèches du clavier (Maj + flèche : 10 fois plus loin). ' + (corrige ? 'Placement corrigé à la main.' : 'Placement automatique.') + '</p>' : '<p class="petit">' + (p ? 'Accessoire retiré de cette image : coche sa case pour le remettre.' : 'Accessoire pas encore dessiné.') + '</p>') +
-        '<div class="actions"><button type="button" class="btn principal" id="sa-enreg">' + I('upload') + ' Enregistrer cette mascotte</button> <button type="button" class="btn" id="sa-auto">Remettre la place automatique</button>' + ' <button type="button" class="btn" id="sa-dupl">Copier ces places sur les 3 autres images</button>' + ' <span id="sa-etat" class="petit" role="status"></span></div>' : '') + '</div>';
+        '<div class="actions"><button type="button" class="btn principal" id="sa-enreg">' + I('upload') + ' Enregistrer cette mascotte</button> <button type="button" class="btn" id="sa-auto">Remettre la place automatique</button>' + ' <button type="button" class="btn" id="sa-dupl">Copier ces places sur les 3 autres images</button> <button type="button" class="btn" id="sa-serie">Copier sur toute la série (' + (SA.allure === 'f' ? 'féminin' : 'masculin') + ' – ' + esc(SA_SAISONS.filter(function (x) { return x[0] === SA.saison; })[0][1]) + ')</button>' + ' <span id="sa-etat" class="petit" role="status"></span></div>' : '') + '</div>';
     var copier = function (t, ok) { var x = document.createElement('textarea'); x.value = t; x.style.position = 'fixed'; x.style.opacity = '0'; document.body.appendChild(x); x.select(); var r = false; try { r = document.execCommand('copy'); } catch (e) {} x.remove(); if (!r && navigator.clipboard) navigator.clipboard.writeText(t).then(ok); else if (r) ok(); };
     $('sa-copier').onclick = function () { copier(prompt, function () { $('sa-copie').textContent = '✅ Prompt copié'; }); };
     $('sa-copier-claude').onclick = function () { copier(msgClaude, function () { $('sa-copie').textContent = '✅ Message copié'; }); };
@@ -1070,6 +1070,24 @@ function client_() {
       ['accueil', 'bravo', 'encouragement', 'reflexion'].forEach(function (p) { var k = SA.theme + '-' + SA.allure + '/' + p; lot[k] = Object.assign({}, d.reglages[k] || {}, JSON.parse(JSON.stringify(places))); });
       b.disabled = true; $('sa-etat').textContent = 'Enregistrement des 4 images…';
       appel('apiSaisonsEnregistrer', [lot], function (r) { d.reglages = r.reglages; b.disabled = false; $('sa-etat').textContent = '✅ Places copiées sur les 4 images (Accueil, Bravo, Encouragement, Réflexion) et enregistrées : GitHub refait les images d\'ici 2 à 3 minutes.'; }, function (m) { b.disabled = false; $('sa-etat').textContent = ''; erreur(m); });
+    };
+    /* toute la série = les 6 classes × 4 images de cette allure et de cette saison ; la correction est reportée
+       par rapport à la place automatique de chaque image (même décalage, même agrandissement, même rotation),
+       car la tête n'est pas au même endroit d'une mascotte à l'autre */
+    $('sa-serie').onclick = function () {
+      var b = this, lot = {}, n = 0;
+      SA_THEMES.forEach(function (t) { ['accueil', 'bravo', 'encouragement', 'reflexion'].forEach(function (p) {
+        var k = t[0] + '-' + SA.allure + '/' + p, cible = JSON.parse(JSON.stringify(d.reglages[k] || {}));
+        acc.forEach(function (x) {
+          var cur = saPlace(cleSel, x.id), a0 = (d.auto[cleSel] || {})[x.id], at = (d.auto[k] || {})[x.id];
+          if (!cur || !a0 || !at) return;
+          var r = at[2] / a0[2], w = Math.abs(cur[2]) / a0[2] * at[2];
+          cible[x.id] = k === cleSel ? cur.slice() : [at[0] + (cur[0] - a0[0]) * r, at[1] + (cur[1] - a0[1]) * r, (cur[2] < 0 ? -1 : 1) * w, cur[3]];
+        });
+        lot[k] = cible; n++;
+      }); });
+      b.disabled = true; $('sa-etat').textContent = 'Enregistrement des ' + n + ' images de la série…';
+      appel('apiSaisonsEnregistrer', [lot], function (r) { d.reglages = r.reglages; b.disabled = false; vueSaisons(c); $('sa-etat').textContent = '✅ Places reportées sur les ' + n + ' images de la série (6 classes × 4 images) et enregistrées : GitHub refait les images d\'ici 2 à 3 minutes. Vérifie les vignettes, puis corrige celles qui clochent.'; }, function (m) { b.disabled = false; $('sa-etat').textContent = ''; erreur(m); });
     };
     $('sa-enreg').onclick = function () {
       var b = this; b.disabled = true; $('sa-etat').textContent = 'Enregistrement…';
