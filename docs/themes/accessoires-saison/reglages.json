@@ -52,18 +52,6 @@
     ]
   },
   "college-f/accueil": {
-    "bonhomme-neige": [
-      332,
-      325,
-      99,
-      0
-    ],
-    "bonnet-laine": [
-      170,
-      -22,
-      149,
-      -18
-    ],
     "cadeau": [
       326,
       324,
@@ -71,10 +59,22 @@
       0
     ],
     "bonnet-noel": [
+      209,
+      -25,
       219,
-      -27,
-      203,
-      -3
+      -6
+    ],
+    "bonnet-laine": [
+      170,
+      -22,
+      149,
+      -18
+    ],
+    "bonhomme-neige": [
+      332,
+      325,
+      99,
+      0
     ]
   },
   "parent-f/accueil": {
