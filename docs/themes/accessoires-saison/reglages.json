@@ -52,29 +52,29 @@
     ]
   },
   "college-f/accueil": {
-    "bonnet-laine": [
-      170,
-      -22,
-      149,
-      -18
-    ],
-    "bonnet-noel": [
-      206,
-      -2,
-      153,
-      0
-    ],
     "cadeau": [
-      358,
+      307,
       324,
       113,
       0
+    ],
+    "bonnet-noel": [
+      194,
+      -21,
+      264,
+      -5
     ],
     "bonhomme-neige": [
       332,
       325,
       99,
       0
+    ],
+    "bonnet-laine": [
+      170,
+      -22,
+      149,
+      -18
     ]
   },
   "parent-f/accueil": {
@@ -373,16 +373,16 @@
   },
   "college-f/bravo": {
     "cadeau": [
-      348,
+      307,
       324,
       113,
       0
     ],
     "bonnet-noel": [
-      206,
-      -6,
-      142,
-      0
+      194,
+      -21,
+      264,
+      -5
     ]
   },
   "lycee-gothique-f/encouragement": {
@@ -443,10 +443,10 @@
   },
   "college-f/encouragement": {
     "bonnet-noel": [
-      213,
-      -14,
-      191,
-      0
+      194,
+      -21,
+      264,
+      -5
     ],
     "cadeau": [
       307,
@@ -554,17 +554,17 @@
     ]
   },
   "college-f/reflexion": {
-    "bonnet-noel": [
-      196,
-      11,
-      100,
-      0
-    ],
     "cadeau": [
-      288,
+      307,
       324,
       113,
       0
+    ],
+    "bonnet-noel": [
+      194,
+      -21,
+      264,
+      -5
     ]
   },
   "lycee-gothique-f/accueil": {
