@@ -794,5 +794,19 @@
       85,
       -2
     ]
+  },
+  "lycee-gothique-m/encouragement": {
+    "bonnet-noel": [
+      185,
+      29,
+      92,
+      -8
+    ],
+    "cadeau": [
+      306,
+      324,
+      113,
+      0
+    ]
   }
 }
