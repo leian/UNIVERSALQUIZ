@@ -104,29 +104,29 @@
     ]
   },
   "explorateurs-f/accueil": {
-    "bonhomme-neige": [
-      321,
-      324,
-      99,
-      0
-    ],
     "cadeau": [
       295,
       324,
       113,
       0
     ],
-    "bonnet-noel": [
-      197,
-      -15,
-      222,
-      -3
-    ],
     "bonnet-laine": [
       198,
       -29,
       168,
       0
+    ],
+    "bonhomme-neige": [
+      321,
+      324,
+      99,
+      0
+    ],
+    "bonnet-noel": [
+      212,
+      -29,
+      222,
+      -3
     ]
   },
   "petits-m/accueil": {
