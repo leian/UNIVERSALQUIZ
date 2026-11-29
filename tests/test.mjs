@@ -591,6 +591,11 @@ try {
     return vus.size > 3 && sans.q === 'Calcule : 2 + 2' ? 'ok' : 'trop peu de tirages ou question sans recette changée : ' + vus.size;
   });
   ok(refait === 'ok', 'moteur : un exercice R reçoit de nouveaux nombres à chaque partie (mêmes bornes, même catégorie), les autres questions ne changent pas — ' + refait);
+  // « le mot entendu » sans son à écouter (quiz déjà créés) : la question affichée ne parle plus d'écoute
+  const ecouteMoteur = await page.evaluate(() => [MoteurQuiz._prep({ type: 'input', q: 'Traduis en anglais le mot entendu en français : « un messager céleste ».', ans: ['a messenger'] }).q,
+    MoteurQuiz._prep({ type: 'input', q: 'Que veut dire la phrase entendue ?', ans: ['x'], dire: 'Hello' }).q]);
+  ok(ecouteMoteur[0] === 'Traduis en anglais le mot français : « un messager céleste ».' && ecouteMoteur[1] === 'Que veut dire la phrase entendue ?',
+    'moteur : « le mot entendu » sans son devient « le mot français » ; avec dire=, la question ne change pas — ' + JSON.stringify(ecouteMoteur));
   await page.goto(BASE + '/exec?page=ajouter');
   const suspDR = await page.evaluate(() => window.__suspects('T|Les spécialités niçoises|x|autre|🍽️|👨‍🍳\nS|Quel légume donne son nom au gratin de courge ?|Courge|x\nS|Traduis Lou mesclun en français.|Mesclun|x\nV|La trucha figure parmi les spécialités.|V|x\nG|Le vent [soufflera] les feuilles. (souffler, futur)|x\nQ|Quel est le pluriel de « cheval » ?|chevaux|chevals|chevaus|x').map(x => x.i));
   ok(JSON.stringify(suspDR) === '[1,2,3]', 'relecture ciblée : réponse dans la question, traduction devinable et renvoi au document repérés ; infinitif ou mot donné entre guillemets non signalés — ' + JSON.stringify(suspDR));
@@ -933,6 +938,12 @@ try {
   })()`);
   ok(lf.r[0].a === 'dire' && lf.r[0].n === 3 && lf.r[1].n === 3 && lf.r[1].exp === '' && lf.r[2].n === 3 && /quatre/.test(lf.r[2].exp),
     'format en lignes : une bonne réponse « dire » reste une réponse ; sans explication, aucun mauvais choix n\'est perdu');
+  const ecoute2 = await ev(`(function () {
+    const av = [], d = lireFormatLignes_('T|Words|x|anglais|🇬🇧|🎩\\nS|Traduis en anglais le mot entendu en français : « un chat ».|a cat|x\\nQ|Que veut dire la phrase entendue ?|Il aime|Elle aime|x\\nQ|Que veut dire la phrase entendue ?|Il aime les pois.|Elle aime les pois.|He = il.|dire=He likes peas.\\nQ|Quel organe sert à écouter ?|l\\'oreille|le nez|x');
+    return { q: d.questions.map((q, i) => normaliserQuestion_(q, i, av, d)).map(q => q && q.q), av: av.join(' ') };
+  })()`);
+  ok(JSON.stringify(ecoute2.r.q) === JSON.stringify(['Traduis en anglais le mot français : « un chat ».', null, 'Que veut dire la phrase entendue ?', 'Quel organe sert à écouter ?']) && /rien n'est à écouter/.test(ecoute2.r.av),
+    'création : « entendu » sans dire= corrigé (mot écrit dans la question) ou écarté (rien à lire) ; « écouter » dans le sujet de la question laissé tel quel — ' + JSON.stringify(ecoute2.r));
   const lf2 = await ev(`(function () {
     const av = [], d = lireFormatLignes_('Voici le quiz :\\nQ : une phrase de l\\'IA hors du bloc\\n\\u0060\\u0060\\u0060\\nT|Mesures|x|maths|📏|📐\\nQ|2 + 2 ?|4|5|Bien vu.\\nS|Rayon d\\'un cercle de diamètre 10 cm ?|r = 5 cm|La moitié.\\nS|Pesanteur sur Terre ?|g = 9,81 N/kg|x\\nQ|Diamètre ?|deux rayons|un rayon~Non : le rayon va du centre au bord.|trois rayons|Le diamètre vaut deux rayons.\\nA|Relie.|3×4=12|2+3=5=cinq|10÷2=5\\n\\u0060\\u0060\\u0060\\nUne autre phrase.');
     const qs = d.questions.map((q, i) => normaliserQuestion_(q, i, av, d));

@@ -314,8 +314,8 @@
     return pris.concat(apres).slice(0, n);
   };
   // Exercice fabriqué par le site (ligne R) : UNE question tirée au hasard. Seule source de ce calcul :
-  // construire.mjs recopie tout ce qui est entre R-DEBUT et R-FIN dans Code.gs (premier lot, à la création).
-  // Code autonome : ni dépendance au moteur, ni adresse, ni balise.
+  // construire.mjs recopie tout ce qui est entre R-DEBUT et R-FIN dans Code.gs (premier lot, à la création) ;
+  // sansEcoute_ y est aussi (code partagé). Code autonome : ni dépendance au moteur, ni adresse, ni balise.
   /*R-DEBUT*/
   function exerciceR_(type, p, hasard) {
     hasard = hasard || ((a, b) => a + Math.floor(Math.random() * (b - a + 1)));
@@ -366,6 +366,19 @@
       return { type: 'qcm', q: 'Quelle est cette note ?', notes: [note], portee: 'seule', opts: [nom].concat(faux), a: nom, exp: 'C\'est un ' + nom + '.' };
     }
     return null;
+  }
+  // question qui parle d'un mot « entendu » alors qu'aucun son n'est joué (pas de dire=, pas de notes) :
+  // « Traduis le mot entendu en français : « x » » → « Traduis le mot en français : « x » » ; « Écoute et … » → « … ».
+  // Renvoie null si la question dépend encore de l'écoute (rien à lire : « Que veut dire la phrase entendue ? »).
+  function sansEcoute_(texte) {
+    const ECOUTE = /entendue?s?\b|que tu entends|^\s*[ÉEée]coute\b/i;
+    let t = String(texte || '');
+    if (!ECOUTE.test(t)) return t;
+    t = t.replace(/\b(mot|phrase|expression)(s?)\s+entendue?s?\s+en fran[cç]ais/gi, (m, n, pl) => n + pl + (n.toLowerCase() === 'mot' ? ' français' : ' française' + pl))
+      .replace(/\b(mots?|phrases?|nombres?|expressions?|sons?|lettres?|verbes?|noms?)\s+(que tu (as )?entend(s|u)|entendue?s?)/gi, '$1')
+      .replace(/^\s*[ÉEée]coute(-la| bien)?\s*(et|,|puis|:)\s*/i, '').replace(/^\s+/, '');
+    t = t.charAt(0).toUpperCase() + t.slice(1);
+    return ECOUTE.test(t) || !/[«"“:]/.test(t) ? null : t;
   }
   /*R-FIN*/
   // à chaque partie, un exercice R reçoit de nouveaux nombres (jamais deux fois le même dans la partie)
@@ -602,6 +615,8 @@
     return p;
   }
   function preparerQuestion0(q) {
+    // quiz déjà créés : « le mot entendu » sans son à écouter devient « le mot » (le mot est écrit dans la question)
+    if (typeof q.q === 'string' && !q.dire && !q.notes && !C.html && /entendue?s?\b|que tu entends|^\s*[ÉEée]coute\b/i.test(q.q)) { const n = sansEcoute_(q.q); if (n) q = { ...q, q: n }; }
     const t = typeDe(q);
     if (t === 'vf') return { ...q, type: 'qcm', opts: shuffle(['Vrai', 'Faux']), a: q.a === true ? 'Vrai' : q.a === false ? 'Faux' : q.a };
     if (t === 'qcm' && Array.isArray(q.opts)) {
@@ -1760,6 +1775,7 @@
       chargerBadges();
     },
     _nouveauR: q => nouveauR(q, new Set()),          // pour les tests
+    _prep: q => preparerQuestion0(q),               // pour les tests
     start: () => { debloquerVoix(); startQuiz(); }, home: renderStart, answer: handleAnswer, validate: validateInput, prev: prevQuestion, next,
     ecouter, lire: lireQuestion, indice: montrerIndice, erreurs: refaireErreurs, repondre: (d, ok, t) => enregistrer(d, ok, t),
     nombre(k) { nbChoisi = k; renderStart(); },

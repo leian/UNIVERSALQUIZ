@@ -1639,6 +1639,13 @@ function normaliserQuestion_(q, i, avert, d, souple) {   // souple : question ra
   if (svg) base.svg = svg.svg;
   const dire = txt(q.dire || q.ecoute || q.audio, 300);
   if (dire) { base.dire = dire; const lg = txt(q.langue || q.lang, 10); if (/^[a-z]{2}(-[A-Za-z]{2})?$/.test(lg)) base.langue = lg; }
+  // « le mot entendu » sans rien à écouter (pas de dire=, pas de notes) : formulation corrigée, ou question écartée
+  // si elle ne se comprend pas sans le son (sansEcoute_ : code partagé avec le moteur)
+  if (!souple && !base.dire && !Array.isArray(q.notes) && !/^(parler|clavier|placer)$/.test(type) && /entendue?s?\b|que tu entends|^\s*[ÉEée]coute\b/i.test(base.q)) {
+    const net = sansEcoute_(base.q);
+    if (!net) { avert.push('Question ' + (i + 1) + ' ignorée (elle parle d\'un son à écouter, mais rien n\'est à écouter).'); return null; }
+    base.q = net;
+  }
   if (Array.isArray(q.notes) && type !== 'clavier' && type !== 'placer') {
     const note = x => NOTE_.test(String(x).trim()) || /^(\/|-(\*\d*\.?\d+)?)$/.test(String(x).trim());   // / sépare deux sons à comparer, - est un silence
     const notes = q.notes.slice(0, 24).map(x => Array.isArray(x) ? x.slice(0, 5).map(y => txt(y, 10)).filter(note) : txt(x, 10))
