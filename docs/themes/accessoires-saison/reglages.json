@@ -194,5 +194,19 @@
       130,
       -14
     ]
+  },
+  "lycee-gothique-f/bravo": {
+    "bonhomme-neige": [
+      313,
+      324,
+      99,
+      0
+    ],
+    "bonnet-laine": [
+      179,
+      2,
+      98,
+      -9
+    ]
   }
 }
