@@ -58,6 +58,7 @@ a.card:focus-visible,a.mis-en-avant:focus-visible,.btn-icone:focus-visible,.filt
 .card .maitrise{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:.8rem;color:var(--soft)}
 .card .maitrise .seg{display:flex;gap:3px;flex:1;max-width:140px}
 .card .maitrise .seg i{flex:1;height:7px;border-radius:99px;background:var(--line)}
+.card .maitrise-conseil{font-size:13px;margin-top:4px;opacity:.85}
 .card .maitrise .seg i.n1{background:#f59e0b}.card .maitrise .seg i.n2{background:#16a34a}.card .maitrise .seg i.n3{background:#e8a83a;box-shadow:0 0 0 1px #c98a1e inset}
 #socca .panneau,#album .panneau,#poses .panneau,#curiosites .panneau{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px;margin-bottom:14px}
 #album h3{margin:0 0 4px;font-size:1rem;display:flex;align-items:center;gap:8px}
@@ -275,11 +276,16 @@ function maitrise(q) {
   const N = (((window.__UQ || {}).maitrise || {}).notions || {})[cle(q.fichier)];
   const cats = N ? Object.keys(N) : [];
   if (!cats.length) return "";
-  const nbM = cats.filter(c => niv(N[c]) === 3).length;
-  if (document.documentElement.dataset.theme === "college")   // collège : emblèmes graine → arbre
-    return `<div class="maitrise"><span class="emb">${cats.sort((a, b) => niv(N[b]) - niv(N[a])).slice(0, 8).map(c => `<img src="https:\/\/leian.github.io/UNIVERSALQUIZ/themes/recompenses/niveau-${niv(N[c])}.webp" alt="${NIVEAUX[niv(N[c])]}" title="${esc(c)} : ${NIVEAUX[niv(N[c])]}">`).join("")}</span>${nbM}/${cats.length} maîtrisée${nbM > 1 ? "s" : ""}</div>`;
+  const nbM = cats.filter(c => niv(N[c]) === 3).length, nbA = cats.filter(c => niv(N[c]) >= 2).length, n = cats.length;
+  // acquis et maîtrisé sont deux niveaux : on montre les deux (« 3/3 acquises · 0 maîtrisée »)
+  const compte = nbM === n ? `${n}/${n} maîtrisée${n > 1 ? "s" : ""} 🎉` : `${nbA}/${n} acquise${nbA > 1 ? "s" : ""} · ${nbM} maîtrisée${nbM > 1 ? "s" : ""}`;
+  // déjà 90 % mais réussi un seul jour : le dire (la maîtrise demande 2 jours différents)
+  const unJour = cats.some(c => niv(N[c]) === 2 && Array.isArray(N[c]) && N[c][1] >= 90 && (N[c][3] == null || N[c][3] < 2));
+  const conseil = unJour ? `<div class="maitrise-conseil">🔁 Rejoue un autre jour pour maîtriser</div>` : "";
+  if (["petits", "lecteurs", "explorateurs", "college"].indexOf(document.documentElement.dataset.theme || "explorateurs") >= 0)   // jusqu'au collège : emblèmes graine → arbre doré
+    return `<div class="maitrise"><span class="emb">${cats.sort((a, b) => niv(N[b]) - niv(N[a])).slice(0, 8).map(c => `<img src="https:\/\/leian.github.io/UNIVERSALQUIZ/themes/recompenses/niveau-${niv(N[c])}.webp" alt="${NIVEAUX[niv(N[c])]}" title="${esc(c)} : ${NIVEAUX[niv(N[c])]}">`).join("")}</span>${compte}</div>${conseil}`;
   const seg = cats.sort((a, b) => niv(N[b]) - niv(N[a])).map(c => `<i class="n${niv(N[c])}" title="${esc(c)} : ${NIVEAUX[niv(N[c])]}"></i>`).join("");
-  return `<div class="maitrise"><span class="seg">${seg}</span>${nbM} notion${nbM > 1 ? "s" : ""} maîtrisée${nbM > 1 ? "s" : ""} sur ${cats.length}</div>`;
+  return `<div class="maitrise"><span class="seg">${seg}</span>${compte}</div>${conseil}`;
 }
 /* ---------- album d'autocollants (primaire) : chaque notion maîtrisée colle un autocollant de sa matière ----------
    planche de 24 : 4 par matière dans l'ordre français, maths, sciences, anglais, histoire, géographie ;

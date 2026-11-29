@@ -21,6 +21,18 @@
   .badges-panel { box-sizing: border-box; background: #fff; border: 1px solid #e5e7eb; border-radius: 16px; padding: 12px 12px 14px; font-family: system-ui, sans-serif; color: #111; }
   .badges-panel h3 { margin: 0 0 2px; font-size: 15px; display: flex; align-items: center; gap: 6px; }
   .badges-panel .bp-count { font-size: 12px; color: #6b7280; margin-bottom: 10px; }
+  .bp-aide-btn { margin-left: auto; border: 1px solid #e5e7eb; background: #fff; border-radius: 999px; width: 28px; height: 28px; font: 700 14px system-ui, sans-serif; color: #6b7280; cursor: pointer; }
+  .bp-lien-aide { display: block; margin-top: 10px; font-size: 12px; color: inherit; background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
+  #bp-aide { position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 1000; display: none; align-items: center; justify-content: center; padding: 16px; }
+  #bp-aide.visible { display: flex; }
+  #bp-aide .bpa-boite { position: relative; background: #fff; color: #111; border-radius: 18px; max-width: 520px; width: 100%; max-height: 88vh; overflow-y: auto; padding: 20px 18px 16px; font: 15px/1.45 system-ui, sans-serif; }
+  #bp-aide h2 { margin: 0 34px 10px 0; font-size: 19px; }
+  #bp-aide h3 { margin: 16px 0 6px; font-size: 16px; }
+  #bp-aide p { margin: 4px 0; }
+  #bp-aide .bpa-croix { position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; border-radius: 50%; border: 1px solid #e5e7eb; background: #fff; font-size: 22px; line-height: 1; cursor: pointer; color: #374151; }
+  #bp-aide .bpa-niv { display: grid; grid-template-columns: 44px 1fr; gap: 6px 10px; align-items: center; margin: 6px 0; }
+  #bp-aide .bpa-niv img { width: 44px; height: 44px; }
+  #bp-aide .bpa-ok { margin-top: 14px; width: 100%; border: 0; border-radius: 12px; padding: 12px; font: 700 15px system-ui, sans-serif; background: var(--main, #C8102E); color: #fff; cursor: pointer; }
   .badges-panel .bp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(50px, 1fr)); gap: 8px; }
   .badges-panel .bp-badge { display: block; position: relative; text-decoration: none; border-radius: 50%; transition: transform .15s; }
   .badges-panel .bp-badge:hover { transform: scale(1.08); }
@@ -91,17 +103,53 @@
     const ici = cle(location.pathname);
     // badges gagnés d'abord, puis ceux à gagner
     const tri = [...L].sort((a, b) => (gagnes.has(cle(b.fichier)) - gagnes.has(cle(a.fichier))) || ((cle(a.fichier) === ici) ? -1 : (cle(b.fichier) === ici) ? 1 : 0));
-    panneau.innerHTML = `<h3>🏅 Mes récompenses</h3>
+    panneau.innerHTML = `<h3>🏅 Mes récompenses <button type="button" class="bp-aide-btn" onclick="Badges.aide()" aria-label="Comment gagner des récompenses ?" title="Comment gagner des récompenses ?">?</button></h3>
       <div class="bp-count">${n} badge${n > 1 ? 's' : ''} sur ${L.length}</div>
       <div class="bp-grid">${tri.map((q, i) => {
         const k = cle(q.fichier), g = gagnes.has(k);
         const titre = g ? `Badge « ${q.titre} » — gagné le ${fmt(gagnes.get(k))}` : `« ${q.titre} » : réussis ce quiz à 100 % pour gagner ce badge`;
         return `<a class="bp-badge ${g ? '' : 'verrou'} ${k === dernierNouveau ? 'pop' : ''}" href="${encodeURI(q.fichier)}" title="${titre.replace(/"/g, '&quot;')}" aria-label="${titre.replace(/"/g, '&quot;')}">${svgBadge(q, i)}</a>`;
       }).join('')}</div>
-      ${n === 0 ? '<div class="bp-vide">Réussis un quiz sans aucune faute pour gagner ton premier badge !</div>' : ''}`;
+      ${n === 0 ? '<div class="bp-vide">Réussis un quiz sans aucune faute pour gagner ton premier badge !</div>' : ''}
+      <button type="button" class="bp-lien-aide" onclick="Badges.aide()">Comment gagner des récompenses ?</button>`;
+  }
+
+  /* fenêtre « Comment gagner des récompenses ? » : étoiles, notions (4 niveaux), badges et récompense de l'âge ;
+     ouverte depuis « Mes récompenses » et le « ? » de « Tes notions » (aide('notions') : la partie notions en premier) */
+  const IMG_NIV = n => 'https:\/\/leian.github.io/UNIVERSALQUIZ/themes/recompenses/niveau-' + n + '.webp';
+  function texteAide(partie) {
+    const theme = document.documentElement.getAttribute('data-theme') || 'explorateurs';
+    const age = theme === 'petits' ? '<h3>👗 La socca à habiller</h3><p>Chaque notion <b>acquise</b> donne un nouvel accessoire pour habiller la mascotte.</p>'
+      : theme === 'college' ? '<h3>🕺 Mes postures</h3><p>Les bonnes réponses font gagner des postures de la mascotte : la première à 10 bonnes réponses, puis une toutes les 25.</p>'
+      : theme === 'lycee' || theme === 'parent' ? '<h3>🔭 Le cabinet de curiosités</h3><p>Chaque notion <b>maîtrisée</b> ajoute un objet du savoir à ta collection (24 en tout).</p>'
+      : '<h3>⭐ L\'album d\'autocollants</h3><p>Chaque notion <b>maîtrisée</b> colle un autocollant dans ton album.</p>';
+    const niv = (n, nom, txt) => `<div class="bpa-niv"><img src="${IMG_NIV(n)}" alt=""><div><b>${nom}</b> — ${txt}</div></div>`;
+    const notions = '<h3>🌱 Tes notions</h3><p>Chaque quiz est rangé en notions (les rubriques de ses questions). On regarde tes 10 dernières réponses de chaque notion :</p>' +
+      niv(0, 'Découverte', 'tu viens de commencer (moins de 3 réponses).') +
+      niv(1, 'En progrès', 'moins de 7 bonnes réponses sur 10 : continue !') +
+      niv(2, 'Acquis', 'au moins 7 bonnes réponses sur 10.') +
+      niv(3, 'Maîtrisé', 'au moins 9 sur 10, <b>et</b> réussi sur 2 jours différents. Rejoue un autre jour pour vérifier que tu t\'en souviens !');
+    const reste = '<h3>⭐ Les étoiles</h3><p>Ton meilleur score sur un quiz : 1 étoile à 50 %, 2 étoiles à 70 %, 3 étoiles à 90 %.</p>' +
+      '<h3>🏅 Les badges</h3><p>Un badge par quiz, gagné quand tu le réussis <b>sans aucune faute</b> (100 %).</p>' + age +
+      '<h3>🔁 Les révisions</h3><p>Les questions ratées reviennent quelques jours plus tard dans « Pour toi » : les réussir fait progresser tes notions.</p>';
+    return '<h2>Comment gagner des récompenses ?</h2>' + (partie === 'notions' ? notions + reste : reste.replace(/(<h3>🏅)/, notions + '$1'));
+  }
+  function aide(partie) {
+    if (!document.getElementById('badges-css')) { const st = document.createElement('style'); st.id = 'badges-css'; st.textContent = CSS; document.head.appendChild(st); }
+    let d = document.getElementById('bp-aide');
+    if (!d) {
+      d = document.createElement('div'); d.id = 'bp-aide';
+      d.addEventListener('click', e => { if (e.target === d || e.target.closest('.bpa-croix, .bpa-ok')) d.className = ''; });
+      d.addEventListener('keydown', e => { if (e.key === 'Escape') d.className = ''; });
+      document.body.appendChild(d);
+    }
+    d.innerHTML = '<div class="bpa-boite" role="dialog" aria-modal="true" aria-label="Comment gagner des récompenses ?"><button type="button" class="bpa-croix" aria-label="Fermer">×</button>' + texteAide(partie) + '<button type="button" class="bpa-ok">J\'ai compris</button></div>';
+    d.className = 'visible';
+    setTimeout(() => { const b = d.querySelector('.bpa-croix'); if (b) b.focus(); }, 30);
   }
 
   window.Badges = {
+    aide,
     async monter() {
       if (!document.getElementById('badges-css')) { const st = document.createElement('style'); st.id = 'badges-css'; st.textContent = CSS; document.head.appendChild(st); }
       const cible = document.getElementById('recompenses');

@@ -532,13 +532,26 @@
 
   /* ---------- accueil ---------- */
   // niveau de chaque notion (catégorie) du quiz, dès qu'au moins une a été travaillée
+  // emblèmes graine → arbre doré jusqu'au collège ; lycée et adultes : pastilles de couleur
+  const EMBLEMES_THEMES = ['petits', 'lecteurs', 'explorateurs', 'college'];
+  // « 3/3 acquises · 0 maîtrisée » : acquis et maîtrisé sont deux niveaux différents, on montre les deux
+  const compteNotions = (nbA, nbM, n) => nbM === n ? `${n}/${n} maîtrisée${n > 1 ? 's' : ''} 🎉` : `${nbA}/${n} acquise${nbA > 1 ? 's' : ''} · ${nbM} maîtrisée${nbM > 1 ? 's' : ''}`;
+  // ce qui manque pour passer à « Maîtrisé » : un autre jour (déjà 90 %) ou un meilleur score
+  function conseilMaitrise(etats) {
+    const acquis = etats.filter(v => v && v[0] === 2);
+    if (!acquis.length) return '';
+    if (acquis.some(v => v[1] >= 90 && (v[3] == null || v[3] < 2))) return '🔁 Rejoue un autre jour pour passer à « Maîtrisé » !';
+    return '🎯 Vise 9 bonnes réponses sur 10 pour passer à « Maîtrisé ».';
+  }
   function blocNotions() {
     const cats = [...new Set(C.questions.map(q => q && q.cat).filter(Boolean))];
     if (!cats.length || !cats.some(etatNotion)) return '';
-    const nbM = cats.filter(c => (etatNotion(c) || [0])[0] === 3).length;
-    return `<div class="notions"><div class="notions-t">${ic('cible')} Tes notions <small>${nbM} sur ${cats.length} maîtrisée${nbM > 1 ? 's' : ''}</small></div><div class="notions-l">${cats.map(c => {
+    const nbM = cats.filter(c => (etatNotion(c) || [0])[0] === 3).length, nbA = cats.filter(c => (etatNotion(c) || [0])[0] >= 2).length;
+    const conseil = conseilMaitrise(cats.map(c => etatNotion(c)));
+    const aideBtn = window.Badges && Badges.aide ? `<button type="button" class="notions-aide" onclick="Badges.aide('notions')" aria-label="Que veulent dire ces niveaux ?" title="Que veulent dire ces niveaux ?">?</button>` : '';
+    return `<div class="notions"><div class="notions-t">${ic('cible')} Tes notions ${aideBtn}<small>${compteNotions(nbA, nbM, cats.length)}</small></div>${conseil ? `<div class="notions-conseil">${conseil}</div>` : ''}<div class="notions-l">${cats.map(c => {
       const v = etatNotion(c) || [0];
-      const emb = profil().emblemes ? `<img class="embleme" src="https:\/\/leian.github.io/UNIVERSALQUIZ/themes/recompenses/niveau-${v[0]}.webp" alt="">` : '';
+      const emb = EMBLEMES_THEMES.indexOf(themeActuel()) >= 0 ? `<img class="embleme" src="https:\/\/leian.github.io/UNIVERSALQUIZ/themes/recompenses/niveau-${v[0]}.webp" alt="">` : '';
       return `<span class="notion n${v[0]}${emb ? ' avec-embleme' : ''}"${v[2] ? ` title="${v[1]} % sur les dernières réponses"` : ''}>${emb}${C.icones && C.icones[c] && !emb ? emojiImg(C.icones[c]) + ' ' : ''}${esc(c)}<b>${NIVEAUX[v[0]]}</b></span>`;
     }).join('')}</div></div>`;
   }

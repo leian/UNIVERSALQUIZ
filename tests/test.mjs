@@ -293,7 +293,21 @@ try {
   const afde = await page.evaluate(() => window.__afde);
   ok(afde.d, 'autre forme : un « Relie » devient un QCM (« Qu’est-ce qui va avec … ? »)');
   ok(afde.e, 'autre forme : une remise dans l’ordre devient un QCM (premier, dernier ou juste après)');
-  ok(mo.notions === 3 && /1 sur 3 maîtrisée/.test(mo.txt) && /En progrès/.test(mo.txt) && /Découverte/.test(mo.txt), 'accueil du quiz : niveau de chaque notion');
+  ok(mo.notions === 3 && /1\/3 acquise · 1 maîtrisée/.test(mo.txt) && /En progrès/.test(mo.txt) && /Découverte/.test(mo.txt), 'accueil du quiz : niveau de chaque notion, acquises et maîtrisées comptées à part — ' + mo.txt);
+  // « 3/3 acquises · 0 maîtrisée » avec 95 % un seul jour : conseil « rejoue un autre jour », fenêtre d'aide (4 niveaux, croix)
+  const clair = await page.evaluate(() => {
+    const avantM = window.__UQ.maitrise;
+    window.__UQ.maitrise = { q: {}, notions: { Capitales: [2, 95, 10, 1], 'Vrai ou faux': [2, 95, 4, 1], 'À écrire': [2, 75, 6, 2] } };
+    MoteurQuiz.home();
+    const t = document.querySelector('.notions').textContent, emb = document.querySelectorAll('.notions img.embleme').length;
+    document.querySelector('.notions-aide').click();
+    const d = document.getElementById('bp-aide'), vu = d && d.classList.contains('visible'), txt = d ? d.textContent : '', niv = d ? d.querySelectorAll('.bpa-niv img').length : 0;
+    d.querySelector('.bpa-croix').click();
+    window.__UQ.maitrise = avantM; MoteurQuiz.start();      // la suite reprend la partie d'avant
+    return { t, emb, vu, niv, ferme: !d.classList.contains('visible'), maitrise: /Maîtrisé — au moins 9 sur 10, et réussi sur 2 jours différents/.test(txt), etoiles: /3 étoiles à 90 %/.test(txt), badge: /sans aucune faute/.test(txt) };
+  });
+  ok(/3\/3 acquises · 0 maîtrisée/.test(clair.t) && /Rejoue un autre jour/.test(clair.t) && clair.emb === 3 && clair.vu && clair.niv === 4 && clair.ferme && clair.maitrise && clair.etoiles && clair.badge,
+    'notions plus claires : « 3/3 acquises · 0 maîtrisée », conseil « Rejoue un autre jour », emblèmes en primaire, « ? » → fenêtre « Comment gagner des récompenses ? » (4 niveaux, étoiles, badges, croix) — ' + JSON.stringify(clair));
   ok(mo.ecrits >= 1 && mo.ecrits <= Math.ceil(mo.n / 3), `passage à l'écrit : ${mo.ecrits} QCM réussis 2 fois reviennent en réponse à écrire (un tiers au plus)`);
   await page.evaluate(() => { const e = MoteurQuiz._etat(); for (let i = 0; i < e.shuffled.length && !e.shuffled[e.cur]._ecrit; i++) { MoteurQuiz.answer ? null : 0; } });
   // avance jusqu'à la première question à écrire
@@ -421,7 +435,7 @@ try {
   ok(recomp.base && recomp.dollF && recomp.cabinet && recomp.pasCollege, 'récompenses : socca à habiller de l\'allure avec ses places d\'accessoires ; cabinet de curiosités au lycée et chez les adultes seulement — ' + JSON.stringify(recomp));
   ok(!poses.avant && poses.sansDessin && poses.n === 3 && poses.verrous === 1 && poses.compte === '2/3' && poses.allure && poses.hauteur && poses.nouveau && poses.joue && poses.verrouInfo && poses.pasPrimaire && poses.coin && poses.horsCollege && poses.apercu && poses.images && poses.nomACote,
     'collège : « Mes postures » (rien sans dessin ; 10 puis 25 bonnes réponses par posture, duel exclu ; allure ; scène haute comme 3 autocollants ; touchée = jouée ; une posture gagnée jouée à chaque bonne réponse, au collège seulement ; aperçu : tout débloqué sur l\'appareil, mais jamais hors du collège) — ' + JSON.stringify(poses));
-  ok(await page.locator('a.card .maitrise .seg i').count() >= 1 && /maîtrisée/.test(await page.locator('a.card .maitrise').first().innerText()), 'accueil : barre de maîtrise des notions sur la carte du quiz joué');
+  ok(await page.locator('a.card .maitrise .seg i, a.card .maitrise .emb img').count() >= 1 && /maîtrisée/.test(await page.locator('a.card .maitrise').first().innerText()), 'accueil : barre de maîtrise des notions sur la carte du quiz joué');
 
   // tableau de bord
   await page.goto(BASE + '/exec?page=tableau-de-bord');

@@ -1031,7 +1031,7 @@ function maitrise_() {
       const taux = Math.round(n.r.reduce((a, b) => a + b, 0) / n.r.length * 100);
       const bonsJours = Object.keys(n.j).filter(d => n.j[d][0] / n.j[d][1] >= 0.8).length;
       const niv = nb < 3 ? 0 : taux < 70 ? 1 : taux >= 90 && bonsJours >= 2 ? 3 : 2;
-      res.notions[quiz][cat] = [niv, taux, nb];
+      res.notions[quiz][cat] = [niv, taux, nb, bonsJours];   // bonsJours : pour dire « rejoue un autre jour »
     });
   });
   mettreEnCache_('maitrise', res, gen);
