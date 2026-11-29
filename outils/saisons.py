@@ -43,18 +43,31 @@ def ecrire(nom, obj):
 
 
 def planche(chemin):
+    """découpe par objets (taches reliées) : chaque objet va à la case où tombe son centre ;
+    un bout d'objet voisin qui déborde dans une case n'est donc plus pris avec (scipy nécessaire)"""
+    import numpy as np
+    from scipy import ndimage
     cat = lire('catalogue.json', None)['accessoires']
-    im = dp.fond_transparent(Image.open(chemin))
-    W, H = im.size; n = 0
-    for i, a in enumerate(cat):
-        x, y = i % 4, i // 4
-        c = im.crop((x * W // 4, y * H // 4, (x + 1) * W // 4, (y + 1) * H // 4))
-        b = c.getbbox()
-        if not b or (b[2] - b[0]) * (b[3] - b[1]) < 400:
-            print('  case vide pour', a['id']); continue
-        c = c.crop(b); c.thumbnail((512, 512), Image.LANCZOS)
-        c.save(os.path.join(ACC, a['id'] + '.png'), optimize=True); n += 1
-    print('✓', n, 'accessoires découpés')
+    im = dp.fond_transparent(Image.open(chemin)); W, H = im.size
+    a = np.array(im)[:, :, 3] > 40
+    lab, n = ndimage.label(ndimage.binary_dilation(a, iterations=6))
+    cases = {}
+    for k, sl in enumerate(ndimage.find_objects(lab), 1):
+        if sl is None: continue
+        cy, cx = (sl[0].start + sl[0].stop) / 2, (sl[1].start + sl[1].stop) / 2
+        if (sl[0].stop - sl[0].start) * (sl[1].stop - sl[1].start) < 600: continue
+        cases.setdefault(int(cy * 4 // H) * 4 + int(cx * 4 // W), []).append(k)
+    px = np.array(im); fait = 0
+    for i, acc in enumerate(cat):
+        ks = cases.get(i)
+        if not ks: print('  case vide pour', acc['id']); continue
+        garde = np.isin(lab, ks) & a
+        ys, xs = np.where(garde)
+        c = px.copy(); c[~garde] = 0
+        o = Image.fromarray(c[ys.min():ys.max() + 1, xs.min():xs.max() + 1])
+        o.thumbnail((512, 512), Image.LANCZOS)
+        o.save(os.path.join(ACC, acc['id'] + '.png'), optimize=True); fait += 1
+    print('✓', fait, 'accessoires découpés')
 
 
 def auto_place(base, a, img):
@@ -74,9 +87,10 @@ def auto_place(base, a, img):
         larg = max(40, (d - g) * (1.05 if feminin else 1.6))
         h = larg / ar
         return [round((g + d) / 2), round(prof - h / 2 + h * .12), round(larg), 0]
-    h = H * .34; larg = min(h * ar, CASE * .42); h = larg / ar
-    cx = min(x1 - larg * .15, CASE - larg / 2)
-    return [round(cx), round(y1 - h / 2), round(larg), 0]
+    h = H * .30; larg = min(h * ar, CASE * .40); h = larg / ar
+    bas = range(int(y1 - H * .32), y1)                       # jambes et pieds : l'objet se pose à leur droite
+    droite = max((x for y in bas for x in range(x0, x1) if px[x, y]), default=x1)
+    return [round(droite + 6 + larg / 2), round(y1 - h / 2), round(larg), 0]
 
 
 RATIOS = {}
@@ -129,20 +143,24 @@ def composer():
 
 
 def composer_une(base, places):
-    """mascotte + accessoires ; si un accessoire dépasse en haut, l'ensemble est réduit pour tenir dans la case"""
-    calques = []; haut = 0
+    """mascotte + accessoires ; si un accessoire dépasse de la case (haut ou côtés), l'ensemble est réduit,
+    centré et posé en bas de la case"""
+    calques = []
+    bx = base.getbbox() or (0, 0, CASE, CASE)
+    g, h, d, b = bx
     for a, (cx, cy, larg, rot) in places:
         im = Image.open(os.path.join(ACC, a['id'] + '.png')).convert('RGBA')
         im = im.resize((max(1, round(larg)), max(1, round(larg * im.height / im.width))), Image.LANCZOS)
         if rot: im = im.rotate(-rot, resample=Image.BICUBIC, expand=True)
         x, y = round(cx - im.width / 2), round(cy - im.height / 2)
-        calques.append((im, x, y)); haut = min(haut, y)
-    marge = -haut + 4 if haut < 4 else 0
-    grand = Image.new('RGBA', (CASE, CASE + marge), (0, 0, 0, 0)); grand.paste(base, (0, marge), base)
-    for im, x, y in calques: grand.paste(im, (x, y + marge), im)
-    if not marge: return grand
-    k = CASE / grand.height; petit = grand.resize((round(CASE * k), CASE), Image.LANCZOS)
-    out = Image.new('RGBA', (CASE, CASE), (0, 0, 0, 0)); out.paste(petit, ((CASE - petit.width) // 2, 0), petit)
+        calques.append((im, x, y)); g, h, d, b = min(g, x), min(h, y), max(d, x + im.width), max(b, y + im.height)
+    W, H = d - g, b - h
+    grand = Image.new('RGBA', (W, H), (0, 0, 0, 0)); grand.paste(base, (-g, -h), base)
+    for im, x, y in calques: grand.paste(im, (x - g, y - h), im)
+    k = min(1, (CASE - 8) / max(W, H))
+    if k < 1: grand = grand.resize((max(1, round(W * k)), max(1, round(H * k))), Image.LANCZOS)
+    out = Image.new('RGBA', (CASE, CASE), (0, 0, 0, 0))
+    out.paste(grand, ((CASE - grand.width) // 2, CASE - 4 - grand.height), grand)
     return out
 
 
