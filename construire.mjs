@@ -62,6 +62,10 @@ if (process.env.UQ_PRENOM) {      // prénom donné par l'installateur
   const p = process.env.UQ_PRENOM.trim().slice(0, 40).replace(/[\\'\r\n]/g, c => c === "'" ? "\\'" : '');
   code = remplacer(code, /prenom: '[^'\n]*',/, `prenom: '${p}',`, 'Code.gs');
 }
+// exercices R : le calcul d'une question n'existe qu'une fois, dans le moteur (entre /*R-DEBUT*/ et /*R-FIN*/)
+const blocR = lire(join(ICI, 'moteur', 'commun', 'moteur-quiz.js')).match(/\/\*R-DEBUT\*\/([\s\S]*?)\/\*R-FIN\*\//);
+if (!blocR) erreur('moteur-quiz.js : bloc /*R-DEBUT*/ … /*R-FIN*/ introuvable.');
+code = remplacer(code, '/*__EXERCICE_R__*/', () => blocR[1].trim(), 'Code.gs');
 writeFileSync(join(BUILD, 'Code.gs'), code);
 writeFileSync(join(BUILD, 'appsscript.json'), lire(join(SRC, 'appsscript.json')));
 writeFileSync(join(BUILD, 'lib', 'pont.html'), entourer(verifierInline(lire(join(SRC, 'pont.html')), 'pont.html'), 'pont.js'));

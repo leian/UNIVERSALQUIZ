@@ -11,4 +11,6 @@ Une bonne ligne :
 4. ne redemande pas ce qu'une autre ligne du quiz demande déjà ; jamais « X existe » ou « X figure parmi… » : demande ce qu'est X ;
 5. garde le format : Q avec la bonne réponse en premier ; G avec les [mots] entre crochets, sur ce qu'il faut savoir ; mêmes champs nommés (dire=, img=, indice=…).
 
-Réponds seulement par les lignes revues, une par ligne, chacune précédée de son numéro entre crochets (ex. [12] Q|…), dans un seul bloc de code, sans aucun commentaire.
+Notions sans question (s'il y en a) : pour chacune, si elle fait vraiment partie de # Notions, ajoute UNE ligne qui la vérifie, précédée de [+] (ex. [+] Q|…), en respectant les mêmes règles ; sinon n'ajoute rien.
+
+Réponds seulement par les lignes revues, une par ligne, chacune précédée de son numéro entre crochets (ex. [12] Q|…) ou de [+] pour une ligne ajoutée, dans un seul bloc de code, sans aucun commentaire.

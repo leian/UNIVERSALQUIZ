@@ -1276,7 +1276,7 @@ function lignesDeQuiz_(c) {
     const exp = f(q.exp);
     switch (q.type) {
       case 'qcm': {
-        const opts = [q.a].concat((q.opts || []).filter(o => o !== q.a)).map(f);
+        const opts = [q.a].concat((q.opts || []).filter(o => o !== q.a)).map(o => f(o) + (o !== q.a && q.pq && q.pq[o] ? '~' + f(q.pq[o]) : ''));
         l = ['Q', f(q.q)].concat(opts, [exp || (opts.length >= 3 ? 'La bonne réponse est : ' + opts[0] + '.' : '')]); break;
       }
       case 'vf': l = ['V', f(q.q), q.a ? 'V' : 'F', exp]; break;
@@ -1311,6 +1311,7 @@ function lignesDeQuiz_(c) {
     if (q.portee) l.push(q.portee === 'seule' ? 'portee=seule' : 'portee=oui');
     if (q.g) l.push('g=' + f(q.g));                 // question tirée d'un fait (ligne D)
     if (q.r) l.push('r=1');                         // exercice fabriqué par le site (ligne R)
+    if (q.r && q.rg) l.push('rg=' + q.rg);
     L.push(l.join('|'));
   });
   const memo = String(c.memo || '').match(/<li>[\s\S]*?<\/li>/g) || [];
@@ -1626,6 +1627,7 @@ function normaliserQuestion_(q, i, avert, d, souple) {   // souple : question ra
   if (!base.q && type !== 'trous') return null;
   if (/^f\d{1,3}$/.test(String(q.g || ''))) base.g = String(q.g);   // questions tirées d'un même fait (ligne D) : une seule par partie
   if (q.r === 1) base.r = 1;                                         // exercice fabriqué par le site (ligne R)
+  if (q.r === 1 && RG_.test(String(q.rg || ''))) base.rg = String(q.rg); // refait par le moteur à chaque partie
   // écoute : phrase lue à voix haute (anglais…) et notes de musique
   const img = emoji_(q.img || q.image) || (DESSIN_.test(String(q.img || '')) ? String(q.img) : '');
   if (img) base.img = img;
@@ -1670,6 +1672,12 @@ function normaliserQuestion_(q, i, avert, d, souple) {   // souple : question ra
     const finQ = t => /\?\s*$/.test(String(t));
     if (!souple && base.dire && /veut dire|signifie|tradui|traduction|que dit|sens de/i.test(base.q) && String(trouve).split(/\s+/).length >= 2 && finQ(base.dire) !== finQ(trouve)) {
       avert.push('Question ' + (i + 1) + ' ignorée (la phrase entendue et la bonne réponse ne disent pas la même chose).'); return null;
+    }
+    // explication propre à un mauvais choix (« faux~pourquoi ») : seulement pour les choix gardés
+    if (q.pq && typeof q.pq === 'object') {
+      const pq = dict_();
+      uniques.forEach(o => { if (o !== trouve && Object.prototype.hasOwnProperty.call(q.pq, o)) { const v = txt(q.pq[o], 200); if (v) pq[o] = v; } });
+      if (Object.keys(pq).length) base.pq = pq;
     }
     return Object.assign(base, { type: 'qcm', opts: uniques, a: trouve });
   } else if (type === 'vf' || type === 'vrai-faux' || type === 'vraifaux') {
@@ -1778,7 +1786,7 @@ function construireQuiz_(texte, source, biblioV) {
     catch (e) { return { erreur: "La réponse de l'IA est incomplète ou abîmée. Demande-lui : « Redonne-moi le quiz complet », puis recopie sa réponse." }; }
   }
 
-  const avert = [];
+  const avert = Array.isArray(d.avert) ? d.avert.slice(0, 10) : [];
   const txt = (v, n) => String(v == null ? '' : v).replace(/<\/?script[^>]*>/gi, '').trim().slice(0, n);
   const questions = [];
   (Array.isArray(d.questions) ? d.questions : []).forEach((q, i) => { const x = normaliserQuestion_(q, i, avert, d); if (x) questions.push(x); });
@@ -2004,8 +2012,13 @@ function emoji_(v) {
 }
 
 function lireFormatLignes_(texte) {
-  const d = { questions: [], memo: [], icones: {}, schemas: {}, faits: [], gens: [] };
+  const d = { questions: [], memo: [], icones: {}, schemas: {}, faits: [], gens: [], avert: [] };
   let cat = '', vu = false;
+  // réponse avec un bloc de code : seul le dernier bloc qui contient le quiz est lu (une phrase de l'IA autour,
+  // « Q : … », ne devient pas une question)
+  const blocs = Array.from(String(texte).matchAll(/```[^\n]*\n([\s\S]*?)```/g)).map(m => m[1]).reverse();
+  const bloc = blocs.find(b => /^\s*[TQVSGOACXNPKLZEDR]\s*\|/im.test(b));
+  if (bloc) texte = bloc;
   // un schéma SVG écrit sur plusieurs lignes par l'IA est remis sur une seule
   String(texte).replace(/<svg[\s\S]*?<\/svg>/gi, m => m.replace(/\s*\r?\n\s*/g, ' ')).split(/\r?\n/).forEach(brute => {
     const l = brute.replace(/^\s*(?:[-*•]\s+|\d+[.)]\s+)?/, '').trim();
@@ -2030,7 +2043,8 @@ function lireFormatLignes_(texte) {
     // champs nommés : toujours avec = (une bonne réponse « dire » ou « notes » reste une réponse) ;
     // seul « portee » peut être écrit seul, et seulement après la question et sa réponse
     champs.forEach(c => {
-      const k = c.match(/^(dire|notes|portee|portée|indice|langue|img|fig|sch|g|r)\s*=\s*(.+)$/i);
+      // g= et r= seulement avec leurs seules valeurs possibles : « r = 5 cm » ou « g = 9,81 N/kg » restent des réponses
+      const k = c.match(/^(dire|notes|portee|portée|indice|langue|img|fig|sch|rg)\s*=\s*(.+)$/i) || c.match(/^(g)\s*=\s*(f\d{1,3})$/i) || c.match(/^(r)\s*=\s*(1)$/i);
       if (k) extra[k[1].toLowerCase().replace('é', 'e')] = k[2].trim();
       else if (/^port[eé]e$/i.test(c) && pos.length >= 3) extra.portee = true;
       else pos.push(c);
@@ -2053,6 +2067,7 @@ function lireFormatLignes_(texte) {
       if (items.length >= 3 && n(der) >= 5 && /[.!]$/.test(der.trim()) && items.slice(0, -1).every(a => n(a) * 2 < n(der))) { q.exp = der; items = items.slice(0, -1); }
       Object.assign(q, { type: 'ordre', items });
     } else if (sorte === 'A') {                // A|consigne|gauche=droite|…
+      pos.slice(1).filter(x => x.split('=').length > 2).forEach(x => d.avert.push('Paire ignorée (plusieurs « = ») : « ' + x.slice(0, 60) + ' ».'));
       Object.assign(q, { type: 'paires', paires: pos.slice(1).map(x => x.split('=')).filter(x => x.length === 2).map(x => [x[0].trim(), x[1].trim()]) });
     } else if (sorte === 'C') {                // C|consigne|Catégorie: a;b|Catégorie: c;d
       Object.assign(q, { type: 'classer', groupes: pos.slice(1).map(x => { const i = x.indexOf(':'); return i < 0 ? null : { nom: x.slice(0, i).trim(), items: x.slice(i + 1).split(';').map(y => y.trim()).filter(Boolean) }; }).filter(Boolean) });
@@ -2072,11 +2087,17 @@ function lireFormatLignes_(texte) {
       const paires = pos.slice(1).filter(x => /^[\w-]{1,30}\s*=/.test(x)), autres = pos.slice(1).filter(x => !/^[\w-]{1,30}\s*=/.test(x));
       Object.assign(q, { type: 'legende', legendes: paires.map(x => { const k = x.indexOf('='); return [x.slice(0, k).trim(), x.slice(k + 1).trim()]; }), exp: autres[autres.length - 1] || '' });
     } else if (sorte === 'Q') {
-      const reste = pos.slice(1);
-      // dernier champ = explication s'il y a au moins 3 choix derrière la question, ou s'il ressemble à une phrase
-      // (sinon « Q|q|bonne|faux|faux » sans explication perdrait un mauvais choix)
-      const mots = t => String(t).trim().split(/\s+/).length, der = reste[reste.length - 1] || '';
-      q.exp = reste.length >= 4 || (reste.length === 3 && mots(der) >= 4 && mots(der) > 1.5 * Math.max(mots(reste[0]), mots(reste[1]))) ? reste.pop() : '';
+      // « faux~pourquoi » : explication propre à ce mauvais choix, montrée à l'enfant qui l'a choisi
+      const brut = pos.slice(1), pourquoi = [];
+      const reste = brut.map((x, i) => { const k = x.indexOf('~'); if (k > 0 && x.slice(k + 1).trim().length >= 3) { pourquoi[i] = x.slice(k + 1).trim(); return x.slice(0, k).trim(); } return x; });
+      // dernier champ = explication s'il y a au moins 3 choix derrière la question, s'il ressemble à une phrase,
+      // ou s'il est seul à finir par un point (« Q|2+2 ?|4|5|Bien vu. ») ; sinon « Q|q|bonne|faux|faux » perdrait un mauvais choix
+      const mots = t => String(t).trim().split(/\s+/).length, der = reste[reste.length - 1] || '', fin = t => /[.!]$/.test(String(t).trim());
+      const estExp = reste.length >= 4 || (reste.length === 3 && !pourquoi[2] && ((mots(der) >= 4 && mots(der) > 1.5 * Math.max(mots(reste[0]), mots(reste[1]))) || (fin(der) && !fin(reste[0]) && !fin(reste[1]))));
+      q.exp = estExp ? (reste.pop(), brut[reste.length]) : '';
+      const pq = {};
+      reste.forEach((o, i) => { if (i > 0 && pourquoi[i]) pq[o] = pourquoi[i]; });
+      if (Object.keys(pq).length) q.pq = pq;
       Object.assign(q, { type: 'qcm', opts: reste, a: reste[0] });
     } else if (sorte === 'V') {
       Object.assign(q, { type: 'vf', a: /^v/i.test(pos[1] || '') ? true : /^f/i.test(pos[1] || '') ? false : pos[1], exp: pos[2] || '' });
@@ -2093,6 +2114,7 @@ function lireFormatLignes_(texte) {
     if (extra.portee) q.portee = extra.portee === 'seule' ? 'seule' : true;
     if (typeof extra.g === 'string') q.g = extra.g;
     if (extra.r === '1') q.r = 1;
+    if (typeof extra.rg === 'string' && q.r === 1) q.rg = extra.rg;
     vu = true;
     d.questions.push(q);
   });  d.questions.forEach(q => { if (q.sch && d.schemas[q.sch]) q.svg = d.schemas[q.sch]; delete q.sch; });
@@ -2143,62 +2165,30 @@ function faitsEnQuestions_(d) {
   return qs;
 }
 
-/* R|exercice|min-max|nombre : questions tirées au hasard à la création (le moteur en pioche ensuite à chaque partie).
+/* R|exercice|min-max|nombre : questions tirées au hasard. Le site en tire un premier lot à la création (aperçu, nombre de
+   questions, relecture en lignes) ; le moteur les retire à chaque partie grâce au champ rg = « exercice:min-max ».
    addition, soustraction, multiplication, division (min-max = nombres utilisés ; tables : 2-9), heure (pas en minutes : 5, 15, 30),
-   chiffre (min-max = taille du nombre), ranger (nombres à ranger), note (C4-C5 : notes à lire sur la portée). */
+   chiffre (min-max = taille du nombre), ranger (nombres à ranger), note (C4-C5 : notes à lire sur la portée).
+   Le calcul d'UNE question (exerciceR_) a une seule source : moteur/commun/moteur-quiz.js, entre les repères R-DEBUT et R-FIN,
+   recopiée ici par construire.mjs. */
 const EXERCICES_R_ = ['addition', 'soustraction', 'multiplication', 'division', 'heure', 'chiffre', 'ranger', 'note'];
+const RG_ = /^(addition|soustraction|multiplication|division|heure|chiffre|ranger|note):[A-Ga-g0-9-]{0,20}$/;
+/*__EXERCICE_R__*/
 function exercicesGeneres_(gens) {
   const qs = [];
-  const hasard = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
-  const fr = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');            // 4293876 → 4 293 876
   (gens || []).slice(0, 12).forEach(r => {
-    const sorte = String(r.sorte).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/s$/, '').trim();
+    const sorte = String(r.sorte).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/s$/, '').trim();
     const type = EXERCICES_R_.find(x => x === sorte || x.replace(/s$/, '') === sorte);
     if (!type) return;
-    const bornes = String(r.p).replace(/\s/g, '').match(/^(\d{1,7})-(\d{1,7})$/);
-    let min = bornes ? +bornes[1] : 0, max = bornes ? +bornes[2] : 0;
-    if (min > max) [min, max] = [max, min];
+    const p = String(r.p || '').replace(/\s/g, '').slice(0, 20), rg = type + ':' + p;
     const n = Math.max(1, Math.min(12, parseInt(r.n, 10) || 6)), vues = new Set();
-    const ajouter = q => { const k = JSON.stringify([q.q, q.items, q.img, q.notes, q.a]); if (vues.has(k)) return false; vues.add(k); qs.push(Object.assign({ cat: r.cat || '', r: 1 }, q)); return true; };
     for (let essai = 0, faits = 0; faits < n && essai < n * 20; essai++) {
-      let q = null;
-      if (type === 'addition' || type === 'soustraction' || type === 'multiplication' || type === 'division') {
-        const lo = bornes ? min : (type === 'multiplication' || type === 'division' ? 2 : 10), hi = bornes ? Math.min(max, 999999) : (type === 'multiplication' || type === 'division' ? 9 : 99);
-        let a = hasard(lo, hi), b = hasard(lo, hi);
-        if (type === 'addition') q = { q: 'Calcule : ' + fr(a) + ' + ' + fr(b), a: a + b };
-        else if (type === 'soustraction') { if (a < b) [a, b] = [b, a]; q = { q: 'Calcule : ' + fr(a) + ' − ' + fr(b), a: a - b }; }
-        else if (type === 'multiplication') q = { q: 'Calcule : ' + fr(a) + ' × ' + fr(b), a: a * b };
-        else { if (!a) a = 1; q = { q: 'Calcule : ' + fr(a * b) + ' ÷ ' + fr(a), a: b }; }
-        q = Object.assign(q, { type: 'nombre', tol: 0, exp: q.q.replace('Calcule : ', '') + ' = ' + fr(q.a) + '.' });
-      } else if (type === 'heure') {
-        const pas = [5, 15, 30, 60].indexOf(min || max) >= 0 ? (min || max) : 15;
-        const h = hasard(1, 12), mn = pas === 60 ? 0 : hasard(0, 60 / pas - 1) * pas, ecrit = (x, y) => x + ' h ' + String(y).padStart(2, '0');
-        const bonne = ecrit(h, mn), faux = new Set();
-        [ecrit(mn ? Math.min(12, Math.max(1, Math.round(mn / 5))) : (h % 12) + 1, h * 5 % 60), ecrit(h, (mn + 30) % 60), ecrit((h % 12) + 1, mn), ecrit(h === 1 ? 12 : h - 1, mn)]
-          .forEach(x => { if (x !== bonne && faux.size < 2) faux.add(x); });
-        q = { type: 'qcm', q: 'Quelle heure indique l\'horloge ?', img: 'heure:' + h + 'h' + String(mn).padStart(2, '0'), opts: [bonne].concat(Array.from(faux)), a: bonne, exp: 'La petite aiguille montre les heures, la grande les minutes : ' + bonne + '.' };
-      } else if (type === 'chiffre') {
-        const RANGS = ['unités', 'dizaines', 'centaines', 'unités de mille', 'dizaines de mille', 'centaines de mille', 'unités de millions'];
-        const lo = Math.max(10, bornes ? min : 100), hi = Math.max(lo, bornes ? Math.min(max, 9999999) : 9999), x = hasard(lo, hi), s = String(x);
-        const r0 = hasard(0, s.length - 1);
-        q = { type: 'nombre', tol: 0, q: 'Dans ' + fr(x) + ', quel est le chiffre des ' + RANGS[r0] + ' ?', a: +s[s.length - 1 - r0], exp: 'Dans ' + fr(x) + ', le chiffre des ' + RANGS[r0] + ' est ' + s[s.length - 1 - r0] + '.' };
-      } else if (type === 'ranger') {
-        const lo = bornes ? min : 0, hi = bornes ? Math.min(max, 9999999) : 1000, l = new Set();
-        if (hi - lo < 4) return;
-        while (l.size < 4) l.add(hasard(lo, hi));
-        const items = Array.from(l).sort((a, b) => a - b).map(fr);
-        q = { type: 'ordre', q: 'Range du plus petit au plus grand.', items, exp: items.join(' < ') };
-      } else if (type === 'note') {
-        const NOMS = { C: 'do', D: 'ré', E: 'mi', F: 'fa', G: 'sol', A: 'la', B: 'si' }, ORDRE = 'CDEFGAB';
-        const rang = s => { const m = String(s || '').match(/^([A-G])(\d)$/i); return m ? +m[2] * 7 + ORDRE.indexOf(m[1].toUpperCase()) : null; };
-        const p = String(r.p).replace(/\s/g, '').split('-');
-        let a = rang(p[0]), b = rang(p[1]); if (a == null) a = rang('C4'); if (b == null) b = rang('C5'); if (a > b) [a, b] = [b, a];
-        a = Math.max(a, rang('A3')); b = Math.min(b, rang('C6'));
-        const k = hasard(a, b), note = ORDRE[k % 7] + Math.floor(k / 7), nom = NOMS[ORDRE[k % 7]];
-        const faux = Object.values(NOMS).filter(x => x !== nom).sort(() => Math.random() - 0.5).slice(0, 2);
-        q = { type: 'qcm', q: 'Quelle est cette note ?', notes: [note], portee: 'seule', opts: [nom].concat(faux), a: nom, exp: 'C\'est un ' + nom + '.' };
-      }
-      if (q && ajouter(q)) faits++;
+      const q = exerciceR_(type, p);
+      if (!q) break;
+      const k = JSON.stringify([q.q, q.items, q.img, q.notes, q.a]);
+      if (vues.has(k)) continue;
+      vues.add(k); faits++;
+      qs.push(Object.assign({ cat: r.cat || '', r: 1 }, q, RG_.test(rg) ? { rg } : {}));
     }
   });
   return qs;

@@ -313,6 +313,74 @@
     tri.forEach(q => { if (q.g && vus.has(q.g)) apres.push(q); else { if (q.g) vus.add(q.g); pris.push(q); } });
     return pris.concat(apres).slice(0, n);
   };
+  // Exercice fabriqué par le site (ligne R) : UNE question tirée au hasard. Seule source de ce calcul :
+  // construire.mjs recopie tout ce qui est entre R-DEBUT et R-FIN dans Code.gs (premier lot, à la création).
+  // Code autonome : ni dépendance au moteur, ni adresse, ni balise.
+  /*R-DEBUT*/
+  function exerciceR_(type, p, hasard) {
+    hasard = hasard || ((a, b) => a + Math.floor(Math.random() * (b - a + 1)));
+    const fr = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');            // 4293876 → 4 293 876
+    const bornes = String(p || '').replace(/\s/g, '').match(/^(\d{1,7})-(\d{1,7})$/);
+    let min = bornes ? +bornes[1] : 0, max = bornes ? +bornes[2] : 0;
+    if (min > max) [min, max] = [max, min];
+    let q = null;
+    if (type === 'addition' || type === 'soustraction' || type === 'multiplication' || type === 'division') {
+      const tables = type === 'multiplication' || type === 'division';
+      const lo = bornes ? min : (tables ? 2 : 10), hi = bornes ? Math.min(max, 999999) : (tables ? 9 : 99);
+      let a = hasard(lo, hi), b = hasard(lo, hi);
+      if (type === 'addition') q = { q: 'Calcule : ' + fr(a) + ' + ' + fr(b), a: a + b };
+      else if (type === 'soustraction') { if (a < b) [a, b] = [b, a]; q = { q: 'Calcule : ' + fr(a) + ' − ' + fr(b), a: a - b }; }
+      else if (type === 'multiplication') q = { q: 'Calcule : ' + fr(a) + ' × ' + fr(b), a: a * b };
+      else { if (!a) a = 1; q = { q: 'Calcule : ' + fr(a * b) + ' ÷ ' + fr(a), a: b }; }
+      return Object.assign(q, { type: 'nombre', tol: 0, exp: q.q.replace('Calcule : ', '') + ' = ' + fr(q.a) + '.' });
+    }
+    if (type === 'heure') {
+      const pas = [5, 15, 30, 60].indexOf(min || max) >= 0 ? (min || max) : 15;
+      const h = hasard(1, 12), mn = pas === 60 ? 0 : hasard(0, 60 / pas - 1) * pas, ecrit = (x, y) => x + ' h ' + String(y).padStart(2, '0');
+      const bonne = ecrit(h, mn), faux = new Set();
+      [ecrit(mn ? Math.min(12, Math.max(1, Math.round(mn / 5))) : (h % 12) + 1, h * 5 % 60), ecrit(h, (mn + 30) % 60), ecrit((h % 12) + 1, mn), ecrit(h === 1 ? 12 : h - 1, mn)]
+        .forEach(x => { if (x !== bonne && faux.size < 2) faux.add(x); });
+      return { type: 'qcm', q: 'Quelle heure indique l\'horloge ?', img: 'heure:' + h + 'h' + String(mn).padStart(2, '0'), opts: [bonne].concat(Array.from(faux)), a: bonne, exp: 'La petite aiguille montre les heures, la grande les minutes : ' + bonne + '.' };
+    }
+    if (type === 'chiffre') {
+      const RANGS = ['unités', 'dizaines', 'centaines', 'unités de mille', 'dizaines de mille', 'centaines de mille', 'unités de millions'];
+      const lo = Math.max(10, bornes ? min : 100), hi = Math.max(lo, bornes ? Math.min(max, 9999999) : 9999), x = hasard(lo, hi), s = String(x);
+      const r0 = hasard(0, s.length - 1);
+      return { type: 'nombre', tol: 0, q: 'Dans ' + fr(x) + ', quel est le chiffre des ' + RANGS[r0] + ' ?', a: +s[s.length - 1 - r0], exp: 'Dans ' + fr(x) + ', le chiffre des ' + RANGS[r0] + ' est ' + s[s.length - 1 - r0] + '.' };
+    }
+    if (type === 'ranger') {
+      const lo = bornes ? min : 0, hi = bornes ? Math.min(max, 9999999) : 1000, l = new Set();
+      if (hi - lo < 4) return null;
+      while (l.size < 4) l.add(hasard(lo, hi));
+      const items = Array.from(l).sort((a, b) => a - b).map(fr);
+      return { type: 'ordre', q: 'Range du plus petit au plus grand.', items, exp: items.join(' < ') };
+    }
+    if (type === 'note') {
+      const NOMS = { C: 'do', D: 'ré', E: 'mi', F: 'fa', G: 'sol', A: 'la', B: 'si' }, ORDRE = 'CDEFGAB';
+      const rang = s => { const m = String(s || '').match(/^([A-G])(\d)$/i); return m ? +m[2] * 7 + ORDRE.indexOf(m[1].toUpperCase()) : null; };
+      const pp = String(p || '').replace(/\s/g, '').split('-');
+      let a = rang(pp[0]), b = rang(pp[1]); if (a == null) a = rang('C4'); if (b == null) b = rang('C5'); if (a > b) [a, b] = [b, a];
+      a = Math.max(a, rang('A3')); b = Math.min(b, rang('C6'));
+      const k = hasard(a, b), note = ORDRE[k % 7] + Math.floor(k / 7), nom = NOMS[ORDRE[k % 7]];
+      const faux = Object.values(NOMS).filter(x => x !== nom).sort(() => Math.random() - 0.5).slice(0, 2);
+      return { type: 'qcm', q: 'Quelle est cette note ?', notes: [note], portee: 'seule', opts: [nom].concat(faux), a: nom, exp: 'C\'est un ' + nom + '.' };
+    }
+    return null;
+  }
+  /*R-FIN*/
+  // à chaque partie, un exercice R reçoit de nouveaux nombres (jamais deux fois le même dans la partie)
+  function nouveauR(q, vus) {
+    if (!q || !q.rg || C.verifier || C.html) return q;
+    const [t, p] = String(q.rg).split(':');
+    for (let i = 0; i < 15; i++) {
+      const x = exerciceR_(t, p);
+      if (!x) return q;
+      const k = JSON.stringify([x.q, x.items, x.img, x.notes, x.a]);
+      if (!vus.has(k)) { vus.add(k); return Object.assign({}, q, x); }
+    }
+    return q;
+  }
+
   // passage à l'écrit : un QCM réussi 2 fois de suite revient sans les choix, si la réponse s'écrit facilement
   // et si la question se comprend sans les propositions
   const SANS_CHOIX_IMPOSSIBLE = /parmi|laquelle|lequel|lesquel|quelle (phrase|proposition|réponse|écriture)|ci-dessous|suivant|intrus|correcte?\b|juste|bien écrit|choisis|entoure|vrai|faux/i;
@@ -559,8 +627,9 @@
     let ecrits = 0; const maxEcrits = liste ? 0 : Math.ceil(base.length / 3);
     // et jusqu'à un tiers des questions déjà jouées changent de forme (trous ou écrit → QCM, QCM → vrai ou faux)
     let varies = 0; const maxVaries = liste || mode !== 'normal' ? 0 : Math.ceil(base.length / 3);
+    const vusR = new Set();
     shuffled = base.map(q => {
-      const p = preparerQuestion(q);
+      const p = preparerQuestion(nouveauR(q, vusR));
       if (ecrits < maxEcrits && versEcrit(p)) { ecrits++; return enEcrit(p); }
       const v = varies < maxVaries ? varier(p) : null;
       if (v) { varies++; return v; }
@@ -1400,7 +1469,9 @@
       const att = String(attendu(q)).replace(/\s+$/, ''), fin = /[.!?…»]$/.test(att.replace(/<[^>]*>/g, '')) ? '' : '.';
       const accents = !ok && answers[cur] && answers[cur].note === 'accents';
       const intro = ok ? ton().ok : accents ? `⚠️ Attention à l'orthographe (accents, apostrophes, traits d'union) : la bonne réponse s'écrit <strong>${att}</strong>${fin}` : `${ton().ko} <strong>${att}</strong>${fin}`;
-      const exp = H(q.exp || q.e || '');
+      // mauvais choix qui a sa propre explication (« faux~pourquoi ») : elle passe avant l'explication générale
+      const pq = !ok && q.pq && typeof selected === 'string' && Object.prototype.hasOwnProperty.call(q.pq, selected) ? H(q.pq[selected]) : '';
+      const exp = [pq, H(q.exp || q.e || '')].filter(Boolean).join('<br>');
       expBlock = ok ? `<div class="explanation" role="status" aria-live="polite">${intro}${exp ? '<br>' + exp : ''}</div>`
         : compagnon() ? `<div class="explanation" role="status" aria-live="polite">${intro}${exp ? '<br>' + exp : ''}</div>`
         : `<div class="explanation avec-mascotte" role="status" aria-live="polite"><span class="mascotte m-encouragement" aria-hidden="true"></span><div>${intro}${exp ? '<br>' + exp : ''}</div></div>`;
@@ -1686,6 +1757,7 @@
       renderStart();
       chargerBadges();
     },
+    _nouveauR: q => nouveauR(q, new Set()),          // pour les tests
     start: () => { debloquerVoix(); startQuiz(); }, home: renderStart, answer: handleAnswer, validate: validateInput, prev: prevQuestion, next,
     ecouter, lire: lireQuestion, indice: montrerIndice, erreurs: refaireErreurs, repondre: (d, ok, t) => enregistrer(d, ok, t),
     nombre(k) { nbChoisi = k; renderStart(); },

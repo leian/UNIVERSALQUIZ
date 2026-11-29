@@ -310,9 +310,11 @@ V|La lave est de la roche fondue.|V|…</pre></div></li>
   }
   // questions encore douteuses après la création (repérées sans IA) : le parent sait lesquelles essayer ou corriger
   function aVerifier(texte) {
-    const s = suspects(texte); if (!s.length) return '';
+    const s = suspects(texte), manque = notionsSansQuestion(texte);
+    const notes = manque.length ? '<p class="petit">📌 ' + (manque.length > 1 ? 'Notions de la leçon peut-être sans question : ' : 'Notion de la leçon peut-être sans question : ') + manque.slice(0, 8).map(h).join(' ; ') + '.</p>' : '';
+    if (!s.length) return notes;
     const q = l => (l.split('|')[1] || l).replace(/\[[^\]]*\]/g, '___').trim();
-    return '<details class="petit a-verifier"><summary>⚠️ ' + s.length + (s.length > 1 ? ' questions à vérifier' : ' question à vérifier') + '</summary><ul>' +
+    return notes + '<details class="petit a-verifier"><summary>⚠️ ' + s.length + (s.length > 1 ? ' questions à vérifier' : ' question à vérifier') + '</summary><ul>' +
       s.slice(0, 15).map(x => '<li>« ' + h(q(x.ligne)) + ' » : ' + h(x.motifs.join(' ; ')) + '</li>').join('') +
       '</ul><p>Joue-les pour vérifier : une question fausse se signale avec le drapeau, puis se corrige depuis l\'espace parent.</p></details>';
   }
@@ -360,7 +362,7 @@ V|La lave est de la roche fondue.|V|…</pre></div></li>
   // (sans photos ni consignes, quota gratuit) ; sans clé, elles sont signalées au parent après la création
   async function creerColle(texte, res, bouton) {
     let t = String(texte || '');
-    if (cle && t.trim() && nbQuestions(t) >= 3 && suspects(t).length) {
+    if (cle && t.trim() && nbQuestions(t) >= 3 && (suspects(t).length || notionsSansQuestion(t).length)) {
       if (bouton) bouton.disabled = true;
       try { t = await relire(t, n => { res.innerHTML = '<p class="petit" role="status">🔎 Gemini revoit ' + n + (n > 1 ? ' questions douteuses' : ' question douteuse') + '… (quelques secondes)</p>'; }); } catch (e) {}
       if (bouton) bouton.disabled = false;
@@ -601,7 +603,7 @@ V|La lave est de la roche fondue.|V|…</pre></div></li>
     const vues = {}, enonces = {}, res = [];
     lignes.forEach((brute, i) => {
       const m = brute.trim().match(/^([QVSGA])\s*\|(.*)$/i); if (!m) return;
-      const t = m[1].toUpperCase(), ch = m[2].split('|').map(s => s.trim()).filter(c => !/^(dire|notes|portee|portée|indice|langue|img|fig|sch|g|r)\s*=/i.test(c));
+      const t = m[1].toUpperCase(), ch = m[2].split('|').map(s => s.trim()).filter(c => !/^(dire|notes|portee|portée|indice|langue|img|fig|sch|rg)\s*=|^g\s*=\s*f\d|^r\s*=\s*1$/i.test(c)).map(c => c.split('~')[0].trim());
       const q = t === 'G' ? (ch[0] || '').replace(/\[[^\]]*\]/g, '___') : ch[0] || '';
       const rep = t === 'Q' ? ch[1] : t === 'S' ? String(ch[1] || '').split(';')[0] : t === 'G' ? ((ch[0] || '').match(/\[[^\]]*\]/g) || []).map(x => x.slice(1, -1).split(';')[0]).join(' ') : '';
       const motifs = [];
@@ -631,6 +633,22 @@ V|La lave est de la roche fondue.|V|…</pre></div></li>
   }
   window.__suspects = suspects;              // pour les tests
 
+  /* notions de la ligne « # Notions » qu'aucune question ne semble vérifier (sans IA, par mots-clés : un indice, pas une preuve).
+     Une notion sans mot d'au moins 4 lettres (« I am ») n'est pas jugée. */
+  function notionsSansQuestion(quiz) {
+    const lignes = String(quiz).split(/\r?\n/).map(l => l.trim());
+    const ln = lignes.find(l => /^#+\s*\**\s*notions?\s*\**\s*:/i.test(l));
+    if (!ln) return [];
+    const sans = s => String(s || '').toLowerCase().replace(/œ/g, 'oe').replace(/æ/g, 'ae').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const VIDES = new Set('avec dans pour quel quelle comment entre faire autre autres chaque sont etre avoir leur leurs mais donc plus moins tres bien elle elles nous vous ceux cela ainsi'.split(' '));
+    const mots = s => sans(s).split(/[^a-z0-9]+/).filter(m => m.length >= 4 && !VIDES.has(m));
+    const proche = (a, b) => { if (a === b) return true; if (a.length < 5 || b.length < 5) return false; let i = 0; while (i < a.length && a[i] === b[i]) i++; return i >= 5 && i >= Math.min(a.length, b.length) - 2; };
+    const corps = mots(lignes.filter(l => /^[QVSGOACXNPKLZEDR]\s*\|/i.test(l)).join(' '));
+    return ln.replace(/^[^:]*:/, '').split(';').map(x => x.trim()).filter(Boolean).slice(0, 30)
+      .filter(n => { const m = mots(n); return m.length && !m.some(x => corps.some(y => proche(x, y))); });
+  }
+  window.__notionsSansQuestion = notionsSansQuestion;   // pour les tests
+
   // 1. création ; 2. relecture ciblée par Flash-Lite (autre quota gratuit) des seules lignes douteuses,
   // sans photos ni consignes. Si elle échoue ou répond mal, on garde le premier quiz.
   async function demanderGemini(lot, texte, etape) {
@@ -639,20 +657,29 @@ V|La lave est de la roche fondue.|V|…</pre></div></li>
   // relecture seule : sert aussi aux quiz collés depuis Claude, ChatGPT, Mistral ou Grok quand la famille a une clé Gemini
   async function relire(quiz, etape) {
     if (nbQuestions(quiz) < 3) return quiz;
-    const s = suspects(quiz).slice(0, 15);
-    if (!s.length) return quiz;
-    etape && etape(s.length);
+    const s = suspects(quiz).slice(0, 15), manque = notionsSansQuestion(quiz).slice(0, 5);
+    if (!s.length && !manque.length) return quiz;
+    etape && etape(s.length + manque.length);
     try {
       const relu = await appelGemini([], MODELES.slice().reverse(), RELECTURE,
-        'Quiz complet :\n' + quiz + '\n\nLignes à revoir :\n' + s.map(x => '[' + x.i + '] ' + x.ligne + '\n    défaut repéré : ' + x.motifs.join(' ; ')).join('\n'));
-      const lignes = quiz.split(/\r?\n/), permises = new Set(s.map(x => x.i));
+        'Quiz complet :\n' + quiz + '\n\nLignes à revoir :\n' + (s.length ? s.map(x => '[' + x.i + '] ' + x.ligne + '\n    défaut repéré : ' + x.motifs.join(' ; ')).join('\n') : '(aucune)') +
+        (manque.length ? '\n\nNotions sans question :\n' + manque.map(n => '- ' + n).join('\n') : ''));
+      const lignes = quiz.split(/\r?\n/), permises = new Set(s.map(x => x.i)), ajouts = [];
       String(relu).split(/\r?\n/).forEach(l => {
+        // [+] nouvelle ligne pour une notion sans question (au plus une par notion signalée)
+        const plus = l.trim().match(/^\[\+\]\s*(.+)$/);
+        if (plus) { if (ajouts.length < manque.length && /^[QVSGOACXND]\s*\|/i.test(plus[1].trim())) ajouts.push(plus[1].trim()); return; }
         const m = l.trim().match(/^\[(\d+)\]\s*(.+)$/);
         if (!m || !permises.has(+m[1])) return;
         const nouvelle = m[2].trim(), avant = lignes[+m[1]].trim();
         // même sorte de ligne qu'avant (une question reste une question), au bon format
         if (/^[QVSGOACXN]\s*\|/i.test(nouvelle) && /^[QVSGOACXN]\s*\|/i.test(avant)) lignes[+m[1]] = nouvelle;
       });
+      if (ajouts.length) {                     // avant les lignes « À retenir » (M), sinon à la fin du bloc
+        let k = lignes.findIndex(l => /^\s*M\s*\|/i.test(l));
+        if (k < 0) { k = lignes.length; while (k > 0 && /^\s*(```)?\s*$/.test(lignes[k - 1])) k--; }
+        lignes.splice(k, 0, ...ajouts);
+      }
       return lignes.join('\n');
     } catch (e) {}
     return quiz;

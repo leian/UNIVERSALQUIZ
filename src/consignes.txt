@@ -60,7 +60,7 @@ D|terme avec son article|définition courte avec son article (10 mots au plus)|e
 R|exercice|min-max|nombre : questions fabriquées par le site avec des nombres tirés au hasard. Exercices : addition, soustraction, multiplication, division (min-max = nombres utilisés, ex. R|multiplication|6-9|8 pour les tables de 6 à 9), heure (min = pas en minutes : 5, 15 ou 30), chiffre (min-max = le nombre, ex. 1000-999999 : chiffre des centaines…), ranger (4 nombres entre min et max), note (ex. R|note|C4-C5 : lire la note sur la portée). Seulement si la leçon porte sur ce savoir-faire.
 M|point clé à retenir (3 à 6 lignes M à la fin)
 - X : l'élève TOUCHE des mots dans une phrase (« Touche les verbes au futur. »), avec au moins 2 mots à ne pas toucher ; jamais pour écrire un mot (→ G ou S). Phrase à reconstituer : toujours O (le site mélange les mots), jamais X.
-- Q : 2 ou 3 mauvais choix, la bonne réponse toujours en premier (le site mélange).
+- Q : 2 ou 3 mauvais choix, la bonne réponse toujours en premier (le site mélange) ; sur les questions difficiles, un mauvais choix peut porter sa propre explication : faux~pourquoi c'est faux (phrase courte).
 - S : 1 à 3 mots ou un nombre. Variantes seulement si vraiment différentes (22;twenty-two) : majuscules et articles sont déjà tolérés, les accents aussi sauf en français (où ils comptent).
 - Explication : une phrase courte et bienveillante qui rappelle la règle.
 - Image : ajoute img=emoji seulement aux questions qu'un objet ou un être concret illustre vraiment (img=🐘), jamais un emoji qui donne la réponse ; aucune image pour la grammaire ou la conjugaison.

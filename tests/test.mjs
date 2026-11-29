@@ -579,11 +579,26 @@ try {
      && qDR.filter(q => q.r === 1 && /^heure:\d{1,2}h(00|15|30|45)$/.test(q.img || '') && q.opts.includes(q.a)).length === 3
      && qDR.filter(q => q.r === 1 && q.portee === 'seule' && q.notes.length === 1).length === 2,
     'lignes D : QCM dans les deux sens, vrai/faux et « Relie » fabriqués par le site (même groupe par fait) ; lignes R : tables, heures et notes tirées au hasard, exercice inconnu ignoré');
+  const rgDR = qDR.filter(q => q.r === 1).map(q => q.rg);
+  ok(rgDR.length === 10 && rgDR.filter(x => x === 'multiplication:6-9').length === 5 && rgDR.filter(x => x === 'heure:15').length === 3 && rgDR.filter(x => x === 'note:C4-C5').length === 2,
+    'lignes R : chaque question garde sa recette (rg) pour être refaite à chaque partie — ' + JSON.stringify(rgDR));
+  await page.goto(BASE + '/exec?page=quiz_exemple_capitales');
+  await page.waitForFunction(() => window.MoteurQuiz && MoteurQuiz._nouveauR);
+  const refait = await page.evaluate(() => {
+    const q = { cat: 'Calcul', r: 1, rg: 'multiplication:6-9', type: 'nombre', q: 'Calcule : 6 × 6', a: 36, tol: 0, exp: '6 × 6 = 36.' }, vus = new Set();
+    for (let i = 0; i < 30; i++) { const x = MoteurQuiz._nouveauR(q); const m = x.q.match(/^Calcule : ([6-9]) × ([6-9])$/); if (!m || x.a !== m[1] * m[2] || x.cat !== 'Calcul' || x.rg !== q.rg) return 'mauvais : ' + JSON.stringify(x); vus.add(x.q); }
+    const sans = MoteurQuiz._nouveauR({ type: 'nombre', q: 'Calcule : 2 + 2', a: 4 });
+    return vus.size > 3 && sans.q === 'Calcule : 2 + 2' ? 'ok' : 'trop peu de tirages ou question sans recette changée : ' + vus.size;
+  });
+  ok(refait === 'ok', 'moteur : un exercice R reçoit de nouveaux nombres à chaque partie (mêmes bornes, même catégorie), les autres questions ne changent pas — ' + refait);
+  await page.goto(BASE + '/exec?page=ajouter');
   const suspDR = await page.evaluate(() => window.__suspects('T|Les spécialités niçoises|x|autre|🍽️|👨‍🍳\nS|Quel légume donne son nom au gratin de courge ?|Courge|x\nS|Traduis Lou mesclun en français.|Mesclun|x\nV|La trucha figure parmi les spécialités.|V|x\nG|Le vent [soufflera] les feuilles. (souffler, futur)|x\nQ|Quel est le pluriel de « cheval » ?|chevaux|chevals|chevaus|x').map(x => x.i));
   ok(JSON.stringify(suspDR) === '[1,2,3]', 'relecture ciblée : réponse dans la question, traduction devinable et renvoi au document repérés ; infinitif ou mot donné entre guillemets non signalés — ' + JSON.stringify(suspDR));
 
   const suspDbl = await page.evaluate(() => window.__suspects('T|Test|x|autre|📘|⭐\nQ|Quelle est la capitale de la France ?|Paris|Lyon|paris|x\nQ|Combien de pattes a une araignée ?|huit|six|dix|x\nQ|Combien de pattes a une araignée ?|huit pattes|six pattes|dix pattes|x').map(x => x.i + ':' + x.motifs.join(',')));
   ok(suspDbl.length === 2 && /^1:.*deux propositions identiques/.test(suspDbl[0]) && /^3:.*même question/.test(suspDbl[1]), 'contrôle sans IA : propositions identiques et question en double repérées — ' + JSON.stringify(suspDbl));
+  const manque = await page.evaluate(() => window.__notionsSansQuestion('# Sujet : le futur\n# Notions : terminaisons du futur ; verbes irréguliers (être, avoir) ; I am ; le conditionnel présent\nT|Le futur|x|francais|📖|🔮\nQ|Futur : je … (chanter)|chanterai|chantrai|chanterais|Terminaison -ai.\nG|Nous [serons] contents. (être, futur)|Être est irrégulier.'));
+  ok(JSON.stringify(manque) === '["le conditionnel présent"]', 'notions sans question repérées sans IA (mots-clés) ; notion sans mot de 4 lettres non jugée — ' + JSON.stringify(manque));
 
   // Gemini : clé vérifiée et gardée par le site, photos envoyées depuis le navigateur, repli sur le second modèle
   const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAFklEQVR4nGP4z8DAwMDAxMDAwMDAAAANHQEDasKb6QAAAABJRU5ErkJggg==', 'base64');
@@ -836,7 +851,8 @@ try {
   ok((await ev('apiSaison({ active: false }).saison')).r === '', 'saisons : le parent peut éteindre les décorations');
   await page.goto(BASE + '/exec');
   ok(await page.locator('html').getAttribute('data-saison') === null, 'saisons éteintes : plus de décor sur la page');
-  ok(/\nconst SAISON_EDITEUR_ = '';\n/.test(readFileSync(new URL('../src/Code.gs', import.meta.url), 'utf8')) && (await ev('SAISON_EDITEUR_')).r === '', 'saisons : SAISON_EDITEUR_ vide (selon la date), ligne au format réécrit par la console');
+  const saisonEd = (readFileSync(new URL('../src/Code.gs', import.meta.url), 'utf8').match(/\nconst SAISON_EDITEUR_ = '([a-z]*)';\n/) || [])[1];
+  ok(saisonEd != null && (await ev('SAISON_EDITEUR_')).r === saisonEd, 'saisons : SAISON_EDITEUR_ au format réécrit par la console (vide = selon la date, ou saison forcée : « ' + saisonEd + ' »)');
   await ev('apiSaison({ active: true })');
   // mascotte du lycée : liste déroulante dans Réglages seulement au lycée, attribut posé sur la page
   const classeAvant = (await ev('classe_()')).r;
@@ -907,6 +923,16 @@ try {
   })()`);
   ok(lf.r[0].a === 'dire' && lf.r[0].n === 3 && lf.r[1].n === 3 && lf.r[1].exp === '' && lf.r[2].n === 3 && /quatre/.test(lf.r[2].exp),
     'format en lignes : une bonne réponse « dire » reste une réponse ; sans explication, aucun mauvais choix n\'est perdu');
+  const lf2 = await ev(`(function () {
+    const av = [], d = lireFormatLignes_('Voici le quiz :\\nQ : une phrase de l\\'IA hors du bloc\\n\\u0060\\u0060\\u0060\\nT|Mesures|x|maths|📏|📐\\nQ|2 + 2 ?|4|5|Bien vu.\\nS|Rayon d\\'un cercle de diamètre 10 cm ?|r = 5 cm|La moitié.\\nS|Pesanteur sur Terre ?|g = 9,81 N/kg|x\\nQ|Diamètre ?|deux rayons|un rayon~Non : le rayon va du centre au bord.|trois rayons|Le diamètre vaut deux rayons.\\nA|Relie.|3×4=12|2+3=5=cinq|10÷2=5\\n\\u0060\\u0060\\u0060\\nUne autre phrase.');
+    const qs = d.questions.map((q, i) => normaliserQuestion_(q, i, av, d));
+    const c = construireQuiz_(lignesDeQuiz_({ titre: 'Mesures', matiere: 'maths', questions: qs.filter(Boolean) }));
+    return { n: qs.length, q0: qs[0], s1: qs[1].ans, s2: qs[2].ans, pq: qs[3].pq, opts: qs[3].opts, avert: d.avert.join(' '), retour: lignesDeQuiz_({ titre: 'M', questions: [qs[3]] }), html: /un rayon/.test(c.html) && /bord/.test(c.html) };
+  })()`);
+  ok(lf2.r.n === 5 && lf2.r.q0.opts.length === 2 && lf2.r.q0.exp === 'Bien vu.' && lf2.r.s1[0] === 'r = 5 cm' && lf2.r.s2[0] === 'g = 9,81 N/kg'
+     && lf2.r.pq && lf2.r.pq['un rayon'] === 'Non : le rayon va du centre au bord.' && lf2.r.opts.length === 3 && /plusieurs « = »/.test(lf2.r.avert)
+     && /\|un rayon~Non : le rayon va du centre au bord\.\|/.test(lf2.r.retour) && lf2.r.html,
+    'format en lignes : explication courte d\'un QCM à 2 choix, réponses « r = … » / « g = … », texte hors du bloc ignoré, paire à deux « = » signalée, explication d\'un mauvais choix (aller-retour compris) — ' + JSON.stringify(lf2.r).slice(0, 400));
   const rel = await ev(`(function () {
     const c = 'var QUIZ = [ { fichier: "a.html", titre: "L\\'eau", description: "CM1, niveau: facile // CE2" }, ];';
     const cat = JSON.parse(litteralVersJson_(c, c.indexOf('[')));
