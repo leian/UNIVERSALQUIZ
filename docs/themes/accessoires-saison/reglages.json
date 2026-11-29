@@ -130,6 +130,12 @@
     ]
   },
   "petits-m/accueil": {
+    "cadeau": [
+      294,
+      331,
+      98,
+      0
+    ],
     "bonhomme-neige": [
       288,
       331,
@@ -141,6 +147,12 @@
       80,
       115,
       0
+    ],
+    "bonnet-noel": [
+      178,
+      78,
+      115,
+      -5
     ]
   },
   "lecteurs-m/accueil": {
