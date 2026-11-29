@@ -7,9 +7,9 @@
       0
     ],
     "cadeau": [
-      311,
-      324,
-      113,
+      287,
+      337,
+      86,
       0
     ],
     "bonhomme-neige": [
@@ -19,24 +19,18 @@
       0
     ],
     "bonnet-noel": [
-      175,
-      49,
-      200,
-      -10
+      181,
+      55,
+      301,
+      -3
     ]
   },
   "lecteurs-f/accueil": {
-    "cadeau": [
-      353,
-      324,
-      112,
-      0
-    ],
-    "bonhomme-neige": [
-      310,
-      325,
-      96,
-      0
+    "bonnet-noel": [
+      205,
+      -8,
+      268,
+      -3
     ],
     "bonnet-laine": [
       202,
@@ -44,46 +38,46 @@
       210,
       0
     ],
-    "bonnet-noel": [
-      213,
-      -5,
-      261,
-      -4
+    "cadeau": [
+      310,
+      325,
+      110,
+      0
+    ],
+    "bonhomme-neige": [
+      310,
+      325,
+      96,
+      0
     ]
   },
   "college-f/accueil": {
     "cadeau": [
-      307,
+      351,
       324,
       113,
       0
     ],
     "bonnet-noel": [
-      194,
-      -21,
-      264,
-      -5
-    ],
-    "bonhomme-neige": [
-      332,
-      325,
-      99,
-      0
+      197,
+      -9,
+      218,
+      -3
     ],
     "bonnet-laine": [
       170,
       -22,
       149,
       -18
+    ],
+    "bonhomme-neige": [
+      332,
+      325,
+      99,
+      0
     ]
   },
   "parent-f/accueil": {
-    "cadeau": [
-      310,
-      324,
-      113,
-      0
-    ],
     "bonhomme-neige": [
       304,
       324,
@@ -96,25 +90,31 @@
       155,
       -17
     ],
-    "bonnet-noel": [
-      207,
-      1,
-      155,
+    "cadeau": [
+      303,
+      324,
+      113,
       0
+    ],
+    "bonnet-noel": [
+      198,
+      -6,
+      221,
+      -3
     ]
   },
   "explorateurs-f/accueil": {
-    "cadeau": [
-      319,
-      325,
-      110,
-      0
-    ],
     "bonnet-laine": [
       198,
       -29,
       168,
       0
+    ],
+    "bonnet-noel": [
+      197,
+      -15,
+      222,
+      -3
     ],
     "bonhomme-neige": [
       321,
@@ -122,11 +122,11 @@
       99,
       0
     ],
-    "bonnet-noel": [
-      186,
-      28,
-      280,
-      -11
+    "cadeau": [
+      320,
+      324,
+      113,
+      0
     ]
   },
   "petits-m/accueil": {
@@ -226,95 +226,89 @@
     ]
   },
   "explorateurs-f/bravo": {
-    "bonnet-laine": [
-      153,
-      -24,
-      136,
-      -14
-    ],
-    "cadeau": [
-      319,
-      325,
-      110,
-      0
-    ],
-    "bonnet-noel": [
-      186,
-      28,
-      280,
-      -11
-    ],
     "bonhomme-neige": [
       335,
       324,
       99,
       0
-    ]
-  },
-  "petits-f/bravo": {
+    ],
     "cadeau": [
-      311,
+      334,
       324,
       113,
       0
     ],
+    "bonnet-noel": [
+      193,
+      -12,
+      203,
+      -3
+    ],
+    "bonnet-laine": [
+      153,
+      -24,
+      136,
+      -14
+    ]
+  },
+  "petits-f/bravo": {
     "bonnet-laine": [
       187,
       -1,
       114,
       -5
     ],
-    "bonnet-noel": [
-      175,
-      49,
-      200,
-      -10
+    "cadeau": [
+      363,
+      324,
+      113,
+      0
     ],
     "bonhomme-neige": [
       332,
       324,
       99,
       0
+    ],
+    "bonnet-noel": [
+      189,
+      19,
+      57,
+      -3
     ]
   },
   "lecteurs-f/bravo": {
-    "bonnet-laine": [
-      167,
-      -1,
-      130,
-      -14
-    ],
     "cadeau": [
-      353,
       324,
-      112,
+      324,
+      113,
       0
-    ],
-    "bonnet-noel": [
-      213,
-      -5,
-      261,
-      -4
     ],
     "bonhomme-neige": [
       325,
       324,
       99,
       0
+    ],
+    "bonnet-noel": [
+      190,
+      24,
+      57,
+      -3
+    ],
+    "bonnet-laine": [
+      167,
+      -1,
+      130,
+      -14
     ]
   },
   "lycee-gothique-f/bravo": {
-    "cadeau": [
-      334,
-      324,
-      112,
-      0
-    ],
-    "bonhomme-neige": [
-      313,
-      324,
-      99,
-      0
+    "bonnet-noel": [
+      190,
+      18,
+      57,
+      -3
     ],
     "bonnet-laine": [
       179,
@@ -322,11 +316,17 @@
       98,
       -9
     ],
-    "bonnet-noel": [
-      199,
-      -15,
-      261,
-      -3
+    "bonhomme-neige": [
+      313,
+      324,
+      99,
+      0
+    ],
+    "cadeau": [
+      312,
+      324,
+      113,
+      0
     ]
   },
   "lecteurs-m/reflexion": {
@@ -373,16 +373,16 @@
   },
   "college-f/bravo": {
     "cadeau": [
-      307,
+      341,
       324,
       113,
       0
     ],
     "bonnet-noel": [
-      194,
-      -21,
-      264,
-      -5
+      197,
+      -12,
+      203,
+      -3
     ]
   },
   "lycee-gothique-f/encouragement": {
@@ -393,191 +393,191 @@
       -3
     ],
     "cadeau": [
-      334,
+      327,
       324,
       112,
       0
     ]
   },
   "parent-f/reflexion": {
-    "bonnet-noel": [
-      190,
-      32,
-      105,
-      0
-    ],
     "cadeau": [
-      279,
+      272,
       324,
       113,
       0
+    ],
+    "bonnet-noel": [
+      184,
+      27,
+      150,
+      -3
     ]
   },
   "parent-f/encouragement": {
-    "bonnet-noel": [
-      220,
-      -13,
-      198,
-      0
-    ],
     "cadeau": [
-      336,
+      329,
       324,
       112,
       0
+    ],
+    "bonnet-noel": [
+      208,
+      -22,
+      282,
+      -3
     ]
   },
   "petits-f/reflexion": {
-    "bonnet-noel": [
-      175,
-      49,
-      200,
-      -10
-    ],
     "cadeau": [
-      311,
+      334,
       324,
       113,
       0
+    ],
+    "bonnet-noel": [
+      198,
+      18,
+      57,
+      -3
     ]
   },
   "college-f/encouragement": {
-    "bonnet-noel": [
-      194,
-      -21,
-      264,
-      -5
-    ],
     "cadeau": [
-      307,
+      300,
       324,
       113,
       0
+    ],
+    "bonnet-noel": [
+      202,
+      -22,
+      272,
+      -3
     ]
   },
   "explorateurs-f/reflexion": {
     "bonnet-noel": [
-      186,
-      28,
-      280,
-      -11
+      170,
+      -8,
+      193,
+      -3
     ],
     "cadeau": [
-      319,
-      325,
-      110,
+      292,
+      324,
+      113,
       0
     ]
   },
   "lycee-gothique-f/reflexion": {
-    "bonnet-noel": [
-      199,
-      -15,
-      261,
-      -3
-    ],
     "cadeau": [
-      334,
+      278,
       324,
-      112,
+      113,
       0
+    ],
+    "bonnet-noel": [
+      177,
+      17,
+      160,
+      -3
     ]
   },
   "parent-f/bravo": {
     "cadeau": [
-      303,
+      296,
       324,
       113,
       0
     ],
     "bonnet-noel": [
-      210,
-      -3,
-      144,
-      0
+      201,
+      -9,
+      205,
+      -3
     ]
   },
   "petits-f/encouragement": {
-    "bonnet-noel": [
-      175,
-      49,
-      200,
-      -10
-    ],
     "cadeau": [
-      311,
+      304,
       324,
       113,
       0
+    ],
+    "bonnet-noel": [
+      155,
+      8,
+      108,
+      -3
     ]
   },
   "explorateurs-f/encouragement": {
-    "bonnet-noel": [
-      186,
-      28,
-      280,
-      -11
-    ],
     "cadeau": [
-      319,
+      312,
       325,
       110,
       0
+    ],
+    "bonnet-noel": [
+      155,
+      5,
+      150,
+      -3
     ]
   },
   "lecteurs-f/reflexion": {
-    "bonnet-noel": [
-      213,
-      -5,
-      261,
-      -4
-    ],
     "cadeau": [
-      353,
-      324,
-      112,
-      0
-    ]
-  },
-  "lecteurs-f/encouragement": {
-    "bonnet-noel": [
-      213,
-      -5,
-      261,
-      -4
-    ],
-    "cadeau": [
-      353,
-      324,
-      112,
-      0
-    ]
-  },
-  "college-f/reflexion": {
-    "cadeau": [
-      307,
+      298,
       324,
       113,
       0
     ],
     "bonnet-noel": [
-      194,
+      187,
+      30,
+      201,
+      -3
+    ]
+  },
+  "lecteurs-f/encouragement": {
+    "cadeau": [
+      346,
+      324,
+      112,
+      0
+    ],
+    "bonnet-noel": [
+      214,
       -21,
-      264,
-      -5
+      287,
+      -3
+    ]
+  },
+  "college-f/reflexion": {
+    "bonnet-noel": [
+      190,
+      7,
+      143,
+      -3
+    ],
+    "cadeau": [
+      281,
+      324,
+      113,
+      0
     ]
   },
   "lycee-gothique-f/accueil": {
     "bonnet-noel": [
-      199,
-      -15,
-      261,
+      195,
+      23,
+      215,
       -3
     ],
     "cadeau": [
-      334,
-      324,
-      112,
+      310,
+      329,
+      102,
       0
     ]
   }
