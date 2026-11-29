@@ -579,6 +579,7 @@ function reglagesPage_(page, inst, cat) {
     saison: saison_(),
     saisonDuJour: saisonDe_(),
     saisonActive: props_().getProperty('SAISON_OFF') !== '1',
+    saisonChoix: choixSaison_(),
     mascotte: mascotte_(),
     mascottes: MASCOTTES_LYCEE,
     genre: genreReglage_(),                 // réglage du parent : auto, f, m, n
@@ -1464,7 +1465,7 @@ function apiGenre(d) {
 
 /* ---------------- saisons ----------------
    Décor de saison ajouté au thème d'âge (frise, couleurs, petite animation) : <html data-saison="…">.
-   Le parent peut l'éteindre dans Réglages (propriété SAISON_OFF). */
+   Le parent peut l'éteindre ou en forcer une dans Réglages (propriété SAISON_OFF : '1' ou nom de la saison). */
 const SAISONS = ['noel', 'hiver', 'paques', 'printemps', 'ete', 'rentree', 'automne', 'halloween'];
 let SAISON_FORCEE = '';
 function paques_(an) {                      // dimanche de Pâques (algorithme de Meeus)
@@ -1489,13 +1490,21 @@ function saisonDe_(d) {
 }
 function saison_() {
   if (SAISON_FORCEE) return SAISON_FORCEE;
-  return props_().getProperty('SAISON_OFF') === '1' ? '' : saisonDe_();
+  const c = choixSaison_();
+  return c === 'aucune' ? '' : c === 'auto' ? saisonDe_() : c;
+}
+// réglage du parent (propriété SAISON_OFF) : absente = selon la date, '1' = aucune décoration, nom d'une saison = saison forcée
+function choixSaison_() {
+  const v = props_().getProperty('SAISON_OFF');
+  return !v ? 'auto' : v === '1' ? 'aucune' : SAISONS.indexOf(v) >= 0 ? v : 'auto';
 }
 function apiSaison(d) {
   if (interdit_()) return refusEnfant_();
   const p = props_();
-  if (d && d.active === false) p.setProperty('SAISON_OFF', '1'); else p.deleteProperty('SAISON_OFF');
-  return { ok: true, saison: saison_(), active: !(d && d.active === false) };
+  let c = d && typeof d.choix === 'string' ? d.choix : d && d.active === false ? 'aucune' : 'auto';
+  if (c !== 'aucune' && SAISONS.indexOf(c) < 0) c = 'auto';
+  if (c === 'auto') p.deleteProperty('SAISON_OFF'); else p.setProperty('SAISON_OFF', c === 'aucune' ? '1' : c);
+  return { ok: true, saison: saison_(), choix: c, active: c !== 'aucune' };
 }
 
 function apiGeminiCle(d) {
