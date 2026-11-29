@@ -596,6 +596,54 @@ try {
     MoteurQuiz._prep({ type: 'input', q: 'Que veut dire la phrase entendue ?', ans: ['x'], dire: 'Hello' }).q]);
   ok(ecouteMoteur[0] === 'Traduis en anglais le mot français : « un messager céleste ».' && ecouteMoteur[1] === 'Que veut dire la phrase entendue ?',
     'moteur : « le mot entendu » sans son devient « le mot français » ; avec dire=, la question ne change pas — ' + JSON.stringify(ecouteMoteur));
+  // interactivité (29 nov. 2026) : banque de mots, rattrapage immédiat, jeu des paires
+  const inter = await ev(`(function () {
+    const src = 'T|Interactif|x|francais|📖|🎪\\n## Accords|✏️\\nG|Les chats [sont] gris. (être)|Accord.\\nG|Nous [avons] faim. (avoir)|Accord.\\nG|Vous [êtes] là. (être)|Accord.\\n## Mots|📚\\nA|Relie.|chat=cat|chien=dog|poisson=fish|oiseau=bird\\nQ|Un ?|un|deux|trois|Un.\\nQ|Deux ?|deux|un|trois|Deux.\\nQ|Trois ?|trois|un|deux|Trois.';
+    return apiAjouterQuiz(src).page;
+  })()`);
+  await page.goto(BASE + '/exec?page=' + inter.r);
+  await page.evaluate(() => document.documentElement.setAttribute('data-theme', 'lecteurs'));
+  await page.locator('.start-btn').waitFor();
+  ok(await page.locator('button.btn-famille', { hasText: 'Jeu des paires' }).count() === 1, 'jeu des paires proposé sur l\'accueil d\'un quiz avec un « Relie » de 4 paires');
+  await page.locator('button.btn-famille', { hasText: 'Jeu des paires' }).click();
+  const nbCartes = await page.locator('.memo-carte').count();
+  const parI = await page.evaluate(() => { const m = MoteurQuiz._memo(), g = {}; m.cartes.forEach((c, k) => (g[c.i] = g[c.i] || []).push(k)); return Object.values(g); });
+  for (const [a, b] of parI) { await page.locator('.memo-carte').nth(a).click(); await page.locator('.memo-carte').nth(b).click(); }
+  ok(nbCartes === 8 && /Toutes les paires trouvées en 4 coups/.test(await page.locator('.memo').innerText()), 'jeu des paires : 8 cartes, toutes les paires trouvées, rien d\'enregistré — ' + nbCartes);
+  await page.locator('button.btn-famille', { hasText: 'Retour au quiz' }).click();
+  await page.locator('.start-btn').click();
+  let banqueOk = false, rattrape = false, total0 = 0, ratee = false;
+  const trace = [];
+  for (let i = 0; i < 40; i++) {
+    trace.push(await page.evaluate(() => [...document.querySelectorAll('.opt-btn, .ex-puce, .ex-valider, .next-btn, .ex-banque, .result-card')].map(e => e.className.split(' ')[0]).join(',')));
+    if (await page.locator('.result-card').count()) break;
+    const t = (await page.locator('.counter').first().innerText().catch(() => '')).match(/Question \d+ \/ (\d+)/);
+    if (t && !total0) total0 = +t[1];
+    if (t && ratee && +t[1] === total0 + 1) rattrape = true;
+    if (await page.locator('.next-btn').count()) { await page.locator('.next-btn').click({ timeout: 3000 }); continue; }
+    if (await page.locator('.ex-banque').count()) {
+      const trous = await page.locator('button.ex-trou').count(), tuiles = await page.locator('.ex-banque .ex-puce').count();
+      await page.locator('.ex-banque .ex-puce').first().click({ timeout: 3000 });
+      const plein = await page.locator('button.ex-trou.plein').count();
+      await page.locator('button.ex-trou.plein').first().click({ timeout: 3000 });
+      const vide = await page.locator('button.ex-trou.plein').count();
+      if (trous === 1 && tuiles >= 3 && plein === 1 && vide === 0) banqueOk = true;
+      for (let k = 0; k < trous; k++) await page.locator('.ex-banque .ex-puce').first().click({ timeout: 3000 });
+      await page.locator('.ex-valider').click({ timeout: 3000 }); continue;
+    }
+    if (await page.locator('.opt-btn:not([disabled])').count()) {
+      // un QCM raté exprès (dernier choix ≠ bonne réponse le plus souvent) : la question doit revenir
+      await page.locator('.opt-btn:not([disabled])').last().click({ timeout: 3000 });
+      if (await page.locator('.opt-btn.wrong').count()) ratee = true;
+      continue;
+    }
+    if (await page.locator('.ex-valider').count()) { await page.locator('.ex-puce').first().click({ timeout: 3000 }).catch(() => {}); await page.locator('.ex-valider').click({ timeout: 3000 }).catch(() => {}); continue; }
+    if (await page.locator('.ex-puce:not([disabled])').count()) { await page.locator('.ex-puce:not([disabled])').first().click({ timeout: 3000 }); continue; }
+    break;
+  }
+  ok(banqueOk, 'texte à trous en primaire : étiquettes à toucher (bonne réponse + mauvaises du quiz), un trou se remplit et se vide d\'un toucher' + (banqueOk ? '' : ' — ' + trace.join(' | ')));
+  ok(!ratee || rattrape, 'question ratée : elle revient plus loin dans la partie (une question de plus au compteur) — ' + JSON.stringify({ ratee, total0 }));
+  await page.evaluate(() => document.documentElement.removeAttribute('data-theme'));
   await page.goto(BASE + '/exec?page=ajouter');
   const suspDR = await page.evaluate(() => window.__suspects('T|Les spécialités niçoises|x|autre|🍽️|👨‍🍳\nS|Quel légume donne son nom au gratin de courge ?|Courge|x\nS|Traduis Lou mesclun en français.|Mesclun|x\nV|La trucha figure parmi les spécialités.|V|x\nG|Le vent [soufflera] les feuilles. (souffler, futur)|x\nQ|Quel est le pluriel de « cheval » ?|chevaux|chevals|chevaus|x').map(x => x.i));
   ok(JSON.stringify(suspDR) === '[1,2,3]', 'relecture ciblée : réponse dans la question, traduction devinable et renvoi au document repérés ; infinitif ou mot donné entre guillemets non signalés — ' + JSON.stringify(suspDR));
@@ -682,9 +730,10 @@ try {
   ok(/Phrases à écouter/.test(await page.locator('.start-infos').innerText()) && /Notes à écouter/.test(await page.locator('.start-infos').innerText()), 'accueil du quiz : pastilles « à écouter »');
   await page.locator('.start-btn').click();
   const vu = { dire: false, notes: false, portee: false, seule: false };
-  for (let i = 0; i < 4; i++) {
+  for (let i = 0; i < 12 && !(await page.locator('.result-card').count()); i++) {   // (questions ratées reposées : jusqu'à 3 de plus)
     const q = await page.evaluate(() => { const e = MoteurQuiz._etat(); return e.shuffled[e.cur]; });
-    if (q.dire) { await page.locator('.ecoute-btn').first().click(); await page.locator('.ecoute-btn.lent').click(); const dit = await page.evaluate(() => window.__dit.join(' / ')); vu.dire = dit === 'Open your book, please.|en-GB|0.9 / Open your book, please.|en-GB|0.6'; if (!vu.dire) console.log('dit =', dit); }
+    if (q.dire && !vu.dire) { await page.evaluate(() => { window.__dit = []; }); await page.locator('.ecoute-btn').first().click(); await page.locator('.ecoute-btn.lent').click(); const dit = await page.evaluate(() => window.__dit.join(' / ')); vu.dire = dit === 'Open your book, please.|en-GB|0.9 / Open your book, please.|en-GB|0.6'; if (!vu.dire) console.log('dit =', dit); }
+    else if (q.dire) {}
     else if (q.portee === 'seule') vu.seule = (await page.locator('.portee svg ellipse').count()) === 1 && (await page.locator('.ecoute-btn').count()) === 0;
     else if (q.portee) vu.portee = (await page.locator('.portee svg ellipse').count()) === 1 && (await page.locator('.ecoute-btn').count()) === 1;
     else { const avant = await page.evaluate(() => window.__notes); await page.locator('.ecoute-btn').click(); vu.notes = (await page.evaluate(() => window.__notes)) - avant === 12; }   // 4 notes (dont un accord de 2, « pouet » ignoré) × 3 oscillateurs
@@ -1080,6 +1129,7 @@ try {
     for (let i = 0; i < 40 && !(await page.locator('.result-card').count()); i++) {
       if (await page.locator('.next-btn').count()) { await page.locator('.next-btn').click(); continue; }
       if (await page.locator('#ans-input').count()) { await page.fill('#ans-input', 'zzz'); await page.keyboard.press('Enter'); continue; }
+      if (await page.locator('.opt-btn:not([disabled])').count()) { await page.locator('.opt-btn:not([disabled])').first().click(); continue; }   // question ratée reposée en QCM (rattrapage)
       await page.waitForTimeout(80);
     }
     await page.waitForTimeout(600);

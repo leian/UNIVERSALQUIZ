@@ -178,7 +178,9 @@
   const texteDe = h => { try { return new DOMParser().parseFromString(String(h ?? ''), 'text/html').body.textContent || ''; } catch (e) { return String(h ?? '').replace(/<[^>]*>/g, ''); } };
   const typeDe = q => { const t = q.type || q.t || 'qcm'; return t === 'saisie' ? 'input' : t; };
   const custom = q => (C.types && C.types[typeDe(q)]) || INTEGRES[typeDe(q)];
-  const score = () => answers.filter(x => x && x.ok).length;
+  // une question de rattrapage (ratée puis reposée) est un entraînement : elle ne compte ni dans le score ni dans les résultats
+  const compte = i => !(shuffled && shuffled[i] && shuffled[i]._rattrapage);
+  const score = () => answers.filter((x, i) => x && x.ok && compte(i)).length;
 
   function reponsesAcceptees(q) {
     const base = q.ans || [q.a, ...(q.alt || q.alts || []), ...(q.accept || [])];
@@ -600,6 +602,7 @@
         ${choix}
         <button class="start-btn" onclick="MoteurQuiz.start()">▶ Commencer le quiz</button>
         ${C.questions.length >= 4 && C.famille !== false ? `<div><button class="btn-famille" onclick="MoteurQuiz.famille()">${ic('duo')} Défi en famille</button></div>` : ''}
+        ${pairesMemory().length >= 3 ? `<div><button class="btn-famille" onclick="MoteurQuiz.memory()">🃏 Jeu des paires</button></div>` : ''}
         ${blocNotions()}
         ${window.Animations ? Animations.boutonSon(themeActuel()) : ''}
         <div class="start-hint">Astuce : la touche Entrée valide et passe à la suite.</div>
@@ -607,6 +610,57 @@
       </div>`;
     envelopperLarges(appli());
     defiler('start');
+  }
+
+  /* ---------- jeu des paires (mémory) : cartes retournées deux par deux, tirées des « Relie » du quiz (lignes A et D) ;
+     un jeu à part : rien n'est enregistré, la partie de quiz n'est pas touchée ---------- */
+  function pairesMemory() {
+    if (C.html || C.verifier) return [];
+    const simple = v => typeof v === 'string' && v.trim() && v.length <= 40 && !/[<>]/.test(v) && !dessin(v);
+    const vusG = new Set(), vusD = new Set(), res = [];
+    C.questions.forEach(q => (q && typeDe(q) === 'paires' && Array.isArray(q.paires) ? q.paires : []).forEach(p => {
+      if (!Array.isArray(p) || !simple(p[0]) || !simple(p[1])) return;
+      const g = forme(p[0]), d = forme(p[1]);
+      if (vusG.has(g) || vusD.has(d) || g === d) return;
+      vusG.add(g); vusD.add(d); res.push([p[0], p[1]]);
+    }));
+    return res;
+  }
+  let M = null;
+  function memory() {
+    quitter(); enQuestion(false); state = 'memo';
+    const n = themeActuel() === 'petits' ? 4 : 6, paires = shuffle(pairesMemory()).slice(0, n);
+    M = { cartes: shuffle(paires.flatMap((p, i) => [{ t: p[0], i }, { t: p[1], i }])), vues: [], trouvees: new Set(), coups: 0, bloque: false };
+    renderMemory();
+  }
+  function renderMemory() {
+    const fini = M.trouvees.size * 2 === M.cartes.length;
+    const cartes = M.cartes.map((c, k) => {
+      const ouverte = M.vues.includes(k) || M.trouvees.has(c.i);
+      return `<button type="button" class="memo-carte${ouverte ? ' ouverte' : ''}${M.trouvees.has(c.i) ? ' trouvee' : ''}" ${ouverte ? 'disabled' : `onclick="MoteurQuiz._carte(${k})"`} aria-label="${ouverte ? esc(c.t) : 'Carte ' + (k + 1) + ', face cachée'}">${ouverte ? esc(c.t) : '?'}</button>`;
+    }).join('');
+    appli().innerHTML = `<div class="start-card memo">
+        <div class="start-top">${MES_QUIZ}</div>
+        <div class="start-title">🃏 Jeu des paires</div>
+        <div class="start-subtitle">${fini ? `Bravo ! Toutes les paires trouvées en ${M.coups} coups.` : 'Retourne deux cartes qui vont ensemble.'}</div>
+        <div class="memo-grille">${cartes}</div>
+        <div class="memo-infos" role="status">${M.trouvees.size} / ${M.cartes.length / 2} paires · ${M.coups} coups</div>
+        ${fini ? `<button class="start-btn" onclick="MoteurQuiz.memory()">🔄 Rejouer</button>` : ''}
+        <div><button class="btn-famille" onclick="MoteurQuiz.home()">← Retour au quiz</button></div>
+      </div>`;
+    if (fini && window.Animations && Animations.reponse) try { Animations.reponse(true); } catch (e) {}
+  }
+  function carte(k) {
+    if (!M || M.bloque || state !== 'memo') return;
+    const c = M.cartes[k]; if (!c || M.trouvees.has(c.i) || M.vues.includes(k)) return;
+    M.vues.push(k);
+    if (M.vues.length === 2) {
+      M.coups++;
+      const [a, b] = M.vues.map(x => M.cartes[x]);
+      if (a.i === b.i) { M.trouvees.add(a.i); M.vues = []; }
+      else { M.bloque = true; setTimeout(() => { M.vues = []; M.bloque = false; if (state === 'memo') renderMemory(); }, 1100); }
+    }
+    renderMemory();
   }
 
   function preparerQuestion(q) {
@@ -650,7 +704,7 @@
       if (v) { varies++; return v; }
       return p;
     });
-    cur = 0; answers = []; selected = null; indicesVus = new Set();
+    cur = 0; answers = []; selected = null; indicesVus = new Set(); rattrapages = 0;
     state = 'q';
     if (window.Suivi) Suivi.debut();
     renderQuestion();
@@ -886,6 +940,20 @@
      E garde l'état de l'exercice en cours ; MoteurQuiz._ex(action, n) le modifie puis réaffiche. */
   let E = null;
   const etat = (q, init) => { if (!E || E.q !== q) E = Object.assign({ q }, init()); return E; };
+  // banque de mots d'un texte à trous (maternelle et primaire) : bonnes réponses + 2 à 3 mauvaises, prises dans le quiz ;
+  // null (case à taper) au collège et après, dans les quiz faits à la main ou faute de mauvaises étiquettes
+  const BANQUE_THEMES = ['petits', 'lecteurs', 'explorateurs'];
+  function banque(q) {
+    if (!q || typeDe(q) !== 'trous' || C.html || C.verifier || BANQUE_THEMES.indexOf(themeActuel()) < 0) return null;
+    if (q._banque === undefined) {
+      const reps = trousDe(q).filter(p => p.rep), R = regles(q), bonnes = reps.map(p => p.rep[0]);
+      const accepte = v => reps.some(p => comparer(p.rep, v, R) === 1);
+      const faux = [];
+      bonnes.forEach(r => leurres(r, q.cat, accepte).forEach(v => { if (faux.length < 3 && !faux.some(x => forme(x) === forme(v)) && !bonnes.some(x => forme(x) === forme(v))) faux.push(v); }));
+      Object.defineProperty(q, '_banque', { value: faux.length >= 2 && bonnes.length <= 4 ? { tuiles: shuffle(bonnes.concat(faux)), mis: bonnes.map(() => null) } : null, configurable: true });
+    }
+    return q._banque;
+  }
   const ex = (action, n) => `MoteurQuiz._ex('${action}'${n === undefined ? '' : ',' + n})`;
   const NOMS_NOTES = ['do', 'do♯', 'ré', 'ré♯', 'mi', 'fa', 'fa♯', 'sol', 'sol♯', 'la', 'la♯', 'si'];
   const nomNote = m => NOMS_NOTES[((m % 12) + 12) % 12];
@@ -1112,6 +1180,18 @@
       corps(q, c) {
         let k = 0;
         const parts = trousDe(q), nb = parts.filter(p => p.rep).length;
+        // maternelle et primaire : étiquettes à toucher au lieu de taper (mauvaises étiquettes = autres réponses du quiz)
+        const b = banque(q);
+        if (b && !c.repondu) {
+          const html = parts.map(p => {
+            if (p.txt != null) return esc(p.txt);
+            const i = k++, j = b.mis[i], mot = j == null ? '' : b.tuiles[j];
+            return `<button type="button" class="ex-trou ex-case-mot${mot ? ' plein' : ''}" data-i="${i}" data-f="banque-retirer:${i}" value="${esc(mot)}" aria-label="Trou ${i + 1}${mot ? ' : ' + esc(mot) : ''}" onclick="${ex('banque-retirer', i)}">${mot ? esc(mot) : '&nbsp;'}</button>`;
+          }).join('');
+          const tuiles = b.tuiles.map((t, j) => b.mis.includes(j) ? '' : puce(esc(t), '', 'banque-mettre', j)).join('');
+          return `<div class="ex-legende">Touche une étiquette pour remplir le trou ; touche un trou rempli pour le vider.</div><div class="ex-texte">${html}</div><div class="ex-ligne ex-banque">${tuiles}</div>` +
+            valider(b.mis.every(x => x != null), 'trous', aPlacer(b.mis.filter(x => x == null).length, 'trou'));
+        }
         // même largeur pour tous les trous : la taille de la case ne trahit pas la longueur de la réponse
         const larg = Math.max(5, ...parts.filter(p => p.rep).map(p => Math.max(...p.rep.map(r => r.length)) + 2));
         const html = parts.map(p => {
@@ -1123,8 +1203,10 @@
         }).join('');
         return `<div class="ex-texte">${html}</div>${c.repondu ? '' : `<button class="validate-btn ex-valider" onclick="${ex('trous')}">Valider ✓</button>`}`;
       },
-      monter(q, c) { if (!c.repondu && !q.dire) { const i = document.querySelector('.ex-trou'); if (i) setTimeout(() => i.focus(), 30); } },
+      monter(q, c) { if (!c.repondu && !q.dire && !banque(q)) { const i = document.querySelector('.ex-trou'); if (i) setTimeout(() => i.focus(), 30); } },
       entree: () => {   // Entrée : passe au trou vide suivant, valide quand tout est rempli
+        const q = shuffled && shuffled[cur];
+        if (q && banque(q)) return actionExercice('trous');
         const t = [...document.querySelectorAll('.ex-trou')], i = t.indexOf(document.activeElement);
         const suivant = t.slice(i + 1).concat(t.slice(0, i + 1)).find(x => !x.value.trim());
         if (suivant && suivant !== document.activeElement) return suivant.focus();
@@ -1293,6 +1375,8 @@
         const res = vals.map((v, i) => reps[i] ? comparer(reps[i].rep, v, R) : 0);
         return enregistrer(vals, res.every(x => x === 1), vals.map(esc).join(' / '), res.every(x => x) && res.includes(2) ? 'accents' : '');
       }
+      case 'banque-mettre': { const b = banque(q); if (!b) return; const k = b.mis.indexOf(null); if (k < 0) return clignoter('.ex-texte'); b.mis[k] = n; break; }
+      case 'banque-retirer': { const b = banque(q); if (!b || b.mis[n] == null) return; b.mis[n] = null; break; }
       case 'ordre-ajouter': s.choisis.push(n); break;
       case 'ordre-retirer': s.choisis.splice(n, 1); break;
       case 'ordre-valider': return enregistrer(s.choisis.slice(), s.choisis.every((i, p) => q.items[i] === q.items[p]), s.choisis.map(i => esc(q.items[i])).join(' → '));
@@ -1438,9 +1522,23 @@
     cur--; selected = repondue(cur);
     renderQuestion();
   }
+  // rattrapage : une question ratée (partie normale de 6 questions ou plus) revient 2 questions plus loin, si possible sous une autre forme ;
+  // une fois par question, 3 au plus par partie. Même clé (_orig) : la 2e réponse compte aussi pour la maîtrise.
+  let rattrapages = 0;
+  function rattraper() {
+    const p = shuffled[cur], r = answers[cur];
+    if (mode !== 'normal' || !r || r.ok || p._rattrapage || rattrapages >= 3 || C.verifier || C.html) return;
+    if (shuffled.filter((x, i) => compte(i)).length < 6) return;     // partie très courte : pas de rattrapage
+    const o = p._orig || p, base = preparerQuestion(o), autre = versAutreForme(base);
+    const q = Object.assign({}, autre || base, { _rattrapage: true });
+    Object.defineProperty(q, '_orig', { value: o, enumerable: false, configurable: true });
+    shuffled.splice(Math.min(shuffled.length, cur + 3), 0, q);
+    rattrapages++;
+  }
   function next() {
     if (tropTot()) return;                           // double toucher : la correction reste visible
     quitter();
+    rattraper();
     if (cur + 1 >= shuffled.length) { renderResult(); return; }
     cur++; selected = repondue(cur); tQuestion = Date.now();
     renderQuestion();
@@ -1507,7 +1605,7 @@
       <div class="streak-bar">${dots}</div>
       <div class="question-card">
         ${duel ? `<div class="duel-tour j${joueur(cur)}">${ic('duo')} À toi, ${esc(duel.noms[joueur(cur)])} !</div>` : ''}
-        <span class="cat-tag">${C.icones && C.icones[q.cat] ? emojiImg(C.icones[q.cat]) + ' ' : ''}${H(q.cat || '')}</span>
+        <span class="cat-tag">${C.icones && C.icones[q.cat] ? emojiImg(C.icones[q.cat]) + ' ' : ''}${H(q.cat || '')}</span>${q._rattrapage ? '<span class="cat-tag rattrapage">🔁 On réessaie</span>' : ''}
         ${visuel(q)}
         ${compagnon() ? `<div class="q-compagnon"><span class="mascotte compagnon ${answered ? (ok ? 'm-bravo' : 'm-encouragement') : 'm-reflexion'}" aria-hidden="true"></span><div class="q-compagnon-texte">${answered && !duel ? `<div class="bulle" aria-hidden="true">${esc(bulle(ok, answers[cur] && answers[cur].note, serieEnCours()))}</div>` : ''}<div class="question-text">${texteQuestion(q)}</div></div></div>`
           : `<div class="question-text">${texteQuestion(q)}</div>`}
@@ -1540,7 +1638,7 @@
     const s = [scoreDe(0), scoreDe(1)], N = duel.noms, n = duel.n;
     const titre = s[0] === s[1] ? 'Égalité, belle équipe !' : `Bravo ${esc(N[s[0] > s[1] ? 0 : 1])} !`;
     const msg = s[0] === s[1] ? 'Vous êtes aussi forts l\'un que l\'autre.' : `${esc(N[s[0] > s[1] ? 1 : 0])}, une revanche ?`;
-    const wrong = shuffled.map((q, i) => ({ q, i, r: answers[i] })).filter(x => !x.r || !x.r.ok);
+    const wrong = shuffled.map((q, i) => ({ q, i, r: answers[i] })).filter(x => compte(x.i) && (!x.r || !x.r.ok));
     appli().innerHTML = `
       <div class="result-card">
         <div class="fin-mascotte"><span class="mascotte m-bravo" aria-hidden="true"></span><span class="fin-emoji">${s[0] === s[1] ? '🤝' : '🏆'}</span></div>
@@ -1622,7 +1720,7 @@
     enQuestion(false);
     state = 'result';
     if (duel) return renderResultDuel();
-    const sc = score(), n = shuffled.length, pct = Math.round((sc / n) * 100);
+    const sc = score(), n = shuffled.filter((q, i) => compte(i)).length, pct = Math.round((sc / n) * 100);
     let msg, emoji;
     const T0 = ton().fin;
     if (pct >= 85) { msg = C.msgExcellent || T0[0]; emoji = '🏅'; }
@@ -1642,13 +1740,13 @@
     }
 
     const catStats = {};
-    shuffled.forEach((q, i) => { const c = q.cat || '—'; catStats[c] = catStats[c] || { ok: 0, total: 0 }; catStats[c].total++; if (answers[i] && answers[i].ok) catStats[c].ok++; });
+    shuffled.forEach((q, i) => { if (!compte(i)) return; const c = q.cat || '—'; catStats[c] = catStats[c] || { ok: 0, total: 0 }; catStats[c].total++; if (answers[i] && answers[i].ok) catStats[c].ok++; });
     const catRows = Object.entries(catStats).map(([cat, s]) => {
       const p = Math.round((s.ok / s.total) * 100), color = p >= 70 ? '#16a34a' : p >= 40 ? '#d97706' : '#dc2626';
       return `<tr><td>${H(cat)}</td><td>${s.ok}/${s.total}</td><td><div class="bar-bg"><div class="bar-fill" style="width:${p}%;background:${color}"></div></div></td></tr>`;
     }).join('');
 
-    const wrong = shuffled.map((q, i) => ({ q, i, r: answers[i] })).filter(x => !x.r || !x.r.ok);
+    const wrong = shuffled.map((q, i) => ({ q, i, r: answers[i] })).filter(x => compte(x.i) && (!x.r || !x.r.ok));
     const wrongHtml = wrong.map(item => {
       const svg = (C.figure && C.figure(item.q)) || item.q.svg;
       const exp = H(item.q.exp || item.q.e || '');
@@ -1693,7 +1791,7 @@
 
     if (window.Suivi) noteEnvoi(Suivi.enregistrer({
       titre: C.titre, matiere: C.matiere, score: sc, total: n, mode: mode !== 'normal' ? mode : pageRevision() ? 'revision' : 'normal',
-      questions: shuffled.map((q, i) => resumeQuestion(q, i))
+      questions: shuffled.map((q, i) => compte(i) ? resumeQuestion(q, i) : null).filter(Boolean)
     }));
     if (sc === n && normale && window.Badges && Badges.gagner()) {
       const msgEl = appli().querySelector('.result-msg');
@@ -1718,7 +1816,7 @@
   }
   function refaireErreurs() {
     // repart des questions d'origine, en remettant à zéro les états de manipulation (rangement, clic…)
-    const liste = shuffled.filter((q, i) => !(answers[i] && answers[i].ok)).map(q => {
+    const liste = shuffled.filter((q, i) => compte(i) && !(answers[i] && answers[i].ok)).map(q => {
       const o = { ...(q._orig || q) };
       ['picked', 'built'].forEach(k => { if (Array.isArray(o[k])) o[k] = []; });
       if ('clicked' in o) o.clicked = null;
@@ -1782,6 +1880,7 @@
     famille: renderFamille, duel: () => { debloquerVoix(); lancerDuel(); }, revanche: () => lancerDuel(true), propositions: voirPropositions,
     rafraichir: () => renderQuestion(), quitterQuiz, fermerQuitter, signaler,
     _ex: (action, n) => actionExercice(action, n),
+    memory, _carte: carte, _memo: () => M,          // _memo : pour les tests
     angle: s => `<span class="ang">${s}</span>`,           // notation d'angle avec chapeau
     shuffle, norm, esc, forme, comparer: (attendus, v, q) => comparer([].concat(attendus), v, regles(q || {})),
     _etat: () => ({ state, shuffled, cur, answers, selected, duel, pool: C ? C.questions.length : 0, questions: C ? C.questions : [] }),

@@ -378,3 +378,19 @@ button, .ex-case, .opt-btn { touch-action: manipulation; -webkit-tap-highlight-c
 
 /* auto-évaluation de l'exercice « Parler » : deux boutons neutres (rien n'est coché tant qu'on n'a pas choisi) */
 .ex-puce.ex-auto { border-style: solid; }
+
+/* banque de mots (texte à trous, maternelle et primaire) */
+button.ex-trou.ex-case-mot { min-width: 4em; min-height: 36px; cursor: pointer; color: inherit; vertical-align: middle; }
+button.ex-trou.ex-case-mot.plein { background: var(--main-light); font-weight: 600; }
+.ex-banque { margin-top: 14px; }
+/* rattrapage : question ratée reposée plus loin */
+.cat-tag.rattrapage { margin-left: 6px; background: #fff7ed; color: #9a3412; border-color: #fdba74; }
+/* jeu des paires */
+.memo-grille { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 16px 0 10px; }
+@media (max-width: 420px) { .memo-grille { grid-template-columns: repeat(3, 1fr); } }
+.memo-carte { min-height: 76px; border-radius: 14px; border: 2px solid var(--main-border); background: var(--main); color: #fff; font: 700 26px system-ui, sans-serif; cursor: pointer; padding: 6px; transition: transform .25s; }
+.memo-carte.ouverte { background: #fff; color: #111; font-size: 15px; font-weight: 600; border-color: var(--main-border); }
+.memo-carte.trouvee { background: #f0fdf4; border-color: #16a34a; color: #14532d; }
+.memo-carte:not(:disabled):active { transform: scale(.95); }
+@media (prefers-reduced-motion: reduce) { .memo-carte { transition: none; } }
+.memo-infos { color: var(--muted, #6b7280); font-size: 14px; margin-bottom: 10px; }
