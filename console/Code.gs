@@ -1017,6 +1017,7 @@ function client_() {
   function saPlace(cle, id) { var r = SA.d.reglages[cle], a = SA.d.auto[cle]; return (r && r[id]) || (a && a[id]) || null; }
   function saScene(theme, E, HAUT, edit, pose) {
     pose = pose || SA.pose;
+    if (SA.publie && !edit) return '<div class="sa-scene" data-th="' + theme + '" data-pose="' + pose + '" style="width:' + 384 * E + 'px;height:' + 384 * E + 'px;background:var(--bg);border-radius:12px;overflow:hidden;cursor:pointer"><img src="' + esc(IMG + 'saisons/' + SA.saison + '-' + theme + '-' + SA.allure + '/' + pose + '.webp?v=' + SA.v) + '" alt="" style="width:100%;height:100%;pointer-events:none" onerror="this.style.visibility=\'hidden\'"></div>';
     var cle = theme + '-' + SA.allure + '/' + pose, acc = SA.d.catalogue.accessoires.filter(function (a) { return a.saison === SA.saison; });
     return '<div class="sa-scene" data-th="' + theme + '" data-pose="' + pose + '"' + (edit ? ' data-edit="1"' : '') + ' style="position:relative;width:' + 384 * E + 'px;height:' + (384 + HAUT) * E + 'px;background:var(--bg);border-radius:12px;overflow:hidden;touch-action:none;' + (edit ? '' : 'cursor:pointer') + '">' +
       '<img src="' + esc(IMG + theme + '-' + SA.allure + '/' + pose + '.webp?v=' + SA.v) + '" alt="" style="position:absolute;left:0;top:' + HAUT * E + 'px;width:' + 384 * E + 'px;height:' + 384 * E + 'px;pointer-events:none">' +
@@ -1047,7 +1048,8 @@ function client_() {
       '<div class="box"><h3>2. Vérifier et corriger</h3><div class="chiffres" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">' +
       '<label>Saison<br>' + sel('sa-saison', SA_SAISONS, SA.saison) + '</label><label>Allure<br>' + sel('sa-allure', [['f', 'Au féminin'], ['m', 'Au masculin']], SA.allure) + '</label></div>' +
       (acc.some(function (x) { return d.dispo.indexOf(x.id) < 0; }) ? '<p class="petit">⚠️ Il manque des accessoires de cette saison : elle n\'apparaîtra pas sur le site tant qu\'ils ne sont pas dessinés.</p>' : '') +
-      '<p class="petit">Touche une image pour corriger ses accessoires (✎ = corrigée à la main).</p>' +
+      '<div class="actions"><button type="button" class="btn" id="sa-rafr">↻ Rafraîchir les images</button> <label class="petit"><input type="checkbox" id="sa-publie"' + (SA.publie ? ' checked' : '') + '> Voir les images publiées sur le site</label></div>' +
+      '<p class="petit">' + (SA.publie ? 'Vignettes = images réellement en ligne (refaites par GitHub 2 à 3 minutes après un enregistrement : clique sur « Rafraîchir » pour les recharger). ' : 'Vignettes = aperçu calculé tout de suite avec les places enregistrées. ') + 'Touche une image pour corriger ses accessoires (✎ = corrigée à la main).</p>' +
       '<div style="display:grid;grid-template-columns:auto repeat(4,auto);gap:6px;align-items:center;justify-content:start;overflow-x:auto">' +
       '<span></span>' + SA_POSES.map(function (p) { return '<b class="petit" style="text-align:center">' + p[1] + '</b>'; }).join('') +
       SA_THEMES.map(function (t) { return '<b class="petit">' + t[1] + '</b>' + SA_POSES.map(function (p) { var choisi = t[0] === SA.theme && p[0] === SA.pose; return '<div style="text-align:center;border-radius:12px' + (choisi ? ';outline:3px solid var(--rouge)' : '') + '">' + saScene(t[0], .26, HAUT, false, p[0]) + (d.reglages[t[0] + '-' + SA.allure + '/' + p[0]] ? '<span class="petit">✎</span>' : '') + '</div>'; }).join(''); }).join('') + '</div>' +
@@ -1060,6 +1062,8 @@ function client_() {
     var copier = function (t, ok) { var x = document.createElement('textarea'); x.value = t; x.style.position = 'fixed'; x.style.opacity = '0'; document.body.appendChild(x); x.select(); var r = false; try { r = document.execCommand('copy'); } catch (e) {} x.remove(); if (!r && navigator.clipboard) navigator.clipboard.writeText(t).then(ok); else if (r) ok(); };
     $('sa-copier').onclick = function () { copier(prompt, function () { $('sa-copie').textContent = '✅ Prompt copié'; }); };
     $('sa-copier-claude').onclick = function () { copier(msgClaude, function () { $('sa-copie').textContent = '✅ Message copié'; }); };
+    $('sa-rafr').onclick = function () { SA.d = null; SA.v = Date.now(); vueSaisons(c); };
+    $('sa-publie').onchange = function () { SA.publie = this.checked; SA.v = Date.now(); vueSaisons(c); };
     [['sa-saison', 'saison'], ['sa-allure', 'allure']].forEach(function (x) { $(x[0]).onchange = function () { SA[x[1]] = this.value; SA.sel = 0; vueSaisons(c); }; });
     Array.prototype.forEach.call(c.querySelectorAll('.sa-scene:not([data-edit])'), function (s) { s.onclick = function () { SA.theme = s.getAttribute('data-th'); SA.pose = s.getAttribute('data-pose'); SA.sel = 0; vueSaisons(c); }; });
     Array.prototype.forEach.call(c.querySelectorAll('[data-sa-acc]'), function (b) { b.onclick = function () { SA.sel = +b.getAttribute('data-sa-acc'); vueSaisons(c); }; });
