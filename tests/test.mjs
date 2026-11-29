@@ -832,11 +832,11 @@ try {
   const sa = await ev('[2026, 2027].map(a => paques_(a).toDateString()).concat(["2026-12-10","2027-01-15","2027-03-20","2026-04-10","2026-05-20","2026-07-14","2026-09-05","2026-10-01","2026-10-31","2026-11-14"].map(x => { const [y, m, j] = x.split("-").map(Number); return saisonDe_(new Date(y, m - 1, j)); }))');
   ok(sa.r.join() === 'Sun Apr 05 2026,Sun Mar 28 2027,noel,hiver,paques,paques,printemps,ete,rentree,automne,halloween,automne', 'saisons : Pâques 2026 et 2027, Noël, hiver, Pâques (même en mars), printemps, été, rentrée, automne, Halloween (seconde quinzaine d\'octobre)');
   await page.goto(BASE + '/exec');
-  ok(!!(await page.locator('html').getAttribute('data-saison')) && await page.locator('#choix-saison').count() === 1, 'saisons : décor posé sur la page, liste dans Réglages');
+  ok(!!(await page.locator('html').getAttribute('data-saison')) && await page.locator('#choix-saison').count() === 1, 'saisons : décor posé sur la page, case à cocher dans Réglages');
   ok((await ev('apiSaison({ active: false }).saison')).r === '', 'saisons : le parent peut éteindre les décorations');
   await page.goto(BASE + '/exec');
   ok(await page.locator('html').getAttribute('data-saison') === null, 'saisons éteintes : plus de décor sur la page');
-  ok((await ev('[apiSaison({ choix: "halloween" }).saison, choixSaison_(), apiSaison({ choix: "pirate" }).choix, apiSaison({ choix: "aucune" }).saison]')).r.join() === 'halloween,halloween,auto,', 'saisons : le parent peut forcer une saison, ou revenir à « selon la date »');
+  ok(/\nconst SAISON_EDITEUR_ = '';\n/.test(readFileSync(new URL('../src/Code.gs', import.meta.url), 'utf8')) && (await ev('SAISON_EDITEUR_')).r === '', 'saisons : SAISON_EDITEUR_ vide (selon la date), ligne au format réécrit par la console');
   await ev('apiSaison({ active: true })');
   // mascotte du lycée : liste déroulante dans Réglages seulement au lycée, attribut posé sur la page
   const classeAvant = (await ev('classe_()')).r;

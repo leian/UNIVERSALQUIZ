@@ -577,9 +577,8 @@ function reglagesPage_(page, inst, cat) {
     revisions: (page === 'index' && CONFIG.espace !== 'parent') ? (() => { try { const r = revisions_(); return { n: r.aRevoir.length, defi: r.defi.length, mois: r.moisDefi, nouveau: r.nouveauDefi }; } catch (e) { return null; } })() : null,
     maitrise: page === 'ajouter' ? null : (() => { try { return maitrisePour_(CONFIG.espace === 'parent' && page === 'index' ? 'tableau-de-bord' : page, CLES_PAGE_); } catch (e) { return null; } })(),
     saison: saison_(),
-    saisonDuJour: saisonDe_(),
+    saisonDuJour: SAISONS.indexOf(SAISON_EDITEUR_) >= 0 ? SAISON_EDITEUR_ : saisonDe_(),
     saisonActive: props_().getProperty('SAISON_OFF') !== '1',
-    saisonChoix: choixSaison_(),
     mascotte: mascotte_(),
     mascottes: MASCOTTES_LYCEE,
     genre: genreReglage_(),                 // réglage du parent : auto, f, m, n
@@ -1465,7 +1464,7 @@ function apiGenre(d) {
 
 /* ---------------- saisons ----------------
    Décor de saison ajouté au thème d'âge (frise, couleurs, petite animation) : <html data-saison="…">.
-   Le parent peut l'éteindre ou en forcer une dans Réglages (propriété SAISON_OFF : '1' ou nom de la saison). */
+   Le parent peut l'éteindre dans Réglages (propriété SAISON_OFF) ; l'éditeur peut en forcer une pour tous (SAISON_EDITEUR_). */
 const SAISONS = ['noel', 'hiver', 'paques', 'printemps', 'ete', 'rentree', 'automne', 'halloween'];
 let SAISON_FORCEE = '';
 function paques_(an) {                      // dimanche de Pâques (algorithme de Meeus)
@@ -1488,23 +1487,19 @@ function saisonDe_(d) {
   if (mmjj >= 1015 && mmjj <= 1102) return 'halloween';
   return 'automne';
 }
+// saison forcée pour TOUTES les familles par la console de l'éditeur (onglet Saisons) : '' = selon la date, 'aucune', ou nom d'une saison.
+// Ligne réécrite par la console (apiSaisonForcer) : ne pas la modifier à la main.
+const SAISON_EDITEUR_ = '';
 function saison_() {
   if (SAISON_FORCEE) return SAISON_FORCEE;
-  const c = choixSaison_();
-  return c === 'aucune' ? '' : c === 'auto' ? saisonDe_() : c;
-}
-// réglage du parent (propriété SAISON_OFF) : absente = selon la date, '1' = aucune décoration, nom d'une saison = saison forcée
-function choixSaison_() {
-  const v = props_().getProperty('SAISON_OFF');
-  return !v ? 'auto' : v === '1' ? 'aucune' : SAISONS.indexOf(v) >= 0 ? v : 'auto';
+  if (props_().getProperty('SAISON_OFF') === '1' || SAISON_EDITEUR_ === 'aucune') return '';
+  return SAISONS.indexOf(SAISON_EDITEUR_) >= 0 ? SAISON_EDITEUR_ : saisonDe_();
 }
 function apiSaison(d) {
   if (interdit_()) return refusEnfant_();
   const p = props_();
-  let c = d && typeof d.choix === 'string' ? d.choix : d && d.active === false ? 'aucune' : 'auto';
-  if (c !== 'aucune' && SAISONS.indexOf(c) < 0) c = 'auto';
-  if (c === 'auto') p.deleteProperty('SAISON_OFF'); else p.setProperty('SAISON_OFF', c === 'aucune' ? '1' : c);
-  return { ok: true, saison: saison_(), choix: c, active: c !== 'aucune' };
+  if (d && d.active === false) p.setProperty('SAISON_OFF', '1'); else p.deleteProperty('SAISON_OFF');
+  return { ok: true, saison: saison_(), active: !(d && d.active === false) };
 }
 
 function apiGeminiCle(d) {

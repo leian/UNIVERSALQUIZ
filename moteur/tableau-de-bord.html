@@ -771,13 +771,9 @@ const NOMS_SAISONS = { noel: "🎄 Noël", hiver: "❄️ Hiver", paques: "🐣 
 function afficherSaison() {
   const U = window.__UQ || {}, el = document.getElementById("saison");
   if (!el || !U.saisonDuJour) return;
-  const choix = U.saisonChoix || (U.saisonActive ? "auto" : "aucune");
-  const opt = (v, t) => `<option value="${v}"${v === choix ? " selected" : ""}>${esc(t)}</option>`;
-  el.innerHTML = `<p><label for="choix-saison">Décorations</label> <select id="choix-saison">` +
-      opt("auto", "Selon la date (en ce moment : " + (NOMS_SAISONS[U.saisonDuJour] || U.saisonDuJour) + ")") + opt("aucune", "Aucune décoration") +
-      Object.keys(NOMS_SAISONS).map(k => opt(k, "Toujours " + NOMS_SAISONS[k])).join("") + `</select></p>` +
+  el.innerHTML = `<p><label style="display:flex;gap:8px;align-items:center;cursor:pointer"><input type="checkbox" id="choix-saison" ${U.saisonActive ? "checked" : ""} style="width:20px;height:20px"> Décorer le site selon la saison</label></p>` +
     `<p class="enreg" id="enreg-saison" role="status" hidden></p>` +
-    `<p class="small">« Selon la date » : frise, couleurs, petite animation et mascotte changent toutes seules au fil de l'année (discrètes au collège, au lycée et pour les adultes). Une saison choisie reste affichée jusqu'à ce que tu remettes « Selon la date ».</p>`;
+    `<p class="small">En ce moment : <b>${esc(NOMS_SAISONS[U.saisonDuJour] || U.saisonDuJour)}</b>. Frise, couleurs et petite animation changent toutes seules au fil de l'année (discrètes au collège, au lycée et pour les adultes).</p>`;
   document.getElementById("choix-saison").onchange = e => {
     if (!(window.google && google.script && google.script.run)) return;
     e.target.disabled = true;
@@ -785,7 +781,7 @@ function afficherSaison() {
     google.script.run
       .withSuccessHandler(r => { if (r && r.erreur) { e.target.disabled = false; m.ko(r.erreur); return; } m.recharge(); rechargerSite("reglages"); })
       .withFailureHandler(() => { e.target.disabled = false; m.ko("Enregistrement impossible : vérifie ta connexion, puis réessaie."); })
-      .apiSaison({ choix: e.target.value });
+      .apiSaison({ active: e.target.checked });
   };
 }
 afficherSaison();

@@ -433,7 +433,19 @@ function apiSaisonsDonnees() {
   const lireJ = function (n, d) { const f = lireFichier_(DOS_ACC_ + n); return { j: f ? JSON.parse(f.texte) : d, sha: f && f.sha }; };
   const liste = github_('get', '/contents/' + DOS_ACC_.replace(/\/$/, '') + '?ref=main');
   const dispo = liste.code === 200 && Array.isArray(liste.j) ? liste.j.filter(function (x) { return /\.png$/.test(x.name); }).map(function (x) { return x.name.replace(/\.png$/, ''); }) : [];
-  return { ok: true, catalogue: lireJ('catalogue.json', { accessoires: [] }).j, auto: lireJ('auto.json', {}).j, reglages: lireJ('reglages.json', {}).j, dispo: dispo, jeton: !!PropertiesService.getScriptProperties().getProperty('GITHUB_JETON') };
+  return { ok: true, catalogue: lireJ('catalogue.json', { accessoires: [] }).j, auto: lireJ('auto.json', {}).j, reglages: lireJ('reglages.json', {}).j, dispo: dispo, forcee: (function () { const f = lireFichier_('src/Code.gs'), m = f && f.texte.match(RE_SAISON_ED_); return m ? m[1] : ''; })(), jeton: !!PropertiesService.getScriptProperties().getProperty('GITHUB_JETON') };
+}
+/* saison forcée pour toutes les familles : ligne « const SAISON_EDITEUR_ = '…'; » de src/Code.gs (le relais se republie au push) */
+const RE_SAISON_ED_ = /const SAISON_EDITEUR_ = '([a-z]*)';/;
+function apiSaisonForcer(s) {
+  exiger_();
+  if (!PropertiesService.getScriptProperties().getProperty('GITHUB_JETON')) return { erreur: 'Ajoute d\'abord le jeton GitHub (onglet Réglages).' };
+  if (['', 'aucune', 'noel', 'hiver', 'paques', 'printemps', 'ete', 'rentree', 'automne', 'halloween'].indexOf(s) < 0) return { erreur: 'Saison inconnue.' };
+  const f = lireFichier_('src/Code.gs');
+  if (!f || !RE_SAISON_ED_.test(f.texte)) return { erreur: 'Ligne SAISON_EDITEUR_ introuvable dans src/Code.gs.' };
+  if (f.texte.match(RE_SAISON_ED_)[1] === s) return { ok: true, forcee: s };
+  ecrireFichier_('src/Code.gs', f.texte.replace(RE_SAISON_ED_, "const SAISON_EDITEUR_ = '" + s + "';"), f.sha, 'Console : saison ' + (s === '' ? 'selon la date' : s === 'aucune' ? 'coupée' : 'forcée (' + s + ')') + ' pour toutes les familles');
+  return { ok: true, forcee: s };
 }
 /* cle = '<thème>-<allure>/<pose>' ; places = { id: [cx, cy, largeur, rotation] } (null = tout redevient automatique) */
 function apiSaisonsEnregistrer(cle, places) {
@@ -1045,6 +1057,8 @@ function client_() {
       '<p>' + cat.map(function (x) { return '<span style="display:inline-block;width:86px;margin:0 6px 8px 0;text-align:center;vertical-align:top"><img src="' + esc(IMG + 'accessoires-saison/' + x.id + '.png?v=' + SA.v) + '" alt="" style="width:64px;height:64px;object-fit:contain;background:var(--bg);border-radius:8px" onerror="this.style.visibility=\'hidden\'"><br><span class="petit">' + esc(x.nom.split(' ').slice(0, 3).join(' ')) + (d.dispo.indexOf(x.id) < 0 ? ' — à dessiner' : '') + '</span></span>'; }).join('') + '</p>' +
       '<p class="petit">Dans ChatGPT (Projet « SoccaQuiz mascottes ») : joins <a href="' + esc(IMG + 'lecteurs-f/accueil.webp') + '" target="_blank" rel="noopener" download>cette mascotte</a> (pour le style) et colle ce prompt. Enregistre l\'image sous <code>accessoires-saison.png</code> et donne-la à Claude.</p>' + zone('sa-prompt', prompt, 8) +
       '<div class="actions"><button type="button" class="btn principal" id="sa-copier">' + I('upload') + ' Copier le prompt</button> <button type="button" class="btn" id="sa-copier-claude">' + I('upload') + ' Copier le message pour Claude</button> <span id="sa-copie" class="petit" role="status"></span></div></details></div>' +
+      '<div class="box"><h3>Saison affichée sur le site</h3><p class="petit">Pour toutes les familles (sauf celles qui ont coupé les décorations dans leurs Réglages). Mise en ligne 2 à 3 minutes après le choix.</p>' +
+      '<p>' + sel('sa-forcee', [['', 'Selon la date (fonctionnement normal)'], ['aucune', 'Aucune décoration']].concat(SA_SAISONS.map(function (x) { return [x[0], 'Toujours ' + x[1]]; })), d.forcee || '') + ' <span id="sa-forcee-msg" class="petit" role="status"></span></p></div>' +
       '<div class="box"><h3>2. Vérifier et corriger</h3><div class="chiffres" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">' +
       '<label>Saison<br>' + sel('sa-saison', SA_SAISONS, SA.saison) + '</label><label>Allure<br>' + sel('sa-allure', [['f', 'Au féminin'], ['m', 'Au masculin']], SA.allure) + '</label></div>' +
       (acc.some(function (x) { return d.dispo.indexOf(x.id) < 0; }) ? '<p class="petit">⚠️ Il manque des accessoires de cette saison : elle n\'apparaîtra pas sur le site tant qu\'ils ne sont pas dessinés.</p>' : '') +
@@ -1063,6 +1077,10 @@ function client_() {
     $('sa-copier').onclick = function () { copier(prompt, function () { $('sa-copie').textContent = '✅ Prompt copié'; }); };
     $('sa-copier-claude').onclick = function () { copier(msgClaude, function () { $('sa-copie').textContent = '✅ Message copié'; }); };
     $('sa-rafr').onclick = function () { SA.d = null; SA.v = Date.now(); vueSaisons(c); };
+    $('sa-forcee').onchange = function () {
+      var v = this.value, m = $('sa-forcee-msg'); this.disabled = true; m.textContent = 'Enregistrement sur GitHub…';
+      appel('apiSaisonForcer', [v], function (r) { $('sa-forcee').disabled = false; if (r && r.erreur) { m.textContent = '⚠️ ' + r.erreur; return; } SA.d.forcee = r.forcee; m.textContent = '✅ Enregistré : en ligne sur le site dans 2 à 3 minutes.'; }, function (e) { $('sa-forcee').disabled = false; m.textContent = '⚠️ ' + e; });
+    };
     $('sa-publie').onchange = function () { SA.publie = this.checked; SA.v = Date.now(); vueSaisons(c); };
     [['sa-saison', 'saison'], ['sa-allure', 'allure']].forEach(function (x) { $(x[0]).onchange = function () { SA[x[1]] = this.value; SA.sel = 0; vueSaisons(c); }; });
     Array.prototype.forEach.call(c.querySelectorAll('.sa-scene:not([data-edit])'), function (s) { s.onclick = function () { SA.theme = s.getAttribute('data-th'); SA.pose = s.getAttribute('data-pose'); SA.sel = 0; vueSaisons(c); }; });
