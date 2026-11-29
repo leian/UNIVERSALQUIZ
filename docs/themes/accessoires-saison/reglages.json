@@ -170,17 +170,29 @@
     ]
   },
   "explorateurs-m/accueil": {
+    "bonnet-laine": [
+      190,
+      34,
+      76,
+      0
+    ],
+    "cadeau": [
+      326,
+      324,
+      113,
+      0
+    ],
     "bonhomme-neige": [
       311,
       324,
       99,
       0
     ],
-    "bonnet-laine": [
+    "bonnet-noel": [
       190,
-      34,
-      76,
-      0
+      31,
+      107,
+      -4
     ]
   },
   "college-m/accueil": {
@@ -579,6 +591,48 @@
       23,
       215,
       -3
+    ]
+  },
+  "explorateurs-m/bravo": {
+    "bonnet-noel": [
+      190,
+      31,
+      107,
+      -4
+    ],
+    "cadeau": [
+      326,
+      324,
+      113,
+      0
+    ]
+  },
+  "explorateurs-m/encouragement": {
+    "bonnet-noel": [
+      190,
+      31,
+      107,
+      -4
+    ],
+    "cadeau": [
+      326,
+      324,
+      113,
+      0
+    ]
+  },
+  "explorateurs-m/reflexion": {
+    "bonnet-noel": [
+      190,
+      31,
+      107,
+      -4
+    ],
+    "cadeau": [
+      326,
+      324,
+      113,
+      0
     ]
   }
 }
