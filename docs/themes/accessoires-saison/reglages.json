@@ -480,17 +480,17 @@
     ]
   },
   "college-f/bravo": {
-    "bonnet-noel": [
-      198,
-      -12,
-      202,
-      -3
-    ],
     "cadeau": [
       316,
       324,
       113,
       0
+    ],
+    "bonnet-noel": [
+      198,
+      -32,
+      219,
+      -7
     ]
   },
   "lycee-gothique-f/encouragement": {
