@@ -496,17 +496,29 @@
     ]
   },
   "parent-f/reflexion": {
-    "cadeau": [
-      278,
-      324,
-      113,
-      0
+    "chapeau-sorciere": [
+      158,
+      20,
+      149,
+      -7
     ],
     "bonnet-noel": [
       160,
       20,
       162,
       -14
+    ],
+    "cadeau": [
+      278,
+      324,
+      113,
+      0
+    ],
+    "citrouille": [
+      281,
+      324,
+      116,
+      0
     ]
   },
   "parent-f/encouragement": {
