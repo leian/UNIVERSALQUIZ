@@ -248,10 +248,22 @@
     ]
   },
   "parent-m/accueil": {
+    "bonnet-noel": [
+      205,
+      53,
+      85,
+      0
+    ],
     "bonhomme-neige": [
       307,
       327,
       93,
+      0
+    ],
+    "cadeau": [
+      313,
+      327,
+      106,
       0
     ],
     "bonnet-laine": [
