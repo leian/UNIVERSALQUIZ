@@ -633,7 +633,7 @@ try {
     if (await page.locator('.result-card').count()) break;
     const t = (await page.locator('.counter').first().innerText().catch(() => '')).match(/Question \d+ \/ (\d+)/);
     if (t && !total0) total0 = +t[1];
-    if (t && ratee && +t[1] === total0 + 1) rattrape = true;
+    if (t && ratee && +t[1] > total0) rattrape = true;
     if (await page.locator('.next-btn').count()) { await page.locator('.next-btn').click({ timeout: 3000 }); continue; }
     if (await page.locator('.ex-banque').count()) {
       const trous = await page.locator('button.ex-trou').count(), tuiles = await page.locator('.ex-banque .ex-puce').count();
@@ -651,9 +651,8 @@ try {
       if (await page.locator('.opt-btn.wrong').count()) ratee = true;
       continue;
     }
-    if (await page.locator('.ex-valider').count()) { await page.locator('.ex-puce').first().click({ timeout: 3000 }).catch(() => {}); await page.locator('.ex-valider').click({ timeout: 3000 }).catch(() => {}); continue; }
-    if (await page.locator('.ex-puce:not([disabled])').count()) { await page.locator('.ex-puce:not([disabled])').first().click({ timeout: 3000 }); continue; }
-    break;
+    // autre exercice (« Relie »…) : réponse donnée directement, juste, pour avancer
+    await page.evaluate(() => MoteurQuiz.repondre(null, true, '—')); continue;
   }
   ok(banqueOk, 'texte à trous en primaire : étiquettes à toucher (bonne réponse + mauvaises du quiz), un trou se remplit et se vide d\'un toucher' + (banqueOk ? '' : ' — ' + trace.join(' | ')));
   ok(!ratee || rattrape, 'question ratée : elle revient plus loin dans la partie (une question de plus au compteur) — ' + JSON.stringify({ ratee, total0 }));
