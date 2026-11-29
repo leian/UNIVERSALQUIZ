@@ -68,5 +68,19 @@
       99,
       0
     ]
+  },
+  "petits-m/accueil": {
+    "bonhomme-neige": [
+      288,
+      331,
+      86,
+      0
+    ],
+    "bonnet-laine": [
+      179,
+      80,
+      115,
+      0
+    ]
   }
 }
