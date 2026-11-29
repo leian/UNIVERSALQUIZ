@@ -650,7 +650,7 @@ try {
     if (t && !total0) total0 = +t[1];
     if (t && ratee && +t[1] > total0) rattrape = true;
     if (await page.locator('.next-btn').count()) { await page.locator('.next-btn').click({ timeout: 3000 }); continue; }
-    if (!ratee) { await page.evaluate(() => MoteurQuiz.repondre(null, false, '—')); ratee = true; continue; }   // 1re question ratée exprès
+    if (!ratee) { await page.evaluate(() => MoteurQuiz.repondre('—', false, '—')); ratee = true; continue; }   // 1re question ratée exprès
     if (await page.locator('.opt-btn:not([disabled])').count()) {
       // un QCM raté exprès (dernier choix ≠ bonne réponse le plus souvent) : la question doit revenir
       await page.locator('.opt-btn:not([disabled])').last().click({ timeout: 3000 });
@@ -658,7 +658,7 @@ try {
       continue;
     }
     // autre exercice (« Relie »…) : réponse donnée directement, juste, pour avancer
-    await page.evaluate(() => MoteurQuiz.repondre(null, true, '—')); continue;
+    await page.evaluate(() => MoteurQuiz.repondre('—', true, '—')); continue;
   }
   ok(banqueOk, 'texte à trous en primaire : étiquettes à toucher (bonne réponse + mauvaises du quiz), un trou se remplit et se vide d\'un toucher, puis Valider');
   ok(ratee && rattrape, 'question ratée : elle revient plus loin dans la partie (une question de plus au compteur) — ' + JSON.stringify({ ratee, total0 }));

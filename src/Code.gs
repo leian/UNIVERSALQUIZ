@@ -1800,7 +1800,8 @@ function construireQuiz_(texte, source, biblioV) {
   // même question posée deux fois (l'IA remplit parfois ainsi) : on garde la première
   const dejaVues = new Set();
   const gardees = questions.filter(q => {
-    const k = (q.type + ' ' + (q.texte || q.q) + ' ' + JSON.stringify(q.items || q.paires || q.a || q.ans || '')).toLowerCase().replace(/\s+/g, ' ');
+    // même texte mais autre image, autres notes ou autre phrase à écouter (« Quelle est cette note ? » do4 / do5) : questions différentes
+    const k = (q.type + ' ' + (q.texte || q.q) + ' ' + JSON.stringify(q.items || q.paires || q.a || q.ans || '') + ' ' + JSON.stringify([q.img || '', q.notes || '', q.dire || '', q.fig || ''])).toLowerCase().replace(/\s+/g, ' ');
     if (dejaVues.has(k)) { avert.push('Question en double ignorée : « ' + String(q.texte || q.q).slice(0, 60) + ' ».'); return false; }
     dejaVues.add(k); return true;
   });
