@@ -1489,7 +1489,7 @@ function saisonDe_(d) {
 }
 // saison forcée pour TOUTES les familles par la console de l'éditeur (onglet Saisons) : '' = selon la date, 'aucune', ou nom d'une saison.
 // Ligne réécrite par la console (apiSaisonForcer) : ne pas la modifier à la main.
-const SAISON_EDITEUR_ = '';
+const SAISON_EDITEUR_ = 'noel';
 function saison_() {
   if (SAISON_FORCEE) return SAISON_FORCEE;
   if (props_().getProperty('SAISON_OFF') === '1' || SAISON_EDITEUR_ === 'aucune') return '';
