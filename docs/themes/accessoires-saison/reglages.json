@@ -314,17 +314,11 @@
     ]
   },
   "lecteurs-f/bravo": {
-    "bonnet-noel": [
-      190,
-      24,
-      57,
-      -3
-    ],
-    "bonhomme-neige": [
-      325,
-      324,
-      99,
-      0
+    "bonnet-laine": [
+      167,
+      -1,
+      130,
+      -14
     ],
     "cadeau": [
       299,
@@ -332,11 +326,17 @@
       113,
       0
     ],
-    "bonnet-laine": [
-      167,
-      -1,
-      130,
-      -14
+    "bonhomme-neige": [
+      325,
+      324,
+      99,
+      0
+    ],
+    "bonnet-noel": [
+      192,
+      26,
+      168,
+      -10
     ]
   },
   "lycee-gothique-f/bravo": {
