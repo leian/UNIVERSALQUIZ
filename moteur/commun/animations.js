@@ -22,7 +22,7 @@
   @keyframes fx-pop { 0% { transform:scale(1); } 40% { transform:scale(1.06); } 100% { transform:scale(1); } }
   @keyframes fx-secousse { 0%,100% { transform:translateX(0); } 20% { transform:translateX(-7px); } 40% { transform:translateX(6px); } 60% { transform:translateX(-4px); } 80% { transform:translateX(2px); } }
   @keyframes fx-entree { 0% { opacity:0; transform:translateY(4px) scale(.85); } 60% { opacity:1; transform:translateY(0) scale(1.08); } 100% { transform:scale(1); } }
-  @keyframes fx-bond { 0%,100% { transform:none; } 25% { transform:scale(1.1,.85); } 55% { transform:translateY(-12px) scale(.95,1.06); } 80% { transform:scale(1.05,.93); } }
+  @keyframes fx-bond { 0%,100% { transform:none; } 25% { transform:translateY(2px) scale(.97); } 55% { transform:translateY(-12px) scale(1.04); } 80% { transform:translateY(1px) scale(.99); } }
   @keyframes fx-penche { 0%,100% { transform:none; } 30% { transform:rotate(-8deg); } 65% { transform:rotate(5deg); } }
   .fx-bond { animation:fx-bond .5s ease-out !important; }
   .fx-penche { animation:fx-penche .55s ease-in-out !important; }
