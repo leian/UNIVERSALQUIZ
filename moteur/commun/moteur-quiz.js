@@ -367,6 +367,25 @@
       const u = p.unit ? ' ' + p.unit : '';
       return Object.assign({}, p, { type: 'qcm', opts: shuffle([bonne, ...l].map(x => x + u)), a: bonne + u, _varie: true });
     }
+    const simple = v => typeof v === 'string' && v.trim() && !/[<>]/.test(v) && !dessin(v);
+    const consigne = p.q ? p.q + '<br>' : '';
+    // Relie (A) : une paire tirée au hasard, les autres côtés droits en mauvais choix
+    if (t === 'paires' && Array.isArray(p.paires) && p.paires.length >= 3 && p.paires.every(x => Array.isArray(x) && simple(x[0]) && simple(x[1]))) {
+      const [g, d] = p.paires[Math.floor(Math.random() * p.paires.length)];
+      const faux = [...new Set(p.paires.map(x => x[1]).filter(x => forme(x) !== forme(d)))];
+      if (faux.length < 2) return null;
+      const q = Object.assign({}, p, { type: 'qcm', q: consigne + 'Qu’est-ce qui va avec « ' + g + ' » ?', opts: shuffle([d, ...shuffle(faux).slice(0, 3)]), a: d, _varie: true });
+      delete q.paires; return q;
+    }
+    // Remettre dans l'ordre (O) : le premier, le dernier ou celui qui suit un élément tiré au hasard
+    if (t === 'ordre' && Array.isArray(p.items) && p.items.length >= 3 && p.items.every(simple) && new Set(p.items.map(forme)).size === p.items.length) {
+      const it = p.items, k = Math.floor(Math.random() * (it.length + 1));
+      const [quoi, bonne] = k === 0 ? ['Qu’est-ce qui vient en premier ?', it[0]] : k === it.length ? ['Qu’est-ce qui vient en dernier ?', it[it.length - 1]] : ['Qu’est-ce qui vient juste après « ' + it[k - 1] + ' » ?', it[k]];
+      const faux = it.filter(x => x !== bonne && (k === 0 || k === it.length || x !== it[k - 1]));
+      if (faux.length < 2) return null;
+      const q = Object.assign({}, p, { type: 'qcm', q: consigne + quoi, opts: shuffle([bonne, ...shuffle(faux).slice(0, 3)]), a: bonne, exp: 'Dans l’ordre : ' + it.join(' → ') + '. ' + (p.exp || ''), _varie: true });
+      delete q.items; return q;
+    }
     if (t === 'qcm' && p.type === 'qcm' && Array.isArray(p.opts) && typeof p.a === 'string' && !dessin(p.a) && !SANS_CHOIX_IMPOSSIBLE.test(texteDe(p.q))) {
       const faux = p.opts.filter(o => o !== p.a && typeof o === 'string' && !dessin(o));
       if (faux.length < 2 || /[<>]/.test(p.a)) return null;

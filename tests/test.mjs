@@ -280,11 +280,19 @@ try {
     const qcm = qs.find(q => (q.type || 'qcm') === 'qcm'), ecr = qs.find(q => q.type === 'input' || q.type === 'saisie');
     const a = qcm && f(qcm), b = ecr && f(ecr);
     const c = f({ type: 'trous', texte: 'Paris est la capitale de la [France].', cat: qcm.cat });
+    const d = f({ type: 'paires', q: 'Relie.', paires: [['chat', 'cat'], ['chien', 'dog'], ['oiseau', 'bird'], ['poisson', 'fish']], cat: qcm.cat });
+    const e = f({ type: 'ordre', q: 'Range.', items: ['un', 'deux', 'trois', 'quatre'], cat: qcm.cat });
+    const ok = (x, pairs) => x && x.type === 'qcm' && x.opts.length >= 3 && x.opts.includes(x.a) && !x.paires && !x.items;
+    window.__afde = { d: ok(d) && /va avec « (chat|chien|oiseau|poisson) »/.test(d.q) && [['chat', 'cat'], ['chien', 'dog'], ['oiseau', 'bird'], ['poisson', 'fish']].some(([g, r]) => d.q.includes('« ' + g + ' »') && d.a === r),
+      e: ok(e) && /premier|dernier|après/.test(e.q) && /Dans l’ordre/.test(e.exp) };
     return { a: a && [a.opts.join('/'), a.a, /Réponse proposée/.test(a.q)], b: b && [b.opts.length, b.opts.includes(b.a)], c: c && [c.type, c.opts.includes('France'), /_____/.test(c.q)] };
   });
   ok(af.a && /^(Vrai\/Faux|Faux\/Vrai)$/.test(af.a[0]) && af.a[2], 'autre forme : un QCM devient vrai ou faux (« Réponse proposée ») — ' + JSON.stringify(af));
   ok(!af.b || af.b[0] >= 3 && af.b[1], 'autre forme : une réponse à écrire devient un QCM (mauvais choix pris dans le quiz)');
   ok(af.c && af.c[0] === 'qcm' && af.c[1] && af.c[2], 'autre forme : un texte à un trou devient un QCM');
+  const afde = await page.evaluate(() => window.__afde);
+  ok(afde.d, 'autre forme : un « Relie » devient un QCM (« Qu’est-ce qui va avec … ? »)');
+  ok(afde.e, 'autre forme : une remise dans l’ordre devient un QCM (premier, dernier ou juste après)');
   ok(mo.notions === 3 && /1 sur 3 maîtrisée/.test(mo.txt) && /En progrès/.test(mo.txt) && /Découverte/.test(mo.txt), 'accueil du quiz : niveau de chaque notion');
   ok(mo.ecrits >= 1 && mo.ecrits <= Math.ceil(mo.n / 3), `passage à l'écrit : ${mo.ecrits} QCM réussis 2 fois reviennent en réponse à écrire (un tiers au plus)`);
   await page.evaluate(() => { const e = MoteurQuiz._etat(); for (let i = 0; i < e.shuffled.length && !e.shuffled[e.cur]._ecrit; i++) { MoteurQuiz.answer ? null : 0; } });
