@@ -124,5 +124,19 @@
       96,
       0
     ]
+  },
+  "lycee-gothique-m/accueil": {
+    "bonhomme-neige": [
+      317,
+      324,
+      99,
+      0
+    ],
+    "bonnet-laine": [
+      204,
+      32,
+      79,
+      0
+    ]
   }
 }
