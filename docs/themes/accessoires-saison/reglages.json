@@ -82,5 +82,19 @@
       115,
       0
     ]
+  },
+  "lecteurs-m/accueil": {
+    "bonhomme-neige": [
+      305,
+      330,
+      89,
+      0
+    ],
+    "bonnet-laine": [
+      196,
+      72,
+      66,
+      0
+    ]
   }
 }
