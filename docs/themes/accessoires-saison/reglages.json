@@ -170,12 +170,6 @@
     ]
   },
   "explorateurs-m/accueil": {
-    "bonnet-laine": [
-      190,
-      34,
-      76,
-      0
-    ],
     "cadeau": [
       326,
       324,
@@ -188,9 +182,15 @@
       99,
       0
     ],
-    "bonnet-noel": [
+    "bonnet-laine": [
       190,
-      31,
+      34,
+      76,
+      0
+    ],
+    "bonnet-noel": [
+      193,
+      33,
       107,
       -4
     ]
