@@ -95,6 +95,18 @@
       72,
       66,
       0
+    ],
+    "couronne-feuilles": [
+      196,
+      87,
+      83,
+      0
+    ],
+    "feuilles": [
+      303,
+      334,
+      154,
+      0
     ]
   },
   "explorateurs-m/accueil": {
@@ -207,6 +219,48 @@
       2,
       98,
       -9
+    ]
+  },
+  "lecteurs-m/reflexion": {
+    "couronne-feuilles": [
+      196,
+      87,
+      83,
+      0
+    ],
+    "feuilles": [
+      303,
+      334,
+      154,
+      0
+    ]
+  },
+  "lecteurs-m/bravo": {
+    "feuilles": [
+      303,
+      334,
+      154,
+      0
+    ],
+    "couronne-feuilles": [
+      196,
+      87,
+      83,
+      0
+    ]
+  },
+  "lecteurs-m/encouragement": {
+    "couronne-feuilles": [
+      196,
+      87,
+      83,
+      0
+    ],
+    "feuilles": [
+      303,
+      334,
+      154,
+      0
     ]
   }
 }
