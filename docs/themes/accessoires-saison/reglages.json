@@ -180,5 +180,19 @@
       99,
       0
     ]
+  },
+  "lecteurs-f/bravo": {
+    "bonhomme-neige": [
+      325,
+      324,
+      99,
+      0
+    ],
+    "bonnet-laine": [
+      167,
+      -1,
+      130,
+      -14
+    ]
   }
 }
