@@ -449,23 +449,38 @@
   const NIVEAUX_JEU = { facile: ['🌱', 'Facile', 'Plus d’aide'], moyen: ['🌿', 'Moyen', 'Comme d’habitude'], costaud: ['🌳', 'Costaud', 'Moins d’aide'] };
   let niveauChoisi = null;
   const niveauxPermis = () => !(C.verifier || C.html || C.optionHTML || C.texteQuestion);
-  function niveau() {
-    if (!niveauChoisi) { try { niveauChoisi = localStorage.getItem('uq-niveau'); } catch (e) {} if (!NIVEAUX_JEU[niveauChoisi]) niveauChoisi = 'moyen'; }
-    return niveauxPermis() ? niveauChoisi : 'moyen';
-  }
-  const niveauPartie = () => mode === 'normal' ? niveau() : 'moyen';
-  // ce que chaque niveau veut dire selon l'âge (thème d'après la classe) :
+  /* ---------- MOTEUR DE DIFFICULTÉ : tous les critères sont ici (à faire évoluer dans ce tableau) ---------- */
+  // selon l'âge (thème d'après la classe) :
+  // depart = niveau proposé sans résultat ; monte / descend = taux de réussite qui fait changer de cran ;
   // choix = propositions en Facile ; sansClavier = niveaux où une question à écrire devient à toucher quand c'est possible ;
   // ecrit = part de la partie qui passe à l'écrit en [Moyen, Costaud] (Facile : jamais)
   const AGES = {
-    petits:       { choix: 2, sansClavier: ['facile', 'moyen', 'costaud'], ecrit: [0, 0] },
-    lecteurs:     { choix: 2, sansClavier: ['facile'], ecrit: [1 / 6, 1 / 4] },
-    explorateurs: { choix: 3, sansClavier: ['facile'], ecrit: [1 / 3, 1 / 3] },
-    college:      { choix: 3, sansClavier: [], ecrit: [1 / 3, 1 / 2] }       // lycée et adultes : comme au collège
+    petits:       { depart: 'facile', monte: 0.9, descend: 0.6, choix: 2, sansClavier: ['facile', 'moyen', 'costaud'], ecrit: [0, 0] },
+    lecteurs:     { depart: 'moyen', monte: 0.9, descend: 0.5, choix: 2, sansClavier: ['facile'], ecrit: [1 / 6, 1 / 4] },
+    explorateurs: { depart: 'moyen', monte: 0.85, descend: 0.5, choix: 3, sansClavier: ['facile'], ecrit: [1 / 3, 1 / 3] },
+    college:      { depart: 'moyen', monte: 0.85, descend: 0.5, choix: 3, sansClavier: [], ecrit: [1 / 3, 1 / 2] }       // lycée et adultes : comme au collège
   };
   const age = () => AGES[themeActuel()] || AGES.college;
-  function choisirNiveau(n) { if (!NIVEAUX_JEU[n]) return; niveauChoisi = n; try { localStorage.setItem('uq-niveau', n); } catch (e) {} renderStart(); }
-  const choixNiveau = () => niveauxPermis() ? `<div class="start-choice"><b>Ton niveau</b><div>${Object.keys(NIVEAUX_JEU).map(k => { const [e, nom, aide] = NIVEAUX_JEU[k];
+  // niveau proposé d'après les parties normales déjà jouées (résultats enregistrés, plus celles de cette visite).
+  // Ce quiz déjà joué : on part du niveau de départ de l'âge, chaque partie réussie monte ou descend d'un cran selon les seuils de l'âge.
+  // Quiz jamais joué : moyenne des 3 dernières parties de la même matière.
+  const parties = [];                                  // jouées pendant cette visite, de la plus ancienne à la plus récente
+  function niveauConseille() {
+    const normales = ((window.__UQ || {}).resultats || []).slice().reverse().concat(parties)
+      .filter(r => r && r.total >= 5 && (!r.mode || r.mode === 'normal'));
+    const A = age(), taux = r => r.score / r.total, ici = normales.filter(r => r.titre === C.titre);
+    const ordre = Object.keys(NIVEAUX_JEU);
+    if (ici.length) return ordre[ici.reduce((n, r) => Math.max(0, Math.min(2, n + (taux(r) >= A.monte ? 1 : taux(r) < A.descend ? -1 : 0))), ordre.indexOf(A.depart))];
+    const proches = normales.filter(r => r.matiere === C.matiere).slice(-3);
+    if (!proches.length) return A.depart;
+    const m = proches.reduce((t, r) => t + taux(r), 0) / proches.length;
+    return m >= A.monte ? 'costaud' : m < A.descend ? 'facile' : A.depart;
+  }
+  // l'enfant peut changer : son choix vaut jusqu'à la fin de la partie
+  const niveau = () => niveauxPermis() ? niveauChoisi || niveauConseille() : 'moyen';
+  const niveauPartie = () => mode === 'normal' ? niveau() : 'moyen';
+  function choisirNiveau(n) { if (!NIVEAUX_JEU[n]) return; niveauChoisi = n; renderStart(); }
+  const choixNiveau = () => niveauxPermis() ? `<div class="start-choice"><b>Ton niveau</b>${niveauChoisi ? '' : '<small> — choisi d’après tes résultats, tu peux changer</small>'}<div>${Object.keys(NIVEAUX_JEU).map(k => { const [e, nom, aide] = NIVEAUX_JEU[k];
     return `<button type="button" class="choice-btn niveau ${k === niveau() ? 'on' : ''}" aria-pressed="${k === niveau()}" onclick="MoteurQuiz.niveau('${k}')">${e} ${nom}<small>${aide}</small></button>`; }).join('')}</div></div>` : '';
   const garderOrig = (v, o) => { Object.defineProperty(v, '_orig', { value: o, enumerable: false, configurable: true }); return v; };
 
@@ -2039,6 +2054,7 @@
     envelopperLarges(appli());
     defiler('result');
 
+    if (normale) { parties.push({ titre: C.titre, matiere: C.matiere, score: sc, total: n }); niveauChoisi = null; }   // niveau reproposé à la prochaine partie
     if (window.Suivi) noteEnvoi(Suivi.enregistrer({
       titre: C.titre, matiere: C.matiere, score: sc, total: n, mode: mode !== 'normal' ? mode : pageRevision() ? 'revision' : 'normal',
       questions: shuffled.map((q, i) => compte(i) ? resumeQuestion(q, i) : null).filter(Boolean)
@@ -2135,6 +2151,6 @@
     angle: s => `<span class="ang">${s}</span>`,           // notation d'angle avec chapeau
     shuffle, norm, esc, forme, comparer: (attendus, v, q) => comparer([].concat(attendus), v, regles(q || {})),
     _etat: () => ({ state, shuffled, cur, answers, selected, duel, pool: C ? C.questions.length : 0, questions: C ? C.questions : [] }),
-    _poids: q => poidsQuestion(q), _saisie: (q, v) => bonneSaisie(q, v), _composer: l => composer(l.map(preparerQuestion), l.length), _bonus: () => ({ frise: frise(), tri: tri(), socca: socca(), droite: droite() }), _autreForme: q => versAutreForme(preparerQuestion(q)), _cle: q => cleQuestion(q), _ressemblance: ressemblance      // pour les tests
+    _poids: q => poidsQuestion(q), _conseil: () => niveauConseille(), _saisie: (q, v) => bonneSaisie(q, v), _composer: l => composer(l.map(preparerQuestion), l.length), _bonus: () => ({ frise: frise(), tri: tri(), socca: socca(), droite: droite() }), _autreForme: q => versAutreForme(preparerQuestion(q)), _cle: q => cleQuestion(q), _ressemblance: ressemblance      // pour les tests
   };
 })();

@@ -268,6 +268,7 @@ try {
     qs.forEach((q, i) => { if (q.type === 'qcm') m.q[k(q)] = [3, 2]; else if (i === 5) m.q[k(q)] = [1, 0]; });
     window.__UQ.maitrise = m;
     const poids = qs.map(q => Math.round(MoteurQuiz._poids(q) * 100) / 100);
+    MoteurQuiz.niveau('moyen');      // sinon le niveau suit les parties déjà jouées plus haut
     MoteurQuiz.home();
     const notions = document.querySelectorAll('.notions .notion').length, txt = (document.querySelector('.notions') || {}).textContent || '';
     MoteurQuiz.start();
@@ -346,6 +347,18 @@ try {
   });
   ok(niv.devine && niv.boutons === 3 && niv.facile.ecrits === 0 && niv.facile.max <= 3 && niv.costaud.ecrits + niv.costaud.devine >= 1 && niv.facile.types >= 2 && niv.costaud.types >= 2,
     'niveaux : choix au début ; facile sans écriture et 3 choix au plus ; costaud « devine d’abord » ; plusieurs types à chaque fois — ' + JSON.stringify(niv));
+  const conseil = await page.evaluate(() => {
+    const U = window.__UQ = window.__UQ || {}, avant = U.resultats;
+    // résultats du plus récent au plus ancien, comme ceux du serveur
+    const lire = (titre, matiere, scores) => { U.resultats = scores.map(score => ({ titre, matiere, score, total: 10, mode: 'normal' })); return MoteurQuiz._conseil(); };
+    const ici = "Les capitales d'Europe";
+    const r = [lire('x', 'x', []), lire(ici, 'geographie', [9]), lire(ici, 'geographie', [3]), lire(ici, 'geographie', [7, 9]), lire(ici, 'geographie', [3, 9, 9]), lire('autre', 'geographie', [9, 10, 9])];
+    const h = document.documentElement, th = h.getAttribute('data-theme');
+    h.setAttribute('data-theme', 'petits'); r.push(lire('x', 'x', []), lire(ici, 'geographie', [9]));
+    if (th) h.setAttribute('data-theme', th); else h.removeAttribute('data-theme');
+    U.resultats = avant; return r;
+  });
+  ok(conseil.join() === 'moyen,costaud,facile,costaud,moyen,costaud,facile,moyen', 'niveau proposé d’après les résultats (âge, ce quiz, sinon la matière) — ' + conseil.join());
   const ages = await page.evaluate(() => {
     const h = document.documentElement, avant = h.getAttribute('data-theme');
     const V = ['Rome', 'Lima', 'Oslo', 'Bern', 'Kiev', 'Riga', 'Doha', 'Suva'], q = V.map((v, i) => ({ type: 'input', q: 'Ville ' + i + ' ?', ans: [v], a: v, cat: 'Capitales' }));
@@ -1189,6 +1202,7 @@ try {
     const pageS = qs.r.page, fichierS = pageS + '.html';
     await ev('CONFIG.espace = "enfant"');
     await page.goto(BASE + '/exec?page=' + encodeURIComponent(pageS));
+    await page.locator('.start-btn').waitFor(); await page.evaluate(() => MoteurQuiz.niveau('moyen'));   // niveau fixé : sinon il suit les résultats des essais précédents
     await page.locator('.start-btn').click();
     for (let i = 0; i < 40 && !(await page.locator('.result-card').count()); i++) {
       if (await page.locator('.next-btn').count()) { await page.locator('.next-btn').click(); continue; }
