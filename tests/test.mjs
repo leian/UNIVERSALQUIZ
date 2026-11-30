@@ -22,8 +22,7 @@ try { playwright = require('playwright'); } catch (e) {
   catch (e2) { console.error('Installe Playwright : npm i -D playwright && npx playwright install chromium'); process.exit(1); }
 }
 
-// 0. installateur en ligne (simulation de l'API Apps Script)
-const enLigne = spawnSync(process.execPath, [join(ICI, 'test-en-ligne.mjs')], { stdio: 'inherit' }).status;
+// 0. console SoccaQuiz
 const invitations = spawnSync(process.execPath, [join(ICI, 'test-console.mjs')], { stdio: 'inherit' }).status;
 
 // 1. construction + faux Google
@@ -37,7 +36,7 @@ const appli = spawnSync(process.execPath, [join(ICI, 'test-appli.mjs')], { stdio
 const siteDirect = spawnSync(process.execPath, [join(ICI, 'test-site.mjs')], { stdio: 'inherit' }).status;
 
 const ev = async code => (await (await fetch(BASE + '/eval', { method: 'POST', body: code })).json());
-let echecs = (enLigne === 0 ? 0 : 1) + (invitations === 0 ? 0 : 1) + (appli === 0 ? 0 : 1) + (siteDirect === 0 ? 0 : 1);
+let echecs = (invitations === 0 ? 0 : 1) + (appli === 0 ? 0 : 1) + (siteDirect === 0 ? 0 : 1);
 const ok = (c, m) => { console.log((c ? '✅ ' : '❌ ') + m); if (!c) echecs++; };
 // vérification devenue fausse avec le passage à drive.file, à réécrire avec l'étape indiquée (non comptée comme échec)
 const aRefaire = (etape, c, m) => console.log((c ? '✅ ' : '⏳ ') + m + (c ? '' : ' — à refaire : ' + etape));

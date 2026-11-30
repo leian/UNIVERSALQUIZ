@@ -12,13 +12,7 @@ Ce projet est né d'un moteur de quiz familial, généralisé ici pour que n'imp
 
 ## Installer
 
-### L'installateur en ligne (téléphone, tablette ou ordinateur)
-
-L'ami reçoit un lien par mail. Il active l'interrupteur « API Google Apps Script », tape le prénom de l'enfant, puis touche **Installer mon site**. Son site est créé dans son propre compte Google, avec la dernière version du moteur, puis il l'autorise une fois dans l'éditeur de Google Apps Script (écrans bleus seulement : le site ne demande que l'accès aux fichiers qu'il crée). L'installateur affiche alors **🔒 Ouvrir mon espace parent** (sur app.soccaquiz.fr, sans compte Google, une clé par appareil) et le lien du site de l'enfant. Les autres enfants s'ajoutent dans l'espace parent. Le même lien d'installateur sert ensuite aux mises à jour, et les adresses ne changent pas.
-
-L'éditeur (soccaquiz@gmail.com) met ce lien en place une seule fois : voir [`en-ligne/LISEZMOI.md`](en-ligne/LISEZMOI.md), qui contient aussi le mail type à envoyer aux amis.
-
-**Publier une nouvelle version du moteur** (moteur, pages, images) : GitHub → Actions → « Publier l'installateur » → Run workflow, avec un nouveau tag (par exemple `v2.1`). L'Action teste le projet, puis crée une Release qui contient `universal-quiz.json`. Chaque site compare sa version à la dernière Release : la page « ➕ Ajouter un quiz » affiche alors « Une nouvelle version est disponible », avec le bouton **Mettre à jour mon site**. L'adresse du site, les quiz et les résultats ne changent pas.
+Ouvrir https://app.soccaquiz.fr/connexion/ et choisir « Commencer avec Google ». Publication : Action « Publier le relais » (push sur `main`).
 
 Le mail d'invitation à copier dans Gmail : https://leian.github.io/UNIVERSALQUIZ/invitation.html
 
@@ -33,8 +27,6 @@ Le mail d'invitation à copier dans Gmail : https://leian.github.io/UNIVERSALQUI
 | `src/exemple-quiz.html` | Le quiz d'exemple créé à l'installation, qui sert aussi de modèle pour l'IA |
 | `src/appsscript.json` | Le manifeste : application web exécutée par le propriétaire ; l'installateur règle l'accès de chaque publication (enfant : tout le monde ; parent : « Seulement moi ») |
 | `construire.mjs` | Assemble `moteur/` et `src/` dans `build/`, d'où est tiré `universal-quiz.json` |
-| `en-ligne/` | L'installateur en ligne (installation et mise à jour depuis un téléphone) et sa mise en place |
-| `outils/fabriquer-charge.mjs` | Fabrique `universal-quiz.json`, le moteur lu par l'installateur en ligne |
 | `tests/` | Un test de bout en bout sans compte Google, sur un faux Google et dans Chrome : `node tests/test.mjs` |
 
 ## Ajouter un quiz

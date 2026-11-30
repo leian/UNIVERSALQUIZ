@@ -2,6 +2,8 @@
 
 Ce dépôt (leian/UNIVERSALQUIZ, nom gardé pour ne pas changer l'adresse GitHub Pages pendant la validation Google) contient le **code** de SoccaQuiz, dans sa version Google Apps Script. Les quiz eux-mêmes ne sont pas ici : chaque famille les dépose dans son propre dossier Google Drive (voir `README.md`).
 
+**30 nov. 2026 : installateur et v3.0 retirés du dépôt** (`en-ligne/`, `publier.yml`, repli `AKfy` de `site/`). Les mentions ci-dessous sont historiques.
+
 ## Organisation
 - `moteur/` : le moteur de quiz et les pages d'accueil. `{{PRENOM}}` y est remplacé par le prénom des réglages ; garde des textes neutres en genre (« Bien joué ! », jamais « Trop forte ! »). `construire.mjs` adapte le chemin de la page au moment de la construction.
 - `src/` : ce qui est propre à Apps Script (`Code.gs`, `pont.html`, manifeste, quiz d'exemple).

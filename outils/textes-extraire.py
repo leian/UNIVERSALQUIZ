@@ -16,7 +16,6 @@ FICHIERS = [
  ('Coquille du site de l\'enfant (app.soccaquiz.fr)', UQ+'site/index.html'),
  ('Coquille de l\'espace parent (app.soccaquiz.fr/parent)', UQ+'site/parent/index.html'),
  ('Appli installable (enveloppe)', UQ+'appli/index.html'),
- ('Installateur', UQ+'en-ligne/Code.gs'),
  ('Page « Installer » (GitHub)', UQ+'docs/installer.html'),
  ('Mail d\'invitation', UQ+'docs/invitation.html'),
  ('Page « Parler » (micro)', UQ+'docs/parler.html'),

@@ -744,7 +744,6 @@ const LIENS_ = [
     ['Accès aux données (scopes)', 'https:\/\/console.cloud.google.com/auth/scopes?project=lucky-union-514320-c3', ''],
     ['Audience', 'https:\/\/console.cloud.google.com/auth/audience?project=lucky-union-514320-c3', ''],
     ['Search Console', 'https:\/\/search.google.com/search-console', 'Propriété « domaine » soccaquiz.fr (validée le 17 nov. 2026) ; anciennes : leian.github.io.'],
-    ['Marche à suivre', 'https:\/\/github.com/' + DEPOT + '/blob/main/en-ligne/VALIDATION-GOOGLE.md', ''],
     ['Vidéo de démonstration', 'https:\/\/youtu.be/2zi-xip2fUc', '']
   ]],
   ['GitHub (compte leian)', [
