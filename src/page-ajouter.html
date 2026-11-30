@@ -244,8 +244,8 @@ V|La lave est de la roche fondue.|V|…</pre></div></li>
   };
   // ce que voit le parent dans l'IA : une seule phrase, les consignes sont lues sur la page
   const messageCourt = () => demande() + ', en suivant exactement les consignes de cette page : ' + URL_CONSIGNES +
-    '\nSi aucune photo n\'est jointe, réponds seulement « 📷 Envoie-moi une photo de la leçon ou du sujet. » Si tu ne peux pas ouvrir la page, réponds seulement « 📋 Colle-moi les consignes. »';
-  const messageComplet = () => demande() + '. Si aucune photo n\'est jointe, réponds seulement « 📷 Envoie-moi une photo de la leçon ou du sujet. »\n\n' + CONSIGNES;
+    '\nSi aucune photo n\'est jointe, réponds seulement « 📷 Envoie-moi une photo de la leçon ou du sujet en appuyant sur le bouton + en bas à gauche de l\'écran. » Si tu ne peux pas ouvrir la page, réponds seulement « 📋 Colle-moi les consignes. »';
+  const messageComplet = () => demande() + '. Si aucune photo n\'est jointe, réponds seulement « 📷 Envoie-moi une photo de la leçon ou du sujet en appuyant sur le bouton + en bas à gauche de l\'écran. »\n\n' + CONSIGNES;
   window.__consignes = { messageCourt, messageComplet };     // pour les tests
 
   const liensIA = Array.from(document.querySelectorAll('a.ia'));
