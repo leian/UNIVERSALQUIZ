@@ -1611,7 +1611,7 @@
   let doigtPose = false;
   document.addEventListener('pointerdown', e => { toucher = e.pointerType === 'touch'; doigtPose = true; }, true);
   ['pointerup', 'pointercancel'].forEach(t => document.addEventListener(t, () => { doigtPose = false; }, true));
-  const tropTot = () => toucher && !navigator.webdriver && Date.now() - tQuestion < 400;   // (les tests automatiques enchaînent vite)
+  const tropTot = (delai = 400) => toucher && !navigator.webdriver && Date.now() - tQuestion < delai;   // (les tests automatiques enchaînent vite)
   function clignoter(sel) { const el = appli().querySelector(sel); if (!el) return; el.classList.remove('clignote'); void el.offsetWidth; el.classList.add('clignote'); }
   function actionExercice(action, n) {
     const q = shuffled && shuffled[cur]; if (!q || selected !== null || tropTot()) return;
@@ -1796,7 +1796,7 @@
     rattrapages++;
   }
   function next() {
-    if (tropTot()) return;                           // double toucher : la correction reste visible
+    if (tropTot(250)) return;                        // double toucher : la correction reste visible
     quitter();
     rattraper();
     if (cur + 1 >= shuffled.length) { renderResult(); return; }
