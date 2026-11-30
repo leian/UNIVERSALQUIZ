@@ -12,7 +12,7 @@
 <body><main>
 <h1><img src="icone-96.png" width="44" height="44" alt="" style="vertical-align:middle;border-radius:10px"> SoccaQuiz — Règles de confidentialité</h1>
 <p class="petit">Dernière mise à jour : 24 novembre 2026 · <a href="#en">English version below</a></p>
-<p>Ces règles s'appliquent à l'application <b>SoccaQuiz</b> : l'inscription « Commencer avec Google » sur app.soccaquiz.fr, le site de l'enfant, l'espace parent et le service qui les relie au Google Drive de la famille (le « relais »). SoccaQuiz est un site de quiz de révision gratuit et non commercial. Aucune publicité, aucun cookie déposé par SoccaQuiz, aucune mesure d'audience des pages, aucune revente ni aucun partage de données. Les quiz et les résultats sont rangés dans le Google Drive de la famille. La <a href="#installateur">première version de SoccaQuiz</a> (l'installateur en ligne Google Apps Script, en cours de retrait) est décrite à la fin de cette page.</p>
+<p>Ces règles s'appliquent à l'application <b>SoccaQuiz</b> : l'inscription « Commencer avec Google » sur app.soccaquiz.fr, le site de l'enfant, l'espace parent et le service qui les relie au Google Drive de la famille (le « relais »). SoccaQuiz est un site de quiz de révision gratuit et non commercial. Aucune publicité, aucun cookie déposé par SoccaQuiz, aucune mesure d'audience des pages, aucune revente ni aucun partage de données. Les quiz et les résultats sont rangés dans le Google Drive de la famille.</p>
 
 <div class="carte">
 <h2>En bref : comment SoccaQuiz traite les données utilisateur Google</h2>
@@ -92,24 +92,14 @@
 <p>Vous disposez d'un droit d'accès, de rectification, d'effacement et d'opposition sur les données qui vous concernent. Vos quiz et résultats sont dans votre propre Drive ; les réglages se modifient dans l'espace parent ; « Supprimer » (§ 3) efface tout. Pour toute autre demande : soccaquiz@gmail.com. Vous pouvez aussi adresser une réclamation à la CNIL (<a href="https://www.cnil.fr/fr/plaintes">cnil.fr</a>).</p>
 <p>À tout moment, depuis <a href="https://myaccount.google.com/connections">myaccount.google.com/connections</a>, vous pouvez retirer l'accès accordé à « SoccaQuiz » : SoccaQuiz ne peut alors plus ouvrir vos fichiers. Le dossier « SoccaQuiz » reste dans votre Drive ; pour que le relais efface aussi ce qu'il garde, utilisez « Supprimer » dans l'espace parent ou écrivez à soccaquiz@gmail.com.</p>
 
-<h2 id="installateur">9. Première version : l'installateur en ligne SoccaQuiz (en cours de retrait)</h2>
-<p>Jusqu'en novembre 2026, chaque famille installait SoccaQuiz avec <b>l'installateur en ligne SoccaQuiz</b>, une application Google Apps Script publiée par l'éditeur, qui s'exécutait au nom du parent. Il ne reçoit plus de nouvelles familles et sera retiré ; tant qu'il reste en service, il fonctionne ainsi :</p>
-<table>
-<tr><th>Autorisation</th><th>Pourquoi</th></tr>
-<tr><td><code>script.projects</code></td><td>Créer dans le compte du parent un projet Apps Script « SoccaQuiz » (un seul pour la famille), y copier puis mettre à jour le code du moteur de quiz ; à la suppression, vider ce code. Aucun autre projet n'est lu ni modifié.</td></tr>
-<tr><td><code>script.deployments</code></td><td>Publier ce projet à une adresse, mettre cette publication à jour à la demande du parent, et la désactiver quand il supprime SoccaQuiz.</td></tr>
-<tr><td><code>script.external_request</code></td><td>Télécharger depuis GitHub le code public du moteur et le numéro de la dernière version. Aucune donnée n'est envoyée.</td></tr>
-</table>
-<p>L'installateur n'utilise ni Drive, ni Gmail, ni Contacts, ni Agenda. Il garde seulement, dans les propriétés de l'utilisateur de Google Apps Script (dans le compte du parent, illisibles par l'éditeur), la liste des sites créés : prénom facultatif, classe, nom du dossier, version, identifiants et adresse du projet et de sa publication, et pendant 24 heures au plus le code à usage unique du premier appareil. Aucun journal d'erreur. À chaque installation, mise à jour ou suppression, il envoie à l'éditeur un compteur anonyme (événement et numéro de version, sans identifiant). Le site installé, lui, est un projet de la famille qui ne demande que <code>drive.file</code> et l'adresse e-mail du compte ; ses quiz et résultats sont dans le Drive de la famille. Supprimer le dernier enfant désactive la publication, vide le code et efface tout ce que l'installateur gardait. Ces données respectent elles aussi les exigences d'utilisation limitée ci-dessus (§ 2). Accès révocable sur <a href="https://myaccount.google.com/connections">myaccount.google.com/connections</a>.</p>
-
-<h2>10. Modifications</h2>
+<h2>9. Modifications</h2>
 <p>Toute modification de ces règles est publiée sur cette page, avec sa date de mise à jour. L'historique complet est consultable dans le code source public.</p>
 
 <hr id="en">
 <h1 lang="en">SoccaQuiz — Privacy Policy</h1>
 <div lang="en">
 <p class="petit">Last updated: November 24, 2026</p>
-<p>This policy applies to the <b>SoccaQuiz</b> application: the “Commencer avec Google” sign-up on app.soccaquiz.fr, the child site, the parent area and the service that connects them to the family's Google Drive (the “relay”). SoccaQuiz is a free, non-commercial study-quiz website for families: a parent photographs a school lesson, an AI turns it into a quiz, and the child reviews it on a phone, tablet or computer. No advertising, no cookies set by SoccaQuiz, no page analytics, no sale or sharing of data. The <a href="#installer-en">first version of SoccaQuiz</a> (the online installer, being retired) is described at the end.</p>
+<p>This policy applies to the <b>SoccaQuiz</b> application: the “Commencer avec Google” sign-up on app.soccaquiz.fr, the child site, the parent area and the service that connects them to the family's Google Drive (the “relay”). SoccaQuiz is a free, non-commercial study-quiz website for families: a parent photographs a school lesson, an AI turns it into a quiz, and the child reviews it on a phone, tablet or computer. No advertising, no cookies set by SoccaQuiz, no page analytics, no sale or sharing of data.</p>
 <div class="carte">
 <h2>Summary: how SoccaQuiz handles Google user data</h2>
 <ul>
@@ -144,9 +134,7 @@
 <p>HTTPS everywhere; relay data encrypted; the parent area only opens on devices holding a key (received through the parent's Google sign-in or a single-use invitation link valid 24 hours), and any device can be revoked. Sign-up and the parent area are intended for adults. Children only use the child site, without an account and without providing data themselves; anyone with its link can open it, so share it only with the child.</p>
 <h2>8. Your rights</h2>
 <p>You have the right to access, rectify, erase and object to the processing of your data. Contact soccaquiz@gmail.com, or lodge a complaint with the French data protection authority (<a href="https://www.cnil.fr/en">CNIL</a>).</p>
-<h2 id="installer-en">9. First version: the SoccaQuiz online installer (being retired)</h2>
-<p>Until November 2026, families installed SoccaQuiz with the <b>SoccaQuiz online installer</b>, a Google Apps Script web app published by the developer and running as the parent. It no longer accepts new families and will be retired; while it remains in service it requests <code>script.projects</code> (create one “SoccaQuiz” Apps Script project in the parent's account, copy and update the engine code in it, empty it on deletion; no other project is read or modified), <code>script.deployments</code> (publish, update and disable that project's deployment) and <code>script.external_request</code> (download the public engine code and latest version number from GitHub; no data is sent). It does not use the Drive, Gmail, Contacts or Calendar APIs. It only keeps, in Apps Script User Properties inside the parent's own account (not readable by the developer), the list of sites created (optional first name, grade, folder name, version, project and deployment IDs and URL, and for 24 hours at most the first device's single-use code); no error logs; anonymous counters (event type and version, no identifier). The installed site is the family's own project requesting only <code>drive.file</code> and the account's email address. Deleting the last child disables the deployment, empties the code and erases everything the installer kept. This data is also subject to the Limited Use requirements above. Access can be revoked at <a href="https://myaccount.google.com/connections">myaccount.google.com/connections</a>.</p>
-<h2>10. Changes</h2>
+<h2>9. Changes</h2>
 <p>Any change to this policy is published on this page with its update date.</p>
 </div>
 <p><a href="https://soccaquiz.fr/">← Accueil SoccaQuiz / SoccaQuiz home</a></p>

@@ -706,7 +706,6 @@ const LIENS_ = [
     ['Liste publiée par la console (soccaquiz.json)', PAGES + 'soccaquiz.json', 'Adresse « Propositions » lue par les sites, et interrupteur de l\'appli.']
   ]],
   ['Pour les familles', [
-    ['Lien des anciens mails d\'invitation', PAGES + 'installer.html', 'Redirige vers la nouvelle installation (app.soccaquiz.fr/connexion). Le mail actuel pointe directement sur app.soccaquiz.fr/connexion.'],
     ['Mail d\'invitation (aperçu)', PAGES + 'invitation.html', 'Lu aussi par l\'onglet Invitations.'],
     ['Page d\'accueil publique', 'https:\/\/soccaquiz.fr/', 'Celle que vérifie Google (dépôt leian/soccaquiz.fr).'],
     ['Règles de confidentialité', 'https:\/\/soccaquiz.fr/confidentialite.html', 'Copie aussi dans docs/ : modifier les deux.'],

@@ -189,8 +189,8 @@ ctx.UrlFetchApp.fetch = (u, o) => u.includes('invitation.html') ? ({ getResponse
 refus = ''; try { ctx.modele_(); } catch (err) { refus = err.message; }
 ctx.UrlFetchApp.fetch = vrai;
 ok(/Repère <!--\/MAIL--> introuvable/.test(refus), 'repère du mail manquant : erreur claire, rien d\'envoyé');
-const installer = readFileSync(join(RACINE, 'docs', 'installer.html'), 'utf8');
-ok(/http-equiv="refresh" content="0; url=https:\/\/app\.soccaquiz\.fr\/connexion\/"/.test(installer) && !/script\.google\.com/.test(installer) && readFileSync(join(RACINE, 'docs', 'invitation.html'), 'utf8').includes('https://app.soccaquiz.fr/connexion/'), 'docs/installer.html (anciens mails) et le mail d\'invitation mènent à la nouvelle installation');
+const invitation = readFileSync(join(RACINE, 'docs', 'invitation.html'), 'utf8');
+ok(invitation.includes('https://app.soccaquiz.fr/connexion/'), 'le mail d\'invitation mène à la nouvelle installation');
 
 
 // erreurs signalées par les familles : réception, correction (famille seule ou toute la bibliothèque), relecture par code
