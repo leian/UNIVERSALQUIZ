@@ -454,6 +454,16 @@
     return niveauxPermis() ? niveauChoisi : 'moyen';
   }
   const niveauPartie = () => mode === 'normal' ? niveau() : 'moyen';
+  // ce que chaque niveau veut dire selon l'âge (thème d'après la classe) :
+  // choix = propositions en Facile ; sansClavier = niveaux où une question à écrire devient à toucher quand c'est possible ;
+  // ecrit = part de la partie qui passe à l'écrit en [Moyen, Costaud] (Facile : jamais)
+  const AGES = {
+    petits:       { choix: 2, sansClavier: ['facile', 'moyen', 'costaud'], ecrit: [0, 0] },
+    lecteurs:     { choix: 2, sansClavier: ['facile'], ecrit: [1 / 6, 1 / 4] },
+    explorateurs: { choix: 3, sansClavier: ['facile'], ecrit: [1 / 3, 1 / 3] },
+    college:      { choix: 3, sansClavier: [], ecrit: [1 / 3, 1 / 2] }       // lycée et adultes : comme au collège
+  };
+  const age = () => AGES[themeActuel()] || AGES.college;
   function choisirNiveau(n) { if (!NIVEAUX_JEU[n]) return; niveauChoisi = n; try { localStorage.setItem('uq-niveau', n); } catch (e) {} renderStart(); }
   const choixNiveau = () => niveauxPermis() ? `<div class="start-choice"><b>Ton niveau</b><div>${Object.keys(NIVEAUX_JEU).map(k => { const [e, nom, aide] = NIVEAUX_JEU[k];
     return `<button type="button" class="choice-btn niveau ${k === niveau() ? 'on' : ''}" aria-pressed="${k === niveau()}" onclick="MoteurQuiz.niveau('${k}')">${e} ${nom}<small>${aide}</small></button>`; }).join('')}</div></div>` : '';
@@ -530,12 +540,14 @@
     let l = qs.slice();
     const remplacer = (max, f) => { let k = 0; for (const i of shuffle([...l.keys()])) { if (k >= max) break; const v = f(l[i]); if (v) { l[i] = v; k++; } } return k; };
     const simple = p => p.type === 'qcm' && !p._ecrit && !p._varie && !p._devine && !(p.opts || []).includes('Vrai');
-    if (niv === 'facile') {
-      remplacer(Math.ceil(l.filter(p => p.type === 'input').length / 2), p => { if (p.type !== 'input' || p._ecrit) return null; const v = versAutreForme(p); return v && garderOrig(v, p._orig || p); });
-      l = l.map(p => p.type === 'qcm' && !p.garderOrdre && !p.fixed && p.opts.length > 3 ? garderOrig(Object.assign({}, p, { opts: shuffle([p.a, ...shuffle(p.opts.filter(o => o !== p.a)).slice(0, 2)]) }), p._orig || p) : p);
-    }
+    const toucher = age().sansClavier.includes(niv), k = age().choix;
+    const enQcm = p => { if (p.type !== 'input' || p._ecrit) return null; const v = versAutreForme(p); return v && garderOrig(v, p._orig || p); };
+    // sans clavier : toutes les réponses à écrire qui le peuvent ; Facile au collège et après : la moitié
+    if (toucher) remplacer(l.length, enQcm);
+    else if (niv === 'facile') remplacer(Math.ceil(l.filter(p => p.type === 'input').length / 2), enQcm);
+    if (niv === 'facile') l = l.map(p => p.type === 'qcm' && !p.garderOrdre && !p.fixed && p.opts.length > k ? garderOrig(Object.assign({}, p, { opts: shuffle([p.a, ...shuffle(p.opts.filter(o => o !== p.a)).slice(0, k - 1)]) }), p._orig || p) : p);
     // lettres mélangées et réglage de l'horloge : deux au plus de chaque
-    if (niv !== 'costaud') remplacer(2, versLettres);
+    if (niv !== 'costaud' && !petit) remplacer(toucher ? l.length : 2, versLettres);
     remplacer(2, p => Math.random() < 0.5 ? versHorloge(p) : null);
     // costaud : la moitié des QCM restants se devinent avant de voir les propositions, sans indice
     if (niv === 'costaud') remplacer(Math.ceil(l.length / 2), p => p.type === 'qcm' && !p._ecrit && !(p.opts || []).includes('Vrai') && !SANS_CHOIX_IMPOSSIBLE.test(texteDe(p.q)) ? garderOrig(Object.assign({}, p, { _devine: true }), p._orig || p) : null);
@@ -864,7 +876,7 @@
     // partie normale : jusqu'à un tiers des QCM déjà réussis 2 fois de suite passent à l'écrit
     // niveau choisi : aucune écriture en facile ; en costaud, sans attendre deux réussites
     const niv = niveauPartie(), force = niv === 'costaud' && themeActuel() !== 'petits';
-    let ecrits = 0; const maxEcrits = liste || niv === 'facile' ? 0 : Math.ceil(base.length / 3);
+    let ecrits = 0; const maxEcrits = liste || niv === 'facile' ? 0 : Math.ceil(base.length * (niveauxPermis() ? age().ecrit[force ? 1 : 0] : 1 / 3));
     // et jusqu'à un tiers des questions déjà jouées changent de forme (trous ou écrit → QCM, QCM → vrai ou faux)
     let varies = 0; const maxVaries = liste || mode !== 'normal' ? 0 : Math.ceil(base.length / 3);
     const vusR = new Set();

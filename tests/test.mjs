@@ -345,6 +345,17 @@ try {
   });
   ok(niv.devine && niv.boutons === 3 && niv.facile.ecrits === 0 && niv.facile.max <= 3 && niv.costaud.ecrits + niv.costaud.devine >= 1 && niv.facile.types >= 2 && niv.costaud.types >= 2,
     'niveaux : choix au début ; facile sans écriture et 3 choix au plus ; costaud « devine d’abord » ; plusieurs types à chaque fois — ' + JSON.stringify(niv));
+  const ages = await page.evaluate(() => {
+    const h = document.documentElement, avant = h.getAttribute('data-theme');
+    const V = ['Rome', 'Lima', 'Oslo', 'Bern', 'Kiev', 'Riga', 'Doha', 'Suva'], q = V.map((v, i) => ({ type: 'input', q: 'Ville ' + i + ' ?', ans: [v], a: v, cat: 'Capitales' }));
+    const qcm = { type: 'qcm', q: 'Quelle ville ?', opts: ['A', 'B', 'C', 'D'], a: 'A', cat: 'x' };
+    const essai = (theme, n) => { h.setAttribute('data-theme', theme); MoteurQuiz.niveau(n); MoteurQuiz.start(); const l = MoteurQuiz._composer([...q, qcm]); return { clavier: l.filter(x => x.type === 'input').length, choix: Math.max(0, ...l.filter(x => x.q && x.q.startsWith('Quelle ville')).map(x => x.opts.length)) }; };
+    const r = { petits: essai('petits', 'moyen'), ce: essai('explorateurs', 'facile'), cp: essai('lecteurs', 'facile'), college: essai('college', 'facile') };
+    if (avant) h.setAttribute('data-theme', avant); else h.removeAttribute('data-theme');
+    MoteurQuiz.niveau('moyen'); return r;
+  });
+  ok(ages.petits.clavier === 0 && ages.ce.clavier === 0 && ages.cp.clavier === 0 && ages.college.clavier >= 1,
+    'niveaux selon l’âge : sans clavier en maternelle et en Facile au primaire ; clavier gardé en partie au collège — ' + JSON.stringify(ages));
   const neufs = await page.evaluate(() => {
     const essai = (q, actions) => { MoteurQuiz.start(); MoteurQuiz._etat().shuffled[0] = Object.assign({ cat: 'x' }, q); MoteurQuiz.rafraichir(); actions.forEach(a => MoteurQuiz._ex(...a)); return MoteurQuiz._etat().answers[0]; };
     const attendre = Date.now; let t = attendre(); Date.now = () => (t += 5000);
