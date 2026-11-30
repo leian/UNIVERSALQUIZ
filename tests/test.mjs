@@ -316,6 +316,7 @@ try {
     if (ecrit) break;
     if (await page.locator('.opt-btn:not([disabled])').count()) await page.locator('.opt-btn').first().click();
     else if (await page.locator('#ans-input:not([disabled])').count()) { await page.fill('#ans-input', 'x'); await page.keyboard.press('Enter'); }
+    if (!await page.locator('.next-btn').count()) await page.evaluate(() => MoteurQuiz.repondre('x', false));   // exercice à toucher
     await page.locator('.next-btn').click();
   }
   ok(await page.locator('.ecrit-tag').count() === 1 && await page.locator('.opt-btn').count() === 0, 'question à écrire : « Niveau supérieur », sans les propositions');
@@ -407,6 +408,7 @@ try {
   for (let i = 0; i < 6; i++) {
     if (await page.locator('.opt-btn:not([disabled])').count()) await page.locator('.opt-btn').first().click();
     else if (await page.locator('#ans-input:not([disabled])').count()) { await page.fill('#ans-input', 'Paris'); await page.keyboard.press('Enter'); }
+    if (!await page.locator('.next-btn').count()) await page.evaluate(() => MoteurQuiz.repondre('x', false));   // exercice à toucher
     if (i === 0) ok(/Au tour de Papa/.test(await page.locator('.next-btn').innerText()), 'défi en famille : « Au tour de Papa »');
     await page.locator('.next-btn').click();
   }
