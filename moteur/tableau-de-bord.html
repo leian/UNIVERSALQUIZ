@@ -349,7 +349,7 @@ dialog.boite.large{max-width:720px}
       <p class="small" style="margin:2px 4px 0">Ces actions effacent des données : une confirmation est toujours demandée.</p>
       <div class="box carte danger">
         <div class="bloc" id="box-suppr" hidden>
-          <h3><i data-ic="trash"></i>Remettre à zéro ou supprimer {{PRENOM}}</h3>
+          <h3><i data-ic="trash"></i>Remettre à zéro ou supprimer le compte de {{PRENOM}}</h3>
           <div id="suppr" class="small"></div>
         </div>
       </div>
@@ -1539,7 +1539,7 @@ var Sig = (() => {
   z.innerHTML = `<p style="margin:0 0 8px">Coche ce que tu veux effacer, puis confirme une seule fois. Rien n'est détruit définitivement : ancien tableau gardé en archive, fichiers dans la corbeille du Drive (récupérables pendant 30 jours).</p>` +
     caseHtml('data-raz="resultats"', "Ses résultats et sa progression", "badges, notions, révisions, défi du mois, album, et la mémoire de ses appareils ; l'ancien tableau reste en archive dans le Drive") +
     caseHtml('data-raz="quiz"', "Ses quiz", "ils partent dans la corbeille du Drive") +
-    (peutSuppr ? caseHtml('id="suppr-site"', "Supprimer {{PRENOM}} de SoccaQuiz", "son site et son lien ne marcheront plus ; les autres enfants ne sont pas touchés. Ses quiz et résultats restent dans le Drive, sauf si tu coches aussi les deux cases du dessus") : "") +
+    (peutSuppr ? caseHtml('id="suppr-site"', "Supprimer le compte de {{PRENOM}}", "son site et son lien ne marcheront plus ; les autres enfants ne sont pas touchés. Ses quiz et résultats restent dans le Drive, sauf si tu coches aussi les deux cases du dessus") : "") +
     `<p style="margin:12px 0 6px" id="suppr-mot"></p>
     <p style="margin:0;display:flex;gap:6px;flex-wrap:wrap"><input type="text" id="suppr-confirmation" autocomplete="off" style="flex:1;min-width:140px;padding:8px;border:1px solid var(--line);border-radius:10px;font:inherit"> <button type="button" class="btn principal" id="suppr-go" disabled></button></p><div id="suppr-msg"></div>`;
   const champ = document.getElementById("suppr-confirmation"), bt = document.getElementById("suppr-go"), msg = document.getElementById("suppr-msg");
@@ -1548,7 +1548,7 @@ var Sig = (() => {
   const mot = () => aPrenom ? U.razMot : (supprimer() ? "supprimer" : "zéro");
   const maj = () => {
     document.getElementById("suppr-mot").innerHTML = `Pour confirmer, tape <b>${esc(mot())}</b> :`;
-    bt.innerHTML = supprimer() ? `${I("trash")} Supprimer {{PRENOM}}` : `${I("refresh")} Remettre à zéro`;
+    bt.innerHTML = supprimer() ? `${I("trash")} Supprimer le compte de {{PRENOM}}` : `${I("refresh")} Remettre à zéro`;
     bt.disabled = !(supprimer() || cases().length) || champ.value.trim().toLowerCase() !== mot().toLowerCase();
   };
   z.addEventListener("input", maj); z.addEventListener("change", maj); maj();
