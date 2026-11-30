@@ -188,7 +188,53 @@
     base.filter(a => a != null && a !== '').forEach(a => { list.push(String(a)); const n = forme(a); if (q.both && n.length === 3) list.push(n.split('').reverse().join('')); });
     return list;
   }
-  // 1 juste, 2 juste à un accent près (compté faux), 0 faux
+  // nombres en lettres (0 à 1000) : « douze » = « 12 », quand la question ne porte pas sur l'écriture
+  const UNIT_FR = ['zéro', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix', 'onze', 'douze', 'treize', 'quatorze', 'quinze', 'seize', 'dix-sept', 'dix-huit', 'dix-neuf'];
+  function enLettres(n) {
+    if (n < 20) return UNIT_FR[n];
+    if (n === 1000) return 'mille';
+    if (n >= 100) { const c = Math.floor(n / 100), r = n % 100; return (c > 1 ? UNIT_FR[c] + ' ' : '') + 'cent' + (r ? ' ' + enLettres(r) : c > 1 ? 's' : ''); }
+    const d = Math.floor(n / 10), u = n % 10, D = ['', '', 'vingt', 'trente', 'quarante', 'cinquante', 'soixante', 'soixante', 'quatre-vingt', 'quatre-vingt'];
+    if (d === 7 || d === 9) return D[d] + (d === 7 && u === 1 ? ' et ' : '-') + UNIT_FR[10 + u];
+    if (!u) return D[d] + (d === 8 ? 's' : '');
+    return D[d] + (u === 1 && d !== 8 ? ' et ' : '-') + UNIT_FR[u];
+  }
+  let LETTRES_NB = null;
+  function nombreEnLettres(t) {
+    if (!LETTRES_NB) { LETTRES_NB = new Map(); for (let n = 0; n <= 1000; n++) LETTRES_NB.set(forme(enLettres(n)), n); }
+    const n = LETTRES_NB.get(forme(t));
+    return n === undefined ? null : n;
+  }
+  function memeNombre(attendus, val, q) {
+    if (/lettres|[ée]cri|orthograph/i.test(texteDe(q.q))) return false;
+    const entier = x => /^\d{1,4}$/.test(String(x).trim()) ? +String(x).trim() : null;
+    return attendus.some(a => { const x = entier(a), y = entier(val); return (x != null && nombreEnLettres(val) === x) || (y != null && nombreEnLettres(a) === y); });
+  }
+  // énumération dans n'importe quel ordre : « bleu et rouge » = « rouge et bleu » (sauf si la question demande un ordre)
+  function memeListe(attendus, val, q, R) {
+    if (/ordre|d'abord|d’abord|puis|premier|ensuite|successi|coordonn/i.test(texteDe(q.q))) return false;
+    const parts = x => String(x).split(/\s+et\s+|\s+and\s+|\s*;\s*|,\s+/i).map(y => forme(sansArticle(y, R.angl))).filter(Boolean).sort();
+    const v = parts(val);
+    return v.length >= 2 && attendus.some(a => { const x = parts(a); return x.length === v.length && x.every((y, i) => y === v[i] && !/^\d/.test(y)); });
+  }
+  // une seule lettre d'écart (en trop, en moins, changée ou deux voisines inversées)
+  function uneFaute(a, b) {
+    if (a === b || Math.abs(a.length - b.length) > 1) return false;
+    let i = 0; while (i < a.length && a[i] === b[i]) i++;
+    if (a.length === b.length) return a.slice(i + 1) === b.slice(i + 1) || (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2));
+    return a.length > b.length ? a.slice(i + 1) === b.slice(i) : b.slice(i + 1) === a.slice(i);
+  }
+  // faute de frappe tolérée : mot d'au moins 7 lettres, même initiale ; jamais en français ni en langue étrangère,
+  // ni si la saisie est un mauvais choix ou une autre réponse du quiz
+  function coquille(attendus, val, q, R) {
+    const o = q._orig || q;
+    if (R.strict || R.angl || C.langueAudio || o.langue) return false;
+    const v = forme(sansArticle(val, false));
+    const autres = [];
+    C.questions.forEach(x => { if (x && typeof x === 'object') [x.a].concat(x.opts || [], x.ans || []).forEach(y => { if (typeof y === 'string') autres.push(forme(sansArticle(y, false))); }); });
+    return attendus.some(a => { const x = forme(sansArticle(a, false)); return /^\p{L}{7,}$/u.test(x) && v[0] === x[0] && uneFaute(x, v) && !autres.includes(v); });
+  }
+  // 1 juste, 2 juste à un accent près (compté faux), 3 juste avec une faute de frappe (compté juste), 0 faux
   function bonneSaisie(q, val) {
     if (C.verifier && !q._ecrit) {
       if (C.verifier(q, val)) return 1;
@@ -197,7 +243,10 @@
       const nu = String(val).replace(/^[\s«"“]+|[\s»"”.!?…;:,]+$/gu, '');
       return nu && nu !== val && C.verifier(q, nu) ? 1 : 0;
     }
-    return comparer(reponsesAcceptees(q), val, regles(q));
+    const att = reponsesAcceptees(q), R = regles(q), r = comparer(att, val, R);
+    if (r || C.html) return r;
+    if ((!R.angl && !C.langueAudio && memeNombre(att, val, q)) || memeListe(att, val, q, R)) return 1;
+    return coquille(att, val, q, R) ? 3 : 0;
   }
   function attendu(q) {
     const t = custom(q);
@@ -396,12 +445,118 @@
     return q;
   }
 
+  /* ---------- niveau choisi par l'enfant au début du quiz ---------- */
+  const NIVEAUX_JEU = { facile: ['🌱', 'Facile', 'Plus d’aide'], moyen: ['🌿', 'Moyen', 'Comme d’habitude'], costaud: ['🌳', 'Costaud', 'Moins d’aide'] };
+  let niveauChoisi = null;
+  const niveauxPermis = () => !(C.verifier || C.html || C.optionHTML || C.texteQuestion);
+  function niveau() {
+    if (!niveauChoisi) { try { niveauChoisi = localStorage.getItem('uq-niveau'); } catch (e) {} if (!NIVEAUX_JEU[niveauChoisi]) niveauChoisi = 'moyen'; }
+    return niveauxPermis() ? niveauChoisi : 'moyen';
+  }
+  const niveauPartie = () => mode === 'normal' ? niveau() : 'moyen';
+  function choisirNiveau(n) { if (!NIVEAUX_JEU[n]) return; niveauChoisi = n; try { localStorage.setItem('uq-niveau', n); } catch (e) {} renderStart(); }
+  const choixNiveau = () => niveauxPermis() ? `<div class="start-choice"><b>Ton niveau</b><div>${Object.keys(NIVEAUX_JEU).map(k => { const [e, nom, aide] = NIVEAUX_JEU[k];
+    return `<button type="button" class="choice-btn niveau ${k === niveau() ? 'on' : ''}" aria-pressed="${k === niveau()}" onclick="MoteurQuiz.niveau('${k}')">${e} ${nom}<small>${aide}</small></button>`; }).join('')}</div></div>` : '';
+  const garderOrig = (v, o) => { Object.defineProperty(v, '_orig', { value: o, enumerable: false, configurable: true }); return v; };
+
+  /* ---------- lettres mélangées : un mot à écrire en touchant ses lettres ---------- */
+  function versLettres(p) {
+    if (p.type !== 'input' || p._ecrit || p.dire || p.unit || p.disp || p.both) return null;
+    const mot = String(p.a != null ? p.a : (p.ans || [])[0] || '').trim();
+    if (!/^\p{L}{4,10}$/u.test(mot) || new Set(mot.toLowerCase()).size < 3) return null;
+    return garderOrig(Object.assign({}, p, { type: 'lettres', mot, _varie: true }), p._orig || p);
+  }
+
+  /* ---------- exercices tirés des « Relie » : frise (dates) et tri en colonnes ; seulement sans ambiguïté ---------- */
+  function toutesLesPaires() {
+    const res = [], vus = new Set();
+    C.questions.forEach(q => { if (q && typeDe(q) === 'paires' && Array.isArray(q.paires)) q.paires.forEach(x => {
+      if (!Array.isArray(x) || x.some(v => typeof v !== 'string' || !v.trim() || v.length > 60 || /[<>]/.test(v) || dessin(v))) return;
+      const k = forme(x[0]) + '§' + forme(x[1]); if (!vus.has(k)) { vus.add(k); res.push({ g: x[0], d: x[1], cat: q.cat }); }
+    }); });
+    return res;
+  }
+  function frise() {
+    const an = v => /^(1\d{3}|20\d{2})$/.test(v.trim()) ? +v.trim() : null, parAn = new Map(), noms = new Map();
+    toutesLesPaires().forEach(x => {
+      const a = an(x.d) != null ? [an(x.d), x.g, x.cat] : an(x.g) != null ? [an(x.g), x.d, x.cat] : null;
+      if (!a || an(a[1]) != null) return;
+      const k = forme(a[1]); if (noms.has(k) && noms.get(k) !== a[0]) noms.set(k, NaN); else noms.set(k, a[0]);
+      parAn.set(a[0], a);
+    });
+    const l = shuffle([...parAn.values()].filter(a => noms.get(forme(a[1])) === a[0])).slice(0, 4).sort((a, b) => a[0] - b[0]);
+    if (l.length < 3) return null;
+    return { type: 'ordre', q: 'Frise du temps : range du plus ancien au plus récent.', items: l.map(a => a[1]), exp: l.map(a => a[0] + ' : ' + a[1]).join(' ; '), cat: l[0][2] };
+  }
+  function tri() {
+    const parDroite = new Map(), nb = new Map(), paires = toutesLesPaires();
+    paires.forEach(x => nb.set(forme(x.g), (nb.get(forme(x.g)) || 0) + 1));
+    paires.filter(x => nb.get(forme(x.g)) === 1 && !/^[\d\s.,]+$/.test(x.d)).forEach(x => { const k = forme(x.d); if (!parDroite.has(k)) parDroite.set(k, { nom: x.d, items: [], cat: x.cat }); parDroite.get(k).items.push(x.g); });
+    const g = shuffle([...parDroite.values()].filter(x => x.items.length >= 2)).slice(0, 3);
+    if (g.length < 2) return null;
+    return { type: 'classer', q: 'Range chaque élément dans la bonne case.', groupes: g.map(x => ({ nom: x.nom, items: shuffle(x.items).slice(0, 3) })), cat: g[0].cat };
+  }
+  // fraction sur une socca : quand le quiz de maths a des réponses comme « 3/4 »
+  function socca() {
+    if (C.matiere !== 'maths') return null;
+    const f = [];
+    C.questions.forEach(q => { if (!q) return; const m = String(q.a != null ? q.a : (q.ans || [])[0] || '').trim().match(/^([1-9])\s*\/\s*([2-9]|1[0-2])$/); if (m && +m[1] < +m[2]) f.push([+m[1], +m[2], q.cat]); });
+    if (!f.length) return null;
+    const [n, d, cat] = f[Math.floor(Math.random() * f.length)];
+    return { type: 'socca', q: 'Colorie ' + n + '/' + d + ' de la socca.', num: n, den: d, cat, exp: n + '/' + d + ' : ' + n + ' part' + (n > 1 ? 's' : '') + ' sur ' + d + ' parts égales.' };
+  }
+  // régler l'horloge (l'inverse de la lecture) et droite graduée, à partir des exercices R
+  function versHorloge(p) {
+    const m = String(p.img || '').match(/^heure:(\d{1,2})h(\d{2})$/);
+    if (!p.rg || !m || +m[2] % 5) return null;
+    const q = Object.assign({}, p, { type: 'horloge', q: 'Règle l’horloge sur ' + +m[1] + ' h ' + m[2] + '.', h: +m[1] % 12 || 12, mn: +m[2], exp: '' });
+    delete q.img; delete q.opts;
+    return garderOrig(q, p._orig || p);
+  }
+  function droite() {
+    const r = C.questions.map(q => q && String(q.rg || '').match(/^ranger:(\d+)-(\d+)$/)).find(Boolean);
+    if (!r) return null;
+    const min = +r[1], max = +r[2];
+    if (max <= min || (max - min) % 10) return null;
+    const k = 1 + Math.floor(Math.random() * 9), v = min + k * (max - min) / 10;
+    const cat = C.questions.find(q => q && /^ranger:/.test(q.rg || '')).cat;
+    return { type: 'droite', q: 'Place ' + v + ' sur la droite graduée.', min, max, k, cat, exp: 'De ' + min + ' à ' + max + ', chaque graduation vaut ' + (max - min) / 10 + '.' };
+  }
+
+  // compose la partie selon le niveau, en gardant plusieurs types d'exercices
+  function composer(qs, n) {
+    const niv = niveauPartie(), petit = themeActuel() === 'petits';
+    if (!niveauxPermis()) return qs;
+    let l = qs.slice();
+    const remplacer = (max, f) => { let k = 0; for (const i of shuffle([...l.keys()])) { if (k >= max) break; const v = f(l[i]); if (v) { l[i] = v; k++; } } return k; };
+    const simple = p => p.type === 'qcm' && !p._ecrit && !p._varie && !p._devine && !(p.opts || []).includes('Vrai');
+    if (niv === 'facile') {
+      remplacer(Math.ceil(l.filter(p => p.type === 'input').length / 2), p => { if (p.type !== 'input' || p._ecrit) return null; const v = versAutreForme(p); return v && garderOrig(v, p._orig || p); });
+      l = l.map(p => p.type === 'qcm' && !p.garderOrdre && !p.fixed && p.opts.length > 3 ? garderOrig(Object.assign({}, p, { opts: shuffle([p.a, ...shuffle(p.opts.filter(o => o !== p.a)).slice(0, 2)]) }), p._orig || p) : p);
+    }
+    // lettres mélangées et réglage de l'horloge : deux au plus de chaque
+    if (niv !== 'costaud') remplacer(2, versLettres);
+    remplacer(2, p => Math.random() < 0.5 ? versHorloge(p) : null);
+    // costaud : la moitié des QCM restants se devinent avant de voir les propositions, sans indice
+    if (niv === 'costaud') remplacer(Math.ceil(l.length / 2), p => p.type === 'qcm' && !p._ecrit && !(p.opts || []).includes('Vrai') && !SANS_CHOIX_IMPOSSIBLE.test(texteDe(p.q)) ? garderOrig(Object.assign({}, p, { _devine: true }), p._orig || p) : null);
+    // beaucoup de QCM : quelques-uns deviennent des vrai ou faux
+    if (l.filter(simple).length > l.length * 0.7) remplacer(Math.ceil(l.length / 4), p => { if (!simple(p)) return null; const v = versAutreForme(p); return v && garderOrig(v, p._orig || p); });
+    // exercices fabriqués à partir du quiz : un ou deux, à la place de QCM
+    if (!petit && l.length >= 6) {
+      const bonus = shuffle([frise(), tri(), socca(), droite()].filter(Boolean)).slice(0, 2).map(q => preparerQuestion(q));
+      bonus.forEach(b => { const i = shuffle([...l.keys()]).find(j => l[j].type === 'qcm' && !l[j]._ecrit); if (i != null) l[i] = b; });
+    }
+    return l;
+  }
+  function voirChoix() { const q = shuffled && shuffled[cur]; if (!q || !q._devine || selected !== null) return; q._vu = true; renderQuestion(); }
+  function cacherSchema(voir) { const q = shuffled && shuffled[cur]; if (!q) return; q._cache = !voir; renderQuestion(); }
+
   // passage à l'écrit : un QCM réussi 2 fois de suite revient sans les choix, si la réponse s'écrit facilement
   // et si la question se comprend sans les propositions
   const SANS_CHOIX_IMPOSSIBLE = /parmi|laquelle|lequel|lesquel|quelle (phrase|proposition|réponse|écriture)|ci-dessous|suivant|intrus|correcte?\b|juste|bien écrit|choisis|entoure|vrai|faux/i;
-  function versEcrit(p) {
+  function versEcrit(p, force) {
     const o = p._orig || p, st = etatQuestion(p);
-    if (!st || st[1] < 2 || p.type !== 'qcm' || typeDe(o) !== 'qcm' || themeActuel() === 'petits') return false;
+    if ((!force && (!st || st[1] < 2)) || p.type !== 'qcm' || typeDe(o) !== 'qcm' || themeActuel() === 'petits') return false;
     if (C.optionHTML || C.texteQuestion || p.garderOrdre || p.fixed || typeof p.a !== 'string' || dessin(p.a)) return false;
     const a = p.a.trim();
     if (!a || /[<>]/.test(a) || a.length > 25 || a.split(/\s+/).length > 3) return false;
@@ -613,6 +768,7 @@
         <div class="start-subtitle">${C.sousTitre || ''}</div>
         <div class="start-infos">${pills.map(p => `<span class="info-pill">${p}</span>`).join('')}</div>
         ${choix}
+        ${choixNiveau()}
         <button class="start-btn" onclick="MoteurQuiz.start()">▶ Commencer le quiz</button>
         ${C.questions.length >= 4 && C.famille !== false ? `<div><button class="btn-famille" onclick="MoteurQuiz.famille()">${ic('duo')} Défi en famille</button></div>` : ''}
         ${pairesMemory().length >= 3 ? `<div><button class="btn-famille" onclick="MoteurQuiz.memory()">🃏 Jeu des paires</button></div>` : ''}
@@ -706,17 +862,20 @@
     tDebut = Date.now();
     const base = liste || (C.preparer ? C.preparer(n) : shuffle(tirer(C.questions, n)));
     // partie normale : jusqu'à un tiers des QCM déjà réussis 2 fois de suite passent à l'écrit
-    let ecrits = 0; const maxEcrits = liste ? 0 : Math.ceil(base.length / 3);
+    // niveau choisi : aucune écriture en facile ; en costaud, sans attendre deux réussites
+    const niv = niveauPartie(), force = niv === 'costaud' && themeActuel() !== 'petits';
+    let ecrits = 0; const maxEcrits = liste || niv === 'facile' ? 0 : Math.ceil(base.length / 3);
     // et jusqu'à un tiers des questions déjà jouées changent de forme (trous ou écrit → QCM, QCM → vrai ou faux)
     let varies = 0; const maxVaries = liste || mode !== 'normal' ? 0 : Math.ceil(base.length / 3);
     const vusR = new Set();
     shuffled = base.map(q => {
       const p = preparerQuestion(nouveauR(q, vusR));
-      if (ecrits < maxEcrits && versEcrit(p)) { ecrits++; return enEcrit(p); }
-      const v = varies < maxVaries ? varier(p) : null;
+      if (ecrits < maxEcrits && versEcrit(p, force)) { ecrits++; return enEcrit(p); }
+      const v = varies < maxVaries && !(niv === 'costaud' && p.type === 'qcm') ? varier(p) : null;   // costaud : pas de QCM simplifié en vrai ou faux
       if (v) { varies++; return v; }
       return p;
     });
+    if (!liste && mode === 'normal') shuffled = composer(shuffled, n);
     cur = 0; answers = []; selected = null; indicesVus = new Set(); rattrapages = 0;
     state = 'q';
     if (window.Suivi) Suivi.debut();
@@ -733,7 +892,7 @@
     const champ = document.activeElement;
     if (TACTILE && champ && /^(INPUT|TEXTAREA)$/.test(champ.tagName)) try { champ.blur(); } catch (e) {}
     selected = donne === undefined ? '' : donne;
-    answers[cur] = { given: donne, ok: !!ok, texte, i: indicesVus.has(cur), note: ok ? '' : note || '' };
+    answers[cur] = { given: donne, ok: !!ok, texte, i: indicesVus.has(cur), note: ok && note !== 'coquille' ? '' : note || '' };
     tQuestion = Date.now();                         // un second toucher rapide ne saute pas la correction
     renderQuestion();
     // la correction et le bouton « suivant » sous le pouce : on les fait apparaître s'ils sont sous l'écran
@@ -774,7 +933,7 @@
     const val = inp.value.trim();
     if (!val) { inp.focus(); return; }
     const r = bonneSaisie(q, val);
-    enregistrer(val, r === 1, undefined, r === 2 ? 'accents' : '');
+    enregistrer(val, r === 1 || r === 3, undefined, r === 2 ? 'accents' : r === 3 ? 'coquille' : '');
   }
   function montrerIndice() { indicesVus.add(cur); const h = document.getElementById('hint-text'), b = document.getElementById('hint-btn'); if (h) h.style.display = ''; if (b) b.remove(); }
   // réponse à écrire trop difficile : on revient aux propositions, sans pénalité
@@ -957,7 +1116,9 @@
   // null (case à taper) au collège et après, dans les quiz faits à la main ou faute de mauvaises étiquettes
   const BANQUE_THEMES = ['petits', 'lecteurs', 'explorateurs'];
   function banque(q) {
-    if (!q || typeDe(q) !== 'trous' || C.html || C.verifier || BANQUE_THEMES.indexOf(themeActuel()) < 0) return null;
+    if (!q || typeDe(q) !== 'trous' || C.html || C.verifier) return null;
+    const niv = niveauPartie(), theme = themeActuel();
+    if (niv !== 'facile' && (BANQUE_THEMES.indexOf(theme) < 0 || (niv === 'costaud' && theme === 'explorateurs'))) return null;
     if (q._banque === undefined) {
       const reps = trousDe(q).filter(p => p.rep), R = regles(q), bonnes = reps.map(p => p.rep[0]);
       const accepte = v => reps.some(p => comparer(p.rep, v, R) === 1);
@@ -1167,7 +1328,13 @@
     // E : légender un schéma — E|Légende le schéma.|coeur=Cœur|poumons=Poumons|explication|sch=corps
     legende: {
       corps(q, c) {
-        const s = etat(q, () => ({ ordre: melangeDifferent(q.legendes.length, q.legendes.map(l => l[1])), sel: null, place: {} }));
+        const s = etat(q, () => {
+          const neuf = { ordre: melangeDifferent(q.legendes.length, q.legendes.map(l => l[1])), sel: null, place: {}, flash: false };
+          // facile : on regarde le schéma complet, puis il ne reste que deux étiquettes à placer
+          if (niveauPartie() === 'facile' && q.legendes.length > 2) { shuffle([...q.legendes.keys()]).slice(2).forEach(i => { neuf.place[q.legendes[i][0]] = i; }); neuf.flash = true; }
+          return neuf;
+        });
+        if (s.flash && !c.repondu) return `<div class="ex-legende">📸 Regarde bien le schéma et ses noms.</div><div class="ex-schema">${svgSur(q.svg)}</div><div class="ex-ligne">${s.ordre.map((i, k) => `<span class="ex-puce pose"><span class="ex-num">${k + 1}</span>${esc(q.legendes[i][1])}</span>`).join('')}</div><button type="button" class="validate-btn ex-valider" onclick="${ex('flash-vu')}">J’ai vu 👀</button>`;
         const place = c.repondu ? (c.donne && typeof c.donne === 'object' ? c.donne : {}) : s.place;
         const numDe = {}; Object.keys(place).forEach(z => { numDe[place[z]] = z; });
         const etiquettes = s.ordre.map(i => {
@@ -1179,7 +1346,7 @@
       },
       monter(q, c) {
         const s = E && E.q === q ? E : { ordre: [], place: {} };
-        const place = c.repondu ? (c.donne && typeof c.donne === 'object' ? c.donne : {}) : s.place;
+        const place = c.repondu ? (c.donne && typeof c.donne === 'object' ? c.donne : {}) : s.flash ? Object.fromEntries(q.legendes.map((l, i) => [l[0], i])) : s.place;
         const zones = q.legendes.map(l => l[0]), juste = z => place[z] != null && q.legendes[place[z]] && q.legendes.some(l => l[0] === z && l[1] === q.legendes[place[z]][1]);
         monterSchema(q, c, 'legende-poser', id => zones.indexOf(id) < 0 ? 'neutre' : c.repondu ? (juste(id) ? 'ok' : 'ko') : place[id] != null ? 'pose' : '');
         const svg = document.querySelector('.ex-schema svg'); if (!svg) return;
@@ -1188,6 +1355,49 @@
       attendu: q => q.legendes.map(l => '<b>' + esc(l[1]) + '</b>').join(', ') + ' (chacune à sa place sur le schéma)'
     },
 
+    lettres: {
+      corps(q, c) {
+        const s = etat(q, () => ({ melange: melangeDifferent(q.mot.length, [...q.mot]), mis: [] }));
+        if (c.repondu) return `<div class="ex-texte"><span class="ex-mot ${c.ok ? 'ok' : 'ko'}">${esc(c.donne || '…')}</span></div>`;
+        const mot = s.mis.map((i, p) => puce(esc(q.mot[i]), 'pose', 'lettre-retirer', p)).join('');
+        return `<div class="ex-legende">Touche les lettres dans l’ordre (touche une lettre posée pour la retirer).</div><div class="ex-zone"><div class="ex-ligne">${mot || '<span class="ex-vide">Ton mot…</span>'}</div></div>` +
+          `<div class="ex-ligne">${s.melange.filter(i => !s.mis.includes(i)).map(i => puce(esc(q.mot[i]), '', 'lettre-mettre', i)).join('')}</div>` +
+          valider(s.mis.length === q.mot.length, 'lettres-valider', aPlacer(q.mot.length - s.mis.length, 'lettre'));
+      },
+      attendu: q => esc(q.mot)
+    },
+    socca: {
+      corps(q, c) {
+        const s = etat(q, () => ({ pris: new Set() }));
+        const pt = i => { const a = 2 * Math.PI * i / q.den - Math.PI / 2; return (100 + 90 * Math.cos(a)).toFixed(1) + ' ' + (100 + 90 * Math.sin(a)).toFixed(1); };
+        const nb = c.repondu ? Number(c.donne) || 0 : 0;
+        const parts = [...Array(q.den).keys()].map(i => {
+          const pris = c.repondu ? i < nb : s.pris.has(i);
+          return `<path class="part${pris ? ' pris' : ''}" d="M100 100 L${pt(i)} A90 90 0 0 1 ${pt(i + 1)} Z" ${c.repondu ? '' : `role="button" tabindex="0" aria-label="Part ${i + 1}" aria-pressed="${pris}" onclick="${ex('socca', i)}"`}/>`;
+        }).join('');
+        return `<svg class="ex-socca" viewBox="0 0 200 200">${parts}</svg>` + (c.repondu ? '' : valider(s.pris.size > 0, 'socca-valider', 'Touche les parts à colorier'));
+      },
+      attendu: q => q.num + ' part' + (q.num > 1 ? 's' : '') + ' sur ' + q.den
+    },
+    horloge: {
+      corps(q, c) {
+        const s = etat(q, () => ({ h: 12, mn: 0 }));
+        const t = c.repondu ? String(c.donne).replace(/\s/g, '') : s.h + 'h' + String(s.mn).padStart(2, '0');
+        return `<div class="fig-box dessin ex-horloge">${window.Dessins ? Dessins.grand('heure:' + t) : esc(t)}</div>` + (c.repondu ? '' :
+          `<div class="ex-ligne">${puce('Petite aiguille +1 h', '', 'heure-h')}${puce('Grande aiguille +5 min', '', 'heure-m')}</div><button type="button" class="validate-btn ex-valider" onclick="${ex('heure-valider')}">Valider ✓</button>`);
+      },
+      attendu: q => q.h + ' h ' + String(q.mn).padStart(2, '0')
+    },
+    droite: {
+      corps(q, c) {
+        const crans = [...Array(11).keys()].map(i => {
+          const cls = c.repondu ? (i === q.k ? 'ok' : i === c.donne ? 'ko' : '') : '';
+          return `<button type="button" class="cran ${cls}" aria-label="Graduation ${i}" ${c.repondu ? 'disabled' : `onclick="${ex('droite', i)}"`}></button>`;
+        }).join('');
+        return `${c.repondu ? '' : '<div class="ex-legende">Touche la bonne graduation.</div>'}<div class="ex-droite">${crans}</div><div class="ex-bornes"><span>${q.min}</span><span>${q.max}</span></div>`;
+      },
+      attendu: q => 'la graduation en vert'
+    },
     // G : texte à trous — G|Il [a] faim et [est;était] fatigué.|explication
     trous: {
       corps(q, c) {
@@ -1407,6 +1617,16 @@
       case 'paire-valider': return enregistrer(Object.assign({}, s.lien), q.paires.every((p, i) => s.lien[i] === i || q.paires[s.lien[i]] && q.paires[s.lien[i]][1] === p[1]),
         q.paires.map((p, i) => esc(p[0]) + ' = ' + esc(q.paires[s.lien[i]][1])).join(' ; '));
       case 'zone': { const id = zonesDe(q)[n]; if (!id) return; return enregistrer(id, id === q.zone, id === q.zone ? 'la bonne zone' : 'une autre zone'); }
+      case 'flash-vu': s.flash = false; break;
+      case 'lettre-mettre': s.mis.push(n); break;
+      case 'lettre-retirer': s.mis.splice(n, 1); break;
+      case 'lettres-valider': { const mot = s.mis.map(i => q.mot[i]).join(''); return enregistrer(mot, forme(mot, STRICT) === forme(q.mot, STRICT), esc(mot)); }
+      case 'socca': s.pris.has(n) ? s.pris.delete(n) : s.pris.add(n); break;
+      case 'socca-valider': return enregistrer(s.pris.size, s.pris.size === q.num, s.pris.size + '/' + q.den);
+      case 'heure-h': s.h = s.h % 12 + 1; break;
+      case 'heure-m': s.mn = (s.mn + 5) % 60; break;
+      case 'heure-valider': { const t = s.h + ' h ' + String(s.mn).padStart(2, '0'); return enregistrer(t, s.h === q.h && s.mn === q.mn, t); }
+      case 'droite': return enregistrer(n, n === q.k, String(q.min + n * (q.max - q.min) / 10));
       case 'legende-choisir': s.sel = s.sel === n ? null : n; break;
       case 'legende-poser': {
         const id = zonesDe(q)[n]; if (!id || !q.legendes.some(l => l[0] === id)) return;
@@ -1570,13 +1790,15 @@
     const answered = selected !== null;
     const ok = answered && answers[cur] && answers[cur].ok;
     const T = custom(q);
-    const indice = q.hint && !answered
+    const indice = q.hint && !answered && niveauPartie() !== 'costaud'
       ? (C.indicesVisibles ? `<div class="input-hint">💡 ${H(q.hint)}</div>`
         : `<button class="hint-btn" id="hint-btn" onclick="MoteurQuiz.indice()">💡 Voir un indice</button><div id="hint-text" class="input-hint" style="display:none">💡 ${H(q.hint)}</div>`) : '';
 
     let body;
     if (T) body = T.corps(q, ctxDe(q));
-    else if (q.type === 'qcm') {
+    else if (q.type === 'qcm' && q._devine && !q._vu && !answered) {
+      body = `<div class="ex-legende">🤔 Cherche la réponse dans ta tête avant de regarder les choix.</div><button type="button" class="validate-btn ex-valider" onclick="MoteurQuiz.voirChoix()">J’ai une idée, voir les choix</button>`;
+    } else if (q.type === 'qcm') {
       body = `<div class="options-grid ${C.classeOptions ? (C.classeOptions(q) || '') : optionsDessins(q) ? 'opts-dessins' : ''}">${q.opts.map((opt, i) => {
         let cls = 'opt-btn';
         if (answered) cls += opt === q.a ? ' correct' : opt === selected ? ' wrong' : ' neutral';
@@ -1596,7 +1818,8 @@
     if (answered) {
       const att = String(attendu(q)).replace(/\s+$/, ''), fin = /[.!?…»]$/.test(att.replace(/<[^>]*>/g, '')) ? '' : '.';
       const accents = !ok && answers[cur] && answers[cur].note === 'accents';
-      const intro = ok ? ton().ok : accents ? `⚠️ Attention à l'orthographe (accents, apostrophes, traits d'union) : la bonne réponse s'écrit <strong>${att}</strong>${fin}` : `${ton().ko} <strong>${att}</strong>${fin}`;
+      const frappe = ok && answers[cur] && answers[cur].note === 'coquille';
+      const intro = frappe ? `${ton().ok} Petite faute de frappe : ça s'écrit <strong>${att}</strong>${fin}` : ok ? ton().ok : accents ? `⚠️ Attention à l'orthographe (accents, apostrophes, traits d'union) : la bonne réponse s'écrit <strong>${att}</strong>${fin}` : `${ton().ko} <strong>${att}</strong>${fin}`;
       // mauvais choix qui a sa propre explication (« faux~pourquoi ») : elle passe avant l'explication générale
       const pq = !ok && q.pq && typeof selected === 'string' && Object.prototype.hasOwnProperty.call(q.pq, selected) ? H(q.pq[selected]) : '';
       const exp = [pq, H(q.exp || q.e || '')].filter(Boolean).join('<br>');
@@ -1619,7 +1842,9 @@
       <div class="question-card">
         ${duel ? `<div class="duel-tour j${joueur(cur)}">${ic('duo')} À toi, ${esc(duel.noms[joueur(cur)])} !</div>` : ''}
         <span class="cat-tag">${C.icones && C.icones[q.cat] ? emojiImg(C.icones[q.cat]) + ' ' : ''}${H(q.cat || '')}</span>${q._rattrapage ? '<span class="cat-tag rattrapage">🔁 On réessaie</span>' : ''}
-        ${visuel(q)}
+        ${!answered && q.svg && niveauPartie() === 'costaud' && (q.type === 'qcm' || q.type === 'input')
+          ? (q._cache ? `<button type="button" class="hint-btn" onclick="MoteurQuiz.schema(true)">👀 Revoir le schéma</button>` : visuel(q) + `<button type="button" class="hint-btn" onclick="MoteurQuiz.schema(false)">🙈 J’ai bien regardé, cacher le schéma</button>`)
+          : visuel(q)}
         ${compagnon() ? `<div class="q-compagnon"><span class="mascotte compagnon ${answered ? (ok ? 'm-bravo' : 'm-encouragement') : 'm-reflexion'}" aria-hidden="true"></span><div class="q-compagnon-texte">${answered && !duel ? `<div class="bulle" aria-hidden="true">${esc(bulle(ok, answers[cur] && answers[cur].note, serieEnCours()))}</div>` : ''}<div class="question-text">${texteQuestion(q)}</div></div></div>`
           : `<div class="question-text">${texteQuestion(q)}</div>`}
         ${C.blocQuestion ? (C.blocQuestion(q, answered) || '') : ''}
@@ -1890,6 +2115,7 @@
     start: () => { debloquerVoix(); startQuiz(); }, home: renderStart, answer: handleAnswer, validate: validateInput, prev: prevQuestion, next,
     ecouter, lire: lireQuestion, indice: montrerIndice, erreurs: refaireErreurs, repondre: (d, ok, t) => enregistrer(d, ok, t),
     nombre(k) { nbChoisi = k; renderStart(); },
+    niveau: choisirNiveau, voirChoix, schema: cacherSchema,
     famille: renderFamille, duel: () => { debloquerVoix(); lancerDuel(); }, revanche: () => lancerDuel(true), propositions: voirPropositions,
     rafraichir: () => renderQuestion(), quitterQuiz, fermerQuitter, signaler,
     _ex: (action, n) => actionExercice(action, n),
@@ -1897,6 +2123,6 @@
     angle: s => `<span class="ang">${s}</span>`,           // notation d'angle avec chapeau
     shuffle, norm, esc, forme, comparer: (attendus, v, q) => comparer([].concat(attendus), v, regles(q || {})),
     _etat: () => ({ state, shuffled, cur, answers, selected, duel, pool: C ? C.questions.length : 0, questions: C ? C.questions : [] }),
-    _poids: q => poidsQuestion(q), _autreForme: q => versAutreForme(preparerQuestion(q)), _cle: q => cleQuestion(q), _ressemblance: ressemblance      // pour les tests
+    _poids: q => poidsQuestion(q), _saisie: (q, v) => bonneSaisie(q, v), _composer: l => composer(l.map(preparerQuestion), l.length), _bonus: () => ({ frise: frise(), tri: tri(), socca: socca(), droite: droite() }), _autreForme: q => versAutreForme(preparerQuestion(q)), _cle: q => cleQuestion(q), _ressemblance: ressemblance      // pour les tests
   };
 })();

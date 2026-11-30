@@ -85,6 +85,7 @@ try {
     if (await f.locator('.next-btn').count()) { await f.locator('.next-btn').click(); continue; }
     if (await f.locator('#ans-input').count()) { await f.locator('#ans-input').fill('Paris'); await f.locator('#ans-input').press('Enter'); continue; }
     if (await f.locator('.opt-btn:not([disabled])').count()) { await f.locator('.opt-btn').first().click(); continue; }
+    if (await f.locator('.ex-puce, .ex-droite, .ex-socca').count()) { await f.locator('body').evaluate(() => MoteurQuiz.repondre('x', false)); continue; }   // exercices à toucher
     await page.keyboard.press('Enter');
     await page.waitForTimeout(50);
   }

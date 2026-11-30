@@ -56,6 +56,7 @@ async function jouer() {
     if (await page.locator('.next-btn').count()) { await page.locator('.next-btn').click(); continue; }
     if (await page.locator('#ans-input').count()) { await page.fill('#ans-input', 'Paris'); await page.keyboard.press('Enter'); continue; }
     if (await page.locator('.opt-btn:not([disabled])').count()) { await page.locator('.opt-btn').first().click(); continue; }
+    if (await page.locator('.ex-puce, .ex-droite, .ex-socca').count()) { await page.evaluate(() => MoteurQuiz.repondre('x', false)); continue; }   // exercices à toucher
     await page.keyboard.press('Enter');
     await page.waitForTimeout(50);
   }
@@ -328,6 +329,37 @@ try {
     return MoteurQuiz._etat().answers[0].ok;
   });
   ok(ecritOk === true, 'réponse écrite : majuscules et article facultatifs (« la madrid » accepté)');
+
+  // correction plus juste, niveaux choisis par l'enfant, nouveaux exercices
+  const juste = await page.evaluate(() => {
+    const v = (a, val, q) => MoteurQuiz._saisie(Object.assign({ type: 'input', q: q || 'Question ?', ans: [a] }), val);
+    return [v('photosynthèse', 'photosyntèse'), v('bleu et rouge', 'rouge et bleu'), v('12', 'douze'), v('douze', '12'), v('91', 'quatre-vingt-onze'), v('mitose', 'méiose'), v('12', 'douze', 'Écris en lettres.'), v('lundi et mardi', 'mardi et lundi', 'Dans quel ordre ?'), v('3,5', '5,3')];
+  });
+  ok(JSON.stringify(juste) === '[3,1,1,1,1,0,0,0,0]', 'correction : faute de frappe, ordre libre, nombres en lettres, sans faux positifs — ' + JSON.stringify(juste));
+  const niv = await page.evaluate(() => {
+    const compte = n => { MoteurQuiz.niveau(n); MoteurQuiz.start(); const l = MoteurQuiz._etat().shuffled; return { ecrits: l.filter(q => q._ecrit).length, devine: l.filter(q => q._devine).length, types: new Set(l.map(q => q.type + ((q.opts || []).includes('Vrai') ? 'vf' : '') + (q._devine ? 'd' : ''))).size, max: Math.max(0, ...l.filter(q => q.type === 'qcm').map(q => q.opts.length)) }; };
+    const un = { q: 'Quelle ville est la capitale ?', type: 'qcm', opts: ['A', 'B', 'C'], a: 'A', cat: 'x' };
+    MoteurQuiz.niveau('costaud'); const devine = MoteurQuiz._composer([un, Object.assign({}, un, { q: 'Autre ville ?' })]).some(q => q._devine);
+    MoteurQuiz.home(); const boutons = document.querySelectorAll('.choice-btn.niveau').length;
+    const r = { devine, boutons, facile: compte('facile'), costaud: compte('costaud') }; MoteurQuiz.niveau('moyen'); return r;
+  });
+  ok(niv.devine && niv.boutons === 3 && niv.facile.ecrits === 0 && niv.facile.max <= 3 && niv.costaud.ecrits + niv.costaud.devine >= 1 && niv.facile.types >= 2 && niv.costaud.types >= 2,
+    'niveaux : choix au début ; facile sans écriture et 3 choix au plus ; costaud « devine d’abord » ; plusieurs types à chaque fois — ' + JSON.stringify(niv));
+  const neufs = await page.evaluate(() => {
+    const essai = (q, actions) => { MoteurQuiz.start(); MoteurQuiz._etat().shuffled[0] = Object.assign({ cat: 'x' }, q); MoteurQuiz.rafraichir(); actions.forEach(a => MoteurQuiz._ex(...a)); return MoteurQuiz._etat().answers[0]; };
+    const attendre = Date.now; let t = attendre(); Date.now = () => (t += 5000);
+    const r = [
+      essai({ type: 'socca', q: 'Colorie 2/4.', num: 2, den: 4 }, [['socca', 0], ['socca', 2], ['socca-valider']]),
+      essai({ type: 'horloge', q: 'Règle.', h: 2, mn: 10 }, [['heure-h'], ['heure-h'], ['heure-m'], ['heure-m'], ['heure-valider']]),
+      essai({ type: 'droite', q: 'Place 30.', min: 0, max: 100, k: 3 }, [['droite', 3]]),
+      essai({ type: 'lettres', q: 'Le mot ?', mot: 'aaaa' }, [['lettre-mettre', 0], ['lettre-mettre', 1], ['lettre-mettre', 2], ['lettre-mettre', 3], ['lettres-valider']])
+    ].map(a => !!(a && a.ok));
+    const q = MoteurQuiz._etat().questions, avant = q.slice();
+    q.length = 0; q.push({ type: 'paires', paires: [['Bastille', '1789'], ['Marignan', '1515'], ['Sacre', '800'], ['Armistice', '1918']] }, { type: 'paires', paires: [['chat', 'mammifère'], ['baleine', 'mammifère'], ['aigle', 'oiseau'], ['pigeon', 'oiseau']] });
+    const b = MoteurQuiz._bonus(); q.length = 0; q.push(...avant); Date.now = attendre;
+    return { r, frise: b.frise && b.frise.items.join(','), tri: b.tri && b.tri.groupes.length };
+  });
+  ok(neufs.r.every(Boolean) && neufs.frise === 'Marignan,Bastille,Armistice' && neufs.tri === 2, 'nouveaux exercices : socca, horloge, droite, lettres ; frise et tri tirés des « Relie » — ' + JSON.stringify(neufs));
   const ind = await page.evaluate(() => {
     MoteurQuiz.home(); MoteurQuiz.start();
     const e = MoteurQuiz._etat(); e.shuffled[0] = Object.assign({}, e.shuffled.find(q => q.type === 'qcm' && !q._ecrit) || e.shuffled[0], { hint: 'Un coup de pouce' });
@@ -756,7 +788,8 @@ try {
     else if (q.portee) vu.portee = (await page.locator('.portee svg ellipse').count()) === 1 && (await page.locator('.ecoute-btn').count()) === 1;
     else { const avant = await page.evaluate(() => window.__notes); await page.locator('.ecoute-btn').click(); vu.notes = (await page.evaluate(() => window.__notes)) - avant === 12; }   // 4 notes (dont un accord de 2, « pouet » ignoré) × 3 oscillateurs
     if (await page.locator('#ans-input').count()) { await page.fill('#ans-input', 'sol'); await page.keyboard.press('Enter'); }
-    else await page.locator('.opt-btn').first().click();
+    else if (await page.locator('.opt-btn').count()) await page.locator('.opt-btn').first().click();
+    else await page.evaluate(() => MoteurQuiz.repondre('x', false));   // exercices à toucher
     await page.locator('.next-btn').click();
   }
   ok(vu.dire, 'anglais : la phrase est lue (normal puis lentement), en en-GB');
@@ -1148,6 +1181,7 @@ try {
       if (await page.locator('.next-btn').count()) { await page.locator('.next-btn').click(); continue; }
       if (await page.locator('#ans-input').count()) { await page.fill('#ans-input', 'zzz'); await page.keyboard.press('Enter'); continue; }
       if (await page.locator('.opt-btn:not([disabled])').count()) { await page.locator('.opt-btn:not([disabled])').first().click(); continue; }   // question ratée reposée en QCM (rattrapage)
+      if (await page.locator('.ex-puce, .ex-droite, .ex-socca').count()) { await page.evaluate(() => MoteurQuiz.repondre('x', false)); continue; }   // exercices à toucher
       await page.waitForTimeout(80);
     }
     await page.waitForTimeout(600);

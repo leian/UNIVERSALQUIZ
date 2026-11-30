@@ -398,3 +398,15 @@ button.ex-trou.ex-case-mot.plein { background: var(--main-light); font-weight: 6
 /* « Tes notions » : bouton « ? » (fenêtre de Badges.aide) et conseil pour passer à « Maîtrisé » */
 .notions-aide { border: 1px solid #e5e7eb; background: #fff; border-radius: 999px; width: 26px; height: 26px; font: 700 13px system-ui, sans-serif; color: #6b7280; cursor: pointer; vertical-align: middle; margin-left: 4px; }
 .notions-conseil { font-size: 14px; margin: 4px 0 8px; color: #92400e; background: #fffbeb; border: 1px solid #fcd34d; border-radius: 10px; padding: 6px 10px; }
+
+/* niveau choisi, socca à colorier, droite graduée */
+.choice-btn.niveau small { display: block; font-size: 12px; font-weight: 400; opacity: .8; }
+.ex-socca { display: block; width: min(260px, 80%); margin: 8px auto; }
+.ex-socca .part { fill: #fbf1d8; stroke: #9a6a1f; stroke-width: 2; cursor: pointer; }
+.ex-socca .part.pris { fill: #e8a83a; }
+.ex-droite { display: flex; justify-content: space-between; margin: 12px 0 0; background: linear-gradient(#9ca3af, #9ca3af) center / 100% 4px no-repeat; }
+.ex-droite .cran { flex: 1; max-width: 9%; height: 52px; padding: 0; border: 0; cursor: pointer; background: linear-gradient(#374151, #374151) center / 3px 30px no-repeat; }
+.ex-droite .cran.ok { background-color: #16a34a; border-radius: 8px; }
+.ex-droite .cran.ko { background-color: #dc2626; border-radius: 8px; }
+.ex-bornes { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 10px; }
+.fig-box.ex-horloge svg { width: 100%; max-width: none; height: auto; max-height: 200px; }
