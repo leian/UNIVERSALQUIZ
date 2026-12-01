@@ -612,6 +612,9 @@
     if (num && res.length < 3) { const n = parseFloat(String(bonne).replace(',', '.')); [n + 1, n - 1, n * 10, n + 10, n * 2, n + 2].forEach(x => res.length < 3 && ajouter(String(Math.round(x * 100) / 100).replace('.', String(bonne).includes(',') ? ',' : '.'))); }
     return res.slice(0, profil().choix ? profil().choix - 1 : 3);
   }
+  // « Écris… / Tape… / Saisis… » en début de consigne ou de phrase → « Choisis… » (réponse à toucher) ; le reste du texte est gardé tel quel
+  const consigneChoix = q => typeof q !== 'string' ? q : q.replace(/(^|[.!?]\s+|<br\s*\/?>\s*)(?:(Écris|Ecris|Tape|Saisis)|(Écrivez|Ecrivez|Tapez|Saisissez))(?![\wÀ-ÿ])/g,
+    (m, d, tu, vous) => d + (tu ? 'Choisis' : 'Choisissez'));
   function versAutreForme(p) {
     if (C.verifier || C.optionHTML || C.texteQuestion || C.html || p.dire || p._ecrit) return null;
     const t = typeDe(p._orig || p), R = regles(p), cat = p.cat;
@@ -630,7 +633,9 @@
       const l = leurres(bonne, cat, v => comparer(reponsesAcceptees(p), v, R) === 1);
       if (l.length < 2) return null;
       const u = p.unit ? ' ' + p.unit : '';
-      return Object.assign({}, p, { type: 'qcm', opts: shuffle([bonne, ...l].map(x => x + u)), a: bonne + u, _varie: true });
+      // la consigne suit le mode affiché : « Écris la capitale… » devient « Choisis la capitale… » devant des boutons
+      // (la catégorie, nom de la notion dans le suivi, ne change pas)
+      return Object.assign({}, p, { q: consigneChoix(p.q), type: 'qcm', opts: shuffle([bonne, ...l].map(x => x + u)), a: bonne + u, _varie: true });
     }
     const simple = v => typeof v === 'string' && v.trim() && !/[<>]/.test(v) && !dessin(v);
     const consigne = p.q ? p.q + '<br>' : '';
@@ -1812,8 +1817,12 @@
   function renderQuestion() {
     enQuestion(true);
     const q = shuffled[cur];
-    const pct = ((cur + 1) / shuffled.length) * 100;
-    const dots = shuffled.map((_, i) => { const r = answers[i]; return `<div class="streak-dot ${r ? (r.ok ? 'correct' : 'wrong') : ''}"></div>`; }).join('');
+    // progression de la partie = questions qui comptent seulement ; une reprise (question ratée reposée) est hors score :
+    // elle garde le rang de la dernière question comptée et s'annonce à part (l'écran ne dépasse jamais « N / N »)
+    const nCompte = shuffled.filter((x, i) => compte(i)).length;
+    const rang = shuffled.slice(0, cur + 1).filter((x, i) => compte(i)).length;
+    const pct = (rang / nCompte) * 100;
+    const dots = shuffled.map((_, i) => { if (!compte(i)) return ''; const r = answers[i]; return `<div class="streak-dot ${r ? (r.ok ? 'correct' : 'wrong') : ''}"></div>`; }).join('');
     const answered = selected !== null;
     const ok = answered && answers[cur] && answers[cur].ok;
     const T = custom(q);
@@ -1862,7 +1871,7 @@
       <div class="barre-quiz">
         <a class="btn-myquiz ib" href="index.html" title="Retour à SoccaQuiz" aria-label="Retour à SoccaQuiz" onclick="return MoteurQuiz.quitterQuiz(event)"><img src="https:\/\/leian.github.io/UNIVERSALQUIZ/icone-96.png" width="26" height="26" alt=""></a>
         <button class="btn-prev ib" onclick="MoteurQuiz.prev()" ${cur === 0 ? 'disabled' : ''} title="Question précédente" aria-label="Question précédente">${ic('prec')}</button>
-        <div class="prog"><div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div><span class="counter">Question ${cur + 1} / ${shuffled.length}</span></div>
+        <div class="prog"><div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div><span class="counter">${q._rattrapage ? `Reprise (hors score) · ${rang} / ${nCompte}` : `Question ${rang} / ${nCompte}`}</span></div>
         ${points}
       </div>
       <div class="streak-bar">${dots}</div>

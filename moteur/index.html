@@ -479,10 +479,10 @@ async function chargerScores() {
   if (!R) return;
   R.n = nb(R.n); R.defi = nb(R.defi);
   if (!R.n && !R.defi) return;
-  const pl = (n, m) => n + " " + m + (n > 1 ? "s" : "");
+  const pl = (n, m, mp) => n + " " + (n > 1 ? mp || m + "s" : m);   // pluriel : « question ratée » → « questions ratées » (mp), pas « question ratées »
   el.innerHTML = `<section><h2 style="--c:#c8102e"><span class="tuile">${I("cible")}</span>Pour toi</h2><div class="pour-toi">` +
     (R.n ? `<a class="mis-en-avant" href="revisions.html"><span class="tuile">${I("cible")}</span><div><b>Mes révisions</b><span class="s">${pl(R.n, "question")} à revoir aujourd'hui</span></div></a>` : "") +
-    (R.defi ? `<a class="mis-en-avant" href="defi.html"><span class="tuile">${I("trophee")}</span><div><b>Défi de ${esc(R.mois)}</b><span class="s">${pl(R.defi, "question ratée")} le mois dernier</span></div>${R.nouveau ? '<span class="new">Nouveau !</span>' : ""}</a>` : "") +
+    (R.defi ? `<a class="mis-en-avant" href="defi.html"><span class="tuile">${I("trophee")}</span><div><b>Défi de ${esc(R.mois)}</b><span class="s">${pl(R.defi, "question ratée", "questions ratées")} le mois dernier</span></div>${R.nouveau ? '<span class="new">Nouveau !</span>' : ""}</a>` : "") +
     `</div></section>`;
 })();
 document.getElementById("q").addEventListener("input", afficherListe);

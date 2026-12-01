@@ -189,6 +189,8 @@ try {
   ok(rq.r && rq.r.revoir === 'ka,kb,kc' && rq.r.defi === rq.r.attendu && rq.r.html, 'révisions : questions ratées à revoir quand leur délai est écoulé (pas celle ratée il y a une heure), défi du mois = ratées le mois dernier, quiz fabriqué');
   await page.goto(BASE + '/exec');
   ok(await page.locator('#pour-toi a.mis-en-avant').count() === 2, 'accueil : section « Pour toi » avec « Mes révisions » et le défi du mois');
+  const tDefi = (await page.locator('#pour-toi a[href="defi.html"] .s').innerText()).trim(), nDefi = +(tDefi.match(/^(\d+)/) || [])[1];
+  ok(nDefi >= 1 && tDefi === (nDefi > 1 ? nDefi + ' questions ratées le mois dernier' : '1 question ratée le mois dernier'), 'défi du mois : accord du pluriel (« 3 questions ratées », « 1 question ratée ») — ' + tDefi);
   await page.goto(BASE + '/exec?page=revisions');
   ok(await page.locator('text=Mes révisions').count() > 0, 'page « Mes révisions » : le quiz s\'ouvre');
 
@@ -292,6 +294,12 @@ try {
   });
   ok(af.a && /^(Vrai\/Faux|Faux\/Vrai)$/.test(af.a[0]) && af.a[2], 'autre forme : un QCM devient vrai ou faux (« Réponse proposée ») — ' + JSON.stringify(af));
   ok(!af.b || af.b[0] >= 3 && af.b[1], 'autre forme : une réponse à écrire devient un QCM (mauvais choix pris dans le quiz)');
+  // audit du 1er déc. 2026 : « Écris la capitale… » devant des boutons → « Choisis la capitale… » ; la notion « À écrire » ne change pas
+  const cg = await page.evaluate(() => {
+    const qs = MoteurQuiz._etat().questions, ecr = qs.find(q => q.type === 'input' && /^Écris/.test(q.q)), v = ecr && MoteurQuiz._autreForme(ecr);
+    return v && { q: v.q, type: v.type, cat: v.cat, catOrig: ecr.cat, avant: ecr.q };
+  });
+  ok(!cg || cg.type === 'qcm' && /^Choisis /.test(cg.q) && !/Écris/.test(cg.q) && cg.cat === cg.catOrig, 'consigne : « Écris… » devient « Choisis… » devant des boutons, la notion du suivi reste la même — ' + JSON.stringify(cg));
   ok(af.c && af.c[0] === 'qcm' && af.c[1] && af.c[2], 'autre forme : un texte à un trou devient un QCM');
   const afde = await page.evaluate(() => window.__afde);
   ok(afde.d, 'autre forme : un « Relie » devient un QCM (« Qu’est-ce qui va avec … ? »)');
@@ -700,14 +708,16 @@ try {
   }
   await page.evaluate(() => MoteurQuiz.home());
   await page.locator('.start-btn').click();
-  let rattrape = false, total0 = 0, ratee = false;
+  let rattrape = false, total0 = 0, ratee = false, depasse = false;
   const trace = [];
   for (let i = 0; i < 40; i++) {
     trace.push(await page.evaluate(() => [...document.querySelectorAll('.opt-btn, .ex-puce, .ex-valider, .next-btn, .ex-banque, .result-card')].map(e => e.className.split(' ')[0]).join(',')));
     if (await page.locator('.result-card').count()) break;
-    const t = (await page.locator('.counter').first().innerText().catch(() => '')).match(/Question \d+ \/ (\d+)/);
-    if (t && !total0) total0 = +t[1];
-    if (t && ratee && +t[1] > total0) rattrape = true;
+    const txt = await page.locator('.counter').first().innerText().catch(() => '');
+    const t = txt.match(/^(?:Question|Reprise \(hors score\) ·) (\d+) \/ (\d+)$/);
+    if (t && !total0) total0 = +t[2];
+    if (t && (+t[1] > +t[2] || +t[2] !== total0)) depasse = true;        // jamais « 9 / 11 » : le total reste celui de la partie
+    if (t && ratee && /^Reprise/.test(txt)) rattrape = true;
     if (await page.locator('.next-btn').count()) { await page.locator('.next-btn').click({ timeout: 3000 }); continue; }
     if (!ratee) { await page.evaluate(() => MoteurQuiz.repondre('—', false, '—')); ratee = true; continue; }   // 1re question ratée exprès
     if (await page.locator('.opt-btn:not([disabled])').count()) {
@@ -720,7 +730,7 @@ try {
     await page.evaluate(() => MoteurQuiz.repondre('—', true, '—')); continue;
   }
   ok(banqueOk, 'texte à trous en primaire : étiquettes à toucher (bonne réponse + mauvaises du quiz), un trou se remplit et se vide d\'un toucher, puis Valider');
-  ok(ratee && rattrape, 'question ratée : elle revient plus loin dans la partie (une question de plus au compteur) — ' + JSON.stringify({ ratee, total0 }));
+  ok(ratee && rattrape && !depasse, 'question ratée : elle revient plus loin, annoncée « Reprise (hors score) », sans changer le total du compteur — ' + JSON.stringify({ ratee, total0, depasse }));
   await page.evaluate(() => document.documentElement.removeAttribute('data-theme'));
   await page.goto(BASE + '/exec?page=ajouter');
   const suspDR = await page.evaluate(() => window.__suspects('T|Les spécialités niçoises|x|autre|🍽️|👨‍🍳\nS|Quel légume donne son nom au gratin de courge ?|Courge|x\nS|Traduis Lou mesclun en français.|Mesclun|x\nV|La trucha figure parmi les spécialités.|V|x\nG|Le vent [soufflera] les feuilles. (souffler, futur)|x\nQ|Quel est le pluriel de « cheval » ?|chevaux|chevals|chevaus|x').map(x => x.i));
@@ -1123,9 +1133,23 @@ try {
   await page.locator('#o-bibliotheque').click();
   await page.locator('.bib-carte').first().waitFor({ timeout: 5000 });
   const bib1 = await page.evaluate(() => ({ n: document.querySelectorAll('.bib-carte').length, classe: document.getElementById('bib-classe').value }));
+  // audit du 1er déc. 2026 : un aperçu qui échoue affiche un message explicite (jamais un bouton muet), puis marche au second essai
+  const urlTxt = /leian\.github\.io\/UNIVERSALQUIZ\/bibliotheque\/[^/]*\.txt/, en404 = r => r.fulfill({ status: 404, body: '' });
+  await page.route(urlTxt, en404);
+  await page.locator('.bib-carte [data-a="apercu"]').first().click();
+  await page.locator('dialog[open]').waitFor({ timeout: 5000 });
+  const apercuEchec = /Aperçu impossible/.test(await page.locator('dialog[open]').innerText()) && await page.locator('.bib-apercu').count() === 0;
+  await page.locator('dialog[open] .croix').click();
+  await page.unroute(urlTxt, en404);
+  ok(apercuEchec, 'bibliothèque : aperçu impossible (fichier introuvable) → message explicite, rien d\'ouvert');
   await page.locator('.bib-carte [data-a="apercu"]').first().click();
   await page.locator('.bib-apercu li').first().waitFor({ timeout: 5000 });
   const nbApercu = await page.locator('.bib-apercu li').count();
+  const etiqOuvert = (await page.locator('.bib-carte [data-a="apercu"]').first().innerText()).trim();
+  await page.locator('.bib-carte [data-a="apercu"]').first().click();
+  ok(/Masquer l'aperçu/.test(etiqOuvert) && await page.locator('.bib-apercu').count() === 0, 'bibliothèque : l\'aperçu s\'ouvre (« Masquer l\'aperçu ») et se referme au second clic — ' + etiqOuvert);
+  await page.locator('.bib-carte [data-a="apercu"]').first().click();
+  await page.locator('.bib-apercu li').first().waitFor({ timeout: 5000 });
   await page.locator('.bib-carte [data-a="ajouter"]').first().click();
   await page.locator('.bib-carte .btn.fait').first().waitFor({ timeout: 8000 });
   const listeQuiz = await page.locator('#liste-quiz').innerText();
