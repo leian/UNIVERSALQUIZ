@@ -357,22 +357,33 @@
     if (no) w *= no[0] === 3 ? 0.6 : no[0] === 1 ? 1.4 : 1;
     return w;
   }
-  // questions d'un même fait (champ g, lignes D) ou de même réponse (« le pesto » en QCM puis à écrire) : une seule
-  // par partie, tant qu'il en reste assez d'autres. Pas en français ni en anglais (la même forme revient exprès),
-  // ni pour les réponses courtes, les nombres et les exercices tirés au hasard.
-  const memeReponse = q => {
-    if (/^(francais|anglais)$/.test(C.matiere || '') || q.rg || q.r || q.dire || q.notes) return '';
+  // « vraiment la même question » (même réponse et énoncé presque identique, en QCM comme à écrire) : jamais deux
+  // fois dans une partie, qui est alors plus courte. Posée autrement (sens inverse, autre indice) : gardée.
+  // Pas en français ni en anglais (la même phrase revient exprès), ni pour les réponses courtes, nombres et exercices R.
+  const sansAccents = t => String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const empreinte = q => {
+    if (/^(francais|anglais)$/.test(C.matiere || '') || q.rg || q.r || q.dire || q.notes || q.img || q.fig || q.sch) return null;
     const a = q.a != null ? q.a : (q.ans || [])[0];
-    if (typeof a !== 'string' || /[<>:\d]/.test(a)) return '';
-    const k = a.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/^(l['’]\s*|(le|la|les|un|une|des|du)\s+)/, '');
-    return k.length >= 4 && !/^(vrai|faux)$/.test(k) ? k : '';
+    if (typeof a !== 'string' || /[<>:\d]/.test(a)) return null;
+    const rep = sansAccents(a).trim().replace(/^(l['’]\s*|(le|la|les|un|une|des|du)\s+)/, '');
+    if (rep.length < 4 || /^(vrai|faux)$/.test(rep)) return null;
+    const vides = /^(quel|quelle|quels|quelles|comment|appelle|nomme|dans|avec|pour|cette|base|traditionnellement)$/;
+    return { rep, mots: new Set(sansAccents(q.q).split(/[^a-z0-9]+/).filter(m => m.length >= 4 && !vides.test(m))) };
   };
+  const memeQuestion = (x, y) => {
+    if (!x || !y || x.rep !== y.rep) return false;
+    const communs = [...x.mots].filter(m => y.mots.has(m)).length;
+    return communs >= 2 && communs >= 0.6 * Math.min(x.mots.size, y.mots.size);
+  };
+  // questions d'un même fait (champ g, lignes D) : une seule par partie, tant qu'il en reste assez d'autres
   const tirer = (pool, n) => {
     const tri = pool.map(q => ({ q, c: Math.pow(Math.random(), 1 / poidsQuestion(q)) })).sort((a, b) => b.c - a.c).map(x => x.q);
-    const vus = new Set(), pris = [], apres = [];
+    const vus = new Set(), faites = [], pris = [], apres = [];
     tri.forEach(q => {
-      const cles = [q.g && 'g:' + q.g, memeReponse(q) && 'a:' + memeReponse(q)].filter(Boolean);
-      if (cles.some(k => vus.has(k))) apres.push(q); else { cles.forEach(k => vus.add(k)); pris.push(q); }
+      const e = empreinte(q);
+      if (faites.some(f => memeQuestion(f, e))) return;
+      if (e) faites.push(e);
+      if (q.g && vus.has(q.g)) apres.push(q); else { if (q.g) vus.add(q.g); pris.push(q); }
     });
     return pris.concat(apres).slice(0, n);
   };
