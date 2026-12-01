@@ -96,6 +96,7 @@ a.btn.brille::after{content:"";position:absolute;top:0;left:-60%;width:40%;heigh
       <select id="nb"><option selected>20</option><option>30</option><option>40</option></select>
     </div>
     <div class="ligne">
+      <label class="choix-illus" title="Schémas à toucher ou à légender, pris dans la bibliothèque de SoccaQuiz"><input type="checkbox" id="illustre"> Quiz plus illustré</label>
       <label for="exercices">Exercices</label>
       <select id="exercices">
         <option value="" selected>L'IA choisit (conseillé)</option>
@@ -236,11 +237,21 @@ V|La lave est de la roche fondue.|V|…</pre></div></li>
     portee: 'musique, portée : surtout des L (placer la note) et des Q sur la portée',
     vocamus: 'musique, vocabulaire musical : Q, A et V sur les mots de la leçon'
   };
+  // bibliothèque d'illustrations (docs/illustrations, GitHub Pages) : l'IA n'écrit que le nom et les zones, le site met le dessin
+  const URL_ILLUS = 'https:\/\/leian.github.io/UNIVERSALQUIZ/illustrations/';
+  let illusIndex = null;
+  const chargerIllus = () => illusIndex ? Promise.resolve(illusIndex) : fetch(URL_ILLUS + 'index.json').then(r => r.json()).then(j => (illusIndex = j));
+  chargerIllus().then(() => { try { majLiens(); } catch (e) {} }).catch(() => {});
+  const consigneIllus = () => {
+    if (!$('illustre') || !$('illustre').checked || !illusIndex) return '';
+    return ' ; quiz plus illustré : si la leçon s\'y prête, 1 ou 2 questions Z ou E sur un schéma prêt (F|nom|bibli:ID puis sch=nom, seulement ces zones : ' +
+      illusIndex.items.map(i => i.id + ' (' + i.zones.map(z => z[0] + '=' + z[1]).join(', ') + ')').join(' ; ') + ') ; sinon aucun schéma, sauf un F simple si la leçon a une image à situer';
+  };
   const demande = () => {
     const classe = $('classe').value.trim() || (U.classe === 'adulte' ? 'adulte' : '');
     const pour = /^adultes?$/i.test(classe) ? ' pour un adulte' : classe ? ' pour un élève de ' + classe : '';
     const ex = EXERCICES[$('exercices').value] || '';
-    return `Crée un quiz de révision de ${$('nb').value} questions${pour} à partir des photos jointes (une leçon, ou une simple photo pour un quiz de découverte)` + (ex ? ' (' + ex + ')' : '');
+    return `Crée un quiz de révision de ${$('nb').value} questions${pour} à partir des photos jointes (une leçon, ou une simple photo pour un quiz de découverte)` + (ex ? ' (' + ex + ')' : '') + consigneIllus();
   };
   // ce que voit le parent dans l'IA : une seule phrase, les consignes sont lues sur la page
   const messageCourt = () => demande() + ', en suivant exactement les consignes de cette page : ' + URL_CONSIGNES +
@@ -253,6 +264,7 @@ V|La lave est de la roche fondue.|V|…</pre></div></li>
   $('classe').addEventListener('input', majLiens);
   $('nb').addEventListener('change', majLiens);
   $('exercices').addEventListener('change', majLiens);
+  $('illustre').addEventListener('change', majLiens);
   // classe : celle des Réglages de l'espace parent (montée automatique chaque 1er septembre) ;
   // à taper ici seulement si elle n'y est pas renseignée (site installé à la main, ancien site)
   if (U.classe) {
@@ -286,7 +298,31 @@ V|La lave est de la roche fondue.|V|…</pre></div></li>
   }));
 
   /* ---------- création du quiz à partir d'un texte (réponse d'une IA) ---------- */
-  function creer(texte, res, bouton) {
+  // F|nom|bibli:id → le dessin de la bibliothèque ; une question Z ou E qui vise une zone absente (ou un dessin introuvable) est retirée
+  async function illustrations(texte) {
+    const lignes = String(texte || '').split(/\r?\n/);
+    if (!lignes.some(l => /^\s*F\s*\|[^|]*\|\s*bibli:/i.test(l))) return texte;
+    let idx = null; try { idx = await chargerIllus(); } catch (e) {}
+    const zones = {}, sortie = [];
+    for (const l of lignes) {
+      const m = l.match(/^\s*F\s*\|\s*([\w-]{1,30})\s*\|\s*bibli:([a-z0-9-]{1,40})\s*$/i);
+      if (!m) { sortie.push(l); continue; }
+      const it = idx && idx.items.find(x => x.id === m[2]); let svg = '';
+      if (it) try { const r = await fetch(URL_ILLUS + it.id + '.svg'); if (r.ok) svg = (await r.text()).replace(/<\?xml[^>]*>|<!--[\s\S]*?-->/g, '').replace(/\s*[\r\n]+\s*/g, ' ').trim(); } catch (e) {}
+      if (/^<svg[\s>]/.test(svg) && svg.length < 14000) { zones[m[1]] = it.zones.map(z => z[0]); sortie.push('F|' + m[1] + '|' + svg); } else zones[m[1]] = null;
+    }
+    return sortie.filter(l => {
+      const t = l.trim().match(/^([ZE])\s*\|(.*)$/i); if (!t) return true;
+      const ch = t[2].split('|').map(s => s.trim()), sch = (ch.find(c => /^sch\s*=/i.test(c)) || '').replace(/^sch\s*=\s*/i, '');
+      if (!(sch in zones)) return true;                          // schéma F écrit par l'IA elle-même : contrôlé par le serveur
+      if (!zones[sch]) return false;
+      const ids = t[1].toUpperCase() === 'Z' ? [ch[1]] : ch.slice(1).filter(c => !/^sch\s*=/i.test(c)).map(c => (c.match(/^([\w-]+)=/) || [])[1]).filter(Boolean);
+      return ids.length > 0 && ids.every(i => zones[sch].includes(i));
+    }).join('\n');
+  }
+  window.__illustrations = illustrations;                      // pour les tests
+  async function creer(texte, res, bouton) { return creerDirect(await illustrations(texte), res, bouton); }
+  function creerDirect(texte, res, bouton) {
     if (!String(texte || '').trim()) { res.innerHTML = '<div class="ko">Rien à coller : clique d\'abord sur « Copier » sous la réponse de l\'IA.</div>'; return Promise.resolve(); }
     // le presse-papiers contient encore notre demande (mise là au clic sur Claude, ChatGPT, Mistral ou Grok), pas la réponse de l'IA
     const t = String(texte).trim();

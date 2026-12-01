@@ -1,0 +1,5 @@
+{"v":1,"items":[
+{"id":"cellule-animale","titre":"Cellule animale","matiere":"sciences","classes":["6e","5e"],"zones":[["membrane","membrane"],["cytoplasme","cytoplasme"],["noyau","noyau"],["mitochondrie","mitochondrie"]]},
+{"id":"cellule-vegetale","titre":"Cellule végétale","matiere":"sciences","classes":["6e","5e"],"zones":[["paroi","paroi"],["cytoplasme","cytoplasme"],["noyau","noyau"],["vacuole","vacuole"],["chloroplaste","chloroplaste"]]},
+{"id":"volcan","titre":"Volcan en éruption","matiere":"sciences","classes":["5e","4e","3e"],"zones":[["chambre","chambre magmatique"],["cheminee","cheminée"],["cratere","cratère"],["coulee","coulée de lave"],["panache","panache de cendres"]]}
+]}

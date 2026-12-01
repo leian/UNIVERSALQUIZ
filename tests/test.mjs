@@ -532,6 +532,29 @@ try {
   await page.waitForURL(/page=ajouter/);
   const msgs = await page.evaluate(() => ({ court: window.__consignes.messageCourt(), complet: window.__consignes.messageComplet() }));
   ok(msgs.complet.includes('Q|question|BONNE réponse') && !/Q\|question/.test(await page.locator('main').innerText()), 'page « Ajouter » : consignes prêtes, jamais affichées');
+  // quiz plus illustré : la bibliothèque (docs/illustrations) fournit le dessin, l'IA n'écrit que le nom et les zones
+  {
+    const dossier = join(ICI, '..', 'docs', 'illustrations');
+    await page.route(/leian\.github\.io\/UNIVERSALQUIZ\/illustrations\//, async r => {
+      const f = r.request().url().split('/illustrations/')[1];
+      try { await r.fulfill({ status: 200, contentType: f.endsWith('.json') ? 'application/json' : 'image/svg+xml', headers: { 'access-control-allow-origin': '*' }, body: readFileSync(join(dossier, f), 'utf8') }); } catch (e) { await r.fulfill({ status: 404, body: '' }); }
+    });
+    await page.reload(); await page.waitForFunction(() => window.__illustrations);
+    const il = await page.evaluate(async () => {
+      const normal = window.__consignes.messageCourt();
+      document.getElementById('illustre').click(); await new Promise(r => setTimeout(r, 300));
+      const coche = window.__consignes.messageCourt();
+      const t = await window.__illustrations(['T|Cellule|x|sciences|🔬|🧫', 'F|c|bibli:cellule-animale', 'Z|Touche le noyau.|noyau|Le noyau.|sch=c', 'Z|Touche le cœur.|coeur|x|sch=c', 'E|Légende.|noyau=Noyau|membrane=Membrane|x|sch=c', 'E|Légende.|noyau=Noyau|ribosome=Ribosome|x|sch=c', 'F|d|bibli:inconnu', 'Z|Touche.|noyau|x|sch=d', 'Q|Q ?|a|b|c|x'].join('\n'));
+      document.getElementById('illustre').click();
+      return { normal, coche, t, sans: await window.__illustrations('Q|Q ?|a|b|c|x') };
+    });
+    const L = il.t.split('\n');
+    ok(!/bibli:/.test(il.normal) && /bibli:ID/.test(il.coche) && /cellule-animale \(membrane=membrane/.test(il.coche) && il.coche.length - il.normal.length < 1500, 'illustré : case décochée = rien de plus ; cochée = noms et zones prêts, courts (' + (il.coche.length - il.normal.length) + ' caractères)');
+    ok(L.filter(l => /^F\|c\|<svg/.test(l)).length === 1 && L.filter(l => /^Z\|/.test(l)).length === 1 && L.filter(l => /^E\|/.test(l)).length === 1 && !L.some(l => /ribosome|coeur|sch=d|bibli:/.test(l)) && L.some(l => /^Q\|/.test(l)) && il.sans === 'Q|Q ?|a|b|c|x',
+      'illustré : dessin inséré, zone inconnue ou dessin introuvable = question retirée, le reste intact — ' + L.map(l => l.slice(0, 18)).join(' / '));
+    const cree = await ev(`(() => { const d = lireFormatLignes_(${JSON.stringify(il.t)}); return [d.questions.filter(q => q.svg).length, Object.keys(d.schemas).length]; })()`);
+    ok(cree.r && cree.r[0] === 2 && cree.r[1] === 1, 'illustré : le serveur lit le schéma de la bibliothèque (Z + E) — ' + JSON.stringify(cree.r));
+  }
   const phrase = await ev(`(() => { const d = lireFormatLignes_('✅ Quiz prêt ! Touche Copier sur le bloc, puis reviens sur SoccaQuiz.\\n\\u0060\\u0060\\u0060\\nT|Titre|Accroche|maths|🔢|🧮\\nQ|2+2 ?|4|3|5|Deux plus deux.\\n\\u0060\\u0060\\u0060'); return d && d.titre + '/' + d.questions.length; })()`);
   ok(phrase.r === 'Titre/1', 'réponse de l\'IA : la phrase « ✅ Quiz prêt ! » avant le bloc est ignorée — ' + JSON.stringify(phrase.r));
   ok(msgs.complet.includes('✅ Quiz prêt !') && await page.locator('.bloc-ia .bloc-copier svg').count() === 1 && await page.locator('ol.ia-pas > li:not([hidden])').count() === 3 && await page.locator('#partage[hidden]').count() === 1 && await page.locator('main #coller-creer:visible').count() === 1 && await page.locator('#secours:not([open])').count() === 1,
