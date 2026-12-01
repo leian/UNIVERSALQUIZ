@@ -357,11 +357,23 @@
     if (no) w *= no[0] === 3 ? 0.6 : no[0] === 1 ? 1.4 : 1;
     return w;
   }
-  // questions d'un même fait (champ g, lignes D) : une seule par partie, tant qu'il en reste assez d'autres
+  // questions d'un même fait (champ g, lignes D) ou de même réponse (« le pesto » en QCM puis à écrire) : une seule
+  // par partie, tant qu'il en reste assez d'autres. Pas en français ni en anglais (la même forme revient exprès),
+  // ni pour les réponses courtes, les nombres et les exercices tirés au hasard.
+  const memeReponse = q => {
+    if (/^(francais|anglais)$/.test(C.matiere || '') || q.rg || q.r || q.dire || q.notes) return '';
+    const a = q.a != null ? q.a : (q.ans || [])[0];
+    if (typeof a !== 'string' || /[<>:\d]/.test(a)) return '';
+    const k = a.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/^(l['’]\s*|(le|la|les|un|une|des|du)\s+)/, '');
+    return k.length >= 4 && !/^(vrai|faux)$/.test(k) ? k : '';
+  };
   const tirer = (pool, n) => {
     const tri = pool.map(q => ({ q, c: Math.pow(Math.random(), 1 / poidsQuestion(q)) })).sort((a, b) => b.c - a.c).map(x => x.q);
     const vus = new Set(), pris = [], apres = [];
-    tri.forEach(q => { if (q.g && vus.has(q.g)) apres.push(q); else { if (q.g) vus.add(q.g); pris.push(q); } });
+    tri.forEach(q => {
+      const cles = [q.g && 'g:' + q.g, memeReponse(q) && 'a:' + memeReponse(q)].filter(Boolean);
+      if (cles.some(k => vus.has(k))) apres.push(q); else { cles.forEach(k => vus.add(k)); pris.push(q); }
+    });
     return pris.concat(apres).slice(0, n);
   };
   // Exercice fabriqué par le site (ligne R) : UNE question tirée au hasard. Seule source de ce calcul :
@@ -2160,6 +2172,6 @@
     angle: s => `<span class="ang">${s}</span>`,           // notation d'angle avec chapeau
     shuffle, norm, esc, forme, comparer: (attendus, v, q) => comparer([].concat(attendus), v, regles(q || {})),
     _etat: () => ({ state, shuffled, cur, answers, selected, duel, pool: C ? C.questions.length : 0, questions: C ? C.questions : [] }),
-    _poids: q => poidsQuestion(q), _conseil: () => niveauConseille(), _saisie: (q, v) => bonneSaisie(q, v), _composer: l => composer(l.map(preparerQuestion), l.length), _bonus: () => ({ frise: frise(), tri: tri(), socca: socca(), droite: droite() }), _autreForme: q => versAutreForme(preparerQuestion(q)), _cle: q => cleQuestion(q), _ressemblance: ressemblance      // pour les tests
+    _poids: q => poidsQuestion(q), _conseil: () => niveauConseille(), _saisie: (q, v) => bonneSaisie(q, v), _tirer: (l, n) => tirer(l, n), _composer: l => composer(l.map(preparerQuestion), l.length), _bonus: () => ({ frise: frise(), tri: tri(), socca: socca(), droite: droite() }), _autreForme: q => versAutreForme(preparerQuestion(q)), _cle: q => cleQuestion(q), _ressemblance: ressemblance      // pour les tests
   };
 })();

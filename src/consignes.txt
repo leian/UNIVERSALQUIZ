@@ -22,7 +22,7 @@ Ce qu'on demande :
   Ex. leçon sur le verbe BE avec « Angela is 22 years old » : mauvais « Quel âge a Angela ? » ; bon « Angela ___ 22 years old. (be) » (is).
 - Chaque réponse découle de la leçon : vérifie-la. Si la leçon ne permet pas d'en être sûr, ne pose pas la question.
 - Chaque question se comprend sans la leçon : jamais « dans le bilan », « l'exemple donné », « d'après le texte », « dans l'expérience », « sur le document », « comme dans la leçon », « mentionné ». Pour une expérience, demande ce qu'elle montre ou comment on fait (« Quel liquide met en évidence le CO2 ? »), pas ce qui s'est passé ce jour-là.
-- Équilibre : chaque mot de vocabulaire défini dans la leçon a sa question ; en histoire, au plus un tiers de questions de dates ; jamais deux questions qui vérifient la même chose (deux calculs du même type, deux dates de la même frise demandées pareil).
+- Équilibre : chaque mot de vocabulaire défini dans la leçon a sa question ; en histoire, au plus un tiers de questions de dates ; jamais deux questions qui vérifient la même chose (deux calculs du même type, deux dates de la même frise demandées pareil). Même fait sous une autre forme = doublon, même d'une catégorie à l'autre : mauvais Q « Quelle sauce est au basilic ? » (le pesto) puis S « Comment s'appelle la sauce au basilic ? » (pesto), ou un V et une paire de A qui redisent un Q. A ne reprend pas des faits déjà demandés.
 
 Comment le demander :
 - Écris pour un enfant de cet âge : question courte, une seule idée, mots simples, phrases neutres en genre.
@@ -77,7 +77,8 @@ Relecture, ligne par ligne, avant de répondre :
 1. Elle vérifie une notion de # Notions, pas un support ni de la culture générale (test du remplacement).
 2. L'élève comprend ce qu'on demande et sous quelle forme répondre.
 3. La bonne réponse est juste d'après la leçon et c'est la seule possible ; chaque mauvais choix est vraiment faux.
-4. Le format est respecté (bonne réponse en premier pour Q, [crochets] pour G, *étoiles* pour X).
+4. Aucune autre ligne (Q, V, S, G, A…) ne demande déjà ce fait : compare les réponses entre elles.
+5. Le format est respecté (bonne réponse en premier pour Q, [crochets] pour G, *étoiles* pour X).
 Sinon, réécris la ligne ou remplace-la par une question sur une notion peu couverte.
 
 Exemple :

@@ -348,6 +348,13 @@ try {
     return [v('photosynthèse', 'photosyntèse'), v('bleu et rouge', 'rouge et bleu'), v('12', 'douze'), v('douze', '12'), v('91', 'quatre-vingt-onze'), v('mitose', 'méiose'), v('12', 'douze', 'Écris en lettres.'), v('lundi et mardi', 'mardi et lundi', 'Dans quel ordre ?'), v('3,5', '5,3')];
   });
   ok(JSON.stringify(juste) === '[3,1,1,1,1,0,0,0,0]', 'correction : faute de frappe, ordre libre, nombres en lettres, sans faux positifs — ' + JSON.stringify(juste));
+  const sansDoublon = await page.evaluate(() => {
+    const q = (a, t) => ({ q: t, type: 'qcm', a, opts: [a, 'autre chose', 'encore'], cat: 'x' });
+    const l = [q('Le pesto', 'A ?'), { q: 'B ?', type: 'input', a: 'pesto', cat: 'y' }, q('La tapenade', 'C ?'), q('Le ketchup', 'D ?')];
+    let doubles = 0; for (let i = 0; i < 50; i++) if (MoteurQuiz._tirer(l, 3).filter(x => /pesto/i.test(x.a)).length > 1) doubles++;
+    return [doubles, MoteurQuiz._tirer(l, 4).length];
+  });
+  ok(sansDoublon.join() === '0,4', 'tirage : une seule question par réponse (« Le pesto » / « pesto ») tant qu\'il en reste d\'autres — ' + sansDoublon);
   const niv = await page.evaluate(() => {
     const compte = n => { MoteurQuiz.niveau(n); MoteurQuiz.start(); const l = MoteurQuiz._etat().shuffled; return { ecrits: l.filter(q => q._ecrit).length, devine: l.filter(q => q._devine).length, types: new Set(l.map(q => q.type + ((q.opts || []).includes('Vrai') ? 'vf' : '') + (q._devine ? 'd' : ''))).size, max: Math.max(0, ...l.filter(q => q.type === 'qcm').map(q => q.opts.length)) }; };
     const un = { q: 'Quelle ville est la capitale ?', type: 'qcm', opts: ['A', 'B', 'C'], a: 'A', cat: 'x' };

@@ -2150,15 +2150,17 @@ function faitsEnQuestions_(d) {
       .forEach(x => { const v = x[champ]; if (res.length < 2 && !pris.has(v.toLowerCase())) { pris.add(v.toLowerCase()); res.push(v); } });
     return res;
   };
+  // définition écrite avec une majuscule (« Une sauce… ») : minuscule quand elle est reprise au milieu d'une phrase
+  const milieu = s => s.replace(/^((Un|Une|Le|La|Les|Des|Du)(?=\s)|L(?=['’]))/, m => m.toLowerCase());
   const qs = [];
   faits.forEach((f, i) => {
-    const exp = f.exp || cap(f.t) + (langue ? ' veut dire « ' + sansPoint(f.d) + ' ».' : ' : ' + sansPoint(f.d) + '.'), g = 'f' + (i + 1);
+    const exp = f.exp || cap(f.t) + (langue ? ' veut dire « ' + sansPoint(f.d) + ' ».' : ' : ' + milieu(sansPoint(f.d)) + '.'), g = 'f' + (i + 1);
     const fauxD = autres(f, 'd'), fauxT = autres(f, 't');
     if (fauxD.length) qs.push({ type: 'qcm', cat: f.cat, g, q: langue ? 'Que veut dire « ' + f.t + ' » ?' : 'Que désigne « ' + f.t + ' » ?', opts: [f.d].concat(fauxD), a: f.d, exp });
     if (fauxT.length) qs.push({ type: 'qcm', cat: f.cat, g, q: langue ? 'Comment dit-on « ' + sansPoint(f.d) + ' » ?' : 'De quoi s\'agit-il : ' + sansPoint(f.d) + ' ?', opts: [f.t].concat(fauxT), a: f.t, exp });
     // vrai/faux : un sur deux avec la bonne définition, l'autre avec celle d'un autre fait
     const vrai = i % 2 === 0 || !fauxD.length, def = vrai ? f.d : fauxD[0];
-    qs.push({ type: 'vf', cat: f.cat, g, q: langue ? '« ' + f.t + ' » veut dire « ' + sansPoint(def) + ' ».' : cap(f.t) + ', c\'est ' + sansPoint(def) + '.', a: vrai, exp });
+    qs.push({ type: 'vf', cat: f.cat, g, q: langue ? '« ' + f.t + ' » veut dire « ' + sansPoint(def) + ' ».' : cap(f.t) + ', c\'est ' + milieu(sansPoint(def)) + '.', a: vrai, exp });
   });
   // un « Relie » par catégorie (2 à 4 faits aux définitions courtes)
   const cats = [];
