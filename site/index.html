@@ -101,7 +101,8 @@
   var K_ETAT = 'sq-etat:' + id + (enfant ? '.' + enfant : ''), K_QUIZ = 'sq-quiz:' + id + (enfant ? '.' + enfant : '') + ':';
 
   /* une seule icône pour tous les enfants : les enfants déjà ouverts sur cet appareil sont retenus (sq-vus:<site>) ;
-     icône touchée (appli lancée) avec au moins deux enfants → « Qui révise ? », une fois par ouverture de l'appli */
+     icône touchée (appli lancée) avec au moins deux enfants → « Qui révise ? », une fois par ouverture de l'appli ;
+     jamais pour un lien vers une page précise (#quiz) ni en venant de l'espace parent (« Tester ») : l'enfant est déjà désigné */
   var K_VUS = 'sq-vus:' + id;
   var vus = (lireJ(K_VUS) || []).filter(function (x) { return x && /^[a-z0-9]{1,12}$/.test(x.e) && x.p; });
   function retenirVu(e) {
@@ -114,7 +115,8 @@
   try { appliLancee = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true; } catch (e) {}
   var dejaChoisi = false;
   try { dejaChoisi = !!sessionStorage.getItem('sq-choisi'); sessionStorage.setItem('sq-choisi', '1'); } catch (e) { dejaChoisi = true; }
-  if (appliLancee && !dejaChoisi && vus.length >= 2) {
+  var cible = !!location.hash || /\/parent\//.test(document.referrer);
+  if (appliLancee && !dejaChoisi && !cible && vus.length >= 2) {
     dem.classList.remove('attente');
     msg.textContent = 'Qui révise ?';
     var choix = document.createElement('div');

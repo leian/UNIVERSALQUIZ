@@ -183,6 +183,10 @@ try {
     await pa.frameLocator('iframe.page').last().locator('a.card').first().waitFor({ timeout: 10000 }).catch(() => {});
     ok(/[?&]e=a\b/.test(pa.url()) && await pa.locator('iframe.page').count() === 1 && !(await pa.locator('#msg').innerText().catch(() => '')).includes('Qui révise'),
       'enfant choisi : son site s\'ouvre, plus de question pendant cette ouverture — ' + pa.url());
+    const pt = await cx.newPage();      // « Tester » depuis l'espace parent : le quiz de cet enfant, sans question
+    await pt.goto(ADRESSE + '#exemple');
+    await pt.locator('iframe.page').first().waitFor({ timeout: 10000 }).catch(() => {});
+    ok(await pt.locator('iframe.page').count() === 1 && !(await pt.locator('#demarrage button', { hasText: 'Tom' }).count()), 'lien direct vers un quiz (« Tester ») : pas de « Qui révise ? »');
     await cx.close();
   }
 

@@ -182,9 +182,11 @@ try {
     ajoute(t0 - 3600e3, [{ q: 'Capitale d ?', ok: false, k: 'kd', o: o('kd') }]);
     CacheService.getScriptCache().remove('revisions');
     const r = revisions_(new Date());
-    return { revoir: r.aRevoir.map(x => x.k).sort().join(), defi: r.defi.map(x => x.k).sort().join(), html: /Mes révisions/.test(pageRevision_('revisions') || '') };
+    // en début de mois, « il y a 3 jours » tombe le mois dernier : kc fait alors partie du défi
+    const kcMoisPrec = new Date(t0 - 3 * jour).getMonth() !== new Date(t0).getMonth();
+    return { attendu: kcMoisPrec ? 'ka,kb,kc' : 'ka,kb', revoir: r.aRevoir.map(x => x.k).sort().join(), defi: r.defi.map(x => x.k).sort().join(), html: /Mes révisions/.test(pageRevision_('revisions') || '') };
   })()`);
-  ok(rq.r && rq.r.revoir === 'ka,kb,kc' && rq.r.defi === 'ka,kb' && rq.r.html, 'révisions : questions ratées à revoir quand leur délai est écoulé (pas celle ratée il y a une heure), défi du mois = ratées le mois dernier, quiz fabriqué');
+  ok(rq.r && rq.r.revoir === 'ka,kb,kc' && rq.r.defi === rq.r.attendu && rq.r.html, 'révisions : questions ratées à revoir quand leur délai est écoulé (pas celle ratée il y a une heure), défi du mois = ratées le mois dernier, quiz fabriqué');
   await page.goto(BASE + '/exec');
   ok(await page.locator('#pour-toi a.mis-en-avant').count() === 2, 'accueil : section « Pour toi » avec « Mes révisions » et le défi du mois');
   await page.goto(BASE + '/exec?page=revisions');
