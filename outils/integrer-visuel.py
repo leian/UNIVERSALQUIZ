@@ -32,13 +32,19 @@ def main():
         for z in s['zones']:
             x, y, r = z[3] / 100, z[4] / 100, z[5] / 100
             if s.get('rotation') == 90: x, y = 1 - y, x          # quart de tour vers la droite
-            zones.append([z[0], z[1], z[2], round(x * 100, 1), round(y * 100, 1), r])
+            plus = []
+            for e in (z[6] if len(z) > 6 else []):          # autres points de la même zone : [x %, y %, r %]
+                ex, ey = e[0] / 100, e[1] / 100
+                if s.get('rotation') == 90: ex, ey = 1 - ey, ex
+                plus.append([round(ex * 100, 1), round(ey * 100, 1), e[2]])
+            zones.append([z[0], z[1], z[2], round(x * 100, 1), round(y * 100, 1), r] + ([plus] if plus else []))
         if s.get('rotation') == 90:
             im = im.rotate(-90, expand=True)
             for z in zones: z[5] = round(z[5] * (im.height if False else 1), 2)
         w, h = im.size
         # r : % de la largeur de l'image d'origine → % de la largeur finale
-        zones = [[z[0], z[1], z[2], z[3], z[4], round(((s['zones'][i][5] * (w0 if True else 1)) / 100) * k / w * 100, 2)] for i, z in enumerate(zones)]
+        conv = lambda r: round(((r * w0) / 100) * k / w * 100, 2)
+        zones = [[z[0], z[1], z[2], z[3], z[4], conv(s['zones'][i][5])] + ([[[e[0], e[1], conv(e[2])] for e in z[6]]] if len(z) > 6 else []) for i, z in enumerate(zones)]
         im.save(os.path.join(DOC, s['id'] + '.webp'), 'WEBP', quality=84, method=6)
         item = {'id': s['id'], 'titre': s['titre'], 'matiere': s['matiere'], 'classes': s['classes'], 'mots': s['mots'],
                 'image': s['id'] + '.webp', 'w': w, 'h': h, 'zones': zones, 'credit': s['credit']}
@@ -47,8 +53,9 @@ def main():
             os.makedirs(apercu, exist_ok=True)
             a = im.copy(); d = ImageDraw.Draw(a)
             for i, z in enumerate(zones):
-                cx, cy, r = z[3] / 100 * w, z[4] / 100 * h, z[5] / 100 * w
-                d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=(220, 0, 0), width=3); d.text((cx - 4, cy - 6), str(i + 1), fill=(220, 0, 0))
+                for j, (px, py, pr) in enumerate([(z[3], z[4], z[5])] + (z[6] if len(z) > 6 else [])):
+                    cx, cy, r = px / 100 * w, py / 100 * h, pr / 100 * w
+                    d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=(220, 0, 0), width=3); d.text((cx - 4, cy - 6), str(i + 1), fill=(220, 0, 0))
             a.thumbnail((900, 900)); a.save(os.path.join(apercu, s['id'] + '.png'))
         print(s['id'], w, h, os.path.getsize(os.path.join(DOC, s['id'] + '.webp')) // 1024, 'Ko', len(zones), 'zones')
     idx['v'] = idx.get('v', 1) + 1

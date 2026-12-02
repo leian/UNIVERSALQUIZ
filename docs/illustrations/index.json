@@ -1,5 +1,5 @@
 {
- "v": 5,
+ "v": 8,
  "items": [
   {
    "id": "cellule-animale",
@@ -994,24 +994,48 @@
      "arcades",
      "Arcades",
      "Ouvertures en arc de la façade.",
-     85.0,
-     80.0,
-     5.0
+     86.0,
+     81.0,
+     4.5,
+     [
+      [
+       86.0,
+       63.0,
+       4.0
+      ]
+     ]
     ],
     [
      "gradins",
      "Gradins",
      "Places où s’asseyaient les spectateurs.",
-     64.0,
-     60.0,
-     5.0
+     56.0,
+     66.0,
+     3.5,
+     [
+      [
+       66.0,
+       58.0,
+       3.5
+      ],
+      [
+       73.0,
+       50.0,
+       3.5
+      ],
+      [
+       63.0,
+       69.0,
+       3.0
+      ]
+     ]
     ],
     [
      "galerie",
      "Galerie couverte",
      "Passage voûté sous les gradins.",
      46.0,
-     76.0,
+     79.0,
      4.0
     ],
     [

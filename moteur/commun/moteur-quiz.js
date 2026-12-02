@@ -1364,7 +1364,12 @@
     // schéma-image (cartes, plans) : zones petites à l'écran → un toucher vaut pour la zone la plus proche (à 6 % de la largeur du bord au plus)
     if (!c.repondu && svg.querySelector('image')) {
       const cibles = [];
-      ids.forEach((id, i) => { const el = svg.querySelector('[id="' + id + '"]'); if (!el || el.tagName.toLowerCase() !== 'circle' || el.classList.contains('neutre')) return; cibles.push({ i, cx: +el.getAttribute('cx'), cy: +el.getAttribute('cy'), r: +el.getAttribute('r') }); el.style.pointerEvents = 'none'; });
+      ids.forEach((id, i) => {
+        const el = svg.querySelector('[id="' + id + '"]'); if (!el || el.classList.contains('neutre')) return;
+        const ronds = el.tagName.toLowerCase() === 'circle' ? [el] : Array.from(el.querySelectorAll('circle'));
+        ronds.forEach(r => { cibles.push({ i, cx: +r.getAttribute('cx'), cy: +r.getAttribute('cy'), r: +r.getAttribute('r') }); r.style.pointerEvents = 'none'; });
+        el.style.pointerEvents = 'none';
+      });
       svg.addEventListener('click', e => {
         const m = svg.getScreenCTM(); if (!m || !svg.createSVGPoint) return;
         const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;

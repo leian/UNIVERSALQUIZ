@@ -315,7 +315,10 @@ V|La lave est de la roche fondue.|V|…</pre></div></li>
       const it = idx && idx.items.find(x => x.id === m[2]); let svg = '';
       if (it && !it.image) try { const r = await fetch(URL_ILLUS + it.id + '.svg'); if (r.ok) svg = (await r.text()).replace(/<\?xml[^>]*>|<!--[\s\S]*?-->/g, '').replace(/\s*[\r\n]+\s*/g, ' ').trim(); } catch (e) {}
       if (it && it.image) svg = '<svg viewBox="0 0 ' + it.w + ' ' + it.h + '"><image href="' + URL_ILLUS + it.image + '" x="0" y="0" width="' + it.w + '" height="' + it.h + '"/>' +
-        it.zones.map(z => '<circle id="' + z[0] + '" cx="' + (z[3] * it.w / 100).toFixed(1) + '" cy="' + (z[4] * it.h / 100).toFixed(1) + '" r="' + (z[5] * it.w / 100).toFixed(1) + '" fill="#ffffff" fill-opacity="0.01"/>').join('') + '</svg>';
+        it.zones.map(z => {
+          const c = (x, y, r, id) => '<circle' + (id ? ' id="' + id + '"' : '') + ' cx="' + (x * it.w / 100).toFixed(1) + '" cy="' + (y * it.h / 100).toFixed(1) + '" r="' + (r * it.w / 100).toFixed(1) + '"' + (id ? ' fill="#ffffff" fill-opacity="0.01"' : '') + '/>';
+          return z[6] ? '<g id="' + z[0] + '" fill="#ffffff" fill-opacity="0.01">' + c(z[3], z[4], z[5]) + z[6].map(e => c(e[0], e[1], e[2])).join('') + '</g>' : c(z[3], z[4], z[5], z[0]);
+        }).join('') + '</svg>';
       if (/^<svg[\s>]/.test(svg) && svg.length < 14000) { zones[m[1]] = it.zones.map(z => z[0]); sortie.push('F|' + m[1] + '|' + svg); } else zones[m[1]] = null;
     }
     return sortie.filter(l => {
