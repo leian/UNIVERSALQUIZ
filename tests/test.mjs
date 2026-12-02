@@ -546,10 +546,10 @@ try {
       const coche = window.__consignes.messageCourt();
       const t = await window.__illustrations(['T|Cellule|x|sciences|🔬|🧫', 'F|c|bibli:cellule-animale', 'Z|Touche le noyau.|noyau|Le noyau.|sch=c', 'Z|Touche le cœur.|coeur|x|sch=c', 'E|Légende.|noyau=Noyau|membrane=Membrane|x|sch=c', 'E|Légende.|noyau=Noyau|ribosome=Ribosome|x|sch=c', 'F|d|bibli:inconnu', 'Z|Touche.|noyau|x|sch=d', 'Q|Q ?|a|b|c|x'].join('\n'));
       document.getElementById('illustre').click();
-      return { normal, coche, t, sans: await window.__illustrations('Q|Q ?|a|b|c|x') };
+      return { nb: window.__illusNb ? window.__illusNb() : 13, normal, coche, t, sans: await window.__illustrations('Q|Q ?|a|b|c|x') };
     });
     const L = il.t.split('\n');
-    ok(!/bibli:/.test(il.normal) && /bibli:ID/.test(il.coche) && /cellule-animale \(membrane=membrane/.test(il.coche) && il.coche.length - il.normal.length < 1500, 'illustré : case décochée = rien de plus ; cochée = noms et zones prêts, courts (' + (il.coche.length - il.normal.length) + ' caractères)');
+    ok(!/bibli:/.test(il.normal) && /bibli:ID/.test(il.coche) && /cellule-animale \(membrane, cytoplasme/.test(il.coche) && il.coche.length - il.normal.length < 800 + 130 * il.nb, 'illustré : case décochée = rien de plus ; cochée = noms et zones prêts, courts (' + (il.coche.length - il.normal.length) + ' caractères)');
     ok(L.filter(l => /^F\|c\|<svg/.test(l)).length === 1 && L.filter(l => /^Z\|/.test(l)).length === 1 && L.filter(l => /^E\|/.test(l)).length === 1 && !L.some(l => /ribosome|coeur|sch=d|bibli:/.test(l)) && L.some(l => /^Q\|/.test(l)) && il.sans === 'Q|Q ?|a|b|c|x',
       'illustré : dessin inséré, zone inconnue ou dessin introuvable = question retirée, le reste intact — ' + L.map(l => l.slice(0, 18)).join(' / '));
     const cree = await ev(`(() => { const d = lireFormatLignes_(${JSON.stringify(il.t)}); return [d.questions.filter(q => q.svg).length, Object.keys(d.schemas).length]; })()`);
