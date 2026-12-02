@@ -326,6 +326,7 @@
     if (window.Badges && Badges.meilleur && window.__UQ) return Badges.meilleur(pct);
     const k = 'sq.meilleur.' + (C.titre || '');
     let avant = null; try { avant = JSON.parse(localStorage.getItem(k)); } catch (e) {}
+    if (window.__UQ && __UQ.apercu) return avant;
     try { if (avant == null || pct > avant) localStorage.setItem(k, JSON.stringify(pct)); } catch (e) {}
     return avant;
   };
@@ -1995,7 +1996,7 @@
   /* ---------- signaler une erreur (site de l'enfant) ----------
      Sous chaque question à réviser et sous « À retenir » : l'enfant dit ce qui ne va pas ; le signalement va à son
      parent (onglet Résultats de l'espace parent), qui corrige le quiz ou l'envoie à SoccaQuiz. */
-  const peutSignaler = () => !!(window.__UQ && __UQ.espace === 'enfant' && window.google && google.script && google.script.run);
+  const peutSignaler = () => !!(window.__UQ && __UQ.espace === 'enfant' && !__UQ.apercu && window.google && google.script && google.script.run);
   const sansBalises = h => String(h == null ? '' : h).replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
   function boutonSignaler(i) {
     return peutSignaler() ? `<div class="signaler-zone" data-i="${i}"><button type="button" class="signaler" onclick="MoteurQuiz.signaler(${i}, this)">${ic('drapeau')} Signaler une erreur</button></div>` : '';

@@ -74,6 +74,8 @@
   var dem = document.getElementById('demarrage'), msg = document.getElementById('msg'), bouton = document.getElementById('reessayer');
   var barre = document.getElementById('charge');
   var p = new URLSearchParams(location.search);
+  // ouvert par « Tester » de l'espace parent : rien n'est enregistré (lu une fois ; gardé de page en page, la coquille ne se recharge pas)
+  var apercu = p.get('apercu') === '1';
 
   var lireJ = function (k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
   var ecrireJ = function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } };
@@ -351,7 +353,7 @@
     try { f.contentWindow.focus(); } catch (e) {}
   }
   function reglages(page, extra) {
-    var cfg = Object.assign({}, etat.reglages, { page: page, chemin: '/' + page + '.html', direct: true, site: id, url: '' }, extra || {});
+    var cfg = Object.assign({}, etat.reglages, { page: page, chemin: '/' + page + '.html', direct: true, site: id, url: '' }, apercu ? { apercu: true } : {}, extra || {});
     if (page !== 'index') cfg.revisions = null;
     return cfg;
   }
@@ -387,6 +389,8 @@
       else location.hash = encodeURIComponent(page);
     },
     appel: function (fn, arg) {
+      if (apercu && fn === 'apiEnregistrer') return Promise.resolve({ ok: true, id: '', essai: true });   // aperçu du parent : rien ne part
+      if (apercu && fn === 'apiSignaler') return Promise.resolve({ ok: true });
       if (fn === 'apiEnregistrer') return poster({ api: 'enregistrer', d: arg }).then(function (r) {
         if (r && r.ok && !r.deja && !r.essai) ajouterPartie(arg);
         setTimeout(function () { rafraichir().catch(function () {}); }, 1500);    // le serveur a recalculé révisions et maîtrise

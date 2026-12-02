@@ -190,6 +190,105 @@ try {
     await cx.close();
   }
 
+  // A-001 : « Tester » (aperçu du parent, ?apercu=1) — partie, « Rejouer » et « Refaire mes erreurs » : rien d'enregistré,
+  // rien en attente, aucun badge, même après rechargement ; puis une vraie partie de l'enfant : +1 partie, une seule fois
+  {
+    const cx = await browser.newContext({ viewport: { width: 400, height: 800 } });
+    await cx.route(/fonts\.(googleapis|gstatic)\.com|leian\.github\.io|jsdelivr|script\.google\.com/, r => r.fulfill({ status: 200, body: '' }));
+    const pg = await cx.newPage();
+    const lignesServeur = async () => (await ev('LIGNES_ = null; lireLignes_().length')).r;
+    const cadreDe = async pp => {
+      for (let i = 0; i < 200; i++) { if (await pp.locator('iframe.page').count() === 1) break; await pp.waitForTimeout(50); }
+      return pp.frameLocator('iframe.page').last();
+    };
+    const finir = async fr => {
+      for (let i = 0; i < 300; i++) {
+        if (await fr.locator('.result-card').count()) return true;
+        if (await fr.locator('.next-btn').count()) { await fr.locator('.next-btn').click(); continue; }
+        if (await fr.locator('#ans-input').count()) { await fr.locator('#ans-input').fill('zzz'); await fr.locator('#ans-input').press('Enter'); continue; }
+        if (await fr.locator('.opt-btn:not([disabled])').count()) { await fr.locator('.opt-btn').first().click(); continue; }
+        if (await fr.locator('.ex-puce, .ex-droite, .ex-socca').count()) { await fr.locator('body').evaluate(() => MoteurQuiz.repondre('x', false)); continue; }
+        await pg.keyboard.press('Enter'); await pg.waitForTimeout(50);
+      }
+      return false;
+    };
+    const traces = () => pg.evaluate(() => Object.keys(localStorage).filter(k => /uqSuivi\.(file|local)/.test(k) && (localStorage.getItem(k) || '[]') !== '[]').length);
+    const envois = [];
+    pg.on('request', r => { if (r.method() === 'POST' && /\/exec/.test(r.url()) && /enregistrer|signaler/.test(r.postData() || '')) envois.push(r.postData()); });
+    const n0 = await lignesServeur();
+    // espace parent : « Tester » ajoute apercu=1 à l'adresse du site de l'enfant (avant le #page)
+    { const src = readFileSync(join(RACINE, 'build-site', 'parent', 'index.html'), 'utf8');
+      const m = src.match(/if \(PAGES\.indexOf\(page\) < 0\) \{[\s\S]{0,600}?return;\s*\}/);
+      const corps = m ? m[0].replace(/^if \(PAGES\.indexOf\(page\) < 0\) \{|return;\s*\}$/g, '') : '';
+      const essai = appliTest => { const location = {}; const page = 'quiz_exemple_capitales'; const appli = appliTest; eval(corps); return location.href; };
+      const a1 = m && essai('https://app.soccaquiz.fr/?s=rX&e=a'), a2 = m && essai('https://app.soccaquiz.fr/?s=rX#autre');
+      ok(a1 === 'https://app.soccaquiz.fr/?s=rX&e=a&apercu=1#quiz_exemple_capitales' && a2 === 'https://app.soccaquiz.fr/?s=rX&apercu=1#autre', 'espace parent : « Tester » ouvre le site de l\'enfant en aperçu — ' + JSON.stringify([a1, a2])); }
+
+    await pg.goto(ADRESSE + '&apercu=1#quiz_exemple_capitales');
+    let fr = await cadreDe(pg);
+    await fr.locator('.start-btn').waitFor({ timeout: 10000 });
+    await fr.locator('.start-btn').click();
+    const fini1 = await finir(fr);
+    await pg.waitForTimeout(800);
+    const attente1 = await fr.locator('body').evaluate(() => window.Suivi ? Suivi.enAttente() : -1);
+    const etat1 = await fr.locator('body').evaluate(() => ({ apercu: __UQ.apercu === true, corrections: !!document.querySelector('.result-card') }));
+    ok(fini1 && etat1.apercu && etat1.corrections && attente1 === 0 && await traces() === 0 && envois.length === 0 && await lignesServeur() === n0,
+      'aperçu du parent : bilan affiché, rien en attente, rien gardé ni envoyé, suivi inchangé — ' + JSON.stringify([fini1, etat1, attente1, envois.length]));
+    const badge = await fr.locator('body').evaluate(() => window.Badges ? Badges.gagner() : null);
+    ok(badge === false, 'aperçu du parent : un score parfait ne débloque aucun badge — ' + badge);
+
+    // « Rejouer » puis « Refaire mes erreurs » depuis l'aperçu : même page, même règle
+    await fr.locator('.btn-replay').first().click();
+    const fini2 = await finir(fr);
+    const erreursBtn = await fr.locator('.result-btns button', { hasText: 'Refaire mes erreurs' }).count();
+    let fini3 = null;
+    if (erreursBtn) { await fr.locator('.result-btns button', { hasText: 'Refaire mes erreurs' }).first().click(); fini3 = await finir(fr); }
+    await pg.waitForTimeout(800);
+    ok(fini2 && erreursBtn && fini3 && envois.length === 0 && await traces() === 0 && await lignesServeur() === n0,
+      'aperçu du parent : « Rejouer » et « Refaire mes erreurs » n\'enregistrent rien non plus — ' + JSON.stringify([fini2, erreursBtn, fini3, envois.length]));
+
+    // rechargement puis synchronisation : toujours rien
+    await pg.reload();
+    fr = await cadreDe(pg);
+    await fr.locator('.start-btn').waitFor({ timeout: 10000 });
+    await fr.locator('body').evaluate(() => window.Suivi && Suivi.envoyerFile && Suivi.envoyerFile());
+    await pg.waitForTimeout(1500);
+    ok(await fr.locator('body').evaluate(() => __UQ.apercu === true && Suivi.enAttente() === 0) && envois.length === 0 && await lignesServeur() === n0,
+      'aperçu du parent : suivi identique après rechargement et synchronisation');
+
+    // vraie partie de l'enfant (sans apercu) : +1 partie, autant de réponses que de questions, badge une seule fois
+    const pe = await cx.newPage();
+    pe.on('request', r => { if (r.method() === 'POST' && /\/exec/.test(r.url()) && /enregistrer/.test(r.postData() || '')) envois.push(r.postData()); });
+    await pe.goto(ADRESSE + '#quiz_exemple_capitales');
+    const fe = await cadreDe(pe);
+    await fe.locator('.start-btn').waitFor({ timeout: 10000 });
+    ok(await fe.locator('body').evaluate(() => !window.__UQ.apercu), 'site de l\'enfant : pas en aperçu');
+    await fe.locator('.start-btn').click();
+    const pgSauve = pg;
+    const finirE = async () => { for (let i = 0; i < 300; i++) {
+      if (await fe.locator('.result-card').count()) return true;
+      if (await fe.locator('.next-btn').count()) { await fe.locator('.next-btn').click(); continue; }
+      if (await fe.locator('#ans-input').count()) { await fe.locator('#ans-input').fill('zzz'); await fe.locator('#ans-input').press('Enter'); continue; }
+      if (await fe.locator('.opt-btn:not([disabled])').count()) { await fe.locator('.opt-btn').first().click(); continue; }
+      if (await fe.locator('.ex-puce, .ex-droite, .ex-socca').count()) { await fe.locator('body').evaluate(() => MoteurQuiz.repondre('x', false)); continue; }
+      await pe.keyboard.press('Enter'); await pe.waitForTimeout(50);
+    } return false; };
+    const finiE = await finirE();
+    let n1 = n0;
+    for (let i = 0; i < 40 && n1 === n0; i++) { n1 = await lignesServeur(); await pe.waitForTimeout(150); }
+    const der = (await ev('LIGNES_ = null; lireLignes_().slice(-1)[0]')).r || {};
+    const totalJoue = await fe.locator('body').evaluate(() => { const m = (document.querySelector('.result-card') || document.body).innerText.match(/(\d+)\s*\/\s*(\d+)/); return m ? +m[2] : null; });
+    const b1 = await fe.locator('body').evaluate(() => Badges.gagner()), b2 = await fe.locator('body').evaluate(() => Badges.gagner());
+    ok(finiE && n1 === n0 + 1 && envois.length === 1 && Number(der.total) === totalJoue && b1 === true && b2 === false,
+      'vraie partie de l\'enfant : exactement 1 partie et ' + totalJoue + ' réponses ; badge débloqué une seule fois — ' + JSON.stringify([finiE, n0, n1, envois.length, der.total, totalJoue, b1, b2]));
+    await pe.reload();
+    await (await cadreDe(pe)).locator('a.card, .start-btn').first().waitFor({ timeout: 10000 });
+    await pe.waitForTimeout(1500);
+    ok(await lignesServeur() === n0 + 1 && envois.length === 1, 'vraie partie de l\'enfant : toujours comptée une seule fois après rechargement');
+    void pgSauve;
+    await cx.close();
+  }
+
   // espace parent servi hors de Google (chantier « sans alerte », étape 2) : lien d'invitation → clé de l'appareil
   {
     const code = 'b'.repeat(64);

@@ -303,7 +303,15 @@
       if (page === '' || page === 'index') page = 'tableau-de-bord';
       // un quiz (« Tester ») : dans le site de l'enfant, dans la même fenêtre (un nouvel onglet sortirait de l'appli installée :
       // barre rouge avec l'adresse et ✕) ; le bouton retour ramène à l'espace parent
-      if (PAGES.indexOf(page) < 0) { if (appli) location.href = appli + (appli.indexOf('#') < 0 ? '#' + encodeURIComponent(page) : ''); return; }
+      if (PAGES.indexOf(page) < 0) {
+        if (appli) {
+          // « Tester » = aperçu du parent : le site de l'enfant le sait par « apercu=1 » (partie jouée sans rien enregistrer ni débloquer)
+          var h = appli.indexOf('#'), u = h < 0 ? appli : appli.slice(0, h);
+          u += (u.indexOf('?') < 0 ? '?' : '&') + 'apercu=1';
+          location.href = u + (h < 0 ? '#' + encodeURIComponent(page) : appli.slice(h));
+        }
+        return;
+      }
       if (location.hash.slice(1) === page) afficher(page); else location.hash = page;
     },
     // après un réglage (classe, saison…) : la page est redemandée, à l'onglet voulu (jamais de rechargement du cadre srcdoc)

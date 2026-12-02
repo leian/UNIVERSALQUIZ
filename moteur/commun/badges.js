@@ -164,12 +164,14 @@
     // meilleur score avant cette partie (null : jamais joué), puis on retient celui-ci
     meilleur(pct, quiz) {
       const k = cle(quiz || location.pathname), avant = meilleurs.has(k) ? meilleurs.get(k) : null;
+      if (window.__UQ && window.__UQ.apercu) return avant;           // aperçu du parent : le record ne bouge pas
       if (pct != null && !(avant >= pct)) meilleurs.set(k, pct);
       return avant;
     },
     gagner(quiz) {
       const k = cle(quiz || location.pathname);
       if (/^(revisions|defi)$/i.test(k)) return false;
+      if (window.__UQ && window.__UQ.apercu) return false;           // aperçu du parent : aucun badge débloqué
       const nouveau = !gagnes.has(k);
       if (nouveau) { gagnes.set(k, new Date().toISOString()); dernierNouveau = k; rendre(); }
       return nouveau;

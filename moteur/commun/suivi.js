@@ -69,6 +69,7 @@
        mode : 'normal' | 'erreurs' (Refaire mes erreurs) | 'duel' (défi en famille) | 'revision' (Mes révisions, défi du mois)
        renvoie une promesse résolue quand l'envoi est terminé (réussi ou non : voir enAttente()) */
     enregistrer(r) {
+      if (window.__UQ && window.__UQ.apercu) { t0 = null; return Promise.resolve(); }   // aperçu du parent : ni historique local, ni file d'envoi
       try {
         const questions = (r.questions || []).slice(0, 200).map(x => ({
           q: texte(x.q), cat: texte(x.cat), donne: texte(x.donne), attendu: texte(x.attendu), ok: !!x.ok,
