@@ -48,5 +48,22 @@ Si rien de satisfaisant n'existe pour un schéma, écris « rien de libre trouv�
 
 Termine par la liste des schémas où tu as des doutes sur la licence, avec la raison.
 
-## Lot 2 (après ce premier tableau, sur demande) : cartes muettes
-France régions et départements, fleuves et reliefs de France, Europe (pays et capitales), monde (continents et océans) : même règles, Commons uniquement (cartes `Blank map`, licence CC0 / PD).
+## Autres matières (même règles de licence, même format de réponse ; pour une carte ou un plan, `zones` = les 5 à 10 éléments à situer)
+
+**Géographie (cartes muettes `Blank map` de Commons, CC0 / PD)**
+27. France métropolitaine : régions · 28. France : départements · 29. France physique : fleuves et massifs · 30. Outre-mer : localisation des DROM-COM
+31. Europe politique (pays) · 32. Union européenne (pays membres, version simple)
+33. Monde : continents et océans · 34. Planisphère avec équateur, tropiques, méridien de Greenwich · 35. Grandes zones climatiques
+36. Fleuve et bassin versant (source, affluent, confluent, embouchure, delta) · 37. Littoral (plage, falaise, estuaire, dune…) · 38. Coupe d'un relief (montagne, vallée, plaine, plateau)
+
+**Histoire (cartes et schémas ; œuvres uniquement si elles sont du domaine public)**
+39. Gaule puis Empire romain · 40. Empire de Charlemagne · 41. Europe en 1914 (alliances) · 42. Europe en 1939-1945 · 43. Empires coloniaux vers 1914
+44. Château fort (donjon, courtine, douves, pont-levis, tour…) · 45. Cathédrale gothique (plan et coupe, arc-boutant) · 46. Maison ou villa romaine, forum · 47. Pyramide égyptienne en coupe · 48. Temple grec (Parthénon) · 49. Amphithéâtre romain · 50. Tranchée de 1914-1918 en coupe
+51. Œuvres de référence (peintures et sculptures du domaine public, reproduction fidèle sur Commons) : une dizaine liées aux programmes (Antiquité, Moyen Âge, Renaissance, Révolution, XIXe siècle), avec titre, auteur, date.
+
+**Anglais** : 52. Royaume-Uni (nations et capitales, carte muette) · 53. États-Unis (États, carte muette) · 54. Drapeaux britannique et américain (domaine public)
+**Musique** : 55. Familles d'instruments de l'orchestre (cordes, bois, cuivres, percussions : un dessin ou une planche par famille) · 56. Disposition de l'orchestre · 57. Clavier de piano
+**EMC** : 58. Symboles de la République (drapeau, Marianne, devise, Marseillaise : partition du domaine public)
+**Technologie** : 59. Chaîne d'énergie et chaîne d'information (si un schéma libre clair existe)
+
+Sans recherche (le moteur les fabrique déjà ou les fabriquera lui-même, ne pas chercher) : géométrie et solides, fractions, droite graduée, horloge, numération, frises chronologiques, notes et portée, pictogrammes de danger, matériel de labo, grammaire et conjugaison, vocabulaire (emojis).
