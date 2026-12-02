@@ -1361,6 +1361,18 @@
         el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); actionExercice(action, i); } });
       }
     });
+    // schéma-image (cartes, plans) : zones petites à l'écran → un toucher vaut pour la zone la plus proche (à 6 % de la largeur du bord au plus)
+    if (!c.repondu && svg.querySelector('image')) {
+      const cibles = [];
+      ids.forEach((id, i) => { const el = svg.querySelector('[id="' + id + '"]'); if (!el || el.tagName.toLowerCase() !== 'circle' || el.classList.contains('neutre')) return; cibles.push({ i, cx: +el.getAttribute('cx'), cy: +el.getAttribute('cy'), r: +el.getAttribute('r') }); el.style.pointerEvents = 'none'; });
+      svg.addEventListener('click', e => {
+        const m = svg.getScreenCTM(); if (!m || !svg.createSVGPoint) return;
+        const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+        const u = pt.matrixTransform(m.inverse()), seuil = 0.06 * svg.viewBox.baseVal.width;
+        let meilleur = null; cibles.forEach(t => { const d = Math.hypot(u.x - t.cx, u.y - t.cy) - t.r; if (!meilleur || d < meilleur.d) meilleur = { d, i: t.i }; });
+        if (meilleur && meilleur.d <= seuil) actionExercice(action, meilleur.i);
+      });
+    }
   }
   // pastille numérotée au centre d'une zone (légendes posées)
   function pastilleZone(svg, id, texte, cls) {
