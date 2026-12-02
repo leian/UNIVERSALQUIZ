@@ -1361,7 +1361,7 @@
         el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); actionExercice(action, i); } });
       }
     });
-    // schéma-image (cartes, plans) : zones petites à l'écran → un toucher vaut pour la zone la plus proche (à 6 % de la largeur du bord au plus)
+    // schéma-image (cartes, plans) : zones petites à l'écran → un toucher vaut pour la zone la plus proche (à 12 % de la largeur du bord au plus ; sans limite pour légender)
     if (!c.repondu && svg.querySelector('image')) {
       const cibles = [];
       ids.forEach((id, i) => {
@@ -1373,7 +1373,7 @@
       svg.addEventListener('click', e => {
         const m = svg.getScreenCTM(); if (!m || !svg.createSVGPoint) return;
         const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
-        const u = pt.matrixTransform(m.inverse()), seuil = 0.06 * svg.viewBox.baseVal.width;
+        const u = pt.matrixTransform(m.inverse()), seuil = (action === 'legende-poser' ? 10 : 0.12) * svg.viewBox.baseVal.width;   // légender : un toucher n'est jamais perdu (zone la plus proche)
         let meilleur = null; cibles.forEach(t => { const d = Math.hypot(u.x - t.cx, u.y - t.cy) - t.r; if (!meilleur || d < meilleur.d) meilleur = { d, i: t.i }; });
         if (meilleur && meilleur.d <= seuil) actionExercice(action, meilleur.i);
       });
