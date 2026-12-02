@@ -244,8 +244,8 @@ V|La lave est de la roche fondue.|V|…</pre></div></li>
   chargerIllus().then(() => { try { majLiens(); } catch (e) {} }).catch(() => {});
   const consigneIllus = () => {
     if (!$('illustre') || !$('illustre').checked || !illusIndex) return '';
-    return ' ; quiz plus illustré : si la leçon s\'y prête, 1 ou 2 questions Z ou E sur un schéma prêt (F|nom|bibli:ID puis sch=nom, seulement ces zones : ' +
-      illusIndex.items.map(i => i.id + ' (' + i.zones.map(z => z[0] + '=' + z[1]).join(', ') + ')').join(' ; ') + ') ; sinon aucun schéma, sauf un F simple si la leçon a une image à situer';
+    return ' ; quiz plus illustré, OBLIGATOIRE : si le thème de la leçon ou de la photo correspond à l\'un des schémas prêts ci-dessous, ajoute 2 questions Z ou E (3 au plus) sur ce schéma, avec une ligne F|nom|bibli:ID juste avant, puis Z|consigne|zone|explication|sch=nom et E|consigne|zone=étiquette|zone=étiquette|explication|sch=nom, avec seulement ces zones. Schémas prêts : ' +
+      illusIndex.items.map(i => i.id + ' (' + i.zones.map(z => z[0] + '=' + z[1]).join(', ') + ')').join(' ; ') + '. Si aucun ne correspond : un F dessiné par toi si la leçon montre une image à situer, sinon aucun schéma.';
   };
   const demande = () => {
     const classe = $('classe').value.trim() || (U.classe === 'adulte' ? 'adulte' : '');
@@ -264,7 +264,10 @@ V|La lave est de la roche fondue.|V|…</pre></div></li>
   $('classe').addEventListener('input', majLiens);
   $('nb').addEventListener('change', majLiens);
   $('exercices').addEventListener('change', majLiens);
-  $('illustre').addEventListener('change', majLiens);
+  $('illustre').addEventListener('change', () => {
+    majLiens();
+    if ($('illustre').checked && !illusIndex) chargerIllus().then(majLiens).catch(() => { $('illustre').checked = false; majLiens(); $('copie-ok').textContent = '⚠️ Les schémas prêts ne se chargent pas pour le moment : réessaie dans un instant.'; });
+  });
   // classe : celle des Réglages de l'espace parent (montée automatique chaque 1er septembre) ;
   // à taper ici seulement si elle n'y est pas renseignée (site installé à la main, ancien site)
   if (U.classe) {
