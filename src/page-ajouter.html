@@ -247,7 +247,7 @@ V|La lave est de la roche fondue.|V|…</pre></div></li>
     // schémas de la classe de l'enfant seulement (liste plus courte pour l'IA) ; classe inconnue ou sans schéma : tous
     const cl = $('classe').value.trim().toLowerCase(), adaptes = illusIndex.items.filter(i => (i.classes || []).some(c => c.toLowerCase() === cl)), liste = adaptes.length ? adaptes : illusIndex.items;
     return ' ; quiz plus illustré, OBLIGATOIRE : si le thème de la leçon ou de la photo correspond à l\'un des schémas prêts ci-dessous, ajoute 2 questions Z ou E (3 au plus) sur ce schéma, avec une ligne F|nom|bibli:ID juste avant, puis Z|consigne|zone|explication|sch=nom et E|consigne|zone=étiquette|zone=étiquette|explication|sch=nom, avec seulement ces zones. Schémas prêts : ' +
-      liste.map(i => i.id + ' (' + i.zones.map(z => z[0]).join(', ') + ')').join(' ; ') + '. Si aucun ne correspond : un F dessiné par toi si la leçon montre une image à situer, sinon aucun schéma.';
+      liste.map(i => i.id + ' (' + i.zones.map(z => z[0]).join(', ') + ')').join(' ; ') + '. Si aucun ne correspond : aucun schéma (n\'en dessine jamais toi-même).';
   };
   const demande = () => {
     const classe = $('classe').value.trim() || (U.classe === 'adulte' ? 'adulte' : '');

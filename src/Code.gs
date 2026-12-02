@@ -2160,7 +2160,7 @@ function faitsEnQuestions_(d) {
     if (fauxT.length) qs.push({ type: 'qcm', cat: f.cat, g, q: langue ? 'Comment dit-on « ' + sansPoint(f.d) + ' » ?' : 'De quoi s\'agit-il : ' + sansPoint(f.d) + ' ?', opts: [f.t].concat(fauxT), a: f.t, exp });
     // vrai/faux : un sur deux avec la bonne définition, l'autre avec celle d'un autre fait
     const vrai = i % 2 === 0 || !fauxD.length, def = vrai ? f.d : fauxD[0];
-    qs.push({ type: 'vf', cat: f.cat, g, q: langue ? '« ' + f.t + ' » veut dire « ' + sansPoint(def) + ' ».' : cap(f.t) + ', c\'est ' + milieu(sansPoint(def)) + '.', a: vrai, exp });
+    qs.push({ type: 'vf', cat: f.cat, g, q: langue ? '« ' + f.t + ' » veut dire « ' + sansPoint(def) + ' ».' : (/^((un|une|le|la|les|des|du|ce|cet|cette|ces)\s|[ld]['’])/i.test(def) ? cap(f.t) + ', c\'est ' + milieu(sansPoint(def)) + '.' : '« ' + cap(f.t) + ' » désigne : ' + sansPoint(def) + '.'), a: vrai, exp });
   });
   // un « Relie » par catégorie (2 à 4 faits aux définitions courtes)
   const cats = [];

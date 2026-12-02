@@ -676,7 +676,11 @@
       const [quoi, bonne] = k === 0 ? ['Qu’est-ce qui vient en premier ?', it[0]] : k === it.length ? ['Qu’est-ce qui vient en dernier ?', it[it.length - 1]] : ['Qu’est-ce qui vient juste après « ' + it[k - 1] + ' » ?', it[k]];
       const faux = it.filter(x => x !== bonne && (k === 0 || k === it.length || x !== it[k - 1]));
       if (faux.length < 2) return null;
-      const q = Object.assign({}, p, { type: 'qcm', q: consigne + quoi, opts: shuffle([bonne, ...shuffle(faux).slice(0, 3)]), a: bonne, exp: 'Dans l’ordre : ' + it.join(' → ') + '. ' + (p.exp || ''), _varie: true });
+      // la consigne d'origine (« Range… ») n'a plus de sens devant la nouvelle question : elle devient le début de la phrase
+      const phrase = String(p.q || '').replace(/<[^>]*>/g, '').trim(), mv = phrase.match(/^(Range|Classe|Ordonne|Mets|Place|Remets)\s+(.+?)[\s.:!]*$/i);
+      const VERBE = { range: 'range', classe: 'classe', ordonne: 'ordonne', mets: 'met', place: 'place', remets: 'remet' };
+      const debut = mv ? 'Quand on ' + VERBE[mv[1].toLowerCase()] + ' ' + mv[2] + ', ' : phrase ? 'Dans l’exercice « ' + phrase.replace(/[\s.:!]+$/, '') + ' », ' : '';
+      const q = Object.assign({}, p, { type: 'qcm', q: debut ? debut + quoi.charAt(0).toLowerCase() + quoi.slice(1) : quoi, opts: shuffle([bonne, ...shuffle(faux).slice(0, 3)]), a: bonne, exp: 'Dans l’ordre : ' + it.join(' → ') + '. ' + (p.exp || ''), _varie: true });
       delete q.items; return q;
     }
     if (t === 'qcm' && p.type === 'qcm' && Array.isArray(p.opts) && typeof p.a === 'string' && !dessin(p.a) && !SANS_CHOIX_IMPOSSIBLE.test(texteDe(p.q))) {
