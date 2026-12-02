@@ -1583,9 +1583,9 @@ function familleListe_() {
 /* Schéma SVG écrit par l'IA → SVG sûr : seules quelques balises de dessin et quelques attributs sont gardés, valeurs
    contrôlées (pas d'adresse, de script, de style ni d'événement) ; tout le reste disparaît. Les éléments ayant un id
    (lettres, chiffres, - et _) sont les zones des exercices Z et E. Renvoie { svg, zones } ou null. */
-const SVG_BALISES_ = ['svg', 'g', 'rect', 'circle', 'ellipse', 'line', 'polyline', 'polygon', 'path', 'text', 'tspan'];
+const SVG_BALISES_ = ['svg', 'g', 'rect', 'circle', 'ellipse', 'line', 'polyline', 'polygon', 'path', 'text', 'tspan', 'image'];
 const SVG_ATTRS_ = ['id', 'x', 'y', 'x1', 'y1', 'x2', 'y2', 'cx', 'cy', 'r', 'rx', 'ry', 'width', 'height', 'd', 'points', 'fill', 'stroke', 'stroke-width',
-  'stroke-dasharray', 'stroke-linecap', 'stroke-linejoin', 'opacity', 'fill-opacity', 'font-size', 'font-weight', 'text-anchor', 'transform', 'viewbox', 'dx', 'dy'];
+  'stroke-dasharray', 'stroke-linecap', 'stroke-linejoin', 'opacity', 'fill-opacity', 'font-size', 'font-weight', 'text-anchor', 'transform', 'viewbox', 'dx', 'dy', 'href'];
 function svgPropre_(source) {
   const s = String(source || '').slice(0, 12000);
   if (!/^\s*<svg[\s>]/i.test(s)) return null;
@@ -1604,6 +1604,7 @@ function svgPropre_(source) {
       const nomA = a.toLowerCase(), v = (v1 != null ? v1 : v2).slice(0, 2000);
       if (SVG_ATTRS_.indexOf(nomA) < 0 || /url\s*\(|javascript|expression|[<>&]/i.test(v)) return '';
       if (nomA === 'id') { if (!/^[\w-]{1,30}$/.test(v) || zones.indexOf(v) >= 0) return ''; zones.push(v); }
+      else if (nomA === 'href') { if (nom !== 'image' || !/^https:\/\/leian\.github\.io\/UNIVERSALQUIZ\/illustrations\/[\w.-]+\.(webp|png|jpe?g)$/.test(v)) return ''; }
       else if (!/^[\w\s.,#%()+\-]*$/.test(v)) return '';
       attrs.push((nomA === 'viewbox' ? 'viewBox' : nomA) + '="' + v + '"');
       return '';

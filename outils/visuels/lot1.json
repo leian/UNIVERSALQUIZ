@@ -1,0 +1,481 @@
+[
+ {
+  "id": "continents-oceans",
+  "titre": "Planisphère : continents et océans",
+  "matiere": "geographie",
+  "classes": [
+   "CM1",
+   "CM2",
+   "6e"
+  ],
+  "mots": [
+   "continent",
+   "océan",
+   "planisphère",
+   "Atlantique",
+   "Pacifique",
+   "Afrique",
+   "Asie",
+   "Europe",
+   "Amérique",
+   "Océanie",
+   "Antarctique"
+  ],
+  "source": "Blankmap.svg",
+  "rotation": 0,
+  "credit": {
+   "licence": "CC0",
+   "auteur": "פרוגנתודון, d’après la NASA",
+   "fichier": "https://commons.wikimedia.org/wiki/File:Blankmap.svg"
+  },
+  "zones": [
+   [
+    "amerique-nord",
+    "Amérique du Nord",
+    "Continent au nord, entre Pacifique et Atlantique.",
+    24,
+    28,
+    5
+   ],
+   [
+    "amerique-sud",
+    "Amérique du Sud",
+    "Continent allongé au sud de l’Amérique centrale.",
+    31,
+    62,
+    4
+   ],
+   [
+    "europe",
+    "Europe",
+    "Petit continent à l’ouest de l’Asie.",
+    51,
+    22,
+    2.5
+   ],
+   [
+    "afrique",
+    "Afrique",
+    "Continent traversé par l’équateur, au sud de l’Europe.",
+    54,
+    52,
+    5
+   ],
+   [
+    "asie",
+    "Asie",
+    "Le continent le plus vaste.",
+    73,
+    28,
+    7
+   ],
+   [
+    "oceanie",
+    "Océanie",
+    "Australie et îles du Pacifique.",
+    87,
+    62,
+    4
+   ],
+   [
+    "antarctique",
+    "Antarctique",
+    "Continent glacé autour du pôle Sud.",
+    65,
+    91.5,
+    4
+   ],
+   [
+    "pacifique",
+    "Océan Pacifique",
+    "Le plus vaste océan.",
+    9,
+    58,
+    5
+   ],
+   [
+    "atlantique",
+    "Océan Atlantique",
+    "Entre l’Amérique et l’Europe-Afrique.",
+    41,
+    33,
+    3.5
+   ],
+   [
+    "indien",
+    "Océan Indien",
+    "Entre l’Afrique, l’Inde et l’Australie.",
+    66,
+    68,
+    4
+   ]
+  ]
+ },
+ {
+  "id": "europe-pays",
+  "titre": "Europe : quelques pays",
+  "matiere": "geographie",
+  "classes": [
+   "CM2",
+   "6e"
+  ],
+  "mots": [
+   "Europe",
+   "pays",
+   "France",
+   "Espagne",
+   "Italie",
+   "Allemagne",
+   "Pologne",
+   "Norvège",
+   "Suède",
+   "Royaume-Uni"
+  ],
+  "source": "Europe blank map.svg",
+  "rotation": 0,
+  "credit": {
+   "licence": "PD",
+   "auteur": "Radosław Botev, d’après Demis",
+   "fichier": "https://commons.wikimedia.org/wiki/File:Europe_blank_map.svg"
+  },
+  "zones": [
+   [
+    "france",
+    "France",
+    "Pays de l’ouest de l’Europe, en forme d’hexagone.",
+    34,
+    62,
+    3.2
+   ],
+   [
+    "espagne",
+    "Espagne",
+    "Pays de la péninsule Ibérique.",
+    25,
+    77,
+    3
+   ],
+   [
+    "italie",
+    "Italie",
+    "Péninsule en forme de botte.",
+    51,
+    72,
+    2.5
+   ],
+   [
+    "allemagne",
+    "Allemagne",
+    "Entre la France et la Pologne.",
+    49,
+    56,
+    2.6
+   ],
+   [
+    "pologne",
+    "Pologne",
+    "À l’est de l’Allemagne.",
+    61,
+    53,
+    2.6
+   ],
+   [
+    "norvege",
+    "Norvège",
+    "Ouest de la Scandinavie.",
+    43,
+    31,
+    2.6
+   ],
+   [
+    "suede",
+    "Suède",
+    "À l’est de la Norvège.",
+    51,
+    38,
+    2.6
+   ],
+   [
+    "royaume-uni",
+    "Royaume-Uni",
+    "Île au nord-ouest de la France.",
+    29,
+    50,
+    2.6
+   ]
+  ]
+ },
+ {
+  "id": "france-regions",
+  "titre": "France : les régions",
+  "matiere": "geographie",
+  "classes": [
+   "CM1",
+   "CM2",
+   "6e"
+  ],
+  "mots": [
+   "région",
+   "régions",
+   "France",
+   "Bretagne",
+   "Normandie",
+   "Occitanie",
+   "Corse",
+   "Île-de-France"
+  ],
+  "source": "Départements et régions de France 2016.svg",
+  "rotation": 0,
+  "credit": {
+   "licence": "CC0",
+   "auteur": "AlexGarel et bayo",
+   "fichier": "https://commons.wikimedia.org/wiki/File:D%C3%A9partements_et_r%C3%A9gions_de_France_2016.svg"
+  },
+  "zones": [
+   [
+    "bretagne",
+    "Bretagne",
+    "Région de l’ouest qui avance dans l’Atlantique.",
+    18,
+    29,
+    4
+   ],
+   [
+    "normandie",
+    "Normandie",
+    "Région sur la Manche.",
+    36,
+    19,
+    3.6
+   ],
+   [
+    "hauts-de-france",
+    "Hauts-de-France",
+    "Région du nord, près de la Belgique.",
+    47,
+    9,
+    3.6
+   ],
+   [
+    "ile-de-france",
+    "Île-de-France",
+    "Région autour de Paris.",
+    47,
+    23,
+    2.4
+   ],
+   [
+    "grand-est",
+    "Grand Est",
+    "Région du nord-est.",
+    69,
+    22,
+    5
+   ],
+   [
+    "pays-de-la-loire",
+    "Pays de la Loire",
+    "Région de l’ouest, autour de Nantes.",
+    31,
+    40,
+    3.6
+   ],
+   [
+    "centre-val-de-loire",
+    "Centre-Val de Loire",
+    "Région du centre du pays, au bord de la Loire.",
+    44,
+    38,
+    3.6
+   ],
+   [
+    "bourgogne-franche-comte",
+    "Bourgogne-Franche-Comté",
+    "Région de l’est, entre Paris et la Suisse.",
+    63,
+    40,
+    4
+   ],
+   [
+    "nouvelle-aquitaine",
+    "Nouvelle-Aquitaine",
+    "La plus vaste région, au sud-ouest.",
+    30,
+    62,
+    5.5
+   ],
+   [
+    "auvergne-rhone-alpes",
+    "Auvergne-Rhône-Alpes",
+    "Région de Lyon et des Alpes.",
+    60,
+    60,
+    4.5
+   ],
+   [
+    "occitanie",
+    "Occitanie",
+    "Région entre les Pyrénées et la Méditerranée.",
+    46,
+    79,
+    5
+   ],
+   [
+    "paca",
+    "Provence-Alpes-Côte d’Azur",
+    "Région du sud-est, au bord de la Méditerranée.",
+    72,
+    74,
+    3.8
+   ],
+   [
+    "corse",
+    "Corse",
+    "Île de la Méditerranée.",
+    92,
+    88,
+    2.8
+   ]
+  ]
+ },
+ {
+  "id": "parthenon",
+  "titre": "Parthénon : plan du temple",
+  "matiere": "histoire",
+  "classes": [
+   "6e"
+  ],
+  "mots": [
+   "Parthénon",
+   "temple grec",
+   "Athènes",
+   "Athéna",
+   "colonnade",
+   "naos",
+   "Grèce antique"
+  ],
+  "source": "Parthenon-top-view.svg",
+  "rotation": 90,
+  "credit": {
+   "licence": "PD",
+   "auteur": "Argento",
+   "fichier": "https://commons.wikimedia.org/wiki/File:Parthenon-top-view.svg"
+  },
+  "zones": [
+   [
+    "colonnade",
+    "Colonnade (péristyle)",
+    "Rangée de colonnes qui entoure tout le temple.",
+    17,
+    25.5,
+    5
+   ],
+   [
+    "portique-est",
+    "Portique de l’entrée",
+    "Colonnes devant l’entrée principale, à l’est.",
+    50,
+    87,
+    7
+   ],
+   [
+    "naos",
+    "Naos",
+    "Grande salle où se trouvait la statue d’Athéna.",
+    50,
+    70,
+    8
+   ],
+   [
+    "statue",
+    "Socle de la statue",
+    "Emplacement de la statue d’Athéna.",
+    50,
+    58,
+    3.5
+   ],
+   [
+    "salle-ouest",
+    "Salle de l’ouest",
+    "Pièce fermée, à l’arrière du temple.",
+    50,
+    35,
+    7
+   ],
+   [
+    "portique-ouest",
+    "Portique de l’ouest",
+    "Colonnes devant la salle arrière.",
+    50,
+    22,
+    6
+   ]
+  ],
+  "largeur": 500
+ },
+ {
+  "id": "amphitheatre-romain",
+  "titre": "Colisée : coupe de l’amphithéâtre",
+  "matiere": "histoire",
+  "classes": [
+   "6e"
+  ],
+  "mots": [
+   "Colisée",
+   "amphithéâtre",
+   "gladiateur",
+   "arène",
+   "gradins",
+   "Rome antique"
+  ],
+  "source": "Colosseum-profile-plain.png",
+  "rotation": 0,
+  "credit": {
+   "licence": "PD",
+   "auteur": "Ningyou",
+   "fichier": "https://commons.wikimedia.org/wiki/File:Colosseum-profile-plain.png"
+  },
+  "zones": [
+   [
+    "arcades",
+    "Arcades",
+    "Ouvertures en arc de la façade.",
+    85,
+    80,
+    5
+   ],
+   [
+    "gradins",
+    "Gradins",
+    "Places où s’asseyaient les spectateurs.",
+    64,
+    60,
+    5
+   ],
+   [
+    "galerie",
+    "Galerie couverte",
+    "Passage voûté sous les gradins.",
+    46,
+    76,
+    4
+   ],
+   [
+    "partie-haute",
+    "Étage supérieur",
+    "Niveau du haut, au sommet du monument.",
+    88,
+    20,
+    5
+   ],
+   [
+    "arene",
+    "Arène",
+    "Sol sableux où se déroulaient les combats.",
+    10,
+    91.5,
+    4
+   ]
+  ]
+ }
+]

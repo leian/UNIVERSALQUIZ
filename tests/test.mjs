@@ -546,12 +546,16 @@ try {
       const coche = window.__consignes.messageCourt();
       const t = await window.__illustrations(['T|Cellule|x|sciences|🔬|🧫', 'F|c|bibli:cellule-animale', 'Z|Touche le noyau.|noyau|Le noyau.|sch=c', 'Z|Touche le cœur.|coeur|x|sch=c', 'E|Légende.|noyau=Noyau|membrane=Membrane|x|sch=c', 'E|Légende.|noyau=Noyau|ribosome=Ribosome|x|sch=c', 'F|d|bibli:inconnu', 'Z|Touche.|noyau|x|sch=d', 'Q|Q ?|a|b|c|x'].join('\n'));
       document.getElementById('illustre').click();
-      return { nb: window.__illusNb ? window.__illusNb() : 13, normal, coche, t, sans: await window.__illustrations('Q|Q ?|a|b|c|x') };
+      return { nb: window.__illusNb ? window.__illusNb() : 13, normal, coche, t, sans: await window.__illustrations('Q|Q ?|a|b|c|x'), t2: await window.__illustrations(['T|Parthénon|x|histoire|🏛️|🏛️', 'F|p|bibli:parthenon', 'Z|Touche le naos.|naos|Le naos.|sch=p', 'E|Légende.|naos=Naos|colonnade=Colonnade|x|sch=p', 'Z|Touche la mer.|mer|x|sch=p'].join('\n')) };
     });
     const L = il.t.split('\n');
     ok(!/bibli:/.test(il.normal) && /bibli:ID/.test(il.coche) && /cellule-animale \(membrane, cytoplasme/.test(il.coche) && il.coche.length - il.normal.length < 800 + 130 * il.nb, 'illustré : case décochée = rien de plus ; cochée = noms et zones prêts, courts (' + (il.coche.length - il.normal.length) + ' caractères)');
     ok(L.filter(l => /^F\|c\|<svg/.test(l)).length === 1 && L.filter(l => /^Z\|/.test(l)).length === 1 && L.filter(l => /^E\|/.test(l)).length === 1 && !L.some(l => /ribosome|coeur|sch=d|bibli:/.test(l)) && L.some(l => /^Q\|/.test(l)) && il.sans === 'Q|Q ?|a|b|c|x',
       'illustré : dessin inséré, zone inconnue ou dessin introuvable = question retirée, le reste intact — ' + L.map(l => l.slice(0, 18)).join(' / '));
+    const L2 = il.t2.split('\n'), f2 = (L2.find(l => /^F\|p\|/.test(l)) || '').slice(4);
+    const img = await ev(`(() => { const r = svgPropre_(${JSON.stringify(f2)}); const mal = svgPropre_('<svg viewBox="0 0 10 10"><image href="https://exemple.fr/x.webp" width="5" height="5"/><circle id="a" cx="1" cy="1" r="1"/></svg>'); return [!!r && r.svg.indexOf('<image href="https://leian.github.io/UNIVERSALQUIZ/illustrations/parthenon.webp"') >= 0, !!r && r.zones.indexOf('naos') >= 0, !!mal && mal.svg.indexOf('exemple.fr') >= 0]; })()`);
+    ok(L2.filter(l => /^F\|p\|<svg/.test(l)).length === 1 && L2.filter(l => /^Z\|/.test(l)).length === 1 && L2.filter(l => /^E\|/.test(l)).length === 1 && img.r && img.r[0] && img.r[1] && img.r[2] === false,
+      'illustré : schéma-image (photo hébergée + zones cliquables) accepté par le serveur, adresse étrangère refusée — ' + JSON.stringify(img.r));
     const cree = await ev(`(() => { const d = lireFormatLignes_(${JSON.stringify(il.t)}); return [d.questions.filter(q => q.svg).length, Object.keys(d.schemas).length]; })()`);
     ok(cree.r && cree.r[0] === 2 && cree.r[1] === 1, 'illustré : le serveur lit le schéma de la bibliothèque (Z + E) — ' + JSON.stringify(cree.r));
   }

@@ -1,0 +1,2287 @@
+{
+  "ressources": [
+    {
+      "id": "changements-etat-eau",
+      "titre": "Changements d’état de l’eau",
+      "classes": [
+        "CM1",
+        "CM2",
+        "6e"
+      ],
+      "auteur": "Napy1kenobi, d’après JFGOULET",
+      "preparation": "Masquer les légendes françaises",
+      "zones": [
+        {
+          "id": "solide",
+          "definition": "La glace conserve sa forme"
+        },
+        {
+          "id": "liquide",
+          "definition": "L’eau prend la forme du récipient"
+        },
+        {
+          "id": "gaz",
+          "definition": "La vapeur se disperse"
+        },
+        {
+          "id": "fusion",
+          "definition": "Du solide au liquide"
+        },
+        {
+          "id": "solidification",
+          "definition": "Du liquide au solide"
+        },
+        {
+          "id": "vaporisation",
+          "definition": "Du liquide au gaz"
+        },
+        {
+          "id": "liquefaction",
+          "definition": "Du gaz au liquide"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Phase_change_-_fr.svg",
+      "licence": "PD",
+      "lien_licence": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "telechargement": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Phase_change_-_fr.svg",
+      "octets": 147199,
+      "fichier_local": "visuels/apercu-Phase change - fr.svg.png",
+      "type_copie": "aperçu Wikimedia demandé à 1280 px"
+    },
+    {
+      "id": "cycle-de-leau",
+      "titre": "Cycle de l’eau",
+      "classes": [
+        "CM1",
+        "CM2"
+      ],
+      "auteur": "j4p4n / NASA Precipitation Measurement Missions",
+      "preparation": "Masquer les légendes anglaises",
+      "zones": [
+        {
+          "id": "evaporation",
+          "definition": "L’eau liquide devient vapeur"
+        },
+        {
+          "id": "condensation",
+          "definition": "La vapeur forme des gouttelettes"
+        },
+        {
+          "id": "precipitations",
+          "definition": "L’eau retombe en pluie ou neige"
+        },
+        {
+          "id": "ruissellement",
+          "definition": "L’eau s’écoule en surface"
+        },
+        {
+          "id": "infiltration",
+          "definition": "L’eau pénètre dans le sol"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Water_cycle.svg",
+      "licence": "CC0",
+      "lien_licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "telechargement": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Water_cycle.svg",
+      "octets": 293337,
+      "fichier_local": "visuels/apercu-Water cycle.svg.png",
+      "type_copie": "aperçu Wikimedia demandé à 1280 px"
+    },
+    {
+      "id": "systeme-solaire",
+      "titre": "Les huit planètes dans l’ordre",
+      "classes": [
+        "CM2",
+        "6e"
+      ],
+      "auteur": "Pmx",
+      "preparation": "Muet, bande très horizontale",
+      "zones": [
+        {
+          "id": "mercure",
+          "definition": "Première planète"
+        },
+        {
+          "id": "venus",
+          "definition": "Deuxième planète"
+        },
+        {
+          "id": "terre",
+          "definition": "Troisième planète"
+        },
+        {
+          "id": "mars",
+          "definition": "Quatrième planète"
+        },
+        {
+          "id": "jupiter",
+          "definition": "Jupiter, cinquième et plus grande"
+        },
+        {
+          "id": "saturne",
+          "definition": "Sixième planète, avec anneaux"
+        },
+        {
+          "id": "uranus",
+          "definition": "Septième planète"
+        },
+        {
+          "id": "neptune",
+          "definition": "Huitième planète"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Eight_Planets.svg",
+      "licence": "PD",
+      "lien_licence": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "telechargement": "https://upload.wikimedia.org/wikipedia/commons/0/02/Eight_Planets.svg",
+      "octets": 10685,
+      "fichier_local": "visuels/apercu-Eight Planets.svg.png",
+      "type_copie": "aperçu Wikimedia demandé à 1280 px"
+    },
+    {
+      "id": "saisons",
+      "titre": "Les saisons",
+      "classes": [
+        "CM2",
+        "6e"
+      ],
+      "auteur": "Colivine",
+      "preparation": "Masquer les légendes",
+      "zones": [
+        {
+          "id": "soleil",
+          "definition": "L’étoile qui éclaire la Terre"
+        },
+        {
+          "id": "orbite",
+          "definition": "Trajet de la Terre autour du Soleil"
+        },
+        {
+          "id": "solstice-juin",
+          "definition": "Jour le plus long au Nord"
+        },
+        {
+          "id": "equinoxe-septembre",
+          "definition": "Début de l’automne astronomique au Nord"
+        },
+        {
+          "id": "solstice-decembre",
+          "definition": "Jour le plus court au Nord"
+        },
+        {
+          "id": "equinoxe-mars",
+          "definition": "Début du printemps astronomique au Nord"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Orbital_relations_of_the_Solstice%2C_Equinox_%26_Intervening_Seasons.svg",
+      "licence": "CC0",
+      "lien_licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "telechargement": "https://upload.wikimedia.org/wikipedia/commons/1/12/Orbital_relations_of_the_Solstice%2C_Equinox_%26_Intervening_Seasons.svg",
+      "octets": 67025,
+      "fichier_local": "visuels/apercu-Orbital relations of the Solstice, Equinox & Intervening Seasons.svg.png",
+      "type_copie": "aperçu Wikimedia demandé à 1280 px"
+    },
+    {
+      "id": "chaine-alimentaire",
+      "titre": "Chaîne alimentaire",
+      "classes": [
+        "CM1",
+        "CM2",
+        "6e"
+      ],
+      "auteur": "LadyofHats",
+      "preparation": "Muet",
+      "zones": [
+        {
+          "id": "producteur",
+          "definition": "Végétal à la base de la chaîne"
+        },
+        {
+          "id": "herbivore",
+          "definition": "Animal qui mange le végétal"
+        },
+        {
+          "id": "predateur",
+          "definition": "Animal qui mange un autre animal"
+        },
+        {
+          "id": "dernier-maillon",
+          "definition": "Dernier consommateur représenté"
+        },
+        {
+          "id": "fleche",
+          "definition": "Va de l’être vivant mangé au consommateur"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Simplified_food_chain.svg",
+      "licence": "CC0",
+      "lien_licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "telechargement": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Simplified_food_chain.svg",
+      "octets": 527199,
+      "fichier_local": "visuels/apercu-Simplified food chain.svg.png",
+      "type_copie": "aperçu Wikimedia demandé à 1280 px"
+    },
+    {
+      "id": "cycle-papillon",
+      "titre": "Cycle du papillon",
+      "classes": [
+        "CM1",
+        "CM2"
+      ],
+      "auteur": "Cyanocorax",
+      "preparation": "Masquer les légendes",
+      "zones": [
+        {
+          "id": "oeuf",
+          "definition": "La chenille s’y développe"
+        },
+        {
+          "id": "chenille",
+          "definition": "Elle grandit après l’éclosion"
+        },
+        {
+          "id": "chrysalide",
+          "definition": "La métamorphose s’y poursuit"
+        },
+        {
+          "id": "papillon",
+          "definition": "Adulte qui peut se reproduire"
+        },
+        {
+          "id": "ponte",
+          "definition": "La femelle pond les œufs"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Butterfly_life_cycle_diagram_in_English.svg",
+      "licence": "CC0",
+      "lien_licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "telechargement": "https://upload.wikimedia.org/wikipedia/commons/7/78/Butterfly_life_cycle_diagram_in_English.svg",
+      "octets": 59486,
+      "fichier_local": "visuels/Butterfly life cycle diagram in English.svg",
+      "type_copie": "original"
+    },
+    {
+      "id": "cycle-grenouille",
+      "titre": "Cycle de la grenouille verte",
+      "classes": [
+        "CM1",
+        "CM2"
+      ],
+      "auteur": "LadyofHats",
+      "preparation": "Contrôler les légendes",
+      "zones": [
+        {
+          "id": "oeufs",
+          "definition": "Ils se développent dans l’eau"
+        },
+        {
+          "id": "tetard",
+          "definition": "Larve aquatique"
+        },
+        {
+          "id": "pattes-arriere",
+          "definition": "Elles apparaissent en premier"
+        },
+        {
+          "id": "jeune-grenouille",
+          "definition": "Quatre pattes et une queue qui régresse"
+        },
+        {
+          "id": "adulte",
+          "definition": "Grenouille apte à se reproduire"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Greenfrog_life_stages.svg",
+      "licence": "CC0",
+      "lien_licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "telechargement": "https://upload.wikimedia.org/wikipedia/commons/0/09/Greenfrog_life_stages.svg",
+      "octets": 420014,
+      "fichier_local": "visuels/apercu-Greenfrog life stages.svg.png",
+      "type_copie": "aperçu Wikimedia demandé à 1280 px"
+    },
+    {
+      "id": "photosynthese",
+      "titre": "Photosynthèse",
+      "classes": [
+        "5e"
+      ],
+      "auteur": "A.Spielhoff",
+      "preparation": "Masquer les légendes",
+      "zones": [
+        {
+          "id": "feuille",
+          "definition": "Elle produit des sucres"
+        },
+        {
+          "id": "lumiere",
+          "definition": "Elle fournit l’énergie"
+        },
+        {
+          "id": "eau",
+          "definition": "Elle arrive des racines"
+        },
+        {
+          "id": "dioxyde-de-carbone",
+          "definition": "Il entre dans la feuille"
+        },
+        {
+          "id": "dioxygene",
+          "definition": "Il est libéré"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Fotosynthese_bei_Pflanzen.svg",
+      "licence": "CC0",
+      "lien_licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "telechargement": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Fotosynthese_bei_Pflanzen.svg",
+      "octets": 225250,
+      "fichier_local": "visuels/apercu-Fotosynthese bei Pflanzen.svg.png",
+      "type_copie": "aperçu Wikimedia demandé à 1280 px"
+    },
+    {
+      "id": "echanges-alveolaires",
+      "titre": "Échanges dans une alvéole",
+      "classes": [
+        "5e"
+      ],
+      "auteur": "LadyofHats",
+      "preparation": "Masquer les légendes",
+      "zones": [
+        {
+          "id": "alveole",
+          "definition": "Petite poche d’air"
+        },
+        {
+          "id": "air-alveolaire",
+          "definition": "Air dans la poche"
+        },
+        {
+          "id": "capillaire",
+          "definition": "Petit vaisseau"
+        },
+        {
+          "id": "dioxygene",
+          "definition": "Il passe vers le sang"
+        },
+        {
+          "id": "dioxyde-de-carbone",
+          "definition": "Il passe vers l’air"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Alveolus_diagram.svg",
+      "licence": "PD",
+      "lien_licence": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "telechargement": "https://upload.wikimedia.org/wikipedia/commons/4/46/Alveolus_diagram.svg",
+      "octets": 60823,
+      "fichier_local": "visuels/Alveolus diagram.svg",
+      "type_copie": "original"
+    },
+    {
+      "id": "reseau-trophique",
+      "titre": "Réseau trophique d’eau douce",
+      "classes": [
+        "5e"
+      ],
+      "auteur": "Thompsma, vectorisation Pixelsquid",
+      "preparation": "Masquer le texte et corriger la validation SVG",
+      "zones": [
+        {
+          "id": "producteur",
+          "definition": "Il fabrique sa matière organique"
+        },
+        {
+          "id": "consommateur",
+          "definition": "Il se nourrit d’êtres vivants"
+        },
+        {
+          "id": "proie",
+          "definition": "Elle est mangée"
+        },
+        {
+          "id": "predateur",
+          "definition": "Il capture des proies"
+        },
+        {
+          "id": "fleche",
+          "definition": "Elle indique le transfert depuis l’aliment"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:FoodWeb.svg",
+      "licence": "CC0",
+      "lien_licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "telechargement": "https://upload.wikimedia.org/wikipedia/commons/a/a7/FoodWeb.svg",
+      "octets": 798148,
+      "fichier_local": "visuels/apercu-FoodWeb.svg.png",
+      "type_copie": "aperçu Wikimedia demandé à 1280 px"
+    },
+    {
+      "id": "appareil-reproducteur-feminin",
+      "titre": "Appareil reproducteur féminin",
+      "classes": [
+        "4e"
+      ],
+      "auteur": "Gouvernement américain, vectorisation Pixelsquid",
+      "preparation": "Masquer les légendes anglaises",
+      "zones": [
+        {
+          "id": "ovaire",
+          "definition": "Il libère un ovocyte"
+        },
+        {
+          "id": "trompe",
+          "definition": "Elle conduit l’ovocyte vers l’utérus"
+        },
+        {
+          "id": "uterus",
+          "definition": "L’embryon s’y développe"
+        },
+        {
+          "id": "col",
+          "definition": "Il relie l’utérus au vagin"
+        },
+        {
+          "id": "vagin",
+          "definition": "Conduit entre le col et la vulve"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Illu_cervix.svg",
+      "licence": "PD-USGov",
+      "lien_licence": "https://commons.wikimedia.org/wiki/Template:PD-USGov",
+      "telechargement": "https://upload.wikimedia.org/wikipedia/commons/7/72/Illu_cervix.svg",
+      "octets": 186534,
+      "fichier_local": "visuels/Illu cervix.svg",
+      "type_copie": "original"
+    },
+    {
+      "id": "appareil-reproducteur-masculin",
+      "titre": "Appareil reproducteur masculin",
+      "classes": [
+        "4e"
+      ],
+      "auteur": "Indolences",
+      "preparation": "Masquer les légendes",
+      "zones": [
+        {
+          "id": "testicule",
+          "definition": "Il produit les spermatozoïdes"
+        },
+        {
+          "id": "prostate",
+          "definition": "Elle produit une partie du liquide du sperme"
+        },
+        {
+          "id": "uretre",
+          "definition": "Il conduit l’urine ou le sperme"
+        },
+        {
+          "id": "penis",
+          "definition": "Organe externe traversé par l’urètre"
+        },
+        {
+          "id": "vessie",
+          "definition": "Repère de l’appareil urinaire"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Male_pelvic_structures.svg",
+      "licence": "PD",
+      "lien_licence": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "telechargement": "https://upload.wikimedia.org/wikipedia/commons/c/cd/Male_pelvic_structures.svg",
+      "octets": 12767,
+      "fichier_local": "visuels/Male pelvic structures.svg",
+      "type_copie": "original"
+    },
+    {
+      "id": "structure-interne-terre",
+      "titre": "Structure interne de la Terre",
+      "classes": [
+        "5e",
+        "4e"
+      ],
+      "auteur": "USGS, vectorisation Anasofiapaixao",
+      "preparation": "Numéroté, contrôler la validation SVG",
+      "zones": [
+        {
+          "id": "croute",
+          "definition": "Couche rocheuse externe"
+        },
+        {
+          "id": "manteau",
+          "definition": "Couche rocheuse entourant le noyau"
+        },
+        {
+          "id": "noyau-externe",
+          "definition": "Il est liquide"
+        },
+        {
+          "id": "noyau-interne",
+          "definition": "Il est solide"
+        },
+        {
+          "id": "asthenosphere",
+          "definition": "Partie du manteau déformable sous les plaques"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Earth-cutaway-schematic-numbered.svg",
+      "licence": "PD",
+      "lien_licence": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "telechargement": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Earth-cutaway-schematic-numbered.svg",
+      "octets": 95572,
+      "fichier_local": "visuels/Earth-cutaway-schematic-numbered.svg",
+      "type_copie": "original"
+    },
+    {
+      "id": "villosite-intestinale",
+      "titre": "Intestin grêle et villosité",
+      "classes": [
+        "4e"
+      ],
+      "auteur": "すじにくシチュー",
+      "preparation": "Masquer les légendes japonaises",
+      "zones": [
+        {
+          "id": "intestin-grele",
+          "definition": "La plupart des nutriments y sont absorbés"
+        },
+        {
+          "id": "villosite",
+          "definition": "Elle augmente la surface d’absorption"
+        },
+        {
+          "id": "paroi",
+          "definition": "Les nutriments la traversent"
+        },
+        {
+          "id": "capillaires",
+          "definition": "Ils recueillent notamment les sucres simples"
+        },
+        {
+          "id": "vaisseau-lymphatique",
+          "definition": "Il recueille une grande partie des lipides"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Small_intestine_and_villus_jp.svg",
+      "licence": "CC0",
+      "lien_licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "telechargement": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Small_intestine_and_villus_jp.svg",
+      "octets": 301699,
+      "fichier_local": "visuels/apercu-Small intestine and villus jp.svg.png",
+      "type_copie": "aperçu Wikimedia demandé à 1280 px"
+    },
+    {
+      "id": "adn-chromosome-gene",
+      "titre": "De la cellule à l’ADN",
+      "classes": [
+        "3e"
+      ],
+      "auteur": "A.Spielhoff",
+      "preparation": "Masquer les légendes, vérifier le repère du gène",
+      "zones": [
+        {
+          "id": "cellule",
+          "definition": "Unité de base du vivant"
+        },
+        {
+          "id": "noyau",
+          "definition": "Il contient l’essentiel de l’ADN"
+        },
+        {
+          "id": "chromosome",
+          "definition": "ADN associé à des protéines"
+        },
+        {
+          "id": "adn",
+          "definition": "Molécule portant l’information génétique"
+        },
+        {
+          "id": "gene",
+          "definition": "Portion d’ADN portant une information"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Genetik-Chromosomen-DNA.svg",
+      "licence": "CC0",
+      "lien_licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "telechargement": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Genetik-Chromosomen-DNA.svg",
+      "octets": 398918,
+      "fichier_local": "visuels/apercu-Genetik-Chromosomen-DNA.svg.png",
+      "type_copie": "aperçu Wikimedia demandé à 1280 px"
+    },
+    {
+      "id": "caryotype-humain",
+      "titre": "Caryotype humain 46,XY",
+      "classes": [
+        "3e"
+      ],
+      "auteur": "Mikael Häggström et Niels Olson, d’après le NHGRI",
+      "preparation": "Numéroté",
+      "zones": [
+        {
+          "id": "paire-un",
+          "definition": "Les deux plus grands autosomes"
+        },
+        {
+          "id": "paire-vingt-et-un",
+          "definition": "Deux petits chromosomes"
+        },
+        {
+          "id": "chromosome-x",
+          "definition": "Le plus grand des deux chromosomes sexuels représentés"
+        },
+        {
+          "id": "chromosome-y",
+          "definition": "Plus petit que le X"
+        },
+        {
+          "id": "centromere",
+          "definition": "Zone resserrée du chromosome"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Human_karyotype.svg",
+      "licence": "PD-USGov",
+      "lien_licence": "https://commons.wikimedia.org/wiki/Template:PD-USGov",
+      "telechargement": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Human_karyotype.svg",
+      "octets": 78262,
+      "fichier_local": "visuels/apercu-Human karyotype.svg.png",
+      "type_copie": "aperçu Wikimedia demandé à 1280 px"
+    },
+    {
+      "id": "parente-vertebres",
+      "titre": "Parenté des vertébrés et pattes palmées",
+      "classes": [
+        "3e"
+      ],
+      "auteur": "Petter Bøckman",
+      "preparation": "Masquer les noms ciblés",
+      "zones": [
+        {
+          "id": "mammiferes",
+          "definition": "Branche comprenant les chauves-souris"
+        },
+        {
+          "id": "oiseaux",
+          "definition": "Vertébrés à plumes"
+        },
+        {
+          "id": "amphibiens",
+          "definition": "Groupe des grenouilles"
+        },
+        {
+          "id": "embranchement",
+          "definition": "Séparation de lignées"
+        },
+        {
+          "id": "pattes-palmees",
+          "definition": "Caractère apparu dans plusieurs lignées"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Vertebrate_Phylogeny_with_Webbed-Footed_Taxa_Highlighted.png",
+      "licence": "CC0",
+      "lien_licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "telechargement": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Vertebrate_Phylogeny_with_Webbed-Footed_Taxa_Highlighted.png",
+      "octets": 219889,
+      "fichier_local": "visuels/apercu-Vertebrate Phylogeny with Webbed-Footed Taxa Highlighted.png",
+      "type_copie": "aperçu Wikimedia demandé à 1280 px"
+    },
+    {
+      "id": "atome",
+      "titre": "Modèle de Bohr",
+      "classes": [
+        "3e"
+      ],
+      "auteur": "Super Rad!",
+      "preparation": "Muet, représentation simplifiée",
+      "zones": [
+        {
+          "id": "noyau",
+          "definition": "Partie centrale"
+        },
+        {
+          "id": "proton",
+          "definition": "Particule positive"
+        },
+        {
+          "id": "neutron",
+          "definition": "Particule sans charge"
+        },
+        {
+          "id": "electron",
+          "definition": "Particule négative"
+        },
+        {
+          "id": "couche",
+          "definition": "Niveau d’énergie dans ce modèle"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Bohr_Model.svg",
+      "licence": "PD",
+      "lien_licence": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "telechargement": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Bohr_Model.svg",
+      "octets": 45445,
+      "fichier_local": "visuels/Bohr Model.svg",
+      "type_copie": "original"
+    },
+    {
+      "id": "lentille-convergente",
+      "titre": "Trajet de la lumière",
+      "classes": [
+        "3e"
+      ],
+      "auteur": "Chetvorno",
+      "preparation": "Masquer L et F",
+      "zones": [
+        {
+          "id": "lentille",
+          "definition": "Elle fait converger les rayons parallèles"
+        },
+        {
+          "id": "rayons-incidents",
+          "definition": "Ils arrivent sur la lentille"
+        },
+        {
+          "id": "rayons-emergents",
+          "definition": "Ils ressortent en convergeant"
+        },
+        {
+          "id": "foyer",
+          "definition": "Point de rencontre"
+        },
+        {
+          "id": "rayon-central",
+          "definition": "Il continue tout droit"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Convex_lens_-_perfect.svg",
+      "licence": "CC0",
+      "lien_licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "telechargement": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Convex_lens_-_perfect.svg",
+      "octets": 90531,
+      "fichier_local": "visuels/apercu-Convex lens - perfect.svg.png",
+      "type_copie": "aperçu Wikimedia demandé à 1280 px"
+    },
+    {
+      "id": "france-regions",
+      "titre": "Régions métropolitaines",
+      "classes": [
+        "CM2",
+        "6e"
+      ],
+      "auteur": "AlexGarel et bayo",
+      "preparation": "Muet, limites régionales et départementales",
+      "zones": [
+        {
+          "id": "bretagne",
+          "definition": "À l’ouest"
+        },
+        {
+          "id": "normandie",
+          "definition": "Sur la Manche"
+        },
+        {
+          "id": "hauts-de-france",
+          "definition": "Près de la Belgique"
+        },
+        {
+          "id": "ile-de-france",
+          "definition": "Autour de Paris"
+        },
+        {
+          "id": "grand-est",
+          "definition": "Au nord-est"
+        },
+        {
+          "id": "nouvelle-aquitaine",
+          "definition": "Au sud-ouest"
+        },
+        {
+          "id": "occitanie",
+          "definition": "Entre Pyrénées et Méditerranée"
+        },
+        {
+          "id": "auvergne-rhone-alpes",
+          "definition": "Région de Lyon"
+        },
+        {
+          "id": "provence-alpes-cote-d-azur",
+          "definition": "Région de Nice et Marseille"
+        },
+        {
+          "id": "corse",
+          "definition": "Île méditerranéenne"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:D%C3%A9partements_et_r%C3%A9gions_de_France_2016.svg",
+      "licence": "CC0",
+      "lien_licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "telechargement": "https://upload.wikimedia.org/wikipedia/commons/7/74/D%C3%A9partements_et_r%C3%A9gions_de_France_2016.svg",
+      "octets": 231068,
+      "fichier_local": "visuels/Départements et régions de France 2016.svg",
+      "type_copie": "original"
+    },
+    {
+      "id": "france-departements",
+      "titre": "Départements métropolitains",
+      "classes": [
+        "CM2",
+        "6e"
+      ],
+      "auteur": "AlexGarel et bayo",
+      "preparation": "Muet, même fichier que les régions",
+      "zones": [
+        {
+          "id": "alpes-maritimes",
+          "definition": "Département de Nice"
+        },
+        {
+          "id": "bouches-du-rhone",
+          "definition": "Département de Marseille"
+        },
+        {
+          "id": "finistere",
+          "definition": "Pointe ouest de la Bretagne"
+        },
+        {
+          "id": "gironde",
+          "definition": "Département de Bordeaux"
+        },
+        {
+          "id": "nord",
+          "definition": "Département de Lille"
+        },
+        {
+          "id": "bas-rhin",
+          "definition": "Département de Strasbourg"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:D%C3%A9partements_et_r%C3%A9gions_de_France_2016.svg",
+      "licence": "CC0",
+      "lien_licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "telechargement": "https://upload.wikimedia.org/wikipedia/commons/7/74/D%C3%A9partements_et_r%C3%A9gions_de_France_2016.svg",
+      "octets": 231068,
+      "fichier_local": "visuels/Départements et régions de France 2016.svg",
+      "type_copie": "original"
+    },
+    {
+      "id": "france-outre-mer",
+      "titre": "Territoires français d’outre-mer",
+      "classes": [
+        "CM2",
+        "6e"
+      ],
+      "auteur": "Unpocoloco",
+      "preparation": "Masquer les repères, utiliser pour la localisation uniquement",
+      "zones": [
+        {
+          "id": "guadeloupe",
+          "definition": "Petites Antilles"
+        },
+        {
+          "id": "martinique",
+          "definition": "Au sud de la Guadeloupe"
+        },
+        {
+          "id": "guyane",
+          "definition": "Nord-est de l’Amérique du Sud"
+        },
+        {
+          "id": "reunion",
+          "definition": "À l’est de Madagascar"
+        },
+        {
+          "id": "mayotte",
+          "definition": "Archipel des Comores"
+        },
+        {
+          "id": "nouvelle-caledonie",
+          "definition": "À l’est de l’Australie"
+        },
+        {
+          "id": "polynesie-francaise",
+          "definition": "Archipels du Pacifique Sud"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:France-outre-mer.PNG",
+      "licence": "PD",
+      "lien_licence": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "telechargement": "https://upload.wikimedia.org/wikipedia/commons/4/49/France-outre-mer.PNG",
+      "octets": 185038,
+      "fichier_local": "visuels/apercu-France-outre-mer.PNG",
+      "type_copie": "aperçu Wikimedia demandé à 1280 px"
+    },
+    {
+      "id": "europe-pays",
+      "titre": "Pays d’Europe",
+      "classes": [
+        "CM2",
+        "6e"
+      ],
+      "auteur": "Radosław Botev, d’après Demis",
+      "preparation": "Muet, fond ancien, limiter aux frontières stables",
+      "zones": [
+        {
+          "id": "france",
+          "definition": "Ouest de l’Europe"
+        },
+        {
+          "id": "espagne",
+          "definition": "Péninsule Ibérique"
+        },
+        {
+          "id": "portugal",
+          "definition": "À l’ouest de l’Espagne"
+        },
+        {
+          "id": "italie",
+          "definition": "Péninsule en botte"
+        },
+        {
+          "id": "allemagne",
+          "definition": "Entre France et Pologne"
+        },
+        {
+          "id": "pologne",
+          "definition": "À l’est de l’Allemagne"
+        },
+        {
+          "id": "norvege",
+          "definition": "Ouest de la Scandinavie"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Europe_blank_map.svg",
+      "licence": "PD",
+      "lien_licence": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "telechargement": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Europe_blank_map.svg",
+      "octets": 452743,
+      "fichier_local": "visuels/Europe blank map.svg",
+      "type_copie": "original"
+    },
+    {
+      "id": "union-europeenne",
+      "titre": "États membres de l’UE",
+      "classes": [
+        "CM2",
+        "6e"
+      ],
+      "auteur": "Kolja21",
+      "preparation": "Neutraliser la couleur des candidats et vérifier les 27 aplats",
+      "zones": [
+        {
+          "id": "france",
+          "definition": "État fondateur"
+        },
+        {
+          "id": "allemagne",
+          "definition": "À l’est de la France"
+        },
+        {
+          "id": "espagne",
+          "definition": "Dans la péninsule Ibérique"
+        },
+        {
+          "id": "italie",
+          "definition": "Pays fondateur"
+        },
+        {
+          "id": "pologne",
+          "definition": "Membre depuis 2004"
+        },
+        {
+          "id": "suede",
+          "definition": "Dans la péninsule Scandinave"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:EU-candidate_countries_map.svg",
+      "licence": "CC0",
+      "lien_licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "telechargement": "https://upload.wikimedia.org/wikipedia/commons/2/2e/EU-candidate_countries_map.svg",
+      "octets": 293042,
+      "fichier_local": "visuels/apercu-EU-candidate countries map.svg.png",
+      "type_copie": "aperçu Wikimedia demandé à 1280 px"
+    },
+    {
+      "id": "continents-oceans",
+      "titre": "Continents et océans",
+      "classes": [
+        "CM1",
+        "CM2",
+        "6e"
+      ],
+      "auteur": "פרוגנתודון, d’après la NASA",
+      "preparation": "Muet, équirectangulaire",
+      "zones": [
+        {
+          "id": "afrique",
+          "definition": "De part et d’autre de l’équateur"
+        },
+        {
+          "id": "amerique",
+          "definition": "Entre Pacifique et Atlantique"
+        },
+        {
+          "id": "antarctique",
+          "definition": "Autour du pôle Sud"
+        },
+        {
+          "id": "asie",
+          "definition": "Continent le plus vaste"
+        },
+        {
+          "id": "europe",
+          "definition": "À l’ouest de l’Asie"
+        },
+        {
+          "id": "oceanie",
+          "definition": "Australie et îles du Pacifique"
+        },
+        {
+          "id": "pacifique",
+          "definition": "Plus vaste océan"
+        },
+        {
+          "id": "atlantique",
+          "definition": "Entre l’Amérique et l’Europe-Afrique"
+        },
+        {
+          "id": "indien",
+          "definition": "Entre Afrique, Asie et Australie"
+        },
+        {
+          "id": "arctique",
+          "definition": "Autour du pôle Nord"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Blankmap.svg",
+      "licence": "CC0",
+      "lien_licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "telechargement": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Blankmap.svg",
+      "octets": 3887309,
+      "fichier_local": "visuels/Blankmap.svg",
+      "type_copie": "original"
+    },
+    {
+      "id": "reperes-planisphere",
+      "titre": "Planisphère avec équateur",
+      "classes": [
+        "CM2",
+        "6e"
+      ],
+      "auteur": "Dérivé de BlankMap-World.svg, ajout de Nakor",
+      "preparation": "Partiel, ajouter les tropiques et Greenwich",
+      "zones": [
+        {
+          "id": "equateur",
+          "definition": "Latitude zéro"
+        },
+        {
+          "id": "cancer",
+          "definition": "Environ 23,4° nord"
+        },
+        {
+          "id": "capricorne",
+          "definition": "Environ 23,4° sud"
+        },
+        {
+          "id": "greenwich",
+          "definition": "Longitude zéro"
+        },
+        {
+          "id": "hemisphere-nord",
+          "definition": "Au nord de l’équateur"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:BlankMap-World-with-Equator.svg",
+      "licence": "PD",
+      "lien_licence": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "telechargement": "https://upload.wikimedia.org/wikipedia/commons/9/95/BlankMap-World-with-Equator.svg",
+      "octets": 1153350,
+      "fichier_local": "visuels/BlankMap-World-with-Equator.svg",
+      "type_copie": "original"
+    },
+    {
+      "id": "zones-climatiques",
+      "titre": "Bandes de latitude",
+      "classes": [
+        "CM2",
+        "6e"
+      ],
+      "auteur": "HorsePunchKid, d’après la CIA",
+      "preparation": "Bandes tempérées mises en évidence, SVG à nettoyer",
+      "zones": [
+        {
+          "id": "polaire-nord",
+          "definition": "Du cercle arctique au pôle Nord"
+        },
+        {
+          "id": "temperee-nord",
+          "definition": "Entre Cancer et cercle arctique"
+        },
+        {
+          "id": "intertropicale",
+          "definition": "Entre les tropiques"
+        },
+        {
+          "id": "temperee-sud",
+          "definition": "Entre Capricorne et cercle antarctique"
+        },
+        {
+          "id": "polaire-sud",
+          "definition": "Du cercle antarctique au pôle Sud"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:World_map_temperate.svg",
+      "licence": "PD",
+      "lien_licence": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "telechargement": "https://upload.wikimedia.org/wikipedia/commons/0/0d/World_map_temperate.svg",
+      "octets": 270786,
+      "fichier_local": "visuels/apercu-World map temperate.svg.png",
+      "type_copie": "aperçu Wikimedia demandé à 1280 px"
+    },
+    {
+      "id": "fleuve-bassin-versant",
+      "titre": "Bassin versant",
+      "classes": [
+        "CM1",
+        "CM2",
+        "6e"
+      ],
+      "auteur": "Benjamin D. Esham, d’après le National Atlas",
+      "preparation": "Muet, sans delta identifié",
+      "zones": [
+        {
+          "id": "bassin",
+          "definition": "Territoire dont l’eau converge vers une sortie"
+        },
+        {
+          "id": "limite",
+          "definition": "Partage entre deux bassins"
+        },
+        {
+          "id": "cours-principal",
+          "definition": "Il reçoit les affluents"
+        },
+        {
+          "id": "affluent",
+          "definition": "Cours d’eau qui rejoint un autre"
+        },
+        {
+          "id": "confluence",
+          "definition": "Jonction de deux cours"
+        },
+        {
+          "id": "exutoire",
+          "definition": "Sortie de l’eau du bassin"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Drainage_basin.svg",
+      "licence": "PD",
+      "lien_licence": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "telechargement": "https://upload.wikimedia.org/wikipedia/commons/0/00/Drainage_basin.svg",
+      "octets": 238574,
+      "fichier_local": "visuels/apercu-Drainage basin.svg.png",
+      "type_copie": "aperçu Wikimedia demandé à 1280 px"
+    },
+    {
+      "id": "littoral-cote-basse",
+      "titre": "Littoral, côte basse",
+      "classes": [
+        "CM1",
+        "CM2",
+        "6e"
+      ],
+      "auteur": "Salino01",
+      "preparation": "Partiel, coupe de côte basse",
+      "zones": [
+        {
+          "id": "littoral",
+          "definition": "Zone de contact terre-mer"
+        },
+        {
+          "id": "plage",
+          "definition": "Accumulation de sable ou de galets"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Flachk%C3%BCste_%28Schema%29.svg",
+      "licence": "PD",
+      "lien_licence": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "telechargement": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Flachk%C3%BCste_%28Schema%29.svg",
+      "octets": 48740,
+      "fichier_local": "visuels/apercu-Flachküste (Schema).svg.png",
+      "type_copie": "aperçu Wikimedia demandé à 1280 px"
+    },
+    {
+      "id": "littoral-cote-falaise",
+      "titre": "Littoral, côte à falaise",
+      "classes": [
+        "CM1",
+        "CM2",
+        "6e"
+      ],
+      "auteur": "Salino01",
+      "preparation": "Partiel, coupe de falaise",
+      "zones": [
+        {
+          "id": "falaise",
+          "definition": "Pente côtière forte"
+        },
+        {
+          "id": "mer",
+          "definition": "Eau qui borde la côte"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Steilk%C3%BCste_%28Schema%29.svg",
+      "licence": "PD",
+      "lien_licence": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "telechargement": "https://upload.wikimedia.org/wikipedia/commons/0/04/Steilk%C3%BCste_%28Schema%29.svg",
+      "octets": 72264,
+      "fichier_local": "visuels/apercu-Steilküste (Schema).svg.png",
+      "type_copie": "aperçu Wikimedia demandé à 1280 px"
+    },
+    {
+      "id": "gaule-empire-romain",
+      "titre": "La Gaule dans l’Empire sous Trajan",
+      "classes": [
+        "CM1",
+        "6e"
+      ],
+      "auteur": "Joyfulmapper",
+      "preparation": "Empire en vert, volet Gaule préromaine absent",
+      "zones": [
+        {
+          "id": "gaule",
+          "definition": "Au nord des Pyrénées"
+        },
+        {
+          "id": "italie",
+          "definition": "Péninsule de Rome"
+        },
+        {
+          "id": "bretagne-romaine",
+          "definition": "Partie romaine de la Grande-Bretagne"
+        },
+        {
+          "id": "egypte",
+          "definition": "Province le long du Nil"
+        },
+        {
+          "id": "mediterranee",
+          "definition": "Mer autour de laquelle s’étend l’Empire"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Map_of_the_Roman_Empire_during_Trajan.png",
+      "licence": "CC0",
+      "lien_licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "telechargement": "https://upload.wikimedia.org/wikipedia/commons/2/24/Map_of_the_Roman_Empire_during_Trajan.png",
+      "octets": 481655,
+      "fichier_local": "visuels/apercu-Map of the Roman Empire during Trajan.png",
+      "type_copie": "aperçu Wikimedia demandé à 1280 px"
+    },
+    {
+      "id": "empire-charlemagne",
+      "titre": "Empire carolingien en 814",
+      "classes": [
+        "CM1",
+        "5e"
+      ],
+      "auteur": "Cattette",
+      "preparation": "Carte détaillée à recadrer",
+      "zones": [
+        {
+          "id": "empire",
+          "definition": "Une grande partie de l’Europe occidentale"
+        },
+        {
+          "id": "aix-la-chapelle",
+          "definition": "Résidence principale"
+        },
+        {
+          "id": "saxe",
+          "definition": "Région conquise à l’est"
+        },
+        {
+          "id": "lombardie",
+          "definition": "Territoire conquis au nord de l’Italie"
+        },
+        {
+          "id": "pyrenees",
+          "definition": "Chaîne au sud-ouest"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:FRK-814.png",
+      "licence": "CC BY 4.0",
+      "lien_licence": "https://creativecommons.org/licenses/by/4.0/",
+      "telechargement": "https://upload.wikimedia.org/wikipedia/commons/4/4f/FRK-814.png",
+      "octets": 2108819,
+      "fichier_local": "visuels/apercu-FRK-814.png",
+      "type_copie": "aperçu Wikimedia demandé à 1280 px"
+    },
+    {
+      "id": "empires-coloniaux-1914",
+      "titre": "Empires coloniaux vers 1914",
+      "classes": [
+        "4e",
+        "3e"
+      ],
+      "auteur": "Autochrome8",
+      "preparation": "Carte en couleurs à recadrer par continent",
+      "zones": [
+        {
+          "id": "inde-britannique",
+          "definition": "Sous domination britannique"
+        },
+        {
+          "id": "indochine",
+          "definition": "Sous administration française"
+        },
+        {
+          "id": "congo-belge",
+          "definition": "Colonie belge"
+        },
+        {
+          "id": "madagascar",
+          "definition": "Sous domination française"
+        },
+        {
+          "id": "indes-neerlandaises",
+          "definition": "Correspondent largement à l’actuelle Indonésie"
+        },
+        {
+          "id": "afrique-orientale-allemande",
+          "definition": "Englobait notamment le Tanganyika"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Empires_in_the_World_Prior_to_the_Outbreak_of_World_War_I.png",
+      "licence": "CC0",
+      "lien_licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "telechargement": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Empires_in_the_World_Prior_to_the_Outbreak_of_World_War_I.png",
+      "octets": 395882,
+      "fichier_local": "visuels/apercu-Empires in the World Prior to the Outbreak of World War I.png",
+      "type_copie": "aperçu Wikimedia demandé à 1280 px"
+    },
+    {
+      "id": "chateau-fort",
+      "titre": "Château de Pierrefonds",
+      "classes": [
+        "CM1",
+        "CM2",
+        "5e"
+      ],
+      "auteur": "D’après Eugène Viollet-le-Duc",
+      "preparation": "Plan ancien, pont-levis et douves non retenus",
+      "zones": [
+        {
+          "id": "enceinte",
+          "definition": "Murs qui entourent le château"
+        },
+        {
+          "id": "courtine",
+          "definition": "Mur entre deux tours"
+        },
+        {
+          "id": "tour-angle",
+          "definition": "Tour à un angle"
+        },
+        {
+          "id": "cour",
+          "definition": "Espace intérieur ouvert"
+        },
+        {
+          "id": "entree",
+          "definition": "Passage d’accès"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_de_Pierrefonds_-_plan.png",
+      "licence": "PD",
+      "lien_licence": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "telechargement": "https://upload.wikimedia.org/wikipedia/commons/5/52/Ch%C3%A2teau_de_Pierrefonds_-_plan.png",
+      "octets": 1913839,
+      "fichier_local": "visuels/Château de Pierrefonds - plan.png",
+      "type_copie": "original"
+    },
+    {
+      "id": "domus-pompei",
+      "titre": "Maison de Popidius Secundus",
+      "classes": [
+        "6e"
+      ],
+      "auteur": "Johannes Overbeck et August Mau",
+      "preparation": "Plan à recadrer, vérifier les pièces sur le dessin",
+      "zones": [
+        {
+          "id": "entree",
+          "definition": "La rue rejoint la maison"
+        },
+        {
+          "id": "atrium",
+          "definition": "Espace central avant"
+        },
+        {
+          "id": "impluvium",
+          "definition": "Bassin d’eau de pluie"
+        },
+        {
+          "id": "peristyle",
+          "definition": "Cour entourée de colonnes"
+        },
+        {
+          "id": "pieces",
+          "definition": "Espaces latéraux"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Plans_of_House_of_Popidius_Secundus_in_Pompeii_by_Johannes_Overbeck_and_August_Mau_%281884%29.png",
+      "licence": "PD-Art",
+      "lien_licence": "https://commons.wikimedia.org/wiki/Template:PD-Art",
+      "telechargement": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Plans_of_House_of_Popidius_Secundus_in_Pompeii_by_Johannes_Overbeck_and_August_Mau_%281884%29.png",
+      "octets": 3009641,
+      "fichier_local": "visuels/apercu-Plans of House of Popidius Secundus in Pompeii by Johannes Overbeck and August Mau (1884).png",
+      "type_copie": "aperçu Wikimedia demandé à 1280 px"
+    },
+    {
+      "id": "pyramide-kheops",
+      "titre": "Pyramide de Khéops en coupe",
+      "classes": [
+        "6e"
+      ],
+      "auteur": "Franck Monnier, retouche GDK",
+      "preparation": "Masquer les indications",
+      "zones": [
+        {
+          "id": "entree",
+          "definition": "Accès d’origine"
+        },
+        {
+          "id": "couloir-descendant",
+          "definition": "Il s’enfonce vers la chambre souterraine"
+        },
+        {
+          "id": "chambre-souterraine",
+          "definition": "Creusée dans la roche"
+        },
+        {
+          "id": "grande-galerie",
+          "definition": "Haut passage montant"
+        },
+        {
+          "id": "chambre-reine",
+          "definition": "Sous la chambre du roi"
+        },
+        {
+          "id": "chambre-roi",
+          "definition": "Contient un sarcophage de granite"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Cheops-Pyramide.png",
+      "licence": "PD",
+      "lien_licence": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "telechargement": "https://upload.wikimedia.org/wikipedia/commons/6/60/Cheops-Pyramide.png",
+      "octets": 437070,
+      "fichier_local": "visuels/Cheops-Pyramide.png",
+      "type_copie": "original"
+    },
+    {
+      "id": "parthenon",
+      "titre": "Parthénon, plan du temple",
+      "classes": [
+        "6e"
+      ],
+      "auteur": "Argento",
+      "preparation": "Muet",
+      "zones": [
+        {
+          "id": "colonnade",
+          "definition": "Colonnes entourant le temple"
+        },
+        {
+          "id": "entree-est",
+          "definition": "Accès principal"
+        },
+        {
+          "id": "pronaos",
+          "definition": "Vestibule"
+        },
+        {
+          "id": "naos",
+          "definition": "Salle de la statue d’Athéna"
+        },
+        {
+          "id": "salle-ouest",
+          "definition": "Pièce accessible depuis l’ouest"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Parthenon-top-view.svg",
+      "licence": "PD",
+      "lien_licence": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "telechargement": "https://upload.wikimedia.org/wikipedia/commons/2/21/Parthenon-top-view.svg",
+      "octets": 26067,
+      "fichier_local": "visuels/Parthenon-top-view.svg",
+      "type_copie": "original"
+    },
+    {
+      "id": "amphitheatre-romain",
+      "titre": "Colisée en coupe",
+      "classes": [
+        "6e"
+      ],
+      "auteur": "Ningyou",
+      "preparation": "Muet",
+      "zones": [
+        {
+          "id": "facade",
+          "definition": "Extérieur du monument"
+        },
+        {
+          "id": "arcades",
+          "definition": "Ouvertures en arc"
+        },
+        {
+          "id": "gradins",
+          "definition": "Places des spectateurs"
+        },
+        {
+          "id": "galerie",
+          "definition": "Passage intérieur"
+        },
+        {
+          "id": "partie-haute",
+          "definition": "Niveau supérieur"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Colosseum-profile-plain.png",
+      "licence": "PD",
+      "lien_licence": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "telechargement": "https://upload.wikimedia.org/wikipedia/commons/5/50/Colosseum-profile-plain.png",
+      "octets": 96795,
+      "fichier_local": "visuels/Colosseum-profile-plain.png",
+      "type_copie": "original"
+    },
+    {
+      "id": "royaume-uni",
+      "titre": "Royaume-Uni, nations et capitales",
+      "classes": [
+        "CM2",
+        "6e",
+        "5e"
+      ],
+      "auteur": "Cnbrb",
+      "preparation": "Fond muet, limites internes et capitales à ajouter",
+      "zones": [
+        {
+          "id": "england",
+          "definition": "Sud de la Grande-Bretagne"
+        },
+        {
+          "id": "scotland",
+          "definition": "Nord"
+        },
+        {
+          "id": "wales",
+          "definition": "À l’ouest de l’Angleterre"
+        },
+        {
+          "id": "northern-ireland",
+          "definition": "Nord-est de l’île d’Irlande"
+        },
+        {
+          "id": "london",
+          "definition": "Capitale du Royaume-Uni"
+        },
+        {
+          "id": "edinburgh",
+          "definition": "Capitale de l’Écosse"
+        },
+        {
+          "id": "cardiff",
+          "definition": "Capitale du pays de Galles"
+        },
+        {
+          "id": "belfast",
+          "definition": "Capitale de l’Irlande du Nord"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:United_Kingdom_in_the_British_Isles.svg",
+      "licence": "PD",
+      "lien_licence": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "telechargement": "https://upload.wikimedia.org/wikipedia/commons/b/b4/United_Kingdom_in_the_British_Isles.svg",
+      "octets": 326647,
+      "fichier_local": "visuels/apercu-United Kingdom in the British Isles.svg.png",
+      "type_copie": "aperçu Wikimedia demandé à 1280 px"
+    },
+    {
+      "id": "etats-unis-etats",
+      "titre": "États des États-Unis",
+      "classes": [
+        "CM2",
+        "6e",
+        "5e"
+      ],
+      "auteur": "Koavf, d’après Tschuy, Fortuynist et Ctjf83",
+      "preparation": "Muet",
+      "zones": [
+        {
+          "id": "californie",
+          "definition": "Côte pacifique"
+        },
+        {
+          "id": "texas",
+          "definition": "Au sud, frontière mexicaine"
+        },
+        {
+          "id": "floride",
+          "definition": "Péninsule du sud-est"
+        },
+        {
+          "id": "new-york",
+          "definition": "Au nord-est, frontière canadienne"
+        },
+        {
+          "id": "alaska",
+          "definition": "Nord-ouest de l’Amérique du Nord"
+        },
+        {
+          "id": "hawaii",
+          "definition": "Archipel du Pacifique"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:United_States_of_America.svg",
+      "licence": "CC0",
+      "lien_licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "telechargement": "https://upload.wikimedia.org/wikipedia/commons/9/97/United_States_of_America.svg",
+      "octets": 94018,
+      "fichier_local": "visuels/apercu-United States of America.svg.png",
+      "type_copie": "aperçu Wikimedia demandé à 1280 px"
+    },
+    {
+      "id": "drapeau-royaume-uni",
+      "titre": "Union Jack",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2",
+        "6e"
+      ],
+      "auteur": "Dessin officiel britannique",
+      "preparation": "Muet",
+      "zones": [
+        {
+          "id": "union-jack",
+          "definition": "Drapeau du Royaume-Uni"
+        },
+        {
+          "id": "croix-centrale",
+          "definition": "Croix de saint Georges"
+        },
+        {
+          "id": "diagonales-blanches",
+          "definition": "Croix de saint André"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Flag_of_the_United_Kingdom_%283-5%29.svg",
+      "licence": "PD",
+      "lien_licence": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "telechargement": "https://upload.wikimedia.org/wikipedia/commons/8/83/Flag_of_the_United_Kingdom_%283-5%29.svg",
+      "octets": 477,
+      "fichier_local": "visuels/Flag of the United Kingdom (3-5).svg",
+      "type_copie": "original"
+    },
+    {
+      "id": "drapeau-etats-unis",
+      "titre": "Drapeau américain",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2",
+        "6e"
+      ],
+      "auteur": "Dessin officiel américain",
+      "preparation": "Muet",
+      "zones": [
+        {
+          "id": "etoiles",
+          "definition": "Les 50 étoiles représentent les États"
+        },
+        {
+          "id": "bandes",
+          "definition": "Les 13 bandes représentent les colonies d’origine"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Flag_of_the_United_States.svg",
+      "licence": "PD",
+      "lien_licence": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "telechargement": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Flag_of_the_United_States.svg",
+      "octets": 823,
+      "fichier_local": "visuels/Flag of the United States.svg",
+      "type_copie": "original"
+    },
+    {
+      "id": "instrument-violon",
+      "titre": "Cordes : violon",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2",
+        "6e"
+      ],
+      "auteur": "ArtFavor",
+      "preparation": "Muet",
+      "zones": [
+        {
+          "id": "violon",
+          "definition": "L’archet fait vibrer les cordes"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Violin_01.svg",
+      "licence": "CC0",
+      "lien_licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "telechargement": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Violin_01.svg",
+      "octets": 93029,
+      "fichier_local": "visuels/apercu-Violin 01.svg.png",
+      "type_copie": "aperçu Wikimedia demandé à 960 px"
+    },
+    {
+      "id": "instrument-clarinette",
+      "titre": "Bois : clarinette",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2",
+        "6e"
+      ],
+      "auteur": "Юрій Булка",
+      "preparation": "Numéroté",
+      "zones": [
+        {
+          "id": "clarinette",
+          "definition": "Le souffle fait vibrer une anche"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Clarinet_diagram.svg",
+      "licence": "CC0",
+      "lien_licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "telechargement": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Clarinet_diagram.svg",
+      "octets": 42336,
+      "fichier_local": "visuels/Clarinet diagram.svg",
+      "type_copie": "original"
+    },
+    {
+      "id": "instrument-trompette",
+      "titre": "Cuivres : trompette",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2",
+        "6e"
+      ],
+      "auteur": "ArtFavor",
+      "preparation": "Muet",
+      "zones": [
+        {
+          "id": "trompette",
+          "definition": "Les lèvres vibrent dans l’embouchure"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Trumpet01.svg",
+      "licence": "CC0",
+      "lien_licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "telechargement": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Trumpet01.svg",
+      "octets": 111639,
+      "fichier_local": "visuels/apercu-Trumpet01.svg.png",
+      "type_copie": "aperçu Wikimedia demandé à 1280 px"
+    },
+    {
+      "id": "instrument-timbale",
+      "titre": "Percussions : timbale",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2",
+        "6e"
+      ],
+      "auteur": "ArtFavor",
+      "preparation": "Muet",
+      "zones": [
+        {
+          "id": "timbale",
+          "definition": "Une mailloche frappe la membrane"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Timpanni.svg",
+      "licence": "CC0",
+      "lien_licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "telechargement": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Timpanni.svg",
+      "octets": 183224,
+      "fichier_local": "visuels/apercu-Timpanni.svg.png",
+      "type_copie": "aperçu Wikimedia demandé à 1280 px"
+    },
+    {
+      "id": "disposition-orchestre",
+      "titre": "Orchestre symphonique",
+      "classes": [
+        "CM1",
+        "CM2",
+        "6e"
+      ],
+      "auteur": "Uriel64",
+      "preparation": "Masquer les légendes allemandes",
+      "zones": [
+        {
+          "id": "premiers-violons",
+          "definition": "Devant à gauche dans ce plan"
+        },
+        {
+          "id": "violoncelles",
+          "definition": "Groupe de cordes graves"
+        },
+        {
+          "id": "bois",
+          "definition": "Derrière les cordes"
+        },
+        {
+          "id": "cuivres",
+          "definition": "Derrière les bois"
+        },
+        {
+          "id": "percussions",
+          "definition": "Au fond"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Orchester.svg",
+      "licence": "CC0",
+      "lien_licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "telechargement": "https://upload.wikimedia.org/wikipedia/commons/9/96/Orchester.svg",
+      "octets": 17617,
+      "fichier_local": "visuels/Orchester.svg",
+      "type_copie": "original"
+    },
+    {
+      "id": "clavier-piano",
+      "titre": "Clavier sur une octave",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2",
+        "6e"
+      ],
+      "auteur": "Cdang",
+      "preparation": "Recadrer une octave, masquer la notation",
+      "zones": [
+        {
+          "id": "do",
+          "definition": "Avant les deux noires"
+        },
+        {
+          "id": "re",
+          "definition": "Entre les deux noires"
+        },
+        {
+          "id": "mi",
+          "definition": "Après les deux noires"
+        },
+        {
+          "id": "fa",
+          "definition": "Avant les trois noires"
+        },
+        {
+          "id": "sol",
+          "definition": "Entre les deux premières des trois noires"
+        },
+        {
+          "id": "la",
+          "definition": "Entre les deux dernières des trois noires"
+        },
+        {
+          "id": "si",
+          "definition": "Après les trois noires"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Clavier_piano_et_octaves.svg",
+      "licence": "CC0",
+      "lien_licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "telechargement": "https://upload.wikimedia.org/wikipedia/commons/0/00/Clavier_piano_et_octaves.svg",
+      "octets": 185086,
+      "fichier_local": "visuels/Clavier piano et octaves.svg",
+      "type_copie": "original"
+    },
+    {
+      "id": "symbole-drapeau-france",
+      "titre": "Drapeau tricolore",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2",
+        "6e"
+      ],
+      "auteur": "Dessin national français",
+      "preparation": "Muet",
+      "zones": [
+        {
+          "id": "bleu",
+          "definition": "Bande côté hampe"
+        },
+        {
+          "id": "blanc",
+          "definition": "Bande centrale"
+        },
+        {
+          "id": "rouge",
+          "definition": "Bande extérieure"
+        }
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Flag_of_France.svg",
+      "licence": "PD",
+      "lien_licence": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "telechargement": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Flag_of_France.svg",
+      "octets": 193,
+      "fichier_local": "visuels/Flag of France.svg",
+      "type_copie": "original"
+    }
+  ],
+  "complements": [
+    {
+      "id": "mosaique-alexandre",
+      "titre": "Mosaïque d’Alexandre",
+      "auteur": "Auteur inconnu, vers 100 av. J.-C.",
+      "notes": "Alexandre, Darius, char, cheval, lances. Petite image.",
+      "source": "https://commons.wikimedia.org/wiki/File:Alexmosaic.jpg",
+      "licence": "PD",
+      "lien_licence": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "telechargement": "https://upload.wikimedia.org/wikipedia/commons/9/97/Alexmosaic.jpg",
+      "octets": 57317,
+      "fichier_local": "visuels/Alexmosaic.jpg",
+      "type_copie": "original"
+    },
+    {
+      "id": "evangiles-lindisfarne",
+      "titre": "Évangiles de Lindisfarne",
+      "auteur": "Attribué à Eadfrith de Lindisfarne, vers 700",
+      "notes": "Croix, bordure, entrelacs, motifs, symétrie.",
+      "source": "https://commons.wikimedia.org/wiki/File:F26v.jpg",
+      "licence": "PD-Art",
+      "lien_licence": "https://commons.wikimedia.org/wiki/Template:PD-Art",
+      "telechargement": "https://upload.wikimedia.org/wikipedia/commons/1/16/F26v.jpg",
+      "octets": 640357,
+      "fichier_local": "visuels/apercu-F26v.jpg",
+      "type_copie": "aperçu Wikimedia demandé à 1280 px"
+    },
+    {
+      "id": "tapisserie-bayeux",
+      "titre": "Tapisserie de Bayeux, scène 39",
+      "auteur": "Atelier inconnu, fin du XIe siècle",
+      "notes": "Scène centrale, inscription latine, bordure haute, bordure basse, motifs.",
+      "source": "https://commons.wikimedia.org/wiki/File:BayeuxTapestry39.jpg",
+      "licence": "PD-Art",
+      "lien_licence": "https://commons.wikimedia.org/wiki/Template:PD-Art",
+      "telechargement": "https://upload.wikimedia.org/wikipedia/commons/f/f9/BayeuxTapestry39.jpg",
+      "octets": 244242,
+      "fichier_local": "visuels/apercu-BayeuxTapestry39.jpg",
+      "type_copie": "aperçu Wikimedia demandé à 1280 px"
+    },
+    {
+      "id": "la-joconde",
+      "titre": "La Joconde",
+      "auteur": "Léonard de Vinci, début du XVIe siècle",
+      "notes": "Visage, mains, voile, paysage, chemin.",
+      "source": "https://commons.wikimedia.org/wiki/File:Mona_Lisa.jpg",
+      "licence": "PD-Art",
+      "lien_licence": "https://commons.wikimedia.org/wiki/Template:PD-Art",
+      "telechargement": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Mona_Lisa.jpg",
+      "octets": 3506068,
+      "fichier_local": "visuels/Mona Lisa.jpg",
+      "type_copie": "original"
+    },
+    {
+      "id": "ecole-athenes",
+      "titre": "L’École d’Athènes",
+      "auteur": "Raphaël, 1509–1511",
+      "notes": "Platon, Aristote, escalier, voûtes, point de fuite. Petite image.",
+      "source": "https://commons.wikimedia.org/wiki/File:The_School_of_Athens_by_Raphael.jpg",
+      "licence": "PD-Art",
+      "lien_licence": "https://commons.wikimedia.org/wiki/Template:PD-Art",
+      "telechargement": "https://upload.wikimedia.org/wikipedia/commons/c/c6/The_School_of_Athens_by_Raphael.jpg",
+      "octets": 397628,
+      "fichier_local": "visuels/apercu-The School of Athens by Raphael.jpg",
+      "type_copie": "aperçu Wikimedia demandé à 1280 px"
+    },
+    {
+      "id": "serment-jeu-de-paume",
+      "titre": "Le Serment du Jeu de paume",
+      "auteur": "Jacques-Louis David, 1791",
+      "notes": "Orateur, bras levés, fenêtres, assemblée, spectateurs.",
+      "source": "https://commons.wikimedia.org/wiki/File:Serment_du_Jeu_de_Paume_-_Jacques-Louis_David.jpg",
+      "licence": "PD",
+      "lien_licence": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "telechargement": "https://upload.wikimedia.org/wikipedia/commons/8/87/Serment_du_Jeu_de_Paume_-_Jacques-Louis_David.jpg",
+      "octets": 350123,
+      "fichier_local": "visuels/apercu-Serment du Jeu de Paume - Jacques-Louis David.jpg",
+      "type_copie": "aperçu Wikimedia demandé à 1280 px"
+    },
+    {
+      "id": "mort-de-marat",
+      "titre": "La Mort de Marat",
+      "auteur": "Jacques-Louis David, 1793",
+      "notes": "Baignoire, lettre, plume, caisse de bois, inscription.",
+      "source": "https://commons.wikimedia.org/wiki/File:Death_of_Marat_by_David.jpg",
+      "licence": "PD-Art",
+      "lien_licence": "https://commons.wikimedia.org/wiki/Template:PD-Art",
+      "telechargement": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Death_of_Marat_by_David.jpg",
+      "octets": 429335,
+      "fichier_local": "visuels/apercu-Death of Marat by David.jpg",
+      "type_copie": "aperçu Wikimedia demandé à 1280 px"
+    },
+    {
+      "id": "bonaparte-grand-saint-bernard",
+      "titre": "Bonaparte franchissant le Grand-Saint-Bernard",
+      "auteur": "Jacques-Louis David, 1800",
+      "notes": "Bonaparte, cheval, manteau, rochers, noms gravés.",
+      "source": "https://commons.wikimedia.org/wiki/File:David_-_Napoleon_crossing_the_Alps_-_Malmaison1.jpg",
+      "licence": "PD-Art",
+      "lien_licence": "https://commons.wikimedia.org/wiki/Template:PD-Art",
+      "telechargement": "https://upload.wikimedia.org/wikipedia/commons/3/31/David_-_Napoleon_crossing_the_Alps_-_Malmaison1.jpg",
+      "octets": 257119,
+      "fichier_local": "visuels/David - Napoleon crossing the Alps - Malmaison1.jpg",
+      "type_copie": "original"
+    },
+    {
+      "id": "liberte-guidant-le-peuple",
+      "titre": "La Liberté guidant le peuple",
+      "auteur": "Eugène Delacroix, 1830",
+      "notes": "La Liberté, drapeau, barricade, jeune insurgé, Notre-Dame.",
+      "source": "https://commons.wikimedia.org/wiki/File:Eug%C3%A8ne_Delacroix_-_Liberty_Leading_the_People_%2828th_July_1830%29_-_WGA6177.jpg",
+      "licence": "PD-Art",
+      "lien_licence": "https://commons.wikimedia.org/wiki/Template:PD-Art",
+      "telechargement": "https://upload.wikimedia.org/wikipedia/commons/2/21/Eug%C3%A8ne_Delacroix_-_Liberty_Leading_the_People_%2828th_July_1830%29_-_WGA6177.jpg",
+      "octets": 301134,
+      "fichier_local": "visuels/apercu-Eugène Delacroix - Liberty Leading the People (28th July 1830) - WGA6177.jpg",
+      "type_copie": "aperçu Wikimedia demandé à 1280 px"
+    },
+    {
+      "id": "impression-soleil-levant",
+      "titre": "Impression, soleil levant",
+      "auteur": "Claude Monet, 1872",
+      "notes": "Soleil, reflet, barque, port, brume.",
+      "source": "https://commons.wikimedia.org/wiki/File:Monet_-_Impression%2C_Sunrise.jpg",
+      "licence": "PD",
+      "lien_licence": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "telechargement": "https://upload.wikimedia.org/wikipedia/commons/5/59/Monet_-_Impression%2C_Sunrise.jpg",
+      "octets": 302320,
+      "fichier_local": "visuels/apercu-Monet - Impression, Sunrise.jpg",
+      "type_copie": "aperçu Wikimedia demandé à 1280 px"
+    },
+    {
+      "id": "marianne",
+      "titre": "Buste historique de Marianne",
+      "auteur": "Photographe anonyme, Paris Musées",
+      "notes": "Marianne représente la République.",
+      "source": "https://commons.wikimedia.org/wiki/File:Sculpture%2C_buste_de_la_R%C3%A9publique_fran%C3%A7aise_%28Marianne%29_adopt%C3%A9_par_le_conseil_municipale_de_Paris%2C_apr%C3%A8s_l%E2%80%99incendie_de_la%2C_PH32848.jpg",
+      "licence": "CC0",
+      "lien_licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "telechargement": "https://upload.wikimedia.org/wikipedia/commons/9/96/Sculpture%2C_buste_de_la_R%C3%A9publique_fran%C3%A7aise_%28Marianne%29_adopt%C3%A9_par_le_conseil_municipale_de_Paris%2C_apr%C3%A8s_l%E2%80%99incendie_de_la%2C_PH32848.jpg",
+      "octets": 347477,
+      "fichier_local": "visuels/apercu-Sculpture, buste de la République française (Marianne) adopté par le conseil municipale de Paris, après l’incendie de la, PH32848.jpg",
+      "type_copie": "aperçu Wikimedia demandé à 1280 px"
+    },
+    {
+      "id": "devise",
+      "titre": "Liberté, Égalité, Fraternité",
+      "auteur": "Firmin Didot frères, imprimeur, 1848",
+      "notes": "Recadrer la devise. Liberté, égalité devant la loi, solidarité.",
+      "source": "https://commons.wikimedia.org/wiki/File:REPUBLIQUE_FRANCAISE._Libert%C3%A9%2C_Egalit%C3%A9%2C_Fraternit%C3%A9._PROCLAMATION._Paris%2C_15_mai_1848._AFF4990.jpg",
+      "licence": "CC0",
+      "lien_licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "telechargement": "https://upload.wikimedia.org/wikipedia/commons/b/b8/REPUBLIQUE_FRANCAISE._Libert%C3%A9%2C_Egalit%C3%A9%2C_Fraternit%C3%A9._PROCLAMATION._Paris%2C_15_mai_1848._AFF4990.jpg",
+      "octets": 374514,
+      "fichier_local": "visuels/apercu-REPUBLIQUE FRANCAISE. Liberté, Egalité, Fraternité. PROCLAMATION. Paris, 15 mai 1848. AFF4990.jpg",
+      "type_copie": "aperçu Wikimedia demandé à 1280 px"
+    },
+    {
+      "id": "marseillaise",
+      "titre": "Chant de guerre pour l’armée du Rhin",
+      "auteur": "Claude Joseph Rouget de Lisle, 1792",
+      "notes": "Partition originale numérisée. Statut vérifié, format DjVu hors SVG/PNG.",
+      "source": "https://commons.wikimedia.org/wiki/File:Rouget_de_Lisle_-_Chant_de_guerre_pour_l%E2%80%99arm%C3%A9e_du_Rhin_%28Bignon%2C_Paris%2C_1792%29.djvu",
+      "licence": "PD",
+      "lien_licence": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "telechargement": "https://upload.wikimedia.org/wikipedia/commons/0/09/Rouget_de_Lisle_-_Chant_de_guerre_pour_l%E2%80%99arm%C3%A9e_du_Rhin_%28Bignon%2C_Paris%2C_1792%29.djvu",
+      "octets": 31944,
+      "fichier_local": "visuels/marseillaise-1792-page-1.jpg",
+      "type_copie": "aperçus Wikimedia de la partition : 4 page(s)"
+    },
+    {
+      "id": "adn-alternative",
+      "titre": "Chromosome, ADN et gène, version muette",
+      "auteur": "Thomas Shafee",
+      "notes": "Complément ciblant le gène, sans le contexte complet cellule-noyau.",
+      "source": "https://commons.wikimedia.org/wiki/File:Chromosome_DNA_Gene_unannotated.svg",
+      "licence": "CC BY 4.0",
+      "lien_licence": "https://creativecommons.org/licenses/by/4.0/",
+      "telechargement": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Chromosome_DNA_Gene_unannotated.svg",
+      "octets": 178364,
+      "fichier_local": "visuels/apercu-Chromosome DNA Gene unannotated.svg.png",
+      "type_copie": "aperçu Wikimedia demandé à 1280 px"
+    },
+    {
+      "id": "caryotype-alternative",
+      "titre": "Caryotype avec bandes et sous-bandes",
+      "auteur": "Mikael Häggström",
+      "notes": "Version détaillée par rapport au caryotype 46,XY principal.",
+      "source": "https://commons.wikimedia.org/wiki/File:Human_karyotype_with_bands_and_sub-bands_%28simple%29.svg",
+      "licence": "CC0",
+      "lien_licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "telechargement": "https://upload.wikimedia.org/wikipedia/commons/0/09/Human_karyotype_with_bands_and_sub-bands_%28simple%29.svg",
+      "octets": 594620,
+      "fichier_local": "visuels/apercu-Human karyotype with bands and sub-bands (simple).svg.png",
+      "type_copie": "aperçu Wikimedia demandé à 1280 px"
+    },
+    {
+      "id": "villosite-alternative",
+      "titre": "Villosité isolée",
+      "auteur": "Snow93",
+      "notes": "Gros plan qui complète la vue de l’intestin.",
+      "source": "https://commons.wikimedia.org/wiki/File:Intestinal_villus_simplified.svg",
+      "licence": "PD",
+      "lien_licence": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "telechargement": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Intestinal_villus_simplified.svg",
+      "octets": 184716,
+      "fichier_local": "visuels/apercu-Intestinal villus simplified.svg.png",
+      "type_copie": "aperçu Wikimedia demandé à 1280 px"
+    },
+    {
+      "id": "reseau-alternative",
+      "titre": "Réseau trophique multi-milieux",
+      "auteur": "LadyofHats",
+      "notes": "Variante plus large que le réseau d’eau douce.",
+      "source": "https://commons.wikimedia.org/wiki/File:Food_web_diagram.svg",
+      "licence": "CC0",
+      "lien_licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "telechargement": "https://upload.wikimedia.org/wikipedia/commons/4/49/Food_web_diagram.svg",
+      "octets": 349268,
+      "fichier_local": "visuels/apercu-Food web diagram.svg.png",
+      "type_copie": "aperçu Wikimedia demandé à 1280 px"
+    },
+    {
+      "id": "papillon-alternative",
+      "titre": "Cycle du papillon, version PNG",
+      "auteur": "Cyanocorax",
+      "notes": "Équivalent PNG du SVG.",
+      "source": "https://commons.wikimedia.org/wiki/File:Butterfly_life_cycle_diagram_in_English_as.png",
+      "licence": "CC0",
+      "lien_licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "telechargement": "https://upload.wikimedia.org/wikipedia/commons/d/de/Butterfly_life_cycle_diagram_in_English_as.png",
+      "octets": 333180,
+      "fichier_local": "visuels/apercu-Butterfly life cycle diagram in English as.png",
+      "type_copie": "aperçu Wikimedia demandé à 1280 px"
+    },
+    {
+      "id": "cycle-eau-alternative",
+      "titre": "Cycle de l’eau NASA",
+      "auteur": "NASA SVS, Marit Jentoft-Nilsen et Deborah McLean",
+      "notes": "Variante PNG légendée.",
+      "source": "https://commons.wikimedia.org/wiki/File:The_Water_Cycle_%28SVS30580%29.png",
+      "licence": "PD-USGov",
+      "lien_licence": "https://commons.wikimedia.org/wiki/Template:PD-USGov",
+      "telechargement": "https://upload.wikimedia.org/wikipedia/commons/e/ea/The_Water_Cycle_%28SVS30580%29.png",
+      "octets": 507824,
+      "fichier_local": "visuels/apercu-The Water Cycle (SVS30580).png",
+      "type_copie": "aperçu Wikimedia demandé à 1280 px"
+    },
+    {
+      "id": "saisons-alternative",
+      "titre": "Saisons, solstice de décembre",
+      "auteur": "Rhcastilhos et Manlleus",
+      "notes": "Complément sur le solstice.",
+      "source": "https://commons.wikimedia.org/wiki/File:Seasons.svg",
+      "licence": "PD",
+      "lien_licence": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "telechargement": "https://upload.wikimedia.org/wikipedia/commons/1/12/Seasons.svg",
+      "octets": 88260,
+      "fichier_local": "visuels/apercu-Seasons.svg.png",
+      "type_copie": "aperçu Wikimedia demandé à 1280 px"
+    },
+    {
+      "id": "outremer-alternative",
+      "titre": "DROM et COM",
+      "auteur": "Ternoc",
+      "notes": "Alternative récente avec attribution.",
+      "source": "https://commons.wikimedia.org/wiki/File:Carte_France_avec_DROM_COM.svg",
+      "licence": "CC BY 4.0",
+      "lien_licence": "https://creativecommons.org/licenses/by/4.0/",
+      "telechargement": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Carte_France_avec_DROM_COM.svg",
+      "octets": 301664,
+      "fichier_local": "visuels/apercu-Carte France avec DROM COM.svg.png",
+      "type_copie": "aperçu Wikimedia demandé à 1280 px"
+    },
+    {
+      "id": "terre-alternative",
+      "titre": "Coupe de la Terre",
+      "auteur": "USGS",
+      "notes": "Coupe PNG.",
+      "source": "https://commons.wikimedia.org/wiki/File:Earth_cross_section-i18.png",
+      "licence": "PD-USGov",
+      "lien_licence": "https://commons.wikimedia.org/wiki/Template:PD-USGov",
+      "telechargement": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Earth_cross_section-i18.png",
+      "octets": 351895,
+      "fichier_local": "visuels/apercu-Earth cross section-i18.png",
+      "type_copie": "aperçu Wikimedia demandé à 1280 px"
+    },
+    {
+      "id": "neurone-seul",
+      "titre": "Neurone",
+      "auteur": "LadyofHats",
+      "notes": "Dendrites, corps cellulaire, noyau, axone, terminaisons. Arc réflexe absent.",
+      "source": "https://commons.wikimedia.org/wiki/File:Complete_neuron_cell_diagram_en.svg",
+      "licence": "PD",
+      "lien_licence": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "telechargement": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Complete_neuron_cell_diagram_en.svg",
+      "octets": 312443,
+      "fichier_local": "visuels/Complete neuron cell diagram en.svg",
+      "type_copie": "original"
+    },
+    {
+      "id": "anticorps-seul",
+      "titre": "Anticorps et antigène",
+      "auteur": "Mjeltsch",
+      "notes": "Fixation spécifique. Vaccination et mémoire absentes.",
+      "source": "https://commons.wikimedia.org/wiki/File:Antibody_and_its_corresponding_antigen.svg",
+      "licence": "CC0",
+      "lien_licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "telechargement": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Antibody_and_its_corresponding_antigen.svg",
+      "octets": 153807,
+      "fichier_local": "visuels/apercu-Antibody and its corresponding antigen.svg.png",
+      "type_copie": "aperçu Wikimedia demandé à 1280 px"
+    },
+    {
+      "id": "colonies-alternative",
+      "titre": "Carte coloniale 1914",
+      "auteur": "WikiMonkeyOfTheCentury",
+      "notes": "Alternative au planisphère CC0.",
+      "source": "https://commons.wikimedia.org/wiki/File:Colonial_Map_Of_1914.png",
+      "licence": "CC BY 4.0",
+      "lien_licence": "https://creativecommons.org/licenses/by/4.0/",
+      "telechargement": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Colonial_Map_Of_1914.png",
+      "octets": 246803,
+      "fichier_local": "visuels/apercu-Colonial Map Of 1914.png",
+      "type_copie": "aperçu Wikimedia demandé à 1280 px"
+    },
+    {
+      "id": "colisee-alternative",
+      "titre": "Colisée en coupe, légendes latines",
+      "auteur": "ChrisO, d’après Ningyou",
+      "notes": "Complément de la coupe muette.",
+      "source": "https://commons.wikimedia.org/wiki/File:Colosseum-profile-latin.png",
+      "licence": "PD",
+      "lien_licence": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "telechargement": "https://upload.wikimedia.org/wikipedia/commons/4/47/Colosseum-profile-latin.png",
+      "octets": 196434,
+      "fichier_local": "visuels/apercu-Colosseum-profile-latin.png",
+      "type_copie": "aperçu Wikimedia demandé à 1280 px"
+    },
+    {
+      "id": "etats-unis-alternative",
+      "titre": "Carte muette des États",
+      "auteur": "John M Wolfson",
+      "notes": "Alternative PNG.",
+      "source": "https://commons.wikimedia.org/wiki/File:Blank_map_of_states.png",
+      "licence": "CC0",
+      "lien_licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "telechargement": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Blank_map_of_states.png",
+      "octets": 77368,
+      "fichier_local": "visuels/apercu-Blank map of states.png",
+      "type_copie": "aperçu Wikimedia demandé à 1280 px"
+    }
+  ]
+}

@@ -313,7 +313,9 @@ V|La lave est de la roche fondue.|V|…</pre></div></li>
       const m = l.match(/^\s*F\s*\|\s*([\w-]{1,30})\s*\|\s*bibli:([a-z0-9-]{1,40})\s*$/i);
       if (!m) { sortie.push(l); continue; }
       const it = idx && idx.items.find(x => x.id === m[2]); let svg = '';
-      if (it) try { const r = await fetch(URL_ILLUS + it.id + '.svg'); if (r.ok) svg = (await r.text()).replace(/<\?xml[^>]*>|<!--[\s\S]*?-->/g, '').replace(/\s*[\r\n]+\s*/g, ' ').trim(); } catch (e) {}
+      if (it && !it.image) try { const r = await fetch(URL_ILLUS + it.id + '.svg'); if (r.ok) svg = (await r.text()).replace(/<\?xml[^>]*>|<!--[\s\S]*?-->/g, '').replace(/\s*[\r\n]+\s*/g, ' ').trim(); } catch (e) {}
+      if (it && it.image) svg = '<svg viewBox="0 0 ' + it.w + ' ' + it.h + '"><image href="' + URL_ILLUS + it.image + '" x="0" y="0" width="' + it.w + '" height="' + it.h + '"/>' +
+        it.zones.map(z => '<circle id="' + z[0] + '" cx="' + (z[3] * it.w / 100).toFixed(1) + '" cy="' + (z[4] * it.h / 100).toFixed(1) + '" r="' + (z[5] * it.w / 100).toFixed(1) + '" fill="#ffffff" fill-opacity="0.01"/>').join('') + '</svg>';
       if (/^<svg[\s>]/.test(svg) && svg.length < 14000) { zones[m[1]] = it.zones.map(z => z[0]); sortie.push('F|' + m[1] + '|' + svg); } else zones[m[1]] = null;
     }
     return sortie.filter(l => {

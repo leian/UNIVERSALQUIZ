@@ -1,0 +1,66 @@
+#!/usr/bin/env python3
+"""Intègre des visuels libres de droits à la bibliothèque d'illustrations (images + zones cliquables).
+Usage : python3 outils/integrer-visuel.py <spec.json> <dossier des fichiers sources> [--apercu <dossier>]
+spec.json : liste de { id, titre, matiere, classes, mots, source (nom du fichier), rotation (0/90), largeur,
+  credit: { licence, auteur, fichier (page Commons) }, zones: [[id, nom, définition, x%, y%, r%]] }
+  x, y en % de l'image d'origine (avant rotation), r en % de sa largeur.
+Écrit docs/illustrations/<id>.webp, met à jour index.json (v + 1) et docs/illustrations/credits.html."""
+import json, os, subprocess, sys, html, math
+from PIL import Image, ImageDraw
+RACINE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+DOC = os.path.join(RACINE, 'docs', 'illustrations')
+
+def charger(chemin, largeur):
+    if chemin.lower().endswith('.svg'):
+        tmp = '/tmp/_iv.png'
+        subprocess.run(['rsvg-convert', '-w', str(largeur), '-b', 'white', chemin, '-o', tmp], check=True)
+        return Image.open(tmp).convert('RGB')
+    im = Image.open(chemin)
+    fond = Image.new('RGB', im.size, 'white')
+    fond.paste(im.convert('RGBA'), mask=im.convert('RGBA').split()[3]); return fond
+
+def main():
+    spec = json.load(open(sys.argv[1], encoding='utf-8')); src = sys.argv[2]
+    apercu = sys.argv[sys.argv.index('--apercu') + 1] if '--apercu' in sys.argv else None
+    idx = json.load(open(os.path.join(DOC, 'index.json'), encoding='utf-8'))
+    for s in spec:
+        im = charger(os.path.join(src, s['source']), s.get('largeur', 1000))
+        w0, h0 = im.size
+        if im.width > 1000: im = im.resize((1000, round(im.height * 1000 / im.width)), Image.LANCZOS)
+        k = im.width / w0
+        zones = []
+        for z in s['zones']:
+            x, y, r = z[3] / 100, z[4] / 100, z[5] / 100
+            if s.get('rotation') == 90: x, y = 1 - y, x          # quart de tour vers la droite
+            zones.append([z[0], z[1], z[2], round(x * 100, 1), round(y * 100, 1), r])
+        if s.get('rotation') == 90:
+            im = im.rotate(-90, expand=True)
+            for z in zones: z[5] = round(z[5] * (im.height if False else 1), 2)
+        w, h = im.size
+        # r : % de la largeur de l'image d'origine → % de la largeur finale
+        zones = [[z[0], z[1], z[2], z[3], z[4], round(((s['zones'][i][5] * (w0 if True else 1)) / 100) * k / w * 100, 2)] for i, z in enumerate(zones)]
+        im.save(os.path.join(DOC, s['id'] + '.webp'), 'WEBP', quality=84, method=6)
+        item = {'id': s['id'], 'titre': s['titre'], 'matiere': s['matiere'], 'classes': s['classes'], 'mots': s['mots'],
+                'image': s['id'] + '.webp', 'w': w, 'h': h, 'zones': zones, 'credit': s['credit']}
+        idx['items'] = [i for i in idx['items'] if i['id'] != s['id']] + [item]
+        if apercu:
+            os.makedirs(apercu, exist_ok=True)
+            a = im.copy(); d = ImageDraw.Draw(a)
+            for i, z in enumerate(zones):
+                cx, cy, r = z[3] / 100 * w, z[4] / 100 * h, z[5] / 100 * w
+                d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=(220, 0, 0), width=3); d.text((cx - 4, cy - 6), str(i + 1), fill=(220, 0, 0))
+            a.thumbnail((900, 900)); a.save(os.path.join(apercu, s['id'] + '.png'))
+        print(s['id'], w, h, os.path.getsize(os.path.join(DOC, s['id'] + '.webp')) // 1024, 'Ko', len(zones), 'zones')
+    idx['v'] = idx.get('v', 1) + 1
+    json.dump(idx, open(os.path.join(DOC, 'index.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    # page de crédits
+    lignes = []
+    for it in idx['items']:
+        c = it.get('credit')
+        if c: lignes.append('<tr><td>%s</td><td>%s</td><td>%s</td><td><a href="%s">fiche Wikimedia Commons</a></td></tr>' % (html.escape(it['titre']), html.escape(c['auteur']), html.escape(c['licence']), html.escape(c['fichier'])))
+    page = ('<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Crédits des illustrations – SoccaQuiz</title>'
+            '<style>body{font:16px/1.5 system-ui,sans-serif;max-width:820px;margin:24px auto;padding:0 14px;color:#222}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #ddd;padding:6px 8px;text-align:left;vertical-align:top}</style>'
+            '<h1>Crédits des illustrations</h1><p>Les images ci-dessous viennent de Wikimedia Commons (domaine public, CC0 ou licence libre). Elles sont recadrées, redimensionnées et complétées de zones cliquables ; les légendes sont retirées ou masquées pour le quiz.</p>'
+            '<table><tr><th>Image</th><th>Auteur</th><th>Licence</th><th>Source</th></tr>' + ''.join(lignes) + '</table></html>')
+    open(os.path.join(DOC, 'credits.html'), 'w', encoding='utf-8').write(page)
+main()

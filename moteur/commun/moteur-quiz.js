@@ -1317,9 +1317,9 @@
 
   /* Schéma SVG d'un quiz créé par l'IA : déjà nettoyé par le serveur, reconstruit ici une seconde fois avec la même liste
      blanche (balises de dessin, attributs simples, aucune adresse ni script). Les éléments avec un id sont les zones. */
-  const SVG_OK = ['svg', 'g', 'rect', 'circle', 'ellipse', 'line', 'polyline', 'polygon', 'path', 'text', 'tspan'];
+  const SVG_OK = ['svg', 'g', 'rect', 'circle', 'ellipse', 'line', 'polyline', 'polygon', 'path', 'text', 'tspan', 'image'];
   const SVG_ATTR_OK = ['id', 'x', 'y', 'x1', 'y1', 'x2', 'y2', 'cx', 'cy', 'r', 'rx', 'ry', 'width', 'height', 'd', 'points', 'fill', 'stroke', 'stroke-width',
-    'stroke-dasharray', 'stroke-linecap', 'stroke-linejoin', 'opacity', 'fill-opacity', 'font-size', 'font-weight', 'text-anchor', 'transform', 'viewBox', 'dx', 'dy'];
+    'stroke-dasharray', 'stroke-linecap', 'stroke-linejoin', 'opacity', 'fill-opacity', 'font-size', 'font-weight', 'text-anchor', 'transform', 'viewBox', 'dx', 'dy', 'href'];
   const NS_SVG = 'http:\/\/www.w3.org/2000/svg';
   function svgSur(source) {
     try {
@@ -1334,6 +1334,7 @@
         const e = document.createElementNS(NS_SVG, nom);
         for (const a of Array.from(n.attributes)) {
           if (SVG_ATTR_OK.indexOf(a.name) < 0 || /url\s*\(|javascript|expression|[<>&]/i.test(a.value)) continue;
+          if (a.name === 'href' && (nom !== 'image' || !/^https:\/\/leian\.github\.io\/UNIVERSALQUIZ\/illustrations\/[\w.-]+\.(webp|png|jpe?g)$/.test(a.value))) continue;
           e.setAttribute(a.name, a.value);
         }
         for (const k of Array.from(n.childNodes)) { if (n.nodeType === 1 && k.nodeType === 3 && !/^(text|tspan)$/.test(nom)) continue; const c = copier(k, profondeur + 1); if (c) e.appendChild(c); }
