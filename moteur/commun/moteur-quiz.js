@@ -829,7 +829,7 @@
         <div class="start-infos">${pills.map(p => `<span class="info-pill">${p}</span>`).join('')}</div>
         ${choix}
         ${choixNiveau()}
-        <button class="start-btn" onclick="MoteurQuiz.start()">▶ Commencer le quiz</button>
+        <button class="start-btn" onclick="MoteurQuiz.start()">▶ Commencer la mission</button>
         ${C.questions.length >= 4 && C.famille !== false ? `<div><button class="btn-famille" onclick="MoteurQuiz.famille()">${ic('duo')} Défi en famille</button></div>` : ''}
         ${pairesMemory().length >= 3 ? `<div><button class="btn-famille" onclick="MoteurQuiz.memory()">🃏 Jeu des paires</button></div>` : ''}
         ${blocNotions()}
@@ -875,7 +875,7 @@
         <div class="memo-grille">${cartes}</div>
         <div class="memo-infos" role="status">${M.trouvees.size} / ${M.cartes.length / 2} paires · ${M.coups} coups</div>
         ${fini ? `<button class="start-btn" onclick="MoteurQuiz.memory()">🔄 Rejouer</button>` : ''}
-        <div><button class="btn-famille" onclick="MoteurQuiz.home()">← Retour au quiz</button></div>
+        <div><button class="btn-famille" onclick="MoteurQuiz.home()">← Retour à la mission</button></div>
       </div>`;
     if (fini && window.Animations && Animations.reponse) try { Animations.reponse(true); } catch (e) {}
   }
@@ -1242,11 +1242,11 @@
     if (/Safari\//.test(ua)) return 'safari-mac';
     return 'autre';
   }
-  const AILLEURS = 'Pour parler au micro, ouvre ce quiz dans <b>Chrome</b> (téléphone Android ou ordinateur), <b>Samsung Internet</b> ou <b>Safari</b> (iPhone, iPad). Sinon, dis la phrase à voix haute et touche « Je l\'ai bien dit » ou « À retravailler ».';
+  const AILLEURS = 'Pour parler au micro, ouvre cette mission dans <b>Chrome</b> (téléphone Android ou ordinateur), <b>Samsung Internet</b> ou <b>Safari</b> (iPhone, iPad). Sinon, dis la phrase à voix haute et touche « Je l\'ai bien dit » ou « À retravailler ».';
   const AIDES_MICRO = {
     brave: ['Pourquoi le micro ne marche pas ?', '<p><b>Brave ne laisse pas les sites reconnaître la voix</b> : il coupe le service de Google qui transforme la voix en texte, pour protéger la vie privée. Ce n\'est pas réglable dans Brave.</p><p>' + AILLEURS + '</p>'],
-    'ios-autre': ['Pourquoi le micro ne marche pas ?', '<p><b>Sur iPhone et iPad, seul Safari sait reconnaître la voix sur un site.</b> Chrome, Firefox, Edge et les navigateurs intégrés aux applis (Gmail, Messenger…) ne le peuvent pas : c\'est une limite d\'Apple.</p><p>Copie le lien du quiz et ouvre-le dans <b>Safari</b>. Sinon, dis la phrase à voix haute et touche « Je l\'ai bien dit » ou « À retravailler ».</p>'],
-    appli: ['Pourquoi le micro ne marche pas ?', '<p>Le quiz est ouvert <b>dans le navigateur d\'une appli</b> (Gmail, Messenger…), qui ne sait pas reconnaître la voix.</p><p>Touche <b>⋮</b> en haut à droite, puis <b>« Ouvrir dans Chrome »</b> (ou « Ouvrir dans le navigateur »).</p>'],
+    'ios-autre': ['Pourquoi le micro ne marche pas ?', '<p><b>Sur iPhone et iPad, seul Safari sait reconnaître la voix sur un site.</b> Chrome, Firefox, Edge et les navigateurs intégrés aux applis (Gmail, Messenger…) ne le peuvent pas : c\'est une limite d\'Apple.</p><p>Copie le lien de la mission et ouvre-le dans <b>Safari</b>. Sinon, dis la phrase à voix haute et touche « Je l\'ai bien dit » ou « À retravailler ».</p>'],
+    appli: ['Pourquoi le micro ne marche pas ?', '<p>La mission est ouverte <b>dans le navigateur d\'une appli</b> (Gmail, Messenger…), qui ne sait pas reconnaître la voix.</p><p>Touche <b>⋮</b> en haut à droite, puis <b>« Ouvrir dans Chrome »</b> (ou « Ouvrir dans le navigateur »).</p>'],
     firefox: ['Pourquoi le micro ne marche pas ?', '<p><b>Firefox ne sait pas reconnaître la voix sur un site.</b></p><p>' + AILLEURS + '</p>'],
     opera: ['Pourquoi le micro ne marche pas ?', '<p><b>Opera ne sait pas reconnaître la voix sur un site.</b></p><p>' + AILLEURS + '</p>'],
     'edge-mobile': ['Pourquoi le micro ne marche pas ?', '<p><b>Edge sur téléphone ne sait pas reconnaître la voix sur un site.</b></p><p>' + AILLEURS + '</p>'],
@@ -1271,7 +1271,7 @@
       '<li>Clique sur « Parler », puis <b>« Autoriser »</b> quand Chrome demande le micro (sur la page « SoccaQuiz — Parler » si elle s\'ouvre).</li>' +
       '<li>Tu as refusé ? Clique sur l\'<b>icône à gauche de l\'adresse</b> → <b>Micro</b> → Autoriser, puis recharge la page.</li>' +
       '<li>Toujours rien ? Vérifie que l\'ordinateur laisse Chrome utiliser le micro (Windows : <b>Paramètres</b> → <b>Confidentialité et sécurité</b> → <b>Microphone</b>).</li></ol>'],
-    edge: ['Comment activer le micro ?', '<p>Clique sur « Parler », puis « Autoriser ». Si rien ne se passe, Edge ne reconnaît pas la voix sur cet ordinateur : ouvre ce quiz dans <b>Chrome</b>.</p>'],
+    edge: ['Comment activer le micro ?', '<p>Clique sur « Parler », puis « Autoriser ». Si rien ne se passe, Edge ne reconnaît pas la voix sur cet ordinateur : ouvre cette mission dans <b>Chrome</b>.</p>'],
     'safari-mac': ['Comment activer le micro ?', '<ol>' +
       '<li>Active la <b>dictée</b> : <b>Réglages Système</b> → <b>Clavier</b> → <b>Dictée</b>.</li>' +
       '<li>Clique sur « Parler », puis « Autoriser ».</li>' +
@@ -1792,7 +1792,7 @@
       d = document.createElement('div'); d.id = 'mq-quitter';
       d.innerHTML = '<div class="mq-q-boite" role="alertdialog" aria-modal="true" aria-labelledby="mq-q-titre" aria-describedby="mq-q-texte">' +
         '<button type="button" class="mq-q-croix mq-q-non" aria-label="Fermer">×</button>' +
-        '<p id="mq-q-titre" class="mq-q-titre">Quitter le quiz ?</p><p id="mq-q-texte">Ta partie en cours ne sera pas enregistrée.</p>' +
+        '<p id="mq-q-titre" class="mq-q-titre">Quitter la mission ?</p><p id="mq-q-texte">Ta partie en cours ne sera pas enregistrée.</p>' +
         '<div class="mq-q-btns"><button type="button" class="mq-q-non">Continuer</button><button type="button" class="mq-q-oui">Quitter</button></div></div>';
       document.body.appendChild(d);
       d.addEventListener('click', ev => {
@@ -2056,7 +2056,7 @@
       const sec = Math.max(1, Math.round((Date.now() - (tDebut || Date.now())) / 1000));
       const duree = sec < 60 ? sec + ' s' : Math.floor(sec / 60) + ' min' + (sec % 60 ? ' ' + (sec % 60) + ' s' : '');
       stats = `<div class="result-stats"><span>${ic('chrono')} ${duree} · ${Math.round(sec / n)} s par question</span>` +
-        (normale ? `<span>${ic('trophee')} ${avant == null ? 'Premier essai sur ce quiz' : pct > avant ? `Nouveau record (avant : ${avant} %)` : `Meilleur score : ${avant} %`}</span>` : '') + '</div>';
+        (normale ? `<span>${ic('trophee')} ${avant == null ? 'Premier essai sur cette mission' : pct > avant ? `Nouveau record (avant : ${avant} %)` : `Meilleur score : ${avant} %`}</span>` : '') + '</div>';
     }
 
     const catStats = {};
@@ -2100,7 +2100,7 @@
         <div class="result-btns">
           <button class="btn-replay" onclick="MoteurQuiz.start()">${ic('rejouer')} Rejouer</button>
           ${wrong.length ? `<button class="btn-home" onclick="MoteurQuiz.erreurs()">${ic('cible')} Refaire mes erreurs (${wrong.length})</button>` : ''}
-          <button class="btn-home" onclick="MoteurQuiz.home()">${ic('debut')} Début du quiz</button>
+          <button class="btn-home" onclick="MoteurQuiz.home()">${ic('debut')} Début de la mission</button>
           ${MES_QUIZ}
         </div>
         ${reviewSection}
@@ -2187,7 +2187,7 @@
         // O : une explication recopiée par l'IA comme dernier élément redevient l'explication
         if (q.type === 'ordre' && Array.isArray(q.items) && q.items.length >= 3) { const der = String(q.items[q.items.length - 1]); if (estPhraseExplication(der, q.items.slice(0, -1))) { q.items = q.items.slice(0, -1); if (!q.exp) q.exp = der; } }
       });
-      if (C.titre) document.title = 'Quiz – ' + C.titre.replace(/<[^>]+>/g, '');
+      if (C.titre) document.title = 'Mission – ' + C.titre.replace(/<[^>]+>/g, '');
       appliquerCouleur(C.couleur);
       if (!document.getElementById('app')) { const d = document.createElement('div'); d.className = 'container'; d.id = 'app'; document.body.prepend(d); }
       renderStart();

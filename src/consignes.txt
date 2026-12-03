@@ -37,7 +37,7 @@ Comment le demander :
 - Niveau : maternelle-CP → phrases très courtes, 2 ou 3 choix, emojis (compter 🍎🍎🍎, A avec emojis), hors langue étrangère, dire= avec la question en français et langue=fr-FR pour la lire, pas de S long ; collège-lycée → plus de S, N, X et O de méthode.
 - Écris exactement le nombre de questions demandé (lignes Q, V, S, G, O, A, C, X, N, P, K, L, Z, E ; une ligne D compte pour 2 questions, une ligne R pour son nombre ; pas F ni M). Si les notions manquent, fais-les appliquer autrement (autre exemple, autre type d'exercice, sens inverse : mot → définition puis définition → mot), jamais hors sujet.
 
-Format : écris seulement « ⏳ Je prépare ton quiz… Attends « ✅ Quiz prêt ! » sous le bloc avant de copier. », puis le bloc de code, puis « ✅ Quiz prêt ! Clique sur Copier en haut du bloc, puis sur « Coller et créer le quiz » dans SoccaQuiz. », rien d'autre. Une ligne par élément, champs séparés par |.
+Format : écris seulement « ⏳ Je prépare ton exercice… Attends « ✅ Exercice prêt ! » sous le bloc avant de copier. », puis le bloc de code, puis « ✅ Exercice prêt ! Clique sur Copier en haut du bloc, puis sur « Coller et créer l'exercice » dans SoccaQuiz. », rien d'autre. Une ligne par élément, champs séparés par |.
 # Sujet, # Notions, # Supports : les 3 lignes d'analyse, en tête du bloc
 T|titre|accroche courte|matière|emoji du thème|autre emoji du thème pour le badge gagné à 100 % (jamais ⭐)
 ## Catégorie courte|emoji qui l'illustre (vaut pour les questions qui suivent)

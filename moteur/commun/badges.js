@@ -107,10 +107,10 @@
       <div class="bp-count">${n} badge${n > 1 ? 's' : ''} sur ${L.length}</div>
       <div class="bp-grid">${tri.map((q, i) => {
         const k = cle(q.fichier), g = gagnes.has(k);
-        const titre = g ? `Badge « ${q.titre} » — gagné le ${fmt(gagnes.get(k))}` : `« ${q.titre} » : réussis ce quiz à 100 % pour gagner ce badge`;
+        const titre = g ? `Badge « ${q.titre} » — gagné le ${fmt(gagnes.get(k))}` : `« ${q.titre} » : réussis cette mission à 100 % pour gagner ce badge`;
         return `<a class="bp-badge ${g ? '' : 'verrou'} ${k === dernierNouveau ? 'pop' : ''}" href="${encodeURI(q.fichier)}" title="${titre.replace(/"/g, '&quot;')}" aria-label="${titre.replace(/"/g, '&quot;')}">${svgBadge(q, i)}</a>`;
       }).join('')}</div>
-      ${n === 0 ? '<div class="bp-vide">Réussis un quiz sans aucune faute pour gagner ton premier badge !</div>' : ''}
+      ${n === 0 ? '<div class="bp-vide">Réussis une mission sans aucune faute pour gagner ton premier badge !</div>' : ''}
       <button type="button" class="bp-lien-aide" onclick="Badges.aide()">Comment gagner des récompenses ?</button>`;
   }
 
@@ -124,7 +124,7 @@
       : theme === 'lycee' || theme === 'parent' ? '<h3>🔭 Le cabinet de curiosités</h3><p>Chaque notion <b>maîtrisée</b> ajoute un objet du savoir à ta collection (24 en tout).</p>'
       : '<h3>⭐ L\'album d\'autocollants</h3><p>Chaque notion <b>maîtrisée</b> colle un autocollant dans ton album.</p>';
     const niv = (n, nom, txt) => `<div class="bpa-niv"><img src="${IMG_NIV(n)}" alt=""><div><b>${nom}</b> — ${txt}</div></div>`;
-    const notions = '<h3>🌱 Tes notions</h3><p>Chaque quiz est rangé en notions (les rubriques de ses questions). On regarde tes 10 dernières réponses de chaque notion :</p>' +
+    const notions = '<h3>🌱 Tes notions</h3><p>Chaque mission est rangée en notions (les rubriques de ses questions). On regarde tes 10 dernières réponses de chaque notion :</p>' +
       niv(0, 'Découverte', 'tu viens de commencer (moins de 3 réponses).') +
       niv(1, 'En progrès', 'moins de 7 bonnes réponses sur 10 : continue !') +
       niv(2, 'Acquis', 'au moins 7 bonnes réponses sur 10.') +

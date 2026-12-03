@@ -757,7 +757,7 @@ const CAPY_SCENES = (() => {
       leaves(35,177,'#679a81')),
 
     // Sieste : posture couchée, paupières closes, respiration au flanc.
-    scene('nap','Sieste','Le capybara fait une sieste bien méritée… comme toi après ce quiz !',(fur,muzzle) =>
+    scene('nap','Sieste','Le capybara fait une sieste bien méritée… comme toi après cette mission !',(fur,muzzle) =>
       backdrop('#d9dae6','#b6bed4','#a9b6b0',true)+
       e(165,152,108,28,'#c7c9ad')+ground(169,151,82)+
       leaves(47,166,'#819b8a')+leaves(276,159,'#819b8a')+
@@ -1011,7 +1011,7 @@ function showCapybaraIndex(index) {
     document.body.appendChild(overlay);
   }
   overlay.innerHTML = `<div class="capy-box">
-    <h2 id="capy-title">Quiz réussi, bravo${PRENOM ? ' ' + PRENOM : ''} !</h2>
+    <h2 id="capy-title">Mission réussie, bravo${PRENOM ? ' ' + PRENOM : ''} !</h2>
     <p id="capy-description">${scene.t}</p>
     <div class="capy-scene">${scene.svg}</div>
     <button type="button" class="capy-close" autofocus>Merci !</button>

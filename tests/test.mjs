@@ -120,7 +120,7 @@ try {
   ok(await page.locator('a.card').count() === 2, 'nouveau fichier déposé → 2 quiz listés');
   ok(await page.locator('a.card .score').count() === 1, 'score affiché sur la carte du quiz joué');
   await page.locator('.semaine').waitFor({ timeout: 5000 }).catch(() => {});
-  ok(await page.locator('.semaine .sem-jour.fait').count() === 1 && /1\s*quiz joué/.test(await page.locator('.semaine').innerText()), '« Ma semaine » : 1 quiz joué, jour du jour coché');
+  ok(await page.locator('.semaine .sem-jour.fait').count() === 1 && /1\s*mission jouée/.test(await page.locator('.semaine').innerText()), '« Ma semaine » : 1 quiz joué, jour du jour coché');
 
   // fluidité : scores posés dans la page (pas d'appel au serveur au chargement), chronomètre, cache en morceaux
   await page.goto(BASE + '/exec?chrono=1');
@@ -241,7 +241,7 @@ try {
     await page.locator('.barre-quiz a.btn-myquiz').click();
     await page.waitForTimeout(300);
     const rouverte = await page.locator('#mq-quitter.visible').count() === 1 && /page=quiz_Test_verifier/.test(page.url());
-    ok(continuer && rouverte, 'partie en cours : fenêtre « Quitter le quiz ? », « Continuer » la ferme et reste dans le quiz, un nouveau toucher la rouvre (jamais de sortie sans confirmation)');
+    ok(continuer && rouverte, 'partie en cours : fenêtre « Quitter la mission ? », « Continuer » la ferme et reste dans le quiz, un nouveau toucher la rouvre (jamais de sortie sans confirmation)');
     await page.locator('#mq-quitter .mq-q-oui').click();
     await page.waitForURL(BASE + '/exec', { timeout: 5000 }).catch(() => {});
     ok(resteQ && page.url() === BASE + '/exec', 'partie en cours : un toucher sur le logo ouvre la fenêtre, « Quitter » ramène à l\'accueil');
@@ -528,7 +528,7 @@ try {
 
   // ajout d'un quiz depuis le site : réponse d'IA collée (JSON dans un bloc de code, avec du texte autour)
   await page.goto(BASE + '/exec');
-  await page.locator('a', { hasText: 'Créer un quiz' }).click();
+  await page.locator('a', { hasText: 'Créer un exercice' }).click();
   await page.waitForURL(/page=ajouter/);
   const msgs = await page.evaluate(() => ({ court: window.__consignes.messageCourt(), complet: window.__consignes.messageComplet() }));
   ok(msgs.complet.includes('Q|question|BONNE réponse') && !/Q\|question/.test(await page.locator('main').innerText()), 'page « Ajouter » : consignes prêtes, jamais affichées');
@@ -564,10 +564,10 @@ try {
     ok(cree.r && cree.r[0] === 2 && cree.r[1] === 1, 'illustré : le serveur lit le schéma de la bibliothèque (Z + E) — ' + JSON.stringify(cree.r));
   }
   const phrase = await ev(`(() => { const d = lireFormatLignes_('✅ Quiz prêt ! Touche Copier sur le bloc, puis reviens sur SoccaQuiz.\\n\\u0060\\u0060\\u0060\\nT|Titre|Accroche|maths|🔢|🧮\\nQ|2+2 ?|4|3|5|Deux plus deux.\\n\\u0060\\u0060\\u0060'); return d && d.titre + '/' + d.questions.length; })()`);
-  const apres = await ev(`(() => { const d = lireFormatLignes_('⏳ Je prépare ton quiz… Attends « ✅ Quiz prêt ! » sous le bloc avant de copier.\\n\\u0060\\u0060\\u0060\\nT|Titre|Accroche|maths|🔢|🧮\\nQ|2+2 ?|4|3|5|Deux plus deux.\\n\\u0060\\u0060\\u0060\\n✅ Quiz prêt ! Clique sur Copier en haut du bloc, puis sur « Coller et créer le quiz » dans SoccaQuiz.'); return d.titre + '/' + d.questions.length; })()`);
+  const apres = await ev(`(() => { const d = lireFormatLignes_('⏳ Je prépare ton quiz… Attends « ✅ Quiz prêt ! » sous le bloc avant de copier.\\n\\u0060\\u0060\\u0060\\nT|Titre|Accroche|maths|🔢|🧮\\nQ|2+2 ?|4|3|5|Deux plus deux.\\n\\u0060\\u0060\\u0060\\n✅ Quiz prêt ! Clique sur Copier en haut du bloc, puis sur « Coller et créer » dans SoccaQuiz.'); return d.titre + '/' + d.questions.length; })()`);
   ok(apres.r === 'Titre/1', 'réponse de l\'IA : « ⏳ Je prépare… » avant le bloc et « ✅ Quiz prêt ! » après sont ignorés — ' + JSON.stringify(apres.r));
   ok(phrase.r === 'Titre/1', 'réponse de l\'IA : la phrase « ✅ Quiz prêt ! » avant le bloc est ignorée — ' + JSON.stringify(phrase.r));
-  ok(msgs.complet.includes('✅ Quiz prêt !') && await page.locator('.bloc-ia .bloc-copier svg').count() === 1 && await page.locator('ol.ia-pas > li:not([hidden])').count() === 3 && await page.locator('#partage[hidden]').count() === 1 && await page.locator('main #coller-creer:visible').count() === 1 && await page.locator('#secours:not([open])').count() === 1,
+  ok(msgs.complet.includes('✅ Exercice prêt !') && await page.locator('.bloc-ia .bloc-copier svg').count() === 1 && await page.locator('ol.ia-pas > li:not([hidden])').count() === 3 && await page.locator('#partage[hidden]').count() === 1 && await page.locator('main #coller-creer:visible').count() === 1 && await page.locator('#secours:not([open])').count() === 1,
     'page « Ajouter » : étape 3 en trois temps, aperçu d\'un vrai bloc de réponse d\'IA (icône copier en haut à droite), un seul bouton principal, secours replié');
   await page.evaluate(() => { const a = document.querySelector('a.ia'); a.addEventListener('click', e => e.preventDefault(), { once: true }); a.click(); window.dispatchEvent(new Event('focus')); });
   const nomIA = await page.evaluate(() => [document.querySelector('a.ia').textContent.trim(), document.getElementById('ia-nom').textContent]);
@@ -627,8 +627,8 @@ try {
   await page.locator('#creer').click();
   await page.locator('#resultat .ok').waitFor({ timeout: 5000 });
   ok(/3 questions/.test(await page.locator('#resultat').innerText()) && /ignorée/.test(await page.locator('#resultat').innerText()), 'quiz créé depuis la réponse de l\'IA (3 questions, 1 ignorée)');
-  ok(await page.locator('#resultat .ok .cr-bravo').count() === 1 && await page.locator('#resultat .creation').count() === 0 && /Créer le quiz/.test(await page.locator('#creer').innerText()) && await page.locator('#creer.occupe').count() === 0,
-    'quiz créé : mascotte « bravo » dans le résultat, carte de progression retirée, bouton revenu à « Créer le quiz »');
+  ok(await page.locator('#resultat .ok .cr-bravo').count() === 1 && await page.locator('#resultat .creation').count() === 0 && /Créer l\'exercice/.test(await page.locator('#creer').innerText()) && await page.locator('#creer.occupe').count() === 0,
+    'quiz créé : mascotte « bravo » dans le résultat, carte de progression retirée, bouton revenu à « Créer l\'exercice »');
   const prog = await page.evaluate(async () => {
     const d = document.createElement('div'), b = document.createElement('button'); b.textContent = 'Go'; document.body.append(d, b);
     const p = window.__suivre(d, 0, b), r = {};
@@ -701,7 +701,7 @@ try {
   ok(/3 questions/.test(await page.locator('#resultat').innerText()), 'bouton « Coller et créer » : quiz créé en un geste');
   await page.waitForTimeout(700);
   const jouerBrille = await page.evaluate(() => { const b = document.querySelector('#resultat a.brille'), r = b && b.getBoundingClientRect(); return !!b && r.top >= 0 && r.bottom <= innerHeight && getComputedStyle(b).animationName === 'brille'; });
-  ok(jouerBrille, 'quiz créé : l\'écran descend jusqu\'au bouton « Jouer au quiz », qui brille');
+  ok(jouerBrille, 'quiz créé : l\'écran descend jusqu\'au bouton « Faire l\'exercice », qui brille');
 
   // lignes D (faits) et R (exercices fabriqués) : le site écrit lui-même les questions
   await page.goto(BASE + '/exec?page=ajouter');
@@ -751,7 +751,7 @@ try {
   const parI = await page.evaluate(() => { const m = MoteurQuiz._memo(), g = {}; m.cartes.forEach((c, k) => (g[c.i] = g[c.i] || []).push(k)); return Object.values(g); });
   for (const [a, b] of parI) { await page.locator('.memo-carte').nth(a).click(); await page.locator('.memo-carte').nth(b).click(); }
   ok(nbCartes === 8 && /Toutes les paires trouvées en 4 coups/.test(await page.locator('.memo').innerText()), 'jeu des paires : 8 cartes, toutes les paires trouvées, rien d\'enregistré — ' + nbCartes);
-  await page.locator('button.btn-famille', { hasText: 'Retour au quiz' }).click();
+  await page.locator('button.btn-famille', { hasText: 'Retour à la mission' }).click();
   // banque de mots : un texte à trous du quiz posé en première question (indépendant du tirage au hasard)
   await page.locator('.start-btn').click();
   await page.evaluate(() => { const e = MoteurQuiz._etat(), g = e.questions.find(q => q.type === 'trous'); e.shuffled[e.cur] = Object.assign({}, g); MoteurQuiz.rafraichir(); });
@@ -985,7 +985,7 @@ try {
 
   // page inconnue + suppression
   await page.goto(BASE + '/exec?page=nexiste-pas');
-  ok(/Quiz introuvable/.test(await page.locator('body').innerText()), 'page inconnue → message clair');
+  ok(/Mission introuvable/.test(await page.locator('body').innerText()), 'page inconnue → message clair');
   const avant = Object.values((await ev('1')).sheets)[0].rows.length;
   const r = await ev('apiSupprimer(apiLister({}).resultats[0].id)');
   ok(r.r.ok && Object.values(r.sheets)[0].rows.length === avant - 1, 'suppression d\'une partie');
@@ -1027,7 +1027,7 @@ try {
   ok(refus.r.every(x => x && x.__status === 403), 'site de l\'enfant : ajout, clé Gemini et suppressions refusés côté Google');
   await page.goto(BASE + '/exec');
   // porte de l'espace parent : ajoutée par le pont, dernier élément de chaque page du site de l'enfant
-  const porte = () => page.evaluate(() => { const p = document.getElementById('porte-parent'), a = p && p.querySelector('a'); return { n: document.querySelectorAll('#porte-parent').length, dernier: !!p && (() => { for (let e = p.nextElementSibling; e; e = e.nextElementSibling) { const c = getComputedStyle(e); if (c.display !== 'none' && !/fixed|absolute/.test(c.position) && !/^(SCRIPT|STYLE|TEMPLATE)$/.test(e.tagName)) return false; } return true; })(), href: a && a.href, texte: p && p.innerText.trim(), bas: !!p && [].every.call(document.querySelectorAll('main, aside, #app, .wrap'), e => e.getBoundingClientRect().bottom <= p.getBoundingClientRect().top + 1), ailleurs: [].filter.call(document.querySelectorAll('a'), x => !x.closest('#porte-parent') && /Espace parent|Suivi des résultats|Créer un quiz/.test(x.textContent)).length }; });
+  const porte = () => page.evaluate(() => { const p = document.getElementById('porte-parent'), a = p && p.querySelector('a'); return { n: document.querySelectorAll('#porte-parent').length, dernier: !!p && (() => { for (let e = p.nextElementSibling; e; e = e.nextElementSibling) { const c = getComputedStyle(e); if (c.display !== 'none' && !/fixed|absolute/.test(c.position) && !/^(SCRIPT|STYLE|TEMPLATE)$/.test(e.tagName)) return false; } return true; })(), href: a && a.href, texte: p && p.innerText.trim(), bas: !!p && [].every.call(document.querySelectorAll('main, aside, #app, .wrap'), e => e.getBoundingClientRect().bottom <= p.getBoundingClientRect().top + 1), ailleurs: [].filter.call(document.querySelectorAll('a'), x => !x.closest('#porte-parent') && /Espace parent|Suivi des résultats|Créer un exercice/.test(x.textContent)).length }; });
   const urlParentEssai = (await ev('CONFIG.urlParent')).r;
   const pA = await porte();
   ok(pA.n === 1 && pA.dernier && pA.bas && pA.texte === 'Espace parent' && pA.href === urlParentEssai && pA.ailleurs === 0 && await page.locator('#foot').count() === 0 && await page.locator('a.card').count() > 0,
@@ -1046,7 +1046,7 @@ try {
   await ev('CONFIG.espace = "parent"; CONFIG.urlParent = ""');
   await page.goto(BASE + '/exec');
   ok(await page.locator('#porte-parent').count() === 0, 'espace parent : pas de lien vers lui-même en bas de page');
-  ok((await page.locator('.actions-tete a.principal').isVisible() && /Créer un quiz/.test(await page.locator('.actions-tete').innerText()) || await page.locator('.onglet-plus[aria-label="Créer un quiz"]').isVisible()) && await page.locator('#onglets').isVisible() && await page.locator('a.card').count() === 0, 'espace parent : l\'accueil est le tableau de bord des parents (« Créer un quiz » en haut, onglets, pas la page de l\'enfant)');
+  ok((await page.locator('.actions-tete a.principal').isVisible() && /Créer un exercice/.test(await page.locator('.actions-tete').innerText()) || await page.locator('.onglet-plus[aria-label="Créer un exercice"]').isVisible()) && await page.locator('#onglets').isVisible() && await page.locator('a.card').count() === 0, 'espace parent : l\'accueil est le tableau de bord des parents (« Créer un exercice » en haut, onglets, pas la page de l\'enfant)');
   ok(await page.locator('#liste-quiz a.tester').count() > 0 && await page.locator('#liste-quiz button[data-f]').count() > 0, 'espace parent : chaque quiz peut être testé ou supprimé');
   ok(await page.locator('#info-gemini').count() === 0 && await page.locator('#g-appareil').count() === 0, 'espace parent : plus de sections « Cet appareil » ni « Mises à jour et clé Gemini » dans Réglages');
   // classe et thème : choix dans Réglages, thème posé sur <html>, montée automatique au 1er septembre
@@ -1215,7 +1215,7 @@ try {
   const listeQuiz = await page.locator('#liste-quiz').innerText();
   await page.selectOption('#bib-classe', 'PS');
   const vide = await page.locator('#bib-liste').innerText();
-  ok(bib1.n >= 1 && bib1.classe === 'CM1' && nbApercu >= 10 && /Listen and repeat/.test(listeQuiz) && /Pas encore de quiz/.test(vide),
+  ok(bib1.n >= 1 && bib1.classe === 'CM1' && nbApercu >= 10 && /Listen and repeat/.test(listeQuiz) && /Pas encore d\'exercice/.test(vide),
     'bibliothèque : quiz filtrés selon la classe du site, aperçu des questions, « Ajouter à mon site » crée le quiz — ' + JSON.stringify({ ...bib1, nbApercu }));
   // quiz retiré de la bibliothèque après son ajout : mention dans l'onglet Quiz (avec la raison) ; lien vers le dossier Drive
   const marque = (await ev(`(() => { const it = installer_().dossier.getFiles(); while (it.hasNext()) { const f = it.next(); if (!f.virtuel) continue; const t = f.getBlob().getDataAsString(); if (/listen-and-repeat|Listen and repeat/i.test(t) && /"biblio":\s*"anglais-listen-and-repeat"/.test(t)) return true; } return false; })()`)).r;
@@ -1325,7 +1325,7 @@ try {
     ok(/^S\|Quelle est la capitale/.test(sel), 'corriger : la ligne de la question signalée est sélectionnée — « ' + sel + ' »');
     await page.evaluate(() => { const t = document.querySelector('dialog.boite textarea.editeur'); t.value = t.value.replace(/\|Paris est la capitale\./, '|Paris est bien la capitale (corrigé).'); });
     await page.locator('dialog.boite [data-ok]').click();
-    await page.locator('dialog.boite', { hasText: 'Quiz corrigé' }).waitFor({ timeout: 8000 }).catch(() => {});
+    await page.locator('dialog.boite', { hasText: 'Exercice corrigé' }).waitFor({ timeout: 8000 }).catch(() => {});
     const apres1 = await ev(`[apiTexteQuiz(${JSON.stringify(fichierS)}).texte, apiSignalements().liste.find(x => x.id === ${JSON.stringify(s1.id)}).statut]`);
     ok(/bien la capitale \(corrigé\)/.test(apres1.r[0]) && apres1.r[1] === 'corrige', 'corriger soi-même : quiz enregistré sous le même fichier (résultats gardés), signalement « Corrigé »');
     await page.keyboard.press('Escape');
@@ -1355,7 +1355,7 @@ try {
     await page.locator('dialog.boite textarea.editeur').waitFor({ timeout: 5000 });
     ok(/\(SoccaQuiz\)/.test(await page.locator('dialog.boite textarea.editeur').inputValue()) && /Merci, c'est corrigé/.test(await page.locator('dialog.boite').innerText()), 'appliquer : le texte corrigé et le message de SoccaQuiz sont montrés avant d\'appliquer');
     await page.locator('dialog.boite [data-ok]').click();
-    await page.locator('dialog.boite', { hasText: 'Quiz corrigé' }).waitFor({ timeout: 8000 }).catch(() => {});
+    await page.locator('dialog.boite', { hasText: 'Exercice corrigé' }).waitFor({ timeout: 8000 }).catch(() => {});
     for (let i = 0; i < 30 && (await ev(`apiSignalements().liste.find(x => x.id === ${JSON.stringify(s2.id)}).statut`)).r !== 'corrige'; i++) await page.waitForTimeout(200);
     const apres2 = await ev(`[apiTexteQuiz(${JSON.stringify(fichierS)}).texte, apiSignalements().liste.find(x => x.id === ${JSON.stringify(s2.id)}).statut]`);
     ok(/\(SoccaQuiz\)/.test(apres2.r[0]) && /bien la capitale \(corrigé\)/.test(apres2.r[0]) && apres2.r[1] === 'corrige', 'correction de SoccaQuiz appliquée au quiz de la famille ; signalement « Corrigé »');

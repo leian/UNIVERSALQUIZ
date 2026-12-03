@@ -72,14 +72,14 @@ try {
   ok(await page.evaluate(() => window.__pasRecharge === 1), 'quiz ouvert sans recharger l\'appli');
 
   await f.locator('.start-btn').click();
-  // logo en haut à gauche pendant la partie : la fenêtre « Quitter le quiz ? » attend la réponse (le pont ne change pas de page avant)
+  // logo en haut à gauche pendant la partie : la fenêtre « Quitter la mission ? » attend la réponse (le pont ne change pas de page avant)
   await f.locator('a.btn-myquiz.ib').first().click();
   await page.waitForTimeout(400);
   const attend = location => location === '#quiz_exemple_capitales';
   const avantReponse = attend(await page.evaluate(() => location.hash)) && await f.locator('#mq-quitter.visible').count() === 1;
   await f.locator('#mq-quitter .mq-q-btns .mq-q-non').click();
   ok(avantReponse && attend(await page.evaluate(() => location.hash)) && await f.locator('#mq-quitter.visible').count() === 0,
-    'partie en cours dans l\'appli : le logo ouvre « Quitter le quiz ? » sans changer de page ; « Continuer » reste dans le quiz');
+    'partie en cours dans l\'appli : le logo ouvre « Quitter la mission ? » sans changer de page ; « Continuer » reste dans le quiz');
   for (let i = 0; i < 300; i++) {
     if (await f.locator('.result-card').count()) break;
     if (await f.locator('.next-btn').count()) { await f.locator('.next-btn').click(); continue; }
@@ -342,7 +342,7 @@ try {
       fp = await cadreP();
       await fp.locator('#gemini').waitFor({ timeout: 15000 }).catch(() => {});
       ok(vu.reglages && vu.cible && adr === '#tableau-de-bord' && await fp.locator('#gemini').count() === 1,
-        'lien direct de l\'aide : #reglages/questions ouvre Réglages sur « Questions par partie » (souligné), #ajouter/gemini ouvre « Créer un quiz » — ' + JSON.stringify(vu) + ' ' + adr);
+        'lien direct de l\'aide : #reglages/questions ouvre Réglages sur « Questions par partie » (souligné), #ajouter/gemini ouvre « Créer un exercice » — ' + JSON.stringify(vu) + ' ' + adr);
     }
     const autre = await (await browser.newContext()).newPage();
     await autre.goto(ADR_P);

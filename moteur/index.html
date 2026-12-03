@@ -161,16 +161,16 @@ a.mis-en-avant .new{position:static;margin-left:auto}
     <div class="barre">
       <h1 class="marque"><img src="https://leian.github.io/UNIVERSALQUIZ/icone-96.png" width="44" height="44" alt=""><span>Socca<em>Quiz</em></span></h1>
     </div>
-    <div class="salut"><span class="mascotte m-accueil" aria-hidden="true"></span><div><b id="salut">Salut {{PRENOM}} !</b>Choisis un quiz et lance-toi.<div id="serie"></div></div></div>
+    <div class="salut"><span class="mascotte m-accueil" aria-hidden="true"></span><div><b id="salut">Salut {{PRENOM}} !</b>Choisis une mission et relève le défi !<div id="serie"></div></div></div>
     <p class="espace-parent" id="espace-parent" hidden><i data-ic="lock"></i> Espace parent · ton enfant utilise son propre lien, sans les pages parents</p>
   </header>
   <div class="outils">
-    <div class="search-box"><i data-ic="search"></i><input class="search" id="q" type="search" placeholder="Chercher un quiz…" aria-label="Chercher un quiz"></div>
+    <div class="search-box"><i data-ic="search"></i><input class="search" id="q" type="search" placeholder="Chercher une mission…" aria-label="Chercher une mission"></div>
     <div class="filters" id="filters"></div>
   </div>
   <div id="pour-toi"></div>
   <main id="list"></main>
-  <p class="foot" id="foot"><a href="ajouter.html"><i data-ic="plus"></i> Créer un quiz</a> · <a href="tableau-de-bord.html"><i data-ic="chart"></i> Suivi des résultats (parents)</a></p>
+  <p class="foot" id="foot"><a href="ajouter.html"><i data-ic="plus"></i> Créer un exercice</a> · <a href="tableau-de-bord.html"><i data-ic="chart"></i> Suivi des résultats (parents)</a></p>
  </div>
  <aside id="cote"><div id="semaine"></div><div id="album"></div><div id="poses"></div><div id="curiosites"></div><div id="socca"></div><div id="recompenses"></div></aside>
 </div>
@@ -229,7 +229,7 @@ function afficherListe(){
   const texte = norm(document.getElementById("q").value.trim());
   const list = document.getElementById("list");
   if (!QUIZ.length) {
-    list.innerHTML = `<div class="empty"><span class="mascotte m-reflexion" aria-hidden="true"></span>Aucun quiz pour l'instant… Les premiers arrivent bientôt !</div>`;
+    list.innerHTML = `<div class="empty"><span class="mascotte m-reflexion" aria-hidden="true"></span>Aucune mission pour l'instant… Les premiers arrivent bientôt !</div>`;
     return;
   }
   const visibles = QUIZ.filter(q => {
@@ -237,7 +237,7 @@ function afficherListe(){
     return (filtre === "tout" || filtre === m) &&
            (!texte || norm(q.titre + " " + (q.description || "")).includes(texte));
   });
-  if (!visibles.length) { list.innerHTML = `<div class="empty"><span class="mascotte m-reflexion" aria-hidden="true"></span>Aucun quiz ne correspond à ta recherche.</div>`; return; }
+  if (!visibles.length) { list.innerHTML = `<div class="empty"><span class="mascotte m-reflexion" aria-hidden="true"></span>Aucune mission ne correspond à ta recherche.</div>`; return; }
   list.innerHTML = Object.keys(MATIERES).map(m => {
     const qs = visibles.filter(q => (q.matiere in MATIERES ? q.matiere : "autre") === m)
                        .sort((a, b) => (b.date || "").localeCompare(a.date || ""));
@@ -328,7 +328,7 @@ function infoAlbum(e) {
   const k = +s.dataset.k, c = ALBUM[k], el = document.getElementById("alb-info");
   document.querySelectorAll("#album .alb span.choisi").forEach(x => x.classList.remove("choisi"));
   if (!el) return;
-  if (c) { s.classList.add("choisi"); el.innerHTML = `<b>${esc(c.n)}</b> : maîtrisé !<br><span>Quiz « ${esc(c.t)} »</span>`; }
+  if (c) { s.classList.add("choisi"); el.innerHTML = `<b>${esc(c.n)}</b> : maîtrisé !<br><span>Mission « ${esc(c.t)} »</span>`; }
   else el.textContent = `À gagner : maîtrise une notion${NOMS_ALBUM[Math.floor(k / 4)] ? " de " + NOMS_ALBUM[Math.floor(k / 4)] : ""} pour coller cet autocollant.`;
 }
 document.addEventListener("click", infoAlbum);
@@ -366,7 +366,7 @@ function socca() {
     if (salut) salut.outerHTML = tenue >= 0 ? poupee(tenue, "") : '<span class="mascotte m-accueil" aria-hidden="true"></span>';
     el.innerHTML = `<div class="panneau"><h3>🎁 Ma socca <span class="alb-n">${nb}/12</span></h3>
       ${poupee(tenue, "grand")}
-      <p>${nb > vu ? (nb - vu > 1 ? "Nouveaux accessoires" : "Nouvel accessoire") + " ! " : ""}${nb ? "Touche un accessoire pour habiller ta socca." : "Réussis bien un quiz pour gagner ton premier accessoire !"}</p>
+      <p>${nb > vu ? (nb - vu > 1 ? "Nouveaux accessoires" : "Nouvel accessoire") + " ! " : ""}${nb ? "Touche un accessoire pour habiller ta socca." : "Réussis bien une mission pour gagner ton premier accessoire !"}</p>
       <div class="garde">${ACCESSOIRES.map((a, k) => `<button type="button" title="${a[0]}" aria-label="${a[0]}" class="${k === tenue ? "on" : ""}${k < nb && k >= vu ? " neuf" : ""}" aria-pressed="${k === tenue}" data-k="${k}" ${k < nb ? "" : "disabled"} style="background-position:${(k * 100 / 11).toFixed(3)}% 0"></button>`).join("")}</div></div>`;
     el.querySelectorAll(".garde button").forEach(b => b.addEventListener("click", () => {
       tenue = +b.dataset.k === tenue ? -1 : +b.dataset.k; vu = nb;
@@ -447,7 +447,7 @@ function afficherSemaine(liste) {
   const max = Math.max(1, ...six.map(x => x.b));
   const barres = six.map(x => `<div${x.n === 0 ? ' class="cette"' : ""} title="${x.b} bonne${x.b > 1 ? "s" : ""} réponse${x.b > 1 ? "s" : ""}" style="height:${Math.round(x.b / max * 44)}px"></div>`).join("");
   const noms = six.map(x => `<span>${x.n === 0 ? "cette sem." : x.n === -1 ? "sem. passée" : ""}</span>`).join("");
-  const msg = !cette.quiz ? "Lance un quiz pour commencer ta semaine ! 🚀"
+  const msg = !cette.quiz ? "Relève un défi pour commencer ta semaine ! 🚀"
     : cette.bonnes > avant.bonnes ? "Tu as déjà fait mieux que la semaine dernière, bravo ! 🎉"
     : avant.bonnes ? `Encore ${avant.bonnes - cette.bonnes + 1} bonne${avant.bonnes - cette.bonnes + 1 > 1 ? "s" : ""} réponse${avant.bonnes - cette.bonnes + 1 > 1 ? "s" : ""} pour battre la semaine dernière ! 💪`
     : "Belle semaine, continue comme ça ! 🌟";
@@ -455,7 +455,7 @@ function afficherSemaine(liste) {
     <h3><span>${I("calendar")}Ma semaine</span> <small>${cette.jours.size} jour${cette.jours.size > 1 ? "s" : ""} sur 7</small></h3>
     <div class="sem-jours">${jours}</div>
     <div class="sem-chiffres">
-      <div class="sem-chiffre"><b>${cette.quiz}</b><span>quiz joué${cette.quiz > 1 ? "s" : ""}</span>${avant.quiz ? ecart(cette.quiz, avant.quiz) : ""}</div>
+      <div class="sem-chiffre"><b>${cette.quiz}</b><span>mission${cette.quiz > 1 ? "s" : ""} jouée${cette.quiz > 1 ? "s" : ""}</span>${avant.quiz ? ecart(cette.quiz, avant.quiz) : ""}</div>
       <div class="sem-chiffre"><b>${cette.bonnes}</b><span>bonne${cette.bonnes > 1 ? "s" : ""} réponse${cette.bonnes > 1 ? "s" : ""}</span>${avant.quiz ? ecart(cette.bonnes, avant.bonnes) : ""}</div>
       <div class="sem-chiffre"><b>${cette.moyenne === null ? "–" : cette.moyenne + " %"}</b><span>de réussite</span>${ecart(cette.moyenne, avant.moyenne, " pts")}</div>
     </div>

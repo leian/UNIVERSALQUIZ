@@ -27,8 +27,8 @@ async function ouvrirImport(page, famille) {
 
 async function formulaireImport(page) {
   const parent = cadre(page);
-  await parent.getByRole('tab', { name: /^Quiz/ }).click();
-  await parent.locator('#p-quiz').getByRole('link', { name: 'Créer un quiz', exact: true }).click();
+  await parent.getByRole('tab', { name: /^Exercices/ }).click();
+  await parent.locator('#p-quiz').getByRole('link', { name: 'Créer un exercice', exact: true }).click();
   await expect(page).toHaveURL(/#ajouter$/);
   await cadre(page).getByText('Ça ne marche pas ?', { exact: true }).click();
 }
@@ -36,7 +36,7 @@ async function formulaireImport(page) {
 async function importer(page, texte) {
   const contenu = cadre(page);
   await contenu.locator('#reponse').fill(texte);
-  await contenu.getByRole('button', { name: /Créer le quiz/ }).click();
+  await contenu.getByRole('button', { name: /Créer l'exercice/ }).click();
 }
 
 async function creerQuiz(page, famille) {
@@ -47,7 +47,7 @@ async function creerQuiz(page, famille) {
 
 async function jouerFormes(page, faireUneErreur = false) {
   const quiz = cadre(page);
-  await quiz.getByRole('button', { name: /Commencer le quiz/ }).click();
+  await quiz.getByRole('button', { name: /Commencer la mission/ }).click();
   const vues = new Set();
   let questionRatee;
   for (let numero = 0; numero < formes.length; numero++) {
@@ -104,9 +104,9 @@ test('SQ-QUI-002/005 · import, filtre et persistance du quiz', async ({ page, f
   await creerQuiz(page, famille);
   await page.goto(famille.enfant);
   const accueil = cadre(page);
-  const recherche = accueil.getByRole('searchbox', { name: 'Chercher un quiz' });
+  const recherche = accueil.getByRole('searchbox', { name: 'Chercher une mission' });
   await recherche.fill('zzrecetteaucun');
-  await expect(accueil.getByText('Aucun quiz ne correspond à ta recherche.')).toBeVisible();
+  await expect(accueil.getByText('Aucune mission ne correspond à ta recherche.')).toBeVisible();
   await recherche.fill('formes');
   await expect(accueil.locator('a.card')).toHaveCount(1);
   await expect(accueil.locator('a.card')).toContainText(titre);
@@ -119,7 +119,7 @@ test('SQ-RES-002 / A-001 · aperçu parent sans résultat ni badge, partie enfan
   await page.goto(famille.parent);
   const parent = cadre(page);
   await expect(parent.getByText(/Aucune partie enregistrée/)).toBeVisible();
-  await parent.getByRole('tab', { name: /^Quiz/ }).click();
+  await parent.getByRole('tab', { name: /^Exercices/ }).click();
   const bilan = parent.getByRole('row').filter({ hasText: titre });
   const envois = [];
   page.on('request', request => {
@@ -215,7 +215,7 @@ test('SQ-PRO-001 · créer, basculer et renommer sans mélanger les quiz', async
   await parent.getByRole('button', { name: 'Ajouter un enfant' }).click();
   await parent.getByRole('link', { name: /Ouvrir l'espace parent de Robin/ }).click();
   await expect(nomAffiche).toContainText('Robin CE2');
-  await parent.getByRole('tab', { name: /^Quiz/ }).click();
+  await parent.getByRole('tab', { name: /^Exercices/ }).click();
   await expect(parent.locator('#liste-quiz')).not.toContainText(titre);
 
   await reglages.click();
@@ -228,7 +228,7 @@ test('SQ-PRO-001 · créer, basculer et renommer sans mélanger les quiz', async
   await nomAffiche.click();
   await parent.locator('#famille').getByRole('link', { name: /Camille/ }).click();
   await expect(nomAffiche).toContainText('Camille');
-  await parent.getByRole('tab', { name: /^Quiz/ }).click();
+  await parent.getByRole('tab', { name: /^Exercices/ }).click();
   await expect(parent.locator('#liste-quiz')).toContainText(titre);
 });
 
@@ -252,7 +252,7 @@ test('SQ-JEU-002 · saisie vide, casse, espaces, variante, erreur et suivi filtr
   const quiz = cadre(page);
   await quiz.locator('a.card').filter({ hasText: titreSaisie }).click();
   await quiz.getByRole('button', { name: /Costaud/ }).click();
-  await quiz.getByRole('button', { name: /Commencer le quiz/ }).click();
+  await quiz.getByRole('button', { name: /Commencer la mission/ }).click();
   const champ = quiz.locator('#ans-input');
   await quiz.getByRole('button', { name: /Valider/ }).click();
   await expect(champ).toBeEnabled();
@@ -348,7 +348,7 @@ test('QCM, vrai/faux et réponse numérique avec tolérance dans la même partie
   const quiz = cadre(page);
   await quiz.locator('a.card').filter({ hasText: titreMixte }).click();
   await quiz.getByRole('button', { name: /Moyen/ }).click();
-  await quiz.getByRole('button', { name: /Commencer le quiz/ }).click();
+  await quiz.getByRole('button', { name: /Commencer la mission/ }).click();
 
   const attendues = new Set([qcm, nombre, vraiFaux]);
   for (let index = 0; index < 3; index++) {
@@ -382,7 +382,7 @@ test('Annuler la sortie conserve la réponse, quitter abandonne la partie sans r
   const quiz = cadre(page);
   const carte = quiz.locator('a.card').filter({ hasText: titre });
   await carte.click();
-  await quiz.getByRole('button', { name: /Commencer le quiz/ }).click();
+  await quiz.getByRole('button', { name: /Commencer la mission/ }).click();
   const texte = (await quiz.locator('.question-text').innerText()).trim();
   const question = formes.find(([enonce]) => enonce === texte);
   expect(question, texte).toBeDefined();
@@ -391,7 +391,7 @@ test('Annuler la sortie conserve la réponse, quitter abandonne la partie sans r
   await expect(quiz.locator('.counter')).toHaveText('Question 2 / 5');
 
   const quitter = quiz.locator('.barre-quiz a.btn-myquiz');
-  const dialogue = quiz.getByRole('alertdialog', { name: 'Quitter le quiz ?' });
+  const dialogue = quiz.getByRole('alertdialog', { name: 'Quitter la mission ?' });
   await quitter.click();
   await expect(dialogue).toBeVisible();
   await dialogue.getByRole('button', { name: 'Continuer', exact: true }).click();
@@ -425,7 +425,7 @@ test('Texte à trous, mots à toucher et remise en ordre avec corrections', asyn
   const quiz = cadre(page);
   await quiz.locator('a.card').filter({ hasText: titreInteractif }).click();
   await quiz.getByRole('button', { name: /Costaud/ }).click();
-  await quiz.getByRole('button', { name: /Commencer le quiz/ }).click();
+  await quiz.getByRole('button', { name: /Commencer la mission/ }).click();
   const attendues = new Set(['Complète.', mots, ordre]);
   const valider = quiz.getByRole('button', { name: /Valider/ });
 
@@ -486,7 +486,7 @@ test('Association et classement avec modification des choix et correction', asyn
   await page.goto(famille.enfant);
   const quiz = cadre(page);
   await quiz.locator('a.card').filter({ hasText: titreInteractif }).click();
-  await quiz.getByRole('button', { name: /Commencer le quiz/ }).click();
+  await quiz.getByRole('button', { name: /Commencer la mission/ }).click();
   const attendues = new Set([associer, classer, vraiFaux]);
   const bouton = nom => quiz.getByRole('button', { name: nom, exact: true });
   const valider = quiz.getByRole('button', { name: /Valider/ });
@@ -554,7 +554,7 @@ test('Schéma de la bibliothèque : zone à toucher, légendes et rejet d’une 
   const quiz = cadre(page);
   await quiz.locator('a.card').filter({ hasText: titreSchema }).click();
   await quiz.getByRole('button', { name: /Moyen/ }).click();
-  await quiz.getByRole('button', { name: /Commencer le quiz/ }).click();
+  await quiz.getByRole('button', { name: /Commencer la mission/ }).click();
 
   const attendues = new Set([toucher, legender, vraiFaux]);
   const schema = quiz.locator('.ex-schema svg');
@@ -601,7 +601,7 @@ test('Partager un quiz puis supprimer uniquement la copie en gardant son résult
   await parent.getByRole('button', { name: 'Ajouter un enfant' }).click();
   await expect(parent.getByRole('link', { name: /Ouvrir l'espace parent de Robin/ })).toBeVisible();
 
-  await parent.getByRole('tab', { name: /^Quiz/ }).click();
+  await parent.getByRole('tab', { name: /^Exercices/ }).click();
   const ligne = parent.getByRole('row').filter({ hasText: titre });
   const partager = ligne.getByRole('button', { name: 'Partager', exact: true });
   const dialogue = parent.getByRole('dialog');
@@ -619,7 +619,7 @@ test('Partager un quiz puis supprimer uniquement la copie en gardant son résult
   await expect(parent.locator('#famille summary')).toContainText('Robin');
   const adresseParentRobin = page.url();
   await expect(parent.getByText(/Aucune partie enregistrée/)).toBeVisible();
-  await parent.getByRole('tab', { name: /^Quiz/ }).click();
+  await parent.getByRole('tab', { name: /^Exercices/ }).click();
   await expect(ligne).toHaveCount(1);
 
   const [siteRobin] = await Promise.all([
@@ -646,7 +646,7 @@ test('Partager un quiz puis supprimer uniquement la copie en gardant son résult
   const nombreParties = parent.locator('.kpi').filter({ hasText: 'parties terminées' }).locator('.v');
   await expect(nombreParties).toHaveText('1');
 
-  await parent.getByRole('tab', { name: /^Quiz/ }).click();
+  await parent.getByRole('tab', { name: /^Exercices/ }).click();
   const supprimer = ligne.getByRole('button', { name: 'Supprimer', exact: true });
   await supprimer.click();
   await expect(dialogue).toContainText('Supprimer ce quiz ?');
@@ -660,7 +660,7 @@ test('Partager un quiz puis supprimer uniquement la copie en gardant son résult
   await expect(ligne).toHaveCount(0);
   await page.reload();
   await expect(nombreParties).toHaveText('1');
-  await parent.getByRole('tab', { name: /^Quiz/ }).click();
+  await parent.getByRole('tab', { name: /^Exercices/ }).click();
   await expect(parent.locator('#liste-quiz').getByRole('row').filter({ hasText: 'Les capitales' })).toBeVisible();
   await expect(ligne).toHaveCount(0);
 
@@ -671,7 +671,7 @@ test('Partager un quiz puis supprimer uniquement la copie en gardant son résult
   await page.goto(famille.parent);
   await expect(parent.locator('#famille summary')).toContainText('Camille');
   await expect(parent.getByText(/Aucune partie enregistrée/)).toBeVisible();
-  await parent.getByRole('tab', { name: /^Quiz/ }).click();
+  await parent.getByRole('tab', { name: /^Exercices/ }).click();
   await expect(ligne).toHaveCount(1);
 });
 
@@ -718,7 +718,7 @@ for (const [scenario, fermerOnglet] of [
     const quiz = cadre(page);
     await quiz.locator('a.card').filter({ hasText: titre }).click();
 
-    await expect(quiz.getByRole('button', { name: /Commencer le quiz/ })).toBeVisible();
+    await expect(quiz.getByRole('button', { name: /Commencer la mission/ })).toBeVisible();
 
     const adresseQuiz = page.url();
 
@@ -746,7 +746,7 @@ for (const [scenario, fermerOnglet] of [
     await expect.poll(() => quizRepris.locator('body').evaluate(() => window.Suivi.enAttente())).toBe(0);
 
     await site.reload();
-    await expect(quizRepris.getByRole('button', { name: /Commencer le quiz/ })).toBeVisible();
+    await expect(quizRepris.getByRole('button', { name: /Commencer la mission/ })).toBeVisible();
     expect(await famille.parties()).toBe(1);
     await site.goto(famille.parent);
     const parent = cadre(site);
@@ -774,7 +774,7 @@ test('Deux quiz terminés pendant la même coupure sont synchronisés sans doubl
     await onglet.goto(famille.enfant);
     const quiz = cadre(onglet);
     await quiz.locator('a.card').filter({ has: quiz.getByText(nom, { exact: true }) }).click();
-    await expect(quiz.getByRole('button', { name: /Commencer le quiz/ })).toBeVisible();
+    await expect(quiz.getByRole('button', { name: /Commencer la mission/ })).toBeVisible();
   }
   const adresseQuiz = page.url();
 
@@ -801,7 +801,7 @@ test('Deux quiz terminés pendant la même coupure sont synchronisés sans doubl
   await expect.poll(famille.parties).toBe(2);
   await expect.poll(() => quizRepris.locator('body').evaluate(() => window.Suivi.enAttente())).toBe(0);
   await site.reload();
-  await expect(quizRepris.getByRole('button', { name: /Commencer le quiz/ })).toBeVisible();
+  await expect(quizRepris.getByRole('button', { name: /Commencer la mission/ })).toBeVisible();
 
   await site.goto(famille.parent);
   const parent = cadre(site);
@@ -855,7 +855,7 @@ test('Deux onglets renvoient la même partie sans doubler le résultat', async (
   await page.goto(famille.enfant);
   const quiz = cadre(page);
   await quiz.locator('a.card').filter({ hasText: titre }).click();
-  const demarrer = { name: /Commencer le quiz/ };
+  const demarrer = { name: /Commencer la mission/ };
   await expect(quiz.getByRole('button', demarrer)).toBeVisible();
 
   const autreOnglet = await context.newPage();
@@ -945,14 +945,14 @@ for (const [scenario, jouerRobin] of [
       await quizRobin.goto(adresseEnfantRobin.href);
       const contenuRobin = cadre(quizRobin);
       await contenuRobin.locator('a.card').filter({ hasText: titre }).click();
-      await expect(contenuRobin.getByRole('button', { name: /Commencer le quiz/ })).toBeVisible();
+      await expect(contenuRobin.getByRole('button', { name: /Commencer la mission/ })).toBeVisible();
       adresseQuizRobin = quizRobin.url();
     }
 
     await page.goto(famille.enfant);
     const quizCamille = cadre(page);
     await quizCamille.locator('a.card').filter({ hasText: titre }).click();
-    await expect(quizCamille.getByRole('button', { name: /Commencer le quiz/ })).toBeVisible();
+    await expect(quizCamille.getByRole('button', { name: /Commencer la mission/ })).toBeVisible();
     const adresseQuizCamille = page.url();
 
     const bloquerDrive = route => route.abort('internetdisconnected');
@@ -986,7 +986,7 @@ for (const [scenario, jouerRobin] of [
     const cadreSite = cadre(site);
     await site.goto(jouerRobin ? adresseQuizRobin : adresseEnfantRobin.href);
     if (!jouerRobin) await cadreSite.locator('a.card').filter({ hasText: 'Les capitales' }).click();
-    await expect(cadreSite.getByRole('button', { name: /Commencer le quiz/ })).toBeVisible();
+    await expect(cadreSite.getByRole('button', { name: /Commencer la mission/ })).toBeVisible();
     const enAttente = () => cadreSite.locator('body').evaluate(() => window.Suivi.enAttente());
     await expect.poll(enAttente).toBe(0);
 
@@ -1020,7 +1020,7 @@ for (const [scenario, jouerRobin] of [
 async function lancerQuiz(page, nom) {
   const contenu = cadre(page);
   await contenu.locator('a.card').filter({ has: contenu.getByText(nom, { exact: true }) }).click();
-  await expect(contenu.getByRole('button', { name: /Commencer le quiz/ })).toBeVisible();
+  await expect(contenu.getByRole('button', { name: /Commencer la mission/ })).toBeVisible();
   return contenu;
 }
 
@@ -1055,7 +1055,7 @@ test('Carte à fond image : toucher proche, toucher lointain et légendes', asyn
   await page.goto(famille.enfant);
   const quiz = await lancerQuiz(page, nom);
   await quiz.getByRole('button', { name: /Moyen/ }).click();
-  await quiz.getByRole('button', { name: /Commencer le quiz/ }).click();
+  await quiz.getByRole('button', { name: /Commencer la mission/ }).click();
   const carte = quiz.getByRole('img', { name: 'Schéma' });
   const pointer = async (x, y) => {
     const cadreCarte = await carte.boundingBox();
@@ -1108,7 +1108,7 @@ test('Révisions espacées à 1, 3, 7 et 21 jours', async ({ page, famille }) =>
     await page.clock.setFixedTime(date);
     await page.goto(famille.enfant);
     await revisions.click();
-    await quiz.getByRole('button', { name: /Commencer le quiz/ }).click();
+    await quiz.getByRole('button', { name: /Commencer la mission/ }).click();
     await expect(quiz.locator('.counter')).toHaveText('Question 1 / 1');
     await expect(quiz.locator('.question-text')).toHaveText(ratee);
     await quiz.locator('.opt-btn').filter({ has: quiz.getByText(reponse, { exact: true }) }).click();
@@ -1137,7 +1137,7 @@ test('Défi du mois : erreur du mois précédent rejouée sans badge', async ({ 
   await page.clock.setFixedTime(decembre);
   await page.goto(famille.enfant);
   await quiz.getByRole('link', { name: /Défi de novembre/ }).click();
-  await quiz.getByRole('button', { name: /Commencer le quiz/ }).click();
+  await quiz.getByRole('button', { name: /Commencer la mission/ }).click();
   await expect(quiz.locator('.counter')).toHaveText('Question 1 / 1');
   await expect(quiz.locator('.question-text')).toHaveText(ratee);
   const reponse = formes.find(([enonce]) => enonce === ratee)[1];
@@ -1165,7 +1165,7 @@ test('Niveaux Facile, Moyen et Costaud et choix recalculé en rejouant', async (
   await expect(niveau('Moyen')).toHaveAttribute('aria-pressed', 'true');
   await niveau('Facile').click();
   await expect(niveau('Facile')).toHaveAttribute('aria-pressed', 'true');
-  await quiz.getByRole('button', { name: /Commencer le quiz/ }).click();
+  await quiz.getByRole('button', { name: /Commencer la mission/ }).click();
   await expect(quiz.locator('.question-text')).toBeVisible();
   await expect(quiz.getByRole('textbox')).toHaveCount(0);
   expect(await quiz.locator('.opt-btn').count()).toBeLessThanOrEqual(3);
@@ -1175,7 +1175,7 @@ test('Niveaux Facile, Moyen et Costaud et choix recalculé en rejouant', async (
   await lancerQuiz(page, nom);
   await niveau('Costaud').click();
   await expect(niveau('Costaud')).toHaveAttribute('aria-pressed', 'true');
-  await quiz.getByRole('button', { name: /Commencer le quiz/ }).click();
+  await quiz.getByRole('button', { name: /Commencer la mission/ }).click();
   let questionsCachees = 0;
   const reponses = { 'Quel animal miaule ?': 'Le chat', 'Quel animal aboie ?': 'Le chien', 'Quel animal hennit ?': 'Le cheval' };
   for (let i = 0; i < 3; i++) {
@@ -1228,7 +1228,7 @@ test('Bibliothèque locale : filtre par classe, aperçu, ajout et démarrage', a
   await expect(carte.getByRole('button', { name: /Ajouté sur le site|Sur ton site/ })).toBeDisabled();
   await page.goto(famille.enfant);
   const quiz = await lancerQuiz(page, 'Les spécialités niçoises');
-  await quiz.getByRole('button', { name: /Commencer le quiz/ }).click();
+  await quiz.getByRole('button', { name: /Commencer la mission/ }).click();
   await expect(quiz.locator('.counter')).toHaveText(/Question 1 \/ \d+/);
 });
 
@@ -1285,17 +1285,17 @@ test('Remise à zéro confirmée : résultats archivés et quiz conservé ou sup
 
   await page.goto(famille.parent);
   await expect(parent.getByText(/Aucune partie enregistrée/)).toBeVisible();
-  await parent.getByRole('tab', { name: /^Quiz/ }).click();
+  await parent.getByRole('tab', { name: /^Exercices/ }).click();
   await expect(parent.getByRole('row').filter({ hasText: titre })).toBeVisible();
 
   await reglages.click();
-  await danger.getByRole('checkbox', { name: /^Ses quiz/ }).check();
+  await danger.getByRole('checkbox', { name: /^Ses exercices/ }).check();
   await confirmer.fill('Camille');
   await remettre.click();
-  await expect(danger.getByText(/quiz à la corbeille/)).toBeVisible();
+  await expect(danger.getByText(/exercice\(s\) à la corbeille/)).toBeVisible();
   await page.goto(famille.parent);
-  await parent.getByRole('tab', { name: /^Quiz/ }).click();
-  await expect(parent.locator('#liste-quiz').getByText(/Aucun quiz pour l'instant/)).toBeVisible();
+  await parent.getByRole('tab', { name: /^Exercices/ }).click();
+  await expect(parent.locator('#liste-quiz').getByText(/Aucun exercice pour l'instant/)).toBeVisible();
 });
 
 test('Remise à zéro : la file hors connexion ne recrée pas une partie archivée', async ({ context, page, famille }) => {
@@ -1343,7 +1343,7 @@ test('Remise à zéro : la file hors connexion ne recrée pas une partie archiv�
 
     await onglet.goto(adresseQuiz);
     const enfant = cadre(onglet);
-    await expect(enfant.getByRole('button', { name: /Commencer le quiz/ })).toBeVisible();
+    await expect(enfant.getByRole('button', { name: /Commencer la mission/ })).toBeVisible();
     await expect.poll(() => enfant.locator('body').evaluate(() => window.Suivi.enAttente())).toBe(0);
     expect(await famille.parties()).toBe(0);
   } finally {
@@ -1376,7 +1376,7 @@ test('Supprimer un enfant parmi deux conserve le quiz et le suivi de l’autre',
   await page.goto(famille.parent);
   await expect(parent.getByRole('heading', { name: 'Suivi de Camille' })).toBeVisible();
   await expect(parent.locator('.sess-h').filter({ hasText: titre })).toContainText('5/5');
-  await parent.getByRole('tab', { name: /^Quiz/ }).click();
+  await parent.getByRole('tab', { name: /^Exercices/ }).click();
   await expect(parent.getByRole('row').filter({ hasText: titre })).toBeVisible();
 });
 
@@ -1403,7 +1403,7 @@ test('Créer sans Gemini : coller Q, G, A et R, jouer et renouveler l’addition
       Math.random = () => ((etat = (Math.imul(etat, 1664525) + 1013904223) >>> 0) / 4294967296);
     }, graine);
     await quiz.getByRole('button', { name: /Costaud/ }).click();
-    await quiz.getByRole('button', { name: /Commencer le quiz/ }).click();
+    await quiz.getByRole('button', { name: /Commencer la mission/ }).click();
     for (let i = 0; i < 4; i++) {
       await expect(quiz.locator('.counter')).toHaveText(`Question ${i + 1} / 4`);
       const question = await quiz.locator('.question-text').innerText();

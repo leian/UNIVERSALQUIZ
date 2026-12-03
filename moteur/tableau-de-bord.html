@@ -220,7 +220,7 @@ dialog.boite.large{max-width:720px}
     <nav class="famille" id="famille" aria-label="Choisir l'enfant" hidden></nav>
     <div class="actions-tete">
       <a class="btn lien-enfant" id="lien-enfant" href="index.html" title="Ouvrir le site de {{PRENOM}}"><img class="avatar-enfant" alt="" width="30" height="30" hidden><i data-ic="eye"></i><span class="txt"> Site de {{PRENOM}}</span><span class="txt-court">Son site</span></a>
-      <a class="btn principal creer-tete" href="ajouter.html"><i data-ic="plus"></i> Créer un quiz</a>
+      <a class="btn principal creer-tete" href="ajouter.html"><i data-ic="plus"></i> Créer un exercice</a>
       <a class="pastille-maj" id="pastille-maj" href="#maj" hidden title="Nouvelle version disponible" aria-label="Nouvelle version disponible"><i data-ic="refresh"></i></a>
       <button type="button" class="pastille-aide" id="bouton-aide" title="Aide" aria-label="Aide" aria-haspopup="dialog"><i data-ic="aide"></i></button>
     </div>
@@ -229,8 +229,8 @@ dialog.boite.large{max-width:720px}
   <div id="maj" class="msg maj" hidden></div>
   <nav class="onglets" id="onglets" role="tablist">
     <button type="button" class="onglet on" data-o="resultats" role="tab" id="o-resultats" aria-controls="p-resultats" aria-selected="true"><i data-ic="chart"></i> Résultats</button>
-    <button type="button" class="onglet" data-o="quiz" role="tab" id="o-quiz" aria-controls="p-quiz" aria-selected="false" tabindex="-1"><i data-ic="folder"></i> Quiz <span class="nb" id="nb-quiz"></span></button>
-    <a class="onglet-plus" href="ajouter.html" aria-label="Créer un quiz" title="Créer un quiz"><i data-ic="plus"></i></a>
+    <button type="button" class="onglet" data-o="quiz" role="tab" id="o-quiz" aria-controls="p-quiz" aria-selected="false" tabindex="-1"><i data-ic="folder"></i> Exercices <span class="nb" id="nb-quiz"></span></button>
+    <a class="onglet-plus" href="ajouter.html" aria-label="Créer un exercice" title="Créer un exercice"><i data-ic="plus"></i></a>
     <button type="button" class="onglet" data-o="bibliotheque" role="tab" id="o-bibliotheque" aria-controls="p-bibliotheque" aria-selected="false" tabindex="-1"><i data-ic="book"></i> Bibliothèque <span class="nb" id="nb-bib" hidden></span></button>
     <button type="button" class="onglet" data-o="reglages" role="tab" id="o-reglages" aria-controls="p-reglages" aria-selected="false" tabindex="-1"><i data-ic="settings"></i> Réglages</button>
   </nav>
@@ -257,15 +257,15 @@ dialog.boite.large{max-width:720px}
   </div>
   <div class="panneau" id="p-quiz" role="tabpanel" aria-labelledby="o-quiz" hidden>
     <div class="box" id="gerer">
-      <h2><i data-ic="folder"></i>Les quiz du site</h2>
-      <p class="small" style="margin-top:0">« Tester » ouvre le quiz pour l'essayer, « Supprimer » le retire du site de l'enfant. Pour en ajouter un : <a href="ajouter.html">Créer un quiz</a>.</p>
+      <h2><i data-ic="folder"></i>Les exercices du site</h2>
+      <p class="small" style="margin-top:0">« Tester » ouvre l'exercice pour l'essayer, « Supprimer » le retire du site de l'enfant. Pour en ajouter un : <a href="ajouter.html">Créer un exercice</a>.</p>
       <div id="liste-quiz"></div>
     </div>
   </div>
   <div class="panneau" id="p-bibliotheque" role="tabpanel" aria-labelledby="o-bibliotheque" hidden>
     <div class="box">
       <h2><i data-ic="book"></i>Bibliothèque SoccaQuiz</h2>
-      <p class="small" style="margin-top:0">Des quiz prêts à l'emploi, relus avant d'être publiés. « Ajouter à mon site » le met sur le site de {{PRENOM}} en un clic.</p>
+      <p class="small" style="margin-top:0">Des exercices prêts à l'emploi, relus avant d'être publiés. « Ajouter à mon site » le met sur le site de {{PRENOM}} en un clic.</p>
       <div class="bib-filtres">
         <label class="small" for="bib-classe">Classe :</label><select id="bib-classe"></select>
         <label class="small" for="bib-mat">Matière :</label><select id="bib-mat"></select>
@@ -273,8 +273,8 @@ dialog.boite.large{max-width:720px}
       <div id="bib-liste" class="bib-liste" aria-live="polite"><p class="small">Chargement…</p></div>
     </div>
     <div class="box">
-      <h2><i data-ic="send"></i>Partager un de tes quiz</h2>
-      <p class="small" style="margin:0">Un quiz réussi sur ton site peut aider d'autres familles : dans l'onglet <b>Quiz</b>, clique sur <b>Proposer</b> à côté du quiz. Il est relu avant d'être ajouté ici.</p>
+      <h2><i data-ic="send"></i>Partager un de tes exercices</h2>
+      <p class="small" style="margin:0">Un exercice réussi sur ton site peut aider d'autres familles : dans l'onglet <b>Exercices</b>, clique sur <b>Proposer</b> à côté de l'exercice. Il est relu avant d'être ajouté ici.</p>
     </div>
   </div>
   <div class="panneau" id="p-reglages" role="tabpanel" aria-labelledby="o-reglages" hidden>
@@ -470,7 +470,7 @@ function filtrer() {
 
 function afficher() {
   const L = filtrer(), C = document.getElementById("contenu");
-  if (!TOUT.length) { C.innerHTML = `<div class="box small">Aucune partie enregistrée pour l'instant. Les résultats apparaîtront ici dès que {{PRENOM}} aura terminé un quiz.</div>`; return; }
+  if (!TOUT.length) { C.innerHTML = `<div class="box small">Aucune partie enregistrée pour l'instant. Les résultats apparaîtront ici dès que {{PRENOM}} aura terminé un exercice.</div>`; return; }
   if (!L.length) { C.innerHTML = `<div class="box small">Aucune partie sur cette période / ce filtre.</div>`; return; }
 
   // --- chiffres clés
@@ -518,8 +518,8 @@ function afficher() {
       <td><span class="pill" style="background:${fond(p.best)}">${p.best} %</span></td>
       <td><span class="pill" style="background:${fond(p.last)}">${p.last} %</span></td>
       <td class="hide-m">${Math.round(p.sum / p.n)} %</td><td class="hide-m small">${fmtDate(p.lastDate)}</td></tr>`).join("");
-  const quiz = `<div class="box"><h2>${I('list')}Par quiz</h2><div class="tablewrap"><table>
-    <thead><tr><th>Quiz</th><th>Parties</th><th>Meilleur</th><th>Dernier</th><th class="hide-m">Moyenne</th><th class="hide-m">Dernière fois</th></tr></thead>
+  const quiz = `<div class="box"><h2>${I('list')}Par exercice</h2><div class="tablewrap"><table>
+    <thead><tr><th>Exercice</th><th>Parties</th><th>Meilleur</th><th>Dernier</th><th class="hide-m">Moyenne</th><th class="hide-m">Dernière fois</th></tr></thead>
     <tbody>${lignesQuiz}</tbody></table></div></div>`;
 
   // --- maîtrise des notions (calculée par le serveur sur tous les résultats, révisions comprises)
@@ -535,7 +535,7 @@ function afficher() {
     ${fragiles.length ? `<div class="small" style="margin:12px 0 6px">Notions encore fragiles (moins de 70 % sur leurs 10 dernières réponses), à retravailler en priorité :</div>${fragiles.map(x =>
       `<div class="row"><div style="font-size:.85rem">${esc(x.cat)}<div class="small">${esc(x.titre)}</div></div><div class="track"><div class="fill" style="width:${x.taux}%;background:${couleur(x.taux)}"></div></div><div style="text-align:right;font-weight:700">${x.taux} %</div></div>`).join("")}`
       : `<p class="small" style="margin:10px 0 0">Aucune notion fragile en ce moment, bravo à {{PRENOM}} !</p>`}
-    <details class="small" style="margin-top:10px"><summary>Comment sont calculés les niveaux ?</summary>Chaque catégorie d'un quiz est une notion. <b>Découverte</b> : moins de 3 réponses. <b>En progrès</b> : moins de 70 % de réussite sur ses 10 dernières réponses. <b>Acquis</b> : 70 % ou plus. <b>Maîtrisé</b> : 90 % ou plus, et réussie à 80 % ou plus sur au moins 2 jours différents. Une bonne réponse trouvée avec l'indice compte pour moitié. Le site pose plus souvent les questions des notions fragiles, et repose à l'écrit, sans les choix, les questions déjà réussies deux fois.</details></div>` : "";
+    <details class="small" style="margin-top:10px"><summary>Comment sont calculés les niveaux ?</summary>Chaque catégorie d'un exercice est une notion. <b>Découverte</b> : moins de 3 réponses. <b>En progrès</b> : moins de 70 % de réussite sur ses 10 dernières réponses. <b>Acquis</b> : 70 % ou plus. <b>Maîtrisé</b> : 90 % ou plus, et réussie à 80 % ou plus sur au moins 2 jours différents. Une bonne réponse trouvée avec l'indice compte pour moitié. Le site pose plus souvent les questions des notions fragiles, et repose à l'écrit, sans les choix, les questions déjà réussies deux fois.</details></div>` : "";
 
   // --- questions les plus ratées
   const pqq = Object.create(null);
@@ -609,7 +609,7 @@ function detail(r) {
   const erreurs = r.questions.filter(q => q && typeof q === "object" && !q.ok);
   return `<div class="det">
     ${cats ? `<div class="small" style="margin-bottom:8px">${cats}</div>` : ""}
-    ${erreurs.length ? erreurs.map(q => `<div class="q">${esc(q.q)}<br><span class="ko">✗ ${esc(q.donne || "—")}</span> · <span class="okc">✓ ${esc(q.attendu)}</span>${window.Sig && Sig.actif() && r.quiz ? `<div class="q-act"><button class="btn" type="button" data-sigq="corriger" data-partie="${esc(r.id)}" data-n="${r.questions.indexOf(q)}">${I("crayon")} Corriger le quiz</button><button class="btn" type="button" data-sigq="envoyer" data-partie="${esc(r.id)}" data-n="${r.questions.indexOf(q)}">${I("drapeau")} Signaler à SoccaQuiz</button></div>` : ""}</div>`).join("")
+    ${erreurs.length ? erreurs.map(q => `<div class="q">${esc(q.q)}<br><span class="ko">✗ ${esc(q.donne || "—")}</span> · <span class="okc">✓ ${esc(q.attendu)}</span>${window.Sig && Sig.actif() && r.quiz ? `<div class="q-act"><button class="btn" type="button" data-sigq="corriger" data-partie="${esc(r.id)}" data-n="${r.questions.indexOf(q)}">${I("crayon")} Corriger l'exercice</button><button class="btn" type="button" data-sigq="envoyer" data-partie="${esc(r.id)}" data-n="${r.questions.indexOf(q)}">${I("drapeau")} Signaler à SoccaQuiz</button></div>` : ""}</div>`).join("")
       : r.questions.length ? `<div class="okc">🎉 Aucune erreur</div>` : `<div class="small">Pas de détail des questions pour cette partie.</div>`}
     ${bouton}</div>`;
 }
@@ -680,12 +680,12 @@ function afficherClasse() {
     `<optgroup label="Adulte"><option value="adulte" ${U.classe === "adulte" ? "selected" : ""}>Révisions d'un adulte</option></optgroup></select></p>` +
     `<p class="enreg" id="enreg-classe" role="status" hidden></p>` +
     `<p class="small">Le site s'habille selon la classe : thème <b>${esc(NOMS_THEMES[U.theme] || "Explorateurs")}</b>. La classe passe toute seule à la suivante chaque 1er septembre.</p>` +
-    (() => {     // questions par partie : automatique selon l'âge (conseillé), ou un nombre fixe pour tous les quiz de cet enfant
+    (() => {     // questions par partie : automatique selon l'âge (conseillé), ou un nombre fixe pour tous les exercices de cet enfant
       const auto = U.theme === "petits" ? 8 : U.theme === "lecteurs" ? 10 : 20;
       return `<p style="margin-top:14px"><label for="choix-parpartie"><b>Questions par partie</b></label><br><select id="choix-parpartie" style="margin-top:6px;font-size:1rem;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)">` +
         `<option value="0" ${U.parPartie ? "" : "selected"}>Automatique : ${auto} (conseillé à cet âge)</option>` +
         (U.parPartieChoix || [10, 15, 20, 30]).map(n => `<option value="${n}" ${+U.parPartie === n ? "selected" : ""}>${n} questions</option>`).join("") + `</select></p>` +
-        `<p class="small">Pour tous les quiz de {{PRENOM}}. Des parties courtes et fréquentes font mieux retenir qu'une longue partie de temps en temps. À chaque partie, les questions sont tirées dans tout le quiz, en reposant plus souvent celles qui ont été ratées ; un quiz qui a moins de questions les pose toutes.</p>` +
+        `<p class="small">Pour tous les exercices de {{PRENOM}}. Des parties courtes et fréquentes font mieux retenir qu'une longue partie de temps en temps. À chaque partie, les questions sont tirées dans tout l'exercice, en reposant plus souvent celles qui ont été ratées ; un exercice qui a moins de questions les pose toutes.</p>` +
         `<p class="enreg" id="enreg-parpartie" role="status" hidden></p>`;
     })();
   const zoneM = document.getElementById("mascotte-zone"), boxM = document.getElementById("box-mascotte");
@@ -789,7 +789,7 @@ afficherSaison();
 function afficherAppareil() {       // section « Cet appareil » retirée des Réglages (26 nov. 2026) : rien à afficher
   if (!document.getElementById("appareil")) return;
   if ((window.__UQ || {}).espace === "parent") {      // l'espace parent n'enregistre jamais de partie (Code.gs, apiEnregistrer)
-    document.getElementById("appareil").innerHTML = `<p>Les quiz essayés ici, dans l'espace parent, <b>ne sont jamais comptés</b> dans les résultats de {{PRENOM}}.</p><p class="small">Seules les parties jouées sur le site de l'enfant sont enregistrées.</p>`;
+    document.getElementById("appareil").innerHTML = `<p>Les exercices essayés ici, dans l'espace parent, <b>ne sont jamais comptés</b> dans les résultats de {{PRENOM}}.</p><p class="small">Seules les parties jouées sur le site de l'enfant sont enregistrées.</p>`;
     return;
   }
   const actif = !window.Suivi || Suivi.actif();
@@ -806,20 +806,20 @@ function afficherQuiz() {
   const el = document.getElementById("liste-quiz");
   const Q = (window.QUIZ || []).filter(q => /\.html?$/i.test(q.fichier)).slice().sort((a, b) => (b.date || "").localeCompare(a.date || ""));
   document.getElementById("nb-quiz").textContent = Q.length;
-  if (!Q.length) { el.innerHTML = `<p class="small">Aucun quiz pour l'instant. <a href="ajouter.html">Créer un quiz</a></p>`; return; }
+  if (!Q.length) { el.innerHTML = `<p class="small">Aucun exercice pour l'instant. <a href="ajouter.html">Créer un exercice</a></p>`; return; }
   const M = window.MATIERES || {};
   // quiz ajoutés depuis la bibliothèque puis retirés par SoccaQuiz (BIB_RETIRES, rempli plus bas)
   const retire = q => q.biblio && window.BIB_RETIRES && BIB_RETIRES[q.biblio];
   // quiz de la bibliothèque corrigé depuis son ajout (version plus récente dans index.json, BIB_V rempli plus bas)
   const nouvelleV = q => q.biblio && window.BIB_V && BIB_V[q.biblio] > (+q.biblioV || 1);
   const nbRetires = Q.filter(retire).length;
-  el.innerHTML = (nbRetires ? `<div class="msg maj" style="margin-bottom:10px">${I("info")} <b>${nbRetires > 1 ? nbRetires + " quiz ajoutés depuis la bibliothèque en ont été retirés" : "Un quiz ajouté depuis la bibliothèque en a été retiré"}</b> par SoccaQuiz, souvent à cause d'une erreur. Il reste sur le site de {{PRENOM}} tant que tu ne le supprimes pas.</div>` : "") +
-    `<div class="tablewrap"><table><tr><th>Quiz</th><th class="hide-m">Matière</th><th class="hide-m">Ajouté le</th><th></th></tr>` +
+  el.innerHTML = (nbRetires ? `<div class="msg maj" style="margin-bottom:10px">${I("info")} <b>${nbRetires > 1 ? nbRetires + " exercices ajoutés depuis la bibliothèque en ont été retirés" : "Un exercice ajouté depuis la bibliothèque en a été retiré"}</b> par SoccaQuiz, souvent à cause d'une erreur. Il reste sur le site de {{PRENOM}} tant que tu ne le supprimes pas.</div>` : "") +
+    `<div class="tablewrap"><table><tr><th>Exercice</th><th class="hide-m">Matière</th><th class="hide-m">Ajouté le</th><th></th></tr>` +
     Q.map(q => `<tr><td>${esc(q.titre)}${nouvelleV(q) && peutSupprimer ? `<br><span class="small" style="color:#15803d">${I("check")} Version corrigée dans la bibliothèque</span> <button class="btn" type="button" data-majbib="${esc(q.fichier)}">Mettre à jour</button>` : ""}${retire(q) ? `<br><span class="small" style="color:var(--rouge)">⚠️ Retiré de la bibliothèque${typeof BIB_RETIRES[q.biblio] === "string" ? " : " + esc(BIB_RETIRES[q.biblio]) : ""}</span>` : ""}</td>
       <td class="hide-m">${esc((M[q.matiere] || M.autre || {}).emo || "")} ${esc((M[q.matiere] || M.autre || {}).nom || "")}</td>
       <td class="hide-m small">${q.date ? esc(new Date(q.date).toLocaleDateString("fr-FR")) : ""}</td>
       <td style="text-align:right;white-space:nowrap"><a class="btn tester" href="${encodeURI(q.fichier)}">${I('play')} Tester</a> ${peutSupprimer && autresEnfants().length ? `<button class="btn" type="button" data-partager="${esc(q.fichier)}">${I('copy')} Partager</button> ` : ""}${peutSupprimer ? `<button class="btn" type="button" data-p="${esc(q.fichier)}">${I('send')} Proposer</button> ` : ""}${peutSupprimer ? `<button class="btn danger" type="button" data-f="${esc(q.fichier)}">${I('trash')} Supprimer</button>` : ""}</td></tr>`).join("") +
-    `</table></div><p class="small">Un quiz supprimé part dans la corbeille de ton Google Drive : tu peux le récupérer pendant 30 jours. Ses résultats restent dans le suivi.${window.__UQ && __UQ.espace === "parent" ? " Les parties jouées depuis l'espace parent (« ▶ Tester ») ne sont pas comptées dans les résultats de l'enfant." : ""}</p>`;
+    `</table></div><p class="small">Un exercice supprimé part dans la corbeille de ton Google Drive : tu peux le récupérer pendant 30 jours. Ses résultats restent dans le suivi.${window.__UQ && __UQ.espace === "parent" ? " Les parties jouées depuis l'espace parent (« ▶ Tester ») ne sont pas comptées dans les résultats de l'enfant." : ""}</p>`;
 }
 // fenêtre de confirmation : <dialog> modal (focus gardé dedans, Échap ferme), le focus revient ensuite où il était
 function boite(html) {
@@ -843,7 +843,7 @@ document.getElementById("liste-quiz").addEventListener("click", async e => {
   if (!b) return;
   const q = (window.QUIZ || []).find(x => x.fichier === b.dataset.f);
   if (!q) return;
-  const oui = await boite(`<h3>Supprimer ce quiz ?</h3><p><b>${esc(q.titre)}</b></p>
+  const oui = await boite(`<h3>Supprimer cet exercice ?</h3><p><b>${esc(q.titre)}</b></p>
     <p>Il part dans la corbeille de ton Google Drive : tu peux le récupérer pendant 30 jours. Les résultats déjà enregistrés sont gardés.</p>
     <div class="bts"><button class="btn" type="button" data-r="non">Annuler</button><button class="btn rouge" type="button" data-r="oui">${I('trash')} Supprimer</button></div>`);
   if (!oui) return;
@@ -871,19 +871,19 @@ document.getElementById("liste-quiz").addEventListener("click", async e => {
   if (!q || !autres.length) return;
   choixPartage = new Set(autres.length === 1 ? [autres[0].parent] : []);
   const oui = await boite(`<h3>Partager « ${esc(q.titre)} »</h3>
-    <p>Le quiz est copié sur le site ${autres.length > 1 ? "des enfants choisis" : "de " + esc(autres[0].prenom)} : mêmes questions, mais chacun garde ses propres résultats.</p>
+    <p>L'exercice est copié sur le site ${autres.length > 1 ? "des enfants choisis" : "de " + esc(autres[0].prenom)} : mêmes questions, mais chacun garde ses propres résultats.</p>
     <div style="display:grid;gap:6px;margin:10px 0">${autres.map(x => `<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" data-partage="${esc(x.parent)}"${autres.length === 1 ? " checked" : ""}> ${esc(x.prenom || "Sans prénom")}${x.classe ? ` <small>(${esc(x.classe === "adulte" ? "adulte" : x.classe)})</small>` : ""}</label>`).join("")}</div>
     <div class="bts"><button class="btn" type="button" data-r="non">Annuler</button><button class="btn principal" type="button" data-r="oui">${I('copy')} Partager</button></div>`);
   if (!oui) return;
   const aussi = Array.from(choixPartage);
-  if (!aussi.length) { boite(`<h3>Aucun enfant choisi</h3><p>Coche au moins un enfant pour partager ce quiz.</p><div class="bts"><button class="btn" type="button">OK</button></div>`); return; }
+  if (!aussi.length) { boite(`<h3>Aucun enfant choisi</h3><p>Coche au moins un enfant pour partager cet exercice.</p><div class="bts"><button class="btn" type="button">OK</button></div>`); return; }
   b.disabled = true;
   google.script.run
     .withSuccessHandler(r => {
       b.disabled = false;
       if (!r || r.erreur) { boite(`<h3>😕 Oups</h3><p>${esc((r && r.erreur) || "Partage impossible.")}</p><div class="bts"><button class="btn" type="button">OK</button></div>`); return; }
-      const fait = (r.faits || []).length ? `<p class="ok">✅ Partagé avec ${esc(r.faits.join(", "))} : le quiz apparaît sur ${r.faits.length > 1 ? "leur site" : "son site"} dans moins d'une minute.</p>` : "";
-      const deja = (r.deja || []).length ? `<p class="small">Déjà présent chez ${esc(r.deja.join(", "))} (un quiz du même titre existe) : rien de copié.</p>` : "";
+      const fait = (r.faits || []).length ? `<p class="ok">✅ Partagé avec ${esc(r.faits.join(", "))} : l'exercice apparaît sur ${r.faits.length > 1 ? "leur site" : "son site"} dans moins d'une minute.</p>` : "";
+      const deja = (r.deja || []).length ? `<p class="small">Déjà présent chez ${esc(r.deja.join(", "))} (un exercice du même titre existe) : rien de copié.</p>` : "";
       boite(`<h3>Partage de « ${esc(r.titre || q.titre)} »</h3>${fait}${deja || (fait ? "" : "<p>Rien n'a été copié.</p>")}<div class="bts"><button class="btn" type="button">OK</button></div>`);
     })
     .withFailureHandler(err => { b.disabled = false; boite(`<h3>😕 Oups</h3><p>${esc((err && err.message) || "Partage impossible.")}</p><div class="bts"><button class="btn" type="button">OK</button></div>`); })
@@ -906,19 +906,19 @@ document.getElementById("liste-quiz").addEventListener("click", e => {
       const cfg = await lireConfigSQ();
       const direct = typeof cfg.propositions === "string" && /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(cfg.propositions) ? cfg.propositions : "";
       b.disabled = false;
-      if (!r || r.erreur) { boite(`<h3>😕 Oups</h3><p>${esc((r && r.erreur) || "Lecture du quiz impossible.")}</p><div class="bts"><button class="btn" type="button">OK</button></div>`); return; }
+      if (!r || r.erreur) { boite(`<h3>😕 Oups</h3><p>${esc((r && r.erreur) || "Lecture de l'exercice impossible.")}</p><div class="bts"><button class="btn" type="button">OK</button></div>`); return; }
       const classe = (window.__UQ || {}).classe || "";
-      const corps = `Bonjour,\n\nJe propose ce quiz pour la bibliothèque SoccaQuiz.\nClasse : ${classe || "?"}\n\n${r.texte}\n`;
+      const corps = `Bonjour,\n\nJe propose cet exercice pour la bibliothèque SoccaQuiz.\nClasse : ${classe || "?"}\n\n${r.texte}\n`;
       const sujet = "Proposition de quiz : " + (r.titre || q.titre);
       // les messageries de téléphone et Gmail acceptent un mail prérempli bien plus long que les 2 000 caractères
       // d'autrefois ; au-delà de 12 000, on garde le collage (le texte est copié automatiquement au toucher du bouton)
       const court = encodeURIComponent(corps).length < 12000;
-      const mail = "mailto:" + MAIL_SOCCAQUIZ + "?subject=" + encodeURIComponent(sujet) + "&body=" + encodeURIComponent(court ? corps : "Bonjour,\n\nJe propose ce quiz pour la bibliothèque SoccaQuiz.\nClasse : " + (classe || "?") + "\n\n(colle ici le quiz copié)\n");
+      const mail = "mailto:" + MAIL_SOCCAQUIZ + "?subject=" + encodeURIComponent(sujet) + "&body=" + encodeURIComponent(court ? corps : "Bonjour,\n\nJe propose cet exercice pour la bibliothèque SoccaQuiz.\nClasse : " + (classe || "?") + "\n\n(colle ici l'exercice copié)\n");
       boite(`<h3>Proposer « ${esc(r.titre || q.titre)} »</h3>
-        <p>Le quiz est envoyé à SoccaQuiz, relu, puis ajouté à la bibliothèque pour les autres familles. Seules les questions partent : ni photo, ni résultat, ni prénom, ni adresse.</p>
+        <p>L'exercice est envoyé à SoccaQuiz, relu, puis ajouté à la bibliothèque pour les autres familles. Seules les questions partent : ni photo, ni résultat, ni prénom, ni adresse.</p>
         <p class="small">Vérifie qu'aucune question ne contient le prénom de ton enfant ou un détail personnel.</p>
-        <textarea readonly aria-label="Texte du quiz">${esc(r.texte)}</textarea>
-        ${direct ? `<p class="small" id="prop-etat" aria-live="polite">Un clic sur « Envoyer à SoccaQuiz » suffit.</p>` : `<p class="small">${court ? "Le quiz est déjà écrit dans le mail : il n'y a plus qu'à l'envoyer." : "Le quiz est très long : il est copié quand tu cliques sur « Envoyer par mail », colle-le dans le mail."}</p>`}
+        <textarea readonly aria-label="Texte de l'exercice">${esc(r.texte)}</textarea>
+        ${direct ? `<p class="small" id="prop-etat" aria-live="polite">Un clic sur « Envoyer à SoccaQuiz » suffit.</p>` : `<p class="small">${court ? "L'exercice est déjà écrit dans le mail : il n'y a plus qu'à l'envoyer." : "L'exercice est très long : il est copié quand tu cliques sur « Envoyer par mail », colle-le dans le mail."}</p>`}
         <div class="bts"><button class="btn" type="button" data-r="non">Fermer</button><button class="btn" type="button" data-copier>${I('copy')} Copier</button><a class="btn ${direct ? "" : "principal"}" href="${esc(mail)}" target="_blank" rel="noopener">${I('mail')} ${direct ? "Par mail" : "Envoyer par mail"}</a>${direct ? `<button class="btn principal" type="button" data-envoyer>${I('send')} Envoyer à SoccaQuiz</button>` : ""}</div>`);
       const d = document.querySelector("dialog.boite:last-of-type");
       if (d) d.querySelector("[data-copier]").addEventListener("click", ev => {
@@ -935,7 +935,7 @@ document.getElementById("liste-quiz").addEventListener("click", e => {
         ev.stopPropagation();
         env.disabled = true; env.innerHTML = "Envoi…";
         fetch(direct, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ type: "proposition", titre: r.titre || q.titre, classe, texte: r.texte, version: (window.__UQ || {}).version || "" }) })
-          .then(() => { env.innerHTML = I('check') + " Envoyé, merci !"; env.classList.remove("principal"); const e = d.querySelector("#prop-etat"); if (e) e.textContent = "C'est parti : le quiz sera relu avant d'apparaître dans la bibliothèque."; })
+          .then(() => { env.innerHTML = I('check') + " Envoyé, merci !"; env.classList.remove("principal"); const e = d.querySelector("#prop-etat"); if (e) e.textContent = "C'est parti : l'exercice sera relu avant d'apparaître dans la bibliothèque."; })
           .catch(() => { env.disabled = false; env.innerHTML = I('send') + " Réessayer"; const e = d.querySelector("#prop-etat"); if (e) e.textContent = "L'envoi n'a pas marché (connexion ?) : réessaie, ou envoie-le par mail."; });
       });
       if (d) d.querySelector("a.btn").addEventListener("click", ev => {
@@ -943,7 +943,7 @@ document.getElementById("liste-quiz").addEventListener("click", e => {
         try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(r.texte).catch(() => {}); } catch (x) {}
       });
     })
-    .withFailureHandler(err => { b.disabled = false; boite(`<h3>😕 Oups</h3><p>${esc((err && err.message) || "Lecture du quiz impossible.")}</p><div class="bts"><button class="btn" type="button">OK</button></div>`); })
+    .withFailureHandler(err => { b.disabled = false; boite(`<h3>😕 Oups</h3><p>${esc((err && err.message) || "Lecture de l'exercice impossible.")}</p><div class="bts"><button class="btn" type="button">OK</button></div>`); })
     .apiTexteQuiz(q.fichier);
 });
 
@@ -991,7 +991,7 @@ const Bib = (function () {
     const L = liste.filter(q => (!cl || (Array.isArray(q.classes) && q.classes.includes(cl))) && (!mat || q.matiere === mat))
       .sort((a, b) => String(b.ajoute || "").localeCompare(String(a.ajoute || "")));
     if (!L.length) {
-      el.innerHTML = `<p class="small">Pas encore de quiz ${cl ? "pour la classe " + esc(NOM_CLASSE(cl)) : ""}${mat ? " dans cette matière" : ""}. ${cl ? `<button class="btn" type="button" data-toutes>Voir toutes les classes</button>` : ""}</p>`;
+      el.innerHTML = `<p class="small">Pas encore d'exercice ${cl ? "pour la classe " + esc(NOM_CLASSE(cl)) : ""}${mat ? " dans cette matière" : ""}. ${cl ? `<button class="btn" type="button" data-toutes>Voir toutes les classes</button>` : ""}</p>`;
       return;
     }
     el.innerHTML = L.map(q => {
@@ -1020,7 +1020,7 @@ const Bib = (function () {
     texte(q.id).then(t => {
       const qs = t.split(/\r?\n/).map(l => l.trim()).map(l => l.match(/^([QVSGOACXNPKLZEDR])\|([^|]*)(?:\|([^|]*))?/)).filter(Boolean)
         .map(m => m[1] === "G" ? m[2].replace(/\[([^\]]*)\]/g, "…") : m[1] === "P" ? m[2] + " « " + (m[3] || "") + " »" : m[1] === "D" ? m[2] + " : " + (m[3] || "") : m[1] === "R" ? "Exercices fabriqués : " + m[2] : m[2]);
-      if (!qs.length) return oups("Aucune question lisible dans ce quiz. Tu peux quand même l'ajouter à ton site.");
+      if (!qs.length) return oups("Aucune question lisible dans cet exercice. Tu peux quand même l'ajouter à ton site.");
       const ul = document.createElement("ol"); ul.className = "bib-apercu";
       ul.innerHTML = qs.slice(0, 30).map(x => `<li>${esc(x)}</li>`).join("") + (qs.length > 30 ? `<li class="small" style="list-style:none">… et ${qs.length - 30} autres questions.</li>` : "");
       carte.appendChild(ul); fin(); etiq(true);
@@ -1040,8 +1040,8 @@ const Bib = (function () {
           bt.className = "btn fait"; bt.innerHTML = I('check') + " Ajouté sur le site de {{PRENOM}}";
         })
         .withFailureHandler(err => echec((err && err.message) || "Ajout impossible."))
-        .apiAjouterQuiz(t, [], q.id, String(q.v || 1));   // identifiant et version de la bibliothèque gardés dans le quiz
-    }).catch(() => echec("Le quiz n'a pas pu être téléchargé. Vérifie la connexion, puis réessaie."));
+        .apiAjouterQuiz(t, [], q.id, String(q.v || 1));   // identifiant et version de la bibliothèque gardés dans l'exercice
+    }).catch(() => echec("L'exercice n'a pas pu être téléchargé. Vérifie la connexion, puis réessaie."));
   }
   $("bib-liste").addEventListener("click", e => {
     if (e.target.closest("[data-toutes]")) { $("bib-classe").value = ""; return afficher(); }
@@ -1143,13 +1143,13 @@ setTimeout(() => {
       `<a class="btn" href="${esc(avec(1))}" target="_top">${I("eye")} Ouvrir avec le chrono</a> <a class="btn" href="${esc(avec(0))}" target="_top">Arrêter le chrono</a>`;
   }
   const ligne = (t, u) => u ? `<b>${t}</b><a class="adr" href="${esc(u)}" target="_top">${esc(u)}</a>` : "";
-  $("adresses").innerHTML = (U.dossierUrl ? `<p style="margin:0 0 10px"><a class="btn" href="${esc(U.dossierUrl)}" target="_blank" rel="noopener">${I("folder")} Ouvrir le dossier Drive</a> <span class="small">quiz et tableau des résultats de {{PRENOM}}</span></p>` : "") + (ligne("Site de {{PRENOM}} (à lui envoyer)", lienEnfant) + ligne("Espace parent (pour toi : installe-le comme une appli)", U.urlParent) + ligne("Installateur (mises à jour)", U.installateur)
+  $("adresses").innerHTML = (U.dossierUrl ? `<p style="margin:0 0 10px"><a class="btn" href="${esc(U.dossierUrl)}" target="_blank" rel="noopener">${I("folder")} Ouvrir le dossier Drive</a> <span class="small">exercices et tableau des résultats de {{PRENOM}}</span></p>` : "") + (ligne("Site de {{PRENOM}} (à lui envoyer)", lienEnfant) + ligne("Espace parent (pour toi : installe-le comme une appli)", U.urlParent) + ligne("Installateur (mises à jour)", U.installateur)
     || "Adresses inconnues : ce site a été installé à la main. Passe par l'installateur pour avoir un site de l'enfant et un espace parent séparés.");
   if (U.urlEnfant) {
     $("envoyer-lien").hidden = false;
     $("envoyer-lien").onclick = async () => {
-      const objet = "Ton site de quiz pour réviser";
-      const texte = "Coucou !\n\nVoici ton site de quiz pour réviser tes leçons :\n" + lienEnfant + "\n\nMets-le en favori pour le retrouver facilement.\n\nBonnes révisions !";
+      const objet = "Ton site de missions pour réviser";
+      const texte = "Coucou !\n\nVoici ton site de missions pour réviser tes leçons :\n" + lienEnfant + "\n\nMets-le en favori pour le retrouver facilement.\n\nBonnes révisions !";
       let copie = false;
       try { await navigator.clipboard.writeText(lienEnfant); copie = true; } catch (e) {}
       try { window.open("mailto:?subject=" + encodeURIComponent(objet) + "&body=" + encodeURIComponent(texte), "_blank"); } catch (e) {}
@@ -1162,8 +1162,8 @@ setTimeout(() => {
   // « Mises à jour et clé Gemini » retirée des Réglages (26 nov. 2026) : le relais est toujours à jour, la clé se gère sur « Créer un quiz »
   const info = t => { if ($("info-version")) $("info-version").textContent = t; };
   if ($("info-gemini")) $("info-gemini").innerHTML = U.geminiOk === undefined ? "" : U.geminiOk
-    ? "🔑 Clé Gemini enregistrée : les quiz se créent directement à partir des photos."
-    : "🔑 Pas encore de clé Gemini : <a href=\"ajouter.html\">ajoute-la sur « Créer un quiz »</a> pour créer les quiz directement à partir des photos.";
+    ? "🔑 Clé Gemini enregistrée : les exercices se créent directement à partir des photos."
+    : "🔑 Pas encore de clé Gemini : <a href=\"ajouter.html\">ajoute-la sur « Créer un exercice »</a> pour créer les exercices directement à partir des photos.";
   if (U.version === "relais") {   // nouvelle installation : le relais sert toujours la dernière version, rien à mettre à jour
     return;
   }
@@ -1219,7 +1219,7 @@ setTimeout(() => {
     el.hidden = false;
   }
   r.innerHTML = (l.length > 1
-      ? "<p style=\"margin:0 0 8px\">Le sélecteur « Enfant : » en haut de page passe de l'un à l'autre. Chaque enfant a ses quiz, ses résultats, sa classe et son lien.</p>"
+      ? "<p style=\"margin:0 0 8px\">Le sélecteur « Enfant : » en haut de page passe de l'un à l'autre. Chaque enfant a ses exercices, ses résultats, sa classe et son lien.</p>"
       : "<p style=\"margin:0 0 8px\">Un autre enfant ? Ajoute-le ici : il aura ses propres quiz, ses résultats, sa classe et son lien, sans rien réinstaller.</p>") +
     l.map((x, i) => `<p style="margin:4px 0">${l.length > 1 ? `<span class="pastille-enfant" ${coul(i)} aria-hidden="true"></span>` : ""}${nom(x)}${x.ici ? " <small>(affiché)</small>" : ""}</p>`).join("") +
     (U.proprio === false ? "" : `<p style="margin:12px 0 0;display:flex;gap:6px;flex-wrap:wrap"><input type="text" id="nouvel-enfant" maxlength="30" placeholder="Prénom" autocomplete="off" style="flex:1;min-width:140px;padding:8px;border:1px solid var(--line);border-radius:10px;font:inherit"> <select id="nouvel-classe" aria-label="Classe" style="padding:8px;border:1px solid var(--line);border-radius:10px;font:inherit;background:var(--card);color:var(--ink)"><option value="">Classe…</option>${(U.classes || []).map(c => `<option>${esc(c)}</option>`).join("")}<option value="adulte">Adulte</option></select> <button type="button" class="btn principal" id="ajouter-enfant">${I("plus")} Ajouter un enfant</button></p><div id="enfant-msg"></div>`);
@@ -1228,7 +1228,7 @@ setTimeout(() => {
   const zr = document.getElementById("renommer-zone");
   if (zr && U.proprio !== false) {
     zr.innerHTML = `<p style="margin:0;display:flex;gap:6px;flex-wrap:wrap;align-items:center"><label for="renommer-enfant" class="small">Nouveau prénom :</label><input type="text" id="renommer-enfant" maxlength="30" value="${esc(l[ici] ? l[ici].prenom : "")}" autocomplete="off" style="flex:1;min-width:120px;padding:8px;border:1px solid var(--line);border-radius:10px;font:inherit"> <button type="button" class="btn" id="renommer-go">Renommer</button></p><div id="renommer-msg"></div>` +
-      `<p class="small" style="margin:8px 0 0">Change seulement le prénom affiché sur le site et dans l'espace parent : ses quiz, ses résultats et son lien ne changent pas.</p>`;
+      `<p class="small" style="margin:8px 0 0">Change seulement le prénom affiché sur le site et dans l'espace parent : ses exercices, ses résultats et son lien ne changent pas.</p>`;
     document.getElementById("box-renommer").hidden = false;
   }
   brancher();
@@ -1280,7 +1280,7 @@ setTimeout(() => {
   document.getElementById("box-parents").hidden = false;
   const jour = t => t ? new Date(t).toLocaleDateString("fr-FR", { day: "numeric", month: "short" }) : "";
   const mail = lien => "mailto:?subject=" + encodeURIComponent("Espace parent SoccaQuiz") + "&body=" + encodeURIComponent(
-    "Bonjour,\n\nVoici ton accès à l'espace parent SoccaQuiz, pour suivre les révisions et créer des quiz :\n" + lien +
+    "Bonjour,\n\nVoici ton accès à l'espace parent SoccaQuiz, pour suivre les révisions et créer des exercices :\n" + lien +
     "\n\nOuvre-le sur ton téléphone (ou ton ordinateur) : il s'ouvre directement, sans compte ni mot de passe. Ensuite, garde la page en favori.\nCe lien ne sert qu'une fois et pendant 24 heures.\n");
   let liste = null, invit = null, msg = "";
   function rendre() {
@@ -1369,7 +1369,7 @@ document.getElementById("liste-quiz").addEventListener("click", e => {
 
 /* ---------- signalements d'erreur ----------
    Signalés par l'enfant (sous les questions à réviser et « À retenir ») ou par le parent (détail d'une partie).
-   Le parent corrige le quiz lui-même (texte en lignes, apiRemplacerQuiz) ou l'envoie à la console SoccaQuiz avec
+   Le parent corrige l'exercice lui-même (texte en lignes, apiRemplacerQuiz) ou l'envoie à la console SoccaQuiz avec
    un code ; la console renvoie la correction, lue ici avec ce code (…/exec?correction=<code>). */
 var Sig = (() => {
   const run = () => !!(window.google && google.script && google.script.run);
@@ -1415,7 +1415,7 @@ var Sig = (() => {
   }
   function boutons(s) {
     const c = s.code && CORR[s.code], b = (a, ic, t, cl) => `<button class="btn ${cl || ""}" type="button" data-sig="${a}" data-id="${esc(s.id)}">${ic ? I(ic) + " " : ""}${t}</button>`;
-    if (!s.fichier) return `<p class="small">Ce quiz n'est plus sur le site.</p><div class="bts">${b("classer", "", "Classer")}</div>`;
+    if (!s.fichier) return `<p class="small">Cet exercice n'est plus sur le site.</p><div class="bts">${b("classer", "", "Classer")}</div>`;
     if (s.statut === "transmis" && c && c.statut === "corrige") return `<div class="bts">${b("appliquer", "check", "Voir et appliquer la correction", "principal")}</div>`;
     if (s.statut === "transmis" && c && c.statut === "sans-erreur") return (c.message ? `<p class="small">« ${esc(c.message)} »</p>` : "") + `<div class="bts">${b("classer", "", "OK, classer")}${b("corriger", "crayon", "Corriger moi-même")}</div>`;
     if (s.statut === "nouveau") return `<div class="bts">${b("corriger", "crayon", "Corriger moi-même", "principal")}${b("envoyer", "drapeau", "Envoyer à SoccaQuiz")}${b("classer", "", "Pas d'erreur, classer")}</div>`;
@@ -1430,7 +1430,7 @@ var Sig = (() => {
     const carte = s => `<div class="sig" data-id="${esc(s.id)}">
       <div class="small">${s.origine === "enfant" ? esc(PRENOM) + " a signalé" : "Tu as signalé"} · ${esc(new Date(s.date).toLocaleDateString("fr-FR"))} · <b>${esc(s.titre)}</b> ${etat(s)}</div>
       <div class="sig-q">${esc(s.question)}</div>
-      ${s.attendu ? `<div class="small">Réponse attendue par le quiz : <b>${esc(s.attendu)}</b></div>` : ""}
+      ${s.attendu ? `<div class="small">Réponse attendue par l'exercice : <b>${esc(s.attendu)}</b></div>` : ""}
       ${MOTIFS[s.motif] || s.remarque ? `<div class="small">${esc([MOTIFS[s.motif], s.remarque ? "« " + s.remarque + " »" : ""].filter(Boolean).join(" · "))}</div>` : ""}
       ${boutons(s)}</div>`;
     zone.innerHTML = `<h2>${I("drapeau")} Erreurs signalées${ouverts.length ? ` <span class="nb">${ouverts.length}</span>` : ""}</h2>
@@ -1446,9 +1446,9 @@ var Sig = (() => {
     try { r = await appel("apiTexteQuiz", s.fichier); } catch (e) { return oups(e.message); }
     const texte = texteImpose || r.texte;
     const d = fenetre(`<h3>${I("crayon")} Corriger « ${esc(r.titre || s.titre)} »</h3>
-      ${texteImpose ? `<p>Voici le quiz corrigé par SoccaQuiz${CORR[s.code] && CORR[s.code].message ? ` : « ${esc(CORR[s.code].message)} »` : ""}. Tu peux encore le modifier avant de l'appliquer.</p>` : `<p class="small">Question signalée : <b>${esc(s.question)}</b></p>`}
-      <textarea class="editeur" spellcheck="false" aria-label="Texte du quiz">${esc(texte)}</textarea>
-      <p class="aide">Une ligne par question : <b>Q|question|bonne réponse|mauvaise|mauvaise|explication</b>, <b>V|affirmation|V ou F|explication</b>, <b>S|question|réponse|explication</b>… Les lignes <b>M|</b> sont les rappels « À retenir ». Le quiz garde son adresse et ses résultats.</p>
+      ${texteImpose ? `<p>Voici l'exercice corrigé par SoccaQuiz${CORR[s.code] && CORR[s.code].message ? ` : « ${esc(CORR[s.code].message)} »` : ""}. Tu peux encore le modifier avant de l'appliquer.</p>` : `<p class="small">Question signalée : <b>${esc(s.question)}</b></p>`}
+      <textarea class="editeur" spellcheck="false" aria-label="Texte de l'exercice">${esc(texte)}</textarea>
+      <p class="aide">Une ligne par question : <b>Q|question|bonne réponse|mauvaise|mauvaise|explication</b>, <b>V|affirmation|V ou F|explication</b>, <b>S|question|réponse|explication</b>… Les lignes <b>M|</b> sont les rappels « À retenir ». L'exercice garde son adresse et ses résultats.</p>
       <p class="small ko" data-msg role="status"></p>
       <div class="bts"><button class="btn" type="button" data-fermer>Annuler</button><button class="btn principal" type="button" data-ok>${I("check")} ${texteImpose ? "Appliquer la correction" : "Enregistrer"}</button></div>`);
     const ta = d.querySelector("textarea"), msg = d.querySelector("[data-msg]");
@@ -1463,7 +1463,7 @@ var Sig = (() => {
         const res = await appel("apiRemplacerQuiz", s.fichier, ta.value);
         await statut(s, "corrige");
         d.close();
-        boite(`<h3>${I("check")} Quiz corrigé</h3><p><b>${esc(res.titre)}</b> : ${res.nb} questions. ${esc(PRENOM)} verra la nouvelle version à sa prochaine partie.</p>${(res.avertissements || []).length ? `<p class="small">${res.avertissements.map(esc).join("<br>")}</p>` : ""}<div class="bts"><button class="btn" type="button">OK</button></div>`);
+        boite(`<h3>${I("check")} Exercice corrigé</h3><p><b>${esc(res.titre)}</b> : ${res.nb} questions. ${esc(PRENOM)} verra la nouvelle version à sa prochaine partie.</p>${(res.avertissements || []).length ? `<p class="small">${res.avertissements.map(esc).join("<br>")}</p>` : ""}<div class="bts"><button class="btn" type="button">OK</button></div>`);
         if (apres) apres();
       } catch (e) { b.disabled = false; msg.textContent = e.message || "Enregistrement impossible."; }
     });
@@ -1471,11 +1471,11 @@ var Sig = (() => {
   // envoyer à SoccaQuiz : le texte du quiz, la question, la remarque ; ni prénom, ni résultats
   async function envoyer(s) {
     const url = await urlConsole();
-    if (!url) return oups("L'envoi à SoccaQuiz n'est pas disponible pour l'instant. Corrige le quiz toi-même, ou réessaie plus tard.");
+    if (!url) return oups("L'envoi à SoccaQuiz n'est pas disponible pour l'instant. Corrige l'exercice toi-même, ou réessaie plus tard.");
     let r;
     try { r = await appel("apiTexteQuiz", s.fichier); } catch (e) { return oups(e.message); }
     const d = fenetre(`<h3>${I("drapeau")} Signaler à SoccaQuiz</h3>
-      <p>SoccaQuiz relit le quiz « ${esc(r.titre || s.titre)} », le corrige, puis la correction apparaît ici. Partent seulement le texte du quiz, la question et ta remarque : ni prénom, ni résultats, ni adresse.</p>
+      <p>SoccaQuiz relit l'exercice « ${esc(r.titre || s.titre)} », le corrige, puis la correction apparaît ici. Partent seulement le texte de l'exercice, la question et ta remarque : ni prénom, ni résultats, ni adresse.</p>
       <p class="small">Question : <b>${esc(s.question)}</b></p>
       <label class="small" for="sig-rq">Qu'est-ce qui ne va pas ?</label>
       <textarea id="sig-rq" maxlength="300" style="min-height:70px">${esc(s.remarque || "")}</textarea>
@@ -1495,7 +1495,7 @@ var Sig = (() => {
         s.remarque = rq;
         await statut(s, "transmis", code);
         d.close();
-        boite(`<h3>${I("check")} Envoyé, merci !</h3><p>SoccaQuiz va relire ce quiz. Quand la correction sera prête, elle apparaîtra ici, dans « Erreurs signalées ».</p><div class="bts"><button class="btn" type="button">OK</button></div>`);
+        boite(`<h3>${I("check")} Envoyé, merci !</h3><p>SoccaQuiz va relire cet exercice. Quand la correction sera prête, elle apparaîtra ici, dans « Erreurs signalées ».</p><div class="bts"><button class="btn" type="button">OK</button></div>`);
       } catch (e) { b.disabled = false; msg.textContent = "L'envoi n'a pas marché (connexion ?). Réessaie."; }
     });
   }
@@ -1521,7 +1521,7 @@ var Sig = (() => {
       const res = await appel("apiSignaler", { page: r.quiz, titre: r.titre, question: x.q, attendu: x.attendu, k: x.k || "", motif: "autre", remarque: "" });
       const l = await appel("apiSignalements"); LISTE = l.liste || []; afficher();
       const s = trouver(res.id);
-      if (s && !s.fichier) oups("Ce quiz n'est plus sur le site.");
+      if (s && !s.fichier) oups("Cet exercice n'est plus sur le site.");
       else if (s) await (q.dataset.sigq === "corriger" ? corriger(s) : envoyer(s));
     } catch (err) { oups(err.message); }
     q.disabled = false;
@@ -1550,8 +1550,8 @@ var Sig = (() => {
   const caseHtml = (attr, t, d) => `<label style="display:flex;gap:8px;align-items:flex-start;margin:6px 0;cursor:pointer"><input type="checkbox" ${attr} style="width:18px;height:18px;margin-top:2px;accent-color:var(--rouge)"><span><b>${t}</b><br><span class="small" data-d>${d}</span></span></label>`;
   z.innerHTML = `<p style="margin:0 0 8px">Coche ce que tu veux effacer, puis confirme une seule fois. Rien n'est détruit définitivement : ancien tableau gardé en archive, fichiers dans la corbeille du Drive (récupérables pendant 30 jours).</p>` +
     caseHtml('data-raz="resultats"', "Ses résultats et sa progression", "badges, notions, révisions, défi du mois, album, et la mémoire de ses appareils ; l'ancien tableau reste en archive dans le Drive") +
-    caseHtml('data-raz="quiz"', "Ses quiz", "ils partent dans la corbeille du Drive") +
-    (peutSuppr ? caseHtml('id="suppr-site"', "Supprimer le compte de {{PRENOM}}", "son site et son lien ne marcheront plus ; les autres enfants ne sont pas touchés. Ses quiz et résultats restent dans le Drive, sauf si tu coches aussi les deux cases du dessus") : "") +
+    caseHtml('data-raz="quiz"', "Ses exercices", "ils partent dans la corbeille du Drive") +
+    (peutSuppr ? caseHtml('id="suppr-site"', "Supprimer le compte de {{PRENOM}}", "son site et son lien ne marcheront plus ; les autres enfants ne sont pas touchés. Ses exercices et résultats restent dans le Drive, sauf si tu coches aussi les deux cases du dessus") : "") +
     `<p style="margin:12px 0 6px" id="suppr-mot"></p>
     <p style="margin:0;display:flex;gap:6px;flex-wrap:wrap"><input type="text" id="suppr-confirmation" autocomplete="off" style="flex:1;min-width:140px;padding:8px;border:1px solid var(--line);border-radius:10px;font:inherit"> <button type="button" class="btn principal" id="suppr-go" disabled></button></p><div id="suppr-msg"></div>`;
   const champ = document.getElementById("suppr-confirmation"), bt = document.getElementById("suppr-go"), msg = document.getElementById("suppr-msg");
@@ -1586,11 +1586,11 @@ var Sig = (() => {
       // l'icône posée sur l'écran d'accueil d'un téléphone ou d'une tablette reste : seul son propriétaire peut la retirer
       const icone = (qui) => `<p class="small" style="margin:6px 0 0">${I("info")} Si ${qui} a été ajouté à l'écran d'accueil d'un téléphone, d'une tablette ou d'un ordinateur, l'icône y reste : retire-la sur chaque appareil (sur téléphone : appui long sur l'icône, puis « Désinstaller »). En l'ouvrant, on verra seulement que ce SoccaQuiz n'existe plus.</p>`;
       if (r.reste && r.reste.length) {
-        msg.innerHTML = `<p class="ok" style="margin:8px 0 0">✅ <b>Fait : {{PRENOM}} n'est plus dans SoccaQuiz</b> (${r.garde ? "quiz et résultats gardés dans le Drive" : "quiz et résultats mis à la corbeille du Drive"}, son lien ne marche plus). Rien ne change pour ${esc(r.reste.join(", "))}.</p>` + icone("le site de {{PRENOM}}") +
+        msg.innerHTML = `<p class="ok" style="margin:8px 0 0">✅ <b>Fait : {{PRENOM}} n'est plus dans SoccaQuiz</b> (${r.garde ? "exercices et résultats gardés dans le Drive" : "exercices et résultats mis à la corbeille du Drive"}, son lien ne marche plus). Rien ne change pour ${esc(r.reste.join(", "))}.</p>` + icone("le site de {{PRENOM}}") +
           (r.parent ? `<p style="margin:8px 0 0"><a class="btn principal" href="${esc(r.parent)}" target="_top">Continuer avec ${esc(r.reste[0])}</a></p>` : "");
         return;
       }
-      const fait = `${r.garde ? "quiz et résultats gardés dans le Drive" : "quiz et résultats mis à la corbeille du Drive"}${r.programme ? ", programme du site mis à la corbeille" : ""}, site retiré de la famille`;
+      const fait = `${r.garde ? "exercices et résultats gardés dans le Drive" : "exercices et résultats mis à la corbeille du Drive"}${r.programme ? ", programme du site mis à la corbeille" : ""}, site retiré de la famille`;
       const bouton = r.retour ? `<p style="margin:8px 0 0"><a class="btn principal" href="${esc(r.retour)}" target="_top">${I("trash")} Terminer dans l'installateur</a></p>` : `<p class="small">Ouvre l'installateur pour désactiver le site.</p>`;
       // secours : l'installateur n'a pas pu finir dans le cadre invisible (connexion Google refusée dans le cadre, plusieurs comptes…)
       const secours = () => { msg.innerHTML = `<p class="ok" style="margin:8px 0 0">✅ Fait : ${fait}.<br><b>Dernière étape</b> : clique sur le bouton, l'installateur termine tout seul.</p>` + bouton + icone("SoccaQuiz"); };
@@ -1601,7 +1601,7 @@ var Sig = (() => {
         document.body.innerHTML = `<main style="max-width:560px;margin:40px auto;padding:0 18px;font:400 1rem/1.55 system-ui,sans-serif;color:var(--ink)">
           <div class="carte" style="padding:22px">
           <h1 style="margin:0 0 8px;font:700 1.5rem Fredoka,sans-serif;color:var(--rouge)">Merci d'avoir utilisé SoccaQuiz 👋</h1>
-          <p style="margin:0 0 12px"><b>SoccaQuiz est entièrement supprimé.</b> ${r.garde ? "Les quiz et les résultats sont gardés dans ton Drive (dossier « SoccaQuiz »)." : "Les quiz et les résultats sont dans la corbeille de ton Drive."} SoccaQuiz n'a plus aucun accès à ton compte Google, et ses réglages sont effacés.</p>
+          <p style="margin:0 0 12px"><b>SoccaQuiz est entièrement supprimé.</b> ${r.garde ? "Les exercices et les résultats sont gardés dans ton Drive (dossier « SoccaQuiz »)." : "Les exercices et les résultats sont dans la corbeille de ton Drive."} SoccaQuiz n'a plus aucun accès à ton compte Google, et ses réglages sont effacés.</p>
           <p style="margin:12px 0 4px"><b>Pour ne rien garder du tout (facultatif) :</b></p>
           <ul style="margin:0;padding-left:20px">
             ${r.garde ? "" : `<li>vide la <a href="https:\/\/drive.google.com/drive/trash" target="_blank" rel="noopener">corbeille du Drive</a> (sinon Google l'efface dans 30 jours) ;</li>`}
@@ -1661,7 +1661,7 @@ var Sig = (() => {
     const d = document.createElement("dialog");
     d.className = "boite"; d.id = "boite-aide";
     d.innerHTML = `<button class="croix" type="button" data-aide="fermer" aria-label="Fermer">×</button><h3>${I("aide")} Aide</h3>
-      <p style="margin:0 0 6px">Les réponses aux questions les plus fréquentes : installer, créer un quiz, partager le site, mettre à jour, supprimer…</p>
+      <p style="margin:0 0 6px">Les réponses aux questions les plus fréquentes : installer, créer un exercice, partager le site, mettre à jour, supprimer…</p>
       <p style="margin:0"><a class="btn" href="${AIDE}" target="_blank" rel="noopener">${I("book")} Lire l'aide</a></p>
       <h3 style="margin-top:18px">Poser une question à SoccaQuiz</h3>
       <div id="aide-form">

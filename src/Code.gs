@@ -17,7 +17,7 @@
        qui ont une clé (lien d'invitation à usage unique).
 
    Où sont les choses : pour chaque enfant, un dossier Drive « SoccaQuiz » (ou « SoccaQuiz – prénom »)
-   avec les Google Sheets « SoccaQuiz – Quiz » (les quiz) et « SoccaQuiz – Résultats ». Le moteur des
+   avec les Google Sheets « SoccaQuiz – Quiz » (les exercices) et « SoccaQuiz – Résultats ». Le moteur des
    quiz et les pages sont dans ce projet (dossier lib/).
    ===================================================================== */
 
@@ -241,7 +241,7 @@ function versAppli_(p) {
     '<a id="ouvrir" href="' + h(cible) + '" target="_top">Ouvrir SoccaQuiz</a><span id="msg"></span>' +
     '<script>(function () { var c = ' + jsonScript_(cible) + ';' +
     ' try { window.top.location.replace(c); } catch (e) {}' +
-    ' setTimeout(function () { document.getElementById("msg").textContent = "Touche le bouton pour ouvrir tes quiz."; }, 1200); })();</script>')
+    ' setTimeout(function () { document.getElementById("msg").textContent = "Touche le bouton pour ouvrir tes missions."; }, 1200); })();</script>')
     .setTitle('SoccaQuiz').setFaviconUrl(ICONE_SITE).addMetaTag('viewport', 'width=device-width, initial-scale=1');
 }
 /* autorise l'affichage dans le cadre de l'appli ; jamais pour l'espace parent (connexion Google, clickjacking) */
@@ -355,7 +355,7 @@ function doGet(e) {
       if (!html) return pageErreur_('Rien à revoir pour l\'instant', 'Bravo ! Aucune question n\'attend d\'être revue. Reviens après avoir joué quelques quiz.');
     } else {
       html = quizEnCache_(inst, page);
-      if (html == null) return pageErreur_('Quiz introuvable', 'Aucun fichier « ' + page + '.html » dans le dossier Drive « ' + inst.dossier.getName() + ' ».');
+      if (html == null) return pageErreur_('Mission introuvable', 'Aucun fichier « ' + page + '.html » dans le dossier Drive « ' + inst.dossier.getName() + ' ».');
     }
     chrono_('page');
     return servir_(assembler_(html, page, inst));
@@ -367,8 +367,8 @@ function doGet(e) {
 
 /* =====================================================================
    API JSON POUR L'APPLI SERVIE HORS DE GOOGLE (plan « site de l'enfant hors de Google »)
-   GET  …/exec?api=etat             → réglages de l'accueil (__UQ), catalogue des quiz, matières
-   GET  …/exec?api=quiz&page=<nom>  → contenu d'un quiz (ou des pages revisions / defi) et maîtrise de ce quiz
+   GET  …/exec?api=etat             → réglages de l'accueil (__UQ), catalogue des exercices, matières
+   GET  …/exec?api=quiz&page=<nom>  → contenu d'un exercice (ou des pages revisions / defi) et maîtrise de cet exercice
    POST …/exec, texte {"api":"enregistrer","d":"<partie>"} ou {"api":"signaler","d":{…}}
    Réservée au site de l'enfant (ou à un site installé à la main) : l'espace parent reste servi par Google.
    Elle donne exactement ce que reçoivent aujourd'hui les pages du site de l'enfant, avec les mêmes contrôles,
@@ -401,7 +401,7 @@ function apiGet_(p) {
       const page = nettoyerNom_(p.page || '');
       CLES_PAGE_ = null;
       const html = page === 'revisions' || page === 'defi' ? pageRevision_(page) : PAGES[page] ? null : quizEnCache_(inst, page);
-      if (!html) return { v: API_V, erreur: 'Quiz introuvable.' };
+      if (!html) return { v: API_V, erreur: 'Mission introuvable.' };
       let maitrise = null;
       try { maitrise = maitrisePour_(page, CLES_PAGE_); } catch (e) {}
       return { v: API_V, page, html, maitrise };
@@ -434,11 +434,11 @@ function doPost(e) {
 }
 
 /* Fonction à lancer une fois depuis l'éditeur (bouton ▶ Exécuter) :
-   crée le dossier Drive, le Sheets des résultats et un quiz d'exemple. */
+   crée le dossier Drive, le Sheets des résultats et un exercice d'exemple. */
 function installer() {
   const inst = installer_();
   const url = ScriptApp.getService().getUrl();
-  console.log('✅ Dossier des quiz : ' + inst.dossier.getUrl());
+  console.log('✅ Dossier des exercices : ' + inst.dossier.getUrl());
   console.log('✅ Résultats       : ' + inst.ss.getUrl());
   console.log(url ? '🌐 Adresse du site : ' + url : 'ℹ️ Il reste à déployer : bouton « Déployer » → « Nouveau déploiement » → « Application web ».');
   // les adresses du Drive ne sont jamais renvoyées au site de l'enfant (le journal ci-dessus n'est visible que dans l'éditeur)
@@ -683,7 +683,7 @@ function pageEspaceParent_() {
     '<h2 style="margin-top:0">🔒 Espace parent</h2>' +
     '<p>Cette page est réservée aux parents. Elle s\'ouvre avec le lien « Espace parent », en étant connecté au compte Google du parent.</p>' +
     (CONFIG.urlParent ? '<p><a href="' + h(CONFIG.urlParent) + '" target="_top" style="display:inline-block;background:#c8102e;color:#fff;border-radius:999px;padding:10px 18px;text-decoration:none;font-weight:600">🔒 Ouvrir l\'espace parent</a></p>' : '') +
-    (CONFIG.urlEnfant ? '<p><a href="' + h(urlAppli_() || CONFIG.urlEnfant) + '" target="_top">← Revenir aux quiz</a></p>' : '') + '</div>' + signalCadre_())
+    (CONFIG.urlEnfant ? '<p><a href="' + h(urlAppli_() || CONFIG.urlEnfant) + '" target="_top">← Revenir aux missions</a></p>' : '') + '</div>' + signalCadre_())
     .setTitle('Espace parent').setFaviconUrl(ICONE_SITE).addMetaTag('viewport', 'width=device-width, initial-scale=1'));
 }
 
@@ -693,7 +693,7 @@ function pageErreur_(titre, message) {
   return cadre_(HtmlService.createHtmlOutput(
     '<div style="font-family:system-ui,sans-serif;max-width:560px;margin:40px auto;padding:24px;border:1px solid #e5e7eb;border-radius:14px">' +
     '<h2 style="margin-top:0">😕 ' + h(titre) + '</h2><p>' + h(message) + '</p>' +
-    (accueil ? '<p><a href="' + h(accueil) + '" target="_top">📚 Revenir à mes quiz</a></p>' : '') + '</div>' + signalCadre_())
+    (accueil ? '<p><a href="' + h(accueil) + '" target="_top">📚 Revenir à mes missions</a></p>' : '') + '</div>' + signalCadre_())
     .setTitle(titre).addMetaTag('viewport', 'width=device-width, initial-scale=1'));
 }
 
@@ -713,7 +713,7 @@ function lib_(nom, avecPrenom) {
 
 /* =====================================================================
    CATALOGUE AUTOMATIQUE
-   Chaque .html du dossier = un quiz.
+   Chaque .html du dossier = un exercice.
    Titre, matière et icône sont lus dans MoteurQuiz.lancer({ … }).
    Un fichier catalogue.js (format du dépôt GitHub) déposé dans le
    dossier, s'il existe, fournit les descriptions et badges exacts.
@@ -766,7 +766,7 @@ function catalogue_(dossier) {
   return cat;
 }
 
-const META_V = 4;                       // à augmenter quand lireMeta_ lit un nouveau champ : les quiz déjà lus sont relus
+const META_V = 4;                       // à augmenter quand lireMeta_ lit un nouveau champ : les exercices déjà lus sont relus
 function lireMeta_(html, nom, cree) {
   const i = html.lastIndexOf('MoteurQuiz.lancer');
   const bloc = i >= 0 ? html.slice(i) : html;
@@ -1003,7 +1003,7 @@ function revisions_(maintenant) {
    Notion : Découverte (moins de 3 réponses), En progrès (moins de 70 % sur ses 10 dernières réponses),
    Acquis (70 % ou plus), Maîtrisé (90 % ou plus et au moins 2 jours différents réussis à 80 % ou plus).
    Question : nombre de réponses et série de bonnes réponses sans indice (sert au tirage et au passage à l'écrit).
-   Les réponses données dans « Mes révisions » et le défi comptent pour le quiz d'origine. */
+   Les réponses données dans « Mes révisions » et le défi comptent pour l'exercice d'origine. */
 const NIVEAUX = ['Découverte', 'En progrès', 'Acquis', 'Maîtrisé'];
 function maitrise_() {
   const cache = cache_();
@@ -1136,17 +1136,17 @@ function apiSupprimer(id) {
 function apiSupprimerQuiz(nom) {
   if (interdit_()) return refusEnfant_();
   nom = String(nom || '').split('/').pop();
-  if (!/\.html?$/i.test(nom) || nom.length > 200) return { erreur: 'Quiz invalide.' };
+  if (!/\.html?$/i.test(nom) || nom.length > 200) return { erreur: 'Exercice invalide.' };
   const inst = installer_();
   const f = trouverFichier_(inst.dossier, nom);
-  if (!f) return { erreur: 'Ce quiz n\'existe plus (déjà supprimé ?).' };
+  if (!f) return { erreur: 'Cet exercice n\'existe plus (déjà supprimé ?).' };
   try { f.setTrashed(true); } catch (e) { inst.dossier.removeFile(f); }   // quiz créé par l'autre parent : seul lui peut le mettre à la corbeille
   viderCatalogue_();
   return { ok: true };
 }
 
 /* Texte d'un quiz du site, au format en lignes : pour le proposer à la bibliothèque de la communauté.
-   Seuls les quiz créés depuis le site (configuration en JSON) peuvent être relus ainsi. */
+   Seuls les exercices créés depuis le site (configuration en JSON) peuvent être relus ainsi. */
 /* demande d'aide (bouton « ? » de l'espace parent) : adresse du compte Google du parent, pour que SoccaQuiz lui réponde.
    Elle n'est donnée qu'à la page ; c'est le parent qui l'envoie (et peut la changer) avec sa question. */
 function apiEmailParent() {
@@ -1159,37 +1159,37 @@ function apiEmailParent() {
 function apiTexteQuiz(nom) {
   if (interdit_()) return refusEnfant_();
   nom = String(nom || '').split('/').pop();
-  if (!/\.html?$/i.test(nom) || nom.length > 200) return { erreur: 'Quiz invalide.' };
+  if (!/\.html?$/i.test(nom) || nom.length > 200) return { erreur: 'Exercice invalide.' };
   const f = trouverFichier_(installer_().dossier, nom);
-  if (!f) return { erreur: 'Ce quiz n\'existe plus.' };
+  if (!f) return { erreur: 'Cet exercice n\'existe plus.' };
   const html = f.getBlob().getDataAsString('UTF-8');
   const i = html.lastIndexOf('MoteurQuiz.lancer(');
   const fin = html.lastIndexOf(');');
   let cfg = null;
   try { cfg = JSON.parse(html.slice(i + 'MoteurQuiz.lancer('.length, fin)); } catch (e) {}
-  if (i < 0 || !cfg || !Array.isArray(cfg.questions)) return { erreur: 'Ce quiz a été fait à la main : il ne peut pas être proposé depuis le site.' };
+  if (i < 0 || !cfg || !Array.isArray(cfg.questions)) return { erreur: 'Cet exercice a été fait à la main : il ne peut pas être proposé depuis le site.' };
   return { ok: true, titre: String(cfg.titre || ''), texte: lignesDeQuiz_(cfg), biblio: String(cfg.biblio || '') };
 }
 
 /* Corriger un quiz du site : son texte (format en lignes) remplace son contenu, sous le même nom de fichier
    (adresse, résultats et révisions gardés). Mêmes contrôles qu'à la création. o.biblio / o.biblioV : mise à jour
-   depuis la bibliothèque ; sinon l'identifiant de la bibliothèque déjà dans le quiz est gardé. */
+   depuis la bibliothèque ; sinon l'identifiant de la bibliothèque déjà dans l'exercice est gardé. */
 function apiRemplacerQuiz(nom, texte, o) {
   if (interdit_()) return refusEnfant_();
   nom = String(nom || '').split('/').pop();
-  if (!/\.html?$/i.test(nom) || nom.length > 200) return { erreur: 'Quiz invalide.' };
+  if (!/\.html?$/i.test(nom) || nom.length > 200) return { erreur: 'Exercice invalide.' };
   texte = String(texte || '').trim();
-  if (texte.length < 20 || texte.length > 300000) return { erreur: 'Texte du quiz vide ou trop long.' };
+  if (texte.length < 20 || texte.length > 300000) return { erreur: 'Texte de l\'exercice vide ou trop long.' };
   const f = trouverFichier_(installer_().dossier, nom);
-  if (!f) return { erreur: 'Ce quiz n\'existe plus.' };
+  if (!f) return { erreur: 'Cet exercice n\'existe plus.' };
   const ancien = configQuiz_(f.getBlob().getDataAsString('UTF-8'));
-  if (!ancien) return { erreur: 'Ce quiz a été fait à la main : il ne peut pas être corrigé depuis le site.' };
+  if (!ancien) return { erreur: 'Cet exercice a été fait à la main : il ne peut pas être corrigé depuis le site.' };
   o = o || {};
   const biblio = /^[a-z0-9-]{1,80}$/.test(String(o.biblio || '')) ? String(o.biblio) : String(ancien.biblio || '');
   const biblioV = o.biblio ? String(o.biblioV || '') : String(ancien.biblioV || '');
   const q = construireQuiz_(texte, biblio, biblioV);
   if (q.erreur) return q;
-  try { f.setContent(q.html); } catch (e) { return { erreur: 'Modification refusée par Google Drive : seul le parent qui a créé ce quiz peut le corriger.' }; }
+  try { f.setContent(q.html); } catch (e) { return { erreur: 'Modification refusée par Google Drive : seul le parent qui a créé cet exercice peut le corriger.' }; }
   viderCatalogue_();
   return { ok: true, titre: q.titre, nb: q.nb, avertissements: q.avert };
 }
@@ -1326,8 +1326,8 @@ function lignesDeQuiz_(c) {
 /* =====================================================================
    AJOUT D'UN QUIZ DEPUIS LE SITE (page « ajouter »)
    Le parent colle la réponse de l'IA (Claude, ChatGPT, Grok…) : un objet
-   JSON décrivant le quiz. On le vérifie, on fabrique le fichier .html
-   (même structure que le quiz d'exemple) et on le range dans le dossier Drive.
+   JSON décrivant l'exercice. On le vérifie, on fabrique le fichier .html
+   (même structure que l'exercice d'exemple) et on le range dans le dossier Drive.
    Un fichier .html complet collé tel quel est aussi accepté.
    ===================================================================== */
 const COULEURS_ = { francais: '#2563eb', maths: '#c2410c', sciences: '#15803d', anglais: '#b91c1c',
@@ -1374,8 +1374,8 @@ function mascotte_() {
   return MASCOTTES_LYCEE.indexOf(m) >= 0 ? m : MASCOTTES_LYCEE[0];
 }
 /* ---------------- questions par partie (Réglages, par enfant) ----------------
-   0 = automatique (selon l'âge : 8 en maternelle, 10 au CP-CE1, 20 ensuite) ; sinon 10, 15, 20 ou 30 pour tous ses quiz.
-   Un quiz qui a moins de questions les pose toutes ; le tirage favorise toujours les questions ratées. */
+   0 = automatique (selon l'âge : 8 en maternelle, 10 au CP-CE1, 20 ensuite) ; sinon 10, 15, 20 ou 30 pour tous ses exercices.
+   Un exercice qui a moins de questions les pose toutes ; le tirage favorise toujours les questions ratées. */
 const PAR_PARTIE_ = [10, 15, 20, 30];
 function parPartie_() { const n = +(props_().getProperty('PARPARTIE') || 0); return PAR_PARTIE_.indexOf(n) >= 0 ? n : 0; }
 function apiParPartie(d) {
@@ -1525,8 +1525,8 @@ function cleGemini_() { return props_().getProperty('GEMINI_CLE') || ''; }
 
 /* ---------------- famille : un seul espace parent pour plusieurs enfants ----------------
    Chaque site (un par enfant, même compte Google) s'inscrit dans le fichier « SoccaQuiz – Famille.json »
-   à la racine du Drive du parent : prénom, classe, adresses, dossier des quiz. L'espace parent s'en sert
-   pour passer d'un enfant à l'autre et pour ajouter un quiz à plusieurs enfants ; la clé Gemini y est
+   à la racine du Drive du parent : prénom, classe, adresses, dossier des exercices. L'espace parent s'en sert
+   pour passer d'un enfant à l'autre et pour ajouter un exercice à plusieurs enfants ; la clé Gemini y est
    aussi gardée, pour n'être saisie qu'une fois. Ce fichier n'est lu que par les sites du parent
    (ils s'exécutent avec son compte) et n'est jamais envoyé au site de l'enfant. */
 const NOM_FAMILLE = 'SoccaQuiz – Famille.json';
@@ -1583,7 +1583,7 @@ function familleListe_() {
 }
 
 /* une question du quiz (format JSON interne), vérifiée et nettoyée ; null si elle est inutilisable.
-   Sert à la création d'un quiz et aux questions ratées renvoyées par le moteur (révisions, défi). */
+   Sert à la création d'un exercice et aux questions ratées renvoyées par le moteur (révisions, défi). */
 /* Schéma SVG écrit par l'IA → SVG sûr : seules quelques balises de dessin et quelques attributs sont gardés, valeurs
    contrôlées (pas d'adresse, de script, de style ni d'événement) ; tout le reste disparaît. Les éléments ayant un id
    (lettres, chiffres, - et _) sont les zones des exercices Z et E. Renvoie { svg, zones } ou null. */
@@ -1623,7 +1623,7 @@ function svgPropre_(source) {
   return { svg: svg.slice(0, 15000), zones };
 }
 
-function normaliserQuestion_(q, i, avert, d, souple) {   // souple : question ratée d'un quiz existant (pas les contrôles faits pour l'IA)
+function normaliserQuestion_(q, i, avert, d, souple) {   // souple : question ratée d'un exercice existant (pas les contrôles faits pour l'IA)
   d = d || {};
   const txt = (v, n) => String(v == null ? '' : v).replace(/<\/?script[^>]*>/gi, '').trim().slice(0, n);
   if (!q || typeof q !== 'object') return null;
@@ -1793,9 +1793,9 @@ function construireQuiz_(texte, source, biblioV) {
   let d = lireFormatLignes_(texte);
   if (!d) {
     const debut = texte.indexOf('{'), fin = texte.lastIndexOf('}');
-    if (debut < 0 || fin <= debut) return { erreur: "Je ne trouve pas le quiz dans ce texte. Copie toute la réponse de l'IA (bouton « Copier » sous sa réponse), puis colle-la ici." };
+    if (debut < 0 || fin <= debut) return { erreur: "Je ne trouve pas l'exercice dans ce texte. Copie toute la réponse de l'IA (bouton « Copier » sous sa réponse), puis colle-la ici." };
     try { d = JSON.parse(texte.slice(debut, fin + 1).replace(/,\s*([}\]])/g, '$1')); }
-    catch (e) { return { erreur: "La réponse de l'IA est incomplète ou abîmée. Demande-lui : « Redonne-moi le quiz complet », puis recopie sa réponse." }; }
+    catch (e) { return { erreur: "La réponse de l'IA est incomplète ou abîmée. Demande-lui : « Redonne-moi l'exercice complet », puis recopie sa réponse." }; }
   }
 
   const avert = Array.isArray(d.avert) ? d.avert.slice(0, 10) : [];
@@ -1811,7 +1811,7 @@ function construireQuiz_(texte, source, biblioV) {
     dejaVues.add(k); return true;
   });
   questions.length = 0; gardees.forEach(q => questions.push(q));
-  if (questions.length < 3) return { erreur: "Je n'ai trouvé que " + questions.length + " question(s) valable(s). Redemande le quiz à l'IA." };
+  if (questions.length < 3) return { erreur: "Je n'ai trouvé que " + questions.length + " question(s) valable(s). Redemande l'exercice à l'IA." };
 
   const titre = txt(d.titre || d.title, 100) || 'Quiz';
   let matiere = String(d.matiere || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z]/g, '');
@@ -1840,7 +1840,7 @@ function construireQuiz_(texte, source, biblioV) {
 
 /* ---------------- autre parent ----------------
    Le parent qui a installé le site invite une adresse Google : le dossier de chaque enfant de la famille
-   (quiz et résultats) et le fichier de la famille lui sont partagés en modification. Il ouvre ensuite
+   (exercices et résultats) et le fichier de la famille lui sont partagés en modification. Il ouvre ensuite
    l'espace parent avec son propre compte ; « Retirer » arrête ces partages. */
 const EMAIL_ = /^[^\s@<>"',;]+@[^\s@<>"',;]+\.[a-z]{2,}$/i;
 function parentsDe_(d) { return (Array.isArray(d.parents) ? d.parents : []).map(x => String(x).toLowerCase()).filter(x => EMAIL_.test(x)).slice(0, 10); }
@@ -1877,7 +1877,7 @@ function apiRetirerParent(d) {
 }
 /* ---------------- remise à zéro (Réglages, parent qui a installé) ----------------
    Rien n'est détruit : l'ancien tableau des résultats est renommé « … (archive du JJ/MM/AAAA) » et remplacé
-   par un tableau vide, les quiz partent dans la corbeille du Drive. La mémoire des appareils de l'enfant
+   par un tableau vide, les exercices partent dans la corbeille du Drive. La mémoire des appareils de l'enfant
    (historique local, file d'envoi, badges vus, tenue de la socca…) est effacée à leur prochaine visite (pont.html). */
 function apiRemettreAZero(d) {
   if (interdit_()) return refusEnfant_();
@@ -1900,7 +1900,7 @@ function apiRemettreAZero(d) {
     while (it.hasNext()) { const f = it.next(); if (f.isTrashed() || !re.test(f.getName())) continue; try { f.setTrashed(true); } catch (e) { inst.dossier.removeFile(f); } n++; }
     return n;
   };
-  if (d.quiz) fait.push(corbeille(/\.html?$/i) + ' quiz à la corbeille');
+  if (d.quiz) fait.push(corbeille(/\.html?$/i) + ' exercice(s) à la corbeille');
   if (d.resultats) { props.setProperty('RAZ', String(Date.now())); fait.push('mémoire des appareils effacée à leur prochaine visite'); }
   try { cache.removeAll(['catalogue', 'revisions', 'maitrise', 'liste', 'inst', 'famille', 'famille-inscrit']); cache.put('qgen', String(Date.now()), 21600); cache.put('gen', String(Date.now()), 21600); } catch (e) {}
   return { ok: true, fait };
@@ -1908,7 +1908,7 @@ function apiRemettreAZero(d) {
 
 /* ---------------- supprimer ce site (un enfant) ----------------
    1re étape, faite ici parce que seul le site a accès au Drive : l'enfant est retiré du fichier de la famille,
-   le partage avec l'autre parent est arrêté, ses quiz et résultats vont à la corbeille (sauf « garder »),
+   le partage avec l'autre parent est arrêté, ses exercices et résultats vont à la corbeille (sauf « garder »),
    les réglages du site sont effacés. 2e étape : l'installateur (adresse renvoyée) désactive le site et
    efface ce qu'il en gardait. Les autres enfants ne sont jamais touchés. */
 function apiSupprimerSite(d) {
@@ -1936,7 +1936,7 @@ function apiSupprimerSite(d) {
     }
   } catch (e) { console.error(e); }
   if (parents.length) partager_(inst.dossier, parents, false);
-  if (!d.garder) inst.dossier.setTrashed(true);                    // quiz et tableau des résultats : corbeille du Drive (30 jours)
+  if (!d.garder) inst.dossier.setTrashed(true);                    // exercices et tableau des résultats : corbeille du Drive (30 jours)
   props.deleteAllProperties();
   try { const c = cache_(); c.removeAll(['catalogue', 'revisions', 'maitrise', 'liste', 'inst', 'famille', 'famille-inscrit']); c.put('qgen', String(Date.now()), 21600); } catch (e) {}
   // désinstallation complète : le programme du site (un fichier du Drive) part lui aussi à la corbeille,
@@ -1982,14 +1982,14 @@ function copierAussi_(aussi, titre, html) {
 
 /* partager un quiz déjà créé avec d'autres enfants de la famille (espace parent → Quiz → « Partager ») : le fichier est
    copié dans leur dossier (mêmes questions, résultats séparés). `aussi` = adresses de leur espace parent, comme pour
-   « Ajouter aussi pour » ; un enfant qui a déjà un quiz du même titre est passé (pas de doublon). */
+   « Ajouter aussi pour » ; un enfant qui a déjà un exercice du même titre est passé (pas de doublon). */
 function apiPartagerQuiz(nom, aussi) {
   if (interdit_()) return refusEnfant_();
   nom = String(nom || '').split('/').pop();
-  if (!/\.html?$/i.test(nom) || nom.length > 200) return { erreur: 'Quiz invalide.' };
+  if (!/\.html?$/i.test(nom) || nom.length > 200) return { erreur: 'Exercice invalide.' };
   if (!Array.isArray(aussi) || !aussi.length) return { erreur: 'Choisis au moins un enfant.' };
   const f = trouverFichier_(installer_().dossier, nom);
-  if (!f) return { erreur: 'Ce quiz n\'existe plus.' };
+  if (!f) return { erreur: 'Cet exercice n\'existe plus.' };
   const html = f.getBlob().getDataAsString('UTF-8');
   const ici = (catalogue_(installer_().dossier).QUIZ || []).find(q => q.fichier === nom) || {};
   const titre = String(ici.titre || nom.replace(/\.html?$/i, '')).trim();
@@ -2230,7 +2230,7 @@ function fabriquerQuizHtml_(c) {
   if (c.questions.some(q => q.type === 'parler')) pills.push('🎤 À dire à voix haute');
   if (pills.length) cfg.pills = pills;
   return '<!DOCTYPE html>\n<html lang="fr">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1.0">\n' +
-    '<title>Quiz – ' + h(c.titre) + '</title>\n<!-- Pool : ' + c.questions.length + ' questions — créé depuis la page « Ajouter un quiz » -->\n' +
+    '<title>Quiz – ' + h(c.titre) + '</title>\n<!-- Pool : ' + c.questions.length + ' questions — créé depuis la page « Ajouter un exercice » -->\n' +
     '<link rel="stylesheet" href="commun/moteur-quiz.css">\n<script src="commun/suivi.js"></script>\n<script src="commun/recompenses.js"></script>\n<script src="commun/moteur-quiz.js"></script>\n' +
     '</head>\n<body>\n<div class="container" id="app"></div>\n<script>\nMoteurQuiz.lancer(' + jsonScript_(cfg) + ');\n</script>\n</body>\n</html>\n';
 }

@@ -6,18 +6,18 @@
    Un seul projet, deux déploiements (voir console/LISEZMOI.md) :
    - « Console » (accès Seulement moi) : la page de gestion, en onglets :
      Propositions, Bibliothèque, Invitations, Liens, Versions, Réglages ;
-   - « Propositions » (accès Tout le monde) : reçoit seulement les quiz
+   - « Propositions » (accès Tout le monde) : reçoit seulement les exercices
      que les familles envoient avec « Proposer » (doPost). Sa page (doGet)
      ne montre rien à personne d'autre que l'éditeur.
    Les propositions sont gardées dans un Google Sheets du compte soccaquiz
-   (« SoccaQuiz – Propositions ») ; « Publier » écrit le quiz dans
+   (« SoccaQuiz – Propositions ») ; « Publier » écrit l’exercice dans
    docs/bibliotheque/ sur GitHub avec un jeton limité au dépôt.
    ===================================================================== */
 
 const DEPOT = 'leian/UNIVERSALQUIZ';
 const PAGES = 'https://leian.github.io/UNIVERSALQUIZ/';
 const SOURCE_INVITATION = PAGES + 'invitation.html';
-const OBJET = "SoccaQuiz : des quiz de révision à partir d'une photo de leçon";
+const OBJET = "SoccaQuiz : des exercices de révision à partir d'une photo de leçon";
 const MATIERES_ = ['francais', 'maths', 'sciences', 'anglais', 'histoire', 'geographie', 'musique', 'autre'];
 const CLASSES_ = ['PS', 'MS', 'GS', 'CP', 'CE1', 'CE2', 'CM1', 'CM2', '6e', '5e', '4e', '3e', '2de', '1re', 'Tle', 'adulte'];
 const COLONNES_ = ['id', 'date', 'statut', 'titre', 'classe', 'matiere', 'nb', 'texte', 'version', 'publie'];
@@ -36,7 +36,7 @@ function doGet(e) {
   const code = e && e.parameter && e.parameter.correction;
   if (code) return ContentService.createTextOutput(JSON.stringify(correction_(String(code)))).setMimeType(ContentService.MimeType.JSON);
   const sortie = proprietaire_() ? pageHtml_()
-    : '<!DOCTYPE html><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><body style="font:17px system-ui;text-align:center;padding:40px;background:#fff8ef;color:#2a1f1a"><p>Cette adresse reçoit les quiz proposés depuis les sites SoccaQuiz.</p><p><a href="' + PAGES + '">Découvrir SoccaQuiz</a></p></body>';
+    : '<!DOCTYPE html><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><body style="font:17px system-ui;text-align:center;padding:40px;background:#fff8ef;color:#2a1f1a"><p>Cette adresse reçoit les exercices proposés depuis les sites SoccaQuiz.</p><p><a href="' + PAGES + '">Découvrir SoccaQuiz</a></p></body>';
   return HtmlService.createHtmlOutput(sortie)
     .setTitle('SoccaQuiz – Console')
     .setFaviconUrl(PAGES + 'icone.png')
@@ -44,7 +44,7 @@ function doGet(e) {
 }
 
 /* ---------------- réception d'une proposition (déploiement « Propositions », accès Tout le monde) ----------------
-   Corps : JSON { type: 'proposition', titre, classe, texte, version }. Seul le texte du quiz est gardé :
+   Corps : JSON { type: 'proposition', titre, classe, texte, version }. Seul le texte de l’exercice est gardé :
    ni adresse, ni nom, ni adresse IP. */
 function doPost(e) {
   const rep = o => ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
@@ -63,7 +63,7 @@ function recevoir_(d) {
   const lignes = texte.split('\n');
   const t = lignes.find(l => /^T\|/.test(l.trim()));
   const nb = lignes.filter(l => /^[QVSGOACXNPK]\|/.test(l.trim())).length;
-  if (!t || nb < 3) return { erreur: 'Ce texte ne ressemble pas à un quiz SoccaQuiz.' };
+  if (!t || nb < 3) return { erreur: 'Ce texte ne ressemble pas à un exercice SoccaQuiz.' };
   // garde-fous contre les envois en rafale : 20 par tranche de 10 minutes, 300 propositions en attente au plus
   const cache = CacheService.getScriptCache(), cle = 'envois-' + Math.floor(Date.now() / 6e5);
   const n = +(cache.get(cle) || 0);
@@ -283,7 +283,7 @@ function apiCorrigerErreur(id, d) {
   if (d.pourTous && l.r[6]) {
     if (!PropertiesService.getScriptProperties().getProperty('GITHUB_JETON')) return { erreur: 'Ajoute d\'abord le jeton GitHub (onglet Réglages), ou décoche « pour toutes les familles ».' };
     const id2 = String(l.r[6]), { index, sha } = lireIndex_(), k = index.quiz.findIndex(q => q.id === id2);
-    if (k < 0) return { erreur: 'Ce quiz n\'est plus dans la bibliothèque : décoche « pour toutes les familles ».' };
+    if (k < 0) return { erreur: 'Cet exercice n\'est plus dans la bibliothèque : décoche « pour toutes les familles ».' };
     const f = lireFichier_('docs/bibliotheque/' + id2 + '.txt');
     ecrireFichier_('docs/bibliotheque/' + id2 + '.txt', texte, f && f.sha, 'Bibliothèque : correction de ' + index.quiz[k].titre);
     index.quiz[k].nb = nb; index.quiz[k].v = (+index.quiz[k].v || 1) + 1;
@@ -485,7 +485,7 @@ function apiPublier(d) {
 
   const { index, sha } = lireIndex_();
   const deja = index.quiz.findIndex(q => q.id === id);
-  if (deja >= 0 && !d.remplacer) return { erreur: 'Un quiz porte déjà l\'identifiant « ' + id + ' ». Change-le, ou coche « Remplacer ».', existe: true };
+  if (deja >= 0 && !d.remplacer) return { erreur: 'Un exercice porte déjà l\'identifiant « ' + id + ' ». Change-le, ou coche « Remplacer ».', existe: true };
   const fichier = lireFichier_('docs/bibliotheque/' + id + '.txt');
   ecrireFichier_('docs/bibliotheque/' + id + '.txt', texte, fichier && fichier.sha, 'Bibliothèque : ' + titre);
   const entree = { id, titre, matiere, classes, nb, icone: texteCourt_(d.icone, 16), description: texteCourt_(d.description, 200), ajoute: Utilities.formatDate(new Date(), 'Europe/Paris', 'yyyy-MM-dd') };
@@ -506,7 +506,7 @@ function apiRetirer(id, raison) {
   exiger_();
   const { index, sha } = lireIndex_();
   const i = index.quiz.findIndex(q => q.id === id);
-  if (i < 0) return { erreur: 'Ce quiz n\'est plus dans la bibliothèque.' };
+  if (i < 0) return { erreur: 'Cet exercice n\'est plus dans la bibliothèque.' };
   const titre = index.quiz[i].titre;
   // les familles qui l'ont ajouté voient « Retiré de la bibliothèque » (et la raison) dans leur onglet Quiz
   // l'entrée complète est gardée : « Réintégrer » remet le quiz tel quel
@@ -522,9 +522,9 @@ function apiReintegrer(id) {
   exiger_();
   const { index, sha } = lireIndex_();
   const r = (Array.isArray(index.retires) ? index.retires : []).filter(x => x && x.id === id)[0];
-  if (!r) return { erreur: 'Ce quiz n\'est plus dans la liste des retirés.' };
+  if (!r) return { erreur: 'Cet exercice n\'est plus dans la liste des retirés.' };
   if (!r.entree || !r.entree.id) return { erreur: 'Retiré avant cette version de la console : utilise « Corriger et republier ».' };
-  if (!lireFichier_('docs/bibliotheque/' + id + '.txt')) return { erreur: 'Le fichier du quiz n\'existe plus sur GitHub.' };
+  if (!lireFichier_('docs/bibliotheque/' + id + '.txt')) return { erreur: 'Le fichier de l’exercice n\'existe plus sur GitHub.' };
   index.quiz = index.quiz.filter(q => q.id !== id);
   index.quiz.unshift(r.entree);
   index.retires = index.retires.filter(x => x && x.id !== id);
@@ -1300,7 +1300,7 @@ function client_() {
     return '<div class="carte" data-err="' + esc(x.id) + '"><h3>' + esc(x.titre || 'Sans titre') + ' <span class="etiq ' + (x.statut === 'nouveau' ? 'nouveau' : x.statut === 'corrige' ? 'publie' : 'refuse') + '">' + esc(lib) + '</span>' + (x.biblio ? ' <span class="etiq">Bibliothèque</span>' : '') + '</h3>' +
       '<div class="meta">' + esc(date(x.date)) + (x.classe ? ' · ' + esc(x.classe) : '') + (x.version ? ' · site ' + esc(x.version) : '') + '</div>' +
       '<p style="margin:4px 0"><b>' + esc(x.question) + '</b></p>' +
-      (x.attendu ? '<p class="petit" style="margin:2px 0">Réponse attendue par le quiz : ' + esc(x.attendu) + '</p>' : '') +
+      (x.attendu ? '<p class="petit" style="margin:2px 0">Réponse attendue par l’exercice : ' + esc(x.attendu) + '</p>' : '') +
       (MOTIFS[x.motif] || x.remarque ? '<p class="petit" style="margin:2px 0">' + esc([MOTIFS[x.motif], x.remarque ? '« ' + x.remarque + ' »' : ''].filter(Boolean).join(' · ')) + '</p>' : '') +
       (x.message ? '<p class="petit" style="margin:2px 0">Ta réponse : « ' + esc(x.message) + ' »</p>' : '') +
       '<div class="actions">' + (x.statut === 'nouveau' ? '<button class="btn principal" data-e="corriger">' + I('eye') + ' Relire et corriger</button>'
@@ -1308,7 +1308,7 @@ function client_() {
   }
   function vueErreurs(c) {
     var E = ETAT.erreurs || [], nouv = E.filter(function (x) { return x.statut === 'nouveau'; }), autres = E.filter(function (x) { return x.statut !== 'nouveau'; });
-    c.innerHTML = MSG + '<div class="box"><h2>' + I('flag') + 'À corriger</h2><p class="petit">Erreurs signalées par les familles dans leurs quiz (questions à réviser, rappels « À retenir »). Ta correction leur revient dans l\'espace parent, qui la leur propose ; pour un quiz de la bibliothèque, elle peut corriger aussi le quiz pour toutes les familles.</p>' +
+    c.innerHTML = MSG + '<div class="box"><h2>' + I('flag') + 'À corriger</h2><p class="petit">Erreurs signalées par les familles dans leurs quiz (questions à réviser, rappels « À retenir »). Ta correction leur revient dans l\'espace parent, qui la leur propose ; pour un exercice de la bibliothèque, elle peut corriger aussi l’exercice pour toutes les familles.</p>' +
       (nouv.length ? nouv.map(carteErreur).join('') : '<p class="vide">Aucune erreur en attente.</p>') + '</div>' +
       (autres.length ? '<div class="box"><details><summary>Déjà traitées (' + autres.length + ')</summary>' + autres.map(carteErreur).join('') + '</details></div>' : '');
   }
@@ -1318,11 +1318,11 @@ function client_() {
     var texte = x.correction || x.texte;
     c.innerHTML = MSG + '<div class="box"><h2>' + I('flag') + 'Corriger « ' + esc(x.titre) + ' »</h2>' +
       '<p><b>Question signalée :</b> ' + esc(x.question) + '</p>' +
-      (x.attendu ? '<p class="petit">Réponse attendue par le quiz : ' + esc(x.attendu) + '</p>' : '') +
+      (x.attendu ? '<p class="petit">Réponse attendue par l’exercice : ' + esc(x.attendu) + '</p>' : '') +
       (MOTIFS[x.motif] || x.remarque ? '<p class="petit">' + esc([MOTIFS[x.motif], x.remarque ? '« ' + x.remarque + ' »' : ''].filter(Boolean).join(' · ')) + '</p>' : '') +
-      '<label for="x-texte">Texte du quiz (la ligne signalée est sélectionnée)</label><textarea id="x-texte" rows="16" spellcheck="false">' + esc(texte) + '</textarea>' +
+      '<label for="x-texte">Texte de l’exercice (la ligne signalée est sélectionnée)</label><textarea id="x-texte" rows="16" spellcheck="false">' + esc(texte) + '</textarea>' +
       '<label for="x-msg">Message pour la famille (facultatif)</label><input id="x-msg" maxlength="400" value="' + esc(x.message || '') + '" placeholder="ex. Merci ! La réponse est corrigée.">' +
-      (x.biblio ? '<label style="font-weight:600"><input type="checkbox" id="x-tous" checked> Corriger aussi dans la bibliothèque, pour toutes les familles qui ont ce quiz (« ' + esc(x.biblio) + ' »)</label>' : '') +
+      (x.biblio ? '<label style="font-weight:600"><input type="checkbox" id="x-tous" checked> Corriger aussi dans la bibliothèque, pour toutes les familles qui ont cet exercice (« ' + esc(x.biblio) + ' »)</label>' : '') +
       '<div class="actions" style="margin-top:12px"><button class="btn principal" id="x-ok">' + I('check') + ' Envoyer la correction</button><button class="btn" id="x-rien">' + I('x') + ' Pas d\'erreur (envoyer le message)</button><button class="btn" id="x-retour">Retour</button></div></div>';
     var ta = $('x-texte'), cle = String(x.question).replace(/^À retenir : /, '').toLowerCase().replace(/[^a-z0-9à-ÿ]+/g, ' ').trim().slice(0, 30);
     var L = texte.split('\n'), pos = 0;
@@ -1331,7 +1331,7 @@ function client_() {
     $('x-ok').onclick = function () {
       var b = this; b.disabled = true;
       appel('apiCorrigerErreur', [x.id, { texte: ta.value, message: $('x-msg').value, pourTous: !!($('x-tous') && $('x-tous').checked) }], function (r) {
-        edition = null; charger(function () { ouvrir('erreurs'); info('Correction envoyée : la famille la verra dans son espace parent.' + (r.biblio ? ' Le quiz « ' + r.biblio + ' » est aussi corrigé dans la bibliothèque : les familles qui l\'ont verront « Mettre à jour ».' : '')); });
+        edition = null; charger(function () { ouvrir('erreurs'); info('Correction envoyée : la famille la verra dans son espace parent.' + (r.biblio ? ' L’exercice « ' + r.biblio + ' » est aussi corrigé dans la bibliothèque : les familles qui l\'ont verront « Mettre à jour ».' : '')); });
       }, function (m) { b.disabled = false; erreur(m); });
     };
     $('x-rien').onclick = function () {
@@ -1367,7 +1367,7 @@ function client_() {
     var recep = ETAT.urlPropositions ? '' : '<div class="box"><p class="petit" style="margin:0">' + I('send') + ' La réception directe n\'est pas encore activée : les familles envoient leurs quiz par mail. Pour l\'activer, va dans <b>Réglages</b>.</p></div>';
     c.innerHTML = MSG + recep + '<div class="box"><h2>' + I('inbox') + 'À relire</h2>' +
       (nouv.length ? nouv.map(carteProp).join('') : '<p class="vide">Aucune proposition en attente.</p>') +
-      '<div class="actions" style="margin-top:6px"><button class="btn" id="coller">' + I('plus') + ' Coller un quiz reçu par mail</button>' + (ETAT.feuille ? '<a class="btn" href="' + esc(ETAT.feuille) + '" target="_blank" rel="noopener">' + I('ext') + ' Ouvrir le tableau</a>' : '') + '</div></div>' +
+      '<div class="actions" style="margin-top:6px"><button class="btn" id="coller">' + I('plus') + ' Coller un exercice reçu par mail</button>' + (ETAT.feuille ? '<a class="btn" href="' + esc(ETAT.feuille) + '" target="_blank" rel="noopener">' + I('ext') + ' Ouvrir le tableau</a>' : '') + '</div></div>' +
       (autres.length ? '<div class="box"><details><summary>Déjà traitées (' + autres.length + ')</summary>' + autres.map(carteProp).join('') + '</details></div>' : '');
     $('coller').onclick = function () { edition = { texte: '', classes: [], nouveau: true }; afficher(); };
   }
@@ -1383,7 +1383,7 @@ function client_() {
     var rid = carte && carte.dataset.retire;
     if (onglet === 'bibliotheque' && rid && a === 'reintegrer') {
       b.disabled = true;
-      appel('apiReintegrer', [rid], function () { BIB = null; info('Réintégré : le quiz est de nouveau dans la bibliothèque, et la mention « Retiré » disparaît chez les familles d\'ici une minute.'); vueBibliotheque($('contenu'), true); }, function (m) { b.disabled = false; erreur(m); });
+      appel('apiReintegrer', [rid], function () { BIB = null; info('Réintégré : l’exercice est de nouveau dans la bibliothèque, et la mention « Retiré » disparaît chez les familles d\'ici une minute.'); vueBibliotheque($('contenu'), true); }, function (m) { b.disabled = false; erreur(m); });
     }
     if (onglet === 'bibliotheque' && rid && a === 'republier') {
       var r0 = (ETAT.retires || []).filter(function (x) { return x.id === rid; })[0] || { id: rid, titre: '' };
@@ -1397,7 +1397,7 @@ function client_() {
         var f = document.createElement('div'); f.className = 'retrait';
         f.innerHTML = '<label for="raison-' + esc(id) + '">Raison montrée aux familles qui l\'ont ajouté (facultatif)</label>' +
           '<input id="raison-' + esc(id) + '" maxlength="200" placeholder="ex. erreur dans une réponse">' +
-          '<p class="petit">Le quiz quitte la bibliothèque, mais les familles qui l\'ont déjà ajouté le gardent, avec la mention « Retiré de la bibliothèque ». Tu pourras le réintégrer depuis la liste « Retirés ».</p>' +
+          '<p class="petit">L’exercice quitte la bibliothèque, mais les familles qui l\'ont déjà ajouté le gardent, avec la mention « Retiré de la bibliothèque ». Tu pourras le réintégrer depuis la liste « Retirés ».</p>' +
           '<div class="actions"><button class="btn danger" data-a="retirer-ok">' + I('trash') + ' Retirer</button><button class="btn" data-a="retirer-non">Annuler</button></div>';
         carte.appendChild(f); f.querySelector('input').focus();
       }
@@ -1416,9 +1416,9 @@ function client_() {
   }
   function editeur(c) {
     var e = edition;
-    c.innerHTML = MSG + '<div class="box"><h2>' + I('eye') + (e.verrou ? 'Modifier un quiz de la bibliothèque' : e.nouveau ? 'Coller un quiz' : 'Relire la proposition') + '</h2>' +
+    c.innerHTML = MSG + '<div class="box"><h2>' + I('eye') + (e.verrou ? 'Modifier un exercice de la bibliothèque' : e.nouveau ? 'Coller un exercice' : 'Relire la proposition') + '</h2>' +
       '<p class="petit">Vérifie : pas de prénom ni de détail personnel, des réponses justes, des questions claires pour un enfant. Tu peux corriger le texte directement.</p>' +
-      '<label for="e-texte">Texte du quiz</label><textarea id="e-texte" rows="14">' + esc(e.texte) + '</textarea>' +
+      '<label for="e-texte">Texte de l’exercice</label><textarea id="e-texte" rows="14">' + esc(e.texte) + '</textarea>' +
       '<div id="e-apercu"></div>' +
       '<div class="grille"><div><label for="e-titre">Titre</label><input id="e-titre" value="' + esc(e.titre) + '"></div>' +
       '<div><label for="e-id">Identifiant (adresse du fichier)</label><input id="e-id" value="' + esc(e.id) + '"' + (e.verrou ? ' readonly' : '') + '></div>' +
@@ -1426,7 +1426,7 @@ function client_() {
       '<div><label for="e-ico">Icône (un emoji)</label><input id="e-ico" value="' + esc(e.icone) + '" maxlength="16"></div></div>' +
       '<label for="e-desc">Description (une phrase pour les parents)</label><input id="e-desc" value="' + esc(e.description) + '" maxlength="200">' +
       '<label>Classes</label><div class="classes">' + ETAT.classes.map(function (k) { return '<label><input type="checkbox" value="' + k + '"' + (e.classes.indexOf(k) >= 0 ? ' checked' : '') + '> ' + (k === 'adulte' ? 'Adulte' : k) + '</label>'; }).join('') + '</div>' +
-      '<label style="font-weight:600"><input type="checkbox" id="e-remp"' + (e.remplacer ? ' checked' : '') + '> Remplacer le quiz qui porte déjà cet identifiant</label>' +
+      '<label style="font-weight:600"><input type="checkbox" id="e-remp"' + (e.remplacer ? ' checked' : '') + '> Remplacer l’exercice qui porte déjà cet identifiant</label>' +
       '<div class="actions" style="margin-top:12px"><button class="btn principal" id="e-pub"' + (ETAT.jeton ? '' : ' disabled') + '>' + I('upload') + ' Publier dans la bibliothèque</button><button class="btn" id="e-ret">Retour</button></div>' +
       (ETAT.jeton ? '' : '<p class="petit">Pour publier, ajoute d\'abord le jeton GitHub dans l\'onglet <b>Réglages</b>.</p>') + '</div>';
     function apercu() {
@@ -1469,7 +1469,7 @@ function client_() {
           (q.description ? '<p class="petit" style="margin:0 0 8px">' + esc(q.description) + '</p>' : '') +
           '<div class="actions"><button class="btn" data-a="modifier"' + (ETAT.jeton ? '' : ' disabled') + '>' + I('eye') + ' Modifier</button><a class="btn" href="https:\/\/leian.github.io/UNIVERSALQUIZ/bibliotheque/' + esc(q.id) + '.txt" target="_blank" rel="noopener">' + I('ext') + ' Texte</a><button class="btn danger" data-a="retirer"' + (ETAT.jeton ? '' : ' disabled') + '>' + I('trash') + ' Retirer</button></div></div>';
       }).join('') : '<p class="vide">La bibliothèque est vide.</p>') +
-      '<div class="actions"><button class="btn" id="b-ajout">' + I('plus') + ' Ajouter un quiz à la main</button><button class="btn" id="b-maj">' + I('undo') + ' Actualiser</button></div></div>' +
+      '<div class="actions"><button class="btn" id="b-ajout">' + I('plus') + ' Ajouter un exercice à la main</button><button class="btn" id="b-maj">' + I('undo') + ' Actualiser</button></div></div>' +
       ((ETAT.retires || []).length ? '<div class="box"><h2>' + I('x') + 'Retirés de la bibliothèque (' + ETAT.retires.length + ')</h2>' +
         ETAT.retires.slice().reverse().map(function (r) {
           return '<div class="carte" data-retire="' + esc(r.id) + '"><h3>' + esc(r.titre || r.id) + ' <span class="etiq refuse">Retiré</span></h3>' + blocRetire(r) +
@@ -1540,7 +1540,7 @@ function client_() {
       '<div class="carte"><h3>Console <span class="etiq">console/Code.gs</span></h3>' +
         '<div class="actions"><button class="btn principal" data-l="copier" data-k="console">' + I('upload') + ' Copier le code</button>' + bouton(gh('console/Code.gs'), 'ext', 'Voir sur GitHub') + (ETAT.projetConsole ? bouton(ETAT.projetConsole, 'ext', 'Ouvrir son programme Apps Script') : '') + '</div>' +
         '<p class="petit" style="margin:6px 0 0">Code : <span id="code-console">' + etatCode('console') + '</span></p>' +
-        '<p class="message" style="margin:8px 0 0">⚠️ Après le collage : Nouvelle version des <b>deux</b> déploiements, « <b>Console</b> » <b>et</b> « <b>Propositions</b> ». Sans « Propositions », les quiz proposés, erreurs, demandes d\'aide et compteurs envoyés par les familles sont refusés.</p></div>' +
+        '<p class="message" style="margin:8px 0 0">⚠️ Après le collage : Nouvelle version des <b>deux</b> déploiements, « <b>Console</b> » <b>et</b> « <b>Propositions</b> ». Sans « Propositions », les exercices proposés, erreurs, demandes d\'aide et compteurs envoyés par les familles sont refusés.</p></div>' +
       '<div class="actions">' + bouton('https:\/\/github.com/leian/UNIVERSALQUIZ/actions/workflows/relais.yml', 'tag', 'Action « Relais » (publication)') + bouton('https:\/\/script.google.com/home', 'ext', 'Mes projets Apps Script') + '</div></div>';
   }
   $('contenu').addEventListener('click', function (e) {
@@ -1567,7 +1567,7 @@ function client_() {
       '<label for="r-jeton">Jeton</label><input id="r-jeton" type="password" autocomplete="off" placeholder="' + (ETAT.jeton ? 'Jeton enregistré (colle un nouveau jeton pour le remplacer)' : 'github_pat_…') + '">' +
       '<div class="actions" style="margin-top:10px"><button class="btn principal" id="r-ok">' + I('check') + ' Enregistrer</button>' + (ETAT.jeton ? '<button class="btn danger" id="r-suppr">' + I('trash') + ' Effacer le jeton</button>' : '') + '</div></div>' +
       '<div class="box"><h2>' + I('send') + 'Réception directe des propositions</h2>' +
-      '<p>' + (ETAT.urlPropositions ? '<span class="ok"><b>Activée</b></span> : le bouton « Envoyer à SoccaQuiz » des sites dépose les quiz dans l\'onglet Propositions.' : 'Pas encore activée : les familles envoient leurs quiz par mail.') + '</p>' +
+      '<p>' + (ETAT.urlPropositions ? '<span class="ok"><b>Activée</b></span> : le bouton « Envoyer à SoccaQuiz » des sites dépose les exercices dans l\'onglet Propositions.' : 'Pas encore activée : les familles envoient leurs quiz par mail.') + '</p>' +
       '<ol class="etapes"><li>Dans ce projet Apps Script : <b>Déployer → Nouveau déploiement</b> → Application web, Exécuter en tant que <b>Moi</b>, Accès <b>Tout le monde</b>, description « Propositions ».</li><li>Copie l\'adresse du déploiement et colle-la ici.</li></ol>' +
       '<label for="r-url">Adresse du déploiement « Propositions »</label><input id="r-url" value="' + esc(ETAT.urlPropositions) + '" placeholder="https:\/\/script.google.com/macros/s/…/exec">' +
       '<div class="actions" style="margin-top:10px"><button class="btn principal" id="r-url-ok"' + (ETAT.jeton ? '' : ' disabled') + '>' + I('check') + ' Activer</button>' + (ETAT.urlPropositions ? '<button class="btn danger" id="r-url-off">' + I('x') + ' Couper la réception</button>' : '') + '</div>' +

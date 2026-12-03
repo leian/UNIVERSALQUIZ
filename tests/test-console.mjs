@@ -129,7 +129,7 @@ lignes.splice(4);   // on garde 3 propositions
 // 2. accès réservé
 let refus = ''; try { ctx.apiEtat(); } catch (e) { refus = e.message; }
 const pagePublique = ctx.doGet().h;
-ok(/Réservé/.test(refus) && !/apiEtat/.test(pagePublique) && /reçoit les quiz/.test(pagePublique), 'sans compte : console refusée, page neutre');
+ok(/Réservé/.test(refus) && !/apiEtat/.test(pagePublique) && /reçoit les exercices/.test(pagePublique), 'sans compte : console refusée, page neutre');
 actif = 'autre@gmail.com';
 refus = ''; try { ctx.apiPublier({}); } catch (e) { refus = e.message; }
 ok(/Réservé/.test(refus), 'autre compte Google : refusé');

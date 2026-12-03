@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Créer un quiz</title>
+<title>Créer un exercice</title>
 <style>
 :root{--bg:#fff8ef;--card:#fff;--ink:#2a1f1a;--soft:#7a6658;--line:#eadfce;--accent:#c8102e;--ok:#15803d;--ko:#b91c1c}
 @media (prefers-color-scheme:dark){:root{--bg:#1a1412;--card:#241c18;--ink:#f8efe6;--soft:#c4b3a3;--line:#3a2e27}}
@@ -102,13 +102,13 @@ a.btn.brille::after{content:"";position:absolute;top:0;left:-60%;width:40%;heigh
 <body>
 <main>
   <a class="lien-aide" href="https://soccaquiz.fr/aide.html#creer" target="_blank" rel="noopener" title="Aide" aria-label="Aide">?</a>
-  <h1>➕ Créer un quiz</h1>
-  <p class="intro">Une leçon en photo, une IA : le quiz est prêt en 2 minutes. Une simple photo marche aussi (un plat, des animaux…).</p>
+  <h1>➕ Créer un exercice</h1>
+  <p class="intro">Une leçon en photo, une IA : l'exercice est prêt en 2 minutes. Une simple photo marche aussi (un plat, des animaux…).</p>
 
   <section class="etape">
     <h2><span class="num">1</span> Prends la leçon en photo</h2>
     <p>Une photo par page, bien droite et bien nette. Cadre seulement la leçon, sans la page d'à côté : l'IA en lit moins, ça va plus vite.</p>
-    <p class="petit">Pas de leçon sous la main ? Une simple photo suffit : une part de socca donne un quiz sur la cuisine niçoise, un chat et un chien un quiz sur les animaux de compagnie.</p>
+    <p class="petit">Pas de leçon sous la main ? Une simple photo suffit : une part de socca donne un exercice sur la cuisine niçoise, un chat et un chien un exercice sur les animaux de compagnie.</p>
     <p class="petit">Ne photographie ni le nom ni le visage de l'enfant.</p>
     <div class="ligne">
       <span id="classe-saisie"><label for="classe">Classe</label>
@@ -118,7 +118,7 @@ a.btn.brille::after{content:"";position:absolute;top:0;left:-60%;width:40%;heigh
       <select id="nb"><option selected>20</option><option>30</option><option>40</option></select>
     </div>
     <div class="ligne">
-      <label class="choix-illus" title="Schémas à toucher ou à légender, pris dans la bibliothèque de SoccaQuiz"><input type="checkbox" id="illustre"> Quiz plus illustré</label>
+      <label class="choix-illus" title="Schémas à toucher ou à légender, pris dans la bibliothèque de SoccaQuiz"><input type="checkbox" id="illustre"> Exercice plus illustré</label>
       <label for="exercices">Exercices</label>
       <select id="exercices">
         <option value="" selected>L'IA choisit (conseillé)</option>
@@ -145,7 +145,7 @@ a.btn.brille::after{content:"";position:absolute;top:0;left:-60%;width:40%;heigh
   <section class="etape" id="gemini">
     <h2><span class="num">2</span> ✨ Avec Gemini, sans copier-coller</h2>
     <div id="g-sans-cle" class="cache">
-      <p>Gemini, l'IA de Google, crée le quiz directement ici, gratuitement. Il faut d'abord une <b>clé Gemini</b>, à créer <b>une seule fois</b> :</p>
+      <p>Gemini, l'IA de Google, crée l'exercice directement ici, gratuitement. Il faut d'abord une <b>clé Gemini</b>, à créer <b>une seule fois</b> :</p>
       <ol class="pas">
         <li><a class="btn" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">🔑 Obtenir ma clé Gemini</a><br>
           <span class="petit">Google AI Studio s'ouvre avec ton compte Google : touche <b>« Create API key »</b> (Créer une clé), puis <b>« Copy »</b> (Copier). S'il demande un projet, choisis celui proposé.</span></li>
@@ -167,7 +167,7 @@ a.btn.brille::after{content:"";position:absolute;top:0;left:-60%;width:40%;heigh
       </div>
       <p class="petit">Une leçon, ou une simple photo (un plat, des animaux…). Cadre sans le nom de ton enfant ni celui de l'école. Plusieurs pages ? Prends-les une par une : elles s'ajoutent. <a href="#" id="g-vider" hidden>Retirer les photos</a></p>
       <div id="g-vignettes" class="vignettes"></div>
-      <button class="btn" id="g-creer" type="button" disabled>✨ Créer le quiz avec Gemini</button>
+      <button class="btn" id="g-creer" type="button" disabled>✨ Créer l'exercice avec Gemini</button>
       <p class="petit"><a href="#" id="g-changer">Changer de clé Gemini</a></p>
     </div>
     <div id="g-resultat" aria-live="polite"></div>
@@ -203,28 +203,28 @@ a.btn.brille::after{content:"";position:absolute;top:0;left:-60%;width:40%;heigh
 ## Les volcans|🌋
 Q|Comment s'appelle l'ouverture au sommet ?|le cratère|…
 V|La lave est de la roche fondue.|V|…</pre></div>
-        <p class="petit bloc-pret">✅ Quiz prêt ! Clique sur Copier…</p>
-        <p class="petit">Attends « ✅ Quiz prêt ! » sous le bloc : avant, l'IA écrit encore.</p></li>
+        <p class="petit bloc-pret">✅ Exercice prêt ! Clique sur Copier…</p>
+        <p class="petit">Attends « ✅ Exercice prêt ! » sous le bloc : avant, l'IA écrit encore.</p></li>
       <li><b>Reviens ici</b> et clique sur :<br>
-        <button class="btn grand" id="coller-creer" type="button">📥 Coller et créer le quiz</button></li>
+        <button class="btn grand" id="coller-creer" type="button">📥 Coller et créer l'exercice</button></li>
     </ol>
     <div id="resultat" aria-live="polite"></div>
     <details id="secours">
       <summary>Ça ne marche pas ?</summary>
-      <p class="petit">Colle la réponse de l'IA ici (appui long, puis « Coller »), puis clique sur « Créer le quiz ».</p>
+      <p class="petit">Colle la réponse de l'IA ici (appui long, puis « Coller »), puis clique sur « Créer l'exercice ».</p>
       <textarea id="reponse" rows="6" placeholder="Colle ici la réponse de l'IA…"></textarea>
-      <button class="btn leger" id="creer" type="button">✨ Créer le quiz</button>
+      <button class="btn leger" id="creer" type="button">✨ Créer l'exercice</button>
       <p class="petit">L'IA te demande les consignes ? <button class="lien" id="copier" type="button">Copier les consignes</button>, puis colle-les dans l'IA.</p>
     </details>
   </section>
   <div class="barre-retour" id="barre-retour" hidden>
-    <p class="ia-travaille" role="status"><span class="cr-points" aria-hidden="true"><i></i><i></i><i></i></span> <b id="ia-nom">L'IA</b> prépare ton quiz… Attends « ✅ Quiz prêt ! » sous son bloc, copie-le, puis touche :</p>
-    <button class="btn" id="coller-retour" type="button">📥 Coller et créer le quiz</button>
+    <p class="ia-travaille" role="status"><span class="cr-points" aria-hidden="true"><i></i><i></i><i></i></span> <b id="ia-nom">L'IA</b> prépare ton exercice… Attends « ✅ Exercice prêt ! » sous son bloc, copie-le, puis touche :</p>
+    <button class="btn" id="coller-retour" type="button">📥 Coller et créer l'exercice</button>
     <p class="petit">L'IA n'a pas encore fini ? <a href="#" id="fermer-retour">Plus tard</a></p>
   </div>
 
   <div id="maj" class="maj" hidden></div>
-  <a class="retour" id="retour" href="index.html">📚 Revenir à mes quiz</a>
+  <a class="retour" id="retour" href="index.html">📚 Revenir à mes exercices</a>
 </main>
 
 <script>
@@ -360,7 +360,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     let etape = premiere, debutEtape = t0, verrou = null, actif = true;
     const n = ETAPES.length - premiere, part = i => (i - premiere) / n * 100;
     res.innerHTML = '<div class="creation" role="status" aria-live="polite"><span class="mascotte m-reflexion cr-masc"></span><div class="cr-corps">' +
-      '<p class="cr-titre">Création du quiz en cours…</p><ol class="cr-etapes">' +
+      '<p class="cr-titre">Création de l\'exercice en cours…</p><ol class="cr-etapes">' +
       ETAPES.slice(premiere).map((e, i) => '<li data-i="' + (premiere + i) + '"><span>' + e[0] + '</span> ' + h(e[1]) + '</li>').join('') +
       '</ol><div class="cr-barre"><i></i></div><p class="petit cr-info"><span class="cr-detail"></span> <span class="cr-temps">0 s</span> · ne ferme pas la page</p></div></div>';
     const q = s => res.querySelector(s);
@@ -409,11 +409,11 @@ V|La lave est de la roche fondue.|V|…</pre></div>
         p.fin(); if (bouton) bouton.disabled = false;
         if (!r || r.erreur) { res.innerHTML = '<div class="ko">😕 ' + h(r ? r.erreur : 'Erreur inconnue') + '</div>'; fini(r); return; }
         const url = (U.url || '') + '?page=' + encodeURIComponent(r.page);
-        res.innerHTML = '<div class="ok"><span class="mascotte m-bravo cr-bravo"></span><p>🎉 Le quiz <b>' + h(r.titre) + '</b> est prêt' + (r.nb ? ' (' + r.nb + ' questions)' : '') + '.</p>' +
+        res.innerHTML = '<div class="ok"><span class="mascotte m-bravo cr-bravo"></span><p>🎉 L\'exercice <b>' + h(r.titre) + '</b> est prêt' + (r.nb ? ' (' + r.nb + ' questions)' : '') + '.</p>' +
           (r.avertissements && r.avertissements.length ? '<p class="petit">' + r.avertissements.map(h).join('<br>') + '</p>' : '') +
           aVerifier(texte) +
           (r.aussi && r.aussi.length ? '<p>Ajouté aussi pour ' + r.aussi.map(h).join(', ') + '.</p>' : '') +
-          '<p><a class="btn brille" href="' + h(url) + '" target="_top">▶ Jouer au quiz</a></p>' +
+          '<p><a class="btn brille" href="' + h(url) + '" target="_top">▶ Faire l\'exercice</a></p>' +
           '<p class="petit">Joue deux ou trois questions pour vérifier : l\'IA peut se tromper si une photo est floue.</p></div>';
         $('reponse').value = '';
         montrerJouer(res);
@@ -466,7 +466,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     try { texte = await navigator.clipboard.readText(); } catch (e) {}
     if (!texte.trim()) {
       $('secours').open = true; $('reponse').focus();
-      $('resultat').innerHTML = '<p class="petit">Ce navigateur ne me laisse pas lire le presse-papiers : colle la réponse dans le cadre juste en dessous (appui long, puis « Coller »), puis clique sur « Créer le quiz ».</p>';
+      $('resultat').innerHTML = '<p class="petit">Ce navigateur ne me laisse pas lire le presse-papiers : colle la réponse dans le cadre juste en dessous (appui long, puis « Coller »), puis clique sur « Créer l\'exercice ».</p>';
       return;
     }
     creerColle(texte, $('resultat'), $('coller-creer'));
