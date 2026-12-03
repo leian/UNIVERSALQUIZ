@@ -1299,7 +1299,6 @@ test('Remise à zéro confirmée : résultats archivés et quiz conservé ou sup
 });
 
 test('Remise à zéro : la file hors connexion ne recrée pas une partie archivée', async ({ context, page, famille }) => {
-  test.fixme(true, 'Un envoi du tableau de bord reçu après l’archivage repeuple le nouveau suivi.');
   await creerQuiz(page, famille);
   await page.goto(famille.enfant);
   const quiz = await lancerQuiz(page, titre);
