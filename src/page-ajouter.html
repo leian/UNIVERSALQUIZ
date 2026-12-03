@@ -224,19 +224,9 @@ V|La lave est de la roche fondue.|V|…</pre></div></li>
   const CONSIGNES = '__CONSIGNES__';
   const RELECTURE = '__RELECTURE__';      // src/relecture.txt : 2e passage de Gemini, qui corrige les questions hors sujet ou ambiguës
   const URL_CONSIGNES = 'https:\/\/leian.github.io/UNIVERSALQUIZ/consignes/__CONSIGNES_ID__.txt';
-  // langues et musique : le parent peut orienter les exercices (une courte précision ajoutée à la demande ; ailleurs l'IA choisit seule)
-  const EXERCICES = {
-    ecouter: 'compréhension orale : dire= sur presque toutes les questions, Q « Que veut dire la phrase entendue ? » et S pour écrire ce qu\'on entend',
-    dictee: 'dictée : surtout des S avec dire=, à écrire exactement comme entendu',
-    prononcer: 'prononciation : jusqu\'à 6 P (phrase à dire), le reste en Q ou S avec dire=',
-    vocabulaire: 'vocabulaire : A (mot = traduction), S et Q de traduction, dire= sur un tiers des questions',
-    grammaire: 'grammaire et conjugaison : G, X, S et Q, dire= sur un tiers des questions',
-    sons: 'musique, reconnaître des sons : surtout notes= avec / (sons à comparer : aigu ou grave, long ou court, fort ou doux)',
-    notes: 'musique, notes entendues : notes= d\'une note ou d\'un intervalle, « Quelle note entends-tu ? »',
-    melodie: 'musique, rejouer : surtout des K (courte mélodie à rejouer au clavier)',
-    portee: 'musique, portée : surtout des L (placer la note) et des Q sur la portée',
-    vocamus: 'musique, vocabulaire musical : Q, A et V sur les mots de la leçon'
-  };
+  // langues et musique : le parent peut orienter les exercices (un mot ajouté à la demande, détaillé dans src/consignes.txt)
+  const EXERCICES = { ecouter: 'écouter', dictee: 'dictée', prononcer: 'prononcer', vocabulaire: 'vocabulaire', grammaire: 'grammaire',
+    sons: 'sons', notes: 'notes', melodie: 'mélodie', portee: 'portée', vocamus: 'vocabulaire musical' };
   // bibliothèque d'illustrations (docs/illustrations, GitHub Pages) : l'IA n'écrit que le nom et les zones, le site met le dessin
   const URL_ILLUS = 'https:\/\/leian.github.io/UNIVERSALQUIZ/illustrations/';
   let illusIndex = null;
@@ -246,19 +236,20 @@ V|La lave est de la roche fondue.|V|…</pre></div></li>
     if (!$('illustre') || !$('illustre').checked || !illusIndex) return '';
     // schémas de la classe de l'enfant seulement (liste plus courte pour l'IA) ; classe inconnue ou sans schéma : tous
     const cl = $('classe').value.trim().toLowerCase(), adaptes = illusIndex.items.filter(i => (i.classes || []).some(c => c.toLowerCase() === cl)), liste = adaptes.length ? adaptes : illusIndex.items;
-    return ' ; quiz plus illustré, OBLIGATOIRE : si le thème de la leçon ou de la photo correspond à l\'un des schémas prêts ci-dessous, ajoute 2 questions Z ou E (3 au plus) sur ce schéma, avec une ligne F|nom|bibli:ID juste avant, puis Z|consigne|zone|explication|sch=nom et E|consigne|zone=étiquette|zone=étiquette|explication|sch=nom, avec seulement ces zones. Schémas prêts : ' +
-      liste.map(i => i.id + ' (' + i.zones.map(z => z[0]).join(', ') + ')').join(' ; ') + '. Si aucun ne correspond : aucun schéma (n\'en dessine jamais toi-même).';
+    // règles des schémas dans src/consignes.txt : ici, seulement la liste (elle dépend de la classe)
+    return '. Schémas prêts : ' + liste.map(i => i.id + ' (' + i.zones.map(z => z[0]).join(', ') + ')').join(' ; ');
   };
   const demande = () => {
     const classe = $('classe').value.trim() || (U.classe === 'adulte' ? 'adulte' : '');
     const pour = /^adultes?$/i.test(classe) ? ' pour un adulte' : classe ? ' pour un élève de ' + classe : '';
     const ex = EXERCICES[$('exercices').value] || '';
-    return `Crée un quiz de révision de ${$('nb').value} questions${pour} à partir des photos jointes (une leçon, ou une simple photo pour un quiz de découverte)` + (ex ? ' (' + ex + ')' : '') + consigneIllus();
+    return `Crée un quiz de révision de ${$('nb').value} questions${pour} à partir des photos jointes` + (ex ? '. Exercices : ' + ex : '') + consigneIllus();
   };
   // ce que voit le parent dans l'IA : une seule phrase, les consignes sont lues sur la page
-  const messageCourt = () => demande() + ', en suivant exactement les consignes de cette page : ' + URL_CONSIGNES +
-    '\nSi aucune photo n\'est jointe, réponds seulement « 📷 Envoie-moi une photo de la leçon ou du sujet en appuyant sur le bouton + en bas à gauche de l\'écran. » Si tu ne peux pas ouvrir la page, réponds seulement « 📋 Colle-moi les consignes. »';
-  const messageComplet = () => demande() + '. Si aucune photo n\'est jointe, réponds seulement « 📷 Envoie-moi une photo de la leçon ou du sujet en appuyant sur le bouton + en bas à gauche de l\'écran. »\n\n' + CONSIGNES;
+  // le reste (photo absente, schémas, exercices…) est dans les consignes : le message et l'image « demande » restent courts
+  const messageCourt = () => demande() + '. Suis exactement les consignes de cette page : ' + URL_CONSIGNES +
+    '\nSi tu ne peux pas l\'ouvrir, réponds seulement « 📋 Colle-moi les consignes. »';
+  const messageComplet = () => demande() + '.\n\n' + CONSIGNES;
   window.__consignes = { messageCourt, messageComplet };     // pour les tests
 
   const liensIA = Array.from(document.querySelectorAll('a.ia'));

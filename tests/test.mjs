@@ -549,7 +549,7 @@ try {
       return { nb: window.__illusNb ? window.__illusNb() : 13, normal, coche, t, sans: await window.__illustrations('Q|Q ?|a|b|c|x'), t2: await window.__illustrations(['T|Parthénon|x|histoire|🏛️|🏛️', 'F|p|bibli:parthenon', 'Z|Touche le naos.|naos|Le naos.|sch=p', 'E|Légende.|naos=Naos|colonnade=Colonnade|x|sch=p', 'Z|Touche la mer.|mer|x|sch=p'].join('\n')) };
     });
     const L = il.t.split('\n');
-    ok(!/bibli:/.test(il.normal) && /bibli:ID/.test(il.coche) && /cellule-animale \(membrane, cytoplasme/.test(il.coche) && il.coche.length - il.normal.length < 800 + 130 * il.nb, 'illustré : case décochée = rien de plus ; cochée = noms et zones prêts, courts (' + (il.coche.length - il.normal.length) + ' caractères)');
+    ok(!/bibli:/.test(il.normal) && /Schémas prêts/.test(il.coche) && /cellule-animale \(membrane, cytoplasme/.test(il.coche) && il.coche.length - il.normal.length < 800 + 130 * il.nb, 'illustré : case décochée = rien de plus ; cochée = noms et zones prêts, courts (' + (il.coche.length - il.normal.length) + ' caractères)');
     ok(L.filter(l => /^F\|c\|<svg/.test(l)).length === 1 && L.filter(l => /^Z\|/.test(l)).length === 1 && L.filter(l => /^E\|/.test(l)).length === 1 && !L.some(l => /ribosome|coeur|sch=d|bibli:/.test(l)) && L.some(l => /^Q\|/.test(l)) && il.sans === 'Q|Q ?|a|b|c|x',
       'illustré : dessin inséré, zone inconnue ou dessin introuvable = question retirée, le reste intact — ' + L.map(l => l.slice(0, 18)).join(' / '));
     const L2 = il.t2.split('\n'), f2 = (L2.find(l => /^F\|p\|/.test(l)) || '').slice(4);
