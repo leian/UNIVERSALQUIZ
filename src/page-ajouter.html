@@ -75,6 +75,27 @@ a.btn.brille::after{content:"";position:absolute;top:0;left:-60%;width:40%;heigh
 .barre-retour .btn{font-size:1.1rem;padding:14px 22px}
 .barre-retour p{margin:6px 0 0}
   .maj { background: #eff6ff; border: 2px solid #bfdbfe; border-radius: 16px; padding: 12px 16px; margin: 14px 0; }
+.creation{display:flex;gap:14px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px;margin:10px 0;box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.creation .cr-masc{width:84px;height:84px;animation:cr-respire 2.4s ease-in-out infinite}
+.cr-corps{flex:1;min-width:0}
+.cr-titre{margin:0 0 6px;font-weight:700}
+.cr-etapes{list-style:none;margin:0 0 8px;padding:0;display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.88rem;color:var(--soft)}
+.cr-etapes li.fait{color:inherit;opacity:.75}.cr-etapes li.fait::after{content:' ✓'}
+.cr-etapes li.en-cours{color:inherit;font-weight:700}
+.cr-barre{height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.cr-barre i{display:block;height:100%;width:0;border-radius:5px;background:var(--accent,#2b8a3e);transition:width .25s linear}
+.cr-info{margin:6px 0 0}
+.ok .cr-bravo{float:right;width:72px;height:72px;margin:0 0 6px 10px;animation:cr-saut .6s ease-out}
+.btn.occupe{opacity:.85;cursor:progress}
+.roue{display:inline-block;width:1em;height:1em;vertical-align:-.15em;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:cr-tourne .8s linear infinite}
+.ia-travaille{margin:0 0 8px !important}
+.cr-points i{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:currentColor;animation:cr-point 1.2s infinite ease-in-out}
+.cr-points i:nth-child(2){animation-delay:.2s}.cr-points i:nth-child(3){animation-delay:.4s}
+@keyframes cr-respire{50%{transform:scale(1.06) translateY(-2px)}}
+@keyframes cr-tourne{to{transform:rotate(360deg)}}
+@keyframes cr-point{0%,80%,100%{opacity:.25;transform:scale(.8)}40%{opacity:1;transform:scale(1)}}
+@keyframes cr-saut{0%{transform:scale(.6)}60%{transform:scale(1.1)}}
+@media (prefers-reduced-motion:reduce){.creation .cr-masc,.cr-points i,.ok .cr-bravo{animation:none}.roue{animation-duration:2s}}
 </style>
 </head>
 <body>
@@ -194,6 +215,7 @@ V|La lave est de la roche fondue.|V|…</pre></div></li>
     </details>
   </section>
   <div class="barre-retour" id="barre-retour" hidden>
+    <p class="ia-travaille" role="status"><span class="cr-points" aria-hidden="true"><i></i><i></i><i></i></span> <b id="ia-nom">L'IA</b> prépare ton quiz… Quand c'est fini, copie sa réponse, puis touche :</p>
     <button class="btn" id="coller-retour" type="button">📥 Coller et créer le quiz</button>
     <p class="petit">L'IA n'a pas encore fini ? <a href="#" id="fermer-retour">Plus tard</a></p>
   </div>
@@ -325,24 +347,66 @@ V|La lave est de la roche fondue.|V|…</pre></div></li>
   }
   window.__illustrations = illustrations;                      // pour les tests
   window.__illusNb = () => illusIndex ? illusIndex.items.length : 0;   // pour les tests
+  /* ---------- création en cours : carte avec la mascotte qui réfléchit, étapes, barre et temps écoulé ----------
+     La barre avance d'elle-même dans l'étape en cours (sans jamais l'atteindre), les vraies étapes la font sauter :
+     relecture → Vérification, appel au serveur → Enregistrement. Écran gardé allumé, départ de la page signalé. */
+  const ETAPES = [['📷', 'Lecture des photos'], ['✏️', 'Écriture des questions'], ['🔎', 'Vérification'], ['💾', 'Enregistrement']];
+  function suivre(res, premiere, bouton) {
+    if (res.__p) res.__p.fin();
+    const t0 = Date.now(), lib = bouton ? bouton.innerHTML : '';
+    let etape = premiere, debutEtape = t0, verrou = null, actif = true;
+    const n = ETAPES.length - premiere, part = i => (i - premiere) / n * 100;
+    res.innerHTML = '<div class="creation" role="status" aria-live="polite"><span class="mascotte m-reflexion cr-masc"></span><div class="cr-corps">' +
+      '<p class="cr-titre">Création du quiz en cours…</p><ol class="cr-etapes">' +
+      ETAPES.slice(premiere).map((e, i) => '<li data-i="' + (premiere + i) + '"><span>' + e[0] + '</span> ' + h(e[1]) + '</li>').join('') +
+      '</ol><div class="cr-barre"><i></i></div><p class="petit cr-info"><span class="cr-detail"></span> <span class="cr-temps">0 s</span> · ne ferme pas la page</p></div></div>';
+    const q = s => res.querySelector(s);
+    const peindre = () => {
+      if (!actif) return;
+      const s = (Date.now() - debutEtape) / 1000, a = part(etape), b = part(etape + 1);
+      q('.cr-barre i').style.width = (a + (b - a) * 0.9 * (1 - Math.exp(-s / 12))).toFixed(1) + '%';
+      q('.cr-temps').textContent = Math.round((Date.now() - t0) / 1000) + ' s';
+      res.querySelectorAll('.cr-etapes li').forEach(li => { const i = +li.dataset.i; li.className = i < etape ? 'fait' : i === etape ? 'en-cours' : ''; });
+      if (etape === 0 && s > 8) p.etape(1);           // Gemini lit les photos puis écrit, sans le dire : bascule à 8 s
+    };
+    const garder = async () => { try { if (actif && navigator.wakeLock && document.visibilityState === 'visible') verrou = await navigator.wakeLock.request('screen'); } catch (e) {} };
+    const retenir = e => { e.preventDefault(); e.returnValue = ''; };
+    const p = {
+      etape(i, detail) { if (!actif) return; if (i > etape) { etape = i; debutEtape = Date.now(); } if (detail != null) q('.cr-detail').textContent = detail; peindre(); },
+      fin() {
+        if (!actif) return; actif = false; clearInterval(minuteur);
+        document.removeEventListener('visibilitychange', garder); window.removeEventListener('beforeunload', retenir);
+        try { verrou && verrou.release(); } catch (e) {}
+        if (bouton) { bouton.innerHTML = lib; bouton.classList.remove('occupe'); }
+        if (res.__p === p) res.__p = null;
+      }
+    };
+    const minuteur = setInterval(peindre, 250);
+    if (bouton) { bouton.disabled = true; bouton.classList.add('occupe'); bouton.innerHTML = '<span class="roue" aria-hidden="true"></span> Création en cours…'; }
+    document.addEventListener('visibilitychange', garder); window.addEventListener('beforeunload', retenir);
+    garder(); res.__p = p; peindre();
+    return p;
+  }
+  window.__suivre = suivre;                                    // pour les tests
   async function creer(texte, res, bouton) { return creerDirect(await illustrations(texte), res, bouton); }
   function creerDirect(texte, res, bouton) {
-    if (!String(texte || '').trim()) { res.innerHTML = '<div class="ko">Rien à coller : clique d\'abord sur « Copier » sous la réponse de l\'IA.</div>'; return Promise.resolve(); }
+    const arret = () => { if (res.__p) res.__p.fin(); };
+    if (!String(texte || '').trim()) { arret(); res.innerHTML = '<div class="ko">Rien à coller : clique d\'abord sur « Copier » sous la réponse de l\'IA.</div>'; return Promise.resolve(); }
     // le presse-papiers contient encore notre demande (mise là au clic sur Claude, ChatGPT, Mistral ou Grok), pas la réponse de l'IA
     const t = String(texte).trim();
     if (t === messageCourt().trim() || t === messageComplet().trim() || /^Crée un quiz de révision/.test(t)) {
-      res.innerHTML = '<div class="ko">C\'est encore la demande, pas la réponse de l\'IA : clique sur « Copier » sous sa réponse, puis reviens ici.</div>';
+      arret(); res.innerHTML = '<div class="ko">C\'est encore la demande, pas la réponse de l\'IA : clique sur « Copier » sous sa réponse, puis reviens ici.</div>';
       return Promise.resolve();
     }
-    if (!(window.google && google.script && google.script.run)) { res.innerHTML = '<div class="ko">Connexion à Google indisponible : recharge la page.</div>'; return Promise.resolve(); }
-    if (bouton) bouton.disabled = true;
-    res.innerHTML = '<p class="petit">Création du quiz…</p>';
+    if (!(window.google && google.script && google.script.run)) { arret(); res.innerHTML = '<div class="ko">Connexion à Google indisponible : recharge la page.</div>'; return Promise.resolve(); }
+    const p = res.__p || suivre(res, 3, bouton);
+    p.etape(3, '');
     return new Promise(fini => google.script.run
       .withSuccessHandler(r => {
-        if (bouton) bouton.disabled = false;
+        p.fin(); if (bouton) bouton.disabled = false;
         if (!r || r.erreur) { res.innerHTML = '<div class="ko">😕 ' + h(r ? r.erreur : 'Erreur inconnue') + '</div>'; fini(r); return; }
         const url = (U.url || '') + '?page=' + encodeURIComponent(r.page);
-        res.innerHTML = '<div class="ok"><p>🎉 Le quiz <b>' + h(r.titre) + '</b> est prêt' + (r.nb ? ' (' + r.nb + ' questions)' : '') + '.</p>' +
+        res.innerHTML = '<div class="ok"><span class="mascotte m-bravo cr-bravo"></span><p>🎉 Le quiz <b>' + h(r.titre) + '</b> est prêt' + (r.nb ? ' (' + r.nb + ' questions)' : '') + '.</p>' +
           (r.avertissements && r.avertissements.length ? '<p class="petit">' + r.avertissements.map(h).join('<br>') + '</p>' : '') +
           aVerifier(texte) +
           (r.aussi && r.aussi.length ? '<p>Ajouté aussi pour ' + r.aussi.map(h).join(', ') + '.</p>' : '') +
@@ -352,7 +416,7 @@ V|La lave est de la roche fondue.|V|…</pre></div></li>
         montrerJouer(res);
         fini(r);
       })
-      .withFailureHandler(e => { if (bouton) bouton.disabled = false; res.innerHTML = '<div class="ko">😕 ' + h(echecGoogle(e)) + '</div>'; fini(null); })
+      .withFailureHandler(e => { p.fin(); if (bouton) bouton.disabled = false; res.innerHTML = '<div class="ko">😕 ' + h(echecGoogle(e)) + '</div>'; fini(null); })
       .apiAjouterQuiz(texte, aussiCoches()));
   }
   // questions encore douteuses après la création (repérées sans IA) : le parent sait lesquelles essayer ou corriger
@@ -385,7 +449,7 @@ V|La lave est de la roche fondue.|V|…</pre></div></li>
   function aussiCoches() { return [...document.querySelectorAll('#pour-qui input:checked')].map(c => c.getAttribute('data-parent')); }
   // retour depuis l'IA : grand bouton en bas de l'écran, sans avoir à chercher l'étape 3
   let partiIA = false;
-  liensIA.forEach(a => a.addEventListener('click', () => { partiIA = true; }));
+  liensIA.forEach(a => a.addEventListener('click', () => { partiIA = true; $('ia-nom').textContent = a.textContent.trim() || 'L\'IA'; }));
   // un seul bouton « Coller et créer » à l'écran : celui de la barre du bas au retour de l'IA, sinon celui de l'étape 3
   const barre = vu => { $('barre-retour').hidden = !vu; $('coller-creer').hidden = vu; };
   const montrerRetour = () => { if (partiIA && document.visibilityState === 'visible') barre(true); };
@@ -409,10 +473,9 @@ V|La lave est de la roche fondue.|V|…</pre></div></li>
   // (sans photos ni consignes, quota gratuit) ; sans clé, elles sont signalées au parent après la création
   async function creerColle(texte, res, bouton) {
     let t = String(texte || '');
+    if (t.trim()) suivre(res, 2, bouton);
     if (cle && t.trim() && nbQuestions(t) >= 3 && (suspects(t).length || notionsSansQuestion(t).length)) {
-      if (bouton) bouton.disabled = true;
-      try { t = await relire(t, n => { res.innerHTML = '<p class="petit" role="status">🔎 Gemini revoit ' + n + (n > 1 ? ' questions douteuses' : ' question douteuse') + '… (quelques secondes)</p>'; }); } catch (e) {}
-      if (bouton) bouton.disabled = false;
+      try { t = await relire(t, n => { if (res.__p) res.__p.etape(2, 'Gemini revoit ' + n + (n > 1 ? ' questions douteuses' : ' question douteuse') + '…'); }); } catch (e) {}
     }
     return creer(t, res, bouton);
   }
@@ -762,10 +825,11 @@ V|La lave est de la roche fondue.|V|…</pre></div></li>
   $('g-creer').addEventListener('click', async () => {
     if (creation || !photos.length) return;
     const res = $('g-resultat'), b = $('g-creer'), lot = photos.slice();
-    creation = true; b.disabled = true; choixPhotos(false);
-    res.innerHTML = '<p class="petit" role="status">⏳ Gemini lit les photos et prépare le quiz… (de 20 secondes à 1 minute, ne ferme pas la page)</p>';
+    creation = true; choixPhotos(false);
+    const p = suivre(res, 0, b);
+    p.etape(0, 'Gemini lit les photos (de 20 secondes à 1 minute).');
     try {
-      const texte = await demanderGemini(lot, demande(true) + '.', n => { res.innerHTML = '<p class="petit" role="status">🔎 Gemini revoit ' + n + (n > 1 ? ' questions douteuses' : ' question douteuse') + '… (encore quelques secondes)</p>'; });
+      const texte = await demanderGemini(lot, demande(true) + '.', n => p.etape(2, 'Gemini revoit ' + n + (n > 1 ? ' questions douteuses' : ' question douteuse') + '…'));
       const r = await creer(texte, res, null);
       if (r && r.erreur) res.innerHTML += '<p class="petit">Réponse de Gemini : « ' + h(texte.slice(0, 300)) + (texte.length > 300 ? '…' : '') + ' »</p>';
       else if (r) {                            // quiz créé : on vide les photos, pour ne pas créer deux fois le même quiz
@@ -773,9 +837,9 @@ V|La lave est de la roche fondue.|V|…</pre></div></li>
         res.insertAdjacentHTML('beforeend', '<p class="petit">Pour un autre quiz, choisis de nouvelles photos.</p>');
       }
     } catch (e) {
-      res.innerHTML = '<div class="ko">😕 ' + h(e.message) + '</div>';
+      p.fin(); res.innerHTML = '<div class="ko">😕 ' + h(e.message) + '</div>';
     }
-    creation = false; choixPhotos(true);
+    p.fin(); creation = false; choixPhotos(true);
     b.disabled = !photos.length;
   });
 

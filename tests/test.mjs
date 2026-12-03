@@ -568,6 +568,8 @@ try {
   ok(msgs.complet.includes('✅ Quiz prêt !') && await page.locator('.bloc-ia .bloc-copier svg').count() === 1 && await page.locator('ol.ia-pas > li:not([hidden])').count() === 3 && await page.locator('#partage[hidden]').count() === 1 && await page.locator('main #coller-creer:visible').count() === 1 && await page.locator('#secours:not([open])').count() === 1,
     'page « Ajouter » : étape 3 en trois temps, aperçu d\'un vrai bloc de réponse d\'IA (icône copier en haut à droite), un seul bouton principal, secours replié');
   await page.evaluate(() => { const a = document.querySelector('a.ia'); a.addEventListener('click', e => e.preventDefault(), { once: true }); a.click(); window.dispatchEvent(new Event('focus')); });
+  const nomIA = await page.evaluate(() => [document.querySelector('a.ia').textContent.trim(), document.getElementById('ia-nom').textContent]);
+  ok(nomIA[0] && nomIA[0] === nomIA[1] && await page.locator('#barre-retour .ia-travaille .cr-points').count() === 1, 'retour depuis l\'IA : bandeau « ' + nomIA[1] + ' prépare ton quiz… » avec les points qui clignotent');
   ok(await page.locator('#barre-retour:not([hidden]) #coller-retour').count() === 1 && await page.locator('#coller-creer:visible').count() === 0, 'retour depuis l\'IA : grand bouton « Coller et créer » en bas de l\'écran, et lui seul (celui de l\'étape 3 est masqué)');
   await page.locator('#fermer-retour').click();
   ok(await page.locator('#coller-creer:visible').count() === 1 && await page.locator('#barre-retour[hidden]').count() === 1, '« Plus tard » : la barre disparaît, le bouton de l\'étape 3 revient');
@@ -623,6 +625,22 @@ try {
   await page.locator('#creer').click();
   await page.locator('#resultat .ok').waitFor({ timeout: 5000 });
   ok(/3 questions/.test(await page.locator('#resultat').innerText()) && /ignorée/.test(await page.locator('#resultat').innerText()), 'quiz créé depuis la réponse de l\'IA (3 questions, 1 ignorée)');
+  ok(await page.locator('#resultat .ok .cr-bravo').count() === 1 && await page.locator('#resultat .creation').count() === 0 && /Créer le quiz/.test(await page.locator('#creer').innerText()) && await page.locator('#creer.occupe').count() === 0,
+    'quiz créé : mascotte « bravo » dans le résultat, carte de progression retirée, bouton revenu à « Créer le quiz »');
+  const prog = await page.evaluate(async () => {
+    const d = document.createElement('div'), b = document.createElement('button'); b.textContent = 'Go'; document.body.append(d, b);
+    const p = window.__suivre(d, 0, b), r = {};
+    r.debut = [d.querySelectorAll('.cr-etapes li').length, d.querySelector('.cr-etapes li.en-cours').dataset.i, !!d.querySelector('.m-reflexion'), b.disabled, !!b.querySelector('.roue'), /Création en cours/.test(b.textContent)];
+    p.etape(3, 'Envoi'); await new Promise(f => setTimeout(f, 300));
+    r.milieu = [d.querySelectorAll('.cr-etapes li.fait').length, d.querySelector('.cr-detail').textContent, parseFloat(d.querySelector('.cr-barre i').style.width) >= 75];
+    p.fin(); const t = d.querySelector('.cr-barre i').style.width; await new Promise(f => setTimeout(f, 400));
+    r.fin = [b.textContent, d.querySelector('.cr-barre i').style.width === t, !d.__p];
+    const d2 = document.createElement('div'); document.body.append(d2); window.__suivre(d2, 2, null);
+    r.colle = [...d2.querySelectorAll('.cr-etapes li')].map(l => l.dataset.i).join(); d2.__p.fin(); d.remove(); b.remove(); d2.remove();
+    return r;
+  });
+  ok(JSON.stringify(prog) === JSON.stringify({ debut: [4, '0', true, true, true, true], milieu: [3, 'Envoi', true], fin: ['Go', true, true], colle: '2,3' }),
+    'carte « Création en cours » : 4 étapes avec la mascotte qui réfléchit, bouton occupé, étapes réelles, arrêt propre (bouton rendu, barre figée), 2 dernières étapes pour un quiz collé — ' + JSON.stringify(prog));
   await page.locator('#resultat a.btn').click();
   await page.waitForURL(/page=quiz_les-fractions_/);
   ok(!!(await jouer()), 'le quiz créé se joue jusqu\'au résultat');
