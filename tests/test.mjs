@@ -601,8 +601,8 @@ try {
     await p2.evaluate(() => window.dispatchEvent(new Event('focus')));
     const barreP = await p2.locator('#barre-retour:not([hidden])').count() === 1;
     await c2.close();
-    ok(avant && pt.p.n === 3 && pt.p.types.every(t => t === 'image/jpeg') && pt.p.tailles.every(t => t > 0) && pt.p.text === pt.court && /Photos envoyées/.test(pt.info) && barreP,
-      'autres IA : photos choisies sur la page, puis envoyées avec la demande par le menu Partager (JPEG réduits, demande aussi écrite sur une 1re image) ; liens vers les sites des IA repliés dessous ; « Coller et créer » au retour');
+    ok(avant && pt.p.n === 3 && pt.p.types.every(t => t === 'image/jpeg') && pt.p.tailles.every(t => t > 0) && pt.p.text === undefined && /Photos envoyées/.test(pt.info) && barreP,
+      'autres IA : photos choisies sur la page, puis envoyées par le menu Partager avec la demande écrite seulement sur une 1re image (pas de texte, même envoi pour toutes les IA) ; liens vers les sites des IA repliés dessous ; « Coller et créer » au retour');
   }
   const reponseIA = 'Voici ton quiz :\n```json\n' + JSON.stringify({
     titre: 'Les fractions', sousTitre: 'CM1', matiere: 'Mathématiques', icone: '🍕',

@@ -503,13 +503,14 @@ V|La lave est de la roche fondue.|V|…</pre></div></li>
     const info = $('partage-info'), texte = messageCourt();
     if (!fichiersPartage.length) return;
     let image = null; try { image = await imageDemande(texte); } catch (e) {}
-    const data = { files: image ? [image].concat(fichiersPartage) : fichiersPartage, text: texte };
+    // la demande ne part que sur l'image (même envoi pour toutes les IA) ; texte seulement si l'image n'a pas pu être faite
+    const data = image ? { files: [image].concat(fichiersPartage) } : { files: fichiersPartage, text: texte };
     copier(texte);                             // au cas où l'appli de l'IA ne garde que les photos
     partiIA = true;
     try {
       if (navigator.canShare && !navigator.canShare(data)) throw Object.assign(new Error('refus'), { name: 'NotAllowedError' });
       await navigator.share(data);
-      info.textContent = '✅ Photos envoyées. Case du message vide (Claude, Mistral, Grok) ? Envoie quand même : la demande est écrite sur la 1re image (ou appui long, « Coller »). Quand l\'IA a répondu, copie sa réponse et reviens ici.';
+      info.textContent = '✅ Photos envoyées. La case du message est vide : envoie quand même, la demande est écrite sur la 1re image (si l\'IA ne fait rien : appui long, « Coller »). Quand l\'IA a répondu, copie sa réponse et reviens ici.';
     } catch (e) {
       if (e && e.name === 'AbortError') { partiIA = false; info.textContent = ''; return; }
       partiIA = false;
