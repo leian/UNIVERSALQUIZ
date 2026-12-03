@@ -232,24 +232,26 @@ V|La lave est de la roche fondue.|V|…</pre></div></li>
   let illusIndex = null;
   const chargerIllus = () => illusIndex ? Promise.resolve(illusIndex) : fetch(URL_ILLUS + 'index.json').then(r => r.json()).then(j => (illusIndex = j));
   chargerIllus().then(() => { try { majLiens(); } catch (e) {} }).catch(() => {});
-  const consigneIllus = () => {
-    if (!$('illustre') || !$('illustre').checked || !illusIndex) return '';
+  // « Quiz illustré » : les règles et l'adresse de la liste (docs/illustrations/schemas.txt) sont dans src/consignes.txt.
+  // Liste jointe seulement quand l'IA ne peut pas ouvrir de page (Gemini, consignes copiées en entier)
+  const consigneIllus = avecListe => {
+    if (!$('illustre') || !$('illustre').checked) return '';
+    if (!avecListe || !illusIndex) return '. Quiz illustré';
     // schémas de la classe de l'enfant seulement (liste plus courte pour l'IA) ; classe inconnue ou sans schéma : tous
     const cl = $('classe').value.trim().toLowerCase(), adaptes = illusIndex.items.filter(i => (i.classes || []).some(c => c.toLowerCase() === cl)), liste = adaptes.length ? adaptes : illusIndex.items;
-    // règles des schémas dans src/consignes.txt : ici, seulement la liste (elle dépend de la classe)
-    return '. Schémas prêts : ' + liste.map(i => i.id + ' (' + i.zones.map(z => z[0]).join(', ') + ')').join(' ; ');
+    return '. Quiz illustré. Schémas prêts : ' + liste.map(i => i.id + ' (' + i.zones.map(z => z[0]).join(', ') + ')').join(' ; ');
   };
-  const demande = () => {
+  const demande = avecListe => {
     const classe = $('classe').value.trim() || (U.classe === 'adulte' ? 'adulte' : '');
     const pour = /^adultes?$/i.test(classe) ? ' pour un adulte' : classe ? ' pour un élève de ' + classe : '';
     const ex = EXERCICES[$('exercices').value] || '';
-    return `Crée un quiz de révision de ${$('nb').value} questions${pour} à partir des photos jointes` + (ex ? '. Exercices : ' + ex : '') + consigneIllus();
+    return `Crée un quiz de révision de ${$('nb').value} questions${pour} à partir des photos jointes` + (ex ? '. Exercices : ' + ex : '') + consigneIllus(avecListe);
   };
   // ce que voit le parent dans l'IA : une seule phrase, les consignes sont lues sur la page
   // le reste (photo absente, schémas, exercices…) est dans les consignes : le message et l'image « demande » restent courts
   const messageCourt = () => demande() + '. Suis exactement les consignes de cette page : ' + URL_CONSIGNES +
     '\nSi tu ne peux pas l\'ouvrir, réponds seulement « 📋 Colle-moi les consignes. »';
-  const messageComplet = () => demande() + '.\n\n' + CONSIGNES;
+  const messageComplet = () => demande(true) + '.\n\n' + CONSIGNES;
   window.__consignes = { messageCourt, messageComplet };     // pour les tests
 
   const liensIA = Array.from(document.querySelectorAll('a.ia'));
@@ -763,7 +765,7 @@ V|La lave est de la roche fondue.|V|…</pre></div></li>
     creation = true; b.disabled = true; choixPhotos(false);
     res.innerHTML = '<p class="petit" role="status">⏳ Gemini lit les photos et prépare le quiz… (de 20 secondes à 1 minute, ne ferme pas la page)</p>';
     try {
-      const texte = await demanderGemini(lot, demande() + '.', n => { res.innerHTML = '<p class="petit" role="status">🔎 Gemini revoit ' + n + (n > 1 ? ' questions douteuses' : ' question douteuse') + '… (encore quelques secondes)</p>'; });
+      const texte = await demanderGemini(lot, demande(true) + '.', n => { res.innerHTML = '<p class="petit" role="status">🔎 Gemini revoit ' + n + (n > 1 ? ' questions douteuses' : ' question douteuse') + '… (encore quelques secondes)</p>'; });
       const r = await creer(texte, res, null);
       if (r && r.erreur) res.innerHTML += '<p class="petit">Réponse de Gemini : « ' + h(texte.slice(0, 300)) + (texte.length > 300 ? '…' : '') + ' »</p>';
       else if (r) {                            // quiz créé : on vide les photos, pour ne pas créer deux fois le même quiz

@@ -4,11 +4,20 @@ Usage : python3 outils/integrer-visuel.py <spec.json> <dossier des fichiers sour
 spec.json : liste de { id, titre, matiere, classes, mots, source (nom du fichier), rotation (0/90), largeur,
   credit: { licence, auteur, fichier (page Commons) }, zones: [[id, nom, définition, x%, y%, r%]] }
   x, y en % de l'image d'origine (avant rotation), r en % de sa largeur.
-Écrit docs/illustrations/<id>.webp, met à jour index.json (v + 1) et docs/illustrations/credits.html."""
+Écrit docs/illustrations/<id>.webp, met à jour index.json (v + 1), schemas.txt (liste lue par les IA) et credits.html.
+       python3 outils/integrer-visuel.py --liste : refait seulement schemas.txt."""
 import json, os, subprocess, sys, html, math
 from PIL import Image, ImageDraw
 RACINE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 DOC = os.path.join(RACINE, 'docs', 'illustrations')
+
+
+def ecrire_liste(idx):
+    """docs/illustrations/schemas.txt : liste des schémas prêts lue par les IA (quiz plus illustré), une ligne par schéma."""
+    lignes = ['Schémas prêts SoccaQuiz : nom [classes] : zones. Seulement pour un « Quiz illustré ».']
+    for it in idx['items']:
+        lignes.append('%s [%s] : %s' % (it['id'], ', '.join(it.get('classes') or ['toutes']), ', '.join(z[0] for z in it['zones'])))
+    open(os.path.join(DOC, 'schemas.txt'), 'w', encoding='utf-8').write('\n'.join(lignes) + '\n')
 
 def charger(chemin, largeur):
     if chemin.lower().endswith('.svg'):
@@ -20,6 +29,8 @@ def charger(chemin, largeur):
     fond.paste(im.convert('RGBA'), mask=im.convert('RGBA').split()[3]); return fond
 
 def main():
+    if sys.argv[1:] == ['--liste']:      # refaire seulement schemas.txt d'après index.json
+        return ecrire_liste(json.load(open(os.path.join(DOC, 'index.json'), encoding='utf-8')))
     spec = json.load(open(sys.argv[1], encoding='utf-8')); src = sys.argv[2]
     apercu = sys.argv[sys.argv.index('--apercu') + 1] if '--apercu' in sys.argv else None
     idx = json.load(open(os.path.join(DOC, 'index.json'), encoding='utf-8'))
@@ -60,6 +71,7 @@ def main():
         print(s['id'], w, h, os.path.getsize(os.path.join(DOC, s['id'] + '.webp')) // 1024, 'Ko', len(zones), 'zones')
     idx['v'] = idx.get('v', 1) + 1
     json.dump(idx, open(os.path.join(DOC, 'index.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    ecrire_liste(idx)
     # page de crédits
     lignes = []
     for it in idx['items']:

@@ -543,13 +543,17 @@ try {
     const il = await page.evaluate(async () => {
       const normal = window.__consignes.messageCourt();
       document.getElementById('illustre').click(); await new Promise(r => setTimeout(r, 300));
-      const coche = window.__consignes.messageCourt();
+      const coche = window.__consignes.messageCourt(), cocheComplet = window.__consignes.messageComplet();
       const t = await window.__illustrations(['T|Cellule|x|sciences|🔬|🧫', 'F|c|bibli:cellule-animale', 'Z|Touche le noyau.|noyau|Le noyau.|sch=c', 'Z|Touche le cœur.|coeur|x|sch=c', 'E|Légende.|noyau=Noyau|membrane=Membrane|x|sch=c', 'E|Légende.|noyau=Noyau|ribosome=Ribosome|x|sch=c', 'F|d|bibli:inconnu', 'Z|Touche.|noyau|x|sch=d', 'Q|Q ?|a|b|c|x'].join('\n'));
       document.getElementById('illustre').click();
-      return { nb: window.__illusNb ? window.__illusNb() : 13, normal, coche, t, sans: await window.__illustrations('Q|Q ?|a|b|c|x'), t2: await window.__illustrations(['T|Parthénon|x|histoire|🏛️|🏛️', 'F|p|bibli:parthenon', 'Z|Touche le naos.|naos|Le naos.|sch=p', 'E|Légende.|naos=Naos|colonnade=Colonnade|x|sch=p', 'Z|Touche la mer.|mer|x|sch=p'].join('\n')) };
+      return { nb: window.__illusNb ? window.__illusNb() : 13, normal, coche, cocheComplet, t, sans: await window.__illustrations('Q|Q ?|a|b|c|x'), t2: await window.__illustrations(['T|Parthénon|x|histoire|🏛️|🏛️', 'F|p|bibli:parthenon', 'Z|Touche le naos.|naos|Le naos.|sch=p', 'E|Légende.|naos=Naos|colonnade=Colonnade|x|sch=p', 'Z|Touche la mer.|mer|x|sch=p'].join('\n')) };
     });
     const L = il.t.split('\n');
-    ok(!/bibli:/.test(il.normal) && /Schémas prêts/.test(il.coche) && /cellule-animale \(membrane, cytoplasme/.test(il.coche) && il.coche.length - il.normal.length < 800 + 130 * il.nb, 'illustré : case décochée = rien de plus ; cochée = noms et zones prêts, courts (' + (il.coche.length - il.normal.length) + ' caractères)');
+    ok(!/illustré/.test(il.normal) && il.coche.length - il.normal.length < 20 && /Quiz illustré/.test(il.coche) && !/Schémas prêts/.test(il.coche) && /Schémas prêts : .*cellule-animale \(membrane, cytoplasme/.test(il.cocheComplet),
+      'illustré : case décochée = rien de plus ; cochée = « Quiz illustré » seulement (liste lue sur GitHub Pages), liste jointe quand l\'IA ne peut pas ouvrir de page (consignes copiées, Gemini)');
+    const idxI = JSON.parse(readFileSync(join(dossier, 'index.json'), 'utf8')), listeI = readFileSync(join(dossier, 'schemas.txt'), 'utf8');
+    ok(idxI.items.every(i => listeI.includes('\n' + i.id + ' [') && listeI.includes(i.zones.map(z => z[0]).join(', '))) && listeI.trim().split('\n').length === idxI.items.length + 1 && /illustrations\/schemas\.txt/.test(readFileSync(join(ICI, '..', 'src', 'consignes.txt'), 'utf8')),
+      'illustré : schemas.txt (lu par les IA) à jour avec index.json, adresse dans les consignes — sinon : python3 outils/integrer-visuel.py --liste');
     ok(L.filter(l => /^F\|c\|<svg/.test(l)).length === 1 && L.filter(l => /^Z\|/.test(l)).length === 1 && L.filter(l => /^E\|/.test(l)).length === 1 && !L.some(l => /ribosome|coeur|sch=d|bibli:/.test(l)) && L.some(l => /^Q\|/.test(l)) && il.sans === 'Q|Q ?|a|b|c|x',
       'illustré : dessin inséré, zone inconnue ou dessin introuvable = question retirée, le reste intact — ' + L.map(l => l.slice(0, 18)).join(' / '));
     const L2 = il.t2.split('\n'), f2 = (L2.find(l => /^F\|p\|/.test(l)) || '').slice(4);

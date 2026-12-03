@@ -1,0 +1,19 @@
+Schémas prêts SoccaQuiz : nom [classes] : zones. Seulement pour un « Quiz illustré ».
+cellule-animale [6e, 5e] : membrane, cytoplasme, noyau, mitochondrie
+cellule-vegetale [6e, 5e] : paroi, cytoplasme, noyau, vacuole, chloroplaste
+volcan [5e, 4e, 3e] : chambre, cheminee, cratere, coulee, panache
+organes-plante [CE2, CM1, CM2, 6e] : fleur, feuille, tige, racines
+fleur-en-coupe [CM2, 6e, 5e] : petale, sepale, etamine, pistil
+graine-et-germination [CE2, CM1, CM2, 6e] : graine, sortie-radicule, jeune-plantule
+appareil-digestif [CM1, CM2, 6e, 5e] : bouche, oesophage, estomac, intestin-grele, gros-intestin
+appareil-respiratoire [CM1, CM2, 6e, 5e] : trachee, bronches, poumons, diaphragme
+coeur-et-circulation [CM2, 6e, 5e, 4e] : poumons, coeur, organes, circulation-pulmonaire, circulation-generale
+oeil [6e, 5e, 4e, 3e] : cornee, iris, cristallin, retine, nerf-optique
+oreille [CM2, 6e, 5e, 4e, 3e] : pavillon, conduit-auditif, tympan, osselets, cochlee
+squelette [CE2, CM1, CM2, 6e] : crane, cage-thoracique, colonne-vertebrale, humerus, femur
+dent [CE2, CM1, CM2, 6e] : email, dentine, pulpe, gencive, racine
+continents-oceans [CM1, CM2, 6e] : amerique-nord, amerique-sud, europe, afrique, asie, oceanie, antarctique, pacifique, atlantique, indien
+europe-pays [CM2, 6e] : france, espagne, italie, allemagne, pologne, norvege, suede, royaume-uni
+france-regions [CM1, CM2, 6e] : bretagne, normandie, hauts-de-france, ile-de-france, grand-est, pays-de-la-loire, centre-val-de-loire, bourgogne-franche-comte, nouvelle-aquitaine, auvergne-rhone-alpes, occitanie, paca, corse
+parthenon [6e] : colonnade, portique-est, naos, statue, salle-ouest, portique-ouest
+amphitheatre-romain [6e] : arcades, gradins, galerie, partie-haute, arene
