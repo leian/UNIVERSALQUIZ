@@ -519,10 +519,23 @@ V|La lave est de la roche fondue.|V|…</pre></div></li>
     }
   });
 
-  // image « demande » jointe en tête des photos : Claude, Grok et Mistral perdent le texte du menu Partager,
-  // mais lisent toujours une image. Texte noir sur blanc, gros caractères, coupé en lignes.
-  function imageDemande(texte) {
-    const L = 1000, M = 40, T = 30, H = T * 1.35, c = document.createElement('canvas'), x = c.getContext('2d');
+  // image « demande » jointe en tête des photos (seule à porter la demande, pour toutes les IA).
+  // Le parent voit surtout le logo (vignette dans l'IA) ; la demande, en petit texte gris foncé, reste lisible par l'IA.
+  const URL_LOGO = 'https:\/\/leian.github.io/UNIVERSALQUIZ/logo-soccaquiz.png';
+  const chargerLogo = () => new Promise(ok => {
+    const img = new Image(), fin = setTimeout(() => ok(null), 3000);
+    img.crossOrigin = 'anonymous';                       // GitHub Pages autorise : le canvas reste exportable
+    img.onload = () => { clearTimeout(fin); ok(img); };
+    img.onerror = () => { clearTimeout(fin); ok(null); };
+    img.src = URL_LOGO;
+  });
+  async function imageDemande(texte) {
+    const logo = await chargerLogo();
+    try { return await dessinerDemande(texte, logo); }
+    catch (e) { if (logo) return dessinerDemande(texte, null); throw e; }   // logo refusé par le navigateur : sans logo
+  }
+  function dessinerDemande(texte, logo) {
+    const L = 1000, M = 40, T = 24, H = T * 1.35, LOGO = 360, c = document.createElement('canvas'), x = c.getContext('2d');
     x.font = T + 'px sans-serif';
     const lignes = [];
     ('DEMANDE (à suivre) :\n' + texte).split('\n').forEach(par => {
@@ -533,11 +546,16 @@ V|La lave est de la roche fondue.|V|…</pre></div></li>
       }));
       lignes.push(l);
     });
-    c.width = L; c.height = Math.round(2 * M + lignes.length * H);
+    const haut = M + (logo ? LOGO : 56) + 30;                   // logo (ou titre s'il n'a pas chargé), trait
+    c.width = L; c.height = Math.round(haut + lignes.length * H + M);
     x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
-    x.fillStyle = '#000'; x.font = T + 'px sans-serif'; x.textBaseline = 'top';
-    lignes.forEach((l, i) => x.fillText(l, M, M + i * H));
-    return new Promise((ok, ko) => c.toBlob(b => { c.width = c.height = 0; b ? ok(new File([b], 'demande.jpg', { type: 'image/jpeg' })) : ko(new Error('image')); }, 'image/jpeg', 0.9));
+    if (logo) x.drawImage(logo, (L - LOGO) / 2, M, LOGO, LOGO * logo.naturalHeight / logo.naturalWidth);
+    x.textBaseline = 'top'; x.textAlign = 'center';
+    if (!logo) { x.fillStyle = '#c62828'; x.font = 'bold 46px sans-serif'; x.fillText('SoccaQuiz', L / 2, M); }
+    x.fillStyle = '#ddd'; x.fillRect(M, haut - 14, L - 2 * M, 2);
+    x.textAlign = 'left'; x.fillStyle = '#555'; x.font = T + 'px sans-serif';
+    lignes.forEach((l, i) => x.fillText(l, M, haut + i * H));
+    return new Promise((ok, ko) => { try { c.toBlob(b => { c.width = c.height = 0; b ? ok(new File([b], 'demande.jpg', { type: 'image/jpeg' })) : ko(new Error('image')); }, 'image/jpeg', 0.9); } catch (e) { ko(e); } });
   }
   $('g-changer').addEventListener('click', ev => { ev.preventDefault(); cle = ''; etatGemini(); $('g-resultat').innerHTML = ''; });
 
