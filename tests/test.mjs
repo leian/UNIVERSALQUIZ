@@ -564,6 +564,8 @@ try {
     ok(cree.r && cree.r[0] === 2 && cree.r[1] === 1, 'illustré : le serveur lit le schéma de la bibliothèque (Z + E) — ' + JSON.stringify(cree.r));
   }
   const phrase = await ev(`(() => { const d = lireFormatLignes_('✅ Quiz prêt ! Touche Copier sur le bloc, puis reviens sur SoccaQuiz.\\n\\u0060\\u0060\\u0060\\nT|Titre|Accroche|maths|🔢|🧮\\nQ|2+2 ?|4|3|5|Deux plus deux.\\n\\u0060\\u0060\\u0060'); return d && d.titre + '/' + d.questions.length; })()`);
+  const apres = await ev(`(() => { const d = lireFormatLignes_('⏳ Je prépare ton quiz… Attends « ✅ Quiz prêt ! » sous le bloc avant de copier.\\n\\u0060\\u0060\\u0060\\nT|Titre|Accroche|maths|🔢|🧮\\nQ|2+2 ?|4|3|5|Deux plus deux.\\n\\u0060\\u0060\\u0060\\n✅ Quiz prêt ! Clique sur Copier en haut du bloc, puis sur « Coller et créer le quiz » dans SoccaQuiz.'); return d.titre + '/' + d.questions.length; })()`);
+  ok(apres.r === 'Titre/1', 'réponse de l\'IA : « ⏳ Je prépare… » avant le bloc et « ✅ Quiz prêt ! » après sont ignorés — ' + JSON.stringify(apres.r));
   ok(phrase.r === 'Titre/1', 'réponse de l\'IA : la phrase « ✅ Quiz prêt ! » avant le bloc est ignorée — ' + JSON.stringify(phrase.r));
   ok(msgs.complet.includes('✅ Quiz prêt !') && await page.locator('.bloc-ia .bloc-copier svg').count() === 1 && await page.locator('ol.ia-pas > li:not([hidden])').count() === 3 && await page.locator('#partage[hidden]').count() === 1 && await page.locator('main #coller-creer:visible').count() === 1 && await page.locator('#secours:not([open])').count() === 1,
     'page « Ajouter » : étape 3 en trois temps, aperçu d\'un vrai bloc de réponse d\'IA (icône copier en haut à droite), un seul bouton principal, secours replié');
