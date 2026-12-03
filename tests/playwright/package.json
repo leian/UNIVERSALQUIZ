@@ -1,0 +1,13 @@
+{
+  "name": "soccaquiz-playwright",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "node ../../construire.mjs && playwright test",
+    "report": "playwright show-report"
+  },
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "1.65.2"
+  },
+  "private": true
+}

@@ -150,6 +150,7 @@ Ce dépôt (leian/UNIVERSALQUIZ, nom gardé pour ne pas changer l'adresse GitHub
 
 ## Avant chaque commit
 - Lance `node tests/test.mjs` : il construit le projet, simule Google et joue un quiz dans Chrome. Tout doit être vert.
+- Recette Playwright (`tests/playwright/`, apportée le 3 déc. 2026, branche `playwright`) : suite à part, non lancée par `tests/test.mjs` — `cd tests/playwright && npm ci && CHROME=/usr/bin/google-chrome npm test` (22 scénarios × ordinateur + Pixel 7, faux Google sur un port libre, Drive temporaire, réseau extérieur bloqué ; fixture `famille` : `invitation`, `enfant`, `parent`, `parties()`, `perdreProchaineConfirmation()`). Nouveaux scénarios : dans `recette.spec.cjs`, avec cette fixture, sans toucher au programme.
 - Un fichier de `moteur/commun/` est inséré dans une balise `<script>` : il ne doit jamais contenir `</script`.
 - Dans le code d'un script (pages de `moteur/`, `src/`, fichiers de `moteur/commun/`), une adresse s'écrit `https:\/\/…`, jamais `https://…`, même entre apostrophes ou dans un gabarit : Google Apps Script retire ce qu'il prend pour des commentaires `//` avec un découpage naïf, ce qui casse la page sur le vrai site (SyntaxError invisible dans la simulation). Le test le vérifie.
 - Un nouveau fichier `moteur/commun/xxx.js` doit être déclaré dans `construire.mjs` (`COMMUN`) et dans `src/Code.gs` (`COMMUN`).

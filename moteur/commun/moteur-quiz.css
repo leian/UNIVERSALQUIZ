@@ -365,6 +365,9 @@ button, .ex-case, .opt-btn { touch-action: manipulation; -webkit-tap-highlight-c
 /* exercices Z (toucher la zone) et E (légender) : schéma SVG créé par l'IA */
 .ex-schema { margin: 8px auto 12px; max-width: 520px; background: #fff; border: 1px solid #eadfce; border-radius: 14px; padding: 8px; }
 .ex-schema svg { display: block; width: 100%; height: auto; max-height: 360px; }
+/* Les décors du SVG laissent passer le toucher. Les cartes avec image gardent leur sélection par proximité. */
+.ex-schema svg:not(:has(image)) { pointer-events: none; }
+.ex-schema svg:not(:has(image)) .sq-zone[role="button"] { pointer-events: auto; }
 .ex-schema .sq-zone { cursor: pointer; transition: opacity .15s; outline: none; }
 .ex-schema .sq-zone.neutre { cursor: default; }
 .ex-schema .sq-zone:not(.neutre):not(.ok):not(.ko):hover, .ex-schema .sq-zone:not(.ok):not(.ko):focus-visible { opacity: .75; stroke: #E8B53A; stroke-width: 3; }

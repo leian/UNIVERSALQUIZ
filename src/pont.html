@@ -182,7 +182,14 @@
       var methode = String((opts && opts.method) || 'GET').toUpperCase(), q = parametres(m[1]);
       if (methode === 'POST') {
         var corps = (opts && opts.body) || '{}';
-        try { var r = JSON.parse(corps); r.quiz = CFG.page; corps = JSON.stringify(r); } catch (e) {}
+        // Une file hors ligne peut contenir des parties terminées sur d'autres quiz.
+        try {
+          var r = JSON.parse(corps);
+          if (!r.quiz || /^(exec|srcdoc|inconnu)$/.test(r.quiz)) {
+            r.quiz = CFG.page;
+            corps = JSON.stringify(r);
+          }
+        } catch (e) {}
         resultatsPage = null;
         return appel('apiEnregistrer', corps, 201);
       }

@@ -7,7 +7,7 @@ import http from 'node:http';
 
 const BUILD = process.argv[2];
 const DRIVE = process.argv[3];     // dossier local qui joue le rôle de « Mon Drive »
-const PORT = +process.argv[4] || 8765;
+const PORT = Number(process.argv[4] ?? 8765);
 mkdirSync(DRIVE, { recursive: true });
 
 const props = {};
@@ -266,4 +266,4 @@ const serveur = http.createServer(async (req, res) => {
     res.end(JSON.stringify({ erreur_serveur: e.message }));
   }
 });
-serveur.listen(PORT, () => console.log('faux Google prêt sur ' + PORT));
+serveur.listen(PORT, process.argv[5], () => console.log('faux Google prêt sur ' + serveur.address().port));

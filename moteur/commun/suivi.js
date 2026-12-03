@@ -20,7 +20,12 @@
   const ecrire = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } };
   // texte seul, sans exécuter ni charger quoi que ce soit (DOMParser ne charge pas les images, contrairement à une div)
   const texte = html => { let t = ''; try { t = new DOMParser().parseFromString(String(html ?? ''), 'text/html').body.textContent || ''; } catch (e) { t = String(html ?? '').replace(/<[^>]*>/g, ''); } return t.replace(/\s+/g, ' ').trim().slice(0, 400); };
-  const idQuiz = () => { try { return decodeURIComponent(location.pathname.split('/').pop() || 'inconnu').replace(/\.html$/i, ''); } catch (e) { return 'inconnu'; } };
+  const idQuiz = () => {
+    const pageQuiz = window.__UQ && window.__UQ.page;
+    if (pageQuiz) return pageQuiz;
+    try { return decodeURIComponent(location.pathname.split('/').pop() || 'inconnu').replace(/\.html$/i, ''); }
+    catch (e) { return 'inconnu'; }
+  };
 
   // file d'attente : dans le stockage local ; s'il est bloqué (cookies tiers refusés, navigation privée…),
   // en mémoire le temps de la page, pour que la partie parte quand même tout de suite
