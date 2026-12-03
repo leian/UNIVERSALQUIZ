@@ -85,10 +85,10 @@ const test = base.extend({
           }
         }
         if (url.origin === 'https://leian.github.io' && request.method() === 'GET') {
-          const illustration = url.pathname.match(/^\/UNIVERSALQUIZ\/illustrations\/(index\.json|cellule-animale\.svg)$/);
-          if (illustration) {
+          const ressource = url.pathname.match(/^\/UNIVERSALQUIZ\/(illustrations|bibliotheque)\/([a-z0-9-]+\.(?:json|svg|webp|txt))$/);
+          if (ressource) {
             return route.fulfill({
-              path: join(repo, 'docs', 'illustrations', illustration[1]),
+              path: join(repo, 'docs', ressource[1], ressource[2]),
               headers: { 'Access-Control-Allow-Origin': '*' },
             });
           }
@@ -117,6 +117,18 @@ const test = base.extend({
         enfant,
         parent,
         invitation: `${parent}#i=${invitation}`,
+        fixerDate: instant => evalServeur(`
+          globalThis.dateRecette = ${Number(instant)};
+          if (!globalThis.DateReelle) {
+            globalThis.DateReelle = Date;
+            globalThis.Date = class extends DateReelle {
+              constructor(...args) { super(...(args.length ? args : [dateRecette])); }
+              static now() { return dateRecette; }
+            };
+          }
+          cache_().remove('revisions');
+          0
+        `),
         parties: () => evalServeur('LIGNES_ = null; lireLignes_().length'),
         perdreProchaineConfirmation: () => { perdreReponseEnregistrement = true; },
       });

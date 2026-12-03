@@ -1016,3 +1016,426 @@ for (const [scenario, jouerRobin] of [
     await verifierSuiviRobin();
   });
 }
+
+async function lancerQuiz(page, nom) {
+  const contenu = cadre(page);
+  await contenu.locator('a.card').filter({ has: contenu.getByText(nom, { exact: true }) }).click();
+  await expect(contenu.getByRole('button', { name: /Commencer le quiz/ })).toBeVisible();
+  return contenu;
+}
+
+async function ajouterRobin(page, famille) {
+  await page.goto(famille.parent);
+  const parent = cadre(page);
+  await parent.getByRole('tab', { name: /Réglages/ }).click();
+  await parent.getByPlaceholder('Prénom', { exact: true }).fill('Robin');
+  await parent.locator('#nouvel-classe').selectOption('CE2');
+  await parent.getByRole('button', { name: 'Ajouter un enfant' }).click();
+  await parent.getByRole('link', { name: /Ouvrir l'espace parent de Robin/ }).click();
+  await expect(parent.getByRole('heading', { name: 'Suivi de Robin' })).toBeVisible();
+  const adresseParent = page.url();
+  const adresseEnfant = new URL(famille.enfant);
+  adresseEnfant.searchParams.set('e', new URL(adresseParent).searchParams.get('e'));
+  return { parent: adresseParent, enfant: adresseEnfant.href };
+}
+
+test('Carte à fond image : toucher proche, toucher lointain et légendes', async ({ page, famille, hasTouch }) => {
+  const nom = 'Recette — carte du monde';
+  const toucher = 'Montre l’Europe.';
+  const legender = 'Légende l’Europe et l’Asie.';
+  await ouvrirImport(page, famille);
+  await importer(page, [
+    `T|${nom}|Carte du monde|geographie|🌍|⭐`,
+    'F|carte|bibli:continents-oceans',
+    `Z|${toucher}|europe|L’Europe est à l’ouest de l’Asie.|sch=carte`,
+    `E|${legender}|europe=Europe|asie=Asie|Ces continents sont voisins.|sch=carte`,
+    'V|La Terre est ronde.|V|La Terre est presque sphérique.|',
+  ].join('\n'));
+  await expect(cadre(page).locator('#resultat .ok')).toContainText('3 questions');
+  await page.goto(famille.enfant);
+  const quiz = await lancerQuiz(page, nom);
+  await quiz.getByRole('button', { name: /Moyen/ }).click();
+  await quiz.getByRole('button', { name: /Commencer le quiz/ }).click();
+  const carte = quiz.getByRole('img', { name: 'Schéma' });
+  const pointer = async (x, y) => {
+    const cadreCarte = await carte.boundingBox();
+    expect(cadreCarte).not.toBeNull();
+    const position = { x: cadreCarte.width * x, y: cadreCarte.height * y };
+    if (hasTouch) await carte.tap({ position }); else await carte.click({ position });
+  };
+  for (let i = 0; i < 3; i++) {
+    await expect(quiz.locator('.counter')).toHaveText(`Question ${i + 1} / 3`);
+    const texte = await quiz.locator('.question-text').innerText();
+    if (texte === toucher) {
+      await pointer(0.02, 0.02);
+      await expect(quiz.locator('.explanation')).toHaveCount(0);
+      await pointer(0.55, 0.22);
+      await expect(carte.locator('#europe')).toHaveClass(/\bok\b/);
+    } else if (texte === legender) {
+      await quiz.getByRole('button', { name: 'Europe', exact: true }).click();
+      await pointer(0.55, 0.22);
+      await quiz.getByRole('button', { name: 'Asie', exact: true }).click();
+      await pointer(0.78, 0.28);
+      await quiz.getByRole('button', { name: /Valider/ }).click();
+      await expect(carte.locator('.sq-pastille.ok')).toHaveCount(2);
+    } else {
+      await quiz.getByRole('button', { name: /Vrai/ }).click();
+    }
+    await quiz.locator('.next-btn').click();
+  }
+  await expect(quiz.locator('.result-score')).toHaveText('3/3');
+});
+
+test('Révisions espacées à 1, 3, 7 et 21 jours', async ({ page, famille }) => {
+  const jour = 864e5;
+  let date = Date.UTC(2026, 10, 30, 12);
+  await famille.fixerDate(date);
+  await page.clock.setFixedTime(date);
+  await creerQuiz(page, famille);
+  await page.goto(famille.enfant);
+  const quiz = await lancerQuiz(page, titre);
+  const ratee = await jouerFormes(page, true);
+  await expect.poll(famille.parties).toBe(1);
+  const reponse = formes.find(([enonce]) => enonce === ratee)[1];
+  const revisions = quiz.getByRole('link', { name: /Mes révisions/ });
+  await page.goto(famille.enfant);
+  await expect(quiz.locator('a.card').first()).toBeVisible();
+  await expect(revisions).toHaveCount(0);
+
+  for (const [index, delai] of [1, 3, 7, 21].entries()) {
+    date += delai * jour;
+    await famille.fixerDate(date);
+    await page.clock.setFixedTime(date);
+    await page.goto(famille.enfant);
+    await revisions.click();
+    await quiz.getByRole('button', { name: /Commencer le quiz/ }).click();
+    await expect(quiz.locator('.counter')).toHaveText('Question 1 / 1');
+    await expect(quiz.locator('.question-text')).toHaveText(ratee);
+    await quiz.locator('.opt-btn').filter({ has: quiz.getByText(reponse, { exact: true }) }).click();
+    await quiz.locator('.next-btn').click();
+    await expect(quiz.locator('.result-score')).toHaveText('1/1');
+    await expect(quiz.locator('.bp-nouveau')).toHaveCount(0);
+    await expect.poll(famille.parties).toBe(index + 2);
+    await page.goto(famille.enfant);
+    await expect(quiz.locator('a.card').first()).toBeVisible();
+    await expect(revisions).toHaveCount(0);
+  }
+});
+
+test('Défi du mois : erreur du mois précédent rejouée sans badge', async ({ page, famille }) => {
+  const novembre = Date.UTC(2026, 10, 30, 12);
+  await famille.fixerDate(novembre);
+  await page.clock.setFixedTime(novembre);
+  await creerQuiz(page, famille);
+  await page.goto(famille.enfant);
+  const quiz = await lancerQuiz(page, titre);
+  const ratee = await jouerFormes(page, true);
+  await expect.poll(famille.parties).toBe(1);
+
+  const decembre = Date.UTC(2026, 11, 1, 12);
+  await famille.fixerDate(decembre);
+  await page.clock.setFixedTime(decembre);
+  await page.goto(famille.enfant);
+  await quiz.getByRole('link', { name: /Défi de novembre/ }).click();
+  await quiz.getByRole('button', { name: /Commencer le quiz/ }).click();
+  await expect(quiz.locator('.counter')).toHaveText('Question 1 / 1');
+  await expect(quiz.locator('.question-text')).toHaveText(ratee);
+  const reponse = formes.find(([enonce]) => enonce === ratee)[1];
+  await quiz.locator('.opt-btn').filter({ has: quiz.getByText(reponse, { exact: true }) }).click();
+  await quiz.locator('.next-btn').click();
+  await expect(quiz.locator('.result-score')).toHaveText('1/1');
+  await expect(quiz.locator('.bp-nouveau')).toHaveCount(0);
+  await expect.poll(famille.parties).toBe(2);
+});
+
+test('Niveaux Facile, Moyen et Costaud et choix recalculé en rejouant', async ({ page, famille }) => {
+  const nom = 'Recette — choix de difficulté';
+  await ouvrirImport(page, famille);
+  await importer(page, [
+    `T|${nom}|Les animaux|sciences|🐾|⭐`,
+    'Q|Quel animal miaule ?|Le chat|Le chien|Le cheval|Le mouton|Le chat miaule.',
+    'Q|Quel animal aboie ?|Le chien|Le chat|Le cheval|Le mouton|Le chien aboie.',
+    'Q|Quel animal hennit ?|Le cheval|Le chat|Le chien|Le mouton|Le cheval hennit.',
+  ].join('\n'));
+  await expect(cadre(page).locator('#resultat .ok')).toContainText('3 questions');
+  await page.goto(famille.enfant);
+  const quiz = await lancerQuiz(page, nom);
+  const niveau = libelle => quiz.getByRole('button', { name: new RegExp(libelle) });
+  await niveau('Moyen').click();
+  await expect(niveau('Moyen')).toHaveAttribute('aria-pressed', 'true');
+  await niveau('Facile').click();
+  await expect(niveau('Facile')).toHaveAttribute('aria-pressed', 'true');
+  await quiz.getByRole('button', { name: /Commencer le quiz/ }).click();
+  await expect(quiz.locator('.question-text')).toBeVisible();
+  await expect(quiz.getByRole('textbox')).toHaveCount(0);
+  expect(await quiz.locator('.opt-btn').count()).toBeLessThanOrEqual(3);
+  await expect(quiz.locator('.opt-btn').first()).toBeVisible();
+
+  await page.goto(famille.enfant);
+  await lancerQuiz(page, nom);
+  await niveau('Costaud').click();
+  await expect(niveau('Costaud')).toHaveAttribute('aria-pressed', 'true');
+  await quiz.getByRole('button', { name: /Commencer le quiz/ }).click();
+  let questionsCachees = 0;
+  const reponses = { 'Quel animal miaule ?': 'Le chat', 'Quel animal aboie ?': 'Le chien', 'Quel animal hennit ?': 'Le cheval' };
+  for (let i = 0; i < 3; i++) {
+    await expect(quiz.locator('.counter')).toHaveText(`Question ${i + 1} / 3`);
+    const reveler = quiz.getByRole('button', { name: /voir les choix/i });
+    if (await reveler.isVisible()) {
+      questionsCachees++;
+      await expect(quiz.getByText(/Cherche la réponse dans ta tête/)).toBeVisible();
+      await expect(quiz.locator('.opt-btn')).toHaveCount(0);
+      await reveler.click();
+    }
+    const enonce = await quiz.locator('.question-text').innerText();
+    const mauvaise = quiz.locator('.opt-btn').filter({ hasNotText: reponses[enonce] }).first();
+    if (await quiz.getByRole('textbox').count()) {
+      await quiz.getByRole('textbox').fill('Le zèbre');
+      await quiz.getByRole('button', { name: /Valider/ }).click();
+    } else {
+      await mauvaise.click();
+    }
+    await quiz.locator('.next-btn').click();
+  }
+  expect(questionsCachees).toBeGreaterThan(0);
+  await expect(quiz.locator('.result-score')).toHaveText('0/3');
+  await quiz.getByRole('button', { name: 'Rejouer' }).click();
+  for (let i = 0; i < 3; i++) {
+    await expect(quiz.locator('.counter')).toHaveText(`Question ${i + 1} / 3`);
+    await expect(quiz.getByRole('button', { name: /voir les choix/i })).toHaveCount(0);
+    await expect(quiz.getByRole('textbox')).toHaveCount(0);
+    await quiz.locator('.opt-btn').first().click();
+    await quiz.locator('.next-btn').click();
+  }
+  await expect(quiz.locator('.result-score')).toBeVisible();
+});
+
+test('Bibliothèque locale : filtre par classe, aperçu, ajout et démarrage', async ({ page, famille }) => {
+  await page.goto(famille.invitation);
+  await fermerConseilInstallation(page);
+  const parent = cadre(page);
+  await parent.getByRole('tab', { name: /Bibliothèque/ }).click();
+  const panneau = parent.getByRole('tabpanel', { name: /Bibliothèque/ });
+  await panneau.getByLabel('Classe :').selectOption('PS');
+  await expect(panneau.getByRole('heading', { name: 'Les spécialités niçoises' })).toBeVisible();
+  await expect(panneau.getByRole('heading', { name: 'Listen and repeat' })).toHaveCount(0);
+  await panneau.getByLabel('Classe :').selectOption('CE2');
+  await expect(panneau.getByRole('heading', { name: 'Listen and repeat' })).toBeVisible();
+  const carte = panneau.locator('.bib-carte').filter({ has: parent.getByRole('heading', { name: 'Les spécialités niçoises' }) });
+  await carte.getByRole('button', { name: 'Aperçu' }).click();
+  await expect(carte.getByText('Quelle spécialité est préparée à partir de pois chiches ?', { exact: true })).toBeVisible();
+  await carte.getByRole('button', { name: 'Ajouter à mon site' }).click();
+  await expect(carte.getByRole('button', { name: /Ajouté sur le site|Sur ton site/ })).toBeDisabled();
+  await page.goto(famille.enfant);
+  const quiz = await lancerQuiz(page, 'Les spécialités niçoises');
+  await quiz.getByRole('button', { name: /Commencer le quiz/ }).click();
+  await expect(quiz.locator('.counter')).toHaveText(/Question 1 \/ \d+/);
+});
+
+test('Application installée : choisir parmi les deux profils déjà ouverts', async ({ context, page, famille }) => {
+  await creerQuiz(page, famille);
+  const robin = await ajouterRobin(page, famille);
+  await page.goto(famille.enfant);
+  await lancerQuiz(page, titre);
+  await jouerFormes(page);
+  await expect.poll(famille.parties).toBe(1);
+  await page.goto(robin.enfant);
+  await expect(cadre(page).locator('a.card').first()).toBeVisible();
+
+  const application = await context.newPage();
+  await application.addInitScript(() => Object.defineProperty(navigator, 'standalone', { value: true }));
+  await application.goto(famille.enfant);
+  await expect(application.getByText('Qui révise ?', { exact: true })).toBeVisible();
+  await expect(application.getByRole('button', { name: 'Camille', exact: true })).toBeVisible();
+  await application.getByRole('button', { name: 'Robin', exact: true }).click();
+  const enfant = cadre(application);
+  await expect(enfant.locator('a.card').filter({ hasText: 'Les capitales' })).toBeVisible();
+  await expect(enfant.locator('a.card').filter({ hasText: titre })).toHaveCount(0);
+  await expect(enfant.locator('a.card .score')).toHaveCount(0);
+  await application.close();
+
+  const retour = await context.newPage();
+  await retour.addInitScript(() => Object.defineProperty(navigator, 'standalone', { value: true }));
+  await retour.goto(famille.enfant);
+  await retour.getByRole('button', { name: 'Camille', exact: true }).click();
+  const carte = cadre(retour).locator('a.card').filter({ hasText: titre });
+  await expect(carte.locator('.score')).toContainText('100 %');
+});
+
+test('Remise à zéro confirmée : résultats archivés et quiz conservé ou supprimé', async ({ page, famille }) => {
+  await creerQuiz(page, famille);
+  await page.goto(famille.enfant);
+  await lancerQuiz(page, titre);
+  await jouerFormes(page);
+  await expect.poll(famille.parties).toBe(1);
+
+  await page.goto(famille.parent);
+  const parent = cadre(page);
+  const reglages = parent.getByRole('tab', { name: /Réglages/ });
+  const danger = parent.locator('#suppr');
+  const confirmer = danger.getByRole('textbox');
+  const remettre = danger.getByRole('button', { name: 'Remettre à zéro' });
+  await reglages.click();
+  await danger.getByRole('checkbox', { name: /^Ses résultats et sa progression/ }).check();
+  await confirmer.fill('Robin');
+  await expect(remettre).toBeDisabled();
+  await confirmer.fill('Camille');
+  await remettre.click();
+  await expect(danger.getByText(/résultats archivés/)).toBeVisible();
+
+  await page.goto(famille.parent);
+  await expect(parent.getByText(/Aucune partie enregistrée/)).toBeVisible();
+  await parent.getByRole('tab', { name: /^Quiz/ }).click();
+  await expect(parent.getByRole('row').filter({ hasText: titre })).toBeVisible();
+
+  await reglages.click();
+  await danger.getByRole('checkbox', { name: /^Ses quiz/ }).check();
+  await confirmer.fill('Camille');
+  await remettre.click();
+  await expect(danger.getByText(/quiz à la corbeille/)).toBeVisible();
+  await page.goto(famille.parent);
+  await parent.getByRole('tab', { name: /^Quiz/ }).click();
+  await expect(parent.locator('#liste-quiz').getByText(/Aucun quiz pour l'instant/)).toBeVisible();
+});
+
+test('Remise à zéro : la file hors connexion ne recrée pas une partie archivée', async ({ context, page, famille }) => {
+  test.fixme(true, 'Un envoi du tableau de bord reçu après l’archivage repeuple le nouveau suivi.');
+  await creerQuiz(page, famille);
+  await page.goto(famille.enfant);
+  const quiz = await lancerQuiz(page, titre);
+  const adresseQuiz = page.url();
+  const bloquerDrive = route => route.abort('internetdisconnected');
+  await context.route('**/exec**', bloquerDrive);
+  await context.setOffline(true);
+  try {
+    await jouerFormes(page);
+    await expect(quiz.locator('.attente-envoi')).toBeVisible();
+    await page.close();
+  } finally {
+    await context.unroute('**/exec**', bloquerDrive);
+    await context.setOffline(false);
+  }
+
+  const onglet = await context.newPage();
+  const { promise: archive, resolve: liberer } = Promise.withResolvers();
+  const envoisParent = [];
+  // Faire arriver l’envoi issu du tableau de bord après l’archivage, comme sur une connexion lente.
+  await onglet.route('**/exec**', async route => {
+    const requete = route.request();
+    if (requete.method() === 'POST' && requete.postDataJSON()?.action === 'apiEnregistrer') {
+      envoisParent.push(requete);
+      await archive;
+    }
+    await route.fallback();
+  });
+  const parent = cadre(onglet);
+  try {
+    await onglet.goto(famille.parent);
+    await parent.getByRole('tab', { name: /Réglages/ }).click();
+    const danger = parent.locator('#suppr');
+    await danger.getByRole('checkbox', { name: /^Ses résultats et sa progression/ }).check();
+    await danger.getByRole('textbox').fill('Camille');
+    await danger.getByRole('button', { name: 'Remettre à zéro' }).click();
+    await expect(danger.getByText(/résultats archivés/)).toBeVisible();
+    const confirmations = envoisParent.map(requete => requete.response());
+    liberer();
+    await Promise.all(confirmations);
+    expect(await famille.parties()).toBe(0);
+
+    await onglet.goto(adresseQuiz);
+    const enfant = cadre(onglet);
+    await expect(enfant.getByRole('button', { name: /Commencer le quiz/ })).toBeVisible();
+    await expect.poll(() => enfant.locator('body').evaluate(() => window.Suivi.enAttente())).toBe(0);
+    expect(await famille.parties()).toBe(0);
+  } finally {
+    liberer();
+  }
+});
+
+test('Supprimer un enfant parmi deux conserve le quiz et le suivi de l’autre', async ({ context, page, famille }) => {
+  await creerQuiz(page, famille);
+  const robin = await ajouterRobin(page, famille);
+  const appareilRobin = await context.newPage();
+  await appareilRobin.goto(robin.enfant);
+  await expect(cadre(appareilRobin).locator('a.card').first()).toBeVisible();
+  await page.goto(famille.enfant);
+  await lancerQuiz(page, titre);
+  await jouerFormes(page);
+  await expect.poll(famille.parties).toBe(1);
+  await page.goto(robin.parent);
+  const parent = cadre(page);
+  await expect(parent.getByRole('heading', { name: 'Suivi de Robin' })).toBeVisible();
+  await parent.getByRole('tab', { name: /Réglages/ }).click();
+  const danger = parent.locator('#suppr');
+  await danger.getByRole('checkbox', { name: /Supprimer le compte de Robin/ }).check();
+  await danger.getByRole('textbox').fill('Robin');
+  await danger.getByRole('button', { name: 'Supprimer le compte de Robin' }).click();
+  await expect(danger.getByText(/Robin n'est plus dans SoccaQuiz/)).toBeVisible();
+
+  await appareilRobin.reload();
+  await expect(appareilRobin.getByRole('heading', { name: /SoccaQuiz(?: de Robin)? n'existe plus/ })).toBeVisible();
+  await page.goto(famille.parent);
+  await expect(parent.getByRole('heading', { name: 'Suivi de Camille' })).toBeVisible();
+  await expect(parent.locator('.sess-h').filter({ hasText: titre })).toContainText('5/5');
+  await parent.getByRole('tab', { name: /^Quiz/ }).click();
+  await expect(parent.getByRole('row').filter({ hasText: titre })).toBeVisible();
+});
+
+test('Créer sans Gemini : coller Q, G, A et R, jouer et renouveler l’addition', async ({ page, famille }) => {
+  const nom = 'Recette — import sans Gemini';
+  const qcm = 'Quel animal miaule ?';
+  const associer = 'Associe les contraires.';
+  await ouvrirImport(page, famille);
+  await importer(page, [
+    `T|${nom}|Quiz mixte|francais|📘|⭐`,
+    `Q|${qcm}|Le chat|Le chien|Le cheval|Le chat miaule.`,
+    'G|Hier, il [jouait] dans la cour.|Le verbe est à l’imparfait.',
+    `A|${associer}|haut=bas|jour=nuit`,
+    'R|addition|100-999|1',
+  ].join('\n'));
+  await expect(cadre(page).locator('#resultat .ok')).toContainText('4 questions');
+  const calculs = [];
+  for (const graine of [101, 202]) {
+    await page.goto(famille.enfant);
+    const quiz = await lancerQuiz(page, nom);
+    await quiz.locator('body').evaluate((_, valeur) => {
+      // Deux suites pseudo-aléatoires reproductibles, sans modifier le moteur.
+      let etat = valeur;
+      Math.random = () => ((etat = (Math.imul(etat, 1664525) + 1013904223) >>> 0) / 4294967296);
+    }, graine);
+    await quiz.getByRole('button', { name: /Costaud/ }).click();
+    await quiz.getByRole('button', { name: /Commencer le quiz/ }).click();
+    for (let i = 0; i < 4; i++) {
+      await expect(quiz.locator('.counter')).toHaveText(`Question ${i + 1} / 4`);
+      const question = await quiz.locator('.question-text').innerText();
+      const bouton = nom => quiz.getByRole('button', { name: nom, exact: true });
+      const valider = quiz.getByRole('button', { name: /Valider/ });
+      if (question === qcm) {
+        const reveler = quiz.getByRole('button', { name: /voir les choix/i });
+        if (await reveler.isVisible()) await reveler.click();
+        if (await quiz.getByRole('textbox').count()) {
+          await quiz.getByRole('textbox').fill('Le chat');
+          await valider.click();
+        } else {
+          await quiz.locator('.opt-btn').filter({ has: quiz.getByText('Le chat', { exact: true }) }).click();
+        }
+      } else if (question === 'Complète.') {
+        await quiz.getByRole('textbox', { name: 'Trou 1' }).fill('jouait');
+        await valider.click();
+      } else if (question === associer) {
+        for (const mot of ['haut', 'bas', 'jour', 'nuit']) await bouton(mot).click();
+        await valider.click();
+      } else {
+        const addition = question.match(/^Calcule : (\d{3}) \+ (\d{3})$/);
+        expect(addition, question).not.toBeNull();
+        calculs.push(question);
+        await quiz.getByRole('textbox').fill(String(Number(addition[1]) + Number(addition[2])));
+        await valider.click();
+      }
+      await quiz.locator('.next-btn').click();
+    }
+    await expect(quiz.locator('.result-score')).toHaveText('4/4');
+  }
+  expect(calculs).toHaveLength(2);
+  expect(calculs[0]).not.toBe(calculs[1]);
+});
