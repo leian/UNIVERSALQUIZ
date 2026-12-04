@@ -107,14 +107,14 @@
        niveau {}                      tolérant : sans accents, sans apostrophes, sans espaces (cas général)
        STRICT                         accents, apostrophes et espaces comptent (trous G, quiz de français)
        SANS_ACC                       comme STRICT, accents et apostrophes en moins : repère « juste à un accent près » */
-  const SIGNES = '\\-+/<>=%²³°π×÷≤≥≠√';
+  const SIGNES = '\\-+/<>=%²³°π×÷≤≥≠√∈∉⊂⊄⊃∩∪∅≈±→⇒⇔∞½¼¾';
   const STRICT = { acc: 1, apos: 1, esp: 1 }, SANS_ACC = {};
   const RE_GARDE = new RegExp(`[^\\p{L}\\p{N}\\s'\\u0001${SIGNES}]`, 'gu'), RE_SIGNE = new RegExp(`\\s*([${SIGNES},])\\s*`, 'g');
   function forme(s, n) {
     n = n || {};
     let t = String(s ?? '').normalize('NFC').replace(/[’‘ʼ´`]/g, "'").replace(/œ/g, 'oe').replace(/Œ/g, 'OE').replace(/æ/g, 'ae').replace(/Æ/g, 'AE')
       .replace(/[−–—]/g, '-').replace(/[\u00a0\u202f]/g, ' ').toLowerCase();
-    if (!n.acc) t = t.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    if (!n.acc) t = t.normalize('NFD').replace(/(\p{L})[\u0300-\u036f]+/gu, '$1').normalize('NFC');   // accents des lettres seulement : ∉ ≠ ⊄ gardent leur barre
     t = t.replace(/(\d)\s*[.,]\s*(?=\d)/g, '$1\u0001')                  // virgule (ou point) décimale
       .replace(/(\d)\s*[h:]\s*(?=\d\d(?!\d))/g, '$1h')                   // 8:30 = 8 h 30 = 8h30
       .replace(RE_GARDE, ' ').replace(/\u0001/g, ',').replace(/\s*'\s*/g, "'");
@@ -187,6 +187,32 @@
     const list = [];
     base.filter(a => a != null && a !== '').forEach(a => { list.push(String(a)); const n = forme(a); if (q.both && n.length === 3) list.push(n.split('').reverse().join('')); });
     return list;
+  }
+
+  // Symboles absents du clavier (∈, ≤, π…) : jamais à taper, des boutons les insèrent dans le champ.
+  // Chaque symbole attendu amène toute sa famille (∈ → ∈ ∉), pour ne pas trahir la réponse.
+  const FAMILLES_SYMB = [['∈', '∉'], ['⊂', '⊄', '⊃'], ['∩', '∪'], ['∅'], ['≤', '≥', '<', '>'], ['≠', '='], ['≈'], ['×', '÷'], ['√'], ['π'], ['°'], ['²', '³'], ['±'], ['→', '⇒', '⇔'], ['∞'], ['ℕ', 'ℤ', 'ℚ', 'ℝ'], ['½', '¼', '¾']];
+  function symbolesDe(textes) {
+    const vus = new Set(Array.from(textes.join(' ')));
+    const out = [];
+    FAMILLES_SYMB.forEach(f => { if (f.some(x => !'<>='.includes(x) && vus.has(x))) f.forEach(x => { if (!out.includes(x)) out.push(x); }); });
+    return out;
+  }
+  const barreSymboles = textes => {
+    const l = symbolesDe(textes);
+    return l.length ? `<div class="symboles" role="group" aria-label="Symboles à insérer">${l.map(x => `<button type="button" class="symb" onpointerdown="event.preventDefault()" onclick="MoteurQuiz.symbole('${x}')">${esc(x)}</button>`).join('')}</div>` : '';
+  };
+  let dernierChamp = null;
+  document.addEventListener('focusin', e => { if (e.target && e.target.matches && e.target.matches('.ans-input, input.ex-trou')) dernierChamp = e.target; });
+  function insererSymbole(x) {
+    const ok = el => el && document.contains(el) && !el.disabled;
+    const i = ok(dernierChamp) ? dernierChamp : document.querySelector('#ans-input:not([disabled]), input.ex-trou');
+    if (!i) return;
+    const a = i.selectionStart != null ? i.selectionStart : i.value.length, b = i.selectionEnd != null ? i.selectionEnd : a;
+    i.value = i.value.slice(0, a) + x + i.value.slice(b);
+    try { i.setSelectionRange(a + x.length, a + x.length); } catch (e) {}
+    if (!TACTILE || document.activeElement === i) i.focus();   // sur téléphone : n'ouvre pas le clavier s'il était fermé
+    i.dispatchEvent(new Event('input', { bubbles: true }));
   }
   // nombres en lettres (0 à 1000) : « douze » = « 12 », quand la question ne porte pas sur l'écriture
   const UNIT_FR = ['zéro', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix', 'onze', 'douze', 'treize', 'quatorze', 'quinze', 'seize', 'dix-sept', 'dix-huit', 'dix-neuf'];
@@ -1502,7 +1528,7 @@
           const donne = (Array.isArray(c.donne) ? c.donne : [])[i] || '', bon = comparer(p.rep, donne, regles(q)) === 1;
           return `<span class="ex-mot ${bon ? 'ok' : 'ko'}">${esc(donne || '…')}${SR(bon ? 'ok' : 'ko')}</span>`;
         }).join('');
-        return `<div class="ex-texte">${html}</div>${c.repondu ? '' : `<button class="validate-btn ex-valider" onclick="${ex('trous')}">Valider ✓</button>`}`;
+        return `<div class="ex-texte">${html}</div>${c.repondu ? '' : barreSymboles(parts.filter(p => p.rep).map(p => p.rep.join(' '))) + `<button class="validate-btn ex-valider" onclick="${ex('trous')}">Valider ✓</button>`}`;
       },
       monter(q, c) { if (!c.repondu && !q.dire && !banque(q)) { const i = document.querySelector('.ex-trou'); if (i) setTimeout(() => i.focus(), 30); } },
       entree: () => {   // Entrée : passe au trou vide suivant, valide quand tout est rempli
@@ -1893,6 +1919,7 @@
           ${q.unit ? `<span class="unit">${esc(q.unit)}</span>` : ''}
           ${answered ? '' : '<button class="validate-btn" onclick="MoteurQuiz.validate()">Valider ✓</button>'}
         </div>
+        ${answered ? '' : barreSymboles(reponsesAcceptees(q))}
         ${q._ecrit && !answered ? '<button class="hint-btn btn-props" onclick="MoteurQuiz.propositions()">Voir les propositions</button>' : ''}
         ${!answered && C.noteSaisie ? `<div class="input-note">${typeof C.noteSaisie === 'function' ? C.noteSaisie(q) : C.noteSaisie}</div>` : ''}`;
     }
@@ -2200,7 +2227,7 @@
     nombre(k) { nbChoisi = k; renderStart(); },
     niveau: choisirNiveau, voirChoix, schema: cacherSchema,
     famille: renderFamille, duel: () => { debloquerVoix(); lancerDuel(); }, revanche: () => lancerDuel(true), propositions: voirPropositions,
-    rafraichir: () => renderQuestion(), quitterQuiz, fermerQuitter, signaler,
+    rafraichir: () => renderQuestion(), quitterQuiz, fermerQuitter, signaler, symbole: insererSymbole, _symboles: symbolesDe,
     _ex: (action, n) => actionExercice(action, n),
     memory, _carte: carte, _memo: () => M,          // _memo : pour les tests
     angle: s => `<span class="ang">${s}</span>`,           // notation d'angle avec chapeau
