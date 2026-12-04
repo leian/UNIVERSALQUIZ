@@ -607,6 +607,8 @@
     const simple = p => p.type === 'qcm' && !p._ecrit && !p._varie && !p._devine && !(p.opts || []).includes('Vrai');
     const toucher = age().sansClavier.includes(niv), k = age().choix;
     const enQcm = p => { if (p.type !== 'input' || p._ecrit) return null; const v = versAutreForme(p); return v && garderOrig(v, p._orig || p); };
+    // réponse trop longue à taper (phrase, calcul détaillé) : toujours à choisir, à tous les niveaux
+    remplacer(l.length, p => tropLongue(p) ? enQcm(p) : null);
     // sans clavier : toutes les réponses à écrire qui le peuvent ; Facile au collège et après : la moitié
     if (toucher) remplacer(l.length, enQcm);
     else if (niv === 'facile') remplacer(Math.ceil(l.filter(p => p.type === 'input').length / 2), enQcm);
@@ -628,6 +630,12 @@
   function voirChoix() { const q = shuffled && shuffled[cur]; if (!q || !q._devine || selected !== null) return; q._vu = true; renderQuestion(); }
   function cacherSchema(voir) { const q = shuffled && shuffled[cur]; if (!q) return; q._cache = !voir; renderQuestion(); }
 
+  // réponse à écrire trop longue pour un enfant : plus de 3 mots ou de 20 caractères (un nombre seul reste à écrire)
+  const tropLongue = p => {
+    if (!p || p.type !== 'input' || p._ecrit) return false;
+    const r = String(p.a != null ? p.a : (p.ans || [])[0] || '').trim();
+    return !estNombre(r) && (r.length > 20 || r.split(/\s+/).length > 3);
+  };
   // passage à l'écrit : un QCM réussi 2 fois de suite revient sans les choix, si la réponse s'écrit facilement
   // et si la question se comprend sans les propositions
   const SANS_CHOIX_IMPOSSIBLE = /parmi|laquelle|lequel|lesquel|quelle (phrase|proposition|réponse|écriture)|ci-dessous|suivant|intrus|correcte?\b|juste|bien écrit|choisis|entoure|vrai|faux/i;
@@ -962,6 +970,7 @@
       return p;
     });
     if (!liste && mode === 'normal') shuffled = composer(shuffled, n);
+    else if (niveauxPermis()) shuffled = shuffled.map(p => { const v = tropLongue(p) && versAutreForme(p); return v ? garderOrig(v, p._orig || p) : p; });   // révisions, erreurs, duel : pas de longue réponse à taper non plus
     cur = 0; answers = []; selected = null; indicesVus = new Set(); rattrapages = 0;
     state = 'q';
     if (window.Suivi) Suivi.debut();

@@ -43,7 +43,7 @@ T|titre|accroche courte|matière|emoji du thème|autre emoji du thème pour le b
 ## Catégorie courte|emoji qui l'illustre (vaut pour les questions qui suivent)
 Q|question|BONNE réponse|faux|faux|explication
 V|affirmation|V ou F|explication
-S|question|réponse;variante|explication
+S|question|réponse;variante|explication (réponse courte à taper : un nombre ou 1 à 3 mots, sans symbole absent du clavier ; sinon Q)
 G|phrase avec les [mots] à trouver entre crochets, [mot;variante] possible (un synonyme correct = une variante : [nombreuses;plusieurs] ; jamais un indice qui est un synonyme de la réponse)|explication
 O|consigne|élément 1|élément 2|élément 3 (3 à 6 dont l'ordre a un sens, dans le BON ordre : le site mélange ; pas d'explication)
 A|consigne|gauche=droite|gauche=droite (2 à 5 paires)
