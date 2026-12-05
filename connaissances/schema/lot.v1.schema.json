@@ -1,0 +1,189 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "soccaquiz:lot:1.0",
+  "title": "Lot SQKE v1.0 (manifeste, source, test)",
+  "$defs": {
+    "manifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "version",
+        "schema_version",
+        "status",
+        "reference_sha",
+        "date",
+        "auteurs",
+        "fichiers"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "maxLength": 60
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+(\\.\\d+)?$"
+        },
+        "schema_version": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+$"
+        },
+        "status": {
+          "enum": [
+            "candidate"
+          ]
+        },
+        "reference_sha": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{7,40}$"
+        },
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "auteurs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          }
+        },
+        "fichiers": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "connaissances.json",
+              "sources.json",
+              "tests.json",
+              "A-REPRENDRE.md"
+            ]
+          }
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "titre",
+        "auteur",
+        "url",
+        "consulte_le",
+        "usage",
+        "licence"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "maxLength": 80
+        },
+        "titre": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "auteur": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https://[^\\s]+$",
+          "maxLength": 500
+        },
+        "localisation": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "consulte_le": {
+          "type": "string",
+          "format": "date"
+        },
+        "usage": {
+          "enum": [
+            "verification_only",
+            "redistributed"
+          ]
+        },
+        "licence": {
+          "enum": [
+            "CC0-1.0",
+            "PDM",
+            "LO-2.0",
+            "CC-BY-4.0",
+            "original",
+            "non-applicable"
+          ]
+        },
+        "licence_url": {
+          "type": "string",
+          "pattern": "^https://[^\\s]+$"
+        },
+        "attribution": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "modifications": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 500
+        }
+      }
+    },
+    "test": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "connaissance_id",
+        "type",
+        "entree",
+        "attendu"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "maxLength": 80
+        },
+        "connaissance_id": {
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "reponse",
+            "publication"
+          ]
+        },
+        "entree": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "attendu": {
+          "enum": [
+            "accepter",
+            "refuser"
+          ]
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 200
+        }
+      }
+    }
+  }
+}
