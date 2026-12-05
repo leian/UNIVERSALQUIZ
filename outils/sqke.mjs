@@ -214,13 +214,19 @@ export function construireIndex() {
     faits.filter(f => f.status === 'published').forEach(f => {
       const n = ((idx.notions[f.matiere] = idx.notions[f.matiere] || {})[f.notion_id] = idx.notions[f.matiere][f.notion_id] || { notion: f.notion, ids: [] });
       n.ids.push(f.id);
-      const r = { id: f.id, matiere: f.matiere, fait: f.fait, reponse: f.reponse, variantes: f.variantes, confusions: f.confusions.map(c => c.texte) };
+      const r = { id: f.id, version: f.version, matiere: f.matiere, fait: f.fait, reponse: f.reponse, variantes: f.variantes, confusions: f.confusions.map(c => c.texte) };
       if (f.unite) r.unite = f.unite;
       ref.faits.push(r);
       f.classes.forEach(c => (idx.classes[c] = idx.classes[c] || []).push(f.id));
     });
     Object.values(sources).forEach(s => { idx.sources[s.id] = { titre: s.titre, auteur: s.auteur, url: s.url, usage: s.usage, licence: s.licence, lot: manifest.id }; });
   });
+  // même id dans plusieurs lots validés : la version la plus haute remplace les autres (correction d'un fait)
+  const garde = {}; ref.faits.forEach(f => { garde[f.id] = Math.max(garde[f.id] || 0, f.version); });
+  const pris = new Set(); ref.faits = ref.faits.filter(f => f.version === garde[f.id] && !pris.has(f.id) && pris.add(f.id));
+  Object.values(idx.notions).forEach(m => Object.values(m).forEach(n => { n.ids = Array.from(new Set(n.ids)); }));
+  Object.keys(idx.classes).forEach(c => { idx.classes[c] = Array.from(new Set(idx.classes[c])); });
+  ref.faits.forEach(f => { delete f.version; });
   const trie = o => Object.keys(o).sort().reduce((a, k) => (a[k] = o[k], a), {});
   idx.notions = trie(idx.notions); Object.keys(idx.notions).forEach(m => { idx.notions[m] = trie(idx.notions[m]); });
   idx.classes = trie(idx.classes); idx.sources = trie(idx.sources);
