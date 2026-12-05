@@ -24,6 +24,8 @@ try { playwright = require('playwright'); } catch (e) {
 
 // 0. console SoccaQuiz
 const invitations = spawnSync(process.execPath, [join(ICI, 'test-console.mjs')], { stdio: 'inherit' }).status;
+// 0 bis. SQKE : importateur strict des lots de connaissances (sans navigateur)
+const sqke = spawnSync(process.execPath, [join(ICI, 'test-sqke.mjs')], { stdio: 'inherit' }).status;
 
 // 1. construction + faux Google
 if (spawnSync(process.execPath, [join(RACINE, 'construire.mjs')], { stdio: 'inherit' }).status !== 0) process.exit(1);
@@ -36,7 +38,7 @@ const appli = spawnSync(process.execPath, [join(ICI, 'test-appli.mjs')], { stdio
 const siteDirect = spawnSync(process.execPath, [join(ICI, 'test-site.mjs')], { stdio: 'inherit' }).status;
 
 const ev = async code => (await (await fetch(BASE + '/eval', { method: 'POST', body: code })).json());
-let echecs = (invitations === 0 ? 0 : 1) + (appli === 0 ? 0 : 1) + (siteDirect === 0 ? 0 : 1);
+let echecs = (invitations === 0 ? 0 : 1) + (sqke === 0 ? 0 : 1) + (appli === 0 ? 0 : 1) + (siteDirect === 0 ? 0 : 1);
 const ok = (c, m) => { console.log((c ? '✅ ' : '❌ ') + m); if (!c) echecs++; };
 // vérification devenue fausse avec le passage à drive.file, à réécrire avec l'étape indiquée (non comptée comme échec)
 const aRefaire = (etape, c, m) => console.log((c ? '✅ ' : '⏳ ') + m + (c ? '' : ' — à refaire : ' + etape));
@@ -1171,6 +1173,20 @@ try {
      && lf2.r.pq && lf2.r.pq['un rayon'] === 'Non : le rayon va du centre au bord.' && lf2.r.opts.length === 3 && /plusieurs « = »/.test(lf2.r.avert)
      && /\|un rayon~Non : le rayon va du centre au bord\.\|/.test(lf2.r.retour) && lf2.r.html,
     'format en lignes : explication courte d\'un QCM à 2 choix, réponses « r = … » / « g = … », texte hors du bloc ignoré, paire à deux « = » signalée, explication d\'un mauvais choix (aller-retour compris) — ' + JSON.stringify(lf2.r).slice(0, 400));
+  // SQKE P0 (Q006) : nombre lu strictement ; unité courante gardée ; fraction et préfixe numérique refusés
+  const nstrict = await ev(`(function () {
+    const av = [], n = (a, tol) => normaliserQuestion_({ type: 'nombre', q: 'Combien ?', a, tol }, 0, av, {});
+    const r = ['12', '-3,5', '1 000', '2.5', 4, '12 cm', '25 cm²', '12abc', '2.5.8', '3/4', '', 'douze'].map(a => { const q = n(a); return q ? [q.a, q.unit || ''] : null; });
+    return { r, tol: [n('3', '0,5') && n('3', '0,5').tol, n('3', 'x')], av: av.join(' ') };
+  })()`);
+  ok(JSON.stringify(nstrict.r.r) === JSON.stringify([[12, ''], [-3.5, ''], [1000, ''], [2.5, ''], [4, ''], [12, 'cm'], [25, 'cm²'], null, null, null, null, null]) && nstrict.r.tol[0] === 0.5 && nstrict.r.tol[1] === null && /fraction en nombre décimal/.test(nstrict.r.av) && /tolérance non numérique/.test(nstrict.r.av),
+    'N : nombre lu strictement (12abc, 2.5.8, 3/4 refusés ; 1 000, -3,5, 12 cm acceptés ; tolérance contrôlée) — ' + JSON.stringify(nstrict.r));
+  // SQKE P0 (Q003, Q005) : même énoncé, même support, réponses incompatibles → les deux écartées ; autre son ou autres choix → gardées
+  const contra = await ev(`(function () {
+    const c = construireQuiz_('T|Essai|x|sciences|🧪|🔬\\nQ|Quel organe produit l\\'insuline ?|le foie|le pancréas|le cœur|x\\nQ|Quel organe produit l\\'insuline ?|le pancréas|le foie|le rein|x\\nV|Le magma est de la roche fondue.|V|x\\nV|Le magma est de la roche fondue.|F|x\\nQ|Lequel est un mammifère ?|le chat|le merle|la truite|x\\nQ|Lequel est un mammifère ?|la baleine|le requin|le thon|x\\nQ|Quelle note entends-tu ?|do|ré|mi|x|notes=C4\\nQ|Quelle note entends-tu ?|ré|do|mi|x|notes=D4\\nN|Combien de pattes a une araignée ?|8|0|x\\nN|Combien de pattes a une araignée ?|6|0|x\\nS|Capitale de la France ?|Paris|x');
+    return { nb: c.nb, jouables: c.jouables, av: (c.avert || []).filter(a => /réponse différente/.test(a)).length };
+  })()`);
+  ok(contra.r.nb === 5 && contra.r.jouables === 5 && contra.r.av === 6, 'création : même question avec deux réponses incompatibles (QCM, V/F, N) écartée ; autres choix ou autre son gardés ; questions jouables comptées — ' + JSON.stringify(contra.r));
   const rel = await ev(`(function () {
     const c = 'var QUIZ = [ { fichier: "a.html", titre: "L\\'eau", description: "CM1, niveau: facile // CE2" }, ];';
     const cat = JSON.parse(litteralVersJson_(c, c.indexOf('[')));

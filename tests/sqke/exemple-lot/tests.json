@@ -1,0 +1,7 @@
+[
+  { "id": "demo-positif", "connaissance_id": "maths-angle-droit-demo", "type": "reponse", "entree": "90", "attendu": "accepter" },
+  { "id": "demo-positif-unite", "connaissance_id": "maths-angle-droit-demo", "type": "reponse", "entree": "90 °", "attendu": "accepter" },
+  { "id": "demo-negatif", "connaissance_id": "maths-angle-droit-demo", "type": "reponse", "entree": "180", "attendu": "refuser" },
+  { "id": "demo-negatif-prefixe", "connaissance_id": "maths-angle-droit-demo", "type": "reponse", "entree": "90abc", "attendu": "refuser" },
+  { "id": "demo-publication", "connaissance_id": "maths-angle-droit-demo", "type": "publication", "entree": "source_ids vide", "attendu": "refuser" }
+]

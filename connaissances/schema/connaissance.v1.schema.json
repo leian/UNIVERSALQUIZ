@@ -1,0 +1,248 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Connaissance SQKE v1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "maxLength": 80
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 999
+    },
+    "status": {
+      "enum": [
+        "candidate",
+        "reviewed",
+        "published",
+        "rejected"
+      ]
+    },
+    "matiere": {
+      "enum": [
+        "maths",
+        "francais",
+        "sciences",
+        "anglais",
+        "histoire",
+        "geographie",
+        "musique",
+        "culture-territoriale",
+        "sst",
+        "autre"
+      ]
+    },
+    "classes": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "maternelle",
+          "CP",
+          "CE1",
+          "CE2",
+          "CM1",
+          "CM2",
+          "6e",
+          "5e",
+          "4e",
+          "3e",
+          "2de",
+          "1re",
+          "terminale",
+          "adulte"
+        ]
+      }
+    },
+    "notion": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "fait": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 400
+    },
+    "contexte": {
+      "type": "string",
+      "maxLength": 400
+    },
+    "exceptions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      },
+      "maxItems": 10
+    },
+    "reponse": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "variantes": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 120
+      },
+      "maxItems": 10
+    },
+    "confusions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "texte",
+          "raison"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "texte": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "raison": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        }
+      },
+      "maxItems": 8
+    },
+    "objectifs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "enum": [
+          "memoriser",
+          "comprendre",
+          "appliquer",
+          "raisonner"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "source_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+      }
+    },
+    "jurisdiction": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 40
+    },
+    "effective_from": {
+      "type": "string",
+      "format": "date"
+    },
+    "review_due": {
+      "type": "string",
+      "format": "date"
+    },
+    "schema_id": {
+      "type": "string"
+    },
+    "zone": {
+      "type": "string"
+    },
+    "correction": {
+      "enum": [
+        "stricte",
+        "souple",
+        "numerique",
+        "variantes-explicites"
+      ]
+    },
+    "notion_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "maxLength": 80
+    },
+    "unite": {
+      "type": "string",
+      "maxLength": 12
+    }
+  },
+  "required": [
+    "id",
+    "version",
+    "status",
+    "matiere",
+    "classes",
+    "notion_id",
+    "notion",
+    "fait",
+    "contexte",
+    "exceptions",
+    "reponse",
+    "variantes",
+    "confusions",
+    "objectifs",
+    "source_ids",
+    "correction"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "published"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "source_ids": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "published"
+          },
+          "matiere": {
+            "enum": [
+              "culture-territoriale",
+              "sst"
+            ]
+          }
+        },
+        "required": [
+          "status",
+          "matiere"
+        ]
+      },
+      "then": {
+        "required": [
+          "jurisdiction",
+          "effective_from",
+          "review_due"
+        ]
+      }
+    }
+  ],
+  "$id": "soccaquiz:connaissance:1.0"
+}

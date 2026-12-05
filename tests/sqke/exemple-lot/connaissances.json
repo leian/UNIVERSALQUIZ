@@ -1,0 +1,24 @@
+[
+  {
+    "id": "maths-angle-droit-demo",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": ["CM2", "6e"],
+    "notion_id": "angles-mesure",
+    "notion": "Angles",
+    "fait": "Un angle droit mesure 90 degrés.",
+    "contexte": "Mesure en degrés dans le plan. Exemple technique, niveau à confirmer.",
+    "exceptions": [],
+    "reponse": "90",
+    "variantes": ["90°"],
+    "confusions": [
+      { "texte": "180", "raison": "Mesure d’un angle plat." },
+      { "texte": "45", "raison": "Moitié d’un angle droit." }
+    ],
+    "objectifs": ["memoriser", "appliquer"],
+    "source_ids": [],
+    "correction": "numerique",
+    "unite": "°"
+  }
+]

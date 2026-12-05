@@ -1645,6 +1645,20 @@ function svgPropre_(source) {
   return { svg: svg.slice(0, 15000), zones };
 }
 
+/* nombre écrit dans un quiz (N) : analyse stricte, même grammaire que nombre() du moteur — signe, chiffres, une virgule
+   ou un point décimal, espaces de milliers, unité courante facultative. « 12abc », « 2.5.8 », « 3/4 » → null
+   (parseFloat les lisait 12, 2.5 et 3). Une fraction n'est pas acceptée : le moteur ne sait pas la comparer. */
+const UNITES_N_ = /^(?:[mcdk]?m[23]?|dam|hm|[mcdk]?g|t|[mcdh]?l|s|min|h|j|jours?|ans?|°c?|%|€|euros?|centimes?|ha|km\/h|m\/s)?$/;
+function nombreStrict_(v) {
+  if (typeof v === 'number') return isFinite(v) ? { v, u: '' } : null;
+  const t = String(v == null ? '' : v).replace(/[−–—]/g, '-').replace(/[\u00a0\u202f]/g, ' ').trim().replace(/(\d) (?=\d{3}(?!\d))/g, '$1');
+  const m = t.match(/^([+-]?)\s*(\d+(?:[.,]\d+)?|[.,]\d+)\s*(.*)$/); if (!m) return null;
+  const u = m[3].trim(), uc = u.toLowerCase().replace(/²/g, '2').replace(/³/g, '3').replace(/\s+/g, '');
+  if (!UNITES_N_.test(uc)) return null;
+  const n = parseFloat(m[1] + m[2].replace(',', '.'));
+  return isFinite(n) ? { v: n, u } : null;
+}
+
 function normaliserQuestion_(q, i, avert, d, souple) {   // souple : question ratée d'un quiz existant (pas les contrôles faits pour l'IA)
   d = d || {};
   const txt = (v, n) => String(v == null ? '' : v).replace(/<\/?script[^>]*>/gi, '').trim().slice(0, n);
@@ -1758,9 +1772,10 @@ function normaliserQuestion_(q, i, avert, d, souple) {   // souple : question ra
     if (mots.length >= 2 && mots.length <= 8 && mots.every(m => /^\*.+\*$/.test(m))) { return Object.assign(base, { type: 'ordre', items: mots.map(m => m.slice(1, -1).trim()) }); }
     return Object.assign(base, { type: 'cliquer', texte });
   } else if (type === 'nombre') {
-    const a = parseFloat(String(q.a).replace(/\s/g, '').replace(',', '.')), tol = Math.abs(parseFloat(String(q.tol || 0).replace(',', '.'))) || 0;
-    if (!isFinite(a)) { avert.push('Question ' + (i + 1) + ' ignorée (réponse non numérique).'); return null; }
-    const qq = Object.assign(base, { type: 'nombre', a, tol }); const u = txt(q.unit || q.unite, 12); if (u) qq.unit = u;
+    const na = nombreStrict_(q.a), nt = q.tol == null || q.tol === '' ? { v: 0, u: '' } : nombreStrict_(q.tol);
+    if (!na) { avert.push('Question ' + (i + 1) + ' ignorée (réponse non numérique' + (/^\s*-?\d+\s*\/\s*\d+\s*$/.test(String(q.a)) ? ' : écris la fraction en nombre décimal ou pose une question S' : '') + ').'); return null; }
+    if (!nt) { avert.push('Question ' + (i + 1) + ' ignorée (tolérance non numérique).'); return null; }
+    const qq = Object.assign(base, { type: 'nombre', a: na.v, tol: Math.abs(nt.v) }); const u = txt(q.unit || q.unite, 12) || txt(na.u, 12); if (u) qq.unit = u;
     return qq;
   } else if (type === 'parler') {
     const phrase = txt(q.phrase, 200);
@@ -1832,7 +1847,7 @@ function construireQuiz_(texte, source, biblioV) {
     if (dejaVues.has(k)) { avert.push('Question en double ignorée : « ' + String(q.texte || q.q).slice(0, 60) + ' ».'); return false; }
     dejaVues.add(k); return true;
   });
-  questions.length = 0; gardees.forEach(q => questions.push(q));
+  questions.length = 0; contradictions_(gardees, avert).forEach(q => questions.push(q));
   if (questions.length < 3) return { erreur: "Je n'ai trouvé que " + questions.length + " question(s) valable(s). Redemande le quiz à l'IA." };
 
   const titre = txt(d.titre || d.title, 100) || 'Quiz';
@@ -1856,7 +1871,31 @@ function construireQuiz_(texte, source, biblioV) {
     biblio: /^[a-z0-9-]{1,80}$/.test(String(source || '')) ? String(source) : '',   // ajouté depuis la bibliothèque : on saura s'il en est retiré
     biblioV: /^[a-z0-9-]{1,80}$/.test(String(source || '')) && /^\d{1,6}$/.test(String(biblioV || '')) ? String(biblioV) : ''
   });
-  return { html, titre, nb: questions.length, avert };
+  // questions vraiment différentes par partie : celles d'un même fait (ligne D, même g) ne comptent qu'une fois
+  const jouables = new Set(questions.map((q, k) => q.g || 'q' + k)).size;
+  return { html, titre, nb: questions.length, jouables, avert };
+}
+
+/* même énoncé, même support (image, notes, phrase à écouter, figure) et réponses incompatibles : anomalie certaine,
+   les deux questions sont écartées (aucun choix arbitraire). QCM : seulement si la bonne réponse de l'une est un
+   mauvais choix de l'autre (« Lequel est un mammifère ? » avec d'autres choix reste possible). Exercices R exclus. */
+function contradictions_(qs, avert) {
+  const cle = q => (q.type + ' ' + String(q.q || '').toLowerCase().replace(/\s+/g, ' ').replace(/[\s.?!:]+$/, '') + ' ' + JSON.stringify([q.img || '', q.notes || '', q.dire || '', q.fig || '', q.svg || ''])).trim();
+  const conflit = (x, y) => {
+    if (x.type === 'vf') return x.a !== y.a;
+    if (x.type === 'qcm') return x.a !== y.a && (y.opts.indexOf(x.a) >= 0 || x.opts.indexOf(y.a) >= 0);
+    if (x.type === 'nombre') return Math.abs(x.a - y.a) > Math.max(x.tol || 0, y.tol || 0) + 1e-9;
+    if (x.type === 'input') { const f = l => l.map(r => String(r).toLowerCase().trim()); const b = f(y.ans); return !f(x.ans).some(r => b.indexOf(r) >= 0); }
+    return false;
+  };
+  const groupes = {}, ecartees = new Set();
+  qs.forEach((q, k) => { if (q.r || !/^(vf|qcm|nombre|input)$/.test(q.type) || String(q.q || '').length < 8) return; (groupes[cle(q)] = groupes[cle(q)] || []).push(k); });
+  Object.keys(groupes).forEach(g => {
+    const l = groupes[g];
+    for (let a = 0; a < l.length; a++) for (let b = a + 1; b < l.length; b++) if (conflit(qs[l[a]], qs[l[b]])) { ecartees.add(l[a]); ecartees.add(l[b]); }
+  });
+  ecartees.forEach(k => avert.push('Question écartée (même question qu\'une autre avec une réponse différente) : « ' + String(qs[k].q).slice(0, 60) + ' ».'));
+  return qs.filter((q, k) => !ecartees.has(k));
 }
 
 
