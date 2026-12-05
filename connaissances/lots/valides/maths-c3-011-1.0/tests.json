@@ -1,0 +1,770 @@
+[
+  {
+    "id": "maths-c3-011-addition-t1",
+    "connaissance_id": "maths-c3-011-addition",
+    "type": "reponse",
+    "entree": "4,25",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-011-addition-t2",
+    "connaissance_id": "maths-c3-011-addition",
+    "type": "reponse",
+    "entree": "4,80",
+    "attendu": "refuser",
+    "note": "Les chiffres après la virgule ont été additionnés sans aligner les rangs."
+  },
+  {
+    "id": "maths-c3-011-addition-t3",
+    "connaissance_id": "maths-c3-011-addition",
+    "type": "reponse",
+    "entree": "3,25",
+    "attendu": "refuser",
+    "note": "La retenue des dixièmes vers les unités a été oubliée."
+  },
+  {
+    "id": "maths-c3-011-addition-t4",
+    "connaissance_id": "maths-c3-011-addition",
+    "type": "reponse",
+    "entree": "4.25",
+    "attendu": "accepter",
+    "note": "Séparateur décimal alternatif."
+  },
+  {
+    "id": "maths-c3-011-soustraction-t1",
+    "connaissance_id": "maths-c3-011-soustraction",
+    "type": "reponse",
+    "entree": "2,7",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-011-soustraction-t2",
+    "connaissance_id": "maths-c3-011-soustraction",
+    "type": "reponse",
+    "entree": "3,3",
+    "attendu": "refuser",
+    "note": "La partie décimale a été ajoutée au lieu d’être retranchée."
+  },
+  {
+    "id": "maths-c3-011-soustraction-t3",
+    "connaissance_id": "maths-c3-011-soustraction",
+    "type": "reponse",
+    "entree": "3",
+    "attendu": "refuser",
+    "note": "Les trois dixièmes à retirer ont été oubliés."
+  },
+  {
+    "id": "maths-c3-011-soustraction-t4",
+    "connaissance_id": "maths-c3-011-soustraction",
+    "type": "reponse",
+    "entree": "2.7",
+    "attendu": "accepter",
+    "note": "Séparateur décimal alternatif."
+  },
+  {
+    "id": "maths-c3-011-produit-04-3-t1",
+    "connaissance_id": "maths-c3-011-produit-04-3",
+    "type": "reponse",
+    "entree": "1,2",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-011-produit-04-3-t2",
+    "connaissance_id": "maths-c3-011-produit-04-3",
+    "type": "reponse",
+    "entree": "12",
+    "attendu": "refuser",
+    "note": "Le produit des chiffres est correct mais la virgule manque."
+  },
+  {
+    "id": "maths-c3-011-produit-04-3-t3",
+    "connaissance_id": "maths-c3-011-produit-04-3",
+    "type": "reponse",
+    "entree": "0,12",
+    "attendu": "refuser",
+    "note": "La virgule est placée un rang trop à gauche."
+  },
+  {
+    "id": "maths-c3-011-produit-04-3-t4",
+    "connaissance_id": "maths-c3-011-produit-04-3",
+    "type": "reponse",
+    "entree": "1.2",
+    "attendu": "accepter",
+    "note": "Séparateur décimal alternatif."
+  },
+  {
+    "id": "maths-c3-011-produit-12-10-t1",
+    "connaissance_id": "maths-c3-011-produit-12-10",
+    "type": "reponse",
+    "entree": "12",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-011-produit-12-10-t2",
+    "connaissance_id": "maths-c3-011-produit-12-10",
+    "type": "reponse",
+    "entree": "1,20",
+    "attendu": "refuser",
+    "note": "Ajouter un zéro après la virgule ne multiplie pas par 10."
+  },
+  {
+    "id": "maths-c3-011-produit-12-10-t3",
+    "connaissance_id": "maths-c3-011-produit-12-10",
+    "type": "reponse",
+    "entree": "120",
+    "attendu": "refuser",
+    "note": "Le nombre a été multiplié par 100."
+  },
+  {
+    "id": "maths-c3-011-division-36-4-t1",
+    "connaissance_id": "maths-c3-011-division-36-4",
+    "type": "reponse",
+    "entree": "0,9",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-011-division-36-4-t2",
+    "connaissance_id": "maths-c3-011-division-36-4",
+    "type": "reponse",
+    "entree": "9",
+    "attendu": "refuser",
+    "note": "36 dixièmes divisés par 4 donnent 9 dixièmes, pas 9 unités."
+  },
+  {
+    "id": "maths-c3-011-division-36-4-t3",
+    "connaissance_id": "maths-c3-011-division-36-4",
+    "type": "reponse",
+    "entree": "0,09",
+    "attendu": "refuser",
+    "note": "Le résultat a été divisé par 10 une fois de trop."
+  },
+  {
+    "id": "maths-c3-011-division-36-4-t4",
+    "connaissance_id": "maths-c3-011-division-36-4",
+    "type": "reponse",
+    "entree": "0.9",
+    "attendu": "accepter",
+    "note": "Séparateur décimal alternatif."
+  },
+  {
+    "id": "maths-c3-011-produit-025-100-t1",
+    "connaissance_id": "maths-c3-011-produit-025-100",
+    "type": "reponse",
+    "entree": "25",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-011-produit-025-100-t2",
+    "connaissance_id": "maths-c3-011-produit-025-100",
+    "type": "reponse",
+    "entree": "2,5",
+    "attendu": "refuser",
+    "note": "Le nombre a été multiplié par 10 seulement."
+  },
+  {
+    "id": "maths-c3-011-produit-025-100-t3",
+    "connaissance_id": "maths-c3-011-produit-025-100",
+    "type": "reponse",
+    "entree": "250",
+    "attendu": "refuser",
+    "note": "Le nombre a été multiplié par 1 000."
+  },
+  {
+    "id": "maths-c3-011-34-23-t1",
+    "connaissance_id": "maths-c3-011-34-23",
+    "type": "reponse",
+    "entree": "oui",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-011-34-23-t2",
+    "connaissance_id": "maths-c3-011-34-23",
+    "type": "reponse",
+    "entree": "non",
+    "attendu": "refuser",
+    "note": "Au même dénominateur, 9/12 est plus grand que 8/12."
+  },
+  {
+    "id": "maths-c3-011-34-23-t3",
+    "connaissance_id": "maths-c3-011-34-23",
+    "type": "reponse",
+    "entree": "OUI",
+    "attendu": "accepter",
+    "note": "Majuscules acceptées."
+  },
+  {
+    "id": "maths-c3-011-12-24-t1",
+    "connaissance_id": "maths-c3-011-12-24",
+    "type": "reponse",
+    "entree": "oui",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-011-12-24-t2",
+    "connaissance_id": "maths-c3-011-12-24",
+    "type": "reponse",
+    "entree": "non",
+    "attendu": "refuser",
+    "note": "Multiplier le numérateur et le dénominateur par 2 conserve la valeur."
+  },
+  {
+    "id": "maths-c3-011-12-24-t3",
+    "connaissance_id": "maths-c3-011-12-24",
+    "type": "reponse",
+    "entree": "OUI",
+    "attendu": "accepter",
+    "note": "Majuscules acceptées."
+  },
+  {
+    "id": "maths-c3-011-min-35-45-t1",
+    "connaissance_id": "maths-c3-011-min-35-45",
+    "type": "reponse",
+    "entree": "3/5",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-011-min-35-45-t2",
+    "connaissance_id": "maths-c3-011-min-35-45",
+    "type": "reponse",
+    "entree": "4/5",
+    "attendu": "refuser",
+    "note": "À dénominateur identique, 4 parts sont plus que 3 parts."
+  },
+  {
+    "id": "maths-c3-011-54-1-t1",
+    "connaissance_id": "maths-c3-011-54-1",
+    "type": "reponse",
+    "entree": "oui",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-011-54-1-t2",
+    "connaissance_id": "maths-c3-011-54-1",
+    "type": "reponse",
+    "entree": "non",
+    "attendu": "refuser",
+    "note": "5/4 représente une unité et un quart, donc dépasse 1."
+  },
+  {
+    "id": "maths-c3-011-54-1-t3",
+    "connaissance_id": "maths-c3-011-54-1",
+    "type": "reponse",
+    "entree": "OUI",
+    "attendu": "accepter",
+    "note": "Majuscules acceptées."
+  },
+  {
+    "id": "maths-c3-011-710-decimal-t1",
+    "connaissance_id": "maths-c3-011-710-decimal",
+    "type": "reponse",
+    "entree": "0,7",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-011-710-decimal-t2",
+    "connaissance_id": "maths-c3-011-710-decimal",
+    "type": "reponse",
+    "entree": "0,07",
+    "attendu": "refuser",
+    "note": "Sept centièmes ne sont pas sept dixièmes."
+  },
+  {
+    "id": "maths-c3-011-710-decimal-t3",
+    "connaissance_id": "maths-c3-011-710-decimal",
+    "type": "reponse",
+    "entree": "7",
+    "attendu": "refuser",
+    "note": "Le dénominateur 10 a été ignoré."
+  },
+  {
+    "id": "maths-c3-011-710-decimal-t4",
+    "connaissance_id": "maths-c3-011-710-decimal",
+    "type": "reponse",
+    "entree": "0.7",
+    "attendu": "accepter",
+    "note": "Séparateur décimal alternatif."
+  },
+  {
+    "id": "maths-c3-011-03-fraction-t1",
+    "connaissance_id": "maths-c3-011-03-fraction",
+    "type": "reponse",
+    "entree": "3/10",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-011-03-fraction-t2",
+    "connaissance_id": "maths-c3-011-03-fraction",
+    "type": "reponse",
+    "entree": "3/100",
+    "attendu": "refuser",
+    "note": "Le chiffre 3 est au rang des dixièmes, pas des centièmes."
+  },
+  {
+    "id": "maths-c3-011-03-fraction-t3",
+    "connaissance_id": "maths-c3-011-03-fraction",
+    "type": "reponse",
+    "entree": "10/3",
+    "attendu": "refuser",
+    "note": "Le numérateur et le dénominateur ont été inversés."
+  },
+  {
+    "id": "maths-c3-011-plan100-t1",
+    "connaissance_id": "maths-c3-011-plan100",
+    "type": "reponse",
+    "entree": "3",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-011-plan100-t2",
+    "connaissance_id": "maths-c3-011-plan100",
+    "type": "reponse",
+    "entree": "300",
+    "attendu": "refuser",
+    "note": "300 est la distance réelle en centimètres, pas en mètres."
+  },
+  {
+    "id": "maths-c3-011-plan100-t3",
+    "connaissance_id": "maths-c3-011-plan100",
+    "type": "reponse",
+    "entree": "0,03",
+    "attendu": "refuser",
+    "note": "La longueur du plan a été convertie sans appliquer l’échelle."
+  },
+  {
+    "id": "maths-c3-011-plan100-t4",
+    "connaissance_id": "maths-c3-011-plan100",
+    "type": "reponse",
+    "entree": "3 m",
+    "attendu": "accepter",
+    "note": "Unité attendue explicitement saisie."
+  },
+  {
+    "id": "maths-c3-011-plan100-t5",
+    "connaissance_id": "maths-c3-011-plan100",
+    "type": "reponse",
+    "entree": "3 kg",
+    "attendu": "refuser",
+    "note": "Unité incompatible avec la question."
+  },
+  {
+    "id": "maths-c3-011-carte25000-t1",
+    "connaissance_id": "maths-c3-011-carte25000",
+    "type": "reponse",
+    "entree": "1",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-011-carte25000-t2",
+    "connaissance_id": "maths-c3-011-carte25000",
+    "type": "reponse",
+    "entree": "1000",
+    "attendu": "refuser",
+    "note": "1000 est la distance en mètres, pas en kilomètres."
+  },
+  {
+    "id": "maths-c3-011-carte25000-t3",
+    "connaissance_id": "maths-c3-011-carte25000",
+    "type": "reponse",
+    "entree": "0,25",
+    "attendu": "refuser",
+    "note": "Cette distance correspond à 1 cm sur la carte, pas à 4 cm."
+  },
+  {
+    "id": "maths-c3-011-carte25000-t4",
+    "connaissance_id": "maths-c3-011-carte25000",
+    "type": "reponse",
+    "entree": "1 km",
+    "attendu": "accepter",
+    "note": "Unité attendue explicitement saisie."
+  },
+  {
+    "id": "maths-c3-011-carte25000-t5",
+    "connaissance_id": "maths-c3-011-carte25000",
+    "type": "reponse",
+    "entree": "1 kg",
+    "attendu": "refuser",
+    "note": "Unité incompatible avec la question."
+  },
+  {
+    "id": "maths-c3-011-carte5km-t1",
+    "connaissance_id": "maths-c3-011-carte5km",
+    "type": "reponse",
+    "entree": "35",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-011-carte5km-t2",
+    "connaissance_id": "maths-c3-011-carte5km",
+    "type": "reponse",
+    "entree": "12",
+    "attendu": "refuser",
+    "note": "Les deux nombres ont été additionnés au lieu d’être multipliés."
+  },
+  {
+    "id": "maths-c3-011-carte5km-t3",
+    "connaissance_id": "maths-c3-011-carte5km",
+    "type": "reponse",
+    "entree": "5",
+    "attendu": "refuser",
+    "note": "La distance correspondant à 1 cm a été donnée pour 7 cm."
+  },
+  {
+    "id": "maths-c3-011-carte5km-t4",
+    "connaissance_id": "maths-c3-011-carte5km",
+    "type": "reponse",
+    "entree": "35 km",
+    "attendu": "accepter",
+    "note": "Unité attendue explicitement saisie."
+  },
+  {
+    "id": "maths-c3-011-carte5km-t5",
+    "connaissance_id": "maths-c3-011-carte5km",
+    "type": "reponse",
+    "entree": "35 kg",
+    "attendu": "refuser",
+    "note": "Unité incompatible avec la question."
+  },
+  {
+    "id": "maths-c3-011-plan50-t1",
+    "connaissance_id": "maths-c3-011-plan50",
+    "type": "reponse",
+    "entree": "4",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-011-plan50-t2",
+    "connaissance_id": "maths-c3-011-plan50",
+    "type": "reponse",
+    "entree": "0,04",
+    "attendu": "refuser",
+    "note": "La longueur du plan a été donnée en mètres au lieu de centimètres."
+  },
+  {
+    "id": "maths-c3-011-plan50-t3",
+    "connaissance_id": "maths-c3-011-plan50",
+    "type": "reponse",
+    "entree": "100",
+    "attendu": "refuser",
+    "note": "La longueur réelle a été multipliée par 50 au lieu d’être réduite."
+  },
+  {
+    "id": "maths-c3-011-plan50-t4",
+    "connaissance_id": "maths-c3-011-plan50",
+    "type": "reponse",
+    "entree": "4 cm",
+    "attendu": "accepter",
+    "note": "Unité attendue explicitement saisie."
+  },
+  {
+    "id": "maths-c3-011-plan50-t5",
+    "connaissance_id": "maths-c3-011-plan50",
+    "type": "reponse",
+    "entree": "4 kg",
+    "attendu": "refuser",
+    "note": "Unité incompatible avec la question."
+  },
+  {
+    "id": "maths-c3-011-plan1000-t1",
+    "connaissance_id": "maths-c3-011-plan1000",
+    "type": "reponse",
+    "entree": "60",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-011-plan1000-t2",
+    "connaissance_id": "maths-c3-011-plan1000",
+    "type": "reponse",
+    "entree": "6000",
+    "attendu": "refuser",
+    "note": "6000 est la distance réelle en centimètres, pas en mètres."
+  },
+  {
+    "id": "maths-c3-011-plan1000-t3",
+    "connaissance_id": "maths-c3-011-plan1000",
+    "type": "reponse",
+    "entree": "6",
+    "attendu": "refuser",
+    "note": "Le facteur de conversion entre les centimètres et les mètres a été mal appliqué."
+  },
+  {
+    "id": "maths-c3-011-plan1000-t4",
+    "connaissance_id": "maths-c3-011-plan1000",
+    "type": "reponse",
+    "entree": "60 m",
+    "attendu": "accepter",
+    "note": "Unité attendue explicitement saisie."
+  },
+  {
+    "id": "maths-c3-011-plan1000-t5",
+    "connaissance_id": "maths-c3-011-plan1000",
+    "type": "reponse",
+    "entree": "60 kg",
+    "attendu": "refuser",
+    "note": "Unité incompatible avec la question."
+  },
+  {
+    "id": "maths-c3-011-maquette10-t1",
+    "connaissance_id": "maths-c3-011-maquette10",
+    "type": "reponse",
+    "entree": "3",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-011-maquette10-t2",
+    "connaissance_id": "maths-c3-011-maquette10",
+    "type": "reponse",
+    "entree": "0,3",
+    "attendu": "refuser",
+    "note": "La longueur de la maquette a été convertie sans appliquer l’échelle."
+  },
+  {
+    "id": "maths-c3-011-maquette10-t3",
+    "connaissance_id": "maths-c3-011-maquette10",
+    "type": "reponse",
+    "entree": "300",
+    "attendu": "refuser",
+    "note": "300 est la longueur réelle en centimètres, pas en mètres."
+  },
+  {
+    "id": "maths-c3-011-maquette10-t4",
+    "connaissance_id": "maths-c3-011-maquette10",
+    "type": "reponse",
+    "entree": "3 m",
+    "attendu": "accepter",
+    "note": "Unité attendue explicitement saisie."
+  },
+  {
+    "id": "maths-c3-011-maquette10-t5",
+    "connaissance_id": "maths-c3-011-maquette10",
+    "type": "reponse",
+    "entree": "3 kg",
+    "attendu": "refuser",
+    "note": "Unité incompatible avec la question."
+  },
+  {
+    "id": "maths-c3-011-deux-droits-t1",
+    "connaissance_id": "maths-c3-011-deux-droits",
+    "type": "reponse",
+    "entree": "180",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-011-deux-droits-t2",
+    "connaissance_id": "maths-c3-011-deux-droits",
+    "type": "reponse",
+    "entree": "90",
+    "attendu": "refuser",
+    "note": "Un seul angle droit a été compté."
+  },
+  {
+    "id": "maths-c3-011-deux-droits-t3",
+    "connaissance_id": "maths-c3-011-deux-droits",
+    "type": "reponse",
+    "entree": "360",
+    "attendu": "refuser",
+    "note": "Quatre angles droits ont été comptés au lieu de deux."
+  },
+  {
+    "id": "maths-c3-011-deux-droits-t4",
+    "connaissance_id": "maths-c3-011-deux-droits",
+    "type": "reponse",
+    "entree": "180 °",
+    "attendu": "accepter",
+    "note": "Unité attendue explicitement saisie."
+  },
+  {
+    "id": "maths-c3-011-deux-droits-t5",
+    "connaissance_id": "maths-c3-011-deux-droits",
+    "type": "reponse",
+    "entree": "180 kg",
+    "attendu": "refuser",
+    "note": "Unité incompatible avec la question."
+  },
+  {
+    "id": "maths-c3-011-demi-angle-plat-t1",
+    "connaissance_id": "maths-c3-011-demi-angle-plat",
+    "type": "reponse",
+    "entree": "90",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-011-demi-angle-plat-t2",
+    "connaissance_id": "maths-c3-011-demi-angle-plat",
+    "type": "reponse",
+    "entree": "180",
+    "attendu": "refuser",
+    "note": "L’angle plat entier a été donné."
+  },
+  {
+    "id": "maths-c3-011-demi-angle-plat-t3",
+    "connaissance_id": "maths-c3-011-demi-angle-plat",
+    "type": "reponse",
+    "entree": "45",
+    "attendu": "refuser",
+    "note": "L’angle plat a été divisé par quatre au lieu de deux."
+  },
+  {
+    "id": "maths-c3-011-demi-angle-plat-t4",
+    "connaissance_id": "maths-c3-011-demi-angle-plat",
+    "type": "reponse",
+    "entree": "90 °",
+    "attendu": "accepter",
+    "note": "Unité attendue explicitement saisie."
+  },
+  {
+    "id": "maths-c3-011-demi-angle-plat-t5",
+    "connaissance_id": "maths-c3-011-demi-angle-plat",
+    "type": "reponse",
+    "entree": "90 kg",
+    "attendu": "refuser",
+    "note": "Unité incompatible avec la question."
+  },
+  {
+    "id": "maths-c3-011-triangle-somme-t1",
+    "connaissance_id": "maths-c3-011-triangle-somme",
+    "type": "reponse",
+    "entree": "180",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-011-triangle-somme-t2",
+    "connaissance_id": "maths-c3-011-triangle-somme",
+    "type": "reponse",
+    "entree": "360",
+    "attendu": "refuser",
+    "note": "La somme des angles d’un quadrilatère a été utilisée."
+  },
+  {
+    "id": "maths-c3-011-triangle-somme-t3",
+    "connaissance_id": "maths-c3-011-triangle-somme",
+    "type": "reponse",
+    "entree": "90",
+    "attendu": "refuser",
+    "note": "La mesure d’un angle droit a été donnée au lieu de la somme des trois angles."
+  },
+  {
+    "id": "maths-c3-011-triangle-somme-t4",
+    "connaissance_id": "maths-c3-011-triangle-somme",
+    "type": "reponse",
+    "entree": "180 °",
+    "attendu": "accepter",
+    "note": "Unité attendue explicitement saisie."
+  },
+  {
+    "id": "maths-c3-011-triangle-somme-t5",
+    "connaissance_id": "maths-c3-011-triangle-somme",
+    "type": "reponse",
+    "entree": "180 kg",
+    "attendu": "refuser",
+    "note": "Unité incompatible avec la question."
+  },
+  {
+    "id": "maths-c3-011-trois-quarts-tour-t1",
+    "connaissance_id": "maths-c3-011-trois-quarts-tour",
+    "type": "reponse",
+    "entree": "270",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-011-trois-quarts-tour-t2",
+    "connaissance_id": "maths-c3-011-trois-quarts-tour",
+    "type": "reponse",
+    "entree": "90",
+    "attendu": "refuser",
+    "note": "Un seul quart de tour a été compté."
+  },
+  {
+    "id": "maths-c3-011-trois-quarts-tour-t3",
+    "connaissance_id": "maths-c3-011-trois-quarts-tour",
+    "type": "reponse",
+    "entree": "180",
+    "attendu": "refuser",
+    "note": "Un demi-tour a été compté au lieu de trois quarts."
+  },
+  {
+    "id": "maths-c3-011-trois-quarts-tour-t4",
+    "connaissance_id": "maths-c3-011-trois-quarts-tour",
+    "type": "reponse",
+    "entree": "270 °",
+    "attendu": "accepter",
+    "note": "Unité attendue explicitement saisie."
+  },
+  {
+    "id": "maths-c3-011-trois-quarts-tour-t5",
+    "connaissance_id": "maths-c3-011-trois-quarts-tour",
+    "type": "reponse",
+    "entree": "270 kg",
+    "attendu": "refuser",
+    "note": "Unité incompatible avec la question."
+  },
+  {
+    "id": "maths-c3-011-aigu45-t1",
+    "connaissance_id": "maths-c3-011-aigu45",
+    "type": "reponse",
+    "entree": "oui",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-011-aigu45-t2",
+    "connaissance_id": "maths-c3-011-aigu45",
+    "type": "reponse",
+    "entree": "non",
+    "attendu": "refuser",
+    "note": "45° est strictement compris entre 0° et 90°."
+  },
+  {
+    "id": "maths-c3-011-aigu45-t3",
+    "connaissance_id": "maths-c3-011-aigu45",
+    "type": "reponse",
+    "entree": "OUI",
+    "attendu": "accepter",
+    "note": "Majuscules acceptées."
+  },
+  {
+    "id": "maths-c3-011-obtus135-t1",
+    "connaissance_id": "maths-c3-011-obtus135",
+    "type": "reponse",
+    "entree": "oui",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-011-obtus135-t2",
+    "connaissance_id": "maths-c3-011-obtus135",
+    "type": "reponse",
+    "entree": "non",
+    "attendu": "refuser",
+    "note": "135° est strictement compris entre 90° et 180°."
+  },
+  {
+    "id": "maths-c3-011-obtus135-t3",
+    "connaissance_id": "maths-c3-011-obtus135",
+    "type": "reponse",
+    "entree": "OUI",
+    "attendu": "accepter",
+    "note": "Majuscules acceptées."
+  }
+]

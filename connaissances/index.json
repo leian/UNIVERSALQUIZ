@@ -62,6 +62,12 @@
    "version": "1.0",
    "dossier": "maths-c3-010-1.0",
    "faits": 24
+  },
+  {
+   "id": "maths-c3-011",
+   "version": "1.0",
+   "dossier": "maths-c3-011-1.0",
+   "faits": 24
   }
  ],
  "notions": {
@@ -75,6 +81,17 @@
      "maths-c3-obtus-120",
      "maths-c3-aigu-60",
      "maths-c3-obtus-150"
+    ]
+   },
+   "angles-mesures": {
+    "notion": "Mesures des angles",
+    "ids": [
+     "maths-c3-011-deux-droits",
+     "maths-c3-011-demi-angle-plat",
+     "maths-c3-011-triangle-somme",
+     "maths-c3-011-trois-quarts-tour",
+     "maths-c3-011-aigu45",
+     "maths-c3-011-obtus135"
     ]
    },
    "arrondis-entiers": {
@@ -215,6 +232,28 @@
      "maths-c3-009-2ans-mois"
     ]
    },
+   "echelles": {
+    "notion": "Échelles",
+    "ids": [
+     "maths-c3-011-plan100",
+     "maths-c3-011-carte25000",
+     "maths-c3-011-carte5km",
+     "maths-c3-011-plan50",
+     "maths-c3-011-plan1000",
+     "maths-c3-011-maquette10"
+    ]
+   },
+   "fractions-comparaison": {
+    "notion": "Comparaison et écritures des fractions",
+    "ids": [
+     "maths-c3-011-34-23",
+     "maths-c3-011-12-24",
+     "maths-c3-011-min-35-45",
+     "maths-c3-011-54-1",
+     "maths-c3-011-710-decimal",
+     "maths-c3-011-03-fraction"
+    ]
+   },
    "fractions-vocabulaire": {
     "notion": "Fractions et vocabulaire",
     "ids": [
@@ -281,6 +320,17 @@
      "maths-c3-007-7-div-100",
      "maths-c3-007-03-fois-10",
      "maths-c3-007-250-div-100"
+    ]
+   },
+   "nombres-decimaux-operations": {
+    "notion": "Opérations sur les décimaux",
+    "ids": [
+     "maths-c3-011-addition",
+     "maths-c3-011-soustraction",
+     "maths-c3-011-produit-04-3",
+     "maths-c3-011-produit-12-10",
+     "maths-c3-011-division-36-4",
+     "maths-c3-011-produit-025-100"
     ]
    },
    "numeration": {
@@ -476,7 +526,14 @@
    "maths-c3-010-l-dm3",
    "maths-c3-010-dm3-cm3",
    "maths-c3-010-ml-cm3",
-   "maths-c3-010-m3-l"
+   "maths-c3-010-m3-l",
+   "maths-c3-011-plan100",
+   "maths-c3-011-carte25000",
+   "maths-c3-011-carte5km",
+   "maths-c3-011-plan50",
+   "maths-c3-011-plan1000",
+   "maths-c3-011-maquette10",
+   "maths-c3-011-triangle-somme"
   ],
   "6e": [
    "maths-c3-m-cm",
@@ -714,7 +771,24 @@
    "maths-c3-010-45-9",
    "maths-c3-010-50-3",
    "maths-c3-010-troisieme-7",
-   "maths-c3-010-ppcm-4-6"
+   "maths-c3-010-ppcm-4-6",
+   "maths-c3-011-addition",
+   "maths-c3-011-soustraction",
+   "maths-c3-011-produit-04-3",
+   "maths-c3-011-produit-12-10",
+   "maths-c3-011-division-36-4",
+   "maths-c3-011-produit-025-100",
+   "maths-c3-011-34-23",
+   "maths-c3-011-12-24",
+   "maths-c3-011-min-35-45",
+   "maths-c3-011-54-1",
+   "maths-c3-011-710-decimal",
+   "maths-c3-011-03-fraction",
+   "maths-c3-011-deux-droits",
+   "maths-c3-011-demi-angle-plat",
+   "maths-c3-011-trois-quarts-tour",
+   "maths-c3-011-aigu45",
+   "maths-c3-011-obtus135"
   ],
   "CE1": [
    "maths-c3-heure-minute",
@@ -1037,7 +1111,14 @@
    "maths-c3-010-35-4",
    "maths-c3-010-45-9",
    "maths-c3-010-50-3",
-   "maths-c3-010-troisieme-7"
+   "maths-c3-010-troisieme-7",
+   "maths-c3-011-addition",
+   "maths-c3-011-soustraction",
+   "maths-c3-011-12-24",
+   "maths-c3-011-min-35-45",
+   "maths-c3-011-54-1",
+   "maths-c3-011-710-decimal",
+   "maths-c3-011-03-fraction"
   ],
   "CM2": [
    "maths-c3-m-cm",
@@ -1252,7 +1333,18 @@
    "maths-c3-010-45-9",
    "maths-c3-010-50-3",
    "maths-c3-010-troisieme-7",
-   "maths-c3-010-ppcm-4-6"
+   "maths-c3-010-ppcm-4-6",
+   "maths-c3-011-addition",
+   "maths-c3-011-soustraction",
+   "maths-c3-011-produit-04-3",
+   "maths-c3-011-produit-12-10",
+   "maths-c3-011-division-36-4",
+   "maths-c3-011-produit-025-100",
+   "maths-c3-011-12-24",
+   "maths-c3-011-min-35-45",
+   "maths-c3-011-54-1",
+   "maths-c3-011-710-decimal",
+   "maths-c3-011-03-fraction"
   ],
   "CP": [
    "maths-c3-005-double-50",
@@ -1306,15 +1398,15 @@
    "url": "https://www.education.gouv.fr/sites/default/files/programme-de-math-matiques-pour-le-cycle-3-439827.pdf",
    "usage": "verification_only",
    "licence": "non-applicable",
-   "lot": "maths-c3-010"
+   "lot": "maths-c3-011"
   },
   "bo-maths-c4-2026": {
    "titre": "Programme de mathématiques pour le cycle 4 — BO du 5 mars 2026",
    "auteur": "Ministère de l’Éducation nationale",
-   "url": "https://www.education.gouv.fr/bo/2026/Hebdo10/MENE2602912A",
+   "url": "https://www.education.gouv.fr/sites/default/files/document/Annexe%202%20%E2%80%93%20Programme%20de%20math%C3%A9matiques%20pour%20le%20cycle%204-480716.pdf",
    "usage": "verification_only",
    "licence": "non-applicable",
-   "lot": "maths-c3-010"
+   "lot": "maths-c3-011"
   },
   "eduscol-maths-c3": {
    "titre": "Ressources d’accompagnement du programme de mathématiques au cycle 3",
