@@ -993,6 +993,22 @@ try {
     'Q|Dans une urne de 10 boules dont 3 rouges, quelle est la probabilité de tirer au hasard une boule qui n’est pas rouge ?|7/10|3/10', 'Q|Un événement a une probabilité de 0,3. Quelle est la probabilité de son événement contraire ?|30 %|0,7',
     'Q|Un événement a une probabilité de 0,3. Quelle est la probabilité de son événement contraire ?|70 %|0,3'].join('\n'), ref).map(x => x.i), REF14);
   ok(ref14.join() === '1,3,6,8,11', 'référentiel : aires ≠ longueurs, cos = cosinus et « côté adjacent / hypoténuse » = « adjacent ÷ hypoténuse », sinus ≠ cosinus, f(x) = 3x − 1 ≠ 3x + 1, dé « équilibré » exigé (truqué non jugé), « n’est pas rouge » non jugé, 30 % = 0,3 quand le fait n’est pas un pourcentage — ' + ref14.join());
+  const REF15 = { faits: [
+    { id: 'cy', matiere: 'maths', fait: 'Un cylindre droit de rayon 1 cm et de hauteur 10 cm a un volume exact de 10π cm³.', reponse: '10π cm³', variantes: ['10π', '10 × π'], confusions: ['20π cm³', '100π cm³'] },
+    { id: 'py', matiere: 'maths', fait: 'Une pyramide d’aire de base 9 cm² et de hauteur perpendiculaire 4 cm a un volume de 12 cm³.', reponse: '12 cm³', variantes: [], confusions: ['36', '13'] },
+    { id: 'sp', matiere: 'maths', fait: 'Une sphère de rayon 1 cm a une aire exacte de 4π cm².', reponse: '4π cm²', variantes: ['4π'], confusions: ['π cm²', '4π cm³'] },
+    { id: 'de', matiere: 'maths', fait: 'Le débit moyen de 10 L écoulés en 2 min est 5 L/min.', reponse: '5 L/min', variantes: ['5'], confusions: ['20 L/min', '0,2 L/min'] },
+    { id: 'du', matiere: 'maths', fait: 'À vitesse constante de 45 km/h, la durée pour parcourir 90 km est 2 h.', reponse: '2', unite: 'h', variantes: [], confusions: ['0,5', '45'] },
+    { id: 'sc', matiere: 'maths', fait: 'Dans un repère orthonormé, l’image de A(2 ; −3) par la symétrie centrale de centre O(0 ; 0) est A′(−2 ; 3).', reponse: '(−2 ; 3)', variantes: [], confusions: ['(2 ; 3)', '(−2 ; −3)'] },
+    { id: 'sl', matiere: 'maths', fait: 'Une symétrie axiale ou centrale conserve-t-elle les longueurs ? Oui.', reponse: 'oui', variantes: [], confusions: ['non'] }] };
+  const ref15 = await page.evaluate(ref => window.__referentiel.ecarts(['T|Solides|x|maths|🔢|➗',
+    'Q|Quel est le volume exact d’un cylindre de rayon 1 cm et de hauteur 10 cm ?|20π|10π', 'Q|Quel est le volume exact d’un cylindre de rayon 1 cm et de hauteur 10 cm ?|10π cm³|20π cm³',
+    'Q|Quel est le volume d’une pyramide d’aire de base 9 cm² et de hauteur 4 cm ?|36 cm³|12 cm³', 'Q|Quel est le volume d’un prisme d’aire de base 9 cm² et de hauteur 4 cm ?|36 cm³|12 cm³',
+    'Q|Quelle est l’aire exacte d’une sphère de rayon 1 cm ?|4π cm³|4π cm²', 'Q|10 L s’écoulent en 2 min. Quel est le débit moyen ?|20 L/min|5 L/min',
+    'Q|À 45 km/h, combien de temps faut-il pour parcourir 90 km ?|0,5 h|2 h', 'Q|Quelle est l’image de A(2 ; −3) par la symétrie de centre O ?|(2 ; 3)|(−2 ; 3)',
+    'Q|Quelle est l’image de A(2 ; −3) par la symétrie d’axe des abscisses ?|(2 ; 3)|(−2 ; 3)', 'Q|Une symétrie centrale conserve-t-elle les longueurs ?|non|oui',
+    'Q|Une homothétie de rapport 2 conserve-t-elle les longueurs ?|non|oui'].join('\n'), ref).map(x => x.i), REF15);
+  ok(ref15.join() === '1,3,5,6,7,8,10', 'référentiel : 10π ≠ 10 et 4π cm² ≠ 4π cm³, hauteur « perpendiculaire » implicite, prisme ≠ pyramide, L/min et km/h en une unité, « combien de temps » = durée, coordonnées (2 ; 3) ≠ (−2 ; 3), axe ≠ centre, « axiale ou centrale » — ' + ref15.join());
   const manque = await page.evaluate(() => window.__notionsSansQuestion('# Sujet : le futur\n# Notions : terminaisons du futur ; verbes irréguliers (être, avoir) ; I am ; le conditionnel présent\nT|Le futur|x|francais|📖|🔮\nQ|Futur : je … (chanter)|chanterai|chantrai|chanterais|Terminaison -ai.\nG|Nous [serons] contents. (être, futur)|Être est irrégulier.'));
   ok(JSON.stringify(manque) === '["le conditionnel présent"]', 'notions sans question repérées sans IA (mots-clés) ; notion sans mot de 4 lettres non jugée — ' + JSON.stringify(manque));
   // contre-vérification à l'aveugle : QCM et V/F sans la bonne réponse ; son, image, schéma non envoyés

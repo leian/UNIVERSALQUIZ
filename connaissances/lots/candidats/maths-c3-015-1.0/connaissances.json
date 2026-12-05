@@ -1,0 +1,904 @@
+[
+  {
+    "id": "maths-c3-015-cube3",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "5e",
+      "4e",
+      "3e"
+    ],
+    "notion_id": "aires-volumes-solides",
+    "notion": "Aires et volumes des solides",
+    "fait": "Un cube d’arête 3 cm a un volume de 27 cm³.",
+    "contexte": "Multiplie trois fois la longueur de l’arête : 3 × 3 × 3.",
+    "exceptions": [],
+    "reponse": "27",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "9",
+        "raison": "Le carré de l’arête donne une aire, pas un volume."
+      },
+      {
+        "texte": "18",
+        "raison": "La somme de six arêtes de 3 cm ne donne pas le volume."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "reperes-c4",
+      "programme-c4-2026"
+    ],
+    "correction": "numerique",
+    "unite": "cm³"
+  },
+  {
+    "id": "maths-c3-015-pave235",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "5e",
+      "4e",
+      "3e"
+    ],
+    "notion_id": "aires-volumes-solides",
+    "notion": "Aires et volumes des solides",
+    "fait": "Un pavé droit de dimensions 2 cm × 3 cm × 5 cm a un volume de 30 cm³.",
+    "contexte": "Multiplie les trois dimensions.",
+    "exceptions": [],
+    "reponse": "30",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "10",
+        "raison": "Une dimension a été oubliée."
+      },
+      {
+        "texte": "31",
+        "raison": "Le calcul 2 × 3 + 5 × 5 ne correspond pas au volume."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "reperes-c4",
+      "programme-c4-2026"
+    ],
+    "correction": "numerique",
+    "unite": "cm³"
+  },
+  {
+    "id": "maths-c3-015-cylindre",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "4e",
+      "3e"
+    ],
+    "notion_id": "aires-volumes-solides",
+    "notion": "Aires et volumes des solides",
+    "fait": "Un cylindre droit de rayon 1 cm et de hauteur 10 cm a un volume exact de 10π cm³.",
+    "contexte": "Aire du disque de base π × 1², multipliée par la hauteur. Donne la valeur exacte en fonction de π.",
+    "exceptions": [],
+    "reponse": "10π cm³",
+    "variantes": [
+      "10π",
+      "10 × π",
+      "10 × π cm³",
+      "10pi",
+      "10pi cm³"
+    ],
+    "confusions": [
+      {
+        "texte": "20π cm³",
+        "raison": "Le diamètre a été utilisé à la place du rayon dans une formule incorrecte."
+      },
+      {
+        "texte": "100π cm³",
+        "raison": "La hauteur a été mise au carré à la place du rayon."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "reperes-c4"
+    ],
+    "correction": "variantes-explicites"
+  },
+  {
+    "id": "maths-c3-015-pyramide",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "4e",
+      "3e"
+    ],
+    "notion_id": "aires-volumes-solides",
+    "notion": "Aires et volumes des solides",
+    "fait": "Une pyramide d’aire de base 9 cm² et de hauteur perpendiculaire 4 cm a un volume de 12 cm³.",
+    "contexte": "Calcule 9 × 4 ÷ 3.",
+    "exceptions": [],
+    "reponse": "12",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "36",
+        "raison": "La division par 3 a été oubliée."
+      },
+      {
+        "texte": "13",
+        "raison": "L’aire et la hauteur ont été additionnées."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "reperes-c4"
+    ],
+    "correction": "numerique",
+    "unite": "cm³"
+  },
+  {
+    "id": "maths-c3-015-cone",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "4e",
+      "3e"
+    ],
+    "notion_id": "aires-volumes-solides",
+    "notion": "Aires et volumes des solides",
+    "fait": "Un cône de révolution d’aire de base 6 cm² et de hauteur 5 cm a un volume de 10 cm³.",
+    "contexte": "Calcule 6 × 5 ÷ 3.",
+    "exceptions": [],
+    "reponse": "10",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "30",
+        "raison": "La division par 3 a été oubliée."
+      },
+      {
+        "texte": "11",
+        "raison": "L’aire et la hauteur ont été additionnées."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "reperes-c4"
+    ],
+    "correction": "numerique",
+    "unite": "cm³"
+  },
+  {
+    "id": "maths-c3-015-sphere",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "3e"
+    ],
+    "notion_id": "aires-volumes-solides",
+    "notion": "Aires et volumes des solides",
+    "fait": "Une sphère de rayon 1 cm a une aire exacte de 4π cm².",
+    "contexte": "Applique la formule 4 × π × r². Donne la valeur exacte en fonction de π.",
+    "exceptions": [],
+    "reponse": "4π cm²",
+    "variantes": [
+      "4π",
+      "4 × π",
+      "4 × π cm²",
+      "4pi",
+      "4pi cm²"
+    ],
+    "confusions": [
+      {
+        "texte": "π cm²",
+        "raison": "C’est l’aire du disque de même rayon."
+      },
+      {
+        "texte": "4π cm³",
+        "raison": "Le nombre est associé à une unité de volume, pas d’aire."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "reperes-c4"
+    ],
+    "correction": "variantes-explicites"
+  },
+  {
+    "id": "maths-c3-015-premier17",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "5e",
+      "4e",
+      "3e"
+    ],
+    "notion_id": "arithmetique",
+    "notion": "Arithmétique",
+    "fait": "17 est-il un nombre premier ? Oui.",
+    "contexte": "Ses seuls diviseurs entiers strictement positifs sont 1 et 17.",
+    "exceptions": [],
+    "reponse": "oui",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "non",
+        "raison": "Aucun entier de 2 à 4 ne divise 17 ; cela suffit car 4² est inférieur à 17 et 5² supérieur."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "reperes-c4",
+      "programme-c4-2026"
+    ],
+    "correction": "souple"
+  },
+  {
+    "id": "maths-c3-015-facteurs12",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "5e",
+      "4e",
+      "3e"
+    ],
+    "notion_id": "arithmetique",
+    "notion": "Arithmétique",
+    "fait": "La décomposition de 12 en facteurs premiers est 2 × 2 × 3.",
+    "contexte": "Écris 12 comme produit de nombres premiers, sans imposer leur ordre.",
+    "exceptions": [],
+    "reponse": "2 × 2 × 3",
+    "variantes": [
+      "2 × 3 × 2",
+      "3 × 2 × 2",
+      "2² × 3",
+      "3 × 2²",
+      "2×2×3",
+      "2×3×2",
+      "3×2×2",
+      "2²×3",
+      "3×2²"
+    ],
+    "confusions": [
+      {
+        "texte": "2 × 6",
+        "raison": "6 n’est pas premier."
+      },
+      {
+        "texte": "3 × 4",
+        "raison": "4 n’est pas premier."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "reperes-c4",
+      "programme-c4-2026"
+    ],
+    "correction": "variantes-explicites"
+  },
+  {
+    "id": "maths-c3-015-pgcd12-18",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "3e"
+    ],
+    "notion_id": "arithmetique",
+    "notion": "Arithmétique",
+    "fait": "Le PGCD de 12 et 18 est 6.",
+    "contexte": "Les diviseurs communs positifs sont 1, 2, 3 et 6 ; le plus grand est 6.",
+    "exceptions": [],
+    "reponse": "6",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "3",
+        "raison": "3 est commun mais n’est pas le plus grand."
+      },
+      {
+        "texte": "36",
+        "raison": "36 est un multiple commun, pas un diviseur."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "reperes-c4"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-015-irreductible12-18",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "4e",
+      "3e"
+    ],
+    "notion_id": "arithmetique",
+    "notion": "Arithmétique",
+    "fait": "La fraction irréductible de 12/18 est 2/3.",
+    "contexte": "Divise le numérateur et le dénominateur par leur PGCD, 6.",
+    "exceptions": [
+      "La forme irréductible est imposée ; 4/6 est équivalente mais non irréductible. Ne pas la présenter comme une erreur de valeur."
+    ],
+    "reponse": "2/3",
+    "variantes": [
+      "2 / 3"
+    ],
+    "confusions": [
+      {
+        "texte": "3/2",
+        "raison": "Le numérateur et le dénominateur ont été inversés."
+      },
+      {
+        "texte": "2/9",
+        "raison": "Les deux termes n’ont pas été divisés par le même nombre."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "reperes-c4"
+    ],
+    "correction": "variantes-explicites"
+  },
+  {
+    "id": "maths-c3-015-premier21",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "5e",
+      "4e",
+      "3e"
+    ],
+    "notion_id": "arithmetique",
+    "notion": "Arithmétique",
+    "fait": "21 est-il un nombre premier ? Non.",
+    "contexte": "21 = 3 × 7 ; il possède des diviseurs autres que 1 et lui-même.",
+    "exceptions": [],
+    "reponse": "non",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "oui",
+        "raison": "21 est divisible par 3 et 7."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "reperes-c4",
+      "programme-c4-2026"
+    ],
+    "correction": "souple"
+  },
+  {
+    "id": "maths-c3-015-diviseurs12",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "5e",
+      "4e",
+      "3e"
+    ],
+    "notion_id": "arithmetique",
+    "notion": "Arithmétique",
+    "fait": "12 possède 6 diviseurs entiers strictement positifs.",
+    "contexte": "Liste : 1, 2, 3, 4, 6, 12.",
+    "exceptions": [
+      "Ne compter que les diviseurs strictement positifs."
+    ],
+    "reponse": "6",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "4",
+        "raison": "Des diviseurs ont été oubliés."
+      },
+      {
+        "texte": "12",
+        "raison": "Le nombre étudié a été confondu avec le nombre de diviseurs."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "reperes-c4",
+      "programme-c4-2026"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-015-vitesse120-2",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "4e",
+      "3e"
+    ],
+    "notion_id": "vitesse-durees-debits",
+    "notion": "Vitesses, durées et débits",
+    "fait": "La vitesse moyenne sur 120 km parcourus en 2 h est 60 km/h.",
+    "contexte": "Vitesse moyenne = distance ÷ durée.",
+    "exceptions": [],
+    "reponse": "60",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "240",
+        "raison": "La distance a été multipliée par la durée."
+      },
+      {
+        "texte": "120",
+        "raison": "La distance a été reprise sans division."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "reperes-c4"
+    ],
+    "correction": "numerique",
+    "unite": "km/h"
+  },
+  {
+    "id": "maths-c3-015-distance60-30",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "4e",
+      "3e"
+    ],
+    "notion_id": "vitesse-durees-debits",
+    "notion": "Vitesses, durées et débits",
+    "fait": "À vitesse constante de 60 km/h pendant 30 min, la distance parcourue est 30 km.",
+    "contexte": "30 min = 0,5 h ; 60 × 0,5 = 30.",
+    "exceptions": [
+      "Vitesse constante."
+    ],
+    "reponse": "30",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "1800",
+        "raison": "Les minutes ont été utilisées comme des heures."
+      },
+      {
+        "texte": "120",
+        "raison": "La vitesse a été divisée par 0,5."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "reperes-c4"
+    ],
+    "correction": "numerique",
+    "unite": "km"
+  },
+  {
+    "id": "maths-c3-015-duree90-45",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "4e",
+      "3e"
+    ],
+    "notion_id": "vitesse-durees-debits",
+    "notion": "Vitesses, durées et débits",
+    "fait": "À vitesse constante de 45 km/h, la durée pour parcourir 90 km est 2 h.",
+    "contexte": "Durée = distance ÷ vitesse.",
+    "exceptions": [
+      "Vitesse constante."
+    ],
+    "reponse": "2",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "0,5",
+        "raison": "Le quotient a été inversé."
+      },
+      {
+        "texte": "45",
+        "raison": "La vitesse a été confondue avec la durée."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "reperes-c4"
+    ],
+    "correction": "numerique",
+    "unite": "h"
+  },
+  {
+    "id": "maths-c3-015-h30-decimal",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "5e",
+      "4e",
+      "3e"
+    ],
+    "notion_id": "vitesse-durees-debits",
+    "notion": "Vitesses, durées et débits",
+    "fait": "1 h 30 min correspondent à 1,5 h.",
+    "contexte": "30 min représentent 30 ÷ 60 = 0,5 h.",
+    "exceptions": [],
+    "reponse": "1,5",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "1,3",
+        "raison": "Les minutes ont été traitées comme des dixièmes d’heure."
+      },
+      {
+        "texte": "1,30",
+        "raison": "30 min ne valent pas 0,30 h."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "reperes-c4",
+      "programme-c4-2026"
+    ],
+    "correction": "numerique",
+    "unite": "h"
+  },
+  {
+    "id": "maths-c3-015-kmh-ms",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "4e",
+      "3e"
+    ],
+    "notion_id": "vitesse-durees-debits",
+    "notion": "Vitesses, durées et débits",
+    "fait": "36 km/h correspondent à 10 m/s.",
+    "contexte": "36 000 m ÷ 3 600 s = 10 m/s.",
+    "exceptions": [],
+    "reponse": "10",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "129,6",
+        "raison": "Le facteur 3,6 a été utilisé dans le mauvais sens."
+      },
+      {
+        "texte": "36",
+        "raison": "La valeur a été conservée sans conversion."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "reperes-c4"
+    ],
+    "correction": "numerique",
+    "unite": "m/s"
+  },
+  {
+    "id": "maths-c3-015-debit10-2",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "4e",
+      "3e"
+    ],
+    "notion_id": "vitesse-durees-debits",
+    "notion": "Vitesses, durées et débits",
+    "fait": "Le débit moyen de 10 L écoulés en 2 min est 5 L/min.",
+    "contexte": "Débit moyen = volume ÷ durée ; 10 ÷ 2 = 5 litres par minute.",
+    "exceptions": [],
+    "reponse": "5 L/min",
+    "variantes": [
+      "5",
+      "5 L / min",
+      "5 litres par minute",
+      "5 l/min"
+    ],
+    "confusions": [
+      {
+        "texte": "20 L/min",
+        "raison": "Le volume a été multiplié par la durée."
+      },
+      {
+        "texte": "0,2 L/min",
+        "raison": "Le quotient a été inversé."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "reperes-c4"
+    ],
+    "correction": "variantes-explicites"
+  },
+  {
+    "id": "maths-c3-015-symetrie-centrale",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "5e",
+      "4e",
+      "3e"
+    ],
+    "notion_id": "transformations",
+    "notion": "Transformations du plan",
+    "fait": "Dans un repère orthonormé, l’image de A(2 ; −3) par la symétrie centrale de centre O(0 ; 0) est A′(−2 ; 3).",
+    "contexte": "Les deux coordonnées changent de signe.",
+    "exceptions": [],
+    "reponse": "(−2 ; 3)",
+    "variantes": [
+      "(-2 ; 3)",
+      "(−2;3)",
+      "(-2;3)",
+      "A′(−2 ; 3)",
+      "A'(−2 ; 3)"
+    ],
+    "confusions": [
+      {
+        "texte": "(2 ; 3)",
+        "raison": "Seule l’ordonnée a changé de signe."
+      },
+      {
+        "texte": "(−2 ; −3)",
+        "raison": "Seule l’abscisse a changé de signe."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "reperes-c4",
+      "programme-c4-2026"
+    ],
+    "correction": "variantes-explicites"
+  },
+  {
+    "id": "maths-c3-015-translation",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "4e",
+      "3e"
+    ],
+    "notion_id": "transformations",
+    "notion": "Transformations du plan",
+    "fait": "Dans un repère, la translation de déplacement 3 unités vers la droite et 2 vers le haut envoie A(1 ; 4) sur A′(4 ; 6).",
+    "contexte": "Ajoute 3 à l’abscisse et 2 à l’ordonnée.",
+    "exceptions": [],
+    "reponse": "(4 ; 6)",
+    "variantes": [
+      "(4;6)",
+      "A′(4 ; 6)",
+      "A'(4 ; 6)"
+    ],
+    "confusions": [
+      {
+        "texte": "(−2 ; 2)",
+        "raison": "Le déplacement opposé a été appliqué."
+      },
+      {
+        "texte": "(3 ; 2)",
+        "raison": "Le déplacement a été donné à la place des coordonnées de l’image."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "reperes-c4"
+    ],
+    "correction": "variantes-explicites"
+  },
+  {
+    "id": "maths-c3-015-rotation90",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "4e",
+      "3e"
+    ],
+    "notion_id": "transformations",
+    "notion": "Transformations du plan",
+    "fait": "Une rotation de 90° de centre O envoie un point A distinct de O sur A′ ; l’angle non orienté AOA′ mesure 90°.",
+    "contexte": "L’angle au centre entre le point et son image est l’angle de rotation.",
+    "exceptions": [],
+    "reponse": "90",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "180",
+        "raison": "C’est un demi-tour."
+      },
+      {
+        "texte": "45",
+        "raison": "C’est la moitié de l’angle de rotation."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "reperes-c4"
+    ],
+    "correction": "numerique",
+    "unite": "°"
+  },
+  {
+    "id": "maths-c3-015-homothetie2",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "3e"
+    ],
+    "notion_id": "transformations",
+    "notion": "Transformations du plan",
+    "fait": "Une homothétie de rapport 2 multiplie les longueurs par 2.",
+    "contexte": "Les longueurs sont multipliées par la valeur absolue du rapport.",
+    "exceptions": [],
+    "reponse": "2",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "4",
+        "raison": "Le carré du rapport concerne les aires."
+      },
+      {
+        "texte": "8",
+        "raison": "Le cube du rapport concerne les volumes."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "reperes-c4"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-015-homothetie-neg1",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "3e"
+    ],
+    "notion_id": "transformations",
+    "notion": "Transformations du plan",
+    "fait": "Une homothétie de rapport −1 est une symétrie centrale de même centre.",
+    "contexte": "Le centre est le milieu du segment joignant chaque point à son image.",
+    "exceptions": [],
+    "reponse": "symétrie centrale",
+    "variantes": [
+      "une symétrie centrale",
+      "symétrie de centre O"
+    ],
+    "confusions": [
+      {
+        "texte": "symétrie axiale",
+        "raison": "Une symétrie axiale a un axe, pas un centre."
+      },
+      {
+        "texte": "translation",
+        "raison": "La translation conserve les vecteurs de déplacement, contrairement à cette transformation."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "reperes-c4"
+    ],
+    "correction": "souple"
+  },
+  {
+    "id": "maths-c3-015-symetrie-longueurs",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "5e",
+      "4e",
+      "3e"
+    ],
+    "notion_id": "transformations",
+    "notion": "Transformations du plan",
+    "fait": "Une symétrie axiale ou centrale conserve-t-elle les longueurs ? Oui.",
+    "contexte": "La distance entre deux points est égale à la distance entre leurs images.",
+    "exceptions": [],
+    "reponse": "oui",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "non",
+        "raison": "Les symétries axiale et centrale sont des isométries."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "reperes-c4",
+      "programme-c4-2026"
+    ],
+    "correction": "souple"
+  }
+]
