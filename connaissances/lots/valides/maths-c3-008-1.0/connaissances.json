@@ -1,0 +1,849 @@
+[
+  {
+    "id": "maths-c3-008-carre5-perimetre",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "perimetre-aire-calcul",
+    "notion": "Calcul de périmètres et d’aires",
+    "fait": "Un carré de côté 5 cm a un périmètre de 20 cm.",
+    "contexte": "Quel est le périmètre en cm d’un carré de côté 5 cm ?",
+    "exceptions": [],
+    "reponse": "20",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "25 cm²",
+        "raison": "L’aire vaut 5 × 5 = 25 cm², pas le périmètre."
+      },
+      {
+        "texte": "10",
+        "raison": "Deux côtés seulement ont été additionnés ; il en faut quatre."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique",
+    "unite": "cm"
+  },
+  {
+    "id": "maths-c3-008-carre5-aire",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "perimetre-aire-calcul",
+    "notion": "Calcul de périmètres et d’aires",
+    "fait": "Un carré de côté 5 cm a une aire de 25 cm².",
+    "contexte": "Quelle est l’aire en cm² d’un carré de côté 5 cm ?",
+    "exceptions": [],
+    "reponse": "25",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "20 cm",
+        "raison": "Le périmètre vaut 4 × 5 = 20 cm, pas l’aire."
+      },
+      {
+        "texte": "10",
+        "raison": "Addition des deux dimensions au lieu de leur multiplication."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique",
+    "unite": "cm2"
+  },
+  {
+    "id": "maths-c3-008-rectangle43-perimetre",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "perimetre-aire-calcul",
+    "notion": "Calcul de périmètres et d’aires",
+    "fait": "Un rectangle de 4 cm sur 3 cm a un périmètre de 14 cm.",
+    "contexte": "Quel est le périmètre en cm d’un rectangle de 4 cm sur 3 cm ?",
+    "exceptions": [],
+    "reponse": "14",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "12 cm²",
+        "raison": "4 × 3 donne l’aire, pas le périmètre."
+      },
+      {
+        "texte": "7",
+        "raison": "La longueur et la largeur ont été additionnées une seule fois."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique",
+    "unite": "cm"
+  },
+  {
+    "id": "maths-c3-008-rectangle43-aire",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "perimetre-aire-calcul",
+    "notion": "Calcul de périmètres et d’aires",
+    "fait": "Un rectangle de 4 cm sur 3 cm a une aire de 12 cm².",
+    "contexte": "Quelle est l’aire en cm² d’un rectangle de 4 cm sur 3 cm ?",
+    "exceptions": [],
+    "reponse": "12",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "14 cm",
+        "raison": "2 × (4 + 3) donne le périmètre."
+      },
+      {
+        "texte": "7",
+        "raison": "Les dimensions ont été additionnées au lieu d’être multipliées."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique",
+    "unite": "cm2"
+  },
+  {
+    "id": "maths-c3-008-equilateral4-perimetre",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "perimetre-aire-calcul",
+    "notion": "Calcul de périmètres et d’aires",
+    "fait": "Un triangle équilatéral de côté 4 cm a un périmètre de 12 cm.",
+    "contexte": "Quel est le périmètre en cm d’un triangle équilatéral de côté 4 cm ?",
+    "exceptions": [],
+    "reponse": "12",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "16",
+        "raison": "Quatre côtés ont été comptés au lieu de trois."
+      },
+      {
+        "texte": "8",
+        "raison": "Deux côtés seulement ont été comptés."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique",
+    "unite": "cm"
+  },
+  {
+    "id": "maths-c3-008-triangle-rectangle43-aire",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "5e"
+    ],
+    "notion_id": "perimetre-aire-calcul",
+    "notion": "Calcul de périmètres et d’aires",
+    "fait": "Un triangle rectangle dont les côtés de l’angle droit mesurent 4 cm et 3 cm a une aire de 6 cm².",
+    "contexte": "Quelle est l’aire en cm² d’un triangle rectangle dont les côtés de l’angle droit mesurent 4 cm et 3 cm ?",
+    "exceptions": [],
+    "reponse": "6",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "12",
+        "raison": "4 × 3 donne l’aire du rectangle entier ; il faut en prendre la moitié."
+      },
+      {
+        "texte": "7",
+        "raison": "La somme des longueurs n’est pas une aire."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c4-2026"
+    ],
+    "correction": "numerique",
+    "unite": "cm2"
+  },
+  {
+    "id": "maths-c3-008-div-17-5-quotient",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "division-euclidienne",
+    "notion": "Division euclidienne",
+    "fait": "Le quotient de la division euclidienne 17 ÷ 5 est 3.",
+    "contexte": "Quel est le quotient entier de la division euclidienne 17 ÷ 5 ?",
+    "exceptions": [],
+    "reponse": "3",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "2",
+        "raison": "2 est le reste, non le quotient."
+      },
+      {
+        "texte": "4",
+        "raison": "4 groupes de 5 dépassent 17."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-008-div-17-5-reste",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "division-euclidienne",
+    "notion": "Division euclidienne",
+    "fait": "Le reste de la division euclidienne 17 ÷ 5 est 2.",
+    "contexte": "Quel est le reste de la division euclidienne 17 ÷ 5 ?",
+    "exceptions": [],
+    "reponse": "2",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "3",
+        "raison": "3 est le quotient, non le reste."
+      },
+      {
+        "texte": "0",
+        "raison": "17 n’est pas un multiple de 5 : il reste 2."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-008-div-23-4-quotient",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "division-euclidienne",
+    "notion": "Division euclidienne",
+    "fait": "Le quotient de la division euclidienne 23 ÷ 4 est 5.",
+    "contexte": "Quel est le quotient entier de la division euclidienne 23 ÷ 4 ?",
+    "exceptions": [],
+    "reponse": "5",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "3",
+        "raison": "3 est le reste, non le quotient."
+      },
+      {
+        "texte": "6",
+        "raison": "6 groupes de 4 dépassent 23."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-008-div-23-4-reste",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "division-euclidienne",
+    "notion": "Division euclidienne",
+    "fait": "Le reste de la division euclidienne 23 ÷ 4 est 3.",
+    "contexte": "Quel est le reste de la division euclidienne 23 ÷ 4 ?",
+    "exceptions": [],
+    "reponse": "3",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "5",
+        "raison": "5 est le quotient, non le reste."
+      },
+      {
+        "texte": "0",
+        "raison": "23 n’est pas un multiple de 4 : il reste 3."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-008-div-50-7-quotient",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "division-euclidienne",
+    "notion": "Division euclidienne",
+    "fait": "Le quotient de la division euclidienne 50 ÷ 7 est 7.",
+    "contexte": "Quel est le quotient entier de la division euclidienne 50 ÷ 7 ?",
+    "exceptions": [],
+    "reponse": "7",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "1",
+        "raison": "1 est le reste, non le quotient."
+      },
+      {
+        "texte": "8",
+        "raison": "8 groupes de 7 dépassent 50."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-008-div-50-7-reste",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "division-euclidienne",
+    "notion": "Division euclidienne",
+    "fait": "Le reste de la division euclidienne 50 ÷ 7 est 1.",
+    "contexte": "Quel est le reste de la division euclidienne 50 ÷ 7 ?",
+    "exceptions": [],
+    "reponse": "1",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "7",
+        "raison": "7 est le quotient, non le reste."
+      },
+      {
+        "texte": "0",
+        "raison": "50 n’est pas un multiple de 7 : il reste 1."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-008-axes-carre",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CE2",
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "axes-symetrie",
+    "notion": "Axes de symétrie",
+    "fait": "Un carré a 4 axes de symétrie.",
+    "contexte": "Combien d’axes de symétrie possède un carré ?",
+    "exceptions": [],
+    "reponse": "4",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "2",
+        "raison": "Seules deux diagonales ou deux médianes ont été comptées."
+      },
+      {
+        "texte": "8",
+        "raison": "Les orientations opposées d’un même axe ne sont pas deux axes."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c2-2024",
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-008-axes-rectangle",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CE2",
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "axes-symetrie",
+    "notion": "Axes de symétrie",
+    "fait": "Un rectangle non carré a 2 axes de symétrie.",
+    "contexte": "Combien d’axes de symétrie possède un rectangle non carré ?",
+    "exceptions": [
+      "Un carré est aussi un rectangle, mais il possède quatre axes."
+    ],
+    "reponse": "2",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "4",
+        "raison": "Quatre axes caractérisent le carré ; les diagonales du rectangle non carré ne sont pas des axes."
+      },
+      {
+        "texte": "0",
+        "raison": "Les deux droites passant par les milieux des côtés opposés sont des axes."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c2-2024",
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-008-axes-losange",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "axes-symetrie",
+    "notion": "Axes de symétrie",
+    "fait": "Un losange non carré a 2 axes de symétrie.",
+    "contexte": "Combien d’axes de symétrie possède un losange non carré ?",
+    "exceptions": [
+      "Un carré est aussi un losange, mais il possède quatre axes."
+    ],
+    "reponse": "2",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "4",
+        "raison": "Les quatre axes du carré ne valent pas pour un losange non carré."
+      },
+      {
+        "texte": "0",
+        "raison": "Les deux diagonales sont des axes de symétrie."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-008-axes-equilateral",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "axes-symetrie",
+    "notion": "Axes de symétrie",
+    "fait": "Un triangle équilatéral a 3 axes de symétrie.",
+    "contexte": "Combien d’axes de symétrie possède un triangle équilatéral ?",
+    "exceptions": [],
+    "reponse": "3",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "1",
+        "raison": "Un seul axe correspond au triangle isocèle non équilatéral."
+      },
+      {
+        "texte": "6",
+        "raison": "Chaque droite passant par un sommet et le milieu opposé a été comptée deux fois."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-008-axes-isocele",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "axes-symetrie",
+    "notion": "Axes de symétrie",
+    "fait": "Un triangle isocèle non équilatéral a 1 axe de symétrie.",
+    "contexte": "Combien d’axes de symétrie possède un triangle isocèle non équilatéral ?",
+    "exceptions": [],
+    "reponse": "1",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "3",
+        "raison": "Trois axes correspondent au triangle équilatéral, exclu ici."
+      },
+      {
+        "texte": "0",
+        "raison": "La droite passant par le sommet principal et le milieu de la base est un axe."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-008-axes-hexagone",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "axes-symetrie",
+    "notion": "Axes de symétrie",
+    "fait": "Un hexagone régulier a 6 axes de symétrie.",
+    "contexte": "Combien d’axes de symétrie possède un hexagone régulier ?",
+    "exceptions": [],
+    "reponse": "6",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "3",
+        "raison": "Seuls les axes passant par les sommets opposés ont été comptés ; trois autres passent par les milieux opposés."
+      },
+      {
+        "texte": "12",
+        "raison": "Chaque axe a été compté deux fois."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-008-double-25",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "doubles-moities-decimaux",
+    "notion": "Doubles, moitiés et fractions de quantités",
+    "fait": "Le double de 2,5 est 5.",
+    "contexte": "Quel est le double de 2,5 ?",
+    "exceptions": [],
+    "reponse": "5",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "2.5",
+        "raison": "Le nombre de départ est resté inchangé."
+      },
+      {
+        "texte": "25",
+        "raison": "La multiplication par 10 a remplacé la multiplication par 2."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-008-moitie-7",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "doubles-moities-decimaux",
+    "notion": "Doubles, moitiés et fractions de quantités",
+    "fait": "La moitié de 7 est 3,5.",
+    "contexte": "Quelle est la moitié de 7 ? Donne un nombre décimal.",
+    "exceptions": [],
+    "reponse": "3,5",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "3",
+        "raison": "Le quotient entier oublie la moitié de l’unité restante."
+      },
+      {
+        "texte": "14",
+        "raison": "Le double a été calculé au lieu de la moitié."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-008-moitie-1",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "doubles-moities-decimaux",
+    "notion": "Doubles, moitiés et fractions de quantités",
+    "fait": "La moitié de 1 est 0,5.",
+    "contexte": "Quelle est la moitié de 1 ? Donne un nombre décimal.",
+    "exceptions": [],
+    "reponse": "0,5",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "2",
+        "raison": "Le double a été calculé."
+      },
+      {
+        "texte": "0",
+        "raison": "Une division entière a fait perdre la demi-unité."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-008-double-025",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "doubles-moities-decimaux",
+    "notion": "Doubles, moitiés et fractions de quantités",
+    "fait": "Le double de 0,25 est 0,5.",
+    "contexte": "Quel est le double de 0,25 ?",
+    "exceptions": [],
+    "reponse": "0,5",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "0.125",
+        "raison": "La moitié a été calculée au lieu du double."
+      },
+      {
+        "texte": "0.27",
+        "raison": "Deux centièmes ont été ajoutés au lieu de multiplier par deux."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-008-tiers-12",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "doubles-moities-decimaux",
+    "notion": "Doubles, moitiés et fractions de quantités",
+    "fait": "Le tiers de 12 est 4.",
+    "contexte": "Quel est le tiers de 12 ?",
+    "exceptions": [],
+    "reponse": "4",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "3",
+        "raison": "Le quart de 12 vaut 3 ; il faut diviser par 3."
+      },
+      {
+        "texte": "36",
+        "raison": "La multiplication par 3 a remplacé la division."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-008-quart-1",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "doubles-moities-decimaux",
+    "notion": "Doubles, moitiés et fractions de quantités",
+    "fait": "Le quart de 1 est 0,25.",
+    "contexte": "Quel est le quart de 1 ? Donne un nombre décimal.",
+    "exceptions": [],
+    "reponse": "0,25",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "0.4",
+        "raison": "Le dénominateur 4 a été pris pour un chiffre des dixièmes."
+      },
+      {
+        "texte": "0.5",
+        "raison": "La moitié a été calculée au lieu du quart."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  }
+]

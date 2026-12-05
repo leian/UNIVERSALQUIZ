@@ -1,0 +1,32 @@
+[
+  {
+    "id": "bo-maths-c2-2024",
+    "titre": "Programme de mathématiques cycle 2 – BO du 31 octobre 2024",
+    "auteur": "Ministère de l’Éducation nationale",
+    "url": "https://www.education.gouv.fr/bo/2024/Hebdo41/MENE2415135A",
+    "consulte_le": "2026-12-05",
+    "usage": "verification_only",
+    "licence": "non-applicable",
+    "localisation": "Annexe 4, CE2 : géométrie plane, symétrie"
+  },
+  {
+    "id": "bo-maths-c3-2025",
+    "titre": "Programme de mathématiques cycle 3 – BO du 17 avril 2025",
+    "auteur": "Ministère de l’Éducation nationale",
+    "url": "https://www.education.gouv.fr/bo/2025/Hebdo16/MENE2504620A",
+    "consulte_le": "2026-12-05",
+    "usage": "verification_only",
+    "licence": "non-applicable",
+    "localisation": "Annexe mathématiques : calcul mental, opérations, grandeurs et mesures, géométrie"
+  },
+  {
+    "id": "bo-maths-c4-2026",
+    "titre": "Programme de mathématiques cycle 4 – BO du 5 mars 2026",
+    "auteur": "Ministère de l’Éducation nationale",
+    "url": "https://www.education.gouv.fr/bo/2026/Hebdo10/MENE2602912A",
+    "consulte_le": "2026-12-05",
+    "usage": "verification_only",
+    "licence": "non-applicable",
+    "localisation": "Annexe 2 : grandeurs et mesures, aire du triangle"
+  }
+]
