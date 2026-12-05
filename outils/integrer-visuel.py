@@ -2,7 +2,7 @@
 """Intègre des visuels libres de droits à la bibliothèque d'illustrations (images + zones cliquables).
 Usage : python3 outils/integrer-visuel.py <spec.json> <dossier des fichiers sources> [--apercu <dossier>]
 spec.json : liste de { id, titre, matiere, classes, mots, source (nom du fichier), rotation (0/90), largeur,
-  credit: { licence, auteur, fichier (page Commons) }, zones: [[id, nom, définition, x%, y%, r%]] }
+  credit: { licence, auteur, fichier (page Commons ; liste pour un montage ; '' pour un dessin original) }, zones: [[id, nom, définition, x%, y%, r%]] }
   x, y en % de l'image d'origine (avant rotation), r en % de sa largeur.
 Écrit docs/illustrations/<id>.webp, met à jour index.json (v + 1), schemas.txt (liste lue par les IA) et credits.html.
        python3 outils/integrer-visuel.py --liste : refait seulement schemas.txt."""
@@ -76,10 +76,14 @@ def main():
     lignes = []
     for it in idx['items']:
         c = it.get('credit')
-        if c: lignes.append('<tr><td>%s</td><td>%s</td><td>%s</td><td><a href="%s">fiche Wikimedia Commons</a></td></tr>' % (html.escape(it['titre']), html.escape(c['auteur']), html.escape(c['licence']), html.escape(c['fichier'])))
+        if not c: continue
+        f = c.get('fichier') or []          # '' = dessin original ; liste = montage de plusieurs fichiers
+        f = [f] if isinstance(f, str) else f
+        src = ', '.join('<a href="%s">fiche Wikimedia Commons%s</a>' % (html.escape(u), ' %d' % (k + 1) if len(f) > 1 else '') for k, u in enumerate(f)) or 'Dessin original'
+        lignes.append('<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>' % (html.escape(it['titre']), html.escape(c['auteur']), html.escape(c['licence']), src))
     page = ('<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Crédits des illustrations – SoccaQuiz</title>'
             '<style>body{font:16px/1.5 system-ui,sans-serif;max-width:820px;margin:24px auto;padding:0 14px;color:#222}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #ddd;padding:6px 8px;text-align:left;vertical-align:top}</style>'
-            '<h1>Crédits des illustrations</h1><p>Les images ci-dessous viennent de Wikimedia Commons (domaine public, CC0 ou licence libre). Elles sont recadrées, redimensionnées et complétées de zones cliquables ; les légendes sont retirées ou masquées pour le quiz.</p>'
+            '<h1>Crédits des illustrations</h1><p>Les images ci-dessous viennent de Wikimedia Commons (domaine public, CC0 ou licence libre) ou sont des dessins originaux de SoccaQuiz (CC0). Elles sont recadrées, redimensionnées et complétées de zones cliquables ; les légendes sont retirées ou masquées pour le quiz.</p>'
             '<table><tr><th>Image</th><th>Auteur</th><th>Licence</th><th>Source</th></tr>' + ''.join(lignes) + '</table></html>')
     open(os.path.join(DOC, 'credits.html'), 'w', encoding='utf-8').write(page)
 main()

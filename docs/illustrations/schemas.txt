@@ -17,3 +17,20 @@ europe-pays [CM2, 6e] : france, espagne, italie, allemagne, pologne, norvege, su
 france-regions [CM1, CM2, 6e] : bretagne, normandie, hauts-de-france, ile-de-france, grand-est, pays-de-la-loire, centre-val-de-loire, bourgogne-franche-comte, nouvelle-aquitaine, auvergne-rhone-alpes, occitanie, paca, corse
 parthenon [6e] : colonnade, portique-est, naos, statue, salle-ouest, portique-ouest
 amphitheatre-romain [6e] : arcades, gradins, galerie, partie-haute, arene
+adn [2nde, 1re] : desoxyribose, phosphate, adenine, thymine, guanine, cytosine
+synapse-chimique [Tle] : terminaison-presynaptique, vesicule-synaptique, fente-synaptique, cellule-postsynaptique
+lentille-convergente [2nde, 1re] : objet, lentille, axe-optique, image-reelle
+onde-electromagnetique [1re, Tle] : champ-electrique, champ-magnetique, longueur-onde, direction-propagation
+subduction [1re] : plaque-oceanique, plaque-continentale, fosse, volcan
+arbre-probabilites [1re, Tle] : racine, branche, noeud, branche-conditionnelle, feuille
+chaine-energie [1re, Tle] : alimentation, distribution, conversion, transmission, action
+pictogrammes-clp [adulte, cat-C, cat-B, cat-A] : inflammable, corrosif, toxicite-aigue, irritant, environnement, gaz-pression
+organisation-territoriale [adulte, cat-C, cat-B, cat-A] : commune, epci, departement, region, prefecture
+hierarchie-normes [adulte, cat-B, cat-A] : constitution, traites, lois, reglements
+institutions-cinquieme-republique [adulte, cat-C, cat-B, cat-A] : president, gouvernement, assemblee, senat, conseil-constitutionnel
+fonction-publique [adulte, cat-C, cat-B, cat-A] : etat, territoriale, hospitaliere, categorie-a, categorie-b, categorie-c
+cycle-budgetaire [adulte, cat-B, cat-A] : preparation, budget-primitif, execution, decision-modificative, compte-financier-unique
+commande-publique [adulte, cat-B, cat-A] : besoin, consultation, analyse, attribution, notification, execution
+urbanisme-planification [adulte, cat-B, cat-A] : scot, plu, zonage, permis
+hierarchie-prevention [adulte, cat-C, cat-B, cat-A] : suppression, substitution, collective, individuelle
+empire-romain-trajan [2nde] : italie, hispanie, bretagne, egypte, mediterranee

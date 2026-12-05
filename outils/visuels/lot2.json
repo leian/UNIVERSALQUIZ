@@ -1,0 +1,1287 @@
+[
+ {
+  "id": "adn",
+  "titre": "Les composants de l’ADN",
+  "matiere": "sciences",
+  "classes": [
+   "2nde",
+   "1re"
+  ],
+  "mots": [
+   "ADN",
+   "nucléotide",
+   "base azotée",
+   "complémentarité"
+  ],
+  "source": "adn.webp",
+  "rotation": 0,
+  "largeur": 1000,
+  "credit": {
+   "licence": "PD",
+   "auteur": "Sten André",
+   "fichier": "https://commons.wikimedia.org/wiki/File:DNA_sketch.png"
+  },
+  "zones": [
+   [
+    "desoxyribose",
+    "Le désoxyribose",
+    "Le désoxyribose est le sucre des nucléotides de l’ADN.",
+    16,
+    20,
+    4,
+    [
+     [
+      30,
+      20,
+      4
+     ],
+     [
+      45,
+      20,
+      4
+     ],
+     [
+      59,
+      20,
+      4
+     ],
+     [
+      74,
+      20,
+      4
+     ],
+     [
+      25,
+      74,
+      4
+     ],
+     [
+      39,
+      74,
+      4
+     ],
+     [
+      54,
+      74,
+      4
+     ],
+     [
+      68,
+      74,
+      4
+     ],
+     [
+      83,
+      74,
+      4
+     ]
+    ]
+   ],
+   [
+    "phosphate",
+    "Le phosphate",
+    "Le groupement phosphate relie deux sucres voisins le long d’un brin.",
+    22,
+    13,
+    2.5,
+    [
+     [
+      36,
+      13,
+      2.5
+     ],
+     [
+      51,
+      13,
+      2.5
+     ],
+     [
+      66,
+      13,
+      2.5
+     ],
+     [
+      34,
+      85,
+      2.5
+     ],
+     [
+      49,
+      85,
+      2.5
+     ],
+     [
+      63,
+      85,
+      2.5
+     ],
+     [
+      78,
+      85,
+      2.5
+     ]
+    ]
+   ],
+   [
+    "adenine",
+    "L’adénine",
+    "L’adénine s’apparie avec la thymine dans l’ADN.",
+    23,
+    53,
+    4,
+    [
+     [
+      52,
+      54,
+      4
+     ],
+     [
+      62,
+      44,
+      4
+     ]
+    ]
+   ],
+   [
+    "thymine",
+    "La thymine",
+    "La thymine s’apparie avec l’adénine dans l’ADN.",
+    23,
+    35,
+    4,
+    [
+     [
+      52,
+      35,
+      4
+     ],
+     [
+      62,
+      62,
+      4
+     ]
+    ]
+   ],
+   [
+    "guanine",
+    "La guanine",
+    "La guanine s’apparie avec la cytosine dans l’ADN.",
+    38,
+    52,
+    4,
+    [
+     [
+      76,
+      44,
+      4
+     ]
+    ]
+   ],
+   [
+    "cytosine",
+    "La cytosine",
+    "La cytosine s’apparie avec la guanine dans l’ADN.",
+    38,
+    35,
+    4,
+    [
+     [
+      77,
+      62,
+      4
+     ]
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "synapse-chimique",
+  "titre": "La synapse chimique",
+  "matiere": "sciences",
+  "classes": [
+   "Tle"
+  ],
+  "mots": [
+   "synapse",
+   "neurone",
+   "neurotransmetteur",
+   "message nerveux"
+  ],
+  "source": "synapse-chimique.webp",
+  "rotation": 0,
+  "largeur": 1000,
+  "credit": {
+   "licence": "PD",
+   "auteur": "Jak",
+   "fichier": "https://commons.wikimedia.org/wiki/File:Synapse_blank.png"
+  },
+  "zones": [
+   [
+    "terminaison-presynaptique",
+    "La terminaison présynaptique",
+    "La terminaison présynaptique libère des neurotransmetteurs lorsque le signal nerveux y parvient.",
+    66,
+    38,
+    5
+   ],
+   [
+    "vesicule-synaptique",
+    "La vésicule synaptique",
+    "La vésicule synaptique contient des molécules de neurotransmetteur.",
+    55,
+    27,
+    5,
+    [
+     [
+      38,
+      38,
+      5
+     ]
+    ]
+   ],
+   [
+    "fente-synaptique",
+    "La fente synaptique",
+    "La fente synaptique est l’espace que traversent les neurotransmetteurs entre les deux cellules.",
+    55,
+    60,
+    3
+   ],
+   [
+    "cellule-postsynaptique",
+    "La cellule postsynaptique",
+    "La cellule postsynaptique reçoit le message grâce à ses récepteurs membranaires.",
+    50,
+    82,
+    6
+   ]
+  ]
+ },
+ {
+  "id": "lentille-convergente",
+  "titre": "L’image formée par une lentille convergente",
+  "matiere": "sciences",
+  "classes": [
+   "2nde",
+   "1re"
+  ],
+  "mots": [
+   "lentille",
+   "optique",
+   "image réelle",
+   "rayon lumineux"
+  ],
+  "source": "lentille-convergente.webp",
+  "rotation": 0,
+  "largeur": 1000,
+  "credit": {
+   "licence": "PD",
+   "auteur": "Fffred",
+   "fichier": "https://commons.wikimedia.org/wiki/File:Lentille_convergente_image.svg"
+  },
+  "zones": [
+   [
+    "objet",
+    "L’objet",
+    "L’objet fournit les rayons utilisés pour construire son image.",
+    4,
+    38,
+    3
+   ],
+   [
+    "lentille",
+    "La lentille convergente",
+    "La lentille convergente dévie les rayons parallèles à son axe vers le foyer image.",
+    53,
+    75,
+    3
+   ],
+   [
+    "axe-optique",
+    "L’axe optique",
+    "L’axe optique traverse le centre de la lentille perpendiculairement à son plan.",
+    88,
+    50,
+    3
+   ],
+   [
+    "image-reelle",
+    "L’image réelle",
+    "L’image réelle se forme à l’endroit où les rayons émergents issus d’un même point se croisent.",
+    80,
+    57,
+    3
+   ]
+  ]
+ },
+ {
+  "id": "onde-electromagnetique",
+  "titre": "Une onde électromagnétique plane",
+  "matiere": "sciences",
+  "classes": [
+   "1re",
+   "Tle"
+  ],
+  "mots": [
+   "onde",
+   "champ électrique",
+   "champ magnétique",
+   "longueur d’onde"
+  ],
+  "source": "onde-electromagnetique.webp",
+  "rotation": 0,
+  "largeur": 1000,
+  "credit": {
+   "licence": "CC0",
+   "auteur": "Piotr Fita",
+   "fichier": "https://commons.wikimedia.org/wiki/File:Electromagnetic_wave_EN.svg"
+  },
+  "zones": [
+   [
+    "champ-electrique",
+    "Le champ électrique",
+    "Le champ électrique oscille perpendiculairement à la direction de propagation.",
+    12,
+    20,
+    4
+   ],
+   [
+    "champ-magnetique",
+    "Le champ magnétique",
+    "Le champ magnétique oscille perpendiculairement au champ électrique et à la direction de propagation.",
+    30,
+    32,
+    4
+   ],
+   [
+    "longueur-onde",
+    "La longueur d’onde",
+    "La longueur d’onde sépare deux points successifs qui oscillent dans le même état le long de la propagation.",
+    30,
+    15,
+    4
+   ],
+   [
+    "direction-propagation",
+    "La direction de propagation",
+    "La direction de propagation indique le sens dans lequel l’onde se déplace.",
+    93,
+    74,
+    3
+   ]
+  ]
+ },
+ {
+  "id": "subduction",
+  "titre": "La subduction océan-continent",
+  "matiere": "sciences",
+  "classes": [
+   "1re"
+  ],
+  "mots": [
+   "subduction",
+   "tectonique",
+   "convergence",
+   "fosse"
+  ],
+  "source": "subduction.webp",
+  "rotation": 0,
+  "largeur": 1000,
+  "credit": {
+   "licence": "CC BY 4.0",
+   "auteur": "domdomegg",
+   "fichier": "https://commons.wikimedia.org/wiki/File:Oceanic-continental_destructive_plate_boundary.svg"
+  },
+  "zones": [
+   [
+    "plaque-oceanique",
+    "La plaque océanique",
+    "La plaque océanique s’enfonce sous la plaque continentale dans cette zone de convergence.",
+    25,
+    50,
+    5
+   ],
+   [
+    "plaque-continentale",
+    "La plaque continentale",
+    "La plaque continentale chevauche la plaque océanique dans cette configuration.",
+    75,
+    45,
+    5
+   ],
+   [
+    "fosse",
+    "La fosse océanique",
+    "La fosse océanique marque la flexion de la plaque plongeante au voisinage de la limite des plaques.",
+    59,
+    40,
+    3
+   ],
+   [
+    "volcan",
+    "L’arc volcanique",
+    "L’arc volcanique se forme sur la plaque chevauchante au-dessus de la zone de subduction.",
+    84,
+    22,
+    4
+   ]
+  ]
+ },
+ {
+  "id": "arbre-probabilites",
+  "titre": "Un arbre de probabilités conditionnelles",
+  "matiere": "maths",
+  "classes": [
+   "1re",
+   "Tle"
+  ],
+  "mots": [
+   "arbre pondéré",
+   "probabilité conditionnelle",
+   "intersection",
+   "événement"
+  ],
+  "source": "arbre-probabilites.webp",
+  "rotation": 0,
+  "largeur": 1000,
+  "credit": {
+   "licence": "CC0",
+   "auteur": "SoccaQuiz (dessin original)",
+   "fichier": ""
+  },
+  "zones": [
+   [
+    "racine",
+    "La racine",
+    "La racine représente la situation avant la première étape du tirage.",
+    12,
+    49,
+    4.5
+   ],
+   [
+    "branche",
+    "La première branche",
+    "La première branche représente un résultat possible de la première étape.",
+    28,
+    36,
+    3,
+    [
+     [
+      28,
+      62,
+      3
+     ]
+    ]
+   ],
+   [
+    "noeud",
+    "Le nœud intermédiaire",
+    "Le nœud intermédiaire indique le résultat déjà obtenu et sert de départ à l’étape suivante.",
+    46,
+    25,
+    4.5,
+    [
+     [
+      46,
+      74,
+      4.5
+     ]
+    ]
+   ],
+   [
+    "branche-conditionnelle",
+    "La branche conditionnelle",
+    "La branche conditionnelle correspond à un résultat de la seconde étape sachant le résultat de la première.",
+    67,
+    20,
+    3,
+    [
+     [
+      67,
+      32,
+      3
+     ],
+     [
+      67,
+      66,
+      3
+     ],
+     [
+      67,
+      79,
+      3
+     ]
+    ]
+   ],
+   [
+    "feuille",
+    "La feuille",
+    "La feuille représente une issue complète dont la probabilité est le produit des probabilités du chemin qui y conduit.",
+    89,
+    12,
+    4,
+    [
+     [
+      89,
+      38,
+      4
+     ],
+     [
+      89,
+      60,
+      4
+     ],
+     [
+      89,
+      87,
+      4
+     ]
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "chaine-energie",
+  "titre": "La chaîne d’énergie d’un ventilateur",
+  "matiere": "technique",
+  "classes": [
+   "1re",
+   "Tle"
+  ],
+  "mots": [
+   "STI2D",
+   "chaîne d’énergie",
+   "ventilateur",
+   "moteur"
+  ],
+  "source": "chaine-energie.webp",
+  "rotation": 0,
+  "largeur": 1000,
+  "credit": {
+   "licence": "CC0",
+   "auteur": "SoccaQuiz (dessin original)",
+   "fichier": ""
+  },
+  "zones": [
+   [
+    "alimentation",
+    "L’alimentation",
+    "L’alimentation met l’énergie électrique à disposition du système.",
+    12,
+    48,
+    7
+   ],
+   [
+    "distribution",
+    "La distribution",
+    "La distribution autorise ou module l’énergie électrique fournie au moteur.",
+    31,
+    48,
+    7
+   ],
+   [
+    "conversion",
+    "La conversion",
+    "La conversion transforme l’énergie électrique en énergie mécanique de rotation dans le moteur.",
+    50,
+    48,
+    7
+   ],
+   [
+    "transmission",
+    "La transmission",
+    "La transmission communique le mouvement du moteur à l’hélice par l’arbre.",
+    69,
+    48,
+    7
+   ],
+   [
+    "action",
+    "L’action",
+    "L’action des pales met l’air en mouvement.",
+    88,
+    48,
+    7
+   ]
+  ]
+ },
+ {
+  "id": "pictogrammes-clp",
+  "titre": "Les pictogrammes de danger chimique",
+  "matiere": "technique",
+  "classes": [
+   "adulte",
+   "cat-C",
+   "cat-B",
+   "cat-A"
+  ],
+  "mots": [
+   "CLP",
+   "pictogramme",
+   "prévention",
+   "risque chimique"
+  ],
+  "source": "pictogrammes-clp.webp",
+  "rotation": 0,
+  "largeur": 1000,
+  "credit": {
+   "licence": "PD",
+   "auteur": "Pictogrammes SGH/CLP (auteurs non indiqués), montage SoccaQuiz",
+   "fichier": [
+    "https://commons.wikimedia.org/wiki/File:GHS-pictogram-flamme.svg",
+    "https://commons.wikimedia.org/wiki/File:GHS-pictogram-acid.svg",
+    "https://commons.wikimedia.org/wiki/File:GHS-pictogram-skull.svg",
+    "https://commons.wikimedia.org/wiki/File:GHS-pictogram-exclam.svg",
+    "https://commons.wikimedia.org/wiki/File:GHS-pictogram-pollu.svg",
+    "https://commons.wikimedia.org/wiki/File:GHS-pictogram-bottle.svg"
+   ]
+  },
+  "zones": [
+   [
+    "inflammable",
+    "Inflammable",
+    "Le symbole de la flamme apparaît notamment sur des produits susceptibles de s’enflammer facilement.",
+    19,
+    26,
+    9
+   ],
+   [
+    "corrosif",
+    "Corrosif",
+    "Le symbole de corrosion indique notamment un risque de brûlures cutanées, de lésions oculaires graves ou de corrosion des métaux.",
+    50,
+    26,
+    9
+   ],
+   [
+    "toxicite-aigue",
+    "Toxicité aiguë",
+    "Le crâne signale une toxicité aiguë pouvant être mortelle ou toxique après une exposition.",
+    80,
+    26,
+    9
+   ],
+   [
+    "irritant",
+    "Point d’exclamation",
+    "Le point d’exclamation signale notamment un produit irritant ou nocif selon sa classification.",
+    19,
+    72,
+    9
+   ],
+   [
+    "environnement",
+    "Danger aquatique",
+    "Le poisson et l’arbre signalent un danger pour le milieu aquatique.",
+    50,
+    72,
+    9
+   ],
+   [
+    "gaz-pression",
+    "Gaz sous pression",
+    "La bouteille signale un gaz sous pression dont le récipient peut éclater sous l’effet de la chaleur ou, pour un gaz réfrigéré, un risque de brûlures par le froid.",
+    80,
+    72,
+    9
+   ]
+  ]
+ },
+ {
+  "id": "organisation-territoriale",
+  "titre": "Collectivités, intercommunalité et État territorial",
+  "matiere": "droit",
+  "classes": [
+   "adulte",
+   "cat-C",
+   "cat-B",
+   "cat-A"
+  ],
+  "mots": [
+   "commune",
+   "EPCI",
+   "département",
+   "région",
+   "préfet"
+  ],
+  "source": "organisation-territoriale.webp",
+  "rotation": 0,
+  "largeur": 1000,
+  "credit": {
+   "licence": "CC0",
+   "auteur": "SoccaQuiz (dessin original)",
+   "fichier": ""
+  },
+  "zones": [
+   [
+    "commune",
+    "La commune",
+    "La commune gère les affaires communales par son conseil municipal et son maire.",
+    31,
+    63,
+    6
+   ],
+   [
+    "epci",
+    "L’EPCI",
+    "L’établissement public de coopération intercommunale exerce les compétences que les communes lui transfèrent ou que la loi lui attribue.",
+    50,
+    61,
+    6
+   ],
+   [
+    "departement",
+    "Le département",
+    "Le département intervient notamment en matière de solidarités, de collèges et de voirie départementale.",
+    69,
+    37,
+    6
+   ],
+   [
+    "region",
+    "La région",
+    "La région intervient notamment en matière de développement économique, de lycées et de transports régionaux.",
+    85,
+    72,
+    6
+   ],
+   [
+    "prefecture",
+    "La préfecture",
+    "La préfecture participe à la représentation de l’État et à la mise en œuvre de ses politiques sur le territoire.",
+    12,
+    23,
+    6
+   ]
+  ]
+ },
+ {
+  "id": "hierarchie-normes",
+  "titre": "Quatre niveaux de la hiérarchie des normes",
+  "matiere": "droit",
+  "classes": [
+   "adulte",
+   "cat-B",
+   "cat-A"
+  ],
+  "mots": [
+   "norme",
+   "constitution",
+   "traité",
+   "loi",
+   "règlement"
+  ],
+  "source": "hierarchie-normes.webp",
+  "rotation": 0,
+  "largeur": 1000,
+  "credit": {
+   "licence": "CC0",
+   "auteur": "SoccaQuiz (dessin original)",
+   "fichier": ""
+  },
+  "zones": [
+   [
+    "constitution",
+    "La Constitution",
+    "La Constitution occupe le sommet de l’ordre juridique interne français.",
+    50,
+    17,
+    6
+   ],
+   [
+    "traites",
+    "Les traités",
+    "Les traités régulièrement ratifiés ou approuvés et publiés priment sur les lois dans les conditions fixées par la Constitution.",
+    50,
+    39,
+    6
+   ],
+   [
+    "lois",
+    "Les lois",
+    "Les lois fixent les règles qui relèvent du domaine législatif défini par la Constitution.",
+    50,
+    61,
+    6
+   ],
+   [
+    "reglements",
+    "Les règlements",
+    "Les règlements sont des actes administratifs de portée générale qui doivent respecter les normes supérieures.",
+    50,
+    83,
+    6
+   ]
+  ]
+ },
+ {
+  "id": "institutions-cinquieme-republique",
+  "titre": "Les institutions de la Ve République",
+  "matiere": "droit",
+  "classes": [
+   "adulte",
+   "cat-C",
+   "cat-B",
+   "cat-A"
+  ],
+  "mots": [
+   "Ve République",
+   "Parlement",
+   "Gouvernement",
+   "Conseil constitutionnel",
+   "Président"
+  ],
+  "source": "institutions-cinquieme-republique.webp",
+  "rotation": 0,
+  "largeur": 1000,
+  "credit": {
+   "licence": "CC0",
+   "auteur": "SoccaQuiz (dessin original)",
+   "fichier": ""
+  },
+  "zones": [
+   [
+    "president",
+    "Le président",
+    "Le président de la République veille au respect de la Constitution et assure par son arbitrage le fonctionnement régulier des pouvoirs publics.",
+    22.5,
+    27,
+    7
+   ],
+   [
+    "gouvernement",
+    "Le Gouvernement",
+    "Le Gouvernement détermine et conduit la politique de la Nation.",
+    22.5,
+    68,
+    7
+   ],
+   [
+    "assemblee",
+    "L’Assemblée nationale",
+    "L’Assemblée nationale vote la loi avec le Sénat et peut mettre en cause la responsabilité du Gouvernement.",
+    77,
+    27,
+    7
+   ],
+   [
+    "senat",
+    "Le Sénat",
+    "Le Sénat participe au vote de la loi et représente les collectivités territoriales de la République.",
+    77,
+    68,
+    7
+   ],
+   [
+    "conseil-constitutionnel",
+    "Le Conseil constitutionnel",
+    "Le Conseil constitutionnel contrôle notamment la conformité des lois à la Constitution selon les procédures prévues par celle-ci.",
+    50,
+    47,
+    7
+   ]
+  ]
+ },
+ {
+  "id": "fonction-publique",
+  "titre": "Versants et catégories de la fonction publique",
+  "matiere": "droit",
+  "classes": [
+   "adulte",
+   "cat-C",
+   "cat-B",
+   "cat-A"
+  ],
+  "mots": [
+   "fonction publique",
+   "versants",
+   "catégorie A",
+   "catégorie B",
+   "catégorie C"
+  ],
+  "source": "fonction-publique.webp",
+  "rotation": 0,
+  "largeur": 1000,
+  "credit": {
+   "licence": "CC0",
+   "auteur": "SoccaQuiz (dessin original)",
+   "fichier": ""
+  },
+  "zones": [
+   [
+    "etat",
+    "La fonction publique d’État",
+    "La fonction publique d’État comprend notamment les agents des administrations centrales et des services déconcentrés de l’État.",
+    21,
+    30,
+    7
+   ],
+   [
+    "territoriale",
+    "Le versant territorial",
+    "Le versant territorial comprend notamment les agents des collectivités territoriales et de leurs établissements publics administratifs.",
+    50,
+    30,
+    7
+   ],
+   [
+    "hospitaliere",
+    "Le versant hospitalier",
+    "Le versant hospitalier comprend notamment les agents des établissements publics de santé.",
+    78,
+    30,
+    7
+   ],
+   [
+    "categorie-a",
+    "La catégorie A",
+    "La catégorie A regroupe notamment des fonctions de conception, de direction ou d’expertise.",
+    21,
+    72,
+    7
+   ],
+   [
+    "categorie-b",
+    "La catégorie B",
+    "La catégorie B regroupe notamment des fonctions d’application, d’encadrement intermédiaire ou de technicité.",
+    50,
+    72,
+    7
+   ],
+   [
+    "categorie-c",
+    "La catégorie C",
+    "La catégorie C regroupe principalement des fonctions d’exécution administratives ou techniques.",
+    78,
+    72,
+    7
+   ]
+  ]
+ },
+ {
+  "id": "cycle-budgetaire",
+  "titre": "Le cycle budgétaire local",
+  "matiere": "economie",
+  "classes": [
+   "adulte",
+   "cat-B",
+   "cat-A"
+  ],
+  "mots": [
+   "budget primitif",
+   "CFU",
+   "compte financier unique",
+   "décision modificative",
+   "exécution budgétaire"
+  ],
+  "source": "cycle-budgetaire.webp",
+  "rotation": 0,
+  "largeur": 1000,
+  "credit": {
+   "licence": "CC0",
+   "auteur": "SoccaQuiz (dessin original)",
+   "fichier": ""
+  },
+  "zones": [
+   [
+    "preparation",
+    "La préparation",
+    "La préparation budgétaire chiffre les dépenses et les recettes prévisionnelles avant le vote.",
+    19,
+    23,
+    8
+   ],
+   [
+    "budget-primitif",
+    "Le budget primitif",
+    "Le budget primitif prévoit les recettes et autorise les dépenses de l’exercice.",
+    80,
+    23,
+    8
+   ],
+   [
+    "execution",
+    "L’exécution budgétaire",
+    "L’exécution budgétaire met en œuvre les autorisations de recettes et de dépenses pendant l’exercice.",
+    80,
+    78,
+    8
+   ],
+   [
+    "decision-modificative",
+    "La décision modificative",
+    "La décision modificative ajuste les prévisions ou les crédits du budget en cours d’exercice.",
+    50,
+    59,
+    8
+   ],
+   [
+    "compte-financier-unique",
+    "Le compte financier unique",
+    "Le compte financier unique retrace l’exécution budgétaire et la situation patrimoniale et financière de la collectivité.",
+    19,
+    79,
+    8
+   ]
+  ]
+ },
+ {
+  "id": "commande-publique",
+  "titre": "Les étapes d’un marché public",
+  "matiere": "droit",
+  "classes": [
+   "adulte",
+   "cat-B",
+   "cat-A"
+  ],
+  "mots": [
+   "commande publique",
+   "marché public",
+   "passation",
+   "attribution",
+   "notification"
+  ],
+  "source": "commande-publique.webp",
+  "rotation": 0,
+  "largeur": 1000,
+  "credit": {
+   "licence": "CC0",
+   "auteur": "SoccaQuiz (dessin original)",
+   "fichier": ""
+  },
+  "zones": [
+   [
+    "besoin",
+    "La définition du besoin",
+    "La définition du besoin précise les prestations attendues avant d’engager la consultation.",
+    11,
+    49,
+    5.5
+   ],
+   [
+    "consultation",
+    "La consultation",
+    "La consultation organise la sollicitation des opérateurs et la remise des offres selon les règles applicables.",
+    26.5,
+    49,
+    5.5
+   ],
+   [
+    "analyse",
+    "L’analyse des offres",
+    "L’analyse des offres applique les critères d’attribution prévus par les documents de la consultation.",
+    42,
+    49,
+    5.5
+   ],
+   [
+    "attribution",
+    "L’attribution",
+    "L’attribution désigne l’offre retenue conformément aux critères applicables.",
+    57.5,
+    49,
+    5.5
+   ],
+   [
+    "notification",
+    "La notification",
+    "La notification transmet le marché signé à son titulaire et correspond à sa prise d’effet.",
+    73,
+    49,
+    5.5
+   ],
+   [
+    "execution",
+    "L’exécution",
+    "L’exécution couvre la réalisation, le suivi et le règlement des prestations selon les stipulations du marché.",
+    88.5,
+    49,
+    5.5
+   ]
+  ]
+ },
+ {
+  "id": "urbanisme-planification",
+  "titre": "Des orientations au permis de construire",
+  "matiere": "droit",
+  "classes": [
+   "adulte",
+   "cat-B",
+   "cat-A"
+  ],
+  "mots": [
+   "urbanisme",
+   "SCoT",
+   "PLU",
+   "PLUi",
+   "permis de construire"
+  ],
+  "source": "urbanisme-planification.webp",
+  "rotation": 0,
+  "largeur": 1000,
+  "credit": {
+   "licence": "CC0",
+   "auteur": "SoccaQuiz (dessin original)",
+   "fichier": ""
+  },
+  "zones": [
+   [
+    "scot",
+    "Le SCoT",
+    "Le schéma de cohérence territoriale fixe une stratégie d’aménagement à l’échelle de plusieurs communes ou intercommunalités.",
+    14,
+    49,
+    7
+   ],
+   [
+    "plu",
+    "Le PLU ou PLUi",
+    "Le plan local d’urbanisme fixe les règles d’aménagement et d’utilisation des sols à l’échelle communale ou intercommunale.",
+    38,
+    49,
+    7
+   ],
+   [
+    "zonage",
+    "Le plan de zonage",
+    "Le plan de zonage délimite les zones dans lesquelles s’appliquent les règles du plan local d’urbanisme.",
+    61,
+    49,
+    7
+   ],
+   [
+    "permis",
+    "Le permis de construire",
+    "Le permis de construire autorise un projet soumis à cette formalité au regard des règles applicables.",
+    85,
+    49,
+    7
+   ]
+  ]
+ },
+ {
+  "id": "hierarchie-prevention",
+  "titre": "Les mesures de prévention des risques",
+  "matiere": "technique",
+  "classes": [
+   "adulte",
+   "cat-C",
+   "cat-B",
+   "cat-A"
+  ],
+  "mots": [
+   "prévention",
+   "risque",
+   "protection collective",
+   "EPI",
+   "substitution"
+  ],
+  "source": "hierarchie-prevention.webp",
+  "rotation": 0,
+  "largeur": 1000,
+  "credit": {
+   "licence": "CC0",
+   "auteur": "SoccaQuiz (dessin original)",
+   "fichier": ""
+  },
+  "zones": [
+   [
+    "suppression",
+    "La suppression du danger",
+    "La suppression du danger évite l’exposition au risque à sa source.",
+    50,
+    17,
+    6
+   ],
+   [
+    "substitution",
+    "La substitution",
+    "La substitution remplace ce qui est dangereux par ce qui est moins dangereux ou sans danger.",
+    50,
+    39,
+    6
+   ],
+   [
+    "collective",
+    "La protection collective",
+    "La protection collective protège les personnes exposées et doit être privilégiée sur la protection individuelle.",
+    50,
+    61,
+    6
+   ],
+   [
+    "individuelle",
+    "La protection individuelle",
+    "La protection individuelle réduit l’exposition de la personne qui porte l’équipement lorsque les mesures collectives sont insuffisantes.",
+    50,
+    83,
+    6
+   ]
+  ]
+ },
+ {
+  "id": "empire-romain-trajan",
+  "titre": "L’Empire romain sous Trajan",
+  "matiere": "histoire",
+  "classes": [
+   "2nde"
+  ],
+  "mots": [
+   "Rome",
+   "Trajan",
+   "Empire romain",
+   "Méditerranée",
+   "romanisation"
+  ],
+  "source": "empire-romain-trajan.webp",
+  "rotation": 0,
+  "largeur": 1000,
+  "credit": {
+   "licence": "CC0",
+   "auteur": "Joyfulmapper",
+   "fichier": "https://commons.wikimedia.org/wiki/File:Map_of_the_Roman_Empire_during_Trajan.png"
+  },
+  "zones": [
+   [
+    "italie",
+    "L’Italie",
+    "L’Italie abrite Rome, capitale de l’Empire sous Trajan.",
+    42,
+    52,
+    3
+   ],
+   [
+    "hispanie",
+    "L’Hispanie",
+    "L’Hispanie désigne les territoires romains de la péninsule Ibérique.",
+    10,
+    50,
+    5
+   ],
+   [
+    "bretagne",
+    "La Bretagne romaine",
+    "La Bretagne romaine couvre une grande partie de l’île de Grande-Bretagne sous Trajan.",
+    21,
+    22,
+    3.5
+   ],
+   [
+    "egypte",
+    "L’Égypte romaine",
+    "L’Égypte romaine s’organise autour du Nil et fournit du blé à Rome.",
+    77,
+    86,
+    4
+   ],
+   [
+    "mediterranee",
+    "La Méditerranée",
+    "La Méditerranée relie les provinces de l’Empire et constitue un axe majeur des échanges.",
+    45,
+    68,
+    4
+   ]
+  ]
+ }
+]
