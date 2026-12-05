@@ -1,0 +1,918 @@
+[
+  {
+    "id": "maths-c3-005-table-3-7",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CE1",
+      "CE2",
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "tables-multiplication",
+    "notion": "Tables de multiplication",
+    "fait": "3 × 7 = 21.",
+    "contexte": "Combien font 3 × 7 ?",
+    "exceptions": [],
+    "reponse": "21",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "18",
+        "raison": "Confusion avec 3 × 6 = 18."
+      },
+      {
+        "texte": "24",
+        "raison": "Confusion avec 3 × 8 = 24."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025",
+      "bo-maths-c2-2024"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-005-table-3-8",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CE1",
+      "CE2",
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "tables-multiplication",
+    "notion": "Tables de multiplication",
+    "fait": "3 × 8 = 24.",
+    "contexte": "Combien font 3 × 8 ?",
+    "exceptions": [],
+    "reponse": "24",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "21",
+        "raison": "Confusion avec 3 × 7 = 21."
+      },
+      {
+        "texte": "27",
+        "raison": "Confusion avec 3 × 9 = 27."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025",
+      "bo-maths-c2-2024"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-005-table-3-9",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CE1",
+      "CE2",
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "tables-multiplication",
+    "notion": "Tables de multiplication",
+    "fait": "3 × 9 = 27.",
+    "contexte": "Combien font 3 × 9 ?",
+    "exceptions": [],
+    "reponse": "27",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "24",
+        "raison": "Confusion avec 3 × 8 = 24."
+      },
+      {
+        "texte": "30",
+        "raison": "Confusion avec 3 × 10 = 30."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025",
+      "bo-maths-c2-2024"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-005-table-4-6",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CE1",
+      "CE2",
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "tables-multiplication",
+    "notion": "Tables de multiplication",
+    "fait": "4 × 6 = 24.",
+    "contexte": "Combien font 4 × 6 ?",
+    "exceptions": [],
+    "reponse": "24",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "20",
+        "raison": "Confusion avec 4 × 5 = 20."
+      },
+      {
+        "texte": "28",
+        "raison": "Confusion avec 4 × 7 = 28."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025",
+      "bo-maths-c2-2024"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-005-table-4-9",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CE1",
+      "CE2",
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "tables-multiplication",
+    "notion": "Tables de multiplication",
+    "fait": "4 × 9 = 36.",
+    "contexte": "Combien font 4 × 9 ?",
+    "exceptions": [],
+    "reponse": "36",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "32",
+        "raison": "Confusion avec 4 × 8 = 32."
+      },
+      {
+        "texte": "40",
+        "raison": "Confusion avec 4 × 10 = 40."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025",
+      "bo-maths-c2-2024"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-005-table-5-7",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CE1",
+      "CE2",
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "tables-multiplication",
+    "notion": "Tables de multiplication",
+    "fait": "5 × 7 = 35.",
+    "contexte": "Combien font 5 × 7 ?",
+    "exceptions": [],
+    "reponse": "35",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "30",
+        "raison": "Confusion avec 5 × 6 = 30."
+      },
+      {
+        "texte": "40",
+        "raison": "Confusion avec 5 × 8 = 40."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025",
+      "bo-maths-c2-2024"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-005-double-25",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CE1",
+      "CE2",
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "doubles-moities",
+    "notion": "Doubles et moitiés",
+    "fait": "Le double de 25 est 50.",
+    "contexte": "Quel est le double de 25 ?",
+    "exceptions": [],
+    "reponse": "50",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "27",
+        "raison": "Ajout de 2 au lieu de multiplier par 2."
+      },
+      {
+        "texte": "75",
+        "raison": "Calcul du triple au lieu du double."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025",
+      "bo-maths-c2-2024"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-005-double-50",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CP",
+      "CE1",
+      "CE2",
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "doubles-moities",
+    "notion": "Doubles et moitiés",
+    "fait": "Le double de 50 est 100.",
+    "contexte": "Quel est le double de 50 ?",
+    "exceptions": [],
+    "reponse": "100",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "52",
+        "raison": "Ajout de 2 au lieu de multiplier par 2."
+      },
+      {
+        "texte": "150",
+        "raison": "Calcul du triple au lieu du double."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025",
+      "bo-maths-c2-2024"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-005-double-15",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CE1",
+      "CE2",
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "doubles-moities",
+    "notion": "Doubles et moitiés",
+    "fait": "Le double de 15 est 30.",
+    "contexte": "Quel est le double de 15 ?",
+    "exceptions": [],
+    "reponse": "30",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "17",
+        "raison": "Ajout de 2 au lieu de multiplier par 2."
+      },
+      {
+        "texte": "45",
+        "raison": "Calcul du triple au lieu du double."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025",
+      "bo-maths-c2-2024"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-005-moitie-100",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CP",
+      "CE1",
+      "CE2",
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "doubles-moities",
+    "notion": "Doubles et moitiés",
+    "fait": "La moitié de 100 est 50.",
+    "contexte": "Quelle est la moitié de 100 ?",
+    "exceptions": [],
+    "reponse": "50",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "200",
+        "raison": "Calcul du double au lieu de partager en deux."
+      },
+      {
+        "texte": "98",
+        "raison": "Soustraction de 2 au lieu de diviser par 2."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025",
+      "bo-maths-c2-2024"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-005-moitie-50",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CE1",
+      "CE2",
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "doubles-moities",
+    "notion": "Doubles et moitiés",
+    "fait": "La moitié de 50 est 25.",
+    "contexte": "Quelle est la moitié de 50 ?",
+    "exceptions": [],
+    "reponse": "25",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "100",
+        "raison": "Calcul du double au lieu de partager en deux."
+      },
+      {
+        "texte": "48",
+        "raison": "Soustraction de 2 au lieu de diviser par 2."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025",
+      "bo-maths-c2-2024"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-005-moitie-30",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CE1",
+      "CE2",
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "doubles-moities",
+    "notion": "Doubles et moitiés",
+    "fait": "La moitié de 30 est 15.",
+    "contexte": "Quelle est la moitié de 30 ?",
+    "exceptions": [],
+    "reponse": "15",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "60",
+        "raison": "Calcul du double au lieu de partager en deux."
+      },
+      {
+        "texte": "28",
+        "raison": "Soustraction de 2 au lieu de diviser par 2."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025",
+      "bo-maths-c2-2024"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-005-10-fois-10",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CE1",
+      "CE2",
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "multiples-diviseurs",
+    "notion": "Multiples et diviseurs",
+    "fait": "10 × 10 = 100.",
+    "contexte": "Combien font 10 × 10 ?",
+    "exceptions": [],
+    "reponse": "100",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "20",
+        "raison": "Addition de 10 et 10 au lieu de leur multiplication."
+      },
+      {
+        "texte": "10",
+        "raison": "Oubli du facteur 10."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025",
+      "bo-maths-c2-2024"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-005-25-fois-4",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CE1",
+      "CE2",
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "multiples-diviseurs",
+    "notion": "Multiples et diviseurs",
+    "fait": "25 × 4 = 100.",
+    "contexte": "Combien font 25 × 4 ?",
+    "exceptions": [],
+    "reponse": "100",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "75",
+        "raison": "Trois groupes de 25 au lieu de quatre."
+      },
+      {
+        "texte": "50",
+        "raison": "Deux groupes de 25 au lieu de quatre."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025",
+      "bo-maths-c2-2024"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-005-100-div-4",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "multiples-diviseurs",
+    "notion": "Multiples et diviseurs",
+    "fait": "100 ÷ 4 = 25.",
+    "contexte": "Combien font 100 ÷ 4 ?",
+    "exceptions": [],
+    "reponse": "25",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "50",
+        "raison": "Partage en deux parts au lieu de quatre."
+      },
+      {
+        "texte": "20",
+        "raison": "Confusion avec 100 ÷ 5 = 20."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-005-1000-div-10",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "multiples-diviseurs",
+    "notion": "Multiples et diviseurs",
+    "fait": "1 000 ÷ 10 = 100.",
+    "contexte": "Combien font 1 000 ÷ 10 ?",
+    "exceptions": [],
+    "reponse": "100",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "10",
+        "raison": "Division par 100 au lieu de 10."
+      },
+      {
+        "texte": "1000",
+        "raison": "Le nombre reste inchangé : division oubliée."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-005-100-div-10",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "multiples-diviseurs",
+    "notion": "Multiples et diviseurs",
+    "fait": "100 ÷ 10 = 10.",
+    "contexte": "Combien font 100 ÷ 10 ?",
+    "exceptions": [],
+    "reponse": "10",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "1",
+        "raison": "Division par 100 au lieu de 10."
+      },
+      {
+        "texte": "1000",
+        "raison": "Multiplication par 10 au lieu de division."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-005-50-fois-2",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CE1",
+      "CE2",
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "multiples-diviseurs",
+    "notion": "Multiples et diviseurs",
+    "fait": "50 × 2 = 100.",
+    "contexte": "Combien font 50 × 2 ?",
+    "exceptions": [],
+    "reponse": "100",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "52",
+        "raison": "Addition de 2 au lieu de doubler 50."
+      },
+      {
+        "texte": "25",
+        "raison": "Calcul de la moitié de 50 au lieu du double."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025",
+      "bo-maths-c2-2024"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-005-diametre-facteur",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CE2",
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "cercle-vocabulaire",
+    "notion": "Cercle et rotations",
+    "fait": "Le diamètre d’un cercle vaut 2 fois son rayon.",
+    "contexte": "Par quel nombre multiplier le rayon d’un cercle pour obtenir son diamètre ?",
+    "exceptions": [],
+    "reponse": "2",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "1",
+        "raison": "Confusion entre diamètre et rayon de même cercle."
+      },
+      {
+        "texte": "3",
+        "raison": "Trois rayons au lieu de deux."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025",
+      "bo-maths-c2-2024"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-005-rayon3-diametre",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CE2",
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "cercle-vocabulaire",
+    "notion": "Cercle et rotations",
+    "fait": "Un cercle de rayon 3 cm a un diamètre de 6 cm.",
+    "contexte": "Quel est le diamètre en cm d’un cercle de rayon 3 cm ?",
+    "exceptions": [],
+    "reponse": "6",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "3",
+        "raison": "Le rayon est donné à la place du diamètre."
+      },
+      {
+        "texte": "9",
+        "raison": "Multiplication du rayon par 3 au lieu de 2."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025",
+      "bo-maths-c2-2024"
+    ],
+    "correction": "numerique",
+    "unite": "cm"
+  },
+  {
+    "id": "maths-c3-005-diametre10-rayon",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CE2",
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "cercle-vocabulaire",
+    "notion": "Cercle et rotations",
+    "fait": "Un cercle de diamètre 10 cm a un rayon de 5 cm.",
+    "contexte": "Quel est le rayon en cm d’un cercle de diamètre 10 cm ?",
+    "exceptions": [],
+    "reponse": "5",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "10",
+        "raison": "Le diamètre est donné à la place du rayon."
+      },
+      {
+        "texte": "20",
+        "raison": "Multiplication par 2 au lieu de division par 2."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025",
+      "bo-maths-c2-2024"
+    ],
+    "correction": "numerique",
+    "unite": "cm"
+  },
+  {
+    "id": "maths-c3-005-angle-plein",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "6e"
+    ],
+    "notion_id": "cercle-vocabulaire",
+    "notion": "Cercle et rotations",
+    "fait": "Un angle plein mesure 360°.",
+    "contexte": "Combien de degrés mesure un angle plein ?",
+    "exceptions": [],
+    "reponse": "360",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "180",
+        "raison": "Confusion avec un angle plat, qui mesure 180°."
+      },
+      {
+        "texte": "90",
+        "raison": "Confusion avec un angle droit, qui mesure 90°."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique",
+    "unite": "°"
+  },
+  {
+    "id": "maths-c3-005-demi-tour",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "6e"
+    ],
+    "notion_id": "cercle-vocabulaire",
+    "notion": "Cercle et rotations",
+    "fait": "Un demi-tour mesure 180°.",
+    "contexte": "Combien de degrés mesure une rotation d’un demi-tour ?",
+    "exceptions": [],
+    "reponse": "180",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "360",
+        "raison": "Un tour complet au lieu d’un demi-tour."
+      },
+      {
+        "texte": "90",
+        "raison": "Un quart de tour au lieu d’un demi-tour."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique",
+    "unite": "°"
+  },
+  {
+    "id": "maths-c3-005-quart-tour",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "6e"
+    ],
+    "notion_id": "cercle-vocabulaire",
+    "notion": "Cercle et rotations",
+    "fait": "Un quart de tour mesure 90°.",
+    "contexte": "Combien de degrés mesure une rotation d’un quart de tour ?",
+    "exceptions": [],
+    "reponse": "90",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "180",
+        "raison": "Un demi-tour au lieu d’un quart de tour."
+      },
+      {
+        "texte": "45",
+        "raison": "Un huitième de tour au lieu d’un quart de tour."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique",
+    "unite": "°"
+  }
+]
