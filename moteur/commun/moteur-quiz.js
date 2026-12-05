@@ -403,6 +403,10 @@
     return communs >= 2 && communs >= 0.6 * Math.min(x.mots.size, y.mots.size);
   };
   // questions d'un même fait (champ g, lignes D) : une seule par partie, tant qu'il en reste assez d'autres
+  // questions signalées par l'enfant ou le parent, pas encore traitées (__UQ.quarantaine, clés `k`) : plus posées
+  // tant que le parent n'a pas tranché ; jamais au point de laisser moins de 3 questions
+  const enQuarantaine = q => { const l = window.__UQ && __UQ.quarantaine; return Array.isArray(l) && l.length > 0 && l.indexOf(cleQuestion(q)) >= 0; };
+  const horsQuarantaine = pool => { const r = pool.filter(q => !enQuarantaine(q)); return r.length >= Math.min(3, pool.length) ? r : pool; };
   const tirer = (pool, n) => {
     const tri = pool.map(q => ({ q, c: Math.pow(Math.random(), 1 / poidsQuestion(q)) })).sort((a, b) => b.c - a.c).map(x => x.q);
     const vus = new Set(), faites = [], pris = [], apres = [];
@@ -954,7 +958,7 @@
     tQuestion = Date.now(); lu = null;
     const n = Math.min(nbChoisi || nbParDefaut(), C.questions.length);
     tDebut = Date.now();
-    const base = liste || (C.preparer ? C.preparer(n) : shuffle(tirer(C.questions, n)));
+    const base = liste || (C.preparer ? C.preparer(n) : shuffle(tirer(horsQuarantaine(C.questions), n)));
     // partie normale : jusqu'à un tiers des QCM déjà réussis 2 fois de suite passent à l'écrit
     // niveau choisi : aucune écriture en facile ; en costaud, sans attendre deux réussites
     const niv = niveauPartie(), force = niv === 'costaud' && themeActuel() !== 'petits';
@@ -2054,19 +2058,21 @@
     f.querySelector('.signaler-non').onclick = () => { f.remove(); bouton.hidden = false; bouton.focus(); };
     f.querySelector('.signaler-oui').onclick = () => {
       const ok = f.querySelector('.signaler-oui'); ok.disabled = true; msg.textContent = 'Envoi…';
-      const src = q ? (q._orig || q) : null;
+      const src = q ? (q._orig || q) : null, motif = (f.querySelector('input[type=radio]:checked') || {}).value || 'autre';
       let memo = ''; if (!q) { try { memo = typeof C.memo === 'function' ? C.memo() : (C.memo || ''); } catch (e) {} }
       google.script.run
         .withSuccessHandler(r => {
           if (!r || r.erreur) { ok.disabled = false; msg.textContent = (r && r.erreur) || 'Envoi impossible. Réessaie plus tard.'; return; }
           f.innerHTML = `<p class="signaler-merci">${ic('check')} Merci ! Ton parent va regarder ça.</p>`;
+          // la question n'est plus posée sur cet appareil non plus, sans attendre le serveur
+          if (q && window.__UQ && motif !== 'rappel') { if (!Array.isArray(__UQ.quarantaine)) __UQ.quarantaine = []; __UQ.quarantaine.push(cleQuestion(q)); }
         })
         .withFailureHandler(() => { ok.disabled = false; msg.textContent = 'Envoi impossible (connexion ?). Réessaie plus tard.'; })
         .apiSignaler({
           page: (window.__UQ && __UQ.page) || '', titre: (src && src.src) || C.titre,
           question: q ? sansBalises(texteQuestion(q)) : 'À retenir : ' + sansBalises(memo).replace(/^📝\s*À retenir\s*/, '').slice(0, 300),
           attendu: q ? sansBalises(attendu(q)) : '', k: q ? cleQuestion(q) : '',
-          motif: (f.querySelector('input[type=radio]:checked') || {}).value || 'autre', remarque: f.querySelector('textarea').value
+          motif, remarque: f.querySelector('textarea').value
         });
     };
     const premier = f.querySelector('input'); if (premier) premier.focus();
@@ -2242,6 +2248,6 @@
     angle: s => `<span class="ang">${s}</span>`,           // notation d'angle avec chapeau
     shuffle, norm, esc, forme, comparer: (attendus, v, q) => comparer([].concat(attendus), v, regles(q || {})),
     _etat: () => ({ state, shuffled, cur, answers, selected, duel, pool: C ? C.questions.length : 0, questions: C ? C.questions : [] }),
-    _poids: q => poidsQuestion(q), _conseil: () => niveauConseille(), _saisie: (q, v) => bonneSaisie(q, v), _tirer: (l, n) => tirer(l, n), _composer: l => composer(l.map(preparerQuestion), l.length), _bonus: () => ({ frise: frise(), tri: tri(), socca: socca(), droite: droite() }), _autreForme: q => versAutreForme(preparerQuestion(q)), _cle: q => cleQuestion(q), _ressemblance: ressemblance      // pour les tests
+    _poids: q => poidsQuestion(q), _conseil: () => niveauConseille(), _saisie: (q, v) => bonneSaisie(q, v), _tirer: (l, n) => tirer(l, n), _horsQuarantaine: l => horsQuarantaine(l), _composer: l => composer(l.map(preparerQuestion), l.length), _bonus: () => ({ frise: frise(), tri: tri(), socca: socca(), droite: droite() }), _autreForme: q => versAutreForme(preparerQuestion(q)), _cle: q => cleQuestion(q), _ressemblance: ressemblance      // pour les tests
   };
 })();

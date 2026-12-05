@@ -367,7 +367,7 @@
         montrer(assembler(lib('page-index', true), 'index', reglages('index')));
         return;
       }
-      montrer(assembler(q.html, page, reglages(page, { maitrise: q.maitrise, chrono: { etapes: [[q.garde ? 'quiz déjà sur l\'appareil' : 'quiz', q.ms]], total: q.ms, demande: '' } })));
+      montrer(assembler(q.html, page, reglages(page, { maitrise: q.maitrise, quarantaine: q.quarantaine || etat.reglages.quarantaine || [], chrono: { etapes: [[q.garde ? 'quiz déjà sur l\'appareil' : 'quiz', q.ms]], total: q.ms, demande: '' } })));
     }).catch(function (e) {
       if (e && e.ancien) return versAncienneAppli();
       if (e && e.supprime) return siteSupprime(true);
