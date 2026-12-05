@@ -143,6 +143,7 @@ Ce dépôt (leian/UNIVERSALQUIZ, nom gardé pour ne pas changer l'adresse GitHub
 ## SQKE — connaissances et contrôles déterministes (5 déc. 2026, lot P0)
 - Passation ChatGPT ↔ Claude (Yan transmet) : contrat de données **v1.0** dans `connaissances/README.md` (schémas `connaissances/schema/`), importateur strict `node outils/sqke.mjs verifier|importer <lot>` / `index`, tests `tests/test-sqke.mjs` (lancé par `tests/test.mjs`), exemple accepté `tests/sqke/exemple-lot/`. Import en `connaissances/lots/candidats/` seulement ; `valides/` = geste du propriétaire. Rien n'est lu par l'application. Rapport : `connaissances/passation/RETOUR-CLAUDE-001.md`.
 - Serveur : `nombreStrict_` (une seule grammaire des nombres, lue aussi par l'importateur ; garder la même que `nombre()` du moteur) ; `contradictions_` (même énoncé + même support + réponses incompatibles → écartées) ; `construireQuiz_` renvoie `jouables`.
+- `suspects()` couvre aussi O (éléments identiques), C (élément dans deux catégories), X (aucun ou tous les mots à toucher), N (valeur illisible, tolérance ≥ valeur), D (définition qui contient le terme), A (même élément dans deux paires) ; la relecture peut remplacer une ligne D par une D. Page Ajouter : « dont N vraiment différentes » quand `jouables` < `nb`.
 - **Licences (décision de Yan, 5 déc. 2026)** : connaissances publiées sous CC BY-NC 4.0 ; sources redistribuées CC0, PDM, Licence Ouverte 2.0 ou CC BY 4.0 seulement ; CC BY-SA, NC, ND refusées.
 
 ## Sécurité et données (audit du 15 novembre 2026)
