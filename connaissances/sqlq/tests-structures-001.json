@@ -1,0 +1,324 @@
+[
+  {
+    "id": "s01",
+    "question": {
+      "type": "Q",
+      "question": "Calcule 2 + 3.",
+      "answer": "5",
+      "choices": [
+        "5",
+        "6",
+        "7"
+      ],
+      "numeric": true,
+      "form": "value",
+      "support": false
+    },
+    "expected": []
+  },
+  {
+    "id": "s02",
+    "question": {
+      "type": "Q",
+      "question": "Calcule 2 + 3.",
+      "answer": "5",
+      "choices": [
+        "5",
+        "5",
+        "7"
+      ],
+      "numeric": true,
+      "form": "value",
+      "support": false
+    },
+    "expected": [
+      "coh-001"
+    ]
+  },
+  {
+    "id": "s03",
+    "question": {
+      "type": "Q",
+      "question": "Calcule 2 + 3.",
+      "answer": "5",
+      "choices": [
+        "5",
+        "5,0",
+        "7"
+      ],
+      "numeric": true,
+      "form": "value",
+      "support": false
+    },
+    "expected": [
+      "coh-002"
+    ]
+  },
+  {
+    "id": "s04",
+    "question": {
+      "type": "Q",
+      "question": "Calcule 2 + 3.",
+      "answer": "5",
+      "choices": [
+        "5",
+        "5,0",
+        "7"
+      ],
+      "numeric": true,
+      "form": "decimal-impose",
+      "support": false
+    },
+    "expected": []
+  },
+  {
+    "id": "s05",
+    "question": {
+      "type": "Q",
+      "question": "Calcule 2 + 3.",
+      "answer": "5",
+      "choices": [
+        "6",
+        "7"
+      ],
+      "numeric": true,
+      "form": "value",
+      "support": false
+    },
+    "expected": [
+      "coh-003"
+    ]
+  },
+  {
+    "id": "s06",
+    "question": {
+      "type": "Q",
+      "question": "Calcule 2 + 3.",
+      "answer": "5",
+      "choices": [
+        "5"
+      ],
+      "numeric": true,
+      "form": "value",
+      "support": false
+    },
+    "expected": [
+      "coh-004"
+    ]
+  },
+  {
+    "id": "s07",
+    "question": {
+      "type": "Q",
+      "question": "D’après le document, calcule 2 + 3.",
+      "answer": "5",
+      "choices": [
+        "5",
+        "6",
+        "7"
+      ],
+      "numeric": true,
+      "form": "value",
+      "support": false
+    },
+    "expected": [
+      "lang-001",
+      "coh-005"
+    ]
+  },
+  {
+    "id": "s08",
+    "question": {
+      "type": "Q",
+      "question": "D’après le document, calcule 2 + 3.",
+      "answer": "5",
+      "choices": [
+        "5",
+        "6",
+        "7"
+      ],
+      "numeric": true,
+      "form": "value",
+      "support": true
+    },
+    "expected": [
+      "lang-001"
+    ]
+  },
+  {
+    "id": "s09",
+    "question": {
+      "type": "Q",
+      "question": "Calcule 2 + 3.",
+      "answer": "5",
+      "choices": [
+        "5",
+        "6",
+        "7"
+      ],
+      "numeric": true,
+      "form": "value",
+      "support": false,
+      "explanation": "5"
+    },
+    "expected": [
+      "coh-008"
+    ]
+  },
+  {
+    "id": "s10",
+    "question": {
+      "type": "Q",
+      "question": "Quelle est la moitié de 1 ?",
+      "answer": "1/2",
+      "choices": [
+        "1/2",
+        "50 %",
+        "0,25"
+      ],
+      "numeric": true,
+      "form": "value",
+      "support": false
+    },
+    "expected": [
+      "coh-002"
+    ]
+  },
+  {
+    "id": "s11",
+    "question": {
+      "type": "Q",
+      "question": "Quelle est la moitié de 1 ?",
+      "answer": "1/2",
+      "choices": [
+        "1/2",
+        "50 %",
+        "0,25"
+      ],
+      "numeric": true,
+      "form": "fraction-imposee",
+      "support": false
+    },
+    "expected": []
+  },
+  {
+    "id": "s12",
+    "question": {
+      "type": "Q",
+      "question": "Quel phénomène ?",
+      "answer": "Le passage de l’eau liquide en vapeur",
+      "choices": [
+        "Le passage de l’eau liquide en vapeur",
+        "Gel",
+        "Fusion"
+      ],
+      "numeric": false,
+      "form": "value",
+      "support": false
+    },
+    "expected": [
+      "coh-007"
+    ]
+  },
+  {
+    "id": "s13",
+    "question": {
+      "type": "Q",
+      "question": "Combien vaut cette somme ?",
+      "answer": "beaucoup",
+      "choices": [
+        "beaucoup",
+        "peu"
+      ],
+      "numeric": true,
+      "form": "value",
+      "support": false
+    },
+    "expected": [
+      "coh-006"
+    ]
+  },
+  {
+    "id": "s14",
+    "question": {
+      "type": "Q",
+      "question": "Combien de mètres ?",
+      "answer": "5 m",
+      "choices": [
+        "5 m",
+        "6 m"
+      ],
+      "numeric": true,
+      "form": "value",
+      "support": false,
+      "unit": "m"
+    },
+    "expected": []
+  },
+  {
+    "id": "s15",
+    "question": {
+      "type": "Q",
+      "question": "Calcule 3 − 5.",
+      "answer": "−2",
+      "choices": [
+        "−2",
+        "2"
+      ],
+      "numeric": true,
+      "form": "value",
+      "support": false
+    },
+    "expected": []
+  },
+  {
+    "id": "s16",
+    "question": {
+      "type": "Q",
+      "question": "Calcule 3².",
+      "answer": "9",
+      "choices": [
+        "9",
+        "32"
+      ],
+      "numeric": true,
+      "form": "value",
+      "support": false
+    },
+    "expected": []
+  },
+  {
+    "id": "s17",
+    "question": {
+      "type": "Q",
+      "question": "Quelle fraction ?",
+      "answer": "1/6",
+      "choices": [
+        "1/6",
+        "0,1667"
+      ],
+      "numeric": true,
+      "form": "value",
+      "support": false
+    },
+    "expected": []
+  },
+  {
+    "id": "s18",
+    "question": {
+      "type": "Q",
+      "question": "Quelle fraction ?",
+      "answer": "1/6",
+      "choices": [
+        "1/6",
+        "2/12"
+      ],
+      "numeric": true,
+      "form": "value",
+      "support": false
+    },
+    "expected": [
+      "coh-002"
+    ]
+  }
+]

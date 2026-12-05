@@ -66,6 +66,15 @@ if (process.env.UQ_PRENOM) {      // prénom donné par l'installateur
 const blocR = lire(join(ICI, 'moteur', 'commun', 'moteur-quiz.js')).match(/\/\*R-DEBUT\*\/([\s\S]*?)\/\*R-FIN\*\//);
 if (!blocR) erreur('moteur-quiz.js : bloc /*R-DEBUT*/ … /*R-FIN*/ introuvable.');
 code = remplacer(code, '/*__EXERCICE_R__*/', () => blocR[1].trim(), 'Code.gs');
+// SQLQ (qualité de la langue, observation seulement) : moteur src/sqlq.js + règles connaissances/sqlq/regles-*.json, validées ici
+const DSQLQ = join(ICI, 'connaissances', 'sqlq');
+const reglesSqlq = readdirSync(DSQLQ).filter(f => /^regles-\d{3}\.json$/.test(f)).sort().flatMap(f => JSON.parse(lire(join(DSQLQ, f))));
+const moteurSqlq = lire(join(SRC, 'sqlq.js'));
+const valSqlq = new Function(moteurSqlq + '\nreturn sqlqRegles_(arguments[0], SQLQ_STRUCT_);')(reglesSqlq);
+if (valSqlq.erreurs.length) erreur('SQLQ : règle(s) refusée(s) : ' + valSqlq.erreurs.join(' ; '));
+const jsonSqlq = JSON.stringify(reglesSqlq);
+if (jsonSqlq.includes('//')) erreur('SQLQ : « // » interdit dans les règles (Apps Script le prend pour un commentaire).');
+code = remplacer(code, '/*__SQLQ__*/', () => moteurSqlq.replace('/*__SQLQ_REGLES__*/[]', () => jsonSqlq), 'Code.gs');
 writeFileSync(join(BUILD, 'Code.gs'), code);
 writeFileSync(join(BUILD, 'appsscript.json'), lire(join(SRC, 'appsscript.json')));
 writeFileSync(join(BUILD, 'lib', 'pont.html'), entourer(verifierInline(lire(join(SRC, 'pont.html')), 'pont.html'), 'pont.js'));

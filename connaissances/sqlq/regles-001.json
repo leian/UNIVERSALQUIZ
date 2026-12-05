@@ -1,0 +1,512 @@
+[
+  {
+    "id": "typ-001",
+    "version": 1,
+    "description": "Espaces répétés en prose",
+    "field": "question",
+    "pattern": " {2,}",
+    "flags": "gu",
+    "severity": "info",
+    "action": "replace",
+    "formats": [
+      "Q",
+      "V",
+      "S",
+      "N"
+    ],
+    "exceptions": [],
+    "replacement": " "
+  },
+  {
+    "id": "typ-002",
+    "version": 1,
+    "description": "Espace avant virgule en prose",
+    "field": "question",
+    "pattern": "(?<=\\p{L}) +,(?=\\s|$)",
+    "flags": "gu",
+    "severity": "info",
+    "action": "replace",
+    "formats": [
+      "Q",
+      "V",
+      "S",
+      "N"
+    ],
+    "exceptions": [],
+    "replacement": ","
+  },
+  {
+    "id": "typ-003",
+    "version": 1,
+    "description": "Espace avant point final en prose",
+    "field": "question",
+    "pattern": "(?<=\\p{L}) +\\.$",
+    "flags": "gu",
+    "severity": "info",
+    "action": "replace",
+    "formats": [
+      "Q",
+      "V",
+      "S",
+      "N"
+    ],
+    "exceptions": [],
+    "replacement": "."
+  },
+  {
+    "id": "typ-004",
+    "version": 1,
+    "description": "Ponctuation interrogative répétée",
+    "field": "question",
+    "pattern": "\\?{2,}$",
+    "flags": "gu",
+    "severity": "info",
+    "action": "replace",
+    "formats": [
+      "Q",
+      "V",
+      "S",
+      "N"
+    ],
+    "exceptions": [],
+    "replacement": "?"
+  },
+  {
+    "id": "typ-005",
+    "version": 1,
+    "description": "Ponctuation exclamative répétée",
+    "field": "question",
+    "pattern": "!{2,}$",
+    "flags": "iu",
+    "severity": "info",
+    "action": "none",
+    "formats": [
+      "Q",
+      "V",
+      "S",
+      "N"
+    ],
+    "exceptions": []
+  },
+  {
+    "id": "typ-006",
+    "version": 1,
+    "description": "Apostrophe droite entre lettres",
+    "field": "question",
+    "pattern": "(?<=\\p{L})'(?=\\p{L})",
+    "flags": "gu",
+    "severity": "info",
+    "action": "replace",
+    "formats": [
+      "Q",
+      "V",
+      "S",
+      "N"
+    ],
+    "exceptions": [],
+    "replacement": "’"
+  },
+  {
+    "id": "typ-007",
+    "version": 1,
+    "description": "Espace initial ou final",
+    "field": "question",
+    "pattern": "^\\s+|\\s+$",
+    "flags": "gu",
+    "severity": "info",
+    "action": "replace",
+    "formats": [
+      "Q",
+      "V",
+      "S",
+      "N"
+    ],
+    "exceptions": [],
+    "replacement": ""
+  },
+  {
+    "id": "typ-008",
+    "version": 1,
+    "description": "Caractère de remplacement Unicode",
+    "field": "question",
+    "pattern": "\\uFFFD",
+    "flags": "iu",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q",
+      "V",
+      "S",
+      "N"
+    ],
+    "exceptions": []
+  },
+  {
+    "id": "typ-009",
+    "version": 1,
+    "description": "Marqueur de code Markdown en bord de champ",
+    "field": "question",
+    "pattern": "^```|```$",
+    "flags": "iu",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q",
+      "V",
+      "S",
+      "N"
+    ],
+    "exceptions": []
+  },
+  {
+    "id": "typ-010",
+    "version": 1,
+    "description": "Marqueur de titre Markdown en début de champ",
+    "field": "question",
+    "pattern": "^#{1,6}\\s+",
+    "flags": "iu",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q",
+      "V",
+      "S",
+      "N"
+    ],
+    "exceptions": []
+  },
+  {
+    "id": "lang-001",
+    "version": 1,
+    "description": "Renvoi à un document potentiellement absent",
+    "field": "question",
+    "pattern": "\\b(?:d[’']apr[eè]s|selon) (?:le|la|ce|cette) (?:document|texte|leçon|fiche)\\b",
+    "flags": "iu",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q",
+      "V",
+      "S",
+      "N"
+    ],
+    "exceptions": []
+  },
+  {
+    "id": "lang-002",
+    "version": 1,
+    "description": "Renvoi spatial potentiellement absent",
+    "field": "question",
+    "pattern": "\\b(?:ci-dessus|ci-dessous|ci-contre)\\b",
+    "flags": "iu",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q",
+      "V",
+      "S",
+      "N"
+    ],
+    "exceptions": []
+  },
+  {
+    "id": "lang-003",
+    "version": 1,
+    "description": "Référent pronominal isolé en début de question",
+    "field": "question",
+    "pattern": "^(?:quel(?:le)? est (?:son|sa)|où (?:se trouve|est)-?(?:t-)?il|que fait-il)\\b",
+    "flags": "iu",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q",
+      "V",
+      "S",
+      "N"
+    ],
+    "exceptions": []
+  },
+  {
+    "id": "lang-004",
+    "version": 1,
+    "description": "Double négation ciblée",
+    "field": "question",
+    "pattern": "\\bn[’'](?:est|a)\\s+pas\\s+(?:dépourvu[e]?|impossible|inexact[e]?)\\b",
+    "flags": "iu",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q",
+      "V",
+      "S",
+      "N"
+    ],
+    "exceptions": []
+  },
+  {
+    "id": "lang-005",
+    "version": 1,
+    "description": "Formulation à négation comparative",
+    "field": "question",
+    "pattern": "\\b(?:la|le) moins (?:incorrect[e]?|faux|fausse)\\b",
+    "flags": "iu",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q",
+      "V",
+      "S",
+      "N"
+    ],
+    "exceptions": []
+  },
+  {
+    "id": "lang-006",
+    "version": 1,
+    "description": "Choix référencé sans objet nommé",
+    "field": "question",
+    "pattern": "^quel(?:le)?(?:s)? (?:est|sont) (?:la|les|le) bonne(?:s)? réponse(?:s)?\\s*\\?$",
+    "flags": "iu",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q",
+      "V",
+      "S",
+      "N"
+    ],
+    "exceptions": []
+  },
+  {
+    "id": "lang-007",
+    "version": 1,
+    "description": "Métadiscours de génération",
+    "field": "question",
+    "pattern": "^(?:voici (?:une|la) question|question suivante)\\s*[:!]",
+    "flags": "iu",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q",
+      "V",
+      "S",
+      "N"
+    ],
+    "exceptions": []
+  },
+  {
+    "id": "lang-008",
+    "version": 1,
+    "description": "Marqueur de texte à compléter non résolu",
+    "field": "question",
+    "pattern": "\\b(?:TODO|TBD|À COMPLÉTER)\\b",
+    "flags": "iu",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q",
+      "V",
+      "S",
+      "N"
+    ],
+    "exceptions": []
+  },
+  {
+    "id": "lang-009",
+    "version": 1,
+    "description": "Question réduite à des points de suspension",
+    "field": "question",
+    "pattern": "^(?:\\.{3}|…|\\?)+$",
+    "flags": "iu",
+    "severity": "block",
+    "action": "none",
+    "formats": [
+      "Q",
+      "V",
+      "S",
+      "N"
+    ],
+    "exceptions": []
+  },
+  {
+    "id": "lang-010",
+    "version": 1,
+    "description": "Champ vide",
+    "field": "question",
+    "pattern": "^\\s*$",
+    "flags": "iu",
+    "severity": "block",
+    "action": "none",
+    "formats": [
+      "Q",
+      "V",
+      "S",
+      "N"
+    ],
+    "exceptions": []
+  },
+  {
+    "id": "rep-001",
+    "version": 1,
+    "description": "Réponse vide",
+    "field": "answer",
+    "pattern": "^\\s*$",
+    "flags": "iu",
+    "severity": "block",
+    "action": "none",
+    "formats": [
+      "Q",
+      "V",
+      "S",
+      "N"
+    ],
+    "exceptions": []
+  },
+  {
+    "id": "rep-002",
+    "version": 1,
+    "description": "Réponse composée uniquement de ponctuation",
+    "field": "answer",
+    "pattern": "^[?…!.]+$",
+    "flags": "iu",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q",
+      "V",
+      "S",
+      "N"
+    ],
+    "exceptions": []
+  },
+  {
+    "id": "rep-003",
+    "version": 1,
+    "description": "Réponse de repli explicite",
+    "field": "answer",
+    "pattern": "^(?:je ne sais pas|à déterminer|réponse inconnue)$",
+    "flags": "iu",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q",
+      "V",
+      "S",
+      "N"
+    ],
+    "exceptions": []
+  },
+  {
+    "id": "rep-004",
+    "version": 1,
+    "description": "Réponse contenant un marqueur de remplacement",
+    "field": "answer",
+    "pattern": "\\uFFFD",
+    "flags": "iu",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q",
+      "V",
+      "S",
+      "N"
+    ],
+    "exceptions": []
+  },
+  {
+    "id": "coh-001",
+    "version": 1,
+    "description": "Propositions strictement identiques après espaces et apostrophes",
+    "field": "structured",
+    "severity": "block",
+    "action": "none",
+    "formats": [
+      "Q"
+    ],
+    "exceptions": []
+  },
+  {
+    "id": "coh-002",
+    "version": 1,
+    "description": "Deux choix numériques de même valeur sans contrainte de forme",
+    "field": "structured",
+    "severity": "block",
+    "action": "none",
+    "formats": [
+      "Q"
+    ],
+    "exceptions": []
+  },
+  {
+    "id": "coh-003",
+    "version": 1,
+    "description": "Réponse correcte absente des choix",
+    "field": "structured",
+    "severity": "block",
+    "action": "none",
+    "formats": [
+      "Q"
+    ],
+    "exceptions": []
+  },
+  {
+    "id": "coh-004",
+    "version": 1,
+    "description": "Moins de deux choix distincts",
+    "field": "structured",
+    "severity": "block",
+    "action": "none",
+    "formats": [
+      "Q"
+    ],
+    "exceptions": []
+  },
+  {
+    "id": "coh-005",
+    "version": 1,
+    "description": "Renvoi à un support sans support disponible",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q"
+    ],
+    "exceptions": []
+  },
+  {
+    "id": "coh-006",
+    "version": 1,
+    "description": "Question combien avec réponse textuelle non analysable",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q"
+    ],
+    "exceptions": []
+  },
+  {
+    "id": "coh-007",
+    "version": 1,
+    "description": "Bonne réponse beaucoup plus longue que tous les distracteurs",
+    "field": "structured",
+    "severity": "info",
+    "action": "none",
+    "formats": [
+      "Q"
+    ],
+    "exceptions": []
+  },
+  {
+    "id": "coh-008",
+    "version": 1,
+    "description": "Explication identique à la réponse",
+    "field": "structured",
+    "severity": "info",
+    "action": "none",
+    "formats": [
+      "Q"
+    ],
+    "exceptions": []
+  }
+]
