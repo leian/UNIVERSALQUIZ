@@ -42,5 +42,10 @@ connaissances/
 Schéma non respecté ; id en double (lot ou dépôt, même version) ; source citée absente ; bonne réponse aussi listée en confusion ; réponse numérique illisible ; test faux ou orphelin ; balise HTML ou caractère de contrôle dans un texte (tout texte est une donnée) ; ressource redistribuée sans licence compatible ; CC BY / LO 2.0 sans `licence_url` ni `attribution` ; date de consultation future.
 Avertissements (le lot passe) : source jamais citée, connaissance sans test ou sans test négatif, revue échue (en candidat), variantes ignorées en correction stricte.
 
+## Licences (décision du propriétaire, 5 déc. 2026)
+- **Connaissances publiées** (reformulations et créations originales du lot) : **CC BY-NC 4.0**, attribution « SoccaQuiz (leian) ». L'index l'indique (`licence`).
+- **Sources redistribuées** : CC0, domaine public (PDM), Licence Ouverte 2.0 ou CC BY 4.0 seulement, attribution conservée dans `sources.json`. **CC BY-SA refusée** (son partage à l'identique imposerait sa licence aux connaissances), ainsi que NC et ND (conditions qu'on ne contrôle pas).
+- Une source `verification_only` n'est pas redistribuée : aucune licence exigée, mais aucun texte recopié.
+
 ## Règles de publication (lots validés, `index`)
 Statut `reviewed` ou `published`, au moins une source existante ; en `sst` et `culture-territoriale` : `jurisdiction`, `effective_from`, `review_due` obligatoires et revue non échue. L'index ne reprend que les connaissances `published`. Un lot valide au schéma n'est pas pour autant exact : la vérification documentaire et la revue du propriétaire restent nécessaires.

@@ -54,6 +54,7 @@ Aucun appel IA ajouté ; contrôles en O(n²) seulement à l'intérieur d'un gro
   | `perimetre-aire` | formules carré, rectangle, cercle | 4 | `souple` ou `variantes-explicites` |
 - **Champs** : tous ceux du schéma v1 ; `status: "candidate"` ; 2 ou 3 `confusions` réellement fausses dans le contexte, avec `raison` ; au moins **une source par connaissance** ; pour chaque connaissance au moins un test `reponse` accepté et un refusé (une confusion courante), plus les cas limites utiles (unité, virgule, espace de milliers).
 - **Sources privilégiées** : programmes cycle 3 (Eduscol, BO) et brochure SI du BIPM, en `verification_only` ; aucune redistribution de texte.
+- **Licence** : tes reformulations seront publiées sous CC BY-NC 4.0 ; n'y recopie rien qui ne le permette pas.
 - **Exclusions** : manuels commerciaux, sites sans licence explicite, NC / ND / SA, images (non prises en charge en v1), toute donnée d'enfant. Les incertitudes vont dans `A-REPRENDRE.md`.
 - **Contrôle avant envoi** : `node outils/sqke.mjs verifier <dossier>` doit répondre « Lot conforme » (si l'environnement le permet ; sinon le dire).
 - **Visuels demandés** : aucun pour ce lot.
@@ -67,8 +68,7 @@ Aucun appel IA ajouté ; contrôles en O(n²) seulement à l'intérieur d'un gro
 6. Non-régression : quiz historiques de la bibliothèque (`docs/bibliotheque/`) recréés et joués.
 
 ## Risques, décisions à arbitrer par le propriétaire
-- Licence des connaissances originales produites par ChatGPT (`original`) : à fixer par le propriétaire avant toute publication.
-- SA : refusé par défaut ; à décider si une source utile n'existe qu'en CC BY-SA.
+- **Décidé par le propriétaire (5 déc. 2026)** : connaissances publiées sous **CC BY-NC 4.0** ; sources redistribuées en CC0, PDM, Licence Ouverte 2.0 ou CC BY 4.0 seulement ; CC BY-SA, NC et ND refusées.
 - Afficher au parent le déficit de questions jouables (Q020) : proposé pour le lot suivant.
 - Étendre `suspects()` à tous les formats : à faire après la fusion de la PR #2 (même zone de code).
 

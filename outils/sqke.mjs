@@ -17,6 +17,7 @@ const MAX_OCTETS = 2 * 1024 * 1024, MAX_FAITS = 200;
 const LIC_REDISTRIB = ['CC0-1.0', 'PDM', 'LO-2.0', 'CC-BY-4.0', 'original'];
 const LIC_ATTRIBUTION = ['LO-2.0', 'CC-BY-4.0'];
 const RISQUE = ['culture-territoriale', 'sst'];
+const LICENCE_PUBLICATION = 'CC-BY-NC-4.0';   // connaissances publiées (décision du propriétaire, 5 déc. 2026)
 
 const lireJson = f => JSON.parse(readFileSync(f, 'utf8'));
 const SCH_C = lireJson(join(CX, 'schema', 'connaissance.v1.schema.json'));
@@ -202,7 +203,7 @@ function existants(sauf) {
 
 /* index des lots validés : par matière et notion, par classe, registre des sources (ordre stable, sans date) */
 export function construireIndex() {
-  const idx = { v: 1, schema_version: SCHEMA_MAJEUR + '.0', lots: [], notions: {}, classes: {}, sources: {} };
+  const idx = { v: 1, schema_version: SCHEMA_MAJEUR + '.0', licence: LICENCE_PUBLICATION, lots: [], notions: {}, classes: {}, sources: {} };
   const erreurs = [];
   lotsDe('valides').forEach(d => {
     const r = verifierLot(d, { mode: 'valide' });
