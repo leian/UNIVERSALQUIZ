@@ -1,4 +1,4 @@
-# Contrat SQLQ v1 (SoccaQuiz Language Quality) — proposé par Claude, à valider par Yan
+# Contrat SQLQ v1 (SoccaQuiz Language Quality) — validé par Yan le 5 déc. 2026 (observation seulement)
 
 Il est distinct de SQKE v1.0, qui reste inchangé. Le contrôle est déterministe, local, sans IA, sans réseau ni abonnement, et ne garde aucune donnée.
 
