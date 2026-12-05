@@ -2,7 +2,7 @@
   {
     "id": "maths-c3-015-cube3",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "5e",
@@ -40,7 +40,7 @@
   {
     "id": "maths-c3-015-pave235",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "5e",
@@ -78,7 +78,7 @@
   {
     "id": "maths-c3-015-cylindre",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "4e",
@@ -119,7 +119,7 @@
   {
     "id": "maths-c3-015-pyramide",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "4e",
@@ -155,7 +155,7 @@
   {
     "id": "maths-c3-015-cone",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "4e",
@@ -191,7 +191,7 @@
   {
     "id": "maths-c3-015-sphere",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "3e"
@@ -231,7 +231,7 @@
   {
     "id": "maths-c3-015-premier17",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "5e",
@@ -264,7 +264,7 @@
   {
     "id": "maths-c3-015-facteurs12",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "5e",
@@ -311,7 +311,7 @@
   {
     "id": "maths-c3-015-pgcd12-18",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "3e"
@@ -345,7 +345,7 @@
   {
     "id": "maths-c3-015-irreductible12-18",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "4e",
@@ -384,7 +384,7 @@
   {
     "id": "maths-c3-015-premier21",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "5e",
@@ -417,7 +417,7 @@
   {
     "id": "maths-c3-015-diviseurs12",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "5e",
@@ -456,7 +456,7 @@
   {
     "id": "maths-c3-015-vitesse120-2",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "4e",
@@ -492,7 +492,7 @@
   {
     "id": "maths-c3-015-distance60-30",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "4e",
@@ -530,7 +530,7 @@
   {
     "id": "maths-c3-015-duree90-45",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "4e",
@@ -568,7 +568,7 @@
   {
     "id": "maths-c3-015-h30-decimal",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "5e",
@@ -606,7 +606,7 @@
   {
     "id": "maths-c3-015-kmh-ms",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "4e",
@@ -642,7 +642,7 @@
   {
     "id": "maths-c3-015-debit10-2",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "4e",
@@ -682,7 +682,7 @@
   {
     "id": "maths-c3-015-symetrie-centrale",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "5e",
@@ -725,7 +725,7 @@
   {
     "id": "maths-c3-015-translation",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "4e",
@@ -764,7 +764,7 @@
   {
     "id": "maths-c3-015-rotation90",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "4e",
@@ -800,7 +800,7 @@
   {
     "id": "maths-c3-015-homothetie2",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "3e"
@@ -834,7 +834,7 @@
   {
     "id": "maths-c3-015-homothetie-neg1",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "3e"
@@ -871,7 +871,7 @@
   {
     "id": "maths-c3-015-symetrie-longueurs",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "5e",
