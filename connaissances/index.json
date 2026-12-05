@@ -86,10 +86,27 @@
    "version": "1.0",
    "dossier": "maths-c3-014-1.0",
    "faits": 24
+  },
+  {
+   "id": "maths-c3-015",
+   "version": "1.0",
+   "dossier": "maths-c3-015-1.0",
+   "faits": 24
   }
  ],
  "notions": {
   "maths": {
+   "aires-volumes-solides": {
+    "notion": "Aires et volumes des solides",
+    "ids": [
+     "maths-c3-015-cube3",
+     "maths-c3-015-pave235",
+     "maths-c3-015-cylindre",
+     "maths-c3-015-pyramide",
+     "maths-c3-015-cone",
+     "maths-c3-015-sphere"
+    ]
+   },
    "angles-mesure": {
     "notion": "Angles et mesures",
     "ids": [
@@ -110,6 +127,17 @@
      "maths-c3-011-trois-quarts-tour",
      "maths-c3-011-aigu45",
      "maths-c3-011-obtus135"
+    ]
+   },
+   "arithmetique": {
+    "notion": "Arithmétique",
+    "ids": [
+     "maths-c3-015-premier17",
+     "maths-c3-015-facteurs12",
+     "maths-c3-015-pgcd12-18",
+     "maths-c3-015-irreductible12-18",
+     "maths-c3-015-premier21",
+     "maths-c3-015-diviseurs12"
     ]
    },
    "arrondis-entiers": {
@@ -607,6 +635,17 @@
      "maths-c3-014-reciproque"
     ]
    },
+   "transformations": {
+    "notion": "Transformations du plan",
+    "ids": [
+     "maths-c3-015-symetrie-centrale",
+     "maths-c3-015-translation",
+     "maths-c3-015-rotation90",
+     "maths-c3-015-homothetie2",
+     "maths-c3-015-homothetie-neg1",
+     "maths-c3-015-symetrie-longueurs"
+    ]
+   },
    "triangles-quadrilateres": {
     "notion": "Triangles et quadrilatères",
     "ids": [
@@ -651,6 +690,17 @@
      "maths-c3-l-ml",
      "maths-c3-l-cl",
      "maths-c3-cl-ml"
+    ]
+   },
+   "vitesse-durees-debits": {
+    "notion": "Vitesses, durées et débits",
+    "ids": [
+     "maths-c3-015-vitesse120-2",
+     "maths-c3-015-distance60-30",
+     "maths-c3-015-duree90-45",
+     "maths-c3-015-h30-decimal",
+     "maths-c3-015-kmh-ms",
+     "maths-c3-015-debit10-2"
     ]
    },
    "volumes-contenances": {
@@ -739,7 +789,31 @@
    "maths-c3-014-de-pair",
    "maths-c3-014-boule-rouge",
    "maths-c3-014-contraire-03",
-   "maths-c3-014-impossible"
+   "maths-c3-014-impossible",
+   "maths-c3-015-cube3",
+   "maths-c3-015-pave235",
+   "maths-c3-015-cylindre",
+   "maths-c3-015-pyramide",
+   "maths-c3-015-cone",
+   "maths-c3-015-sphere",
+   "maths-c3-015-premier17",
+   "maths-c3-015-facteurs12",
+   "maths-c3-015-pgcd12-18",
+   "maths-c3-015-irreductible12-18",
+   "maths-c3-015-premier21",
+   "maths-c3-015-diviseurs12",
+   "maths-c3-015-vitesse120-2",
+   "maths-c3-015-distance60-30",
+   "maths-c3-015-duree90-45",
+   "maths-c3-015-h30-decimal",
+   "maths-c3-015-kmh-ms",
+   "maths-c3-015-debit10-2",
+   "maths-c3-015-symetrie-centrale",
+   "maths-c3-015-translation",
+   "maths-c3-015-rotation90",
+   "maths-c3-015-homothetie2",
+   "maths-c3-015-homothetie-neg1",
+   "maths-c3-015-symetrie-longueurs"
   ],
   "4e": [
    "maths-c3-012-relatif-comparer",
@@ -800,7 +874,27 @@
    "maths-c3-014-de-pair",
    "maths-c3-014-boule-rouge",
    "maths-c3-014-contraire-03",
-   "maths-c3-014-impossible"
+   "maths-c3-014-impossible",
+   "maths-c3-015-cube3",
+   "maths-c3-015-pave235",
+   "maths-c3-015-cylindre",
+   "maths-c3-015-pyramide",
+   "maths-c3-015-cone",
+   "maths-c3-015-premier17",
+   "maths-c3-015-facteurs12",
+   "maths-c3-015-irreductible12-18",
+   "maths-c3-015-premier21",
+   "maths-c3-015-diviseurs12",
+   "maths-c3-015-vitesse120-2",
+   "maths-c3-015-distance60-30",
+   "maths-c3-015-duree90-45",
+   "maths-c3-015-h30-decimal",
+   "maths-c3-015-kmh-ms",
+   "maths-c3-015-debit10-2",
+   "maths-c3-015-symetrie-centrale",
+   "maths-c3-015-translation",
+   "maths-c3-015-rotation90",
+   "maths-c3-015-symetrie-longueurs"
   ],
   "5e": [
    "maths-c3-disque-aire",
@@ -859,7 +953,16 @@
    "maths-c3-014-piece-pile",
    "maths-c3-014-de-pair",
    "maths-c3-014-boule-rouge",
-   "maths-c3-014-impossible"
+   "maths-c3-014-impossible",
+   "maths-c3-015-cube3",
+   "maths-c3-015-pave235",
+   "maths-c3-015-premier17",
+   "maths-c3-015-facteurs12",
+   "maths-c3-015-premier21",
+   "maths-c3-015-diviseurs12",
+   "maths-c3-015-h30-decimal",
+   "maths-c3-015-symetrie-centrale",
+   "maths-c3-015-symetrie-longueurs"
   ],
   "6e": [
    "maths-c3-m-cm",
@@ -1757,6 +1860,22 @@
    "usage": "verification_only",
    "licence": "CC-BY-4.0",
    "lot": "maths-c3-002"
+  },
+  "programme-c4-2026": {
+   "titre": "Programmes d’enseignement de français et de mathématiques du cycle 4",
+   "auteur": "Ministère de l’Éducation nationale",
+   "url": "https://www.education.gouv.fr/bo/2026/Hebdo10/MENE2602912A",
+   "usage": "verification_only",
+   "licence": "non-applicable",
+   "lot": "maths-c3-015"
+  },
+  "reperes-c4": {
+   "titre": "Repères annuels de progression en mathématiques au cycle 4",
+   "auteur": "Ministère de l’Éducation nationale",
+   "url": "https://eduscol.education.gouv.fr/document/14080/download",
+   "usage": "verification_only",
+   "licence": "non-applicable",
+   "lot": "maths-c3-015"
   },
   "reperes-maths-c4-2019": {
    "titre": "Repères annuels de progression en mathématiques au cycle 4",
