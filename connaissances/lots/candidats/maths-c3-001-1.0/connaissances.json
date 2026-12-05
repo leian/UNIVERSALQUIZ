@@ -1,0 +1,1538 @@
+[
+  {
+    "id": "maths-c3-m-cm",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "unites-longueur",
+    "notion": "Conversions de longueurs",
+    "fait": "1 m correspond à 100 cm.",
+    "contexte": "Convertir 1 m en cm. Donner la valeur numérique dans cette unité.",
+    "exceptions": [],
+    "reponse": "100",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "10",
+        "raison": "Le facteur de conversion est incorrect."
+      },
+      {
+        "texte": "1000",
+        "raison": "Cette valeur ne conserve pas la longueur."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025",
+      "bipm-prefixes",
+      "bipm-si"
+    ],
+    "correction": "numerique",
+    "unite": "cm"
+  },
+  {
+    "id": "maths-c3-m-mm",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "unites-longueur",
+    "notion": "Conversions de longueurs",
+    "fait": "1 m correspond à 1000 mm.",
+    "contexte": "Convertir 1 m en mm. Donner la valeur numérique dans cette unité.",
+    "exceptions": [],
+    "reponse": "1000",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "100",
+        "raison": "Le facteur de conversion est incorrect."
+      },
+      {
+        "texte": "10",
+        "raison": "Cette valeur ne conserve pas la longueur."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025",
+      "bipm-prefixes",
+      "bipm-si"
+    ],
+    "correction": "numerique",
+    "unite": "mm"
+  },
+  {
+    "id": "maths-c3-m-dm",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "unites-longueur",
+    "notion": "Conversions de longueurs",
+    "fait": "1 m correspond à 10 dm.",
+    "contexte": "Convertir 1 m en dm. Donner la valeur numérique dans cette unité.",
+    "exceptions": [],
+    "reponse": "10",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "100",
+        "raison": "Le facteur de conversion est incorrect."
+      },
+      {
+        "texte": "1",
+        "raison": "Cette valeur ne conserve pas la longueur."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025",
+      "bipm-prefixes",
+      "bipm-si"
+    ],
+    "correction": "numerique",
+    "unite": "dm"
+  },
+  {
+    "id": "maths-c3-km-m",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "unites-longueur",
+    "notion": "Conversions de longueurs",
+    "fait": "1 km correspond à 1000 m.",
+    "contexte": "Convertir 1 km en m. Donner la valeur numérique dans cette unité.",
+    "exceptions": [],
+    "reponse": "1000",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "100",
+        "raison": "Le facteur de conversion est incorrect."
+      },
+      {
+        "texte": "10000",
+        "raison": "Cette valeur ne conserve pas la longueur."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025",
+      "bipm-prefixes",
+      "bipm-si"
+    ],
+    "correction": "numerique",
+    "unite": "m"
+  },
+  {
+    "id": "maths-c3-cm-mm",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "unites-longueur",
+    "notion": "Conversions de longueurs",
+    "fait": "1 cm correspond à 10 mm.",
+    "contexte": "Convertir 1 cm en mm. Donner la valeur numérique dans cette unité.",
+    "exceptions": [],
+    "reponse": "10",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "100",
+        "raison": "Le facteur de conversion est incorrect."
+      },
+      {
+        "texte": "1",
+        "raison": "Cette valeur ne conserve pas la longueur."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025",
+      "bipm-prefixes",
+      "bipm-si"
+    ],
+    "correction": "numerique",
+    "unite": "mm"
+  },
+  {
+    "id": "maths-c3-dm-cm",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "unites-longueur",
+    "notion": "Conversions de longueurs",
+    "fait": "1 dm correspond à 10 cm.",
+    "contexte": "Convertir 1 dm en cm. Donner la valeur numérique dans cette unité.",
+    "exceptions": [],
+    "reponse": "10",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "100",
+        "raison": "Le facteur de conversion est incorrect."
+      },
+      {
+        "texte": "1",
+        "raison": "Cette valeur ne conserve pas la longueur."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025",
+      "bipm-prefixes",
+      "bipm-si"
+    ],
+    "correction": "numerique",
+    "unite": "cm"
+  },
+  {
+    "id": "maths-c3-cm-m",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "unites-longueur",
+    "notion": "Conversions de longueurs",
+    "fait": "1 cm correspond à 0,01 m.",
+    "contexte": "Convertir 1 cm en m. Donner la valeur numérique dans cette unité.",
+    "exceptions": [],
+    "reponse": "0.01",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "0.1",
+        "raison": "Le facteur de conversion est incorrect."
+      },
+      {
+        "texte": "100",
+        "raison": "Cette valeur ne conserve pas la longueur."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025",
+      "bipm-prefixes",
+      "bipm-si"
+    ],
+    "correction": "numerique",
+    "unite": "m"
+  },
+  {
+    "id": "maths-c3-mm-m",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "unites-longueur",
+    "notion": "Conversions de longueurs",
+    "fait": "1 mm correspond à 0,001 m.",
+    "contexte": "Convertir 1 mm en m. Donner la valeur numérique dans cette unité.",
+    "exceptions": [],
+    "reponse": "0.001",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "0.01",
+        "raison": "Le facteur de conversion est incorrect."
+      },
+      {
+        "texte": "1000",
+        "raison": "Cette valeur ne conserve pas la longueur."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025",
+      "bipm-prefixes",
+      "bipm-si"
+    ],
+    "correction": "numerique",
+    "unite": "m"
+  },
+  {
+    "id": "maths-c3-kg-g",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "unites-masse-contenance",
+    "notion": "Conversions de masses et contenances",
+    "fait": "1 kg correspond à 1000 g.",
+    "contexte": "Convertir 1 kg en g. Donner la valeur numérique dans cette unité.",
+    "exceptions": [],
+    "reponse": "1000",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "100",
+        "raison": "Le facteur de conversion est incorrect."
+      },
+      {
+        "texte": "10",
+        "raison": "La grandeur exprimée ne correspond pas à la grandeur initiale."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025",
+      "bipm-prefixes",
+      "bipm-si"
+    ],
+    "correction": "numerique",
+    "unite": "g"
+  },
+  {
+    "id": "maths-c3-t-kg",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "unites-masse-contenance",
+    "notion": "Conversions de masses et contenances",
+    "fait": "1 t correspond à 1000 kg.",
+    "contexte": "Convertir 1 t en kg. Donner la valeur numérique dans cette unité.",
+    "exceptions": [],
+    "reponse": "1000",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "100",
+        "raison": "Le facteur de conversion est incorrect."
+      },
+      {
+        "texte": "10000",
+        "raison": "La grandeur exprimée ne correspond pas à la grandeur initiale."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025",
+      "bipm-prefixes",
+      "bipm-si"
+    ],
+    "correction": "numerique",
+    "unite": "kg"
+  },
+  {
+    "id": "maths-c3-g-kg",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "unites-masse-contenance",
+    "notion": "Conversions de masses et contenances",
+    "fait": "1 g correspond à 0,001 kg.",
+    "contexte": "Convertir 1 g en kg. Donner la valeur numérique dans cette unité.",
+    "exceptions": [],
+    "reponse": "0.001",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "0.01",
+        "raison": "Le facteur de conversion est incorrect."
+      },
+      {
+        "texte": "1000",
+        "raison": "La grandeur exprimée ne correspond pas à la grandeur initiale."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025",
+      "bipm-prefixes",
+      "bipm-si"
+    ],
+    "correction": "numerique",
+    "unite": "kg"
+  },
+  {
+    "id": "maths-c3-l-ml",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "unites-masse-contenance",
+    "notion": "Conversions de masses et contenances",
+    "fait": "1 L correspond à 1000 mL.",
+    "contexte": "Convertir 1 L en mL. Donner la valeur numérique dans cette unité.",
+    "exceptions": [],
+    "reponse": "1000",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "100",
+        "raison": "Le facteur de conversion est incorrect."
+      },
+      {
+        "texte": "10",
+        "raison": "La grandeur exprimée ne correspond pas à la grandeur initiale."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025",
+      "bipm-prefixes",
+      "bipm-si"
+    ],
+    "correction": "numerique",
+    "unite": "mL"
+  },
+  {
+    "id": "maths-c3-l-cl",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "unites-masse-contenance",
+    "notion": "Conversions de masses et contenances",
+    "fait": "1 L correspond à 100 cL.",
+    "contexte": "Convertir 1 L en cL. Donner la valeur numérique dans cette unité.",
+    "exceptions": [],
+    "reponse": "100",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "10",
+        "raison": "Le facteur de conversion est incorrect."
+      },
+      {
+        "texte": "1000",
+        "raison": "La grandeur exprimée ne correspond pas à la grandeur initiale."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025",
+      "bipm-prefixes",
+      "bipm-si"
+    ],
+    "correction": "numerique",
+    "unite": "cL"
+  },
+  {
+    "id": "maths-c3-cl-ml",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "unites-masse-contenance",
+    "notion": "Conversions de masses et contenances",
+    "fait": "1 cL correspond à 10 mL.",
+    "contexte": "Convertir 1 cL en mL. Donner la valeur numérique dans cette unité.",
+    "exceptions": [],
+    "reponse": "10",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "100",
+        "raison": "Le facteur de conversion est incorrect."
+      },
+      {
+        "texte": "1",
+        "raison": "La grandeur exprimée ne correspond pas à la grandeur initiale."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025",
+      "bipm-prefixes",
+      "bipm-si"
+    ],
+    "correction": "numerique",
+    "unite": "mL"
+  },
+  {
+    "id": "maths-c3-numerateur",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "fractions-vocabulaire",
+    "notion": "Fractions et vocabulaire",
+    "fait": "Dans une fraction écrite avec une barre horizontale, le nombre du haut est le numérateur.",
+    "contexte": "Nom du nombre placé au-dessus de la barre de fraction.",
+    "exceptions": [],
+    "reponse": "numérateur",
+    "variantes": [
+      "le numérateur"
+    ],
+    "confusions": [
+      {
+        "texte": "dénominateur",
+        "raison": "Il se trouve sous la barre."
+      },
+      {
+        "texte": "quotient",
+        "raison": "Il désigne le résultat de la division."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "comprendre"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025",
+      "eduscol-maths-c3"
+    ],
+    "correction": "souple"
+  },
+  {
+    "id": "maths-c3-denominateur",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "fractions-vocabulaire",
+    "notion": "Fractions et vocabulaire",
+    "fait": "Dans une fraction écrite avec une barre horizontale, le nombre du bas est le dénominateur.",
+    "contexte": "Nom du nombre placé sous la barre de fraction.",
+    "exceptions": [],
+    "reponse": "dénominateur",
+    "variantes": [
+      "le dénominateur"
+    ],
+    "confusions": [
+      {
+        "texte": "numérateur",
+        "raison": "Il se trouve au-dessus de la barre."
+      },
+      {
+        "texte": "dividende",
+        "raison": "Il correspond au nombre à diviser."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "comprendre"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025",
+      "eduscol-maths-c3"
+    ],
+    "correction": "souple"
+  },
+  {
+    "id": "maths-c3-fraction-decimale",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "fractions-vocabulaire",
+    "notion": "Fractions et vocabulaire",
+    "fait": "Une fraction décimale a pour dénominateur 1, 10, 100, 1 000 ou une autre puissance de dix.",
+    "contexte": "Nom d’une fraction dont le dénominateur est une puissance de dix.",
+    "exceptions": [],
+    "reponse": "fraction décimale",
+    "variantes": [
+      "une fraction décimale"
+    ],
+    "confusions": [
+      {
+        "texte": "fraction irréductible",
+        "raison": "Une fraction décimale peut être simplifiable."
+      },
+      {
+        "texte": "fraction unitaire",
+        "raison": "Son numérateur n’est pas nécessairement 1."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "comprendre"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025",
+      "eduscol-maths-c3"
+    ],
+    "correction": "souple"
+  },
+  {
+    "id": "maths-c3-demi",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "fractions-vocabulaire",
+    "notion": "Fractions et vocabulaire",
+    "fait": "La fraction 1/2 représente la moitié d’une unité.",
+    "contexte": "Écrire la moitié sous forme de fraction ou de nombre décimal.",
+    "exceptions": [],
+    "reponse": "1/2",
+    "variantes": [
+      "0,5",
+      "0.5",
+      "2/4",
+      "5/10"
+    ],
+    "confusions": [
+      {
+        "texte": "1/3",
+        "raison": "C’est un tiers."
+      },
+      {
+        "texte": "0,2",
+        "raison": "C’est deux dixièmes."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "comprendre"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025",
+      "eduscol-maths-c3"
+    ],
+    "correction": "variantes-explicites"
+  },
+  {
+    "id": "maths-c3-quart",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "fractions-vocabulaire",
+    "notion": "Fractions et vocabulaire",
+    "fait": "La fraction 1/4 représente un quart d’une unité.",
+    "contexte": "Écrire un quart sous forme de fraction ou de nombre décimal.",
+    "exceptions": [],
+    "reponse": "1/4",
+    "variantes": [
+      "0,25",
+      "0.25",
+      "2/8",
+      "25/100"
+    ],
+    "confusions": [
+      {
+        "texte": "1/2",
+        "raison": "C’est une moitié."
+      },
+      {
+        "texte": "0,4",
+        "raison": "C’est quatre dixièmes."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "comprendre"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025",
+      "eduscol-maths-c3"
+    ],
+    "correction": "variantes-explicites"
+  },
+  {
+    "id": "maths-c3-trois-quarts",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "fractions-vocabulaire",
+    "notion": "Fractions et vocabulaire",
+    "fait": "La fraction 3/4 représente trois quarts d’une unité.",
+    "contexte": "Écrire trois quarts sous forme de fraction ou de nombre décimal.",
+    "exceptions": [],
+    "reponse": "3/4",
+    "variantes": [
+      "0,75",
+      "0.75",
+      "6/8",
+      "75/100"
+    ],
+    "confusions": [
+      {
+        "texte": "4/3",
+        "raison": "Les deux termes sont inversés."
+      },
+      {
+        "texte": "0,34",
+        "raison": "Ce sont trente-quatre centièmes."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "comprendre"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025",
+      "eduscol-maths-c3"
+    ],
+    "correction": "variantes-explicites"
+  },
+  {
+    "id": "maths-c3-dixieme",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "fractions-vocabulaire",
+    "notion": "Fractions et vocabulaire",
+    "fait": "Un dixième correspond à 1/10 de l’unité.",
+    "contexte": "Écrire un dixième sous forme de fraction ou de nombre décimal.",
+    "exceptions": [],
+    "reponse": "1/10",
+    "variantes": [
+      "0,1",
+      "0.1",
+      "10/100"
+    ],
+    "confusions": [
+      {
+        "texte": "1/100",
+        "raison": "C’est un centième."
+      },
+      {
+        "texte": "0,01",
+        "raison": "C’est aussi un centième."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "comprendre"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025",
+      "eduscol-maths-c3"
+    ],
+    "correction": "variantes-explicites"
+  },
+  {
+    "id": "maths-c3-egalite-fractions",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "6e"
+    ],
+    "notion_id": "fractions-vocabulaire",
+    "notion": "Fractions et vocabulaire",
+    "fait": "Multiplier les deux termes d’une fraction par le même nombre entier non nul conserve sa valeur.",
+    "contexte": "Quel type de relation existe entre 2/3 et 4/6 ? Répondre par égales, différentes ou opposées.",
+    "exceptions": [],
+    "reponse": "égales",
+    "variantes": [
+      "egales"
+    ],
+    "confusions": [
+      {
+        "texte": "différentes",
+        "raison": "Les deux termes ont été multipliés par 2."
+      },
+      {
+        "texte": "opposées",
+        "raison": "Les deux fractions sont positives."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "comprendre"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025",
+      "eduscol-maths-c3"
+    ],
+    "correction": "souple"
+  },
+  {
+    "id": "maths-c3-droit",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "6e"
+    ],
+    "notion_id": "angles-mesure",
+    "notion": "Angles et mesures",
+    "fait": "Un angle droit mesure 90 degrés.",
+    "contexte": "Mesure en degrés d’un angle droit.",
+    "exceptions": [],
+    "reponse": "90",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "45",
+        "raison": "C’est la moitié d’un angle droit."
+      },
+      {
+        "texte": "180",
+        "raison": "C’est un angle plat."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025",
+      "eduscol-maths-c3"
+    ],
+    "correction": "numerique",
+    "unite": "°"
+  },
+  {
+    "id": "maths-c3-plat",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "6e"
+    ],
+    "notion_id": "angles-mesure",
+    "notion": "Angles et mesures",
+    "fait": "Un angle plat mesure 180 degrés.",
+    "contexte": "Mesure en degrés d’un angle plat.",
+    "exceptions": [],
+    "reponse": "180",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "90",
+        "raison": "C’est un angle droit."
+      },
+      {
+        "texte": "360",
+        "raison": "C’est un tour complet."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025",
+      "eduscol-maths-c3"
+    ],
+    "correction": "numerique",
+    "unite": "°"
+  },
+  {
+    "id": "maths-c3-aigu-30",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "6e"
+    ],
+    "notion_id": "angles-mesure",
+    "notion": "Angles et mesures",
+    "fait": "Un angle de 30 degrés est aigu.",
+    "contexte": "Classer un angle de 30 degrés : aigu, droit, obtus ou plat.",
+    "exceptions": [],
+    "reponse": "aigu",
+    "variantes": [
+      "angle aigu",
+      "un angle aigu"
+    ],
+    "confusions": [
+      {
+        "texte": "obtus",
+        "raison": "Un angle obtus dépasse 90 degrés."
+      },
+      {
+        "texte": "droit",
+        "raison": "Un angle droit mesure 90 degrés."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025",
+      "eduscol-maths-c3"
+    ],
+    "correction": "souple"
+  },
+  {
+    "id": "maths-c3-obtus-120",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "6e"
+    ],
+    "notion_id": "angles-mesure",
+    "notion": "Angles et mesures",
+    "fait": "Un angle de 120 degrés est obtus.",
+    "contexte": "Classer un angle de 120 degrés : aigu, droit, obtus ou plat.",
+    "exceptions": [],
+    "reponse": "obtus",
+    "variantes": [
+      "angle obtus",
+      "un angle obtus"
+    ],
+    "confusions": [
+      {
+        "texte": "aigu",
+        "raison": "Un angle aigu mesure moins de 90 degrés."
+      },
+      {
+        "texte": "plat",
+        "raison": "Un angle plat mesure 180 degrés."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025",
+      "eduscol-maths-c3"
+    ],
+    "correction": "souple"
+  },
+  {
+    "id": "maths-c3-aigu-60",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "6e"
+    ],
+    "notion_id": "angles-mesure",
+    "notion": "Angles et mesures",
+    "fait": "Un angle de 60 degrés est aigu.",
+    "contexte": "Classer un angle de 60 degrés : aigu, droit, obtus ou plat.",
+    "exceptions": [],
+    "reponse": "aigu",
+    "variantes": [
+      "angle aigu",
+      "un angle aigu"
+    ],
+    "confusions": [
+      {
+        "texte": "droit",
+        "raison": "La mesure n’est pas 90 degrés."
+      },
+      {
+        "texte": "obtus",
+        "raison": "La mesure est inférieure à 90 degrés."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025",
+      "eduscol-maths-c3"
+    ],
+    "correction": "souple"
+  },
+  {
+    "id": "maths-c3-obtus-150",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "6e"
+    ],
+    "notion_id": "angles-mesure",
+    "notion": "Angles et mesures",
+    "fait": "Un angle de 150 degrés est obtus.",
+    "contexte": "Classer un angle de 150 degrés : aigu, droit, obtus ou plat.",
+    "exceptions": [],
+    "reponse": "obtus",
+    "variantes": [
+      "angle obtus",
+      "un angle obtus"
+    ],
+    "confusions": [
+      {
+        "texte": "aigu",
+        "raison": "La mesure dépasse 90 degrés."
+      },
+      {
+        "texte": "plat",
+        "raison": "La mesure est inférieure à 180 degrés."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025",
+      "eduscol-maths-c3"
+    ],
+    "correction": "souple"
+  },
+  {
+    "id": "maths-c3-coef",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "6e"
+    ],
+    "notion_id": "proportionnalite",
+    "notion": "Proportionnalité",
+    "fait": "Si 4 unités de la première grandeur correspondent à 12 de la seconde, le coefficient dans ce sens est 3.",
+    "contexte": "Situation proportionnelle : de 4 à 12, trouver le coefficient multiplicateur.",
+    "exceptions": [],
+    "reponse": "3",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "8",
+        "raison": "C’est la différence."
+      },
+      {
+        "texte": "4",
+        "raison": "C’est la valeur de départ."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025",
+      "eduscol-maths-c3"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-tableau",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "proportionnalite",
+    "notion": "Proportionnalité",
+    "fait": "Dans une situation proportionnelle, si 2 objets coûtent 6 euros, 5 objets coûtent 15 euros.",
+    "contexte": "Prix constant par objet : 2 objets coûtent 6 euros. Prix de 5 objets en euros.",
+    "exceptions": [],
+    "reponse": "15",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "9",
+        "raison": "Le prix de trois objets serait 9 euros."
+      },
+      {
+        "texte": "30",
+        "raison": "Le prix de deux objets a été pris comme prix unitaire."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025",
+      "eduscol-maths-c3"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-retour-unite",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "proportionnalite",
+    "notion": "Proportionnalité",
+    "fait": "Si 4 objets identiques coûtent 20 euros, un objet coûte 5 euros.",
+    "contexte": "Prix unitaire en euros, pour 4 objets coûtant 20 euros.",
+    "exceptions": [],
+    "reponse": "5",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "80",
+        "raison": "Il faut diviser, non multiplier."
+      },
+      {
+        "texte": "16",
+        "raison": "Il ne faut pas soustraire 4."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025",
+      "eduscol-maths-c3"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-pourcent-50",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "proportionnalite",
+    "notion": "Proportionnalité",
+    "fait": "50 % de 80 vaut 40.",
+    "contexte": "Calculer 50 % de 80.",
+    "exceptions": [],
+    "reponse": "40",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "50",
+        "raison": "Le taux n’est pas la quantité cherchée."
+      },
+      {
+        "texte": "80",
+        "raison": "C’est la totalité."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025",
+      "eduscol-maths-c3"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-pourcent-25",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "proportionnalite",
+    "notion": "Proportionnalité",
+    "fait": "25 % de 80 vaut 20.",
+    "contexte": "Calculer 25 % de 80.",
+    "exceptions": [],
+    "reponse": "20",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "25",
+        "raison": "Le taux n’est pas la quantité cherchée."
+      },
+      {
+        "texte": "40",
+        "raison": "C’est 50 % de 80."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025",
+      "eduscol-maths-c3"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-pourcent-10",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "proportionnalite",
+    "notion": "Proportionnalité",
+    "fait": "10 % de 80 vaut 8.",
+    "contexte": "Calculer 10 % de 80.",
+    "exceptions": [],
+    "reponse": "8",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "10",
+        "raison": "Le taux n’est pas la quantité cherchée."
+      },
+      {
+        "texte": "80",
+        "raison": "C’est 100 % de 80."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025",
+      "eduscol-maths-c3"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-double",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "proportionnalite",
+    "notion": "Proportionnalité",
+    "fait": "Dans une situation proportionnelle, doubler la première grandeur double la seconde.",
+    "contexte": "Si 3 mètres de tissu coûtent 12 euros à prix constant, prix de 6 mètres en euros.",
+    "exceptions": [],
+    "reponse": "24",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "15",
+        "raison": "Une addition de 3 euros ne respecte pas le prix unitaire."
+      },
+      {
+        "texte": "72",
+        "raison": "Il ne faut pas multiplier le prix initial par 6."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025",
+      "eduscol-maths-c3"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-somme",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "proportionnalite",
+    "notion": "Proportionnalité",
+    "fait": "Dans une situation proportionnelle, les valeurs correspondantes s’additionnent.",
+    "contexte": "Si 2 kg coûtent 8 euros et 3 kg coûtent 12 euros au même prix unitaire, prix de 5 kg en euros.",
+    "exceptions": [],
+    "reponse": "20",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "96",
+        "raison": "Il faut additionner les prix, non les multiplier."
+      },
+      {
+        "texte": "10",
+        "raison": "C’est la moyenne des deux prix."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025",
+      "eduscol-maths-c3"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-carre-perimetre",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "perimetre-aire",
+    "notion": "Périmètres et aires",
+    "fait": "Le périmètre d’un carré est quatre fois la longueur de son côté.",
+    "contexte": "Formule du périmètre d’un carré de côté c.",
+    "exceptions": [],
+    "reponse": "4 × c",
+    "variantes": [
+      "4*c",
+      "4c",
+      "c × 4"
+    ],
+    "confusions": [
+      {
+        "texte": "c × c",
+        "raison": "C’est son aire."
+      },
+      {
+        "texte": "2 × c",
+        "raison": "Il manque deux côtés."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025",
+      "eduscol-maths-c3"
+    ],
+    "correction": "variantes-explicites"
+  },
+  {
+    "id": "maths-c3-rectangle-aire",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "perimetre-aire",
+    "notion": "Périmètres et aires",
+    "fait": "L’aire d’un rectangle est le produit de sa longueur par sa largeur.",
+    "contexte": "Formule de l’aire du rectangle, longueur L et largeur l.",
+    "exceptions": [],
+    "reponse": "L × l",
+    "variantes": [
+      "L*l",
+      "l × L",
+      "l*L"
+    ],
+    "confusions": [
+      {
+        "texte": "2 × (L + l)",
+        "raison": "C’est le périmètre."
+      },
+      {
+        "texte": "L + l",
+        "raison": "Une somme ne donne pas cette aire."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025",
+      "eduscol-maths-c3"
+    ],
+    "correction": "variantes-explicites"
+  },
+  {
+    "id": "maths-c3-carre-aire",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "perimetre-aire",
+    "notion": "Périmètres et aires",
+    "fait": "L’aire d’un carré est le produit de la longueur de son côté par elle-même.",
+    "contexte": "Formule de l’aire d’un carré de côté c.",
+    "exceptions": [],
+    "reponse": "c × c",
+    "variantes": [
+      "c*c",
+      "c²",
+      "c^2"
+    ],
+    "confusions": [
+      {
+        "texte": "4 × c",
+        "raison": "C’est son périmètre."
+      },
+      {
+        "texte": "2 × c",
+        "raison": "C’est le double du côté."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025",
+      "eduscol-maths-c3"
+    ],
+    "correction": "variantes-explicites"
+  },
+  {
+    "id": "maths-c3-cercle-perimetre",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "6e"
+    ],
+    "notion_id": "perimetre-aire",
+    "notion": "Périmètres et aires",
+    "fait": "La longueur d’un cercle est le produit de son diamètre par π.",
+    "contexte": "Formule du périmètre d’un cercle de diamètre D et de rayon R.",
+    "exceptions": [],
+    "reponse": "π × D",
+    "variantes": [
+      "π*D",
+      "πD",
+      "D × π",
+      "2 × π × R",
+      "2πR",
+      "2*pi*R"
+    ],
+    "confusions": [
+      {
+        "texte": "π × R",
+        "raison": "Il manque le facteur 2."
+      },
+      {
+        "texte": "π × R²",
+        "raison": "C’est l’aire du disque."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025",
+      "eduscol-maths-c3"
+    ],
+    "correction": "variantes-explicites"
+  }
+]

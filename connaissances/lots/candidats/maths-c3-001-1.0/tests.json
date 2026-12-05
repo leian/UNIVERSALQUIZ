@@ -1,0 +1,1388 @@
+[
+  {
+    "id": "maths-c3-m-cm-t1",
+    "connaissance_id": "maths-c3-m-cm",
+    "type": "reponse",
+    "entree": "100",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-m-cm-t2",
+    "connaissance_id": "maths-c3-m-cm",
+    "type": "reponse",
+    "entree": "10",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-m-cm-t3",
+    "connaissance_id": "maths-c3-m-cm",
+    "type": "reponse",
+    "entree": "1000",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-m-cm-t4",
+    "connaissance_id": "maths-c3-m-cm",
+    "type": "reponse",
+    "entree": "100 cm",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-m-cm-t5",
+    "connaissance_id": "maths-c3-m-cm",
+    "type": "reponse",
+    "entree": "100abc",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-m-mm-t1",
+    "connaissance_id": "maths-c3-m-mm",
+    "type": "reponse",
+    "entree": "1000",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-m-mm-t2",
+    "connaissance_id": "maths-c3-m-mm",
+    "type": "reponse",
+    "entree": "100",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-m-mm-t3",
+    "connaissance_id": "maths-c3-m-mm",
+    "type": "reponse",
+    "entree": "10",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-m-mm-t4",
+    "connaissance_id": "maths-c3-m-mm",
+    "type": "reponse",
+    "entree": "1000 mm",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-m-mm-t5",
+    "connaissance_id": "maths-c3-m-mm",
+    "type": "reponse",
+    "entree": "1000abc",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-m-mm-t6",
+    "connaissance_id": "maths-c3-m-mm",
+    "type": "reponse",
+    "entree": "1 000",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-m-dm-t1",
+    "connaissance_id": "maths-c3-m-dm",
+    "type": "reponse",
+    "entree": "10",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-m-dm-t2",
+    "connaissance_id": "maths-c3-m-dm",
+    "type": "reponse",
+    "entree": "100",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-m-dm-t3",
+    "connaissance_id": "maths-c3-m-dm",
+    "type": "reponse",
+    "entree": "1",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-m-dm-t4",
+    "connaissance_id": "maths-c3-m-dm",
+    "type": "reponse",
+    "entree": "10 dm",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-m-dm-t5",
+    "connaissance_id": "maths-c3-m-dm",
+    "type": "reponse",
+    "entree": "10abc",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-km-m-t1",
+    "connaissance_id": "maths-c3-km-m",
+    "type": "reponse",
+    "entree": "1000",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-km-m-t2",
+    "connaissance_id": "maths-c3-km-m",
+    "type": "reponse",
+    "entree": "100",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-km-m-t3",
+    "connaissance_id": "maths-c3-km-m",
+    "type": "reponse",
+    "entree": "10000",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-km-m-t4",
+    "connaissance_id": "maths-c3-km-m",
+    "type": "reponse",
+    "entree": "1000 m",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-km-m-t5",
+    "connaissance_id": "maths-c3-km-m",
+    "type": "reponse",
+    "entree": "1000abc",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-km-m-t6",
+    "connaissance_id": "maths-c3-km-m",
+    "type": "reponse",
+    "entree": "1 000",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-cm-mm-t1",
+    "connaissance_id": "maths-c3-cm-mm",
+    "type": "reponse",
+    "entree": "10",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-cm-mm-t2",
+    "connaissance_id": "maths-c3-cm-mm",
+    "type": "reponse",
+    "entree": "100",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-cm-mm-t3",
+    "connaissance_id": "maths-c3-cm-mm",
+    "type": "reponse",
+    "entree": "1",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-cm-mm-t4",
+    "connaissance_id": "maths-c3-cm-mm",
+    "type": "reponse",
+    "entree": "10 mm",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-cm-mm-t5",
+    "connaissance_id": "maths-c3-cm-mm",
+    "type": "reponse",
+    "entree": "10abc",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-dm-cm-t1",
+    "connaissance_id": "maths-c3-dm-cm",
+    "type": "reponse",
+    "entree": "10",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-dm-cm-t2",
+    "connaissance_id": "maths-c3-dm-cm",
+    "type": "reponse",
+    "entree": "100",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-dm-cm-t3",
+    "connaissance_id": "maths-c3-dm-cm",
+    "type": "reponse",
+    "entree": "1",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-dm-cm-t4",
+    "connaissance_id": "maths-c3-dm-cm",
+    "type": "reponse",
+    "entree": "10 cm",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-dm-cm-t5",
+    "connaissance_id": "maths-c3-dm-cm",
+    "type": "reponse",
+    "entree": "10abc",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-cm-m-t1",
+    "connaissance_id": "maths-c3-cm-m",
+    "type": "reponse",
+    "entree": "0.01",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-cm-m-t2",
+    "connaissance_id": "maths-c3-cm-m",
+    "type": "reponse",
+    "entree": "0.1",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-cm-m-t3",
+    "connaissance_id": "maths-c3-cm-m",
+    "type": "reponse",
+    "entree": "100",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-cm-m-t4",
+    "connaissance_id": "maths-c3-cm-m",
+    "type": "reponse",
+    "entree": "0.01 m",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-cm-m-t5",
+    "connaissance_id": "maths-c3-cm-m",
+    "type": "reponse",
+    "entree": "0.01abc",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-mm-m-t1",
+    "connaissance_id": "maths-c3-mm-m",
+    "type": "reponse",
+    "entree": "0.001",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-mm-m-t2",
+    "connaissance_id": "maths-c3-mm-m",
+    "type": "reponse",
+    "entree": "0.01",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-mm-m-t3",
+    "connaissance_id": "maths-c3-mm-m",
+    "type": "reponse",
+    "entree": "1000",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-mm-m-t4",
+    "connaissance_id": "maths-c3-mm-m",
+    "type": "reponse",
+    "entree": "0.001 m",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-mm-m-t5",
+    "connaissance_id": "maths-c3-mm-m",
+    "type": "reponse",
+    "entree": "0.001abc",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-kg-g-t1",
+    "connaissance_id": "maths-c3-kg-g",
+    "type": "reponse",
+    "entree": "1000",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-kg-g-t2",
+    "connaissance_id": "maths-c3-kg-g",
+    "type": "reponse",
+    "entree": "100",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-kg-g-t3",
+    "connaissance_id": "maths-c3-kg-g",
+    "type": "reponse",
+    "entree": "10",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-kg-g-t4",
+    "connaissance_id": "maths-c3-kg-g",
+    "type": "reponse",
+    "entree": "1000 g",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-kg-g-t5",
+    "connaissance_id": "maths-c3-kg-g",
+    "type": "reponse",
+    "entree": "1000abc",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-kg-g-t6",
+    "connaissance_id": "maths-c3-kg-g",
+    "type": "reponse",
+    "entree": "1 000",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-t-kg-t1",
+    "connaissance_id": "maths-c3-t-kg",
+    "type": "reponse",
+    "entree": "1000",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-t-kg-t2",
+    "connaissance_id": "maths-c3-t-kg",
+    "type": "reponse",
+    "entree": "100",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-t-kg-t3",
+    "connaissance_id": "maths-c3-t-kg",
+    "type": "reponse",
+    "entree": "10000",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-t-kg-t4",
+    "connaissance_id": "maths-c3-t-kg",
+    "type": "reponse",
+    "entree": "1000 kg",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-t-kg-t5",
+    "connaissance_id": "maths-c3-t-kg",
+    "type": "reponse",
+    "entree": "1000abc",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-t-kg-t6",
+    "connaissance_id": "maths-c3-t-kg",
+    "type": "reponse",
+    "entree": "1 000",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-g-kg-t1",
+    "connaissance_id": "maths-c3-g-kg",
+    "type": "reponse",
+    "entree": "0.001",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-g-kg-t2",
+    "connaissance_id": "maths-c3-g-kg",
+    "type": "reponse",
+    "entree": "0.01",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-g-kg-t3",
+    "connaissance_id": "maths-c3-g-kg",
+    "type": "reponse",
+    "entree": "1000",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-g-kg-t4",
+    "connaissance_id": "maths-c3-g-kg",
+    "type": "reponse",
+    "entree": "0.001 kg",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-g-kg-t5",
+    "connaissance_id": "maths-c3-g-kg",
+    "type": "reponse",
+    "entree": "0.001abc",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-l-ml-t1",
+    "connaissance_id": "maths-c3-l-ml",
+    "type": "reponse",
+    "entree": "1000",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-l-ml-t2",
+    "connaissance_id": "maths-c3-l-ml",
+    "type": "reponse",
+    "entree": "100",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-l-ml-t3",
+    "connaissance_id": "maths-c3-l-ml",
+    "type": "reponse",
+    "entree": "10",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-l-ml-t4",
+    "connaissance_id": "maths-c3-l-ml",
+    "type": "reponse",
+    "entree": "1000 mL",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-l-ml-t5",
+    "connaissance_id": "maths-c3-l-ml",
+    "type": "reponse",
+    "entree": "1000abc",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-l-ml-t6",
+    "connaissance_id": "maths-c3-l-ml",
+    "type": "reponse",
+    "entree": "1 000",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-l-cl-t1",
+    "connaissance_id": "maths-c3-l-cl",
+    "type": "reponse",
+    "entree": "100",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-l-cl-t2",
+    "connaissance_id": "maths-c3-l-cl",
+    "type": "reponse",
+    "entree": "10",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-l-cl-t3",
+    "connaissance_id": "maths-c3-l-cl",
+    "type": "reponse",
+    "entree": "1000",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-l-cl-t4",
+    "connaissance_id": "maths-c3-l-cl",
+    "type": "reponse",
+    "entree": "100 cL",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-l-cl-t5",
+    "connaissance_id": "maths-c3-l-cl",
+    "type": "reponse",
+    "entree": "100abc",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-cl-ml-t1",
+    "connaissance_id": "maths-c3-cl-ml",
+    "type": "reponse",
+    "entree": "10",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-cl-ml-t2",
+    "connaissance_id": "maths-c3-cl-ml",
+    "type": "reponse",
+    "entree": "100",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-cl-ml-t3",
+    "connaissance_id": "maths-c3-cl-ml",
+    "type": "reponse",
+    "entree": "1",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-cl-ml-t4",
+    "connaissance_id": "maths-c3-cl-ml",
+    "type": "reponse",
+    "entree": "10 mL",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-cl-ml-t5",
+    "connaissance_id": "maths-c3-cl-ml",
+    "type": "reponse",
+    "entree": "10abc",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-numerateur-t1",
+    "connaissance_id": "maths-c3-numerateur",
+    "type": "reponse",
+    "entree": "numérateur",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-numerateur-t2",
+    "connaissance_id": "maths-c3-numerateur",
+    "type": "reponse",
+    "entree": "dénominateur",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-numerateur-t3",
+    "connaissance_id": "maths-c3-numerateur",
+    "type": "reponse",
+    "entree": "quotient",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-numerateur-t4",
+    "connaissance_id": "maths-c3-numerateur",
+    "type": "reponse",
+    "entree": "le numérateur",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-denominateur-t1",
+    "connaissance_id": "maths-c3-denominateur",
+    "type": "reponse",
+    "entree": "dénominateur",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-denominateur-t2",
+    "connaissance_id": "maths-c3-denominateur",
+    "type": "reponse",
+    "entree": "numérateur",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-denominateur-t3",
+    "connaissance_id": "maths-c3-denominateur",
+    "type": "reponse",
+    "entree": "dividende",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-denominateur-t4",
+    "connaissance_id": "maths-c3-denominateur",
+    "type": "reponse",
+    "entree": "le dénominateur",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-fraction-decimale-t1",
+    "connaissance_id": "maths-c3-fraction-decimale",
+    "type": "reponse",
+    "entree": "fraction décimale",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-fraction-decimale-t2",
+    "connaissance_id": "maths-c3-fraction-decimale",
+    "type": "reponse",
+    "entree": "fraction irréductible",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-fraction-decimale-t3",
+    "connaissance_id": "maths-c3-fraction-decimale",
+    "type": "reponse",
+    "entree": "fraction unitaire",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-fraction-decimale-t4",
+    "connaissance_id": "maths-c3-fraction-decimale",
+    "type": "reponse",
+    "entree": "une fraction décimale",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-demi-t1",
+    "connaissance_id": "maths-c3-demi",
+    "type": "reponse",
+    "entree": "1/2",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-demi-t2",
+    "connaissance_id": "maths-c3-demi",
+    "type": "reponse",
+    "entree": "1/3",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-demi-t3",
+    "connaissance_id": "maths-c3-demi",
+    "type": "reponse",
+    "entree": "0,2",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-demi-t4",
+    "connaissance_id": "maths-c3-demi",
+    "type": "reponse",
+    "entree": "0,5",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-demi-t5",
+    "connaissance_id": "maths-c3-demi",
+    "type": "reponse",
+    "entree": "0.5",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-demi-t6",
+    "connaissance_id": "maths-c3-demi",
+    "type": "reponse",
+    "entree": "2/4",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-demi-t7",
+    "connaissance_id": "maths-c3-demi",
+    "type": "reponse",
+    "entree": "5/10",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-quart-t1",
+    "connaissance_id": "maths-c3-quart",
+    "type": "reponse",
+    "entree": "1/4",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-quart-t2",
+    "connaissance_id": "maths-c3-quart",
+    "type": "reponse",
+    "entree": "1/2",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-quart-t3",
+    "connaissance_id": "maths-c3-quart",
+    "type": "reponse",
+    "entree": "0,4",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-quart-t4",
+    "connaissance_id": "maths-c3-quart",
+    "type": "reponse",
+    "entree": "0,25",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-quart-t5",
+    "connaissance_id": "maths-c3-quart",
+    "type": "reponse",
+    "entree": "0.25",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-quart-t6",
+    "connaissance_id": "maths-c3-quart",
+    "type": "reponse",
+    "entree": "2/8",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-quart-t7",
+    "connaissance_id": "maths-c3-quart",
+    "type": "reponse",
+    "entree": "25/100",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-trois-quarts-t1",
+    "connaissance_id": "maths-c3-trois-quarts",
+    "type": "reponse",
+    "entree": "3/4",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-trois-quarts-t2",
+    "connaissance_id": "maths-c3-trois-quarts",
+    "type": "reponse",
+    "entree": "4/3",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-trois-quarts-t3",
+    "connaissance_id": "maths-c3-trois-quarts",
+    "type": "reponse",
+    "entree": "0,34",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-trois-quarts-t4",
+    "connaissance_id": "maths-c3-trois-quarts",
+    "type": "reponse",
+    "entree": "0,75",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-trois-quarts-t5",
+    "connaissance_id": "maths-c3-trois-quarts",
+    "type": "reponse",
+    "entree": "0.75",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-trois-quarts-t6",
+    "connaissance_id": "maths-c3-trois-quarts",
+    "type": "reponse",
+    "entree": "6/8",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-trois-quarts-t7",
+    "connaissance_id": "maths-c3-trois-quarts",
+    "type": "reponse",
+    "entree": "75/100",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-dixieme-t1",
+    "connaissance_id": "maths-c3-dixieme",
+    "type": "reponse",
+    "entree": "1/10",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-dixieme-t2",
+    "connaissance_id": "maths-c3-dixieme",
+    "type": "reponse",
+    "entree": "1/100",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-dixieme-t3",
+    "connaissance_id": "maths-c3-dixieme",
+    "type": "reponse",
+    "entree": "0,01",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-dixieme-t4",
+    "connaissance_id": "maths-c3-dixieme",
+    "type": "reponse",
+    "entree": "0,1",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-dixieme-t5",
+    "connaissance_id": "maths-c3-dixieme",
+    "type": "reponse",
+    "entree": "0.1",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-dixieme-t6",
+    "connaissance_id": "maths-c3-dixieme",
+    "type": "reponse",
+    "entree": "10/100",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-egalite-fractions-t1",
+    "connaissance_id": "maths-c3-egalite-fractions",
+    "type": "reponse",
+    "entree": "égales",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-egalite-fractions-t2",
+    "connaissance_id": "maths-c3-egalite-fractions",
+    "type": "reponse",
+    "entree": "différentes",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-egalite-fractions-t3",
+    "connaissance_id": "maths-c3-egalite-fractions",
+    "type": "reponse",
+    "entree": "opposées",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-egalite-fractions-t4",
+    "connaissance_id": "maths-c3-egalite-fractions",
+    "type": "reponse",
+    "entree": "egales",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-droit-t1",
+    "connaissance_id": "maths-c3-droit",
+    "type": "reponse",
+    "entree": "90",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-droit-t2",
+    "connaissance_id": "maths-c3-droit",
+    "type": "reponse",
+    "entree": "45",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-droit-t3",
+    "connaissance_id": "maths-c3-droit",
+    "type": "reponse",
+    "entree": "180",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-plat-t1",
+    "connaissance_id": "maths-c3-plat",
+    "type": "reponse",
+    "entree": "180",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-plat-t2",
+    "connaissance_id": "maths-c3-plat",
+    "type": "reponse",
+    "entree": "90",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-plat-t3",
+    "connaissance_id": "maths-c3-plat",
+    "type": "reponse",
+    "entree": "360",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-aigu-30-t1",
+    "connaissance_id": "maths-c3-aigu-30",
+    "type": "reponse",
+    "entree": "aigu",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-aigu-30-t2",
+    "connaissance_id": "maths-c3-aigu-30",
+    "type": "reponse",
+    "entree": "obtus",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-aigu-30-t3",
+    "connaissance_id": "maths-c3-aigu-30",
+    "type": "reponse",
+    "entree": "droit",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-aigu-30-t4",
+    "connaissance_id": "maths-c3-aigu-30",
+    "type": "reponse",
+    "entree": "angle aigu",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-aigu-30-t5",
+    "connaissance_id": "maths-c3-aigu-30",
+    "type": "reponse",
+    "entree": "un angle aigu",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-obtus-120-t1",
+    "connaissance_id": "maths-c3-obtus-120",
+    "type": "reponse",
+    "entree": "obtus",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-obtus-120-t2",
+    "connaissance_id": "maths-c3-obtus-120",
+    "type": "reponse",
+    "entree": "aigu",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-obtus-120-t3",
+    "connaissance_id": "maths-c3-obtus-120",
+    "type": "reponse",
+    "entree": "plat",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-obtus-120-t4",
+    "connaissance_id": "maths-c3-obtus-120",
+    "type": "reponse",
+    "entree": "angle obtus",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-obtus-120-t5",
+    "connaissance_id": "maths-c3-obtus-120",
+    "type": "reponse",
+    "entree": "un angle obtus",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-aigu-60-t1",
+    "connaissance_id": "maths-c3-aigu-60",
+    "type": "reponse",
+    "entree": "aigu",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-aigu-60-t2",
+    "connaissance_id": "maths-c3-aigu-60",
+    "type": "reponse",
+    "entree": "droit",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-aigu-60-t3",
+    "connaissance_id": "maths-c3-aigu-60",
+    "type": "reponse",
+    "entree": "obtus",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-aigu-60-t4",
+    "connaissance_id": "maths-c3-aigu-60",
+    "type": "reponse",
+    "entree": "angle aigu",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-aigu-60-t5",
+    "connaissance_id": "maths-c3-aigu-60",
+    "type": "reponse",
+    "entree": "un angle aigu",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-obtus-150-t1",
+    "connaissance_id": "maths-c3-obtus-150",
+    "type": "reponse",
+    "entree": "obtus",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-obtus-150-t2",
+    "connaissance_id": "maths-c3-obtus-150",
+    "type": "reponse",
+    "entree": "aigu",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-obtus-150-t3",
+    "connaissance_id": "maths-c3-obtus-150",
+    "type": "reponse",
+    "entree": "plat",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-obtus-150-t4",
+    "connaissance_id": "maths-c3-obtus-150",
+    "type": "reponse",
+    "entree": "angle obtus",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-obtus-150-t5",
+    "connaissance_id": "maths-c3-obtus-150",
+    "type": "reponse",
+    "entree": "un angle obtus",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-coef-t1",
+    "connaissance_id": "maths-c3-coef",
+    "type": "reponse",
+    "entree": "3",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-coef-t2",
+    "connaissance_id": "maths-c3-coef",
+    "type": "reponse",
+    "entree": "8",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-coef-t3",
+    "connaissance_id": "maths-c3-coef",
+    "type": "reponse",
+    "entree": "4",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-tableau-t1",
+    "connaissance_id": "maths-c3-tableau",
+    "type": "reponse",
+    "entree": "15",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-tableau-t2",
+    "connaissance_id": "maths-c3-tableau",
+    "type": "reponse",
+    "entree": "9",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-tableau-t3",
+    "connaissance_id": "maths-c3-tableau",
+    "type": "reponse",
+    "entree": "30",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-retour-unite-t1",
+    "connaissance_id": "maths-c3-retour-unite",
+    "type": "reponse",
+    "entree": "5",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-retour-unite-t2",
+    "connaissance_id": "maths-c3-retour-unite",
+    "type": "reponse",
+    "entree": "80",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-retour-unite-t3",
+    "connaissance_id": "maths-c3-retour-unite",
+    "type": "reponse",
+    "entree": "16",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-pourcent-50-t1",
+    "connaissance_id": "maths-c3-pourcent-50",
+    "type": "reponse",
+    "entree": "40",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-pourcent-50-t2",
+    "connaissance_id": "maths-c3-pourcent-50",
+    "type": "reponse",
+    "entree": "50",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-pourcent-50-t3",
+    "connaissance_id": "maths-c3-pourcent-50",
+    "type": "reponse",
+    "entree": "80",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-pourcent-25-t1",
+    "connaissance_id": "maths-c3-pourcent-25",
+    "type": "reponse",
+    "entree": "20",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-pourcent-25-t2",
+    "connaissance_id": "maths-c3-pourcent-25",
+    "type": "reponse",
+    "entree": "25",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-pourcent-25-t3",
+    "connaissance_id": "maths-c3-pourcent-25",
+    "type": "reponse",
+    "entree": "40",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-pourcent-10-t1",
+    "connaissance_id": "maths-c3-pourcent-10",
+    "type": "reponse",
+    "entree": "8",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-pourcent-10-t2",
+    "connaissance_id": "maths-c3-pourcent-10",
+    "type": "reponse",
+    "entree": "10",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-pourcent-10-t3",
+    "connaissance_id": "maths-c3-pourcent-10",
+    "type": "reponse",
+    "entree": "80",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-double-t1",
+    "connaissance_id": "maths-c3-double",
+    "type": "reponse",
+    "entree": "24",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-double-t2",
+    "connaissance_id": "maths-c3-double",
+    "type": "reponse",
+    "entree": "15",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-double-t3",
+    "connaissance_id": "maths-c3-double",
+    "type": "reponse",
+    "entree": "72",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-somme-t1",
+    "connaissance_id": "maths-c3-somme",
+    "type": "reponse",
+    "entree": "20",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-somme-t2",
+    "connaissance_id": "maths-c3-somme",
+    "type": "reponse",
+    "entree": "96",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-somme-t3",
+    "connaissance_id": "maths-c3-somme",
+    "type": "reponse",
+    "entree": "10",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-carre-perimetre-t1",
+    "connaissance_id": "maths-c3-carre-perimetre",
+    "type": "reponse",
+    "entree": "4 × c",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-carre-perimetre-t2",
+    "connaissance_id": "maths-c3-carre-perimetre",
+    "type": "reponse",
+    "entree": "c × c",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-carre-perimetre-t3",
+    "connaissance_id": "maths-c3-carre-perimetre",
+    "type": "reponse",
+    "entree": "2 × c",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-carre-perimetre-t4",
+    "connaissance_id": "maths-c3-carre-perimetre",
+    "type": "reponse",
+    "entree": "4*c",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-carre-perimetre-t5",
+    "connaissance_id": "maths-c3-carre-perimetre",
+    "type": "reponse",
+    "entree": "4c",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-carre-perimetre-t6",
+    "connaissance_id": "maths-c3-carre-perimetre",
+    "type": "reponse",
+    "entree": "c × 4",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-rectangle-aire-t1",
+    "connaissance_id": "maths-c3-rectangle-aire",
+    "type": "reponse",
+    "entree": "L × l",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-rectangle-aire-t2",
+    "connaissance_id": "maths-c3-rectangle-aire",
+    "type": "reponse",
+    "entree": "2 × (L + l)",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-rectangle-aire-t3",
+    "connaissance_id": "maths-c3-rectangle-aire",
+    "type": "reponse",
+    "entree": "L + l",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-rectangle-aire-t4",
+    "connaissance_id": "maths-c3-rectangle-aire",
+    "type": "reponse",
+    "entree": "L*l",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-rectangle-aire-t5",
+    "connaissance_id": "maths-c3-rectangle-aire",
+    "type": "reponse",
+    "entree": "l × L",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-rectangle-aire-t6",
+    "connaissance_id": "maths-c3-rectangle-aire",
+    "type": "reponse",
+    "entree": "l*L",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-carre-aire-t1",
+    "connaissance_id": "maths-c3-carre-aire",
+    "type": "reponse",
+    "entree": "c × c",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-carre-aire-t2",
+    "connaissance_id": "maths-c3-carre-aire",
+    "type": "reponse",
+    "entree": "4 × c",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-carre-aire-t3",
+    "connaissance_id": "maths-c3-carre-aire",
+    "type": "reponse",
+    "entree": "2 × c",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-carre-aire-t4",
+    "connaissance_id": "maths-c3-carre-aire",
+    "type": "reponse",
+    "entree": "c*c",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-carre-aire-t5",
+    "connaissance_id": "maths-c3-carre-aire",
+    "type": "reponse",
+    "entree": "c²",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-carre-aire-t6",
+    "connaissance_id": "maths-c3-carre-aire",
+    "type": "reponse",
+    "entree": "c^2",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-cercle-perimetre-t1",
+    "connaissance_id": "maths-c3-cercle-perimetre",
+    "type": "reponse",
+    "entree": "π × D",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-cercle-perimetre-t2",
+    "connaissance_id": "maths-c3-cercle-perimetre",
+    "type": "reponse",
+    "entree": "π × R",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-cercle-perimetre-t3",
+    "connaissance_id": "maths-c3-cercle-perimetre",
+    "type": "reponse",
+    "entree": "π × R²",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-cercle-perimetre-t4",
+    "connaissance_id": "maths-c3-cercle-perimetre",
+    "type": "reponse",
+    "entree": "π*D",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-cercle-perimetre-t5",
+    "connaissance_id": "maths-c3-cercle-perimetre",
+    "type": "reponse",
+    "entree": "πD",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-cercle-perimetre-t6",
+    "connaissance_id": "maths-c3-cercle-perimetre",
+    "type": "reponse",
+    "entree": "D × π",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-cercle-perimetre-t7",
+    "connaissance_id": "maths-c3-cercle-perimetre",
+    "type": "reponse",
+    "entree": "2 × π × R",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-cercle-perimetre-t8",
+    "connaissance_id": "maths-c3-cercle-perimetre",
+    "type": "reponse",
+    "entree": "2πR",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-cercle-perimetre-t9",
+    "connaissance_id": "maths-c3-cercle-perimetre",
+    "type": "reponse",
+    "entree": "2*pi*R",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-cm-m-virgule",
+    "connaissance_id": "maths-c3-cm-m",
+    "type": "reponse",
+    "entree": "0,01",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-mm-m-virgule",
+    "connaissance_id": "maths-c3-mm-m",
+    "type": "reponse",
+    "entree": "0,001",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-g-kg-virgule",
+    "connaissance_id": "maths-c3-g-kg",
+    "type": "reponse",
+    "entree": "0,001",
+    "attendu": "accepter"
+  }
+]

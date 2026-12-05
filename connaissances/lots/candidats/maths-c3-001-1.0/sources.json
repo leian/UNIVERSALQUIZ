@@ -1,0 +1,46 @@
+[
+  {
+    "id": "bo-maths-c3-2025",
+    "titre": "Programmes de français et de mathématiques du cycle 3",
+    "auteur": "Ministère de l’Éducation nationale",
+    "url": "https://www.education.gouv.fr/bo/2025/Hebdo16/MENE2504620A",
+    "consulte_le": "2026-12-05",
+    "usage": "verification_only",
+    "licence": "non-applicable",
+    "localisation": "Arrêté du 10 avril 2025, programme de mathématiques, annexe 2",
+    "notes": "Référence documentaire uniquement ; faits mathématiques reformulés, aucun texte source redistribué."
+  },
+  {
+    "id": "eduscol-maths-c3",
+    "titre": "Ressources d’accompagnement du programme de mathématiques au cycle 3",
+    "auteur": "Éduscol",
+    "url": "https://eduscol.education.gouv.fr/5712/ressources-d-accompagnement-du-programme-de-mathematiques-au-cycle-3",
+    "consulte_le": "2026-12-05",
+    "usage": "verification_only",
+    "licence": "non-applicable",
+    "localisation": "Fractions, grandeurs et mesures, proportionnalité, géométrie",
+    "notes": "Référence documentaire uniquement ; faits mathématiques reformulés, aucun texte source redistribué."
+  },
+  {
+    "id": "bipm-prefixes",
+    "titre": "Préfixes du SI",
+    "auteur": "BIPM",
+    "url": "https://www.bipm.org/fr/measurement-units/si-prefixes",
+    "consulte_le": "2026-12-05",
+    "usage": "verification_only",
+    "licence": "non-applicable",
+    "localisation": "Préfixes kilo, déci, centi et milli",
+    "notes": "Référence documentaire uniquement ; faits mathématiques reformulés, aucun texte source redistribué."
+  },
+  {
+    "id": "bipm-si",
+    "titre": "Brochure sur le SI",
+    "auteur": "BIPM",
+    "url": "https://www.bipm.org/fr/publications/si-brochure/",
+    "consulte_le": "2026-12-05",
+    "usage": "verification_only",
+    "licence": "non-applicable",
+    "localisation": "Unités et préfixes, unités hors SI admises avec le SI",
+    "notes": "Référence documentaire uniquement ; faits mathématiques reformulés, aucun texte source redistribué."
+  }
+]
