@@ -1,0 +1,850 @@
+[
+  {
+    "id": "maths-c3-007-table-4-5-t1",
+    "connaissance_id": "maths-c3-007-table-4-5",
+    "type": "reponse",
+    "entree": "20",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-007-table-4-5-t2",
+    "connaissance_id": "maths-c3-007-table-4-5",
+    "type": "reponse",
+    "entree": "16",
+    "attendu": "refuser",
+    "note": "Un groupe de 4 manque : 4 × 4 = 16."
+  },
+  {
+    "id": "maths-c3-007-table-4-5-t3",
+    "connaissance_id": "maths-c3-007-table-4-5",
+    "type": "reponse",
+    "entree": "24",
+    "attendu": "refuser",
+    "note": "Un groupe de 4 en trop : 4 × 6 = 24."
+  },
+  {
+    "id": "maths-c3-007-table-4-5-t4",
+    "connaissance_id": "maths-c3-007-table-4-5",
+    "type": "reponse",
+    "entree": "20,0",
+    "attendu": "accepter",
+    "note": "Écriture numérique équivalente."
+  },
+  {
+    "id": "maths-c3-007-table-5-5-t1",
+    "connaissance_id": "maths-c3-007-table-5-5",
+    "type": "reponse",
+    "entree": "25",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-007-table-5-5-t2",
+    "connaissance_id": "maths-c3-007-table-5-5",
+    "type": "reponse",
+    "entree": "20",
+    "attendu": "refuser",
+    "note": "Un groupe de 5 manque : 5 × 4 = 20."
+  },
+  {
+    "id": "maths-c3-007-table-5-5-t3",
+    "connaissance_id": "maths-c3-007-table-5-5",
+    "type": "reponse",
+    "entree": "30",
+    "attendu": "refuser",
+    "note": "Un groupe de 5 en trop : 5 × 6 = 30."
+  },
+  {
+    "id": "maths-c3-007-table-5-5-t4",
+    "connaissance_id": "maths-c3-007-table-5-5",
+    "type": "reponse",
+    "entree": "25,0",
+    "attendu": "accepter",
+    "note": "Écriture numérique équivalente."
+  },
+  {
+    "id": "maths-c3-007-table-5-6-t1",
+    "connaissance_id": "maths-c3-007-table-5-6",
+    "type": "reponse",
+    "entree": "30",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-007-table-5-6-t2",
+    "connaissance_id": "maths-c3-007-table-5-6",
+    "type": "reponse",
+    "entree": "25",
+    "attendu": "refuser",
+    "note": "Un groupe de 5 manque : 5 × 5 = 25."
+  },
+  {
+    "id": "maths-c3-007-table-5-6-t3",
+    "connaissance_id": "maths-c3-007-table-5-6",
+    "type": "reponse",
+    "entree": "35",
+    "attendu": "refuser",
+    "note": "Un groupe de 5 en trop : 5 × 7 = 35."
+  },
+  {
+    "id": "maths-c3-007-table-5-6-t4",
+    "connaissance_id": "maths-c3-007-table-5-6",
+    "type": "reponse",
+    "entree": "30,0",
+    "attendu": "accepter",
+    "note": "Écriture numérique équivalente."
+  },
+  {
+    "id": "maths-c3-007-table-5-9-t1",
+    "connaissance_id": "maths-c3-007-table-5-9",
+    "type": "reponse",
+    "entree": "45",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-007-table-5-9-t2",
+    "connaissance_id": "maths-c3-007-table-5-9",
+    "type": "reponse",
+    "entree": "40",
+    "attendu": "refuser",
+    "note": "Un groupe de 5 manque : 5 × 8 = 40."
+  },
+  {
+    "id": "maths-c3-007-table-5-9-t3",
+    "connaissance_id": "maths-c3-007-table-5-9",
+    "type": "reponse",
+    "entree": "50",
+    "attendu": "refuser",
+    "note": "Un groupe de 5 en trop : 5 × 10 = 50."
+  },
+  {
+    "id": "maths-c3-007-table-5-9-t4",
+    "connaissance_id": "maths-c3-007-table-5-9",
+    "type": "reponse",
+    "entree": "45,0",
+    "attendu": "accepter",
+    "note": "Écriture numérique équivalente."
+  },
+  {
+    "id": "maths-c3-007-table-2-7-t1",
+    "connaissance_id": "maths-c3-007-table-2-7",
+    "type": "reponse",
+    "entree": "14",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-007-table-2-7-t2",
+    "connaissance_id": "maths-c3-007-table-2-7",
+    "type": "reponse",
+    "entree": "12",
+    "attendu": "refuser",
+    "note": "Un groupe de 2 manque : 2 × 6 = 12."
+  },
+  {
+    "id": "maths-c3-007-table-2-7-t3",
+    "connaissance_id": "maths-c3-007-table-2-7",
+    "type": "reponse",
+    "entree": "16",
+    "attendu": "refuser",
+    "note": "Un groupe de 2 en trop : 2 × 8 = 16."
+  },
+  {
+    "id": "maths-c3-007-table-2-7-t4",
+    "connaissance_id": "maths-c3-007-table-2-7",
+    "type": "reponse",
+    "entree": "14,0",
+    "attendu": "accepter",
+    "note": "Écriture numérique équivalente."
+  },
+  {
+    "id": "maths-c3-007-table-2-8-t1",
+    "connaissance_id": "maths-c3-007-table-2-8",
+    "type": "reponse",
+    "entree": "16",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-007-table-2-8-t2",
+    "connaissance_id": "maths-c3-007-table-2-8",
+    "type": "reponse",
+    "entree": "14",
+    "attendu": "refuser",
+    "note": "Un groupe de 2 manque : 2 × 7 = 14."
+  },
+  {
+    "id": "maths-c3-007-table-2-8-t3",
+    "connaissance_id": "maths-c3-007-table-2-8",
+    "type": "reponse",
+    "entree": "18",
+    "attendu": "refuser",
+    "note": "Un groupe de 2 en trop : 2 × 9 = 18."
+  },
+  {
+    "id": "maths-c3-007-table-2-8-t4",
+    "connaissance_id": "maths-c3-007-table-2-8",
+    "type": "reponse",
+    "entree": "16,0",
+    "attendu": "accepter",
+    "note": "Écriture numérique équivalente."
+  },
+  {
+    "id": "maths-c3-007-35-fois-10-t1",
+    "connaissance_id": "maths-c3-007-35-fois-10",
+    "type": "reponse",
+    "entree": "35",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-007-35-fois-10-t2",
+    "connaissance_id": "maths-c3-007-35-fois-10",
+    "type": "reponse",
+    "entree": "3,50",
+    "attendu": "refuser",
+    "note": "Ajouter un zéro après la virgule ne change pas la valeur."
+  },
+  {
+    "id": "maths-c3-007-35-fois-10-t3",
+    "connaissance_id": "maths-c3-007-35-fois-10",
+    "type": "reponse",
+    "entree": "0,35",
+    "attendu": "refuser",
+    "note": "La valeur a été divisée par 10 au lieu d’être multipliée."
+  },
+  {
+    "id": "maths-c3-007-35-fois-10-t4",
+    "connaissance_id": "maths-c3-007-35-fois-10",
+    "type": "reponse",
+    "entree": "35,0",
+    "attendu": "accepter",
+    "note": "Écriture numérique équivalente."
+  },
+  {
+    "id": "maths-c3-007-42-fois-100-t1",
+    "connaissance_id": "maths-c3-007-42-fois-100",
+    "type": "reponse",
+    "entree": "420",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-007-42-fois-100-t2",
+    "connaissance_id": "maths-c3-007-42-fois-100",
+    "type": "reponse",
+    "entree": "42",
+    "attendu": "refuser",
+    "note": "Multiplication par 10 seulement."
+  },
+  {
+    "id": "maths-c3-007-42-fois-100-t3",
+    "connaissance_id": "maths-c3-007-42-fois-100",
+    "type": "reponse",
+    "entree": "4200",
+    "attendu": "refuser",
+    "note": "Multiplication par 1 000 au lieu de 100."
+  },
+  {
+    "id": "maths-c3-007-42-fois-100-t4",
+    "connaissance_id": "maths-c3-007-42-fois-100",
+    "type": "reponse",
+    "entree": "420,0",
+    "attendu": "accepter",
+    "note": "Écriture numérique équivalente."
+  },
+  {
+    "id": "maths-c3-007-56-div-10-t1",
+    "connaissance_id": "maths-c3-007-56-div-10",
+    "type": "reponse",
+    "entree": "5,6",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-007-56-div-10-t2",
+    "connaissance_id": "maths-c3-007-56-div-10",
+    "type": "reponse",
+    "entree": "560",
+    "attendu": "refuser",
+    "note": "Multiplication par 10 au lieu de la division."
+  },
+  {
+    "id": "maths-c3-007-56-div-10-t3",
+    "connaissance_id": "maths-c3-007-56-div-10",
+    "type": "reponse",
+    "entree": "0,56",
+    "attendu": "refuser",
+    "note": "Division par 100 au lieu de 10."
+  },
+  {
+    "id": "maths-c3-007-56-div-10-t4",
+    "connaissance_id": "maths-c3-007-56-div-10",
+    "type": "reponse",
+    "entree": "5.6",
+    "attendu": "accepter",
+    "note": "Écriture numérique équivalente."
+  },
+  {
+    "id": "maths-c3-007-7-div-100-t1",
+    "connaissance_id": "maths-c3-007-7-div-100",
+    "type": "reponse",
+    "entree": "0,07",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-007-7-div-100-t2",
+    "connaissance_id": "maths-c3-007-7-div-100",
+    "type": "reponse",
+    "entree": "0,7",
+    "attendu": "refuser",
+    "note": "Division par 10 seulement."
+  },
+  {
+    "id": "maths-c3-007-7-div-100-t3",
+    "connaissance_id": "maths-c3-007-7-div-100",
+    "type": "reponse",
+    "entree": "700",
+    "attendu": "refuser",
+    "note": "Multiplication par 100 au lieu de la division."
+  },
+  {
+    "id": "maths-c3-007-7-div-100-t4",
+    "connaissance_id": "maths-c3-007-7-div-100",
+    "type": "reponse",
+    "entree": "0.07",
+    "attendu": "accepter",
+    "note": "Écriture numérique équivalente."
+  },
+  {
+    "id": "maths-c3-007-03-fois-10-t1",
+    "connaissance_id": "maths-c3-007-03-fois-10",
+    "type": "reponse",
+    "entree": "3",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-007-03-fois-10-t2",
+    "connaissance_id": "maths-c3-007-03-fois-10",
+    "type": "reponse",
+    "entree": "0,30",
+    "attendu": "refuser",
+    "note": "Ajouter un zéro final ne multiplie pas la valeur."
+  },
+  {
+    "id": "maths-c3-007-03-fois-10-t3",
+    "connaissance_id": "maths-c3-007-03-fois-10",
+    "type": "reponse",
+    "entree": "30",
+    "attendu": "refuser",
+    "note": "Multiplication par 100 au lieu de 10."
+  },
+  {
+    "id": "maths-c3-007-03-fois-10-t4",
+    "connaissance_id": "maths-c3-007-03-fois-10",
+    "type": "reponse",
+    "entree": "3,0",
+    "attendu": "accepter",
+    "note": "Écriture numérique équivalente."
+  },
+  {
+    "id": "maths-c3-007-250-div-100-t1",
+    "connaissance_id": "maths-c3-007-250-div-100",
+    "type": "reponse",
+    "entree": "2,5",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-007-250-div-100-t2",
+    "connaissance_id": "maths-c3-007-250-div-100",
+    "type": "reponse",
+    "entree": "25",
+    "attendu": "refuser",
+    "note": "Division par 10 seulement."
+  },
+  {
+    "id": "maths-c3-007-250-div-100-t3",
+    "connaissance_id": "maths-c3-007-250-div-100",
+    "type": "reponse",
+    "entree": "0,25",
+    "attendu": "refuser",
+    "note": "Division par 1 000 au lieu de 100."
+  },
+  {
+    "id": "maths-c3-007-250-div-100-t4",
+    "connaissance_id": "maths-c3-007-250-div-100",
+    "type": "reponse",
+    "entree": "2.5",
+    "attendu": "accepter",
+    "note": "Écriture numérique équivalente."
+  },
+  {
+    "id": "maths-c3-007-2m-cm-t1",
+    "connaissance_id": "maths-c3-007-2m-cm",
+    "type": "reponse",
+    "entree": "200",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-007-2m-cm-t2",
+    "connaissance_id": "maths-c3-007-2m-cm",
+    "type": "reponse",
+    "entree": "20",
+    "attendu": "refuser",
+    "note": "Confusion avec les dm : 2 m = 20 dm."
+  },
+  {
+    "id": "maths-c3-007-2m-cm-t3",
+    "connaissance_id": "maths-c3-007-2m-cm",
+    "type": "reponse",
+    "entree": "2000",
+    "attendu": "refuser",
+    "note": "Confusion avec les mm : 2 m = 2 000 mm."
+  },
+  {
+    "id": "maths-c3-007-2m-cm-t4",
+    "connaissance_id": "maths-c3-007-2m-cm",
+    "type": "reponse",
+    "entree": "200 cm",
+    "attendu": "accepter",
+    "note": "Unité attendue explicitement saisie."
+  },
+  {
+    "id": "maths-c3-007-2m-cm-t5",
+    "connaissance_id": "maths-c3-007-2m-cm",
+    "type": "reponse",
+    "entree": "200 kg",
+    "attendu": "refuser",
+    "note": "Unité de masse au lieu de l’unité demandée."
+  },
+  {
+    "id": "maths-c3-007-3km-m-t1",
+    "connaissance_id": "maths-c3-007-3km-m",
+    "type": "reponse",
+    "entree": "3000",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-007-3km-m-t2",
+    "connaissance_id": "maths-c3-007-3km-m",
+    "type": "reponse",
+    "entree": "300",
+    "attendu": "refuser",
+    "note": "Facteur 100 au lieu de 1 000."
+  },
+  {
+    "id": "maths-c3-007-3km-m-t3",
+    "connaissance_id": "maths-c3-007-3km-m",
+    "type": "reponse",
+    "entree": "30",
+    "attendu": "refuser",
+    "note": "Facteur 10 au lieu de 1 000."
+  },
+  {
+    "id": "maths-c3-007-3km-m-t4",
+    "connaissance_id": "maths-c3-007-3km-m",
+    "type": "reponse",
+    "entree": "3000 m",
+    "attendu": "accepter",
+    "note": "Unité attendue explicitement saisie."
+  },
+  {
+    "id": "maths-c3-007-3km-m-t5",
+    "connaissance_id": "maths-c3-007-3km-m",
+    "type": "reponse",
+    "entree": "3000 kg",
+    "attendu": "refuser",
+    "note": "Unité de masse au lieu de l’unité demandée."
+  },
+  {
+    "id": "maths-c3-007-250cm-m-t1",
+    "connaissance_id": "maths-c3-007-250cm-m",
+    "type": "reponse",
+    "entree": "2,5",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-007-250cm-m-t2",
+    "connaissance_id": "maths-c3-007-250cm-m",
+    "type": "reponse",
+    "entree": "25",
+    "attendu": "refuser",
+    "note": "Division par 10 : 250 cm = 25 dm."
+  },
+  {
+    "id": "maths-c3-007-250cm-m-t3",
+    "connaissance_id": "maths-c3-007-250cm-m",
+    "type": "reponse",
+    "entree": "0,25",
+    "attendu": "refuser",
+    "note": "Division par 1 000 au lieu de 100."
+  },
+  {
+    "id": "maths-c3-007-250cm-m-t4",
+    "connaissance_id": "maths-c3-007-250cm-m",
+    "type": "reponse",
+    "entree": "2,5 m",
+    "attendu": "accepter",
+    "note": "Unité attendue explicitement saisie."
+  },
+  {
+    "id": "maths-c3-007-250cm-m-t5",
+    "connaissance_id": "maths-c3-007-250cm-m",
+    "type": "reponse",
+    "entree": "2,5 kg",
+    "attendu": "refuser",
+    "note": "Unité de masse au lieu de l’unité demandée."
+  },
+  {
+    "id": "maths-c3-007-25l-cl-t1",
+    "connaissance_id": "maths-c3-007-25l-cl",
+    "type": "reponse",
+    "entree": "250",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-007-25l-cl-t2",
+    "connaissance_id": "maths-c3-007-25l-cl",
+    "type": "reponse",
+    "entree": "25",
+    "attendu": "refuser",
+    "note": "Confusion avec les dL : 2,5 L = 25 dL."
+  },
+  {
+    "id": "maths-c3-007-25l-cl-t3",
+    "connaissance_id": "maths-c3-007-25l-cl",
+    "type": "reponse",
+    "entree": "2500",
+    "attendu": "refuser",
+    "note": "Confusion avec les mL : 2,5 L = 2 500 mL."
+  },
+  {
+    "id": "maths-c3-007-25l-cl-t4",
+    "connaissance_id": "maths-c3-007-25l-cl",
+    "type": "reponse",
+    "entree": "250 cL",
+    "attendu": "accepter",
+    "note": "Unité attendue explicitement saisie."
+  },
+  {
+    "id": "maths-c3-007-25l-cl-t5",
+    "connaissance_id": "maths-c3-007-25l-cl",
+    "type": "reponse",
+    "entree": "250 kg",
+    "attendu": "refuser",
+    "note": "Unité de masse au lieu de l’unité demandée."
+  },
+  {
+    "id": "maths-c3-007-15l-ml-t1",
+    "connaissance_id": "maths-c3-007-15l-ml",
+    "type": "reponse",
+    "entree": "1500",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-007-15l-ml-t2",
+    "connaissance_id": "maths-c3-007-15l-ml",
+    "type": "reponse",
+    "entree": "150",
+    "attendu": "refuser",
+    "note": "Confusion avec les cL : 1,5 L = 150 cL."
+  },
+  {
+    "id": "maths-c3-007-15l-ml-t3",
+    "connaissance_id": "maths-c3-007-15l-ml",
+    "type": "reponse",
+    "entree": "15",
+    "attendu": "refuser",
+    "note": "Confusion avec les dL : 1,5 L = 15 dL."
+  },
+  {
+    "id": "maths-c3-007-15l-ml-t4",
+    "connaissance_id": "maths-c3-007-15l-ml",
+    "type": "reponse",
+    "entree": "1500 mL",
+    "attendu": "accepter",
+    "note": "Unité attendue explicitement saisie."
+  },
+  {
+    "id": "maths-c3-007-15l-ml-t5",
+    "connaissance_id": "maths-c3-007-15l-ml",
+    "type": "reponse",
+    "entree": "1500 kg",
+    "attendu": "refuser",
+    "note": "Unité de masse au lieu de l’unité demandée."
+  },
+  {
+    "id": "maths-c3-007-500ml-l-t1",
+    "connaissance_id": "maths-c3-007-500ml-l",
+    "type": "reponse",
+    "entree": "0,5",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-007-500ml-l-t2",
+    "connaissance_id": "maths-c3-007-500ml-l",
+    "type": "reponse",
+    "entree": "5",
+    "attendu": "refuser",
+    "note": "Division par 100 : 500 mL = 5 dL."
+  },
+  {
+    "id": "maths-c3-007-500ml-l-t3",
+    "connaissance_id": "maths-c3-007-500ml-l",
+    "type": "reponse",
+    "entree": "50",
+    "attendu": "refuser",
+    "note": "Division par 10 : 500 mL = 50 cL."
+  },
+  {
+    "id": "maths-c3-007-500ml-l-t4",
+    "connaissance_id": "maths-c3-007-500ml-l",
+    "type": "reponse",
+    "entree": "0,5 L",
+    "attendu": "accepter",
+    "note": "Unité attendue explicitement saisie."
+  },
+  {
+    "id": "maths-c3-007-500ml-l-t5",
+    "connaissance_id": "maths-c3-007-500ml-l",
+    "type": "reponse",
+    "entree": "0,5 kg",
+    "attendu": "refuser",
+    "note": "Unité de masse au lieu de l’unité demandée."
+  },
+  {
+    "id": "maths-c3-007-max-05-045-t1",
+    "connaissance_id": "maths-c3-007-max-05-045",
+    "type": "reponse",
+    "entree": "0,5",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-007-max-05-045-t2",
+    "connaissance_id": "maths-c3-007-max-05-045",
+    "type": "reponse",
+    "entree": "0,45",
+    "attendu": "refuser",
+    "note": "45 centièmes sont inférieurs à 50 centièmes."
+  },
+  {
+    "id": "maths-c3-007-max-05-045-t3",
+    "connaissance_id": "maths-c3-007-max-05-045",
+    "type": "reponse",
+    "entree": "0,55",
+    "attendu": "refuser",
+    "note": "Ce nombre ne figure pas parmi les deux nombres à comparer."
+  },
+  {
+    "id": "maths-c3-007-max-05-045-t4",
+    "connaissance_id": "maths-c3-007-max-05-045",
+    "type": "reponse",
+    "entree": "0.5",
+    "attendu": "accepter",
+    "note": "Écriture numérique équivalente."
+  },
+  {
+    "id": "maths-c3-007-max-21-209-t1",
+    "connaissance_id": "maths-c3-007-max-21-209",
+    "type": "reponse",
+    "entree": "2,1",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-007-max-21-209-t2",
+    "connaissance_id": "maths-c3-007-max-21-209",
+    "type": "reponse",
+    "entree": "2,09",
+    "attendu": "refuser",
+    "note": "9 centièmes sont inférieurs à 10 centièmes."
+  },
+  {
+    "id": "maths-c3-007-max-21-209-t3",
+    "connaissance_id": "maths-c3-007-max-21-209",
+    "type": "reponse",
+    "entree": "2,19",
+    "attendu": "refuser",
+    "note": "Ce nombre n’est pas proposé ; il combine des chiffres des deux nombres."
+  },
+  {
+    "id": "maths-c3-007-max-21-209-t4",
+    "connaissance_id": "maths-c3-007-max-21-209",
+    "type": "reponse",
+    "entree": "2.1",
+    "attendu": "accepter",
+    "note": "Écriture numérique équivalente."
+  },
+  {
+    "id": "maths-c3-007-min-03-025-04-t1",
+    "connaissance_id": "maths-c3-007-min-03-025-04",
+    "type": "reponse",
+    "entree": "0,25",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-007-min-03-025-04-t2",
+    "connaissance_id": "maths-c3-007-min-03-025-04",
+    "type": "reponse",
+    "entree": "0,3",
+    "attendu": "refuser",
+    "note": "30 centièmes sont supérieurs à 25 centièmes."
+  },
+  {
+    "id": "maths-c3-007-min-03-025-04-t3",
+    "connaissance_id": "maths-c3-007-min-03-025-04",
+    "type": "reponse",
+    "entree": "0,4",
+    "attendu": "refuser",
+    "note": "40 centièmes sont supérieurs à 25 centièmes."
+  },
+  {
+    "id": "maths-c3-007-min-03-025-04-t4",
+    "connaissance_id": "maths-c3-007-min-03-025-04",
+    "type": "reponse",
+    "entree": "0.25",
+    "attendu": "accepter",
+    "note": "Écriture numérique équivalente."
+  },
+  {
+    "id": "maths-c3-007-max-108-18-t1",
+    "connaissance_id": "maths-c3-007-max-108-18",
+    "type": "reponse",
+    "entree": "1,8",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-007-max-108-18-t2",
+    "connaissance_id": "maths-c3-007-max-108-18",
+    "type": "reponse",
+    "entree": "1,08",
+    "attendu": "refuser",
+    "note": "8 centièmes sont inférieurs à 80 centièmes."
+  },
+  {
+    "id": "maths-c3-007-max-108-18-t3",
+    "connaissance_id": "maths-c3-007-max-108-18",
+    "type": "reponse",
+    "entree": "1,88",
+    "attendu": "refuser",
+    "note": "Ce nombre ne fait pas partie des deux nombres proposés."
+  },
+  {
+    "id": "maths-c3-007-max-108-18-t4",
+    "connaissance_id": "maths-c3-007-max-108-18",
+    "type": "reponse",
+    "entree": "1.8",
+    "attendu": "accepter",
+    "note": "Écriture numérique équivalente."
+  },
+  {
+    "id": "maths-c3-007-arrondi-46-t1",
+    "connaissance_id": "maths-c3-007-arrondi-46",
+    "type": "reponse",
+    "entree": "5",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-007-arrondi-46-t2",
+    "connaissance_id": "maths-c3-007-arrondi-46",
+    "type": "reponse",
+    "entree": "4",
+    "attendu": "refuser",
+    "note": "La partie entière est 4, mais 4,6 est plus proche de 5."
+  },
+  {
+    "id": "maths-c3-007-arrondi-46-t3",
+    "connaissance_id": "maths-c3-007-arrondi-46",
+    "type": "reponse",
+    "entree": "6",
+    "attendu": "refuser",
+    "note": "Le chiffre des dixièmes n’est pas l’arrondi à l’unité."
+  },
+  {
+    "id": "maths-c3-007-arrondi-46-t4",
+    "connaissance_id": "maths-c3-007-arrondi-46",
+    "type": "reponse",
+    "entree": "5,0",
+    "attendu": "accepter",
+    "note": "Écriture numérique équivalente."
+  },
+  {
+    "id": "maths-c3-007-egal-37-370-t1",
+    "connaissance_id": "maths-c3-007-egal-37-370",
+    "type": "reponse",
+    "entree": "égaux",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-007-egal-37-370-t2",
+    "connaissance_id": "maths-c3-007-egal-37-370",
+    "type": "reponse",
+    "entree": "différents",
+    "attendu": "refuser",
+    "note": "Un zéro final après la virgule ne modifie pas la valeur."
+  },
+  {
+    "id": "maths-c3-007-egal-37-370-t3",
+    "connaissance_id": "maths-c3-007-egal-37-370",
+    "type": "reponse",
+    "entree": "3,70 est plus grand",
+    "attendu": "refuser",
+    "note": "Les deux écritures représentent 370 centièmes."
+  },
+  {
+    "id": "maths-c3-007-egal-37-370-t4",
+    "connaissance_id": "maths-c3-007-egal-37-370",
+    "type": "reponse",
+    "entree": "égales",
+    "attendu": "accepter",
+    "note": "Variante explicite."
+  },
+  {
+    "id": "maths-c3-007-egal-37-370-t5",
+    "connaissance_id": "maths-c3-007-egal-37-370",
+    "type": "reponse",
+    "entree": "égal",
+    "attendu": "accepter",
+    "note": "Variante explicite."
+  },
+  {
+    "id": "maths-c3-007-egal-37-370-t6",
+    "connaissance_id": "maths-c3-007-egal-37-370",
+    "type": "reponse",
+    "entree": "égale",
+    "attendu": "accepter",
+    "note": "Variante explicite."
+  },
+  {
+    "id": "maths-c3-007-egal-37-370-t7",
+    "connaissance_id": "maths-c3-007-egal-37-370",
+    "type": "reponse",
+    "entree": "oui",
+    "attendu": "accepter",
+    "note": "Variante explicite."
+  },
+  {
+    "id": "maths-c3-007-egal-37-370-t8",
+    "connaissance_id": "maths-c3-007-egal-37-370",
+    "type": "reponse",
+    "entree": "même valeur",
+    "attendu": "accepter",
+    "note": "Variante explicite."
+  }
+]

@@ -878,6 +878,18 @@ try {
     'Q|Combien de centimes dans 1 € 50 ?|105|150', 'Q|Combien d\'euros font 50 centimes ?|5|0,5', 'Q|Combien de centimes font 50 € ?|5|5000',
     'Q|Combien de mg dans 1 g ?|100|1000', 'Q|Combien de grammes dans 1 mg ?|0,001|1000', 'Q|Combien de kilogrammes dans 2 t ?|200|2000'].join('\n'), ref).map(x => x.i), REF6);
   ok(ref6.join() === '1,2,5,7,8,9,11,13', 'référentiel : fraction seule (1/4 = 0,25) ≠ 1/4 de 100 ≠ 1/4 de 20 ≠ 1/4 h, valeur du chiffre (700) ≠ chiffre (7), « contient » ignoré, 1 € 50 = 1,50 €, 50 € ≠ 50 centimes, 1 g → mg ≠ 1 mg → g, kilogrammes = kg — ' + JSON.stringify(ref6));
+  // référentiel : plus grand ≠ plus petit (opérande gardé dans le fait), 3,7 = 3,70, × et ÷ par 10 et 100, arrondi ≠ partie entière, litres (L) gardés
+  const REF7 = { faits: [
+    { id: 'g', matiere: 'maths', fait: 'Le plus grand nombre entre 0,5 et 0,45 est 0,5.', reponse: '0,5', variantes: [], confusions: ['0,45', '0,55'] },
+    { id: 'e', matiere: 'maths', fait: '3,7 et 3,70 sont égaux.', reponse: 'égaux', variantes: ['égales'], confusions: ['différents', '3,70 est plus grand'] },
+    { id: 'm', matiere: 'maths', fait: '4,2 × 100 = 420.', reponse: '420', variantes: [], confusions: ['42', '4200'] },
+    { id: 'a', matiere: 'maths', fait: 'L’arrondi de 4,6 à l’unité est 5.', reponse: '5', variantes: [], confusions: ['4', '6'] },
+    { id: 'l', matiere: 'maths', fait: '500 mL correspondent à 0,5 L.', reponse: '0,5 L', variantes: [], confusions: ['5', '50'] }] };
+  const ref7 = await page.evaluate(ref => window.__referentiel.ecarts(['T|Nombres|x|maths|🔢|➗',
+    'Q|Lequel est le plus grand : 0,5 ou 0,45 ?|0,45|0,5', 'Q|Quel est le plus petit nombre entre 0,5 et 0,45 ?|0,45|0,5', 'Q|Compare 3,7 et 3,70.|3,70 est plus grand|égaux',
+    'Q|Compare 3,7 et 3,70.|égaux|différents', 'Q|Combien font 4,2 × 100 ?|42|420', 'Q|Combien font 4,2 × 10 ?|42|420', 'Q|Arrondis 4,6 à l\'unité.|4|5',
+    'Q|Quelle est la partie entière de 4,6 ?|4|5', 'Q|Combien de litres font 500 mL ?|5|0,5', 'V|3,70 est plus grand que 3,7.|V'].join('\n'), ref).map(x => x.i), REF7);
+  ok(ref7.join() === '1,3,5,7,9,10', 'référentiel : plus grand ≠ plus petit, 0,5 gardé comme opérande, 3,7 = 3,70, 4,2 × 100 ≠ 4,2 × 10, arrondi ≠ partie entière, litres = L — ' + JSON.stringify(ref7));
   const manque = await page.evaluate(() => window.__notionsSansQuestion('# Sujet : le futur\n# Notions : terminaisons du futur ; verbes irréguliers (être, avoir) ; I am ; le conditionnel présent\nT|Le futur|x|francais|📖|🔮\nQ|Futur : je … (chanter)|chanterai|chantrai|chanterais|Terminaison -ai.\nG|Nous [serons] contents. (être, futur)|Être est irrégulier.'));
   ok(JSON.stringify(manque) === '["le conditionnel présent"]', 'notions sans question repérées sans IA (mots-clés) ; notion sans mot de 4 lettres non jugée — ' + JSON.stringify(manque));
   // contre-vérification à l'aveugle : QCM et V/F sans la bonne réponse ; son, image, schéma non envoyés

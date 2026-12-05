@@ -430,21 +430,22 @@ V|La lave est de la roche fondue.|V|…</pre></div>
   try { fetch(URL_REF).then(r => r.ok ? r.json() : null).then(j => { if (j && Array.isArray(j.faits)) REF = j; }).catch(() => {}); } catch (e) {}
   function ecartsReferentiel(quiz, ref) {
     if (!ref || !Array.isArray(ref.faits) || !ref.faits.length) return [];
-    const sans = s => String(s == null ? '' : s).toLowerCase().replace(/²/g, '2').replace(/³/g, '3').replace(/°/g, ' degres ').replace(/œ/g, 'oe').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    const sans = s => String(s == null ? '' : s).replace(/\bL\b(?![’'])/g, 'litre').toLowerCase().replace(/²/g, '2').replace(/³/g, '3').replace(/°/g, ' degres ').replace(/œ/g, 'oe').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
       .replace(/(\d)[ \u00a0\u202f](?=\d{3}(?!\d))/g, '$1')                                        // 1 000 000 = 1000000
       .replace(/(\d)\s*€\s*(\d{2})\b/g, '$1,$2 €')                                                  // 1 € 50 = 1,50 €
       .replace(/(\d),(\d)/g, '$1.$2')
       .replace(/€/g, ' euro ').replace(/\beuros\b/g, 'euro').replace(/\bcentimes\b/g, 'centime').replace(/\btonnes?\b/g, 't')
-      .replace(/\b(kilo|hecto|deca|deci|centi|milli)?(gramme|metre|litre)s?\b/g, (m, p, u) => ({ kilo: 'k', hecto: 'h', deca: 'da', deci: 'd', centi: 'c', milli: 'm' }[p] || '') + u[0])   // kilogrammes = kg
+      .replace(/\b(kilo|hecto|deca|deci|centi|milli)?(gramme|metre|litre)s?\b/g, (m, p, u) => ({ kilo: 'k', hecto: 'h', deca: 'da', deci: 'd', centi: 'c', milli: 'm' }[p] || '') + (p || u !== 'litre' ? u[0] : u))   // kilogrammes = kg
       .replace(/\bvaleur du chiffre\b|\bvaut le chiffre\b/g, 'valeurchiffre').replace(/\bchiffre (des \w+) vaut\b/g, 'valeurchiffre $1')   // valeur du chiffre (700) ≠ chiffre (7)
+      .replace(/\bplus (grand|petit)e?s?\b/g, 'plus$1')   // plus grand ≠ plus petit
       .replace(/\btrois[ -]quarts? d.heure\b/g, '3/4 h').replace(/\bquart d.heure\b/g, '1/4 h').replace(/\bdemi-?heure\b/g, '1/2 h').replace(/\b(?:une?|1)\s+(?=1\/[24] h)/g, '')
       .replace(/(\d+)\s*\/\s*(\d+)/g, '$1sur$2')                                                   // 1/4 h : un seul mot (≠ 4 h, ≠ 3/4 h)
       .replace(/\bheures?\b/g, 'h').replace(/\bminutes?\b/g, 'min').replace(/\bsecondes?\b/g, 's').replace(/\bjours?\b/g, 'j').replace(/\b(?:annees?|ans?)\b/g, 'an').replace(/\bsemaines\b/g, 'semaine')
       .replace(/\bune?\b/g, '1')                                                                         // « une heure » = « 1 h »
       .replace(/(\d+(?:\.\d+)?)\s*([×x*+])\s*(\d+(?:\.\d+)?)/g, (m, a, o, b) => ' ' + [a, b].sort((p, q) => p - q).join(o === '+' ? 'plus' : 'fois') + ' ')   // 6 × 7 : un seul mot, ≠ 6 + 7, = 7 × 6
       .replace(/(\d+(?:\.\d+)?)\s*([-−÷])\s*(\d+(?:\.\d+)?)/g, (m, a, o, b) => ' ' + a + (o === '÷' ? 'divise' : 'moins') + b + ' ')
-      .replace(/(\d)\s*((?:[mcdk]?m|dam|hm|[mcdk]?g|t|[mcdh]?l|s|min|h|j|an|ha)[23]?|euro|centime)\b/g, '$1$2');   // « 1 m » = un seul mot : 1 m → cm n'est pas 1 cm → m
-    const STOP = new Set('un une le la les l d de des du a au aux en et est sont son sa ses correspond correspondent vaut valent dans par pour que qui quel quelle quels combien mesure si degre degres equivaut equivalent couvre contient contiennent'.split(' '));
+      .replace(/(\d)\s*((?:[mcdk]?m|dam|hm|[mcdk]?g|t|[mcdh]?l|s|min|h|j|an|ha)[23]?|litre|euro|centime)\b/g, '$1$2');   // « 1 m » = un seul mot : 1 m → cm n'est pas 1 cm → m
+    const STOP = new Set('un une le la les l d de des du a au aux en et est sont son sa ses correspond correspondent vaut valent dans par pour que qui quel quelle quels combien mesure si degre degres equivaut equivalent couvre contient contiennent entre nombre lequel laquelle'.split(' '));
     const toks = s => sans(s).split(/[^a-z0-9.]+/).map(x => x.replace(/^\.+|\.+$/g, '')).filter(x => x && !STOP.has(x)).map(x => x.length > 3 && /^[a-z]+[sx]$/.test(x) ? x.slice(0, -1) : x);   // côtés = côté
     // réponse comparée sans article ni espaces ; un nombre suivi d'une unité (« 10 cm ») vaut son nombre
     const net = s => { const x = sans(s).trim(), n = x.match(/^-?\d+(?:\.\d+)?(?:\/\d+)?(?=\s*[a-z%]{0,8}\s*$)/); return n ? n[0] : x.replace(/^(le|la|les|un|une|l')\s*/, '').replace(/[^a-z0-9./]/g, ''); };
