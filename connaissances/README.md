@@ -20,7 +20,7 @@ connaissances/
 ## Un lot = un dossier de 5 fichiers, rien d'autre
 `manifest.json`, `connaissances.json`, `sources.json`, `tests.json`, `A-REPRENDRE.md`. UTF-8 sans BOM, 2 Mo par fichier, 200 connaissances au plus. Tout autre fichier, dossier ou lien est refusé (images : contrat v1.1, à venir).
 
-- **manifest.json** : `id`, `version` (`"1.0"`, `"1.1"`…), `schema_version` (`"1.0"` ; une autre version majeure est refusée), `status` = `"candidate"`, `reference_sha` (SHA du dépôt lu, ou `null`), `date`, `auteurs`, `fichiers` (les 4 autres noms).
+- **manifest.json** : `id`, `version` (`"1.0"`, `"1.1"`…), `schema_version` (`"1.0"` ; une autre version majeure est refusée), `status` = `"candidate"` (passé à `"validated"` par le propriétaire dans `valides/`), `reference_sha` (SHA du dépôt lu, ou `null`), `date`, `auteurs`, `fichiers` (les 4 autres noms).
 - **connaissances.json** : tableau conforme à `connaissance.v1.schema.json`. Champs inconnus refusés.
 - **sources.json** : `id`, `titre`, `auteur`, `url` (https), `consulte_le`, `usage` (`verification_only` | `redistributed`), `licence` (`CC0-1.0`, `PDM`, `LO-2.0`, `CC-BY-4.0`, `original`, `non-applicable`), facultatifs `localisation`, `licence_url`, `attribution`, `modifications`, `notes`.
 - **tests.json** : `id`, `connaissance_id`, `type` (`reponse` | `publication`), `entree`, `attendu` (`accepter` | `refuser`), `note` facultative. Les tests `reponse` sont joués avec la politique `correction` de la connaissance ; un test qui ne donne pas le résultat attendu fait refuser le lot.

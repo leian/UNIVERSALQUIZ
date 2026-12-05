@@ -2,7 +2,7 @@
   {
     "id": "maths-c3-m-cm",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CM1",
@@ -41,7 +41,7 @@
   {
     "id": "maths-c3-m-mm",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CM1",
@@ -80,7 +80,7 @@
   {
     "id": "maths-c3-m-dm",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CM1",
@@ -119,7 +119,7 @@
   {
     "id": "maths-c3-km-m",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CM1",
@@ -158,7 +158,7 @@
   {
     "id": "maths-c3-cm-mm",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CM1",
@@ -197,7 +197,7 @@
   {
     "id": "maths-c3-dm-cm",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CM1",
@@ -236,7 +236,7 @@
   {
     "id": "maths-c3-cm-m",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CM2",
@@ -274,7 +274,7 @@
   {
     "id": "maths-c3-mm-m",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CM2",
@@ -312,7 +312,7 @@
   {
     "id": "maths-c3-kg-g",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CM1",
@@ -351,7 +351,7 @@
   {
     "id": "maths-c3-t-kg",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CM1",
@@ -390,7 +390,7 @@
   {
     "id": "maths-c3-g-kg",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CM2",
@@ -428,7 +428,7 @@
   {
     "id": "maths-c3-l-ml",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CM1",
@@ -467,7 +467,7 @@
   {
     "id": "maths-c3-l-cl",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CM1",
@@ -506,7 +506,7 @@
   {
     "id": "maths-c3-cl-ml",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CM1",
@@ -545,7 +545,7 @@
   {
     "id": "maths-c3-numerateur",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CM1",
@@ -584,7 +584,7 @@
   {
     "id": "maths-c3-denominateur",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CM1",
@@ -623,7 +623,7 @@
   {
     "id": "maths-c3-fraction-decimale",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CM2",
@@ -661,7 +661,7 @@
   {
     "id": "maths-c3-demi",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CM2",
@@ -702,7 +702,7 @@
   {
     "id": "maths-c3-quart",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CM2",
@@ -743,7 +743,7 @@
   {
     "id": "maths-c3-trois-quarts",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CM2",
@@ -784,7 +784,7 @@
   {
     "id": "maths-c3-dixieme",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CM2",
@@ -824,7 +824,7 @@
   {
     "id": "maths-c3-egalite-fractions",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "6e"
@@ -861,7 +861,7 @@
   {
     "id": "maths-c3-droit",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "6e"
@@ -897,7 +897,7 @@
   {
     "id": "maths-c3-plat",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "6e"
@@ -933,7 +933,7 @@
   {
     "id": "maths-c3-aigu-30",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "6e"
@@ -971,7 +971,7 @@
   {
     "id": "maths-c3-obtus-120",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "6e"
@@ -1009,7 +1009,7 @@
   {
     "id": "maths-c3-aigu-60",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "6e"
@@ -1047,7 +1047,7 @@
   {
     "id": "maths-c3-obtus-150",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "6e"
@@ -1085,7 +1085,7 @@
   {
     "id": "maths-c3-coef",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "6e"
@@ -1120,7 +1120,7 @@
   {
     "id": "maths-c3-tableau",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CM1",
@@ -1157,7 +1157,7 @@
   {
     "id": "maths-c3-retour-unite",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CM1",
@@ -1194,7 +1194,7 @@
   {
     "id": "maths-c3-pourcent-50",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CM2",
@@ -1230,7 +1230,7 @@
   {
     "id": "maths-c3-pourcent-25",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CM2",
@@ -1266,7 +1266,7 @@
   {
     "id": "maths-c3-pourcent-10",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CM2",
@@ -1302,7 +1302,7 @@
   {
     "id": "maths-c3-double",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CM1",
@@ -1339,7 +1339,7 @@
   {
     "id": "maths-c3-somme",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CM1",
@@ -1376,7 +1376,7 @@
   {
     "id": "maths-c3-carre-perimetre",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CM2",
@@ -1416,7 +1416,7 @@
   {
     "id": "maths-c3-rectangle-aire",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CM2",
@@ -1456,7 +1456,7 @@
   {
     "id": "maths-c3-carre-aire",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CM2",
@@ -1496,7 +1496,7 @@
   {
     "id": "maths-c3-cercle-perimetre",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "6e"

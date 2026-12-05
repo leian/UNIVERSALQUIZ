@@ -32,7 +32,8 @@
         },
         "status": {
           "enum": [
-            "candidate"
+            "candidate",
+            "validated"
           ]
         },
         "reference_sha": {

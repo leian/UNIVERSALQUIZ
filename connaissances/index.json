@@ -2,8 +2,216 @@
  "v": 1,
  "schema_version": "1.0",
  "licence": "CC-BY-NC-4.0",
- "lots": [],
- "notions": {},
- "classes": {},
- "sources": {}
+ "lots": [
+  {
+   "id": "maths-c3-001",
+   "version": "1.0",
+   "dossier": "maths-c3-001-1.0",
+   "faits": 40
+  }
+ ],
+ "notions": {
+  "maths": {
+   "angles-mesure": {
+    "notion": "Angles et mesures",
+    "ids": [
+     "maths-c3-droit",
+     "maths-c3-plat",
+     "maths-c3-aigu-30",
+     "maths-c3-obtus-120",
+     "maths-c3-aigu-60",
+     "maths-c3-obtus-150"
+    ]
+   },
+   "fractions-vocabulaire": {
+    "notion": "Fractions et vocabulaire",
+    "ids": [
+     "maths-c3-numerateur",
+     "maths-c3-denominateur",
+     "maths-c3-fraction-decimale",
+     "maths-c3-demi",
+     "maths-c3-quart",
+     "maths-c3-trois-quarts",
+     "maths-c3-dixieme",
+     "maths-c3-egalite-fractions"
+    ]
+   },
+   "perimetre-aire": {
+    "notion": "Périmètres et aires",
+    "ids": [
+     "maths-c3-carre-perimetre",
+     "maths-c3-rectangle-aire",
+     "maths-c3-carre-aire",
+     "maths-c3-cercle-perimetre"
+    ]
+   },
+   "proportionnalite": {
+    "notion": "Proportionnalité",
+    "ids": [
+     "maths-c3-coef",
+     "maths-c3-tableau",
+     "maths-c3-retour-unite",
+     "maths-c3-pourcent-50",
+     "maths-c3-pourcent-25",
+     "maths-c3-pourcent-10",
+     "maths-c3-double",
+     "maths-c3-somme"
+    ]
+   },
+   "unites-longueur": {
+    "notion": "Conversions de longueurs",
+    "ids": [
+     "maths-c3-m-cm",
+     "maths-c3-m-mm",
+     "maths-c3-m-dm",
+     "maths-c3-km-m",
+     "maths-c3-cm-mm",
+     "maths-c3-dm-cm",
+     "maths-c3-cm-m",
+     "maths-c3-mm-m"
+    ]
+   },
+   "unites-masse-contenance": {
+    "notion": "Conversions de masses et contenances",
+    "ids": [
+     "maths-c3-kg-g",
+     "maths-c3-t-kg",
+     "maths-c3-g-kg",
+     "maths-c3-l-ml",
+     "maths-c3-l-cl",
+     "maths-c3-cl-ml"
+    ]
+   }
+  }
+ },
+ "classes": {
+  "6e": [
+   "maths-c3-m-cm",
+   "maths-c3-m-mm",
+   "maths-c3-m-dm",
+   "maths-c3-km-m",
+   "maths-c3-cm-mm",
+   "maths-c3-dm-cm",
+   "maths-c3-cm-m",
+   "maths-c3-mm-m",
+   "maths-c3-kg-g",
+   "maths-c3-t-kg",
+   "maths-c3-g-kg",
+   "maths-c3-l-ml",
+   "maths-c3-l-cl",
+   "maths-c3-cl-ml",
+   "maths-c3-numerateur",
+   "maths-c3-denominateur",
+   "maths-c3-fraction-decimale",
+   "maths-c3-demi",
+   "maths-c3-quart",
+   "maths-c3-trois-quarts",
+   "maths-c3-dixieme",
+   "maths-c3-egalite-fractions",
+   "maths-c3-droit",
+   "maths-c3-plat",
+   "maths-c3-aigu-30",
+   "maths-c3-obtus-120",
+   "maths-c3-aigu-60",
+   "maths-c3-obtus-150",
+   "maths-c3-coef",
+   "maths-c3-tableau",
+   "maths-c3-retour-unite",
+   "maths-c3-pourcent-50",
+   "maths-c3-pourcent-25",
+   "maths-c3-pourcent-10",
+   "maths-c3-double",
+   "maths-c3-somme",
+   "maths-c3-carre-perimetre",
+   "maths-c3-rectangle-aire",
+   "maths-c3-carre-aire",
+   "maths-c3-cercle-perimetre"
+  ],
+  "CM1": [
+   "maths-c3-m-cm",
+   "maths-c3-m-mm",
+   "maths-c3-m-dm",
+   "maths-c3-km-m",
+   "maths-c3-cm-mm",
+   "maths-c3-dm-cm",
+   "maths-c3-kg-g",
+   "maths-c3-t-kg",
+   "maths-c3-l-ml",
+   "maths-c3-l-cl",
+   "maths-c3-cl-ml",
+   "maths-c3-numerateur",
+   "maths-c3-denominateur",
+   "maths-c3-tableau",
+   "maths-c3-retour-unite",
+   "maths-c3-double",
+   "maths-c3-somme"
+  ],
+  "CM2": [
+   "maths-c3-m-cm",
+   "maths-c3-m-mm",
+   "maths-c3-m-dm",
+   "maths-c3-km-m",
+   "maths-c3-cm-mm",
+   "maths-c3-dm-cm",
+   "maths-c3-cm-m",
+   "maths-c3-mm-m",
+   "maths-c3-kg-g",
+   "maths-c3-t-kg",
+   "maths-c3-g-kg",
+   "maths-c3-l-ml",
+   "maths-c3-l-cl",
+   "maths-c3-cl-ml",
+   "maths-c3-numerateur",
+   "maths-c3-denominateur",
+   "maths-c3-fraction-decimale",
+   "maths-c3-demi",
+   "maths-c3-quart",
+   "maths-c3-trois-quarts",
+   "maths-c3-dixieme",
+   "maths-c3-tableau",
+   "maths-c3-retour-unite",
+   "maths-c3-pourcent-50",
+   "maths-c3-pourcent-25",
+   "maths-c3-pourcent-10",
+   "maths-c3-double",
+   "maths-c3-somme",
+   "maths-c3-carre-perimetre",
+   "maths-c3-rectangle-aire",
+   "maths-c3-carre-aire"
+  ]
+ },
+ "sources": {
+  "bipm-prefixes": {
+   "titre": "Préfixes du SI",
+   "auteur": "BIPM",
+   "url": "https://www.bipm.org/fr/measurement-units/si-prefixes",
+   "usage": "verification_only",
+   "licence": "non-applicable",
+   "lot": "maths-c3-001"
+  },
+  "bipm-si": {
+   "titre": "Brochure sur le SI",
+   "auteur": "BIPM",
+   "url": "https://www.bipm.org/fr/publications/si-brochure/",
+   "usage": "verification_only",
+   "licence": "non-applicable",
+   "lot": "maths-c3-001"
+  },
+  "bo-maths-c3-2025": {
+   "titre": "Programmes de français et de mathématiques du cycle 3",
+   "auteur": "Ministère de l’Éducation nationale",
+   "url": "https://www.education.gouv.fr/bo/2025/Hebdo16/MENE2504620A",
+   "usage": "verification_only",
+   "licence": "non-applicable",
+   "lot": "maths-c3-001"
+  },
+  "eduscol-maths-c3": {
+   "titre": "Ressources d’accompagnement du programme de mathématiques au cycle 3",
+   "auteur": "Éduscol",
+   "url": "https://eduscol.education.gouv.fr/5712/ressources-d-accompagnement-du-programme-de-mathematiques-au-cycle-3",
+   "usage": "verification_only",
+   "licence": "non-applicable",
+   "lot": "maths-c3-001"
+  }
+ }
 }

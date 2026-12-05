@@ -66,14 +66,15 @@ const bom = essai(l => {}); writeFileSync(join(tmp, 'lot' + (n - 1), 'sources.js
 ok(/BOM/.test(a(verifierLot(join(tmp, 'lot' + (n - 1))))), 'BOM UTF-8 refusé');
 
 // mode validé (index) : règles de publication (Q024, Q025)
-const sst = l => { Object.assign(l.c[0], { matiere: 'sst', status: 'published', source_ids: ['eduscol-angles'] }); l.s.push(SRC); l.t.pop(); };
+const sst = l => { l.m.status = 'validated'; Object.assign(l.c[0], { matiere: 'sst', status: 'published', source_ids: ['eduscol-angles'] }); l.s.push(SRC); l.t.pop(); };
 ok(/jurisdiction absent/.test(a(essai(sst, { mode: 'valide' }))), 'Q025 : connaissance SST publiée sans juridiction ni dates refusée');
 ok(/revue échue/.test(a(essai(l => { sst(l); Object.assign(l.c[0], { jurisdiction: 'FR', effective_from: '2020-01-01', review_due: '2025-01-01' }); }, { mode: 'valide' }))), 'Q025 : référence à revoir (échue) mise de côté');
 ok(essai(l => { sst(l); Object.assign(l.c[0], { jurisdiction: 'FR', effective_from: '2020-01-01', review_due: '2027-06-01' }); }, { mode: 'valide' }).erreurs.length === 0, 'connaissance complète et sourcée acceptée en mode validé');
 
-// index : aucun lot validé dans le dépôt → index vide et stable ; l'outil n'écrit jamais dans valides/
+ok(/manifest\.status doit valoir « validated »/.test(a(essai(null, { mode: 'valide' }))) && /manifest\.status doit valoir « candidate »/.test(a(essai(l => { l.m.status = 'validated'; }))), 'manifeste : « validated » seulement dans valides/, jamais à l\'import');
+// index : lots validés recontrôlés, sortie stable ; l'outil n'écrit jamais dans valides/
 const i1 = construireIndex(), i2 = construireIndex();
-ok(JSON.stringify(i1) === JSON.stringify(i2) && i1.erreurs.length === 0, 'index déterministe (' + i1.idx.lots.length + ' lot validé)');
+ok(JSON.stringify(i1) === JSON.stringify(i2) && i1.erreurs.length === 0, 'index déterministe, lots validés recontrôlés sans erreur (' + i1.idx.lots.length + ' lot validé)');
 const code = readFileSync(join(ICI, '..', 'outils', 'sqke.mjs'), 'utf8');
 ok(!/'valides'[^\n]*(copyFileSync|writeFileSync|mkdirSync)/.test(code) && /lots', 'candidats', r\.lot/.test(code), 'import en zone candidate seulement, jamais de publication automatique');
 

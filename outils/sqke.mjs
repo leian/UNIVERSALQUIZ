@@ -132,6 +132,7 @@ export function verifierLot(dossier, { mode = 'candidat', existants = new Set(),
   const m = l['manifest.json'];
   valider(m, SCH_L.$defs.manifest, 'manifest', err);
   if (typeof m.schema_version === 'string' && parseInt(m.schema_version, 10) !== SCHEMA_MAJEUR) err.push('manifest.schema_version ' + m.schema_version + ' incompatible (attendu ' + SCHEMA_MAJEUR + '.x)');
+  if (m.status !== (mode === 'valide' ? 'validated' : 'candidate')) err.push('manifest.status doit valoir « ' + (mode === 'valide' ? 'validated' : 'candidate') + ' » ' + (mode === 'valide' ? 'dans valides/' : 'à l\'import'));
   if (Array.isArray(m.fichiers) && FICHIERS.some(n => !m.fichiers.includes(n))) err.push('manifest.fichiers doit lister exactement : ' + FICHIERS.join(', '));
   const faits = l['connaissances.json'], srcs = l['sources.json'], tests = l['tests.json'];
   if (!Array.isArray(faits)) err.push('connaissances.json : un tableau est attendu');
