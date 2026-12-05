@@ -1,0 +1,874 @@
+[
+  {
+    "id": "maths-c3-007-table-4-5",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CE1",
+      "CE2",
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "tables-multiplication",
+    "notion": "Tables de multiplication",
+    "fait": "4 × 5 = 20.",
+    "contexte": "Calcule 4 × 5.",
+    "exceptions": [],
+    "reponse": "20",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "16",
+        "raison": "Un groupe de 4 manque : 4 × 4 = 16."
+      },
+      {
+        "texte": "24",
+        "raison": "Un groupe de 4 en trop : 4 × 6 = 24."
+      }
+    ],
+    "objectifs": [
+      "memoriser"
+    ],
+    "source_ids": [
+      "bo-maths-c2-2024",
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-007-table-5-5",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CE1",
+      "CE2",
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "tables-multiplication",
+    "notion": "Tables de multiplication",
+    "fait": "5 × 5 = 25.",
+    "contexte": "Calcule 5 × 5.",
+    "exceptions": [],
+    "reponse": "25",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "20",
+        "raison": "Un groupe de 5 manque : 5 × 4 = 20."
+      },
+      {
+        "texte": "30",
+        "raison": "Un groupe de 5 en trop : 5 × 6 = 30."
+      }
+    ],
+    "objectifs": [
+      "memoriser"
+    ],
+    "source_ids": [
+      "bo-maths-c2-2024",
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-007-table-5-6",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CE1",
+      "CE2",
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "tables-multiplication",
+    "notion": "Tables de multiplication",
+    "fait": "5 × 6 = 30.",
+    "contexte": "Calcule 5 × 6.",
+    "exceptions": [],
+    "reponse": "30",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "25",
+        "raison": "Un groupe de 5 manque : 5 × 5 = 25."
+      },
+      {
+        "texte": "35",
+        "raison": "Un groupe de 5 en trop : 5 × 7 = 35."
+      }
+    ],
+    "objectifs": [
+      "memoriser"
+    ],
+    "source_ids": [
+      "bo-maths-c2-2024",
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-007-table-5-9",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CE1",
+      "CE2",
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "tables-multiplication",
+    "notion": "Tables de multiplication",
+    "fait": "5 × 9 = 45.",
+    "contexte": "Calcule 5 × 9.",
+    "exceptions": [],
+    "reponse": "45",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "40",
+        "raison": "Un groupe de 5 manque : 5 × 8 = 40."
+      },
+      {
+        "texte": "50",
+        "raison": "Un groupe de 5 en trop : 5 × 10 = 50."
+      }
+    ],
+    "objectifs": [
+      "memoriser"
+    ],
+    "source_ids": [
+      "bo-maths-c2-2024",
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-007-table-2-7",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CE1",
+      "CE2",
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "tables-multiplication",
+    "notion": "Tables de multiplication",
+    "fait": "2 × 7 = 14.",
+    "contexte": "Calcule 2 × 7.",
+    "exceptions": [],
+    "reponse": "14",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "12",
+        "raison": "Un groupe de 2 manque : 2 × 6 = 12."
+      },
+      {
+        "texte": "16",
+        "raison": "Un groupe de 2 en trop : 2 × 8 = 16."
+      }
+    ],
+    "objectifs": [
+      "memoriser"
+    ],
+    "source_ids": [
+      "bo-maths-c2-2024",
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-007-table-2-8",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CE1",
+      "CE2",
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "tables-multiplication",
+    "notion": "Tables de multiplication",
+    "fait": "2 × 8 = 16.",
+    "contexte": "Calcule 2 × 8.",
+    "exceptions": [],
+    "reponse": "16",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "14",
+        "raison": "Un groupe de 2 manque : 2 × 7 = 14."
+      },
+      {
+        "texte": "18",
+        "raison": "Un groupe de 2 en trop : 2 × 9 = 18."
+      }
+    ],
+    "objectifs": [
+      "memoriser"
+    ],
+    "source_ids": [
+      "bo-maths-c2-2024",
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-007-35-fois-10",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "multiplier-diviser-10-100",
+    "notion": "Multiplier et diviser par 10 ou 100",
+    "fait": "3,5 × 10 = 35.",
+    "contexte": "Calcule 3,5 × 10.",
+    "exceptions": [],
+    "reponse": "35",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "3,50",
+        "raison": "Ajouter un zéro après la virgule ne change pas la valeur."
+      },
+      {
+        "texte": "0,35",
+        "raison": "La valeur a été divisée par 10 au lieu d’être multipliée."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-007-42-fois-100",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "multiplier-diviser-10-100",
+    "notion": "Multiplier et diviser par 10 ou 100",
+    "fait": "4,2 × 100 = 420.",
+    "contexte": "Calcule 4,2 × 100.",
+    "exceptions": [],
+    "reponse": "420",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "42",
+        "raison": "Multiplication par 10 seulement."
+      },
+      {
+        "texte": "4200",
+        "raison": "Multiplication par 1 000 au lieu de 100."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-007-56-div-10",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "multiplier-diviser-10-100",
+    "notion": "Multiplier et diviser par 10 ou 100",
+    "fait": "56 ÷ 10 = 5,6.",
+    "contexte": "Calcule 56 ÷ 10.",
+    "exceptions": [],
+    "reponse": "5,6",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "560",
+        "raison": "Multiplication par 10 au lieu de la division."
+      },
+      {
+        "texte": "0,56",
+        "raison": "Division par 100 au lieu de 10."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-007-7-div-100",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "multiplier-diviser-10-100",
+    "notion": "Multiplier et diviser par 10 ou 100",
+    "fait": "7 ÷ 100 = 0,07.",
+    "contexte": "Calcule 7 ÷ 100.",
+    "exceptions": [],
+    "reponse": "0,07",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "0,7",
+        "raison": "Division par 10 seulement."
+      },
+      {
+        "texte": "700",
+        "raison": "Multiplication par 100 au lieu de la division."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-007-03-fois-10",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "multiplier-diviser-10-100",
+    "notion": "Multiplier et diviser par 10 ou 100",
+    "fait": "0,3 × 10 = 3.",
+    "contexte": "Calcule 0,3 × 10.",
+    "exceptions": [],
+    "reponse": "3",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "0,30",
+        "raison": "Ajouter un zéro final ne multiplie pas la valeur."
+      },
+      {
+        "texte": "30",
+        "raison": "Multiplication par 100 au lieu de 10."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-007-250-div-100",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "multiplier-diviser-10-100",
+    "notion": "Multiplier et diviser par 10 ou 100",
+    "fait": "250 ÷ 100 = 2,5.",
+    "contexte": "Calcule 250 ÷ 100.",
+    "exceptions": [],
+    "reponse": "2,5",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "25",
+        "raison": "Division par 10 seulement."
+      },
+      {
+        "texte": "0,25",
+        "raison": "Division par 1 000 au lieu de 100."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-007-2m-cm",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CE1",
+      "CE2",
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "longueurs-contenances",
+    "notion": "Conversions de longueurs et contenances",
+    "fait": "2 m correspondent à 200 cm.",
+    "contexte": "Convertis 2 m en cm. Donne la valeur numérique dans cette unité.",
+    "exceptions": [],
+    "reponse": "200",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "20",
+        "raison": "Confusion avec les dm : 2 m = 20 dm."
+      },
+      {
+        "texte": "2000",
+        "raison": "Confusion avec les mm : 2 m = 2 000 mm."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c2-2024",
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique",
+    "unite": "cm"
+  },
+  {
+    "id": "maths-c3-007-3km-m",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CE2",
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "longueurs-contenances",
+    "notion": "Conversions de longueurs et contenances",
+    "fait": "3 km correspondent à 3000 m.",
+    "contexte": "Convertis 3 km en m. Donne la valeur numérique dans cette unité.",
+    "exceptions": [],
+    "reponse": "3000",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "300",
+        "raison": "Facteur 100 au lieu de 1 000."
+      },
+      {
+        "texte": "30",
+        "raison": "Facteur 10 au lieu de 1 000."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c2-2024",
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique",
+    "unite": "m"
+  },
+  {
+    "id": "maths-c3-007-250cm-m",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "longueurs-contenances",
+    "notion": "Conversions de longueurs et contenances",
+    "fait": "250 cm correspondent à 2,5 m.",
+    "contexte": "Convertis 250 cm en m. Donne la valeur numérique dans cette unité.",
+    "exceptions": [],
+    "reponse": "2,5",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "25",
+        "raison": "Division par 10 : 250 cm = 25 dm."
+      },
+      {
+        "texte": "0,25",
+        "raison": "Division par 1 000 au lieu de 100."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique",
+    "unite": "m"
+  },
+  {
+    "id": "maths-c3-007-25l-cl",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "longueurs-contenances",
+    "notion": "Conversions de longueurs et contenances",
+    "fait": "2,5 L correspondent à 250 cL.",
+    "contexte": "Convertis 2,5 L en cL. Donne la valeur numérique dans cette unité.",
+    "exceptions": [],
+    "reponse": "250",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "25",
+        "raison": "Confusion avec les dL : 2,5 L = 25 dL."
+      },
+      {
+        "texte": "2500",
+        "raison": "Confusion avec les mL : 2,5 L = 2 500 mL."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique",
+    "unite": "cL"
+  },
+  {
+    "id": "maths-c3-007-15l-ml",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "longueurs-contenances",
+    "notion": "Conversions de longueurs et contenances",
+    "fait": "1,5 L correspondent à 1500 mL.",
+    "contexte": "Convertis 1,5 L en mL. Donne la valeur numérique dans cette unité.",
+    "exceptions": [],
+    "reponse": "1500",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "150",
+        "raison": "Confusion avec les cL : 1,5 L = 150 cL."
+      },
+      {
+        "texte": "15",
+        "raison": "Confusion avec les dL : 1,5 L = 15 dL."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique",
+    "unite": "mL"
+  },
+  {
+    "id": "maths-c3-007-500ml-l",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "longueurs-contenances",
+    "notion": "Conversions de longueurs et contenances",
+    "fait": "500 mL correspondent à 0,5 L.",
+    "contexte": "Convertis 500 mL en L. Donne la valeur numérique dans cette unité.",
+    "exceptions": [],
+    "reponse": "0,5",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "5",
+        "raison": "Division par 100 : 500 mL = 5 dL."
+      },
+      {
+        "texte": "50",
+        "raison": "Division par 10 : 500 mL = 50 cL."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique",
+    "unite": "L"
+  },
+  {
+    "id": "maths-c3-007-max-05-045",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "comparer-decimaux",
+    "notion": "Comparer et arrondir les décimaux",
+    "fait": "Le plus grand nombre entre 0,5 et 0,45 est 0,5.",
+    "contexte": "Quel est le plus grand nombre entre 0,5 et 0,45 ?",
+    "exceptions": [],
+    "reponse": "0,5",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "0,45",
+        "raison": "45 centièmes sont inférieurs à 50 centièmes."
+      },
+      {
+        "texte": "0,55",
+        "raison": "Ce nombre ne figure pas parmi les deux nombres à comparer."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-007-max-21-209",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "comparer-decimaux",
+    "notion": "Comparer et arrondir les décimaux",
+    "fait": "Le plus grand nombre entre 2,1 et 2,09 est 2,1.",
+    "contexte": "Quel est le plus grand nombre entre 2,1 et 2,09 ?",
+    "exceptions": [],
+    "reponse": "2,1",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "2,09",
+        "raison": "9 centièmes sont inférieurs à 10 centièmes."
+      },
+      {
+        "texte": "2,19",
+        "raison": "Ce nombre n’est pas proposé ; il combine des chiffres des deux nombres."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-007-min-03-025-04",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "comparer-decimaux",
+    "notion": "Comparer et arrondir les décimaux",
+    "fait": "Le plus petit nombre entre 0,3, 0,25 et 0,4 est 0,25.",
+    "contexte": "Quel est le plus petit nombre parmi 0,3 ; 0,25 ; 0,4 ?",
+    "exceptions": [],
+    "reponse": "0,25",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "0,3",
+        "raison": "30 centièmes sont supérieurs à 25 centièmes."
+      },
+      {
+        "texte": "0,4",
+        "raison": "40 centièmes sont supérieurs à 25 centièmes."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-007-max-108-18",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "comparer-decimaux",
+    "notion": "Comparer et arrondir les décimaux",
+    "fait": "Le plus grand nombre entre 1,08 et 1,8 est 1,8.",
+    "contexte": "Quel est le plus grand nombre entre 1,08 et 1,8 ?",
+    "exceptions": [],
+    "reponse": "1,8",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "1,08",
+        "raison": "8 centièmes sont inférieurs à 80 centièmes."
+      },
+      {
+        "texte": "1,88",
+        "raison": "Ce nombre ne fait pas partie des deux nombres proposés."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-007-arrondi-46",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "comparer-decimaux",
+    "notion": "Comparer et arrondir les décimaux",
+    "fait": "L’arrondi de 4,6 à l’unité est 5.",
+    "contexte": "Quel est l’arrondi de 4,6 à l’unité ?",
+    "exceptions": [],
+    "reponse": "5",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "4",
+        "raison": "La partie entière est 4, mais 4,6 est plus proche de 5."
+      },
+      {
+        "texte": "6",
+        "raison": "Le chiffre des dixièmes n’est pas l’arrondi à l’unité."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-007-egal-37-370",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "comparer-decimaux",
+    "notion": "Comparer et arrondir les décimaux",
+    "fait": "3,7 et 3,70 sont égaux.",
+    "contexte": "Les nombres 3,7 et 3,70 sont-ils égaux ou différents ? Réponds égaux ou différents.",
+    "exceptions": [],
+    "reponse": "égaux",
+    "variantes": [
+      "égales",
+      "égal",
+      "égale",
+      "oui",
+      "même valeur"
+    ],
+    "confusions": [
+      {
+        "texte": "différents",
+        "raison": "Un zéro final après la virgule ne modifie pas la valeur."
+      },
+      {
+        "texte": "3,70 est plus grand",
+        "raison": "Les deux écritures représentent 370 centièmes."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "souple"
+  }
+]
