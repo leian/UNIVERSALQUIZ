@@ -1,5 +1,5 @@
 {
- "v": 12,
+ "v": 13,
  "items": [
   {
    "id": "cellule-animale",
@@ -4437,6 +4437,637 @@
      "metropole",
      "La métropole intercommunale",
      "Elle exerce des compétences étendues pour le développement et l’aménagement de son territoire.",
+     84.0,
+     47.7,
+     5.5
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz (dessin original)",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "diagramme-boite-quartiles",
+   "titre": "Lire un diagramme en boîte",
+   "matiere": "maths",
+   "classes": [
+    "2nde",
+    "1re"
+   ],
+   "mots": [
+    "diagramme en boîte",
+    "quartile",
+    "médiane",
+    "minimum",
+    "maximum"
+   ],
+   "image": "diagramme-boite-quartiles.webp",
+   "w": 1000,
+   "h": 650,
+   "zones": [
+    [
+     "minimum",
+     "Le minimum",
+     "Dans cette convention, la moustache de gauche se termine à la plus petite valeur observée.",
+     15.5,
+     46.3,
+     4.6
+    ],
+    [
+     "premier-quartile",
+     "Le premier quartile",
+     "Au moins un quart des valeurs sont inférieures ou égales à cette valeur.",
+     31.8,
+     46.3,
+     4.7
+    ],
+    [
+     "mediane",
+     "La médiane",
+     "Au moins la moitié des valeurs lui sont inférieures ou égales, et au moins la moitié supérieures ou égales.",
+     53.0,
+     46.3,
+     4.6
+    ],
+    [
+     "troisieme-quartile",
+     "Le troisième quartile",
+     "Au moins trois quarts des valeurs sont inférieures ou égales à cette valeur.",
+     72.1,
+     46.3,
+     4.7
+    ],
+    [
+     "maximum",
+     "Le maximum",
+     "Dans cette convention, la moustache de droite se termine à la plus grande valeur observée.",
+     85.0,
+     46.3,
+     4.6
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz (dessin original)",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "pave-faces-aretes-sommets",
+   "titre": "Reconnaître les éléments d’un pavé droit",
+   "matiere": "maths",
+   "classes": [
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e"
+   ],
+   "mots": [
+    "pavé droit",
+    "face",
+    "arête",
+    "sommet",
+    "solide"
+   ],
+   "image": "pave-faces-aretes-sommets.webp",
+   "w": 1000,
+   "h": 650,
+   "zones": [
+    [
+     "sommet",
+     "Le sommet marqué",
+     "Trois arêtes se rejoignent à ce coin du solide.",
+     21.6,
+     35.8,
+     4.2
+    ],
+    [
+     "face-dessus",
+     "La face supérieure",
+     "Ce rectangle forme le dessus du pavé.",
+     48.5,
+     34.2,
+     4.8
+    ],
+    [
+     "face-avant",
+     "La face avant",
+     "Ce rectangle bleu forme la paroi de devant.",
+     37.3,
+     60.5,
+     5.5
+    ],
+    [
+     "face-droite",
+     "La face droite",
+     "Ce rectangle vert est visible à droite du solide.",
+     66.1,
+     59.7,
+     5.2
+    ],
+    [
+     "arete",
+     "L’arête colorée",
+     "Ce segment violet est commun aux deux faces qu’il sépare.",
+     66.7,
+     42.0,
+     3.7
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz (dessin original)",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "lune-quatre-phases",
+   "titre": "Les quatre phases principales de la Lune",
+   "matiere": "sciences",
+   "classes": [
+    "CM1",
+    "CM2",
+    "6e",
+    "5e"
+   ],
+   "mots": [
+    "Lune",
+    "nouvelle Lune",
+    "premier quartier",
+    "pleine Lune",
+    "dernier quartier"
+   ],
+   "image": "lune-quatre-phases.webp",
+   "w": 1000,
+   "h": 650,
+   "zones": [
+    [
+     "nouvelle",
+     "La nouvelle Lune",
+     "Vue depuis la Terre, la face tournée vers nous est presque entièrement sombre.",
+     16.0,
+     50.0,
+     5.9
+    ],
+    [
+     "premier",
+     "Le premier quartier",
+     "On voit une moitié du disque éclairée et la fraction visible éclairée augmente au fil des jours.",
+     38.5,
+     50.0,
+     5.9
+    ],
+    [
+     "pleine",
+     "La pleine Lune",
+     "La face visible depuis la Terre apparaît presque entièrement éclairée.",
+     61.5,
+     50.0,
+     5.9
+    ],
+    [
+     "dernier",
+     "Le dernier quartier",
+     "On voit une moitié du disque éclairée et la fraction visible éclairée diminue au fil des jours.",
+     84.0,
+     50.0,
+     5.9
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz (dessin original)",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "levier-point-appui",
+   "titre": "Les éléments d’un levier",
+   "matiere": "sciences",
+   "classes": [
+    "CM1",
+    "CM2",
+    "6e",
+    "5e"
+   ],
+   "mots": [
+    "levier",
+    "point d’appui",
+    "charge",
+    "force",
+    "bras de levier"
+   ],
+   "image": "levier-point-appui.webp",
+   "w": 1000,
+   "h": 650,
+   "zones": [
+    [
+     "effort",
+     "L’effort appliqué",
+     "La flèche indique la force exercée vers le bas pour faire pivoter le levier.",
+     22.1,
+     34.2,
+     4.5
+    ],
+    [
+     "barre",
+     "La barre rigide",
+     "Cette pièce pivote autour de son appui et transmet l’effort appliqué.",
+     34.8,
+     51.1,
+     3.9
+    ],
+    [
+     "appui",
+     "Le point d’appui",
+     "C’est autour de ce point de contact que le levier peut pivoter.",
+     50.0,
+     53.8,
+     3.4
+    ],
+    [
+     "charge",
+     "La charge",
+     "Cet objet placé de l’autre côté de l’appui peut être soulevé par le levier.",
+     76.6,
+     41.7,
+     4.2
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz (dessin original)",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "eau-changements-etat",
+   "titre": "Les changements d’état de l’eau",
+   "matiere": "sciences",
+   "classes": [
+    "CM1",
+    "CM2",
+    "6e",
+    "5e"
+   ],
+   "mots": [
+    "changement d’état",
+    "fusion",
+    "solidification",
+    "vaporisation",
+    "liquéfaction"
+   ],
+   "image": "eau-changements-etat.webp",
+   "w": 1000,
+   "h": 650,
+   "zones": [
+    [
+     "fusion",
+     "La fusion",
+     "L’eau solide passe à l’état liquide.",
+     32.7,
+     44.6,
+     3.0
+    ],
+    [
+     "solidification",
+     "La solidification",
+     "L’eau liquide passe à l’état solide.",
+     32.7,
+     54.8,
+     3.0
+    ],
+    [
+     "vaporisation",
+     "La vaporisation",
+     "L’eau liquide passe à l’état gazeux.",
+     67.3,
+     44.6,
+     3.0
+    ],
+    [
+     "liquefaction",
+     "La liquéfaction",
+     "L’eau à l’état gazeux passe à l’état liquide.",
+     67.3,
+     54.8,
+     3.0
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz (dessin original)",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "triangle-du-feu",
+   "titre": "Les conditions nécessaires au feu",
+   "matiere": "technique",
+   "classes": [
+    "adulte",
+    "cat-C",
+    "cat-B",
+    "cat-A"
+   ],
+   "mots": [
+    "triangle du feu",
+    "incendie",
+    "combustible",
+    "comburant",
+    "inflammation"
+   ],
+   "image": "triangle-du-feu.webp",
+   "w": 1000,
+   "h": 650,
+   "zones": [
+    [
+     "energie",
+     "La source d’inflammation",
+     "Une étincelle, une flamme ou un point chaud peut fournir l’énergie initiale.",
+     50.0,
+     19.4,
+     5.5
+    ],
+    [
+     "combustible",
+     "Le combustible",
+     "Le bois représenté peut brûler lorsque les autres conditions sont réunies.",
+     23.5,
+     76.8,
+     5.5
+    ],
+    [
+     "comburant",
+     "Le comburant",
+     "L’oxygène de l’air est le comburant le plus courant.",
+     76.5,
+     76.8,
+     5.5
+    ],
+    [
+     "combustion",
+     "La combustion",
+     "Cette réaction chimique libère de l’énergie lorsque les conditions du triangle sont réunies.",
+     50.0,
+     58.5,
+     5.5
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz (dessin original)",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "giratoire-amenagement",
+   "titre": "Les éléments d’un carrefour giratoire",
+   "matiere": "technique",
+   "classes": [
+    "adulte",
+    "cat-C",
+    "cat-B",
+    "cat-A"
+   ],
+   "mots": [
+    "giratoire",
+    "îlot central",
+    "anneau",
+    "entrée",
+    "sortie",
+    "passage piéton"
+   ],
+   "image": "giratoire-amenagement.webp",
+   "w": 1000,
+   "h": 650,
+   "zones": [
+    [
+     "ilot",
+     "L’îlot central",
+     "Cet espace est au milieu de l’anneau de circulation.",
+     50.0,
+     50.0,
+     6.3
+    ],
+    [
+     "anneau",
+     "L’anneau de circulation",
+     "Cette chaussée permet de tourner autour de l’îlot central avant de sortir.",
+     61.7,
+     45.1,
+     3.9
+    ],
+    [
+     "entree",
+     "La voie d’entrée",
+     "La flèche bleue montre le sens d’accès à la chaussée annulaire.",
+     53.8,
+     83.4,
+     3.1
+    ],
+    [
+     "sortie",
+     "La voie de sortie",
+     "La flèche verte indique comment quitter l’anneau sur cette branche.",
+     46.3,
+     83.4,
+     3.1
+    ],
+    [
+     "passage",
+     "Le passage piéton",
+     "Les bandes blanches signalent un point de traversée de la branche.",
+     77.0,
+     49.4,
+     4.2
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz (dessin original)",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "erp-cheminement-acces",
+   "titre": "Les éléments d’un accès à un établissement public",
+   "matiere": "technique",
+   "classes": [
+    "adulte",
+    "cat-C",
+    "cat-B",
+    "cat-A"
+   ],
+   "mots": [
+    "ERP",
+    "accessibilité",
+    "cheminement",
+    "rampe",
+    "palier",
+    "porte"
+   ],
+   "image": "erp-cheminement-acces.webp",
+   "w": 1000,
+   "h": 650,
+   "zones": [
+    [
+     "cheminement",
+     "Le cheminement extérieur",
+     "Il permet d’approcher l’entrée depuis les abords du bâtiment.",
+     21.6,
+     67.8,
+     5.1
+    ],
+    [
+     "rampe",
+     "La rampe",
+     "Ce plan incliné permet de franchir une différence de niveau.",
+     42.4,
+     60.8,
+     3.2
+    ],
+    [
+     "main-courante",
+     "La main courante",
+     "Elle apporte un appui aux personnes qui empruntent la rampe.",
+     42.3,
+     51.1,
+     2.7
+    ],
+    [
+     "palier",
+     "Le palier devant l’entrée",
+     "Cette surface horizontale facilite l’arrêt et la manœuvre devant la porte.",
+     55.2,
+     53.8,
+     2.8
+    ],
+    [
+     "porte",
+     "La porte d’entrée",
+     "Elle donne accès à l’intérieur du bâtiment depuis le palier.",
+     63.1,
+     41.5,
+     4.3
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz (dessin original)",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "loi-etapes-ordinaires",
+   "titre": "De l’initiative à la publication d’une loi ordinaire",
+   "matiere": "droit",
+   "classes": [
+    "adulte",
+    "cat-B",
+    "cat-A"
+   ],
+   "mots": [
+    "loi",
+    "initiative législative",
+    "parlement",
+    "promulgation",
+    "Journal officiel"
+   ],
+   "image": "loi-etapes-ordinaires.webp",
+   "w": 1000,
+   "h": 650,
+   "zones": [
+    [
+     "initiative",
+     "L’initiative législative",
+     "Un projet vient du Gouvernement et une proposition vient d’un ou plusieurs parlementaires.",
+     16.0,
+     47.7,
+     5.5
+    ],
+    [
+     "parlement",
+     "L’examen parlementaire",
+     "Les assemblées discutent et votent le texte selon la procédure législative applicable.",
+     38.5,
+     47.7,
+     5.5
+    ],
+    [
+     "promulgation",
+     "La promulgation",
+     "Le président de la République atteste l’existence de la loi et en ordonne l’exécution.",
+     61.5,
+     47.7,
+     5.5
+    ],
+    [
+     "publication",
+     "La publication",
+     "La loi est publiée au Journal officiel pour être portée à la connaissance du public.",
+     84.0,
+     47.7,
+     5.5
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz (dessin original)",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "archives-collectivite-cycle",
+   "titre": "Du dossier de travail à la consultation des archives",
+   "matiere": "droit",
+   "classes": [
+    "adulte",
+    "cat-C",
+    "cat-B",
+    "cat-A"
+   ],
+   "mots": [
+    "archives publiques",
+    "collectivité",
+    "archives courantes",
+    "conservation",
+    "communicabilité"
+   ],
+   "image": "archives-collectivite-cycle.webp",
+   "w": 1000,
+   "h": 650,
+   "zones": [
+    [
+     "production",
+     "Le dossier courant",
+     "Le service produit ou reçoit les documents et les utilise pour son activité quotidienne.",
+     16.0,
+     47.7,
+     5.5
+    ],
+    [
+     "conservation",
+     "La conservation intermédiaire",
+     "Le dossier est conservé pendant la durée nécessaire à la gestion ou justifiée par les obligations applicables.",
+     38.5,
+     47.7,
+     5.5
+    ],
+    [
+     "archives",
+     "La conservation définitive",
+     "Les documents sélectionnés pour leur intérêt sont conservés durablement après leur durée d’utilité administrative.",
+     61.5,
+     47.7,
+     5.5
+    ],
+    [
+     "consultation",
+     "La consultation",
+     "L’accès aux archives publiques dépend des règles de communicabilité applicables aux documents concernés.",
      84.0,
      47.7,
      5.5

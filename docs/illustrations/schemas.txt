@@ -65,3 +65,13 @@ dt-dict-roles-documents [adulte, cat-C, cat-B, cat-A] : dt, dict, reponses, marq
 bureau-de-vote-operations [adulte, cat-C, cat-B, cat-A] : isoloir, urne, emargement, depouillement
 noue-vegetalisee-infiltration [adulte, cat-C, cat-B, cat-A] : surface, arrivee, noue, vegetation, infiltration
 epci-fiscalite-propre-formes [adulte, cat-B, cat-A] : cc, ca, cu, metropole
+diagramme-boite-quartiles [2nde, 1re] : minimum, premier-quartile, mediane, troisieme-quartile, maximum
+pave-faces-aretes-sommets [CE2, CM1, CM2, 6e] : sommet, face-dessus, face-avant, face-droite, arete
+lune-quatre-phases [CM1, CM2, 6e, 5e] : nouvelle, premier, pleine, dernier
+levier-point-appui [CM1, CM2, 6e, 5e] : effort, barre, appui, charge
+eau-changements-etat [CM1, CM2, 6e, 5e] : fusion, solidification, vaporisation, liquefaction
+triangle-du-feu [adulte, cat-C, cat-B, cat-A] : energie, combustible, comburant, combustion
+giratoire-amenagement [adulte, cat-C, cat-B, cat-A] : ilot, anneau, entree, sortie, passage
+erp-cheminement-acces [adulte, cat-C, cat-B, cat-A] : cheminement, rampe, main-courante, palier, porte
+loi-etapes-ordinaires [adulte, cat-B, cat-A] : initiative, parlement, promulgation, publication
+archives-collectivite-cycle [adulte, cat-C, cat-B, cat-A] : production, conservation, archives, consultation
