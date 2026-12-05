@@ -1,0 +1,890 @@
+[
+  {
+    "id": "maths-c3-008-carre5-perimetre-t1",
+    "connaissance_id": "maths-c3-008-carre5-perimetre",
+    "type": "reponse",
+    "entree": "20",
+    "attendu": "accepter",
+    "note": "Valeur attendue."
+  },
+  {
+    "id": "maths-c3-008-carre5-perimetre-t2",
+    "connaissance_id": "maths-c3-008-carre5-perimetre",
+    "type": "reponse",
+    "entree": "20,0",
+    "attendu": "accepter",
+    "note": "Écriture numérique équivalente."
+  },
+  {
+    "id": "maths-c3-008-carre5-perimetre-t3",
+    "connaissance_id": "maths-c3-008-carre5-perimetre",
+    "type": "reponse",
+    "entree": "25 cm²",
+    "attendu": "refuser",
+    "note": "L’aire vaut 5 × 5 = 25 cm², pas le périmètre."
+  },
+  {
+    "id": "maths-c3-008-carre5-perimetre-t4",
+    "connaissance_id": "maths-c3-008-carre5-perimetre",
+    "type": "reponse",
+    "entree": "10",
+    "attendu": "refuser",
+    "note": "Deux côtés seulement ont été additionnés ; il en faut quatre."
+  },
+  {
+    "id": "maths-c3-008-carre5-perimetre-t5",
+    "connaissance_id": "maths-c3-008-carre5-perimetre",
+    "type": "reponse",
+    "entree": "20 cm",
+    "attendu": "accepter",
+    "note": "Unité attendue."
+  },
+  {
+    "id": "maths-c3-008-carre5-perimetre-t6",
+    "connaissance_id": "maths-c3-008-carre5-perimetre",
+    "type": "reponse",
+    "entree": "20 cm²",
+    "attendu": "refuser",
+    "note": "Valeur correcte mais unité de nature incorrecte."
+  },
+  {
+    "id": "maths-c3-008-carre5-aire-t1",
+    "connaissance_id": "maths-c3-008-carre5-aire",
+    "type": "reponse",
+    "entree": "25",
+    "attendu": "accepter",
+    "note": "Valeur attendue."
+  },
+  {
+    "id": "maths-c3-008-carre5-aire-t2",
+    "connaissance_id": "maths-c3-008-carre5-aire",
+    "type": "reponse",
+    "entree": "25,0",
+    "attendu": "accepter",
+    "note": "Écriture numérique équivalente."
+  },
+  {
+    "id": "maths-c3-008-carre5-aire-t3",
+    "connaissance_id": "maths-c3-008-carre5-aire",
+    "type": "reponse",
+    "entree": "20 cm",
+    "attendu": "refuser",
+    "note": "Le périmètre vaut 4 × 5 = 20 cm, pas l’aire."
+  },
+  {
+    "id": "maths-c3-008-carre5-aire-t4",
+    "connaissance_id": "maths-c3-008-carre5-aire",
+    "type": "reponse",
+    "entree": "10",
+    "attendu": "refuser",
+    "note": "Addition des deux dimensions au lieu de leur multiplication."
+  },
+  {
+    "id": "maths-c3-008-carre5-aire-t5",
+    "connaissance_id": "maths-c3-008-carre5-aire",
+    "type": "reponse",
+    "entree": "25 cm2",
+    "attendu": "accepter",
+    "note": "Unité attendue."
+  },
+  {
+    "id": "maths-c3-008-carre5-aire-t6",
+    "connaissance_id": "maths-c3-008-carre5-aire",
+    "type": "reponse",
+    "entree": "25 cm",
+    "attendu": "refuser",
+    "note": "Valeur correcte mais unité de nature incorrecte."
+  },
+  {
+    "id": "maths-c3-008-carre5-aire-t7",
+    "connaissance_id": "maths-c3-008-carre5-aire",
+    "type": "reponse",
+    "entree": "25 cm²",
+    "attendu": "accepter",
+    "note": "Écriture usuelle du centimètre carré."
+  },
+  {
+    "id": "maths-c3-008-rectangle43-perimetre-t1",
+    "connaissance_id": "maths-c3-008-rectangle43-perimetre",
+    "type": "reponse",
+    "entree": "14",
+    "attendu": "accepter",
+    "note": "Valeur attendue."
+  },
+  {
+    "id": "maths-c3-008-rectangle43-perimetre-t2",
+    "connaissance_id": "maths-c3-008-rectangle43-perimetre",
+    "type": "reponse",
+    "entree": "14,0",
+    "attendu": "accepter",
+    "note": "Écriture numérique équivalente."
+  },
+  {
+    "id": "maths-c3-008-rectangle43-perimetre-t3",
+    "connaissance_id": "maths-c3-008-rectangle43-perimetre",
+    "type": "reponse",
+    "entree": "12 cm²",
+    "attendu": "refuser",
+    "note": "4 × 3 donne l’aire, pas le périmètre."
+  },
+  {
+    "id": "maths-c3-008-rectangle43-perimetre-t4",
+    "connaissance_id": "maths-c3-008-rectangle43-perimetre",
+    "type": "reponse",
+    "entree": "7",
+    "attendu": "refuser",
+    "note": "La longueur et la largeur ont été additionnées une seule fois."
+  },
+  {
+    "id": "maths-c3-008-rectangle43-perimetre-t5",
+    "connaissance_id": "maths-c3-008-rectangle43-perimetre",
+    "type": "reponse",
+    "entree": "14 cm",
+    "attendu": "accepter",
+    "note": "Unité attendue."
+  },
+  {
+    "id": "maths-c3-008-rectangle43-perimetre-t6",
+    "connaissance_id": "maths-c3-008-rectangle43-perimetre",
+    "type": "reponse",
+    "entree": "14 cm²",
+    "attendu": "refuser",
+    "note": "Valeur correcte mais unité de nature incorrecte."
+  },
+  {
+    "id": "maths-c3-008-rectangle43-aire-t1",
+    "connaissance_id": "maths-c3-008-rectangle43-aire",
+    "type": "reponse",
+    "entree": "12",
+    "attendu": "accepter",
+    "note": "Valeur attendue."
+  },
+  {
+    "id": "maths-c3-008-rectangle43-aire-t2",
+    "connaissance_id": "maths-c3-008-rectangle43-aire",
+    "type": "reponse",
+    "entree": "12,0",
+    "attendu": "accepter",
+    "note": "Écriture numérique équivalente."
+  },
+  {
+    "id": "maths-c3-008-rectangle43-aire-t3",
+    "connaissance_id": "maths-c3-008-rectangle43-aire",
+    "type": "reponse",
+    "entree": "14 cm",
+    "attendu": "refuser",
+    "note": "2 × (4 + 3) donne le périmètre."
+  },
+  {
+    "id": "maths-c3-008-rectangle43-aire-t4",
+    "connaissance_id": "maths-c3-008-rectangle43-aire",
+    "type": "reponse",
+    "entree": "7",
+    "attendu": "refuser",
+    "note": "Les dimensions ont été additionnées au lieu d’être multipliées."
+  },
+  {
+    "id": "maths-c3-008-rectangle43-aire-t5",
+    "connaissance_id": "maths-c3-008-rectangle43-aire",
+    "type": "reponse",
+    "entree": "12 cm2",
+    "attendu": "accepter",
+    "note": "Unité attendue."
+  },
+  {
+    "id": "maths-c3-008-rectangle43-aire-t6",
+    "connaissance_id": "maths-c3-008-rectangle43-aire",
+    "type": "reponse",
+    "entree": "12 cm",
+    "attendu": "refuser",
+    "note": "Valeur correcte mais unité de nature incorrecte."
+  },
+  {
+    "id": "maths-c3-008-rectangle43-aire-t7",
+    "connaissance_id": "maths-c3-008-rectangle43-aire",
+    "type": "reponse",
+    "entree": "12 cm²",
+    "attendu": "accepter",
+    "note": "Écriture usuelle du centimètre carré."
+  },
+  {
+    "id": "maths-c3-008-equilateral4-perimetre-t1",
+    "connaissance_id": "maths-c3-008-equilateral4-perimetre",
+    "type": "reponse",
+    "entree": "12",
+    "attendu": "accepter",
+    "note": "Valeur attendue."
+  },
+  {
+    "id": "maths-c3-008-equilateral4-perimetre-t2",
+    "connaissance_id": "maths-c3-008-equilateral4-perimetre",
+    "type": "reponse",
+    "entree": "12,0",
+    "attendu": "accepter",
+    "note": "Écriture numérique équivalente."
+  },
+  {
+    "id": "maths-c3-008-equilateral4-perimetre-t3",
+    "connaissance_id": "maths-c3-008-equilateral4-perimetre",
+    "type": "reponse",
+    "entree": "16",
+    "attendu": "refuser",
+    "note": "Quatre côtés ont été comptés au lieu de trois."
+  },
+  {
+    "id": "maths-c3-008-equilateral4-perimetre-t4",
+    "connaissance_id": "maths-c3-008-equilateral4-perimetre",
+    "type": "reponse",
+    "entree": "8",
+    "attendu": "refuser",
+    "note": "Deux côtés seulement ont été comptés."
+  },
+  {
+    "id": "maths-c3-008-equilateral4-perimetre-t5",
+    "connaissance_id": "maths-c3-008-equilateral4-perimetre",
+    "type": "reponse",
+    "entree": "12 cm",
+    "attendu": "accepter",
+    "note": "Unité attendue."
+  },
+  {
+    "id": "maths-c3-008-equilateral4-perimetre-t6",
+    "connaissance_id": "maths-c3-008-equilateral4-perimetre",
+    "type": "reponse",
+    "entree": "12 cm²",
+    "attendu": "refuser",
+    "note": "Valeur correcte mais unité de nature incorrecte."
+  },
+  {
+    "id": "maths-c3-008-triangle-rectangle43-aire-t1",
+    "connaissance_id": "maths-c3-008-triangle-rectangle43-aire",
+    "type": "reponse",
+    "entree": "6",
+    "attendu": "accepter",
+    "note": "Valeur attendue."
+  },
+  {
+    "id": "maths-c3-008-triangle-rectangle43-aire-t2",
+    "connaissance_id": "maths-c3-008-triangle-rectangle43-aire",
+    "type": "reponse",
+    "entree": "6,0",
+    "attendu": "accepter",
+    "note": "Écriture numérique équivalente."
+  },
+  {
+    "id": "maths-c3-008-triangle-rectangle43-aire-t3",
+    "connaissance_id": "maths-c3-008-triangle-rectangle43-aire",
+    "type": "reponse",
+    "entree": "12",
+    "attendu": "refuser",
+    "note": "4 × 3 donne l’aire du rectangle entier ; il faut en prendre la moitié."
+  },
+  {
+    "id": "maths-c3-008-triangle-rectangle43-aire-t4",
+    "connaissance_id": "maths-c3-008-triangle-rectangle43-aire",
+    "type": "reponse",
+    "entree": "7",
+    "attendu": "refuser",
+    "note": "La somme des longueurs n’est pas une aire."
+  },
+  {
+    "id": "maths-c3-008-triangle-rectangle43-aire-t5",
+    "connaissance_id": "maths-c3-008-triangle-rectangle43-aire",
+    "type": "reponse",
+    "entree": "6 cm2",
+    "attendu": "accepter",
+    "note": "Unité attendue."
+  },
+  {
+    "id": "maths-c3-008-triangle-rectangle43-aire-t6",
+    "connaissance_id": "maths-c3-008-triangle-rectangle43-aire",
+    "type": "reponse",
+    "entree": "6 cm",
+    "attendu": "refuser",
+    "note": "Valeur correcte mais unité de nature incorrecte."
+  },
+  {
+    "id": "maths-c3-008-triangle-rectangle43-aire-t7",
+    "connaissance_id": "maths-c3-008-triangle-rectangle43-aire",
+    "type": "reponse",
+    "entree": "6 cm²",
+    "attendu": "accepter",
+    "note": "Écriture usuelle du centimètre carré."
+  },
+  {
+    "id": "maths-c3-008-div-17-5-quotient-t1",
+    "connaissance_id": "maths-c3-008-div-17-5-quotient",
+    "type": "reponse",
+    "entree": "3",
+    "attendu": "accepter",
+    "note": "Valeur attendue."
+  },
+  {
+    "id": "maths-c3-008-div-17-5-quotient-t2",
+    "connaissance_id": "maths-c3-008-div-17-5-quotient",
+    "type": "reponse",
+    "entree": "3,0",
+    "attendu": "accepter",
+    "note": "Écriture numérique équivalente."
+  },
+  {
+    "id": "maths-c3-008-div-17-5-quotient-t3",
+    "connaissance_id": "maths-c3-008-div-17-5-quotient",
+    "type": "reponse",
+    "entree": "2",
+    "attendu": "refuser",
+    "note": "2 est le reste, non le quotient."
+  },
+  {
+    "id": "maths-c3-008-div-17-5-quotient-t4",
+    "connaissance_id": "maths-c3-008-div-17-5-quotient",
+    "type": "reponse",
+    "entree": "4",
+    "attendu": "refuser",
+    "note": "4 groupes de 5 dépassent 17."
+  },
+  {
+    "id": "maths-c3-008-div-17-5-reste-t1",
+    "connaissance_id": "maths-c3-008-div-17-5-reste",
+    "type": "reponse",
+    "entree": "2",
+    "attendu": "accepter",
+    "note": "Valeur attendue."
+  },
+  {
+    "id": "maths-c3-008-div-17-5-reste-t2",
+    "connaissance_id": "maths-c3-008-div-17-5-reste",
+    "type": "reponse",
+    "entree": "2,0",
+    "attendu": "accepter",
+    "note": "Écriture numérique équivalente."
+  },
+  {
+    "id": "maths-c3-008-div-17-5-reste-t3",
+    "connaissance_id": "maths-c3-008-div-17-5-reste",
+    "type": "reponse",
+    "entree": "3",
+    "attendu": "refuser",
+    "note": "3 est le quotient, non le reste."
+  },
+  {
+    "id": "maths-c3-008-div-17-5-reste-t4",
+    "connaissance_id": "maths-c3-008-div-17-5-reste",
+    "type": "reponse",
+    "entree": "0",
+    "attendu": "refuser",
+    "note": "17 n’est pas un multiple de 5 : il reste 2."
+  },
+  {
+    "id": "maths-c3-008-div-23-4-quotient-t1",
+    "connaissance_id": "maths-c3-008-div-23-4-quotient",
+    "type": "reponse",
+    "entree": "5",
+    "attendu": "accepter",
+    "note": "Valeur attendue."
+  },
+  {
+    "id": "maths-c3-008-div-23-4-quotient-t2",
+    "connaissance_id": "maths-c3-008-div-23-4-quotient",
+    "type": "reponse",
+    "entree": "5,0",
+    "attendu": "accepter",
+    "note": "Écriture numérique équivalente."
+  },
+  {
+    "id": "maths-c3-008-div-23-4-quotient-t3",
+    "connaissance_id": "maths-c3-008-div-23-4-quotient",
+    "type": "reponse",
+    "entree": "3",
+    "attendu": "refuser",
+    "note": "3 est le reste, non le quotient."
+  },
+  {
+    "id": "maths-c3-008-div-23-4-quotient-t4",
+    "connaissance_id": "maths-c3-008-div-23-4-quotient",
+    "type": "reponse",
+    "entree": "6",
+    "attendu": "refuser",
+    "note": "6 groupes de 4 dépassent 23."
+  },
+  {
+    "id": "maths-c3-008-div-23-4-reste-t1",
+    "connaissance_id": "maths-c3-008-div-23-4-reste",
+    "type": "reponse",
+    "entree": "3",
+    "attendu": "accepter",
+    "note": "Valeur attendue."
+  },
+  {
+    "id": "maths-c3-008-div-23-4-reste-t2",
+    "connaissance_id": "maths-c3-008-div-23-4-reste",
+    "type": "reponse",
+    "entree": "3,0",
+    "attendu": "accepter",
+    "note": "Écriture numérique équivalente."
+  },
+  {
+    "id": "maths-c3-008-div-23-4-reste-t3",
+    "connaissance_id": "maths-c3-008-div-23-4-reste",
+    "type": "reponse",
+    "entree": "5",
+    "attendu": "refuser",
+    "note": "5 est le quotient, non le reste."
+  },
+  {
+    "id": "maths-c3-008-div-23-4-reste-t4",
+    "connaissance_id": "maths-c3-008-div-23-4-reste",
+    "type": "reponse",
+    "entree": "0",
+    "attendu": "refuser",
+    "note": "23 n’est pas un multiple de 4 : il reste 3."
+  },
+  {
+    "id": "maths-c3-008-div-50-7-quotient-t1",
+    "connaissance_id": "maths-c3-008-div-50-7-quotient",
+    "type": "reponse",
+    "entree": "7",
+    "attendu": "accepter",
+    "note": "Valeur attendue."
+  },
+  {
+    "id": "maths-c3-008-div-50-7-quotient-t2",
+    "connaissance_id": "maths-c3-008-div-50-7-quotient",
+    "type": "reponse",
+    "entree": "7,0",
+    "attendu": "accepter",
+    "note": "Écriture numérique équivalente."
+  },
+  {
+    "id": "maths-c3-008-div-50-7-quotient-t3",
+    "connaissance_id": "maths-c3-008-div-50-7-quotient",
+    "type": "reponse",
+    "entree": "1",
+    "attendu": "refuser",
+    "note": "1 est le reste, non le quotient."
+  },
+  {
+    "id": "maths-c3-008-div-50-7-quotient-t4",
+    "connaissance_id": "maths-c3-008-div-50-7-quotient",
+    "type": "reponse",
+    "entree": "8",
+    "attendu": "refuser",
+    "note": "8 groupes de 7 dépassent 50."
+  },
+  {
+    "id": "maths-c3-008-div-50-7-reste-t1",
+    "connaissance_id": "maths-c3-008-div-50-7-reste",
+    "type": "reponse",
+    "entree": "1",
+    "attendu": "accepter",
+    "note": "Valeur attendue."
+  },
+  {
+    "id": "maths-c3-008-div-50-7-reste-t2",
+    "connaissance_id": "maths-c3-008-div-50-7-reste",
+    "type": "reponse",
+    "entree": "1,0",
+    "attendu": "accepter",
+    "note": "Écriture numérique équivalente."
+  },
+  {
+    "id": "maths-c3-008-div-50-7-reste-t3",
+    "connaissance_id": "maths-c3-008-div-50-7-reste",
+    "type": "reponse",
+    "entree": "7",
+    "attendu": "refuser",
+    "note": "7 est le quotient, non le reste."
+  },
+  {
+    "id": "maths-c3-008-div-50-7-reste-t4",
+    "connaissance_id": "maths-c3-008-div-50-7-reste",
+    "type": "reponse",
+    "entree": "0",
+    "attendu": "refuser",
+    "note": "50 n’est pas un multiple de 7 : il reste 1."
+  },
+  {
+    "id": "maths-c3-008-axes-carre-t1",
+    "connaissance_id": "maths-c3-008-axes-carre",
+    "type": "reponse",
+    "entree": "4",
+    "attendu": "accepter",
+    "note": "Valeur attendue."
+  },
+  {
+    "id": "maths-c3-008-axes-carre-t2",
+    "connaissance_id": "maths-c3-008-axes-carre",
+    "type": "reponse",
+    "entree": "4,0",
+    "attendu": "accepter",
+    "note": "Écriture numérique équivalente."
+  },
+  {
+    "id": "maths-c3-008-axes-carre-t3",
+    "connaissance_id": "maths-c3-008-axes-carre",
+    "type": "reponse",
+    "entree": "2",
+    "attendu": "refuser",
+    "note": "Seules deux diagonales ou deux médianes ont été comptées."
+  },
+  {
+    "id": "maths-c3-008-axes-carre-t4",
+    "connaissance_id": "maths-c3-008-axes-carre",
+    "type": "reponse",
+    "entree": "8",
+    "attendu": "refuser",
+    "note": "Les orientations opposées d’un même axe ne sont pas deux axes."
+  },
+  {
+    "id": "maths-c3-008-axes-rectangle-t1",
+    "connaissance_id": "maths-c3-008-axes-rectangle",
+    "type": "reponse",
+    "entree": "2",
+    "attendu": "accepter",
+    "note": "Valeur attendue."
+  },
+  {
+    "id": "maths-c3-008-axes-rectangle-t2",
+    "connaissance_id": "maths-c3-008-axes-rectangle",
+    "type": "reponse",
+    "entree": "2,0",
+    "attendu": "accepter",
+    "note": "Écriture numérique équivalente."
+  },
+  {
+    "id": "maths-c3-008-axes-rectangle-t3",
+    "connaissance_id": "maths-c3-008-axes-rectangle",
+    "type": "reponse",
+    "entree": "4",
+    "attendu": "refuser",
+    "note": "Quatre axes caractérisent le carré ; les diagonales du rectangle non carré ne sont pas des axes."
+  },
+  {
+    "id": "maths-c3-008-axes-rectangle-t4",
+    "connaissance_id": "maths-c3-008-axes-rectangle",
+    "type": "reponse",
+    "entree": "0",
+    "attendu": "refuser",
+    "note": "Les deux droites passant par les milieux des côtés opposés sont des axes."
+  },
+  {
+    "id": "maths-c3-008-axes-losange-t1",
+    "connaissance_id": "maths-c3-008-axes-losange",
+    "type": "reponse",
+    "entree": "2",
+    "attendu": "accepter",
+    "note": "Valeur attendue."
+  },
+  {
+    "id": "maths-c3-008-axes-losange-t2",
+    "connaissance_id": "maths-c3-008-axes-losange",
+    "type": "reponse",
+    "entree": "2,0",
+    "attendu": "accepter",
+    "note": "Écriture numérique équivalente."
+  },
+  {
+    "id": "maths-c3-008-axes-losange-t3",
+    "connaissance_id": "maths-c3-008-axes-losange",
+    "type": "reponse",
+    "entree": "4",
+    "attendu": "refuser",
+    "note": "Les quatre axes du carré ne valent pas pour un losange non carré."
+  },
+  {
+    "id": "maths-c3-008-axes-losange-t4",
+    "connaissance_id": "maths-c3-008-axes-losange",
+    "type": "reponse",
+    "entree": "0",
+    "attendu": "refuser",
+    "note": "Les deux diagonales sont des axes de symétrie."
+  },
+  {
+    "id": "maths-c3-008-axes-equilateral-t1",
+    "connaissance_id": "maths-c3-008-axes-equilateral",
+    "type": "reponse",
+    "entree": "3",
+    "attendu": "accepter",
+    "note": "Valeur attendue."
+  },
+  {
+    "id": "maths-c3-008-axes-equilateral-t2",
+    "connaissance_id": "maths-c3-008-axes-equilateral",
+    "type": "reponse",
+    "entree": "3,0",
+    "attendu": "accepter",
+    "note": "Écriture numérique équivalente."
+  },
+  {
+    "id": "maths-c3-008-axes-equilateral-t3",
+    "connaissance_id": "maths-c3-008-axes-equilateral",
+    "type": "reponse",
+    "entree": "1",
+    "attendu": "refuser",
+    "note": "Un seul axe correspond au triangle isocèle non équilatéral."
+  },
+  {
+    "id": "maths-c3-008-axes-equilateral-t4",
+    "connaissance_id": "maths-c3-008-axes-equilateral",
+    "type": "reponse",
+    "entree": "6",
+    "attendu": "refuser",
+    "note": "Chaque droite passant par un sommet et le milieu opposé a été comptée deux fois."
+  },
+  {
+    "id": "maths-c3-008-axes-isocele-t1",
+    "connaissance_id": "maths-c3-008-axes-isocele",
+    "type": "reponse",
+    "entree": "1",
+    "attendu": "accepter",
+    "note": "Valeur attendue."
+  },
+  {
+    "id": "maths-c3-008-axes-isocele-t2",
+    "connaissance_id": "maths-c3-008-axes-isocele",
+    "type": "reponse",
+    "entree": "1,0",
+    "attendu": "accepter",
+    "note": "Écriture numérique équivalente."
+  },
+  {
+    "id": "maths-c3-008-axes-isocele-t3",
+    "connaissance_id": "maths-c3-008-axes-isocele",
+    "type": "reponse",
+    "entree": "3",
+    "attendu": "refuser",
+    "note": "Trois axes correspondent au triangle équilatéral, exclu ici."
+  },
+  {
+    "id": "maths-c3-008-axes-isocele-t4",
+    "connaissance_id": "maths-c3-008-axes-isocele",
+    "type": "reponse",
+    "entree": "0",
+    "attendu": "refuser",
+    "note": "La droite passant par le sommet principal et le milieu de la base est un axe."
+  },
+  {
+    "id": "maths-c3-008-axes-hexagone-t1",
+    "connaissance_id": "maths-c3-008-axes-hexagone",
+    "type": "reponse",
+    "entree": "6",
+    "attendu": "accepter",
+    "note": "Valeur attendue."
+  },
+  {
+    "id": "maths-c3-008-axes-hexagone-t2",
+    "connaissance_id": "maths-c3-008-axes-hexagone",
+    "type": "reponse",
+    "entree": "6,0",
+    "attendu": "accepter",
+    "note": "Écriture numérique équivalente."
+  },
+  {
+    "id": "maths-c3-008-axes-hexagone-t3",
+    "connaissance_id": "maths-c3-008-axes-hexagone",
+    "type": "reponse",
+    "entree": "3",
+    "attendu": "refuser",
+    "note": "Seuls les axes passant par les sommets opposés ont été comptés ; trois autres passent par les milieux opposés."
+  },
+  {
+    "id": "maths-c3-008-axes-hexagone-t4",
+    "connaissance_id": "maths-c3-008-axes-hexagone",
+    "type": "reponse",
+    "entree": "12",
+    "attendu": "refuser",
+    "note": "Chaque axe a été compté deux fois."
+  },
+  {
+    "id": "maths-c3-008-double-25-t1",
+    "connaissance_id": "maths-c3-008-double-25",
+    "type": "reponse",
+    "entree": "5",
+    "attendu": "accepter",
+    "note": "Valeur attendue."
+  },
+  {
+    "id": "maths-c3-008-double-25-t2",
+    "connaissance_id": "maths-c3-008-double-25",
+    "type": "reponse",
+    "entree": "5,0",
+    "attendu": "accepter",
+    "note": "Écriture numérique équivalente."
+  },
+  {
+    "id": "maths-c3-008-double-25-t3",
+    "connaissance_id": "maths-c3-008-double-25",
+    "type": "reponse",
+    "entree": "2.5",
+    "attendu": "refuser",
+    "note": "Le nombre de départ est resté inchangé."
+  },
+  {
+    "id": "maths-c3-008-double-25-t4",
+    "connaissance_id": "maths-c3-008-double-25",
+    "type": "reponse",
+    "entree": "25",
+    "attendu": "refuser",
+    "note": "La multiplication par 10 a remplacé la multiplication par 2."
+  },
+  {
+    "id": "maths-c3-008-moitie-7-t1",
+    "connaissance_id": "maths-c3-008-moitie-7",
+    "type": "reponse",
+    "entree": "3,5",
+    "attendu": "accepter",
+    "note": "Valeur attendue."
+  },
+  {
+    "id": "maths-c3-008-moitie-7-t2",
+    "connaissance_id": "maths-c3-008-moitie-7",
+    "type": "reponse",
+    "entree": "3.5",
+    "attendu": "accepter",
+    "note": "Écriture numérique équivalente."
+  },
+  {
+    "id": "maths-c3-008-moitie-7-t3",
+    "connaissance_id": "maths-c3-008-moitie-7",
+    "type": "reponse",
+    "entree": "3",
+    "attendu": "refuser",
+    "note": "Le quotient entier oublie la moitié de l’unité restante."
+  },
+  {
+    "id": "maths-c3-008-moitie-7-t4",
+    "connaissance_id": "maths-c3-008-moitie-7",
+    "type": "reponse",
+    "entree": "14",
+    "attendu": "refuser",
+    "note": "Le double a été calculé au lieu de la moitié."
+  },
+  {
+    "id": "maths-c3-008-moitie-1-t1",
+    "connaissance_id": "maths-c3-008-moitie-1",
+    "type": "reponse",
+    "entree": "0,5",
+    "attendu": "accepter",
+    "note": "Valeur attendue."
+  },
+  {
+    "id": "maths-c3-008-moitie-1-t2",
+    "connaissance_id": "maths-c3-008-moitie-1",
+    "type": "reponse",
+    "entree": "0.5",
+    "attendu": "accepter",
+    "note": "Écriture numérique équivalente."
+  },
+  {
+    "id": "maths-c3-008-moitie-1-t3",
+    "connaissance_id": "maths-c3-008-moitie-1",
+    "type": "reponse",
+    "entree": "2",
+    "attendu": "refuser",
+    "note": "Le double a été calculé."
+  },
+  {
+    "id": "maths-c3-008-moitie-1-t4",
+    "connaissance_id": "maths-c3-008-moitie-1",
+    "type": "reponse",
+    "entree": "0",
+    "attendu": "refuser",
+    "note": "Une division entière a fait perdre la demi-unité."
+  },
+  {
+    "id": "maths-c3-008-double-025-t1",
+    "connaissance_id": "maths-c3-008-double-025",
+    "type": "reponse",
+    "entree": "0,5",
+    "attendu": "accepter",
+    "note": "Valeur attendue."
+  },
+  {
+    "id": "maths-c3-008-double-025-t2",
+    "connaissance_id": "maths-c3-008-double-025",
+    "type": "reponse",
+    "entree": "0.5",
+    "attendu": "accepter",
+    "note": "Écriture numérique équivalente."
+  },
+  {
+    "id": "maths-c3-008-double-025-t3",
+    "connaissance_id": "maths-c3-008-double-025",
+    "type": "reponse",
+    "entree": "0.125",
+    "attendu": "refuser",
+    "note": "La moitié a été calculée au lieu du double."
+  },
+  {
+    "id": "maths-c3-008-double-025-t4",
+    "connaissance_id": "maths-c3-008-double-025",
+    "type": "reponse",
+    "entree": "0.27",
+    "attendu": "refuser",
+    "note": "Deux centièmes ont été ajoutés au lieu de multiplier par deux."
+  },
+  {
+    "id": "maths-c3-008-tiers-12-t1",
+    "connaissance_id": "maths-c3-008-tiers-12",
+    "type": "reponse",
+    "entree": "4",
+    "attendu": "accepter",
+    "note": "Valeur attendue."
+  },
+  {
+    "id": "maths-c3-008-tiers-12-t2",
+    "connaissance_id": "maths-c3-008-tiers-12",
+    "type": "reponse",
+    "entree": "4,0",
+    "attendu": "accepter",
+    "note": "Écriture numérique équivalente."
+  },
+  {
+    "id": "maths-c3-008-tiers-12-t3",
+    "connaissance_id": "maths-c3-008-tiers-12",
+    "type": "reponse",
+    "entree": "3",
+    "attendu": "refuser",
+    "note": "Le quart de 12 vaut 3 ; il faut diviser par 3."
+  },
+  {
+    "id": "maths-c3-008-tiers-12-t4",
+    "connaissance_id": "maths-c3-008-tiers-12",
+    "type": "reponse",
+    "entree": "36",
+    "attendu": "refuser",
+    "note": "La multiplication par 3 a remplacé la division."
+  },
+  {
+    "id": "maths-c3-008-quart-1-t1",
+    "connaissance_id": "maths-c3-008-quart-1",
+    "type": "reponse",
+    "entree": "0,25",
+    "attendu": "accepter",
+    "note": "Valeur attendue."
+  },
+  {
+    "id": "maths-c3-008-quart-1-t2",
+    "connaissance_id": "maths-c3-008-quart-1",
+    "type": "reponse",
+    "entree": "0.25",
+    "attendu": "accepter",
+    "note": "Écriture numérique équivalente."
+  },
+  {
+    "id": "maths-c3-008-quart-1-t3",
+    "connaissance_id": "maths-c3-008-quart-1",
+    "type": "reponse",
+    "entree": "0.4",
+    "attendu": "refuser",
+    "note": "Le dénominateur 4 a été pris pour un chiffre des dixièmes."
+  },
+  {
+    "id": "maths-c3-008-quart-1-t4",
+    "connaissance_id": "maths-c3-008-quart-1",
+    "type": "reponse",
+    "entree": "0.5",
+    "attendu": "refuser",
+    "note": "La moitié a été calculée au lieu du quart."
+  }
+]

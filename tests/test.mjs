@@ -890,6 +890,23 @@ try {
     'Q|Compare 3,7 et 3,70.|égaux|différents', 'Q|Combien font 4,2 × 100 ?|42|420', 'Q|Combien font 4,2 × 10 ?|42|420', 'Q|Arrondis 4,6 à l\'unité.|4|5',
     'Q|Quelle est la partie entière de 4,6 ?|4|5', 'Q|Combien de litres font 500 mL ?|5|0,5', 'V|3,70 est plus grand que 3,7.|V'].join('\n'), ref).map(x => x.i), REF7);
   ok(ref7.join() === '1,3,5,7,9,10', 'référentiel : plus grand ≠ plus petit, 0,5 gardé comme opérande, 3,7 = 3,70, 4,2 × 100 ≠ 4,2 × 10, arrondi ≠ partie entière, litres = L — ' + JSON.stringify(ref7));
+  // référentiel : aire ≠ périmètre (unité de la réponse facultative, cm ≠ cm²), quotient ≠ reste (« 17 par 5 » = 17 ÷ 5), « non carré » / « non équilatéral » gardés, axes ≠ diagonales, autre unité = autre conversion
+  const REF8 = { faits: [
+    { id: 'p', matiere: 'maths', fait: 'Un carré de côté 5 cm a un périmètre de 20 cm.', reponse: '20', unite: 'cm', variantes: [], confusions: ['25 cm²', '10'] },
+    { id: 'a', matiere: 'maths', fait: 'Un carré de côté 5 cm a une aire de 25 cm².', reponse: '25', unite: 'cm2', variantes: [], confusions: ['20 cm', '10'] },
+    { id: 'q', matiere: 'maths', fait: 'Le quotient de la division euclidienne 17 ÷ 5 est 3.', reponse: '3', variantes: [], confusions: ['2', '4'] },
+    { id: 'r', matiere: 'maths', fait: 'Le reste de la division euclidienne 17 ÷ 5 est 2.', reponse: '2', variantes: [], confusions: ['3', '0'] },
+    { id: 'c', matiere: 'maths', fait: 'Un carré a 4 axes de symétrie.', reponse: '4', variantes: [], confusions: ['2', '8'] },
+    { id: 'n', matiere: 'maths', fait: 'Un rectangle non carré a 2 axes de symétrie.', reponse: '2', variantes: [], confusions: ['4', '0'] },
+    { id: 'e', matiere: 'maths', fait: 'Un triangle équilatéral a 3 axes de symétrie.', reponse: '3', variantes: [], confusions: ['1', '6'] },
+    { id: 'i', matiere: 'maths', fait: 'Un triangle isocèle non équilatéral a 1 axe de symétrie.', reponse: '1', variantes: [], confusions: ['3', '0'] },
+    { id: 'g', matiere: 'maths', fait: '1 g correspond à 1000 mg.', reponse: '1000', unite: 'mg', variantes: [], confusions: ['100', '0.001'] }] };
+  const ref8 = await page.evaluate(ref => window.__referentiel.ecarts(['T|Géométrie|x|maths|🔢|➗',
+    'Q|Quelle est l\'aire d\'un carré de côté 5 cm ?|20 cm|25 cm²', 'Q|Quel est le périmètre d\'un carré de côté 5 cm ?|20 cm|25 cm²', 'Q|Quel est le périmètre d\'un carré de côté 5 cm ?|25 cm²|20 cm',
+    'Q|Dans la division euclidienne de 17 par 5, quel est le reste ?|3|2', 'Q|Quel est le quotient de 17 ÷ 5 ?|3|2', 'Q|Combien d\'axes de symétrie a un rectangle non carré ?|2|4',
+    'Q|Combien d\'axes de symétrie a un rectangle ?|4|2', 'Q|Combien d\'axes de symétrie a un triangle isocèle non équilatéral ?|1|3', 'Q|Combien d\'axes de symétrie a un triangle isocèle ?|3|1',
+    'Q|Combien de diagonales a un carré ?|2|4', 'Q|Combien de mg dans 1 g ?|100|1000', 'Q|Combien de kg dans 1 g ?|0,001|1000'].join('\n'), ref).map(x => x.i), REF8);
+  ok(ref8.join() === '1,3,4,11', 'référentiel : aire ≠ périmètre (cm ≠ cm²), reste ≠ quotient, « de 17 par 5 » = 17 ÷ 5, rectangle non carré ≠ carré, sans « non carré » / « non équilatéral » rien n\'est jugé, diagonales ≠ axes, 1 g → kg ≠ 1 g → mg — ' + JSON.stringify(ref8));
   const manque = await page.evaluate(() => window.__notionsSansQuestion('# Sujet : le futur\n# Notions : terminaisons du futur ; verbes irréguliers (être, avoir) ; I am ; le conditionnel présent\nT|Le futur|x|francais|📖|🔮\nQ|Futur : je … (chanter)|chanterai|chantrai|chanterais|Terminaison -ai.\nG|Nous [serons] contents. (être, futur)|Être est irrégulier.'));
   ok(JSON.stringify(manque) === '["le conditionnel présent"]', 'notions sans question repérées sans IA (mots-clés) ; notion sans mot de 4 lettres non jugée — ' + JSON.stringify(manque));
   // contre-vérification à l'aveugle : QCM et V/F sans la bonne réponse ; son, image, schéma non envoyés
