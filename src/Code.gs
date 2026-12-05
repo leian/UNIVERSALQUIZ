@@ -1816,11 +1816,11 @@ function apiAjouterQuiz(texte, aussi, source, biblioV) {
 
   const q = construireQuiz_(texte, source, biblioV);
   if (q.erreur) return q;
-  const { html, titre, nb, jouables, avert } = q;
+  const { html, titre, nb, jouables, avert, sqlq } = q;
   const nom = nomLibre_(inst.dossier, titre);
   inst.dossier.createFile(nom + '.html', html, MimeType.HTML);
   viderCatalogue_();
-  return { ok: true, page: nom, titre, nb, jouables, avertissements: avert, aussi: copierAussi_(aussi, titre, html) };
+  return { ok: true, page: nom, titre, nb, jouables, avertissements: avert, sqlq, aussi: copierAussi_(aussi, titre, html) };
 }
 
 /* texte d'un quiz (format en lignes ou JSON) → page du quiz, avec tous les contrôles de la création ;
@@ -1874,7 +1874,9 @@ function construireQuiz_(texte, source, biblioV) {
   });
   // questions vraiment différentes par partie : celles d'un même fait (ligne D, même g) ne comptent qu'une fois
   const jouables = new Set(questions.map((q, k) => q.g || 'q' + k)).size;
-  return { html, titre, nb: questions.length, jouables, avert };
+  // SQLQ : observation seulement (rien n'est refusé ni réécrit) ; une panne de SQLQ ne gêne jamais la création
+  let sqlq = null; try { sqlq = sqlqObserver_(questions, { matiere }); } catch (e) { sqlq = { erreur: String(e && e.message || e).slice(0, 120) }; }
+  return { html, titre, nb: questions.length, jouables, avert, sqlq };
 }
 
 /* même énoncé, même support (image, notes, phrase à écouter, figure) et réponses incompatibles : anomalie certaine,
@@ -2251,6 +2253,8 @@ function faitsEnQuestions_(d) {
 const EXERCICES_R_ = ['addition', 'soustraction', 'multiplication', 'division', 'heure', 'chiffre', 'ranger', 'note'];
 const RG_ = /^(addition|soustraction|multiplication|division|heure|chiffre|ranger|note):[A-Ga-g0-9-]{0,20}$/;
 /*__EXERCICE_R__*/
+
+/*__SQLQ__*/
 function exercicesGeneres_(gens) {
   const qs = [];
   (gens || []).slice(0, 12).forEach(r => {

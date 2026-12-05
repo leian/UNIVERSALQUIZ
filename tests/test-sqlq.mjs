@@ -1,0 +1,82 @@
+// SQLQ : qualité de la langue des questions, en observation (src/sqlq.js, connaissances/sqlq/). Sans navigateur.
+// Lot 001 de ChatGPT (91 cas), validation des règles, protection des formules / langues / citations,
+// adaptateur sur le vrai parseur (build/Code.gs), corpus annoté, quiz de la bibliothèque, durée.
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import vm from 'node:vm';
+
+const ICI = dirname(fileURLToPath(import.meta.url)), RACINE = join(ICI, '..'), DS = join(RACINE, 'connaissances', 'sqlq');
+let echecs = 0;
+const ok = (c, m) => { console.log((c ? '✅ ' : '❌ ') + m); if (!c) echecs++; };
+const lire = f => JSON.parse(readFileSync(join(DS, f), 'utf8'));
+const S = new Function(readFileSync(join(RACINE, 'src', 'sqlq.js'), 'utf8') + '\nreturn { sqlqRegles_, sqlqInspecter_, sqlqAdapter_, sqlqMasque_, sqlqRationnel_, SQLQ_STRUCT_ };')();
+const brutes = readdirSync(DS).filter(f => /^regles-\d{3}\.json$/.test(f)).sort().flatMap(lire);
+const R = S.sqlqRegles_(brutes, S.SQLQ_STRUCT_);
+ok(R.erreurs.length === 0 && R.regles.length === 32, 'règles SQLQ-001 : 32 acceptées par le schéma strict — ' + R.erreurs.join(' ; '));
+
+// 1. recette du lot (règle par règle) : regex sur le champ visé, structurées sur l'objet de l'adaptateur
+const ids = (p, regles = R.regles) => S.sqlqInspecter_(p, regles).map(c => c.id);
+const tests = lire('tests-001.json'), struct = lire('tests-structures-001.json');
+const ko = tests.filter(t => { const r = R.regles.find(x => x.id === t.rule_id), p = r.champ === 'answer' ? { type: 'Q', question: 'Quelle est la couleur du ciel ?', answer: t.text, choices: [t.text, 'x'] } : { type: 'S', question: t.text, answer: 'x' };
+  return ids(p, [r]).includes(t.rule_id) !== t.expected; }).map(t => t.id);
+ok(ko.length === 0, `lot 001 : ${tests.length} cas regex conformes — ` + ko.join(' '));
+const ko2 = struct.filter(t => JSON.stringify(ids(t.question).sort()) !== JSON.stringify(t.expected.slice().sort())).map(t => t.id + ':' + ids(t.question).join(','));
+ok(ko2.length === 0, `lot 001 : ${struct.length} cas structurés conformes — ` + ko2.join(' '));
+
+// 2. schéma strict : ce qui doit être refusé
+const base = { id: 'zzz-001', version: 1, description: 'x', field: 'question', pattern: 'a', flags: 'iu', severity: 'review', action: 'none', formats: ['Q'], exceptions: [] };
+const refus = [['champ inconnu', { code: 'x' }], ['id', { id: 'Z1' }], ['version', { version: 0 }], ['gravité', { severity: 'fatal' }], ['action', { action: 'eval' }],
+  ['répétition imbriquée', { pattern: '(a+)+$' }], ['référence arrière', { pattern: '(a)\\1' }], ['invalide', { pattern: '(' }], ['options', { flags: 'gg' }],
+  ['structurée inconnue', { field: 'structured', pattern: undefined, flags: undefined, id: 'coh-099' }], ['remplacement', { action: 'replace' }]]
+  .filter(([m, d]) => S.sqlqRegles_([Object.assign({}, base, d)], S.SQLQ_STRUCT_).erreurs.length !== 1).map(x => x[0]);
+ok(refus.length === 0 && S.sqlqRegles_([base, base], S.SQLQ_STRUCT_).erreurs.length === 1, 'schéma strict : champ inconnu, id, version, gravité, action, regex coûteuse ou invalide, structurée inconnue, id en double refusés — ' + refus.join(', '));
+
+// 3. protection : formules, citations, trous, coordonnées, langues étrangères
+const m = S.sqlqMasque_('Dans « l\'arbre  vert », calcule 5! + 3² − 1/2 et place A(2 ; −3) [trou] *mot*.');
+ok(!/arbre|5!|3²|1\/2|−3|trou|mot\*/.test(m.m) && m.rendre(m.m) === 'Dans « l\'arbre  vert », calcule 5! + 3² − 1/2 et place A(2 ; −3) [trou] *mot*.', 'masque : citation, formule, coordonnées, trou et *mot* protégés puis rendus à l\'identique');
+const prop = S.sqlqInspecter_({ type: 'Q', question: 'Que veut dire « I don\'t  know » dans l\'histoire  ?', answer: 'a', choices: ['a', 'b'], matiere: 'francais' }, R.regles);
+const p6 = prop.find(c => c.id === 'typ-006'), p1 = prop.find(c => c.id === 'typ-001');
+ok(p6 && p6.proposition.includes('« I don\'t  know »') && p6.proposition.includes('l’histoire') && p1 && p1.proposition.includes('« I don\'t  know »'), 'propositions typographiques : jamais dans une citation (anglais gardé tel quel)');
+ok(!ids({ type: 'Q', question: 'What\'s  your name?', answer: 'a', choices: ['a', 'b'], matiere: 'anglais' }).some(x => /^typ-00[16]/.test(x)), 'anglais : pas de typographie française sur une phrase anglaise');
+ok(ids({ type: 'Q', question: 'Quelle est la  traduction de cat ?', answer: 'a', choices: ['a', 'b'], matiere: 'anglais' }).includes('typ-001'), 'anglais : consigne en français corrigée comme du français');
+ok(!ids({ type: 'Q', question: 'Calcule 2 , 5 + 1.', answer: 'a', choices: ['a', 'b'], matiere: 'maths' }).includes('typ-002'), 'formule : « 2 , 5 » non touché');
+ok(JSON.stringify(['1/2', '0,5', '50 %', '-3', '1 000', '2/0', '1e3', '9'.repeat(19)].map(x => { const r = S.sqlqRationnel_(x); return r && r.map(String).join('/'); })) === '["1/2","5/10","50/100",null,null,null,null,null]'.replace('null,null,null,null,null', '"-3/1",null,null,null,null'),
+  'valeurs exactes : fractions, décimaux, pourcentages, négatifs ; milliers, division par 0, notation e, plus de 18 chiffres refusés');
+
+// 4. adaptateur sur le vrai parseur (build/Code.gs) et corpus annoté
+const ctx = { console }; vm.createContext(ctx);
+vm.runInContext(readFileSync(join(RACINE, 'build', 'Code.gs'), 'utf8'), ctx, { filename: 'Code.gs' });
+const g = n => vm.runInContext(n, ctx);
+const construire = (lignes, matiere) => g('construireQuiz_')(`T|Essai|x|${matiere}|🧪|🔬\n` + lignes.join('\n'));
+const corpus = lire('corpus-claude-001.json').cas;
+let vp = 0, fp = [], fn = [];
+for (const c of corpus) {
+  const q = construire([c.ligne, 'V|Paris est en France.|V|x', 'V|La Lune est une planète.|F|x'], c.matiere);
+  if (!q.sqlq || q.sqlq.erreur) { fn.push(c.id + ' (pas de résultat)'); continue; }
+  const vus = q.sqlq.constats.filter(x => x.i === 0 && x.gravite !== 'info').map(x => x.id);
+  c.attendu.forEach(a => vus.includes(a) ? vp++ : fn.push(c.id + ':' + a));
+  vus.filter(a => !c.attendu.includes(a)).forEach(a => fp.push(c.id + ':' + a));
+}
+ok(fp.length === 0 && fn.length === 0, `corpus annoté (${corpus.length} questions, tous formats) : ${vp} alertes attendues trouvées, ${fp.length} faux positif(s), ${fn.length} oubli(s) — ` + fp.concat(fn).join(' '));
+const types = construire(corpus.map(c => c.ligne), 'francais');
+ok(types.sqlq && types.sqlq.examinees + types.sqlq.horsPerimetre === types.nb && types.sqlq.horsPerimetre === 5, 'adaptateur : Q, V, S, N examinés ; G, X, O, A, C hors périmètre v1 (comptés, jamais validés) — ' + JSON.stringify(types.sqlq && { ex: types.sqlq.examinees, hors: types.sqlq.horsPerimetre, nb: types.nb }));
+const sans = g('construireQuiz_')('T|Essai|x|maths|🧪|🔬\nQ|Calcule 2 + 3.|5|6|7|x\nQ|Calcule 4 + 3.|7|6|8|x\nV|Le soleil est une étoile.|V|x');
+ok(sans.nb === 3 && /MoteurQuiz/.test(sans.html) && sans.sqlq.constats.length === 0, 'création inchangée : même nombre de questions, page produite, aucun constat sur un quiz propre');
+
+// 5. quiz réels de la bibliothèque : ce que SQLQ y signale (observation)
+const BIB = join(RACINE, 'docs', 'bibliotheque');
+const bib = readdirSync(BIB).filter(f => f.endsWith('.txt')).map(f => { const q = g('construireQuiz_')(readFileSync(join(BIB, f), 'utf8')); return { f, nb: q.nb, s: q.sqlq }; });
+const alertesBib = bib.flatMap(b => (b.s ? b.s.constats : []).filter(c => c.gravite !== 'info' && !c.deja).map(c => b.f + '#' + c.i + ':' + c.id));
+console.log('   bibliothèque : ' + bib.map(b => `${b.f} ${b.nb} q, ${b.s ? b.s.compte.info + ' info / ' + b.s.compte.review + ' review / ' + b.s.compte.block + ' block' : 'erreur'}`).join(' ; '));
+ok(bib.every(b => b.s && !b.s.erreur) && alertesBib.length === 0, `bibliothèque (${bib.length} quiz, ${bib.reduce((a, b) => a + b.nb, 0)} questions) : aucune alerte review/block nouvelle — ` + alertesBib.join(' '));
+
+// 6. durée : quiz de 20, 50, 100 questions (examen seul, après le parseur)
+const lignes = n => Array.from({ length: n }, (_, k) => k % 4 === 0 ? `Q|D'après le texte, combien  de pattes a l'insecte n°${k} ?|6|4|8|x` : k % 4 === 1 ? `V|L'eau bout à ${k} °C !!|F|x` : k % 4 === 2 ? `S|Écris « ${k} » en lettres.|mot${k}|x` : `N|Combien font ${k} + 1 ?|${k + 1}|0|x`);
+const durees = [20, 50, 100].map(n => { const qs = g('lireFormatLignes_')(`T|Essai|x|maths|🧪|🔬\n` + lignes(n).join('\n')).questions.map((q, i) => g('normaliserQuestion_')(q, i, [], {})).filter(Boolean);
+  const t = process.hrtime.bigint(); for (let k = 0; k < 20; k++) g('sqlqObserver_')(qs, { matiere: 'maths' }); return [n, Number(process.hrtime.bigint() - t) / 20e6]; });
+console.log('   durée SQLQ : ' + durees.map(([n, ms]) => `${n} q = ${ms.toFixed(2)} ms`).join(', '));
+ok(durees.every(([n, ms]) => ms < 50), 'durée : moins de 50 ms pour 100 questions');
+
+console.log(echecs ? `\n${echecs} test(s) SQLQ en échec.` : '\nSQLQ : tout est vert.');
+process.exit(echecs ? 1 : 0);

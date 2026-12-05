@@ -1,0 +1,440 @@
+[
+  {
+    "id": "typ-001-1",
+    "rule_id": "typ-001",
+    "text": "Quel  animal ?",
+    "expected": true
+  },
+  {
+    "id": "typ-001-2",
+    "rule_id": "typ-001",
+    "text": "La   Terre",
+    "expected": true
+  },
+  {
+    "id": "typ-001-3",
+    "rule_id": "typ-001",
+    "text": "Quel animal ?",
+    "expected": false
+  },
+  {
+    "id": "typ-001-4",
+    "rule_id": "typ-001",
+    "text": "1 000",
+    "expected": false
+  },
+  {
+    "id": "typ-002-5",
+    "rule_id": "typ-002",
+    "text": "Paris , Lyon",
+    "expected": true
+  },
+  {
+    "id": "typ-002-6",
+    "rule_id": "typ-002",
+    "text": "Rouge , bleu",
+    "expected": true
+  },
+  {
+    "id": "typ-002-7",
+    "rule_id": "typ-002",
+    "text": "3,5",
+    "expected": false
+  },
+  {
+    "id": "typ-002-8",
+    "rule_id": "typ-002",
+    "text": "Paris, Lyon",
+    "expected": false
+  },
+  {
+    "id": "typ-003-9",
+    "rule_id": "typ-003",
+    "text": "La Terre .",
+    "expected": true
+  },
+  {
+    "id": "typ-003-10",
+    "rule_id": "typ-003",
+    "text": "3.5",
+    "expected": false
+  },
+  {
+    "id": "typ-003-11",
+    "rule_id": "typ-003",
+    "text": "La Terre.",
+    "expected": false
+  },
+  {
+    "id": "typ-004-12",
+    "rule_id": "typ-004",
+    "text": "Quel âge ??",
+    "expected": true
+  },
+  {
+    "id": "typ-004-13",
+    "rule_id": "typ-004",
+    "text": "Quel âge ?",
+    "expected": false
+  },
+  {
+    "id": "typ-004-14",
+    "rule_id": "typ-004",
+    "text": "2 + 3 = ?",
+    "expected": false
+  },
+  {
+    "id": "typ-005-15",
+    "rule_id": "typ-005",
+    "text": "Observe !!!",
+    "expected": true
+  },
+  {
+    "id": "typ-005-16",
+    "rule_id": "typ-005",
+    "text": "Observe !",
+    "expected": false
+  },
+  {
+    "id": "typ-005-17",
+    "rule_id": "typ-005",
+    "text": "Que vaut 5! ?",
+    "expected": false
+  },
+  {
+    "id": "typ-006-18",
+    "rule_id": "typ-006",
+    "text": "L'eau",
+    "expected": true
+  },
+  {
+    "id": "typ-006-19",
+    "rule_id": "typ-006",
+    "text": "d'accord",
+    "expected": true
+  },
+  {
+    "id": "typ-006-20",
+    "rule_id": "typ-006",
+    "text": "5'",
+    "expected": false
+  },
+  {
+    "id": "typ-006-21",
+    "rule_id": "typ-006",
+    "text": "L’eau",
+    "expected": false
+  },
+  {
+    "id": "typ-007-22",
+    "rule_id": "typ-007",
+    "text": "  Quel animal ?",
+    "expected": true
+  },
+  {
+    "id": "typ-007-23",
+    "rule_id": "typ-007",
+    "text": "Quel animal ? ",
+    "expected": true
+  },
+  {
+    "id": "typ-007-24",
+    "rule_id": "typ-007",
+    "text": "Quel animal ?",
+    "expected": false
+  },
+  {
+    "id": "typ-008-25",
+    "rule_id": "typ-008",
+    "text": "La r�ponse",
+    "expected": true
+  },
+  {
+    "id": "typ-008-26",
+    "rule_id": "typ-008",
+    "text": "La réponse",
+    "expected": false
+  },
+  {
+    "id": "typ-009-27",
+    "rule_id": "typ-009",
+    "text": "```Quel animal ?",
+    "expected": true
+  },
+  {
+    "id": "typ-009-28",
+    "rule_id": "typ-009",
+    "text": "Quel animal ?```",
+    "expected": true
+  },
+  {
+    "id": "typ-009-29",
+    "rule_id": "typ-009",
+    "text": "Que signifie le caractère ` ?",
+    "expected": false
+  },
+  {
+    "id": "typ-010-30",
+    "rule_id": "typ-010",
+    "text": "## Quel animal ?",
+    "expected": true
+  },
+  {
+    "id": "typ-010-31",
+    "rule_id": "typ-010",
+    "text": "Quel est le symbole # ?",
+    "expected": false
+  },
+  {
+    "id": "lang-001-32",
+    "rule_id": "lang-001",
+    "text": "D’après le document, quel animal ?",
+    "expected": true
+  },
+  {
+    "id": "lang-001-33",
+    "rule_id": "lang-001",
+    "text": "Selon ce texte, qui parle ?",
+    "expected": true
+  },
+  {
+    "id": "lang-001-34",
+    "rule_id": "lang-001",
+    "text": "Selon la loi, qui décide ?",
+    "expected": false
+  },
+  {
+    "id": "lang-001-35",
+    "rule_id": "lang-001",
+    "text": "D’après la formule, calcule.",
+    "expected": false
+  },
+  {
+    "id": "lang-002-36",
+    "rule_id": "lang-002",
+    "text": "Observe le schéma ci-dessus.",
+    "expected": true
+  },
+  {
+    "id": "lang-002-37",
+    "rule_id": "lang-002",
+    "text": "Observe le schéma de la cellule.",
+    "expected": false
+  },
+  {
+    "id": "lang-003-38",
+    "rule_id": "lang-003",
+    "text": "Quel est son rôle ?",
+    "expected": true
+  },
+  {
+    "id": "lang-003-39",
+    "rule_id": "lang-003",
+    "text": "Où est-il ?",
+    "expected": true
+  },
+  {
+    "id": "lang-003-40",
+    "rule_id": "lang-003",
+    "text": "Que fait-il ?",
+    "expected": true
+  },
+  {
+    "id": "lang-003-41",
+    "rule_id": "lang-003",
+    "text": "Quel est le rôle du noyau ?",
+    "expected": false
+  },
+  {
+    "id": "lang-003-42",
+    "rule_id": "lang-003",
+    "text": "Où est le foie ?",
+    "expected": false
+  },
+  {
+    "id": "lang-004-43",
+    "rule_id": "lang-004",
+    "text": "Quel animal n’est pas dépourvu de poils ?",
+    "expected": true
+  },
+  {
+    "id": "lang-004-44",
+    "rule_id": "lang-004",
+    "text": "Ce résultat n’est pas impossible ?",
+    "expected": true
+  },
+  {
+    "id": "lang-004-45",
+    "rule_id": "lang-004",
+    "text": "Quel animal n’est pas un mammifère ?",
+    "expected": false
+  },
+  {
+    "id": "lang-005-46",
+    "rule_id": "lang-005",
+    "text": "Quelle est la réponse la moins incorrecte ?",
+    "expected": true
+  },
+  {
+    "id": "lang-005-47",
+    "rule_id": "lang-005",
+    "text": "Quel est le nombre le moins élevé ?",
+    "expected": false
+  },
+  {
+    "id": "lang-006-48",
+    "rule_id": "lang-006",
+    "text": "Quelle est la bonne réponse ?",
+    "expected": true
+  },
+  {
+    "id": "lang-006-49",
+    "rule_id": "lang-006",
+    "text": "Quelle est la bonne réponse à 2 + 3 ?",
+    "expected": false
+  },
+  {
+    "id": "lang-007-50",
+    "rule_id": "lang-007",
+    "text": "Voici une question : quel animal ?",
+    "expected": true
+  },
+  {
+    "id": "lang-007-51",
+    "rule_id": "lang-007",
+    "text": "Quelle question pose le personnage ?",
+    "expected": false
+  },
+  {
+    "id": "lang-008-52",
+    "rule_id": "lang-008",
+    "text": "Quel est le rôle de TODO ?",
+    "expected": true
+  },
+  {
+    "id": "lang-008-53",
+    "rule_id": "lang-008",
+    "text": "Quel est le rôle du cœur ?",
+    "expected": false
+  },
+  {
+    "id": "lang-009-54",
+    "rule_id": "lang-009",
+    "text": "…",
+    "expected": true
+  },
+  {
+    "id": "lang-009-55",
+    "rule_id": "lang-009",
+    "text": "???",
+    "expected": true
+  },
+  {
+    "id": "lang-009-56",
+    "rule_id": "lang-009",
+    "text": "Calcule 3 + 4 ?",
+    "expected": false
+  },
+  {
+    "id": "lang-010-57",
+    "rule_id": "lang-010",
+    "text": "",
+    "expected": true
+  },
+  {
+    "id": "lang-010-58",
+    "rule_id": "lang-010",
+    "text": "  ",
+    "expected": true
+  },
+  {
+    "id": "lang-010-59",
+    "rule_id": "lang-010",
+    "text": "Calcule 3 + 4.",
+    "expected": false
+  },
+  {
+    "id": "rep-001-60",
+    "rule_id": "rep-001",
+    "text": "",
+    "expected": true
+  },
+  {
+    "id": "rep-001-61",
+    "rule_id": "rep-001",
+    "text": " ",
+    "expected": true
+  },
+  {
+    "id": "rep-001-62",
+    "rule_id": "rep-001",
+    "text": "0",
+    "expected": false
+  },
+  {
+    "id": "rep-001-63",
+    "rule_id": "rep-001",
+    "text": "Non",
+    "expected": false
+  },
+  {
+    "id": "rep-002-64",
+    "rule_id": "rep-002",
+    "text": "???",
+    "expected": true
+  },
+  {
+    "id": "rep-002-65",
+    "rule_id": "rep-002",
+    "text": "…",
+    "expected": true
+  },
+  {
+    "id": "rep-002-66",
+    "rule_id": "rep-002",
+    "text": "−2",
+    "expected": false
+  },
+  {
+    "id": "rep-002-67",
+    "rule_id": "rep-002",
+    "text": "3!",
+    "expected": false
+  },
+  {
+    "id": "rep-003-68",
+    "rule_id": "rep-003",
+    "text": "Je ne sais pas",
+    "expected": true
+  },
+  {
+    "id": "rep-003-69",
+    "rule_id": "rep-003",
+    "text": "À déterminer",
+    "expected": true
+  },
+  {
+    "id": "rep-003-70",
+    "rule_id": "rep-003",
+    "text": "Inconnu",
+    "expected": false
+  },
+  {
+    "id": "rep-003-71",
+    "rule_id": "rep-003",
+    "text": "Non",
+    "expected": false
+  },
+  {
+    "id": "rep-004-72",
+    "rule_id": "rep-004",
+    "text": "r�ponse",
+    "expected": true
+  },
+  {
+    "id": "rep-004-73",
+    "rule_id": "rep-004",
+    "text": "réponse",
+    "expected": false
+  }
+]

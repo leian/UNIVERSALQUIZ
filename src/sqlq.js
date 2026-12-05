@@ -1,0 +1,153 @@
+/* ===================== SQLQ — qualité de la langue des questions (observation seulement) =====================
+   Source unique : src/sqlq.js, recopié par construire.mjs dans build/Code.gs (à la place de SQLQ_ICI) avec les règles
+   validées de connaissances/sqlq/regles-*.json. Déterministe, sans IA ni réseau, sans rien écrire : ne change ni ne
+   refuse aucune question (contrat connaissances/sqlq/CONTRAT-SQLQ-v1.md). Aussi chargé tel quel par tests/test-sqlq.mjs. */
+var SQLQ_REGLES_ = /*__SQLQ_REGLES__*/[];
+var SQLQ_V_ = 1;
+// contrôles déjà faits ailleurs : signalés comme tels, pour ne jamais afficher deux fois la même alerte
+var SQLQ_DEJA_ = { 'lang-001': 'suspects', 'coh-007': 'suspects', 'coh-001': 'normaliserQuestion_', 'coh-003': 'normaliserQuestion_', 'coh-004': 'normaliserQuestion_', 'typ-007': 'normaliserQuestion_' };
+var SQLQ_MAX_ = 2000;
+// exceptions établies par la recette de Claude (à reprendre dans les règles par ChatGPT) : fonction par id, jamais tirée des données
+var SQLQ_EXCEPTIONS_ = {
+  'rep-003': function (p, masque) { return SQLQ_LANGUES_.test(p.matiere || '') || /\uE000/.test(masque.m); }   // « Je ne sais pas » traduit « I don't know »
+};   // longueur maximale d'un champ examiné (temps des expressions régulières borné)
+
+/* règles : schéma strict ; une règle refusée est écartée avec sa raison (jamais de code venu des données) */
+function sqlqRegles_(liste, structurees) {
+  var regles = [], erreurs = [], vus = {};
+  var CHAMPS = { id: 1, version: 1, description: 1, field: 1, pattern: 1, flags: 1, severity: 1, action: 1, formats: 1, exceptions: 1, replacement: 1 };
+  (Array.isArray(liste) ? liste : []).forEach(function (r, k) {
+    var e = function (m) { erreurs.push((r && r.id || '#' + k) + ' : ' + m); };
+    if (!r || typeof r !== 'object') return e('pas un objet');
+    var inconnus = Object.keys(r).filter(function (c) { return !CHAMPS[c]; });
+    if (inconnus.length) return e('champ inconnu ' + inconnus.join(', '));
+    if (!/^[a-z]{2,5}-\d{3}$/.test(String(r.id))) return e('id invalide');
+    if (vus[r.id]) return e('id en double'); vus[r.id] = 1;
+    if (!(r.version >= 1 && r.version % 1 === 0)) return e('version invalide');
+    if (['info', 'review', 'block'].indexOf(r.severity) < 0) return e('gravité invalide');
+    if (['none', 'replace'].indexOf(r.action) < 0) return e('action invalide');
+    if (['question', 'answer', 'structured'].indexOf(r.field) < 0) return e('champ examiné invalide');
+    if (!Array.isArray(r.formats) || !r.formats.length || r.formats.some(function (f) { return !/^[A-Z]$/.test(f); })) return e('formats invalides');
+    if (r.exceptions != null && !Array.isArray(r.exceptions)) return e('exceptions invalides');
+    if (typeof r.description !== 'string' || !r.description || r.description.length > 200) return e('description invalide');
+    var re = null;
+    if (r.field === 'structured') {
+      if (r.pattern != null || r.replacement != null) return e('règle structurée avec expression');
+      if (!structurees[r.id]) return e('fonction structurée inconnue');
+      if (r.action !== 'none') return e('action impossible pour une règle structurée');
+    } else {
+      if (typeof r.pattern !== 'string' || !r.pattern || r.pattern.length > 300) return e('expression absente ou trop longue');
+      if (!/^[giu]{0,3}$/.test(r.flags || '') || /(.).*\1/.test(r.flags || '')) return e('options invalides');
+      if (/\((?:[^()\\]|\\.)*[+*}]\)[+*{]/.test(r.pattern)) return e('expression trop coûteuse (répétition imbriquée)');
+      if (/\\\d/.test(r.pattern)) return e('référence arrière refusée');
+      try { re = new RegExp(r.pattern, (r.flags || '').replace('g', '')); } catch (x) { return e('expression invalide'); }
+      if (r.action === 'replace' && typeof r.replacement !== 'string') return e('remplacement absent');
+      if (r.action !== 'replace' && r.replacement != null && r.replacement !== '') return e('remplacement sans action replace');
+    }
+    regles.push({ id: r.id, v: r.version, gravite: r.severity, champ: r.field, formats: r.formats, action: r.action, re: re, remplace: r.replacement, description: r.description });
+  });
+  return { regles: regles, erreurs: erreurs };
+}
+
+/* texte protégé : citations, guillemets, code, trous, *mots*, formules, adresses → caractère réservé (rendu ensuite) */
+function sqlqMasque_(s) {
+  var morceaux = [];
+  var m = String(s).replace(/«[^»]*»|“[^”]*”|"[^"]*"|(?<!`)`[^`\n]+`(?!`)|\[[^\]]*\]|\*[^*\n]+\*|https?:\S+|[A-Z]['′]?\s*\(\s*-?\d[^)]*\)|[−-]?\d+(?:[.,]\d+)?(?:\s*(?:[+×÷*\/^=<>≤≥−-]|!|²|³|%)\s*[−-]?\(?\d*(?:[.,]\d+)?\)?)+|[−-]\d+(?:[.,]\d+)?/g, function (x) { morceaux.push(x); return ''; });
+  return { m: m, rendre: function (t) { var k = 0; return t.replace(//g, function () { return morceaux[k++] || ''; }); } };
+}
+var SQLQ_LANGUES_ = /^(anglais|allemand|espagnol|italien|portugais|latin|grec|chinois|arabe|langues?|lv[12])$/;
+var SQLQ_MOTS_FR_ = /(?:^|[^a-zàâçéèêëîïôûùüÿœ])(?:le|les|des|est|une|du|quel|quelle|quels|quelles|et|au|aux|ce|cette|dans|pour|avec|qui|ou|sur|comment|combien|pourquoi)(?=$|[^a-zàâçéèêëîïôûùüÿœ])/gi;
+// prose française reconnue : hors matière de langue, toujours ; en langue, au moins 2 mots outils français hors citations
+function sqlqFrancais_(masque, matiere) {
+  if (!SQLQ_LANGUES_.test(String(matiere || ''))) return true;
+  return (masque.match(SQLQ_MOTS_FR_) || []).length >= 2;
+}
+
+/* adaptateur unique, après le parseur et normaliserQuestion_ : rien n'est relu dans les lignes de texte */
+var SQLQ_FORMATS_ = { qcm: 'Q', vf: 'V', input: 'S', nombre: 'N', trous: 'G', ordre: 'O', paires: 'A', classer: 'C', cliquer: 'X', zone: 'Z', legende: 'E', parler: 'P', placer: 'L', clavier: 'K' };
+var SQLQ_FORME_ = /irr[ée]ductible|d[ée]cimal|fraction|[ée]cri(?:s|re|ture)|forme|arrondi|scientifique|d[ée]compos|puissance|pourcentage|exacte?\b|simplifi/i;
+function sqlqAdapter_(q, d) {
+  if (!q || typeof q !== 'object') return null;
+  var f = SQLQ_FORMATS_[q.type]; if (!f) return null;
+  var cut = function (v) { return String(v == null ? '' : v).slice(0, SQLQ_MAX_); };
+  var p = { type: f, question: cut(q.q), explanation: cut(q.exp), matiere: String(d && d.matiere || '').toLowerCase(),
+    support: !!(q.img || q.fig || q.svg || q.dire || (q.notes && q.notes.length) || q.texte), genere: !!(q.g || q.r), contexte: 'connu' };
+  if (f === 'Q') { p.answer = cut(q.a); p.choices = (q.opts || []).map(cut); var autres = p.choices.filter(function (c) { return c !== p.answer; });
+    p.numeric = autres.length > 0 && autres.every(function (c) { return !!sqlqRationnel_(c); }); p.form = SQLQ_FORME_.test(p.question) ? 'imposee' : 'value'; }
+  else if (f === 'V') p.answer = q.a === true ? 'Vrai' : q.a === false ? 'Faux' : '';
+  else if (f === 'S') p.answer = cut((q.ans || [])[0]);
+  else if (f === 'N') { p.answer = cut(q.a); p.numeric = true; p.form = 'value'; if (q.unit) p.unit = cut(q.unit); }
+  else p.contexte = 'inconnu';   // G, O, A, C, X, Z, E, P, L, K : réponse non ramenée à une valeur (hors périmètre v1)
+  return p;
+}
+
+/* valeur rationnelle exacte (entier, décimal, a/b, pourcentage), sans unité ni évaluation ; 18 chiffres au plus */
+function sqlqRationnel_(s) {
+  s = String(s == null ? '' : s).trim().replace(/−/g, '-').replace(/[\s  ]+/g, ' ');
+  if (s.length > 40) return null;
+  var m = s.match(/^([+-]?\d{1,18})\s*\/\s*(\d{1,18})$/);
+  if (m) return BigInt(m[2]) === BigInt(0) ? null : [BigInt(m[1]), BigInt(m[2])];
+  m = s.match(/^([+-]?)(\d{1,18})(?:[.,](\d{1,12}))?\s*(%)?$/); if (!m) return null;
+  var dec = m[3] || '';
+  return [BigInt((m[1] === '-' ? '-' : '') + m[2] + dec), BigInt('1' + '0'.repeat(dec.length)) * (m[4] ? BigInt(100) : BigInt(1))];
+}
+
+var SQLQ_NORM_ = function (s) { return String(s == null ? '' : s).trim().replace(/[’‘ʼ]/g, "'").replace(/\s+/g, ' '); };
+// règles structurées : fonctions enregistrées ici, désignées par leur id dans regles.json
+var SQLQ_STRUCT_ = {
+  'coh-001': function (p) { var k = (p.choices || []).map(SQLQ_NORM_); return new Set(k).size < k.length; },
+  'coh-002': function (p) {
+    if (p.form !== 'value' || p.numeric !== true) return false;
+    var k = (p.choices || []).map(SQLQ_NORM_), v = k.map(sqlqRationnel_);
+    for (var i = 0; i < v.length; i++) for (var j = i + 1; j < v.length; j++) if (k[i] !== k[j] && v[i] && v[j] && v[i][0] * v[j][1] === v[j][0] * v[i][1]) return true;
+    return false;
+  },
+  'coh-003': function (p) { return (p.choices || []).map(SQLQ_NORM_).indexOf(SQLQ_NORM_(p.answer)) < 0; },
+  'coh-004': function (p) { return new Set((p.choices || []).map(SQLQ_NORM_).filter(Boolean)).size < 2; },
+  'coh-005': function (p, deja) { return p.support === false && (deja['lang-001'] || deja['lang-002']); },
+  'coh-006': function (p) { return /^combien\b/i.test(p.question) && p.numeric === true && !sqlqRationnel_(p.answer) && !p.unit; },
+  'coh-007': function (p) { var a = String(p.answer), o = (p.choices || []).filter(function (x) { return SQLQ_NORM_(x) !== SQLQ_NORM_(a); });
+    return o.length > 0 && a.length >= 20 && a.length > 1.8 * Math.max.apply(null, o.map(function (x) { return String(x).length; })); },
+  'coh-008': function (p) { return !!p.explanation && SQLQ_NORM_(p.explanation) === SQLQ_NORM_(p.answer); }
+};
+
+/* une question (objet de l'adaptateur) → constats ; aucune modification du texte */
+function sqlqInspecter_(p, regles) {
+  var out = [], deja = {};
+  if (!p) return out;
+  var masque = sqlqMasque_(p.question || ''), fr = sqlqFrancais_(masque.m, p.matiere);
+  var ajout = function (r, champ, extrait, prop) {
+    if (deja[r.id]) return; deja[r.id] = 1;
+    var c = { id: r.id, v: r.v, gravite: r.gravite, champ: champ, extrait: String(extrait).slice(0, 60), contexte: p.contexte || 'connu', resultat: 'signale' };
+    if (prop != null && prop !== p.question) c.proposition = prop.slice(0, 300);
+    if (SQLQ_DEJA_[r.id]) c.deja = SQLQ_DEJA_[r.id];
+    out.push(c);
+  };
+  regles.forEach(function (r) {
+    if (r.formats.indexOf(p.type) < 0 || (SQLQ_EXCEPTIONS_[r.id] && SQLQ_EXCEPTIONS_[r.id](p, masque))) return;
+    if (r.champ === 'question') {
+      if (/^typ-/.test(r.id) && !fr) return;              // typographie : prose française seulement
+      var m = masque.m.match(r.re); if (!m) return;
+      ajout(r, 'question', masque.rendre(m[0]) || m[0], r.action === 'replace' && fr ? masque.rendre(masque.m.replace(new RegExp(r.re.source, r.re.flags + 'g'), r.remplace)) : null);
+    } else if (r.champ === 'answer') {
+      if (p.answer == null) return;                         // réponse non établie : non vérifié, jamais validé
+      var a = String(p.answer).match(r.re); if (a) ajout(r, 'answer', a[0] || '(vide)');
+    }
+  });
+  regles.forEach(function (r) {                              // structurées ensuite (coh-005 dépend des renvois trouvés)
+    if (r.champ !== 'structured' || r.formats.indexOf(p.type) < 0) return;
+    if (SQLQ_STRUCT_[r.id](p, deja)) ajout(r, 'structured', p.question);
+  });
+  return out;
+}
+
+/* quiz normalisé → observations (rien n'est refusé ni réécrit) */
+function sqlqObserver_(questions, d) {
+  var t0 = Date.now(), R = sqlqRegles_(SQLQ_REGLES_, SQLQ_STRUCT_), constats = [], hors = 0;
+  (questions || []).forEach(function (q, i) {
+    var p = sqlqAdapter_(q, d); if (!p || p.contexte !== 'connu') { hors++; return; }
+    sqlqInspecter_(p, R.regles).forEach(function (c) { c.i = i; constats.push(c); });
+  });
+  var compte = { info: 0, review: 0, block: 0 }; constats.forEach(function (c) { compte[c.gravite]++; });
+  return { v: SQLQ_V_, regles: R.regles.length, refusees: R.erreurs, examinees: (questions || []).length - hors, horsPerimetre: hors, compte: compte, constats: constats.slice(0, 200), ms: Date.now() - t0 };
+}
