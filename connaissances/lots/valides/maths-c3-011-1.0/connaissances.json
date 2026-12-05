@@ -2,7 +2,7 @@
   {
     "id": "maths-c3-011-addition",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CM1",
@@ -38,7 +38,7 @@
   {
     "id": "maths-c3-011-soustraction",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CM1",
@@ -74,7 +74,7 @@
   {
     "id": "maths-c3-011-produit-04-3",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CM2",
@@ -109,7 +109,7 @@
   {
     "id": "maths-c3-011-produit-12-10",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CM2",
@@ -144,7 +144,7 @@
   {
     "id": "maths-c3-011-division-36-4",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CM2",
@@ -179,7 +179,7 @@
   {
     "id": "maths-c3-011-produit-025-100",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CM2",
@@ -214,7 +214,7 @@
   {
     "id": "maths-c3-011-34-23",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "6e"
@@ -244,7 +244,7 @@
   {
     "id": "maths-c3-011-12-24",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CM1",
@@ -276,7 +276,7 @@
   {
     "id": "maths-c3-011-min-35-45",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CM1",
@@ -308,7 +308,7 @@
   {
     "id": "maths-c3-011-54-1",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CM1",
@@ -340,7 +340,7 @@
   {
     "id": "maths-c3-011-710-decimal",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CM1",
@@ -376,7 +376,7 @@
   {
     "id": "maths-c3-011-03-fraction",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CM1",
@@ -414,7 +414,7 @@
   {
     "id": "maths-c3-011-plan100",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "5e"
@@ -449,7 +449,7 @@
   {
     "id": "maths-c3-011-carte25000",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "5e"
@@ -484,7 +484,7 @@
   {
     "id": "maths-c3-011-carte5km",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "5e"
@@ -519,7 +519,7 @@
   {
     "id": "maths-c3-011-plan50",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "5e"
@@ -554,7 +554,7 @@
   {
     "id": "maths-c3-011-plan1000",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "5e"
@@ -589,7 +589,7 @@
   {
     "id": "maths-c3-011-maquette10",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "5e"
@@ -624,7 +624,7 @@
   {
     "id": "maths-c3-011-deux-droits",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "6e"
@@ -659,7 +659,7 @@
   {
     "id": "maths-c3-011-demi-angle-plat",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "6e"
@@ -694,7 +694,7 @@
   {
     "id": "maths-c3-011-triangle-somme",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "5e"
@@ -729,7 +729,7 @@
   {
     "id": "maths-c3-011-trois-quarts-tour",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "6e"
@@ -764,7 +764,7 @@
   {
     "id": "maths-c3-011-aigu45",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "6e"
@@ -794,7 +794,7 @@
   {
     "id": "maths-c3-011-obtus135",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "6e"
