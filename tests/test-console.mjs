@@ -167,6 +167,14 @@ ok(ctx.apiRetirer('anglais-x').ok && JSON.parse(depot['docs/bibliotheque/index.j
 { const re = ctx.apiReintegrer('anglais-x'), ix = JSON.parse(depot['docs/bibliotheque/index.json']);
   ok(re.ok && ix.quiz.some(q => q.id === 'anglais-x' && q.titre) && !(ix.retires || []).some(x => x.id === 'anglais-x') && ctx.apiReintegrer('anglais-x').erreur, 'réintégrer : le quiz retiré revient tel quel dans la bibliothèque et sort des retirés');
   ctx.apiRetirer('anglais-x', 'essai'); }
+{ const r = ctx.apiRetirerPlusieurs(['anglais-listen-and-repeat', 'inconnu'], ''), ix = JSON.parse(depot['docs/bibliotheque/index.json']);
+  ok(r.ok && r.n === 1 && !ix.quiz.length && ix.retires.filter(x => x.id === 'anglais-listen-and-repeat' && x.entree).length === 1 && ctx.apiRetirerPlusieurs(['inconnu']).erreur, 'tout retirer : quiz retirés en un commit, réintégrables');
+  ctx.apiReintegrer('anglais-listen-and-repeat');
+  const o = ctx.apiOublierRetires(['anglais-x']), ix2 = JSON.parse(depot['docs/bibliotheque/index.json']);
+  ok(o.ok && o.n === 1 && !ix2.retires.some(x => x.id === 'anglais-x') && depot['docs/bibliotheque/anglais-x.txt'] && ctx.apiOublierRetires(['anglais-x']).n === 0, 'supprimer un retiré : sorti de la liste, fichier gardé');
+  ctx.apiRetirer('anglais-listen-and-repeat'); ctx.apiReintegrer('anglais-listen-and-repeat'); }
+{ const avant = lignes.length, ids = lignes.slice(1, 3).map(r => String(r[0])), r = ctx.apiSupprimerPropositions(ids);
+  ok(r.ok && r.n === 2 && lignes.length === avant - 2 && !lignes.some(l => ids.indexOf(String(l[0])) >= 0), 'tout supprimer (propositions) : les lignes demandées seulement'); }
 
 // 5. adresse de réception publiée pour les sites
 ok(ctx.apiUrlPropositions('http://pirate.fr').erreur && ctx.apiUrlPropositions('https://script.google.com/macros/s/AKfycbyABCDEFGHIJKLMNOPQRSTUV123/exec').ok && JSON.parse(depot['docs/soccaquiz.json']).propositions.endsWith('/exec') && ctx.apiEtat().urlPropositions,
@@ -275,17 +283,16 @@ ok(invitation.includes('https://app.soccaquiz.fr/connexion/'), 'le mail d\'invit
 // compteurs anonymes de l'installateur → onglet Statistiques
 {
   const r0 = ctx.apiEtat().stats;
-  ok(r0 && r0.enService === 0 && !r0.semaines.length, 'statistiques : vides au départ');
-  ok(post({ type: 'stat', evts: [{ e: 'installation', v: 'v2.93' }] }).ok && post({ type: 'stat', evts: [{ e: 'installation', v: 'v2.93' }] }).ok
-    && post({ type: 'stat', evts: [{ e: 'existant', n: 3 }, { e: 'maj', v: 'v2.93' }] }).ok && post({ type: 'stat', evts: [{ e: 'suppression', v: 'v2.92' }] }).ok, 'compteurs reçus');
-  ok(post({ type: 'stat', evts: [{ e: 'pirate' }] }).erreur && post({ type: 'stat', evts: [{ e: 'existant', n: 5000 }] }).ok && lignesS[lignesS.length - 1][3] === 20
-    && post({ type: 'stat', evts: [{ e: 'maj', v: '<script>' }] }).ok && lignesS[lignesS.length - 1][2] === '', 'compteurs : événement inconnu refusé, nombres bornés, version douteuse effacée');
+  ok(r0 && r0.totaux.installation === 0 && !r0.semaines.length && !('versions' in r0) && !('enService' in r0), 'statistiques : vides au départ, plus de blocs de l\'ancien installateur');
+  ok(post({ type: 'stat', evts: [{ e: 'installation', v: 'relais' }] }).ok && post({ type: 'stat', evts: [{ e: 'installation', v: 'relais' }] }).ok
+    && post({ type: 'stat', evts: [{ e: 'suppression', v: 'relais' }] }).ok, 'compteurs reçus');
+  ok(post({ type: 'stat', evts: [{ e: 'pirate' }] }).erreur && post({ type: 'stat', evts: [{ e: 'maj', v: 'v2.93' }] }).erreur && post({ type: 'stat', evts: [{ e: 'existant', n: 3 }] }).erreur
+    && post({ type: 'stat', evts: [{ e: 'installation', v: '<script>' }] }).ok && lignesS[lignesS.length - 1][2] === '', 'compteurs : événements inconnus (et anciens « maj » / « existant ») refusés, version douteuse effacée');
   const S = ctx.apiEtat().stats;
-  ok(S.totaux.installation === 2 && S.totaux.maj === 2 && S.totaux.suppression === 1 && S.totaux.existant === 23 && S.enService === 24 && S.semaines.length === 1 && S.semaines[0].installation === 2
-    && S.versions[0].version === 'v2.93' && S.versions[0].installation === 2 && S.versions[0].maj === 1, 'statistiques : en service = déjà là + installés − supprimés, par semaine et par version — ' + JSON.stringify(S.totaux));
+  ok(S.totaux.installation === 3 && S.totaux.suppression === 1 && S.semaines.length === 1 && S.semaines[0].installation === 3, 'statistiques : inscriptions et suppressions, par semaine — ' + JSON.stringify(S.totaux));
   ok(/data-o="stats"/.test(ctx.doGet({ parameter: {} }).h), 'console : onglet « Statistiques »');
   const r = ctx.apiRemettreStatsAZero(), S2 = ctx.apiEtat().stats;
-  ok(r.ok && r.n > 0 && /^Statistiques \(archive du /.test(r.archive) && archiveS && archiveS.lignes.length === r.n + 1 && S2.enService === 0 && S2.totaux.installation === 0 && !S2.semaines.length,
+  ok(r.ok && r.n > 0 && /^Statistiques \(archive du /.test(r.archive) && archiveS && archiveS.lignes.length === r.n + 1 && S2.totaux.installation === 0 && !S2.semaines.length,
     'remise à zéro des compteurs : feuille archivée (rien d\'effacé), statistiques reparties de zéro — ' + JSON.stringify(r));
   ok(ctx.apiRemettreStatsAZero().vide && post({ type: 'stat', evts: [{ e: 'installation', v: 'relais' }] }).ok && ctx.apiEtat().stats.totaux.installation === 1, 'remise à zéro : rien à faire quand c\'est vide ; le compteur suivant recrée la feuille');
   const pageS = ctx.doGet({ parameter: {} }).h;

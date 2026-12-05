@@ -155,11 +155,12 @@ function recevoirAide_(d) {
     return { ok: true };
   } finally { verrou.releaseLock(); }
 }
-/* ---------------- compteurs anonymes envoyés par le relais et l'ancien installateur (onglet Statistiques) ----------------
-   Corps : JSON { type: 'stat', evts: [{ e: 'installation'|'maj'|'suppression', v: 'v2.93' } | { e: 'existant', n }] }.
+/* ---------------- compteurs anonymes envoyés par le relais (onglet Statistiques) ----------------
+   Corps : JSON { type: 'stat', evts: [{ e: 'installation'|'suppression', v: 'relais' }] }.
+   (L'ancien installateur, retiré le 30 nov. 2026, envoyait aussi « maj » et « existant » : plus comptés.)
    Rien d'autre : ni identifiant, ni adresse, ni prénom (l'envoi part des serveurs de Google, pas de l'appareil). */
 const COL_STAT_ = ['date', 'evenement', 'version', 'n'];
-const EVTS_ = ['installation', 'maj', 'suppression', 'existant'];
+const EVTS_ = ['installation', 'suppression'];
 function feuilleStats_() {
   const ss = feuille_().getParent();
   let sh = ss.getSheetByName('Statistiques');
@@ -169,8 +170,7 @@ function feuilleStats_() {
 function recevoirStat_(d) {
   const evts = Array.isArray(d.evts) ? d.evts.slice(0, 3) : [];
   const lignes = evts.filter(x => x && EVTS_.indexOf(x.e) >= 0).map(x => [new Date(), x.e,
-    x.e === 'existant' ? '' : (/^v?[\w.\-]{1,15}$/.test(String(x.v || '')) ? String(x.v) : ''),
-    x.e === 'existant' ? Math.max(1, Math.min(20, Math.floor(+x.n) || 1)) : 1]);
+    /^v?[\w.\-]{1,15}$/.test(String(x.v || '')) ? String(x.v) : '', 1]);
   if (!lignes.length) return { erreur: 'Compteur inconnu.' };
   const cache = CacheService.getScriptCache(), cle = 'stats-' + Math.floor(Date.now() / 6e5), n = +(cache.get(cle) || 0);
   if (n >= 300) return { erreur: 'Trop d\'envois en ce moment.' };
@@ -194,26 +194,23 @@ function apiRemettreStatsAZero() {
     return { ok: true, archive: nom, n };
   } finally { verrou.releaseLock(); }
 }
-/* totaux, semaines (lundi), versions */
+/* totaux et semaines (lundi) : installations et suppressions par le relais */
 function stats_() {
   const sh = feuille_().getParent().getSheetByName('Statistiques');
-  const t = { existant: 0, installation: 0, maj: 0, suppression: 0 }, semaines = {}, versions = {};
+  const t = { installation: 0, suppression: 0 }, semaines = {};
   let debut = '';
   if (sh && sh.getLastRow() > 1) sh.getRange(2, 1, sh.getLastRow() - 1, COL_STAT_.length).getValues().forEach(r => {
-    const e = String(r[1]); if (!(e in t)) return;
+    const e = String(r[1]); if (!(e in t)) return;   // anciens « maj » / « existant » de l'installateur : ignorés
     const n = +r[3] || 1, d = r[0] instanceof Date ? r[0] : new Date(r[0]);
     t[e] += n;
     if (isNaN(d)) return;
     const iso = d.toISOString(); if (!debut || iso < debut) debut = iso;
     const lundi = new Date(d.getFullYear(), d.getMonth(), d.getDate() - ((d.getDay() + 6) % 7));
     const k = Utilities.formatDate(lundi, 'Europe/Paris', 'yyyy-MM-dd');
-    const w = semaines[k] || (semaines[k] = { semaine: k, installation: 0, maj: 0, suppression: 0 });
-    if (e !== 'existant') w[e] += n;
-    const v = String(r[2] || ''); if (v && (e === 'installation' || e === 'maj')) { const x = versions[v] || (versions[v] = { version: v, installation: 0, maj: 0 }); x[e] += n; }
+    const w = semaines[k] || (semaines[k] = { semaine: k, installation: 0, suppression: 0 });
+    w[e] += n;
   });
-  return { totaux: t, enService: Math.max(0, t.existant + t.installation - t.suppression), debut,
-    semaines: Object.keys(semaines).sort().reverse().slice(0, 12).map(k => semaines[k]),
-    versions: Object.keys(versions).map(k => versions[k]).sort((a, b) => b.version.localeCompare(a.version, 'fr', { numeric: true })).slice(0, 15) };
+  return { totaux: t, debut, semaines: Object.keys(semaines).sort().reverse().slice(0, 12).map(k => semaines[k]) };
 }
 function trouverAide_(id) {
   const sh = feuilleAide_(), v = sh.getDataRange().getValues();
@@ -386,6 +383,19 @@ function apiSupprimerProposition(id) {
   l.f.deleteRow(l.i);
   return { ok: true };
 }
+/* plusieurs propositions d'un coup (bouton « Tout supprimer » d'une rubrique) : lignes effacées du bas vers le haut */
+function apiSupprimerPropositions(ids) {
+  exiger_();
+  const voulu = {}; (Array.isArray(ids) ? ids : []).forEach(id => { voulu[String(id)] = true; });
+  const verrou = LockService.getScriptLock();
+  verrou.waitLock(10000);
+  try {
+    const f = feuille_(), v = f.getDataRange().getValues();
+    let n = 0;
+    for (let i = v.length - 1; i >= 1; i--) if (voulu[String(v[i][0])]) { f.deleteRow(i + 1); n++; }
+    return { ok: true, n };
+  } finally { verrou.releaseLock(); }
+}
 
 /* ---------------- GitHub : lire et écrire docs/bibliotheque ---------------- */
 function github_(methode, chemin, corps) {
@@ -516,6 +526,32 @@ function apiRetirer(id, raison) {
   // le fichier .txt reste : les familles qui l'ont déjà ajouté gardent leur copie, et il peut être republié
   ecrireFichier_('docs/bibliotheque/index.json', jsonJoli_(index), sha, 'Bibliothèque : retrait de ' + titre);
   return { ok: true };
+}
+
+/* « Tout retirer » : même chose que apiRetirer pour plusieurs quiz, en un seul commit */
+function apiRetirerPlusieurs(ids, raison) {
+  exiger_();
+  const { index, sha } = lireIndex_(), voulu = (Array.isArray(ids) ? ids : []).map(String);
+  const jour = Utilities.formatDate(new Date(), 'Europe/Paris', 'yyyy-MM-dd'), r = String(raison || '').replace(/[<>]/g, '').trim().slice(0, 200);
+  const partis = index.quiz.filter(q => voulu.indexOf(q.id) >= 0);
+  if (!partis.length) return { erreur: 'Aucun de ces quiz n\'est encore dans la bibliothèque.' };
+  index.retires = (Array.isArray(index.retires) ? index.retires : []).filter(x => x && voulu.indexOf(x.id) < 0)
+    .concat(partis.map(q => ({ id: q.id, titre: q.titre, date: jour, raison: r, entree: q }))).slice(-200);
+  index.quiz = index.quiz.filter(q => voulu.indexOf(q.id) < 0);
+  ecrireFichier_('docs/bibliotheque/index.json', jsonJoli_(index), sha, 'Bibliothèque : retrait de ' + partis.length + ' quiz');
+  return { ok: true, n: partis.length };
+}
+/* supprimer de la liste des retirés (un ou tous) : plus de « Réintégrer » ni de mention « Retiré » chez les familles ;
+   le fichier .txt reste sur GitHub (copies des familles, « Corriger et republier » d'un quiz collé) */
+function apiOublierRetires(ids) {
+  exiger_();
+  const { index, sha } = lireIndex_(), voulu = (Array.isArray(ids) ? ids : []).map(String);
+  const avant = Array.isArray(index.retires) ? index.retires : [];
+  index.retires = avant.filter(x => x && voulu.indexOf(x.id) < 0);
+  const n = avant.length - index.retires.length;
+  if (!n) return { ok: true, n: 0 };
+  ecrireFichier_('docs/bibliotheque/index.json', jsonJoli_(index), sha, 'Bibliothèque : ' + n + ' retiré(s) supprimé(s) de la liste');
+  return { ok: true, n };
 }
 
 function apiReintegrer(id) {
@@ -1212,20 +1248,18 @@ function client_() {
     var jour = function (k) { try { return new Date(k + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }); } catch (e) { return k; } };
     c.innerHTML = MSG + '<div class="box" id="bilan-relais"><h2>' + I('chart') + 'Familles inscrites (nouvelle version)</h2><p class="petit">Lecture du relais…</p></div>' +
       '<div class="box" id="usage-drive"><h2>' + I('chart') + 'Appels à Google Drive (projet soccaquiz)</h2><p class="petit">Lecture du relais…</p></div>' +
-      '<div class="box"><h2>' + I('chart') + 'Sites SoccaQuiz</h2>' +
-      '<div class="chiffres">' + chiffre(S.enService, 'en service', 'déjà là + installés − supprimés') + chiffre(t.installation, 'installations') + chiffre(t.maj, 'mises à jour') + chiffre(t.suppression, 'suppressions') + '</div>' +
-      '<p class="petit">Compteurs anonymes envoyés par l\'installateur' + (S.debut ? ' depuis le ' + esc(new Date(S.debut).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })) : '') + ' : un « +1 » par installation, mise à jour ou suppression, avec le numéro de version, sans rien sur les familles. Les sites installés avant les compteurs (' + t.existant + ' comptés pour l\'instant) le sont à leur première mise à jour ou suppression.</p></div>' +
-      '<div class="box"><h2>' + I('chart') + 'Par semaine</h2>' + (S.semaines.length ? '<table class="stats"><tr><th>Semaine du</th><th>Installations</th><th>Mises à jour</th><th>Suppressions</th></tr>' +
-        S.semaines.map(function (w) { return '<tr><td>' + esc(jour(w.semaine)) + '</td><td>' + w.installation + '</td><td>' + w.maj + '</td><td>' + w.suppression + '</td></tr>'; }).join('') + '</table>' : '<p class="vide">Rien encore.</p>') + '</div>' +
-      '<div class="box"><h2>' + I('tag') + 'Par version</h2>' + (S.versions.length ? '<table class="stats"><tr><th>Version</th><th>Installée</th><th>Mise à jour vers</th></tr>' +
-        S.versions.map(function (v) { return '<tr><td>' + esc(v.version) + '</td><td>' + v.installation + '</td><td>' + v.maj + '</td></tr>'; }).join('') + '</table>' : '<p class="vide">Rien encore.</p>') + '</div>' +
+      '<div class="box"><h2>' + I('chart') + 'Inscriptions et suppressions</h2>' +
+      '<div class="chiffres">' + chiffre(t.installation, 'inscriptions') + chiffre(t.suppression, 'suppressions') + '</div>' +
+      '<p class="petit">Compteurs anonymes envoyés par le relais' + (S.debut ? ' depuis le ' + esc(new Date(S.debut).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })) : '') + ' : un « +1 » par famille inscrite ou supprimée, sans rien sur les familles.</p>' +
+      (S.semaines.length ? '<table class="stats"><tr><th>Semaine du</th><th>Inscriptions</th><th>Suppressions</th></tr>' +
+        S.semaines.map(function (w) { return '<tr><td>' + esc(jour(w.semaine)) + '</td><td>' + w.installation + '</td><td>' + w.suppression + '</td></tr>'; }).join('') + '</table>' : '<p class="vide">Rien encore.</p>') + '</div>' +
       '<div class="box"><h2>' + I('trash') + 'Remettre les compteurs à zéro</h2>' +
-      '<p class="petit">Pour repartir de zéro après les essais. Concerne les blocs « Sites SoccaQuiz », « Par semaine » et « Par version » (compteurs reçus de l\'installateur et du relais). Rien n\'est effacé : la feuille « Statistiques » du Sheets « SoccaQuiz – Propositions » est renommée en archive, et une nouvelle se remplit dès le compteur suivant. Le bloc « Familles inscrites » ne change pas : il compte les familles réellement inscrites dans le relais.</p>' +
+      '<p class="petit">Pour repartir de zéro après les essais. Concerne le bloc « Inscriptions et suppressions » (compteurs reçus du relais). Rien n\'est effacé : la feuille « Statistiques » du Sheets « SoccaQuiz – Propositions » est renommée en archive, et une nouvelle se remplit dès le compteur suivant. Le bloc « Familles inscrites » ne change pas : il compte les familles réellement inscrites dans le relais.</p>' +
       '<div class="actions" id="raz-stats"><button class="btn danger" id="raz-demander">' + I('trash') + ' Remettre à zéro…</button></div></div>';
-    var total = t.installation + t.maj + t.suppression + t.existant;
+    var total = t.installation + t.suppression;
     $('raz-demander').onclick = function () {
       $('raz-stats').innerHTML = '<div class="confirmation"><p><b>Remettre les compteurs à zéro ?</b></p>' +
-        '<p>Les ' + total + ' compteurs reçus' + (S.debut ? ' depuis le ' + esc(new Date(S.debut).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })) : '') + ' (' + t.installation + ' installations, ' + t.maj + ' mises à jour, ' + t.suppression + ' suppressions) seront rangés dans une feuille d\'archive. L\'onglet Statistiques repartira de zéro.</p>' +
+        '<p>Les ' + total + ' compteurs reçus' + (S.debut ? ' depuis le ' + esc(new Date(S.debut).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })) : '') + ' (' + t.installation + ' inscriptions, ' + t.suppression + ' suppressions) seront rangés dans une feuille d\'archive. L\'onglet Statistiques repartira de zéro.</p>' +
         '<div class="actions"><button class="btn" id="raz-annuler">Annuler</button><button class="btn danger" id="raz-oui">' + I('trash') + ' Oui, remettre à zéro</button></div></div>';
       $('raz-annuler').onclick = function () { vueStats(c); };
       $('raz-oui').onclick = function () {
@@ -1358,8 +1392,9 @@ function client_() {
       '<div class="meta">' + esc(date(p.date)) + ' · ' + esc(NOMS[p.matiere] || p.matiere || '?') + (p.classe ? ' · ' + esc(p.classe) : '') + ' · ' + p.nb + ' questions' + (p.version ? ' · site ' + esc(p.version) : '') + (p.publie ? ' · publié sous « ' + esc(p.publie) + ' »' : '') + '</div>' +
       '<div class="actions">' +
       (p.statut === 'nouveau' ? '<button class="btn principal" data-a="relire">' + I('eye') + ' Relire et publier</button><button class="btn" data-a="refuser">' + I('x') + ' Refuser</button>'
-        : p.statut === 'refuse' ? '<button class="btn" data-a="remettre">' + I('undo') + ' Remettre à relire</button><button class="btn danger" data-a="supprimer">' + I('trash') + ' Supprimer</button>'
+        : p.statut === 'refuse' ? '<button class="btn" data-a="remettre">' + I('undo') + ' Remettre à relire</button>'
           : '<button class="btn" data-a="relire">' + I('eye') + ' Revoir</button>') +
+      '<button class="btn danger" data-a="supprimer">' + I('trash') + ' Supprimer</button>' +
       '</div></div>';
   }
   function vuePropositions(c) {
@@ -1367,9 +1402,18 @@ function client_() {
     var recep = ETAT.urlPropositions ? '' : '<div class="box"><p class="petit" style="margin:0">' + I('send') + ' La réception directe n\'est pas encore activée : les familles envoient leurs quiz par mail. Pour l\'activer, va dans <b>Réglages</b>.</p></div>';
     c.innerHTML = MSG + recep + '<div class="box"><h2>' + I('inbox') + 'À relire</h2>' +
       (nouv.length ? nouv.map(carteProp).join('') : '<p class="vide">Aucune proposition en attente.</p>') +
-      '<div class="actions" style="margin-top:6px"><button class="btn" id="coller">' + I('plus') + ' Coller un quiz reçu par mail</button>' + (ETAT.feuille ? '<a class="btn" href="' + esc(ETAT.feuille) + '" target="_blank" rel="noopener">' + I('ext') + ' Ouvrir le tableau</a>' : '') + '</div></div>' +
-      (autres.length ? '<div class="box"><details><summary>Déjà traitées (' + autres.length + ')</summary>' + autres.map(carteProp).join('') + '</details></div>' : '');
+      '<div class="actions" style="margin-top:6px"><button class="btn" id="coller">' + I('plus') + ' Coller un quiz reçu par mail</button>' + (ETAT.feuille ? '<a class="btn" href="' + esc(ETAT.feuille) + '" target="_blank" rel="noopener">' + I('ext') + ' Ouvrir le tableau</a>' : '') +
+      (nouv.length > 1 ? '<button class="btn danger" data-tout="nouv">' + I('trash') + ' Tout supprimer (' + nouv.length + ')</button>' : '') + '</div></div>' +
+      (autres.length ? '<div class="box"><details><summary>Déjà traitées (' + autres.length + ')</summary>' + autres.map(carteProp).join('') +
+        (autres.length > 1 ? '<div class="actions"><button class="btn danger" data-tout="autres">' + I('trash') + ' Tout supprimer (' + autres.length + ')</button></div>' : '') + '</details></div>' : '');
     $('coller').onclick = function () { edition = { texte: '', classes: [], nouveau: true }; afficher(); };
+    Array.prototype.forEach.call(c.querySelectorAll('[data-tout]'), function (b) {
+      var liste = b.dataset.tout === 'nouv' ? nouv : autres;
+      b.onclick = function () { confirmer(b, 'Toucher encore pour supprimer les ' + liste.length + ' définitivement', function () {
+        b.disabled = true;
+        appel('apiSupprimerPropositions', [liste.map(function (p) { return p.id; })], function (r) { charger(function () { ouvrir('propositions'); info(r.n + ' proposition(s) supprimée(s).'); }); }, function (m) { b.disabled = false; erreur(m); });
+      }); };
+    });
   }
   $('contenu').addEventListener('click', function (e) {
     var b = e.target.closest('[data-a]'); if (!b) return;
@@ -1385,6 +1429,10 @@ function client_() {
       b.disabled = true;
       appel('apiReintegrer', [rid], function () { BIB = null; info('Réintégré : le quiz est de nouveau dans la bibliothèque, et la mention « Retiré » disparaît chez les familles d\'ici une minute.'); vueBibliotheque($('contenu'), true); }, function (m) { b.disabled = false; erreur(m); });
     }
+    if (onglet === 'bibliotheque' && rid && a === 'oublier') confirmer(b, 'Toucher encore pour supprimer de la liste', function () {
+      b.disabled = true;
+      appel('apiOublierRetires', [[rid]], function () { BIB = null; info('Supprimé de la liste des retirés.'); vueBibliotheque($('contenu'), true); }, function (m) { b.disabled = false; erreur(m); });
+    });
     if (onglet === 'bibliotheque' && rid && a === 'republier') {
       var r0 = (ETAT.retires || []).filter(function (x) { return x.id === rid; })[0] || { id: rid, titre: '' };
       b.disabled = true;
@@ -1469,15 +1517,25 @@ function client_() {
           (q.description ? '<p class="petit" style="margin:0 0 8px">' + esc(q.description) + '</p>' : '') +
           '<div class="actions"><button class="btn" data-a="modifier"' + (ETAT.jeton ? '' : ' disabled') + '>' + I('eye') + ' Modifier</button><a class="btn" href="https:\/\/leian.github.io/UNIVERSALQUIZ/bibliotheque/' + esc(q.id) + '.txt" target="_blank" rel="noopener">' + I('ext') + ' Texte</a><button class="btn danger" data-a="retirer"' + (ETAT.jeton ? '' : ' disabled') + '>' + I('trash') + ' Retirer</button></div></div>';
       }).join('') : '<p class="vide">La bibliothèque est vide.</p>') +
-      '<div class="actions"><button class="btn" id="b-ajout">' + I('plus') + ' Ajouter un quiz à la main</button><button class="btn" id="b-maj">' + I('undo') + ' Actualiser</button></div></div>' +
+      '<div class="actions"><button class="btn" id="b-ajout">' + I('plus') + ' Ajouter un quiz à la main</button><button class="btn" id="b-maj">' + I('undo') + ' Actualiser</button>' +
+      (BIB.length > 1 ? '<button class="btn danger" id="b-retirer-tout"' + (ETAT.jeton ? '' : ' disabled') + '>' + I('trash') + ' Tout retirer (' + BIB.length + ')</button>' : '') + '</div></div>' +
       ((ETAT.retires || []).length ? '<div class="box"><h2>' + I('x') + 'Retirés de la bibliothèque (' + ETAT.retires.length + ')</h2>' +
         ETAT.retires.slice().reverse().map(function (r) {
           return '<div class="carte" data-retire="' + esc(r.id) + '"><h3>' + esc(r.titre || r.id) + ' <span class="etiq refuse">Retiré</span></h3>' + blocRetire(r) +
             '<div class="actions"><a class="btn" href="https:\/\/leian.github.io/UNIVERSALQUIZ/bibliotheque/' + esc(r.id) + '.txt" target="_blank" rel="noopener">' + I('ext') + ' Texte</a>' +
             (r.entree ? '<button class="btn principal" data-a="reintegrer"' + (ETAT.jeton ? '' : ' disabled') + '>' + I('undo') + ' Réintégrer</button>' : '') +
-            '<button class="btn" data-a="republier"' + (ETAT.jeton ? '' : ' disabled') + '>' + I('eye') + ' Corriger et republier</button></div></div>';
-        }).join('') + '</div>' : '');
+            '<button class="btn" data-a="republier"' + (ETAT.jeton ? '' : ' disabled') + '>' + I('eye') + ' Corriger et republier</button>' +
+            '<button class="btn danger" data-a="oublier"' + (ETAT.jeton ? '' : ' disabled') + '>' + I('trash') + ' Supprimer</button></div></div>';
+        }).join('') + (ETAT.retires.length > 1 ? '<p class="petit">« Supprimer » enlève le quiz de cette liste : plus de « Réintégrer », et les familles qui l\'avaient ajouté ne voient plus la mention « Retiré » (elles gardent leur copie).</p><div class="actions"><button class="btn danger" id="b-oublier-tout"' + (ETAT.jeton ? '' : ' disabled') + '>' + I('trash') + ' Tout supprimer (' + ETAT.retires.length + ')</button></div>' : '') + '</div>' : '');
     $('b-ajout').onclick = function () { edition = { texte: '', classes: [], nouveau: true }; afficher(); };
+    if ($('b-retirer-tout')) $('b-retirer-tout').onclick = function () { var b = this; confirmer(b, 'Toucher encore pour retirer les ' + BIB.length + ' quiz', function () {
+      b.disabled = true;
+      appel('apiRetirerPlusieurs', [BIB.map(function (q) { return q.id; }), ''], function (r) { BIB = null; info(r.n + ' quiz retiré(s). Tu peux les réintégrer depuis la liste « Retirés ».'); vueBibliotheque($('contenu'), true); }, function (m) { b.disabled = false; erreur(m); });
+    }); };
+    if ($('b-oublier-tout')) $('b-oublier-tout').onclick = function () { var b = this; confirmer(b, 'Toucher encore pour tout supprimer de la liste', function () {
+      b.disabled = true;
+      appel('apiOublierRetires', [ETAT.retires.map(function (r) { return r.id; })], function (r) { BIB = null; info(r.n + ' quiz supprimé(s) de la liste des retirés.'); vueBibliotheque($('contenu'), true); }, function (m) { b.disabled = false; erreur(m); });
+    }); };
     $('b-maj').onclick = function () { BIB = null; vueBibliotheque(c); };
   }
 
