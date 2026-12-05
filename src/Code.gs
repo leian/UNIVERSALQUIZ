@@ -1194,7 +1194,7 @@ function apiRemplacerQuiz(nom, texte, o) {
   if (q.erreur) return q;
   try { f.setContent(q.html); } catch (e) { return { erreur: 'Modification refusée par Google Drive : seul le parent qui a créé ce quiz peut le corriger.' }; }
   viderCatalogue_();
-  return { ok: true, titre: q.titre, nb: q.nb, avertissements: q.avert };
+  return { ok: true, titre: q.titre, nb: q.nb, jouables: q.jouables, avertissements: q.avert };
 }
 function configQuiz_(html) {
   const i = html.lastIndexOf('MoteurQuiz.lancer('), fin = html.lastIndexOf(');');
@@ -1815,11 +1815,11 @@ function apiAjouterQuiz(texte, aussi, source, biblioV) {
 
   const q = construireQuiz_(texte, source, biblioV);
   if (q.erreur) return q;
-  const { html, titre, nb, avert } = q;
+  const { html, titre, nb, jouables, avert } = q;
   const nom = nomLibre_(inst.dossier, titre);
   inst.dossier.createFile(nom + '.html', html, MimeType.HTML);
   viderCatalogue_();
-  return { ok: true, page: nom, titre, nb, avertissements: avert, aussi: copierAussi_(aussi, titre, html) };
+  return { ok: true, page: nom, titre, nb, jouables, avertissements: avert, aussi: copierAussi_(aussi, titre, html) };
 }
 
 /* texte d'un quiz (format en lignes ou JSON) → page du quiz, avec tous les contrôles de la création ;
