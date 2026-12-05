@@ -966,6 +966,19 @@ try {
     'Q|Quelle est la médiane de 4, 8 et 12 ?|8|12', 'Q|Quelle est la fréquence de 5 élèves sur 20 ?|0,25|5', 'Q|Quelle est la fréquence en pourcentage de 5 élèves sur 20 ?|0,25|25 %', 'Q|Quel est le carré de 7 ?|14|49',
     'Q|Quelle est l\'aire d\'un carré de 7 cm de côté ?|49 cm²|14 cm²'].join('\n'), ref).map(x => x.i), REF12);
   ok(ref12.join() === '1,3,5,8,9,12,15,16', 'référentiel : signe moins gardé (−3 ≠ 3, 3 − 5 ≠ 5 − 3), puissances (3² ≠ 3³ ≠ 32, 3^2 = 3², carré de 7 = 7² ≠ carré de 7 cm), « 1 000 » dans le fait, expression complète non réordonnée ((2 + 3) × 4 ≠ 2 + 3 × 4), série dans n\'importe quel ordre, moyenne ≠ médiane, fréquence sans pourcentage non jugée — ' + ref12.join());
+  const REF13 = { faits: [
+    { id: 'r', matiere: 'maths', fait: 'La réduction de 3x + 2x est 5x.', reponse: '5x', variantes: [], confusions: ['6x', '5x²'] },
+    { id: 'd', matiere: 'maths', fait: 'Le développement de 2(x + 3) est 2x + 6.', reponse: '2x + 6', variantes: [], confusions: ['2x + 3', 'x + 6'] },
+    { id: 'e', matiere: 'maths', fait: 'La solution de 2x + 1 = 7 est 3.', reponse: '3', variantes: [], confusions: ['4', '6'] },
+    { id: 'p', matiere: 'maths', fait: 'Dans un triangle rectangle, avec hypoténuse c et côtés de l’angle droit a et b, c² = a² + b².', reponse: 'a² + b²', variantes: [], confusions: ['a + b', '(a + b)²'] },
+    { id: 'i', matiere: 'maths', fait: 'L’inverse de 2/5 est 5/2.', reponse: '5/2', variantes: [], confusions: ['2/5', '−2/5'] },
+    { id: 's', matiere: 'maths', fait: '3/4 − 1/4 = 1/2.', reponse: '1/2', variantes: [], confusions: ['2/8', '1'] }] };
+  const ref13 = await page.evaluate(ref => window.__referentiel.ecarts(['T|Algèbre|x|maths|🔢|➗',
+    'Q|Réduis 3x + 2x.|6x|5x', 'Q|Réduis 3x + 2x.|5 × x|6x', 'Q|Calcule 3 x 2.|6|5', 'Q|Développe 2(x + 3).|2x + 3|2x + 6', 'Q|Développe 2(x + 3).|6 + 2x|2x + 3', 'Q|Développe 2x + 3.|2x + 3|2x + 6',
+    'Q|Quelle est la solution de 2x + 1 = 7 ?|x = 4|x = 3', 'Q|Quelle est la solution de 2x − 1 = 7 ?|4|3', 'Q|Dans un triangle rectangle, avec hypoténuse c et côtés de l’angle droit a et b, que vaut c² ?|(a + b)²|a² + b²',
+    'Q|Dans un triangle rectangle, avec hypoténuse c et côtés de l’angle droit a et b, que vaut c² ?|b² + a²|a + b', 'Q|Quel est l’inverse de 2/5 ?|−2/5|5/2', 'Q|Quel est l’opposé de 2/5 ?|−2/5|5/2',
+    'Q|Quel est l’inverse de 2/5 ?|2,5|2/5', 'Q|Calcule 3/4 − 1/4.|1|1/2', 'Q|Calcule 1/4 − 3/4.|1|1/2', 'Q|Calcule 3/4 − 1/4.|2/4|1'].join('\n'), ref).map(x => x.i), REF13);
+  ok(ref13.join() === '1,4,7,9,11,14', 'référentiel : inconnue x ≠ signe ×, expressions littérales comparées par leur forme développée (6 + 2x = 2x + 6, b² + a² = a² + b² ≠ (a + b)²), énoncé gardé tel qu\'écrit (2(x + 3) ≠ 2x + 3, 2x + 1 = 7 ≠ 2x − 1 = 7), « x = 4 » lu comme 4, inverse ≠ opposé, fractions ordonnées pour − et équivalentes (2/4 = 1/2) — ' + ref13.join());
   const manque = await page.evaluate(() => window.__notionsSansQuestion('# Sujet : le futur\n# Notions : terminaisons du futur ; verbes irréguliers (être, avoir) ; I am ; le conditionnel présent\nT|Le futur|x|francais|📖|🔮\nQ|Futur : je … (chanter)|chanterai|chantrai|chanterais|Terminaison -ai.\nG|Nous [serons] contents. (être, futur)|Être est irrégulier.'));
   ok(JSON.stringify(manque) === '["le conditionnel présent"]', 'notions sans question repérées sans IA (mots-clés) ; notion sans mot de 4 lettres non jugée — ' + JSON.stringify(manque));
   // contre-vérification à l'aveugle : QCM et V/F sans la bonne réponse ; son, image, schéma non envoyés

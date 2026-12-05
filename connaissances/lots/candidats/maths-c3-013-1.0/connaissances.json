@@ -1,0 +1,904 @@
+[
+  {
+    "id": "maths-c3-013-reduction-3x2x",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "5e",
+      "4e",
+      "3e"
+    ],
+    "notion_id": "calcul-litteral",
+    "notion": "Calcul littéral",
+    "fait": "La réduction de 3x + 2x est 5x.",
+    "contexte": "Réduis 3x + 2x en un seul monôme.",
+    "exceptions": [],
+    "reponse": "5x",
+    "variantes": [
+      "5 × x",
+      "5*x"
+    ],
+    "confusions": [
+      {
+        "texte": "6x",
+        "raison": "Les coefficients ont été multipliés au lieu d’être additionnés."
+      },
+      {
+        "texte": "5x²",
+        "raison": "La somme de termes en x ne produit pas un carré."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c4-2026",
+      "bo-maths-c4-2020"
+    ],
+    "correction": "souple"
+  },
+  {
+    "id": "maths-c3-013-developper-2x3",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "5e",
+      "4e",
+      "3e"
+    ],
+    "notion_id": "calcul-litteral",
+    "notion": "Calcul littéral",
+    "fait": "Le développement de 2(x + 3) est 2x + 6.",
+    "contexte": "Développe 2(x + 3) sans parenthèses.",
+    "exceptions": [],
+    "reponse": "2x + 6",
+    "variantes": [
+      "2x+6",
+      "6 + 2x",
+      "6+2x",
+      "2 × x + 6"
+    ],
+    "confusions": [
+      {
+        "texte": "2x + 3",
+        "raison": "Le facteur 2 n’a pas été distribué au terme constant."
+      },
+      {
+        "texte": "x + 6",
+        "raison": "Le facteur 2 n’a pas été distribué à x."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c4-2026",
+      "bo-maths-c4-2020"
+    ],
+    "correction": "souple"
+  },
+  {
+    "id": "maths-c3-013-substitution",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "5e",
+      "4e",
+      "3e"
+    ],
+    "notion_id": "calcul-litteral",
+    "notion": "Calcul littéral",
+    "fait": "La valeur de 2x + 1 pour x = 4 est 9.",
+    "contexte": "Calcule 2x + 1 pour x = 4.",
+    "exceptions": [],
+    "reponse": "9",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "7",
+        "raison": "Le coefficient 2 a été ajouté à 4 au lieu de le multiplier."
+      },
+      {
+        "texte": "12",
+        "raison": "Le 1 a été ajouté au coefficient avant la multiplication."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c4-2026",
+      "bo-maths-c4-2020"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-013-reduction-5x-x",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "5e",
+      "4e",
+      "3e"
+    ],
+    "notion_id": "calcul-litteral",
+    "notion": "Calcul littéral",
+    "fait": "La réduction de 5x − x est 4x.",
+    "contexte": "Réduis 5x − x en un seul monôme.",
+    "exceptions": [],
+    "reponse": "4x",
+    "variantes": [
+      "4 × x",
+      "4*x"
+    ],
+    "confusions": [
+      {
+        "texte": "5",
+        "raison": "Le x a été supprimé au lieu de soustraire les coefficients."
+      },
+      {
+        "texte": "4",
+        "raison": "La variable x a été oubliée."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c4-2026",
+      "bo-maths-c4-2020"
+    ],
+    "correction": "souple"
+  },
+  {
+    "id": "maths-c3-013-developper-3-2x-1",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "5e",
+      "4e",
+      "3e"
+    ],
+    "notion_id": "calcul-litteral",
+    "notion": "Calcul littéral",
+    "fait": "Le développement de 3(2x − 1) est 6x − 3.",
+    "contexte": "Développe 3(2x − 1) sans parenthèses.",
+    "exceptions": [],
+    "reponse": "6x − 3",
+    "variantes": [
+      "6x−3",
+      "6x - 3",
+      "6x-3",
+      "−3 + 6x",
+      "-3+6x",
+      "-3 + 6x"
+    ],
+    "confusions": [
+      {
+        "texte": "6x − 1",
+        "raison": "Le facteur 3 n’a pas été distribué à −1."
+      },
+      {
+        "texte": "6x + 3",
+        "raison": "Le signe négatif du terme constant a été perdu."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c4-2026",
+      "bo-maths-c4-2020"
+    ],
+    "correction": "souple"
+  },
+  {
+    "id": "maths-c3-013-produit-x",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "5e",
+      "4e",
+      "3e"
+    ],
+    "notion_id": "calcul-litteral",
+    "notion": "Calcul littéral",
+    "fait": "Le produit x × x est x².",
+    "contexte": "Écris x × x sous forme de puissance.",
+    "exceptions": [],
+    "reponse": "x²",
+    "variantes": [
+      "x^2"
+    ],
+    "confusions": [
+      {
+        "texte": "2x",
+        "raison": "Le produit a été confondu avec la somme x + x."
+      },
+      {
+        "texte": "x³",
+        "raison": "Trois facteurs x ont été comptés au lieu de deux."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c4-2026",
+      "bo-maths-c4-2020"
+    ],
+    "correction": "souple"
+  },
+  {
+    "id": "maths-c3-013-eq-add",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "5e",
+      "4e",
+      "3e"
+    ],
+    "notion_id": "equations-simples",
+    "notion": "Équations simples",
+    "fait": "La solution de x + 5 = 12 est 7.",
+    "contexte": "Résous x + 5 = 12. Donne la valeur numérique de x.",
+    "exceptions": [],
+    "reponse": "7",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "17",
+        "raison": "Le 5 a été ajouté au lieu d’être soustrait."
+      },
+      {
+        "texte": "60",
+        "raison": "Les deux constantes ont été multipliées."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c4-2026",
+      "bo-maths-c4-2020"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-013-eq-mult",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "5e",
+      "4e",
+      "3e"
+    ],
+    "notion_id": "equations-simples",
+    "notion": "Équations simples",
+    "fait": "La solution de 3x = 15 est 5.",
+    "contexte": "Résous 3x = 15. Donne la valeur numérique de x.",
+    "exceptions": [],
+    "reponse": "5",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "45",
+        "raison": "15 a été multiplié par 3 au lieu d’être divisé."
+      },
+      {
+        "texte": "12",
+        "raison": "3 a été soustrait au lieu de diviser par 3."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c4-2026",
+      "bo-maths-c4-2020"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-013-eq-affine",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "4e",
+      "3e"
+    ],
+    "notion_id": "equations-simples",
+    "notion": "Équations simples",
+    "fait": "La solution de 2x + 1 = 7 est 3.",
+    "contexte": "Résous 2x + 1 = 7. Donne la valeur numérique de x.",
+    "exceptions": [],
+    "reponse": "3",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "4",
+        "raison": "Le 1 a été ajouté au lieu d’être soustrait avant la division."
+      },
+      {
+        "texte": "6",
+        "raison": "La division par 2 a été oubliée."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c4-2026",
+      "bo-maths-c4-2020"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-013-eq-sub",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "5e",
+      "4e",
+      "3e"
+    ],
+    "notion_id": "equations-simples",
+    "notion": "Équations simples",
+    "fait": "La solution de x − 4 = 6 est 10.",
+    "contexte": "Résous x − 4 = 6. Donne la valeur numérique de x.",
+    "exceptions": [],
+    "reponse": "10",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "2",
+        "raison": "4 a été soustrait au lieu d’être ajouté."
+      },
+      {
+        "texte": "24",
+        "raison": "Les constantes ont été multipliées."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c4-2026",
+      "bo-maths-c4-2020"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-013-eq-div",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "5e",
+      "4e",
+      "3e"
+    ],
+    "notion_id": "equations-simples",
+    "notion": "Équations simples",
+    "fait": "La solution de x ÷ 2 = 5 est 10.",
+    "contexte": "Résous x ÷ 2 = 5. Donne la valeur numérique de x.",
+    "exceptions": [],
+    "reponse": "10",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "2,5",
+        "raison": "5 a été divisé par 2 au lieu d’être multiplié."
+      },
+      {
+        "texte": "7",
+        "raison": "2 a été ajouté au lieu de multiplier."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c4-2026",
+      "bo-maths-c4-2020"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-013-eq-test",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "5e",
+      "4e",
+      "3e"
+    ],
+    "notion_id": "equations-simples",
+    "notion": "Équations simples",
+    "fait": "4 est-il solution de 2x − 3 = 5 ? Oui.",
+    "contexte": "4 est-il solution de 2x − 3 = 5 ?",
+    "exceptions": [],
+    "reponse": "oui",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "non",
+        "raison": "En remplaçant x par 4, on obtient 8 − 3 = 5."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c4-2026",
+      "bo-maths-c4-2020"
+    ],
+    "correction": "souple"
+  },
+  {
+    "id": "maths-c3-013-hyp-34",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "4e",
+      "3e"
+    ],
+    "notion_id": "theoreme-pythagore",
+    "notion": "Théorème de Pythagore",
+    "fait": "Dans un triangle rectangle, les côtés de l’angle droit mesurent 3 cm et 4 cm ; l’hypoténuse mesure 5 cm.",
+    "contexte": "Triangle rectangle : côtés de l’angle droit de 3 cm et 4 cm. Longueur de l’hypoténuse en cm ?",
+    "exceptions": [],
+    "reponse": "5",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "7",
+        "raison": "Les longueurs ont été additionnées au lieu de leurs carrés."
+      },
+      {
+        "texte": "25",
+        "raison": "La racine carrée de 9 + 16 a été oubliée."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c4-2026",
+      "bo-maths-c4-2020"
+    ],
+    "correction": "numerique",
+    "unite": "cm"
+  },
+  {
+    "id": "maths-c3-013-hyp-68",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "4e",
+      "3e"
+    ],
+    "notion_id": "theoreme-pythagore",
+    "notion": "Théorème de Pythagore",
+    "fait": "Dans un triangle rectangle, les côtés de l’angle droit mesurent 6 cm et 8 cm ; l’hypoténuse mesure 10 cm.",
+    "contexte": "Triangle rectangle : côtés de l’angle droit de 6 cm et 8 cm. Longueur de l’hypoténuse en cm ?",
+    "exceptions": [],
+    "reponse": "10",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "14",
+        "raison": "Les longueurs ont été additionnées directement."
+      },
+      {
+        "texte": "100",
+        "raison": "La racine carrée de 36 + 64 a été oubliée."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c4-2026",
+      "bo-maths-c4-2020"
+    ],
+    "correction": "numerique",
+    "unite": "cm"
+  },
+  {
+    "id": "maths-c3-013-cote-5-13",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "4e",
+      "3e"
+    ],
+    "notion_id": "theoreme-pythagore",
+    "notion": "Théorème de Pythagore",
+    "fait": "Dans un triangle rectangle, l’hypoténuse mesure 13 cm et un côté de l’angle droit 5 cm ; l’autre côté mesure 12 cm.",
+    "contexte": "Triangle rectangle : hypoténuse 13 cm, côté de l’angle droit 5 cm. Longueur de l’autre côté en cm ?",
+    "exceptions": [],
+    "reponse": "12",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "8",
+        "raison": "Les longueurs ont été soustraites au lieu de leurs carrés."
+      },
+      {
+        "texte": "144",
+        "raison": "La racine carrée de 169 − 25 a été oubliée."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c4-2026",
+      "bo-maths-c4-2020"
+    ],
+    "correction": "numerique",
+    "unite": "cm"
+  },
+  {
+    "id": "maths-c3-013-rectangle-5-12-13",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "4e",
+      "3e"
+    ],
+    "notion_id": "theoreme-pythagore",
+    "notion": "Théorème de Pythagore",
+    "fait": "Un triangle de côtés 5 cm, 12 cm et 13 cm est-il rectangle ? Oui.",
+    "contexte": "Un triangle de côtés 5 cm, 12 cm et 13 cm est-il rectangle ?",
+    "exceptions": [
+      "Si le triangle est rectangle, le côté de 13 cm est son hypoténuse."
+    ],
+    "reponse": "oui",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "non",
+        "raison": "Le carré du plus grand côté est bien égal à 25 + 144 = 169."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c4-2026",
+      "bo-maths-c4-2020"
+    ],
+    "correction": "souple"
+  },
+  {
+    "id": "maths-c3-013-rectangle-4-5-6",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "4e",
+      "3e"
+    ],
+    "notion_id": "theoreme-pythagore",
+    "notion": "Théorème de Pythagore",
+    "fait": "Un triangle de côtés 4 cm, 5 cm et 6 cm est-il rectangle ? Non.",
+    "contexte": "Un triangle de côtés 4 cm, 5 cm et 6 cm est-il rectangle ?",
+    "exceptions": [
+      "Le côté de 6 cm serait l’hypoténuse si le triangle était rectangle."
+    ],
+    "reponse": "non",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "oui",
+        "raison": "Le carré du plus grand côté vaut 36, différent de 16 + 25 = 41."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c4-2026",
+      "bo-maths-c4-2020"
+    ],
+    "correction": "souple"
+  },
+  {
+    "id": "maths-c3-013-formule-pythagore",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "4e",
+      "3e"
+    ],
+    "notion_id": "theoreme-pythagore",
+    "notion": "Théorème de Pythagore",
+    "fait": "Dans un triangle rectangle, avec hypoténuse c et côtés de l’angle droit a et b, c² = a² + b².",
+    "contexte": "Dans un triangle rectangle, c est l’hypoténuse et a et b les côtés de l’angle droit. Complète c² = …",
+    "exceptions": [],
+    "reponse": "a² + b²",
+    "variantes": [
+      "a²+b²",
+      "b² + a²",
+      "b²+a²",
+      "a^2+b^2",
+      "a^2 + b^2",
+      "b^2+a^2",
+      "b^2 + a^2",
+      "a × a + b × b"
+    ],
+    "confusions": [
+      {
+        "texte": "a + b",
+        "raison": "Les carrés des longueurs ont été oubliés."
+      },
+      {
+        "texte": "(a + b)²",
+        "raison": "Le carré d’une somme a été confondu avec la somme des carrés."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c4-2026",
+      "bo-maths-c4-2020"
+    ],
+    "correction": "variantes-explicites"
+  },
+  {
+    "id": "maths-c3-013-frac-add",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "5e",
+      "4e",
+      "3e"
+    ],
+    "notion_id": "fractions-operations",
+    "notion": "Opérations sur les fractions",
+    "fait": "1/2 + 1/4 = 3/4.",
+    "contexte": "Calcule 1/2 + 1/4. Donne une fraction irréductible.",
+    "exceptions": [],
+    "reponse": "3/4",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "2/6",
+        "raison": "Numérateurs et dénominateurs ont été additionnés séparément."
+      },
+      {
+        "texte": "2/4",
+        "raison": "Le premier numérateur n’a pas été adapté au dénominateur commun."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c4-2026",
+      "bo-maths-c4-2020"
+    ],
+    "correction": "variantes-explicites"
+  },
+  {
+    "id": "maths-c3-013-frac-mult",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "4e",
+      "3e"
+    ],
+    "notion_id": "fractions-operations",
+    "notion": "Opérations sur les fractions",
+    "fait": "2/3 × 3/4 = 1/2.",
+    "contexte": "Calcule 2/3 × 3/4. Donne une fraction irréductible.",
+    "exceptions": [],
+    "reponse": "1/2",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "5/7",
+        "raison": "Les numérateurs et dénominateurs ont été additionnés."
+      },
+      {
+        "texte": "6/7",
+        "raison": "Les numérateurs ont été multipliés mais les dénominateurs additionnés."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c4-2026",
+      "bo-maths-c4-2020"
+    ],
+    "correction": "variantes-explicites"
+  },
+  {
+    "id": "maths-c3-013-frac-inverse",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "4e",
+      "3e"
+    ],
+    "notion_id": "fractions-operations",
+    "notion": "Opérations sur les fractions",
+    "fait": "L’inverse de 2/5 est 5/2.",
+    "contexte": "Donne l’inverse de 2/5 sous forme de fraction irréductible.",
+    "exceptions": [],
+    "reponse": "5/2",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "2/5",
+        "raison": "La fraction initiale a été conservée sans inversion."
+      },
+      {
+        "texte": "−2/5",
+        "raison": "L’opposé a été confondu avec l’inverse."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c4-2026",
+      "bo-maths-c4-2020"
+    ],
+    "correction": "variantes-explicites"
+  },
+  {
+    "id": "maths-c3-013-frac-sub",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "5e",
+      "4e",
+      "3e"
+    ],
+    "notion_id": "fractions-operations",
+    "notion": "Opérations sur les fractions",
+    "fait": "3/4 − 1/4 = 1/2.",
+    "contexte": "Calcule 3/4 − 1/4. Donne une fraction irréductible.",
+    "exceptions": [],
+    "reponse": "1/2",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "2/8",
+        "raison": "Les dénominateurs ont été additionnés au lieu de conserver 4."
+      },
+      {
+        "texte": "1",
+        "raison": "La soustraction a été remplacée par une addition."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c4-2026",
+      "bo-maths-c4-2020"
+    ],
+    "correction": "variantes-explicites"
+  },
+  {
+    "id": "maths-c3-013-frac-div",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "4e",
+      "3e"
+    ],
+    "notion_id": "fractions-operations",
+    "notion": "Opérations sur les fractions",
+    "fait": "1/2 ÷ 1/4 = 2.",
+    "contexte": "Calcule 1/2 ÷ 1/4. Donne le résultat sous forme d’un entier.",
+    "exceptions": [],
+    "reponse": "2",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "0,125",
+        "raison": "Les fractions ont été multipliées sans inverser le diviseur."
+      },
+      {
+        "texte": "0,5",
+        "raison": "L’ordre des deux fractions a été inversé."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c4-2026",
+      "bo-maths-c4-2020"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-013-frac-quantite",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "5e",
+      "4e",
+      "3e"
+    ],
+    "notion_id": "fractions-operations",
+    "notion": "Opérations sur les fractions",
+    "fait": "2/3 de 12 vaut 8.",
+    "contexte": "Calcule 2/3 de 12.",
+    "exceptions": [],
+    "reponse": "8",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "4",
+        "raison": "Seul un tiers de 12 a été calculé."
+      },
+      {
+        "texte": "18",
+        "raison": "12 a été divisé par 2/3 au lieu d’être multiplié."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c4-2026",
+      "bo-maths-c4-2020"
+    ],
+    "correction": "numerique"
+  }
+]
