@@ -45,3 +45,13 @@ station-boues-activees [adulte, cat-C, cat-B, cat-A] : degrillage, aeration, cla
 eclairage-public-composants [adulte, cat-C, cat-B, cat-A] : armoire, cable, massif, mat, luminaire
 sauvegarde-communale-crise [adulte, cat-C, cat-B, cat-A] : plan, alerte, mobilisation, protection, soutien
 emballages-filiere-tri [adulte, cat-C, cat-B, cat-A] : tri-source, collecte, centre, recyclage
+cercle-rayon-corde [CM1, CM2, 6e] : centre, rayon, diametre, corde, cercle
+cycle-naturel-eau [CM1, CM2, 6e, 5e] : evaporation, condensation, precipitations, ruissellement, fleuve
+dorsale-oceanique-divergence [4e, 3e, 1re] : dorsale, croute, manteau, magma, divergence
+tarif-par-paliers [2nde, 1re] : quantite, prix, palier, seuil
+bain-marie-laboratoire [2nde, 1re, Tle] : support, tube, echantillon, eau, chauffage
+chaussee-coupe-structure [adulte, cat-C, cat-B, cat-A] : roulement, base, fondation, forme, sol
+eau-potable-captage-distribution [adulte, cat-C, cat-B, cat-A] : captage, traitement, stockage, distribution
+departement-assemblee-competences [adulte, cat-C, cat-B, cat-A] : conseil, president, solidarites, colleges, routes
+region-assemblee-competences [adulte, cat-C, cat-B, cat-A] : conseil, president, lycees, transport, developpement
+prevention-territoriale-reperes [adulte, cat-C, cat-B, cat-A] : autorite, assistant, acfi, registre, agents

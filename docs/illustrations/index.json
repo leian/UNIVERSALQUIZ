@@ -1,5 +1,5 @@
 {
- "v": 10,
+ "v": 11,
  "items": [
   {
    "id": "cellule-animale",
@@ -3076,6 +3076,704 @@
      84.0,
      47.7,
      5.8
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz (dessin original)",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "cercle-rayon-corde",
+   "titre": "Le cercle, son rayon et ses cordes",
+   "matiere": "maths",
+   "classes": [
+    "CM1",
+    "CM2",
+    "6e"
+   ],
+   "mots": [
+    "cercle",
+    "centre",
+    "rayon",
+    "diamètre",
+    "corde"
+   ],
+   "image": "cercle-rayon-corde.webp",
+   "w": 1000,
+   "h": 650,
+   "zones": [
+    [
+     "centre",
+     "Le centre",
+     "Tous les points du cercle sont à la même distance de ce point.",
+     48.5,
+     50.0,
+     4.5
+    ],
+    [
+     "rayon",
+     "Le rayon",
+     "Ce segment joint le centre à un point du cercle.",
+     48.5,
+     30.8,
+     4.5
+    ],
+    [
+     "diametre",
+     "Le diamètre",
+     "Ce segment relie deux points du cercle et passe par le centre.",
+     61.4,
+     50.0,
+     4.5
+    ],
+    [
+     "corde",
+     "La corde",
+     "Ce segment joint deux points du cercle sans passer par le centre dans cet exemple.",
+     48.5,
+     76.0,
+     4.5
+    ],
+    [
+     "cercle",
+     "Le cercle",
+     "Cette ligne courbe rassemble les points situés à la même distance du centre.",
+     65.0,
+     25.8,
+     4.5
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz (dessin original)",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "cycle-naturel-eau",
+   "titre": "Le cycle naturel de l’eau",
+   "matiere": "sciences",
+   "classes": [
+    "CM1",
+    "CM2",
+    "6e",
+    "5e"
+   ],
+   "mots": [
+    "cycle de l’eau",
+    "évaporation",
+    "condensation",
+    "précipitations",
+    "ruissellement"
+   ],
+   "image": "cycle-naturel-eau.webp",
+   "w": 1000,
+   "h": 650,
+   "zones": [
+    [
+     "evaporation",
+     "L’évaporation",
+     "L’eau liquide passe à l’état de vapeur et rejoint l’atmosphère.",
+     13.5,
+     48.3,
+     4.8
+    ],
+    [
+     "condensation",
+     "La condensation",
+     "En se refroidissant, la vapeur d’eau peut former les gouttelettes d’un nuage.",
+     18.6,
+     19.7,
+     4.5
+    ],
+    [
+     "precipitations",
+     "Les précipitations",
+     "L’eau tombe des nuages sous forme de pluie, de neige ou de grêle.",
+     25.6,
+     34.5,
+     4.0
+    ],
+    [
+     "ruissellement",
+     "Le ruissellement",
+     "L’eau s’écoule à la surface du sol vers les cours d’eau et les zones basses.",
+     64.8,
+     59.4,
+     4.5
+    ],
+    [
+     "fleuve",
+     "Le cours d’eau",
+     "Il transporte une partie de l’eau de surface vers un lac, la mer ou un autre cours d’eau.",
+     81.6,
+     74.6,
+     5.5
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz (dessin original)",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "dorsale-oceanique-divergence",
+   "titre": "Formation de la croûte au niveau d’une dorsale",
+   "matiere": "sciences",
+   "classes": [
+    "4e",
+    "3e",
+    "1re"
+   ],
+   "mots": [
+    "dorsale océanique",
+    "divergence",
+    "croûte océanique",
+    "manteau",
+    "magma"
+   ],
+   "image": "dorsale-oceanique-divergence.webp",
+   "w": 1000,
+   "h": 650,
+   "zones": [
+    [
+     "dorsale",
+     "L’axe de la dorsale",
+     "Cet endroit marque la limite où deux plaques océaniques s’écartent.",
+     50.1,
+     41.7,
+     3.4
+    ],
+    [
+     "croute",
+     "La croûte océanique",
+     "Cette couche superficielle solide se renouvelle au niveau de la dorsale.",
+     74.5,
+     55.2,
+     3.2,
+     [
+      [
+       25.3,
+       55.2,
+       3.2
+      ]
+     ]
+    ],
+    [
+     "manteau",
+     "Le manteau",
+     "Les roches de cette enveloppe se trouvent sous la croûte océanique.",
+     20.8,
+     76.3,
+     4.5,
+     [
+      [
+       79.9,
+       76.5,
+       4.5
+      ]
+     ]
+    ],
+    [
+     "magma",
+     "La remontée du magma",
+     "Une partie du liquide issu de la fusion partielle du manteau remonte vers l’axe.",
+     50.0,
+     70.0,
+     3.9
+    ],
+    [
+     "divergence",
+     "L’écartement des plaques",
+     "Les mouvements opposés écartent les deux plaques de part et d’autre de l’axe.",
+     35.8,
+     32.5,
+     3.6,
+     [
+      [
+       64.1,
+       32.5,
+       3.6
+      ]
+     ]
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz (dessin original)",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "tarif-par-paliers",
+   "titre": "Lire un tarif par paliers",
+   "matiere": "maths",
+   "classes": [
+    "2nde",
+    "1re"
+   ],
+   "mots": [
+    "tarif par paliers",
+    "graphique",
+    "fonction en escalier",
+    "seuil"
+   ],
+   "image": "tarif-par-paliers.webp",
+   "w": 1000,
+   "h": 650,
+   "zones": [
+    [
+     "quantite",
+     "L’axe des quantités",
+     "On y lit la quantité utilisée pour déterminer le tarif.",
+     79.8,
+     73.5,
+     4.3
+    ],
+    [
+     "prix",
+     "L’axe des prix",
+     "On y lit le montant associé à la quantité choisie.",
+     16.0,
+     35.5,
+     4.2
+    ],
+    [
+     "palier",
+     "Le palier",
+     "Un segment horizontal indique que le prix reste constant entre deux seuils.",
+     43.0,
+     48.0,
+     4.4,
+     [
+      [
+       70.5,
+       24.8,
+       4.4
+      ],
+      [
+       24.0,
+       66.2,
+       3.9
+      ]
+     ]
+    ],
+    [
+     "seuil",
+     "Le seuil",
+     "Cette abscisse marque le passage d’un palier de prix au suivant.",
+     56.9,
+     73.5,
+     4.0,
+     [
+      [
+       35.9,
+       73.5,
+       4.0
+      ]
+     ]
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz (dessin original)",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "bain-marie-laboratoire",
+   "titre": "Chauffer un échantillon au bain-marie",
+   "matiere": "sciences",
+   "classes": [
+    "2nde",
+    "1re",
+    "Tle"
+   ],
+   "mots": [
+    "bain-marie",
+    "chauffage",
+    "échantillon",
+    "tube à essai",
+    "laboratoire"
+   ],
+   "image": "bain-marie-laboratoire.webp",
+   "w": 1000,
+   "h": 650,
+   "zones": [
+    [
+     "support",
+     "La pince",
+     "Elle maintient le tube en position pendant le chauffage.",
+     49.0,
+     21.7,
+     4.4
+    ],
+    [
+     "tube",
+     "Le tube",
+     "Ce récipient contient l’échantillon et plonge dans l’eau du bain.",
+     49.4,
+     42.8,
+     4.4
+    ],
+    [
+     "echantillon",
+     "L’échantillon",
+     "La substance à chauffer reçoit de la chaleur à travers la paroi du tube.",
+     49.3,
+     64.6,
+     3.2
+    ],
+    [
+     "eau",
+     "L’eau du bain",
+     "Elle transmet la chaleur au tube et limite les écarts de température dans le récipient.",
+     31.4,
+     67.4,
+     4.8
+    ],
+    [
+     "chauffage",
+     "La plaque chauffante",
+     "Elle apporte l’énergie nécessaire pour chauffer l’eau du bain.",
+     49.7,
+     82.9,
+     3.7
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz (dessin original)",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "chaussee-coupe-structure",
+   "titre": "Les couches d’une chaussée en coupe",
+   "matiere": "technique",
+   "classes": [
+    "adulte",
+    "cat-C",
+    "cat-B",
+    "cat-A"
+   ],
+   "mots": [
+    "chaussée",
+    "couche de roulement",
+    "couche de base",
+    "fondation",
+    "couche de forme"
+   ],
+   "image": "chaussee-coupe-structure.webp",
+   "w": 1000,
+   "h": 650,
+   "zones": [
+    [
+     "roulement",
+     "La couche de roulement",
+     "Les pneumatiques sont directement en contact avec cette couche supérieure.",
+     66.0,
+     35.7,
+     2.8
+    ],
+    [
+     "base",
+     "La couche de base",
+     "Elle répartit les charges du trafic vers les couches inférieures de la structure.",
+     66.0,
+     45.7,
+     2.8
+    ],
+    [
+     "fondation",
+     "La couche de fondation",
+     "Située sous la base sur cette coupe, elle contribue à répartir les charges vers le support.",
+     66.0,
+     55.8,
+     2.8
+    ],
+    [
+     "forme",
+     "La couche de forme",
+     "Lorsqu’elle est prévue, elle améliore et homogénéise les caractéristiques du support de chaussée.",
+     66.0,
+     66.5,
+     2.9
+    ],
+    [
+     "sol",
+     "Le sol support",
+     "Le terrain en place ou remblayé porte l’ensemble de la structure représentée.",
+     66.0,
+     77.2,
+     2.9
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz (dessin original)",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "eau-potable-captage-distribution",
+   "titre": "Du captage à la distribution d’eau potable",
+   "matiere": "technique",
+   "classes": [
+    "adulte",
+    "cat-C",
+    "cat-B",
+    "cat-A"
+   ],
+   "mots": [
+    "eau potable",
+    "captage",
+    "potabilisation",
+    "réservoir",
+    "distribution"
+   ],
+   "image": "eau-potable-captage-distribution.webp",
+   "w": 1000,
+   "h": 650,
+   "zones": [
+    [
+     "captage",
+     "Le captage",
+     "Le prélèvement se fait dans une ressource souterraine ou superficielle.",
+     16.0,
+     47.7,
+     5.5
+    ],
+    [
+     "traitement",
+     "Le traitement",
+     "Les opérations nécessaires dépendent de la qualité de l’eau brute prélevée.",
+     38.5,
+     47.7,
+     5.5
+    ],
+    [
+     "stockage",
+     "Le stockage",
+     "Un réservoir permet notamment d’ajuster la production d’eau aux variations de la consommation.",
+     61.5,
+     47.7,
+     5.5
+    ],
+    [
+     "distribution",
+     "La distribution",
+     "Les canalisations acheminent l’eau potable du réseau vers les usagers.",
+     84.0,
+     47.7,
+     5.5
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz (dessin original)",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "departement-assemblee-competences",
+   "titre": "Le département et ses domaines d’intervention",
+   "matiere": "droit",
+   "classes": [
+    "adulte",
+    "cat-C",
+    "cat-B",
+    "cat-A"
+   ],
+   "mots": [
+    "conseil départemental",
+    "président du département",
+    "solidarités",
+    "collèges",
+    "voirie départementale"
+   ],
+   "image": "departement-assemblee-competences.webp",
+   "w": 1000,
+   "h": 650,
+   "zones": [
+    [
+     "conseil",
+     "Le conseil départemental",
+     "Cette assemblée élue règle par ses délibérations les affaires du département.",
+     50.0,
+     21.1,
+     5.5
+    ],
+    [
+     "president",
+     "Le président du conseil départemental",
+     "Élu par l’assemblée, il prépare et exécute ses délibérations.",
+     16.0,
+     64.5,
+     5.5
+    ],
+    [
+     "solidarites",
+     "Les solidarités",
+     "Le département intervient notamment dans la protection de l’enfance et le soutien à l’autonomie.",
+     38.5,
+     64.5,
+     5.5
+    ],
+    [
+     "colleges",
+     "Les collèges publics",
+     "Le département est notamment chargé des bâtiments et de l’équipement des collèges publics.",
+     61.5,
+     64.5,
+     5.5
+    ],
+    [
+     "routes",
+     "Les routes départementales",
+     "La collectivité gère les voies appartenant à son réseau routier départemental.",
+     84.0,
+     64.5,
+     5.5
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz (dessin original)",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "region-assemblee-competences",
+   "titre": "La région et ses domaines d’intervention",
+   "matiere": "droit",
+   "classes": [
+    "adulte",
+    "cat-C",
+    "cat-B",
+    "cat-A"
+   ],
+   "mots": [
+    "conseil régional",
+    "président de région",
+    "lycées",
+    "transports régionaux",
+    "développement économique"
+   ],
+   "image": "region-assemblee-competences.webp",
+   "w": 1000,
+   "h": 650,
+   "zones": [
+    [
+     "conseil",
+     "Le conseil régional",
+     "Cette assemblée élue règle par ses délibérations les affaires de la région.",
+     50.0,
+     21.1,
+     5.5
+    ],
+    [
+     "president",
+     "Le président du conseil régional",
+     "Élu par l’assemblée, il prépare et exécute ses délibérations.",
+     16.0,
+     64.5,
+     5.5
+    ],
+    [
+     "lycees",
+     "Les lycées publics",
+     "La région est notamment chargée des bâtiments et de l’équipement des lycées publics.",
+     38.5,
+     64.5,
+     5.5
+    ],
+    [
+     "transport",
+     "Les transports régionaux",
+     "La région organise notamment les services ferroviaires de voyageurs d’intérêt régional.",
+     61.5,
+     64.5,
+     5.5
+    ],
+    [
+     "developpement",
+     "Le développement économique",
+     "La région définit des orientations pour le développement économique et les aides aux entreprises.",
+     84.0,
+     64.5,
+     5.5
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz (dessin original)",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "prevention-territoriale-reperes",
+   "titre": "Les acteurs et outils de la prévention territoriale",
+   "matiere": "technique",
+   "classes": [
+    "adulte",
+    "cat-C",
+    "cat-B",
+    "cat-A"
+   ],
+   "mots": [
+    "prévention territoriale",
+    "autorité territoriale",
+    "assistant de prévention",
+    "ACFI",
+    "registre santé sécurité"
+   ],
+   "image": "prevention-territoriale-reperes.webp",
+   "w": 1000,
+   "h": 650,
+   "zones": [
+    [
+     "autorite",
+     "L’autorité territoriale",
+     "Elle veille à la sécurité et à la protection de la santé des agents placés sous son autorité.",
+     50.0,
+     23.4,
+     5.5
+    ],
+    [
+     "assistant",
+     "L’assistant de prévention",
+     "Il conseille l’autorité territoriale et l’assiste dans la mise en œuvre de la prévention.",
+     16.0,
+     62.3,
+     5.5
+    ],
+    [
+     "acfi",
+     "L’agent chargé de l’inspection",
+     "Il contrôle l’application des règles de santé et de sécurité et propose des mesures d’amélioration.",
+     38.5,
+     62.3,
+     5.5
+    ],
+    [
+     "registre",
+     "Le registre de santé et de sécurité",
+     "Les agents peuvent y consigner leurs observations et suggestions sur les risques et les conditions de travail.",
+     61.5,
+     62.3,
+     5.5
+    ],
+    [
+     "agents",
+     "Les agents territoriaux",
+     "Ils contribuent à la prévention, notamment en signalant les situations à risque qu’ils observent.",
+     84.0,
+     62.3,
+     5.5
     ]
    ],
    "credit": {
