@@ -55,3 +55,13 @@ eau-potable-captage-distribution [adulte, cat-C, cat-B, cat-A] : captage, traite
 departement-assemblee-competences [adulte, cat-C, cat-B, cat-A] : conseil, president, solidarites, colleges, routes
 region-assemblee-competences [adulte, cat-C, cat-B, cat-A] : conseil, president, lycees, transport, developpement
 prevention-territoriale-reperes [adulte, cat-C, cat-B, cat-A] : autorite, assistant, acfi, registre, agents
+chloroplaste-structure [1re, Tle] : enveloppe, stroma, granum, lamelles, amidon
+prisme-spectre-visible [2nde] : incident, prisme, rouge, violet
+translation-vecteurs [4e, 3e, 2nde] : figure, image, vecteur, sommet, sommet-image
+forces-caisse-horizontale [2nde, 1re] : poids, normale, traction, frottement
+chromatographie-depots [2nde, 1re] : support, depot, front, tache-orange, tache-violette
+controle-legalite-actes [adulte, cat-B, cat-A] : acte, transmission, controle, tribunal
+dt-dict-roles-documents [adulte, cat-C, cat-B, cat-A] : dt, dict, reponses, marquage
+bureau-de-vote-operations [adulte, cat-C, cat-B, cat-A] : isoloir, urne, emargement, depouillement
+noue-vegetalisee-infiltration [adulte, cat-C, cat-B, cat-A] : surface, arrivee, noue, vegetation, infiltration
+epci-fiscalite-propre-formes [adulte, cat-B, cat-A] : cc, ca, cu, metropole

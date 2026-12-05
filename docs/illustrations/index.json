@@ -1,5 +1,5 @@
 {
- "v": 11,
+ "v": 12,
  "items": [
   {
    "id": "cellule-animale",
@@ -3773,6 +3773,672 @@
      "Ils contribuent à la prévention, notamment en signalant les situations à risque qu’ils observent.",
      84.0,
      62.3,
+     5.5
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz (dessin original)",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "chloroplaste-structure",
+   "titre": "Les compartiments du chloroplaste",
+   "matiere": "sciences",
+   "classes": [
+    "1re",
+    "Tle"
+   ],
+   "mots": [
+    "chloroplaste",
+    "photosynthèse",
+    "thylakoïde",
+    "granum",
+    "stroma"
+   ],
+   "image": "chloroplaste-structure.webp",
+   "w": 1000,
+   "h": 650,
+   "zones": [
+    [
+     "enveloppe",
+     "L’enveloppe double",
+     "Deux membranes séparent le chloroplaste du cytoplasme de la cellule.",
+     49.7,
+     17.4,
+     2.8
+    ],
+    [
+     "stroma",
+     "Le stroma",
+     "Ce milieu interne contient notamment les enzymes qui participent à la fixation du dioxyde de carbone.",
+     52.0,
+     34.0,
+     4.7
+    ],
+    [
+     "granum",
+     "Le granum",
+     "Cet empilement de thylakoïdes fait partie du réseau membranaire du chloroplaste.",
+     31.0,
+     50.6,
+     4.6,
+     [
+      [
+       69.0,
+       51.8,
+       4.6
+      ]
+     ]
+    ],
+    [
+     "lamelles",
+     "Les lamelles intergranaires",
+     "Ces membranes relient les empilements de thylakoïdes entre eux.",
+     50.0,
+     52.6,
+     3.6
+    ],
+    [
+     "amidon",
+     "Le grain d’amidon",
+     "Ce dépôt constitue une réserve temporaire de glucides dans certains chloroplastes éclairés.",
+     48.4,
+     62.8,
+     3.0
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz (dessin original)",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "prisme-spectre-visible",
+   "titre": "La dispersion de la lumière par un prisme",
+   "matiere": "sciences",
+   "classes": [
+    "2nde"
+   ],
+   "mots": [
+    "spectre visible",
+    "prisme",
+    "dispersion",
+    "lumière blanche",
+    "radiations"
+   ],
+   "image": "prisme-spectre-visible.webp",
+   "w": 1000,
+   "h": 650,
+   "zones": [
+    [
+     "incident",
+     "Le faisceau incident",
+     "La lumière blanche arrive sur le prisme avant d’être dispersée.",
+     21.6,
+     38.6,
+     4.7
+    ],
+    [
+     "prisme",
+     "Le prisme",
+     "Ce bloc transparent et triangulaire dévie différemment les radiations du faisceau.",
+     43.0,
+     56.0,
+     5.0
+    ],
+    [
+     "rouge",
+     "La radiation rouge",
+     "Dans le verre usuel, cette radiation est moins déviée que la radiation violette.",
+     83.5,
+     48.8,
+     2.7
+    ],
+    [
+     "violet",
+     "La radiation violette",
+     "Dans cette configuration, elle est davantage déviée que la radiation rouge.",
+     83.5,
+     80.5,
+     2.8
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz (dessin original)",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "translation-vecteurs",
+   "titre": "Une translation de figure",
+   "matiere": "maths",
+   "classes": [
+    "4e",
+    "3e",
+    "2nde"
+   ],
+   "mots": [
+    "translation",
+    "vecteur",
+    "figure image",
+    "direction",
+    "déplacement"
+   ],
+   "image": "translation-vecteurs.webp",
+   "w": 1000,
+   "h": 650,
+   "zones": [
+    [
+     "figure",
+     "La figure de départ",
+     "Ses sommets sont les points auxquels on applique le même déplacement.",
+     24.3,
+     60.0,
+     4.2
+    ],
+    [
+     "image",
+     "La figure image",
+     "Elle a la même forme et les mêmes dimensions après le déplacement.",
+     69.6,
+     42.3,
+     3.9
+    ],
+    [
+     "vecteur",
+     "Le vecteur de translation",
+     "Les trois flèches ont la même direction, le même sens et la même longueur.",
+     40.7,
+     34.2,
+     3.9,
+     [
+      [
+       59.3,
+       53.5,
+       3.9
+      ],
+      [
+       37.8,
+       61.2,
+       3.3
+      ]
+     ]
+    ],
+    [
+     "sommet",
+     "Le sommet de départ marqué",
+     "Ce point est l’origine de la flèche correspondant au sommet supérieur.",
+     18.9,
+     42.8,
+     3.2
+    ],
+    [
+     "sommet-image",
+     "Le sommet image marqué",
+     "Ce point est obtenu en appliquant au sommet de départ le déplacement indiqué.",
+     64.0,
+     24.6,
+     3.3
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz (dessin original)",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "forces-caisse-horizontale",
+   "titre": "Les forces sur une caisse tirée sur un sol horizontal",
+   "matiere": "sciences",
+   "classes": [
+    "2nde",
+    "1re"
+   ],
+   "mots": [
+    "forces",
+    "poids",
+    "réaction normale",
+    "frottement",
+    "traction"
+   ],
+   "image": "forces-caisse-horizontale.webp",
+   "w": 1000,
+   "h": 650,
+   "zones": [
+    [
+     "poids",
+     "Le poids",
+     "La Terre exerce cette force verticale dirigée vers le bas.",
+     49.9,
+     76.0,
+     3.8
+    ],
+    [
+     "normale",
+     "La réaction normale",
+     "Le sol exerce sur la caisse une composante de contact perpendiculaire au sol.",
+     47.1,
+     29.8,
+     4.4
+    ],
+    [
+     "traction",
+     "La force de traction",
+     "Dans l’exemple, elle tire la caisse horizontalement vers la droite.",
+     75.3,
+     57.7,
+     4.7
+    ],
+    [
+     "frottement",
+     "La force de frottement",
+     "Lorsque la caisse glisse vers la droite, cette composante du contact s’oppose au glissement.",
+     25.3,
+     57.7,
+     4.7
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz (dessin original)",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "chromatographie-depots",
+   "titre": "Lire un chromatogramme",
+   "matiere": "sciences",
+   "classes": [
+    "2nde",
+    "1re"
+   ],
+   "mots": [
+    "chromatographie",
+    "ligne de dépôt",
+    "front du solvant",
+    "mélange",
+    "tache"
+   ],
+   "image": "chromatographie-depots.webp",
+   "w": 1000,
+   "h": 650,
+   "zones": [
+    [
+     "support",
+     "Le support",
+     "Cette phase fixe permet une migration différente selon les espèces chimiques.",
+     34.0,
+     33.7,
+     2.8
+    ],
+    [
+     "depot",
+     "La ligne de dépôt",
+     "On place les échantillons sur cette ligne avant la migration.",
+     50.0,
+     76.9,
+     3.8
+    ],
+    [
+     "front",
+     "Le front du solvant",
+     "Cette ligne repère la limite atteinte par le solvant au moment de l’arrêt.",
+     50.1,
+     25.5,
+     3.6
+    ],
+    [
+     "tache-orange",
+     "La tache la plus haute",
+     "Elle correspond à l’espèce qui a le plus migré parmi les deux visibles.",
+     38.2,
+     43.5,
+     3.1,
+     [
+      [
+       50.0,
+       43.5,
+       3.1
+      ]
+     ]
+    ],
+    [
+     "tache-violette",
+     "La tache la plus basse",
+     "Elle correspond à l’espèce qui a le moins migré parmi les deux visibles.",
+     50.0,
+     60.5,
+     3.1,
+     [
+      [
+       61.8,
+       60.5,
+       3.1
+      ]
+     ]
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz (dessin original)",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "controle-legalite-actes",
+   "titre": "Le contrôle de légalité des actes locaux",
+   "matiere": "droit",
+   "classes": [
+    "adulte",
+    "cat-B",
+    "cat-A"
+   ],
+   "mots": [
+    "actes locaux",
+    "contrôle de légalité",
+    "préfecture",
+    "déféré préfectoral",
+    "tribunal administratif"
+   ],
+   "image": "controle-legalite-actes.webp",
+   "w": 1000,
+   "h": 650,
+   "zones": [
+    [
+     "acte",
+     "L’acte de la collectivité",
+     "Il peut s’agir d’une délibération du conseil ou d’une décision de l’exécutif local.",
+     16.0,
+     47.7,
+     5.5
+    ],
+    [
+     "transmission",
+     "La transmission au préfet",
+     "Les actes soumis à cette obligation sont transmis au représentant de l’État.",
+     38.5,
+     47.7,
+     5.5
+    ],
+    [
+     "controle",
+     "L’examen de légalité",
+     "Le représentant de l’État vérifie la conformité de l’acte aux règles qui lui sont applicables.",
+     61.5,
+     47.7,
+     5.5
+    ],
+    [
+     "tribunal",
+     "Le tribunal administratif",
+     "Saisi notamment par un déféré préfectoral, il peut annuler un acte qu’il juge illégal.",
+     84.0,
+     47.7,
+     5.5
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz (dessin original)",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "dt-dict-roles-documents",
+   "titre": "Préparer des travaux à proximité des réseaux",
+   "matiere": "technique",
+   "classes": [
+    "adulte",
+    "cat-C",
+    "cat-B",
+    "cat-A"
+   ],
+   "mots": [
+    "DT",
+    "DICT",
+    "réseaux enterrés",
+    "exploitant de réseau",
+    "marquage-piquetage"
+   ],
+   "image": "dt-dict-roles-documents.webp",
+   "w": 1000,
+   "h": 650,
+   "zones": [
+    [
+     "dt",
+     "La déclaration de projet de travaux",
+     "Le responsable du projet la transmet aux exploitants concernés afin de connaître les réseaux présents.",
+     16.0,
+     47.7,
+     5.5
+    ],
+    [
+     "dict",
+     "La déclaration d’intention de commencement de travaux",
+     "L’exécutant la transmet aux exploitants concernés avant l’intervention, selon les règles applicables.",
+     38.5,
+     47.7,
+     5.5
+    ],
+    [
+     "reponses",
+     "Les réponses des exploitants",
+     "Selon les cas, elles fournissent des informations de localisation et des indications utiles pour préparer les travaux.",
+     61.5,
+     47.7,
+     5.5
+    ],
+    [
+     "marquage",
+     "Le marquage-piquetage",
+     "Il matérialise au sol la localisation des réseaux conformément aux données disponibles.",
+     84.0,
+     47.7,
+     5.5
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz (dessin original)",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "bureau-de-vote-operations",
+   "titre": "Les opérations dans un bureau de vote",
+   "matiere": "droit",
+   "classes": [
+    "adulte",
+    "cat-C",
+    "cat-B",
+    "cat-A"
+   ],
+   "mots": [
+    "élections",
+    "bureau de vote",
+    "isoloir",
+    "urne",
+    "émargement",
+    "dépouillement"
+   ],
+   "image": "bureau-de-vote-operations.webp",
+   "w": 1000,
+   "h": 650,
+   "zones": [
+    [
+     "isoloir",
+     "L’isoloir",
+     "L’électeur s’y rend pour préparer son enveloppe de vote dans le secret.",
+     16.0,
+     47.7,
+     5.5
+    ],
+    [
+     "urne",
+     "L’urne",
+     "L’électeur y introduit personnellement son enveloppe de vote.",
+     38.5,
+     47.7,
+     5.5
+    ],
+    [
+     "emargement",
+     "L’émargement",
+     "La signature en face du nom de l’électeur atteste sa participation au scrutin.",
+     61.5,
+     47.7,
+     5.5
+    ],
+    [
+     "depouillement",
+     "Le dépouillement",
+     "Après la clôture du vote, les bulletins sont examinés et les suffrages sont comptés.",
+     84.0,
+     47.7,
+     5.5
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz (dessin original)",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "noue-vegetalisee-infiltration",
+   "titre": "Une noue végétalisée pour les eaux pluviales",
+   "matiere": "technique",
+   "classes": [
+    "adulte",
+    "cat-C",
+    "cat-B",
+    "cat-A"
+   ],
+   "mots": [
+    "eaux pluviales",
+    "noue",
+    "ruissellement",
+    "stockage temporaire",
+    "infiltration"
+   ],
+   "image": "noue-vegetalisee-infiltration.webp",
+   "w": 1000,
+   "h": 650,
+   "zones": [
+    [
+     "surface",
+     "La surface imperméable",
+     "Une partie de la pluie tombée sur ce revêtement ruisselle vers la noue.",
+     15.0,
+     42.3,
+     2.9
+    ],
+    [
+     "arrivee",
+     "L’arrivée du ruissellement",
+     "La pente dirige l’eau de surface vers la dépression végétalisée.",
+     36.7,
+     53.1,
+     3.7
+    ],
+    [
+     "noue",
+     "Le fond de la noue",
+     "La dépression permet de retenir temporairement une partie de l’eau de pluie.",
+     54.1,
+     68.0,
+     3.2
+    ],
+    [
+     "vegetation",
+     "La végétation de berge",
+     "Les plantes protègent le sol de l’érosion et ralentissent certains écoulements.",
+     74.6,
+     53.5,
+     3.4
+    ],
+    [
+     "infiltration",
+     "L’infiltration",
+     "Lorsque le sol s’y prête, l’eau pénètre sous la surface vers les couches du sol.",
+     56.5,
+     79.8,
+     3.9,
+     [
+      [
+       48.0,
+       79.8,
+       3.6
+      ],
+      [
+       65.0,
+       79.8,
+       3.6
+      ]
+     ]
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz (dessin original)",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "epci-fiscalite-propre-formes",
+   "titre": "Quatre formes d’intercommunalité à fiscalité propre",
+   "matiere": "droit",
+   "classes": [
+    "adulte",
+    "cat-B",
+    "cat-A"
+   ],
+   "mots": [
+    "intercommunalité",
+    "EPCI à fiscalité propre",
+    "communauté de communes",
+    "communauté urbaine",
+    "métropole"
+   ],
+   "image": "epci-fiscalite-propre-formes.webp",
+   "w": 1000,
+   "h": 650,
+   "zones": [
+    [
+     "cc",
+     "La communauté de communes",
+     "Elle associe des communes pour élaborer un projet commun de développement et d’aménagement de l’espace.",
+     16.0,
+     47.7,
+     5.5
+    ],
+    [
+     "ca",
+     "La communauté d’agglomération",
+     "Elle fédère des communes autour d’un projet commun de développement urbain, selon les conditions prévues par la loi.",
+     38.5,
+     47.7,
+     5.5
+    ],
+    [
+     "cu",
+     "La communauté urbaine",
+     "Elle met en commun des compétences importantes pour l’aménagement et la gestion d’un ensemble urbain.",
+     61.5,
+     47.7,
+     5.5
+    ],
+    [
+     "metropole",
+     "La métropole intercommunale",
+     "Elle exerce des compétences étendues pour le développement et l’aménagement de son territoire.",
+     84.0,
+     47.7,
      5.5
     ]
    ],
