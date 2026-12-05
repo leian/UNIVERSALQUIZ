@@ -2,7 +2,7 @@
   {
     "id": "maths-c3-rectangle-perimetre",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "6e"
@@ -48,7 +48,7 @@
   {
     "id": "maths-c3-disque-aire",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "5e"
@@ -94,7 +94,7 @@
   {
     "id": "maths-c3-rectangle-perimetre-5-3",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CM1",
@@ -131,7 +131,7 @@
   {
     "id": "maths-c3-carre-aire-4",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CM2",
@@ -167,7 +167,7 @@
   {
     "id": "maths-c3-disque-aire-rayon-10",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "5e"
@@ -202,7 +202,7 @@
   {
     "id": "maths-c3-rectangle-aire-7-3",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CM2",
@@ -238,7 +238,7 @@
   {
     "id": "maths-c3-carre-perimetre-6",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CM1",
@@ -275,7 +275,7 @@
   {
     "id": "maths-c3-cercle-perimetre-rayon-5",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "6e"
@@ -310,7 +310,7 @@
   {
     "id": "maths-c3-aire-m2-dm2",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CM2",
@@ -345,7 +345,7 @@
   {
     "id": "maths-c3-aire-dm2-cm2",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CM2",
@@ -380,7 +380,7 @@
   {
     "id": "maths-c3-aire-cm2-mm2",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "6e"
@@ -414,7 +414,7 @@
   {
     "id": "maths-c3-carre-perimetre",
     "version": 2,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "6e"
@@ -460,7 +460,7 @@
   {
     "id": "maths-c3-carre-aire",
     "version": 2,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "6e"
@@ -506,7 +506,7 @@
   {
     "id": "maths-c3-rectangle-aire",
     "version": 2,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "6e"
@@ -549,7 +549,7 @@
   {
     "id": "maths-c3-cercle-perimetre",
     "version": 2,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "6e"
