@@ -790,6 +790,58 @@ V|La lave est de la roche fondue.|V|…</pre></div>
   }
   window.__notionsSansQuestion = notionsSansQuestion;   // pour les tests
 
+  /* contre-vérification à l'aveugle : Flash-Lite répond aux QCM et vrais/faux sans savoir quelle est la bonne réponse
+     (choix mélangés). Un autre choix que celui du quiz, « ? » (deux réponses justes, question ambiguë) ou « 0 » (aucune
+     juste) rend la ligne douteuse : c'est le seul contrôle qui attrape une bonne réponse fausse. Questions qui demandent
+     un son, une image ou un schéma : pas vérifiées (l'IA ne les voit pas). */
+  const AVEUGLE = 'Tu es un élève très fort qui passe un contrôle. Pour chaque question numérotée, choisis la seule bonne réponse parmi les lettres proposées. Réponds une ligne par question, rien d\'autre : [n] A. Si deux choix sont justes ou si la question est ambiguë, écris [n] ?. Si aucun choix n\'est juste, écris [n] 0.';
+  function questionsAveugles(quiz) {
+    const lignes = String(quiz).split(/\r?\n/), titre = ((lignes.find(l => /^\s*T\s*\|/i.test(l)) || '').split('|')[1] || '').trim(), qs = [];
+    const mots = t => String(t).trim().split(/\s+/).length, fin = t => /[.!]$/.test(String(t).trim());
+    const melange = l => { const c = l.slice(); for (let i = c.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [c[i], c[j]] = [c[j], c[i]]; } return c; };
+    lignes.forEach((brute, i) => {
+      const m = brute.trim().match(/^([QV])\s*\|(.*)$/i); if (!m || qs.length >= 30) return;
+      const tous = m[2].split('|').map(c => c.trim());
+      if (tous.some(c => /^(dire|notes|img|fig|sch)\s*=/i.test(c))) return;
+      const ch = tous.filter(c => !/^(portee|portée|indice|langue|rg)\s*=|^g\s*=\s*f\d|^r\s*=\s*1$/i.test(c));
+      if (!ch[0]) return;
+      if (m[1].toUpperCase() === 'V') {
+        const a = /^v/i.test(ch[1] || '') ? 'A' : /^f/i.test(ch[1] || '') ? 'B' : ''; if (!a) return;
+        qs.push({ i, attendu: a, choix: ['Vrai', 'Faux'], texte: '[' + i + '] Vrai ou faux : ' + ch[0] + ' — A) Vrai | B) Faux' });
+        return;
+      }
+      // même découpage que lireFormatLignes_ : dernier champ = explication s'il ressemble à une phrase
+      const reste = ch.slice(1).map(x => x.split('~')[0].trim()), der = reste[reste.length - 1] || '';
+      if (reste.length >= 4 || (reste.length === 3 && ((mots(der) >= 4 && mots(der) > 1.5 * Math.max(mots(reste[0]), mots(reste[1]))) || (fin(der) && !fin(reste[0]) && !fin(reste[1]))))) reste.pop();
+      if (reste.length < 2) return;
+      const choix = melange(reste), L = 'ABCDE';
+      qs.push({ i, attendu: L[choix.indexOf(reste[0])], choix, texte: '[' + i + '] ' + ch[0] + ' — ' + choix.map((c, k) => L[k] + ') ' + c).join(' | ') });
+    });
+    return { titre, qs };
+  }
+  // réponse de Flash-Lite → lignes douteuses { i, motifs } ; une ligne sans réponse lisible n'est pas jugée
+  function ecartsAveugles(qs, reponse) {
+    const lu = {};
+    String(reponse || '').split(/\r?\n/).forEach(l => { const m = l.trim().match(/^\[(\d+)\]\s*\(?([A-E?0])\b|^\[(\d+)\]\s*([?0])/i); if (m) lu[m[1] || m[3]] = (m[2] || m[4]).toUpperCase(); });
+    return qs.map(q => {
+      const r = lu[q.i];
+      if (!r || r === q.attendu) return null;
+      const motif = r === '?' ? 'une autre IA trouve deux bonnes réponses ou une question ambiguë'
+        : r === '0' ? 'une autre IA ne trouve aucun choix juste'
+        : q.choix['ABCDE'.indexOf(r)] != null ? 'une autre IA répond « ' + q.choix['ABCDE'.indexOf(r)] + ' » : vérifie la bonne réponse' : '';
+      return motif ? { i: q.i, motifs: [motif] } : null;
+    }).filter(Boolean);
+  }
+  window.__aveugle = { questions: questionsAveugles, ecarts: ecartsAveugles };   // pour les tests
+  async function verifierAveugle(quiz) {
+    const { titre, qs } = questionsAveugles(quiz);
+    if (!qs.length) return [];
+    try {
+      const r = await appelGemini([], MODELES.slice().reverse(), AVEUGLE, (titre ? 'Thème : ' + titre + '\n\n' : '') + qs.map(q => q.texte).join('\n'));
+      return ecartsAveugles(qs, r);
+    } catch (e) { return []; }
+  }
+
   // 1. création ; 2. relecture ciblée par Flash-Lite (autre quota gratuit) des seules lignes douteuses,
   // sans photos ni consignes. Si elle échoue ou répond mal, on garde le premier quiz.
   async function demanderGemini(lot, texte, etape) {
@@ -798,7 +850,14 @@ V|La lave est de la roche fondue.|V|…</pre></div>
   // relecture seule : sert aussi aux quiz collés depuis Claude, ChatGPT, Mistral ou Grok quand la famille a une clé Gemini
   async function relire(quiz, etape) {
     if (nbQuestions(quiz) < 3) return quiz;
-    const s = suspects(quiz).slice(0, 15), manque = notionsSansQuestion(quiz).slice(0, 5);
+    // les écarts de la contre-vérification passent en premier (bonne réponse peut-être fausse), puis les autres suspects
+    const s = [], lignesQ = String(quiz).split(/\r?\n/);
+    (await verifierAveugle(quiz)).concat(suspects(quiz)).forEach(x => {
+      const deja = s.find(y => y.i === x.i);
+      if (deja) deja.motifs = deja.motifs.concat(x.motifs); else s.push({ i: x.i, ligne: x.ligne || lignesQ[x.i].trim(), motifs: x.motifs.slice() });
+    });
+    s.splice(15);
+    const manque = notionsSansQuestion(quiz).slice(0, 5);
     if (!s.length && !manque.length) return quiz;
     etape && etape(s.length + manque.length);
     try {

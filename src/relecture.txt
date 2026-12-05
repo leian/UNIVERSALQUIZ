@@ -3,6 +3,7 @@ Tu es un enseignant exigeant. Un contrôle automatique a repéré quelques ligne
 Pour chaque ligne à revoir :
 - si le défaut est réel, réécris la ligne, de préférence avec le même type d'exercice, sur une notion de # Notions peu couverte par le reste du quiz ;
 - sinon, recopie-la telle quelle.
+Défaut « une autre IA répond… », « deux bonnes réponses » ou « aucun choix juste » : vérifie la réponse toi-même d'après la leçon et tes connaissances. Bonne réponse fausse : mets la vraie en premier (Q) ou corrige V/F. Deuxième choix juste ou question ambiguë : remplace ce choix ou précise la question. Le quiz avait raison : recopie la ligne.
 
 Une bonne ligne :
 1. vérifie une notion de # Notions, pas un support (personnage, lieu, âge, nombre d'un exemple) ; en langue étrangère, la langue, jamais le contenu des phrases ; dans un quiz de découverte, un fait exact et incontesté du thème ;

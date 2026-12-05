@@ -1418,7 +1418,7 @@ var Sig = (() => {
     if (!s.fichier) return `<p class="small">Ce quiz n'est plus sur le site.</p><div class="bts">${b("classer", "", "Classer")}</div>`;
     if (s.statut === "transmis" && c && c.statut === "corrige") return `<div class="bts">${b("appliquer", "check", "Voir et appliquer la correction", "principal")}</div>`;
     if (s.statut === "transmis" && c && c.statut === "sans-erreur") return (c.message ? `<p class="small">« ${esc(c.message)} »</p>` : "") + `<div class="bts">${b("classer", "", "OK, classer")}${b("corriger", "crayon", "Corriger moi-même")}</div>`;
-    if (s.statut === "nouveau") return `<div class="bts">${b("corriger", "crayon", "Corriger moi-même", "principal")}${b("envoyer", "drapeau", "Envoyer à SoccaQuiz")}${b("classer", "", "Pas d'erreur, classer")}</div>`;
+    if (s.statut === "nouveau") return `<div class="bts">${b("corriger", "crayon", "Corriger moi-même", "principal")}${b("envoyer", "drapeau", "Envoyer à SoccaQuiz")}${b("classer", "", s.k ? "Pas d'erreur, la reposer" : "Pas d'erreur, classer")}</div>`;
     if (s.statut === "transmis") return `<div class="bts">${b("corriger", "crayon", "Corriger moi-même")}</div>`;
     return "";
   }
@@ -1431,6 +1431,7 @@ var Sig = (() => {
       <div class="small">${s.origine === "enfant" ? esc(PRENOM) + " a signalé" : "Tu as signalé"} · ${esc(new Date(s.date).toLocaleDateString("fr-FR"))} · <b>${esc(s.titre)}</b> ${etat(s)}</div>
       <div class="sig-q">${esc(s.question)}</div>
       ${s.attendu ? `<div class="small">Réponse attendue par le quiz : <b>${esc(s.attendu)}</b></div>` : ""}
+      ${s.k && (s.statut === "nouveau" || s.statut === "transmis") ? `<div class="small">⏸️ Cette question n'est plus posée à ${esc(PRENOM)} tant que tu n'as pas décidé.</div>` : ""}
       ${MOTIFS[s.motif] || s.remarque ? `<div class="small">${esc([MOTIFS[s.motif], s.remarque ? "« " + s.remarque + " »" : ""].filter(Boolean).join(" · "))}</div>` : ""}
       ${boutons(s)}</div>`;
     zone.innerHTML = `<h2>${I("drapeau")} Erreurs signalées${ouverts.length ? ` <span class="nb">${ouverts.length}</span>` : ""}</h2>

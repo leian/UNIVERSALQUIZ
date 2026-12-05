@@ -404,7 +404,9 @@ function apiGet_(p) {
       if (!html) return { v: API_V, erreur: 'Quiz introuvable.' };
       let maitrise = null;
       try { maitrise = maitrisePour_(page, CLES_PAGE_); } catch (e) {}
-      return { v: API_V, page, html, maitrise };
+      let quarantaine = [];
+      try { quarantaine = quarantaine_(); } catch (e) {}
+      return { v: API_V, page, html, maitrise, quarantaine };
     }
     return { v: API_V, erreur: 'Demande inconnue.' };
   } catch (e) {
@@ -586,7 +588,8 @@ function reglagesPage_(page, inst, cat) {
     genreEffectif: genre_(),
     genreDevine: genreDuPrenom_(CONFIG.prenom),
     genresDessines: GENRES_DESSINES,
-    raz: props_().getProperty('RAZ') || ''    // remise à zéro de la mémoire des appareils (pont.html)
+    raz: props_().getProperty('RAZ') || '',   // remise à zéro de la mémoire des appareils (pont.html)
+    quarantaine: page === 'ajouter' || page === 'tableau-de-bord' ? [] : (() => { try { return quarantaine_(); } catch (e) { return []; } })()   // questions signalées : plus posées
   };
   cfg.theme = themeDe_(cfg.classe);
   // allure : seulement si les dessins existent pour ce thème (sinon la socca de toujours)
@@ -1236,6 +1239,7 @@ function apiSignaler(d) {
     if (deja) return { ok: true, id: String(deja[0]), deja: true };
     const id = Utilities.getUuid().slice(0, 8), maintenant = new Date().toISOString();
     sh.appendRow([id, maintenant, enfant ? 'enfant' : 'parent', page, t(d.titre, 120), question, t(d.attendu, 300), t(d.k, 80), motif, t(d.remarque, 300), 'nouveau', '', maintenant]);
+    cache_().remove('quarantaine');
     return { ok: true, id };
   } finally { verrou.releaseLock(); }
 }
@@ -1262,9 +1266,27 @@ function apiSignalementMaj(id, statut, code) {
     sh.getRange(i + 1, 11).setValue(statut);
     if (code) sh.getRange(i + 1, 12).setValue(String(code));
     sh.getRange(i + 1, 13).setValue(new Date().toISOString());
+    cache_().remove('quarantaine');
     return { ok: true };
   }
   return { erreur: 'Signalement introuvable.' };
+}
+
+/* questions en quarantaine : clés `k` des questions signalées et pas encore traitées (nouveau, transmis).
+   Le moteur ne les pose plus tant que le parent n'a pas tranché (corrigé, ou « Pas d'erreur » = remise en jeu).
+   Les rappels « À retenir » (sans clé) ne sont pas concernés. Cache 10 min, vidé à chaque signalement ou changement de statut. */
+function quarantaine_() {
+  const c = cache_(), v = c.get('quarantaine');
+  if (v) try { return JSON.parse(v); } catch (e) {}
+  let ks = [];
+  try {
+    const sh = installer_().ss.getSheetByName('Signalements');
+    if (sh && sh.getLastRow() >= 2) ks = sh.getRange(2, 1, sh.getLastRow() - 1, COL_SIGNAL.length).getValues()
+      .filter(r => /^[\w-]{1,80}$/.test(String(r[7])) && (r[10] === 'nouveau' || r[10] === 'transmis')).map(r => String(r[7]));
+  } catch (e) { return []; }
+  ks = Array.from(new Set(ks)).slice(0, 300);
+  c.put('quarantaine', JSON.stringify(ks), 600);
+  return ks;
 }
 
 /* configuration interne d'un quiz → format en lignes (l'inverse de lireFormatLignes_ + normaliserQuestion_) */
