@@ -44,6 +44,12 @@
    "version": "1.0",
    "dossier": "maths-c3-007-1.0",
    "faits": 24
+  },
+  {
+   "id": "maths-c3-008",
+   "version": "1.0",
+   "dossier": "maths-c3-008-1.0",
+   "faits": 24
   }
  ],
  "notions": {
@@ -57,6 +63,17 @@
      "maths-c3-obtus-120",
      "maths-c3-aigu-60",
      "maths-c3-obtus-150"
+    ]
+   },
+   "axes-symetrie": {
+    "notion": "Axes de symétrie",
+    "ids": [
+     "maths-c3-008-axes-carre",
+     "maths-c3-008-axes-rectangle",
+     "maths-c3-008-axes-losange",
+     "maths-c3-008-axes-equilateral",
+     "maths-c3-008-axes-isocele",
+     "maths-c3-008-axes-hexagone"
     ]
    },
    "cercle-vocabulaire": {
@@ -92,6 +109,17 @@
      "maths-c3-006-quart-de-100"
     ]
    },
+   "division-euclidienne": {
+    "notion": "Division euclidienne",
+    "ids": [
+     "maths-c3-008-div-17-5-quotient",
+     "maths-c3-008-div-17-5-reste",
+     "maths-c3-008-div-23-4-quotient",
+     "maths-c3-008-div-23-4-reste",
+     "maths-c3-008-div-50-7-quotient",
+     "maths-c3-008-div-50-7-reste"
+    ]
+   },
    "doubles-moities": {
     "notion": "Doubles et moitiés",
     "ids": [
@@ -101,6 +129,17 @@
      "maths-c3-005-moitie-100",
      "maths-c3-005-moitie-50",
      "maths-c3-005-moitie-30"
+    ]
+   },
+   "doubles-moities-decimaux": {
+    "notion": "Doubles, moitiés et fractions de quantités",
+    "ids": [
+     "maths-c3-008-double-25",
+     "maths-c3-008-moitie-7",
+     "maths-c3-008-moitie-1",
+     "maths-c3-008-double-025",
+     "maths-c3-008-tiers-12",
+     "maths-c3-008-quart-1"
     ]
    },
    "durees": {
@@ -219,6 +258,17 @@
      "maths-c3-aire-cm2-mm2"
     ]
    },
+   "perimetre-aire-calcul": {
+    "notion": "Calcul de périmètres et d’aires",
+    "ids": [
+     "maths-c3-008-carre5-perimetre",
+     "maths-c3-008-carre5-aire",
+     "maths-c3-008-rectangle43-perimetre",
+     "maths-c3-008-rectangle43-aire",
+     "maths-c3-008-equilateral4-perimetre",
+     "maths-c3-008-triangle-rectangle43-aire"
+    ]
+   },
    "polygones-solides": {
     "notion": "Polygones et solides",
     "ids": [
@@ -324,7 +374,8 @@
  "classes": {
   "5e": [
    "maths-c3-disque-aire",
-   "maths-c3-disque-aire-rayon-10"
+   "maths-c3-disque-aire-rayon-10",
+   "maths-c3-008-triangle-rectangle43-aire"
   ],
   "6e": [
    "maths-c3-m-cm",
@@ -495,7 +546,30 @@
    "maths-c3-007-min-03-025-04",
    "maths-c3-007-max-108-18",
    "maths-c3-007-arrondi-46",
-   "maths-c3-007-egal-37-370"
+   "maths-c3-007-egal-37-370",
+   "maths-c3-008-carre5-perimetre",
+   "maths-c3-008-carre5-aire",
+   "maths-c3-008-rectangle43-perimetre",
+   "maths-c3-008-rectangle43-aire",
+   "maths-c3-008-equilateral4-perimetre",
+   "maths-c3-008-div-17-5-quotient",
+   "maths-c3-008-div-17-5-reste",
+   "maths-c3-008-div-23-4-quotient",
+   "maths-c3-008-div-23-4-reste",
+   "maths-c3-008-div-50-7-quotient",
+   "maths-c3-008-div-50-7-reste",
+   "maths-c3-008-axes-carre",
+   "maths-c3-008-axes-rectangle",
+   "maths-c3-008-axes-losange",
+   "maths-c3-008-axes-equilateral",
+   "maths-c3-008-axes-isocele",
+   "maths-c3-008-axes-hexagone",
+   "maths-c3-008-double-25",
+   "maths-c3-008-moitie-7",
+   "maths-c3-008-moitie-1",
+   "maths-c3-008-double-025",
+   "maths-c3-008-tiers-12",
+   "maths-c3-008-quart-1"
   ],
   "CE1": [
    "maths-c3-heure-minute",
@@ -634,7 +708,9 @@
    "maths-c3-007-table-2-7",
    "maths-c3-007-table-2-8",
    "maths-c3-007-2m-cm",
-   "maths-c3-007-3km-m"
+   "maths-c3-007-3km-m",
+   "maths-c3-008-axes-carre",
+   "maths-c3-008-axes-rectangle"
   ],
   "CM1": [
    "maths-c3-m-cm",
@@ -766,7 +842,25 @@
    "maths-c3-007-min-03-025-04",
    "maths-c3-007-max-108-18",
    "maths-c3-007-arrondi-46",
-   "maths-c3-007-egal-37-370"
+   "maths-c3-007-egal-37-370",
+   "maths-c3-008-carre5-perimetre",
+   "maths-c3-008-rectangle43-perimetre",
+   "maths-c3-008-equilateral4-perimetre",
+   "maths-c3-008-div-17-5-quotient",
+   "maths-c3-008-div-17-5-reste",
+   "maths-c3-008-div-23-4-quotient",
+   "maths-c3-008-div-23-4-reste",
+   "maths-c3-008-div-50-7-quotient",
+   "maths-c3-008-div-50-7-reste",
+   "maths-c3-008-axes-carre",
+   "maths-c3-008-axes-rectangle",
+   "maths-c3-008-axes-losange",
+   "maths-c3-008-axes-equilateral",
+   "maths-c3-008-axes-isocele",
+   "maths-c3-008-moitie-7",
+   "maths-c3-008-moitie-1",
+   "maths-c3-008-tiers-12",
+   "maths-c3-008-quart-1"
   ],
   "CM2": [
    "maths-c3-m-cm",
@@ -922,7 +1016,30 @@
    "maths-c3-007-min-03-025-04",
    "maths-c3-007-max-108-18",
    "maths-c3-007-arrondi-46",
-   "maths-c3-007-egal-37-370"
+   "maths-c3-007-egal-37-370",
+   "maths-c3-008-carre5-perimetre",
+   "maths-c3-008-carre5-aire",
+   "maths-c3-008-rectangle43-perimetre",
+   "maths-c3-008-rectangle43-aire",
+   "maths-c3-008-equilateral4-perimetre",
+   "maths-c3-008-div-17-5-quotient",
+   "maths-c3-008-div-17-5-reste",
+   "maths-c3-008-div-23-4-quotient",
+   "maths-c3-008-div-23-4-reste",
+   "maths-c3-008-div-50-7-quotient",
+   "maths-c3-008-div-50-7-reste",
+   "maths-c3-008-axes-carre",
+   "maths-c3-008-axes-rectangle",
+   "maths-c3-008-axes-losange",
+   "maths-c3-008-axes-equilateral",
+   "maths-c3-008-axes-isocele",
+   "maths-c3-008-axes-hexagone",
+   "maths-c3-008-double-25",
+   "maths-c3-008-moitie-7",
+   "maths-c3-008-moitie-1",
+   "maths-c3-008-double-025",
+   "maths-c3-008-tiers-12",
+   "maths-c3-008-quart-1"
   ],
   "CP": [
    "maths-c3-005-double-50",
@@ -963,20 +1080,28 @@
    "lot": "maths-c3-002"
   },
   "bo-maths-c2-2024": {
-   "titre": "Programme de mathématiques du cycle 2 – BO du 31 octobre 2024",
+   "titre": "Programme de mathématiques cycle 2 – BO du 31 octobre 2024",
    "auteur": "Ministère de l’Éducation nationale",
    "url": "https://www.education.gouv.fr/bo/2024/Hebdo41/MENE2415135A",
    "usage": "verification_only",
    "licence": "non-applicable",
-   "lot": "maths-c3-007"
+   "lot": "maths-c3-008"
   },
   "bo-maths-c3-2025": {
-   "titre": "Programme de mathématiques du cycle 3 – BO du 17 avril 2025",
+   "titre": "Programme de mathématiques cycle 3 – BO du 17 avril 2025",
    "auteur": "Ministère de l’Éducation nationale",
    "url": "https://www.education.gouv.fr/bo/2025/Hebdo16/MENE2504620A",
    "usage": "verification_only",
    "licence": "non-applicable",
-   "lot": "maths-c3-007"
+   "lot": "maths-c3-008"
+  },
+  "bo-maths-c4-2026": {
+   "titre": "Programme de mathématiques cycle 4 – BO du 5 mars 2026",
+   "auteur": "Ministère de l’Éducation nationale",
+   "url": "https://www.education.gouv.fr/bo/2026/Hebdo10/MENE2602912A",
+   "usage": "verification_only",
+   "licence": "non-applicable",
+   "lot": "maths-c3-008"
   },
   "eduscol-maths-c3": {
    "titre": "Ressources d’accompagnement du programme de mathématiques au cycle 3",
