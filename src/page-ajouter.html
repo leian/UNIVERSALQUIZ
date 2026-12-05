@@ -409,7 +409,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
         p.fin(); if (bouton) bouton.disabled = false;
         if (!r || r.erreur) { res.innerHTML = '<div class="ko">😕 ' + h(r ? r.erreur : 'Erreur inconnue') + '</div>'; fini(r); return; }
         const url = (U.url || '') + '?page=' + encodeURIComponent(r.page);
-        res.innerHTML = '<div class="ok"><span class="mascotte m-bravo cr-bravo"></span><p>🎉 Le quiz <b>' + h(r.titre) + '</b> est prêt' + (r.nb ? ' (' + r.nb + ' questions)' : '') + '.</p>' +
+        res.innerHTML = '<div class="ok"><span class="mascotte m-bravo cr-bravo"></span><p>🎉 Le quiz <b>' + h(r.titre) + '</b> est prêt' + (r.nb ? ' (' + r.nb + ' questions' + (r.jouables && r.jouables < r.nb ? ', dont ' + r.jouables + ' vraiment différentes : les autres reposent une même définition sous une autre forme' : '') + ')' : '') + '.</p>' +
           (r.avertissements && r.avertissements.length ? '<p class="petit">' + r.avertissements.map(h).join('<br>') + '</p>' : '') +
           aVerifier(texte) +
           (r.aussi && r.aussi.length ? '<p>Ajouté aussi pour ' + r.aussi.map(h).join(', ') + '.</p>' : '') +
@@ -793,7 +793,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     const titre = ((lignes.find(l => /^\s*T\s*\|/i.test(l)) || '').split('|')[1]) || '';
     const vues = {}, enonces = {}, res = [];
     lignes.forEach((brute, i) => {
-      const m = brute.trim().match(/^([QVSGA])\s*\|(.*)$/i); if (!m) return;
+      const m = brute.trim().match(/^([QVSGAOCXND])\s*\|(.*)$/i); if (!m) return;
       const t = m[1].toUpperCase(), ch = m[2].split('|').map(s => s.trim()).filter(c => !/^(dire|notes|portee|portée|indice|langue|img|fig|sch|rg)\s*=|^g\s*=\s*f\d|^r\s*=\s*1$/i.test(c)).map(c => c.split('~')[0].trim());
       const q = t === 'G' ? (ch[0] || '').replace(/\[[^\]]*\]/g, '___') : ch[0] || '';
       const rep = t === 'Q' ? ch[1] : t === 'S' ? String(ch[1] || '').split(';')[0] : t === 'G' ? ((ch[0] || '').match(/\[[^\]]*\]/g) || []).map(x => x.slice(1, -1).split(';')[0]).join(' ') : '';
@@ -816,8 +816,33 @@ V|La lave est de la roche fondue.|V|…</pre></div>
         if (autres.length && bonne.length >= 20 && bonne.length > 1.8 * Math.max(...autres.map(x => x.length))) motifs.push('la bonne réponse est bien plus longue que les autres');
       }
       if (t === 'A' && ch.slice(1).some(p => { const x = p.split('='); return x.length === 2 && ressemble(x[0], x[1]); })) motifs.push('paires qui se devinent à la ressemblance des mots');
+      // autres formats : défauts certains ou très probables, repérés sans IA
+      const cle = x => sans(x).replace(/[^a-z0-9]+/g, '');
+      const enDouble = l => { const v = new Set(); return l.some(x => { const k = cle(x); if (!k) return false; if (v.has(k)) return true; v.add(k); return false; }); };
+      if (t === 'A') {
+        const p = ch.slice(1).map(x => x.split('=')).filter(x => x.length === 2);
+        if (enDouble(p.map(x => x[0]))) motifs.push('deux paires avec le même élément : la correspondance n\'est pas unique');
+      }
+      if (t === 'O') { const it = ch.slice(1).filter(x => !/[.!]$/.test(x) || x.split(/\s+/).length < 4); if (enDouble(it)) motifs.push('deux éléments identiques à ranger : l\'ordre n\'est pas unique'); }
+      if (t === 'C') {
+        const vus = {}; let deux = false;
+        ch.slice(1).forEach(g => { const k = g.indexOf(':'); if (k < 0) return; const nom = g.slice(0, k).trim(); g.slice(k + 1).split(';').forEach(x => { const c = cle(x); if (!c) return; if (vus[c] && vus[c] !== nom) deux = true; vus[c] = nom; }); });
+        if (deux) motifs.push('même élément dans deux catégories');
+      }
+      if (t === 'X') {
+        const tx = ch[1] || '', etoiles = (tx.match(/\*[^*]+\*/g) || []).length, mots = tx.replace(/\*/g, ' ').split(/\s+/).filter(Boolean).length;
+        if (!etoiles) motifs.push('aucun *mot* à toucher');
+        else if (etoiles >= mots && !/ordre|remets|reconstitue/i.test(q)) motifs.push('tous les mots sont à toucher : la consigne ne se joue pas');
+      }
+      if (t === 'N') {
+        const v = String(ch[1] || '').replace(/[\u00a0\u202f]/g, ' ').replace(/(\d) (?=\d{3}(?!\d))/g, '$1').trim(), x = parseFloat(v.replace(',', '.')), tol = parseFloat(String(ch[2] || '0').replace(',', '.'));
+        const m = v.match(/^[+-]?\s*(?:\d+(?:[.,]\d+)?|[.,]\d+)\s*(.*)$/);
+        if (!m || !/^(?:[mcdk]?m[23]?|dam|hm|[mcdk]?g|t|[mcdh]?l|s|min|h|j|jours?|ans?|°c?|%|€|euros?|centimes?|ha|km\/h|m\/s)?$/.test(m[1].toLowerCase().replace(/²/g, '2').replace(/³/g, '3').replace(/\s+/g, ''))) motifs.push('valeur non numérique (« ' + v + ' ») : la question sera écartée');
+        else if (isFinite(tol) && x !== 0 && Math.abs(tol) >= Math.abs(x)) motifs.push('tolérance aussi grande que la valeur');
+      }
+      if (t === 'D' && ch[0] && ch[1] && commun(ch[0], ch[1])) motifs.push('la définition contient le mot à trouver');
       const e = sans(q).replace(/[^a-z0-9]+/g, '');
-      if (e.length >= 12) { if (enonces[e]) motifs.push('même question qu\'une autre'); else enonces[e] = 1; }
+      if (e.length >= 12 && /[QVSG]/.test(t)) { if (enonces[e]) motifs.push('même question qu\'une autre'); else enonces[e] = 1; }
       if (motifs.length) res.push({ i, ligne: brute.trim(), motifs });
     });
     return res;
@@ -923,7 +948,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
         if (!m || !permises.has(+m[1])) return;
         const nouvelle = m[2].trim(), avant = lignes[+m[1]].trim();
         // même sorte de ligne qu'avant (une question reste une question), au bon format
-        if (/^[QVSGOACXN]\s*\|/i.test(nouvelle) && /^[QVSGOACXN]\s*\|/i.test(avant)) lignes[+m[1]] = nouvelle;
+        if (/^[QVSGOACXND]\s*\|/i.test(nouvelle) && /^[QVSGOACXND]\s*\|/i.test(avant) && /^D/i.test(nouvelle) === /^D/i.test(avant)) lignes[+m[1]] = nouvelle;
       });
       if (ajouts.length) {                     // avant les lignes « À retenir » (M), sinon à la fin du bloc
         let k = lignes.findIndex(l => /^\s*M\s*\|/i.test(l));
