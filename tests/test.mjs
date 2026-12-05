@@ -862,6 +862,22 @@ try {
     'Q|Quel est le double de 25 ?|75|50', 'Q|Quel est le double de 25 ?|50|75', 'Q|Quelle est la moitié de 50 ?|100|25', 'Q|Quelle est la moitié de 50 ?|25|100',
     'Q|Combien font 100 ÷ 10 ?|1|10', 'Q|Combien font 100 ÷ 10 ?|10|1', 'Q|Combien font 100 ÷ 4 ?|1|25'].join('\n'), ref).map(x => x.i), REF5);
   ok(ref5.join() === '1,3,5', 'référentiel : « 25 est » non lié comme une unité (double, moitié), 100 ÷ 10 = 10 garde son opération (réponse = diviseur), 100 ÷ 4 non confondu ; bonnes réponses non signalées — ' + JSON.stringify(ref5));
+  // référentiel : fraction seule, valeur du chiffre ≠ chiffre, euros ≠ centimes (1 € 50 = 1,50 €), sens des conversions de masses, kilogrammes = kg
+  const REF6 = { faits: [
+    { id: 'f', matiere: 'maths', fait: '1/4 = 0,25.', reponse: '0,25', variantes: [], confusions: ['0,4', '0,025'] },
+    { id: 'q', matiere: 'maths', fait: '1/4 de 100 vaut 25.', reponse: '25', variantes: [], confusions: ['50', '4'] },
+    { id: 'v', matiere: 'maths', fait: 'Dans 3 742, le chiffre des centaines vaut 700.', reponse: '700', variantes: [], confusions: ['7', '40'] },
+    { id: 'c', matiere: 'maths', fait: 'Une centaine contient 10 dizaines.', reponse: '10', variantes: [], confusions: ['100', '1'] },
+    { id: 'e', matiere: 'maths', fait: '1,50 € correspond à 150 centimes.', reponse: '150 centimes', variantes: [], confusions: ['105', '50'] },
+    { id: 'u', matiere: 'maths', fait: '50 centimes correspondent à 0,5 €.', reponse: '0,5 €', variantes: [], confusions: ['5', '0,05'] },
+    { id: 'g', matiere: 'maths', fait: '1 g correspond à 1000 mg.', reponse: '1000 mg', variantes: [], confusions: ['100', '0.001'] },
+    { id: 't', matiere: 'maths', fait: '2 t correspondent à 2000 kg.', reponse: '2000 kg', variantes: [], confusions: ['200', '1000'] }] };
+  const ref6 = await page.evaluate(ref => window.__referentiel.ecarts(['T|Nombres|x|maths|🔢|➗',
+    'Q|Écris 1/4 en nombre décimal.|0,4|0,25', 'Q|Combien vaut 1/4 de 100 ?|4|25', 'Q|Combien vaut 1/4 de 20 ?|5|4', 'Q|Combien de minutes dans 1/4 h ?|15|25',
+    'Q|Dans 3 742, que vaut le chiffre des centaines ?|7|700', 'Q|Dans 3 742, quel est le chiffre des centaines ?|7|700', 'Q|Combien de dizaines dans une centaine ?|100|10',
+    'Q|Combien de centimes dans 1 € 50 ?|105|150', 'Q|Combien d\'euros font 50 centimes ?|5|0,5', 'Q|Combien de centimes font 50 € ?|5|5000',
+    'Q|Combien de mg dans 1 g ?|100|1000', 'Q|Combien de grammes dans 1 mg ?|0,001|1000', 'Q|Combien de kilogrammes dans 2 t ?|200|2000'].join('\n'), ref).map(x => x.i), REF6);
+  ok(ref6.join() === '1,2,5,7,8,9,11,13', 'référentiel : fraction seule (1/4 = 0,25) ≠ 1/4 de 100 ≠ 1/4 de 20 ≠ 1/4 h, valeur du chiffre (700) ≠ chiffre (7), « contient » ignoré, 1 € 50 = 1,50 €, 50 € ≠ 50 centimes, 1 g → mg ≠ 1 mg → g, kilogrammes = kg — ' + JSON.stringify(ref6));
   const manque = await page.evaluate(() => window.__notionsSansQuestion('# Sujet : le futur\n# Notions : terminaisons du futur ; verbes irréguliers (être, avoir) ; I am ; le conditionnel présent\nT|Le futur|x|francais|📖|🔮\nQ|Futur : je … (chanter)|chanterai|chantrai|chanterais|Terminaison -ai.\nG|Nous [serons] contents. (être, futur)|Être est irrégulier.'));
   ok(JSON.stringify(manque) === '["le conditionnel présent"]', 'notions sans question repérées sans IA (mots-clés) ; notion sans mot de 4 lettres non jugée — ' + JSON.stringify(manque));
   // contre-vérification à l'aveugle : QCM et V/F sans la bonne réponse ; son, image, schéma non envoyés
