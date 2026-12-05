@@ -1604,7 +1604,7 @@ function svgPropre_(source) {
     if (fin) { const k = pile.lastIndexOf(nom); if (k >= 0) { while (pile.length > k) sortie.push('</' + pile.pop() + '>'); } continue; }
     n++;
     const attrs = [];
-    String(m[3]).replace(/([a-zA-Z-]+)\s*=\s*("([^"]*)"|'([^']*)')/g, (t, a, b, v1, v2) => {
+    String(m[3]).replace(/([a-zA-Z][a-zA-Z0-9-]*)\s*=\s*("([^"]*)"|'([^']*)')/g, (t, a, b, v1, v2) => {
       const nomA = a.toLowerCase(), v = (v1 != null ? v1 : v2).slice(0, 2000);
       if (SVG_ATTRS_.indexOf(nomA) < 0 || /url\s*\(|javascript|expression|[<>&]/i.test(v)) return '';
       if (nomA === 'id') { if (!/^[\w-]{1,30}$/.test(v) || zones.indexOf(v) >= 0) return ''; zones.push(v); }

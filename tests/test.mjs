@@ -560,6 +560,8 @@ try {
     const img = await ev(`(() => { const r = svgPropre_(${JSON.stringify(f2)}); const mal = svgPropre_('<svg viewBox="0 0 10 10"><image href="https://exemple.fr/x.webp" width="5" height="5"/><circle id="a" cx="1" cy="1" r="1"/></svg>'); return [!!r && r.svg.indexOf('<image href="https://leian.github.io/UNIVERSALQUIZ/illustrations/parthenon.webp"') >= 0, !!r && r.zones.indexOf('naos') >= 0, !!mal && mal.svg.indexOf('exemple.fr') >= 0]; })()`);
     ok(L2.filter(l => /^F\|p\|<svg/.test(l)).length === 1 && L2.filter(l => /^Z\|/.test(l)).length === 1 && L2.filter(l => /^E\|/.test(l)).length === 1 && img.r && img.r[0] && img.r[1] && img.r[2] === false,
       'illustré : schéma-image (photo hébergée + zones cliquables) accepté par le serveur, adresse étrangère refusée — ' + JSON.stringify(img.r));
+    const traits = await ev(`svgPropre_('<svg viewBox="0 0 100 100"><line id="d2" x1="10" y1="20" x2="90" y2="80" stroke="#000" stroke-width="3"/></svg>').svg`);
+    ok(/x1="10" y1="20" x2="90" y2="80"/.test(traits.r || ''), 'illustré : les traits d\'un schéma gardent leurs coordonnées x1 y1 x2 y2 (droites visibles et touchables) — ' + traits.r);
     const cree = await ev(`(() => { const d = lireFormatLignes_(${JSON.stringify(il.t)}); return [d.questions.filter(q => q.svg).length, Object.keys(d.schemas).length]; })()`);
     ok(cree.r && cree.r[0] === 2 && cree.r[1] === 1, 'illustré : le serveur lit le schéma de la bibliothèque (Z + E) — ' + JSON.stringify(cree.r));
   }
