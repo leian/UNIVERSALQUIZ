@@ -74,8 +74,8 @@ export function corriger(f, entree) {
     case 'souple': return bonnes.some(b => souple(b) === souple(entree));
     case 'numerique': {
       const e = nombreStrict(entree); if (!e) return false;
-      const u = String(f.unite || '').toLowerCase();
-      return bonnes.some(b => { const n = nombreStrict(b); return n && Math.abs(n.v - e.v) < 1e-9 && (!e.u || e.u.toLowerCase() === (n.u || u).toLowerCase()); });
+      const U = x => String(x || '').toLowerCase().replace(/²/g, '2').replace(/³/g, '3').replace(/\s+/g, '');
+      return bonnes.some(b => { const n = nombreStrict(b); return n && Math.abs(n.v - e.v) < 1e-9 && (!e.u || U(e.u) === U(n.u || f.unite)); });
     }
   }
   return null;
