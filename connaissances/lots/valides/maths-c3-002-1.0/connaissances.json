@@ -1,0 +1,595 @@
+[
+  {
+    "id": "maths-c3-rectangle-perimetre",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "6e"
+    ],
+    "notion_id": "perimetre-aire",
+    "notion": "Périmètres et aires",
+    "fait": "Le périmètre d’un rectangle vaut deux fois la somme de sa longueur et de sa largeur.",
+    "contexte": "L et l désignent respectivement la longueur et la largeur, distinctes dans la notation. Donner une formule avec ces lettres.",
+    "exceptions": [],
+    "reponse": "2 × (L + l)",
+    "variantes": [
+      "2*(L+l)",
+      "2(L+l)",
+      "2 × L + 2 × l",
+      "2*L+2*l",
+      "2L+2l",
+      "2 × (l + L)",
+      "2(l+L)",
+      "2*(l+L)",
+      "2l+2L",
+      "L+l+L+l"
+    ],
+    "confusions": [
+      {
+        "texte": "2 × L + l",
+        "raison": "La largeur n’est comptée qu’une fois au lieu de deux."
+      },
+      {
+        "texte": "L × l",
+        "raison": "Cette multiplication calcule l’aire, pas le contour."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-c3-2025",
+      "openstax-prealgebra-geo"
+    ],
+    "correction": "variantes-explicites"
+  },
+  {
+    "id": "maths-c3-disque-aire",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "5e"
+    ],
+    "notion_id": "perimetre-aire",
+    "notion": "Périmètres et aires",
+    "fait": "L’aire d’un disque est le produit de π et du carré de son rayon.",
+    "contexte": "R ou r désigne le rayon. Donner une formule littérale de l’aire.",
+    "exceptions": [],
+    "reponse": "π × R × R",
+    "variantes": [
+      "πr²",
+      "πR²",
+      "π*r^2",
+      "π*R^2",
+      "pi*r*r",
+      "pi*R*R",
+      "π × r × r",
+      "pi*r^2",
+      "pi*R^2",
+      "πr^2"
+    ],
+    "confusions": [
+      {
+        "texte": "π × R",
+        "raison": "Le rayon doit être multiplié par lui-même."
+      },
+      {
+        "texte": "2πr",
+        "raison": "Cette expression calcule le périmètre, pas l’aire."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-c4-2026",
+      "openstax-prealgebra-geo"
+    ],
+    "correction": "variantes-explicites"
+  },
+  {
+    "id": "maths-c3-rectangle-perimetre-5-3",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "perimetre-aire",
+    "notion": "Périmètres et aires",
+    "fait": "Un rectangle de 5 cm sur 3 cm a un périmètre de 16 cm.",
+    "contexte": "Calculer le périmètre d’un rectangle de longueur 5 cm et de largeur 3 cm, en cm. π est inutile.",
+    "exceptions": [],
+    "reponse": "16",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "8",
+        "raison": "Seuls deux côtés sont additionnés : 5 + 3."
+      },
+      {
+        "texte": "15",
+        "raison": "5 × 3 donne l’aire et non le périmètre."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-c3-2025",
+      "openstax-prealgebra-geo"
+    ],
+    "correction": "numerique",
+    "unite": "cm"
+  },
+  {
+    "id": "maths-c3-carre-aire-4",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "perimetre-aire",
+    "notion": "Périmètres et aires",
+    "fait": "Un carré de côté 4 cm couvre 16 cm².",
+    "contexte": "Calculer l’aire d’un carré de côté 4 cm, en cm². π est inutile.",
+    "exceptions": [],
+    "reponse": "16",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "8",
+        "raison": "Deux côtés sont additionnés au lieu de multiplier 4 par 4."
+      },
+      {
+        "texte": "4",
+        "raison": "La longueur du côté est donnée au lieu de l’aire."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-c3-2025",
+      "openstax-prealgebra-geo"
+    ],
+    "correction": "numerique",
+    "unite": "cm2"
+  },
+  {
+    "id": "maths-c3-disque-aire-rayon-10",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "5e"
+    ],
+    "notion_id": "perimetre-aire",
+    "notion": "Périmètres et aires",
+    "fait": "Avec π approché par 3,14, un disque de rayon 10 cm a une aire de 314 cm².",
+    "contexte": "Calculer l’aire en cm² d’un disque de rayon 10 cm en prenant π = 3,14.",
+    "exceptions": [],
+    "reponse": "314",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "31,4",
+        "raison": "Le rayon n’a pas été mis au carré : 3,14 × 10."
+      },
+      {
+        "texte": "62,8",
+        "raison": "Le périmètre a été calculé : 2 × 3,14 × 10."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-c4-2026",
+      "openstax-prealgebra-geo"
+    ],
+    "correction": "numerique",
+    "unite": "cm2"
+  },
+  {
+    "id": "maths-c3-rectangle-aire-7-3",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "perimetre-aire",
+    "notion": "Périmètres et aires",
+    "fait": "Un rectangle de 7 cm sur 3 cm couvre 21 cm².",
+    "contexte": "Calculer l’aire d’un rectangle de longueur 7 cm et largeur 3 cm, en cm². π est inutile.",
+    "exceptions": [],
+    "reponse": "21",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "20",
+        "raison": "Le périmètre 2 × (7 + 3) a été calculé."
+      },
+      {
+        "texte": "10",
+        "raison": "Les deux dimensions ont été additionnées au lieu d’être multipliées."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-c3-2025",
+      "openstax-prealgebra-geo"
+    ],
+    "correction": "numerique",
+    "unite": "cm2"
+  },
+  {
+    "id": "maths-c3-carre-perimetre-6",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "perimetre-aire",
+    "notion": "Périmètres et aires",
+    "fait": "Un carré de côté 6 cm a un périmètre de 24 cm.",
+    "contexte": "Calculer le périmètre en cm d’un carré de côté 6 cm. π est inutile.",
+    "exceptions": [],
+    "reponse": "24",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "36",
+        "raison": "Le carré de 6 donne l’aire, pas le périmètre."
+      },
+      {
+        "texte": "12",
+        "raison": "Deux côtés seulement ont été comptés."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-c3-2025",
+      "openstax-prealgebra-geo"
+    ],
+    "correction": "numerique",
+    "unite": "cm"
+  },
+  {
+    "id": "maths-c3-cercle-perimetre-rayon-5",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "6e"
+    ],
+    "notion_id": "perimetre-aire",
+    "notion": "Périmètres et aires",
+    "fait": "Avec π approché par 3,14, un cercle de rayon 5 cm a une longueur de 31,4 cm.",
+    "contexte": "Calculer le périmètre en cm d’un cercle de rayon 5 cm en prenant π = 3,14.",
+    "exceptions": [],
+    "reponse": "31,4",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "15,7",
+        "raison": "Le facteur 2 manque : π × rayon au lieu de π × diamètre."
+      },
+      {
+        "texte": "78,5",
+        "raison": "Le calcul π × 5 × 5 donne l’aire du disque."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-c3-2025",
+      "openstax-prealgebra-geo"
+    ],
+    "correction": "numerique",
+    "unite": "cm"
+  },
+  {
+    "id": "maths-c3-aire-m2-dm2",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "perimetre-aire",
+    "notion": "Périmètres et aires",
+    "fait": "Un m² équivaut à 100 dm².",
+    "contexte": "Convertir 1 m² en dm². Donner la valeur dans l’unité demandée.",
+    "exceptions": [],
+    "reponse": "100",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "10",
+        "raison": "Le facteur de longueur 10 est utilisé au lieu du facteur d’aire 10 × 10."
+      },
+      {
+        "texte": "1000",
+        "raison": "Le facteur 10 × 10 × 10 correspond à une conversion de volume, pas d’aire."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-c3-2025"
+    ],
+    "correction": "numerique",
+    "unite": "dm2"
+  },
+  {
+    "id": "maths-c3-aire-dm2-cm2",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "perimetre-aire",
+    "notion": "Périmètres et aires",
+    "fait": "Un dm² équivaut à 100 cm².",
+    "contexte": "Convertir 1 dm² en cm². Donner la valeur dans l’unité demandée.",
+    "exceptions": [],
+    "reponse": "100",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "10",
+        "raison": "Le facteur de longueur 10 est utilisé au lieu du facteur d’aire 10 × 10."
+      },
+      {
+        "texte": "1000",
+        "raison": "Le facteur 10 × 10 × 10 correspond à une conversion de volume, pas d’aire."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-c3-2025"
+    ],
+    "correction": "numerique",
+    "unite": "cm2"
+  },
+  {
+    "id": "maths-c3-aire-cm2-mm2",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "6e"
+    ],
+    "notion_id": "perimetre-aire",
+    "notion": "Périmètres et aires",
+    "fait": "Un cm² équivaut à 100 mm².",
+    "contexte": "Convertir 1 cm² en mm². Donner la valeur dans l’unité demandée.",
+    "exceptions": [],
+    "reponse": "100",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "10",
+        "raison": "Le facteur de longueur 10 est utilisé au lieu du facteur d’aire 10 × 10."
+      },
+      {
+        "texte": "1000",
+        "raison": "Le facteur 10 × 10 × 10 correspond à une conversion de volume, pas d’aire."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-c3-2025"
+    ],
+    "correction": "numerique",
+    "unite": "mm2"
+  },
+  {
+    "id": "maths-c3-carre-perimetre",
+    "version": 2,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "6e"
+    ],
+    "notion_id": "perimetre-aire",
+    "notion": "Périmètres et aires",
+    "fait": "Le périmètre d’un carré est quatre fois la longueur de son côté.",
+    "contexte": "c ou C désigne la longueur du côté du carré. Donner une formule du périmètre.",
+    "exceptions": [],
+    "reponse": "4 × c",
+    "variantes": [
+      "4c",
+      "4C",
+      "4 × C",
+      "4*c",
+      "4*C",
+      "4×c",
+      "4×C",
+      "c × 4",
+      "C × 4",
+      "c+c+c+c"
+    ],
+    "confusions": [
+      {
+        "texte": "c²",
+        "raison": "Le côté au carré donne l’aire, pas le périmètre."
+      },
+      {
+        "texte": "2c",
+        "raison": "Deux côtés seulement sont comptés."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-c3-2025",
+      "openstax-prealgebra-geo"
+    ],
+    "correction": "variantes-explicites"
+  },
+  {
+    "id": "maths-c3-carre-aire",
+    "version": 2,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "6e"
+    ],
+    "notion_id": "perimetre-aire",
+    "notion": "Périmètres et aires",
+    "fait": "L’aire d’un carré est le produit de la longueur de son côté par elle-même.",
+    "contexte": "c ou C désigne le côté du carré. Donner une formule de son aire.",
+    "exceptions": [],
+    "reponse": "c × c",
+    "variantes": [
+      "C × C",
+      "c²",
+      "C²",
+      "c*c",
+      "C*C",
+      "c^2",
+      "C^2",
+      "c×c",
+      "C×C",
+      "cc"
+    ],
+    "confusions": [
+      {
+        "texte": "4c",
+        "raison": "Le contour du carré est calculé au lieu de sa surface."
+      },
+      {
+        "texte": "2c",
+        "raison": "Le côté est doublé au lieu d’être multiplié par lui-même."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-c3-2025",
+      "openstax-prealgebra-geo"
+    ],
+    "correction": "variantes-explicites"
+  },
+  {
+    "id": "maths-c3-rectangle-aire",
+    "version": 2,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "6e"
+    ],
+    "notion_id": "perimetre-aire",
+    "notion": "Périmètres et aires",
+    "fait": "L’aire d’un rectangle est le produit de sa longueur et de sa largeur.",
+    "contexte": "L désigne la longueur et l la largeur. Garder ces deux lettres distinctes dans la formule.",
+    "exceptions": [],
+    "reponse": "L × l",
+    "variantes": [
+      "L*l",
+      "Ll",
+      "lL",
+      "l × L",
+      "l*L",
+      "L×l",
+      "l×L"
+    ],
+    "confusions": [
+      {
+        "texte": "2(L+l)",
+        "raison": "Cette formule calcule le périmètre et non l’aire."
+      },
+      {
+        "texte": "L+l",
+        "raison": "Les dimensions sont additionnées au lieu d’être multipliées."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-c3-2025",
+      "openstax-prealgebra-geo"
+    ],
+    "correction": "variantes-explicites"
+  },
+  {
+    "id": "maths-c3-cercle-perimetre",
+    "version": 2,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "6e"
+    ],
+    "notion_id": "perimetre-aire",
+    "notion": "Périmètres et aires",
+    "fait": "La longueur d’un cercle vaut π fois son diamètre, ou deux fois π fois son rayon.",
+    "contexte": "R ou r désigne le rayon et D ou d le diamètre. Donner une formule du périmètre.",
+    "exceptions": [],
+    "reponse": "2 × π × R",
+    "variantes": [
+      "2πr",
+      "2πR",
+      "2*pi*r",
+      "2*pi*R",
+      "2 × π × r",
+      "π × d",
+      "π × D",
+      "πd",
+      "πD",
+      "pi*d"
+    ],
+    "confusions": [
+      {
+        "texte": "πr",
+        "raison": "Le rayon est utilisé à la place du diamètre sans le facteur 2."
+      },
+      {
+        "texte": "πr²",
+        "raison": "Cette expression calcule l’aire du disque."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-c3-2025",
+      "openstax-prealgebra-geo"
+    ],
+    "correction": "variantes-explicites"
+  }
+]

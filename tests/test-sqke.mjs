@@ -76,7 +76,8 @@ ok(/manifest\.status doit valoir « validated »/.test(a(essai(null, { mode: 'va
 // index : lots validés recontrôlés, sortie stable ; l'outil n'écrit jamais dans valides/
 const i1 = construireIndex(), i2 = construireIndex();
 ok(JSON.stringify(i1) === JSON.stringify(i2) && i1.erreurs.length === 0, 'index déterministe, lots validés recontrôlés sans erreur (' + i1.idx.lots.length + ' lot validé)');
-ok(i1.ref.faits.length === i1.idx.lots.reduce((n, l) => n + l.faits, 0) && i1.ref.faits.every(f => f.reponse && !('version' in f)), 'référentiel publié : un fait par connaissance validée (' + i1.ref.faits.length + ')');
+const idsPub = new Set(Object.values(i1.idx.notions).flatMap(m => Object.values(m).flatMap(n => n.ids)));
+ok(i1.ref.faits.length === idsPub.size && new Set(i1.ref.faits.map(f => f.id)).size === idsPub.size && i1.ref.faits.every(f => f.reponse && !('version' in f)), 'référentiel publié : un fait par connaissance validée, version la plus haute seulement (' + idsPub.size + ' ids, ' + i1.ref.faits.length + ')');
 const code = readFileSync(join(ICI, '..', 'outils', 'sqke.mjs'), 'utf8');
 ok(!/'valides'[^\n]*(copyFileSync|writeFileSync|mkdirSync)/.test(code) && /lots', 'candidats', r\.lot/.test(code), 'import en zone candidate seulement, jamais de publication automatique');
 

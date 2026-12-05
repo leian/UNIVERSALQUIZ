@@ -1,0 +1,1154 @@
+[
+  {
+    "id": "maths-c3-rectangle-perimetre-v1-t01",
+    "connaissance_id": "maths-c3-rectangle-perimetre",
+    "type": "reponse",
+    "entree": "2 × (L + l)",
+    "attendu": "accepter",
+    "note": "Réponse exacte ou écriture équivalente explicitement autorisée."
+  },
+  {
+    "id": "maths-c3-rectangle-perimetre-v1-t02",
+    "connaissance_id": "maths-c3-rectangle-perimetre",
+    "type": "reponse",
+    "entree": "2*(L+l)",
+    "attendu": "accepter",
+    "note": "Réponse exacte ou écriture équivalente explicitement autorisée."
+  },
+  {
+    "id": "maths-c3-rectangle-perimetre-v1-t03",
+    "connaissance_id": "maths-c3-rectangle-perimetre",
+    "type": "reponse",
+    "entree": "2(L+l)",
+    "attendu": "accepter",
+    "note": "Réponse exacte ou écriture équivalente explicitement autorisée."
+  },
+  {
+    "id": "maths-c3-rectangle-perimetre-v1-t04",
+    "connaissance_id": "maths-c3-rectangle-perimetre",
+    "type": "reponse",
+    "entree": "2 × L + 2 × l",
+    "attendu": "accepter",
+    "note": "Réponse exacte ou écriture équivalente explicitement autorisée."
+  },
+  {
+    "id": "maths-c3-rectangle-perimetre-v1-t05",
+    "connaissance_id": "maths-c3-rectangle-perimetre",
+    "type": "reponse",
+    "entree": "2*L+2*l",
+    "attendu": "accepter",
+    "note": "Réponse exacte ou écriture équivalente explicitement autorisée."
+  },
+  {
+    "id": "maths-c3-rectangle-perimetre-v1-t06",
+    "connaissance_id": "maths-c3-rectangle-perimetre",
+    "type": "reponse",
+    "entree": "2L+2l",
+    "attendu": "accepter",
+    "note": "Réponse exacte ou écriture équivalente explicitement autorisée."
+  },
+  {
+    "id": "maths-c3-rectangle-perimetre-v1-t07",
+    "connaissance_id": "maths-c3-rectangle-perimetre",
+    "type": "reponse",
+    "entree": "2 × (l + L)",
+    "attendu": "accepter",
+    "note": "Réponse exacte ou écriture équivalente explicitement autorisée."
+  },
+  {
+    "id": "maths-c3-rectangle-perimetre-v1-t08",
+    "connaissance_id": "maths-c3-rectangle-perimetre",
+    "type": "reponse",
+    "entree": "2(l+L)",
+    "attendu": "accepter",
+    "note": "Réponse exacte ou écriture équivalente explicitement autorisée."
+  },
+  {
+    "id": "maths-c3-rectangle-perimetre-v1-t09",
+    "connaissance_id": "maths-c3-rectangle-perimetre",
+    "type": "reponse",
+    "entree": "2*(l+L)",
+    "attendu": "accepter",
+    "note": "Réponse exacte ou écriture équivalente explicitement autorisée."
+  },
+  {
+    "id": "maths-c3-rectangle-perimetre-v1-t10",
+    "connaissance_id": "maths-c3-rectangle-perimetre",
+    "type": "reponse",
+    "entree": "2l+2L",
+    "attendu": "accepter",
+    "note": "Réponse exacte ou écriture équivalente explicitement autorisée."
+  },
+  {
+    "id": "maths-c3-rectangle-perimetre-v1-t11",
+    "connaissance_id": "maths-c3-rectangle-perimetre",
+    "type": "reponse",
+    "entree": "L+l+L+l",
+    "attendu": "accepter",
+    "note": "Réponse exacte ou écriture équivalente explicitement autorisée."
+  },
+  {
+    "id": "maths-c3-rectangle-perimetre-v1-t12",
+    "connaissance_id": "maths-c3-rectangle-perimetre",
+    "type": "reponse",
+    "entree": "2 × L + l",
+    "attendu": "refuser",
+    "note": "La largeur n’est comptée qu’une fois au lieu de deux."
+  },
+  {
+    "id": "maths-c3-rectangle-perimetre-v1-t13",
+    "connaissance_id": "maths-c3-rectangle-perimetre",
+    "type": "reponse",
+    "entree": "L × l",
+    "attendu": "refuser",
+    "note": "Cette multiplication calcule l’aire, pas le contour."
+  },
+  {
+    "id": "maths-c3-disque-aire-v1-t01",
+    "connaissance_id": "maths-c3-disque-aire",
+    "type": "reponse",
+    "entree": "π × R × R",
+    "attendu": "accepter",
+    "note": "Réponse exacte ou écriture équivalente explicitement autorisée."
+  },
+  {
+    "id": "maths-c3-disque-aire-v1-t02",
+    "connaissance_id": "maths-c3-disque-aire",
+    "type": "reponse",
+    "entree": "πr²",
+    "attendu": "accepter",
+    "note": "Réponse exacte ou écriture équivalente explicitement autorisée."
+  },
+  {
+    "id": "maths-c3-disque-aire-v1-t03",
+    "connaissance_id": "maths-c3-disque-aire",
+    "type": "reponse",
+    "entree": "πR²",
+    "attendu": "accepter",
+    "note": "Réponse exacte ou écriture équivalente explicitement autorisée."
+  },
+  {
+    "id": "maths-c3-disque-aire-v1-t04",
+    "connaissance_id": "maths-c3-disque-aire",
+    "type": "reponse",
+    "entree": "π*r^2",
+    "attendu": "accepter",
+    "note": "Réponse exacte ou écriture équivalente explicitement autorisée."
+  },
+  {
+    "id": "maths-c3-disque-aire-v1-t05",
+    "connaissance_id": "maths-c3-disque-aire",
+    "type": "reponse",
+    "entree": "π*R^2",
+    "attendu": "accepter",
+    "note": "Réponse exacte ou écriture équivalente explicitement autorisée."
+  },
+  {
+    "id": "maths-c3-disque-aire-v1-t06",
+    "connaissance_id": "maths-c3-disque-aire",
+    "type": "reponse",
+    "entree": "pi*r*r",
+    "attendu": "accepter",
+    "note": "Réponse exacte ou écriture équivalente explicitement autorisée."
+  },
+  {
+    "id": "maths-c3-disque-aire-v1-t07",
+    "connaissance_id": "maths-c3-disque-aire",
+    "type": "reponse",
+    "entree": "pi*R*R",
+    "attendu": "accepter",
+    "note": "Réponse exacte ou écriture équivalente explicitement autorisée."
+  },
+  {
+    "id": "maths-c3-disque-aire-v1-t08",
+    "connaissance_id": "maths-c3-disque-aire",
+    "type": "reponse",
+    "entree": "π × r × r",
+    "attendu": "accepter",
+    "note": "Réponse exacte ou écriture équivalente explicitement autorisée."
+  },
+  {
+    "id": "maths-c3-disque-aire-v1-t09",
+    "connaissance_id": "maths-c3-disque-aire",
+    "type": "reponse",
+    "entree": "pi*r^2",
+    "attendu": "accepter",
+    "note": "Réponse exacte ou écriture équivalente explicitement autorisée."
+  },
+  {
+    "id": "maths-c3-disque-aire-v1-t10",
+    "connaissance_id": "maths-c3-disque-aire",
+    "type": "reponse",
+    "entree": "pi*R^2",
+    "attendu": "accepter",
+    "note": "Réponse exacte ou écriture équivalente explicitement autorisée."
+  },
+  {
+    "id": "maths-c3-disque-aire-v1-t11",
+    "connaissance_id": "maths-c3-disque-aire",
+    "type": "reponse",
+    "entree": "πr^2",
+    "attendu": "accepter",
+    "note": "Réponse exacte ou écriture équivalente explicitement autorisée."
+  },
+  {
+    "id": "maths-c3-disque-aire-v1-t12",
+    "connaissance_id": "maths-c3-disque-aire",
+    "type": "reponse",
+    "entree": "π × R",
+    "attendu": "refuser",
+    "note": "Le rayon doit être multiplié par lui-même."
+  },
+  {
+    "id": "maths-c3-disque-aire-v1-t13",
+    "connaissance_id": "maths-c3-disque-aire",
+    "type": "reponse",
+    "entree": "2πr",
+    "attendu": "refuser",
+    "note": "Cette expression calcule le périmètre, pas l’aire."
+  },
+  {
+    "id": "maths-c3-rectangle-perimetre-5-3-v1-t01",
+    "connaissance_id": "maths-c3-rectangle-perimetre-5-3",
+    "type": "reponse",
+    "entree": "16",
+    "attendu": "accepter",
+    "note": "Réponse exacte ou écriture équivalente explicitement autorisée."
+  },
+  {
+    "id": "maths-c3-rectangle-perimetre-5-3-v1-t02",
+    "connaissance_id": "maths-c3-rectangle-perimetre-5-3",
+    "type": "reponse",
+    "entree": "8",
+    "attendu": "refuser",
+    "note": "Seuls deux côtés sont additionnés : 5 + 3."
+  },
+  {
+    "id": "maths-c3-rectangle-perimetre-5-3-v1-t03",
+    "connaissance_id": "maths-c3-rectangle-perimetre-5-3",
+    "type": "reponse",
+    "entree": "15",
+    "attendu": "refuser",
+    "note": "5 × 3 donne l’aire et non le périmètre."
+  },
+  {
+    "id": "maths-c3-rectangle-perimetre-5-3-v1-t04",
+    "connaissance_id": "maths-c3-rectangle-perimetre-5-3",
+    "type": "reponse",
+    "entree": "16 cm",
+    "attendu": "accepter",
+    "note": "Même valeur dans l’unité demandée."
+  },
+  {
+    "id": "maths-c3-rectangle-perimetre-5-3-v1-t05",
+    "connaissance_id": "maths-c3-rectangle-perimetre-5-3",
+    "type": "reponse",
+    "entree": "16,0",
+    "attendu": "accepter",
+    "note": "Même valeur dans l’unité demandée."
+  },
+  {
+    "id": "maths-c3-rectangle-perimetre-5-3-v1-t06",
+    "connaissance_id": "maths-c3-rectangle-perimetre-5-3",
+    "type": "reponse",
+    "entree": "16 kg",
+    "attendu": "refuser",
+    "note": "Une masse ne correspond pas à la grandeur géométrique demandée."
+  },
+  {
+    "id": "maths-c3-rectangle-perimetre-5-3-v1-t07",
+    "connaissance_id": "maths-c3-rectangle-perimetre-5-3",
+    "type": "reponse",
+    "entree": "16abc",
+    "attendu": "refuser",
+    "note": "Suffixe non numérique et unité inconnue."
+  },
+  {
+    "id": "maths-c3-carre-aire-4-v1-t01",
+    "connaissance_id": "maths-c3-carre-aire-4",
+    "type": "reponse",
+    "entree": "16",
+    "attendu": "accepter",
+    "note": "Réponse exacte ou écriture équivalente explicitement autorisée."
+  },
+  {
+    "id": "maths-c3-carre-aire-4-v1-t02",
+    "connaissance_id": "maths-c3-carre-aire-4",
+    "type": "reponse",
+    "entree": "8",
+    "attendu": "refuser",
+    "note": "Deux côtés sont additionnés au lieu de multiplier 4 par 4."
+  },
+  {
+    "id": "maths-c3-carre-aire-4-v1-t03",
+    "connaissance_id": "maths-c3-carre-aire-4",
+    "type": "reponse",
+    "entree": "4",
+    "attendu": "refuser",
+    "note": "La longueur du côté est donnée au lieu de l’aire."
+  },
+  {
+    "id": "maths-c3-carre-aire-4-v1-t04",
+    "connaissance_id": "maths-c3-carre-aire-4",
+    "type": "reponse",
+    "entree": "16 cm2",
+    "attendu": "accepter",
+    "note": "Même valeur dans l’unité demandée."
+  },
+  {
+    "id": "maths-c3-carre-aire-4-v1-t05",
+    "connaissance_id": "maths-c3-carre-aire-4",
+    "type": "reponse",
+    "entree": "16 cm²",
+    "attendu": "accepter",
+    "note": "Même valeur dans l’unité demandée."
+  },
+  {
+    "id": "maths-c3-carre-aire-4-v1-t06",
+    "connaissance_id": "maths-c3-carre-aire-4",
+    "type": "reponse",
+    "entree": "16,0",
+    "attendu": "accepter",
+    "note": "Même valeur dans l’unité demandée."
+  },
+  {
+    "id": "maths-c3-carre-aire-4-v1-t07",
+    "connaissance_id": "maths-c3-carre-aire-4",
+    "type": "reponse",
+    "entree": "16 kg",
+    "attendu": "refuser",
+    "note": "Une masse ne correspond pas à la grandeur géométrique demandée."
+  },
+  {
+    "id": "maths-c3-carre-aire-4-v1-t08",
+    "connaissance_id": "maths-c3-carre-aire-4",
+    "type": "reponse",
+    "entree": "16abc",
+    "attendu": "refuser",
+    "note": "Suffixe non numérique et unité inconnue."
+  },
+  {
+    "id": "maths-c3-disque-aire-rayon-10-v1-t01",
+    "connaissance_id": "maths-c3-disque-aire-rayon-10",
+    "type": "reponse",
+    "entree": "314",
+    "attendu": "accepter",
+    "note": "Réponse exacte ou écriture équivalente explicitement autorisée."
+  },
+  {
+    "id": "maths-c3-disque-aire-rayon-10-v1-t02",
+    "connaissance_id": "maths-c3-disque-aire-rayon-10",
+    "type": "reponse",
+    "entree": "31,4",
+    "attendu": "refuser",
+    "note": "Le rayon n’a pas été mis au carré : 3,14 × 10."
+  },
+  {
+    "id": "maths-c3-disque-aire-rayon-10-v1-t03",
+    "connaissance_id": "maths-c3-disque-aire-rayon-10",
+    "type": "reponse",
+    "entree": "62,8",
+    "attendu": "refuser",
+    "note": "Le périmètre a été calculé : 2 × 3,14 × 10."
+  },
+  {
+    "id": "maths-c3-disque-aire-rayon-10-v1-t04",
+    "connaissance_id": "maths-c3-disque-aire-rayon-10",
+    "type": "reponse",
+    "entree": "314 cm2",
+    "attendu": "accepter",
+    "note": "Même valeur dans l’unité demandée."
+  },
+  {
+    "id": "maths-c3-disque-aire-rayon-10-v1-t05",
+    "connaissance_id": "maths-c3-disque-aire-rayon-10",
+    "type": "reponse",
+    "entree": "314 cm²",
+    "attendu": "accepter",
+    "note": "Même valeur dans l’unité demandée."
+  },
+  {
+    "id": "maths-c3-disque-aire-rayon-10-v1-t06",
+    "connaissance_id": "maths-c3-disque-aire-rayon-10",
+    "type": "reponse",
+    "entree": "314,0",
+    "attendu": "accepter",
+    "note": "Même valeur dans l’unité demandée."
+  },
+  {
+    "id": "maths-c3-disque-aire-rayon-10-v1-t07",
+    "connaissance_id": "maths-c3-disque-aire-rayon-10",
+    "type": "reponse",
+    "entree": "314 kg",
+    "attendu": "refuser",
+    "note": "Une masse ne correspond pas à la grandeur géométrique demandée."
+  },
+  {
+    "id": "maths-c3-disque-aire-rayon-10-v1-t08",
+    "connaissance_id": "maths-c3-disque-aire-rayon-10",
+    "type": "reponse",
+    "entree": "314abc",
+    "attendu": "refuser",
+    "note": "Suffixe non numérique et unité inconnue."
+  },
+  {
+    "id": "maths-c3-rectangle-aire-7-3-v1-t01",
+    "connaissance_id": "maths-c3-rectangle-aire-7-3",
+    "type": "reponse",
+    "entree": "21",
+    "attendu": "accepter",
+    "note": "Réponse exacte ou écriture équivalente explicitement autorisée."
+  },
+  {
+    "id": "maths-c3-rectangle-aire-7-3-v1-t02",
+    "connaissance_id": "maths-c3-rectangle-aire-7-3",
+    "type": "reponse",
+    "entree": "20",
+    "attendu": "refuser",
+    "note": "Le périmètre 2 × (7 + 3) a été calculé."
+  },
+  {
+    "id": "maths-c3-rectangle-aire-7-3-v1-t03",
+    "connaissance_id": "maths-c3-rectangle-aire-7-3",
+    "type": "reponse",
+    "entree": "10",
+    "attendu": "refuser",
+    "note": "Les deux dimensions ont été additionnées au lieu d’être multipliées."
+  },
+  {
+    "id": "maths-c3-rectangle-aire-7-3-v1-t04",
+    "connaissance_id": "maths-c3-rectangle-aire-7-3",
+    "type": "reponse",
+    "entree": "21 cm2",
+    "attendu": "accepter",
+    "note": "Même valeur dans l’unité demandée."
+  },
+  {
+    "id": "maths-c3-rectangle-aire-7-3-v1-t05",
+    "connaissance_id": "maths-c3-rectangle-aire-7-3",
+    "type": "reponse",
+    "entree": "21 cm²",
+    "attendu": "accepter",
+    "note": "Même valeur dans l’unité demandée."
+  },
+  {
+    "id": "maths-c3-rectangle-aire-7-3-v1-t06",
+    "connaissance_id": "maths-c3-rectangle-aire-7-3",
+    "type": "reponse",
+    "entree": "21,0",
+    "attendu": "accepter",
+    "note": "Même valeur dans l’unité demandée."
+  },
+  {
+    "id": "maths-c3-rectangle-aire-7-3-v1-t07",
+    "connaissance_id": "maths-c3-rectangle-aire-7-3",
+    "type": "reponse",
+    "entree": "21 kg",
+    "attendu": "refuser",
+    "note": "Une masse ne correspond pas à la grandeur géométrique demandée."
+  },
+  {
+    "id": "maths-c3-rectangle-aire-7-3-v1-t08",
+    "connaissance_id": "maths-c3-rectangle-aire-7-3",
+    "type": "reponse",
+    "entree": "21abc",
+    "attendu": "refuser",
+    "note": "Suffixe non numérique et unité inconnue."
+  },
+  {
+    "id": "maths-c3-carre-perimetre-6-v1-t01",
+    "connaissance_id": "maths-c3-carre-perimetre-6",
+    "type": "reponse",
+    "entree": "24",
+    "attendu": "accepter",
+    "note": "Réponse exacte ou écriture équivalente explicitement autorisée."
+  },
+  {
+    "id": "maths-c3-carre-perimetre-6-v1-t02",
+    "connaissance_id": "maths-c3-carre-perimetre-6",
+    "type": "reponse",
+    "entree": "36",
+    "attendu": "refuser",
+    "note": "Le carré de 6 donne l’aire, pas le périmètre."
+  },
+  {
+    "id": "maths-c3-carre-perimetre-6-v1-t03",
+    "connaissance_id": "maths-c3-carre-perimetre-6",
+    "type": "reponse",
+    "entree": "12",
+    "attendu": "refuser",
+    "note": "Deux côtés seulement ont été comptés."
+  },
+  {
+    "id": "maths-c3-carre-perimetre-6-v1-t04",
+    "connaissance_id": "maths-c3-carre-perimetre-6",
+    "type": "reponse",
+    "entree": "24 cm",
+    "attendu": "accepter",
+    "note": "Même valeur dans l’unité demandée."
+  },
+  {
+    "id": "maths-c3-carre-perimetre-6-v1-t05",
+    "connaissance_id": "maths-c3-carre-perimetre-6",
+    "type": "reponse",
+    "entree": "24,0",
+    "attendu": "accepter",
+    "note": "Même valeur dans l’unité demandée."
+  },
+  {
+    "id": "maths-c3-carre-perimetre-6-v1-t06",
+    "connaissance_id": "maths-c3-carre-perimetre-6",
+    "type": "reponse",
+    "entree": "24 kg",
+    "attendu": "refuser",
+    "note": "Une masse ne correspond pas à la grandeur géométrique demandée."
+  },
+  {
+    "id": "maths-c3-carre-perimetre-6-v1-t07",
+    "connaissance_id": "maths-c3-carre-perimetre-6",
+    "type": "reponse",
+    "entree": "24abc",
+    "attendu": "refuser",
+    "note": "Suffixe non numérique et unité inconnue."
+  },
+  {
+    "id": "maths-c3-cercle-perimetre-rayon-5-v1-t01",
+    "connaissance_id": "maths-c3-cercle-perimetre-rayon-5",
+    "type": "reponse",
+    "entree": "31,4",
+    "attendu": "accepter",
+    "note": "Réponse exacte ou écriture équivalente explicitement autorisée."
+  },
+  {
+    "id": "maths-c3-cercle-perimetre-rayon-5-v1-t02",
+    "connaissance_id": "maths-c3-cercle-perimetre-rayon-5",
+    "type": "reponse",
+    "entree": "15,7",
+    "attendu": "refuser",
+    "note": "Le facteur 2 manque : π × rayon au lieu de π × diamètre."
+  },
+  {
+    "id": "maths-c3-cercle-perimetre-rayon-5-v1-t03",
+    "connaissance_id": "maths-c3-cercle-perimetre-rayon-5",
+    "type": "reponse",
+    "entree": "78,5",
+    "attendu": "refuser",
+    "note": "Le calcul π × 5 × 5 donne l’aire du disque."
+  },
+  {
+    "id": "maths-c3-cercle-perimetre-rayon-5-v1-t04",
+    "connaissance_id": "maths-c3-cercle-perimetre-rayon-5",
+    "type": "reponse",
+    "entree": "31,4 cm",
+    "attendu": "accepter",
+    "note": "Même valeur dans l’unité demandée."
+  },
+  {
+    "id": "maths-c3-cercle-perimetre-rayon-5-v1-t05",
+    "connaissance_id": "maths-c3-cercle-perimetre-rayon-5",
+    "type": "reponse",
+    "entree": "31.4",
+    "attendu": "accepter",
+    "note": "Même valeur dans l’unité demandée."
+  },
+  {
+    "id": "maths-c3-cercle-perimetre-rayon-5-v1-t06",
+    "connaissance_id": "maths-c3-cercle-perimetre-rayon-5",
+    "type": "reponse",
+    "entree": "31,4 kg",
+    "attendu": "refuser",
+    "note": "Une masse ne correspond pas à la grandeur géométrique demandée."
+  },
+  {
+    "id": "maths-c3-cercle-perimetre-rayon-5-v1-t07",
+    "connaissance_id": "maths-c3-cercle-perimetre-rayon-5",
+    "type": "reponse",
+    "entree": "31,4abc",
+    "attendu": "refuser",
+    "note": "Suffixe non numérique et unité inconnue."
+  },
+  {
+    "id": "maths-c3-aire-m2-dm2-v1-t01",
+    "connaissance_id": "maths-c3-aire-m2-dm2",
+    "type": "reponse",
+    "entree": "100",
+    "attendu": "accepter",
+    "note": "Réponse exacte ou écriture équivalente explicitement autorisée."
+  },
+  {
+    "id": "maths-c3-aire-m2-dm2-v1-t02",
+    "connaissance_id": "maths-c3-aire-m2-dm2",
+    "type": "reponse",
+    "entree": "10",
+    "attendu": "refuser",
+    "note": "Le facteur de longueur 10 est utilisé au lieu du facteur d’aire 10 × 10."
+  },
+  {
+    "id": "maths-c3-aire-m2-dm2-v1-t03",
+    "connaissance_id": "maths-c3-aire-m2-dm2",
+    "type": "reponse",
+    "entree": "1000",
+    "attendu": "refuser",
+    "note": "Le facteur 10 × 10 × 10 correspond à une conversion de volume, pas d’aire."
+  },
+  {
+    "id": "maths-c3-aire-m2-dm2-v1-t04",
+    "connaissance_id": "maths-c3-aire-m2-dm2",
+    "type": "reponse",
+    "entree": "100 dm2",
+    "attendu": "accepter",
+    "note": "Même valeur dans l’unité demandée."
+  },
+  {
+    "id": "maths-c3-aire-m2-dm2-v1-t05",
+    "connaissance_id": "maths-c3-aire-m2-dm2",
+    "type": "reponse",
+    "entree": "100 dm²",
+    "attendu": "accepter",
+    "note": "Même valeur dans l’unité demandée."
+  },
+  {
+    "id": "maths-c3-aire-m2-dm2-v1-t06",
+    "connaissance_id": "maths-c3-aire-m2-dm2",
+    "type": "reponse",
+    "entree": "100,0",
+    "attendu": "accepter",
+    "note": "Même valeur dans l’unité demandée."
+  },
+  {
+    "id": "maths-c3-aire-m2-dm2-v1-t07",
+    "connaissance_id": "maths-c3-aire-m2-dm2",
+    "type": "reponse",
+    "entree": "100 kg",
+    "attendu": "refuser",
+    "note": "Une masse ne correspond pas à la grandeur géométrique demandée."
+  },
+  {
+    "id": "maths-c3-aire-m2-dm2-v1-t08",
+    "connaissance_id": "maths-c3-aire-m2-dm2",
+    "type": "reponse",
+    "entree": "100abc",
+    "attendu": "refuser",
+    "note": "Suffixe non numérique et unité inconnue."
+  },
+  {
+    "id": "maths-c3-aire-dm2-cm2-v1-t01",
+    "connaissance_id": "maths-c3-aire-dm2-cm2",
+    "type": "reponse",
+    "entree": "100",
+    "attendu": "accepter",
+    "note": "Réponse exacte ou écriture équivalente explicitement autorisée."
+  },
+  {
+    "id": "maths-c3-aire-dm2-cm2-v1-t02",
+    "connaissance_id": "maths-c3-aire-dm2-cm2",
+    "type": "reponse",
+    "entree": "10",
+    "attendu": "refuser",
+    "note": "Le facteur de longueur 10 est utilisé au lieu du facteur d’aire 10 × 10."
+  },
+  {
+    "id": "maths-c3-aire-dm2-cm2-v1-t03",
+    "connaissance_id": "maths-c3-aire-dm2-cm2",
+    "type": "reponse",
+    "entree": "1000",
+    "attendu": "refuser",
+    "note": "Le facteur 10 × 10 × 10 correspond à une conversion de volume, pas d’aire."
+  },
+  {
+    "id": "maths-c3-aire-dm2-cm2-v1-t04",
+    "connaissance_id": "maths-c3-aire-dm2-cm2",
+    "type": "reponse",
+    "entree": "100 cm2",
+    "attendu": "accepter",
+    "note": "Même valeur dans l’unité demandée."
+  },
+  {
+    "id": "maths-c3-aire-dm2-cm2-v1-t05",
+    "connaissance_id": "maths-c3-aire-dm2-cm2",
+    "type": "reponse",
+    "entree": "100 cm²",
+    "attendu": "accepter",
+    "note": "Même valeur dans l’unité demandée."
+  },
+  {
+    "id": "maths-c3-aire-dm2-cm2-v1-t06",
+    "connaissance_id": "maths-c3-aire-dm2-cm2",
+    "type": "reponse",
+    "entree": "100,0",
+    "attendu": "accepter",
+    "note": "Même valeur dans l’unité demandée."
+  },
+  {
+    "id": "maths-c3-aire-dm2-cm2-v1-t07",
+    "connaissance_id": "maths-c3-aire-dm2-cm2",
+    "type": "reponse",
+    "entree": "100 kg",
+    "attendu": "refuser",
+    "note": "Une masse ne correspond pas à la grandeur géométrique demandée."
+  },
+  {
+    "id": "maths-c3-aire-dm2-cm2-v1-t08",
+    "connaissance_id": "maths-c3-aire-dm2-cm2",
+    "type": "reponse",
+    "entree": "100abc",
+    "attendu": "refuser",
+    "note": "Suffixe non numérique et unité inconnue."
+  },
+  {
+    "id": "maths-c3-aire-cm2-mm2-v1-t01",
+    "connaissance_id": "maths-c3-aire-cm2-mm2",
+    "type": "reponse",
+    "entree": "100",
+    "attendu": "accepter",
+    "note": "Réponse exacte ou écriture équivalente explicitement autorisée."
+  },
+  {
+    "id": "maths-c3-aire-cm2-mm2-v1-t02",
+    "connaissance_id": "maths-c3-aire-cm2-mm2",
+    "type": "reponse",
+    "entree": "10",
+    "attendu": "refuser",
+    "note": "Le facteur de longueur 10 est utilisé au lieu du facteur d’aire 10 × 10."
+  },
+  {
+    "id": "maths-c3-aire-cm2-mm2-v1-t03",
+    "connaissance_id": "maths-c3-aire-cm2-mm2",
+    "type": "reponse",
+    "entree": "1000",
+    "attendu": "refuser",
+    "note": "Le facteur 10 × 10 × 10 correspond à une conversion de volume, pas d’aire."
+  },
+  {
+    "id": "maths-c3-aire-cm2-mm2-v1-t04",
+    "connaissance_id": "maths-c3-aire-cm2-mm2",
+    "type": "reponse",
+    "entree": "100 mm2",
+    "attendu": "accepter",
+    "note": "Même valeur dans l’unité demandée."
+  },
+  {
+    "id": "maths-c3-aire-cm2-mm2-v1-t05",
+    "connaissance_id": "maths-c3-aire-cm2-mm2",
+    "type": "reponse",
+    "entree": "100 mm²",
+    "attendu": "accepter",
+    "note": "Même valeur dans l’unité demandée."
+  },
+  {
+    "id": "maths-c3-aire-cm2-mm2-v1-t06",
+    "connaissance_id": "maths-c3-aire-cm2-mm2",
+    "type": "reponse",
+    "entree": "100,0",
+    "attendu": "accepter",
+    "note": "Même valeur dans l’unité demandée."
+  },
+  {
+    "id": "maths-c3-aire-cm2-mm2-v1-t07",
+    "connaissance_id": "maths-c3-aire-cm2-mm2",
+    "type": "reponse",
+    "entree": "100 kg",
+    "attendu": "refuser",
+    "note": "Une masse ne correspond pas à la grandeur géométrique demandée."
+  },
+  {
+    "id": "maths-c3-aire-cm2-mm2-v1-t08",
+    "connaissance_id": "maths-c3-aire-cm2-mm2",
+    "type": "reponse",
+    "entree": "100abc",
+    "attendu": "refuser",
+    "note": "Suffixe non numérique et unité inconnue."
+  },
+  {
+    "id": "maths-c3-carre-perimetre-v2-t01",
+    "connaissance_id": "maths-c3-carre-perimetre",
+    "type": "reponse",
+    "entree": "4 × c",
+    "attendu": "accepter",
+    "note": "Réponse exacte ou écriture équivalente explicitement autorisée."
+  },
+  {
+    "id": "maths-c3-carre-perimetre-v2-t02",
+    "connaissance_id": "maths-c3-carre-perimetre",
+    "type": "reponse",
+    "entree": "4c",
+    "attendu": "accepter",
+    "note": "Réponse exacte ou écriture équivalente explicitement autorisée."
+  },
+  {
+    "id": "maths-c3-carre-perimetre-v2-t03",
+    "connaissance_id": "maths-c3-carre-perimetre",
+    "type": "reponse",
+    "entree": "4C",
+    "attendu": "accepter",
+    "note": "Réponse exacte ou écriture équivalente explicitement autorisée."
+  },
+  {
+    "id": "maths-c3-carre-perimetre-v2-t04",
+    "connaissance_id": "maths-c3-carre-perimetre",
+    "type": "reponse",
+    "entree": "4 × C",
+    "attendu": "accepter",
+    "note": "Réponse exacte ou écriture équivalente explicitement autorisée."
+  },
+  {
+    "id": "maths-c3-carre-perimetre-v2-t05",
+    "connaissance_id": "maths-c3-carre-perimetre",
+    "type": "reponse",
+    "entree": "4*c",
+    "attendu": "accepter",
+    "note": "Réponse exacte ou écriture équivalente explicitement autorisée."
+  },
+  {
+    "id": "maths-c3-carre-perimetre-v2-t06",
+    "connaissance_id": "maths-c3-carre-perimetre",
+    "type": "reponse",
+    "entree": "4*C",
+    "attendu": "accepter",
+    "note": "Réponse exacte ou écriture équivalente explicitement autorisée."
+  },
+  {
+    "id": "maths-c3-carre-perimetre-v2-t07",
+    "connaissance_id": "maths-c3-carre-perimetre",
+    "type": "reponse",
+    "entree": "4×c",
+    "attendu": "accepter",
+    "note": "Réponse exacte ou écriture équivalente explicitement autorisée."
+  },
+  {
+    "id": "maths-c3-carre-perimetre-v2-t08",
+    "connaissance_id": "maths-c3-carre-perimetre",
+    "type": "reponse",
+    "entree": "4×C",
+    "attendu": "accepter",
+    "note": "Réponse exacte ou écriture équivalente explicitement autorisée."
+  },
+  {
+    "id": "maths-c3-carre-perimetre-v2-t09",
+    "connaissance_id": "maths-c3-carre-perimetre",
+    "type": "reponse",
+    "entree": "c × 4",
+    "attendu": "accepter",
+    "note": "Réponse exacte ou écriture équivalente explicitement autorisée."
+  },
+  {
+    "id": "maths-c3-carre-perimetre-v2-t10",
+    "connaissance_id": "maths-c3-carre-perimetre",
+    "type": "reponse",
+    "entree": "C × 4",
+    "attendu": "accepter",
+    "note": "Réponse exacte ou écriture équivalente explicitement autorisée."
+  },
+  {
+    "id": "maths-c3-carre-perimetre-v2-t11",
+    "connaissance_id": "maths-c3-carre-perimetre",
+    "type": "reponse",
+    "entree": "c+c+c+c",
+    "attendu": "accepter",
+    "note": "Réponse exacte ou écriture équivalente explicitement autorisée."
+  },
+  {
+    "id": "maths-c3-carre-perimetre-v2-t12",
+    "connaissance_id": "maths-c3-carre-perimetre",
+    "type": "reponse",
+    "entree": "c²",
+    "attendu": "refuser",
+    "note": "Le côté au carré donne l’aire, pas le périmètre."
+  },
+  {
+    "id": "maths-c3-carre-perimetre-v2-t13",
+    "connaissance_id": "maths-c3-carre-perimetre",
+    "type": "reponse",
+    "entree": "2c",
+    "attendu": "refuser",
+    "note": "Deux côtés seulement sont comptés."
+  },
+  {
+    "id": "maths-c3-carre-aire-v2-t01",
+    "connaissance_id": "maths-c3-carre-aire",
+    "type": "reponse",
+    "entree": "c × c",
+    "attendu": "accepter",
+    "note": "Réponse exacte ou écriture équivalente explicitement autorisée."
+  },
+  {
+    "id": "maths-c3-carre-aire-v2-t02",
+    "connaissance_id": "maths-c3-carre-aire",
+    "type": "reponse",
+    "entree": "C × C",
+    "attendu": "accepter",
+    "note": "Réponse exacte ou écriture équivalente explicitement autorisée."
+  },
+  {
+    "id": "maths-c3-carre-aire-v2-t03",
+    "connaissance_id": "maths-c3-carre-aire",
+    "type": "reponse",
+    "entree": "c²",
+    "attendu": "accepter",
+    "note": "Réponse exacte ou écriture équivalente explicitement autorisée."
+  },
+  {
+    "id": "maths-c3-carre-aire-v2-t04",
+    "connaissance_id": "maths-c3-carre-aire",
+    "type": "reponse",
+    "entree": "C²",
+    "attendu": "accepter",
+    "note": "Réponse exacte ou écriture équivalente explicitement autorisée."
+  },
+  {
+    "id": "maths-c3-carre-aire-v2-t05",
+    "connaissance_id": "maths-c3-carre-aire",
+    "type": "reponse",
+    "entree": "c*c",
+    "attendu": "accepter",
+    "note": "Réponse exacte ou écriture équivalente explicitement autorisée."
+  },
+  {
+    "id": "maths-c3-carre-aire-v2-t06",
+    "connaissance_id": "maths-c3-carre-aire",
+    "type": "reponse",
+    "entree": "C*C",
+    "attendu": "accepter",
+    "note": "Réponse exacte ou écriture équivalente explicitement autorisée."
+  },
+  {
+    "id": "maths-c3-carre-aire-v2-t07",
+    "connaissance_id": "maths-c3-carre-aire",
+    "type": "reponse",
+    "entree": "c^2",
+    "attendu": "accepter",
+    "note": "Réponse exacte ou écriture équivalente explicitement autorisée."
+  },
+  {
+    "id": "maths-c3-carre-aire-v2-t08",
+    "connaissance_id": "maths-c3-carre-aire",
+    "type": "reponse",
+    "entree": "C^2",
+    "attendu": "accepter",
+    "note": "Réponse exacte ou écriture équivalente explicitement autorisée."
+  },
+  {
+    "id": "maths-c3-carre-aire-v2-t09",
+    "connaissance_id": "maths-c3-carre-aire",
+    "type": "reponse",
+    "entree": "c×c",
+    "attendu": "accepter",
+    "note": "Réponse exacte ou écriture équivalente explicitement autorisée."
+  },
+  {
+    "id": "maths-c3-carre-aire-v2-t10",
+    "connaissance_id": "maths-c3-carre-aire",
+    "type": "reponse",
+    "entree": "C×C",
+    "attendu": "accepter",
+    "note": "Réponse exacte ou écriture équivalente explicitement autorisée."
+  },
+  {
+    "id": "maths-c3-carre-aire-v2-t11",
+    "connaissance_id": "maths-c3-carre-aire",
+    "type": "reponse",
+    "entree": "cc",
+    "attendu": "accepter",
+    "note": "Réponse exacte ou écriture équivalente explicitement autorisée."
+  },
+  {
+    "id": "maths-c3-carre-aire-v2-t12",
+    "connaissance_id": "maths-c3-carre-aire",
+    "type": "reponse",
+    "entree": "4c",
+    "attendu": "refuser",
+    "note": "Le contour du carré est calculé au lieu de sa surface."
+  },
+  {
+    "id": "maths-c3-carre-aire-v2-t13",
+    "connaissance_id": "maths-c3-carre-aire",
+    "type": "reponse",
+    "entree": "2c",
+    "attendu": "refuser",
+    "note": "Le côté est doublé au lieu d’être multiplié par lui-même."
+  },
+  {
+    "id": "maths-c3-rectangle-aire-v2-t01",
+    "connaissance_id": "maths-c3-rectangle-aire",
+    "type": "reponse",
+    "entree": "L × l",
+    "attendu": "accepter",
+    "note": "Réponse exacte ou écriture équivalente explicitement autorisée."
+  },
+  {
+    "id": "maths-c3-rectangle-aire-v2-t02",
+    "connaissance_id": "maths-c3-rectangle-aire",
+    "type": "reponse",
+    "entree": "L*l",
+    "attendu": "accepter",
+    "note": "Réponse exacte ou écriture équivalente explicitement autorisée."
+  },
+  {
+    "id": "maths-c3-rectangle-aire-v2-t03",
+    "connaissance_id": "maths-c3-rectangle-aire",
+    "type": "reponse",
+    "entree": "Ll",
+    "attendu": "accepter",
+    "note": "Réponse exacte ou écriture équivalente explicitement autorisée."
+  },
+  {
+    "id": "maths-c3-rectangle-aire-v2-t04",
+    "connaissance_id": "maths-c3-rectangle-aire",
+    "type": "reponse",
+    "entree": "lL",
+    "attendu": "accepter",
+    "note": "Réponse exacte ou écriture équivalente explicitement autorisée."
+  },
+  {
+    "id": "maths-c3-rectangle-aire-v2-t05",
+    "connaissance_id": "maths-c3-rectangle-aire",
+    "type": "reponse",
+    "entree": "l × L",
+    "attendu": "accepter",
+    "note": "Réponse exacte ou écriture équivalente explicitement autorisée."
+  },
+  {
+    "id": "maths-c3-rectangle-aire-v2-t06",
+    "connaissance_id": "maths-c3-rectangle-aire",
+    "type": "reponse",
+    "entree": "l*L",
+    "attendu": "accepter",
+    "note": "Réponse exacte ou écriture équivalente explicitement autorisée."
+  },
+  {
+    "id": "maths-c3-rectangle-aire-v2-t07",
+    "connaissance_id": "maths-c3-rectangle-aire",
+    "type": "reponse",
+    "entree": "L×l",
+    "attendu": "accepter",
+    "note": "Réponse exacte ou écriture équivalente explicitement autorisée."
+  },
+  {
+    "id": "maths-c3-rectangle-aire-v2-t08",
+    "connaissance_id": "maths-c3-rectangle-aire",
+    "type": "reponse",
+    "entree": "l×L",
+    "attendu": "accepter",
+    "note": "Réponse exacte ou écriture équivalente explicitement autorisée."
+  },
+  {
+    "id": "maths-c3-rectangle-aire-v2-t09",
+    "connaissance_id": "maths-c3-rectangle-aire",
+    "type": "reponse",
+    "entree": "2(L+l)",
+    "attendu": "refuser",
+    "note": "Cette formule calcule le périmètre et non l’aire."
+  },
+  {
+    "id": "maths-c3-rectangle-aire-v2-t10",
+    "connaissance_id": "maths-c3-rectangle-aire",
+    "type": "reponse",
+    "entree": "L+l",
+    "attendu": "refuser",
+    "note": "Les dimensions sont additionnées au lieu d’être multipliées."
+  },
+  {
+    "id": "maths-c3-cercle-perimetre-v2-t01",
+    "connaissance_id": "maths-c3-cercle-perimetre",
+    "type": "reponse",
+    "entree": "2 × π × R",
+    "attendu": "accepter",
+    "note": "Réponse exacte ou écriture équivalente explicitement autorisée."
+  },
+  {
+    "id": "maths-c3-cercle-perimetre-v2-t02",
+    "connaissance_id": "maths-c3-cercle-perimetre",
+    "type": "reponse",
+    "entree": "2πr",
+    "attendu": "accepter",
+    "note": "Réponse exacte ou écriture équivalente explicitement autorisée."
+  },
+  {
+    "id": "maths-c3-cercle-perimetre-v2-t03",
+    "connaissance_id": "maths-c3-cercle-perimetre",
+    "type": "reponse",
+    "entree": "2πR",
+    "attendu": "accepter",
+    "note": "Réponse exacte ou écriture équivalente explicitement autorisée."
+  },
+  {
+    "id": "maths-c3-cercle-perimetre-v2-t04",
+    "connaissance_id": "maths-c3-cercle-perimetre",
+    "type": "reponse",
+    "entree": "2*pi*r",
+    "attendu": "accepter",
+    "note": "Réponse exacte ou écriture équivalente explicitement autorisée."
+  },
+  {
+    "id": "maths-c3-cercle-perimetre-v2-t05",
+    "connaissance_id": "maths-c3-cercle-perimetre",
+    "type": "reponse",
+    "entree": "2*pi*R",
+    "attendu": "accepter",
+    "note": "Réponse exacte ou écriture équivalente explicitement autorisée."
+  },
+  {
+    "id": "maths-c3-cercle-perimetre-v2-t06",
+    "connaissance_id": "maths-c3-cercle-perimetre",
+    "type": "reponse",
+    "entree": "2 × π × r",
+    "attendu": "accepter",
+    "note": "Réponse exacte ou écriture équivalente explicitement autorisée."
+  },
+  {
+    "id": "maths-c3-cercle-perimetre-v2-t07",
+    "connaissance_id": "maths-c3-cercle-perimetre",
+    "type": "reponse",
+    "entree": "π × d",
+    "attendu": "accepter",
+    "note": "Réponse exacte ou écriture équivalente explicitement autorisée."
+  },
+  {
+    "id": "maths-c3-cercle-perimetre-v2-t08",
+    "connaissance_id": "maths-c3-cercle-perimetre",
+    "type": "reponse",
+    "entree": "π × D",
+    "attendu": "accepter",
+    "note": "Réponse exacte ou écriture équivalente explicitement autorisée."
+  },
+  {
+    "id": "maths-c3-cercle-perimetre-v2-t09",
+    "connaissance_id": "maths-c3-cercle-perimetre",
+    "type": "reponse",
+    "entree": "πd",
+    "attendu": "accepter",
+    "note": "Réponse exacte ou écriture équivalente explicitement autorisée."
+  },
+  {
+    "id": "maths-c3-cercle-perimetre-v2-t10",
+    "connaissance_id": "maths-c3-cercle-perimetre",
+    "type": "reponse",
+    "entree": "πD",
+    "attendu": "accepter",
+    "note": "Réponse exacte ou écriture équivalente explicitement autorisée."
+  },
+  {
+    "id": "maths-c3-cercle-perimetre-v2-t11",
+    "connaissance_id": "maths-c3-cercle-perimetre",
+    "type": "reponse",
+    "entree": "pi*d",
+    "attendu": "accepter",
+    "note": "Réponse exacte ou écriture équivalente explicitement autorisée."
+  },
+  {
+    "id": "maths-c3-cercle-perimetre-v2-t12",
+    "connaissance_id": "maths-c3-cercle-perimetre",
+    "type": "reponse",
+    "entree": "πr",
+    "attendu": "refuser",
+    "note": "Le rayon est utilisé à la place du diamètre sans le facteur 2."
+  },
+  {
+    "id": "maths-c3-cercle-perimetre-v2-t13",
+    "connaissance_id": "maths-c3-cercle-perimetre",
+    "type": "reponse",
+    "entree": "πr²",
+    "attendu": "refuser",
+    "note": "Cette expression calcule l’aire du disque."
+  }
+]

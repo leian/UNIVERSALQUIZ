@@ -8,6 +8,12 @@
    "version": "1.0",
    "dossier": "maths-c3-001-1.0",
    "faits": 40
+  },
+  {
+   "id": "maths-c3-002",
+   "version": "1.0",
+   "dossier": "maths-c3-002-1.0",
+   "faits": 15
   }
  ],
  "notions": {
@@ -42,7 +48,18 @@
      "maths-c3-carre-perimetre",
      "maths-c3-rectangle-aire",
      "maths-c3-carre-aire",
-     "maths-c3-cercle-perimetre"
+     "maths-c3-cercle-perimetre",
+     "maths-c3-rectangle-perimetre",
+     "maths-c3-disque-aire",
+     "maths-c3-rectangle-perimetre-5-3",
+     "maths-c3-carre-aire-4",
+     "maths-c3-disque-aire-rayon-10",
+     "maths-c3-rectangle-aire-7-3",
+     "maths-c3-carre-perimetre-6",
+     "maths-c3-cercle-perimetre-rayon-5",
+     "maths-c3-aire-m2-dm2",
+     "maths-c3-aire-dm2-cm2",
+     "maths-c3-aire-cm2-mm2"
     ]
    },
    "proportionnalite": {
@@ -85,6 +102,10 @@
   }
  },
  "classes": {
+  "5e": [
+   "maths-c3-disque-aire",
+   "maths-c3-disque-aire-rayon-10"
+  ],
   "6e": [
    "maths-c3-m-cm",
    "maths-c3-m-mm",
@@ -125,7 +146,16 @@
    "maths-c3-carre-perimetre",
    "maths-c3-rectangle-aire",
    "maths-c3-carre-aire",
-   "maths-c3-cercle-perimetre"
+   "maths-c3-cercle-perimetre",
+   "maths-c3-rectangle-perimetre",
+   "maths-c3-rectangle-perimetre-5-3",
+   "maths-c3-carre-aire-4",
+   "maths-c3-rectangle-aire-7-3",
+   "maths-c3-carre-perimetre-6",
+   "maths-c3-cercle-perimetre-rayon-5",
+   "maths-c3-aire-m2-dm2",
+   "maths-c3-aire-dm2-cm2",
+   "maths-c3-aire-cm2-mm2"
   ],
   "CM1": [
    "maths-c3-m-cm",
@@ -144,7 +174,9 @@
    "maths-c3-tableau",
    "maths-c3-retour-unite",
    "maths-c3-double",
-   "maths-c3-somme"
+   "maths-c3-somme",
+   "maths-c3-rectangle-perimetre-5-3",
+   "maths-c3-carre-perimetre-6"
   ],
   "CM2": [
    "maths-c3-m-cm",
@@ -177,7 +209,13 @@
    "maths-c3-somme",
    "maths-c3-carre-perimetre",
    "maths-c3-rectangle-aire",
-   "maths-c3-carre-aire"
+   "maths-c3-carre-aire",
+   "maths-c3-rectangle-perimetre-5-3",
+   "maths-c3-carre-aire-4",
+   "maths-c3-rectangle-aire-7-3",
+   "maths-c3-carre-perimetre-6",
+   "maths-c3-aire-m2-dm2",
+   "maths-c3-aire-dm2-cm2"
   ]
  },
  "sources": {
@@ -197,6 +235,22 @@
    "licence": "non-applicable",
    "lot": "maths-c3-001"
   },
+  "bo-c3-2025": {
+   "titre": "Programme de mathématiques pour le cycle 3, BO du 17 avril 2025",
+   "auteur": "Ministère de l’Éducation nationale",
+   "url": "https://www.education.gouv.fr/sites/default/files/programme-de-math-matiques-pour-le-cycle-3-439827.pdf",
+   "usage": "verification_only",
+   "licence": "non-applicable",
+   "lot": "maths-c3-002"
+  },
+  "bo-c4-2026": {
+   "titre": "Programme de mathématiques pour le cycle 4, BO du 5 mars 2026",
+   "auteur": "Ministère de l’Éducation nationale",
+   "url": "https://www.education.gouv.fr/sites/default/files/document/Annexe%202%20%E2%80%93%20Programme%20de%20math%C3%A9matiques%20pour%20le%20cycle%204-480716.pdf",
+   "usage": "verification_only",
+   "licence": "non-applicable",
+   "lot": "maths-c3-002"
+  },
   "bo-maths-c3-2025": {
    "titre": "Programmes de français et de mathématiques du cycle 3",
    "auteur": "Ministère de l’Éducation nationale",
@@ -212,6 +266,14 @@
    "usage": "verification_only",
    "licence": "non-applicable",
    "lot": "maths-c3-001"
+  },
+  "openstax-prealgebra-geo": {
+   "titre": "Prealgebra — Appendix C: Geometric Formulas",
+   "auteur": "OpenStax",
+   "url": "https://openstax.org/books/prealgebra/pages/c-geometric-formulas",
+   "usage": "verification_only",
+   "licence": "CC-BY-4.0",
+   "lot": "maths-c3-002"
   }
  }
 }

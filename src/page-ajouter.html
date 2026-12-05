@@ -430,8 +430,8 @@ V|La lave est de la roche fondue.|V|…</pre></div>
   try { fetch(URL_REF).then(r => r.ok ? r.json() : null).then(j => { if (j && Array.isArray(j.faits)) REF = j; }).catch(() => {}); } catch (e) {}
   function ecartsReferentiel(quiz, ref) {
     if (!ref || !Array.isArray(ref.faits) || !ref.faits.length) return [];
-    const sans = s => String(s == null ? '' : s).toLowerCase().replace(/°/g, ' degres ').replace(/œ/g, 'oe').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/(\d),(\d)/g, '$1.$2').replace(/(\d)\s*([a-z]{1,3})\b/g, '$1$2');   // « 1 m » = un seul mot : 1 m → cm n'est pas 1 cm → m
-    const STOP = new Set('un une le la les l d de des du a au aux en et est sont son sa ses correspond correspondent vaut valent dans par pour que qui quel quelle quels combien mesure si degre degres'.split(' '));
+    const sans = s => String(s == null ? '' : s).toLowerCase().replace(/²/g, '2').replace(/³/g, '3').replace(/\bun(?=\s+[a-z]{1,3}[23]?\b)/g, '1').replace(/°/g, ' degres ').replace(/œ/g, 'oe').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/(\d),(\d)/g, '$1.$2').replace(/(\d)\s*([a-z]{1,3})\b/g, '$1$2');   // « 1 m » = un seul mot : 1 m → cm n'est pas 1 cm → m
+    const STOP = new Set('un une le la les l d de des du a au aux en et est sont son sa ses correspond correspondent vaut valent dans par pour que qui quel quelle quels combien mesure si degre degres equivaut equivalent couvre'.split(' '));
     const toks = s => sans(s).split(/[^a-z0-9.]+/).map(x => x.replace(/^\.+|\.+$/g, '')).filter(x => x && !STOP.has(x));
     // réponse comparée sans article ni espaces ; un nombre suivi d'une unité (« 10 cm ») vaut son nombre
     const net = s => { const x = sans(s).trim(), n = x.match(/^-?\d+(?:\.\d+)?(?:\/\d+)?(?=\s*[a-z%]{0,8}\s*$)/); return n ? n[0] : x.replace(/^(le|la|les|un|une|l')\s*/, '').replace(/[^a-z0-9./]/g, ''); };
