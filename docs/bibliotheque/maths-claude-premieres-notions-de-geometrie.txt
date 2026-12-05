@@ -1,0 +1,41 @@
+# Sujet : premières notions de géométrie : notations, appartenance, droites sécantes
+# Notions : (AB) droite passant par A et B ; [AB] segment d'extrémités A et B ; [ES) demi-droite d'origine E passant par S ; une droite a plusieurs noms ; ∈ appartient ; ∉ n'appartient pas ; droites sécantes = un unique point commun ; point d'intersection ; points alignés ; milieu d'un segment et codage ; tracer au crayon bien taillé sans appuyer
+# Supports : noms des points des exemples (A, B, E, S, H, M, d1, d2)
+T|CLAUDE Premières notions de géométrie|Droites, segments et demi-droites|maths|📐|📏
+## Vocabulaire|📖
+D|une droite|une ligne droite illimitée des deux côtés|On la note avec des parenthèses : (AB).
+D|un segment|une portion de droite limitée par deux points|On le note avec des crochets : [AB].
+D|une demi-droite|une portion de droite limitée d'un seul côté|On la note [ES) : le crochet est du côté de l'origine E.
+D|des points alignés|des points situés sur une même droite|
+## Notations|✏️
+Q|Comment note-t-on ce tracé ?|(AB)|[AB]|[AB)|Le tracé continue des deux côtés : c'est la droite (AB), notée avec des parenthèses.|fig=A(3,2) B(7,2); (AB)
+Q|Comment note-t-on ce tracé ?|[AB]|(AB)|[BA)|Le tracé s'arrête en A et en B : c'est le segment [AB], noté avec des crochets.|fig=A(2,2) B(9,2); [AB]
+Q|Comment note-t-on ce tracé ?|[ES)|[SE)|(ES)|La demi-droite commence en E (son origine) et passe par S : on écrit [ES).|indice=Le crochet se met du côté où le tracé s'arrête.|fig=E(2,2) S(6,2); [ES)
+Q|Quel autre nom peut-on donner à la droite (AM) ?|(CD)|[CD]|[CM)|Les points A, C, D et M sont sur la même droite : (AM), (CD) ou (AC) désignent la même droite.|fig=A(1,2) C(4,2) D(7,2) M(10,2); (AM)
+V|On peut mesurer la longueur d'une droite.|F|Une droite est illimitée : elle n'a pas de longueur. On mesure un segment.
+## Appartenance|📍
+Q|Le point H est sur la droite (AB). Comment le note-t-on ?|H ∈ (AB)|H ∉ (AB)|(AB) ∈ H|Le symbole ∈ se lit « appartient à ».|fig=A(2,2) B(6,2) H(10,2) M(5,5); (AB)
+Q|Le point M n'est pas sur la droite (AB). Comment le note-t-on ?|M ∉ (AB)|M ∈ (AB)|(AB) ∉ M|Le symbole ∉ se lit « n'appartient pas à ».|fig=A(2,2) B(6,2) H(10,2) M(5,5); (AB)
+V|Sur la figure, C ∈ [AB].|F|C est sur la droite (AB), mais pas entre A et B : il n'appartient pas au segment [AB].|indice=Un segment s'arrête à ses extrémités.|fig=A(2,2) B(6,2) C(10,2); (AB)
+V|Sur la figure, B ∈ [AC).|V|La demi-droite [AC) part de A et passe par C, puis continue : elle passe par B.|fig=D(1,2) A(3,2) C(7,2) B(10,2); (AC)
+V|Sur la figure, D ∈ [AC).|F|D est derrière l'origine A : il est sur la droite (AC), mais pas sur la demi-droite [AC).|indice=Une demi-droite part de son origine et ne va que d'un côté.|fig=D(1,2) A(3,2) C(7,2) B(10,2); (AC)
+C|Classe les points selon la figure.|Sur la droite (AB): A;B;R|Pas sur la droite (AB): K;N;P|fig=A(1,1) B(5,3) R(9,5) K(3,5) N(8,1) P(11,3); (AB)
+## Droites sécantes|✖️
+Q|Combien de points communs ont deux droites sécantes ?|un seul|deux|trois|Deux droites sécantes se coupent en un unique point.
+Q|Comment appelle-t-on le point où deux droites se coupent ?|le point d'intersection|le milieu|l'origine|Le point où deux droites se coupent s'appelle le point d'intersection.
+Q|Les droites (d1) et (d2) se coupent au point A. On dit qu'elles sont…|sécantes|alignées|confondues|Deux droites qui se coupent en un point sont sécantes.|fig=B(1,1) C(9,5) D(1,5) E(9,1) A(5,3); (BC)=d1; (DE)=d2
+F|inter|<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg"><line x1="10" y1="180" x2="310" y2="40" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/><line x1="10" y1="40" x2="310" y2="170" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/><line x1="230" y1="8" x2="230" y2="195" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/><text x="292" y="62" font-size="15" text-anchor="middle" font-weight="700" fill="#1e293b">(d1)</text><text x="292" y="152" font-size="15" text-anchor="middle" font-weight="700" fill="#1e293b">(d2)</text><text x="262" y="22" font-size="15" text-anchor="middle" font-weight="700" fill="#1e293b">(d3)</text><circle id="d1d2" cx="165.6" cy="107.4" r="13" fill="#0E7490" fill-opacity="0.12" stroke="#0E7490" stroke-width="2"/><circle id="d1d3" cx="230" cy="77.3" r="13" fill="#0E7490" fill-opacity="0.12" stroke="#0E7490" stroke-width="2"/><circle id="d2d3" cx="230" cy="135.3" r="13" fill="#0E7490" fill-opacity="0.12" stroke="#0E7490" stroke-width="2"/></svg>
+Z|Touche le point d'intersection des droites (d1) et (d2).|d1d2|C'est le seul point qui est à la fois sur (d1) et sur (d2).|sch=inter
+## Points alignés|📏
+V|Sur la figure, les points R, S et T sont alignés.|V|On peut tracer une droite qui passe par R, S et T.|fig=R(1,1) S(5,3) T(9,5)
+V|Sur la figure, les points P, U et K sont alignés.|F|U est un peu au-dessus de la droite (PK) : les trois points ne sont pas sur une même droite.|indice=Pose ta règle sur P et K.|fig=P(1,1) U(5,3.8) K(9,5)
+## Milieu d'un segment|⚖️
+Q|I est le milieu de [AB]. Que montrent les petits traits ?|que AI = IB|que AI = AB|que I est l'origine|Le même codage sur deux segments montre qu'ils ont la même longueur.|fig=A(1,2) B(9,2) I(5,2); [AB]; code [AI] [IB]
+S|O est le milieu du segment [TK] et TO = 4 cm. Combien mesure TK, en cm ?|8|Le milieu coupe le segment en deux moitiés égales : TK = 4 + 4 = 8 cm.
+V|Le milieu d'un segment appartient à ce segment.|V|Le milieu est sur le segment, à égale distance des deux extrémités.
+## Bien tracer|✏️
+Q|Comment trace-t-on une figure de géométrie ?|au crayon bien taillé, sans appuyer|au stylo, en appuyant fort|au feutre, sans règle|On trace au crayon de papier bien taillé, sans trop appuyer, pour pouvoir effacer facilement.
+M|(AB) : la droite ; [AB] : le segment ; [AB) : la demi-droite d'origine A.
+M|∈ se lit « appartient à », ∉ se lit « n'appartient pas à ».
+M|Deux droites sécantes se coupent en un seul point : le point d'intersection.
+M|Des points alignés sont sur une même droite.
