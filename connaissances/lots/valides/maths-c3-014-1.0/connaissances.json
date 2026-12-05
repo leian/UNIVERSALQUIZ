@@ -1,0 +1,894 @@
+[
+  {
+    "id": "maths-c3-014-rapport2",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "4e",
+      "3e"
+    ],
+    "notion_id": "theoreme-thales",
+    "notion": "Thalès et agrandissements",
+    "fait": "Dans le triangle ABC, D est sur [AB], E sur [AC], (DE) est parallèle à (BC), AD = 3 cm, AB = 6 cm et DE = 4 cm ; BC mesure 8 cm.",
+    "contexte": "Calcule BC en cm avec le rapport AB/AD = 2. Les points D et E sont intérieurs aux côtés.",
+    "exceptions": [
+      "Triangles emboîtés, droites parallèles, longueurs positives."
+    ],
+    "reponse": "8",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "2",
+        "raison": "Le rapport a été inversé : 4 ÷ 2 au lieu de 4 × 2."
+      },
+      {
+        "texte": "6",
+        "raison": "La longueur AB a été reprise à la place de BC."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "reperes-maths-c4-2019"
+    ],
+    "correction": "numerique",
+    "unite": "cm"
+  },
+  {
+    "id": "maths-c3-014-rapport3sur2",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "4e",
+      "3e"
+    ],
+    "notion_id": "theoreme-thales",
+    "notion": "Thalès et agrandissements",
+    "fait": "Dans le triangle ABC, D est sur [AB], E sur [AC], (DE) est parallèle à (BC), AD = 4 cm, AB = 6 cm et DE = 10 cm ; BC mesure 15 cm.",
+    "contexte": "Calcule BC en cm avec le rapport AB/AD = 3/2. Les points D et E sont intérieurs aux côtés.",
+    "exceptions": [
+      "Triangles emboîtés, droites parallèles, longueurs positives."
+    ],
+    "reponse": "15",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "20",
+        "raison": "Le rapport 3/2 a été remplacé par 2."
+      },
+      {
+        "texte": "10",
+        "raison": "La petite longueur DE a été conservée sans agrandissement."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "reperes-maths-c4-2019"
+    ],
+    "correction": "numerique",
+    "unite": "cm"
+  },
+  {
+    "id": "maths-c3-014-agrandissement-longueurs",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "4e",
+      "3e"
+    ],
+    "notion_id": "theoreme-thales",
+    "notion": "Thalès et agrandissements",
+    "fait": "Un agrandissement de rapport 3 multiplie les longueurs par 3.",
+    "contexte": "Quel est le facteur multiplicatif des longueurs ?",
+    "exceptions": [],
+    "reponse": "3",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "9",
+        "raison": "Le carré du rapport concerne les aires, pas les longueurs."
+      },
+      {
+        "texte": "27",
+        "raison": "Le cube du rapport concerne les volumes."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "reperes-maths-c4-2019"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-014-agrandissement-aires",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "3e"
+    ],
+    "notion_id": "theoreme-thales",
+    "notion": "Thalès et agrandissements",
+    "fait": "Un agrandissement de rapport 3 multiplie les aires par 9.",
+    "contexte": "Quel est le facteur multiplicatif des aires ?",
+    "exceptions": [],
+    "reponse": "9",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "3",
+        "raison": "Le facteur des longueurs a été utilisé sans le mettre au carré."
+      },
+      {
+        "texte": "27",
+        "raison": "Le facteur des volumes a été utilisé."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "reperes-maths-c4-2019"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-014-reduction-aires",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "3e"
+    ],
+    "notion_id": "theoreme-thales",
+    "notion": "Thalès et agrandissements",
+    "fait": "Une réduction de rapport 1/2 multiplie les aires par 0,25.",
+    "contexte": "Donne le facteur multiplicatif des aires en écriture décimale.",
+    "exceptions": [],
+    "reponse": "0,25",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "0,5",
+        "raison": "Le rapport des longueurs n’a pas été mis au carré."
+      },
+      {
+        "texte": "0,125",
+        "raison": "Le cube du rapport a été utilisé à la place du carré."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "reperes-maths-c4-2019"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-014-reciproque",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "4e",
+      "3e"
+    ],
+    "notion_id": "theoreme-thales",
+    "notion": "Thalès et agrandissements",
+    "fait": "Dans le triangle ABC, D est sur [AB], E sur [AC], AD = 2 cm, AB = 6 cm, AE = 3 cm et AC = 9 cm. Les droites (DE) et (BC) sont-elles parallèles ? Oui.",
+    "contexte": "D et E sont intérieurs aux côtés. Compare AD/AB et AE/AC : les deux valent 1/3.",
+    "exceptions": [
+      "D et E sont sur les segments [AB] et [AC], ABC non alignés."
+    ],
+    "reponse": "oui",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "non",
+        "raison": "Les rapports égaux et l’ordre des points permettent de conclure au parallélisme."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "reperes-maths-c4-2019"
+    ],
+    "correction": "souple"
+  },
+  {
+    "id": "maths-c3-014-cos-formule",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "4e",
+      "3e"
+    ],
+    "notion_id": "trigonometrie",
+    "notion": "Trigonométrie",
+    "fait": "Dans un triangle rectangle, le cosinus d’un angle aigu est adjacent ÷ hypoténuse.",
+    "contexte": "Donne le rapport des longueurs pour le cosinus de l’angle aigu choisi.",
+    "exceptions": [],
+    "reponse": "adjacent ÷ hypoténuse",
+    "variantes": [
+      "adjacent/hypoténuse",
+      "côté adjacent ÷ hypoténuse",
+      "côté adjacent / hypoténuse"
+    ],
+    "confusions": [
+      {
+        "texte": "opposé ÷ hypoténuse",
+        "raison": "Ce rapport définit le sinus."
+      },
+      {
+        "texte": "opposé ÷ adjacent",
+        "raison": "Ce rapport définit la tangente."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "reperes-maths-c4-2019"
+    ],
+    "correction": "souple"
+  },
+  {
+    "id": "maths-c3-014-sin-formule",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "3e"
+    ],
+    "notion_id": "trigonometrie",
+    "notion": "Trigonométrie",
+    "fait": "Dans un triangle rectangle, le sinus d’un angle aigu est opposé ÷ hypoténuse.",
+    "contexte": "Donne le rapport des longueurs pour le sinus de l’angle aigu choisi.",
+    "exceptions": [],
+    "reponse": "opposé ÷ hypoténuse",
+    "variantes": [
+      "opposé/hypoténuse",
+      "côté opposé ÷ hypoténuse",
+      "côté opposé / hypoténuse"
+    ],
+    "confusions": [
+      {
+        "texte": "adjacent ÷ hypoténuse",
+        "raison": "Ce rapport définit le cosinus."
+      },
+      {
+        "texte": "opposé ÷ adjacent",
+        "raison": "Ce rapport définit la tangente."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "reperes-maths-c4-2019"
+    ],
+    "correction": "souple"
+  },
+  {
+    "id": "maths-c3-014-tan-formule",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "3e"
+    ],
+    "notion_id": "trigonometrie",
+    "notion": "Trigonométrie",
+    "fait": "Dans un triangle rectangle, la tangente d’un angle aigu est opposé ÷ adjacent.",
+    "contexte": "Donne le rapport des longueurs pour la tangente de l’angle aigu choisi.",
+    "exceptions": [],
+    "reponse": "opposé ÷ adjacent",
+    "variantes": [
+      "opposé/adjacent",
+      "côté opposé ÷ côté adjacent",
+      "côté opposé / côté adjacent"
+    ],
+    "confusions": [
+      {
+        "texte": "adjacent ÷ opposé",
+        "raison": "Le rapport a été inversé."
+      },
+      {
+        "texte": "opposé ÷ hypoténuse",
+        "raison": "Ce rapport définit le sinus."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "reperes-maths-c4-2019"
+    ],
+    "correction": "souple"
+  },
+  {
+    "id": "maths-c3-014-cos60",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "4e",
+      "3e"
+    ],
+    "notion_id": "trigonometrie",
+    "notion": "Trigonométrie",
+    "fait": "Le cosinus de 60° vaut 0,5.",
+    "contexte": "Donne la valeur exacte de cos 60°, sans unité.",
+    "exceptions": [],
+    "reponse": "0,5",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "1",
+        "raison": "1 est le cosinus de 0°, pas de 60°."
+      },
+      {
+        "texte": "0",
+        "raison": "0 est le cosinus de 90°, pas de 60°."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "reperes-maths-c4-2019"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-014-sin30",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "3e"
+    ],
+    "notion_id": "trigonometrie",
+    "notion": "Trigonométrie",
+    "fait": "Le sinus de 30° vaut 0,5.",
+    "contexte": "Donne la valeur exacte de sin 30°, sans unité.",
+    "exceptions": [],
+    "reponse": "0,5",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "1",
+        "raison": "1 est le sinus de 90°."
+      },
+      {
+        "texte": "0",
+        "raison": "0 est le sinus de 0°."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "reperes-maths-c4-2019"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-014-tan45",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "3e"
+    ],
+    "notion_id": "trigonometrie",
+    "notion": "Trigonométrie",
+    "fait": "La tangente de 45° vaut 1.",
+    "contexte": "Donne la valeur exacte de tan 45°, sans unité.",
+    "exceptions": [],
+    "reponse": "1",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "0,5",
+        "raison": "Le rapport opposé/adjacent vaut 1 lorsque les deux côtés sont égaux."
+      },
+      {
+        "texte": "0",
+        "raison": "Une tangente nulle correspond à 0°, pas à 45°."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "reperes-maths-c4-2019"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-014-image-2x-3",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "3e"
+    ],
+    "notion_id": "fonctions-lineaires-affines",
+    "notion": "Fonctions linéaires et affines",
+    "fait": "L’image de 3 par f(x) = 2x est 6.",
+    "contexte": "Calcule f(3).",
+    "exceptions": [],
+    "reponse": "6",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "3",
+        "raison": "L’antécédent a été donné à la place de son image."
+      },
+      {
+        "texte": "5",
+        "raison": "2 et 3 ont été additionnés au lieu d’être multipliés."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "reperes-maths-c4-2019"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-014-image-3x-1-2",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "3e"
+    ],
+    "notion_id": "fonctions-lineaires-affines",
+    "notion": "Fonctions linéaires et affines",
+    "fait": "L’image de 2 par f(x) = 3x − 1 est 5.",
+    "contexte": "Calcule f(2).",
+    "exceptions": [],
+    "reponse": "5",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "6",
+        "raison": "Le terme −1 a été oublié."
+      },
+      {
+        "texte": "7",
+        "raison": "1 a été ajouté au lieu d’être soustrait."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "reperes-maths-c4-2019"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-014-antecedent-2x-10",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "3e"
+    ],
+    "notion_id": "fonctions-lineaires-affines",
+    "notion": "Fonctions linéaires et affines",
+    "fait": "L’antécédent de 10 par f(x) = 2x est 5.",
+    "contexte": "Résous 2x = 10.",
+    "exceptions": [],
+    "reponse": "5",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "20",
+        "raison": "L’image de 10 a été calculée au lieu de son antécédent."
+      },
+      {
+        "texte": "8",
+        "raison": "2 a été soustrait au lieu de diviser par 2."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "reperes-maths-c4-2019"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-014-coefficient-4x1",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "3e"
+    ],
+    "notion_id": "fonctions-lineaires-affines",
+    "notion": "Fonctions linéaires et affines",
+    "fait": "Le coefficient directeur de f(x) = 4x + 1 est 4.",
+    "contexte": "Donne le coefficient directeur de la droite représentative.",
+    "exceptions": [],
+    "reponse": "4",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "1",
+        "raison": "L’ordonnée à l’origine a été donnée."
+      },
+      {
+        "texte": "5",
+        "raison": "Le coefficient et le terme constant ont été additionnés."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "reperes-maths-c4-2019"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-014-ordonnee-4x1",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "3e"
+    ],
+    "notion_id": "fonctions-lineaires-affines",
+    "notion": "Fonctions linéaires et affines",
+    "fait": "L’ordonnée à l’origine de f(x) = 4x + 1 est 1.",
+    "contexte": "Donne f(0).",
+    "exceptions": [],
+    "reponse": "1",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "4",
+        "raison": "Le coefficient directeur a été donné."
+      },
+      {
+        "texte": "0",
+        "raison": "La fonction affine a été confondue avec une fonction linéaire."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "reperes-maths-c4-2019"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-014-lineaire-2x",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "3e"
+    ],
+    "notion_id": "fonctions-lineaires-affines",
+    "notion": "Fonctions linéaires et affines",
+    "fait": "La fonction f(x) = 2x est-elle linéaire ? Oui.",
+    "contexte": "Une fonction linéaire est de la forme ax.",
+    "exceptions": [],
+    "reponse": "oui",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "non",
+        "raison": "Le terme constant est nul : la fonction est bien de la forme ax."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "reperes-maths-c4-2019"
+    ],
+    "correction": "souple"
+  },
+  {
+    "id": "maths-c3-014-de-six",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "5e",
+      "4e",
+      "3e"
+    ],
+    "notion_id": "probabilites-simples",
+    "notion": "Probabilités simples",
+    "fait": "Avec un dé équilibré à 6 faces numérotées de 1 à 6, la probabilité d’obtenir 6 est 1/6.",
+    "contexte": "Donne la probabilité exacte sous forme de fraction ou d’écriture équivalente.",
+    "exceptions": [
+      "Dé équilibré, un seul lancer. Ne pas utiliser une décimale arrondie comme valeur exacte."
+    ],
+    "reponse": "1/6",
+    "variantes": [
+      "2/12",
+      "3/18",
+      "1 / 6"
+    ],
+    "confusions": [
+      {
+        "texte": "1/5",
+        "raison": "Une des six issues a été oubliée dans le dénominateur."
+      },
+      {
+        "texte": "5/6",
+        "raison": "La probabilité de ne pas obtenir 6 a été calculée."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "reperes-maths-c4-2019",
+      "bo-maths-c4-2026"
+    ],
+    "correction": "variantes-explicites"
+  },
+  {
+    "id": "maths-c3-014-piece-pile",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "5e",
+      "4e",
+      "3e"
+    ],
+    "notion_id": "probabilites-simples",
+    "notion": "Probabilités simples",
+    "fait": "Avec une pièce équilibrée à deux faces, la probabilité d’obtenir pile est 1/2.",
+    "contexte": "Donne la probabilité exacte.",
+    "exceptions": [
+      "Pièce équilibrée, pile ou face uniquement."
+    ],
+    "reponse": "1/2",
+    "variantes": [
+      "0,5",
+      "0.5",
+      "2/4",
+      "50 %",
+      "50%"
+    ],
+    "confusions": [
+      {
+        "texte": "1",
+        "raison": "Pile a été considéré comme certain."
+      },
+      {
+        "texte": "1/3",
+        "raison": "Trois issues équiprobables ont été supposées au lieu de deux."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "reperes-maths-c4-2019",
+      "bo-maths-c4-2026"
+    ],
+    "correction": "variantes-explicites"
+  },
+  {
+    "id": "maths-c3-014-de-pair",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "5e",
+      "4e",
+      "3e"
+    ],
+    "notion_id": "probabilites-simples",
+    "notion": "Probabilités simples",
+    "fait": "Avec un dé équilibré à 6 faces numérotées de 1 à 6, la probabilité d’obtenir un nombre pair est 1/2.",
+    "contexte": "Les issues favorables sont 2, 4 et 6. Donne la probabilité exacte.",
+    "exceptions": [
+      "Dé équilibré, un seul lancer."
+    ],
+    "reponse": "1/2",
+    "variantes": [
+      "3/6",
+      "0,5",
+      "0.5",
+      "50 %",
+      "50%"
+    ],
+    "confusions": [
+      {
+        "texte": "1/6",
+        "raison": "Une seule issue paire a été comptée."
+      },
+      {
+        "texte": "2/3",
+        "raison": "Quatre issues favorables ont été comptées au lieu de trois."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "reperes-maths-c4-2019",
+      "bo-maths-c4-2026"
+    ],
+    "correction": "variantes-explicites"
+  },
+  {
+    "id": "maths-c3-014-boule-rouge",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "5e",
+      "4e",
+      "3e"
+    ],
+    "notion_id": "probabilites-simples",
+    "notion": "Probabilités simples",
+    "fait": "Dans une urne de 10 boules dont 3 rouges, la probabilité de tirer au hasard une boule rouge est 3/10.",
+    "contexte": "Toutes les boules ont la même chance d’être tirées. Donne la probabilité exacte.",
+    "exceptions": [
+      "Tirage uniforme d’une seule boule."
+    ],
+    "reponse": "3/10",
+    "variantes": [
+      "0,3",
+      "0.3",
+      "6/20",
+      "30 %",
+      "30%"
+    ],
+    "confusions": [
+      {
+        "texte": "7/10",
+        "raison": "La probabilité de tirer une boule non rouge a été calculée."
+      },
+      {
+        "texte": "1/3",
+        "raison": "Le nombre de boules rouges a été utilisé comme dénominateur."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "reperes-maths-c4-2019",
+      "bo-maths-c4-2026"
+    ],
+    "correction": "variantes-explicites"
+  },
+  {
+    "id": "maths-c3-014-contraire-03",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "4e",
+      "3e"
+    ],
+    "notion_id": "probabilites-simples",
+    "notion": "Probabilités simples",
+    "fait": "Si un événement a une probabilité de 0,3, la probabilité de son événement contraire est 7/10.",
+    "contexte": "Calcule 1 − 0,3 et donne la probabilité exacte.",
+    "exceptions": [],
+    "reponse": "7/10",
+    "variantes": [
+      "0,7",
+      "0.7",
+      "70 %",
+      "70%",
+      "14/20"
+    ],
+    "confusions": [
+      {
+        "texte": "0,3",
+        "raison": "La probabilité de départ a été conservée au lieu de prendre son complément."
+      },
+      {
+        "texte": "1,3",
+        "raison": "0,3 a été ajouté à 1 au lieu d’être soustrait."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "reperes-maths-c4-2019"
+    ],
+    "correction": "variantes-explicites"
+  },
+  {
+    "id": "maths-c3-014-impossible",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "5e",
+      "4e",
+      "3e"
+    ],
+    "notion_id": "probabilites-simples",
+    "notion": "Probabilités simples",
+    "fait": "La probabilité d’un événement impossible vaut 0.",
+    "contexte": "Donne la probabilité exacte.",
+    "exceptions": [],
+    "reponse": "0",
+    "variantes": [
+      "0/1",
+      "0,0",
+      "0.0",
+      "0 %",
+      "0%"
+    ],
+    "confusions": [
+      {
+        "texte": "1",
+        "raison": "Un événement impossible a été confondu avec un événement certain."
+      },
+      {
+        "texte": "0,5",
+        "raison": "Deux issues équiprobables ont été supposées sans justification."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "reperes-maths-c4-2019",
+      "bo-maths-c4-2026"
+    ],
+    "correction": "variantes-explicites"
+  }
+]

@@ -1,0 +1,890 @@
+[
+  {
+    "id": "maths-c3-014-rapport2-t1",
+    "connaissance_id": "maths-c3-014-rapport2",
+    "type": "reponse",
+    "entree": "8",
+    "attendu": "accepter",
+    "note": "Réponse de référence."
+  },
+  {
+    "id": "maths-c3-014-rapport2-t2",
+    "connaissance_id": "maths-c3-014-rapport2",
+    "type": "reponse",
+    "entree": "8 cm",
+    "attendu": "accepter",
+    "note": "Unité attendue."
+  },
+  {
+    "id": "maths-c3-014-rapport2-t3",
+    "connaissance_id": "maths-c3-014-rapport2",
+    "type": "reponse",
+    "entree": "2",
+    "attendu": "refuser",
+    "note": "Le rapport a été inversé : 4 ÷ 2 au lieu de 4 × 2."
+  },
+  {
+    "id": "maths-c3-014-rapport2-t4",
+    "connaissance_id": "maths-c3-014-rapport2",
+    "type": "reponse",
+    "entree": "6",
+    "attendu": "refuser",
+    "note": "La longueur AB a été reprise à la place de BC."
+  },
+  {
+    "id": "maths-c3-014-rapport2-t5",
+    "connaissance_id": "maths-c3-014-rapport2",
+    "type": "reponse",
+    "entree": "8 cm2",
+    "attendu": "refuser",
+    "note": "Unité incompatible avec la grandeur demandée."
+  },
+  {
+    "id": "maths-c3-014-rapport3sur2-t1",
+    "connaissance_id": "maths-c3-014-rapport3sur2",
+    "type": "reponse",
+    "entree": "15",
+    "attendu": "accepter",
+    "note": "Réponse de référence."
+  },
+  {
+    "id": "maths-c3-014-rapport3sur2-t2",
+    "connaissance_id": "maths-c3-014-rapport3sur2",
+    "type": "reponse",
+    "entree": "15 cm",
+    "attendu": "accepter",
+    "note": "Unité attendue."
+  },
+  {
+    "id": "maths-c3-014-rapport3sur2-t3",
+    "connaissance_id": "maths-c3-014-rapport3sur2",
+    "type": "reponse",
+    "entree": "20",
+    "attendu": "refuser",
+    "note": "Le rapport 3/2 a été remplacé par 2."
+  },
+  {
+    "id": "maths-c3-014-rapport3sur2-t4",
+    "connaissance_id": "maths-c3-014-rapport3sur2",
+    "type": "reponse",
+    "entree": "10",
+    "attendu": "refuser",
+    "note": "La petite longueur DE a été conservée sans agrandissement."
+  },
+  {
+    "id": "maths-c3-014-rapport3sur2-t5",
+    "connaissance_id": "maths-c3-014-rapport3sur2",
+    "type": "reponse",
+    "entree": "15 cm2",
+    "attendu": "refuser",
+    "note": "Unité incompatible avec la grandeur demandée."
+  },
+  {
+    "id": "maths-c3-014-agrandissement-longueurs-t1",
+    "connaissance_id": "maths-c3-014-agrandissement-longueurs",
+    "type": "reponse",
+    "entree": "3",
+    "attendu": "accepter",
+    "note": "Réponse de référence."
+  },
+  {
+    "id": "maths-c3-014-agrandissement-longueurs-t2",
+    "connaissance_id": "maths-c3-014-agrandissement-longueurs",
+    "type": "reponse",
+    "entree": "9",
+    "attendu": "refuser",
+    "note": "Le carré du rapport concerne les aires, pas les longueurs."
+  },
+  {
+    "id": "maths-c3-014-agrandissement-longueurs-t3",
+    "connaissance_id": "maths-c3-014-agrandissement-longueurs",
+    "type": "reponse",
+    "entree": "27",
+    "attendu": "refuser",
+    "note": "Le cube du rapport concerne les volumes."
+  },
+  {
+    "id": "maths-c3-014-agrandissement-aires-t1",
+    "connaissance_id": "maths-c3-014-agrandissement-aires",
+    "type": "reponse",
+    "entree": "9",
+    "attendu": "accepter",
+    "note": "Réponse de référence."
+  },
+  {
+    "id": "maths-c3-014-agrandissement-aires-t2",
+    "connaissance_id": "maths-c3-014-agrandissement-aires",
+    "type": "reponse",
+    "entree": "3",
+    "attendu": "refuser",
+    "note": "Le facteur des longueurs a été utilisé sans le mettre au carré."
+  },
+  {
+    "id": "maths-c3-014-agrandissement-aires-t3",
+    "connaissance_id": "maths-c3-014-agrandissement-aires",
+    "type": "reponse",
+    "entree": "27",
+    "attendu": "refuser",
+    "note": "Le facteur des volumes a été utilisé."
+  },
+  {
+    "id": "maths-c3-014-reduction-aires-t1",
+    "connaissance_id": "maths-c3-014-reduction-aires",
+    "type": "reponse",
+    "entree": "0,25",
+    "attendu": "accepter",
+    "note": "Réponse de référence."
+  },
+  {
+    "id": "maths-c3-014-reduction-aires-t2",
+    "connaissance_id": "maths-c3-014-reduction-aires",
+    "type": "reponse",
+    "entree": "0,5",
+    "attendu": "refuser",
+    "note": "Le rapport des longueurs n’a pas été mis au carré."
+  },
+  {
+    "id": "maths-c3-014-reduction-aires-t3",
+    "connaissance_id": "maths-c3-014-reduction-aires",
+    "type": "reponse",
+    "entree": "0,125",
+    "attendu": "refuser",
+    "note": "Le cube du rapport a été utilisé à la place du carré."
+  },
+  {
+    "id": "maths-c3-014-reciproque-t1",
+    "connaissance_id": "maths-c3-014-reciproque",
+    "type": "reponse",
+    "entree": "oui",
+    "attendu": "accepter",
+    "note": "Réponse de référence."
+  },
+  {
+    "id": "maths-c3-014-reciproque-t2",
+    "connaissance_id": "maths-c3-014-reciproque",
+    "type": "reponse",
+    "entree": "non",
+    "attendu": "refuser",
+    "note": "Les rapports égaux et l’ordre des points permettent de conclure au parallélisme."
+  },
+  {
+    "id": "maths-c3-014-cos-formule-t1",
+    "connaissance_id": "maths-c3-014-cos-formule",
+    "type": "reponse",
+    "entree": "adjacent ÷ hypoténuse",
+    "attendu": "accepter",
+    "note": "Réponse de référence."
+  },
+  {
+    "id": "maths-c3-014-cos-formule-t2",
+    "connaissance_id": "maths-c3-014-cos-formule",
+    "type": "reponse",
+    "entree": "adjacent/hypoténuse",
+    "attendu": "accepter",
+    "note": "Variante explicite autorisée."
+  },
+  {
+    "id": "maths-c3-014-cos-formule-t3",
+    "connaissance_id": "maths-c3-014-cos-formule",
+    "type": "reponse",
+    "entree": "côté adjacent ÷ hypoténuse",
+    "attendu": "accepter",
+    "note": "Variante explicite autorisée."
+  },
+  {
+    "id": "maths-c3-014-cos-formule-t4",
+    "connaissance_id": "maths-c3-014-cos-formule",
+    "type": "reponse",
+    "entree": "côté adjacent / hypoténuse",
+    "attendu": "accepter",
+    "note": "Variante explicite autorisée."
+  },
+  {
+    "id": "maths-c3-014-cos-formule-t5",
+    "connaissance_id": "maths-c3-014-cos-formule",
+    "type": "reponse",
+    "entree": "opposé ÷ hypoténuse",
+    "attendu": "refuser",
+    "note": "Ce rapport définit le sinus."
+  },
+  {
+    "id": "maths-c3-014-cos-formule-t6",
+    "connaissance_id": "maths-c3-014-cos-formule",
+    "type": "reponse",
+    "entree": "opposé ÷ adjacent",
+    "attendu": "refuser",
+    "note": "Ce rapport définit la tangente."
+  },
+  {
+    "id": "maths-c3-014-sin-formule-t1",
+    "connaissance_id": "maths-c3-014-sin-formule",
+    "type": "reponse",
+    "entree": "opposé ÷ hypoténuse",
+    "attendu": "accepter",
+    "note": "Réponse de référence."
+  },
+  {
+    "id": "maths-c3-014-sin-formule-t2",
+    "connaissance_id": "maths-c3-014-sin-formule",
+    "type": "reponse",
+    "entree": "opposé/hypoténuse",
+    "attendu": "accepter",
+    "note": "Variante explicite autorisée."
+  },
+  {
+    "id": "maths-c3-014-sin-formule-t3",
+    "connaissance_id": "maths-c3-014-sin-formule",
+    "type": "reponse",
+    "entree": "côté opposé ÷ hypoténuse",
+    "attendu": "accepter",
+    "note": "Variante explicite autorisée."
+  },
+  {
+    "id": "maths-c3-014-sin-formule-t4",
+    "connaissance_id": "maths-c3-014-sin-formule",
+    "type": "reponse",
+    "entree": "côté opposé / hypoténuse",
+    "attendu": "accepter",
+    "note": "Variante explicite autorisée."
+  },
+  {
+    "id": "maths-c3-014-sin-formule-t5",
+    "connaissance_id": "maths-c3-014-sin-formule",
+    "type": "reponse",
+    "entree": "adjacent ÷ hypoténuse",
+    "attendu": "refuser",
+    "note": "Ce rapport définit le cosinus."
+  },
+  {
+    "id": "maths-c3-014-sin-formule-t6",
+    "connaissance_id": "maths-c3-014-sin-formule",
+    "type": "reponse",
+    "entree": "opposé ÷ adjacent",
+    "attendu": "refuser",
+    "note": "Ce rapport définit la tangente."
+  },
+  {
+    "id": "maths-c3-014-tan-formule-t1",
+    "connaissance_id": "maths-c3-014-tan-formule",
+    "type": "reponse",
+    "entree": "opposé ÷ adjacent",
+    "attendu": "accepter",
+    "note": "Réponse de référence."
+  },
+  {
+    "id": "maths-c3-014-tan-formule-t2",
+    "connaissance_id": "maths-c3-014-tan-formule",
+    "type": "reponse",
+    "entree": "opposé/adjacent",
+    "attendu": "accepter",
+    "note": "Variante explicite autorisée."
+  },
+  {
+    "id": "maths-c3-014-tan-formule-t3",
+    "connaissance_id": "maths-c3-014-tan-formule",
+    "type": "reponse",
+    "entree": "côté opposé ÷ côté adjacent",
+    "attendu": "accepter",
+    "note": "Variante explicite autorisée."
+  },
+  {
+    "id": "maths-c3-014-tan-formule-t4",
+    "connaissance_id": "maths-c3-014-tan-formule",
+    "type": "reponse",
+    "entree": "côté opposé / côté adjacent",
+    "attendu": "accepter",
+    "note": "Variante explicite autorisée."
+  },
+  {
+    "id": "maths-c3-014-tan-formule-t5",
+    "connaissance_id": "maths-c3-014-tan-formule",
+    "type": "reponse",
+    "entree": "adjacent ÷ opposé",
+    "attendu": "refuser",
+    "note": "Le rapport a été inversé."
+  },
+  {
+    "id": "maths-c3-014-tan-formule-t6",
+    "connaissance_id": "maths-c3-014-tan-formule",
+    "type": "reponse",
+    "entree": "opposé ÷ hypoténuse",
+    "attendu": "refuser",
+    "note": "Ce rapport définit le sinus."
+  },
+  {
+    "id": "maths-c3-014-cos60-t1",
+    "connaissance_id": "maths-c3-014-cos60",
+    "type": "reponse",
+    "entree": "0,5",
+    "attendu": "accepter",
+    "note": "Réponse de référence."
+  },
+  {
+    "id": "maths-c3-014-cos60-t2",
+    "connaissance_id": "maths-c3-014-cos60",
+    "type": "reponse",
+    "entree": "1",
+    "attendu": "refuser",
+    "note": "1 est le cosinus de 0°, pas de 60°."
+  },
+  {
+    "id": "maths-c3-014-cos60-t3",
+    "connaissance_id": "maths-c3-014-cos60",
+    "type": "reponse",
+    "entree": "0",
+    "attendu": "refuser",
+    "note": "0 est le cosinus de 90°, pas de 60°."
+  },
+  {
+    "id": "maths-c3-014-sin30-t1",
+    "connaissance_id": "maths-c3-014-sin30",
+    "type": "reponse",
+    "entree": "0,5",
+    "attendu": "accepter",
+    "note": "Réponse de référence."
+  },
+  {
+    "id": "maths-c3-014-sin30-t2",
+    "connaissance_id": "maths-c3-014-sin30",
+    "type": "reponse",
+    "entree": "1",
+    "attendu": "refuser",
+    "note": "1 est le sinus de 90°."
+  },
+  {
+    "id": "maths-c3-014-sin30-t3",
+    "connaissance_id": "maths-c3-014-sin30",
+    "type": "reponse",
+    "entree": "0",
+    "attendu": "refuser",
+    "note": "0 est le sinus de 0°."
+  },
+  {
+    "id": "maths-c3-014-tan45-t1",
+    "connaissance_id": "maths-c3-014-tan45",
+    "type": "reponse",
+    "entree": "1",
+    "attendu": "accepter",
+    "note": "Réponse de référence."
+  },
+  {
+    "id": "maths-c3-014-tan45-t2",
+    "connaissance_id": "maths-c3-014-tan45",
+    "type": "reponse",
+    "entree": "0,5",
+    "attendu": "refuser",
+    "note": "Le rapport opposé/adjacent vaut 1 lorsque les deux côtés sont égaux."
+  },
+  {
+    "id": "maths-c3-014-tan45-t3",
+    "connaissance_id": "maths-c3-014-tan45",
+    "type": "reponse",
+    "entree": "0",
+    "attendu": "refuser",
+    "note": "Une tangente nulle correspond à 0°, pas à 45°."
+  },
+  {
+    "id": "maths-c3-014-image-2x-3-t1",
+    "connaissance_id": "maths-c3-014-image-2x-3",
+    "type": "reponse",
+    "entree": "6",
+    "attendu": "accepter",
+    "note": "Réponse de référence."
+  },
+  {
+    "id": "maths-c3-014-image-2x-3-t2",
+    "connaissance_id": "maths-c3-014-image-2x-3",
+    "type": "reponse",
+    "entree": "3",
+    "attendu": "refuser",
+    "note": "L’antécédent a été donné à la place de son image."
+  },
+  {
+    "id": "maths-c3-014-image-2x-3-t3",
+    "connaissance_id": "maths-c3-014-image-2x-3",
+    "type": "reponse",
+    "entree": "5",
+    "attendu": "refuser",
+    "note": "2 et 3 ont été additionnés au lieu d’être multipliés."
+  },
+  {
+    "id": "maths-c3-014-image-3x-1-2-t1",
+    "connaissance_id": "maths-c3-014-image-3x-1-2",
+    "type": "reponse",
+    "entree": "5",
+    "attendu": "accepter",
+    "note": "Réponse de référence."
+  },
+  {
+    "id": "maths-c3-014-image-3x-1-2-t2",
+    "connaissance_id": "maths-c3-014-image-3x-1-2",
+    "type": "reponse",
+    "entree": "6",
+    "attendu": "refuser",
+    "note": "Le terme −1 a été oublié."
+  },
+  {
+    "id": "maths-c3-014-image-3x-1-2-t3",
+    "connaissance_id": "maths-c3-014-image-3x-1-2",
+    "type": "reponse",
+    "entree": "7",
+    "attendu": "refuser",
+    "note": "1 a été ajouté au lieu d’être soustrait."
+  },
+  {
+    "id": "maths-c3-014-antecedent-2x-10-t1",
+    "connaissance_id": "maths-c3-014-antecedent-2x-10",
+    "type": "reponse",
+    "entree": "5",
+    "attendu": "accepter",
+    "note": "Réponse de référence."
+  },
+  {
+    "id": "maths-c3-014-antecedent-2x-10-t2",
+    "connaissance_id": "maths-c3-014-antecedent-2x-10",
+    "type": "reponse",
+    "entree": "20",
+    "attendu": "refuser",
+    "note": "L’image de 10 a été calculée au lieu de son antécédent."
+  },
+  {
+    "id": "maths-c3-014-antecedent-2x-10-t3",
+    "connaissance_id": "maths-c3-014-antecedent-2x-10",
+    "type": "reponse",
+    "entree": "8",
+    "attendu": "refuser",
+    "note": "2 a été soustrait au lieu de diviser par 2."
+  },
+  {
+    "id": "maths-c3-014-coefficient-4x1-t1",
+    "connaissance_id": "maths-c3-014-coefficient-4x1",
+    "type": "reponse",
+    "entree": "4",
+    "attendu": "accepter",
+    "note": "Réponse de référence."
+  },
+  {
+    "id": "maths-c3-014-coefficient-4x1-t2",
+    "connaissance_id": "maths-c3-014-coefficient-4x1",
+    "type": "reponse",
+    "entree": "1",
+    "attendu": "refuser",
+    "note": "L’ordonnée à l’origine a été donnée."
+  },
+  {
+    "id": "maths-c3-014-coefficient-4x1-t3",
+    "connaissance_id": "maths-c3-014-coefficient-4x1",
+    "type": "reponse",
+    "entree": "5",
+    "attendu": "refuser",
+    "note": "Le coefficient et le terme constant ont été additionnés."
+  },
+  {
+    "id": "maths-c3-014-ordonnee-4x1-t1",
+    "connaissance_id": "maths-c3-014-ordonnee-4x1",
+    "type": "reponse",
+    "entree": "1",
+    "attendu": "accepter",
+    "note": "Réponse de référence."
+  },
+  {
+    "id": "maths-c3-014-ordonnee-4x1-t2",
+    "connaissance_id": "maths-c3-014-ordonnee-4x1",
+    "type": "reponse",
+    "entree": "4",
+    "attendu": "refuser",
+    "note": "Le coefficient directeur a été donné."
+  },
+  {
+    "id": "maths-c3-014-ordonnee-4x1-t3",
+    "connaissance_id": "maths-c3-014-ordonnee-4x1",
+    "type": "reponse",
+    "entree": "0",
+    "attendu": "refuser",
+    "note": "La fonction affine a été confondue avec une fonction linéaire."
+  },
+  {
+    "id": "maths-c3-014-lineaire-2x-t1",
+    "connaissance_id": "maths-c3-014-lineaire-2x",
+    "type": "reponse",
+    "entree": "oui",
+    "attendu": "accepter",
+    "note": "Réponse de référence."
+  },
+  {
+    "id": "maths-c3-014-lineaire-2x-t2",
+    "connaissance_id": "maths-c3-014-lineaire-2x",
+    "type": "reponse",
+    "entree": "non",
+    "attendu": "refuser",
+    "note": "Le terme constant est nul : la fonction est bien de la forme ax."
+  },
+  {
+    "id": "maths-c3-014-de-six-t1",
+    "connaissance_id": "maths-c3-014-de-six",
+    "type": "reponse",
+    "entree": "1/6",
+    "attendu": "accepter",
+    "note": "Réponse de référence."
+  },
+  {
+    "id": "maths-c3-014-de-six-t2",
+    "connaissance_id": "maths-c3-014-de-six",
+    "type": "reponse",
+    "entree": "2/12",
+    "attendu": "accepter",
+    "note": "Variante explicite autorisée."
+  },
+  {
+    "id": "maths-c3-014-de-six-t3",
+    "connaissance_id": "maths-c3-014-de-six",
+    "type": "reponse",
+    "entree": "3/18",
+    "attendu": "accepter",
+    "note": "Variante explicite autorisée."
+  },
+  {
+    "id": "maths-c3-014-de-six-t4",
+    "connaissance_id": "maths-c3-014-de-six",
+    "type": "reponse",
+    "entree": "1 / 6",
+    "attendu": "accepter",
+    "note": "Variante explicite autorisée."
+  },
+  {
+    "id": "maths-c3-014-de-six-t5",
+    "connaissance_id": "maths-c3-014-de-six",
+    "type": "reponse",
+    "entree": "1/5",
+    "attendu": "refuser",
+    "note": "Une des six issues a été oubliée dans le dénominateur."
+  },
+  {
+    "id": "maths-c3-014-de-six-t6",
+    "connaissance_id": "maths-c3-014-de-six",
+    "type": "reponse",
+    "entree": "5/6",
+    "attendu": "refuser",
+    "note": "La probabilité de ne pas obtenir 6 a été calculée."
+  },
+  {
+    "id": "maths-c3-014-piece-pile-t1",
+    "connaissance_id": "maths-c3-014-piece-pile",
+    "type": "reponse",
+    "entree": "1/2",
+    "attendu": "accepter",
+    "note": "Réponse de référence."
+  },
+  {
+    "id": "maths-c3-014-piece-pile-t2",
+    "connaissance_id": "maths-c3-014-piece-pile",
+    "type": "reponse",
+    "entree": "0,5",
+    "attendu": "accepter",
+    "note": "Variante explicite autorisée."
+  },
+  {
+    "id": "maths-c3-014-piece-pile-t3",
+    "connaissance_id": "maths-c3-014-piece-pile",
+    "type": "reponse",
+    "entree": "0.5",
+    "attendu": "accepter",
+    "note": "Variante explicite autorisée."
+  },
+  {
+    "id": "maths-c3-014-piece-pile-t4",
+    "connaissance_id": "maths-c3-014-piece-pile",
+    "type": "reponse",
+    "entree": "2/4",
+    "attendu": "accepter",
+    "note": "Variante explicite autorisée."
+  },
+  {
+    "id": "maths-c3-014-piece-pile-t5",
+    "connaissance_id": "maths-c3-014-piece-pile",
+    "type": "reponse",
+    "entree": "50 %",
+    "attendu": "accepter",
+    "note": "Variante explicite autorisée."
+  },
+  {
+    "id": "maths-c3-014-piece-pile-t6",
+    "connaissance_id": "maths-c3-014-piece-pile",
+    "type": "reponse",
+    "entree": "50%",
+    "attendu": "accepter",
+    "note": "Variante explicite autorisée."
+  },
+  {
+    "id": "maths-c3-014-piece-pile-t7",
+    "connaissance_id": "maths-c3-014-piece-pile",
+    "type": "reponse",
+    "entree": "1",
+    "attendu": "refuser",
+    "note": "Pile a été considéré comme certain."
+  },
+  {
+    "id": "maths-c3-014-piece-pile-t8",
+    "connaissance_id": "maths-c3-014-piece-pile",
+    "type": "reponse",
+    "entree": "1/3",
+    "attendu": "refuser",
+    "note": "Trois issues équiprobables ont été supposées au lieu de deux."
+  },
+  {
+    "id": "maths-c3-014-de-pair-t1",
+    "connaissance_id": "maths-c3-014-de-pair",
+    "type": "reponse",
+    "entree": "1/2",
+    "attendu": "accepter",
+    "note": "Réponse de référence."
+  },
+  {
+    "id": "maths-c3-014-de-pair-t2",
+    "connaissance_id": "maths-c3-014-de-pair",
+    "type": "reponse",
+    "entree": "3/6",
+    "attendu": "accepter",
+    "note": "Variante explicite autorisée."
+  },
+  {
+    "id": "maths-c3-014-de-pair-t3",
+    "connaissance_id": "maths-c3-014-de-pair",
+    "type": "reponse",
+    "entree": "0,5",
+    "attendu": "accepter",
+    "note": "Variante explicite autorisée."
+  },
+  {
+    "id": "maths-c3-014-de-pair-t4",
+    "connaissance_id": "maths-c3-014-de-pair",
+    "type": "reponse",
+    "entree": "0.5",
+    "attendu": "accepter",
+    "note": "Variante explicite autorisée."
+  },
+  {
+    "id": "maths-c3-014-de-pair-t5",
+    "connaissance_id": "maths-c3-014-de-pair",
+    "type": "reponse",
+    "entree": "50 %",
+    "attendu": "accepter",
+    "note": "Variante explicite autorisée."
+  },
+  {
+    "id": "maths-c3-014-de-pair-t6",
+    "connaissance_id": "maths-c3-014-de-pair",
+    "type": "reponse",
+    "entree": "50%",
+    "attendu": "accepter",
+    "note": "Variante explicite autorisée."
+  },
+  {
+    "id": "maths-c3-014-de-pair-t7",
+    "connaissance_id": "maths-c3-014-de-pair",
+    "type": "reponse",
+    "entree": "1/6",
+    "attendu": "refuser",
+    "note": "Une seule issue paire a été comptée."
+  },
+  {
+    "id": "maths-c3-014-de-pair-t8",
+    "connaissance_id": "maths-c3-014-de-pair",
+    "type": "reponse",
+    "entree": "2/3",
+    "attendu": "refuser",
+    "note": "Quatre issues favorables ont été comptées au lieu de trois."
+  },
+  {
+    "id": "maths-c3-014-boule-rouge-t1",
+    "connaissance_id": "maths-c3-014-boule-rouge",
+    "type": "reponse",
+    "entree": "3/10",
+    "attendu": "accepter",
+    "note": "Réponse de référence."
+  },
+  {
+    "id": "maths-c3-014-boule-rouge-t2",
+    "connaissance_id": "maths-c3-014-boule-rouge",
+    "type": "reponse",
+    "entree": "0,3",
+    "attendu": "accepter",
+    "note": "Variante explicite autorisée."
+  },
+  {
+    "id": "maths-c3-014-boule-rouge-t3",
+    "connaissance_id": "maths-c3-014-boule-rouge",
+    "type": "reponse",
+    "entree": "0.3",
+    "attendu": "accepter",
+    "note": "Variante explicite autorisée."
+  },
+  {
+    "id": "maths-c3-014-boule-rouge-t4",
+    "connaissance_id": "maths-c3-014-boule-rouge",
+    "type": "reponse",
+    "entree": "6/20",
+    "attendu": "accepter",
+    "note": "Variante explicite autorisée."
+  },
+  {
+    "id": "maths-c3-014-boule-rouge-t5",
+    "connaissance_id": "maths-c3-014-boule-rouge",
+    "type": "reponse",
+    "entree": "30 %",
+    "attendu": "accepter",
+    "note": "Variante explicite autorisée."
+  },
+  {
+    "id": "maths-c3-014-boule-rouge-t6",
+    "connaissance_id": "maths-c3-014-boule-rouge",
+    "type": "reponse",
+    "entree": "30%",
+    "attendu": "accepter",
+    "note": "Variante explicite autorisée."
+  },
+  {
+    "id": "maths-c3-014-boule-rouge-t7",
+    "connaissance_id": "maths-c3-014-boule-rouge",
+    "type": "reponse",
+    "entree": "7/10",
+    "attendu": "refuser",
+    "note": "La probabilité de tirer une boule non rouge a été calculée."
+  },
+  {
+    "id": "maths-c3-014-boule-rouge-t8",
+    "connaissance_id": "maths-c3-014-boule-rouge",
+    "type": "reponse",
+    "entree": "1/3",
+    "attendu": "refuser",
+    "note": "Le nombre de boules rouges a été utilisé comme dénominateur."
+  },
+  {
+    "id": "maths-c3-014-contraire-03-t1",
+    "connaissance_id": "maths-c3-014-contraire-03",
+    "type": "reponse",
+    "entree": "7/10",
+    "attendu": "accepter",
+    "note": "Réponse de référence."
+  },
+  {
+    "id": "maths-c3-014-contraire-03-t2",
+    "connaissance_id": "maths-c3-014-contraire-03",
+    "type": "reponse",
+    "entree": "0,7",
+    "attendu": "accepter",
+    "note": "Variante explicite autorisée."
+  },
+  {
+    "id": "maths-c3-014-contraire-03-t3",
+    "connaissance_id": "maths-c3-014-contraire-03",
+    "type": "reponse",
+    "entree": "0.7",
+    "attendu": "accepter",
+    "note": "Variante explicite autorisée."
+  },
+  {
+    "id": "maths-c3-014-contraire-03-t4",
+    "connaissance_id": "maths-c3-014-contraire-03",
+    "type": "reponse",
+    "entree": "70 %",
+    "attendu": "accepter",
+    "note": "Variante explicite autorisée."
+  },
+  {
+    "id": "maths-c3-014-contraire-03-t5",
+    "connaissance_id": "maths-c3-014-contraire-03",
+    "type": "reponse",
+    "entree": "70%",
+    "attendu": "accepter",
+    "note": "Variante explicite autorisée."
+  },
+  {
+    "id": "maths-c3-014-contraire-03-t6",
+    "connaissance_id": "maths-c3-014-contraire-03",
+    "type": "reponse",
+    "entree": "14/20",
+    "attendu": "accepter",
+    "note": "Variante explicite autorisée."
+  },
+  {
+    "id": "maths-c3-014-contraire-03-t7",
+    "connaissance_id": "maths-c3-014-contraire-03",
+    "type": "reponse",
+    "entree": "0,3",
+    "attendu": "refuser",
+    "note": "La probabilité de départ a été conservée au lieu de prendre son complément."
+  },
+  {
+    "id": "maths-c3-014-contraire-03-t8",
+    "connaissance_id": "maths-c3-014-contraire-03",
+    "type": "reponse",
+    "entree": "1,3",
+    "attendu": "refuser",
+    "note": "0,3 a été ajouté à 1 au lieu d’être soustrait."
+  },
+  {
+    "id": "maths-c3-014-impossible-t1",
+    "connaissance_id": "maths-c3-014-impossible",
+    "type": "reponse",
+    "entree": "0",
+    "attendu": "accepter",
+    "note": "Réponse de référence."
+  },
+  {
+    "id": "maths-c3-014-impossible-t2",
+    "connaissance_id": "maths-c3-014-impossible",
+    "type": "reponse",
+    "entree": "0/1",
+    "attendu": "accepter",
+    "note": "Variante explicite autorisée."
+  },
+  {
+    "id": "maths-c3-014-impossible-t3",
+    "connaissance_id": "maths-c3-014-impossible",
+    "type": "reponse",
+    "entree": "0,0",
+    "attendu": "accepter",
+    "note": "Variante explicite autorisée."
+  },
+  {
+    "id": "maths-c3-014-impossible-t4",
+    "connaissance_id": "maths-c3-014-impossible",
+    "type": "reponse",
+    "entree": "0.0",
+    "attendu": "accepter",
+    "note": "Variante explicite autorisée."
+  },
+  {
+    "id": "maths-c3-014-impossible-t5",
+    "connaissance_id": "maths-c3-014-impossible",
+    "type": "reponse",
+    "entree": "0 %",
+    "attendu": "accepter",
+    "note": "Variante explicite autorisée."
+  },
+  {
+    "id": "maths-c3-014-impossible-t6",
+    "connaissance_id": "maths-c3-014-impossible",
+    "type": "reponse",
+    "entree": "0%",
+    "attendu": "accepter",
+    "note": "Variante explicite autorisée."
+  },
+  {
+    "id": "maths-c3-014-impossible-t7",
+    "connaissance_id": "maths-c3-014-impossible",
+    "type": "reponse",
+    "entree": "1",
+    "attendu": "refuser",
+    "note": "Un événement impossible a été confondu avec un événement certain."
+  },
+  {
+    "id": "maths-c3-014-impossible-t8",
+    "connaissance_id": "maths-c3-014-impossible",
+    "type": "reponse",
+    "entree": "0,5",
+    "attendu": "refuser",
+    "note": "Deux issues équiprobables ont été supposées sans justification."
+  }
+]

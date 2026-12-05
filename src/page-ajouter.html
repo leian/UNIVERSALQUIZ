@@ -444,7 +444,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
       try { const p = expr(); if (i < t.length) return null; return Object.keys(p).filter(m => Math.abs(p[m]) > 1e-9).sort().map(m => +p[m].toFixed(9) + '*' + m).join('+') || '0'; } catch (e) { return null; }
     };
     const LETTRES = 'abcxyz';
-    const sans = s => String(s == null ? '' : s).replace(/\bL\b(?![’'])/g, 'litre').toLowerCase().replace(/−/g, '-').replace(/(\d)\s+x\s+(\d)/g, '$1 × $2')   // « 3 x 4 » : signe de multiplication ; « 3x » : inconnue
+    const sans = s => String(s == null ? '' : s).replace(/\bL\b(?![’'])/g, 'litre').toLowerCase().replace(/−/g, '-').replace(/(\d)\s+x\s+(\d)/g, '$1 × $2').replace(/\b([fgh])\s*\(\s*x\s*\)\s*=?/g, ' $1x ')   // « f(x) = 3x − 1 » : « fx » puis l'expression ; « 3 x 4 » : signe de multiplication ; « 3x » : inconnue
       .replace(/(^|[^a-z])((?:[\d.,()+\-×*÷/^²³ ]|x(?![a-z]))*x(?![a-z])(?:[\d.,()+\-×*÷/^²³ ]|x(?![a-z]))*)/g, (m, a, e) => a + ' ' + e.trim().replace(/[.,]+$/, '').replace(/\s+/g, '').replace(/,/g, '.').replace(/[()+\-×*÷/^²³]/g, o => ({ '(': 'po', ')': 'pf', '+': 'plus', '-': 'moins', '×': 'fois', '*': 'fois', '÷': 'divise', '/': 'divise', '^': 'puis', '²': 'puis2', '³': 'puis3' })[o]) + ' ')   // expression en x : un seul mot, tel qu'écrit (2x + 1 ≠ 2x − 1, 2(x + 3) ≠ 2x + 3)
       .replace(/(\d)\s*²/g, '$1^2').replace(/(\d)\s*³/g, '$1^3').replace(/²/g, '2').replace(/³/g, '3').replace(/°/g, ' degres ').replace(/œ/g, 'oe').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
       .replace(/(\d)[ \u00a0\u202f](?=\d{3}(?!\d))/g, '$1')                                        // 1 000 000 = 1000000
@@ -457,7 +457,9 @@ V|La lave est de la roche fondue.|V|…</pre></div>
       .replace(/\b(kilo|hecto|deca|deci|centi|milli)?(gramme|metre|litre)s?\b/g, (m, p, u) => ({ kilo: 'k', hecto: 'h', deca: 'da', deci: 'd', centi: 'c', milli: 'm' }[p] || '') + (p || u !== 'litre' ? u[0] : u))   // kilogrammes = kg
       .replace(/\b(carre|cube) de ((?:neg)?\d+(?:\.\d+)?)(?!\s*(?:[mcdk]?m|dam|hm|[mcdk]?g|t|[mcdh]?l|litre)\b)/g, (m, c, n) => n + 'puis' + (c === 'carre' ? 2 : 3)).replace(/((?:neg)?\d+(?:\.\d+)?) au (carre|cube)\b/g, (m, n, c) => n + 'puis' + (c === 'carre' ? 2 : 3))   // carré de 7 = 7²
       .replace(/\bvaleur du chiffre\b|\bvaut le chiffre\b/g, 'valeurchiffre').replace(/\bchiffre (des \w+) vaut\b/g, 'valeurchiffre $1')   // valeur du chiffre (700) ≠ chiffre (7)
-      .replace(/\bdevelopp\w*/g, 'developpement').replace(/\bredui\w*|\breduction\b/g, 'reduction').replace(/\bresou\w*|\bresolution\b/g, 'solution')   // réduis = réduction, résous = solution
+      .replace(/\bdevelopp\w*/g, 'developpement').replace(/\bredui\w*|\breduction\b/g, 'reduction').replace(/\bresou\w*|\bresolution\b/g, 'solution')
+      .replace(/\bcos\b/g, 'cosinus').replace(/\bsin\b/g, 'sinus').replace(/\btan\b/g, 'tangente').replace(/\badj\b/g, 'adjacent').replace(/\bhyp\b/g, 'hypotenuse').replace(/\bopp\b/g, 'oppose')   // cos = cosinus
+      .replace(/\bnumerote\w* de 1 a \d+/g, '').replace(/\b(pieces? equilibree?s?) a (?:2|deux) faces\b/g, '$1')   // dé « à 6 faces numérotées de 1 à 6 » = « à 6 faces »   // réduis = réduction, résous = solution
       .replace(/\bplus (grand|petit)e?s?\b/g, 'plus$1').replace(/\bnon (carre|equilateral)\w*/g, 'non$1')
       .replace(/\bnon nul(?:le)?s?\b/g, 'strictement positif')   // troisième multiple non nul = strictement positif
       .replace(/\b(\d+)\s+((?:[a-z'’-]+\s+){0,4}?)diviseurs? de (\d+)/g, '$2$3 multiplede$1').replace(/\b(\d+) divise (\d+)\b/g, '$2 multiplede$1')   // « 6 est un diviseur de 24 » = « 24 est un multiple de 6 »
@@ -478,9 +480,16 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     const STOP = new Set('un une le la les l d de des du a au aux en et est sont son sa ses correspond correspondent vaut valent dans par pour que qui quel quelle quels combien mesure si degre degres equivaut equivalent couvre contient contiennent il elle faut dimension dimensions interieur interieurs entre nombre lequel laquelle division euclidienne'.split(' '));
     const toks = s => sans(s).split(/[^a-z0-9.]+/).map(x => x.replace(/^\.+|\.+$/g, '')).filter(x => x && !STOP.has(x)).map(x => x.length > 3 && /^[a-z]+[sx]$/.test(x) ? x.slice(0, -1) : x);   // côtés = côté
     // réponse comparée sans article ni espaces ; un nombre suivi d'une unité (« 10 cm ») vaut son nombre
-    const net = s => { s = String(s == null ? '' : s).replace(/^\s*x\s*=\s*/i, ''); const p = /[a-z]/i.test(s) && poly(s, LETTRES); if (p) return 'alg:' + p; const x = sans(s).trim(), n = x.replace(/^neg/, '-').match(/^(-?\d+(?:\.\d+)?)(?:sur(\d+))?(?=\s*[a-z%]{0,8}[23]?\s*$)/); return n ? String(+(n[2] ? n[1] / n[2] : +n[1]).toFixed(9)) : x.replace(/^(le|la|les|un|une|l')\s*/, '').replace(/[^a-z0-9./]/g, ''); };
+    const net = s => { s = String(s == null ? '' : s).replace(/^\s*x\s*=\s*/i, '');
+      if (/[a-zà-ÿ]{3,}\s*(?:÷|\/)\s*(?:côté\s+)?[a-zà-ÿ]{3,}/i.test(s)) return sans(s).replace(/\bcotes?\s+/g, '').replace(/\s*(?:÷|\/|divise)\s*/g, '÷').trim();   // « côté adjacent / hypoténuse » = « adjacent ÷ hypoténuse »
+      const p = /[a-z]/i.test(s) && poly(s, LETTRES); if (p) return 'alg:' + p; const x = sans(s).trim(), n = x.replace(/^neg/, '-').match(/^(-?\d+(?:\.\d+)?)(?:sur(\d+))?(?=\s*[a-z%]{0,8}[23]?\s*$)/); return n ? String(+(n[2] ? n[1] / n[2] : +n[1]).toFixed(9)) : x.replace(/^(le|la|les|un|une|l')\s*/, '').replace(/[^a-z0-9./]/g, ''); };
     // réponse ôtée du fait : nombre entier seulement (le « 1 » de « 10 centièmes » reste), dernière occurrence
     const ote = (t, r) => { if (!r) return t; const re = new RegExp('(^|[^\\d.,])' + r.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?!\\d|[.,]\\d)', 'g'); let k = -1, m; while ((m = re.exec(t))) { k = m.index + m[1].length; re.lastIndex = m.index + 1; } return k < 0 ? t : t.slice(0, k) + ' ' + t.slice(k + r.length); };
+    // mots qui s'excluent : une question qui en porte un autre que le fait parle d'autre chose (aires ≠ longueurs ≠ volumes, sinus ≠ cosinus…)
+    const CONTRASTES = [['longueur', 'aire', 'volume'], ['cosinu', 'sinu', 'tangente'], ['image', 'antecedent'], ['coefficient', 'ordonnee'], ['inverse', 'oppose'], ['agrandissement', 'reduction'], ['moyenne', 'mediane', 'etendue'], ['equilibre', 'truque'], ['impossible', 'certain']];
+    // hypothèses toujours exigées dans la question (dé équilibré, droites parallèles, tirage au hasard)
+    const HYPOTHESES = new Set(['equilibre', 'equilibree', 'parallele', 'hasard']);
+    const NEG = /\bn['’]|\bne\b|\bpas\b/;
     const UNITE = /^(?:[mcdk]?m|dam|hm|[mcdk]?g|t|[mcdh]?l|litre|s|min|h|j|an|semaine|mois|euro|centime|ha)[23]?$/;
     const lignes = String(quiz).split(/\r?\n/);
     const mat = String(((lignes.find(l => /^\s*T\s*\|/i.test(l)) || '').split('|')[3]) || '').trim().toLowerCase();
@@ -509,6 +518,9 @@ V|La lave est de la roche fondue.|V|…</pre></div>
       const nus = toks(q).filter(y => UNITE.test(y)), ub = ((sans(bonne).match(/^-?[\d.]+(?:sur\d+)?\s*([a-z]+[23]?)\s*$/) || [])[1] || '').replace(/^(.{4,})s$/, '$1');   // unité demandée seule (« en cm »), unité écrite dans la réponse
       const cand = [];
       faits.forEach(x => {
+        if (CONTRASTES.some(g => g.some(y => T.has(y) && !x.long.includes(y)) && g.some(y => x.long.includes(y) && !T.has(y)))) return;
+        if (x.long.some(y => HYPOTHESES.has(y) && !T.has(y))) return;
+        if (x.on === null && NEG.test(sans(q)) && !NEG.test(sans(x.f.fait))) return;   // « boule qui n'est pas rouge »
         if (x.unites && [...T].some(y => UNITE.test(y) && !x.unites.has(y))) return;   // autre unité dans la question : autre conversion
         if (x.ru.size && (nus.length && !nus.some(y => x.ru.has(y)) || ub && UNITE.test(ub) && !x.ru.has(ub) && !(x.f.confusions || []).some(c => sans(c).replace(/\s/g, '') === sans(bonne).replace(/\s/g, '')))) return;   // sauf si la réponse est une confusion écrite avec son unité (« 25 cm² » pour un périmètre)   // « en cm » ou réponse « 300 cm » quand le fait répond en m : autre unité valable, pas jugé   // autre unité dans la question : autre conversion
         const n = x.court.length + x.long.length + x.opt; if (n < 2 && !x.court.some(y => /\d(?:fois|plus|moins|divise|sup|puis)(?:neg|po)?\d/.test(y)) && !(n === 1 && /^\d+sur\d+$/.test(x.court[0] || '') && [...T].every(y => !/\d/.test(y) || y === x.court[0]))) return;   // un seul mot : une opération (6fois7), ou une fraction seule (1/5 = 0,2) dans une question sans autre nombre   // un seul mot : seulement une opération (6fois7)
@@ -528,7 +540,8 @@ V|La lave est de la roche fondue.|V|…</pre></div>
         } else if (t === 'V') {                    // énoncé qui affirme une confusion (V) ou nie le fait (F)
           const v = /^v/i.test(bonne), dit = c => toks(c).length && toks(c).every(y => T.has(y));
           contraire = (v && (x.f.confusions || []).some(c => dit(c) && !dit(x.f.reponse) && (conv || !x.equi.includes(net(c))))) || (!v && /^f/i.test(bonne) && dit(x.f.reponse) && !(x.f.confusions || []).some(dit));
-        } else contraire = x.faux.includes(net(bonne)) && !x.bonnes.includes(net(bonne)) && (conv || !x.equi.includes(net(bonne)));
+        } else if (/%|pour ?cent/i.test(bonne) && !/%|pour ?cent/i.test(x.f.reponse + ' ' + (x.f.unite || ''))) { const v = String(+(parseFloat(net(bonne)) / 100).toFixed(9)); contraire = x.faux.includes(v) && !x.bonnes.includes(v); }   // « 30 % » = 0,3 quand le fait n'est pas un pourcentage
+        else contraire = x.faux.includes(net(bonne)) && !x.bonnes.includes(net(bonne)) && (conv || !x.equi.includes(net(bonne)));
         if (contraire && !res.some(y => y.i === i)) res.push({ i, ligne: brute.trim(), motifs: ['contredit le référentiel SoccaQuiz (« ' + x.f.fait + ' »)'] });
       });
     });
