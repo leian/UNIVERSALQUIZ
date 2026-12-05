@@ -50,6 +50,12 @@
    "version": "1.0",
    "dossier": "maths-c3-008-1.0",
    "faits": 24
+  },
+  {
+   "id": "maths-c3-009",
+   "version": "1.0",
+   "dossier": "maths-c3-009-1.0",
+   "faits": 24
   }
  ],
  "notions": {
@@ -63,6 +69,17 @@
      "maths-c3-obtus-120",
      "maths-c3-aigu-60",
      "maths-c3-obtus-150"
+    ]
+   },
+   "arrondis-entiers": {
+    "notion": "Arrondis des nombres entiers",
+    "ids": [
+     "maths-c3-009-arrondi-347-dizaine",
+     "maths-c3-009-arrondi-347-centaine",
+     "maths-c3-009-arrondi-2650-centaine",
+     "maths-c3-009-arrondi-4499-millier",
+     "maths-c3-009-arrondi-85-dizaine",
+     "maths-c3-009-arrondi-1250-millier"
     ]
    },
    "axes-symetrie": {
@@ -96,6 +113,17 @@
      "maths-c3-007-max-108-18",
      "maths-c3-007-arrondi-46",
      "maths-c3-007-egal-37-370"
+    ]
+   },
+   "criteres-divisibilite": {
+    "notion": "Divisibilité des nombres entiers",
+    "ids": [
+     "maths-c3-009-div-135-5",
+     "maths-c3-009-div-124-3",
+     "maths-c3-009-div-2730-10",
+     "maths-c3-009-div-471-3",
+     "maths-c3-009-div-86-4",
+     "maths-c3-009-div-1001-2"
     ]
    },
    "decimaux-fractions": {
@@ -157,6 +185,17 @@
      "maths-c3-h30-min",
      "maths-c3-2h-min",
      "maths-c3-jour-min"
+    ]
+   },
+   "durees-conversions": {
+    "notion": "Conversions de durées",
+    "ids": [
+     "maths-c3-009-h45-min",
+     "maths-c3-009-2h15-min",
+     "maths-c3-009-1min30-s",
+     "maths-c3-009-3j-h",
+     "maths-c3-009-semaine-h",
+     "maths-c3-009-2ans-mois"
     ]
    },
    "fractions-vocabulaire": {
@@ -284,6 +323,17 @@
      "maths-c3-pyramide-carree-faces",
      "maths-c3-pyramide-carree-aretes",
      "maths-c3-pyramide-carree-sommets"
+    ]
+   },
+   "pourcentages-simples": {
+    "notion": "Pourcentages simples",
+    "ids": [
+     "maths-c3-009-pct-50-40",
+     "maths-c3-009-pct-25-40",
+     "maths-c3-009-pct-10-50",
+     "maths-c3-009-pct-20-50",
+     "maths-c3-009-pct-75-80",
+     "maths-c3-009-pct-100-30"
     ]
    },
    "proportionnalite": {
@@ -569,7 +619,31 @@
    "maths-c3-008-moitie-1",
    "maths-c3-008-double-025",
    "maths-c3-008-tiers-12",
-   "maths-c3-008-quart-1"
+   "maths-c3-008-quart-1",
+   "maths-c3-009-arrondi-347-dizaine",
+   "maths-c3-009-arrondi-347-centaine",
+   "maths-c3-009-arrondi-2650-centaine",
+   "maths-c3-009-arrondi-4499-millier",
+   "maths-c3-009-arrondi-85-dizaine",
+   "maths-c3-009-arrondi-1250-millier",
+   "maths-c3-009-pct-50-40",
+   "maths-c3-009-pct-25-40",
+   "maths-c3-009-pct-10-50",
+   "maths-c3-009-pct-20-50",
+   "maths-c3-009-pct-75-80",
+   "maths-c3-009-pct-100-30",
+   "maths-c3-009-h45-min",
+   "maths-c3-009-2h15-min",
+   "maths-c3-009-1min30-s",
+   "maths-c3-009-3j-h",
+   "maths-c3-009-semaine-h",
+   "maths-c3-009-2ans-mois",
+   "maths-c3-009-div-135-5",
+   "maths-c3-009-div-124-3",
+   "maths-c3-009-div-2730-10",
+   "maths-c3-009-div-471-3",
+   "maths-c3-009-div-86-4",
+   "maths-c3-009-div-1001-2"
   ],
   "CE1": [
    "maths-c3-heure-minute",
@@ -860,7 +934,24 @@
    "maths-c3-008-moitie-7",
    "maths-c3-008-moitie-1",
    "maths-c3-008-tiers-12",
-   "maths-c3-008-quart-1"
+   "maths-c3-008-quart-1",
+   "maths-c3-009-arrondi-347-dizaine",
+   "maths-c3-009-arrondi-347-centaine",
+   "maths-c3-009-arrondi-2650-centaine",
+   "maths-c3-009-arrondi-4499-millier",
+   "maths-c3-009-arrondi-85-dizaine",
+   "maths-c3-009-arrondi-1250-millier",
+   "maths-c3-009-h45-min",
+   "maths-c3-009-2h15-min",
+   "maths-c3-009-3j-h",
+   "maths-c3-009-semaine-h",
+   "maths-c3-009-2ans-mois",
+   "maths-c3-009-div-135-5",
+   "maths-c3-009-div-124-3",
+   "maths-c3-009-div-2730-10",
+   "maths-c3-009-div-471-3",
+   "maths-c3-009-div-86-4",
+   "maths-c3-009-div-1001-2"
   ],
   "CM2": [
    "maths-c3-m-cm",
@@ -1039,7 +1130,25 @@
    "maths-c3-008-moitie-1",
    "maths-c3-008-double-025",
    "maths-c3-008-tiers-12",
-   "maths-c3-008-quart-1"
+   "maths-c3-008-quart-1",
+   "maths-c3-009-arrondi-347-dizaine",
+   "maths-c3-009-arrondi-347-centaine",
+   "maths-c3-009-arrondi-2650-centaine",
+   "maths-c3-009-arrondi-4499-millier",
+   "maths-c3-009-arrondi-85-dizaine",
+   "maths-c3-009-arrondi-1250-millier",
+   "maths-c3-009-h45-min",
+   "maths-c3-009-2h15-min",
+   "maths-c3-009-1min30-s",
+   "maths-c3-009-3j-h",
+   "maths-c3-009-semaine-h",
+   "maths-c3-009-2ans-mois",
+   "maths-c3-009-div-135-5",
+   "maths-c3-009-div-124-3",
+   "maths-c3-009-div-2730-10",
+   "maths-c3-009-div-471-3",
+   "maths-c3-009-div-86-4",
+   "maths-c3-009-div-1001-2"
   ],
   "CP": [
    "maths-c3-005-double-50",
@@ -1090,10 +1199,10 @@
   "bo-maths-c3-2025": {
    "titre": "Programme de mathématiques cycle 3 – BO du 17 avril 2025",
    "auteur": "Ministère de l’Éducation nationale",
-   "url": "https://www.education.gouv.fr/bo/2025/Hebdo16/MENE2504620A",
+   "url": "https://www.education.gouv.fr/sites/default/files/programme-de-math-matiques-pour-le-cycle-3-439827.pdf",
    "usage": "verification_only",
    "licence": "non-applicable",
-   "lot": "maths-c3-008"
+   "lot": "maths-c3-009"
   },
   "bo-maths-c4-2026": {
    "titre": "Programme de mathématiques cycle 4 – BO du 5 mars 2026",

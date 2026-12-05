@@ -1,0 +1,815 @@
+[
+  {
+    "id": "maths-c3-009-arrondi-347-dizaine",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "arrondis-entiers",
+    "notion": "Arrondis des nombres entiers",
+    "fait": "L’arrondi de 347 à la dizaine est 350.",
+    "contexte": "Arrondis 347 à la dizaine. Choisis le multiple le plus proche.",
+    "exceptions": [],
+    "reponse": "350",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "340",
+        "raison": "Troncature à la dizaine inférieure ; 347 est à 3 de 350 et à 7 de 340."
+      },
+      {
+        "texte": "300",
+        "raison": "Arrondi à la centaine plutôt qu’à la dizaine."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-009-arrondi-347-centaine",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "arrondis-entiers",
+    "notion": "Arrondis des nombres entiers",
+    "fait": "L’arrondi de 347 à la centaine est 300.",
+    "contexte": "Arrondis 347 à la centaine. Choisis le multiple le plus proche.",
+    "exceptions": [],
+    "reponse": "300",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "400",
+        "raison": "347 est à 47 de 300 et à 53 de 400."
+      },
+      {
+        "texte": "350",
+        "raison": "Arrondi à la dizaine plutôt qu’à la centaine."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-009-arrondi-2650-centaine",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "arrondis-entiers",
+    "notion": "Arrondis des nombres entiers",
+    "fait": "L’arrondi de 2 650 à la centaine est 2700.",
+    "contexte": "Arrondis 2 650 à la centaine. À égale distance, choisir le multiple supérieur.",
+    "exceptions": [
+      "À égale distance, choisir le multiple supérieur."
+    ],
+    "reponse": "2700",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "2600",
+        "raison": "Les deux centaines sont à 50 ; la convention demandée retient 2700."
+      },
+      {
+        "texte": "2650",
+        "raison": "Le nombre n’est pas un multiple de 100."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-009-arrondi-4499-millier",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "arrondis-entiers",
+    "notion": "Arrondis des nombres entiers",
+    "fait": "L’arrondi de 4 499 au millier est 4000.",
+    "contexte": "Arrondis 4 499 au millier. Choisis le multiple le plus proche.",
+    "exceptions": [],
+    "reponse": "4000",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "5000",
+        "raison": "4499 est à 499 de 4000 et à 501 de 5000."
+      },
+      {
+        "texte": "4500",
+        "raison": "Arrondi à la centaine plutôt qu’au millier."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-009-arrondi-85-dizaine",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "arrondis-entiers",
+    "notion": "Arrondis des nombres entiers",
+    "fait": "L’arrondi de 85 à la dizaine est 90.",
+    "contexte": "Arrondis 85 à la dizaine. À égale distance, choisir le multiple supérieur.",
+    "exceptions": [
+      "À égale distance, choisir le multiple supérieur."
+    ],
+    "reponse": "90",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "80",
+        "raison": "Les deux dizaines sont à 5 ; la convention demandée retient 90."
+      },
+      {
+        "texte": "100",
+        "raison": "Arrondi à la centaine plutôt qu’à la dizaine."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-009-arrondi-1250-millier",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "arrondis-entiers",
+    "notion": "Arrondis des nombres entiers",
+    "fait": "L’arrondi de 1 250 au millier est 1000.",
+    "contexte": "Arrondis 1 250 au millier. Choisis le multiple le plus proche.",
+    "exceptions": [],
+    "reponse": "1000",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "2000",
+        "raison": "1250 est à 250 de 1000 et à 750 de 2000."
+      },
+      {
+        "texte": "1300",
+        "raison": "Arrondi à la centaine plutôt qu’au millier."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-009-pct-50-40",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "6e"
+    ],
+    "notion_id": "pourcentages-simples",
+    "notion": "Pourcentages simples",
+    "fait": "50 % de 40 vaut 20.",
+    "contexte": "Calcule 50 % de 40.",
+    "exceptions": [],
+    "reponse": "20",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "10",
+        "raison": "10 est le quart de 40, pas sa moitié."
+      },
+      {
+        "texte": "50",
+        "raison": "Le taux a été recopié au lieu de calculer la moitié de 40."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-009-pct-25-40",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "6e"
+    ],
+    "notion_id": "pourcentages-simples",
+    "notion": "Pourcentages simples",
+    "fait": "25 % de 40 vaut 10.",
+    "contexte": "Calcule 25 % de 40.",
+    "exceptions": [],
+    "reponse": "10",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "20",
+        "raison": "20 correspond à 50 % de 40."
+      },
+      {
+        "texte": "25",
+        "raison": "Le taux a été recopié sans l’appliquer à 40."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-009-pct-10-50",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "6e"
+    ],
+    "notion_id": "pourcentages-simples",
+    "notion": "Pourcentages simples",
+    "fait": "10 % de 50 vaut 5.",
+    "contexte": "Calcule 10 % de 50.",
+    "exceptions": [],
+    "reponse": "5",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "10",
+        "raison": "Le taux a été recopié ; il faut diviser 50 par 10."
+      },
+      {
+        "texte": "25",
+        "raison": "25 est la moitié de 50, pas son dixième."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-009-pct-20-50",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "6e"
+    ],
+    "notion_id": "pourcentages-simples",
+    "notion": "Pourcentages simples",
+    "fait": "20 % de 50 vaut 10.",
+    "contexte": "Calcule 20 % de 50.",
+    "exceptions": [],
+    "reponse": "10",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "20",
+        "raison": "Le taux a été recopié ; 20 % correspond à un cinquième."
+      },
+      {
+        "texte": "5",
+        "raison": "5 correspond à 10 % de 50, soit la moitié du taux demandé."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-009-pct-75-80",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "6e"
+    ],
+    "notion_id": "pourcentages-simples",
+    "notion": "Pourcentages simples",
+    "fait": "75 % de 80 vaut 60.",
+    "contexte": "Calcule 75 % de 80.",
+    "exceptions": [],
+    "reponse": "60",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "20",
+        "raison": "20 est le quart de 80, pas ses trois quarts."
+      },
+      {
+        "texte": "40",
+        "raison": "40 est la moitié de 80, pas ses trois quarts."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-009-pct-100-30",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "6e"
+    ],
+    "notion_id": "pourcentages-simples",
+    "notion": "Pourcentages simples",
+    "fait": "100 % de 30 vaut 30.",
+    "contexte": "Calcule 100 % de 30.",
+    "exceptions": [],
+    "reponse": "30",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "100",
+        "raison": "Le taux a été recopié ; 100 % représente la totalité de 30."
+      },
+      {
+        "texte": "3",
+        "raison": "3 représente 10 % de 30, pas 100 %."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-009-h45-min",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "durees-conversions",
+    "notion": "Conversions de durées",
+    "fait": "1 h 45 min correspond à 105 min.",
+    "contexte": "Combien de minutes dans 1 h 45 min ?",
+    "exceptions": [],
+    "reponse": "105",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "145",
+        "raison": "Une heure vaut 60 minutes, pas 100 ; 60 + 45 = 105."
+      },
+      {
+        "texte": "45",
+        "raison": "L’heure entière a été oubliée."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique",
+    "unite": "min"
+  },
+  {
+    "id": "maths-c3-009-2h15-min",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "durees-conversions",
+    "notion": "Conversions de durées",
+    "fait": "2 h 15 min correspond à 135 min.",
+    "contexte": "Combien de minutes dans 2 h 15 min ?",
+    "exceptions": [],
+    "reponse": "135",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "215",
+        "raison": "Deux heures valent 120 minutes, pas 200."
+      },
+      {
+        "texte": "75",
+        "raison": "Une seule heure a été comptée ; il faut 120 + 15."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique",
+    "unite": "min"
+  },
+  {
+    "id": "maths-c3-009-1min30-s",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "durees-conversions",
+    "notion": "Conversions de durées",
+    "fait": "1 min 30 s correspond à 90 s.",
+    "contexte": "Combien de secondes dans 1 min 30 s ?",
+    "exceptions": [],
+    "reponse": "90",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "130",
+        "raison": "Une minute vaut 60 secondes, pas 100."
+      },
+      {
+        "texte": "30",
+        "raison": "La minute entière a été oubliée."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique",
+    "unite": "s"
+  },
+  {
+    "id": "maths-c3-009-3j-h",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "durees-conversions",
+    "notion": "Conversions de durées",
+    "fait": "3 j correspondent à 72 h.",
+    "contexte": "Combien d’heures dans 3 jours de 24 heures ?",
+    "exceptions": [],
+    "reponse": "72",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "24",
+        "raison": "Une seule journée a été comptée."
+      },
+      {
+        "texte": "30",
+        "raison": "Une journée ne dure pas 10 heures, mais 24."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique",
+    "unite": "h"
+  },
+  {
+    "id": "maths-c3-009-semaine-h",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "durees-conversions",
+    "notion": "Conversions de durées",
+    "fait": "1 semaine correspond à 168 h.",
+    "contexte": "Combien d’heures dans une semaine de 7 jours de 24 heures ?",
+    "exceptions": [],
+    "reponse": "168",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "24",
+        "raison": "Une seule journée a été comptée au lieu de sept."
+      },
+      {
+        "texte": "70",
+        "raison": "Sept jours de 10 heures donnent 70, mais un jour compte 24 heures."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique",
+    "unite": "h"
+  },
+  {
+    "id": "maths-c3-009-2ans-mois",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "durees-conversions",
+    "notion": "Conversions de durées",
+    "fait": "2 ans correspondent à 24 mois.",
+    "contexte": "Combien de mois dans 2 années ?",
+    "exceptions": [],
+    "reponse": "24",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "12",
+        "raison": "Une seule année a été comptée."
+      },
+      {
+        "texte": "20",
+        "raison": "Une année compte 12 mois, pas 10."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique",
+    "unite": "mois"
+  },
+  {
+    "id": "maths-c3-009-div-135-5",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "criteres-divisibilite",
+    "notion": "Divisibilité des nombres entiers",
+    "fait": "135 est-il divisible par 5 ? Oui.",
+    "contexte": "135 est-il divisible par 5 ? Réponds oui ou non.",
+    "exceptions": [],
+    "reponse": "oui",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "non",
+        "raison": "135 se termine par 5 : 135 = 5 × 27."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "souple"
+  },
+  {
+    "id": "maths-c3-009-div-124-3",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "criteres-divisibilite",
+    "notion": "Divisibilité des nombres entiers",
+    "fait": "124 est-il divisible par 3 ? Non.",
+    "contexte": "124 est-il divisible par 3 ? Réponds oui ou non.",
+    "exceptions": [],
+    "reponse": "non",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "oui",
+        "raison": "124 = 3 × 41 + 1 ; le reste n’est pas nul."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "souple"
+  },
+  {
+    "id": "maths-c3-009-div-2730-10",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "criteres-divisibilite",
+    "notion": "Divisibilité des nombres entiers",
+    "fait": "2730 est-il divisible par 10 ? Oui.",
+    "contexte": "2730 est-il divisible par 10 ? Réponds oui ou non.",
+    "exceptions": [],
+    "reponse": "oui",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "non",
+        "raison": "2730 se termine par 0 : 2730 = 10 × 273."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "souple"
+  },
+  {
+    "id": "maths-c3-009-div-471-3",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "criteres-divisibilite",
+    "notion": "Divisibilité des nombres entiers",
+    "fait": "471 est-il divisible par 3 ? Oui.",
+    "contexte": "471 est-il divisible par 3 ? Réponds oui ou non.",
+    "exceptions": [],
+    "reponse": "oui",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "non",
+        "raison": "471 = 3 × 157 ; la division est exacte."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "souple"
+  },
+  {
+    "id": "maths-c3-009-div-86-4",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "criteres-divisibilite",
+    "notion": "Divisibilité des nombres entiers",
+    "fait": "86 est-il divisible par 4 ? Non.",
+    "contexte": "86 est-il divisible par 4 ? Réponds oui ou non.",
+    "exceptions": [],
+    "reponse": "non",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "oui",
+        "raison": "86 = 4 × 21 + 2 ; le reste n’est pas nul."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "souple"
+  },
+  {
+    "id": "maths-c3-009-div-1001-2",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "criteres-divisibilite",
+    "notion": "Divisibilité des nombres entiers",
+    "fait": "1001 est-il divisible par 2 ? Non.",
+    "contexte": "1001 est-il divisible par 2 ? Réponds oui ou non.",
+    "exceptions": [],
+    "reponse": "non",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "oui",
+        "raison": "1001 se termine par 1 : il est impair."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "souple"
+  }
+]
