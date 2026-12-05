@@ -33,6 +33,7 @@ ok(JSON.stringify(['12', '12abc', '2.5.8', '3/4', '1 000', '-3,5', '12 cm'].map(
 // unités demandées par le lot maths-c3-001 (mL, cL, L, t, kg, °)
 ok(['250 mL', '25 cL', '1,5 L', '2 t', '3 kg', '90°', '90 °'].every(x => nombreStrict(x)) && corriger({ correction: 'numerique', reponse: '250', variantes: [], unite: 'mL' }, '250 ml') && !corriger({ correction: 'numerique', reponse: '250', variantes: [], unite: 'mL' }, '250 cL'),
   'unités mL, cL, L, t, kg et ° lues ; unité différente de celle attendue refusée');
+ok(corriger({ correction: 'numerique', reponse: '16', variantes: [], unite: 'cm2' }, '16 cm²') && corriger({ correction: 'numerique', reponse: '16', variantes: [], unite: 'cm²' }, '16 cm2') && !corriger({ correction: 'numerique', reponse: '16', variantes: [], unite: 'cm²' }, '16 cm'), 'unités d\'aire : cm² et cm2 équivalents, cm refusé');
 // politiques de correction (Q007-Q010)
 const F = (correction, reponse, variantes = []) => ({ correction, reponse, variantes });
 ok(corriger(F('numerique', '0,5'), '0.5') && !corriger(F('numerique', '0,5'), '1/2') && corriger(F('variantes-explicites', '0,5', ['1/2']), '1/2'),
@@ -75,6 +76,7 @@ ok(/manifest\.status doit valoir « validated »/.test(a(essai(null, { mode: 'va
 // index : lots validés recontrôlés, sortie stable ; l'outil n'écrit jamais dans valides/
 const i1 = construireIndex(), i2 = construireIndex();
 ok(JSON.stringify(i1) === JSON.stringify(i2) && i1.erreurs.length === 0, 'index déterministe, lots validés recontrôlés sans erreur (' + i1.idx.lots.length + ' lot validé)');
+ok(i1.ref.faits.length === i1.idx.lots.reduce((n, l) => n + l.faits, 0) && i1.ref.faits.every(f => f.reponse && !('version' in f)), 'référentiel publié : un fait par connaissance validée (' + i1.ref.faits.length + ')');
 const code = readFileSync(join(ICI, '..', 'outils', 'sqke.mjs'), 'utf8');
 ok(!/'valides'[^\n]*(copyFileSync|writeFileSync|mkdirSync)/.test(code) && /lots', 'candidats', r\.lot/.test(code), 'import en zone candidate seulement, jamais de publication automatique');
 

@@ -422,9 +422,59 @@ V|La lave est de la roche fondue.|V|…</pre></div>
       .withFailureHandler(e => { p.fin(); if (bouton) bouton.disabled = false; res.innerHTML = '<div class="ko">😕 ' + h(echecGoogle(e)) + '</div>'; fini(null); })
       .apiAjouterQuiz(texte, aussiCoches()));
   }
+  /* référentiel SoccaQuiz (connaissances validées, docs/connaissances/referentiel.json) : une question dont la bonne réponse
+     est une confusion connue d'un fait du référentiel est signalée (contrôle de contexte, jamais de remplacement automatique).
+     Correspondance stricte : même matière, tous les nombres et unités du fait présents dans l'énoncé, et tous ses autres mots (2/3 au-delà de 3 mots, sauf en vrai/faux). */
+  const URL_REF = 'https:\/\/leian.github.io/UNIVERSALQUIZ/connaissances/referentiel.json';
+  let REF = null;
+  try { fetch(URL_REF).then(r => r.ok ? r.json() : null).then(j => { if (j && Array.isArray(j.faits)) REF = j; }).catch(() => {}); } catch (e) {}
+  function ecartsReferentiel(quiz, ref) {
+    if (!ref || !Array.isArray(ref.faits) || !ref.faits.length) return [];
+    const sans = s => String(s == null ? '' : s).toLowerCase().replace(/°/g, ' degres ').replace(/œ/g, 'oe').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/(\d),(\d)/g, '$1.$2').replace(/(\d)\s*([a-z]{1,3})\b/g, '$1$2');   // « 1 m » = un seul mot : 1 m → cm n'est pas 1 cm → m
+    const STOP = new Set('un une le la les l d de des du a au aux en et est sont son sa ses correspond correspondent vaut valent dans par pour que qui quel quelle quels combien mesure si degre degres'.split(' '));
+    const toks = s => sans(s).split(/[^a-z0-9.]+/).map(x => x.replace(/^\.+|\.+$/g, '')).filter(x => x && !STOP.has(x));
+    // réponse comparée sans article ni espaces ; un nombre suivi d'une unité (« 10 cm ») vaut son nombre
+    const net = s => { const x = sans(s).trim(), n = x.match(/^-?\d+(?:\.\d+)?(?:\/\d+)?(?=\s*[a-z%]{0,8}\s*$)/); return n ? n[0] : x.replace(/^(le|la|les|un|une|l')\s*/, '').replace(/[^a-z0-9./]/g, ''); };
+    const lignes = String(quiz).split(/\r?\n/);
+    const mat = String(((lignes.find(l => /^\s*T\s*\|/i.test(l)) || '').split('|')[3]) || '').trim().toLowerCase();
+    const faits = ref.faits.filter(f => !mat || f.matiere === mat).map(f => {
+      const sansRep = [f.reponse, String(f.reponse).replace('.', ',')].reduce((t, r) => t.replace(r, ' '), String(f.fait));   // « 100 cm » : on ôte la réponse avant de lier nombre et unité
+      const r = new Set(toks(f.reponse)), anc = Array.from(new Set(toks(sansRep).filter(x => !r.has(x))));
+      return { f, court: anc.filter(x => x.length <= 3 || /\d/.test(x)), long: anc.filter(x => x.length > 3 && !/\d/.test(x)), bonnes: [f.reponse].concat(f.variantes || []).map(net), faux: (f.confusions || []).map(net) };
+    });
+    // mots propres à un seul fait (« quart », « haut ») : toujours exigés, sinon deux faits voisins se confondraient
+    const vus = {}; faits.forEach(x => x.long.forEach(y => { vus[y] = (vus[y] || 0) + 1; }));
+    const res = [];
+    lignes.forEach((brute, i) => {
+      const m = brute.trim().match(/^([QSNV])\s*\|(.*)$/i); if (!m) return;
+      const t = m[1].toUpperCase(), ch = m[2].split('|').map(c => c.trim()).filter(c => !/^[a-z]+\s*=/i.test(c) || /^\d/.test(c));
+      const q = ch[0] || '', bonne = t === 'S' ? String(ch[1] || '').split(';')[0] : ch[1] || '';
+      const T = new Set(toks(q).flatMap(x => { const n = x.match(/^(\d[\d./]*)([a-z]+)$/); return n ? [x, n[1], n[2]] : [x]; }));   // « 1000cm » vaut aussi « 1000 » et « cm »
+      faits.forEach(x => {
+        const n = x.court.length + x.long.length; if (n < 2) return;
+        // vrai/faux, ou fait de 3 mots au plus : tous ses mots ; sinon les 2/3
+        const lus = x.long.filter(y => T.has(y)).length;
+        if (!x.court.every(y => T.has(y)) || !x.long.every(y => vus[y] > 1 || T.has(y)) || lus < (t === 'V' || x.long.length <= 3 ? x.long.length : Math.ceil(x.long.length * 2 / 3))) return;
+        let contraire = false;
+        if (t === 'V') {                    // énoncé qui affirme une confusion (V) ou nie le fait (F)
+          const v = /^v/i.test(bonne), dit = c => toks(c).length && toks(c).every(y => T.has(y));
+          contraire = (v && (x.f.confusions || []).some(c => dit(c) && !dit(x.f.reponse))) || (!v && /^f/i.test(bonne) && dit(x.f.reponse) && !(x.f.confusions || []).some(dit));
+        } else contraire = x.faux.includes(net(bonne)) && !x.bonnes.includes(net(bonne));
+        if (contraire && !res.some(y => y.i === i)) res.push({ i, ligne: brute.trim(), motifs: ['contredit le référentiel SoccaQuiz (« ' + x.f.fait + ' »)'] });
+      });
+    });
+    return res;
+  }
+  window.__referentiel = { ecarts: ecartsReferentiel, charge: () => REF };   // pour les tests
+  // lignes signalées par plusieurs contrôles : une seule entrée par ligne, motifs réunis, dans l'ordre des listes
+  function reunir(...listes) {
+    const s = [];
+    listes.forEach(l => l.forEach(x => { const d = s.find(y => y.i === x.i); if (d) d.motifs = d.motifs.concat(x.motifs); else s.push({ i: x.i, ligne: x.ligne, motifs: x.motifs.slice() }); }));
+    return s;
+  }
   // questions encore douteuses après la création (repérées sans IA) : le parent sait lesquelles essayer ou corriger
   function aVerifier(texte) {
-    const s = suspects(texte), manque = notionsSansQuestion(texte);
+    const s = reunir(ecartsReferentiel(texte, REF), suspects(texte)), manque = notionsSansQuestion(texte);
     const notes = manque.length ? '<p class="petit">📌 ' + (manque.length > 1 ? 'Notions de la leçon peut-être sans question : ' : 'Notion de la leçon peut-être sans question : ') + manque.slice(0, 8).map(h).join(' ; ') + '.</p>' : '';
     if (!s.length) return notes;
     const q = l => (l.split('|')[1] || l).replace(/\[[^\]]*\]/g, '___').trim();
@@ -877,7 +927,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     if (nbQuestions(quiz) < 3) return quiz;
     // les écarts de la contre-vérification passent en premier (bonne réponse peut-être fausse), puis les autres suspects
     const s = [], lignesQ = String(quiz).split(/\r?\n/);
-    (await verifierAveugle(quiz)).concat(suspects(quiz)).forEach(x => {
+    (await verifierAveugle(quiz)).concat(ecartsReferentiel(quiz, REF), suspects(quiz)).forEach(x => {
       const deja = s.find(y => y.i === x.i);
       if (deja) deja.motifs = deja.motifs.concat(x.motifs); else s.push({ i: x.i, ligne: x.ligne || lignesQ[x.i].trim(), motifs: x.motifs.slice() });
     });

@@ -813,6 +813,15 @@ try {
     'contrôle sans IA étendu à O, C, X, N, D, A : ordre ambigu, double catégorie, tout à toucher, nombre illisible, tolérance, définition qui donne le mot, paires non uniques ; lignes saines non signalées — ' + JSON.stringify(suspTous));
   const suspDbl = await page.evaluate(() => window.__suspects('T|Test|x|autre|📘|⭐\nQ|Quelle est la capitale de la France ?|Paris|Lyon|paris|x\nQ|Combien de pattes a une araignée ?|huit|six|dix|x\nQ|Combien de pattes a une araignée ?|huit pattes|six pattes|dix pattes|x').map(x => x.i + ':' + x.motifs.join(',')));
   ok(suspDbl.length === 2 && /^1:.*deux propositions identiques/.test(suspDbl[0]) && /^3:.*même question/.test(suspDbl[1]), 'contrôle sans IA : propositions identiques et question en double repérées — ' + JSON.stringify(suspDbl));
+  // référentiel SoccaQuiz (docs/connaissances/referentiel.json) : réponse de l'IA contraire à un fait validé signalée, sans faux signal
+  const REFJ = JSON.parse(readFileSync(join(RACINE, 'docs', 'connaissances', 'referentiel.json'), 'utf8'));
+  const refE = await page.evaluate(ref => {
+    const e = window.__referentiel.ecarts;
+    const maths = e('T|Mesures|x|maths|📏|📐\nQ|Combien de cm dans 1 m ?|10|100|1000|x\nQ|Combien de cm dans 1 dm ?|10|100|1|x\nQ|Combien mesure un angle plat ?|90°|180°|45°|x\nV|1 m correspond à 1000 cm.|V|x\nV|Un angle droit mesure 90 degrés.|V|x\nS|Quelle fraction représente la moitié ?|1/2|x\nN|Combien font 50 % de 80 ?|50|0|x\nQ|Combien de cm dans 1 m ?|10 cm|100 cm|x', ref).map(x => x.i);
+    const autre = e('T|Mots|x|francais|📖|✏️\nQ|Combien de cm dans 1 m ?|10|100|x', ref).length;
+    return { maths, autre, vide: e('T|x|x|maths|📏|📐\nQ|Combien de cm dans 1 m ?|10|100|x', null).length };
+  }, REFJ);
+  ok(refE.maths.join() === '1,3,4,7,8' && refE.autre === 0 && refE.vide === 0, 'référentiel : réponse contraire à un fait validé signalée (QCM, V/F, N, unité), autre conversion, bonne réponse ou autre matière non signalées — ' + JSON.stringify(refE));
   const manque = await page.evaluate(() => window.__notionsSansQuestion('# Sujet : le futur\n# Notions : terminaisons du futur ; verbes irréguliers (être, avoir) ; I am ; le conditionnel présent\nT|Le futur|x|francais|📖|🔮\nQ|Futur : je … (chanter)|chanterai|chantrai|chanterais|Terminaison -ai.\nG|Nous [serons] contents. (être, futur)|Être est irrégulier.'));
   ok(JSON.stringify(manque) === '["le conditionnel présent"]', 'notions sans question repérées sans IA (mots-clés) ; notion sans mot de 4 lettres non jugée — ' + JSON.stringify(manque));
   // contre-vérification à l'aveugle : QCM et V/F sans la bonne réponse ; son, image, schéma non envoyés
