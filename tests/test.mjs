@@ -951,6 +951,21 @@ try {
     'Q|Sur un plan au 1/100, combien de cm réels représentent 3 cm ?|300|3', 'Q|Sur un plan au 1/100, que représentent 3 cm ?|300 cm|3 m', 'Q|Sur une carte au 1/25 000, que représentent 4 cm en km ?|1000|1',
     'Q|Combien mesurent trois quarts de tour ?|90|270', 'Q|Combien mesure un quart de tour ?|270|90', 'Q|Combien mesure la somme de deux angles droits ?|90|180', 'Q|Quel est le périmètre d\'un carré de côté 5 cm ?|25 cm²|20 cm'].join('\n'), ref).map(x => x.i), REF11);
   ok(ref11.join() === '1,3,6,7,10,11,13,14', 'référentiel : soustraction dans l\'ordre, comparaison de fractions ordonnée, fractions équivalentes comparées par leur valeur (6/10 = 3/5, 8/10 = 4/5), échelle en m ≠ en cm (réponse dans une autre unité valable non jugée), 1/25 000 avec espace, trois quarts de tour ≠ quart de tour, « deux » = 2, unité fautive écrite (25 cm²) toujours signalée — ' + JSON.stringify(ref11));
+  const REF12 = { faits: [
+    { id: 's', matiere: 'maths', fait: '3 − 5 = −2.', reponse: '−2', variantes: [], confusions: ['2', '8'] },
+    { id: 'c', matiere: 'maths', fait: '−3 est-il plus petit que 2 ? Oui.', reponse: 'oui', variantes: [], confusions: ['non'] },
+    { id: 'p', matiere: 'maths', fait: '3² = 9.', reponse: '9', variantes: [], confusions: ['6', '27'] },
+    { id: 'k', matiere: 'maths', fait: '10³ = 1 000.', reponse: '1000', variantes: [], confusions: ['30', '100'] },
+    { id: 'r', matiere: 'maths', fait: '2 + 3 × 4 = 14.', reponse: '14', variantes: [], confusions: ['20', '9'] },
+    { id: 'm', matiere: 'maths', fait: 'La moyenne de 4, 8 et 12 est 8.', reponse: '8', variantes: [], confusions: ['24', '12'] },
+    { id: 'f', matiere: 'maths', fait: 'La fréquence en pourcentage de 5 élèves sur 20 est 25 %.', reponse: '25 %', variantes: [], confusions: ['5', '0,25'] },
+    { id: 'q', matiere: 'maths', fait: 'Le carré de 7 est 49.', reponse: '49', variantes: [], confusions: ['14', '343'] }] };
+  const ref12 = await page.evaluate(ref => window.__referentiel.ecarts(['T|Nombres|x|maths|🔢|➗',
+    'Q|Calcule 3 − 5.|2|−2', 'Q|Calcule 5 − 3.|2|−2', 'Q|−3 est-il plus petit que 2 ?|non|oui', 'Q|3 est-il plus petit que 2 ?|non|oui', 'Q|Combien vaut 3² ?|6|9', 'Q|Combien vaut 3³ ?|9|27',
+    'Q|Combien vaut 3^2 ?|9|6', 'Q|Combien vaut 10³ ?|100|1 000', 'Q|Calcule 2 + 3 × 4.|20|14', 'Q|Calcule (2 + 3) × 4.|20|14', 'Q|Calcule 4 × 3 + 2.|14|20', 'Q|Quelle est la moyenne de 12, 4 et 8 ?|12|8',
+    'Q|Quelle est la médiane de 4, 8 et 12 ?|8|12', 'Q|Quelle est la fréquence de 5 élèves sur 20 ?|0,25|5', 'Q|Quelle est la fréquence en pourcentage de 5 élèves sur 20 ?|0,25|25 %', 'Q|Quel est le carré de 7 ?|14|49',
+    'Q|Quelle est l\'aire d\'un carré de 7 cm de côté ?|49 cm²|14 cm²'].join('\n'), ref).map(x => x.i), REF12);
+  ok(ref12.join() === '1,3,5,8,9,12,15,16', 'référentiel : signe moins gardé (−3 ≠ 3, 3 − 5 ≠ 5 − 3), puissances (3² ≠ 3³ ≠ 32, 3^2 = 3², carré de 7 = 7² ≠ carré de 7 cm), « 1 000 » dans le fait, expression complète non réordonnée ((2 + 3) × 4 ≠ 2 + 3 × 4), série dans n\'importe quel ordre, moyenne ≠ médiane, fréquence sans pourcentage non jugée — ' + ref12.join());
   const manque = await page.evaluate(() => window.__notionsSansQuestion('# Sujet : le futur\n# Notions : terminaisons du futur ; verbes irréguliers (être, avoir) ; I am ; le conditionnel présent\nT|Le futur|x|francais|📖|🔮\nQ|Futur : je … (chanter)|chanterai|chantrai|chanterais|Terminaison -ai.\nG|Nous [serons] contents. (être, futur)|Être est irrégulier.'));
   ok(JSON.stringify(manque) === '["le conditionnel présent"]', 'notions sans question repérées sans IA (mots-clés) ; notion sans mot de 4 lettres non jugée — ' + JSON.stringify(manque));
   // contre-vérification à l'aveugle : QCM et V/F sans la bonne réponse ; son, image, schéma non envoyés

@@ -1,0 +1,778 @@
+[
+  {
+    "id": "maths-c3-012-relatif-comparer-t1",
+    "connaissance_id": "maths-c3-012-relatif-comparer",
+    "type": "reponse",
+    "entree": "oui",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-012-relatif-comparer-t2",
+    "connaissance_id": "maths-c3-012-relatif-comparer",
+    "type": "reponse",
+    "entree": "OUI",
+    "attendu": "accepter",
+    "note": "Majuscules acceptées."
+  },
+  {
+    "id": "maths-c3-012-relatif-comparer-t3",
+    "connaissance_id": "maths-c3-012-relatif-comparer",
+    "type": "reponse",
+    "entree": "non",
+    "attendu": "refuser",
+    "note": "Le signe négatif place −3 à gauche de zéro, tandis que 2 est positif."
+  },
+  {
+    "id": "maths-c3-012-relatif-max-t1",
+    "connaissance_id": "maths-c3-012-relatif-max",
+    "type": "reponse",
+    "entree": "−2",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-012-relatif-max-t2",
+    "connaissance_id": "maths-c3-012-relatif-max",
+    "type": "reponse",
+    "entree": "-2",
+    "attendu": "accepter",
+    "note": "Écriture numérique équivalente."
+  },
+  {
+    "id": "maths-c3-012-relatif-max-t3",
+    "connaissance_id": "maths-c3-012-relatif-max",
+    "type": "reponse",
+    "entree": "−5",
+    "attendu": "refuser",
+    "note": "Comparaison des distances à zéro au lieu des nombres signés."
+  },
+  {
+    "id": "maths-c3-012-relatif-max-t4",
+    "connaissance_id": "maths-c3-012-relatif-max",
+    "type": "reponse",
+    "entree": "2",
+    "attendu": "refuser",
+    "note": "Le signe négatif du nombre choisi a été oublié."
+  },
+  {
+    "id": "maths-c3-012-relatif-oppose-t1",
+    "connaissance_id": "maths-c3-012-relatif-oppose",
+    "type": "reponse",
+    "entree": "−7",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-012-relatif-oppose-t2",
+    "connaissance_id": "maths-c3-012-relatif-oppose",
+    "type": "reponse",
+    "entree": "-7",
+    "attendu": "accepter",
+    "note": "Écriture numérique équivalente."
+  },
+  {
+    "id": "maths-c3-012-relatif-oppose-t3",
+    "connaissance_id": "maths-c3-012-relatif-oppose",
+    "type": "reponse",
+    "entree": "7",
+    "attendu": "refuser",
+    "note": "Le signe du nombre n’a pas été changé."
+  },
+  {
+    "id": "maths-c3-012-relatif-oppose-t4",
+    "connaissance_id": "maths-c3-012-relatif-oppose",
+    "type": "reponse",
+    "entree": "0",
+    "attendu": "refuser",
+    "note": "Confusion entre l’opposé et la somme d’un nombre avec son opposé."
+  },
+  {
+    "id": "maths-c3-012-relatif-addition-t1",
+    "connaissance_id": "maths-c3-012-relatif-addition",
+    "type": "reponse",
+    "entree": "2",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-012-relatif-addition-t2",
+    "connaissance_id": "maths-c3-012-relatif-addition",
+    "type": "reponse",
+    "entree": "2,0",
+    "attendu": "accepter",
+    "note": "Écriture numérique équivalente."
+  },
+  {
+    "id": "maths-c3-012-relatif-addition-t3",
+    "connaissance_id": "maths-c3-012-relatif-addition",
+    "type": "reponse",
+    "entree": "10",
+    "attendu": "refuser",
+    "note": "Le signe négatif de 4 a été ignoré."
+  },
+  {
+    "id": "maths-c3-012-relatif-addition-t4",
+    "connaissance_id": "maths-c3-012-relatif-addition",
+    "type": "reponse",
+    "entree": "−2",
+    "attendu": "refuser",
+    "note": "Le signe du terme de plus grande valeur absolue n’a pas été conservé."
+  },
+  {
+    "id": "maths-c3-012-relatif-soustraction-t1",
+    "connaissance_id": "maths-c3-012-relatif-soustraction",
+    "type": "reponse",
+    "entree": "−2",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-012-relatif-soustraction-t2",
+    "connaissance_id": "maths-c3-012-relatif-soustraction",
+    "type": "reponse",
+    "entree": "-2",
+    "attendu": "accepter",
+    "note": "Écriture numérique équivalente."
+  },
+  {
+    "id": "maths-c3-012-relatif-soustraction-t3",
+    "connaissance_id": "maths-c3-012-relatif-soustraction",
+    "type": "reponse",
+    "entree": "2",
+    "attendu": "refuser",
+    "note": "Les termes ont été inversés pour obtenir un résultat positif."
+  },
+  {
+    "id": "maths-c3-012-relatif-soustraction-t4",
+    "connaissance_id": "maths-c3-012-relatif-soustraction",
+    "type": "reponse",
+    "entree": "8",
+    "attendu": "refuser",
+    "note": "La soustraction a été remplacée par une addition."
+  },
+  {
+    "id": "maths-c3-012-relatif-distance-t1",
+    "connaissance_id": "maths-c3-012-relatif-distance",
+    "type": "reponse",
+    "entree": "8",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-012-relatif-distance-t2",
+    "connaissance_id": "maths-c3-012-relatif-distance",
+    "type": "reponse",
+    "entree": "8,0",
+    "attendu": "accepter",
+    "note": "Écriture numérique équivalente."
+  },
+  {
+    "id": "maths-c3-012-relatif-distance-t3",
+    "connaissance_id": "maths-c3-012-relatif-distance",
+    "type": "reponse",
+    "entree": "−8",
+    "attendu": "refuser",
+    "note": "Une distance est positive ou nulle, même si le nombre est négatif."
+  },
+  {
+    "id": "maths-c3-012-relatif-distance-t4",
+    "connaissance_id": "maths-c3-012-relatif-distance",
+    "type": "reponse",
+    "entree": "0",
+    "attendu": "refuser",
+    "note": "Le point de référence a été donné à la place de la distance."
+  },
+  {
+    "id": "maths-c3-012-carre-7-t1",
+    "connaissance_id": "maths-c3-012-carre-7",
+    "type": "reponse",
+    "entree": "49",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-012-carre-7-t2",
+    "connaissance_id": "maths-c3-012-carre-7",
+    "type": "reponse",
+    "entree": "49,0",
+    "attendu": "accepter",
+    "note": "Écriture numérique équivalente."
+  },
+  {
+    "id": "maths-c3-012-carre-7-t3",
+    "connaissance_id": "maths-c3-012-carre-7",
+    "type": "reponse",
+    "entree": "14",
+    "attendu": "refuser",
+    "note": "Le carré a été confondu avec le double."
+  },
+  {
+    "id": "maths-c3-012-carre-7-t4",
+    "connaissance_id": "maths-c3-012-carre-7",
+    "type": "reponse",
+    "entree": "343",
+    "attendu": "refuser",
+    "note": "Le cube a été calculé à la place du carré."
+  },
+  {
+    "id": "maths-c3-012-puissance-3-2-t1",
+    "connaissance_id": "maths-c3-012-puissance-3-2",
+    "type": "reponse",
+    "entree": "9",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-012-puissance-3-2-t2",
+    "connaissance_id": "maths-c3-012-puissance-3-2",
+    "type": "reponse",
+    "entree": "9,0",
+    "attendu": "accepter",
+    "note": "Écriture numérique équivalente."
+  },
+  {
+    "id": "maths-c3-012-puissance-3-2-t3",
+    "connaissance_id": "maths-c3-012-puissance-3-2",
+    "type": "reponse",
+    "entree": "6",
+    "attendu": "refuser",
+    "note": "La base a été multipliée par l’exposant au lieu de par elle-même."
+  },
+  {
+    "id": "maths-c3-012-puissance-3-2-t4",
+    "connaissance_id": "maths-c3-012-puissance-3-2",
+    "type": "reponse",
+    "entree": "27",
+    "attendu": "refuser",
+    "note": "Le cube de 3 a été calculé."
+  },
+  {
+    "id": "maths-c3-012-puissance-2-3-t1",
+    "connaissance_id": "maths-c3-012-puissance-2-3",
+    "type": "reponse",
+    "entree": "8",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-012-puissance-2-3-t2",
+    "connaissance_id": "maths-c3-012-puissance-2-3",
+    "type": "reponse",
+    "entree": "8,0",
+    "attendu": "accepter",
+    "note": "Écriture numérique équivalente."
+  },
+  {
+    "id": "maths-c3-012-puissance-2-3-t3",
+    "connaissance_id": "maths-c3-012-puissance-2-3",
+    "type": "reponse",
+    "entree": "6",
+    "attendu": "refuser",
+    "note": "La base a été multipliée par 3 au lieu de calculer 2 × 2 × 2."
+  },
+  {
+    "id": "maths-c3-012-puissance-2-3-t4",
+    "connaissance_id": "maths-c3-012-puissance-2-3",
+    "type": "reponse",
+    "entree": "4",
+    "attendu": "refuser",
+    "note": "Le carré de 2 a été calculé au lieu du cube."
+  },
+  {
+    "id": "maths-c3-012-puissance-10-3-t1",
+    "connaissance_id": "maths-c3-012-puissance-10-3",
+    "type": "reponse",
+    "entree": "1000",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-012-puissance-10-3-t2",
+    "connaissance_id": "maths-c3-012-puissance-10-3",
+    "type": "reponse",
+    "entree": "1000,0",
+    "attendu": "accepter",
+    "note": "Écriture numérique équivalente."
+  },
+  {
+    "id": "maths-c3-012-puissance-10-3-t3",
+    "connaissance_id": "maths-c3-012-puissance-10-3",
+    "type": "reponse",
+    "entree": "30",
+    "attendu": "refuser",
+    "note": "La base a été multipliée par l’exposant."
+  },
+  {
+    "id": "maths-c3-012-puissance-10-3-t4",
+    "connaissance_id": "maths-c3-012-puissance-10-3",
+    "type": "reponse",
+    "entree": "100",
+    "attendu": "refuser",
+    "note": "Deux facteurs 10 ont été utilisés au lieu de trois."
+  },
+  {
+    "id": "maths-c3-012-carre-05-t1",
+    "connaissance_id": "maths-c3-012-carre-05",
+    "type": "reponse",
+    "entree": "0,25",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-012-carre-05-t2",
+    "connaissance_id": "maths-c3-012-carre-05",
+    "type": "reponse",
+    "entree": "0.25",
+    "attendu": "accepter",
+    "note": "Écriture numérique équivalente."
+  },
+  {
+    "id": "maths-c3-012-carre-05-t3",
+    "connaissance_id": "maths-c3-012-carre-05",
+    "type": "reponse",
+    "entree": "1",
+    "attendu": "refuser",
+    "note": "Le double de 0,5 a été calculé."
+  },
+  {
+    "id": "maths-c3-012-carre-05-t4",
+    "connaissance_id": "maths-c3-012-carre-05",
+    "type": "reponse",
+    "entree": "2,5",
+    "attendu": "refuser",
+    "note": "La virgule a été mal placée dans le produit 0,5 × 0,5."
+  },
+  {
+    "id": "maths-c3-012-puissance-10-2-t1",
+    "connaissance_id": "maths-c3-012-puissance-10-2",
+    "type": "reponse",
+    "entree": "100",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-012-puissance-10-2-t2",
+    "connaissance_id": "maths-c3-012-puissance-10-2",
+    "type": "reponse",
+    "entree": "100,0",
+    "attendu": "accepter",
+    "note": "Écriture numérique équivalente."
+  },
+  {
+    "id": "maths-c3-012-puissance-10-2-t3",
+    "connaissance_id": "maths-c3-012-puissance-10-2",
+    "type": "reponse",
+    "entree": "20",
+    "attendu": "refuser",
+    "note": "La base a été multipliée par l’exposant."
+  },
+  {
+    "id": "maths-c3-012-puissance-10-2-t4",
+    "connaissance_id": "maths-c3-012-puissance-10-2",
+    "type": "reponse",
+    "entree": "1000",
+    "attendu": "refuser",
+    "note": "Le cube de 10 a été calculé."
+  },
+  {
+    "id": "maths-c3-012-priorite-1-t1",
+    "connaissance_id": "maths-c3-012-priorite-1",
+    "type": "reponse",
+    "entree": "14",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-012-priorite-1-t2",
+    "connaissance_id": "maths-c3-012-priorite-1",
+    "type": "reponse",
+    "entree": "14,0",
+    "attendu": "accepter",
+    "note": "Écriture numérique équivalente."
+  },
+  {
+    "id": "maths-c3-012-priorite-1-t3",
+    "connaissance_id": "maths-c3-012-priorite-1",
+    "type": "reponse",
+    "entree": "20",
+    "attendu": "refuser",
+    "note": "Le calcul a été effectué de gauche à droite sans priorité à la multiplication."
+  },
+  {
+    "id": "maths-c3-012-priorite-1-t4",
+    "connaissance_id": "maths-c3-012-priorite-1",
+    "type": "reponse",
+    "entree": "9",
+    "attendu": "refuser",
+    "note": "Les deux opérations ont été traitées comme des additions."
+  },
+  {
+    "id": "maths-c3-012-priorite-2-t1",
+    "connaissance_id": "maths-c3-012-priorite-2",
+    "type": "reponse",
+    "entree": "20",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-012-priorite-2-t2",
+    "connaissance_id": "maths-c3-012-priorite-2",
+    "type": "reponse",
+    "entree": "20,0",
+    "attendu": "accepter",
+    "note": "Écriture numérique équivalente."
+  },
+  {
+    "id": "maths-c3-012-priorite-2-t3",
+    "connaissance_id": "maths-c3-012-priorite-2",
+    "type": "reponse",
+    "entree": "14",
+    "attendu": "refuser",
+    "note": "Les parenthèses ont été ignorées."
+  },
+  {
+    "id": "maths-c3-012-priorite-2-t4",
+    "connaissance_id": "maths-c3-012-priorite-2",
+    "type": "reponse",
+    "entree": "9",
+    "attendu": "refuser",
+    "note": "Le produit par 4 a été remplacé par une addition."
+  },
+  {
+    "id": "maths-c3-012-priorite-3-t1",
+    "connaissance_id": "maths-c3-012-priorite-3",
+    "type": "reponse",
+    "entree": "17",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-012-priorite-3-t2",
+    "connaissance_id": "maths-c3-012-priorite-3",
+    "type": "reponse",
+    "entree": "17,0",
+    "attendu": "accepter",
+    "note": "Écriture numérique équivalente."
+  },
+  {
+    "id": "maths-c3-012-priorite-3-t3",
+    "connaissance_id": "maths-c3-012-priorite-3",
+    "type": "reponse",
+    "entree": "7",
+    "attendu": "refuser",
+    "note": "La soustraction a été effectuée avant la division."
+  },
+  {
+    "id": "maths-c3-012-priorite-3-t4",
+    "connaissance_id": "maths-c3-012-priorite-3",
+    "type": "reponse",
+    "entree": "3",
+    "attendu": "refuser",
+    "note": "Seule la division 6 ÷ 2 a été calculée."
+  },
+  {
+    "id": "maths-c3-012-priorite-4-t1",
+    "connaissance_id": "maths-c3-012-priorite-4",
+    "type": "reponse",
+    "entree": "3",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-012-priorite-4-t2",
+    "connaissance_id": "maths-c3-012-priorite-4",
+    "type": "reponse",
+    "entree": "3,0",
+    "attendu": "accepter",
+    "note": "Écriture numérique équivalente."
+  },
+  {
+    "id": "maths-c3-012-priorite-4-t3",
+    "connaissance_id": "maths-c3-012-priorite-4",
+    "type": "reponse",
+    "entree": "9",
+    "attendu": "refuser",
+    "note": "Les parenthèses ont été ignorées : 18 ÷ 3 + 3."
+  },
+  {
+    "id": "maths-c3-012-priorite-4-t4",
+    "connaissance_id": "maths-c3-012-priorite-4",
+    "type": "reponse",
+    "entree": "6",
+    "attendu": "refuser",
+    "note": "Seule la somme entre parenthèses a été calculée."
+  },
+  {
+    "id": "maths-c3-012-priorite-5-t1",
+    "connaissance_id": "maths-c3-012-priorite-5",
+    "type": "reponse",
+    "entree": "22",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-012-priorite-5-t2",
+    "connaissance_id": "maths-c3-012-priorite-5",
+    "type": "reponse",
+    "entree": "22,0",
+    "attendu": "accepter",
+    "note": "Écriture numérique équivalente."
+  },
+  {
+    "id": "maths-c3-012-priorite-5-t3",
+    "connaissance_id": "maths-c3-012-priorite-5",
+    "type": "reponse",
+    "entree": "52",
+    "attendu": "refuser",
+    "note": "Les opérations ont été effectuées de gauche à droite."
+  },
+  {
+    "id": "maths-c3-012-priorite-5-t4",
+    "connaissance_id": "maths-c3-012-priorite-5",
+    "type": "reponse",
+    "entree": "200",
+    "attendu": "refuser",
+    "note": "Le signe addition a été remplacé par une multiplication."
+  },
+  {
+    "id": "maths-c3-012-priorite-6-t1",
+    "connaissance_id": "maths-c3-012-priorite-6",
+    "type": "reponse",
+    "entree": "4",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-012-priorite-6-t2",
+    "connaissance_id": "maths-c3-012-priorite-6",
+    "type": "reponse",
+    "entree": "4,0",
+    "attendu": "accepter",
+    "note": "Écriture numérique équivalente."
+  },
+  {
+    "id": "maths-c3-012-priorite-6-t3",
+    "connaissance_id": "maths-c3-012-priorite-6",
+    "type": "reponse",
+    "entree": "24",
+    "attendu": "refuser",
+    "note": "La soustraction a été effectuée avant la multiplication."
+  },
+  {
+    "id": "maths-c3-012-priorite-6-t4",
+    "connaissance_id": "maths-c3-012-priorite-6",
+    "type": "reponse",
+    "entree": "5",
+    "attendu": "refuser",
+    "note": "Le produit 2 × 3 a été remplacé par deux soustractions : 10 − 2 − 3."
+  },
+  {
+    "id": "maths-c3-012-moyenne-4812-t1",
+    "connaissance_id": "maths-c3-012-moyenne-4812",
+    "type": "reponse",
+    "entree": "8",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-012-moyenne-4812-t2",
+    "connaissance_id": "maths-c3-012-moyenne-4812",
+    "type": "reponse",
+    "entree": "8,0",
+    "attendu": "accepter",
+    "note": "Écriture numérique équivalente."
+  },
+  {
+    "id": "maths-c3-012-moyenne-4812-t3",
+    "connaissance_id": "maths-c3-012-moyenne-4812",
+    "type": "reponse",
+    "entree": "24",
+    "attendu": "refuser",
+    "note": "La somme des valeurs n’a pas été divisée par leur nombre."
+  },
+  {
+    "id": "maths-c3-012-moyenne-4812-t4",
+    "connaissance_id": "maths-c3-012-moyenne-4812",
+    "type": "reponse",
+    "entree": "12",
+    "attendu": "refuser",
+    "note": "La somme a été divisée par deux au lieu de trois."
+  },
+  {
+    "id": "maths-c3-012-etendue-395-t1",
+    "connaissance_id": "maths-c3-012-etendue-395",
+    "type": "reponse",
+    "entree": "6",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-012-etendue-395-t2",
+    "connaissance_id": "maths-c3-012-etendue-395",
+    "type": "reponse",
+    "entree": "6,0",
+    "attendu": "accepter",
+    "note": "Écriture numérique équivalente."
+  },
+  {
+    "id": "maths-c3-012-etendue-395-t3",
+    "connaissance_id": "maths-c3-012-etendue-395",
+    "type": "reponse",
+    "entree": "9",
+    "attendu": "refuser",
+    "note": "Le maximum a été donné sans soustraire le minimum."
+  },
+  {
+    "id": "maths-c3-012-etendue-395-t4",
+    "connaissance_id": "maths-c3-012-etendue-395",
+    "type": "reponse",
+    "entree": "2",
+    "attendu": "refuser",
+    "note": "La différence entre 5 et 3 a été prise au lieu de celle entre 9 et 3."
+  },
+  {
+    "id": "maths-c3-012-mediane-259-t1",
+    "connaissance_id": "maths-c3-012-mediane-259",
+    "type": "reponse",
+    "entree": "5",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-012-mediane-259-t2",
+    "connaissance_id": "maths-c3-012-mediane-259",
+    "type": "reponse",
+    "entree": "5,0",
+    "attendu": "accepter",
+    "note": "Écriture numérique équivalente."
+  },
+  {
+    "id": "maths-c3-012-mediane-259-t3",
+    "connaissance_id": "maths-c3-012-mediane-259",
+    "type": "reponse",
+    "entree": "16",
+    "attendu": "refuser",
+    "note": "La somme des valeurs a été calculée au lieu de choisir la valeur centrale."
+  },
+  {
+    "id": "maths-c3-012-mediane-259-t4",
+    "connaissance_id": "maths-c3-012-mediane-259",
+    "type": "reponse",
+    "entree": "7",
+    "attendu": "refuser",
+    "note": "L’étendue a été calculée à la place de la médiane."
+  },
+  {
+    "id": "maths-c3-012-moyenne-1015-t1",
+    "connaissance_id": "maths-c3-012-moyenne-1015",
+    "type": "reponse",
+    "entree": "12,5",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-012-moyenne-1015-t2",
+    "connaissance_id": "maths-c3-012-moyenne-1015",
+    "type": "reponse",
+    "entree": "12.5",
+    "attendu": "accepter",
+    "note": "Écriture numérique équivalente."
+  },
+  {
+    "id": "maths-c3-012-moyenne-1015-t3",
+    "connaissance_id": "maths-c3-012-moyenne-1015",
+    "type": "reponse",
+    "entree": "25",
+    "attendu": "refuser",
+    "note": "La somme n’a pas été divisée par deux."
+  },
+  {
+    "id": "maths-c3-012-moyenne-1015-t4",
+    "connaissance_id": "maths-c3-012-moyenne-1015",
+    "type": "reponse",
+    "entree": "5",
+    "attendu": "refuser",
+    "note": "La différence a été calculée à la place de la moyenne."
+  },
+  {
+    "id": "maths-c3-012-effectif-352-t1",
+    "connaissance_id": "maths-c3-012-effectif-352",
+    "type": "reponse",
+    "entree": "10",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-012-effectif-352-t2",
+    "connaissance_id": "maths-c3-012-effectif-352",
+    "type": "reponse",
+    "entree": "10,0",
+    "attendu": "accepter",
+    "note": "Écriture numérique équivalente."
+  },
+  {
+    "id": "maths-c3-012-effectif-352-t3",
+    "connaissance_id": "maths-c3-012-effectif-352",
+    "type": "reponse",
+    "entree": "5",
+    "attendu": "refuser",
+    "note": "Seul le plus grand effectif a été retenu."
+  },
+  {
+    "id": "maths-c3-012-effectif-352-t4",
+    "connaissance_id": "maths-c3-012-effectif-352",
+    "type": "reponse",
+    "entree": "8",
+    "attendu": "refuser",
+    "note": "Le groupe de 2 élèves a été oublié."
+  },
+  {
+    "id": "maths-c3-012-frequence-520-t1",
+    "connaissance_id": "maths-c3-012-frequence-520",
+    "type": "reponse",
+    "entree": "25",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-012-frequence-520-t2",
+    "connaissance_id": "maths-c3-012-frequence-520",
+    "type": "reponse",
+    "entree": "25,0",
+    "attendu": "accepter",
+    "note": "Écriture numérique équivalente."
+  },
+  {
+    "id": "maths-c3-012-frequence-520-t3",
+    "connaissance_id": "maths-c3-012-frequence-520",
+    "type": "reponse",
+    "entree": "25 %",
+    "attendu": "accepter",
+    "note": "Unité demandée."
+  },
+  {
+    "id": "maths-c3-012-frequence-520-t4",
+    "connaissance_id": "maths-c3-012-frequence-520",
+    "type": "reponse",
+    "entree": "25 cm",
+    "attendu": "refuser",
+    "note": "Unité incompatible avec le pourcentage."
+  },
+  {
+    "id": "maths-c3-012-frequence-520-t5",
+    "connaissance_id": "maths-c3-012-frequence-520",
+    "type": "reponse",
+    "entree": "5",
+    "attendu": "refuser",
+    "note": "L’effectif de la catégorie a été donné au lieu du pourcentage."
+  },
+  {
+    "id": "maths-c3-012-frequence-520-t6",
+    "connaissance_id": "maths-c3-012-frequence-520",
+    "type": "reponse",
+    "entree": "0,25",
+    "attendu": "refuser",
+    "note": "La fréquence décimale n’a pas été multipliée par 100."
+  }
+]

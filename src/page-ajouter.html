@@ -430,12 +430,16 @@ V|La lave est de la roche fondue.|V|…</pre></div>
   try { fetch(URL_REF).then(r => r.ok ? r.json() : null).then(j => { if (j && Array.isArray(j.faits)) REF = j; }).catch(() => {}); } catch (e) {}
   function ecartsReferentiel(quiz, ref) {
     if (!ref || !Array.isArray(ref.faits) || !ref.faits.length) return [];
-    const sans = s => String(s == null ? '' : s).replace(/\bL\b(?![’'])/g, 'litre').toLowerCase().replace(/²/g, '2').replace(/³/g, '3').replace(/°/g, ' degres ').replace(/œ/g, 'oe').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    const sans = s => String(s == null ? '' : s).replace(/\bL\b(?![’'])/g, 'litre').toLowerCase().replace(/(\d)\s*²/g, '$1^2').replace(/(\d)\s*³/g, '$1^3').replace(/²/g, '2').replace(/³/g, '3').replace(/°/g, ' degres ').replace(/œ/g, 'oe').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
       .replace(/(\d)[ \u00a0\u202f](?=\d{3}(?!\d))/g, '$1')                                        // 1 000 000 = 1000000
       .replace(/(\d)\s*€\s*(\d{2})\b/g, '$1,$2 €')                                                  // 1 € 50 = 1,50 €
-      .replace(/(\d),(\d)/g, '$1.$2')
+      .replace(/(\d),(\d)/g, '$1.$2').replace(/−/g, '-')
+      .replace(/(\d+(?:\.\d+)?)\s*\^\s*(\d+)/g, '$1puis$2')   // 3² = 3^2 = « 3puis2 » (≠ 32, ≠ 3³)
+      .replace(/[\d(][\d\s.()+\-×*÷]*[\d)]/g, e => { const c = e.replace(/\s+/g, ''), ops = (c.slice(1).match(/[+\-×*÷]/g) || []).length; return ops >= 2 || /[()]/.test(c) && ops ? ' ' + c.replace(/[()+\-×*÷]/g, o => ({ '(': 'po', ')': 'pf', '+': 'plus', '-': 'moins', '×': 'fois', '*': 'fois', '÷': 'divise' })[o]) + ' ' : e; })   // expression complète (priorités, parenthèses) : un seul mot, jamais réordonné
+      .replace(/(^|[^\d)\s])(\s*)-(?=\d)/g, '$1$2neg')   // signe moins devant un nombre : −3 ≠ 3, ≠ soustraction
       .replace(/€/g, ' euro ').replace(/\beuros\b/g, 'euro').replace(/\bcentimes\b/g, 'centime').replace(/\btonnes?\b/g, 't')
       .replace(/\b(kilo|hecto|deca|deci|centi|milli)?(gramme|metre|litre)s?\b/g, (m, p, u) => ({ kilo: 'k', hecto: 'h', deca: 'da', deci: 'd', centi: 'c', milli: 'm' }[p] || '') + (p || u !== 'litre' ? u[0] : u))   // kilogrammes = kg
+      .replace(/\b(carre|cube) de ((?:neg)?\d+(?:\.\d+)?)(?!\s*(?:[mcdk]?m|dam|hm|[mcdk]?g|t|[mcdh]?l|litre)\b)/g, (m, c, n) => n + 'puis' + (c === 'carre' ? 2 : 3)).replace(/((?:neg)?\d+(?:\.\d+)?) au (carre|cube)\b/g, (m, n, c) => n + 'puis' + (c === 'carre' ? 2 : 3))   // carré de 7 = 7²
       .replace(/\bvaleur du chiffre\b|\bvaut le chiffre\b/g, 'valeurchiffre').replace(/\bchiffre (des \w+) vaut\b/g, 'valeurchiffre $1')   // valeur du chiffre (700) ≠ chiffre (7)
       .replace(/\bplus (grand|petit)e?s?\b/g, 'plus$1').replace(/\bnon (carre|equilateral)\w*/g, 'non$1')
       .replace(/\bnon nul(?:le)?s?\b/g, 'strictement positif')   // troisième multiple non nul = strictement positif
@@ -447,16 +451,16 @@ V|La lave est de la roche fondue.|V|…</pre></div>
       .replace(/\b(\d+)[ -]quarts? d.heure\b/g, '$1/4 h').replace(/\b(\d+)[ -]quarts? de tour\b/g, '$1/4 tour').replace(/\b(?:un |1 )?quart de tour\b/g, '1/4 tour').replace(/\bdemi-?tour\b/g, '1/2 tour')   // trois quarts de tour ≠ quart de tour
       .replace(/\btrois[ -]quarts? d.heure\b/g, '3/4 h').replace(/\bquart d.heure\b/g, '1/4 h').replace(/\bdemi-?heure\b/g, '1/2 h').replace(/\b(?:une?|1)\s+(?=1\/[24] h)/g, '')
       .replace(/(\d+)\s*\/\s*(\d+)/g, '$1sur$2')                                                   // 1/4 h : un seul mot (≠ 4 h, ≠ 3/4 h)
-      .replace(/(\d+(?:\.\d+|sur\d+)?)\s+((?:[a-z'’-]+\s+){0,3}?)(plusgrand|pluspetit|superieure?s? a|inferieure?s? a)\s+(?:que\s+|qu['’])?(\d+(?:\.\d+|sur\d+)?)/g, (m, a, w, c, b) => w + (/grand|sup/.test(c) ? a + 'sup' + b : b + 'sup' + a))   // « 4,2 plus grand que 4,19 » = « 4,19 plus petit que 4,2 » ≠ « 4,19 plus grand que 4,2 »   // « rectangle non carré » ≠ « carré »
+      .replace(/((?:neg)?\d+(?:\.\d+|sur\d+)?)\s+((?:[a-z'’-]+\s+){0,3}?)(plusgrand|pluspetit|superieure?s? a|inferieure?s? a)\s+(?:que\s+|qu['’])?((?:neg)?\d+(?:\.\d+|sur\d+)?)/g, (m, a, w, c, b) => w + (/grand|sup/.test(c) ? a + 'sup' + b : b + 'sup' + a))   // « 4,2 plus grand que 4,19 » = « 4,19 plus petit que 4,2 » ≠ « 4,19 plus grand que 4,2 »   // « rectangle non carré » ≠ « carré »
       .replace(/\bheures?\b/g, 'h').replace(/\bminutes?\b/g, 'min').replace(/\bsecondes?\b/g, 's').replace(/\bjours?\b/g, 'j').replace(/\b(?:annees?|ans?)\b/g, 'an').replace(/\bsemaines\b/g, 'semaine')
       .replace(/\bune?\s+(?=(?:h|min|s|j|an|semaine|mois|siecle|million|milliard|millier|centaine|dizaine|dixieme|centieme|millieme|unite|euro|centime|litre|[mcdk]?[mgl]|t|km)\b)/g, '1 ')                                                                         // « une heure » = « 1 h »
-      .replace(/(\d+(?:\.\d+)?)\s*([×x*+])\s*(\d+(?:\.\d+)?)/g, (m, a, o, b) => ' ' + [a, b].sort((p, q) => p - q).join(o === '+' ? 'plus' : 'fois') + ' ')   // 6 × 7 : un seul mot, ≠ 6 + 7, = 7 × 6
-      .replace(/(\d+(?:\.\d+)?)\s*([-−÷])\s*(\d+(?:\.\d+)?)/g, (m, a, o, b) => ' ' + a + (o === '÷' ? 'divise' : 'moins') + b + ' ')
+      .replace(/((?:neg)?\d+(?:\.\d+)?)\s*([×x*+])\s*((?:neg)?\d+(?:\.\d+)?)/g, (m, a, o, b) => ' ' + [a, b].sort((p, q) => p.replace('neg', '-') - q.replace('neg', '-')).join(o === '+' ? 'plus' : 'fois') + ' ')   // 6 × 7 : un seul mot, ≠ 6 + 7, = 7 × 6
+      .replace(/((?:neg)?\d+(?:\.\d+)?)\s*([-−÷])\s*(\d+(?:\.\d+)?)/g, (m, a, o, b) => ' ' + a + (o === '÷' ? 'divise' : 'moins') + b + ' ')
       .replace(/(\d)\s*((?:[mcdk]?m|dam|hm|[mcdk]?g|t|[mcdh]?l|s|min|h|j|an|ha)[23]?|litre|euro|centime)\b/g, '$1$2');   // « 1 m » = un seul mot : 1 m → cm n'est pas 1 cm → m
     const STOP = new Set('un une le la les l d de des du a au aux en et est sont son sa ses correspond correspondent vaut valent dans par pour que qui quel quelle quels combien mesure si degre degres equivaut equivalent couvre contient contiennent il elle faut dimension dimensions interieur interieurs entre nombre lequel laquelle division euclidienne'.split(' '));
     const toks = s => sans(s).split(/[^a-z0-9.]+/).map(x => x.replace(/^\.+|\.+$/g, '')).filter(x => x && !STOP.has(x)).map(x => x.length > 3 && /^[a-z]+[sx]$/.test(x) ? x.slice(0, -1) : x);   // côtés = côté
     // réponse comparée sans article ni espaces ; un nombre suivi d'une unité (« 10 cm ») vaut son nombre
-    const net = s => { const x = sans(s).trim(), n = x.match(/^(-?\d+(?:\.\d+)?)(?:sur(\d+))?(?=\s*[a-z%]{0,8}[23]?\s*$)/); return n ? String(+(n[2] ? n[1] / n[2] : +n[1]).toFixed(9)) : x.replace(/^(le|la|les|un|une|l')\s*/, '').replace(/[^a-z0-9./]/g, ''); };
+    const net = s => { const x = sans(s).trim(), n = x.replace(/^neg/, '-').match(/^(-?\d+(?:\.\d+)?)(?:sur(\d+))?(?=\s*[a-z%]{0,8}[23]?\s*$)/); return n ? String(+(n[2] ? n[1] / n[2] : +n[1]).toFixed(9)) : x.replace(/^(le|la|les|un|une|l')\s*/, '').replace(/[^a-z0-9./]/g, ''); };
     // réponse ôtée du fait : nombre entier seulement (le « 1 » de « 10 centièmes » reste), dernière occurrence
     const ote = (t, r) => { if (!r) return t; const re = new RegExp('(^|[^\\d.,])' + r.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?!\\d|[.,]\\d)', 'g'); let k = -1, m; while ((m = re.exec(t))) { k = m.index + m[1].length; re.lastIndex = m.index + 1; } return k < 0 ? t : t.slice(0, k) + ' ' + t.slice(k + r.length); };
     const UNITE = /^(?:[mcdk]?m|dam|hm|[mcdk]?g|t|[mcdh]?l|litre|s|min|h|j|an|semaine|mois|euro|centime|ha)[23]?$/;
@@ -464,8 +468,8 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     const mat = String(((lignes.find(l => /^\s*T\s*\|/i.test(l)) || '').split('|')[3]) || '').trim().toLowerCase();
     const faits = ref.faits.filter(f => !mat || f.matiere === mat).map(f => {
       const rep = (String(f.reponse).match(/^-?\d+(?:[.,]\d+)?(?=\s*[a-zA-Z€%°]+[²³23]?\.?$)/) || [String(f.reponse)])[0];   // « 100 centimes » : on ôte le nombre, l'unité reste (sens de la conversion)
-      const sansRep = Array.from(new Set([rep, rep.replace('.', ',')])).reduce(ote, String(f.fait).replace(/^\s*une?\s+(?=[a-zà-ÿ]{4,})/i, ''));   // « Un hexagone… » : article, pas un nombre   // « 100 cm » : on ôte la réponse avant de lier nombre et unité
-      const r = new Set(toks(f.reponse)); let anc = Array.from(new Set(toks(sansRep).filter(x => !r.has(x) || /^\d/.test(x))));   // « 100 % de 30 vaut 30 » : l'opérande reste
+      const sansRep = Array.from(new Set([rep, rep.replace('.', ',')].map(v => v.replace(/(\d)[\s\u00a0\u202f](?=\d{3}(?!\d))/g, '$1')))).reduce(ote, String(f.fait).replace(/^\s*une?\s+(?=[a-zà-ÿ]{4,})/i, '').replace(/(\d)[\s\u00a0\u202f](?=\d{3}(?!\d))/g, '$1'));   // « Un hexagone… » : article, pas un nombre   // « 100 cm » : on ôte la réponse avant de lier nombre et unité
+      const r = new Set(toks(f.reponse)); let anc = Array.from(new Set(toks(sansRep).filter(x => !r.has(x) || /^(?:neg)?\d/.test(x))));   // « 100 % de 30 vaut 30 » : l'opérande reste
       // unité de la réponse (« 25 cm² », « 100 centimes ») : facultative dans la question (« Quelle est l'aire… ? »), mais aucune autre unité admise (1 g → mg ≠ 1 g → kg)
       const ru = new Set(toks(String(f.reponse).replace(/^\s*-?[\d.,\s\/]+/, '') + ' ' + (f.unite || '')).filter(y => UNITE.test(y))), opt = anc.filter(y => ru.has(y));
       const unites = ru.size ? new Set(anc.flatMap(y => { const n = y.match(/^\d[\d./]*([a-z]+\d?)$/); return n ? [n[1]] : [y]; }).filter(y => UNITE.test(y)).concat([...ru])) : null;
@@ -483,13 +487,13 @@ V|La lave est de la roche fondue.|V|…</pre></div>
       const m = brute.trim().match(/^([QSNV])\s*\|(.*)$/i); if (!m) return;
       const t = m[1].toUpperCase(), ch = m[2].split('|').map(c => c.trim()).filter(c => !/^[a-z]+\s*=/i.test(c) || /^\d/.test(c));
       const q = ch[0] || '', bonne = t === 'S' ? String(ch[1] || '').split(';')[0] : ch[1] || '';
-      const T = new Set(toks(q).flatMap(x => { const c = x.match(/^(\d[\d.]*)sup(\d[\d.]*)$/); if (c) return [x, c[1], c[2], 'plusgrand']; const n = x.match(/^(\d[\d./]*)([a-z]+)$/); return n ? [x, n[1], n[2]] : [x]; }));   // « 3,70sup3,7 » vaut aussi « 3,70 plus grand » (3,7 et 3,70 sont égaux)   // « 1000cm » vaut aussi « 1000 » et « cm »
+      const T = new Set(toks(q).flatMap(x => { const c = x.match(/^((?:neg)?\d[\d.]*(?:sur\d+)?)sup((?:neg)?\d[\d.]*(?:sur\d+)?)$/); if (c) return [x, c[1], c[2], 'plusgrand']; const n = x.match(/^(\d[\d./]*)([a-z]+)$/); return n ? [x, n[1], n[2]] : [x]; }));   // « 3,70sup3,7 » vaut aussi « 3,70 plus grand » (3,7 et 3,70 sont égaux)   // « 1000cm » vaut aussi « 1000 » et « cm »
       const nus = toks(q).filter(y => UNITE.test(y)), ub = ((sans(bonne).match(/^-?[\d.]+(?:sur\d+)?\s*([a-z]+[23]?)\s*$/) || [])[1] || '').replace(/^(.{4,})s$/, '$1');   // unité demandée seule (« en cm »), unité écrite dans la réponse
       const cand = [];
       faits.forEach(x => {
         if (x.unites && [...T].some(y => UNITE.test(y) && !x.unites.has(y))) return;   // autre unité dans la question : autre conversion
         if (x.ru.size && (nus.length && !nus.some(y => x.ru.has(y)) || ub && UNITE.test(ub) && !x.ru.has(ub) && !(x.f.confusions || []).some(c => sans(c).replace(/\s/g, '') === sans(bonne).replace(/\s/g, '')))) return;   // sauf si la réponse est une confusion écrite avec son unité (« 25 cm² » pour un périmètre)   // « en cm » ou réponse « 300 cm » quand le fait répond en m : autre unité valable, pas jugé   // autre unité dans la question : autre conversion
-        const n = x.court.length + x.long.length + x.opt; if (n < 2 && !x.court.some(y => /\d(?:fois|plus|moins|divise|sup)\d/.test(y)) && !(n === 1 && /^\d+sur\d+$/.test(x.court[0] || '') && [...T].every(y => !/\d/.test(y) || y === x.court[0]))) return;   // un seul mot : une opération (6fois7), ou une fraction seule (1/5 = 0,2) dans une question sans autre nombre   // un seul mot : seulement une opération (6fois7)
+        const n = x.court.length + x.long.length + x.opt; if (n < 2 && !x.court.some(y => /\d(?:fois|plus|moins|divise|sup|puis)(?:neg|po)?\d/.test(y)) && !(n === 1 && /^\d+sur\d+$/.test(x.court[0] || '') && [...T].every(y => !/\d/.test(y) || y === x.court[0]))) return;   // un seul mot : une opération (6fois7), ou une fraction seule (1/5 = 0,2) dans une question sans autre nombre   // un seul mot : seulement une opération (6fois7)
         // vrai/faux, ou fait de 3 mots au plus : tous ses mots ; sinon les 2/3
         const lus = x.long.filter(y => T.has(y)).length;
         if (!x.court.every(y => T.has(y)) || !x.long.every(y => vus[y] > 1 || T.has(y)) || lus < (t === 'V' || x.long.length <= 3 ? x.long.length : Math.ceil(x.long.length * 2 / 3))) return;

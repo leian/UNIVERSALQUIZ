@@ -68,6 +68,12 @@
    "version": "1.0",
    "dossier": "maths-c3-011-1.0",
    "faits": 24
+  },
+  {
+   "id": "maths-c3-012",
+   "version": "1.0",
+   "dossier": "maths-c3-012-1.0",
+   "faits": 24
   }
  ],
  "notions": {
@@ -333,6 +339,17 @@
      "maths-c3-011-produit-025-100"
     ]
    },
+   "nombres-relatifs": {
+    "notion": "Nombres relatifs",
+    "ids": [
+     "maths-c3-012-relatif-comparer",
+     "maths-c3-012-relatif-max",
+     "maths-c3-012-relatif-oppose",
+     "maths-c3-012-relatif-addition",
+     "maths-c3-012-relatif-soustraction",
+     "maths-c3-012-relatif-distance"
+    ]
+   },
    "numeration": {
     "notion": "Numération",
     "ids": [
@@ -414,6 +431,17 @@
      "maths-c3-009-pct-100-30"
     ]
    },
+   "priorites-operatoires": {
+    "notion": "Priorités opératoires",
+    "ids": [
+     "maths-c3-012-priorite-1",
+     "maths-c3-012-priorite-2",
+     "maths-c3-012-priorite-3",
+     "maths-c3-012-priorite-4",
+     "maths-c3-012-priorite-5",
+     "maths-c3-012-priorite-6"
+    ]
+   },
    "proportionnalite": {
     "notion": "Proportionnalité",
     "ids": [
@@ -431,6 +459,28 @@
      "maths-c3-010-farine",
      "maths-c3-010-distance",
      "maths-c3-010-carburant"
+    ]
+   },
+   "puissances-carres": {
+    "notion": "Carrés et puissances",
+    "ids": [
+     "maths-c3-012-carre-7",
+     "maths-c3-012-puissance-3-2",
+     "maths-c3-012-puissance-2-3",
+     "maths-c3-012-puissance-10-3",
+     "maths-c3-012-carre-05",
+     "maths-c3-012-puissance-10-2"
+    ]
+   },
+   "statistiques-simples": {
+    "notion": "Statistiques simples",
+    "ids": [
+     "maths-c3-012-moyenne-4812",
+     "maths-c3-012-etendue-395",
+     "maths-c3-012-mediane-259",
+     "maths-c3-012-moyenne-1015",
+     "maths-c3-012-effectif-352",
+     "maths-c3-012-frequence-520"
     ]
    },
    "tables-multiplication": {
@@ -517,6 +567,57 @@
   }
  },
  "classes": {
+  "3e": [
+   "maths-c3-012-relatif-comparer",
+   "maths-c3-012-relatif-max",
+   "maths-c3-012-relatif-oppose",
+   "maths-c3-012-relatif-addition",
+   "maths-c3-012-relatif-soustraction",
+   "maths-c3-012-relatif-distance",
+   "maths-c3-012-carre-7",
+   "maths-c3-012-puissance-3-2",
+   "maths-c3-012-puissance-2-3",
+   "maths-c3-012-puissance-10-3",
+   "maths-c3-012-carre-05",
+   "maths-c3-012-puissance-10-2",
+   "maths-c3-012-priorite-1",
+   "maths-c3-012-priorite-2",
+   "maths-c3-012-priorite-3",
+   "maths-c3-012-priorite-4",
+   "maths-c3-012-priorite-5",
+   "maths-c3-012-priorite-6",
+   "maths-c3-012-moyenne-4812",
+   "maths-c3-012-etendue-395",
+   "maths-c3-012-mediane-259",
+   "maths-c3-012-moyenne-1015",
+   "maths-c3-012-effectif-352",
+   "maths-c3-012-frequence-520"
+  ],
+  "4e": [
+   "maths-c3-012-relatif-comparer",
+   "maths-c3-012-relatif-max",
+   "maths-c3-012-relatif-oppose",
+   "maths-c3-012-relatif-addition",
+   "maths-c3-012-relatif-soustraction",
+   "maths-c3-012-relatif-distance",
+   "maths-c3-012-carre-7",
+   "maths-c3-012-puissance-3-2",
+   "maths-c3-012-puissance-2-3",
+   "maths-c3-012-puissance-10-3",
+   "maths-c3-012-carre-05",
+   "maths-c3-012-puissance-10-2",
+   "maths-c3-012-priorite-1",
+   "maths-c3-012-priorite-2",
+   "maths-c3-012-priorite-3",
+   "maths-c3-012-priorite-4",
+   "maths-c3-012-priorite-5",
+   "maths-c3-012-priorite-6",
+   "maths-c3-012-moyenne-4812",
+   "maths-c3-012-mediane-259",
+   "maths-c3-012-moyenne-1015",
+   "maths-c3-012-effectif-352",
+   "maths-c3-012-frequence-520"
+  ],
   "5e": [
    "maths-c3-disque-aire",
    "maths-c3-disque-aire-rayon-10",
@@ -533,7 +634,29 @@
    "maths-c3-011-plan50",
    "maths-c3-011-plan1000",
    "maths-c3-011-maquette10",
-   "maths-c3-011-triangle-somme"
+   "maths-c3-011-triangle-somme",
+   "maths-c3-012-relatif-comparer",
+   "maths-c3-012-relatif-max",
+   "maths-c3-012-relatif-oppose",
+   "maths-c3-012-relatif-addition",
+   "maths-c3-012-relatif-soustraction",
+   "maths-c3-012-relatif-distance",
+   "maths-c3-012-carre-7",
+   "maths-c3-012-puissance-3-2",
+   "maths-c3-012-puissance-2-3",
+   "maths-c3-012-puissance-10-3",
+   "maths-c3-012-carre-05",
+   "maths-c3-012-puissance-10-2",
+   "maths-c3-012-priorite-1",
+   "maths-c3-012-priorite-2",
+   "maths-c3-012-priorite-3",
+   "maths-c3-012-priorite-4",
+   "maths-c3-012-priorite-5",
+   "maths-c3-012-priorite-6",
+   "maths-c3-012-moyenne-4812",
+   "maths-c3-012-moyenne-1015",
+   "maths-c3-012-effectif-352",
+   "maths-c3-012-frequence-520"
   ],
   "6e": [
    "maths-c3-m-cm",
@@ -1400,13 +1523,21 @@
    "licence": "non-applicable",
    "lot": "maths-c3-011"
   },
-  "bo-maths-c4-2026": {
-   "titre": "Programme de mathématiques pour le cycle 4 — BO du 5 mars 2026",
+  "bo-maths-c4-2020": {
+   "titre": "Programme du cycle 4 — BO du 30 juillet 2020",
    "auteur": "Ministère de l’Éducation nationale",
-   "url": "https://www.education.gouv.fr/sites/default/files/document/Annexe%202%20%E2%80%93%20Programme%20de%20math%C3%A9matiques%20pour%20le%20cycle%204-480716.pdf",
+   "url": "https://www.education.gouv.fr/bo/20/Hebdo31/MENE2018714A.htm",
    "usage": "verification_only",
    "licence": "non-applicable",
-   "lot": "maths-c3-011"
+   "lot": "maths-c3-012"
+  },
+  "bo-maths-c4-2026": {
+   "titre": "Programmes de mathématiques du cycle 4 — BO du 5 mars 2026",
+   "auteur": "Ministère de l’Éducation nationale",
+   "url": "https://www.education.gouv.fr/bo/2026/Hebdo10/MENE2602912A",
+   "usage": "verification_only",
+   "licence": "non-applicable",
+   "lot": "maths-c3-012"
   },
   "eduscol-maths-c3": {
    "titre": "Ressources d’accompagnement du programme de mathématiques au cycle 3",

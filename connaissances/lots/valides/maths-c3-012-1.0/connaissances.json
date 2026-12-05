@@ -1,0 +1,886 @@
+[
+  {
+    "id": "maths-c3-012-relatif-comparer",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "5e",
+      "4e",
+      "3e"
+    ],
+    "notion_id": "nombres-relatifs",
+    "notion": "Nombres relatifs",
+    "fait": "−3 est-il plus petit que 2 ? Oui.",
+    "contexte": "−3 est-il plus petit que 2 ?",
+    "exceptions": [],
+    "reponse": "oui",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "non",
+        "raison": "Le signe négatif place −3 à gauche de zéro, tandis que 2 est positif."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c4-2026",
+      "bo-maths-c4-2020"
+    ],
+    "correction": "souple"
+  },
+  {
+    "id": "maths-c3-012-relatif-max",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "5e",
+      "4e",
+      "3e"
+    ],
+    "notion_id": "nombres-relatifs",
+    "notion": "Nombres relatifs",
+    "fait": "Le plus grand nombre entre −5 et −2 est −2.",
+    "contexte": "Quel est le plus grand nombre entre −5 et −2 ?",
+    "exceptions": [],
+    "reponse": "−2",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "−5",
+        "raison": "Comparaison des distances à zéro au lieu des nombres signés."
+      },
+      {
+        "texte": "2",
+        "raison": "Le signe négatif du nombre choisi a été oublié."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c4-2026",
+      "bo-maths-c4-2020"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-012-relatif-oppose",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "5e",
+      "4e",
+      "3e"
+    ],
+    "notion_id": "nombres-relatifs",
+    "notion": "Nombres relatifs",
+    "fait": "L’opposé de 7 est −7.",
+    "contexte": "Quel est l’opposé de 7 ?",
+    "exceptions": [],
+    "reponse": "−7",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "7",
+        "raison": "Le signe du nombre n’a pas été changé."
+      },
+      {
+        "texte": "0",
+        "raison": "Confusion entre l’opposé et la somme d’un nombre avec son opposé."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c4-2026",
+      "bo-maths-c4-2020"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-012-relatif-addition",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "5e",
+      "4e",
+      "3e"
+    ],
+    "notion_id": "nombres-relatifs",
+    "notion": "Nombres relatifs",
+    "fait": "−4 + 6 = 2.",
+    "contexte": "Calcule −4 + 6.",
+    "exceptions": [],
+    "reponse": "2",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "10",
+        "raison": "Le signe négatif de 4 a été ignoré."
+      },
+      {
+        "texte": "−2",
+        "raison": "Le signe du terme de plus grande valeur absolue n’a pas été conservé."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c4-2026",
+      "bo-maths-c4-2020"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-012-relatif-soustraction",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "5e",
+      "4e",
+      "3e"
+    ],
+    "notion_id": "nombres-relatifs",
+    "notion": "Nombres relatifs",
+    "fait": "3 − 5 = −2.",
+    "contexte": "Calcule 3 − 5.",
+    "exceptions": [],
+    "reponse": "−2",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "2",
+        "raison": "Les termes ont été inversés pour obtenir un résultat positif."
+      },
+      {
+        "texte": "8",
+        "raison": "La soustraction a été remplacée par une addition."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c4-2026",
+      "bo-maths-c4-2020"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-012-relatif-distance",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "5e",
+      "4e",
+      "3e"
+    ],
+    "notion_id": "nombres-relatifs",
+    "notion": "Nombres relatifs",
+    "fait": "La distance à zéro de −8 est 8.",
+    "contexte": "Quelle est la distance à zéro de −8 ?",
+    "exceptions": [],
+    "reponse": "8",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "−8",
+        "raison": "Une distance est positive ou nulle, même si le nombre est négatif."
+      },
+      {
+        "texte": "0",
+        "raison": "Le point de référence a été donné à la place de la distance."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c4-2026",
+      "bo-maths-c4-2020"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-012-carre-7",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "5e",
+      "4e",
+      "3e"
+    ],
+    "notion_id": "puissances-carres",
+    "notion": "Carrés et puissances",
+    "fait": "Le carré de 7 est 49.",
+    "contexte": "Quel est le carré de 7 ?",
+    "exceptions": [],
+    "reponse": "49",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "14",
+        "raison": "Le carré a été confondu avec le double."
+      },
+      {
+        "texte": "343",
+        "raison": "Le cube a été calculé à la place du carré."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c4-2026",
+      "bo-maths-c4-2020"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-012-puissance-3-2",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "5e",
+      "4e",
+      "3e"
+    ],
+    "notion_id": "puissances-carres",
+    "notion": "Carrés et puissances",
+    "fait": "3² = 9.",
+    "contexte": "Calcule 3².",
+    "exceptions": [],
+    "reponse": "9",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "6",
+        "raison": "La base a été multipliée par l’exposant au lieu de par elle-même."
+      },
+      {
+        "texte": "27",
+        "raison": "Le cube de 3 a été calculé."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c4-2026",
+      "bo-maths-c4-2020"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-012-puissance-2-3",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "5e",
+      "4e",
+      "3e"
+    ],
+    "notion_id": "puissances-carres",
+    "notion": "Carrés et puissances",
+    "fait": "2³ = 8.",
+    "contexte": "Calcule 2³.",
+    "exceptions": [],
+    "reponse": "8",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "6",
+        "raison": "La base a été multipliée par 3 au lieu de calculer 2 × 2 × 2."
+      },
+      {
+        "texte": "4",
+        "raison": "Le carré de 2 a été calculé au lieu du cube."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c4-2026",
+      "bo-maths-c4-2020"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-012-puissance-10-3",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "5e",
+      "4e",
+      "3e"
+    ],
+    "notion_id": "puissances-carres",
+    "notion": "Carrés et puissances",
+    "fait": "10³ = 1 000.",
+    "contexte": "Calcule 10³.",
+    "exceptions": [],
+    "reponse": "1000",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "30",
+        "raison": "La base a été multipliée par l’exposant."
+      },
+      {
+        "texte": "100",
+        "raison": "Deux facteurs 10 ont été utilisés au lieu de trois."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c4-2026",
+      "bo-maths-c4-2020"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-012-carre-05",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "5e",
+      "4e",
+      "3e"
+    ],
+    "notion_id": "puissances-carres",
+    "notion": "Carrés et puissances",
+    "fait": "Le carré de 0,5 est 0,25.",
+    "contexte": "Quel est le carré de 0,5 ?",
+    "exceptions": [],
+    "reponse": "0,25",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "1",
+        "raison": "Le double de 0,5 a été calculé."
+      },
+      {
+        "texte": "2,5",
+        "raison": "La virgule a été mal placée dans le produit 0,5 × 0,5."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c4-2026",
+      "bo-maths-c4-2020"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-012-puissance-10-2",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "5e",
+      "4e",
+      "3e"
+    ],
+    "notion_id": "puissances-carres",
+    "notion": "Carrés et puissances",
+    "fait": "10² = 100.",
+    "contexte": "Donne l’écriture décimale de 10².",
+    "exceptions": [],
+    "reponse": "100",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "20",
+        "raison": "La base a été multipliée par l’exposant."
+      },
+      {
+        "texte": "1000",
+        "raison": "Le cube de 10 a été calculé."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c4-2026",
+      "bo-maths-c4-2020"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-012-priorite-1",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "5e",
+      "4e",
+      "3e"
+    ],
+    "notion_id": "priorites-operatoires",
+    "notion": "Priorités opératoires",
+    "fait": "2 + 3 × 4 = 14.",
+    "contexte": "Calcule 2 + 3 × 4.",
+    "exceptions": [],
+    "reponse": "14",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "20",
+        "raison": "Le calcul a été effectué de gauche à droite sans priorité à la multiplication."
+      },
+      {
+        "texte": "9",
+        "raison": "Les deux opérations ont été traitées comme des additions."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c4-2026",
+      "bo-maths-c4-2020"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-012-priorite-2",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "5e",
+      "4e",
+      "3e"
+    ],
+    "notion_id": "priorites-operatoires",
+    "notion": "Priorités opératoires",
+    "fait": "(2 + 3) × 4 = 20.",
+    "contexte": "Calcule (2 + 3) × 4.",
+    "exceptions": [],
+    "reponse": "20",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "14",
+        "raison": "Les parenthèses ont été ignorées."
+      },
+      {
+        "texte": "9",
+        "raison": "Le produit par 4 a été remplacé par une addition."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c4-2026",
+      "bo-maths-c4-2020"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-012-priorite-3",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "5e",
+      "4e",
+      "3e"
+    ],
+    "notion_id": "priorites-operatoires",
+    "notion": "Priorités opératoires",
+    "fait": "20 − 6 ÷ 2 = 17.",
+    "contexte": "Calcule 20 − 6 ÷ 2.",
+    "exceptions": [],
+    "reponse": "17",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "7",
+        "raison": "La soustraction a été effectuée avant la division."
+      },
+      {
+        "texte": "3",
+        "raison": "Seule la division 6 ÷ 2 a été calculée."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c4-2026",
+      "bo-maths-c4-2020"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-012-priorite-4",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "5e",
+      "4e",
+      "3e"
+    ],
+    "notion_id": "priorites-operatoires",
+    "notion": "Priorités opératoires",
+    "fait": "18 ÷ (3 + 3) = 3.",
+    "contexte": "Calcule 18 ÷ (3 + 3).",
+    "exceptions": [],
+    "reponse": "3",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "9",
+        "raison": "Les parenthèses ont été ignorées : 18 ÷ 3 + 3."
+      },
+      {
+        "texte": "6",
+        "raison": "Seule la somme entre parenthèses a été calculée."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c4-2026",
+      "bo-maths-c4-2020"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-012-priorite-5",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "5e",
+      "4e",
+      "3e"
+    ],
+    "notion_id": "priorites-operatoires",
+    "notion": "Priorités opératoires",
+    "fait": "5 × 2 + 3 × 4 = 22.",
+    "contexte": "Calcule 5 × 2 + 3 × 4.",
+    "exceptions": [],
+    "reponse": "22",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "52",
+        "raison": "Les opérations ont été effectuées de gauche à droite."
+      },
+      {
+        "texte": "200",
+        "raison": "Le signe addition a été remplacé par une multiplication."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c4-2026",
+      "bo-maths-c4-2020"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-012-priorite-6",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "5e",
+      "4e",
+      "3e"
+    ],
+    "notion_id": "priorites-operatoires",
+    "notion": "Priorités opératoires",
+    "fait": "10 − 2 × 3 = 4.",
+    "contexte": "Calcule 10 − 2 × 3.",
+    "exceptions": [],
+    "reponse": "4",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "24",
+        "raison": "La soustraction a été effectuée avant la multiplication."
+      },
+      {
+        "texte": "5",
+        "raison": "Le produit 2 × 3 a été remplacé par deux soustractions : 10 − 2 − 3."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c4-2026",
+      "bo-maths-c4-2020"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-012-moyenne-4812",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "5e",
+      "4e",
+      "3e"
+    ],
+    "notion_id": "statistiques-simples",
+    "notion": "Statistiques simples",
+    "fait": "La moyenne de 4, 8 et 12 est 8.",
+    "contexte": "Quelle est la moyenne de 4, 8 et 12 ?",
+    "exceptions": [],
+    "reponse": "8",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "24",
+        "raison": "La somme des valeurs n’a pas été divisée par leur nombre."
+      },
+      {
+        "texte": "12",
+        "raison": "La somme a été divisée par deux au lieu de trois."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c4-2026",
+      "bo-maths-c4-2020"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-012-etendue-395",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "3e"
+    ],
+    "notion_id": "statistiques-simples",
+    "notion": "Statistiques simples",
+    "fait": "L’étendue de 3, 9 et 5 est 6.",
+    "contexte": "Quelle est l’étendue de la série 3, 9 et 5 ?",
+    "exceptions": [],
+    "reponse": "6",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "9",
+        "raison": "Le maximum a été donné sans soustraire le minimum."
+      },
+      {
+        "texte": "2",
+        "raison": "La différence entre 5 et 3 a été prise au lieu de celle entre 9 et 3."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c4-2026",
+      "bo-maths-c4-2020"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-012-mediane-259",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "4e",
+      "3e"
+    ],
+    "notion_id": "statistiques-simples",
+    "notion": "Statistiques simples",
+    "fait": "La médiane de 2, 5 et 9 est 5.",
+    "contexte": "Quelle est la médiane de la série 2, 5 et 9 ?",
+    "exceptions": [],
+    "reponse": "5",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "16",
+        "raison": "La somme des valeurs a été calculée au lieu de choisir la valeur centrale."
+      },
+      {
+        "texte": "7",
+        "raison": "L’étendue a été calculée à la place de la médiane."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c4-2026",
+      "bo-maths-c4-2020"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-012-moyenne-1015",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "5e",
+      "4e",
+      "3e"
+    ],
+    "notion_id": "statistiques-simples",
+    "notion": "Statistiques simples",
+    "fait": "La moyenne de 10 et 15 est 12,5.",
+    "contexte": "Quelle est la moyenne de 10 et 15 ?",
+    "exceptions": [],
+    "reponse": "12,5",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "25",
+        "raison": "La somme n’a pas été divisée par deux."
+      },
+      {
+        "texte": "5",
+        "raison": "La différence a été calculée à la place de la moyenne."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c4-2026",
+      "bo-maths-c4-2020"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-012-effectif-352",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "5e",
+      "4e",
+      "3e"
+    ],
+    "notion_id": "statistiques-simples",
+    "notion": "Statistiques simples",
+    "fait": "L’effectif total de trois groupes disjoints de 3, 5 et 2 élèves est 10.",
+    "contexte": "Quel est l’effectif total de trois groupes disjoints de 3, 5 et 2 élèves ?",
+    "exceptions": [
+      "Les groupes sont disjoints : aucun élève n’est compté deux fois."
+    ],
+    "reponse": "10",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "5",
+        "raison": "Seul le plus grand effectif a été retenu."
+      },
+      {
+        "texte": "8",
+        "raison": "Le groupe de 2 élèves a été oublié."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c4-2026",
+      "bo-maths-c4-2020"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-012-frequence-520",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "5e",
+      "4e",
+      "3e"
+    ],
+    "notion_id": "statistiques-simples",
+    "notion": "Statistiques simples",
+    "fait": "La fréquence en pourcentage de 5 élèves sur 20 est 25 %.",
+    "contexte": "Quelle est la fréquence en pourcentage de 5 élèves sur 20 ?",
+    "exceptions": [],
+    "reponse": "25",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "5",
+        "raison": "L’effectif de la catégorie a été donné au lieu du pourcentage."
+      },
+      {
+        "texte": "0,25",
+        "raison": "La fréquence décimale n’a pas été multipliée par 100."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c4-2026",
+      "bo-maths-c4-2020"
+    ],
+    "correction": "numerique",
+    "unite": "%"
+  }
+]
