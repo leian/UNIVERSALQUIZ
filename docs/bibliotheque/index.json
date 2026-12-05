@@ -2,6 +2,16 @@
   "version": 1,
   "quiz": [
     {
+      "id": "francais-claude-les-fractions",
+      "titre": "CLAUDE Les fractions",
+      "matiere": "francais",
+      "classes": [
+        "6e"
+      ],
+      "nb": 22,
+      "ajoute": "2026-12-05"
+    },
+    {
       "id": "autre-les-specialites-nicoises",
       "titre": "Les spécialités niçoises",
       "matiere": "autre",
