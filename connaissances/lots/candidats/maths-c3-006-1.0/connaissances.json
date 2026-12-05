@@ -1,0 +1,919 @@
+[
+  {
+    "id": "maths-c3-006-table-3-3",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CE1",
+      "CE2",
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "tables-multiplication",
+    "notion": "Tables de multiplication",
+    "fait": "3 × 3 = 9.",
+    "contexte": "Combien font 3 × 3 ?",
+    "exceptions": [],
+    "reponse": "9",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "6",
+        "raison": "Confusion avec 3 × 2."
+      },
+      {
+        "texte": "12",
+        "raison": "Confusion avec 3 × 4."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c2-2024",
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-006-table-3-4",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CE1",
+      "CE2",
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "tables-multiplication",
+    "notion": "Tables de multiplication",
+    "fait": "3 × 4 = 12.",
+    "contexte": "Combien font 3 × 4 ?",
+    "exceptions": [],
+    "reponse": "12",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "9",
+        "raison": "Confusion avec 3 × 3."
+      },
+      {
+        "texte": "15",
+        "raison": "Confusion avec 3 × 5."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c2-2024",
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-006-table-3-5",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CE1",
+      "CE2",
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "tables-multiplication",
+    "notion": "Tables de multiplication",
+    "fait": "3 × 5 = 15.",
+    "contexte": "Combien font 3 × 5 ?",
+    "exceptions": [],
+    "reponse": "15",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "12",
+        "raison": "Confusion avec 3 × 4."
+      },
+      {
+        "texte": "18",
+        "raison": "Confusion avec 3 × 6."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c2-2024",
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-006-table-3-6",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CE1",
+      "CE2",
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "tables-multiplication",
+    "notion": "Tables de multiplication",
+    "fait": "3 × 6 = 18.",
+    "contexte": "Combien font 3 × 6 ?",
+    "exceptions": [],
+    "reponse": "18",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "15",
+        "raison": "Confusion avec 3 × 5."
+      },
+      {
+        "texte": "21",
+        "raison": "Confusion avec 3 × 7."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c2-2024",
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-006-table-4-4",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CE1",
+      "CE2",
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "tables-multiplication",
+    "notion": "Tables de multiplication",
+    "fait": "4 × 4 = 16.",
+    "contexte": "Combien font 4 × 4 ?",
+    "exceptions": [],
+    "reponse": "16",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "12",
+        "raison": "Confusion avec 4 × 3."
+      },
+      {
+        "texte": "20",
+        "raison": "Confusion avec 4 × 5."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c2-2024",
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-006-table-5-8",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CE1",
+      "CE2",
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "tables-multiplication",
+    "notion": "Tables de multiplication",
+    "fait": "5 × 8 = 40.",
+    "contexte": "Combien font 5 × 8 ?",
+    "exceptions": [],
+    "reponse": "40",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "35",
+        "raison": "Confusion avec 5 × 7."
+      },
+      {
+        "texte": "45",
+        "raison": "Confusion avec 5 × 9."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c2-2024",
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-006-cinquieme",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "decimaux-fractions",
+    "notion": "Décimaux et fractions",
+    "fait": "1/5 = 0,2.",
+    "contexte": "Quelle est l’écriture décimale de 1/5 ? Donner un nombre en écriture décimale.",
+    "exceptions": [
+      "Demander une écriture décimale, pas une fraction ; une fraction équivalente n’est pas une confusion."
+    ],
+    "reponse": "0,2",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "0,5",
+        "raison": "Confusion entre un cinquième et un demi."
+      },
+      {
+        "texte": "0,02",
+        "raison": "Un cinquième vaut deux dixièmes, pas deux centièmes."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-006-quart",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "decimaux-fractions",
+    "notion": "Décimaux et fractions",
+    "fait": "1/4 = 0,25.",
+    "contexte": "Quelle est l’écriture décimale de 1/4 ? Donner un nombre en écriture décimale.",
+    "exceptions": [
+      "Demander une écriture décimale, pas une fraction ; une fraction équivalente n’est pas une confusion."
+    ],
+    "reponse": "0,25",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "0,4",
+        "raison": "Le dénominateur 4 est pris pour le chiffre des dixièmes."
+      },
+      {
+        "texte": "0,025",
+        "raison": "25 centièmes sont confondus avec 25 millièmes."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-006-trois-quarts",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "decimaux-fractions",
+    "notion": "Décimaux et fractions",
+    "fait": "3/4 = 0,75.",
+    "contexte": "Quelle est l’écriture décimale de 3/4 ? Donner un nombre en écriture décimale.",
+    "exceptions": [
+      "Demander une écriture décimale, pas une fraction ; une fraction équivalente n’est pas une confusion."
+    ],
+    "reponse": "0,75",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "0,34",
+        "raison": "Les deux termes de la fraction sont juxtaposés sans calcul."
+      },
+      {
+        "texte": "0,25",
+        "raison": "Un seul quart est compté au lieu de trois."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-006-dixieme",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "decimaux-fractions",
+    "notion": "Décimaux et fractions",
+    "fait": "1/10 = 0,1.",
+    "contexte": "Quelle est l’écriture décimale de 1/10 ? Donner un nombre en écriture décimale.",
+    "exceptions": [
+      "Demander une écriture décimale, pas une fraction ; une fraction équivalente n’est pas une confusion."
+    ],
+    "reponse": "0,1",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "0,01",
+        "raison": "Un dixième est confondu avec un centième."
+      },
+      {
+        "texte": "1",
+        "raison": "La division par 10 est oubliée."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-006-demi-de-10",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CE1",
+      "CE2",
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "decimaux-fractions",
+    "notion": "Décimaux et fractions",
+    "fait": "1/2 de 10 vaut 5.",
+    "contexte": "Combien vaut 1/2 de 10 ?",
+    "exceptions": [],
+    "reponse": "5",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "20",
+        "raison": "Multiplication par 2 au lieu d’un partage en deux."
+      },
+      {
+        "texte": "8",
+        "raison": "Soustraction de 2 au lieu d’une division par 2."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c2-2024",
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-006-quart-de-100",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "decimaux-fractions",
+    "notion": "Décimaux et fractions",
+    "fait": "1/4 de 100 vaut 25.",
+    "contexte": "Combien vaut 1/4 de 100 ?",
+    "exceptions": [],
+    "reponse": "25",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "50",
+        "raison": "La moitié de 100 est calculée au lieu du quart."
+      },
+      {
+        "texte": "4",
+        "raison": "Le dénominateur est recopié au lieu de partager 100 en quatre."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-006-centaine-dizaines",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CE1",
+      "CE2",
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "numeration",
+    "notion": "Numération",
+    "fait": "Une centaine contient 10 dizaines.",
+    "contexte": "Combien de dizaines entières contient une centaine ?",
+    "exceptions": [],
+    "reponse": "10",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "100",
+        "raison": "Le nombre d’unités est donné à la place du nombre de dizaines."
+      },
+      {
+        "texte": "1",
+        "raison": "La centaine entière est comptée sans la décomposer en dizaines."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c2-2024",
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-006-millier-centaines",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CE1",
+      "CE2",
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "numeration",
+    "notion": "Numération",
+    "fait": "Un millier contient 10 centaines.",
+    "contexte": "Combien de centaines entières contient un millier ?",
+    "exceptions": [],
+    "reponse": "10",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "100",
+        "raison": "Confusion avec le nombre de dizaines dans un millier."
+      },
+      {
+        "texte": "1000",
+        "raison": "Le nombre d’unités est donné au lieu du nombre de centaines."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c2-2024",
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-006-millier-dizaines",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CE1",
+      "CE2",
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "numeration",
+    "notion": "Numération",
+    "fait": "Un millier contient 100 dizaines.",
+    "contexte": "Combien de dizaines entières contient un millier ?",
+    "exceptions": [],
+    "reponse": "100",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "10",
+        "raison": "Confusion avec le nombre de centaines dans un millier."
+      },
+      {
+        "texte": "1000",
+        "raison": "Le nombre d’unités est donné au lieu du nombre de dizaines."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c2-2024",
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-006-valeur-centaines-3742",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CE2",
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "numeration",
+    "notion": "Numération",
+    "fait": "Dans 3 742, le chiffre des centaines vaut 700.",
+    "contexte": "Quelle est la valeur du chiffre des centaines dans 3 742 ?",
+    "exceptions": [],
+    "reponse": "700",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "7",
+        "raison": "Le chiffre est donné au lieu de sa valeur de position."
+      },
+      {
+        "texte": "40",
+        "raison": "Le chiffre des dizaines est pris à la place de celui des centaines."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c2-2024",
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-006-unite-centiemes",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "numeration",
+    "notion": "Numération",
+    "fait": "Une unité contient 100 centièmes.",
+    "contexte": "Combien de centièmes contient une unité ?",
+    "exceptions": [],
+    "reponse": "100",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "10",
+        "raison": "Confusion avec les dixièmes : une unité en contient 10."
+      },
+      {
+        "texte": "1000",
+        "raison": "Confusion avec les millièmes : une unité en contient 1 000."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-006-unite-milliemes",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "numeration",
+    "notion": "Numération",
+    "fait": "Une unité contient 1000 millièmes.",
+    "contexte": "Combien de millièmes contient une unité ?",
+    "exceptions": [],
+    "reponse": "1000",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "100",
+        "raison": "Confusion avec les centièmes : une unité en contient 100."
+      },
+      {
+        "texte": "10",
+        "raison": "Confusion avec les dixièmes : une unité en contient 10."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-006-euro-centimes",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CE1",
+      "CE2",
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "monnaie-masses",
+    "notion": "Monnaie et masses",
+    "fait": "1 € correspond à 100 centimes.",
+    "contexte": "Combien de centimes dans 1 € ?",
+    "exceptions": [],
+    "reponse": "100",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "10",
+        "raison": "Un euro est pris pour dix centimes au lieu de cent."
+      },
+      {
+        "texte": "1",
+        "raison": "La valeur en euros est recopiée sans conversion."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c2-2024",
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique",
+    "unite": "centimes"
+  },
+  {
+    "id": "maths-c3-006-euro150-centimes",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CE1",
+      "CE2",
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "monnaie-masses",
+    "notion": "Monnaie et masses",
+    "fait": "1,50 € correspond à 150 centimes.",
+    "contexte": "Combien de centimes dans 1,50 € (1 euro et 50 centimes) ?",
+    "exceptions": [],
+    "reponse": "150",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "105",
+        "raison": "50 centimes sont confondus avec 5 centimes."
+      },
+      {
+        "texte": "50",
+        "raison": "L’euro entier est oublié : il vaut 100 centimes."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c2-2024",
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique",
+    "unite": "centimes"
+  },
+  {
+    "id": "maths-c3-006-2t-kg",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "monnaie-masses",
+    "notion": "Monnaie et masses",
+    "fait": "2 t correspondent à 2000 kg.",
+    "contexte": "Combien de kg dans 2 t ?",
+    "exceptions": [],
+    "reponse": "2000",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "200",
+        "raison": "Le facteur 100 est utilisé au lieu de 1 000."
+      },
+      {
+        "texte": "1000",
+        "raison": "Une seule tonne est convertie au lieu de deux."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique",
+    "unite": "kg"
+  },
+  {
+    "id": "maths-c3-006-50centimes-euro",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CE1",
+      "CE2",
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "monnaie-masses",
+    "notion": "Monnaie et masses",
+    "fait": "50 centimes correspondent à 0,5 €.",
+    "contexte": "Combien d’euros valent 50 centimes ? Donner la valeur en euros.",
+    "exceptions": [],
+    "reponse": "0,5",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "5",
+        "raison": "Division par 10 au lieu de 100."
+      },
+      {
+        "texte": "0,05",
+        "raison": "50 centimes sont confondus avec 5 centimes."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c2-2024",
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique",
+    "unite": "€"
+  },
+  {
+    "id": "maths-c3-006-g-mg",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "monnaie-masses",
+    "notion": "Monnaie et masses",
+    "fait": "1 g correspond à 1000 mg.",
+    "contexte": "Combien de mg dans 1 g ?",
+    "exceptions": [],
+    "reponse": "1000",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "100",
+        "raison": "Le facteur 100 est utilisé au lieu de 1 000."
+      },
+      {
+        "texte": "0.001",
+        "raison": "La conversion inverse est effectuée : 1 mg vaut 0,001 g."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique",
+    "unite": "mg"
+  },
+  {
+    "id": "maths-c3-006-500g-kg",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "monnaie-masses",
+    "notion": "Monnaie et masses",
+    "fait": "500 g correspondent à 0,5 kg.",
+    "contexte": "Combien de kg dans 500 g ?",
+    "exceptions": [],
+    "reponse": "0,5",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "5",
+        "raison": "Division par 100 au lieu de 1 000."
+      },
+      {
+        "texte": "0,05",
+        "raison": "Division par 10 000 au lieu de 1 000."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique",
+    "unite": "kg"
+  }
+]
