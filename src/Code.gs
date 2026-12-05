@@ -1648,15 +1648,16 @@ function svgPropre_(source) {
 /* nombre écrit dans un quiz (N) : analyse stricte, même grammaire que nombre() du moteur — signe, chiffres, une virgule
    ou un point décimal, espaces de milliers, unité courante facultative. « 12abc », « 2.5.8 », « 3/4 » → null
    (parseFloat les lisait 12, 2.5 et 3). Une fraction n'est pas acceptée : le moteur ne sait pas la comparer. */
-const UNITES_N_ = /^(?:[mcdk]?m[23]?|dam|hm|[mcdk]?g|t|[mcdh]?l|s|min|h|j|jours?|ans?|°c?|%|€|euros?|centimes?|ha|km\/h|m\/s)?$/;
+const UNITES_N_ = /^(?:[mcdk]?m[23]?|dam|hm|[mcdk]?g|t|[mcdh]?l|s|min|h|j|jours?|ans?|annees?|mois|semaines?|minutes?|secondes?|heures?|°c?|%|€|euros?|centimes?|ha|km\/h|m\/s)?$/;
+const UNITE_CANON_ = { jour: 'j', jours: 'j', an: 'ans', annee: 'ans', annees: 'ans', semaine: 'semaines', minute: 'min', minutes: 'min', seconde: 's', secondes: 's', heure: 'h', heures: 'h' };   // unités de durée écrites en toutes lettres : même valeur que leur symbole
 function nombreStrict_(v) {
   if (typeof v === 'number') return isFinite(v) ? { v, u: '' } : null;
   const t = String(v == null ? '' : v).replace(/[−–—]/g, '-').replace(/[\u00a0\u202f]/g, ' ').trim().replace(/(\d) (?=\d{3}(?!\d))/g, '$1');
   const m = t.match(/^([+-]?)\s*(\d+(?:[.,]\d+)?|[.,]\d+)\s*(.*)$/); if (!m) return null;
-  const u = m[3].trim(), uc = u.toLowerCase().replace(/²/g, '2').replace(/³/g, '3').replace(/\s+/g, '');
+  const u = m[3].trim(), uc = u.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/²/g, '2').replace(/³/g, '3').replace(/\s+/g, '');
   if (!UNITES_N_.test(uc)) return null;
   const n = parseFloat(m[1] + m[2].replace(',', '.'));
-  return isFinite(n) ? { v: n, u } : null;
+  return isFinite(n) ? { v: n, u, c: UNITE_CANON_[uc] || uc } : null;   // c : unité canonique (60 minutes = 60 min)
 }
 
 function normaliserQuestion_(q, i, avert, d, souple) {   // souple : question ratée d'un quiz existant (pas les contrôles faits pour l'IA)

@@ -1,0 +1,914 @@
+[
+  {
+    "id": "maths-c3-heure-minute",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CE1",
+      "CE2",
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "durees",
+    "notion": "Durées",
+    "fait": "1 h correspond à 60 min.",
+    "contexte": "Combien de min dans 1 h ?",
+    "exceptions": [],
+    "reponse": "60",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "100",
+        "raison": "Conversion décimale appliquée à tort : une heure contient 60 minutes."
+      },
+      {
+        "texte": "30",
+        "raison": "Confusion avec la demi-heure : elle dure 30 minutes."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c2-2024",
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique",
+    "unite": "min"
+  },
+  {
+    "id": "maths-c3-minute-seconde",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CE2",
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "durees",
+    "notion": "Durées",
+    "fait": "1 min correspond à 60 s.",
+    "contexte": "Combien de s dans 1 min ?",
+    "exceptions": [],
+    "reponse": "60",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "100",
+        "raison": "Conversion décimale appliquée à tort : une minute contient 60 secondes."
+      },
+      {
+        "texte": "30",
+        "raison": "Confusion avec une demi-minute."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c2-2024",
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique",
+    "unite": "s"
+  },
+  {
+    "id": "maths-c3-jour-heure",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "durees",
+    "notion": "Durées",
+    "fait": "1 j correspond à 24 h.",
+    "contexte": "Combien de h dans 1 j ? Dans les conversions scolaires, un jour vaut 24 heures.",
+    "exceptions": [
+      "Durée conventionnelle : ne pas appliquer à une journée civile affectée par un changement d’heure."
+    ],
+    "reponse": "24",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "12",
+        "raison": "Confusion avec une demi-journée de 12 heures."
+      },
+      {
+        "texte": "60",
+        "raison": "Confusion avec les 60 minutes d’une heure."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique",
+    "unite": "h"
+  },
+  {
+    "id": "maths-c3-semaine-jour",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "durees",
+    "notion": "Durées",
+    "fait": "1 semaine correspond à 7 j.",
+    "contexte": "Combien de j dans 1 semaine ?",
+    "exceptions": [],
+    "reponse": "7",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "5",
+        "raison": "Seuls les cinq jours ouvrés habituels ont été comptés."
+      },
+      {
+        "texte": "6",
+        "raison": "Un jour de la semaine a été oublié."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique",
+    "unite": "j"
+  },
+  {
+    "id": "maths-c3-an-mois",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "durees",
+    "notion": "Durées",
+    "fait": "1 an correspond à 12 mois.",
+    "contexte": "Combien de mois dans 1 an ? Donner uniquement le nombre.",
+    "exceptions": [],
+    "reponse": "12",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "10",
+        "raison": "Confusion avec un groupement décimal."
+      },
+      {
+        "texte": "4",
+        "raison": "Confusion avec les quatre trimestres de l’année."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-siecle-an",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "durees",
+    "notion": "Durées",
+    "fait": "1 siècle correspond à 100 ans.",
+    "contexte": "Combien de ans dans 1 siècle ?",
+    "exceptions": [],
+    "reponse": "100",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "10",
+        "raison": "Confusion avec une décennie de dix ans."
+      },
+      {
+        "texte": "1000",
+        "raison": "Confusion avec un millénaire de mille ans."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique",
+    "unite": "ans"
+  },
+  {
+    "id": "maths-c3-table-6-7",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CE1",
+      "CE2",
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "tables-multiplication",
+    "notion": "Tables de multiplication",
+    "fait": "6 × 7 = 42.",
+    "contexte": "Calcule 6 × 7.",
+    "exceptions": [],
+    "reponse": "42",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "36",
+        "raison": "Un groupe de 6 a été oublié : 6 × 6 = 36."
+      },
+      {
+        "texte": "48",
+        "raison": "Un groupe de 6 a été ajouté : 6 × 8 = 48."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c2-2024",
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-table-6-8",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CE1",
+      "CE2",
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "tables-multiplication",
+    "notion": "Tables de multiplication",
+    "fait": "6 × 8 = 48.",
+    "contexte": "Calcule 6 × 8.",
+    "exceptions": [],
+    "reponse": "48",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "42",
+        "raison": "Un groupe de 6 a été oublié : 6 × 7 = 42."
+      },
+      {
+        "texte": "54",
+        "raison": "Un groupe de 6 a été ajouté : 6 × 9 = 54."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c2-2024",
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-table-7-7",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CE1",
+      "CE2",
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "tables-multiplication",
+    "notion": "Tables de multiplication",
+    "fait": "7 × 7 = 49.",
+    "contexte": "Calcule 7 × 7.",
+    "exceptions": [],
+    "reponse": "49",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "42",
+        "raison": "Un groupe de 7 a été oublié : 7 × 6 = 42."
+      },
+      {
+        "texte": "56",
+        "raison": "Un groupe de 7 a été ajouté : 7 × 8 = 56."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c2-2024",
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-table-7-8",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CE1",
+      "CE2",
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "tables-multiplication",
+    "notion": "Tables de multiplication",
+    "fait": "7 × 8 = 56.",
+    "contexte": "Calcule 7 × 8.",
+    "exceptions": [],
+    "reponse": "56",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "49",
+        "raison": "Un groupe de 7 a été oublié : 7 × 7 = 49."
+      },
+      {
+        "texte": "63",
+        "raison": "Un groupe de 7 a été ajouté : 7 × 9 = 63."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c2-2024",
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-table-8-9",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CE1",
+      "CE2",
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "tables-multiplication",
+    "notion": "Tables de multiplication",
+    "fait": "8 × 9 = 72.",
+    "contexte": "Calcule 8 × 9.",
+    "exceptions": [],
+    "reponse": "72",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "64",
+        "raison": "Un groupe de 8 a été oublié : 8 × 8 = 64."
+      },
+      {
+        "texte": "80",
+        "raison": "Un groupe de 8 a été ajouté : 8 × 10 = 80."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c2-2024",
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-table-9-6",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CE1",
+      "CE2",
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "tables-multiplication",
+    "notion": "Tables de multiplication",
+    "fait": "9 × 6 = 54.",
+    "contexte": "Calcule 9 × 6.",
+    "exceptions": [],
+    "reponse": "54",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "45",
+        "raison": "Un groupe de 9 a été oublié : 9 × 5 = 45."
+      },
+      {
+        "texte": "63",
+        "raison": "Un groupe de 9 a été ajouté : 9 × 7 = 63."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c2-2024",
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-dixieme-decimal",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "numeration-decimaux",
+    "notion": "Numération et décimaux",
+    "fait": "1 dixième = 0,1.",
+    "contexte": "Écris 1 dixième sous forme décimale.",
+    "exceptions": [],
+    "reponse": "0,1",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "0,01",
+        "raison": "Le chiffre 1 a été placé au rang des centièmes."
+      },
+      {
+        "texte": "1",
+        "raison": "La partie entière a été confondue avec un dixième."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-centieme-decimal",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "numeration-decimaux",
+    "notion": "Numération et décimaux",
+    "fait": "1 centième = 0,01.",
+    "contexte": "Écris 1 centième sous forme décimale.",
+    "exceptions": [],
+    "reponse": "0,01",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "0,1",
+        "raison": "Le chiffre 1 est au rang des dixièmes."
+      },
+      {
+        "texte": "0,001",
+        "raison": "Le chiffre 1 est au rang des millièmes."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-centiemes-dixieme",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "numeration-decimaux",
+    "notion": "Numération et décimaux",
+    "fait": "10 centièmes correspondent à 1 dixième.",
+    "contexte": "Combien de dixièmes dans 10 centièmes ?",
+    "exceptions": [],
+    "reponse": "1",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "10",
+        "raison": "Le nombre de centièmes est conservé sans le diviser par dix."
+      },
+      {
+        "texte": "0,1",
+        "raison": "Confusion entre la valeur décimale du nombre et le nombre de dixièmes."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-millier-unites",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CE1",
+      "CE2",
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "numeration-decimaux",
+    "notion": "Numération et décimaux",
+    "fait": "1 millier correspond à 1 000 unités.",
+    "contexte": "Combien d’unités dans 1 millier ?",
+    "exceptions": [],
+    "reponse": "1 000",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "100",
+        "raison": "Confusion avec une centaine."
+      },
+      {
+        "texte": "10000",
+        "raison": "Confusion avec une dizaine de milliers."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c2-2024",
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-million-unites",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "numeration-decimaux",
+    "notion": "Numération et décimaux",
+    "fait": "1 million correspond à 1 000 000 unités.",
+    "contexte": "Combien d’unités dans 1 million ?",
+    "exceptions": [],
+    "reponse": "1 000 000",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "1000",
+        "raison": "Confusion avec un millier."
+      },
+      {
+        "texte": "100000",
+        "raison": "Confusion avec une centaine de milliers."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-demi-fraction",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "numeration-decimaux",
+    "notion": "Numération et décimaux",
+    "fait": "0,5 = 1/2.",
+    "contexte": "Écris 0,5 sous forme de fraction irréductible.",
+    "exceptions": [],
+    "reponse": "1/2",
+    "variantes": [
+      "1 / 2",
+      "½"
+    ],
+    "confusions": [
+      {
+        "texte": "1/5",
+        "raison": "Le chiffre 5 est pris à tort pour le dénominateur."
+      },
+      {
+        "texte": "1/10",
+        "raison": "Confusion avec un dixième, soit 0,1."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "variantes-explicites"
+  },
+  {
+    "id": "maths-c3-pentagone-cotes",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CE2",
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "polygones-solides",
+    "notion": "Polygones et solides",
+    "fait": "Un pentagone a 5 côtés.",
+    "contexte": "Combien de côtés a un pentagone ?",
+    "exceptions": [],
+    "reponse": "5",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "4",
+        "raison": "Confusion avec un quadrilatère."
+      },
+      {
+        "texte": "6",
+        "raison": "Confusion avec un hexagone."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c2-2024",
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-hexagone-cotes",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CE2",
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "polygones-solides",
+    "notion": "Polygones et solides",
+    "fait": "Un hexagone a 6 côtés.",
+    "contexte": "Combien de côtés a un hexagone ?",
+    "exceptions": [],
+    "reponse": "6",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "5",
+        "raison": "Confusion avec un pentagone."
+      },
+      {
+        "texte": "8",
+        "raison": "Confusion avec un octogone."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c2-2024",
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-octogone-cotes",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "polygones-solides",
+    "notion": "Polygones et solides",
+    "fait": "Un octogone a 8 côtés.",
+    "contexte": "Combien de côtés a un octogone ?",
+    "exceptions": [],
+    "reponse": "8",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "6",
+        "raison": "Confusion avec un hexagone."
+      },
+      {
+        "texte": "7",
+        "raison": "Confusion avec un heptagone."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-cube-faces",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CE1",
+      "CE2",
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "polygones-solides",
+    "notion": "Polygones et solides",
+    "fait": "Un cube a 6 faces.",
+    "contexte": "Combien de faces a un cube ?",
+    "exceptions": [],
+    "reponse": "6",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "8",
+        "raison": "Le nombre de sommets a été donné à la place du nombre de faces."
+      },
+      {
+        "texte": "12",
+        "raison": "Le nombre d’arêtes a été donné à la place du nombre de faces."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c2-2024",
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-cube-aretes",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CE1",
+      "CE2",
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "polygones-solides",
+    "notion": "Polygones et solides",
+    "fait": "Un cube a 12 arêtes.",
+    "contexte": "Combien de arêtes a un cube ?",
+    "exceptions": [],
+    "reponse": "12",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "6",
+        "raison": "Le nombre de faces a été donné à la place du nombre d’arêtes."
+      },
+      {
+        "texte": "8",
+        "raison": "Le nombre de sommets a été donné à la place du nombre d’arêtes."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c2-2024",
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-cube-sommets",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CE1",
+      "CE2",
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "polygones-solides",
+    "notion": "Polygones et solides",
+    "fait": "Un cube a 8 sommets.",
+    "contexte": "Combien de sommets a un cube ?",
+    "exceptions": [],
+    "reponse": "8",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "6",
+        "raison": "Le nombre de faces a été donné à la place du nombre de sommets."
+      },
+      {
+        "texte": "12",
+        "raison": "Le nombre d’arêtes a été donné à la place du nombre de sommets."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c2-2024",
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  }
+]

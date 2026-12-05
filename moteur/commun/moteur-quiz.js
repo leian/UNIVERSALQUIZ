@@ -126,12 +126,13 @@
   }
   const norm = s => forme(s);              // (ancien nom, gardé pour les quiz faits à la main)
   // nombre éventuellement suivi d'une unité courante : '2,50' '12 cm' '1 000' '-3' '25 cm²' → { v, u } ; sinon null
-  const UNITES = /^(?:[mcdk]?m[23]?|dam|hm|[mcdk]?g|t|[mcdh]?l|s|min|h|j|jours?|ans?|°c?|%|€|euros?|centimes?|ha|km\/h|m\/s)?$/;
+  const UNITES = /^(?:[mcdk]?m[23]?|dam|hm|[mcdk]?g|t|[mcdh]?l|s|min|h|j|jours?|ans?|annees?|mois|semaines?|minutes?|secondes?|heures?|°c?|%|€|euros?|centimes?|ha|km\/h|m\/s)?$/;
+  const UNITE_CANON = { jour: 'j', jours: 'j', an: 'ans', annee: 'ans', annees: 'ans', semaine: 'semaines', minute: 'min', minutes: 'min', seconde: 's', secondes: 's', heure: 'h', heures: 'h' };
   function nombre(s) {
     const t = String(s ?? '').replace(/[−–—]/g, '-').replace(/[\u00a0\u202f]/g, ' ').trim().replace(/(\d) (?=\d{3}(?!\d))/g, '$1');
     const m = t.match(/^([+-]?)\s*(\d+(?:[.,]\d+)?|[.,]\d+)\s*(.*)$/); if (!m) return null;
     const u = forme(m[3]).replace(/²/g, '2').replace(/³/g, '3');
-    return UNITES.test(u) ? { v: parseFloat(m[1] + m[2].replace(',', '.')), u } : null;
+    return UNITES.test(u) ? { v: parseFloat(m[1] + m[2].replace(',', '.')), u: UNITE_CANON[u] || u } : null;
   }
   // articles tolérés des deux côtés (a, an, the : quiz d'anglais seulement, « a » est aussi un verbe en français)
   function sansArticle(s, angl) {
@@ -155,7 +156,7 @@
   function egal(a, v, R) {
     if (!forme(a)) { const b = x => String(x ?? '').replace(/[’‘ʼ]/g, "'").replace(/\s+/g, '').toLowerCase(); return b(a) && b(a) === b(v) ? 1 : 0; }
     const na = nombre(a), nv = nombre(v);
-    if (na && nv) return Math.abs(na.v - nv.v) < 1e-9 && (nv.u === na.u || !nv.u || (!na.u && (!R.unit || nv.u === forme(R.unit)))) ? 1 : 0;
+    if (na && nv) return Math.abs(na.v - nv.v) < 1e-9 && (nv.u === na.u || !nv.u || (!na.u && (!R.unit || nv.u === (UNITE_CANON[forme(R.unit)] || forme(R.unit))))) ? 1 : 0;
     const N = R.strict ? STRICT : {}, sa = x => sansArticle(x, R.angl);
     const paires = [[a, v]];
     // l'article est facultatif, sauf si la réponse est un article ou si un mauvais choix ne diffère que par l'article

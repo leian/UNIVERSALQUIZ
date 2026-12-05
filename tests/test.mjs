@@ -802,6 +802,8 @@ try {
   }
   ok(banqueOk, 'texte à trous en primaire : étiquettes à toucher (bonne réponse + mauvaises du quiz), un trou se remplit et se vide d\'un toucher, puis Valider');
   ok(ratee && rattrape && !depasse, 'question ratée : elle revient plus loin, annoncée « Reprise (hors score) », sans changer le total du compteur — ' + JSON.stringify({ ratee, total0, depasse }));
+  const dur = await page.evaluate(() => [MoteurQuiz.comparer(['60 min'], '60 minutes'), MoteurQuiz.comparer(['12 mois'], '12 mois'), MoteurQuiz.comparer(['7 j'], '7 jours'), MoteurQuiz.comparer(['60 min'], '60 s')]);
+  ok(JSON.stringify(dur) === '[1,1,1,0]', 'moteur : durées écrites en toutes lettres acceptées (60 minutes = 60 min, 7 jours = 7 j, mois), autre unité refusée — ' + JSON.stringify(dur));
   await page.evaluate(() => document.documentElement.removeAttribute('data-theme'));
   await page.goto(BASE + '/exec?page=ajouter');
   const suspDR = await page.evaluate(() => window.__suspects('T|Les spécialités niçoises|x|autre|🍽️|👨‍🍳\nS|Quel légume donne son nom au gratin de courge ?|Courge|x\nS|Traduis Lou mesclun en français.|Mesclun|x\nV|La trucha figure parmi les spécialités.|V|x\nG|Le vent [soufflera] les feuilles. (souffler, futur)|x\nQ|Quel est le pluriel de « cheval » ?|chevaux|chevals|chevaus|x').map(x => x.i));
@@ -822,6 +824,21 @@ try {
     return { maths, autre, vide: e('T|x|x|maths|📏|📐\nQ|Combien de cm dans 1 m ?|10|100|x', null).length };
   }, REFJ);
   ok(refE.maths.join() === '1,3,4,7,8' && refE.autre === 0 && refE.vide === 0, 'référentiel : réponse contraire à un fait validé signalée (QCM, V/F, N, unité), autre conversion, conversion d\'aire (cm² ≠ cm), bonne réponse ou autre matière non signalées — ' + JSON.stringify(refE));
+  // référentiel : opérations, nombres coupés, grands nombres, pluriels, unités de durée (non-régression, faits fictifs)
+  const REF3 = { faits: [
+    { id: 'a', matiere: 'maths', fait: '6 × 7 = 42.', reponse: '42', variantes: [], confusions: ['36', '48'] },
+    { id: 'b', matiere: 'maths', fait: '7 × 7 = 49.', reponse: '49', variantes: [], confusions: ['42', '56'] },
+    { id: 'c', matiere: 'maths', fait: '10 centièmes correspondent à 1 dixième.', reponse: '1', variantes: [], confusions: ['10', '0,1'] },
+    { id: 'd', matiere: 'maths', fait: '1 million correspond à 1 000 000 unités.', reponse: '1 000 000', variantes: [], confusions: ['1000', '100000'] },
+    { id: 'e', matiere: 'maths', fait: 'Un hexagone a 6 côtés.', reponse: '6', variantes: [], confusions: ['5', '8'] },
+    { id: 'f', matiere: 'maths', fait: '1 h correspond à 60 min.', reponse: '60', variantes: [], confusions: ['100', '30'] },
+    { id: 'g', matiere: 'maths', fait: '1 an correspond à 12 mois.', reponse: '12', variantes: [], confusions: ['10', '4'] }] };
+  const ref3 = await page.evaluate(ref => window.__referentiel.ecarts(['T|Calcul|x|maths|🔢|➗',
+    'Q|Combien font 6 × 7 ?|48|42', 'Q|Combien font 7 x 6 ?|42|48', 'Q|Combien font 6 + 7 ?|13|42', 'Q|Combien font 7 × 8 ?|56|49', 'Q|Combien font 49 + 7 ?|56|x',
+    'Q|Combien de dixièmes dans 10 centièmes ?|10|1', 'Q|Combien de centièmes dans 1 dixième ?|10|1',
+    'Q|Combien d\'unités dans un million ?|100 000|1 000 000', 'Q|Combien d\'unités dans un million ?|1 000 000|1000',
+    'Q|Combien de côtés a un hexagone ?|8|6', 'Q|Combien de minutes dans une heure ?|100|60', 'Q|Combien de mois dans une année ?|10|12', 'Q|Combien de minutes dans 1 h ?|60 min|100 min'].join('\n'), ref).map(x => x.i), REF3);
+  ok(ref3.join() === '1,6,8,10,11,12', 'référentiel : 6 × 7 ≠ 6 + 7 et 7 × 8 ≠ 7 × 7 (opération gardée, ordre libre), « 1 » non coupé dans « 10 », 1 000 000 = 1000000, côté = côtés, une heure = 1 h, année = an ; bonnes réponses non signalées — ' + JSON.stringify(ref3));
   const manque = await page.evaluate(() => window.__notionsSansQuestion('# Sujet : le futur\n# Notions : terminaisons du futur ; verbes irréguliers (être, avoir) ; I am ; le conditionnel présent\nT|Le futur|x|francais|📖|🔮\nQ|Futur : je … (chanter)|chanterai|chantrai|chanterais|Terminaison -ai.\nG|Nous [serons] contents. (être, futur)|Être est irrégulier.'));
   ok(JSON.stringify(manque) === '["le conditionnel présent"]', 'notions sans question repérées sans IA (mots-clés) ; notion sans mot de 4 lettres non jugée — ' + JSON.stringify(manque));
   // contre-vérification à l'aveugle : QCM et V/F sans la bonne réponse ; son, image, schéma non envoyés

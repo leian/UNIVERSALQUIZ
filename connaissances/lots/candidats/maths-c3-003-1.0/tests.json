@@ -1,0 +1,690 @@
+[
+  {
+    "id": "maths-c3-heure-minute-t1",
+    "connaissance_id": "maths-c3-heure-minute",
+    "type": "reponse",
+    "entree": "60",
+    "attendu": "accepter",
+    "note": "Réponse exacte."
+  },
+  {
+    "id": "maths-c3-heure-minute-t2",
+    "connaissance_id": "maths-c3-heure-minute",
+    "type": "reponse",
+    "entree": "60 min",
+    "attendu": "accepter",
+    "note": "Valeur avec unité attendue."
+  },
+  {
+    "id": "maths-c3-heure-minute-t3",
+    "connaissance_id": "maths-c3-heure-minute",
+    "type": "reponse",
+    "entree": "100",
+    "attendu": "refuser",
+    "note": "Conversion décimale appliquée à tort : une heure contient 60 minutes."
+  },
+  {
+    "id": "maths-c3-heure-minute-t4",
+    "connaissance_id": "maths-c3-heure-minute",
+    "type": "reponse",
+    "entree": "30",
+    "attendu": "refuser",
+    "note": "Confusion avec la demi-heure : elle dure 30 minutes."
+  },
+  {
+    "id": "maths-c3-heure-minute-t5",
+    "connaissance_id": "maths-c3-heure-minute",
+    "type": "reponse",
+    "entree": "60 s",
+    "attendu": "refuser",
+    "note": "La valeur est exprimée en secondes et non en minutes."
+  },
+  {
+    "id": "maths-c3-minute-seconde-t1",
+    "connaissance_id": "maths-c3-minute-seconde",
+    "type": "reponse",
+    "entree": "60",
+    "attendu": "accepter",
+    "note": "Réponse exacte."
+  },
+  {
+    "id": "maths-c3-minute-seconde-t2",
+    "connaissance_id": "maths-c3-minute-seconde",
+    "type": "reponse",
+    "entree": "60 s",
+    "attendu": "accepter",
+    "note": "Valeur avec unité attendue."
+  },
+  {
+    "id": "maths-c3-minute-seconde-t3",
+    "connaissance_id": "maths-c3-minute-seconde",
+    "type": "reponse",
+    "entree": "100",
+    "attendu": "refuser",
+    "note": "Conversion décimale appliquée à tort : une minute contient 60 secondes."
+  },
+  {
+    "id": "maths-c3-minute-seconde-t4",
+    "connaissance_id": "maths-c3-minute-seconde",
+    "type": "reponse",
+    "entree": "30",
+    "attendu": "refuser",
+    "note": "Confusion avec une demi-minute."
+  },
+  {
+    "id": "maths-c3-jour-heure-t1",
+    "connaissance_id": "maths-c3-jour-heure",
+    "type": "reponse",
+    "entree": "24",
+    "attendu": "accepter",
+    "note": "Réponse exacte."
+  },
+  {
+    "id": "maths-c3-jour-heure-t2",
+    "connaissance_id": "maths-c3-jour-heure",
+    "type": "reponse",
+    "entree": "24 h",
+    "attendu": "accepter",
+    "note": "Valeur avec unité attendue."
+  },
+  {
+    "id": "maths-c3-jour-heure-t3",
+    "connaissance_id": "maths-c3-jour-heure",
+    "type": "reponse",
+    "entree": "12",
+    "attendu": "refuser",
+    "note": "Confusion avec une demi-journée de 12 heures."
+  },
+  {
+    "id": "maths-c3-jour-heure-t4",
+    "connaissance_id": "maths-c3-jour-heure",
+    "type": "reponse",
+    "entree": "60",
+    "attendu": "refuser",
+    "note": "Confusion avec les 60 minutes d’une heure."
+  },
+  {
+    "id": "maths-c3-semaine-jour-t1",
+    "connaissance_id": "maths-c3-semaine-jour",
+    "type": "reponse",
+    "entree": "7",
+    "attendu": "accepter",
+    "note": "Réponse exacte."
+  },
+  {
+    "id": "maths-c3-semaine-jour-t2",
+    "connaissance_id": "maths-c3-semaine-jour",
+    "type": "reponse",
+    "entree": "7 j",
+    "attendu": "accepter",
+    "note": "Valeur avec unité attendue."
+  },
+  {
+    "id": "maths-c3-semaine-jour-t3",
+    "connaissance_id": "maths-c3-semaine-jour",
+    "type": "reponse",
+    "entree": "5",
+    "attendu": "refuser",
+    "note": "Seuls les cinq jours ouvrés habituels ont été comptés."
+  },
+  {
+    "id": "maths-c3-semaine-jour-t4",
+    "connaissance_id": "maths-c3-semaine-jour",
+    "type": "reponse",
+    "entree": "6",
+    "attendu": "refuser",
+    "note": "Un jour de la semaine a été oublié."
+  },
+  {
+    "id": "maths-c3-an-mois-t1",
+    "connaissance_id": "maths-c3-an-mois",
+    "type": "reponse",
+    "entree": "12",
+    "attendu": "accepter",
+    "note": "Réponse exacte."
+  },
+  {
+    "id": "maths-c3-an-mois-t2",
+    "connaissance_id": "maths-c3-an-mois",
+    "type": "reponse",
+    "entree": "10",
+    "attendu": "refuser",
+    "note": "Confusion avec un groupement décimal."
+  },
+  {
+    "id": "maths-c3-an-mois-t3",
+    "connaissance_id": "maths-c3-an-mois",
+    "type": "reponse",
+    "entree": "4",
+    "attendu": "refuser",
+    "note": "Confusion avec les quatre trimestres de l’année."
+  },
+  {
+    "id": "maths-c3-siecle-an-t1",
+    "connaissance_id": "maths-c3-siecle-an",
+    "type": "reponse",
+    "entree": "100",
+    "attendu": "accepter",
+    "note": "Réponse exacte."
+  },
+  {
+    "id": "maths-c3-siecle-an-t2",
+    "connaissance_id": "maths-c3-siecle-an",
+    "type": "reponse",
+    "entree": "100 ans",
+    "attendu": "accepter",
+    "note": "Valeur avec unité attendue."
+  },
+  {
+    "id": "maths-c3-siecle-an-t3",
+    "connaissance_id": "maths-c3-siecle-an",
+    "type": "reponse",
+    "entree": "10",
+    "attendu": "refuser",
+    "note": "Confusion avec une décennie de dix ans."
+  },
+  {
+    "id": "maths-c3-siecle-an-t4",
+    "connaissance_id": "maths-c3-siecle-an",
+    "type": "reponse",
+    "entree": "1000",
+    "attendu": "refuser",
+    "note": "Confusion avec un millénaire de mille ans."
+  },
+  {
+    "id": "maths-c3-table-6-7-t1",
+    "connaissance_id": "maths-c3-table-6-7",
+    "type": "reponse",
+    "entree": "42",
+    "attendu": "accepter",
+    "note": "Réponse exacte."
+  },
+  {
+    "id": "maths-c3-table-6-7-t2",
+    "connaissance_id": "maths-c3-table-6-7",
+    "type": "reponse",
+    "entree": "36",
+    "attendu": "refuser",
+    "note": "Un groupe de 6 a été oublié : 6 × 6 = 36."
+  },
+  {
+    "id": "maths-c3-table-6-7-t3",
+    "connaissance_id": "maths-c3-table-6-7",
+    "type": "reponse",
+    "entree": "48",
+    "attendu": "refuser",
+    "note": "Un groupe de 6 a été ajouté : 6 × 8 = 48."
+  },
+  {
+    "id": "maths-c3-table-6-8-t1",
+    "connaissance_id": "maths-c3-table-6-8",
+    "type": "reponse",
+    "entree": "48",
+    "attendu": "accepter",
+    "note": "Réponse exacte."
+  },
+  {
+    "id": "maths-c3-table-6-8-t2",
+    "connaissance_id": "maths-c3-table-6-8",
+    "type": "reponse",
+    "entree": "42",
+    "attendu": "refuser",
+    "note": "Un groupe de 6 a été oublié : 6 × 7 = 42."
+  },
+  {
+    "id": "maths-c3-table-6-8-t3",
+    "connaissance_id": "maths-c3-table-6-8",
+    "type": "reponse",
+    "entree": "54",
+    "attendu": "refuser",
+    "note": "Un groupe de 6 a été ajouté : 6 × 9 = 54."
+  },
+  {
+    "id": "maths-c3-table-7-7-t1",
+    "connaissance_id": "maths-c3-table-7-7",
+    "type": "reponse",
+    "entree": "49",
+    "attendu": "accepter",
+    "note": "Réponse exacte."
+  },
+  {
+    "id": "maths-c3-table-7-7-t2",
+    "connaissance_id": "maths-c3-table-7-7",
+    "type": "reponse",
+    "entree": "42",
+    "attendu": "refuser",
+    "note": "Un groupe de 7 a été oublié : 7 × 6 = 42."
+  },
+  {
+    "id": "maths-c3-table-7-7-t3",
+    "connaissance_id": "maths-c3-table-7-7",
+    "type": "reponse",
+    "entree": "56",
+    "attendu": "refuser",
+    "note": "Un groupe de 7 a été ajouté : 7 × 8 = 56."
+  },
+  {
+    "id": "maths-c3-table-7-8-t1",
+    "connaissance_id": "maths-c3-table-7-8",
+    "type": "reponse",
+    "entree": "56",
+    "attendu": "accepter",
+    "note": "Réponse exacte."
+  },
+  {
+    "id": "maths-c3-table-7-8-t2",
+    "connaissance_id": "maths-c3-table-7-8",
+    "type": "reponse",
+    "entree": "49",
+    "attendu": "refuser",
+    "note": "Un groupe de 7 a été oublié : 7 × 7 = 49."
+  },
+  {
+    "id": "maths-c3-table-7-8-t3",
+    "connaissance_id": "maths-c3-table-7-8",
+    "type": "reponse",
+    "entree": "63",
+    "attendu": "refuser",
+    "note": "Un groupe de 7 a été ajouté : 7 × 9 = 63."
+  },
+  {
+    "id": "maths-c3-table-8-9-t1",
+    "connaissance_id": "maths-c3-table-8-9",
+    "type": "reponse",
+    "entree": "72",
+    "attendu": "accepter",
+    "note": "Réponse exacte."
+  },
+  {
+    "id": "maths-c3-table-8-9-t2",
+    "connaissance_id": "maths-c3-table-8-9",
+    "type": "reponse",
+    "entree": "64",
+    "attendu": "refuser",
+    "note": "Un groupe de 8 a été oublié : 8 × 8 = 64."
+  },
+  {
+    "id": "maths-c3-table-8-9-t3",
+    "connaissance_id": "maths-c3-table-8-9",
+    "type": "reponse",
+    "entree": "80",
+    "attendu": "refuser",
+    "note": "Un groupe de 8 a été ajouté : 8 × 10 = 80."
+  },
+  {
+    "id": "maths-c3-table-9-6-t1",
+    "connaissance_id": "maths-c3-table-9-6",
+    "type": "reponse",
+    "entree": "54",
+    "attendu": "accepter",
+    "note": "Réponse exacte."
+  },
+  {
+    "id": "maths-c3-table-9-6-t2",
+    "connaissance_id": "maths-c3-table-9-6",
+    "type": "reponse",
+    "entree": "45",
+    "attendu": "refuser",
+    "note": "Un groupe de 9 a été oublié : 9 × 5 = 45."
+  },
+  {
+    "id": "maths-c3-table-9-6-t3",
+    "connaissance_id": "maths-c3-table-9-6",
+    "type": "reponse",
+    "entree": "63",
+    "attendu": "refuser",
+    "note": "Un groupe de 9 a été ajouté : 9 × 7 = 63."
+  },
+  {
+    "id": "maths-c3-dixieme-decimal-t1",
+    "connaissance_id": "maths-c3-dixieme-decimal",
+    "type": "reponse",
+    "entree": "0,1",
+    "attendu": "accepter",
+    "note": "Réponse exacte."
+  },
+  {
+    "id": "maths-c3-dixieme-decimal-t2",
+    "connaissance_id": "maths-c3-dixieme-decimal",
+    "type": "reponse",
+    "entree": "0,01",
+    "attendu": "refuser",
+    "note": "Le chiffre 1 a été placé au rang des centièmes."
+  },
+  {
+    "id": "maths-c3-dixieme-decimal-t3",
+    "connaissance_id": "maths-c3-dixieme-decimal",
+    "type": "reponse",
+    "entree": "1",
+    "attendu": "refuser",
+    "note": "La partie entière a été confondue avec un dixième."
+  },
+  {
+    "id": "maths-c3-dixieme-decimal-t4",
+    "connaissance_id": "maths-c3-dixieme-decimal",
+    "type": "reponse",
+    "entree": "0.1",
+    "attendu": "accepter",
+    "note": "Point décimal."
+  },
+  {
+    "id": "maths-c3-dixieme-decimal-t5",
+    "connaissance_id": "maths-c3-dixieme-decimal",
+    "type": "reponse",
+    "entree": "0,10",
+    "attendu": "accepter",
+    "note": "Le zéro final ne change pas la valeur."
+  },
+  {
+    "id": "maths-c3-centieme-decimal-t1",
+    "connaissance_id": "maths-c3-centieme-decimal",
+    "type": "reponse",
+    "entree": "0,01",
+    "attendu": "accepter",
+    "note": "Réponse exacte."
+  },
+  {
+    "id": "maths-c3-centieme-decimal-t2",
+    "connaissance_id": "maths-c3-centieme-decimal",
+    "type": "reponse",
+    "entree": "0,1",
+    "attendu": "refuser",
+    "note": "Le chiffre 1 est au rang des dixièmes."
+  },
+  {
+    "id": "maths-c3-centieme-decimal-t3",
+    "connaissance_id": "maths-c3-centieme-decimal",
+    "type": "reponse",
+    "entree": "0,001",
+    "attendu": "refuser",
+    "note": "Le chiffre 1 est au rang des millièmes."
+  },
+  {
+    "id": "maths-c3-centieme-decimal-t4",
+    "connaissance_id": "maths-c3-centieme-decimal",
+    "type": "reponse",
+    "entree": "0.01",
+    "attendu": "accepter",
+    "note": "Point décimal."
+  },
+  {
+    "id": "maths-c3-centieme-decimal-t5",
+    "connaissance_id": "maths-c3-centieme-decimal",
+    "type": "reponse",
+    "entree": "0,010",
+    "attendu": "accepter",
+    "note": "Zéro final sans effet."
+  },
+  {
+    "id": "maths-c3-centiemes-dixieme-t1",
+    "connaissance_id": "maths-c3-centiemes-dixieme",
+    "type": "reponse",
+    "entree": "1",
+    "attendu": "accepter",
+    "note": "Réponse exacte."
+  },
+  {
+    "id": "maths-c3-centiemes-dixieme-t2",
+    "connaissance_id": "maths-c3-centiemes-dixieme",
+    "type": "reponse",
+    "entree": "10",
+    "attendu": "refuser",
+    "note": "Le nombre de centièmes est conservé sans le diviser par dix."
+  },
+  {
+    "id": "maths-c3-centiemes-dixieme-t3",
+    "connaissance_id": "maths-c3-centiemes-dixieme",
+    "type": "reponse",
+    "entree": "0,1",
+    "attendu": "refuser",
+    "note": "Confusion entre la valeur décimale du nombre et le nombre de dixièmes."
+  },
+  {
+    "id": "maths-c3-millier-unites-t1",
+    "connaissance_id": "maths-c3-millier-unites",
+    "type": "reponse",
+    "entree": "1 000",
+    "attendu": "accepter",
+    "note": "Réponse exacte."
+  },
+  {
+    "id": "maths-c3-millier-unites-t2",
+    "connaissance_id": "maths-c3-millier-unites",
+    "type": "reponse",
+    "entree": "100",
+    "attendu": "refuser",
+    "note": "Confusion avec une centaine."
+  },
+  {
+    "id": "maths-c3-millier-unites-t3",
+    "connaissance_id": "maths-c3-millier-unites",
+    "type": "reponse",
+    "entree": "10000",
+    "attendu": "refuser",
+    "note": "Confusion avec une dizaine de milliers."
+  },
+  {
+    "id": "maths-c3-millier-unites-t4",
+    "connaissance_id": "maths-c3-millier-unites",
+    "type": "reponse",
+    "entree": "1000",
+    "attendu": "accepter",
+    "note": "Sans espace de milliers."
+  },
+  {
+    "id": "maths-c3-million-unites-t1",
+    "connaissance_id": "maths-c3-million-unites",
+    "type": "reponse",
+    "entree": "1 000 000",
+    "attendu": "accepter",
+    "note": "Réponse exacte."
+  },
+  {
+    "id": "maths-c3-million-unites-t2",
+    "connaissance_id": "maths-c3-million-unites",
+    "type": "reponse",
+    "entree": "1000",
+    "attendu": "refuser",
+    "note": "Confusion avec un millier."
+  },
+  {
+    "id": "maths-c3-million-unites-t3",
+    "connaissance_id": "maths-c3-million-unites",
+    "type": "reponse",
+    "entree": "100000",
+    "attendu": "refuser",
+    "note": "Confusion avec une centaine de milliers."
+  },
+  {
+    "id": "maths-c3-million-unites-t4",
+    "connaissance_id": "maths-c3-million-unites",
+    "type": "reponse",
+    "entree": "1000000",
+    "attendu": "accepter",
+    "note": "Sans espaces de milliers."
+  },
+  {
+    "id": "maths-c3-demi-fraction-t1",
+    "connaissance_id": "maths-c3-demi-fraction",
+    "type": "reponse",
+    "entree": "1/2",
+    "attendu": "accepter",
+    "note": "Réponse exacte."
+  },
+  {
+    "id": "maths-c3-demi-fraction-t2",
+    "connaissance_id": "maths-c3-demi-fraction",
+    "type": "reponse",
+    "entree": "1 / 2",
+    "attendu": "accepter",
+    "note": "Écriture équivalente autorisée."
+  },
+  {
+    "id": "maths-c3-demi-fraction-t3",
+    "connaissance_id": "maths-c3-demi-fraction",
+    "type": "reponse",
+    "entree": "½",
+    "attendu": "accepter",
+    "note": "Écriture équivalente autorisée."
+  },
+  {
+    "id": "maths-c3-demi-fraction-t4",
+    "connaissance_id": "maths-c3-demi-fraction",
+    "type": "reponse",
+    "entree": "1/5",
+    "attendu": "refuser",
+    "note": "Le chiffre 5 est pris à tort pour le dénominateur."
+  },
+  {
+    "id": "maths-c3-demi-fraction-t5",
+    "connaissance_id": "maths-c3-demi-fraction",
+    "type": "reponse",
+    "entree": "1/10",
+    "attendu": "refuser",
+    "note": "Confusion avec un dixième, soit 0,1."
+  },
+  {
+    "id": "maths-c3-pentagone-cotes-t1",
+    "connaissance_id": "maths-c3-pentagone-cotes",
+    "type": "reponse",
+    "entree": "5",
+    "attendu": "accepter",
+    "note": "Réponse exacte."
+  },
+  {
+    "id": "maths-c3-pentagone-cotes-t2",
+    "connaissance_id": "maths-c3-pentagone-cotes",
+    "type": "reponse",
+    "entree": "4",
+    "attendu": "refuser",
+    "note": "Confusion avec un quadrilatère."
+  },
+  {
+    "id": "maths-c3-pentagone-cotes-t3",
+    "connaissance_id": "maths-c3-pentagone-cotes",
+    "type": "reponse",
+    "entree": "6",
+    "attendu": "refuser",
+    "note": "Confusion avec un hexagone."
+  },
+  {
+    "id": "maths-c3-hexagone-cotes-t1",
+    "connaissance_id": "maths-c3-hexagone-cotes",
+    "type": "reponse",
+    "entree": "6",
+    "attendu": "accepter",
+    "note": "Réponse exacte."
+  },
+  {
+    "id": "maths-c3-hexagone-cotes-t2",
+    "connaissance_id": "maths-c3-hexagone-cotes",
+    "type": "reponse",
+    "entree": "5",
+    "attendu": "refuser",
+    "note": "Confusion avec un pentagone."
+  },
+  {
+    "id": "maths-c3-hexagone-cotes-t3",
+    "connaissance_id": "maths-c3-hexagone-cotes",
+    "type": "reponse",
+    "entree": "8",
+    "attendu": "refuser",
+    "note": "Confusion avec un octogone."
+  },
+  {
+    "id": "maths-c3-octogone-cotes-t1",
+    "connaissance_id": "maths-c3-octogone-cotes",
+    "type": "reponse",
+    "entree": "8",
+    "attendu": "accepter",
+    "note": "Réponse exacte."
+  },
+  {
+    "id": "maths-c3-octogone-cotes-t2",
+    "connaissance_id": "maths-c3-octogone-cotes",
+    "type": "reponse",
+    "entree": "6",
+    "attendu": "refuser",
+    "note": "Confusion avec un hexagone."
+  },
+  {
+    "id": "maths-c3-octogone-cotes-t3",
+    "connaissance_id": "maths-c3-octogone-cotes",
+    "type": "reponse",
+    "entree": "7",
+    "attendu": "refuser",
+    "note": "Confusion avec un heptagone."
+  },
+  {
+    "id": "maths-c3-cube-faces-t1",
+    "connaissance_id": "maths-c3-cube-faces",
+    "type": "reponse",
+    "entree": "6",
+    "attendu": "accepter",
+    "note": "Réponse exacte."
+  },
+  {
+    "id": "maths-c3-cube-faces-t2",
+    "connaissance_id": "maths-c3-cube-faces",
+    "type": "reponse",
+    "entree": "8",
+    "attendu": "refuser",
+    "note": "Le nombre de sommets a été donné à la place du nombre de faces."
+  },
+  {
+    "id": "maths-c3-cube-faces-t3",
+    "connaissance_id": "maths-c3-cube-faces",
+    "type": "reponse",
+    "entree": "12",
+    "attendu": "refuser",
+    "note": "Le nombre d’arêtes a été donné à la place du nombre de faces."
+  },
+  {
+    "id": "maths-c3-cube-aretes-t1",
+    "connaissance_id": "maths-c3-cube-aretes",
+    "type": "reponse",
+    "entree": "12",
+    "attendu": "accepter",
+    "note": "Réponse exacte."
+  },
+  {
+    "id": "maths-c3-cube-aretes-t2",
+    "connaissance_id": "maths-c3-cube-aretes",
+    "type": "reponse",
+    "entree": "6",
+    "attendu": "refuser",
+    "note": "Le nombre de faces a été donné à la place du nombre d’arêtes."
+  },
+  {
+    "id": "maths-c3-cube-aretes-t3",
+    "connaissance_id": "maths-c3-cube-aretes",
+    "type": "reponse",
+    "entree": "8",
+    "attendu": "refuser",
+    "note": "Le nombre de sommets a été donné à la place du nombre d’arêtes."
+  },
+  {
+    "id": "maths-c3-cube-sommets-t1",
+    "connaissance_id": "maths-c3-cube-sommets",
+    "type": "reponse",
+    "entree": "8",
+    "attendu": "accepter",
+    "note": "Réponse exacte."
+  },
+  {
+    "id": "maths-c3-cube-sommets-t2",
+    "connaissance_id": "maths-c3-cube-sommets",
+    "type": "reponse",
+    "entree": "6",
+    "attendu": "refuser",
+    "note": "Le nombre de faces a été donné à la place du nombre de sommets."
+  },
+  {
+    "id": "maths-c3-cube-sommets-t3",
+    "connaissance_id": "maths-c3-cube-sommets",
+    "type": "reponse",
+    "entree": "12",
+    "attendu": "refuser",
+    "note": "Le nombre d’arêtes a été donné à la place du nombre de sommets."
+  }
+]
