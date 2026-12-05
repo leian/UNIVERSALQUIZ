@@ -216,6 +216,7 @@ export function construireIndex() {
       n.ids.push(f.id);
       const r = { id: f.id, version: f.version, matiere: f.matiere, fait: f.fait, reponse: f.reponse, variantes: f.variantes, confusions: f.confusions.map(c => c.texte) };
       if (f.unite) r.unite = f.unite;
+      if (f.exceptions && f.exceptions.length) r.exceptions = f.exceptions;   // convention (arrondi à mi-distance) lue par ecartsReferentiel()
       ref.faits.push(r);
       f.classes.forEach(c => (idx.classes[c] = idx.classes[c] || []).push(f.id));
     });

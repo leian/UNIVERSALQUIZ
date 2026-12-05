@@ -907,6 +907,19 @@ try {
     'Q|Combien d\'axes de symétrie a un rectangle ?|4|2', 'Q|Combien d\'axes de symétrie a un triangle isocèle non équilatéral ?|1|3', 'Q|Combien d\'axes de symétrie a un triangle isocèle ?|3|1',
     'Q|Combien de diagonales a un carré ?|2|4', 'Q|Combien de mg dans 1 g ?|100|1000', 'Q|Combien de kg dans 1 g ?|0,001|1000'].join('\n'), ref).map(x => x.i), REF8);
   ok(ref8.join() === '1,3,4,11', 'référentiel : aire ≠ périmètre (cm ≠ cm²), reste ≠ quotient, « de 17 par 5 » = 17 ÷ 5, rectangle non carré ≠ carré, sans « non carré » / « non équilatéral » rien n\'est jugé, diagonales ≠ axes, 1 g → kg ≠ 1 g → mg — ' + JSON.stringify(ref8));
+  const REF9 = { faits: [
+    { id: 'd', matiere: 'maths', fait: 'L’arrondi de 347 à la dizaine est 350.', reponse: '350', variantes: [], confusions: ['340', '300'] },
+    { id: 'c', matiere: 'maths', fait: 'L’arrondi de 347 à la centaine est 300.', reponse: '300', variantes: [], confusions: ['400', '350'] },
+    { id: 'm', matiere: 'maths', fait: 'L’arrondi de 85 à la dizaine est 90.', reponse: '90', variantes: [], confusions: ['80', '100'], exceptions: ['À égale distance, choisir le multiple supérieur.'] },
+    { id: 'p', matiere: 'maths', fait: '100 % de 30 vaut 30.', reponse: '30', variantes: [], confusions: ['100', '3'] },
+    { id: 'q', matiere: 'maths', fait: '10 % de 50 vaut 5.', reponse: '5', variantes: [], confusions: ['10', '25'] },
+    { id: 'o', matiere: 'maths', fait: '471 est-il divisible par 3 ? Oui.', reponse: 'oui', variantes: [], confusions: ['non'] },
+    { id: 'n', matiere: 'maths', fait: '124 est-il divisible par 3 ? Non.', reponse: 'non', variantes: [], confusions: ['oui'] }] };
+  const ref9 = await page.evaluate(ref => window.__referentiel.ecarts(['T|Nombres|x|maths|🔢|➗',
+    'Q|Arrondis 347 à la centaine.|350|300', 'Q|Arrondis 347 à la dizaine.|350|340', 'Q|Arrondis 85 à la dizaine.|80|90', 'Q|Arrondis 85 à la dizaine ; à égale distance, prends le multiple supérieur.|80|90',
+    'Q|Arrondis 85 à la dizaine.|100|90', 'Q|Combien vaut 100 % de 30 ?|100|30', 'Q|Combien vaut 50 % de 10 ?|10|5', 'V|471 est divisible par 3.|F', 'V|124 n\'est pas divisible par 3.|V',
+    'V|124 n\'est pas divisible par 3.|F', 'Q|471 n\'est-il pas divisible par 3 ?|non|oui', 'S|124 est-il divisible par 3 ?|oui', 'V|3 est divisible par 471.|F', 'Q|471 est divisible par 3 : vrai ou faux ?|faux|vrai'].join('\n'), ref).map(x => x.i), REF9);
+  ok(ref9.join() === '1,4,5,6,8,10,12,14', 'référentiel : dizaine ≠ centaine, arrondi à mi-distance jugé seulement si la question donne la convention, opérande = réponse (100 % de 30) gardé, 50 % de 10 ≠ 10 % de 50, divisibilité oui/non et vrai/faux selon la négation, « n\'est-il pas… ? » non jugé, dividende ≠ diviseur — ' + JSON.stringify(ref9));
   const manque = await page.evaluate(() => window.__notionsSansQuestion('# Sujet : le futur\n# Notions : terminaisons du futur ; verbes irréguliers (être, avoir) ; I am ; le conditionnel présent\nT|Le futur|x|francais|📖|🔮\nQ|Futur : je … (chanter)|chanterai|chantrai|chanterais|Terminaison -ai.\nG|Nous [serons] contents. (être, futur)|Être est irrégulier.'));
   ok(JSON.stringify(manque) === '["le conditionnel présent"]', 'notions sans question repérées sans IA (mots-clés) ; notion sans mot de 4 lettres non jugée — ' + JSON.stringify(manque));
   // contre-vérification à l'aveugle : QCM et V/F sans la bonne réponse ; son, image, schéma non envoyés

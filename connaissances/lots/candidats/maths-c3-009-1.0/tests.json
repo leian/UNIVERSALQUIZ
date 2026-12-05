@@ -1,0 +1,842 @@
+[
+  {
+    "id": "maths-c3-009-arrondi-347-dizaine-t1",
+    "connaissance_id": "maths-c3-009-arrondi-347-dizaine",
+    "type": "reponse",
+    "entree": "350",
+    "attendu": "accepter",
+    "note": "Réponse exacte."
+  },
+  {
+    "id": "maths-c3-009-arrondi-347-dizaine-t2",
+    "connaissance_id": "maths-c3-009-arrondi-347-dizaine",
+    "type": "reponse",
+    "entree": "350,0",
+    "attendu": "accepter",
+    "note": "Écriture numérique équivalente."
+  },
+  {
+    "id": "maths-c3-009-arrondi-347-dizaine-t3",
+    "connaissance_id": "maths-c3-009-arrondi-347-dizaine",
+    "type": "reponse",
+    "entree": "340",
+    "attendu": "refuser",
+    "note": "Troncature à la dizaine inférieure ; 347 est à 3 de 350 et à 7 de 340."
+  },
+  {
+    "id": "maths-c3-009-arrondi-347-dizaine-t4",
+    "connaissance_id": "maths-c3-009-arrondi-347-dizaine",
+    "type": "reponse",
+    "entree": "300",
+    "attendu": "refuser",
+    "note": "Arrondi à la centaine plutôt qu’à la dizaine."
+  },
+  {
+    "id": "maths-c3-009-arrondi-347-centaine-t1",
+    "connaissance_id": "maths-c3-009-arrondi-347-centaine",
+    "type": "reponse",
+    "entree": "300",
+    "attendu": "accepter",
+    "note": "Réponse exacte."
+  },
+  {
+    "id": "maths-c3-009-arrondi-347-centaine-t2",
+    "connaissance_id": "maths-c3-009-arrondi-347-centaine",
+    "type": "reponse",
+    "entree": "300,0",
+    "attendu": "accepter",
+    "note": "Écriture numérique équivalente."
+  },
+  {
+    "id": "maths-c3-009-arrondi-347-centaine-t3",
+    "connaissance_id": "maths-c3-009-arrondi-347-centaine",
+    "type": "reponse",
+    "entree": "400",
+    "attendu": "refuser",
+    "note": "347 est à 47 de 300 et à 53 de 400."
+  },
+  {
+    "id": "maths-c3-009-arrondi-347-centaine-t4",
+    "connaissance_id": "maths-c3-009-arrondi-347-centaine",
+    "type": "reponse",
+    "entree": "350",
+    "attendu": "refuser",
+    "note": "Arrondi à la dizaine plutôt qu’à la centaine."
+  },
+  {
+    "id": "maths-c3-009-arrondi-2650-centaine-t1",
+    "connaissance_id": "maths-c3-009-arrondi-2650-centaine",
+    "type": "reponse",
+    "entree": "2700",
+    "attendu": "accepter",
+    "note": "Réponse exacte."
+  },
+  {
+    "id": "maths-c3-009-arrondi-2650-centaine-t2",
+    "connaissance_id": "maths-c3-009-arrondi-2650-centaine",
+    "type": "reponse",
+    "entree": "2700,0",
+    "attendu": "accepter",
+    "note": "Écriture numérique équivalente."
+  },
+  {
+    "id": "maths-c3-009-arrondi-2650-centaine-t3",
+    "connaissance_id": "maths-c3-009-arrondi-2650-centaine",
+    "type": "reponse",
+    "entree": "2 700",
+    "attendu": "accepter",
+    "note": "Espaces de milliers."
+  },
+  {
+    "id": "maths-c3-009-arrondi-2650-centaine-t4",
+    "connaissance_id": "maths-c3-009-arrondi-2650-centaine",
+    "type": "reponse",
+    "entree": "2600",
+    "attendu": "refuser",
+    "note": "Les deux centaines sont à 50 ; la convention demandée retient 2700."
+  },
+  {
+    "id": "maths-c3-009-arrondi-2650-centaine-t5",
+    "connaissance_id": "maths-c3-009-arrondi-2650-centaine",
+    "type": "reponse",
+    "entree": "2650",
+    "attendu": "refuser",
+    "note": "Le nombre n’est pas un multiple de 100."
+  },
+  {
+    "id": "maths-c3-009-arrondi-4499-millier-t1",
+    "connaissance_id": "maths-c3-009-arrondi-4499-millier",
+    "type": "reponse",
+    "entree": "4000",
+    "attendu": "accepter",
+    "note": "Réponse exacte."
+  },
+  {
+    "id": "maths-c3-009-arrondi-4499-millier-t2",
+    "connaissance_id": "maths-c3-009-arrondi-4499-millier",
+    "type": "reponse",
+    "entree": "4000,0",
+    "attendu": "accepter",
+    "note": "Écriture numérique équivalente."
+  },
+  {
+    "id": "maths-c3-009-arrondi-4499-millier-t3",
+    "connaissance_id": "maths-c3-009-arrondi-4499-millier",
+    "type": "reponse",
+    "entree": "4 000",
+    "attendu": "accepter",
+    "note": "Espaces de milliers."
+  },
+  {
+    "id": "maths-c3-009-arrondi-4499-millier-t4",
+    "connaissance_id": "maths-c3-009-arrondi-4499-millier",
+    "type": "reponse",
+    "entree": "5000",
+    "attendu": "refuser",
+    "note": "4499 est à 499 de 4000 et à 501 de 5000."
+  },
+  {
+    "id": "maths-c3-009-arrondi-4499-millier-t5",
+    "connaissance_id": "maths-c3-009-arrondi-4499-millier",
+    "type": "reponse",
+    "entree": "4500",
+    "attendu": "refuser",
+    "note": "Arrondi à la centaine plutôt qu’au millier."
+  },
+  {
+    "id": "maths-c3-009-arrondi-85-dizaine-t1",
+    "connaissance_id": "maths-c3-009-arrondi-85-dizaine",
+    "type": "reponse",
+    "entree": "90",
+    "attendu": "accepter",
+    "note": "Réponse exacte."
+  },
+  {
+    "id": "maths-c3-009-arrondi-85-dizaine-t2",
+    "connaissance_id": "maths-c3-009-arrondi-85-dizaine",
+    "type": "reponse",
+    "entree": "90,0",
+    "attendu": "accepter",
+    "note": "Écriture numérique équivalente."
+  },
+  {
+    "id": "maths-c3-009-arrondi-85-dizaine-t3",
+    "connaissance_id": "maths-c3-009-arrondi-85-dizaine",
+    "type": "reponse",
+    "entree": "80",
+    "attendu": "refuser",
+    "note": "Les deux dizaines sont à 5 ; la convention demandée retient 90."
+  },
+  {
+    "id": "maths-c3-009-arrondi-85-dizaine-t4",
+    "connaissance_id": "maths-c3-009-arrondi-85-dizaine",
+    "type": "reponse",
+    "entree": "100",
+    "attendu": "refuser",
+    "note": "Arrondi à la centaine plutôt qu’à la dizaine."
+  },
+  {
+    "id": "maths-c3-009-arrondi-1250-millier-t1",
+    "connaissance_id": "maths-c3-009-arrondi-1250-millier",
+    "type": "reponse",
+    "entree": "1000",
+    "attendu": "accepter",
+    "note": "Réponse exacte."
+  },
+  {
+    "id": "maths-c3-009-arrondi-1250-millier-t2",
+    "connaissance_id": "maths-c3-009-arrondi-1250-millier",
+    "type": "reponse",
+    "entree": "1000,0",
+    "attendu": "accepter",
+    "note": "Écriture numérique équivalente."
+  },
+  {
+    "id": "maths-c3-009-arrondi-1250-millier-t3",
+    "connaissance_id": "maths-c3-009-arrondi-1250-millier",
+    "type": "reponse",
+    "entree": "1 000",
+    "attendu": "accepter",
+    "note": "Espaces de milliers."
+  },
+  {
+    "id": "maths-c3-009-arrondi-1250-millier-t4",
+    "connaissance_id": "maths-c3-009-arrondi-1250-millier",
+    "type": "reponse",
+    "entree": "2000",
+    "attendu": "refuser",
+    "note": "1250 est à 250 de 1000 et à 750 de 2000."
+  },
+  {
+    "id": "maths-c3-009-arrondi-1250-millier-t5",
+    "connaissance_id": "maths-c3-009-arrondi-1250-millier",
+    "type": "reponse",
+    "entree": "1300",
+    "attendu": "refuser",
+    "note": "Arrondi à la centaine plutôt qu’au millier."
+  },
+  {
+    "id": "maths-c3-009-pct-50-40-t1",
+    "connaissance_id": "maths-c3-009-pct-50-40",
+    "type": "reponse",
+    "entree": "20",
+    "attendu": "accepter",
+    "note": "Réponse exacte."
+  },
+  {
+    "id": "maths-c3-009-pct-50-40-t2",
+    "connaissance_id": "maths-c3-009-pct-50-40",
+    "type": "reponse",
+    "entree": "20,0",
+    "attendu": "accepter",
+    "note": "Écriture numérique équivalente."
+  },
+  {
+    "id": "maths-c3-009-pct-50-40-t3",
+    "connaissance_id": "maths-c3-009-pct-50-40",
+    "type": "reponse",
+    "entree": "10",
+    "attendu": "refuser",
+    "note": "10 est le quart de 40, pas sa moitié."
+  },
+  {
+    "id": "maths-c3-009-pct-50-40-t4",
+    "connaissance_id": "maths-c3-009-pct-50-40",
+    "type": "reponse",
+    "entree": "50",
+    "attendu": "refuser",
+    "note": "Le taux a été recopié au lieu de calculer la moitié de 40."
+  },
+  {
+    "id": "maths-c3-009-pct-25-40-t1",
+    "connaissance_id": "maths-c3-009-pct-25-40",
+    "type": "reponse",
+    "entree": "10",
+    "attendu": "accepter",
+    "note": "Réponse exacte."
+  },
+  {
+    "id": "maths-c3-009-pct-25-40-t2",
+    "connaissance_id": "maths-c3-009-pct-25-40",
+    "type": "reponse",
+    "entree": "10,0",
+    "attendu": "accepter",
+    "note": "Écriture numérique équivalente."
+  },
+  {
+    "id": "maths-c3-009-pct-25-40-t3",
+    "connaissance_id": "maths-c3-009-pct-25-40",
+    "type": "reponse",
+    "entree": "20",
+    "attendu": "refuser",
+    "note": "20 correspond à 50 % de 40."
+  },
+  {
+    "id": "maths-c3-009-pct-25-40-t4",
+    "connaissance_id": "maths-c3-009-pct-25-40",
+    "type": "reponse",
+    "entree": "25",
+    "attendu": "refuser",
+    "note": "Le taux a été recopié sans l’appliquer à 40."
+  },
+  {
+    "id": "maths-c3-009-pct-10-50-t1",
+    "connaissance_id": "maths-c3-009-pct-10-50",
+    "type": "reponse",
+    "entree": "5",
+    "attendu": "accepter",
+    "note": "Réponse exacte."
+  },
+  {
+    "id": "maths-c3-009-pct-10-50-t2",
+    "connaissance_id": "maths-c3-009-pct-10-50",
+    "type": "reponse",
+    "entree": "5,0",
+    "attendu": "accepter",
+    "note": "Écriture numérique équivalente."
+  },
+  {
+    "id": "maths-c3-009-pct-10-50-t3",
+    "connaissance_id": "maths-c3-009-pct-10-50",
+    "type": "reponse",
+    "entree": "10",
+    "attendu": "refuser",
+    "note": "Le taux a été recopié ; il faut diviser 50 par 10."
+  },
+  {
+    "id": "maths-c3-009-pct-10-50-t4",
+    "connaissance_id": "maths-c3-009-pct-10-50",
+    "type": "reponse",
+    "entree": "25",
+    "attendu": "refuser",
+    "note": "25 est la moitié de 50, pas son dixième."
+  },
+  {
+    "id": "maths-c3-009-pct-20-50-t1",
+    "connaissance_id": "maths-c3-009-pct-20-50",
+    "type": "reponse",
+    "entree": "10",
+    "attendu": "accepter",
+    "note": "Réponse exacte."
+  },
+  {
+    "id": "maths-c3-009-pct-20-50-t2",
+    "connaissance_id": "maths-c3-009-pct-20-50",
+    "type": "reponse",
+    "entree": "10,0",
+    "attendu": "accepter",
+    "note": "Écriture numérique équivalente."
+  },
+  {
+    "id": "maths-c3-009-pct-20-50-t3",
+    "connaissance_id": "maths-c3-009-pct-20-50",
+    "type": "reponse",
+    "entree": "20",
+    "attendu": "refuser",
+    "note": "Le taux a été recopié ; 20 % correspond à un cinquième."
+  },
+  {
+    "id": "maths-c3-009-pct-20-50-t4",
+    "connaissance_id": "maths-c3-009-pct-20-50",
+    "type": "reponse",
+    "entree": "5",
+    "attendu": "refuser",
+    "note": "5 correspond à 10 % de 50, soit la moitié du taux demandé."
+  },
+  {
+    "id": "maths-c3-009-pct-75-80-t1",
+    "connaissance_id": "maths-c3-009-pct-75-80",
+    "type": "reponse",
+    "entree": "60",
+    "attendu": "accepter",
+    "note": "Réponse exacte."
+  },
+  {
+    "id": "maths-c3-009-pct-75-80-t2",
+    "connaissance_id": "maths-c3-009-pct-75-80",
+    "type": "reponse",
+    "entree": "60,0",
+    "attendu": "accepter",
+    "note": "Écriture numérique équivalente."
+  },
+  {
+    "id": "maths-c3-009-pct-75-80-t3",
+    "connaissance_id": "maths-c3-009-pct-75-80",
+    "type": "reponse",
+    "entree": "20",
+    "attendu": "refuser",
+    "note": "20 est le quart de 80, pas ses trois quarts."
+  },
+  {
+    "id": "maths-c3-009-pct-75-80-t4",
+    "connaissance_id": "maths-c3-009-pct-75-80",
+    "type": "reponse",
+    "entree": "40",
+    "attendu": "refuser",
+    "note": "40 est la moitié de 80, pas ses trois quarts."
+  },
+  {
+    "id": "maths-c3-009-pct-100-30-t1",
+    "connaissance_id": "maths-c3-009-pct-100-30",
+    "type": "reponse",
+    "entree": "30",
+    "attendu": "accepter",
+    "note": "Réponse exacte."
+  },
+  {
+    "id": "maths-c3-009-pct-100-30-t2",
+    "connaissance_id": "maths-c3-009-pct-100-30",
+    "type": "reponse",
+    "entree": "30,0",
+    "attendu": "accepter",
+    "note": "Écriture numérique équivalente."
+  },
+  {
+    "id": "maths-c3-009-pct-100-30-t3",
+    "connaissance_id": "maths-c3-009-pct-100-30",
+    "type": "reponse",
+    "entree": "100",
+    "attendu": "refuser",
+    "note": "Le taux a été recopié ; 100 % représente la totalité de 30."
+  },
+  {
+    "id": "maths-c3-009-pct-100-30-t4",
+    "connaissance_id": "maths-c3-009-pct-100-30",
+    "type": "reponse",
+    "entree": "3",
+    "attendu": "refuser",
+    "note": "3 représente 10 % de 30, pas 100 %."
+  },
+  {
+    "id": "maths-c3-009-h45-min-t1",
+    "connaissance_id": "maths-c3-009-h45-min",
+    "type": "reponse",
+    "entree": "105",
+    "attendu": "accepter",
+    "note": "Réponse exacte."
+  },
+  {
+    "id": "maths-c3-009-h45-min-t2",
+    "connaissance_id": "maths-c3-009-h45-min",
+    "type": "reponse",
+    "entree": "105,0",
+    "attendu": "accepter",
+    "note": "Écriture numérique équivalente."
+  },
+  {
+    "id": "maths-c3-009-h45-min-t3",
+    "connaissance_id": "maths-c3-009-h45-min",
+    "type": "reponse",
+    "entree": "105 min",
+    "attendu": "accepter",
+    "note": "Unité attendue."
+  },
+  {
+    "id": "maths-c3-009-h45-min-t4",
+    "connaissance_id": "maths-c3-009-h45-min",
+    "type": "reponse",
+    "entree": "145",
+    "attendu": "refuser",
+    "note": "Une heure vaut 60 minutes, pas 100 ; 60 + 45 = 105."
+  },
+  {
+    "id": "maths-c3-009-h45-min-t5",
+    "connaissance_id": "maths-c3-009-h45-min",
+    "type": "reponse",
+    "entree": "45",
+    "attendu": "refuser",
+    "note": "L’heure entière a été oubliée."
+  },
+  {
+    "id": "maths-c3-009-h45-min-t6",
+    "connaissance_id": "maths-c3-009-h45-min",
+    "type": "reponse",
+    "entree": "105 s",
+    "attendu": "refuser",
+    "note": "Unité différente de celle demandée."
+  },
+  {
+    "id": "maths-c3-009-2h15-min-t1",
+    "connaissance_id": "maths-c3-009-2h15-min",
+    "type": "reponse",
+    "entree": "135",
+    "attendu": "accepter",
+    "note": "Réponse exacte."
+  },
+  {
+    "id": "maths-c3-009-2h15-min-t2",
+    "connaissance_id": "maths-c3-009-2h15-min",
+    "type": "reponse",
+    "entree": "135,0",
+    "attendu": "accepter",
+    "note": "Écriture numérique équivalente."
+  },
+  {
+    "id": "maths-c3-009-2h15-min-t3",
+    "connaissance_id": "maths-c3-009-2h15-min",
+    "type": "reponse",
+    "entree": "135 min",
+    "attendu": "accepter",
+    "note": "Unité attendue."
+  },
+  {
+    "id": "maths-c3-009-2h15-min-t4",
+    "connaissance_id": "maths-c3-009-2h15-min",
+    "type": "reponse",
+    "entree": "215",
+    "attendu": "refuser",
+    "note": "Deux heures valent 120 minutes, pas 200."
+  },
+  {
+    "id": "maths-c3-009-2h15-min-t5",
+    "connaissance_id": "maths-c3-009-2h15-min",
+    "type": "reponse",
+    "entree": "75",
+    "attendu": "refuser",
+    "note": "Une seule heure a été comptée ; il faut 120 + 15."
+  },
+  {
+    "id": "maths-c3-009-2h15-min-t6",
+    "connaissance_id": "maths-c3-009-2h15-min",
+    "type": "reponse",
+    "entree": "135 s",
+    "attendu": "refuser",
+    "note": "Unité différente de celle demandée."
+  },
+  {
+    "id": "maths-c3-009-1min30-s-t1",
+    "connaissance_id": "maths-c3-009-1min30-s",
+    "type": "reponse",
+    "entree": "90",
+    "attendu": "accepter",
+    "note": "Réponse exacte."
+  },
+  {
+    "id": "maths-c3-009-1min30-s-t2",
+    "connaissance_id": "maths-c3-009-1min30-s",
+    "type": "reponse",
+    "entree": "90,0",
+    "attendu": "accepter",
+    "note": "Écriture numérique équivalente."
+  },
+  {
+    "id": "maths-c3-009-1min30-s-t3",
+    "connaissance_id": "maths-c3-009-1min30-s",
+    "type": "reponse",
+    "entree": "90 s",
+    "attendu": "accepter",
+    "note": "Unité attendue."
+  },
+  {
+    "id": "maths-c3-009-1min30-s-t4",
+    "connaissance_id": "maths-c3-009-1min30-s",
+    "type": "reponse",
+    "entree": "130",
+    "attendu": "refuser",
+    "note": "Une minute vaut 60 secondes, pas 100."
+  },
+  {
+    "id": "maths-c3-009-1min30-s-t5",
+    "connaissance_id": "maths-c3-009-1min30-s",
+    "type": "reponse",
+    "entree": "30",
+    "attendu": "refuser",
+    "note": "La minute entière a été oubliée."
+  },
+  {
+    "id": "maths-c3-009-1min30-s-t6",
+    "connaissance_id": "maths-c3-009-1min30-s",
+    "type": "reponse",
+    "entree": "90 h",
+    "attendu": "refuser",
+    "note": "Unité différente de celle demandée."
+  },
+  {
+    "id": "maths-c3-009-3j-h-t1",
+    "connaissance_id": "maths-c3-009-3j-h",
+    "type": "reponse",
+    "entree": "72",
+    "attendu": "accepter",
+    "note": "Réponse exacte."
+  },
+  {
+    "id": "maths-c3-009-3j-h-t2",
+    "connaissance_id": "maths-c3-009-3j-h",
+    "type": "reponse",
+    "entree": "72,0",
+    "attendu": "accepter",
+    "note": "Écriture numérique équivalente."
+  },
+  {
+    "id": "maths-c3-009-3j-h-t3",
+    "connaissance_id": "maths-c3-009-3j-h",
+    "type": "reponse",
+    "entree": "72 h",
+    "attendu": "accepter",
+    "note": "Unité attendue."
+  },
+  {
+    "id": "maths-c3-009-3j-h-t4",
+    "connaissance_id": "maths-c3-009-3j-h",
+    "type": "reponse",
+    "entree": "24",
+    "attendu": "refuser",
+    "note": "Une seule journée a été comptée."
+  },
+  {
+    "id": "maths-c3-009-3j-h-t5",
+    "connaissance_id": "maths-c3-009-3j-h",
+    "type": "reponse",
+    "entree": "30",
+    "attendu": "refuser",
+    "note": "Une journée ne dure pas 10 heures, mais 24."
+  },
+  {
+    "id": "maths-c3-009-3j-h-t6",
+    "connaissance_id": "maths-c3-009-3j-h",
+    "type": "reponse",
+    "entree": "72 s",
+    "attendu": "refuser",
+    "note": "Unité différente de celle demandée."
+  },
+  {
+    "id": "maths-c3-009-semaine-h-t1",
+    "connaissance_id": "maths-c3-009-semaine-h",
+    "type": "reponse",
+    "entree": "168",
+    "attendu": "accepter",
+    "note": "Réponse exacte."
+  },
+  {
+    "id": "maths-c3-009-semaine-h-t2",
+    "connaissance_id": "maths-c3-009-semaine-h",
+    "type": "reponse",
+    "entree": "168,0",
+    "attendu": "accepter",
+    "note": "Écriture numérique équivalente."
+  },
+  {
+    "id": "maths-c3-009-semaine-h-t3",
+    "connaissance_id": "maths-c3-009-semaine-h",
+    "type": "reponse",
+    "entree": "168 h",
+    "attendu": "accepter",
+    "note": "Unité attendue."
+  },
+  {
+    "id": "maths-c3-009-semaine-h-t4",
+    "connaissance_id": "maths-c3-009-semaine-h",
+    "type": "reponse",
+    "entree": "24",
+    "attendu": "refuser",
+    "note": "Une seule journée a été comptée au lieu de sept."
+  },
+  {
+    "id": "maths-c3-009-semaine-h-t5",
+    "connaissance_id": "maths-c3-009-semaine-h",
+    "type": "reponse",
+    "entree": "70",
+    "attendu": "refuser",
+    "note": "Sept jours de 10 heures donnent 70, mais un jour compte 24 heures."
+  },
+  {
+    "id": "maths-c3-009-semaine-h-t6",
+    "connaissance_id": "maths-c3-009-semaine-h",
+    "type": "reponse",
+    "entree": "168 s",
+    "attendu": "refuser",
+    "note": "Unité différente de celle demandée."
+  },
+  {
+    "id": "maths-c3-009-2ans-mois-t1",
+    "connaissance_id": "maths-c3-009-2ans-mois",
+    "type": "reponse",
+    "entree": "24",
+    "attendu": "accepter",
+    "note": "Réponse exacte."
+  },
+  {
+    "id": "maths-c3-009-2ans-mois-t2",
+    "connaissance_id": "maths-c3-009-2ans-mois",
+    "type": "reponse",
+    "entree": "24,0",
+    "attendu": "accepter",
+    "note": "Écriture numérique équivalente."
+  },
+  {
+    "id": "maths-c3-009-2ans-mois-t3",
+    "connaissance_id": "maths-c3-009-2ans-mois",
+    "type": "reponse",
+    "entree": "24 mois",
+    "attendu": "accepter",
+    "note": "Unité attendue."
+  },
+  {
+    "id": "maths-c3-009-2ans-mois-t4",
+    "connaissance_id": "maths-c3-009-2ans-mois",
+    "type": "reponse",
+    "entree": "12",
+    "attendu": "refuser",
+    "note": "Une seule année a été comptée."
+  },
+  {
+    "id": "maths-c3-009-2ans-mois-t5",
+    "connaissance_id": "maths-c3-009-2ans-mois",
+    "type": "reponse",
+    "entree": "20",
+    "attendu": "refuser",
+    "note": "Une année compte 12 mois, pas 10."
+  },
+  {
+    "id": "maths-c3-009-2ans-mois-t6",
+    "connaissance_id": "maths-c3-009-2ans-mois",
+    "type": "reponse",
+    "entree": "24 s",
+    "attendu": "refuser",
+    "note": "Unité différente de celle demandée."
+  },
+  {
+    "id": "maths-c3-009-div-135-5-t1",
+    "connaissance_id": "maths-c3-009-div-135-5",
+    "type": "reponse",
+    "entree": "oui",
+    "attendu": "accepter",
+    "note": "Réponse exacte."
+  },
+  {
+    "id": "maths-c3-009-div-135-5-t2",
+    "connaissance_id": "maths-c3-009-div-135-5",
+    "type": "reponse",
+    "entree": "OUI",
+    "attendu": "accepter",
+    "note": "Majuscules acceptées."
+  },
+  {
+    "id": "maths-c3-009-div-135-5-t3",
+    "connaissance_id": "maths-c3-009-div-135-5",
+    "type": "reponse",
+    "entree": "non",
+    "attendu": "refuser",
+    "note": "135 se termine par 5 : 135 = 5 × 27."
+  },
+  {
+    "id": "maths-c3-009-div-124-3-t1",
+    "connaissance_id": "maths-c3-009-div-124-3",
+    "type": "reponse",
+    "entree": "non",
+    "attendu": "accepter",
+    "note": "Réponse exacte."
+  },
+  {
+    "id": "maths-c3-009-div-124-3-t2",
+    "connaissance_id": "maths-c3-009-div-124-3",
+    "type": "reponse",
+    "entree": "NON",
+    "attendu": "accepter",
+    "note": "Majuscules acceptées."
+  },
+  {
+    "id": "maths-c3-009-div-124-3-t3",
+    "connaissance_id": "maths-c3-009-div-124-3",
+    "type": "reponse",
+    "entree": "oui",
+    "attendu": "refuser",
+    "note": "124 = 3 × 41 + 1 ; le reste n’est pas nul."
+  },
+  {
+    "id": "maths-c3-009-div-2730-10-t1",
+    "connaissance_id": "maths-c3-009-div-2730-10",
+    "type": "reponse",
+    "entree": "oui",
+    "attendu": "accepter",
+    "note": "Réponse exacte."
+  },
+  {
+    "id": "maths-c3-009-div-2730-10-t2",
+    "connaissance_id": "maths-c3-009-div-2730-10",
+    "type": "reponse",
+    "entree": "OUI",
+    "attendu": "accepter",
+    "note": "Majuscules acceptées."
+  },
+  {
+    "id": "maths-c3-009-div-2730-10-t3",
+    "connaissance_id": "maths-c3-009-div-2730-10",
+    "type": "reponse",
+    "entree": "non",
+    "attendu": "refuser",
+    "note": "2730 se termine par 0 : 2730 = 10 × 273."
+  },
+  {
+    "id": "maths-c3-009-div-471-3-t1",
+    "connaissance_id": "maths-c3-009-div-471-3",
+    "type": "reponse",
+    "entree": "oui",
+    "attendu": "accepter",
+    "note": "Réponse exacte."
+  },
+  {
+    "id": "maths-c3-009-div-471-3-t2",
+    "connaissance_id": "maths-c3-009-div-471-3",
+    "type": "reponse",
+    "entree": "OUI",
+    "attendu": "accepter",
+    "note": "Majuscules acceptées."
+  },
+  {
+    "id": "maths-c3-009-div-471-3-t3",
+    "connaissance_id": "maths-c3-009-div-471-3",
+    "type": "reponse",
+    "entree": "non",
+    "attendu": "refuser",
+    "note": "471 = 3 × 157 ; la division est exacte."
+  },
+  {
+    "id": "maths-c3-009-div-86-4-t1",
+    "connaissance_id": "maths-c3-009-div-86-4",
+    "type": "reponse",
+    "entree": "non",
+    "attendu": "accepter",
+    "note": "Réponse exacte."
+  },
+  {
+    "id": "maths-c3-009-div-86-4-t2",
+    "connaissance_id": "maths-c3-009-div-86-4",
+    "type": "reponse",
+    "entree": "NON",
+    "attendu": "accepter",
+    "note": "Majuscules acceptées."
+  },
+  {
+    "id": "maths-c3-009-div-86-4-t3",
+    "connaissance_id": "maths-c3-009-div-86-4",
+    "type": "reponse",
+    "entree": "oui",
+    "attendu": "refuser",
+    "note": "86 = 4 × 21 + 2 ; le reste n’est pas nul."
+  },
+  {
+    "id": "maths-c3-009-div-1001-2-t1",
+    "connaissance_id": "maths-c3-009-div-1001-2",
+    "type": "reponse",
+    "entree": "non",
+    "attendu": "accepter",
+    "note": "Réponse exacte."
+  },
+  {
+    "id": "maths-c3-009-div-1001-2-t2",
+    "connaissance_id": "maths-c3-009-div-1001-2",
+    "type": "reponse",
+    "entree": "NON",
+    "attendu": "accepter",
+    "note": "Majuscules acceptées."
+  },
+  {
+    "id": "maths-c3-009-div-1001-2-t3",
+    "connaissance_id": "maths-c3-009-div-1001-2",
+    "type": "reponse",
+    "entree": "oui",
+    "attendu": "refuser",
+    "note": "1001 se termine par 1 : il est impair."
+  }
+]
