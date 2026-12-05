@@ -1,0 +1,786 @@
+[
+  {
+    "id": "maths-c3-013-reduction-3x2x-t1",
+    "connaissance_id": "maths-c3-013-reduction-3x2x",
+    "type": "reponse",
+    "entree": "5x",
+    "attendu": "accepter",
+    "note": "Réponse attendue"
+  },
+  {
+    "id": "maths-c3-013-reduction-3x2x-t2",
+    "connaissance_id": "maths-c3-013-reduction-3x2x",
+    "type": "reponse",
+    "entree": "5 × x",
+    "attendu": "accepter",
+    "note": "Variante explicite"
+  },
+  {
+    "id": "maths-c3-013-reduction-3x2x-t3",
+    "connaissance_id": "maths-c3-013-reduction-3x2x",
+    "type": "reponse",
+    "entree": "5*x",
+    "attendu": "accepter",
+    "note": "Variante explicite"
+  },
+  {
+    "id": "maths-c3-013-reduction-3x2x-t4",
+    "connaissance_id": "maths-c3-013-reduction-3x2x",
+    "type": "reponse",
+    "entree": "6x",
+    "attendu": "refuser",
+    "note": "Les coefficients ont été multipliés au lieu d’être additionnés."
+  },
+  {
+    "id": "maths-c3-013-reduction-3x2x-t5",
+    "connaissance_id": "maths-c3-013-reduction-3x2x",
+    "type": "reponse",
+    "entree": "5x²",
+    "attendu": "refuser",
+    "note": "La somme de termes en x ne produit pas un carré."
+  },
+  {
+    "id": "maths-c3-013-developper-2x3-t1",
+    "connaissance_id": "maths-c3-013-developper-2x3",
+    "type": "reponse",
+    "entree": "2x + 6",
+    "attendu": "accepter",
+    "note": "Réponse attendue"
+  },
+  {
+    "id": "maths-c3-013-developper-2x3-t2",
+    "connaissance_id": "maths-c3-013-developper-2x3",
+    "type": "reponse",
+    "entree": "2x+6",
+    "attendu": "accepter",
+    "note": "Variante explicite"
+  },
+  {
+    "id": "maths-c3-013-developper-2x3-t3",
+    "connaissance_id": "maths-c3-013-developper-2x3",
+    "type": "reponse",
+    "entree": "6 + 2x",
+    "attendu": "accepter",
+    "note": "Variante explicite"
+  },
+  {
+    "id": "maths-c3-013-developper-2x3-t4",
+    "connaissance_id": "maths-c3-013-developper-2x3",
+    "type": "reponse",
+    "entree": "6+2x",
+    "attendu": "accepter",
+    "note": "Variante explicite"
+  },
+  {
+    "id": "maths-c3-013-developper-2x3-t5",
+    "connaissance_id": "maths-c3-013-developper-2x3",
+    "type": "reponse",
+    "entree": "2 × x + 6",
+    "attendu": "accepter",
+    "note": "Variante explicite"
+  },
+  {
+    "id": "maths-c3-013-developper-2x3-t6",
+    "connaissance_id": "maths-c3-013-developper-2x3",
+    "type": "reponse",
+    "entree": "2x + 3",
+    "attendu": "refuser",
+    "note": "Le facteur 2 n’a pas été distribué au terme constant."
+  },
+  {
+    "id": "maths-c3-013-developper-2x3-t7",
+    "connaissance_id": "maths-c3-013-developper-2x3",
+    "type": "reponse",
+    "entree": "x + 6",
+    "attendu": "refuser",
+    "note": "Le facteur 2 n’a pas été distribué à x."
+  },
+  {
+    "id": "maths-c3-013-substitution-t1",
+    "connaissance_id": "maths-c3-013-substitution",
+    "type": "reponse",
+    "entree": "9",
+    "attendu": "accepter",
+    "note": "Réponse attendue"
+  },
+  {
+    "id": "maths-c3-013-substitution-t2",
+    "connaissance_id": "maths-c3-013-substitution",
+    "type": "reponse",
+    "entree": "7",
+    "attendu": "refuser",
+    "note": "Le coefficient 2 a été ajouté à 4 au lieu de le multiplier."
+  },
+  {
+    "id": "maths-c3-013-substitution-t3",
+    "connaissance_id": "maths-c3-013-substitution",
+    "type": "reponse",
+    "entree": "12",
+    "attendu": "refuser",
+    "note": "Le 1 a été ajouté au coefficient avant la multiplication."
+  },
+  {
+    "id": "maths-c3-013-reduction-5x-x-t1",
+    "connaissance_id": "maths-c3-013-reduction-5x-x",
+    "type": "reponse",
+    "entree": "4x",
+    "attendu": "accepter",
+    "note": "Réponse attendue"
+  },
+  {
+    "id": "maths-c3-013-reduction-5x-x-t2",
+    "connaissance_id": "maths-c3-013-reduction-5x-x",
+    "type": "reponse",
+    "entree": "4 × x",
+    "attendu": "accepter",
+    "note": "Variante explicite"
+  },
+  {
+    "id": "maths-c3-013-reduction-5x-x-t3",
+    "connaissance_id": "maths-c3-013-reduction-5x-x",
+    "type": "reponse",
+    "entree": "4*x",
+    "attendu": "accepter",
+    "note": "Variante explicite"
+  },
+  {
+    "id": "maths-c3-013-reduction-5x-x-t4",
+    "connaissance_id": "maths-c3-013-reduction-5x-x",
+    "type": "reponse",
+    "entree": "5",
+    "attendu": "refuser",
+    "note": "Le x a été supprimé au lieu de soustraire les coefficients."
+  },
+  {
+    "id": "maths-c3-013-reduction-5x-x-t5",
+    "connaissance_id": "maths-c3-013-reduction-5x-x",
+    "type": "reponse",
+    "entree": "4",
+    "attendu": "refuser",
+    "note": "La variable x a été oubliée."
+  },
+  {
+    "id": "maths-c3-013-developper-3-2x-1-t1",
+    "connaissance_id": "maths-c3-013-developper-3-2x-1",
+    "type": "reponse",
+    "entree": "6x − 3",
+    "attendu": "accepter",
+    "note": "Réponse attendue"
+  },
+  {
+    "id": "maths-c3-013-developper-3-2x-1-t2",
+    "connaissance_id": "maths-c3-013-developper-3-2x-1",
+    "type": "reponse",
+    "entree": "6x−3",
+    "attendu": "accepter",
+    "note": "Variante explicite"
+  },
+  {
+    "id": "maths-c3-013-developper-3-2x-1-t3",
+    "connaissance_id": "maths-c3-013-developper-3-2x-1",
+    "type": "reponse",
+    "entree": "6x - 3",
+    "attendu": "accepter",
+    "note": "Variante explicite"
+  },
+  {
+    "id": "maths-c3-013-developper-3-2x-1-t4",
+    "connaissance_id": "maths-c3-013-developper-3-2x-1",
+    "type": "reponse",
+    "entree": "6x-3",
+    "attendu": "accepter",
+    "note": "Variante explicite"
+  },
+  {
+    "id": "maths-c3-013-developper-3-2x-1-t5",
+    "connaissance_id": "maths-c3-013-developper-3-2x-1",
+    "type": "reponse",
+    "entree": "−3 + 6x",
+    "attendu": "accepter",
+    "note": "Variante explicite"
+  },
+  {
+    "id": "maths-c3-013-developper-3-2x-1-t6",
+    "connaissance_id": "maths-c3-013-developper-3-2x-1",
+    "type": "reponse",
+    "entree": "-3+6x",
+    "attendu": "accepter",
+    "note": "Variante explicite"
+  },
+  {
+    "id": "maths-c3-013-developper-3-2x-1-t7",
+    "connaissance_id": "maths-c3-013-developper-3-2x-1",
+    "type": "reponse",
+    "entree": "-3 + 6x",
+    "attendu": "accepter",
+    "note": "Variante explicite"
+  },
+  {
+    "id": "maths-c3-013-developper-3-2x-1-t8",
+    "connaissance_id": "maths-c3-013-developper-3-2x-1",
+    "type": "reponse",
+    "entree": "6x − 1",
+    "attendu": "refuser",
+    "note": "Le facteur 3 n’a pas été distribué à −1."
+  },
+  {
+    "id": "maths-c3-013-developper-3-2x-1-t9",
+    "connaissance_id": "maths-c3-013-developper-3-2x-1",
+    "type": "reponse",
+    "entree": "6x + 3",
+    "attendu": "refuser",
+    "note": "Le signe négatif du terme constant a été perdu."
+  },
+  {
+    "id": "maths-c3-013-produit-x-t1",
+    "connaissance_id": "maths-c3-013-produit-x",
+    "type": "reponse",
+    "entree": "x²",
+    "attendu": "accepter",
+    "note": "Réponse attendue"
+  },
+  {
+    "id": "maths-c3-013-produit-x-t2",
+    "connaissance_id": "maths-c3-013-produit-x",
+    "type": "reponse",
+    "entree": "x^2",
+    "attendu": "accepter",
+    "note": "Variante explicite"
+  },
+  {
+    "id": "maths-c3-013-produit-x-t3",
+    "connaissance_id": "maths-c3-013-produit-x",
+    "type": "reponse",
+    "entree": "2x",
+    "attendu": "refuser",
+    "note": "Le produit a été confondu avec la somme x + x."
+  },
+  {
+    "id": "maths-c3-013-produit-x-t4",
+    "connaissance_id": "maths-c3-013-produit-x",
+    "type": "reponse",
+    "entree": "x³",
+    "attendu": "refuser",
+    "note": "Trois facteurs x ont été comptés au lieu de deux."
+  },
+  {
+    "id": "maths-c3-013-eq-add-t1",
+    "connaissance_id": "maths-c3-013-eq-add",
+    "type": "reponse",
+    "entree": "7",
+    "attendu": "accepter",
+    "note": "Réponse attendue"
+  },
+  {
+    "id": "maths-c3-013-eq-add-t2",
+    "connaissance_id": "maths-c3-013-eq-add",
+    "type": "reponse",
+    "entree": "17",
+    "attendu": "refuser",
+    "note": "Le 5 a été ajouté au lieu d’être soustrait."
+  },
+  {
+    "id": "maths-c3-013-eq-add-t3",
+    "connaissance_id": "maths-c3-013-eq-add",
+    "type": "reponse",
+    "entree": "60",
+    "attendu": "refuser",
+    "note": "Les deux constantes ont été multipliées."
+  },
+  {
+    "id": "maths-c3-013-eq-mult-t1",
+    "connaissance_id": "maths-c3-013-eq-mult",
+    "type": "reponse",
+    "entree": "5",
+    "attendu": "accepter",
+    "note": "Réponse attendue"
+  },
+  {
+    "id": "maths-c3-013-eq-mult-t2",
+    "connaissance_id": "maths-c3-013-eq-mult",
+    "type": "reponse",
+    "entree": "45",
+    "attendu": "refuser",
+    "note": "15 a été multiplié par 3 au lieu d’être divisé."
+  },
+  {
+    "id": "maths-c3-013-eq-mult-t3",
+    "connaissance_id": "maths-c3-013-eq-mult",
+    "type": "reponse",
+    "entree": "12",
+    "attendu": "refuser",
+    "note": "3 a été soustrait au lieu de diviser par 3."
+  },
+  {
+    "id": "maths-c3-013-eq-affine-t1",
+    "connaissance_id": "maths-c3-013-eq-affine",
+    "type": "reponse",
+    "entree": "3",
+    "attendu": "accepter",
+    "note": "Réponse attendue"
+  },
+  {
+    "id": "maths-c3-013-eq-affine-t2",
+    "connaissance_id": "maths-c3-013-eq-affine",
+    "type": "reponse",
+    "entree": "4",
+    "attendu": "refuser",
+    "note": "Le 1 a été ajouté au lieu d’être soustrait avant la division."
+  },
+  {
+    "id": "maths-c3-013-eq-affine-t3",
+    "connaissance_id": "maths-c3-013-eq-affine",
+    "type": "reponse",
+    "entree": "6",
+    "attendu": "refuser",
+    "note": "La division par 2 a été oubliée."
+  },
+  {
+    "id": "maths-c3-013-eq-sub-t1",
+    "connaissance_id": "maths-c3-013-eq-sub",
+    "type": "reponse",
+    "entree": "10",
+    "attendu": "accepter",
+    "note": "Réponse attendue"
+  },
+  {
+    "id": "maths-c3-013-eq-sub-t2",
+    "connaissance_id": "maths-c3-013-eq-sub",
+    "type": "reponse",
+    "entree": "2",
+    "attendu": "refuser",
+    "note": "4 a été soustrait au lieu d’être ajouté."
+  },
+  {
+    "id": "maths-c3-013-eq-sub-t3",
+    "connaissance_id": "maths-c3-013-eq-sub",
+    "type": "reponse",
+    "entree": "24",
+    "attendu": "refuser",
+    "note": "Les constantes ont été multipliées."
+  },
+  {
+    "id": "maths-c3-013-eq-div-t1",
+    "connaissance_id": "maths-c3-013-eq-div",
+    "type": "reponse",
+    "entree": "10",
+    "attendu": "accepter",
+    "note": "Réponse attendue"
+  },
+  {
+    "id": "maths-c3-013-eq-div-t2",
+    "connaissance_id": "maths-c3-013-eq-div",
+    "type": "reponse",
+    "entree": "2,5",
+    "attendu": "refuser",
+    "note": "5 a été divisé par 2 au lieu d’être multiplié."
+  },
+  {
+    "id": "maths-c3-013-eq-div-t3",
+    "connaissance_id": "maths-c3-013-eq-div",
+    "type": "reponse",
+    "entree": "7",
+    "attendu": "refuser",
+    "note": "2 a été ajouté au lieu de multiplier."
+  },
+  {
+    "id": "maths-c3-013-eq-test-t1",
+    "connaissance_id": "maths-c3-013-eq-test",
+    "type": "reponse",
+    "entree": "oui",
+    "attendu": "accepter",
+    "note": "Réponse attendue"
+  },
+  {
+    "id": "maths-c3-013-eq-test-t2",
+    "connaissance_id": "maths-c3-013-eq-test",
+    "type": "reponse",
+    "entree": "non",
+    "attendu": "refuser",
+    "note": "En remplaçant x par 4, on obtient 8 − 3 = 5."
+  },
+  {
+    "id": "maths-c3-013-hyp-34-t1",
+    "connaissance_id": "maths-c3-013-hyp-34",
+    "type": "reponse",
+    "entree": "5",
+    "attendu": "accepter",
+    "note": "Réponse attendue"
+  },
+  {
+    "id": "maths-c3-013-hyp-34-t2",
+    "connaissance_id": "maths-c3-013-hyp-34",
+    "type": "reponse",
+    "entree": "7",
+    "attendu": "refuser",
+    "note": "Les longueurs ont été additionnées au lieu de leurs carrés."
+  },
+  {
+    "id": "maths-c3-013-hyp-34-t3",
+    "connaissance_id": "maths-c3-013-hyp-34",
+    "type": "reponse",
+    "entree": "25",
+    "attendu": "refuser",
+    "note": "La racine carrée de 9 + 16 a été oubliée."
+  },
+  {
+    "id": "maths-c3-013-hyp-34-t4",
+    "connaissance_id": "maths-c3-013-hyp-34",
+    "type": "reponse",
+    "entree": "5 cm",
+    "attendu": "accepter",
+    "note": "Unité attendue"
+  },
+  {
+    "id": "maths-c3-013-hyp-34-t5",
+    "connaissance_id": "maths-c3-013-hyp-34",
+    "type": "reponse",
+    "entree": "5 kg",
+    "attendu": "refuser",
+    "note": "Unité incompatible avec une longueur"
+  },
+  {
+    "id": "maths-c3-013-hyp-68-t1",
+    "connaissance_id": "maths-c3-013-hyp-68",
+    "type": "reponse",
+    "entree": "10",
+    "attendu": "accepter",
+    "note": "Réponse attendue"
+  },
+  {
+    "id": "maths-c3-013-hyp-68-t2",
+    "connaissance_id": "maths-c3-013-hyp-68",
+    "type": "reponse",
+    "entree": "14",
+    "attendu": "refuser",
+    "note": "Les longueurs ont été additionnées directement."
+  },
+  {
+    "id": "maths-c3-013-hyp-68-t3",
+    "connaissance_id": "maths-c3-013-hyp-68",
+    "type": "reponse",
+    "entree": "100",
+    "attendu": "refuser",
+    "note": "La racine carrée de 36 + 64 a été oubliée."
+  },
+  {
+    "id": "maths-c3-013-hyp-68-t4",
+    "connaissance_id": "maths-c3-013-hyp-68",
+    "type": "reponse",
+    "entree": "10 cm",
+    "attendu": "accepter",
+    "note": "Unité attendue"
+  },
+  {
+    "id": "maths-c3-013-hyp-68-t5",
+    "connaissance_id": "maths-c3-013-hyp-68",
+    "type": "reponse",
+    "entree": "10 kg",
+    "attendu": "refuser",
+    "note": "Unité incompatible avec une longueur"
+  },
+  {
+    "id": "maths-c3-013-cote-5-13-t1",
+    "connaissance_id": "maths-c3-013-cote-5-13",
+    "type": "reponse",
+    "entree": "12",
+    "attendu": "accepter",
+    "note": "Réponse attendue"
+  },
+  {
+    "id": "maths-c3-013-cote-5-13-t2",
+    "connaissance_id": "maths-c3-013-cote-5-13",
+    "type": "reponse",
+    "entree": "8",
+    "attendu": "refuser",
+    "note": "Les longueurs ont été soustraites au lieu de leurs carrés."
+  },
+  {
+    "id": "maths-c3-013-cote-5-13-t3",
+    "connaissance_id": "maths-c3-013-cote-5-13",
+    "type": "reponse",
+    "entree": "144",
+    "attendu": "refuser",
+    "note": "La racine carrée de 169 − 25 a été oubliée."
+  },
+  {
+    "id": "maths-c3-013-cote-5-13-t4",
+    "connaissance_id": "maths-c3-013-cote-5-13",
+    "type": "reponse",
+    "entree": "12 cm",
+    "attendu": "accepter",
+    "note": "Unité attendue"
+  },
+  {
+    "id": "maths-c3-013-cote-5-13-t5",
+    "connaissance_id": "maths-c3-013-cote-5-13",
+    "type": "reponse",
+    "entree": "12 kg",
+    "attendu": "refuser",
+    "note": "Unité incompatible avec une longueur"
+  },
+  {
+    "id": "maths-c3-013-rectangle-5-12-13-t1",
+    "connaissance_id": "maths-c3-013-rectangle-5-12-13",
+    "type": "reponse",
+    "entree": "oui",
+    "attendu": "accepter",
+    "note": "Réponse attendue"
+  },
+  {
+    "id": "maths-c3-013-rectangle-5-12-13-t2",
+    "connaissance_id": "maths-c3-013-rectangle-5-12-13",
+    "type": "reponse",
+    "entree": "non",
+    "attendu": "refuser",
+    "note": "Le carré du plus grand côté est bien égal à 25 + 144 = 169."
+  },
+  {
+    "id": "maths-c3-013-rectangle-4-5-6-t1",
+    "connaissance_id": "maths-c3-013-rectangle-4-5-6",
+    "type": "reponse",
+    "entree": "non",
+    "attendu": "accepter",
+    "note": "Réponse attendue"
+  },
+  {
+    "id": "maths-c3-013-rectangle-4-5-6-t2",
+    "connaissance_id": "maths-c3-013-rectangle-4-5-6",
+    "type": "reponse",
+    "entree": "oui",
+    "attendu": "refuser",
+    "note": "Le carré du plus grand côté vaut 36, différent de 16 + 25 = 41."
+  },
+  {
+    "id": "maths-c3-013-formule-pythagore-t1",
+    "connaissance_id": "maths-c3-013-formule-pythagore",
+    "type": "reponse",
+    "entree": "a² + b²",
+    "attendu": "accepter",
+    "note": "Réponse attendue"
+  },
+  {
+    "id": "maths-c3-013-formule-pythagore-t2",
+    "connaissance_id": "maths-c3-013-formule-pythagore",
+    "type": "reponse",
+    "entree": "a²+b²",
+    "attendu": "accepter",
+    "note": "Variante explicite"
+  },
+  {
+    "id": "maths-c3-013-formule-pythagore-t3",
+    "connaissance_id": "maths-c3-013-formule-pythagore",
+    "type": "reponse",
+    "entree": "b² + a²",
+    "attendu": "accepter",
+    "note": "Variante explicite"
+  },
+  {
+    "id": "maths-c3-013-formule-pythagore-t4",
+    "connaissance_id": "maths-c3-013-formule-pythagore",
+    "type": "reponse",
+    "entree": "b²+a²",
+    "attendu": "accepter",
+    "note": "Variante explicite"
+  },
+  {
+    "id": "maths-c3-013-formule-pythagore-t5",
+    "connaissance_id": "maths-c3-013-formule-pythagore",
+    "type": "reponse",
+    "entree": "a^2+b^2",
+    "attendu": "accepter",
+    "note": "Variante explicite"
+  },
+  {
+    "id": "maths-c3-013-formule-pythagore-t6",
+    "connaissance_id": "maths-c3-013-formule-pythagore",
+    "type": "reponse",
+    "entree": "a^2 + b^2",
+    "attendu": "accepter",
+    "note": "Variante explicite"
+  },
+  {
+    "id": "maths-c3-013-formule-pythagore-t7",
+    "connaissance_id": "maths-c3-013-formule-pythagore",
+    "type": "reponse",
+    "entree": "b^2+a^2",
+    "attendu": "accepter",
+    "note": "Variante explicite"
+  },
+  {
+    "id": "maths-c3-013-formule-pythagore-t8",
+    "connaissance_id": "maths-c3-013-formule-pythagore",
+    "type": "reponse",
+    "entree": "b^2 + a^2",
+    "attendu": "accepter",
+    "note": "Variante explicite"
+  },
+  {
+    "id": "maths-c3-013-formule-pythagore-t9",
+    "connaissance_id": "maths-c3-013-formule-pythagore",
+    "type": "reponse",
+    "entree": "a × a + b × b",
+    "attendu": "accepter",
+    "note": "Variante explicite"
+  },
+  {
+    "id": "maths-c3-013-formule-pythagore-t10",
+    "connaissance_id": "maths-c3-013-formule-pythagore",
+    "type": "reponse",
+    "entree": "a + b",
+    "attendu": "refuser",
+    "note": "Les carrés des longueurs ont été oubliés."
+  },
+  {
+    "id": "maths-c3-013-formule-pythagore-t11",
+    "connaissance_id": "maths-c3-013-formule-pythagore",
+    "type": "reponse",
+    "entree": "(a + b)²",
+    "attendu": "refuser",
+    "note": "Le carré d’une somme a été confondu avec la somme des carrés."
+  },
+  {
+    "id": "maths-c3-013-frac-add-t1",
+    "connaissance_id": "maths-c3-013-frac-add",
+    "type": "reponse",
+    "entree": "3/4",
+    "attendu": "accepter",
+    "note": "Réponse attendue"
+  },
+  {
+    "id": "maths-c3-013-frac-add-t2",
+    "connaissance_id": "maths-c3-013-frac-add",
+    "type": "reponse",
+    "entree": "2/6",
+    "attendu": "refuser",
+    "note": "Numérateurs et dénominateurs ont été additionnés séparément."
+  },
+  {
+    "id": "maths-c3-013-frac-add-t3",
+    "connaissance_id": "maths-c3-013-frac-add",
+    "type": "reponse",
+    "entree": "2/4",
+    "attendu": "refuser",
+    "note": "Le premier numérateur n’a pas été adapté au dénominateur commun."
+  },
+  {
+    "id": "maths-c3-013-frac-mult-t1",
+    "connaissance_id": "maths-c3-013-frac-mult",
+    "type": "reponse",
+    "entree": "1/2",
+    "attendu": "accepter",
+    "note": "Réponse attendue"
+  },
+  {
+    "id": "maths-c3-013-frac-mult-t2",
+    "connaissance_id": "maths-c3-013-frac-mult",
+    "type": "reponse",
+    "entree": "5/7",
+    "attendu": "refuser",
+    "note": "Les numérateurs et dénominateurs ont été additionnés."
+  },
+  {
+    "id": "maths-c3-013-frac-mult-t3",
+    "connaissance_id": "maths-c3-013-frac-mult",
+    "type": "reponse",
+    "entree": "6/7",
+    "attendu": "refuser",
+    "note": "Les numérateurs ont été multipliés mais les dénominateurs additionnés."
+  },
+  {
+    "id": "maths-c3-013-frac-inverse-t1",
+    "connaissance_id": "maths-c3-013-frac-inverse",
+    "type": "reponse",
+    "entree": "5/2",
+    "attendu": "accepter",
+    "note": "Réponse attendue"
+  },
+  {
+    "id": "maths-c3-013-frac-inverse-t2",
+    "connaissance_id": "maths-c3-013-frac-inverse",
+    "type": "reponse",
+    "entree": "2/5",
+    "attendu": "refuser",
+    "note": "La fraction initiale a été conservée sans inversion."
+  },
+  {
+    "id": "maths-c3-013-frac-inverse-t3",
+    "connaissance_id": "maths-c3-013-frac-inverse",
+    "type": "reponse",
+    "entree": "−2/5",
+    "attendu": "refuser",
+    "note": "L’opposé a été confondu avec l’inverse."
+  },
+  {
+    "id": "maths-c3-013-frac-sub-t1",
+    "connaissance_id": "maths-c3-013-frac-sub",
+    "type": "reponse",
+    "entree": "1/2",
+    "attendu": "accepter",
+    "note": "Réponse attendue"
+  },
+  {
+    "id": "maths-c3-013-frac-sub-t2",
+    "connaissance_id": "maths-c3-013-frac-sub",
+    "type": "reponse",
+    "entree": "2/8",
+    "attendu": "refuser",
+    "note": "Les dénominateurs ont été additionnés au lieu de conserver 4."
+  },
+  {
+    "id": "maths-c3-013-frac-sub-t3",
+    "connaissance_id": "maths-c3-013-frac-sub",
+    "type": "reponse",
+    "entree": "1",
+    "attendu": "refuser",
+    "note": "La soustraction a été remplacée par une addition."
+  },
+  {
+    "id": "maths-c3-013-frac-div-t1",
+    "connaissance_id": "maths-c3-013-frac-div",
+    "type": "reponse",
+    "entree": "2",
+    "attendu": "accepter",
+    "note": "Réponse attendue"
+  },
+  {
+    "id": "maths-c3-013-frac-div-t2",
+    "connaissance_id": "maths-c3-013-frac-div",
+    "type": "reponse",
+    "entree": "0,125",
+    "attendu": "refuser",
+    "note": "Les fractions ont été multipliées sans inverser le diviseur."
+  },
+  {
+    "id": "maths-c3-013-frac-div-t3",
+    "connaissance_id": "maths-c3-013-frac-div",
+    "type": "reponse",
+    "entree": "0,5",
+    "attendu": "refuser",
+    "note": "L’ordre des deux fractions a été inversé."
+  },
+  {
+    "id": "maths-c3-013-frac-quantite-t1",
+    "connaissance_id": "maths-c3-013-frac-quantite",
+    "type": "reponse",
+    "entree": "8",
+    "attendu": "accepter",
+    "note": "Réponse attendue"
+  },
+  {
+    "id": "maths-c3-013-frac-quantite-t2",
+    "connaissance_id": "maths-c3-013-frac-quantite",
+    "type": "reponse",
+    "entree": "4",
+    "attendu": "refuser",
+    "note": "Seul un tiers de 12 a été calculé."
+  },
+  {
+    "id": "maths-c3-013-frac-quantite-t3",
+    "connaissance_id": "maths-c3-013-frac-quantite",
+    "type": "reponse",
+    "entree": "18",
+    "attendu": "refuser",
+    "note": "12 a été divisé par 2/3 au lieu d’être multiplié."
+  }
+]
