@@ -30,6 +30,9 @@ ok(base.erreurs.length === 0 && base.lot.faits.length === 1, 'exemple v1 accept�
 ok(JSON.stringify(['12', '12abc', '2.5.8', '3/4', '1 000', '-3,5', '12 cm'].map(x => { const r = nombreStrict(x); return r && r.v; })) === '[12,null,null,null,1000,-3.5,12]',
   'nombres : même analyse stricte que src/Code.gs (12abc, 2.5.8, 3/4 refusés)');
 
+// unités demandées par le lot maths-c3-001 (mL, cL, L, t, kg, °)
+ok(['250 mL', '25 cL', '1,5 L', '2 t', '3 kg', '90°', '90 °'].every(x => nombreStrict(x)) && corriger({ correction: 'numerique', reponse: '250', variantes: [], unite: 'mL' }, '250 ml') && !corriger({ correction: 'numerique', reponse: '250', variantes: [], unite: 'mL' }, '250 cL'),
+  'unités mL, cL, L, t, kg et ° lues ; unité différente de celle attendue refusée');
 // politiques de correction (Q007-Q010)
 const F = (correction, reponse, variantes = []) => ({ correction, reponse, variantes });
 ok(corriger(F('numerique', '0,5'), '0.5') && !corriger(F('numerique', '0,5'), '1/2') && corriger(F('variantes-explicites', '0,5', ['1/2']), '1/2'),
