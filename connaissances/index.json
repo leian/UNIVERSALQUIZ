@@ -38,6 +38,12 @@
    "version": "1.0",
    "dossier": "maths-c3-006-1.0",
    "faits": 24
+  },
+  {
+   "id": "maths-c3-007",
+   "version": "1.0",
+   "dossier": "maths-c3-007-1.0",
+   "faits": 24
   }
  ],
  "notions": {
@@ -62,6 +68,17 @@
      "maths-c3-005-angle-plein",
      "maths-c3-005-demi-tour",
      "maths-c3-005-quart-tour"
+    ]
+   },
+   "comparer-decimaux": {
+    "notion": "Comparer et arrondir les décimaux",
+    "ids": [
+     "maths-c3-007-max-05-045",
+     "maths-c3-007-max-21-209",
+     "maths-c3-007-min-03-025-04",
+     "maths-c3-007-max-108-18",
+     "maths-c3-007-arrondi-46",
+     "maths-c3-007-egal-37-370"
     ]
    },
    "decimaux-fractions": {
@@ -116,6 +133,17 @@
      "maths-c3-egalite-fractions"
     ]
    },
+   "longueurs-contenances": {
+    "notion": "Conversions de longueurs et contenances",
+    "ids": [
+     "maths-c3-007-2m-cm",
+     "maths-c3-007-3km-m",
+     "maths-c3-007-250cm-m",
+     "maths-c3-007-25l-cl",
+     "maths-c3-007-15l-ml",
+     "maths-c3-007-500ml-l"
+    ]
+   },
    "monnaie-masses": {
     "notion": "Monnaie et masses",
     "ids": [
@@ -136,6 +164,17 @@
      "maths-c3-005-1000-div-10",
      "maths-c3-005-100-div-10",
      "maths-c3-005-50-fois-2"
+    ]
+   },
+   "multiplier-diviser-10-100": {
+    "notion": "Multiplier et diviser par 10 ou 100",
+    "ids": [
+     "maths-c3-007-35-fois-10",
+     "maths-c3-007-42-fois-100",
+     "maths-c3-007-56-div-10",
+     "maths-c3-007-7-div-100",
+     "maths-c3-007-03-fois-10",
+     "maths-c3-007-250-div-100"
     ]
    },
    "numeration": {
@@ -236,7 +275,13 @@
      "maths-c3-006-table-3-5",
      "maths-c3-006-table-3-6",
      "maths-c3-006-table-4-4",
-     "maths-c3-006-table-5-8"
+     "maths-c3-006-table-5-8",
+     "maths-c3-007-table-4-5",
+     "maths-c3-007-table-5-5",
+     "maths-c3-007-table-5-6",
+     "maths-c3-007-table-5-9",
+     "maths-c3-007-table-2-7",
+     "maths-c3-007-table-2-8"
     ]
    },
    "triangles-quadrilateres": {
@@ -426,7 +471,31 @@
    "maths-c3-006-2t-kg",
    "maths-c3-006-50centimes-euro",
    "maths-c3-006-g-mg",
-   "maths-c3-006-500g-kg"
+   "maths-c3-006-500g-kg",
+   "maths-c3-007-table-4-5",
+   "maths-c3-007-table-5-5",
+   "maths-c3-007-table-5-6",
+   "maths-c3-007-table-5-9",
+   "maths-c3-007-table-2-7",
+   "maths-c3-007-table-2-8",
+   "maths-c3-007-35-fois-10",
+   "maths-c3-007-42-fois-100",
+   "maths-c3-007-56-div-10",
+   "maths-c3-007-7-div-100",
+   "maths-c3-007-03-fois-10",
+   "maths-c3-007-250-div-100",
+   "maths-c3-007-2m-cm",
+   "maths-c3-007-3km-m",
+   "maths-c3-007-250cm-m",
+   "maths-c3-007-25l-cl",
+   "maths-c3-007-15l-ml",
+   "maths-c3-007-500ml-l",
+   "maths-c3-007-max-05-045",
+   "maths-c3-007-max-21-209",
+   "maths-c3-007-min-03-025-04",
+   "maths-c3-007-max-108-18",
+   "maths-c3-007-arrondi-46",
+   "maths-c3-007-egal-37-370"
   ],
   "CE1": [
    "maths-c3-heure-minute",
@@ -481,7 +550,14 @@
    "maths-c3-006-millier-dizaines",
    "maths-c3-006-euro-centimes",
    "maths-c3-006-euro150-centimes",
-   "maths-c3-006-50centimes-euro"
+   "maths-c3-006-50centimes-euro",
+   "maths-c3-007-table-4-5",
+   "maths-c3-007-table-5-5",
+   "maths-c3-007-table-5-6",
+   "maths-c3-007-table-5-9",
+   "maths-c3-007-table-2-7",
+   "maths-c3-007-table-2-8",
+   "maths-c3-007-2m-cm"
   ],
   "CE2": [
    "maths-c3-heure-minute",
@@ -550,7 +626,15 @@
    "maths-c3-006-valeur-centaines-3742",
    "maths-c3-006-euro-centimes",
    "maths-c3-006-euro150-centimes",
-   "maths-c3-006-50centimes-euro"
+   "maths-c3-006-50centimes-euro",
+   "maths-c3-007-table-4-5",
+   "maths-c3-007-table-5-5",
+   "maths-c3-007-table-5-6",
+   "maths-c3-007-table-5-9",
+   "maths-c3-007-table-2-7",
+   "maths-c3-007-table-2-8",
+   "maths-c3-007-2m-cm",
+   "maths-c3-007-3km-m"
   ],
   "CM1": [
    "maths-c3-m-cm",
@@ -661,7 +745,28 @@
    "maths-c3-006-2t-kg",
    "maths-c3-006-50centimes-euro",
    "maths-c3-006-g-mg",
-   "maths-c3-006-500g-kg"
+   "maths-c3-006-500g-kg",
+   "maths-c3-007-table-4-5",
+   "maths-c3-007-table-5-5",
+   "maths-c3-007-table-5-6",
+   "maths-c3-007-table-5-9",
+   "maths-c3-007-table-2-7",
+   "maths-c3-007-table-2-8",
+   "maths-c3-007-35-fois-10",
+   "maths-c3-007-56-div-10",
+   "maths-c3-007-03-fois-10",
+   "maths-c3-007-2m-cm",
+   "maths-c3-007-3km-m",
+   "maths-c3-007-250cm-m",
+   "maths-c3-007-25l-cl",
+   "maths-c3-007-15l-ml",
+   "maths-c3-007-500ml-l",
+   "maths-c3-007-max-05-045",
+   "maths-c3-007-max-21-209",
+   "maths-c3-007-min-03-025-04",
+   "maths-c3-007-max-108-18",
+   "maths-c3-007-arrondi-46",
+   "maths-c3-007-egal-37-370"
   ],
   "CM2": [
    "maths-c3-m-cm",
@@ -793,7 +898,31 @@
    "maths-c3-006-2t-kg",
    "maths-c3-006-50centimes-euro",
    "maths-c3-006-g-mg",
-   "maths-c3-006-500g-kg"
+   "maths-c3-006-500g-kg",
+   "maths-c3-007-table-4-5",
+   "maths-c3-007-table-5-5",
+   "maths-c3-007-table-5-6",
+   "maths-c3-007-table-5-9",
+   "maths-c3-007-table-2-7",
+   "maths-c3-007-table-2-8",
+   "maths-c3-007-35-fois-10",
+   "maths-c3-007-42-fois-100",
+   "maths-c3-007-56-div-10",
+   "maths-c3-007-7-div-100",
+   "maths-c3-007-03-fois-10",
+   "maths-c3-007-250-div-100",
+   "maths-c3-007-2m-cm",
+   "maths-c3-007-3km-m",
+   "maths-c3-007-250cm-m",
+   "maths-c3-007-25l-cl",
+   "maths-c3-007-15l-ml",
+   "maths-c3-007-500ml-l",
+   "maths-c3-007-max-05-045",
+   "maths-c3-007-max-21-209",
+   "maths-c3-007-min-03-025-04",
+   "maths-c3-007-max-108-18",
+   "maths-c3-007-arrondi-46",
+   "maths-c3-007-egal-37-370"
   ],
   "CP": [
    "maths-c3-005-double-50",
@@ -839,7 +968,7 @@
    "url": "https://www.education.gouv.fr/bo/2024/Hebdo41/MENE2415135A",
    "usage": "verification_only",
    "licence": "non-applicable",
-   "lot": "maths-c3-006"
+   "lot": "maths-c3-007"
   },
   "bo-maths-c3-2025": {
    "titre": "Programme de mathématiques du cycle 3 – BO du 17 avril 2025",
@@ -847,7 +976,7 @@
    "url": "https://www.education.gouv.fr/bo/2025/Hebdo16/MENE2504620A",
    "usage": "verification_only",
    "licence": "non-applicable",
-   "lot": "maths-c3-006"
+   "lot": "maths-c3-007"
   },
   "eduscol-maths-c3": {
    "titre": "Ressources d’accompagnement du programme de mathématiques au cycle 3",
