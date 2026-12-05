@@ -56,6 +56,12 @@
    "version": "1.0",
    "dossier": "maths-c3-009-1.0",
    "faits": 24
+  },
+  {
+   "id": "maths-c3-010",
+   "version": "1.0",
+   "dossier": "maths-c3-010-1.0",
+   "faits": 24
   }
  ],
  "notions": {
@@ -102,6 +108,17 @@
      "maths-c3-005-angle-plein",
      "maths-c3-005-demi-tour",
      "maths-c3-005-quart-tour"
+    ]
+   },
+   "comparaison-decimaux": {
+    "notion": "Comparaison des décimaux",
+    "ids": [
+     "maths-c3-010-max-07-065",
+     "maths-c3-010-min-25-245",
+     "maths-c3-010-max-309-31",
+     "maths-c3-010-min-008-01",
+     "maths-c3-010-egal-150-15",
+     "maths-c3-010-sup-42-419"
     ]
    },
    "comparer-decimaux": {
@@ -233,6 +250,17 @@
      "maths-c3-006-500g-kg"
     ]
    },
+   "multiples": {
+    "notion": "Multiples",
+    "ids": [
+     "maths-c3-010-24-6",
+     "maths-c3-010-35-4",
+     "maths-c3-010-45-9",
+     "maths-c3-010-50-3",
+     "maths-c3-010-troisieme-7",
+     "maths-c3-010-ppcm-4-6"
+    ]
+   },
    "multiples-diviseurs": {
     "notion": "Multiples et diviseurs",
     "ids": [
@@ -346,7 +374,13 @@
      "maths-c3-pourcent-25",
      "maths-c3-pourcent-10",
      "maths-c3-double",
-     "maths-c3-somme"
+     "maths-c3-somme",
+     "maths-c3-010-cahiers",
+     "maths-c3-010-objets",
+     "maths-c3-010-prix-kg",
+     "maths-c3-010-farine",
+     "maths-c3-010-distance",
+     "maths-c3-010-carburant"
     ]
    },
    "tables-multiplication": {
@@ -418,6 +452,17 @@
      "maths-c3-l-cl",
      "maths-c3-cl-ml"
     ]
+   },
+   "volumes-contenances": {
+    "notion": "Volumes et contenances",
+    "ids": [
+     "maths-c3-010-cube-2",
+     "maths-c3-010-pave-234",
+     "maths-c3-010-l-dm3",
+     "maths-c3-010-dm3-cm3",
+     "maths-c3-010-ml-cm3",
+     "maths-c3-010-m3-l"
+    ]
    }
   }
  },
@@ -425,7 +470,13 @@
   "5e": [
    "maths-c3-disque-aire",
    "maths-c3-disque-aire-rayon-10",
-   "maths-c3-008-triangle-rectangle43-aire"
+   "maths-c3-008-triangle-rectangle43-aire",
+   "maths-c3-010-cube-2",
+   "maths-c3-010-pave-234",
+   "maths-c3-010-l-dm3",
+   "maths-c3-010-dm3-cm3",
+   "maths-c3-010-ml-cm3",
+   "maths-c3-010-m3-l"
   ],
   "6e": [
    "maths-c3-m-cm",
@@ -643,7 +694,27 @@
    "maths-c3-009-div-2730-10",
    "maths-c3-009-div-471-3",
    "maths-c3-009-div-86-4",
-   "maths-c3-009-div-1001-2"
+   "maths-c3-009-div-1001-2",
+   "maths-c3-010-cahiers",
+   "maths-c3-010-objets",
+   "maths-c3-010-prix-kg",
+   "maths-c3-010-farine",
+   "maths-c3-010-distance",
+   "maths-c3-010-carburant",
+   "maths-c3-010-max-07-065",
+   "maths-c3-010-min-25-245",
+   "maths-c3-010-max-309-31",
+   "maths-c3-010-min-008-01",
+   "maths-c3-010-egal-150-15",
+   "maths-c3-010-sup-42-419",
+   "maths-c3-010-cube-2",
+   "maths-c3-010-pave-234",
+   "maths-c3-010-24-6",
+   "maths-c3-010-35-4",
+   "maths-c3-010-45-9",
+   "maths-c3-010-50-3",
+   "maths-c3-010-troisieme-7",
+   "maths-c3-010-ppcm-4-6"
   ],
   "CE1": [
    "maths-c3-heure-minute",
@@ -951,7 +1022,22 @@
    "maths-c3-009-div-2730-10",
    "maths-c3-009-div-471-3",
    "maths-c3-009-div-86-4",
-   "maths-c3-009-div-1001-2"
+   "maths-c3-009-div-1001-2",
+   "maths-c3-010-cahiers",
+   "maths-c3-010-objets",
+   "maths-c3-010-prix-kg",
+   "maths-c3-010-farine",
+   "maths-c3-010-max-07-065",
+   "maths-c3-010-min-25-245",
+   "maths-c3-010-max-309-31",
+   "maths-c3-010-min-008-01",
+   "maths-c3-010-egal-150-15",
+   "maths-c3-010-sup-42-419",
+   "maths-c3-010-24-6",
+   "maths-c3-010-35-4",
+   "maths-c3-010-45-9",
+   "maths-c3-010-50-3",
+   "maths-c3-010-troisieme-7"
   ],
   "CM2": [
    "maths-c3-m-cm",
@@ -1148,7 +1234,25 @@
    "maths-c3-009-div-2730-10",
    "maths-c3-009-div-471-3",
    "maths-c3-009-div-86-4",
-   "maths-c3-009-div-1001-2"
+   "maths-c3-009-div-1001-2",
+   "maths-c3-010-cahiers",
+   "maths-c3-010-objets",
+   "maths-c3-010-prix-kg",
+   "maths-c3-010-farine",
+   "maths-c3-010-distance",
+   "maths-c3-010-carburant",
+   "maths-c3-010-max-07-065",
+   "maths-c3-010-min-25-245",
+   "maths-c3-010-max-309-31",
+   "maths-c3-010-min-008-01",
+   "maths-c3-010-egal-150-15",
+   "maths-c3-010-sup-42-419",
+   "maths-c3-010-24-6",
+   "maths-c3-010-35-4",
+   "maths-c3-010-45-9",
+   "maths-c3-010-50-3",
+   "maths-c3-010-troisieme-7",
+   "maths-c3-010-ppcm-4-6"
   ],
   "CP": [
    "maths-c3-005-double-50",
@@ -1197,20 +1301,20 @@
    "lot": "maths-c3-008"
   },
   "bo-maths-c3-2025": {
-   "titre": "Programme de mathématiques cycle 3 – BO du 17 avril 2025",
+   "titre": "Programme de mathématiques pour le cycle 3 — BO du 17 avril 2025",
    "auteur": "Ministère de l’Éducation nationale",
    "url": "https://www.education.gouv.fr/sites/default/files/programme-de-math-matiques-pour-le-cycle-3-439827.pdf",
    "usage": "verification_only",
    "licence": "non-applicable",
-   "lot": "maths-c3-009"
+   "lot": "maths-c3-010"
   },
   "bo-maths-c4-2026": {
-   "titre": "Programme de mathématiques cycle 4 – BO du 5 mars 2026",
+   "titre": "Programme de mathématiques pour le cycle 4 — BO du 5 mars 2026",
    "auteur": "Ministère de l’Éducation nationale",
    "url": "https://www.education.gouv.fr/bo/2026/Hebdo10/MENE2602912A",
    "usage": "verification_only",
    "licence": "non-applicable",
-   "lot": "maths-c3-008"
+   "lot": "maths-c3-010"
   },
   "eduscol-maths-c3": {
    "titre": "Ressources d’accompagnement du programme de mathématiques au cycle 3",
