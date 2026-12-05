@@ -2,7 +2,7 @@
   {
     "id": "maths-c3-012-relatif-comparer",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "5e",
@@ -35,7 +35,7 @@
   {
     "id": "maths-c3-012-relatif-max",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "5e",
@@ -72,7 +72,7 @@
   {
     "id": "maths-c3-012-relatif-oppose",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "5e",
@@ -109,7 +109,7 @@
   {
     "id": "maths-c3-012-relatif-addition",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "5e",
@@ -146,7 +146,7 @@
   {
     "id": "maths-c3-012-relatif-soustraction",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "5e",
@@ -183,7 +183,7 @@
   {
     "id": "maths-c3-012-relatif-distance",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "5e",
@@ -220,7 +220,7 @@
   {
     "id": "maths-c3-012-carre-7",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "5e",
@@ -257,7 +257,7 @@
   {
     "id": "maths-c3-012-puissance-3-2",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "5e",
@@ -294,7 +294,7 @@
   {
     "id": "maths-c3-012-puissance-2-3",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "5e",
@@ -331,7 +331,7 @@
   {
     "id": "maths-c3-012-puissance-10-3",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "5e",
@@ -368,7 +368,7 @@
   {
     "id": "maths-c3-012-carre-05",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "5e",
@@ -405,7 +405,7 @@
   {
     "id": "maths-c3-012-puissance-10-2",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "5e",
@@ -442,7 +442,7 @@
   {
     "id": "maths-c3-012-priorite-1",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "5e",
@@ -479,7 +479,7 @@
   {
     "id": "maths-c3-012-priorite-2",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "5e",
@@ -516,7 +516,7 @@
   {
     "id": "maths-c3-012-priorite-3",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "5e",
@@ -553,7 +553,7 @@
   {
     "id": "maths-c3-012-priorite-4",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "5e",
@@ -590,7 +590,7 @@
   {
     "id": "maths-c3-012-priorite-5",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "5e",
@@ -627,7 +627,7 @@
   {
     "id": "maths-c3-012-priorite-6",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "5e",
@@ -664,7 +664,7 @@
   {
     "id": "maths-c3-012-moyenne-4812",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "5e",
@@ -701,7 +701,7 @@
   {
     "id": "maths-c3-012-etendue-395",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "3e"
@@ -736,7 +736,7 @@
   {
     "id": "maths-c3-012-mediane-259",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "4e",
@@ -772,7 +772,7 @@
   {
     "id": "maths-c3-012-moyenne-1015",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "5e",
@@ -809,7 +809,7 @@
   {
     "id": "maths-c3-012-effectif-352",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "5e",
@@ -848,7 +848,7 @@
   {
     "id": "maths-c3-012-frequence-520",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "5e",
