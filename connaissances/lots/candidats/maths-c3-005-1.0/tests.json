@@ -1,0 +1,658 @@
+[
+  {
+    "id": "maths-c3-005-table-3-7-t1",
+    "connaissance_id": "maths-c3-005-table-3-7",
+    "type": "reponse",
+    "entree": "21",
+    "attendu": "accepter",
+    "note": "Valeur exacte."
+  },
+  {
+    "id": "maths-c3-005-table-3-7-t2",
+    "connaissance_id": "maths-c3-005-table-3-7",
+    "type": "reponse",
+    "entree": "18",
+    "attendu": "refuser",
+    "note": "Confusion avec 3 × 6 = 18."
+  },
+  {
+    "id": "maths-c3-005-table-3-7-t3",
+    "connaissance_id": "maths-c3-005-table-3-7",
+    "type": "reponse",
+    "entree": "24",
+    "attendu": "refuser",
+    "note": "Confusion avec 3 × 8 = 24."
+  },
+  {
+    "id": "maths-c3-005-table-3-8-t1",
+    "connaissance_id": "maths-c3-005-table-3-8",
+    "type": "reponse",
+    "entree": "24",
+    "attendu": "accepter",
+    "note": "Valeur exacte."
+  },
+  {
+    "id": "maths-c3-005-table-3-8-t2",
+    "connaissance_id": "maths-c3-005-table-3-8",
+    "type": "reponse",
+    "entree": "21",
+    "attendu": "refuser",
+    "note": "Confusion avec 3 × 7 = 21."
+  },
+  {
+    "id": "maths-c3-005-table-3-8-t3",
+    "connaissance_id": "maths-c3-005-table-3-8",
+    "type": "reponse",
+    "entree": "27",
+    "attendu": "refuser",
+    "note": "Confusion avec 3 × 9 = 27."
+  },
+  {
+    "id": "maths-c3-005-table-3-9-t1",
+    "connaissance_id": "maths-c3-005-table-3-9",
+    "type": "reponse",
+    "entree": "27",
+    "attendu": "accepter",
+    "note": "Valeur exacte."
+  },
+  {
+    "id": "maths-c3-005-table-3-9-t2",
+    "connaissance_id": "maths-c3-005-table-3-9",
+    "type": "reponse",
+    "entree": "24",
+    "attendu": "refuser",
+    "note": "Confusion avec 3 × 8 = 24."
+  },
+  {
+    "id": "maths-c3-005-table-3-9-t3",
+    "connaissance_id": "maths-c3-005-table-3-9",
+    "type": "reponse",
+    "entree": "30",
+    "attendu": "refuser",
+    "note": "Confusion avec 3 × 10 = 30."
+  },
+  {
+    "id": "maths-c3-005-table-4-6-t1",
+    "connaissance_id": "maths-c3-005-table-4-6",
+    "type": "reponse",
+    "entree": "24",
+    "attendu": "accepter",
+    "note": "Valeur exacte."
+  },
+  {
+    "id": "maths-c3-005-table-4-6-t2",
+    "connaissance_id": "maths-c3-005-table-4-6",
+    "type": "reponse",
+    "entree": "20",
+    "attendu": "refuser",
+    "note": "Confusion avec 4 × 5 = 20."
+  },
+  {
+    "id": "maths-c3-005-table-4-6-t3",
+    "connaissance_id": "maths-c3-005-table-4-6",
+    "type": "reponse",
+    "entree": "28",
+    "attendu": "refuser",
+    "note": "Confusion avec 4 × 7 = 28."
+  },
+  {
+    "id": "maths-c3-005-table-4-9-t1",
+    "connaissance_id": "maths-c3-005-table-4-9",
+    "type": "reponse",
+    "entree": "36",
+    "attendu": "accepter",
+    "note": "Valeur exacte."
+  },
+  {
+    "id": "maths-c3-005-table-4-9-t2",
+    "connaissance_id": "maths-c3-005-table-4-9",
+    "type": "reponse",
+    "entree": "32",
+    "attendu": "refuser",
+    "note": "Confusion avec 4 × 8 = 32."
+  },
+  {
+    "id": "maths-c3-005-table-4-9-t3",
+    "connaissance_id": "maths-c3-005-table-4-9",
+    "type": "reponse",
+    "entree": "40",
+    "attendu": "refuser",
+    "note": "Confusion avec 4 × 10 = 40."
+  },
+  {
+    "id": "maths-c3-005-table-5-7-t1",
+    "connaissance_id": "maths-c3-005-table-5-7",
+    "type": "reponse",
+    "entree": "35",
+    "attendu": "accepter",
+    "note": "Valeur exacte."
+  },
+  {
+    "id": "maths-c3-005-table-5-7-t2",
+    "connaissance_id": "maths-c3-005-table-5-7",
+    "type": "reponse",
+    "entree": "30",
+    "attendu": "refuser",
+    "note": "Confusion avec 5 × 6 = 30."
+  },
+  {
+    "id": "maths-c3-005-table-5-7-t3",
+    "connaissance_id": "maths-c3-005-table-5-7",
+    "type": "reponse",
+    "entree": "40",
+    "attendu": "refuser",
+    "note": "Confusion avec 5 × 8 = 40."
+  },
+  {
+    "id": "maths-c3-005-double-25-t1",
+    "connaissance_id": "maths-c3-005-double-25",
+    "type": "reponse",
+    "entree": "50",
+    "attendu": "accepter",
+    "note": "Valeur exacte."
+  },
+  {
+    "id": "maths-c3-005-double-25-t2",
+    "connaissance_id": "maths-c3-005-double-25",
+    "type": "reponse",
+    "entree": "27",
+    "attendu": "refuser",
+    "note": "Ajout de 2 au lieu de multiplier par 2."
+  },
+  {
+    "id": "maths-c3-005-double-25-t3",
+    "connaissance_id": "maths-c3-005-double-25",
+    "type": "reponse",
+    "entree": "75",
+    "attendu": "refuser",
+    "note": "Calcul du triple au lieu du double."
+  },
+  {
+    "id": "maths-c3-005-double-50-t1",
+    "connaissance_id": "maths-c3-005-double-50",
+    "type": "reponse",
+    "entree": "100",
+    "attendu": "accepter",
+    "note": "Valeur exacte."
+  },
+  {
+    "id": "maths-c3-005-double-50-t2",
+    "connaissance_id": "maths-c3-005-double-50",
+    "type": "reponse",
+    "entree": "52",
+    "attendu": "refuser",
+    "note": "Ajout de 2 au lieu de multiplier par 2."
+  },
+  {
+    "id": "maths-c3-005-double-50-t3",
+    "connaissance_id": "maths-c3-005-double-50",
+    "type": "reponse",
+    "entree": "150",
+    "attendu": "refuser",
+    "note": "Calcul du triple au lieu du double."
+  },
+  {
+    "id": "maths-c3-005-double-15-t1",
+    "connaissance_id": "maths-c3-005-double-15",
+    "type": "reponse",
+    "entree": "30",
+    "attendu": "accepter",
+    "note": "Valeur exacte."
+  },
+  {
+    "id": "maths-c3-005-double-15-t2",
+    "connaissance_id": "maths-c3-005-double-15",
+    "type": "reponse",
+    "entree": "17",
+    "attendu": "refuser",
+    "note": "Ajout de 2 au lieu de multiplier par 2."
+  },
+  {
+    "id": "maths-c3-005-double-15-t3",
+    "connaissance_id": "maths-c3-005-double-15",
+    "type": "reponse",
+    "entree": "45",
+    "attendu": "refuser",
+    "note": "Calcul du triple au lieu du double."
+  },
+  {
+    "id": "maths-c3-005-moitie-100-t1",
+    "connaissance_id": "maths-c3-005-moitie-100",
+    "type": "reponse",
+    "entree": "50",
+    "attendu": "accepter",
+    "note": "Valeur exacte."
+  },
+  {
+    "id": "maths-c3-005-moitie-100-t2",
+    "connaissance_id": "maths-c3-005-moitie-100",
+    "type": "reponse",
+    "entree": "200",
+    "attendu": "refuser",
+    "note": "Calcul du double au lieu de partager en deux."
+  },
+  {
+    "id": "maths-c3-005-moitie-100-t3",
+    "connaissance_id": "maths-c3-005-moitie-100",
+    "type": "reponse",
+    "entree": "98",
+    "attendu": "refuser",
+    "note": "Soustraction de 2 au lieu de diviser par 2."
+  },
+  {
+    "id": "maths-c3-005-moitie-50-t1",
+    "connaissance_id": "maths-c3-005-moitie-50",
+    "type": "reponse",
+    "entree": "25",
+    "attendu": "accepter",
+    "note": "Valeur exacte."
+  },
+  {
+    "id": "maths-c3-005-moitie-50-t2",
+    "connaissance_id": "maths-c3-005-moitie-50",
+    "type": "reponse",
+    "entree": "100",
+    "attendu": "refuser",
+    "note": "Calcul du double au lieu de partager en deux."
+  },
+  {
+    "id": "maths-c3-005-moitie-50-t3",
+    "connaissance_id": "maths-c3-005-moitie-50",
+    "type": "reponse",
+    "entree": "48",
+    "attendu": "refuser",
+    "note": "Soustraction de 2 au lieu de diviser par 2."
+  },
+  {
+    "id": "maths-c3-005-moitie-30-t1",
+    "connaissance_id": "maths-c3-005-moitie-30",
+    "type": "reponse",
+    "entree": "15",
+    "attendu": "accepter",
+    "note": "Valeur exacte."
+  },
+  {
+    "id": "maths-c3-005-moitie-30-t2",
+    "connaissance_id": "maths-c3-005-moitie-30",
+    "type": "reponse",
+    "entree": "60",
+    "attendu": "refuser",
+    "note": "Calcul du double au lieu de partager en deux."
+  },
+  {
+    "id": "maths-c3-005-moitie-30-t3",
+    "connaissance_id": "maths-c3-005-moitie-30",
+    "type": "reponse",
+    "entree": "28",
+    "attendu": "refuser",
+    "note": "Soustraction de 2 au lieu de diviser par 2."
+  },
+  {
+    "id": "maths-c3-005-10-fois-10-t1",
+    "connaissance_id": "maths-c3-005-10-fois-10",
+    "type": "reponse",
+    "entree": "100",
+    "attendu": "accepter",
+    "note": "Valeur exacte."
+  },
+  {
+    "id": "maths-c3-005-10-fois-10-t2",
+    "connaissance_id": "maths-c3-005-10-fois-10",
+    "type": "reponse",
+    "entree": "20",
+    "attendu": "refuser",
+    "note": "Addition de 10 et 10 au lieu de leur multiplication."
+  },
+  {
+    "id": "maths-c3-005-10-fois-10-t3",
+    "connaissance_id": "maths-c3-005-10-fois-10",
+    "type": "reponse",
+    "entree": "10",
+    "attendu": "refuser",
+    "note": "Oubli du facteur 10."
+  },
+  {
+    "id": "maths-c3-005-25-fois-4-t1",
+    "connaissance_id": "maths-c3-005-25-fois-4",
+    "type": "reponse",
+    "entree": "100",
+    "attendu": "accepter",
+    "note": "Valeur exacte."
+  },
+  {
+    "id": "maths-c3-005-25-fois-4-t2",
+    "connaissance_id": "maths-c3-005-25-fois-4",
+    "type": "reponse",
+    "entree": "75",
+    "attendu": "refuser",
+    "note": "Trois groupes de 25 au lieu de quatre."
+  },
+  {
+    "id": "maths-c3-005-25-fois-4-t3",
+    "connaissance_id": "maths-c3-005-25-fois-4",
+    "type": "reponse",
+    "entree": "50",
+    "attendu": "refuser",
+    "note": "Deux groupes de 25 au lieu de quatre."
+  },
+  {
+    "id": "maths-c3-005-100-div-4-t1",
+    "connaissance_id": "maths-c3-005-100-div-4",
+    "type": "reponse",
+    "entree": "25",
+    "attendu": "accepter",
+    "note": "Valeur exacte."
+  },
+  {
+    "id": "maths-c3-005-100-div-4-t2",
+    "connaissance_id": "maths-c3-005-100-div-4",
+    "type": "reponse",
+    "entree": "50",
+    "attendu": "refuser",
+    "note": "Partage en deux parts au lieu de quatre."
+  },
+  {
+    "id": "maths-c3-005-100-div-4-t3",
+    "connaissance_id": "maths-c3-005-100-div-4",
+    "type": "reponse",
+    "entree": "20",
+    "attendu": "refuser",
+    "note": "Confusion avec 100 ÷ 5 = 20."
+  },
+  {
+    "id": "maths-c3-005-1000-div-10-t1",
+    "connaissance_id": "maths-c3-005-1000-div-10",
+    "type": "reponse",
+    "entree": "100",
+    "attendu": "accepter",
+    "note": "Valeur exacte."
+  },
+  {
+    "id": "maths-c3-005-1000-div-10-t2",
+    "connaissance_id": "maths-c3-005-1000-div-10",
+    "type": "reponse",
+    "entree": "10",
+    "attendu": "refuser",
+    "note": "Division par 100 au lieu de 10."
+  },
+  {
+    "id": "maths-c3-005-1000-div-10-t3",
+    "connaissance_id": "maths-c3-005-1000-div-10",
+    "type": "reponse",
+    "entree": "1000",
+    "attendu": "refuser",
+    "note": "Le nombre reste inchangé : division oubliée."
+  },
+  {
+    "id": "maths-c3-005-100-div-10-t1",
+    "connaissance_id": "maths-c3-005-100-div-10",
+    "type": "reponse",
+    "entree": "10",
+    "attendu": "accepter",
+    "note": "Valeur exacte."
+  },
+  {
+    "id": "maths-c3-005-100-div-10-t2",
+    "connaissance_id": "maths-c3-005-100-div-10",
+    "type": "reponse",
+    "entree": "1",
+    "attendu": "refuser",
+    "note": "Division par 100 au lieu de 10."
+  },
+  {
+    "id": "maths-c3-005-100-div-10-t3",
+    "connaissance_id": "maths-c3-005-100-div-10",
+    "type": "reponse",
+    "entree": "1000",
+    "attendu": "refuser",
+    "note": "Multiplication par 10 au lieu de division."
+  },
+  {
+    "id": "maths-c3-005-50-fois-2-t1",
+    "connaissance_id": "maths-c3-005-50-fois-2",
+    "type": "reponse",
+    "entree": "100",
+    "attendu": "accepter",
+    "note": "Valeur exacte."
+  },
+  {
+    "id": "maths-c3-005-50-fois-2-t2",
+    "connaissance_id": "maths-c3-005-50-fois-2",
+    "type": "reponse",
+    "entree": "52",
+    "attendu": "refuser",
+    "note": "Addition de 2 au lieu de doubler 50."
+  },
+  {
+    "id": "maths-c3-005-50-fois-2-t3",
+    "connaissance_id": "maths-c3-005-50-fois-2",
+    "type": "reponse",
+    "entree": "25",
+    "attendu": "refuser",
+    "note": "Calcul de la moitié de 50 au lieu du double."
+  },
+  {
+    "id": "maths-c3-005-diametre-facteur-t1",
+    "connaissance_id": "maths-c3-005-diametre-facteur",
+    "type": "reponse",
+    "entree": "2",
+    "attendu": "accepter",
+    "note": "Valeur exacte."
+  },
+  {
+    "id": "maths-c3-005-diametre-facteur-t2",
+    "connaissance_id": "maths-c3-005-diametre-facteur",
+    "type": "reponse",
+    "entree": "1",
+    "attendu": "refuser",
+    "note": "Confusion entre diamètre et rayon de même cercle."
+  },
+  {
+    "id": "maths-c3-005-diametre-facteur-t3",
+    "connaissance_id": "maths-c3-005-diametre-facteur",
+    "type": "reponse",
+    "entree": "3",
+    "attendu": "refuser",
+    "note": "Trois rayons au lieu de deux."
+  },
+  {
+    "id": "maths-c3-005-rayon3-diametre-t1",
+    "connaissance_id": "maths-c3-005-rayon3-diametre",
+    "type": "reponse",
+    "entree": "6",
+    "attendu": "accepter",
+    "note": "Valeur exacte."
+  },
+  {
+    "id": "maths-c3-005-rayon3-diametre-t2",
+    "connaissance_id": "maths-c3-005-rayon3-diametre",
+    "type": "reponse",
+    "entree": "3",
+    "attendu": "refuser",
+    "note": "Le rayon est donné à la place du diamètre."
+  },
+  {
+    "id": "maths-c3-005-rayon3-diametre-t3",
+    "connaissance_id": "maths-c3-005-rayon3-diametre",
+    "type": "reponse",
+    "entree": "9",
+    "attendu": "refuser",
+    "note": "Multiplication du rayon par 3 au lieu de 2."
+  },
+  {
+    "id": "maths-c3-005-rayon3-diametre-t4",
+    "connaissance_id": "maths-c3-005-rayon3-diametre",
+    "type": "reponse",
+    "entree": "6 cm",
+    "attendu": "accepter",
+    "note": "Unité attendue."
+  },
+  {
+    "id": "maths-c3-005-rayon3-diametre-t5",
+    "connaissance_id": "maths-c3-005-rayon3-diametre",
+    "type": "reponse",
+    "entree": "6 m",
+    "attendu": "refuser",
+    "note": "Unité différente de celle demandée."
+  },
+  {
+    "id": "maths-c3-005-diametre10-rayon-t1",
+    "connaissance_id": "maths-c3-005-diametre10-rayon",
+    "type": "reponse",
+    "entree": "5",
+    "attendu": "accepter",
+    "note": "Valeur exacte."
+  },
+  {
+    "id": "maths-c3-005-diametre10-rayon-t2",
+    "connaissance_id": "maths-c3-005-diametre10-rayon",
+    "type": "reponse",
+    "entree": "10",
+    "attendu": "refuser",
+    "note": "Le diamètre est donné à la place du rayon."
+  },
+  {
+    "id": "maths-c3-005-diametre10-rayon-t3",
+    "connaissance_id": "maths-c3-005-diametre10-rayon",
+    "type": "reponse",
+    "entree": "20",
+    "attendu": "refuser",
+    "note": "Multiplication par 2 au lieu de division par 2."
+  },
+  {
+    "id": "maths-c3-005-diametre10-rayon-t4",
+    "connaissance_id": "maths-c3-005-diametre10-rayon",
+    "type": "reponse",
+    "entree": "5 cm",
+    "attendu": "accepter",
+    "note": "Unité attendue."
+  },
+  {
+    "id": "maths-c3-005-diametre10-rayon-t5",
+    "connaissance_id": "maths-c3-005-diametre10-rayon",
+    "type": "reponse",
+    "entree": "5 m",
+    "attendu": "refuser",
+    "note": "Unité différente de celle demandée."
+  },
+  {
+    "id": "maths-c3-005-angle-plein-t1",
+    "connaissance_id": "maths-c3-005-angle-plein",
+    "type": "reponse",
+    "entree": "360",
+    "attendu": "accepter",
+    "note": "Valeur exacte."
+  },
+  {
+    "id": "maths-c3-005-angle-plein-t2",
+    "connaissance_id": "maths-c3-005-angle-plein",
+    "type": "reponse",
+    "entree": "180",
+    "attendu": "refuser",
+    "note": "Confusion avec un angle plat, qui mesure 180°."
+  },
+  {
+    "id": "maths-c3-005-angle-plein-t3",
+    "connaissance_id": "maths-c3-005-angle-plein",
+    "type": "reponse",
+    "entree": "90",
+    "attendu": "refuser",
+    "note": "Confusion avec un angle droit, qui mesure 90°."
+  },
+  {
+    "id": "maths-c3-005-angle-plein-t4",
+    "connaissance_id": "maths-c3-005-angle-plein",
+    "type": "reponse",
+    "entree": "360 °",
+    "attendu": "accepter",
+    "note": "Unité attendue."
+  },
+  {
+    "id": "maths-c3-005-angle-plein-t5",
+    "connaissance_id": "maths-c3-005-angle-plein",
+    "type": "reponse",
+    "entree": "360 cm",
+    "attendu": "refuser",
+    "note": "Unité différente de celle demandée."
+  },
+  {
+    "id": "maths-c3-005-demi-tour-t1",
+    "connaissance_id": "maths-c3-005-demi-tour",
+    "type": "reponse",
+    "entree": "180",
+    "attendu": "accepter",
+    "note": "Valeur exacte."
+  },
+  {
+    "id": "maths-c3-005-demi-tour-t2",
+    "connaissance_id": "maths-c3-005-demi-tour",
+    "type": "reponse",
+    "entree": "360",
+    "attendu": "refuser",
+    "note": "Un tour complet au lieu d’un demi-tour."
+  },
+  {
+    "id": "maths-c3-005-demi-tour-t3",
+    "connaissance_id": "maths-c3-005-demi-tour",
+    "type": "reponse",
+    "entree": "90",
+    "attendu": "refuser",
+    "note": "Un quart de tour au lieu d’un demi-tour."
+  },
+  {
+    "id": "maths-c3-005-demi-tour-t4",
+    "connaissance_id": "maths-c3-005-demi-tour",
+    "type": "reponse",
+    "entree": "180 °",
+    "attendu": "accepter",
+    "note": "Unité attendue."
+  },
+  {
+    "id": "maths-c3-005-demi-tour-t5",
+    "connaissance_id": "maths-c3-005-demi-tour",
+    "type": "reponse",
+    "entree": "180 cm",
+    "attendu": "refuser",
+    "note": "Unité différente de celle demandée."
+  },
+  {
+    "id": "maths-c3-005-quart-tour-t1",
+    "connaissance_id": "maths-c3-005-quart-tour",
+    "type": "reponse",
+    "entree": "90",
+    "attendu": "accepter",
+    "note": "Valeur exacte."
+  },
+  {
+    "id": "maths-c3-005-quart-tour-t2",
+    "connaissance_id": "maths-c3-005-quart-tour",
+    "type": "reponse",
+    "entree": "180",
+    "attendu": "refuser",
+    "note": "Un demi-tour au lieu d’un quart de tour."
+  },
+  {
+    "id": "maths-c3-005-quart-tour-t3",
+    "connaissance_id": "maths-c3-005-quart-tour",
+    "type": "reponse",
+    "entree": "45",
+    "attendu": "refuser",
+    "note": "Un huitième de tour au lieu d’un quart de tour."
+  },
+  {
+    "id": "maths-c3-005-quart-tour-t4",
+    "connaissance_id": "maths-c3-005-quart-tour",
+    "type": "reponse",
+    "entree": "90 °",
+    "attendu": "accepter",
+    "note": "Unité attendue."
+  },
+  {
+    "id": "maths-c3-005-quart-tour-t5",
+    "connaissance_id": "maths-c3-005-quart-tour",
+    "type": "reponse",
+    "entree": "90 cm",
+    "attendu": "refuser",
+    "note": "Unité différente de celle demandée."
+  }
+]

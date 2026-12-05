@@ -439,7 +439,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
       .replace(/\bune?\b/g, '1')                                                                         // « une heure » = « 1 h »
       .replace(/(\d+(?:\.\d+)?)\s*([×x*+])\s*(\d+(?:\.\d+)?)/g, (m, a, o, b) => ' ' + [a, b].sort((p, q) => p - q).join(o === '+' ? 'plus' : 'fois') + ' ')   // 6 × 7 : un seul mot, ≠ 6 + 7, = 7 × 6
       .replace(/(\d+(?:\.\d+)?)\s*([-−÷])\s*(\d+(?:\.\d+)?)/g, (m, a, o, b) => ' ' + a + (o === '÷' ? 'divise' : 'moins') + b + ' ')
-      .replace(/(\d)\s*([a-z]{1,3}[23]?)\b/g, '$1$2');   // « 1 m » = un seul mot : 1 m → cm n'est pas 1 cm → m
+      .replace(/(\d)\s*((?:[mcdk]?m|dam|hm|[mcdk]?g|t|[mcdh]?l|s|min|h|j|an|ha)[23]?)\b/g, '$1$2');   // « 1 m » = un seul mot : 1 m → cm n'est pas 1 cm → m
     const STOP = new Set('un une le la les l d de des du a au aux en et est sont son sa ses correspond correspondent vaut valent dans par pour que qui quel quelle quels combien mesure si degre degres equivaut equivalent couvre'.split(' '));
     const toks = s => sans(s).split(/[^a-z0-9.]+/).map(x => x.replace(/^\.+|\.+$/g, '')).filter(x => x && !STOP.has(x)).map(x => x.length > 3 && /^[a-z]+[sx]$/.test(x) ? x.slice(0, -1) : x);   // côtés = côté
     // réponse comparée sans article ni espaces ; un nombre suivi d'une unité (« 10 cm ») vaut son nombre
@@ -449,7 +449,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     const lignes = String(quiz).split(/\r?\n/);
     const mat = String(((lignes.find(l => /^\s*T\s*\|/i.test(l)) || '').split('|')[3]) || '').trim().toLowerCase();
     const faits = ref.faits.filter(f => !mat || f.matiere === mat).map(f => {
-      const sansRep = [String(f.reponse), String(f.reponse).replace('.', ',')].reduce(ote, String(f.fait).replace(/^\s*une?\s+(?=[a-zà-ÿ]{4,})/i, ''));   // « Un hexagone… » : article, pas un nombre   // « 100 cm » : on ôte la réponse avant de lier nombre et unité
+      const sansRep = Array.from(new Set([String(f.reponse), String(f.reponse).replace('.', ',')])).reduce(ote, String(f.fait).replace(/^\s*une?\s+(?=[a-zà-ÿ]{4,})/i, ''));   // « Un hexagone… » : article, pas un nombre   // « 100 cm » : on ôte la réponse avant de lier nombre et unité
       const r = new Set(toks(f.reponse)), anc = Array.from(new Set(toks(sansRep).filter(x => !r.has(x))));
       return { f, court: anc.filter(x => x.length <= 3 || /\d/.test(x)), long: anc.filter(x => x.length > 3 && !/\d/.test(x)), bonnes: [f.reponse].concat(f.variantes || []).map(net), faux: (f.confusions || []).map(net) };
     });

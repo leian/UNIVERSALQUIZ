@@ -853,6 +853,15 @@ try {
     'Q|Combien de minutes dans 4 h ?|240|25'].join('\n'), ref).map(x => x.i + ':' + x.motifs[0].replace(/^.*« |\.? ».*$/g, '')), REF4);
   ok(ref4.join('|') === '1:Un rectangle a 4 angles droits|3:Une pyramide à base carrée a 5 faces|5:1/4 h correspond à 15 min|6:3/4 h correspond à 45 min',
     'référentiel : fait le plus proche cité (rectangle, pas triangle rectangle), carré ≠ pyramide à base carrée, quart d\'heure = 1/4 h, 1/4 h ≠ 3/4 h ≠ 4 h ; bonnes réponses non signalées — ' + JSON.stringify(ref4));
+  // référentiel : double / moitié (nombre suivi d'un mot ordinaire non lié), division dont la réponse égale le diviseur
+  const REF5 = { faits: [
+    { id: 'd', matiere: 'maths', fait: 'Le double de 25 est 50.', reponse: '50', variantes: [], confusions: ['75', '52'] },
+    { id: 'm', matiere: 'maths', fait: 'La moitié de 50 est 25.', reponse: '25', variantes: [], confusions: ['100', '52'] },
+    { id: 'v', matiere: 'maths', fait: '100 ÷ 10 = 10.', reponse: '10', variantes: [], confusions: ['1', '1000'] }] };
+  const ref5 = await page.evaluate(ref => window.__referentiel.ecarts(['T|Calcul|x|maths|🔢|➗',
+    'Q|Quel est le double de 25 ?|75|50', 'Q|Quel est le double de 25 ?|50|75', 'Q|Quelle est la moitié de 50 ?|100|25', 'Q|Quelle est la moitié de 50 ?|25|100',
+    'Q|Combien font 100 ÷ 10 ?|1|10', 'Q|Combien font 100 ÷ 10 ?|10|1', 'Q|Combien font 100 ÷ 4 ?|1|25'].join('\n'), ref).map(x => x.i), REF5);
+  ok(ref5.join() === '1,3,5', 'référentiel : « 25 est » non lié comme une unité (double, moitié), 100 ÷ 10 = 10 garde son opération (réponse = diviseur), 100 ÷ 4 non confondu ; bonnes réponses non signalées — ' + JSON.stringify(ref5));
   const manque = await page.evaluate(() => window.__notionsSansQuestion('# Sujet : le futur\n# Notions : terminaisons du futur ; verbes irréguliers (être, avoir) ; I am ; le conditionnel présent\nT|Le futur|x|francais|📖|🔮\nQ|Futur : je … (chanter)|chanterai|chantrai|chanterais|Terminaison -ai.\nG|Nous [serons] contents. (être, futur)|Être est irrégulier.'));
   ok(JSON.stringify(manque) === '["le conditionnel présent"]', 'notions sans question repérées sans IA (mots-clés) ; notion sans mot de 4 lettres non jugée — ' + JSON.stringify(manque));
   // contre-vérification à l'aveugle : QCM et V/F sans la bonne réponse ; son, image, schéma non envoyés
