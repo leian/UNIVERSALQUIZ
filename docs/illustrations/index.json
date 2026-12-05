@@ -1,5 +1,5 @@
 {
- "v": 13,
+ "v": 14,
  "items": [
   {
    "id": "cellule-animale",
@@ -5071,6 +5071,629 @@
      84.0,
      47.7,
      5.5
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz (dessin original)",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "symetrie-axiale-triangle",
+   "titre": "Reconnaître une symétrie axiale",
+   "matiere": "maths",
+   "classes": [
+    "CM2",
+    "6e",
+    "5e"
+   ],
+   "mots": [
+    "symétrie axiale",
+    "axe de symétrie",
+    "triangle",
+    "image",
+    "point symétrique"
+   ],
+   "image": "symetrie-axiale-triangle.webp",
+   "w": 1000,
+   "h": 650,
+   "zones": [
+    [
+     "axe",
+     "L’axe de symétrie",
+     "Les deux figures se superposent si on replie le dessin le long de cette droite.",
+     50.0,
+     60.6,
+     4.7
+    ],
+    [
+     "initial",
+     "Le triangle de départ",
+     "Ses sommets servent à construire les sommets correspondants de l’autre triangle.",
+     27.6,
+     50.6,
+     4.6
+    ],
+    [
+     "image",
+     "Le triangle image",
+     "Ses côtés et ses angles ont les mêmes mesures que ceux du triangle de départ.",
+     72.4,
+     50.6,
+     4.6
+    ],
+    [
+     "point",
+     "Le point marqué de départ",
+     "Il est à la même distance de l’axe que son image.",
+     26.0,
+     33.1,
+     3.8
+    ],
+    [
+     "point-image",
+     "Le point image marqué",
+     "Il se trouve sur la perpendiculaire à l’axe passant par le point marqué de départ.",
+     74.0,
+     33.1,
+     3.8
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz (dessin original)",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "angles-quatre-familles",
+   "titre": "Les quatre familles d’angles",
+   "matiere": "maths",
+   "classes": [
+    "CM1",
+    "CM2",
+    "6e"
+   ],
+   "mots": [
+    "angle aigu",
+    "angle droit",
+    "angle obtus",
+    "angle plat",
+    "géométrie"
+   ],
+   "image": "angles-quatre-familles.webp",
+   "w": 1000,
+   "h": 650,
+   "zones": [
+    [
+     "aigu",
+     "L’angle aigu",
+     "Son ouverture est plus petite que celle d’un angle droit.",
+     18.9,
+     56.3,
+     2.9
+    ],
+    [
+     "droit",
+     "L’angle droit",
+     "Ses deux côtés sont perpendiculaires.",
+     39.4,
+     53.7,
+     3.2
+    ],
+    [
+     "obtus",
+     "L’angle obtus",
+     "Son ouverture est comprise entre celle d’un angle droit et celle d’un angle plat.",
+     59.8,
+     52.3,
+     3.2
+    ],
+    [
+     "plat",
+     "L’angle plat",
+     "Ses deux côtés sont des demi-droites opposées issues du même point.",
+     80.5,
+     51.7,
+     3.5
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz (dessin original)",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "microscope-optique-elements",
+   "titre": "Les éléments d’un microscope optique",
+   "matiere": "sciences",
+   "classes": [
+    "6e",
+    "5e",
+    "4e",
+    "2nde"
+   ],
+   "mots": [
+    "microscope",
+    "oculaire",
+    "objectif",
+    "platine",
+    "mise au point",
+    "lampe"
+   ],
+   "image": "microscope-optique-elements.webp",
+   "w": 1000,
+   "h": 650,
+   "zones": [
+    [
+     "oculaire",
+     "L’oculaire",
+     "On place l’œil devant cette lentille pour observer l’image agrandie.",
+     45.0,
+     17.2,
+     3.9
+    ],
+    [
+     "objectif",
+     "L’objectif",
+     "Cette lentille située près de l’échantillon forme une image agrandie.",
+     54.0,
+     41.8,
+     3.2
+    ],
+    [
+     "platine",
+     "La platine",
+     "Elle supporte la lame qui porte la préparation à observer.",
+     39.0,
+     52.9,
+     3.2
+    ],
+    [
+     "lampe",
+     "La lampe",
+     "Elle éclaire la préparation par-dessous dans ce type de microscope.",
+     50.3,
+     59.4,
+     3.1
+    ],
+    [
+     "reglage",
+     "La vis de mise au point",
+     "Elle permet d’obtenir une image nette en ajustant la distance entre l’objectif et la préparation.",
+     68.0,
+     52.3,
+     4.8
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz (dessin original)",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "signal-sonore-periodique",
+   "titre": "Lire un signal sonore périodique",
+   "matiere": "sciences",
+   "classes": [
+    "2nde",
+    "1re"
+   ],
+   "mots": [
+    "son",
+    "signal périodique",
+    "période",
+    "amplitude",
+    "oscillation"
+   ],
+   "image": "signal-sonore-periodique.webp",
+   "w": 1000,
+   "h": 650,
+   "zones": [
+    [
+     "temps",
+     "L’axe du temps",
+     "Il permet de lire la durée écoulée au cours de l’enregistrement.",
+     90.1,
+     50.3,
+     2.7
+    ],
+    [
+     "signal",
+     "La courbe du signal",
+     "Elle représente ici une grandeur mesurée qui varie régulièrement dans le temps.",
+     57.3,
+     65.5,
+     3.5
+    ],
+    [
+     "periode",
+     "La période",
+     "Cette durée sépare deux états identiques successifs du signal qui se répète.",
+     33.3,
+     77.5,
+     3.9
+    ],
+    [
+     "amplitude",
+     "L’amplitude",
+     "Pour ce signal centré, elle correspond à l’écart maximal entre le niveau moyen et un sommet.",
+     69.0,
+     42.2,
+     3.7
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz (dessin original)",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "mitose-quatre-temps",
+   "titre": "Reconnaître les grandes étapes de la mitose",
+   "matiere": "sciences",
+   "classes": [
+    "3e",
+    "1re"
+   ],
+   "mots": [
+    "mitose",
+    "prophase",
+    "métaphase",
+    "anaphase",
+    "télophase"
+   ],
+   "image": "mitose-quatre-temps.webp",
+   "w": 1000,
+   "h": 650,
+   "zones": [
+    [
+     "prophase",
+     "La prophase",
+     "Les chromosomes se condensent et deviennent progressivement visibles au microscope.",
+     15.0,
+     50.0,
+     6.1
+    ],
+    [
+     "metaphase",
+     "La métaphase",
+     "Les chromosomes doubles s’alignent au milieu de la cellule.",
+     38.5,
+     50.0,
+     6.1
+    ],
+    [
+     "anaphase",
+     "L’anaphase",
+     "Les chromatides sœurs se séparent et migrent vers des pôles opposés.",
+     61.5,
+     50.0,
+     6.1
+    ],
+    [
+     "telophase",
+     "La télophase et la division du cytoplasme",
+     "Deux noyaux se reforment et la séparation du cytoplasme conduit à deux cellules filles.",
+     85.0,
+     42.0,
+     3.6,
+     [
+      [
+       85.0,
+       58.0,
+       3.6
+      ]
+     ]
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz (dessin original)",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "rue-profil-usages",
+   "titre": "Les espaces d’une rue aménagée",
+   "matiere": "technique",
+   "classes": [
+    "adulte",
+    "cat-C",
+    "cat-B",
+    "cat-A"
+   ],
+   "mots": [
+    "profil de rue",
+    "trottoir",
+    "piste cyclable",
+    "chaussée",
+    "bande plantée"
+   ],
+   "image": "rue-profil-usages.webp",
+   "w": 1000,
+   "h": 650,
+   "zones": [
+    [
+     "trottoir",
+     "Le trottoir",
+     "Cet espace est destiné à la circulation des piétons.",
+     14.5,
+     56.3,
+     3.2,
+     [
+      [
+       85.7,
+       56.3,
+       3.2
+      ]
+     ]
+    ],
+    [
+     "piste",
+     "La piste cyclable",
+     "Cette voie est réservée à la circulation des cycles et des autres usagers autorisés.",
+     29.0,
+     57.8,
+     3.1
+    ],
+    [
+     "chausse",
+     "La chaussée principale",
+     "Sur ce dessin, elle comprend deux voies pour la circulation des véhicules motorisés.",
+     52.0,
+     60.9,
+     2.8
+    ],
+    [
+     "plantation",
+     "La bande plantée",
+     "Elle accueille la végétation et sépare ici le trottoir de la chaussée principale.",
+     73.5,
+     57.4,
+     3.2
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz (dessin original)",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "bruit-travail-source-protection",
+   "titre": "Comprendre et limiter l’exposition au bruit",
+   "matiere": "technique",
+   "classes": [
+    "adulte",
+    "cat-C",
+    "cat-B",
+    "cat-A"
+   ],
+   "mots": [
+    "bruit",
+    "exposition sonore",
+    "protection collective",
+    "protection auditive",
+    "source sonore"
+   ],
+   "image": "bruit-travail-source-protection.webp",
+   "w": 1000,
+   "h": 650,
+   "zones": [
+    [
+     "source-bruit",
+     "La source de bruit",
+     "C’est l’équipement ou l’activité qui produit le son auquel les agents sont exposés.",
+     15.0,
+     47.7,
+     5.5
+    ],
+    [
+     "collective",
+     "La protection collective",
+     "Un écran acoustique peut réduire la transmission du bruit vers la zone de travail.",
+     39.0,
+     47.7,
+     5.5
+    ],
+    [
+     "exposition",
+     "L’exposition de l’agent",
+     "Elle dépend notamment du niveau sonore et de la durée pendant laquelle l’agent y est exposé.",
+     63.0,
+     47.7,
+     5.5
+    ],
+    [
+     "individuelle",
+     "La protection auditive individuelle",
+     "Un protecteur adapté réduit l’exposition de la personne qui le porte.",
+     85.0,
+     47.7,
+     5.5
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz (dessin original)",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "etat-territorial-et-collectivites",
+   "titre": "Distinguer l’État territorial des collectivités",
+   "matiere": "droit",
+   "classes": [
+    "adulte",
+    "cat-B",
+    "cat-A"
+   ],
+   "mots": [
+    "déconcentration",
+    "décentralisation",
+    "État",
+    "préfet",
+    "collectivités territoriales"
+   ],
+   "image": "etat-territorial-et-collectivites.webp",
+   "w": 1000,
+   "h": 650,
+   "zones": [
+    [
+     "etat",
+     "L’État central",
+     "Les autorités nationales définissent des politiques publiques mises en œuvre aussi dans les territoires.",
+     50.0,
+     21.1,
+     5.5
+    ],
+    [
+     "prefet",
+     "Le préfet",
+     "Il représente l’État dans son ressort et met en œuvre ses politiques avec les services déconcentrés.",
+     23.0,
+     66.3,
+     5.5
+    ],
+    [
+     "collectivite",
+     "La collectivité territoriale",
+     "Elle s’administre librement par un conseil élu, dans les conditions fixées par la loi.",
+     50.0,
+     66.3,
+     5.5
+    ],
+    [
+     "competences",
+     "Les compétences locales",
+     "La collectivité exerce les attributions que les textes lui reconnaissent.",
+     77.0,
+     66.3,
+     5.5
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz (dessin original)",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "service-public-gestion-locale",
+   "titre": "Deux modes de gestion d’un service public local",
+   "matiere": "droit",
+   "classes": [
+    "adulte",
+    "cat-B",
+    "cat-A"
+   ],
+   "mots": [
+    "service public local",
+    "régie",
+    "délégation de service public",
+    "concession",
+    "usagers"
+   ],
+   "image": "service-public-gestion-locale.webp",
+   "w": 1000,
+   "h": 650,
+   "zones": [
+    [
+     "autorite",
+     "La collectivité responsable",
+     "Elle organise le service et choisit, lorsque les textes le permettent, son mode de gestion.",
+     50.0,
+     23.8,
+     5.5
+    ],
+    [
+     "regie",
+     "La régie",
+     "La personne publique assure elle-même la gestion du service dans le cadre prévu pour la régie.",
+     30.0,
+     66.0,
+     5.5
+    ],
+    [
+     "delegation",
+     "La délégation de service public",
+     "Un contrat confie la gestion du service à un opérateur qui supporte un risque d’exploitation.",
+     70.0,
+     66.0,
+     5.5
+    ],
+    [
+     "usagers",
+     "Les usagers",
+     "Ce sont les personnes qui utilisent le service, quel que soit le mode de gestion retenu.",
+     50.0,
+     66.0,
+     5.5
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz (dessin original)",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "reseau-unitaire-deversoir-principe",
+   "titre": "Le déversoir d’orage d’un réseau unitaire",
+   "matiere": "technique",
+   "classes": [
+    "adulte",
+    "cat-C",
+    "cat-B",
+    "cat-A"
+   ],
+   "mots": [
+    "assainissement",
+    "réseau unitaire",
+    "déversoir d’orage",
+    "seuil de surverse",
+    "exutoire"
+   ],
+   "image": "reseau-unitaire-deversoir-principe.webp",
+   "w": 1000,
+   "h": 650,
+   "zones": [
+    [
+     "amont",
+     "La conduite d’arrivée",
+     "Elle reçoit ici les eaux usées et les eaux pluviales collectées par le même réseau.",
+     23.0,
+     53.8,
+     4.2
+    ],
+    [
+     "seuil",
+     "Le seuil de surverse",
+     "Lorsque le niveau d’eau le dépasse, une partie du débit emprunte la dérivation.",
+     56.4,
+     52.5,
+     2.8
+    ],
+    [
+     "station",
+     "La conduite vers le traitement",
+     "Elle achemine une part du débit vers l’aval du réseau, en direction du traitement.",
+     74.5,
+     82.9,
+     3.0
+    ],
+    [
+     "derivation",
+     "La conduite de déversement",
+     "Elle évacue le débit qui franchit le seuil vers l’exutoire du déversoir.",
+     74.5,
+     47.7,
+     3.1
     ]
    ],
    "credit": {

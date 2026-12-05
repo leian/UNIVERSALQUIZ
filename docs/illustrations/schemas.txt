@@ -75,3 +75,13 @@ giratoire-amenagement [adulte, cat-C, cat-B, cat-A] : ilot, anneau, entree, sort
 erp-cheminement-acces [adulte, cat-C, cat-B, cat-A] : cheminement, rampe, main-courante, palier, porte
 loi-etapes-ordinaires [adulte, cat-B, cat-A] : initiative, parlement, promulgation, publication
 archives-collectivite-cycle [adulte, cat-C, cat-B, cat-A] : production, conservation, archives, consultation
+symetrie-axiale-triangle [CM2, 6e, 5e] : axe, initial, image, point, point-image
+angles-quatre-familles [CM1, CM2, 6e] : aigu, droit, obtus, plat
+microscope-optique-elements [6e, 5e, 4e, 2nde] : oculaire, objectif, platine, lampe, reglage
+signal-sonore-periodique [2nde, 1re] : temps, signal, periode, amplitude
+mitose-quatre-temps [3e, 1re] : prophase, metaphase, anaphase, telophase
+rue-profil-usages [adulte, cat-C, cat-B, cat-A] : trottoir, piste, chausse, plantation
+bruit-travail-source-protection [adulte, cat-C, cat-B, cat-A] : source-bruit, collective, exposition, individuelle
+etat-territorial-et-collectivites [adulte, cat-B, cat-A] : etat, prefet, collectivite, competences
+service-public-gestion-locale [adulte, cat-B, cat-A] : autorite, regie, delegation, usagers
+reseau-unitaire-deversoir-principe [adulte, cat-C, cat-B, cat-A] : amont, seuil, station, derivation
