@@ -433,6 +433,8 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     const sans = s => String(s == null ? '' : s).toLowerCase().replace(/²/g, '2').replace(/³/g, '3').replace(/°/g, ' degres ').replace(/œ/g, 'oe').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
       .replace(/(\d)[ \u00a0\u202f](?=\d{3}(?!\d))/g, '$1')                                        // 1 000 000 = 1000000
       .replace(/(\d),(\d)/g, '$1.$2')
+      .replace(/\btrois[ -]quarts? d.heure\b/g, '3/4 h').replace(/\bquart d.heure\b/g, '1/4 h').replace(/\bdemi-?heure\b/g, '1/2 h').replace(/\b(?:une?|1)\s+(?=1\/[24] h)/g, '')
+      .replace(/(\d+)\s*\/\s*(\d+)/g, '$1sur$2')                                                   // 1/4 h : un seul mot (≠ 4 h, ≠ 3/4 h)
       .replace(/\bheures?\b/g, 'h').replace(/\bminutes?\b/g, 'min').replace(/\bsecondes?\b/g, 's').replace(/\bjours?\b/g, 'j').replace(/\b(?:annees?|ans?)\b/g, 'an').replace(/\bsemaines\b/g, 'semaine')
       .replace(/\bune?\b/g, '1')                                                                         // « une heure » = « 1 h »
       .replace(/(\d+(?:\.\d+)?)\s*([×x*+])\s*(\d+(?:\.\d+)?)/g, (m, a, o, b) => ' ' + [a, b].sort((p, q) => p - q).join(o === '+' ? 'plus' : 'fois') + ' ')   // 6 × 7 : un seul mot, ≠ 6 + 7, = 7 × 6
@@ -459,11 +461,17 @@ V|La lave est de la roche fondue.|V|…</pre></div>
       const t = m[1].toUpperCase(), ch = m[2].split('|').map(c => c.trim()).filter(c => !/^[a-z]+\s*=/i.test(c) || /^\d/.test(c));
       const q = ch[0] || '', bonne = t === 'S' ? String(ch[1] || '').split(';')[0] : ch[1] || '';
       const T = new Set(toks(q).flatMap(x => { const n = x.match(/^(\d[\d./]*)([a-z]+)$/); return n ? [x, n[1], n[2]] : [x]; }));   // « 1000cm » vaut aussi « 1000 » et « cm »
+      const cand = [];
       faits.forEach(x => {
         const n = x.court.length + x.long.length; if (n < 2 && !x.court.some(y => /\d(?:fois|plus|moins|divise)\d/.test(y))) return;   // un seul mot : seulement une opération (6fois7)
         // vrai/faux, ou fait de 3 mots au plus : tous ses mots ; sinon les 2/3
         const lus = x.long.filter(y => T.has(y)).length;
         if (!x.court.every(y => T.has(y)) || !x.long.every(y => vus[y] > 1 || T.has(y)) || lus < (t === 'V' || x.long.length <= 3 ? x.long.length : Math.ceil(x.long.length * 2 / 3))) return;
+        cand.push({ x, manque: x.long.length - lus });
+      });
+      // plusieurs faits possibles (« rectangle » / « triangle rectangle ») : seulement ceux dont il manque le moins de mots
+      const mini = Math.min(...cand.map(c => c.manque));
+      cand.filter(c => c.manque === mini).forEach(({ x }) => {
         let contraire = false;
         if (t === 'V') {                    // énoncé qui affirme une confusion (V) ou nie le fait (F)
           const v = /^v/i.test(bonne), dit = c => toks(c).length && toks(c).every(y => T.has(y));

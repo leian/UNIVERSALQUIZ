@@ -1,0 +1,932 @@
+[
+  {
+    "id": "maths-c3-table-4-8",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CE1",
+      "CE2",
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "tables-multiplication",
+    "notion": "Tables de multiplication",
+    "fait": "4 × 8 = 32.",
+    "contexte": "Calculer 4 × 8, ou 8 × 4.",
+    "exceptions": [],
+    "reponse": "32",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "28",
+        "raison": "Confusion avec 4 × 7 = 28."
+      },
+      {
+        "texte": "36",
+        "raison": "Confusion avec 4 × 9 = 36."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c2-2024",
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-table-6-6",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CE1",
+      "CE2",
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "tables-multiplication",
+    "notion": "Tables de multiplication",
+    "fait": "6 × 6 = 36.",
+    "contexte": "Calculer 6 × 6, ou 6 × 6.",
+    "exceptions": [],
+    "reponse": "36",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "30",
+        "raison": "Un groupe de 6 a été oublié : 6 × 5 = 30."
+      },
+      {
+        "texte": "42",
+        "raison": "Un groupe de 6 a été ajouté : 6 × 7 = 42."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c2-2024",
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-table-8-8",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CE1",
+      "CE2",
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "tables-multiplication",
+    "notion": "Tables de multiplication",
+    "fait": "8 × 8 = 64.",
+    "contexte": "Calculer 8 × 8, ou 8 × 8.",
+    "exceptions": [],
+    "reponse": "64",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "56",
+        "raison": "Confusion avec 7 × 8 = 56."
+      },
+      {
+        "texte": "72",
+        "raison": "Confusion avec 9 × 8 = 72."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c2-2024",
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-table-9-7",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CE1",
+      "CE2",
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "tables-multiplication",
+    "notion": "Tables de multiplication",
+    "fait": "9 × 7 = 63.",
+    "contexte": "Calculer 9 × 7, ou 7 × 9.",
+    "exceptions": [],
+    "reponse": "63",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "54",
+        "raison": "Confusion avec 9 × 6 = 54."
+      },
+      {
+        "texte": "72",
+        "raison": "Confusion avec 9 × 8 = 72."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c2-2024",
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-table-9-9",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CE1",
+      "CE2",
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "tables-multiplication",
+    "notion": "Tables de multiplication",
+    "fait": "9 × 9 = 81.",
+    "contexte": "Calculer 9 × 9, ou 9 × 9.",
+    "exceptions": [],
+    "reponse": "81",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "72",
+        "raison": "Un groupe de 9 manque : 9 × 8 = 72."
+      },
+      {
+        "texte": "90",
+        "raison": "Un groupe de 9 en trop : 9 × 10 = 90."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c2-2024",
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-table-7-4",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CE1",
+      "CE2",
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "tables-multiplication",
+    "notion": "Tables de multiplication",
+    "fait": "7 × 4 = 28.",
+    "contexte": "Calculer 7 × 4, ou 4 × 7.",
+    "exceptions": [],
+    "reponse": "28",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "21",
+        "raison": "Confusion avec 7 × 3 = 21."
+      },
+      {
+        "texte": "35",
+        "raison": "Confusion avec 7 × 5 = 35."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c2-2024",
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-quart-h-min",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CE1",
+      "CE2",
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "durees",
+    "notion": "Durées et conversions",
+    "fait": "1/4 h correspond à 15 min.",
+    "contexte": "Convertir une durée de 1/4 h en minutes. Donner le nombre de minutes.",
+    "exceptions": [],
+    "reponse": "15",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "25",
+        "raison": "Division de 100 par 4 au lieu de 60 par 4."
+      },
+      {
+        "texte": "4",
+        "raison": "Le dénominateur est pris pour le nombre de minutes."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c2-2024",
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique",
+    "unite": "min"
+  },
+  {
+    "id": "maths-c3-demi-h-min",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CE1",
+      "CE2",
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "durees",
+    "notion": "Durées et conversions",
+    "fait": "1/2 h correspond à 30 min.",
+    "contexte": "Convertir une durée de 1/2 h en minutes. Donner le nombre de minutes.",
+    "exceptions": [],
+    "reponse": "30",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "50",
+        "raison": "La moitié de 100 est utilisée au lieu de la moitié de 60."
+      },
+      {
+        "texte": "15",
+        "raison": "Confusion avec un quart d’heure."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c2-2024",
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique",
+    "unite": "min"
+  },
+  {
+    "id": "maths-c3-trois-quarts-h-min",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CE1",
+      "CE2",
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "durees",
+    "notion": "Durées et conversions",
+    "fait": "3/4 h correspond à 45 min.",
+    "contexte": "Convertir une durée de 3/4 h en minutes. Donner le nombre de minutes.",
+    "exceptions": [],
+    "reponse": "45",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "75",
+        "raison": "Trois quarts de 100 au lieu de trois quarts de 60."
+      },
+      {
+        "texte": "15",
+        "raison": "Un seul quart d’heure est compté au lieu de trois."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c2-2024",
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique",
+    "unite": "min"
+  },
+  {
+    "id": "maths-c3-h30-min",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CE1",
+      "CE2",
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "durees",
+    "notion": "Durées et conversions",
+    "fait": "1 h 30 min correspond à 90 min.",
+    "contexte": "Convertir une durée de 1 h 30 min en minutes. Donner le nombre de minutes.",
+    "exceptions": [],
+    "reponse": "90",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "130",
+        "raison": "Les heures sont traitées comme des centaines de minutes."
+      },
+      {
+        "texte": "60",
+        "raison": "La demi-heure supplémentaire est oubliée."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c2-2024",
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique",
+    "unite": "min"
+  },
+  {
+    "id": "maths-c3-2h-min",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CE1",
+      "CE2",
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "durees",
+    "notion": "Durées et conversions",
+    "fait": "2 h correspond à 120 min.",
+    "contexte": "Convertir une durée de 2 h en minutes. Donner le nombre de minutes.",
+    "exceptions": [],
+    "reponse": "120",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "200",
+        "raison": "Une heure est prise pour 100 minutes."
+      },
+      {
+        "texte": "60",
+        "raison": "Une seule heure est comptée."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c2-2024",
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique",
+    "unite": "min"
+  },
+  {
+    "id": "maths-c3-jour-min",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "durees",
+    "notion": "Durées et conversions",
+    "fait": "1 j correspond à 1440 min.",
+    "contexte": "Convertir une durée de 1 j en minutes. Donner le nombre de minutes.",
+    "exceptions": [
+      "Jour conventionnel de 24 heures, sans changement d’heure civile."
+    ],
+    "reponse": "1440",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "2400",
+        "raison": "24 heures sont multipliées par 100 au lieu de 60."
+      },
+      {
+        "texte": "24",
+        "raison": "Le nombre d’heures est donné au lieu du nombre de minutes."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique",
+    "unite": "min"
+  },
+  {
+    "id": "maths-c3-pave-faces",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CE2",
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "polygones-solides",
+    "notion": "Polygones et solides",
+    "fait": "Un pavé droit a 6 faces.",
+    "contexte": "Combien de faces au total possède un pavé droit ? Compter aussi les éléments cachés.",
+    "exceptions": [],
+    "reponse": "6",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "4",
+        "raison": "Seules les quatre faces latérales sont comptées."
+      },
+      {
+        "texte": "12",
+        "raison": "Les arêtes sont comptées à la place des faces."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "comprendre"
+    ],
+    "source_ids": [
+      "bo-maths-c2-2024",
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-pave-aretes",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CE2",
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "polygones-solides",
+    "notion": "Polygones et solides",
+    "fait": "Un pavé droit a 12 arêtes.",
+    "contexte": "Combien de arêtes au total possède un pavé droit ? Compter aussi les éléments cachés.",
+    "exceptions": [],
+    "reponse": "12",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "8",
+        "raison": "Seuls les deux contours de quatre arêtes sont comptés, sans les quatre arêtes qui les relient."
+      },
+      {
+        "texte": "6",
+        "raison": "Les faces sont comptées au lieu des arêtes."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "comprendre"
+    ],
+    "source_ids": [
+      "bo-maths-c2-2024",
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-pave-sommets",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CE2",
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "polygones-solides",
+    "notion": "Polygones et solides",
+    "fait": "Un pavé droit a 8 sommets.",
+    "contexte": "Combien de sommets au total possède un pavé droit ? Compter aussi les éléments cachés.",
+    "exceptions": [],
+    "reponse": "8",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "4",
+        "raison": "Seuls les sommets d’une face sont comptés."
+      },
+      {
+        "texte": "12",
+        "raison": "Les arêtes sont comptées au lieu des sommets."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "comprendre"
+    ],
+    "source_ids": [
+      "bo-maths-c2-2024",
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-pyramide-carree-faces",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CE2",
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "polygones-solides",
+    "notion": "Polygones et solides",
+    "fait": "Une pyramide à base carrée a 5 faces.",
+    "contexte": "Combien de faces au total possède une pyramide à base carrée ? Compter aussi les éléments cachés.",
+    "exceptions": [],
+    "reponse": "5",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "4",
+        "raison": "La base carrée est oubliée : seules les faces triangulaires sont comptées."
+      },
+      {
+        "texte": "6",
+        "raison": "Confusion avec les six faces du pavé droit."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "comprendre"
+    ],
+    "source_ids": [
+      "bo-maths-c2-2024",
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-pyramide-carree-aretes",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CE2",
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "polygones-solides",
+    "notion": "Polygones et solides",
+    "fait": "Une pyramide à base carrée a 8 arêtes.",
+    "contexte": "Combien de arêtes au total possède une pyramide à base carrée ? Compter aussi les éléments cachés.",
+    "exceptions": [],
+    "reponse": "8",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "4",
+        "raison": "Seules les quatre arêtes de la base sont comptées."
+      },
+      {
+        "texte": "12",
+        "raison": "Confusion avec les douze arêtes du pavé droit."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "comprendre"
+    ],
+    "source_ids": [
+      "bo-maths-c2-2024",
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-pyramide-carree-sommets",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CE2",
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "polygones-solides",
+    "notion": "Polygones et solides",
+    "fait": "Une pyramide à base carrée a 5 sommets.",
+    "contexte": "Combien de sommets au total possède une pyramide à base carrée ? Compter aussi les éléments cachés.",
+    "exceptions": [],
+    "reponse": "5",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "4",
+        "raison": "Le sommet situé hors de la base est oublié."
+      },
+      {
+        "texte": "8",
+        "raison": "Confusion avec les huit sommets du pavé droit."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "comprendre"
+    ],
+    "source_ids": [
+      "bo-maths-c2-2024",
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-equilateral-cotes",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "triangles-quadrilateres",
+    "notion": "Triangles et quadrilatères",
+    "fait": "Un triangle équilatéral a 3 côtés égaux.",
+    "contexte": "Combien de côtés de même longueur possède un triangle équilatéral ?",
+    "exceptions": [],
+    "reponse": "3",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "2",
+        "raison": "Confusion avec le nombre minimal de côtés égaux d’un triangle isocèle."
+      },
+      {
+        "texte": "4",
+        "raison": "Un triangle a trois côtés et non quatre."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "comprendre"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-isocele-cotes",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "triangles-quadrilateres",
+    "notion": "Triangles et quadrilatères",
+    "fait": "Un triangle isocèle a au moins 2 côtés égaux.",
+    "contexte": "Combien de côtés de même longueur un triangle isocèle possède-t-il au minimum ?",
+    "exceptions": [
+      "Un triangle équilatéral est aussi isocèle. La question doit demander le minimum, pas un nombre exact pour tout triangle isocèle."
+    ],
+    "reponse": "2",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "1",
+        "raison": "Un seul côté ne suffit pas à établir une égalité entre deux longueurs."
+      },
+      {
+        "texte": "4",
+        "raison": "Un triangle ne possède que trois côtés."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "comprendre"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-triangle-rectangle-angle-droit",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CE1",
+      "CE2",
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "triangles-quadrilateres",
+    "notion": "Triangles et quadrilatères",
+    "fait": "Un triangle rectangle a 1 angle droit.",
+    "contexte": "Combien d’angles droits possède un triangle rectangle ?",
+    "exceptions": [],
+    "reponse": "1",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "0",
+        "raison": "La propriété qui définit le triangle rectangle est oubliée."
+      },
+      {
+        "texte": "2",
+        "raison": "Deux angles droits totaliseraient déjà 180 degrés, sans laisser de place au troisième angle."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "comprendre"
+    ],
+    "source_ids": [
+      "bo-maths-c2-2024",
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-rectangle-angles-droits",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CE1",
+      "CE2",
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "triangles-quadrilateres",
+    "notion": "Triangles et quadrilatères",
+    "fait": "Un rectangle a 4 angles droits.",
+    "contexte": "Combien d’angles droits possède un rectangle ?",
+    "exceptions": [],
+    "reponse": "4",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "2",
+        "raison": "Seuls deux angles sont comptés, alors que chaque sommet porte un angle droit."
+      },
+      {
+        "texte": "3",
+        "raison": "Un des quatre angles droits est oublié."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "comprendre"
+    ],
+    "source_ids": [
+      "bo-maths-c2-2024",
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-carre-cotes-egaux",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CE1",
+      "CE2",
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "triangles-quadrilateres",
+    "notion": "Triangles et quadrilatères",
+    "fait": "Un carré a 4 côtés égaux.",
+    "contexte": "Combien de côtés de même longueur possède un carré ?",
+    "exceptions": [],
+    "reponse": "4",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "2",
+        "raison": "Seuls deux côtés opposés sont pris en compte."
+      },
+      {
+        "texte": "3",
+        "raison": "Un des quatre côtés du carré est oublié."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "comprendre"
+    ],
+    "source_ids": [
+      "bo-maths-c2-2024",
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-losange-cotes-egaux",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CE2",
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "triangles-quadrilateres",
+    "notion": "Triangles et quadrilatères",
+    "fait": "Un losange a 4 côtés égaux.",
+    "contexte": "Combien de côtés de même longueur possède un losange ?",
+    "exceptions": [],
+    "reponse": "4",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "2",
+        "raison": "Seuls deux côtés sont comptés, alors que les quatre ont la même longueur."
+      },
+      {
+        "texte": "3",
+        "raison": "Un côté du losange est oublié."
+      }
+    ],
+    "objectifs": [
+      "memoriser",
+      "comprendre"
+    ],
+    "source_ids": [
+      "bo-maths-c2-2024",
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  }
+]

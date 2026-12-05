@@ -1,0 +1,682 @@
+[
+  {
+    "id": "maths-c3-table-4-8-ok",
+    "connaissance_id": "maths-c3-table-4-8",
+    "type": "reponse",
+    "entree": "32",
+    "attendu": "accepter",
+    "note": "Valeur exacte."
+  },
+  {
+    "id": "maths-c3-table-4-8-ko1",
+    "connaissance_id": "maths-c3-table-4-8",
+    "type": "reponse",
+    "entree": "28",
+    "attendu": "refuser",
+    "note": "Confusion avec 4 × 7 = 28."
+  },
+  {
+    "id": "maths-c3-table-4-8-ko2",
+    "connaissance_id": "maths-c3-table-4-8",
+    "type": "reponse",
+    "entree": "36",
+    "attendu": "refuser",
+    "note": "Confusion avec 4 × 9 = 36."
+  },
+  {
+    "id": "maths-c3-table-6-6-ok",
+    "connaissance_id": "maths-c3-table-6-6",
+    "type": "reponse",
+    "entree": "36",
+    "attendu": "accepter",
+    "note": "Valeur exacte."
+  },
+  {
+    "id": "maths-c3-table-6-6-ko1",
+    "connaissance_id": "maths-c3-table-6-6",
+    "type": "reponse",
+    "entree": "30",
+    "attendu": "refuser",
+    "note": "Un groupe de 6 a été oublié : 6 × 5 = 30."
+  },
+  {
+    "id": "maths-c3-table-6-6-ko2",
+    "connaissance_id": "maths-c3-table-6-6",
+    "type": "reponse",
+    "entree": "42",
+    "attendu": "refuser",
+    "note": "Un groupe de 6 a été ajouté : 6 × 7 = 42."
+  },
+  {
+    "id": "maths-c3-table-8-8-ok",
+    "connaissance_id": "maths-c3-table-8-8",
+    "type": "reponse",
+    "entree": "64",
+    "attendu": "accepter",
+    "note": "Valeur exacte."
+  },
+  {
+    "id": "maths-c3-table-8-8-ko1",
+    "connaissance_id": "maths-c3-table-8-8",
+    "type": "reponse",
+    "entree": "56",
+    "attendu": "refuser",
+    "note": "Confusion avec 7 × 8 = 56."
+  },
+  {
+    "id": "maths-c3-table-8-8-ko2",
+    "connaissance_id": "maths-c3-table-8-8",
+    "type": "reponse",
+    "entree": "72",
+    "attendu": "refuser",
+    "note": "Confusion avec 9 × 8 = 72."
+  },
+  {
+    "id": "maths-c3-table-9-7-ok",
+    "connaissance_id": "maths-c3-table-9-7",
+    "type": "reponse",
+    "entree": "63",
+    "attendu": "accepter",
+    "note": "Valeur exacte."
+  },
+  {
+    "id": "maths-c3-table-9-7-ko1",
+    "connaissance_id": "maths-c3-table-9-7",
+    "type": "reponse",
+    "entree": "54",
+    "attendu": "refuser",
+    "note": "Confusion avec 9 × 6 = 54."
+  },
+  {
+    "id": "maths-c3-table-9-7-ko2",
+    "connaissance_id": "maths-c3-table-9-7",
+    "type": "reponse",
+    "entree": "72",
+    "attendu": "refuser",
+    "note": "Confusion avec 9 × 8 = 72."
+  },
+  {
+    "id": "maths-c3-table-9-9-ok",
+    "connaissance_id": "maths-c3-table-9-9",
+    "type": "reponse",
+    "entree": "81",
+    "attendu": "accepter",
+    "note": "Valeur exacte."
+  },
+  {
+    "id": "maths-c3-table-9-9-ko1",
+    "connaissance_id": "maths-c3-table-9-9",
+    "type": "reponse",
+    "entree": "72",
+    "attendu": "refuser",
+    "note": "Un groupe de 9 manque : 9 × 8 = 72."
+  },
+  {
+    "id": "maths-c3-table-9-9-ko2",
+    "connaissance_id": "maths-c3-table-9-9",
+    "type": "reponse",
+    "entree": "90",
+    "attendu": "refuser",
+    "note": "Un groupe de 9 en trop : 9 × 10 = 90."
+  },
+  {
+    "id": "maths-c3-table-7-4-ok",
+    "connaissance_id": "maths-c3-table-7-4",
+    "type": "reponse",
+    "entree": "28",
+    "attendu": "accepter",
+    "note": "Valeur exacte."
+  },
+  {
+    "id": "maths-c3-table-7-4-ko1",
+    "connaissance_id": "maths-c3-table-7-4",
+    "type": "reponse",
+    "entree": "21",
+    "attendu": "refuser",
+    "note": "Confusion avec 7 × 3 = 21."
+  },
+  {
+    "id": "maths-c3-table-7-4-ko2",
+    "connaissance_id": "maths-c3-table-7-4",
+    "type": "reponse",
+    "entree": "35",
+    "attendu": "refuser",
+    "note": "Confusion avec 7 × 5 = 35."
+  },
+  {
+    "id": "maths-c3-quart-h-min-ok",
+    "connaissance_id": "maths-c3-quart-h-min",
+    "type": "reponse",
+    "entree": "15",
+    "attendu": "accepter",
+    "note": "Valeur exacte."
+  },
+  {
+    "id": "maths-c3-quart-h-min-ko1",
+    "connaissance_id": "maths-c3-quart-h-min",
+    "type": "reponse",
+    "entree": "25",
+    "attendu": "refuser",
+    "note": "Division de 100 par 4 au lieu de 60 par 4."
+  },
+  {
+    "id": "maths-c3-quart-h-min-ko2",
+    "connaissance_id": "maths-c3-quart-h-min",
+    "type": "reponse",
+    "entree": "4",
+    "attendu": "refuser",
+    "note": "Le dénominateur est pris pour le nombre de minutes."
+  },
+  {
+    "id": "maths-c3-quart-h-min-unite",
+    "connaissance_id": "maths-c3-quart-h-min",
+    "type": "reponse",
+    "entree": "15 min",
+    "attendu": "accepter",
+    "note": "Valeur exacte avec unité demandée."
+  },
+  {
+    "id": "maths-c3-quart-h-min-unite-fausse",
+    "connaissance_id": "maths-c3-quart-h-min",
+    "type": "reponse",
+    "entree": "15 s",
+    "attendu": "refuser",
+    "note": "La valeur est exprimée en secondes et non en minutes."
+  },
+  {
+    "id": "maths-c3-demi-h-min-ok",
+    "connaissance_id": "maths-c3-demi-h-min",
+    "type": "reponse",
+    "entree": "30",
+    "attendu": "accepter",
+    "note": "Valeur exacte."
+  },
+  {
+    "id": "maths-c3-demi-h-min-ko1",
+    "connaissance_id": "maths-c3-demi-h-min",
+    "type": "reponse",
+    "entree": "50",
+    "attendu": "refuser",
+    "note": "La moitié de 100 est utilisée au lieu de la moitié de 60."
+  },
+  {
+    "id": "maths-c3-demi-h-min-ko2",
+    "connaissance_id": "maths-c3-demi-h-min",
+    "type": "reponse",
+    "entree": "15",
+    "attendu": "refuser",
+    "note": "Confusion avec un quart d’heure."
+  },
+  {
+    "id": "maths-c3-demi-h-min-unite",
+    "connaissance_id": "maths-c3-demi-h-min",
+    "type": "reponse",
+    "entree": "30 min",
+    "attendu": "accepter",
+    "note": "Valeur exacte avec unité demandée."
+  },
+  {
+    "id": "maths-c3-demi-h-min-unite-fausse",
+    "connaissance_id": "maths-c3-demi-h-min",
+    "type": "reponse",
+    "entree": "30 s",
+    "attendu": "refuser",
+    "note": "La valeur est exprimée en secondes et non en minutes."
+  },
+  {
+    "id": "maths-c3-trois-quarts-h-min-ok",
+    "connaissance_id": "maths-c3-trois-quarts-h-min",
+    "type": "reponse",
+    "entree": "45",
+    "attendu": "accepter",
+    "note": "Valeur exacte."
+  },
+  {
+    "id": "maths-c3-trois-quarts-h-min-ko1",
+    "connaissance_id": "maths-c3-trois-quarts-h-min",
+    "type": "reponse",
+    "entree": "75",
+    "attendu": "refuser",
+    "note": "Trois quarts de 100 au lieu de trois quarts de 60."
+  },
+  {
+    "id": "maths-c3-trois-quarts-h-min-ko2",
+    "connaissance_id": "maths-c3-trois-quarts-h-min",
+    "type": "reponse",
+    "entree": "15",
+    "attendu": "refuser",
+    "note": "Un seul quart d’heure est compté au lieu de trois."
+  },
+  {
+    "id": "maths-c3-trois-quarts-h-min-unite",
+    "connaissance_id": "maths-c3-trois-quarts-h-min",
+    "type": "reponse",
+    "entree": "45 min",
+    "attendu": "accepter",
+    "note": "Valeur exacte avec unité demandée."
+  },
+  {
+    "id": "maths-c3-trois-quarts-h-min-unite-fausse",
+    "connaissance_id": "maths-c3-trois-quarts-h-min",
+    "type": "reponse",
+    "entree": "45 s",
+    "attendu": "refuser",
+    "note": "La valeur est exprimée en secondes et non en minutes."
+  },
+  {
+    "id": "maths-c3-h30-min-ok",
+    "connaissance_id": "maths-c3-h30-min",
+    "type": "reponse",
+    "entree": "90",
+    "attendu": "accepter",
+    "note": "Valeur exacte."
+  },
+  {
+    "id": "maths-c3-h30-min-ko1",
+    "connaissance_id": "maths-c3-h30-min",
+    "type": "reponse",
+    "entree": "130",
+    "attendu": "refuser",
+    "note": "Les heures sont traitées comme des centaines de minutes."
+  },
+  {
+    "id": "maths-c3-h30-min-ko2",
+    "connaissance_id": "maths-c3-h30-min",
+    "type": "reponse",
+    "entree": "60",
+    "attendu": "refuser",
+    "note": "La demi-heure supplémentaire est oubliée."
+  },
+  {
+    "id": "maths-c3-h30-min-unite",
+    "connaissance_id": "maths-c3-h30-min",
+    "type": "reponse",
+    "entree": "90 min",
+    "attendu": "accepter",
+    "note": "Valeur exacte avec unité demandée."
+  },
+  {
+    "id": "maths-c3-h30-min-unite-fausse",
+    "connaissance_id": "maths-c3-h30-min",
+    "type": "reponse",
+    "entree": "90 s",
+    "attendu": "refuser",
+    "note": "La valeur est exprimée en secondes et non en minutes."
+  },
+  {
+    "id": "maths-c3-2h-min-ok",
+    "connaissance_id": "maths-c3-2h-min",
+    "type": "reponse",
+    "entree": "120",
+    "attendu": "accepter",
+    "note": "Valeur exacte."
+  },
+  {
+    "id": "maths-c3-2h-min-ko1",
+    "connaissance_id": "maths-c3-2h-min",
+    "type": "reponse",
+    "entree": "200",
+    "attendu": "refuser",
+    "note": "Une heure est prise pour 100 minutes."
+  },
+  {
+    "id": "maths-c3-2h-min-ko2",
+    "connaissance_id": "maths-c3-2h-min",
+    "type": "reponse",
+    "entree": "60",
+    "attendu": "refuser",
+    "note": "Une seule heure est comptée."
+  },
+  {
+    "id": "maths-c3-2h-min-unite",
+    "connaissance_id": "maths-c3-2h-min",
+    "type": "reponse",
+    "entree": "120 min",
+    "attendu": "accepter",
+    "note": "Valeur exacte avec unité demandée."
+  },
+  {
+    "id": "maths-c3-2h-min-unite-fausse",
+    "connaissance_id": "maths-c3-2h-min",
+    "type": "reponse",
+    "entree": "120 s",
+    "attendu": "refuser",
+    "note": "La valeur est exprimée en secondes et non en minutes."
+  },
+  {
+    "id": "maths-c3-jour-min-ok",
+    "connaissance_id": "maths-c3-jour-min",
+    "type": "reponse",
+    "entree": "1440",
+    "attendu": "accepter",
+    "note": "Valeur exacte."
+  },
+  {
+    "id": "maths-c3-jour-min-ko1",
+    "connaissance_id": "maths-c3-jour-min",
+    "type": "reponse",
+    "entree": "2400",
+    "attendu": "refuser",
+    "note": "24 heures sont multipliées par 100 au lieu de 60."
+  },
+  {
+    "id": "maths-c3-jour-min-ko2",
+    "connaissance_id": "maths-c3-jour-min",
+    "type": "reponse",
+    "entree": "24",
+    "attendu": "refuser",
+    "note": "Le nombre d’heures est donné au lieu du nombre de minutes."
+  },
+  {
+    "id": "maths-c3-jour-min-unite",
+    "connaissance_id": "maths-c3-jour-min",
+    "type": "reponse",
+    "entree": "1440 min",
+    "attendu": "accepter",
+    "note": "Valeur exacte avec unité demandée."
+  },
+  {
+    "id": "maths-c3-jour-min-unite-fausse",
+    "connaissance_id": "maths-c3-jour-min",
+    "type": "reponse",
+    "entree": "1440 s",
+    "attendu": "refuser",
+    "note": "La valeur est exprimée en secondes et non en minutes."
+  },
+  {
+    "id": "maths-c3-jour-min-milliers",
+    "connaissance_id": "maths-c3-jour-min",
+    "type": "reponse",
+    "entree": "1 440 min",
+    "attendu": "accepter",
+    "note": "Espace de groupement des milliers."
+  },
+  {
+    "id": "maths-c3-pave-faces-ok",
+    "connaissance_id": "maths-c3-pave-faces",
+    "type": "reponse",
+    "entree": "6",
+    "attendu": "accepter",
+    "note": "Valeur exacte."
+  },
+  {
+    "id": "maths-c3-pave-faces-ko1",
+    "connaissance_id": "maths-c3-pave-faces",
+    "type": "reponse",
+    "entree": "4",
+    "attendu": "refuser",
+    "note": "Seules les quatre faces latérales sont comptées."
+  },
+  {
+    "id": "maths-c3-pave-faces-ko2",
+    "connaissance_id": "maths-c3-pave-faces",
+    "type": "reponse",
+    "entree": "12",
+    "attendu": "refuser",
+    "note": "Les arêtes sont comptées à la place des faces."
+  },
+  {
+    "id": "maths-c3-pave-aretes-ok",
+    "connaissance_id": "maths-c3-pave-aretes",
+    "type": "reponse",
+    "entree": "12",
+    "attendu": "accepter",
+    "note": "Valeur exacte."
+  },
+  {
+    "id": "maths-c3-pave-aretes-ko1",
+    "connaissance_id": "maths-c3-pave-aretes",
+    "type": "reponse",
+    "entree": "8",
+    "attendu": "refuser",
+    "note": "Seuls les deux contours de quatre arêtes sont comptés, sans les quatre arêtes qui les relient."
+  },
+  {
+    "id": "maths-c3-pave-aretes-ko2",
+    "connaissance_id": "maths-c3-pave-aretes",
+    "type": "reponse",
+    "entree": "6",
+    "attendu": "refuser",
+    "note": "Les faces sont comptées au lieu des arêtes."
+  },
+  {
+    "id": "maths-c3-pave-sommets-ok",
+    "connaissance_id": "maths-c3-pave-sommets",
+    "type": "reponse",
+    "entree": "8",
+    "attendu": "accepter",
+    "note": "Valeur exacte."
+  },
+  {
+    "id": "maths-c3-pave-sommets-ko1",
+    "connaissance_id": "maths-c3-pave-sommets",
+    "type": "reponse",
+    "entree": "4",
+    "attendu": "refuser",
+    "note": "Seuls les sommets d’une face sont comptés."
+  },
+  {
+    "id": "maths-c3-pave-sommets-ko2",
+    "connaissance_id": "maths-c3-pave-sommets",
+    "type": "reponse",
+    "entree": "12",
+    "attendu": "refuser",
+    "note": "Les arêtes sont comptées au lieu des sommets."
+  },
+  {
+    "id": "maths-c3-pyramide-carree-faces-ok",
+    "connaissance_id": "maths-c3-pyramide-carree-faces",
+    "type": "reponse",
+    "entree": "5",
+    "attendu": "accepter",
+    "note": "Valeur exacte."
+  },
+  {
+    "id": "maths-c3-pyramide-carree-faces-ko1",
+    "connaissance_id": "maths-c3-pyramide-carree-faces",
+    "type": "reponse",
+    "entree": "4",
+    "attendu": "refuser",
+    "note": "La base carrée est oubliée : seules les faces triangulaires sont comptées."
+  },
+  {
+    "id": "maths-c3-pyramide-carree-faces-ko2",
+    "connaissance_id": "maths-c3-pyramide-carree-faces",
+    "type": "reponse",
+    "entree": "6",
+    "attendu": "refuser",
+    "note": "Confusion avec les six faces du pavé droit."
+  },
+  {
+    "id": "maths-c3-pyramide-carree-aretes-ok",
+    "connaissance_id": "maths-c3-pyramide-carree-aretes",
+    "type": "reponse",
+    "entree": "8",
+    "attendu": "accepter",
+    "note": "Valeur exacte."
+  },
+  {
+    "id": "maths-c3-pyramide-carree-aretes-ko1",
+    "connaissance_id": "maths-c3-pyramide-carree-aretes",
+    "type": "reponse",
+    "entree": "4",
+    "attendu": "refuser",
+    "note": "Seules les quatre arêtes de la base sont comptées."
+  },
+  {
+    "id": "maths-c3-pyramide-carree-aretes-ko2",
+    "connaissance_id": "maths-c3-pyramide-carree-aretes",
+    "type": "reponse",
+    "entree": "12",
+    "attendu": "refuser",
+    "note": "Confusion avec les douze arêtes du pavé droit."
+  },
+  {
+    "id": "maths-c3-pyramide-carree-sommets-ok",
+    "connaissance_id": "maths-c3-pyramide-carree-sommets",
+    "type": "reponse",
+    "entree": "5",
+    "attendu": "accepter",
+    "note": "Valeur exacte."
+  },
+  {
+    "id": "maths-c3-pyramide-carree-sommets-ko1",
+    "connaissance_id": "maths-c3-pyramide-carree-sommets",
+    "type": "reponse",
+    "entree": "4",
+    "attendu": "refuser",
+    "note": "Le sommet situé hors de la base est oublié."
+  },
+  {
+    "id": "maths-c3-pyramide-carree-sommets-ko2",
+    "connaissance_id": "maths-c3-pyramide-carree-sommets",
+    "type": "reponse",
+    "entree": "8",
+    "attendu": "refuser",
+    "note": "Confusion avec les huit sommets du pavé droit."
+  },
+  {
+    "id": "maths-c3-equilateral-cotes-ok",
+    "connaissance_id": "maths-c3-equilateral-cotes",
+    "type": "reponse",
+    "entree": "3",
+    "attendu": "accepter",
+    "note": "Valeur exacte."
+  },
+  {
+    "id": "maths-c3-equilateral-cotes-ko1",
+    "connaissance_id": "maths-c3-equilateral-cotes",
+    "type": "reponse",
+    "entree": "2",
+    "attendu": "refuser",
+    "note": "Confusion avec le nombre minimal de côtés égaux d’un triangle isocèle."
+  },
+  {
+    "id": "maths-c3-equilateral-cotes-ko2",
+    "connaissance_id": "maths-c3-equilateral-cotes",
+    "type": "reponse",
+    "entree": "4",
+    "attendu": "refuser",
+    "note": "Un triangle a trois côtés et non quatre."
+  },
+  {
+    "id": "maths-c3-isocele-cotes-ok",
+    "connaissance_id": "maths-c3-isocele-cotes",
+    "type": "reponse",
+    "entree": "2",
+    "attendu": "accepter",
+    "note": "Valeur exacte."
+  },
+  {
+    "id": "maths-c3-isocele-cotes-ko1",
+    "connaissance_id": "maths-c3-isocele-cotes",
+    "type": "reponse",
+    "entree": "1",
+    "attendu": "refuser",
+    "note": "Un seul côté ne suffit pas à établir une égalité entre deux longueurs."
+  },
+  {
+    "id": "maths-c3-isocele-cotes-ko2",
+    "connaissance_id": "maths-c3-isocele-cotes",
+    "type": "reponse",
+    "entree": "4",
+    "attendu": "refuser",
+    "note": "Un triangle ne possède que trois côtés."
+  },
+  {
+    "id": "maths-c3-triangle-rectangle-angle-droit-ok",
+    "connaissance_id": "maths-c3-triangle-rectangle-angle-droit",
+    "type": "reponse",
+    "entree": "1",
+    "attendu": "accepter",
+    "note": "Valeur exacte."
+  },
+  {
+    "id": "maths-c3-triangle-rectangle-angle-droit-ko1",
+    "connaissance_id": "maths-c3-triangle-rectangle-angle-droit",
+    "type": "reponse",
+    "entree": "0",
+    "attendu": "refuser",
+    "note": "La propriété qui définit le triangle rectangle est oubliée."
+  },
+  {
+    "id": "maths-c3-triangle-rectangle-angle-droit-ko2",
+    "connaissance_id": "maths-c3-triangle-rectangle-angle-droit",
+    "type": "reponse",
+    "entree": "2",
+    "attendu": "refuser",
+    "note": "Deux angles droits totaliseraient déjà 180 degrés, sans laisser de place au troisième angle."
+  },
+  {
+    "id": "maths-c3-rectangle-angles-droits-ok",
+    "connaissance_id": "maths-c3-rectangle-angles-droits",
+    "type": "reponse",
+    "entree": "4",
+    "attendu": "accepter",
+    "note": "Valeur exacte."
+  },
+  {
+    "id": "maths-c3-rectangle-angles-droits-ko1",
+    "connaissance_id": "maths-c3-rectangle-angles-droits",
+    "type": "reponse",
+    "entree": "2",
+    "attendu": "refuser",
+    "note": "Seuls deux angles sont comptés, alors que chaque sommet porte un angle droit."
+  },
+  {
+    "id": "maths-c3-rectangle-angles-droits-ko2",
+    "connaissance_id": "maths-c3-rectangle-angles-droits",
+    "type": "reponse",
+    "entree": "3",
+    "attendu": "refuser",
+    "note": "Un des quatre angles droits est oublié."
+  },
+  {
+    "id": "maths-c3-carre-cotes-egaux-ok",
+    "connaissance_id": "maths-c3-carre-cotes-egaux",
+    "type": "reponse",
+    "entree": "4",
+    "attendu": "accepter",
+    "note": "Valeur exacte."
+  },
+  {
+    "id": "maths-c3-carre-cotes-egaux-ko1",
+    "connaissance_id": "maths-c3-carre-cotes-egaux",
+    "type": "reponse",
+    "entree": "2",
+    "attendu": "refuser",
+    "note": "Seuls deux côtés opposés sont pris en compte."
+  },
+  {
+    "id": "maths-c3-carre-cotes-egaux-ko2",
+    "connaissance_id": "maths-c3-carre-cotes-egaux",
+    "type": "reponse",
+    "entree": "3",
+    "attendu": "refuser",
+    "note": "Un des quatre côtés du carré est oublié."
+  },
+  {
+    "id": "maths-c3-losange-cotes-egaux-ok",
+    "connaissance_id": "maths-c3-losange-cotes-egaux",
+    "type": "reponse",
+    "entree": "4",
+    "attendu": "accepter",
+    "note": "Valeur exacte."
+  },
+  {
+    "id": "maths-c3-losange-cotes-egaux-ko1",
+    "connaissance_id": "maths-c3-losange-cotes-egaux",
+    "type": "reponse",
+    "entree": "2",
+    "attendu": "refuser",
+    "note": "Seuls deux côtés sont comptés, alors que les quatre ont la même longueur."
+  },
+  {
+    "id": "maths-c3-losange-cotes-egaux-ko2",
+    "connaissance_id": "maths-c3-losange-cotes-egaux",
+    "type": "reponse",
+    "entree": "3",
+    "attendu": "refuser",
+    "note": "Un côté du losange est oublié."
+  }
+]

@@ -839,6 +839,20 @@ try {
     'Q|Combien d\'unités dans un million ?|100 000|1 000 000', 'Q|Combien d\'unités dans un million ?|1 000 000|1000',
     'Q|Combien de côtés a un hexagone ?|8|6', 'Q|Combien de minutes dans une heure ?|100|60', 'Q|Combien de mois dans une année ?|10|12', 'Q|Combien de minutes dans 1 h ?|60 min|100 min'].join('\n'), ref).map(x => x.i), REF3);
   ok(ref3.join() === '1,6,8,10,11,12', 'référentiel : 6 × 7 ≠ 6 + 7 et 7 × 8 ≠ 7 × 7 (opération gardée, ordre libre), « 1 » non coupé dans « 10 », 1 000 000 = 1000000, côté = côtés, une heure = 1 h, année = an ; bonnes réponses non signalées — ' + JSON.stringify(ref3));
+  // référentiel : fait le plus proche seulement (rectangle ≠ triangle rectangle, carré ≠ pyramide à base carrée), fractions d'heure
+  const REF4 = { faits: [
+    { id: 'r', matiere: 'maths', fait: 'Un rectangle a 4 angles droits.', reponse: '4', variantes: [], confusions: ['2', '3'] },
+    { id: 't', matiere: 'maths', fait: 'Un triangle rectangle a 1 angle droit.', reponse: '1', variantes: [], confusions: ['0', '2'] },
+    { id: 'c', matiere: 'maths', fait: 'Un carré a 4 côtés égaux.', reponse: '4', variantes: [], confusions: ['2', '3'] },
+    { id: 'p', matiere: 'maths', fait: 'Une pyramide à base carrée a 5 faces.', reponse: '5', variantes: [], confusions: ['4', '6'] },
+    { id: 'q', matiere: 'maths', fait: '1/4 h correspond à 15 min.', reponse: '15', variantes: [], confusions: ['25', '4'] },
+    { id: 'u', matiere: 'maths', fait: '3/4 h correspond à 45 min.', reponse: '45', variantes: [], confusions: ['75', '15'] }] };
+  const ref4 = await page.evaluate(ref => window.__referentiel.ecarts(['T|Formes|x|maths|🔷|📐',
+    'Q|Combien d\'angles droits a un rectangle ?|2|4', 'Q|Combien d\'angles droits a un triangle rectangle ?|1|2', 'Q|Combien de faces a une pyramide à base carrée ?|4|5',
+    'Q|Combien de côtés égaux a un carré ?|4|3', 'Q|Combien de minutes dans un quart d\'heure ?|25|15', 'Q|Combien de minutes dans 3/4 h ?|15|45', 'Q|Combien de minutes dans 3/4 h ?|45|15',
+    'Q|Combien de minutes dans 4 h ?|240|25'].join('\n'), ref).map(x => x.i + ':' + x.motifs[0].replace(/^.*« |\.? ».*$/g, '')), REF4);
+  ok(ref4.join('|') === '1:Un rectangle a 4 angles droits|3:Une pyramide à base carrée a 5 faces|5:1/4 h correspond à 15 min|6:3/4 h correspond à 45 min',
+    'référentiel : fait le plus proche cité (rectangle, pas triangle rectangle), carré ≠ pyramide à base carrée, quart d\'heure = 1/4 h, 1/4 h ≠ 3/4 h ≠ 4 h ; bonnes réponses non signalées — ' + JSON.stringify(ref4));
   const manque = await page.evaluate(() => window.__notionsSansQuestion('# Sujet : le futur\n# Notions : terminaisons du futur ; verbes irréguliers (être, avoir) ; I am ; le conditionnel présent\nT|Le futur|x|francais|📖|🔮\nQ|Futur : je … (chanter)|chanterai|chantrai|chanterais|Terminaison -ai.\nG|Nous [serons] contents. (être, futur)|Être est irrégulier.'));
   ok(JSON.stringify(manque) === '["le conditionnel présent"]', 'notions sans question repérées sans IA (mots-clés) ; notion sans mot de 4 lettres non jugée — ' + JSON.stringify(manque));
   // contre-vérification à l'aveugle : QCM et V/F sans la bonne réponse ; son, image, schéma non envoyés
