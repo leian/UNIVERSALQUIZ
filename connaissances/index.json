@@ -14,6 +14,12 @@
    "version": "1.0",
    "dossier": "maths-c3-002-1.0",
    "faits": 15
+  },
+  {
+   "id": "maths-c3-003",
+   "version": "1.0",
+   "dossier": "maths-c3-003-1.0",
+   "faits": 24
   }
  ],
  "notions": {
@@ -29,6 +35,17 @@
      "maths-c3-obtus-150"
     ]
    },
+   "durees": {
+    "notion": "Durées",
+    "ids": [
+     "maths-c3-heure-minute",
+     "maths-c3-minute-seconde",
+     "maths-c3-jour-heure",
+     "maths-c3-semaine-jour",
+     "maths-c3-an-mois",
+     "maths-c3-siecle-an"
+    ]
+   },
    "fractions-vocabulaire": {
     "notion": "Fractions et vocabulaire",
     "ids": [
@@ -40,6 +57,17 @@
      "maths-c3-trois-quarts",
      "maths-c3-dixieme",
      "maths-c3-egalite-fractions"
+    ]
+   },
+   "numeration-decimaux": {
+    "notion": "Numération et décimaux",
+    "ids": [
+     "maths-c3-dixieme-decimal",
+     "maths-c3-centieme-decimal",
+     "maths-c3-centiemes-dixieme",
+     "maths-c3-millier-unites",
+     "maths-c3-million-unites",
+     "maths-c3-demi-fraction"
     ]
    },
    "perimetre-aire": {
@@ -62,6 +90,17 @@
      "maths-c3-aire-cm2-mm2"
     ]
    },
+   "polygones-solides": {
+    "notion": "Polygones et solides",
+    "ids": [
+     "maths-c3-pentagone-cotes",
+     "maths-c3-hexagone-cotes",
+     "maths-c3-octogone-cotes",
+     "maths-c3-cube-faces",
+     "maths-c3-cube-aretes",
+     "maths-c3-cube-sommets"
+    ]
+   },
    "proportionnalite": {
     "notion": "Proportionnalité",
     "ids": [
@@ -73,6 +112,17 @@
      "maths-c3-pourcent-10",
      "maths-c3-double",
      "maths-c3-somme"
+    ]
+   },
+   "tables-multiplication": {
+    "notion": "Tables de multiplication",
+    "ids": [
+     "maths-c3-table-6-7",
+     "maths-c3-table-6-8",
+     "maths-c3-table-7-7",
+     "maths-c3-table-7-8",
+     "maths-c3-table-8-9",
+     "maths-c3-table-9-6"
     ]
    },
    "unites-longueur": {
@@ -155,7 +205,60 @@
    "maths-c3-cercle-perimetre-rayon-5",
    "maths-c3-aire-m2-dm2",
    "maths-c3-aire-dm2-cm2",
-   "maths-c3-aire-cm2-mm2"
+   "maths-c3-aire-cm2-mm2",
+   "maths-c3-heure-minute",
+   "maths-c3-minute-seconde",
+   "maths-c3-jour-heure",
+   "maths-c3-semaine-jour",
+   "maths-c3-an-mois",
+   "maths-c3-siecle-an",
+   "maths-c3-table-6-7",
+   "maths-c3-table-6-8",
+   "maths-c3-table-7-7",
+   "maths-c3-table-7-8",
+   "maths-c3-table-8-9",
+   "maths-c3-table-9-6",
+   "maths-c3-dixieme-decimal",
+   "maths-c3-centieme-decimal",
+   "maths-c3-centiemes-dixieme",
+   "maths-c3-millier-unites",
+   "maths-c3-million-unites",
+   "maths-c3-demi-fraction",
+   "maths-c3-pentagone-cotes",
+   "maths-c3-hexagone-cotes",
+   "maths-c3-octogone-cotes",
+   "maths-c3-cube-faces",
+   "maths-c3-cube-aretes",
+   "maths-c3-cube-sommets"
+  ],
+  "CE1": [
+   "maths-c3-heure-minute",
+   "maths-c3-table-6-7",
+   "maths-c3-table-6-8",
+   "maths-c3-table-7-7",
+   "maths-c3-table-7-8",
+   "maths-c3-table-8-9",
+   "maths-c3-table-9-6",
+   "maths-c3-millier-unites",
+   "maths-c3-cube-faces",
+   "maths-c3-cube-aretes",
+   "maths-c3-cube-sommets"
+  ],
+  "CE2": [
+   "maths-c3-heure-minute",
+   "maths-c3-minute-seconde",
+   "maths-c3-table-6-7",
+   "maths-c3-table-6-8",
+   "maths-c3-table-7-7",
+   "maths-c3-table-7-8",
+   "maths-c3-table-8-9",
+   "maths-c3-table-9-6",
+   "maths-c3-millier-unites",
+   "maths-c3-pentagone-cotes",
+   "maths-c3-hexagone-cotes",
+   "maths-c3-cube-faces",
+   "maths-c3-cube-aretes",
+   "maths-c3-cube-sommets"
   ],
   "CM1": [
    "maths-c3-m-cm",
@@ -176,7 +279,30 @@
    "maths-c3-double",
    "maths-c3-somme",
    "maths-c3-rectangle-perimetre-5-3",
-   "maths-c3-carre-perimetre-6"
+   "maths-c3-carre-perimetre-6",
+   "maths-c3-heure-minute",
+   "maths-c3-minute-seconde",
+   "maths-c3-jour-heure",
+   "maths-c3-semaine-jour",
+   "maths-c3-an-mois",
+   "maths-c3-siecle-an",
+   "maths-c3-table-6-7",
+   "maths-c3-table-6-8",
+   "maths-c3-table-7-7",
+   "maths-c3-table-7-8",
+   "maths-c3-table-8-9",
+   "maths-c3-table-9-6",
+   "maths-c3-dixieme-decimal",
+   "maths-c3-centieme-decimal",
+   "maths-c3-centiemes-dixieme",
+   "maths-c3-millier-unites",
+   "maths-c3-demi-fraction",
+   "maths-c3-pentagone-cotes",
+   "maths-c3-hexagone-cotes",
+   "maths-c3-octogone-cotes",
+   "maths-c3-cube-faces",
+   "maths-c3-cube-aretes",
+   "maths-c3-cube-sommets"
   ],
   "CM2": [
    "maths-c3-m-cm",
@@ -215,7 +341,31 @@
    "maths-c3-rectangle-aire-7-3",
    "maths-c3-carre-perimetre-6",
    "maths-c3-aire-m2-dm2",
-   "maths-c3-aire-dm2-cm2"
+   "maths-c3-aire-dm2-cm2",
+   "maths-c3-heure-minute",
+   "maths-c3-minute-seconde",
+   "maths-c3-jour-heure",
+   "maths-c3-semaine-jour",
+   "maths-c3-an-mois",
+   "maths-c3-siecle-an",
+   "maths-c3-table-6-7",
+   "maths-c3-table-6-8",
+   "maths-c3-table-7-7",
+   "maths-c3-table-7-8",
+   "maths-c3-table-8-9",
+   "maths-c3-table-9-6",
+   "maths-c3-dixieme-decimal",
+   "maths-c3-centieme-decimal",
+   "maths-c3-centiemes-dixieme",
+   "maths-c3-millier-unites",
+   "maths-c3-million-unites",
+   "maths-c3-demi-fraction",
+   "maths-c3-pentagone-cotes",
+   "maths-c3-hexagone-cotes",
+   "maths-c3-octogone-cotes",
+   "maths-c3-cube-faces",
+   "maths-c3-cube-aretes",
+   "maths-c3-cube-sommets"
   ]
  },
  "sources": {
@@ -251,13 +401,21 @@
    "licence": "non-applicable",
    "lot": "maths-c3-002"
   },
+  "bo-maths-c2-2024": {
+   "titre": "Programme de mathématiques du cycle 2 – BO du 31 octobre 2024",
+   "auteur": "Ministère de l’Éducation nationale",
+   "url": "https://www.education.gouv.fr/bo/2024/Hebdo41/MENE2415135A",
+   "usage": "verification_only",
+   "licence": "non-applicable",
+   "lot": "maths-c3-003"
+  },
   "bo-maths-c3-2025": {
-   "titre": "Programmes de français et de mathématiques du cycle 3",
+   "titre": "Programme de mathématiques du cycle 3 – BO du 17 avril 2025",
    "auteur": "Ministère de l’Éducation nationale",
    "url": "https://www.education.gouv.fr/bo/2025/Hebdo16/MENE2504620A",
    "usage": "verification_only",
    "licence": "non-applicable",
-   "lot": "maths-c3-001"
+   "lot": "maths-c3-003"
   },
   "eduscol-maths-c3": {
    "titre": "Ressources d’accompagnement du programme de mathématiques au cycle 3",

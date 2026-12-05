@@ -430,15 +430,24 @@ V|La lave est de la roche fondue.|V|…</pre></div>
   try { fetch(URL_REF).then(r => r.ok ? r.json() : null).then(j => { if (j && Array.isArray(j.faits)) REF = j; }).catch(() => {}); } catch (e) {}
   function ecartsReferentiel(quiz, ref) {
     if (!ref || !Array.isArray(ref.faits) || !ref.faits.length) return [];
-    const sans = s => String(s == null ? '' : s).toLowerCase().replace(/²/g, '2').replace(/³/g, '3').replace(/\bun(?=\s+[a-z]{1,3}[23]?\b)/g, '1').replace(/°/g, ' degres ').replace(/œ/g, 'oe').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/(\d),(\d)/g, '$1.$2').replace(/(\d)\s*([a-z]{1,3})\b/g, '$1$2');   // « 1 m » = un seul mot : 1 m → cm n'est pas 1 cm → m
+    const sans = s => String(s == null ? '' : s).toLowerCase().replace(/²/g, '2').replace(/³/g, '3').replace(/°/g, ' degres ').replace(/œ/g, 'oe').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/(\d)[ \u00a0\u202f](?=\d{3}(?!\d))/g, '$1')                                        // 1 000 000 = 1000000
+      .replace(/(\d),(\d)/g, '$1.$2')
+      .replace(/\bheures?\b/g, 'h').replace(/\bminutes?\b/g, 'min').replace(/\bsecondes?\b/g, 's').replace(/\bjours?\b/g, 'j').replace(/\b(?:annees?|ans?)\b/g, 'an').replace(/\bsemaines\b/g, 'semaine')
+      .replace(/\bune?\b/g, '1')                                                                         // « une heure » = « 1 h »
+      .replace(/(\d+(?:\.\d+)?)\s*([×x*+])\s*(\d+(?:\.\d+)?)/g, (m, a, o, b) => ' ' + [a, b].sort((p, q) => p - q).join(o === '+' ? 'plus' : 'fois') + ' ')   // 6 × 7 : un seul mot, ≠ 6 + 7, = 7 × 6
+      .replace(/(\d+(?:\.\d+)?)\s*([-−÷])\s*(\d+(?:\.\d+)?)/g, (m, a, o, b) => ' ' + a + (o === '÷' ? 'divise' : 'moins') + b + ' ')
+      .replace(/(\d)\s*([a-z]{1,3}[23]?)\b/g, '$1$2');   // « 1 m » = un seul mot : 1 m → cm n'est pas 1 cm → m
     const STOP = new Set('un une le la les l d de des du a au aux en et est sont son sa ses correspond correspondent vaut valent dans par pour que qui quel quelle quels combien mesure si degre degres equivaut equivalent couvre'.split(' '));
-    const toks = s => sans(s).split(/[^a-z0-9.]+/).map(x => x.replace(/^\.+|\.+$/g, '')).filter(x => x && !STOP.has(x));
+    const toks = s => sans(s).split(/[^a-z0-9.]+/).map(x => x.replace(/^\.+|\.+$/g, '')).filter(x => x && !STOP.has(x)).map(x => x.length > 3 && /^[a-z]+[sx]$/.test(x) ? x.slice(0, -1) : x);   // côtés = côté
     // réponse comparée sans article ni espaces ; un nombre suivi d'une unité (« 10 cm ») vaut son nombre
     const net = s => { const x = sans(s).trim(), n = x.match(/^-?\d+(?:\.\d+)?(?:\/\d+)?(?=\s*[a-z%]{0,8}\s*$)/); return n ? n[0] : x.replace(/^(le|la|les|un|une|l')\s*/, '').replace(/[^a-z0-9./]/g, ''); };
+    // réponse ôtée du fait : nombre entier seulement (le « 1 » de « 10 centièmes » reste), dernière occurrence
+    const ote = (t, r) => { if (!r) return t; const re = new RegExp('(^|[^\\d.,])' + r.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?!\\d|[.,]\\d)', 'g'); let k = -1, m; while ((m = re.exec(t))) { k = m.index + m[1].length; re.lastIndex = m.index + 1; } return k < 0 ? t : t.slice(0, k) + ' ' + t.slice(k + r.length); };
     const lignes = String(quiz).split(/\r?\n/);
     const mat = String(((lignes.find(l => /^\s*T\s*\|/i.test(l)) || '').split('|')[3]) || '').trim().toLowerCase();
     const faits = ref.faits.filter(f => !mat || f.matiere === mat).map(f => {
-      const sansRep = [f.reponse, String(f.reponse).replace('.', ',')].reduce((t, r) => t.replace(r, ' '), String(f.fait));   // « 100 cm » : on ôte la réponse avant de lier nombre et unité
+      const sansRep = [String(f.reponse), String(f.reponse).replace('.', ',')].reduce(ote, String(f.fait).replace(/^\s*une?\s+(?=[a-zà-ÿ]{4,})/i, ''));   // « Un hexagone… » : article, pas un nombre   // « 100 cm » : on ôte la réponse avant de lier nombre et unité
       const r = new Set(toks(f.reponse)), anc = Array.from(new Set(toks(sansRep).filter(x => !r.has(x))));
       return { f, court: anc.filter(x => x.length <= 3 || /\d/.test(x)), long: anc.filter(x => x.length > 3 && !/\d/.test(x)), bonnes: [f.reponse].concat(f.variantes || []).map(net), faux: (f.confusions || []).map(net) };
     });
@@ -451,7 +460,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
       const q = ch[0] || '', bonne = t === 'S' ? String(ch[1] || '').split(';')[0] : ch[1] || '';
       const T = new Set(toks(q).flatMap(x => { const n = x.match(/^(\d[\d./]*)([a-z]+)$/); return n ? [x, n[1], n[2]] : [x]; }));   // « 1000cm » vaut aussi « 1000 » et « cm »
       faits.forEach(x => {
-        const n = x.court.length + x.long.length; if (n < 2) return;
+        const n = x.court.length + x.long.length; if (n < 2 && !x.court.some(y => /\d(?:fois|plus|moins|divise)\d/.test(y))) return;   // un seul mot : seulement une opération (6fois7)
         // vrai/faux, ou fait de 3 mots au plus : tous ses mots ; sinon les 2/3
         const lus = x.long.filter(y => T.has(y)).length;
         if (!x.court.every(y => T.has(y)) || !x.long.every(y => vus[y] > 1 || T.has(y)) || lus < (t === 'V' || x.long.length <= 3 ? x.long.length : Math.ceil(x.long.length * 2 / 3))) return;
@@ -837,7 +846,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
       if (t === 'N') {
         const v = String(ch[1] || '').replace(/[\u00a0\u202f]/g, ' ').replace(/(\d) (?=\d{3}(?!\d))/g, '$1').trim(), x = parseFloat(v.replace(',', '.')), tol = parseFloat(String(ch[2] || '0').replace(',', '.'));
         const m = v.match(/^[+-]?\s*(?:\d+(?:[.,]\d+)?|[.,]\d+)\s*(.*)$/);
-        if (!m || !/^(?:[mcdk]?m[23]?|dam|hm|[mcdk]?g|t|[mcdh]?l|s|min|h|j|jours?|ans?|°c?|%|€|euros?|centimes?|ha|km\/h|m\/s)?$/.test(m[1].toLowerCase().replace(/²/g, '2').replace(/³/g, '3').replace(/\s+/g, ''))) motifs.push('valeur non numérique (« ' + v + ' ») : la question sera écartée');
+        if (!m || !/^(?:[mcdk]?m[23]?|dam|hm|[mcdk]?g|t|[mcdh]?l|s|min|h|j|jours?|ans?|annees?|mois|semaines?|minutes?|secondes?|heures?|°c?|%|€|euros?|centimes?|ha|km\/h|m\/s)?$/.test(m[1].toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/²/g, '2').replace(/³/g, '3').replace(/\s+/g, ''))) motifs.push('valeur non numérique (« ' + v + ' ») : la question sera écartée');
         else if (isFinite(tol) && x !== 0 && Math.abs(tol) >= Math.abs(x)) motifs.push('tolérance aussi grande que la valeur');
       }
       if (t === 'D' && ch[0] && ch[1] && commun(ch[0], ch[1])) motifs.push('la définition contient le mot à trouver');

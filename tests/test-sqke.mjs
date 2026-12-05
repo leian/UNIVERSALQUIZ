@@ -34,6 +34,9 @@ ok(JSON.stringify(['12', '12abc', '2.5.8', '3/4', '1 000', '-3,5', '12 cm'].map(
 ok(['250 mL', '25 cL', '1,5 L', '2 t', '3 kg', '90°', '90 °'].every(x => nombreStrict(x)) && corriger({ correction: 'numerique', reponse: '250', variantes: [], unite: 'mL' }, '250 ml') && !corriger({ correction: 'numerique', reponse: '250', variantes: [], unite: 'mL' }, '250 cL'),
   'unités mL, cL, L, t, kg et ° lues ; unité différente de celle attendue refusée');
 ok(corriger({ correction: 'numerique', reponse: '16', variantes: [], unite: 'cm2' }, '16 cm²') && corriger({ correction: 'numerique', reponse: '16', variantes: [], unite: 'cm²' }, '16 cm2') && !corriger({ correction: 'numerique', reponse: '16', variantes: [], unite: 'cm²' }, '16 cm'), 'unités d\'aire : cm² et cm2 équivalents, cm refusé');
+ok(corriger({ correction: 'numerique', reponse: '60', variantes: [], unite: 'min' }, '60 minutes') && corriger({ correction: 'numerique', reponse: '100', variantes: [], unite: 'ans' }, '100 années') && corriger({ correction: 'numerique', reponse: '7', variantes: [], unite: 'j' }, '7 jours')
+  && corriger({ correction: 'numerique', reponse: '12', variantes: [], unite: 'mois' }, '12 mois') && corriger({ correction: 'numerique', reponse: '12', variantes: [], unite: 'mois' }, '12') && !corriger({ correction: 'numerique', reponse: '60', variantes: [], unite: 'min' }, '60 s') && !corriger({ correction: 'numerique', reponse: '12', variantes: [], unite: 'mois' }, '12 ans'),
+  'durées : unités en toutes lettres égales à leur symbole (60 minutes = 60 min, 7 jours = 7 j), mois accepté, autre unité refusée');
 // politiques de correction (Q007-Q010)
 const F = (correction, reponse, variantes = []) => ({ correction, reponse, variantes });
 ok(corriger(F('numerique', '0,5'), '0.5') && !corriger(F('numerique', '0,5'), '1/2') && corriger(F('variantes-explicites', '0,5', ['1/2']), '1/2'),
