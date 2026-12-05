@@ -1,0 +1,958 @@
+[
+  {
+    "id": "nat-001-01",
+    "question": {
+      "type": "Q",
+      "question": "Quand a eu lieu cette cérémonie ?",
+      "answer": "à Paris",
+      "matiere": "histoire",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "explanation": "Observe la nature de la réponse demandée.",
+      "choices": [
+        "à Paris",
+        "Autre proposition",
+        "Dernière proposition"
+      ],
+      "numeric": false
+    },
+    "expected": [
+      "nat-001"
+    ]
+  },
+  {
+    "id": "nat-001-02",
+    "question": {
+      "type": "Q",
+      "question": "Quand débute la séance ?",
+      "answer": "à midi",
+      "matiere": "autre",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "explanation": "Observe la nature de la réponse demandée.",
+      "choices": [
+        "à midi",
+        "Autre proposition",
+        "Dernière proposition"
+      ],
+      "numeric": false
+    },
+    "expected": []
+  },
+  {
+    "id": "nat-001-03",
+    "question": {
+      "type": "Q",
+      "question": "Quand commence le printemps ?",
+      "answer": "en mars",
+      "matiere": "autre",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "explanation": "Observe la nature de la réponse demandée.",
+      "choices": [
+        "en mars",
+        "Autre proposition",
+        "Dernière proposition"
+      ],
+      "numeric": false
+    },
+    "expected": []
+  },
+  {
+    "id": "nat-002-01",
+    "question": {
+      "type": "Q",
+      "question": "Où se trouve la mairie ?",
+      "answer": "en janvier",
+      "matiere": "autre",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "explanation": "Observe la nature de la réponse demandée.",
+      "choices": [
+        "en janvier",
+        "Autre proposition",
+        "Dernière proposition"
+      ],
+      "numeric": false
+    },
+    "expected": [
+      "nat-002"
+    ]
+  },
+  {
+    "id": "nat-002-02",
+    "question": {
+      "type": "Q",
+      "question": "Où se trouve la mairie ?",
+      "answer": "à Paris",
+      "matiere": "autre",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "explanation": "Observe la nature de la réponse demandée.",
+      "choices": [
+        "à Paris",
+        "Autre proposition",
+        "Dernière proposition"
+      ],
+      "numeric": false
+    },
+    "expected": []
+  },
+  {
+    "id": "nat-002-03",
+    "question": {
+      "type": "Q",
+      "question": "Où placer 1789 sur la frise ?",
+      "answer": "avant 1800",
+      "matiere": "histoire",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "explanation": "Observe la nature de la réponse demandée.",
+      "choices": [
+        "avant 1800",
+        "Autre proposition",
+        "Dernière proposition"
+      ],
+      "numeric": false
+    },
+    "expected": []
+  },
+  {
+    "id": "nat-003-01",
+    "question": {
+      "type": "Q",
+      "question": "Qui a signé ce traité ?",
+      "answer": "le 14 juillet 1789",
+      "matiere": "histoire",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "explanation": "Observe la nature de la réponse demandée.",
+      "choices": [
+        "le 14 juillet 1789",
+        "Autre proposition",
+        "Dernière proposition"
+      ],
+      "numeric": false
+    },
+    "expected": [
+      "nat-003"
+    ]
+  },
+  {
+    "id": "nat-003-02",
+    "question": {
+      "type": "Q",
+      "question": "Qui a signé ce traité ?",
+      "answer": "le roi",
+      "matiere": "histoire",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "explanation": "Observe la nature de la réponse demandée.",
+      "choices": [
+        "le roi",
+        "Autre proposition",
+        "Dernière proposition"
+      ],
+      "numeric": false
+    },
+    "expected": []
+  },
+  {
+    "id": "nat-003-03",
+    "question": {
+      "type": "Q",
+      "question": "Qui a gagné le concours ?",
+      "answer": "le numéro 14",
+      "matiere": "autre",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "explanation": "Observe la nature de la réponse demandée.",
+      "choices": [
+        "le numéro 14",
+        "Autre proposition",
+        "Dernière proposition"
+      ],
+      "numeric": false
+    },
+    "expected": []
+  },
+  {
+    "id": "nat-004-01",
+    "question": {
+      "type": "Q",
+      "question": "Combien de billets faut-il acheter ?",
+      "answer": "à Paris",
+      "matiere": "autre",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "explanation": "Observe la nature de la réponse demandée.",
+      "choices": [
+        "à Paris",
+        "Autre proposition",
+        "Dernière proposition"
+      ],
+      "numeric": false
+    },
+    "expected": [
+      "nat-004"
+    ]
+  },
+  {
+    "id": "nat-004-02",
+    "question": {
+      "type": "Q",
+      "question": "Combien de billets faut-il acheter ?",
+      "answer": "trois",
+      "matiere": "autre",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "explanation": "Observe la nature de la réponse demandée.",
+      "choices": [
+        "trois",
+        "Autre proposition",
+        "Dernière proposition"
+      ],
+      "numeric": false
+    },
+    "expected": []
+  },
+  {
+    "id": "nat-004-03",
+    "question": {
+      "type": "Q",
+      "question": "Combien de temps dure la séance ?",
+      "answer": "une demi-heure",
+      "matiere": "autre",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "explanation": "Observe la nature de la réponse demandée.",
+      "choices": [
+        "une demi-heure",
+        "Autre proposition",
+        "Dernière proposition"
+      ],
+      "numeric": false
+    },
+    "expected": []
+  },
+  {
+    "id": "nat-005-01",
+    "question": {
+      "type": "Q",
+      "question": "Pourquoi ferme-t-on la porte ?",
+      "answer": "en janvier",
+      "matiere": "autre",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "explanation": "Observe la nature de la réponse demandée.",
+      "choices": [
+        "en janvier",
+        "Autre proposition",
+        "Dernière proposition"
+      ],
+      "numeric": false
+    },
+    "expected": [
+      "nat-005"
+    ]
+  },
+  {
+    "id": "nat-005-02",
+    "question": {
+      "type": "Q",
+      "question": "Pourquoi ferme-t-on la porte ?",
+      "answer": "Pour éviter le courant d’air",
+      "matiere": "autre",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "explanation": "Observe la nature de la réponse demandée.",
+      "choices": [
+        "Pour éviter le courant d’air",
+        "Autre proposition",
+        "Dernière proposition"
+      ],
+      "numeric": false
+    },
+    "expected": []
+  },
+  {
+    "id": "nat-005-03",
+    "question": {
+      "type": "Q",
+      "question": "Pourquoi ferme-t-on la porte ?",
+      "answer": "Il fait froid",
+      "matiere": "autre",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "explanation": "Observe la nature de la réponse demandée.",
+      "choices": [
+        "Il fait froid",
+        "Autre proposition",
+        "Dernière proposition"
+      ],
+      "numeric": false
+    },
+    "expected": []
+  },
+  {
+    "id": "nat-006-01",
+    "question": {
+      "type": "Q",
+      "question": "Par quel procédé sépare-t-on ces mélanges ?",
+      "answer": "en janvier",
+      "matiere": "autre",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "explanation": "Observe la nature de la réponse demandée.",
+      "choices": [
+        "en janvier",
+        "Autre proposition",
+        "Dernière proposition"
+      ],
+      "numeric": false
+    },
+    "expected": [
+      "nat-006"
+    ]
+  },
+  {
+    "id": "nat-006-02",
+    "question": {
+      "type": "Q",
+      "question": "Par quel procédé sépare-t-on ces mélanges ?",
+      "answer": "par filtration",
+      "matiere": "autre",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "explanation": "Observe la nature de la réponse demandée.",
+      "choices": [
+        "par filtration",
+        "Autre proposition",
+        "Dernière proposition"
+      ],
+      "numeric": false
+    },
+    "expected": []
+  },
+  {
+    "id": "nat-006-03",
+    "question": {
+      "type": "Q",
+      "question": "Comment s’appelle ce procédé ?",
+      "answer": "filtration",
+      "matiere": "autre",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "explanation": "Observe la nature de la réponse demandée.",
+      "choices": [
+        "filtration",
+        "Autre proposition",
+        "Dernière proposition"
+      ],
+      "numeric": false
+    },
+    "expected": []
+  },
+  {
+    "id": "nat-007-01",
+    "question": {
+      "type": "Q",
+      "question": "Quel est le nom de cet organe ?",
+      "answer": "Oui",
+      "matiere": "autre",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "explanation": "Observe la nature de la réponse demandée.",
+      "choices": [
+        "Oui",
+        "Autre proposition",
+        "Dernière proposition"
+      ],
+      "numeric": false
+    },
+    "expected": [
+      "nat-007"
+    ]
+  },
+  {
+    "id": "nat-007-02",
+    "question": {
+      "type": "Q",
+      "question": "Quel est le nom de cet organe ?",
+      "answer": "le foie",
+      "matiere": "autre",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "explanation": "Observe la nature de la réponse demandée.",
+      "choices": [
+        "le foie",
+        "Autre proposition",
+        "Dernière proposition"
+      ],
+      "numeric": false
+    },
+    "expected": []
+  },
+  {
+    "id": "nat-007-03",
+    "question": {
+      "type": "Q",
+      "question": "Quel est le nom du mot « oui » dans cette phrase ?",
+      "answer": "adverbe",
+      "matiere": "francais",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "explanation": "Observe la nature de la réponse demandée.",
+      "choices": [
+        "adverbe",
+        "Autre proposition",
+        "Dernière proposition"
+      ],
+      "numeric": false
+    },
+    "expected": []
+  },
+  {
+    "id": "qst-001-01",
+    "question": {
+      "type": "Q",
+      "question": "Est-ce que ce solide est un cube ?",
+      "answer": "12",
+      "matiere": "autre",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "explanation": "Observe la nature de la réponse demandée.",
+      "choices": [
+        "12",
+        "Autre proposition",
+        "Dernière proposition"
+      ],
+      "numeric": false
+    },
+    "expected": [
+      "qst-001"
+    ]
+  },
+  {
+    "id": "qst-001-02",
+    "question": {
+      "type": "Q",
+      "question": "Est-ce que ce solide est un cube ?",
+      "answer": "Oui",
+      "matiere": "autre",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "explanation": "Observe la nature de la réponse demandée.",
+      "choices": [
+        "Oui",
+        "Autre proposition",
+        "Dernière proposition"
+      ],
+      "numeric": false
+    },
+    "expected": []
+  },
+  {
+    "id": "qst-001-03",
+    "question": {
+      "type": "Q",
+      "question": "Est-ce que ce solide est un cube ou un pavé ?",
+      "answer": "un cube",
+      "matiere": "autre",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "explanation": "Observe la nature de la réponse demandée.",
+      "choices": [
+        "un cube",
+        "Autre proposition",
+        "Dernière proposition"
+      ],
+      "numeric": false
+    },
+    "expected": []
+  },
+  {
+    "id": "qst-002-01",
+    "question": {
+      "type": "Q",
+      "question": "Le train arrive-t-il à l’heure ?",
+      "answer": "en janvier",
+      "matiere": "autre",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "explanation": "Observe la nature de la réponse demandée.",
+      "choices": [
+        "en janvier",
+        "Autre proposition",
+        "Dernière proposition"
+      ],
+      "numeric": false
+    },
+    "expected": [
+      "qst-002"
+    ]
+  },
+  {
+    "id": "qst-002-02",
+    "question": {
+      "type": "Q",
+      "question": "Quand arrive-t-il ?",
+      "answer": "en janvier",
+      "matiere": "autre",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "explanation": "Observe la nature de la réponse demandée.",
+      "choices": [
+        "en janvier",
+        "Autre proposition",
+        "Dernière proposition"
+      ],
+      "numeric": false
+    },
+    "expected": []
+  },
+  {
+    "id": "qst-002-03",
+    "question": {
+      "type": "Q",
+      "question": "Le train arrive-t-il à l’heure ?",
+      "answer": "Non, il est en retard.",
+      "matiere": "autre",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "explanation": "Observe la nature de la réponse demandée.",
+      "choices": [
+        "Non, il est en retard.",
+        "Autre proposition",
+        "Dernière proposition"
+      ],
+      "numeric": false
+    },
+    "expected": []
+  },
+  {
+    "id": "qst-003-01",
+    "question": {
+      "type": "S",
+      "question": "Cite un animal de ton choix.",
+      "answer": "chat",
+      "matiere": "autre",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "explanation": "Observe la nature de la réponse demandée."
+    },
+    "expected": [
+      "qst-003"
+    ]
+  },
+  {
+    "id": "qst-003-02",
+    "question": {
+      "type": "S",
+      "question": "Cite le seul mammifère de la liste.",
+      "answer": "chat",
+      "matiere": "autre",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "explanation": "Observe la nature de la réponse demandée."
+    },
+    "expected": []
+  },
+  {
+    "id": "qst-003-03",
+    "question": {
+      "type": "Q",
+      "question": "Cite un animal de ton choix.",
+      "answer": "chat",
+      "matiere": "autre",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "explanation": "Observe la nature de la réponse demandée.",
+      "choices": [
+        "chat",
+        "chêne",
+        "rose"
+      ],
+      "numeric": false
+    },
+    "expected": []
+  },
+  {
+    "id": "qst-004-01",
+    "question": {
+      "type": "S",
+      "question": "Donne un exemple de matériau recyclable.",
+      "answer": "verre",
+      "matiere": "autre",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "explanation": "Observe la nature de la réponse demandée."
+    },
+    "expected": [
+      "qst-004"
+    ]
+  },
+  {
+    "id": "qst-004-02",
+    "question": {
+      "type": "S",
+      "question": "Donne un exemple de la liste ci-dessous.",
+      "answer": "verre",
+      "matiere": "autre",
+      "support": true,
+      "genere": false,
+      "form": "value",
+      "explanation": "Observe la nature de la réponse demandée."
+    },
+    "expected": []
+  },
+  {
+    "id": "qst-004-03",
+    "question": {
+      "type": "Q",
+      "question": "Donne un exemple de matériau recyclable.",
+      "answer": "verre",
+      "matiere": "autre",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "explanation": "Observe la nature de la réponse demandée.",
+      "choices": [
+        "verre",
+        "béton",
+        "sable"
+      ],
+      "numeric": false
+    },
+    "expected": []
+  },
+  {
+    "id": "qst-005-01",
+    "question": {
+      "type": "S",
+      "question": "Nomme un des continents.",
+      "answer": "Europe",
+      "matiere": "autre",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "explanation": "Observe la nature de la réponse demandée."
+    },
+    "expected": [
+      "qst-005"
+    ]
+  },
+  {
+    "id": "qst-005-02",
+    "question": {
+      "type": "S",
+      "question": "Nomme un des continents indiqués sur cette carte.",
+      "answer": "Europe",
+      "matiere": "autre",
+      "support": true,
+      "genere": false,
+      "form": "value",
+      "explanation": "Observe la nature de la réponse demandée."
+    },
+    "expected": []
+  },
+  {
+    "id": "qst-005-03",
+    "question": {
+      "type": "Q",
+      "question": "Nomme un des continents.",
+      "answer": "Europe",
+      "matiere": "autre",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "explanation": "Observe la nature de la réponse demandée.",
+      "choices": [
+        "Europe",
+        "Paris",
+        "Rome"
+      ],
+      "numeric": false
+    },
+    "expected": []
+  },
+  {
+    "id": "nat-008-01",
+    "question": {
+      "type": "Q",
+      "question": "Quand se déroule la cérémonie ?",
+      "answer": "en janvier",
+      "matiere": "autre",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "explanation": "Observe la nature de la réponse demandée.",
+      "choices": [
+        "en janvier",
+        "à Paris",
+        "en mars"
+      ],
+      "numeric": false
+    },
+    "expected": [
+      "nat-008"
+    ]
+  },
+  {
+    "id": "nat-008-02",
+    "question": {
+      "type": "Q",
+      "question": "Quand se déroule la cérémonie ?",
+      "answer": "en janvier",
+      "matiere": "autre",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "explanation": "Observe la nature de la réponse demandée.",
+      "choices": [
+        "en janvier",
+        "en mars",
+        "en avril"
+      ],
+      "numeric": false
+    },
+    "expected": []
+  },
+  {
+    "id": "nat-008-03",
+    "question": {
+      "type": "Q",
+      "question": "Où se déroule la cérémonie ?",
+      "answer": "à Paris",
+      "matiere": "autre",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "explanation": "Observe la nature de la réponse demandée.",
+      "choices": [
+        "à Paris",
+        "à Lyon",
+        "à Nice"
+      ],
+      "numeric": false
+    },
+    "expected": []
+  },
+  {
+    "id": "nat-009-01",
+    "question": {
+      "type": "Q",
+      "question": "Combien de billets faut-il acheter ?",
+      "answer": "3",
+      "matiere": "autre",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "explanation": "Observe la nature de la réponse demandée.",
+      "choices": [
+        "3",
+        "à Paris",
+        "4"
+      ],
+      "numeric": false
+    },
+    "expected": [
+      "nat-009"
+    ]
+  },
+  {
+    "id": "nat-009-02",
+    "question": {
+      "type": "Q",
+      "question": "Combien de billets faut-il acheter ?",
+      "answer": "3",
+      "matiere": "autre",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "explanation": "Observe la nature de la réponse demandée.",
+      "choices": [
+        "3",
+        "quatre",
+        "5"
+      ],
+      "numeric": false
+    },
+    "expected": []
+  },
+  {
+    "id": "nat-009-03",
+    "question": {
+      "type": "Q",
+      "question": "Où achète-t-on les billets ?",
+      "answer": "à Paris",
+      "matiere": "autre",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "explanation": "Observe la nature de la réponse demandée.",
+      "choices": [
+        "à Paris",
+        "à Lyon",
+        "à Nice"
+      ],
+      "numeric": false
+    },
+    "expected": []
+  },
+  {
+    "id": "qst-006-01",
+    "question": {
+      "type": "Q",
+      "question": "Quel est le rôle du cœur ?",
+      "answer": "Pomper le sang",
+      "matiere": "autre",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "explanation": "Observe la nature de la réponse demandée.",
+      "choices": [
+        "Pomper le sang",
+        "Quel est le rôle du cœur ?",
+        "Filtrer le sang"
+      ],
+      "numeric": false
+    },
+    "expected": [
+      "qst-006"
+    ]
+  },
+  {
+    "id": "qst-006-02",
+    "question": {
+      "type": "Q",
+      "question": "Quel est le rôle du cœur ?",
+      "answer": "Pomper le sang",
+      "matiere": "autre",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "explanation": "Observe la nature de la réponse demandée.",
+      "choices": [
+        "Pomper le sang",
+        "Filtrer le sang",
+        "Produire des hormones"
+      ],
+      "numeric": false
+    },
+    "expected": []
+  },
+  {
+    "id": "qst-006-03",
+    "question": {
+      "type": "Q",
+      "question": "Quelle phrase est interrogative ?",
+      "answer": "Où vas-tu ?",
+      "matiere": "francais",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "explanation": "Observe la nature de la réponse demandée.",
+      "choices": [
+        "Où vas-tu ?",
+        "Quelle phrase est interrogative ?",
+        "Je pars."
+      ],
+      "numeric": false
+    },
+    "expected": []
+  },
+  {
+    "id": "qst-007-01",
+    "question": {
+      "type": "Q",
+      "question": "Quel matériau est conducteur ?",
+      "answer": "cuivre",
+      "matiere": "autre",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "explanation": "Observe la nature de la réponse demandée.",
+      "choices": [
+        "cuivre",
+        "bois",
+        "Toutes les réponses ci-dessus"
+      ],
+      "numeric": false
+    },
+    "expected": [
+      "qst-007"
+    ]
+  },
+  {
+    "id": "qst-007-02",
+    "question": {
+      "type": "Q",
+      "question": "Quel matériau est conducteur ?",
+      "answer": "cuivre",
+      "matiere": "autre",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "explanation": "Observe la nature de la réponse demandée.",
+      "choices": [
+        "cuivre",
+        "bois",
+        "verre"
+      ],
+      "numeric": false
+    },
+    "expected": []
+  },
+  {
+    "id": "qst-007-03",
+    "question": {
+      "type": "Q",
+      "question": "Quelle expression contient un déterminant ?",
+      "answer": "Toutes les réponses ci-dessus",
+      "matiere": "francais",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "explanation": "Observe la nature de la réponse demandée.",
+      "choices": [
+        "Toutes les réponses ci-dessus",
+        "vite",
+        "courir"
+      ],
+      "numeric": false
+    },
+    "expected": []
+  }
+]

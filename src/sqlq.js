@@ -10,7 +10,11 @@ var SQLQ_MAX_ = 2000;
 // exceptions établies par la recette de Claude (à reprendre dans les règles par ChatGPT) : fonction par id, jamais tirée des données
 var SQLQ_EXCEPTIONS_ = {
   'rep-003': function (p, masque) { return SQLQ_LANGUES_.test(p.matiere || '') || /\uE000/.test(masque.m); }   // « Je ne sais pas » traduit « I don't know »
-};   // longueur maximale d'un champ examiné (temps des expressions régulières borné)
+};
+// SQLQ-002 : pas de jugement sur une matière de langue, une citation, un support, ni une question fabriquée par le site (D, R)
+function sqlqHors002_(p) { return SQLQ_LANGUES_.test(p.matiere || '') || /[«»“”"`]/.test(p.question || '') || !!p.genere || !!p.support; }
+['nat-001', 'nat-002', 'nat-003', 'nat-004', 'nat-005', 'nat-006', 'nat-007', 'nat-008', 'nat-009', 'qst-001', 'qst-002', 'qst-003', 'qst-004', 'qst-005', 'qst-006', 'qst-007']
+  .forEach(function (id) { SQLQ_EXCEPTIONS_[id] = sqlqHors002_; });   // longueur maximale d'un champ examiné (temps des expressions régulières borné)
 
 /* règles : schéma strict ; une règle refusée est écartée avec sa raison (jamais de code venu des données) */
 function sqlqRegles_(liste, structurees) {
@@ -110,6 +114,37 @@ var SQLQ_STRUCT_ = {
     return o.length > 0 && a.length >= 20 && a.length > 1.8 * Math.max.apply(null, o.map(function (x) { return String(x).length; })); },
   'coh-008': function (p) { return !!p.explanation && SQLQ_NORM_(p.explanation) === SQLQ_NORM_(p.answer); }
 };
+/* SQLQ-002 : mot interrogatif ↔ nature de la réponse (haute précision : seuls des indices explicites ; une nature inconnue
+   ne déclenche jamais rien). Lexiques fermés de ChatGPT (A-REPRENDRE-002.md), constantes du moteur. */
+var SQLQ_MOIS_ = 'janvier|fevrier|mars|avril|mai|juin|juillet|aout|septembre|octobre|novembre|decembre';
+var SQLQ_TEMPS_ = new RegExp('^(?:en (?:' + SQLQ_MOIS_ + '|[12]\\d{3})|le \\d{1,2} (?:' + SQLQ_MOIS_ + ')(?: [12]\\d{3})?|a (?:midi|minuit|\\d{1,2} h(?: \\d{2})?)|au [ivxlcdm]+e? siecle)$', 'i');
+var SQLQ_LIEU_ = /^(?:a (?:paris|lyon|nice|rome|madrid|berlin|londres|marseille)|en (?:france|italie|espagne|allemagne|europe)|au (?:japon|canada|bresil)|dans (?:un terrier|une grotte|une foret|la mer))$/;
+var SQLQ_QTE_ = /^(?:[+−-]?\d+(?:[,.]\d+)?(?:\s*(?:\/\s*\d+|%|m|cm|km|kg|g|l|ml|s|min|h|€))?|zero|un|une|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze|vingt|cent|mille)$/;
+function sqlqN_(s) { return String(s == null ? '' : s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’‘ʼ]/g, "'").trim().replace(/\s+/g, ' '); }
+// tous les constats SQLQ-002 d'une question, calculés une fois
+function sqlqNature_(p) {
+  if (p._nat) return p._nat;
+  var q = sqlqN_(p.question), a = sqlqN_(p.answer), faux = (p.choices || []).map(sqlqN_).filter(function (x) { return x !== a; });
+  var T = function (x) { return SQLQ_TEMPS_.test(x); }, L = function (x) { return SQLQ_LIEU_.test(x); }, N = function (x) { return SQLQ_QTE_.test(x); };
+  var quand = /^(quand\b|en quelle annee\b)/.test(q), ou = /^(ou\b|dans quel lieu\b)/.test(q) && !/\b(?:frise|chronologie|texte|phrase|calcul|ligne|mot|expression|ordre)\b/.test(q);
+  var qui = /^(qui\b|quelle personne\b)/.test(q), combien = /^combien\b/.test(q), pourquoi = /^pourquoi\b/.test(q), methode = /^(par quel procede\b|par quelle methode\b)/.test(q), nom = /^quel(?:le)? est le nom\b/.test(q);
+  var binaire = /^(?:oui|non|vrai|faux|si)(?:[.!?,;:]|\s|$)/.test(a), ferme = !/\b(?:ou|justifie|explique|pourquoi|comment)\b/.test(q);
+  var meta = /\b(?:phrase|expression|formulation|interrogative|determinant|traduction|reformul|mot)\b/.test(q), ouvert = !/\b(?:liste|ci-dessous|ci-dessus|parmi|indique[se]?|propose[se]?)\b/.test(q);
+  var sansFin = function (x) { return x.replace(/[?!.]+$/, '').trim(); };
+  p._nat = {
+    'nat-001': quand && L(a), 'nat-002': ou && T(a), 'nat-003': qui && T(a), 'nat-004': combien && L(a), 'nat-005': pourquoi && T(a), 'nat-006': methode && T(a),
+    'nat-007': nom && !meta && /^(oui|non)[.!]?$/.test(a),
+    'qst-001': /^est-ce qu(?:e\b|')/.test(q) && ferme && !binaire && (N(a) || T(a) || L(a)),
+    'qst-002': !/^(qui|quand|ou|comment|combien|pourquoi|quel|quelle|quels|quelles)\b/.test(q) && !/^est-ce qu/.test(q) && /-t-(?:il|elle)\b/.test(q) && ferme && !binaire && T(a),
+    'qst-003': /^cite un(?:e)?\b.*\bde ton choix\b/.test(q) && ouvert, 'qst-004': /^donne un exemple de\b/.test(q) && ouvert, 'qst-005': /^nomme un des\b/.test(q) && ouvert,
+    'nat-008': quand && T(a) && faux.some(L), 'nat-009': combien && p.form !== 'imposee' && N(a) && faux.some(L),
+    'qst-006': !meta && faux.some(function (x) { return sansFin(x) === sansFin(q); }),
+    'qst-007': !meta && faux.some(function (x) { return /^toutes les reponses ci-dessus[.!]?$/.test(x); })
+  };
+  return p._nat;
+}
+['nat-001', 'nat-002', 'nat-003', 'nat-004', 'nat-005', 'nat-006', 'nat-007', 'nat-008', 'nat-009', 'qst-001', 'qst-002', 'qst-003', 'qst-004', 'qst-005', 'qst-006', 'qst-007']
+  .forEach(function (id) { SQLQ_STRUCT_[id] = function (p) { return !!sqlqNature_(p)[id]; }; });
 
 /* une question (objet de l'adaptateur) → constats ; aucune modification du texte */
 function sqlqInspecter_(p, regles) {
@@ -135,7 +170,7 @@ function sqlqInspecter_(p, regles) {
     }
   });
   regles.forEach(function (r) {                              // structurées ensuite (coh-005 dépend des renvois trouvés)
-    if (r.champ !== 'structured' || r.formats.indexOf(p.type) < 0) return;
+    if (r.champ !== 'structured' || r.formats.indexOf(p.type) < 0 || (SQLQ_EXCEPTIONS_[r.id] && SQLQ_EXCEPTIONS_[r.id](p, masque))) return;
     if (SQLQ_STRUCT_[r.id](p, deja)) ajout(r, 'structured', p.question);
   });
   return out;
