@@ -34,3 +34,14 @@ commande-publique [adulte, cat-B, cat-A] : besoin, consultation, analyse, attrib
 urbanisme-planification [adulte, cat-B, cat-A] : scot, plu, zonage, permis
 hierarchie-prevention [adulte, cat-C, cat-B, cat-A] : suppression, substitution, collective, individuelle
 empire-romain-trajan [2nde] : italie, hispanie, bretagne, egypte, mediterranee
+droite-affine [3e, 2nde] : abscisses, ordonnees, origine, ordonne-origine, droite
+triangle-rect-angle [4e, 3e, 2nde] : angle-droit, angle-reference, hypotenuse, oppose, adjacent
+refraction-interface [2nde] : interface, normale, rayon-incident, incidence, rayon-refracte
+titrage-colorimetrique [1re, Tle] : support, burette, titrant, robinet, erlenmeyer, solution-titree
+circuit-pile-resistance [4e, 3e, 2nde] : pile, interrupteur, conducteur, resistance
+institutions-union-europeenne [adulte, cat-B, cat-A] : parlement, conseil-ue, commission, conseil-europeen, cour-justice
+mairie-organigramme-type [adulte, cat-C, cat-B, cat-A] : conseil, maire, adjoints, direction, techniques, administratifs
+station-boues-activees [adulte, cat-C, cat-B, cat-A] : degrillage, aeration, clarification, rejet, boues
+eclairage-public-composants [adulte, cat-C, cat-B, cat-A] : armoire, cable, massif, mat, luminaire
+sauvegarde-communale-crise [adulte, cat-C, cat-B, cat-A] : plan, alerte, mobilisation, protection, soutien
+emballages-filiere-tri [adulte, cat-C, cat-B, cat-A] : tri-source, collecte, centre, recyclage
