@@ -2,7 +2,7 @@
   {
     "id": "maths-c3-table-4-8",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CE1",
@@ -41,7 +41,7 @@
   {
     "id": "maths-c3-table-6-6",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CE1",
@@ -80,7 +80,7 @@
   {
     "id": "maths-c3-table-8-8",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CE1",
@@ -119,7 +119,7 @@
   {
     "id": "maths-c3-table-9-7",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CE1",
@@ -158,7 +158,7 @@
   {
     "id": "maths-c3-table-9-9",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CE1",
@@ -197,7 +197,7 @@
   {
     "id": "maths-c3-table-7-4",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CE1",
@@ -236,7 +236,7 @@
   {
     "id": "maths-c3-quart-h-min",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CE1",
@@ -276,7 +276,7 @@
   {
     "id": "maths-c3-demi-h-min",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CE1",
@@ -316,7 +316,7 @@
   {
     "id": "maths-c3-trois-quarts-h-min",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CE1",
@@ -356,7 +356,7 @@
   {
     "id": "maths-c3-h30-min",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CE1",
@@ -396,7 +396,7 @@
   {
     "id": "maths-c3-2h-min",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CE1",
@@ -436,7 +436,7 @@
   {
     "id": "maths-c3-jour-min",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CM1",
@@ -475,7 +475,7 @@
   {
     "id": "maths-c3-pave-faces",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CE2",
@@ -513,7 +513,7 @@
   {
     "id": "maths-c3-pave-aretes",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CE2",
@@ -551,7 +551,7 @@
   {
     "id": "maths-c3-pave-sommets",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CE2",
@@ -589,7 +589,7 @@
   {
     "id": "maths-c3-pyramide-carree-faces",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CE2",
@@ -627,7 +627,7 @@
   {
     "id": "maths-c3-pyramide-carree-aretes",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CE2",
@@ -665,7 +665,7 @@
   {
     "id": "maths-c3-pyramide-carree-sommets",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CE2",
@@ -703,7 +703,7 @@
   {
     "id": "maths-c3-equilateral-cotes",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CM1",
@@ -739,7 +739,7 @@
   {
     "id": "maths-c3-isocele-cotes",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CM1",
@@ -777,7 +777,7 @@
   {
     "id": "maths-c3-triangle-rectangle-angle-droit",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CE1",
@@ -816,7 +816,7 @@
   {
     "id": "maths-c3-rectangle-angles-droits",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CE1",
@@ -855,7 +855,7 @@
   {
     "id": "maths-c3-carre-cotes-egaux",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CE1",
@@ -894,7 +894,7 @@
   {
     "id": "maths-c3-losange-cotes-egaux",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CE2",

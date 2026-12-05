@@ -20,6 +20,12 @@
    "version": "1.0",
    "dossier": "maths-c3-003-1.0",
    "faits": 24
+  },
+  {
+   "id": "maths-c3-004",
+   "version": "1.0",
+   "dossier": "maths-c3-004-1.0",
+   "faits": 24
   }
  ],
  "notions": {
@@ -43,7 +49,13 @@
      "maths-c3-jour-heure",
      "maths-c3-semaine-jour",
      "maths-c3-an-mois",
-     "maths-c3-siecle-an"
+     "maths-c3-siecle-an",
+     "maths-c3-quart-h-min",
+     "maths-c3-demi-h-min",
+     "maths-c3-trois-quarts-h-min",
+     "maths-c3-h30-min",
+     "maths-c3-2h-min",
+     "maths-c3-jour-min"
     ]
    },
    "fractions-vocabulaire": {
@@ -98,7 +110,13 @@
      "maths-c3-octogone-cotes",
      "maths-c3-cube-faces",
      "maths-c3-cube-aretes",
-     "maths-c3-cube-sommets"
+     "maths-c3-cube-sommets",
+     "maths-c3-pave-faces",
+     "maths-c3-pave-aretes",
+     "maths-c3-pave-sommets",
+     "maths-c3-pyramide-carree-faces",
+     "maths-c3-pyramide-carree-aretes",
+     "maths-c3-pyramide-carree-sommets"
     ]
    },
    "proportionnalite": {
@@ -122,7 +140,24 @@
      "maths-c3-table-7-7",
      "maths-c3-table-7-8",
      "maths-c3-table-8-9",
-     "maths-c3-table-9-6"
+     "maths-c3-table-9-6",
+     "maths-c3-table-4-8",
+     "maths-c3-table-6-6",
+     "maths-c3-table-8-8",
+     "maths-c3-table-9-7",
+     "maths-c3-table-9-9",
+     "maths-c3-table-7-4"
+    ]
+   },
+   "triangles-quadrilateres": {
+    "notion": "Triangles et quadrilatères",
+    "ids": [
+     "maths-c3-equilateral-cotes",
+     "maths-c3-isocele-cotes",
+     "maths-c3-triangle-rectangle-angle-droit",
+     "maths-c3-rectangle-angles-droits",
+     "maths-c3-carre-cotes-egaux",
+     "maths-c3-losange-cotes-egaux"
     ]
    },
    "unites-longueur": {
@@ -229,7 +264,31 @@
    "maths-c3-octogone-cotes",
    "maths-c3-cube-faces",
    "maths-c3-cube-aretes",
-   "maths-c3-cube-sommets"
+   "maths-c3-cube-sommets",
+   "maths-c3-table-4-8",
+   "maths-c3-table-6-6",
+   "maths-c3-table-8-8",
+   "maths-c3-table-9-7",
+   "maths-c3-table-9-9",
+   "maths-c3-table-7-4",
+   "maths-c3-quart-h-min",
+   "maths-c3-demi-h-min",
+   "maths-c3-trois-quarts-h-min",
+   "maths-c3-h30-min",
+   "maths-c3-2h-min",
+   "maths-c3-jour-min",
+   "maths-c3-pave-faces",
+   "maths-c3-pave-aretes",
+   "maths-c3-pave-sommets",
+   "maths-c3-pyramide-carree-faces",
+   "maths-c3-pyramide-carree-aretes",
+   "maths-c3-pyramide-carree-sommets",
+   "maths-c3-equilateral-cotes",
+   "maths-c3-isocele-cotes",
+   "maths-c3-triangle-rectangle-angle-droit",
+   "maths-c3-rectangle-angles-droits",
+   "maths-c3-carre-cotes-egaux",
+   "maths-c3-losange-cotes-egaux"
   ],
   "CE1": [
    "maths-c3-heure-minute",
@@ -242,7 +301,21 @@
    "maths-c3-millier-unites",
    "maths-c3-cube-faces",
    "maths-c3-cube-aretes",
-   "maths-c3-cube-sommets"
+   "maths-c3-cube-sommets",
+   "maths-c3-table-4-8",
+   "maths-c3-table-6-6",
+   "maths-c3-table-8-8",
+   "maths-c3-table-9-7",
+   "maths-c3-table-9-9",
+   "maths-c3-table-7-4",
+   "maths-c3-quart-h-min",
+   "maths-c3-demi-h-min",
+   "maths-c3-trois-quarts-h-min",
+   "maths-c3-h30-min",
+   "maths-c3-2h-min",
+   "maths-c3-triangle-rectangle-angle-droit",
+   "maths-c3-rectangle-angles-droits",
+   "maths-c3-carre-cotes-egaux"
   ],
   "CE2": [
    "maths-c3-heure-minute",
@@ -258,7 +331,28 @@
    "maths-c3-hexagone-cotes",
    "maths-c3-cube-faces",
    "maths-c3-cube-aretes",
-   "maths-c3-cube-sommets"
+   "maths-c3-cube-sommets",
+   "maths-c3-table-4-8",
+   "maths-c3-table-6-6",
+   "maths-c3-table-8-8",
+   "maths-c3-table-9-7",
+   "maths-c3-table-9-9",
+   "maths-c3-table-7-4",
+   "maths-c3-quart-h-min",
+   "maths-c3-demi-h-min",
+   "maths-c3-trois-quarts-h-min",
+   "maths-c3-h30-min",
+   "maths-c3-2h-min",
+   "maths-c3-pave-faces",
+   "maths-c3-pave-aretes",
+   "maths-c3-pave-sommets",
+   "maths-c3-pyramide-carree-faces",
+   "maths-c3-pyramide-carree-aretes",
+   "maths-c3-pyramide-carree-sommets",
+   "maths-c3-triangle-rectangle-angle-droit",
+   "maths-c3-rectangle-angles-droits",
+   "maths-c3-carre-cotes-egaux",
+   "maths-c3-losange-cotes-egaux"
   ],
   "CM1": [
    "maths-c3-m-cm",
@@ -302,7 +396,31 @@
    "maths-c3-octogone-cotes",
    "maths-c3-cube-faces",
    "maths-c3-cube-aretes",
-   "maths-c3-cube-sommets"
+   "maths-c3-cube-sommets",
+   "maths-c3-table-4-8",
+   "maths-c3-table-6-6",
+   "maths-c3-table-8-8",
+   "maths-c3-table-9-7",
+   "maths-c3-table-9-9",
+   "maths-c3-table-7-4",
+   "maths-c3-quart-h-min",
+   "maths-c3-demi-h-min",
+   "maths-c3-trois-quarts-h-min",
+   "maths-c3-h30-min",
+   "maths-c3-2h-min",
+   "maths-c3-jour-min",
+   "maths-c3-pave-faces",
+   "maths-c3-pave-aretes",
+   "maths-c3-pave-sommets",
+   "maths-c3-pyramide-carree-faces",
+   "maths-c3-pyramide-carree-aretes",
+   "maths-c3-pyramide-carree-sommets",
+   "maths-c3-equilateral-cotes",
+   "maths-c3-isocele-cotes",
+   "maths-c3-triangle-rectangle-angle-droit",
+   "maths-c3-rectangle-angles-droits",
+   "maths-c3-carre-cotes-egaux",
+   "maths-c3-losange-cotes-egaux"
   ],
   "CM2": [
    "maths-c3-m-cm",
@@ -365,7 +483,31 @@
    "maths-c3-octogone-cotes",
    "maths-c3-cube-faces",
    "maths-c3-cube-aretes",
-   "maths-c3-cube-sommets"
+   "maths-c3-cube-sommets",
+   "maths-c3-table-4-8",
+   "maths-c3-table-6-6",
+   "maths-c3-table-8-8",
+   "maths-c3-table-9-7",
+   "maths-c3-table-9-9",
+   "maths-c3-table-7-4",
+   "maths-c3-quart-h-min",
+   "maths-c3-demi-h-min",
+   "maths-c3-trois-quarts-h-min",
+   "maths-c3-h30-min",
+   "maths-c3-2h-min",
+   "maths-c3-jour-min",
+   "maths-c3-pave-faces",
+   "maths-c3-pave-aretes",
+   "maths-c3-pave-sommets",
+   "maths-c3-pyramide-carree-faces",
+   "maths-c3-pyramide-carree-aretes",
+   "maths-c3-pyramide-carree-sommets",
+   "maths-c3-equilateral-cotes",
+   "maths-c3-isocele-cotes",
+   "maths-c3-triangle-rectangle-angle-droit",
+   "maths-c3-rectangle-angles-droits",
+   "maths-c3-carre-cotes-egaux",
+   "maths-c3-losange-cotes-egaux"
   ]
  },
  "sources": {
@@ -404,18 +546,18 @@
   "bo-maths-c2-2024": {
    "titre": "Programme de mathématiques du cycle 2 – BO du 31 octobre 2024",
    "auteur": "Ministère de l’Éducation nationale",
-   "url": "https://www.education.gouv.fr/bo/2024/Hebdo41/MENE2415135A",
+   "url": "https://www.education.gouv.fr/sites/default/files/document/Annexe%204%20%E2%80%93%20Programme%20de%20math%C3%A9matiques%20du%20cycle%202-403821.pdf",
    "usage": "verification_only",
    "licence": "non-applicable",
-   "lot": "maths-c3-003"
+   "lot": "maths-c3-004"
   },
   "bo-maths-c3-2025": {
    "titre": "Programme de mathématiques du cycle 3 – BO du 17 avril 2025",
    "auteur": "Ministère de l’Éducation nationale",
-   "url": "https://www.education.gouv.fr/bo/2025/Hebdo16/MENE2504620A",
+   "url": "https://www.education.gouv.fr/sites/default/files/programme-de-math-matiques-pour-le-cycle-3-439827.pdf",
    "usage": "verification_only",
    "licence": "non-applicable",
-   "lot": "maths-c3-003"
+   "lot": "maths-c3-004"
   },
   "eduscol-maths-c3": {
    "titre": "Ressources d’accompagnement du programme de mathématiques au cycle 3",
