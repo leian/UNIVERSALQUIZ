@@ -205,7 +205,7 @@ function existants(sauf) {
 /* index des lots validés : par matière et notion, par classe, registre des sources (ordre stable, sans date) */
 export function construireIndex() {
   const idx = { v: 1, schema_version: SCHEMA_MAJEUR + '.0', licence: LICENCE_PUBLICATION, lots: [], notions: {}, classes: {}, sources: {} };
-  const erreurs = [];
+  const erreurs = [], ref = { v: 1, licence: LICENCE_PUBLICATION, attribution: 'SoccaQuiz (leian)', faits: [] };
   lotsDe('valides').forEach(d => {
     const r = verifierLot(d, { mode: 'valide' });
     if (r.erreurs.length) { erreurs.push(basename(d) + ' : ' + r.erreurs.join(' ; ')); return; }
@@ -214,6 +214,9 @@ export function construireIndex() {
     faits.filter(f => f.status === 'published').forEach(f => {
       const n = ((idx.notions[f.matiere] = idx.notions[f.matiere] || {})[f.notion_id] = idx.notions[f.matiere][f.notion_id] || { notion: f.notion, ids: [] });
       n.ids.push(f.id);
+      const r = { id: f.id, matiere: f.matiere, fait: f.fait, reponse: f.reponse, variantes: f.variantes, confusions: f.confusions.map(c => c.texte) };
+      if (f.unite) r.unite = f.unite;
+      ref.faits.push(r);
       f.classes.forEach(c => (idx.classes[c] = idx.classes[c] || []).push(f.id));
     });
     Object.values(sources).forEach(s => { idx.sources[s.id] = { titre: s.titre, auteur: s.auteur, url: s.url, usage: s.usage, licence: s.licence, lot: manifest.id }; });
@@ -221,7 +224,8 @@ export function construireIndex() {
   const trie = o => Object.keys(o).sort().reduce((a, k) => (a[k] = o[k], a), {});
   idx.notions = trie(idx.notions); Object.keys(idx.notions).forEach(m => { idx.notions[m] = trie(idx.notions[m]); });
   idx.classes = trie(idx.classes); idx.sources = trie(idx.sources);
-  return { idx, erreurs };
+  ref.faits.sort((a, b) => a.id < b.id ? -1 : 1);
+  return { idx, erreurs, ref };
 }
 
 function rapport(r) {
@@ -242,9 +246,12 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     ['manifest.json'].concat(FICHIERS).forEach(n => copyFileSync(join(arg, n), join(dest, n)));
     console.log('Importé en zone candidate : ' + dest);
   } else if (cmd === 'index') {
-    const { idx, erreurs } = construireIndex();
+    const { idx, erreurs, ref } = construireIndex();
     erreurs.forEach(e => console.log('❌ ' + e));
     writeFileSync(join(CX, 'index.json'), JSON.stringify(idx, null, 1) + '\n');
+    // référentiel compact servi par GitHub Pages (lu par la page Ajouter pour signaler une réponse contraire)
+    mkdirSync(join(RACINE, 'docs', 'connaissances'), { recursive: true });
+    writeFileSync(join(RACINE, 'docs', 'connaissances', 'referentiel.json'), JSON.stringify(ref) + '\n');
     console.log('index.json : ' + idx.lots.length + ' lot(s) validé(s)' + (erreurs.length ? ', ' + erreurs.length + ' refusé(s)' : ''));
     process.exit(erreurs.length ? 1 : 0);
   } else { console.log('Usage : node outils/sqke.mjs verifier|importer <dossier> | index'); process.exit(2); }
