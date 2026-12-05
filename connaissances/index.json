@@ -74,6 +74,12 @@
    "version": "1.0",
    "dossier": "maths-c3-012-1.0",
    "faits": 24
+  },
+  {
+   "id": "maths-c3-013",
+   "version": "1.0",
+   "dossier": "maths-c3-013-1.0",
+   "faits": 24
   }
  ],
  "notions": {
@@ -120,6 +126,17 @@
      "maths-c3-008-axes-equilateral",
      "maths-c3-008-axes-isocele",
      "maths-c3-008-axes-hexagone"
+    ]
+   },
+   "calcul-litteral": {
+    "notion": "Calcul littéral",
+    "ids": [
+     "maths-c3-013-reduction-3x2x",
+     "maths-c3-013-developper-2x3",
+     "maths-c3-013-substitution",
+     "maths-c3-013-reduction-5x-x",
+     "maths-c3-013-developper-3-2x-1",
+     "maths-c3-013-produit-x"
     ]
    },
    "cercle-vocabulaire": {
@@ -249,6 +266,17 @@
      "maths-c3-011-maquette10"
     ]
    },
+   "equations-simples": {
+    "notion": "Équations simples",
+    "ids": [
+     "maths-c3-013-eq-add",
+     "maths-c3-013-eq-mult",
+     "maths-c3-013-eq-affine",
+     "maths-c3-013-eq-sub",
+     "maths-c3-013-eq-div",
+     "maths-c3-013-eq-test"
+    ]
+   },
    "fractions-comparaison": {
     "notion": "Comparaison et écritures des fractions",
     "ids": [
@@ -258,6 +286,17 @@
      "maths-c3-011-54-1",
      "maths-c3-011-710-decimal",
      "maths-c3-011-03-fraction"
+    ]
+   },
+   "fractions-operations": {
+    "notion": "Opérations sur les fractions",
+    "ids": [
+     "maths-c3-013-frac-add",
+     "maths-c3-013-frac-mult",
+     "maths-c3-013-frac-inverse",
+     "maths-c3-013-frac-sub",
+     "maths-c3-013-frac-div",
+     "maths-c3-013-frac-quantite"
     ]
    },
    "fractions-vocabulaire": {
@@ -518,6 +557,17 @@
      "maths-c3-007-table-2-8"
     ]
    },
+   "theoreme-pythagore": {
+    "notion": "Théorème de Pythagore",
+    "ids": [
+     "maths-c3-013-hyp-34",
+     "maths-c3-013-hyp-68",
+     "maths-c3-013-cote-5-13",
+     "maths-c3-013-rectangle-5-12-13",
+     "maths-c3-013-rectangle-4-5-6",
+     "maths-c3-013-formule-pythagore"
+    ]
+   },
    "triangles-quadrilateres": {
     "notion": "Triangles et quadrilatères",
     "ids": [
@@ -591,7 +641,31 @@
    "maths-c3-012-mediane-259",
    "maths-c3-012-moyenne-1015",
    "maths-c3-012-effectif-352",
-   "maths-c3-012-frequence-520"
+   "maths-c3-012-frequence-520",
+   "maths-c3-013-reduction-3x2x",
+   "maths-c3-013-developper-2x3",
+   "maths-c3-013-substitution",
+   "maths-c3-013-reduction-5x-x",
+   "maths-c3-013-developper-3-2x-1",
+   "maths-c3-013-produit-x",
+   "maths-c3-013-eq-add",
+   "maths-c3-013-eq-mult",
+   "maths-c3-013-eq-affine",
+   "maths-c3-013-eq-sub",
+   "maths-c3-013-eq-div",
+   "maths-c3-013-eq-test",
+   "maths-c3-013-hyp-34",
+   "maths-c3-013-hyp-68",
+   "maths-c3-013-cote-5-13",
+   "maths-c3-013-rectangle-5-12-13",
+   "maths-c3-013-rectangle-4-5-6",
+   "maths-c3-013-formule-pythagore",
+   "maths-c3-013-frac-add",
+   "maths-c3-013-frac-mult",
+   "maths-c3-013-frac-inverse",
+   "maths-c3-013-frac-sub",
+   "maths-c3-013-frac-div",
+   "maths-c3-013-frac-quantite"
   ],
   "4e": [
    "maths-c3-012-relatif-comparer",
@@ -616,7 +690,31 @@
    "maths-c3-012-mediane-259",
    "maths-c3-012-moyenne-1015",
    "maths-c3-012-effectif-352",
-   "maths-c3-012-frequence-520"
+   "maths-c3-012-frequence-520",
+   "maths-c3-013-reduction-3x2x",
+   "maths-c3-013-developper-2x3",
+   "maths-c3-013-substitution",
+   "maths-c3-013-reduction-5x-x",
+   "maths-c3-013-developper-3-2x-1",
+   "maths-c3-013-produit-x",
+   "maths-c3-013-eq-add",
+   "maths-c3-013-eq-mult",
+   "maths-c3-013-eq-affine",
+   "maths-c3-013-eq-sub",
+   "maths-c3-013-eq-div",
+   "maths-c3-013-eq-test",
+   "maths-c3-013-hyp-34",
+   "maths-c3-013-hyp-68",
+   "maths-c3-013-cote-5-13",
+   "maths-c3-013-rectangle-5-12-13",
+   "maths-c3-013-rectangle-4-5-6",
+   "maths-c3-013-formule-pythagore",
+   "maths-c3-013-frac-add",
+   "maths-c3-013-frac-mult",
+   "maths-c3-013-frac-inverse",
+   "maths-c3-013-frac-sub",
+   "maths-c3-013-frac-div",
+   "maths-c3-013-frac-quantite"
   ],
   "5e": [
    "maths-c3-disque-aire",
@@ -656,7 +754,21 @@
    "maths-c3-012-moyenne-4812",
    "maths-c3-012-moyenne-1015",
    "maths-c3-012-effectif-352",
-   "maths-c3-012-frequence-520"
+   "maths-c3-012-frequence-520",
+   "maths-c3-013-reduction-3x2x",
+   "maths-c3-013-developper-2x3",
+   "maths-c3-013-substitution",
+   "maths-c3-013-reduction-5x-x",
+   "maths-c3-013-developper-3-2x-1",
+   "maths-c3-013-produit-x",
+   "maths-c3-013-eq-add",
+   "maths-c3-013-eq-mult",
+   "maths-c3-013-eq-sub",
+   "maths-c3-013-eq-div",
+   "maths-c3-013-eq-test",
+   "maths-c3-013-frac-add",
+   "maths-c3-013-frac-sub",
+   "maths-c3-013-frac-quantite"
   ],
   "6e": [
    "maths-c3-m-cm",
@@ -1529,7 +1641,7 @@
    "url": "https://www.education.gouv.fr/bo/20/Hebdo31/MENE2018714A.htm",
    "usage": "verification_only",
    "licence": "non-applicable",
-   "lot": "maths-c3-012"
+   "lot": "maths-c3-013"
   },
   "bo-maths-c4-2026": {
    "titre": "Programmes de mathématiques du cycle 4 — BO du 5 mars 2026",
@@ -1537,7 +1649,7 @@
    "url": "https://www.education.gouv.fr/bo/2026/Hebdo10/MENE2602912A",
    "usage": "verification_only",
    "licence": "non-applicable",
-   "lot": "maths-c3-012"
+   "lot": "maths-c3-013"
   },
   "eduscol-maths-c3": {
    "titre": "Ressources d’accompagnement du programme de mathématiques au cycle 3",
