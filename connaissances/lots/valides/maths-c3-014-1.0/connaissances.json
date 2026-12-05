@@ -2,7 +2,7 @@
   {
     "id": "maths-c3-014-rapport2",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "4e",
@@ -40,7 +40,7 @@
   {
     "id": "maths-c3-014-rapport3sur2",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "4e",
@@ -78,7 +78,7 @@
   {
     "id": "maths-c3-014-agrandissement-longueurs",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "4e",
@@ -113,7 +113,7 @@
   {
     "id": "maths-c3-014-agrandissement-aires",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "3e"
@@ -147,7 +147,7 @@
   {
     "id": "maths-c3-014-reduction-aires",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "3e"
@@ -181,7 +181,7 @@
   {
     "id": "maths-c3-014-reciproque",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "4e",
@@ -214,7 +214,7 @@
   {
     "id": "maths-c3-014-cos-formule",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "4e",
@@ -253,7 +253,7 @@
   {
     "id": "maths-c3-014-sin-formule",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "3e"
@@ -291,7 +291,7 @@
   {
     "id": "maths-c3-014-tan-formule",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "3e"
@@ -329,7 +329,7 @@
   {
     "id": "maths-c3-014-cos60",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "4e",
@@ -364,7 +364,7 @@
   {
     "id": "maths-c3-014-sin30",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "3e"
@@ -398,7 +398,7 @@
   {
     "id": "maths-c3-014-tan45",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "3e"
@@ -432,7 +432,7 @@
   {
     "id": "maths-c3-014-image-2x-3",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "3e"
@@ -466,7 +466,7 @@
   {
     "id": "maths-c3-014-image-3x-1-2",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "3e"
@@ -500,7 +500,7 @@
   {
     "id": "maths-c3-014-antecedent-2x-10",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "3e"
@@ -534,7 +534,7 @@
   {
     "id": "maths-c3-014-coefficient-4x1",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "3e"
@@ -568,7 +568,7 @@
   {
     "id": "maths-c3-014-ordonnee-4x1",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "3e"
@@ -602,7 +602,7 @@
   {
     "id": "maths-c3-014-lineaire-2x",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "3e"
@@ -632,7 +632,7 @@
   {
     "id": "maths-c3-014-de-six",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "5e",
@@ -675,7 +675,7 @@
   {
     "id": "maths-c3-014-piece-pile",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "5e",
@@ -720,7 +720,7 @@
   {
     "id": "maths-c3-014-de-pair",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "5e",
@@ -765,7 +765,7 @@
   {
     "id": "maths-c3-014-boule-rouge",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "5e",
@@ -810,7 +810,7 @@
   {
     "id": "maths-c3-014-contraire-03",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "4e",
@@ -851,7 +851,7 @@
   {
     "id": "maths-c3-014-impossible",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "5e",

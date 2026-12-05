@@ -80,6 +80,12 @@
    "version": "1.0",
    "dossier": "maths-c3-013-1.0",
    "faits": 24
+  },
+  {
+   "id": "maths-c3-014",
+   "version": "1.0",
+   "dossier": "maths-c3-014-1.0",
+   "faits": 24
   }
  ],
  "notions": {
@@ -275,6 +281,17 @@
      "maths-c3-013-eq-sub",
      "maths-c3-013-eq-div",
      "maths-c3-013-eq-test"
+    ]
+   },
+   "fonctions-lineaires-affines": {
+    "notion": "Fonctions linéaires et affines",
+    "ids": [
+     "maths-c3-014-image-2x-3",
+     "maths-c3-014-image-3x-1-2",
+     "maths-c3-014-antecedent-2x-10",
+     "maths-c3-014-coefficient-4x1",
+     "maths-c3-014-ordonnee-4x1",
+     "maths-c3-014-lineaire-2x"
     ]
    },
    "fractions-comparaison": {
@@ -481,6 +498,17 @@
      "maths-c3-012-priorite-6"
     ]
    },
+   "probabilites-simples": {
+    "notion": "Probabilités simples",
+    "ids": [
+     "maths-c3-014-de-six",
+     "maths-c3-014-piece-pile",
+     "maths-c3-014-de-pair",
+     "maths-c3-014-boule-rouge",
+     "maths-c3-014-contraire-03",
+     "maths-c3-014-impossible"
+    ]
+   },
    "proportionnalite": {
     "notion": "Proportionnalité",
     "ids": [
@@ -568,6 +596,17 @@
      "maths-c3-013-formule-pythagore"
     ]
    },
+   "theoreme-thales": {
+    "notion": "Thalès et agrandissements",
+    "ids": [
+     "maths-c3-014-rapport2",
+     "maths-c3-014-rapport3sur2",
+     "maths-c3-014-agrandissement-longueurs",
+     "maths-c3-014-agrandissement-aires",
+     "maths-c3-014-reduction-aires",
+     "maths-c3-014-reciproque"
+    ]
+   },
    "triangles-quadrilateres": {
     "notion": "Triangles et quadrilatères",
     "ids": [
@@ -577,6 +616,17 @@
      "maths-c3-rectangle-angles-droits",
      "maths-c3-carre-cotes-egaux",
      "maths-c3-losange-cotes-egaux"
+    ]
+   },
+   "trigonometrie": {
+    "notion": "Trigonométrie",
+    "ids": [
+     "maths-c3-014-cos-formule",
+     "maths-c3-014-sin-formule",
+     "maths-c3-014-tan-formule",
+     "maths-c3-014-cos60",
+     "maths-c3-014-sin30",
+     "maths-c3-014-tan45"
     ]
    },
    "unites-longueur": {
@@ -665,7 +715,31 @@
    "maths-c3-013-frac-inverse",
    "maths-c3-013-frac-sub",
    "maths-c3-013-frac-div",
-   "maths-c3-013-frac-quantite"
+   "maths-c3-013-frac-quantite",
+   "maths-c3-014-rapport2",
+   "maths-c3-014-rapport3sur2",
+   "maths-c3-014-agrandissement-longueurs",
+   "maths-c3-014-agrandissement-aires",
+   "maths-c3-014-reduction-aires",
+   "maths-c3-014-reciproque",
+   "maths-c3-014-cos-formule",
+   "maths-c3-014-sin-formule",
+   "maths-c3-014-tan-formule",
+   "maths-c3-014-cos60",
+   "maths-c3-014-sin30",
+   "maths-c3-014-tan45",
+   "maths-c3-014-image-2x-3",
+   "maths-c3-014-image-3x-1-2",
+   "maths-c3-014-antecedent-2x-10",
+   "maths-c3-014-coefficient-4x1",
+   "maths-c3-014-ordonnee-4x1",
+   "maths-c3-014-lineaire-2x",
+   "maths-c3-014-de-six",
+   "maths-c3-014-piece-pile",
+   "maths-c3-014-de-pair",
+   "maths-c3-014-boule-rouge",
+   "maths-c3-014-contraire-03",
+   "maths-c3-014-impossible"
   ],
   "4e": [
    "maths-c3-012-relatif-comparer",
@@ -714,7 +788,19 @@
    "maths-c3-013-frac-inverse",
    "maths-c3-013-frac-sub",
    "maths-c3-013-frac-div",
-   "maths-c3-013-frac-quantite"
+   "maths-c3-013-frac-quantite",
+   "maths-c3-014-rapport2",
+   "maths-c3-014-rapport3sur2",
+   "maths-c3-014-agrandissement-longueurs",
+   "maths-c3-014-reciproque",
+   "maths-c3-014-cos-formule",
+   "maths-c3-014-cos60",
+   "maths-c3-014-de-six",
+   "maths-c3-014-piece-pile",
+   "maths-c3-014-de-pair",
+   "maths-c3-014-boule-rouge",
+   "maths-c3-014-contraire-03",
+   "maths-c3-014-impossible"
   ],
   "5e": [
    "maths-c3-disque-aire",
@@ -768,7 +854,12 @@
    "maths-c3-013-eq-test",
    "maths-c3-013-frac-add",
    "maths-c3-013-frac-sub",
-   "maths-c3-013-frac-quantite"
+   "maths-c3-013-frac-quantite",
+   "maths-c3-014-de-six",
+   "maths-c3-014-piece-pile",
+   "maths-c3-014-de-pair",
+   "maths-c3-014-boule-rouge",
+   "maths-c3-014-impossible"
   ],
   "6e": [
    "maths-c3-m-cm",
@@ -1644,12 +1735,12 @@
    "lot": "maths-c3-013"
   },
   "bo-maths-c4-2026": {
-   "titre": "Programmes de mathématiques du cycle 4 — BO du 5 mars 2026",
+   "titre": "Programme de mathématiques du cycle 4 — BO du 5 mars 2026",
    "auteur": "Ministère de l’Éducation nationale",
    "url": "https://www.education.gouv.fr/bo/2026/Hebdo10/MENE2602912A",
    "usage": "verification_only",
    "licence": "non-applicable",
-   "lot": "maths-c3-013"
+   "lot": "maths-c3-014"
   },
   "eduscol-maths-c3": {
    "titre": "Ressources d’accompagnement du programme de mathématiques au cycle 3",
@@ -1666,6 +1757,14 @@
    "usage": "verification_only",
    "licence": "CC-BY-4.0",
    "lot": "maths-c3-002"
+  },
+  "reperes-maths-c4-2019": {
+   "titre": "Repères annuels de progression en mathématiques au cycle 4",
+   "auteur": "Ministère de l’Éducation nationale",
+   "url": "https://eduscol.education.gouv.fr/sites/default/files/document/26-maths-c4-reperes-eduscol1114756pdf-74694.pdf",
+   "usage": "verification_only",
+   "licence": "non-applicable",
+   "lot": "maths-c3-014"
   }
  }
 }
