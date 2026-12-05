@@ -2,7 +2,7 @@
   {
     "id": "maths-c3-009-arrondi-347-dizaine",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CM1",
@@ -37,7 +37,7 @@
   {
     "id": "maths-c3-009-arrondi-347-centaine",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CM1",
@@ -72,7 +72,7 @@
   {
     "id": "maths-c3-009-arrondi-2650-centaine",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CM1",
@@ -109,7 +109,7 @@
   {
     "id": "maths-c3-009-arrondi-4499-millier",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CM1",
@@ -144,7 +144,7 @@
   {
     "id": "maths-c3-009-arrondi-85-dizaine",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CM1",
@@ -181,7 +181,7 @@
   {
     "id": "maths-c3-009-arrondi-1250-millier",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CM1",
@@ -216,7 +216,7 @@
   {
     "id": "maths-c3-009-pct-50-40",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "6e"
@@ -249,7 +249,7 @@
   {
     "id": "maths-c3-009-pct-25-40",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "6e"
@@ -282,7 +282,7 @@
   {
     "id": "maths-c3-009-pct-10-50",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "6e"
@@ -315,7 +315,7 @@
   {
     "id": "maths-c3-009-pct-20-50",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "6e"
@@ -348,7 +348,7 @@
   {
     "id": "maths-c3-009-pct-75-80",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "6e"
@@ -381,7 +381,7 @@
   {
     "id": "maths-c3-009-pct-100-30",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "6e"
@@ -414,7 +414,7 @@
   {
     "id": "maths-c3-009-h45-min",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CM1",
@@ -450,7 +450,7 @@
   {
     "id": "maths-c3-009-2h15-min",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CM1",
@@ -486,7 +486,7 @@
   {
     "id": "maths-c3-009-1min30-s",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CM2",
@@ -521,7 +521,7 @@
   {
     "id": "maths-c3-009-3j-h",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CM1",
@@ -557,7 +557,7 @@
   {
     "id": "maths-c3-009-semaine-h",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CM1",
@@ -593,7 +593,7 @@
   {
     "id": "maths-c3-009-2ans-mois",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CM1",
@@ -629,7 +629,7 @@
   {
     "id": "maths-c3-009-div-135-5",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CM1",
@@ -660,7 +660,7 @@
   {
     "id": "maths-c3-009-div-124-3",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CM1",
@@ -691,7 +691,7 @@
   {
     "id": "maths-c3-009-div-2730-10",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CM1",
@@ -722,7 +722,7 @@
   {
     "id": "maths-c3-009-div-471-3",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CM1",
@@ -753,7 +753,7 @@
   {
     "id": "maths-c3-009-div-86-4",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CM1",
@@ -784,7 +784,7 @@
   {
     "id": "maths-c3-009-div-1001-2",
     "version": 1,
-    "status": "candidate",
+    "status": "published",
     "matiere": "maths",
     "classes": [
       "CM1",
