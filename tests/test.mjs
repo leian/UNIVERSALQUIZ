@@ -935,6 +935,22 @@ try {
     'Q|Quel est le volume d\'un pavé droit de longueur 4 cm, largeur 3 cm et hauteur 2 cm ?|6|24', 'Q|Combien de dm³ dans 1 L ?|1000|1', 'Q|Combien de cm³ dans 1 L ?|1000|1',
     'V|6 est un diviseur de 24.|F', 'V|6 est un multiple de 24.|F', 'Q|Quel est le troisième multiple de 7 ?|14|21', 'Q|Quel est le troisième multiple non nul de 7 ?|28|21'].join('\n'), ref).map(x => x.i), REF10);
   ok(ref10.join() === '1,3,5,6,7,8,9,11,14', 'référentiel : proportionnalité (quantités de départ et d\'arrivée), « il faut » ignoré, comparaison selon l\'ordre (4,19 < 4,2), supérieur à = plus grand que, dimensions du pavé dans n\'importe quel ordre, dm³ ≠ cm³, diviseur = multiple inversé, 6 multiple de 24 non jugé, troisième multiple jugé seulement « strictement positif » / « non nul » — ' + JSON.stringify(ref10));
+  const REF11 = { faits: [
+    { id: 's', matiere: 'maths', fait: '4 − 1,3 = 2,7.', reponse: '2,7', variantes: [], confusions: ['3,3', '3'] },
+    { id: 'f', matiere: 'maths', fait: '3/4 est-il plus grand que 2/3 ? Oui.', reponse: 'oui', variantes: [], confusions: ['non'] },
+    { id: 'm', matiere: 'maths', fait: 'Le plus petit nombre entre 3/5 et 4/5 est 3/5.', reponse: '3/5', variantes: [], confusions: ['4/5'] },
+    { id: 'p', matiere: 'maths', fait: 'Sur un plan au 1/100, 3 cm représentent 3 m.', reponse: '3 m', variantes: [], confusions: ['300', '0,03'] },
+    { id: 'c', matiere: 'maths', fait: 'Sur une carte au 1/25 000, 4 cm représentent 1 km.', reponse: '1 km', variantes: [], confusions: ['1000', '0,25'] },
+    { id: 'q', matiere: 'maths', fait: 'Un quart de tour mesure 90°.', reponse: '90', unite: '°', variantes: [], confusions: ['180', '45'] },
+    { id: 't', matiere: 'maths', fait: 'Trois quarts de tour mesurent 270°.', reponse: '270 °', variantes: [], confusions: ['90', '180'] },
+    { id: 'd', matiere: 'maths', fait: 'La somme de 2 angles droits mesure 180°.', reponse: '180 °', variantes: [], confusions: ['90', '360'] },
+    { id: 'r', matiere: 'maths', fait: 'Un carré de côté 5 cm a un périmètre de 20 cm.', reponse: '20', unite: 'cm', variantes: [], confusions: ['25 cm²', '10'] }] };
+  const ref11 = await page.evaluate(ref => window.__referentiel.ecarts(['T|Nombres|x|maths|🔢|➗',
+    'Q|Calcule 4 − 1,3.|3,3|2,7', 'Q|Calcule 1,3 − 4.|3,3|2,7', 'Q|2/3 est-il plus petit que 3/4 ?|non|oui', 'Q|2/3 est-il plus grand que 3/4 ?|non|oui',
+    'Q|Quel est le plus petit nombre entre 4/5 et 3/5 ?|6/10|4/5', 'Q|Quel est le plus petit nombre entre 4/5 et 3/5 ?|8/10|3/5', 'Q|Sur un plan au 1/100, que représentent 3 cm en mètres ?|300|3',
+    'Q|Sur un plan au 1/100, combien de cm réels représentent 3 cm ?|300|3', 'Q|Sur un plan au 1/100, que représentent 3 cm ?|300 cm|3 m', 'Q|Sur une carte au 1/25 000, que représentent 4 cm en km ?|1000|1',
+    'Q|Combien mesurent trois quarts de tour ?|90|270', 'Q|Combien mesure un quart de tour ?|270|90', 'Q|Combien mesure la somme de deux angles droits ?|90|180', 'Q|Quel est le périmètre d\'un carré de côté 5 cm ?|25 cm²|20 cm'].join('\n'), ref).map(x => x.i), REF11);
+  ok(ref11.join() === '1,3,6,7,10,11,13,14', 'référentiel : soustraction dans l\'ordre, comparaison de fractions ordonnée, fractions équivalentes comparées par leur valeur (6/10 = 3/5, 8/10 = 4/5), échelle en m ≠ en cm (réponse dans une autre unité valable non jugée), 1/25 000 avec espace, trois quarts de tour ≠ quart de tour, « deux » = 2, unité fautive écrite (25 cm²) toujours signalée — ' + JSON.stringify(ref11));
   const manque = await page.evaluate(() => window.__notionsSansQuestion('# Sujet : le futur\n# Notions : terminaisons du futur ; verbes irréguliers (être, avoir) ; I am ; le conditionnel présent\nT|Le futur|x|francais|📖|🔮\nQ|Futur : je … (chanter)|chanterai|chantrai|chanterais|Terminaison -ai.\nG|Nous [serons] contents. (être, futur)|Être est irrégulier.'));
   ok(JSON.stringify(manque) === '["le conditionnel présent"]', 'notions sans question repérées sans IA (mots-clés) ; notion sans mot de 4 lettres non jugée — ' + JSON.stringify(manque));
   // contre-vérification à l'aveugle : QCM et V/F sans la bonne réponse ; son, image, schéma non envoyés

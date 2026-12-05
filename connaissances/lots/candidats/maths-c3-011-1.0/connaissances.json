@@ -1,0 +1,824 @@
+[
+  {
+    "id": "maths-c3-011-addition",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "nombres-decimaux-operations",
+    "notion": "Opérations sur les décimaux",
+    "fait": "2,5 + 1,75 = 4,25.",
+    "contexte": "Calcule 2,5 + 1,75.",
+    "exceptions": [],
+    "reponse": "4,25",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "4,80",
+        "raison": "Les chiffres après la virgule ont été additionnés sans aligner les rangs."
+      },
+      {
+        "texte": "3,25",
+        "raison": "La retenue des dixièmes vers les unités a été oubliée."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-011-soustraction",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "nombres-decimaux-operations",
+    "notion": "Opérations sur les décimaux",
+    "fait": "4 − 1,3 = 2,7.",
+    "contexte": "Calcule 4 − 1,3.",
+    "exceptions": [],
+    "reponse": "2,7",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "3,3",
+        "raison": "La partie décimale a été ajoutée au lieu d’être retranchée."
+      },
+      {
+        "texte": "3",
+        "raison": "Les trois dixièmes à retirer ont été oubliés."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-011-produit-04-3",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "nombres-decimaux-operations",
+    "notion": "Opérations sur les décimaux",
+    "fait": "0,4 × 3 = 1,2.",
+    "contexte": "Calcule 0,4 × 3.",
+    "exceptions": [],
+    "reponse": "1,2",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "12",
+        "raison": "Le produit des chiffres est correct mais la virgule manque."
+      },
+      {
+        "texte": "0,12",
+        "raison": "La virgule est placée un rang trop à gauche."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-011-produit-12-10",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "nombres-decimaux-operations",
+    "notion": "Opérations sur les décimaux",
+    "fait": "1,2 × 10 = 12.",
+    "contexte": "Calcule 1,2 × 10.",
+    "exceptions": [],
+    "reponse": "12",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "1,20",
+        "raison": "Ajouter un zéro après la virgule ne multiplie pas par 10."
+      },
+      {
+        "texte": "120",
+        "raison": "Le nombre a été multiplié par 100."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-011-division-36-4",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "nombres-decimaux-operations",
+    "notion": "Opérations sur les décimaux",
+    "fait": "3,6 ÷ 4 = 0,9.",
+    "contexte": "Calcule 3,6 ÷ 4.",
+    "exceptions": [],
+    "reponse": "0,9",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "9",
+        "raison": "36 dixièmes divisés par 4 donnent 9 dixièmes, pas 9 unités."
+      },
+      {
+        "texte": "0,09",
+        "raison": "Le résultat a été divisé par 10 une fois de trop."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-011-produit-025-100",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "nombres-decimaux-operations",
+    "notion": "Opérations sur les décimaux",
+    "fait": "0,25 × 100 = 25.",
+    "contexte": "Calcule 0,25 × 100.",
+    "exceptions": [],
+    "reponse": "25",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "2,5",
+        "raison": "Le nombre a été multiplié par 10 seulement."
+      },
+      {
+        "texte": "250",
+        "raison": "Le nombre a été multiplié par 1 000."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-011-34-23",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "6e"
+    ],
+    "notion_id": "fractions-comparaison",
+    "notion": "Comparaison et écritures des fractions",
+    "fait": "3/4 est-il plus grand que 2/3 ? Oui.",
+    "contexte": "3/4 est-il plus grand que 2/3 ?",
+    "exceptions": [],
+    "reponse": "oui",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "non",
+        "raison": "Au même dénominateur, 9/12 est plus grand que 8/12."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "souple"
+  },
+  {
+    "id": "maths-c3-011-12-24",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "fractions-comparaison",
+    "notion": "Comparaison et écritures des fractions",
+    "fait": "1/2 est-il égal à 2/4 ? Oui.",
+    "contexte": "1/2 est-il égal à 2/4 ?",
+    "exceptions": [],
+    "reponse": "oui",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "non",
+        "raison": "Multiplier le numérateur et le dénominateur par 2 conserve la valeur."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "souple"
+  },
+  {
+    "id": "maths-c3-011-min-35-45",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "fractions-comparaison",
+    "notion": "Comparaison et écritures des fractions",
+    "fait": "Le plus petit nombre entre 3/5 et 4/5 est 3/5.",
+    "contexte": "Quel est le plus petit nombre entre 3/5 et 4/5 ? Réponds par l’une des deux fractions.",
+    "exceptions": [],
+    "reponse": "3/5",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "4/5",
+        "raison": "À dénominateur identique, 4 parts sont plus que 3 parts."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "variantes-explicites"
+  },
+  {
+    "id": "maths-c3-011-54-1",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "fractions-comparaison",
+    "notion": "Comparaison et écritures des fractions",
+    "fait": "5/4 est-il plus grand que 1 ? Oui.",
+    "contexte": "5/4 est-il plus grand que 1 ?",
+    "exceptions": [],
+    "reponse": "oui",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "non",
+        "raison": "5/4 représente une unité et un quart, donc dépasse 1."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "souple"
+  },
+  {
+    "id": "maths-c3-011-710-decimal",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "fractions-comparaison",
+    "notion": "Comparaison et écritures des fractions",
+    "fait": "7/10 = 0,7.",
+    "contexte": "Écris 7/10 sous forme décimale.",
+    "exceptions": [],
+    "reponse": "0,7",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "0,07",
+        "raison": "Sept centièmes ne sont pas sept dixièmes."
+      },
+      {
+        "texte": "7",
+        "raison": "Le dénominateur 10 a été ignoré."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-011-03-fraction",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "fractions-comparaison",
+    "notion": "Comparaison et écritures des fractions",
+    "fait": "0,3 correspond à la fraction décimale 3/10.",
+    "contexte": "Écris 0,3 en fraction de dénominateur 10.",
+    "exceptions": [
+      "Le dénominateur 10 doit être demandé ; 30/100 et 300/1000 sont aussi égales à 0,3."
+    ],
+    "reponse": "3/10",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "3/100",
+        "raison": "Le chiffre 3 est au rang des dixièmes, pas des centièmes."
+      },
+      {
+        "texte": "10/3",
+        "raison": "Le numérateur et le dénominateur ont été inversés."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "variantes-explicites"
+  },
+  {
+    "id": "maths-c3-011-plan100",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "5e"
+    ],
+    "notion_id": "echelles",
+    "notion": "Échelles",
+    "fait": "Sur un plan au 1/100, 3 cm représentent 3 m.",
+    "contexte": "Sur un plan au 1/100, 3 cm représentent combien de mètres réels ?",
+    "exceptions": [],
+    "reponse": "3",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "300",
+        "raison": "300 est la distance réelle en centimètres, pas en mètres."
+      },
+      {
+        "texte": "0,03",
+        "raison": "La longueur du plan a été convertie sans appliquer l’échelle."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c4-2026"
+    ],
+    "correction": "numerique",
+    "unite": "m"
+  },
+  {
+    "id": "maths-c3-011-carte25000",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "5e"
+    ],
+    "notion_id": "echelles",
+    "notion": "Échelles",
+    "fait": "Sur une carte au 1/25 000, 4 cm représentent 1 km.",
+    "contexte": "Sur une carte au 1/25 000, 4 cm représentent combien de kilomètres réels ?",
+    "exceptions": [],
+    "reponse": "1",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "1000",
+        "raison": "1000 est la distance en mètres, pas en kilomètres."
+      },
+      {
+        "texte": "0,25",
+        "raison": "Cette distance correspond à 1 cm sur la carte, pas à 4 cm."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c4-2026"
+    ],
+    "correction": "numerique",
+    "unite": "km"
+  },
+  {
+    "id": "maths-c3-011-carte5km",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "5e"
+    ],
+    "notion_id": "echelles",
+    "notion": "Échelles",
+    "fait": "Sur une carte où 1 cm représente 5 km, 7 cm représentent 35 km.",
+    "contexte": "Sur une carte où 1 cm représente 5 km, combien de kilomètres représentent 7 cm ?",
+    "exceptions": [],
+    "reponse": "35",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "12",
+        "raison": "Les deux nombres ont été additionnés au lieu d’être multipliés."
+      },
+      {
+        "texte": "5",
+        "raison": "La distance correspondant à 1 cm a été donnée pour 7 cm."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c4-2026"
+    ],
+    "correction": "numerique",
+    "unite": "km"
+  },
+  {
+    "id": "maths-c3-011-plan50",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "5e"
+    ],
+    "notion_id": "echelles",
+    "notion": "Échelles",
+    "fait": "Sur un plan au 1/50, 2 m réels représentent 4 cm sur le plan.",
+    "contexte": "Sur un plan au 1/50, quelle longueur en cm représente 2 m réels ?",
+    "exceptions": [],
+    "reponse": "4",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "0,04",
+        "raison": "La longueur du plan a été donnée en mètres au lieu de centimètres."
+      },
+      {
+        "texte": "100",
+        "raison": "La longueur réelle a été multipliée par 50 au lieu d’être réduite."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c4-2026"
+    ],
+    "correction": "numerique",
+    "unite": "cm"
+  },
+  {
+    "id": "maths-c3-011-plan1000",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "5e"
+    ],
+    "notion_id": "echelles",
+    "notion": "Échelles",
+    "fait": "Sur un plan au 1/1 000, 6 cm représentent 60 m.",
+    "contexte": "Sur un plan au 1/1 000, 6 cm représentent combien de mètres réels ?",
+    "exceptions": [],
+    "reponse": "60",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "6000",
+        "raison": "6000 est la distance réelle en centimètres, pas en mètres."
+      },
+      {
+        "texte": "6",
+        "raison": "Le facteur de conversion entre les centimètres et les mètres a été mal appliqué."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c4-2026"
+    ],
+    "correction": "numerique",
+    "unite": "m"
+  },
+  {
+    "id": "maths-c3-011-maquette10",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "5e"
+    ],
+    "notion_id": "echelles",
+    "notion": "Échelles",
+    "fait": "Sur une maquette au 1/10, une longueur de 30 cm représente 3 m.",
+    "contexte": "Une longueur de 30 cm sur une maquette au 1/10 représente combien de mètres réels ?",
+    "exceptions": [],
+    "reponse": "3",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "0,3",
+        "raison": "La longueur de la maquette a été convertie sans appliquer l’échelle."
+      },
+      {
+        "texte": "300",
+        "raison": "300 est la longueur réelle en centimètres, pas en mètres."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c4-2026"
+    ],
+    "correction": "numerique",
+    "unite": "m"
+  },
+  {
+    "id": "maths-c3-011-deux-droits",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "6e"
+    ],
+    "notion_id": "angles-mesures",
+    "notion": "Mesures des angles",
+    "fait": "La somme de 2 angles droits mesure 180°.",
+    "contexte": "Combien de degrés mesure la somme de deux angles droits ?",
+    "exceptions": [],
+    "reponse": "180",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "90",
+        "raison": "Un seul angle droit a été compté."
+      },
+      {
+        "texte": "360",
+        "raison": "Quatre angles droits ont été comptés au lieu de deux."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique",
+    "unite": "°"
+  },
+  {
+    "id": "maths-c3-011-demi-angle-plat",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "6e"
+    ],
+    "notion_id": "angles-mesures",
+    "notion": "Mesures des angles",
+    "fait": "La moitié d’un angle plat mesure 90°.",
+    "contexte": "Combien de degrés mesure la moitié d’un angle plat ?",
+    "exceptions": [],
+    "reponse": "90",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "180",
+        "raison": "L’angle plat entier a été donné."
+      },
+      {
+        "texte": "45",
+        "raison": "L’angle plat a été divisé par quatre au lieu de deux."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique",
+    "unite": "°"
+  },
+  {
+    "id": "maths-c3-011-triangle-somme",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "5e"
+    ],
+    "notion_id": "angles-mesures",
+    "notion": "Mesures des angles",
+    "fait": "La somme des angles intérieurs d’un triangle mesure 180°.",
+    "contexte": "Quelle est la somme en degrés des angles intérieurs d’un triangle plan ?",
+    "exceptions": [],
+    "reponse": "180",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "360",
+        "raison": "La somme des angles d’un quadrilatère a été utilisée."
+      },
+      {
+        "texte": "90",
+        "raison": "La mesure d’un angle droit a été donnée au lieu de la somme des trois angles."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c4-2026"
+    ],
+    "correction": "numerique",
+    "unite": "°"
+  },
+  {
+    "id": "maths-c3-011-trois-quarts-tour",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "6e"
+    ],
+    "notion_id": "angles-mesures",
+    "notion": "Mesures des angles",
+    "fait": "Trois quarts de tour mesurent 270°.",
+    "contexte": "Combien de degrés mesurent trois quarts de tour ?",
+    "exceptions": [],
+    "reponse": "270",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "90",
+        "raison": "Un seul quart de tour a été compté."
+      },
+      {
+        "texte": "180",
+        "raison": "Un demi-tour a été compté au lieu de trois quarts."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique",
+    "unite": "°"
+  },
+  {
+    "id": "maths-c3-011-aigu45",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "6e"
+    ],
+    "notion_id": "angles-mesures",
+    "notion": "Mesures des angles",
+    "fait": "Un angle de 45° est-il aigu ? Oui.",
+    "contexte": "Un angle de 45° est-il aigu ?",
+    "exceptions": [],
+    "reponse": "oui",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "non",
+        "raison": "45° est strictement compris entre 0° et 90°."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "souple"
+  },
+  {
+    "id": "maths-c3-011-obtus135",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "6e"
+    ],
+    "notion_id": "angles-mesures",
+    "notion": "Mesures des angles",
+    "fait": "Un angle de 135° est-il obtus ? Oui.",
+    "contexte": "Un angle de 135° est-il obtus ?",
+    "exceptions": [],
+    "reponse": "oui",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "non",
+        "raison": "135° est strictement compris entre 90° et 180°."
+      }
+    ],
+    "objectifs": [
+      "comprendre",
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "souple"
+  }
+]
