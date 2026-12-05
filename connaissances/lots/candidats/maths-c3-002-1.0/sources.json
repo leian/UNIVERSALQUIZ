@@ -1,0 +1,36 @@
+[
+  {
+    "id": "bo-c3-2025",
+    "titre": "Programme de mathématiques pour le cycle 3, BO du 17 avril 2025",
+    "auteur": "Ministère de l’Éducation nationale",
+    "url": "https://www.education.gouv.fr/sites/default/files/programme-de-math-matiques-pour-le-cycle-3-439827.pdf",
+    "consulte_le": "2026-12-05",
+    "usage": "verification_only",
+    "licence": "non-applicable",
+    "localisation": "Pages 17 à 19 du PDF, grandeurs et mesures",
+    "notes": "Référence officielle de classement scolaire uniquement ; aucune reproduction. Licence ouverte spécifique non confirmée."
+  },
+  {
+    "id": "bo-c4-2026",
+    "titre": "Programme de mathématiques pour le cycle 4, BO du 5 mars 2026",
+    "auteur": "Ministère de l’Éducation nationale",
+    "url": "https://www.education.gouv.fr/sites/default/files/document/Annexe%202%20%E2%80%93%20Programme%20de%20math%C3%A9matiques%20pour%20le%20cycle%204-480716.pdf",
+    "consulte_le": "2026-12-05",
+    "usage": "verification_only",
+    "licence": "non-applicable",
+    "localisation": "Page 12 du PDF, cinquième, représentation de l’espace",
+    "notes": "Référence officielle de classement scolaire uniquement ; aucune reproduction. Licence ouverte spécifique non confirmée."
+  },
+  {
+    "id": "openstax-prealgebra-geo",
+    "titre": "Prealgebra — Appendix C: Geometric Formulas",
+    "auteur": "OpenStax",
+    "url": "https://openstax.org/books/prealgebra/pages/c-geometric-formulas",
+    "consulte_le": "2026-12-05",
+    "usage": "verification_only",
+    "licence": "CC-BY-4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "OpenStax, Prealgebra",
+    "notes": "Licence confirmée par https://openstax.org/books/prealgebra/pages/preface ; formules vérifiées, aucun texte ni illustration repris."
+  }
+]
