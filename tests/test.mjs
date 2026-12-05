@@ -920,6 +920,21 @@ try {
     'Q|Arrondis 85 à la dizaine.|100|90', 'Q|Combien vaut 100 % de 30 ?|100|30', 'Q|Combien vaut 50 % de 10 ?|10|5', 'V|471 est divisible par 3.|F', 'V|124 n\'est pas divisible par 3.|V',
     'V|124 n\'est pas divisible par 3.|F', 'Q|471 n\'est-il pas divisible par 3 ?|non|oui', 'S|124 est-il divisible par 3 ?|oui', 'V|3 est divisible par 471.|F', 'Q|471 est divisible par 3 : vrai ou faux ?|faux|vrai'].join('\n'), ref).map(x => x.i), REF9);
   ok(ref9.join() === '1,4,5,6,8,10,12,14', 'référentiel : dizaine ≠ centaine, arrondi à mi-distance jugé seulement si la question donne la convention, opérande = réponse (100 % de 30) gardé, 50 % de 10 ≠ 10 % de 50, divisibilité oui/non et vrai/faux selon la négation, « n\'est-il pas… ? » non jugé, dividende ≠ diviseur — ' + JSON.stringify(ref9));
+  const REF10 = { faits: [
+    { id: 'c', matiere: 'maths', fait: '3 cahiers coûtent 6 € ; 9 cahiers coûtent 18 €.', reponse: '18 €', variantes: [], confusions: ['12', '54'] },
+    { id: 'f', matiere: 'maths', fait: 'Pour 4 personnes, il faut 200 g de farine ; pour 6 personnes, il faut 300 g.', reponse: '300 g', variantes: [], confusions: ['400', '1200'] },
+    { id: 's', matiere: 'maths', fait: '4,2 est-il plus grand que 4,19 ? Oui.', reponse: 'oui', variantes: [], confusions: ['non'] },
+    { id: 'e', matiere: 'maths', fait: '3,7 et 3,70 sont égaux.', reponse: 'égaux', variantes: [], confusions: ['différents', '3,70 est plus grand'] },
+    { id: 'p', matiere: 'maths', fait: 'Un pavé droit de dimensions 2 cm × 3 cm × 4 cm a un volume de 24 cm³.', reponse: '24 cm³', variantes: [], confusions: ['6', '9'] },
+    { id: 'l', matiere: 'maths', fait: '1 L correspond à 1 dm³.', reponse: '1 dm³', variantes: [], confusions: ['10', '1000'] },
+    { id: 'm', matiere: 'maths', fait: '24 est-il un multiple de 6 ? Oui.', reponse: 'oui', variantes: [], confusions: ['non'] },
+    { id: 't', matiere: 'maths', fait: 'Le troisième multiple strictement positif de 7 est 21.', reponse: '21', variantes: [], confusions: ['14', '28'] }] };
+  const ref10 = await page.evaluate(ref => window.__referentiel.ecarts(['T|Nombres|x|maths|🔢|➗',
+    'Q|3 cahiers coûtent 6 €. Combien coûtent 9 cahiers ?|12|18', 'Q|9 cahiers coûtent 18 €. Combien coûtent 3 cahiers ?|6|18', 'Q|Une recette pour 4 personnes demande 200 g de farine. Combien pour 6 personnes ?|400|300',
+    'Q|4,19 est-il plus grand que 4,2 ?|non|oui', 'Q|4,19 est-il plus petit que 4,2 ?|non|oui', 'V|4,2 est supérieur à 4,19.|F', 'V|3,70 est plus grand que 3,7.|V',
+    'Q|Quel est le volume d\'un pavé droit de longueur 4 cm, largeur 3 cm et hauteur 2 cm ?|6|24', 'Q|Combien de dm³ dans 1 L ?|1000|1', 'Q|Combien de cm³ dans 1 L ?|1000|1',
+    'V|6 est un diviseur de 24.|F', 'V|6 est un multiple de 24.|F', 'Q|Quel est le troisième multiple de 7 ?|14|21', 'Q|Quel est le troisième multiple non nul de 7 ?|28|21'].join('\n'), ref).map(x => x.i), REF10);
+  ok(ref10.join() === '1,3,5,6,7,8,9,11,14', 'référentiel : proportionnalité (quantités de départ et d\'arrivée), « il faut » ignoré, comparaison selon l\'ordre (4,19 < 4,2), supérieur à = plus grand que, dimensions du pavé dans n\'importe quel ordre, dm³ ≠ cm³, diviseur = multiple inversé, 6 multiple de 24 non jugé, troisième multiple jugé seulement « strictement positif » / « non nul » — ' + JSON.stringify(ref10));
   const manque = await page.evaluate(() => window.__notionsSansQuestion('# Sujet : le futur\n# Notions : terminaisons du futur ; verbes irréguliers (être, avoir) ; I am ; le conditionnel présent\nT|Le futur|x|francais|📖|🔮\nQ|Futur : je … (chanter)|chanterai|chantrai|chanterais|Terminaison -ai.\nG|Nous [serons] contents. (être, futur)|Être est irrégulier.'));
   ok(JSON.stringify(manque) === '["le conditionnel présent"]', 'notions sans question repérées sans IA (mots-clés) ; notion sans mot de 4 lettres non jugée — ' + JSON.stringify(manque));
   // contre-vérification à l'aveugle : QCM et V/F sans la bonne réponse ; son, image, schéma non envoyés

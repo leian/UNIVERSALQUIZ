@@ -1,0 +1,843 @@
+[
+  {
+    "id": "maths-c3-010-cahiers",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "proportionnalite",
+    "notion": "Proportionnalité",
+    "fait": "3 cahiers coûtent 6 € ; 9 cahiers coûtent 18 €.",
+    "contexte": "Au même prix unitaire, combien coûtent 9 cahiers si 3 coûtent 6 € ? Répondre en euros.",
+    "exceptions": [
+      "Prix unitaire constant, sans remise."
+    ],
+    "reponse": "18",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "12",
+        "raison": "Addition de 6 au prix au lieu de multiplier le prix par 3."
+      },
+      {
+        "texte": "54",
+        "raison": "Multiplication du prix de trois cahiers par 9 sans retour à l’unité."
+      }
+    ],
+    "objectifs": [
+      "appliquer",
+      "raisonner"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique",
+    "unite": "€"
+  },
+  {
+    "id": "maths-c3-010-objets",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "proportionnalite",
+    "notion": "Proportionnalité",
+    "fait": "4 objets coûtent 10 € ; 6 objets coûtent 15 €.",
+    "contexte": "Objets identiques au même prix unitaire : calculer le prix de 6 objets si 4 coûtent 10 €. Répondre en euros.",
+    "exceptions": [
+      "Prix unitaire constant."
+    ],
+    "reponse": "15",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "12",
+        "raison": "Ajout de 2 euros pour 2 objets, au lieu de 5 euros."
+      },
+      {
+        "texte": "60",
+        "raison": "Multiplication du prix du lot de quatre par 6."
+      }
+    ],
+    "objectifs": [
+      "appliquer",
+      "raisonner"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique",
+    "unite": "€"
+  },
+  {
+    "id": "maths-c3-010-prix-kg",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "proportionnalite",
+    "notion": "Proportionnalité",
+    "fait": "2 kg coûtent 5 € ; 6 kg coûtent 15 €.",
+    "contexte": "Au même prix par kg, calculer le prix de 6 kg si 2 kg coûtent 5 €. Répondre en euros.",
+    "exceptions": [
+      "Prix au kilogramme constant."
+    ],
+    "reponse": "15",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "10",
+        "raison": "Doublement du prix au lieu de triplement."
+      },
+      {
+        "texte": "30",
+        "raison": "Multiplication de 5 euros par 6 au lieu de 3."
+      }
+    ],
+    "objectifs": [
+      "appliquer",
+      "raisonner"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique",
+    "unite": "€"
+  },
+  {
+    "id": "maths-c3-010-farine",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "proportionnalite",
+    "notion": "Proportionnalité",
+    "fait": "Pour 4 personnes, il faut 200 g de farine ; pour 6 personnes, il faut 300 g.",
+    "contexte": "Même recette et mêmes portions : calculer la masse de farine pour 6 personnes si 4 nécessitent 200 g. Répondre en g.",
+    "exceptions": [
+      "Portions identiques."
+    ],
+    "reponse": "300",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "400",
+        "raison": "Doublement de la quantité alors que le nombre de personnes est multiplié par 1,5."
+      },
+      {
+        "texte": "1200",
+        "raison": "Multiplication de la quantité pour quatre personnes par six."
+      }
+    ],
+    "objectifs": [
+      "appliquer",
+      "raisonner"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique",
+    "unite": "g"
+  },
+  {
+    "id": "maths-c3-010-distance",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "proportionnalite",
+    "notion": "Proportionnalité",
+    "fait": "À vitesse constante, 60 km en 1 h correspondent à 180 km en 3 h.",
+    "contexte": "À vitesse constante, quelle distance en km est parcourue en 3 h si 60 km sont parcourus en 1 h ?",
+    "exceptions": [
+      "Vitesse constante."
+    ],
+    "reponse": "180",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "20",
+        "raison": "Division par 3 au lieu de multiplication par 3."
+      },
+      {
+        "texte": "63",
+        "raison": "Addition du nombre d’heures à la distance."
+      }
+    ],
+    "objectifs": [
+      "appliquer",
+      "raisonner"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique",
+    "unite": "km"
+  },
+  {
+    "id": "maths-c3-010-carburant",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "proportionnalite",
+    "notion": "Proportionnalité",
+    "fait": "À consommation constante, 5 L pour 100 km correspondent à 15 L pour 300 km.",
+    "contexte": "À consommation constante, combien de litres pour 300 km si 100 km nécessitent 5 L ?",
+    "exceptions": [
+      "Consommation par kilomètre constante."
+    ],
+    "reponse": "15",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "10",
+        "raison": "Doublement de la consommation au lieu de triplement."
+      },
+      {
+        "texte": "1500",
+        "raison": "Multiplication par 300 sans tenir compte de la distance de référence de 100 km."
+      }
+    ],
+    "objectifs": [
+      "appliquer",
+      "raisonner"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique",
+    "unite": "L"
+  },
+  {
+    "id": "maths-c3-010-max-07-065",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "comparaison-decimaux",
+    "notion": "Comparaison des décimaux",
+    "fait": "Le plus grand nombre entre 0,7 et 0,65 est 0,7.",
+    "contexte": "Quel est le plus grand nombre entre 0,7 et 0,65 ? Choisir l’un des deux nombres.",
+    "exceptions": [],
+    "reponse": "0,7",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "0,65",
+        "raison": "Comparaison de 7 et 65 comme des entiers au lieu de comparer 70 et 65 centièmes."
+      }
+    ],
+    "objectifs": [
+      "appliquer",
+      "raisonner"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-010-min-25-245",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "comparaison-decimaux",
+    "notion": "Comparaison des décimaux",
+    "fait": "Le plus petit nombre entre 2,5 et 2,45 est 2,45.",
+    "contexte": "Quel est le plus petit nombre entre 2,5 et 2,45 ? Choisir l’un des deux nombres.",
+    "exceptions": [],
+    "reponse": "2,45",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "2,5",
+        "raison": "2,5 vaut 2,50, soit cinq centièmes de plus que 2,45."
+      }
+    ],
+    "objectifs": [
+      "appliquer",
+      "raisonner"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-010-max-309-31",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "comparaison-decimaux",
+    "notion": "Comparaison des décimaux",
+    "fait": "Le plus grand nombre entre 3,09 et 3,1 est 3,1.",
+    "contexte": "Quel est le plus grand nombre entre 3,09 et 3,1 ? Choisir l’un des deux nombres.",
+    "exceptions": [],
+    "reponse": "3,1",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "3,09",
+        "raison": "3,09 a 9 centièmes et 3,1 en a 10."
+      }
+    ],
+    "objectifs": [
+      "appliquer",
+      "raisonner"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-010-min-008-01",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "comparaison-decimaux",
+    "notion": "Comparaison des décimaux",
+    "fait": "Le plus petit nombre entre 0,08 et 0,1 est 0,08.",
+    "contexte": "Quel est le plus petit nombre entre 0,08 et 0,1 ? Choisir l’un des deux nombres.",
+    "exceptions": [],
+    "reponse": "0,08",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "0,1",
+        "raison": "0,1 vaut 10 centièmes, et non 1 centième."
+      }
+    ],
+    "objectifs": [
+      "appliquer",
+      "raisonner"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-010-egal-150-15",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "comparaison-decimaux",
+    "notion": "Comparaison des décimaux",
+    "fait": "1,50 est-il égal à 1,5 ? Oui.",
+    "contexte": "Les nombres 1,50 et 1,5 sont-ils égaux ? Répondre oui ou non.",
+    "exceptions": [],
+    "reponse": "oui",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "non",
+        "raison": "Le zéro final ne modifie pas la valeur : 50 centièmes valent 5 dixièmes."
+      }
+    ],
+    "objectifs": [
+      "appliquer",
+      "raisonner"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "souple"
+  },
+  {
+    "id": "maths-c3-010-sup-42-419",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "comparaison-decimaux",
+    "notion": "Comparaison des décimaux",
+    "fait": "4,2 est-il plus grand que 4,19 ? Oui.",
+    "contexte": "4,2 est-il strictement supérieur à 4,19 ? Répondre oui ou non.",
+    "exceptions": [],
+    "reponse": "oui",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "non",
+        "raison": "4,2 vaut 4,20, qui dépasse 4,19 d’un centième."
+      }
+    ],
+    "objectifs": [
+      "appliquer",
+      "raisonner"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "souple"
+  },
+  {
+    "id": "maths-c3-010-cube-2",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "6e",
+      "5e"
+    ],
+    "notion_id": "volumes-contenances",
+    "notion": "Volumes et contenances",
+    "fait": "Un cube d’arête 2 cm a un volume de 8 cm³.",
+    "contexte": "Déterminer en cm³ le volume d’un cube d’arête 2 cm, en comptant les cubes de 1 cm³ : deux couches de 2 × 2 cubes.",
+    "exceptions": [],
+    "reponse": "8",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "4",
+        "raison": "Calcul d’une seule couche de 2 × 2 cubes."
+      },
+      {
+        "texte": "6",
+        "raison": "Addition des trois dimensions au lieu du dénombrement des cubes."
+      }
+    ],
+    "objectifs": [
+      "appliquer",
+      "raisonner"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025",
+      "bo-maths-c4-2026"
+    ],
+    "correction": "numerique",
+    "unite": "cm³"
+  },
+  {
+    "id": "maths-c3-010-pave-234",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "6e",
+      "5e"
+    ],
+    "notion_id": "volumes-contenances",
+    "notion": "Volumes et contenances",
+    "fait": "Un pavé droit de dimensions 2 cm × 3 cm × 4 cm a un volume de 24 cm³.",
+    "contexte": "Déterminer en cm³ le volume du pavé droit de dimensions 2 cm, 3 cm et 4 cm par dénombrement : quatre couches de six cubes unités.",
+    "exceptions": [],
+    "reponse": "24",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "6",
+        "raison": "Calcul d’une seule couche de 2 × 3 cubes."
+      },
+      {
+        "texte": "9",
+        "raison": "Addition des dimensions au lieu de compter les cubes unités."
+      }
+    ],
+    "objectifs": [
+      "appliquer",
+      "raisonner"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025",
+      "bo-maths-c4-2026"
+    ],
+    "correction": "numerique",
+    "unite": "cm³"
+  },
+  {
+    "id": "maths-c3-010-l-dm3",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "5e"
+    ],
+    "notion_id": "volumes-contenances",
+    "notion": "Volumes et contenances",
+    "fait": "1 L correspond à 1 dm³.",
+    "contexte": "Convertir 1 L en dm³. Donner la valeur numérique dans cette unité.",
+    "exceptions": [],
+    "reponse": "1",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "10",
+        "raison": "Application d’un facteur dix qui ne relie pas le litre au dm³."
+      },
+      {
+        "texte": "1000",
+        "raison": "Confusion avec 1 L = 1000 cm³."
+      }
+    ],
+    "objectifs": [
+      "appliquer",
+      "raisonner"
+    ],
+    "source_ids": [
+      "bo-maths-c4-2026"
+    ],
+    "correction": "numerique",
+    "unite": "dm³"
+  },
+  {
+    "id": "maths-c3-010-dm3-cm3",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "5e"
+    ],
+    "notion_id": "volumes-contenances",
+    "notion": "Volumes et contenances",
+    "fait": "1 dm³ correspond à 1000 cm³.",
+    "contexte": "Convertir 1 dm³ en cm³. Donner la valeur numérique dans cette unité.",
+    "exceptions": [],
+    "reponse": "1000",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "10",
+        "raison": "Conversion linéaire au lieu de cuber le facteur 10."
+      },
+      {
+        "texte": "100",
+        "raison": "Conversion d’aire au lieu de volume."
+      }
+    ],
+    "objectifs": [
+      "appliquer",
+      "raisonner"
+    ],
+    "source_ids": [
+      "bo-maths-c4-2026"
+    ],
+    "correction": "numerique",
+    "unite": "cm³"
+  },
+  {
+    "id": "maths-c3-010-ml-cm3",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "5e"
+    ],
+    "notion_id": "volumes-contenances",
+    "notion": "Volumes et contenances",
+    "fait": "1 mL correspond à 1 cm³.",
+    "contexte": "Convertir 1 mL en cm³. Donner la valeur numérique dans cette unité.",
+    "exceptions": [],
+    "reponse": "1",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "1000",
+        "raison": "Confusion entre millilitre et litre."
+      },
+      {
+        "texte": "0.001",
+        "raison": "Application erronée du facteur milli à une unité déjà équivalente."
+      }
+    ],
+    "objectifs": [
+      "appliquer",
+      "raisonner"
+    ],
+    "source_ids": [
+      "bo-maths-c4-2026"
+    ],
+    "correction": "numerique",
+    "unite": "cm³"
+  },
+  {
+    "id": "maths-c3-010-m3-l",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "5e"
+    ],
+    "notion_id": "volumes-contenances",
+    "notion": "Volumes et contenances",
+    "fait": "1 m³ correspond à 1000 L.",
+    "contexte": "Convertir 1 m³ en L. Donner la valeur numérique dans cette unité.",
+    "exceptions": [],
+    "reponse": "1000",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "100",
+        "raison": "Conversion d’aire au lieu de volume."
+      },
+      {
+        "texte": "1",
+        "raison": "Confusion entre m³ et dm³."
+      }
+    ],
+    "objectifs": [
+      "appliquer",
+      "raisonner"
+    ],
+    "source_ids": [
+      "bo-maths-c4-2026"
+    ],
+    "correction": "numerique",
+    "unite": "L"
+  },
+  {
+    "id": "maths-c3-010-24-6",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "multiples",
+    "notion": "Multiples",
+    "fait": "24 est-il un multiple de 6 ? Oui.",
+    "contexte": "24 est-il un multiple de 6 ? Répondre oui ou non en vérifiant par multiplication ou division.",
+    "exceptions": [],
+    "reponse": "oui",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "non",
+        "raison": "6 × 4 = 24 : la division est exacte."
+      }
+    ],
+    "objectifs": [
+      "appliquer",
+      "raisonner"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "souple"
+  },
+  {
+    "id": "maths-c3-010-35-4",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "multiples",
+    "notion": "Multiples",
+    "fait": "35 est-il un multiple de 4 ? Non.",
+    "contexte": "35 est-il un multiple de 4 ? Répondre oui ou non en vérifiant par multiplication ou division.",
+    "exceptions": [],
+    "reponse": "non",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "oui",
+        "raison": "4 × 8 = 32 et 4 × 9 = 36 : 35 n’est pas dans la table de 4."
+      }
+    ],
+    "objectifs": [
+      "appliquer",
+      "raisonner"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "souple"
+  },
+  {
+    "id": "maths-c3-010-45-9",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "multiples",
+    "notion": "Multiples",
+    "fait": "45 est-il un multiple de 9 ? Oui.",
+    "contexte": "45 est-il un multiple de 9 ? Répondre oui ou non en vérifiant par multiplication ou division.",
+    "exceptions": [],
+    "reponse": "oui",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "non",
+        "raison": "9 × 5 = 45 : la division est exacte."
+      }
+    ],
+    "objectifs": [
+      "appliquer",
+      "raisonner"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "souple"
+  },
+  {
+    "id": "maths-c3-010-50-3",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "multiples",
+    "notion": "Multiples",
+    "fait": "50 est-il un multiple de 3 ? Non.",
+    "contexte": "50 est-il un multiple de 3 ? Répondre oui ou non en vérifiant par multiplication ou division.",
+    "exceptions": [],
+    "reponse": "non",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "oui",
+        "raison": "3 × 16 = 48 et il reste 2."
+      }
+    ],
+    "objectifs": [
+      "appliquer",
+      "raisonner"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "souple"
+  },
+  {
+    "id": "maths-c3-010-troisieme-7",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "multiples",
+    "notion": "Multiples",
+    "fait": "Le troisième multiple strictement positif de 7 est 21.",
+    "contexte": "En commençant par 7 et en excluant zéro, quel est le troisième multiple positif de 7 ?",
+    "exceptions": [
+      "On compte uniquement les multiples strictement positifs, à partir de 7."
+    ],
+    "reponse": "21",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "14",
+        "raison": "Deuxième multiple positif ; on a compté zéro ou oublié un terme."
+      },
+      {
+        "texte": "28",
+        "raison": "Quatrième multiple positif."
+      }
+    ],
+    "objectifs": [
+      "appliquer",
+      "raisonner"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-010-ppcm-4-6",
+    "version": 1,
+    "status": "published",
+    "matiere": "maths",
+    "classes": [
+      "CM2",
+      "6e"
+    ],
+    "notion_id": "multiples",
+    "notion": "Multiples",
+    "fait": "Le plus petit multiple commun strictement positif de 4 et 6 est 12.",
+    "contexte": "Quel est le plus petit entier strictement positif qui est à la fois multiple de 4 et de 6 ? Énumérer les multiples.",
+    "exceptions": [
+      "Zéro est exclu. Recherche par énumération, sans algorithme formel de PPCM."
+    ],
+    "reponse": "12",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "24",
+        "raison": "Multiple commun positif, mais 12 est plus petit."
+      },
+      {
+        "texte": "6",
+        "raison": "Multiple de 6 mais pas de 4."
+      }
+    ],
+    "objectifs": [
+      "appliquer",
+      "raisonner"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  }
+]

@@ -1,0 +1,674 @@
+[
+  {
+    "id": "maths-c3-010-cahiers-t1",
+    "connaissance_id": "maths-c3-010-cahiers",
+    "type": "reponse",
+    "entree": "18",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-010-cahiers-t2",
+    "connaissance_id": "maths-c3-010-cahiers",
+    "type": "reponse",
+    "entree": "12",
+    "attendu": "refuser",
+    "note": "Addition de 6 au prix au lieu de multiplier le prix par 3."
+  },
+  {
+    "id": "maths-c3-010-cahiers-t3",
+    "connaissance_id": "maths-c3-010-cahiers",
+    "type": "reponse",
+    "entree": "54",
+    "attendu": "refuser",
+    "note": "Multiplication du prix de trois cahiers par 9 sans retour à l’unité."
+  },
+  {
+    "id": "maths-c3-010-cahiers-t4",
+    "connaissance_id": "maths-c3-010-cahiers",
+    "type": "reponse",
+    "entree": "18 €",
+    "attendu": "accepter",
+    "note": "Unité attendue explicitement saisie."
+  },
+  {
+    "id": "maths-c3-010-objets-t1",
+    "connaissance_id": "maths-c3-010-objets",
+    "type": "reponse",
+    "entree": "15",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-010-objets-t2",
+    "connaissance_id": "maths-c3-010-objets",
+    "type": "reponse",
+    "entree": "12",
+    "attendu": "refuser",
+    "note": "Ajout de 2 euros pour 2 objets, au lieu de 5 euros."
+  },
+  {
+    "id": "maths-c3-010-objets-t3",
+    "connaissance_id": "maths-c3-010-objets",
+    "type": "reponse",
+    "entree": "60",
+    "attendu": "refuser",
+    "note": "Multiplication du prix du lot de quatre par 6."
+  },
+  {
+    "id": "maths-c3-010-objets-t4",
+    "connaissance_id": "maths-c3-010-objets",
+    "type": "reponse",
+    "entree": "15 €",
+    "attendu": "accepter",
+    "note": "Unité attendue explicitement saisie."
+  },
+  {
+    "id": "maths-c3-010-prix-kg-t1",
+    "connaissance_id": "maths-c3-010-prix-kg",
+    "type": "reponse",
+    "entree": "15",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-010-prix-kg-t2",
+    "connaissance_id": "maths-c3-010-prix-kg",
+    "type": "reponse",
+    "entree": "10",
+    "attendu": "refuser",
+    "note": "Doublement du prix au lieu de triplement."
+  },
+  {
+    "id": "maths-c3-010-prix-kg-t3",
+    "connaissance_id": "maths-c3-010-prix-kg",
+    "type": "reponse",
+    "entree": "30",
+    "attendu": "refuser",
+    "note": "Multiplication de 5 euros par 6 au lieu de 3."
+  },
+  {
+    "id": "maths-c3-010-prix-kg-t4",
+    "connaissance_id": "maths-c3-010-prix-kg",
+    "type": "reponse",
+    "entree": "15 €",
+    "attendu": "accepter",
+    "note": "Unité attendue explicitement saisie."
+  },
+  {
+    "id": "maths-c3-010-farine-t1",
+    "connaissance_id": "maths-c3-010-farine",
+    "type": "reponse",
+    "entree": "300",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-010-farine-t2",
+    "connaissance_id": "maths-c3-010-farine",
+    "type": "reponse",
+    "entree": "400",
+    "attendu": "refuser",
+    "note": "Doublement de la quantité alors que le nombre de personnes est multiplié par 1,5."
+  },
+  {
+    "id": "maths-c3-010-farine-t3",
+    "connaissance_id": "maths-c3-010-farine",
+    "type": "reponse",
+    "entree": "1200",
+    "attendu": "refuser",
+    "note": "Multiplication de la quantité pour quatre personnes par six."
+  },
+  {
+    "id": "maths-c3-010-farine-t4",
+    "connaissance_id": "maths-c3-010-farine",
+    "type": "reponse",
+    "entree": "300 g",
+    "attendu": "accepter",
+    "note": "Unité attendue explicitement saisie."
+  },
+  {
+    "id": "maths-c3-010-distance-t1",
+    "connaissance_id": "maths-c3-010-distance",
+    "type": "reponse",
+    "entree": "180",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-010-distance-t2",
+    "connaissance_id": "maths-c3-010-distance",
+    "type": "reponse",
+    "entree": "20",
+    "attendu": "refuser",
+    "note": "Division par 3 au lieu de multiplication par 3."
+  },
+  {
+    "id": "maths-c3-010-distance-t3",
+    "connaissance_id": "maths-c3-010-distance",
+    "type": "reponse",
+    "entree": "63",
+    "attendu": "refuser",
+    "note": "Addition du nombre d’heures à la distance."
+  },
+  {
+    "id": "maths-c3-010-distance-t4",
+    "connaissance_id": "maths-c3-010-distance",
+    "type": "reponse",
+    "entree": "180 km",
+    "attendu": "accepter",
+    "note": "Unité attendue explicitement saisie."
+  },
+  {
+    "id": "maths-c3-010-carburant-t1",
+    "connaissance_id": "maths-c3-010-carburant",
+    "type": "reponse",
+    "entree": "15",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-010-carburant-t2",
+    "connaissance_id": "maths-c3-010-carburant",
+    "type": "reponse",
+    "entree": "10",
+    "attendu": "refuser",
+    "note": "Doublement de la consommation au lieu de triplement."
+  },
+  {
+    "id": "maths-c3-010-carburant-t3",
+    "connaissance_id": "maths-c3-010-carburant",
+    "type": "reponse",
+    "entree": "1500",
+    "attendu": "refuser",
+    "note": "Multiplication par 300 sans tenir compte de la distance de référence de 100 km."
+  },
+  {
+    "id": "maths-c3-010-carburant-t4",
+    "connaissance_id": "maths-c3-010-carburant",
+    "type": "reponse",
+    "entree": "15 L",
+    "attendu": "accepter",
+    "note": "Unité attendue explicitement saisie."
+  },
+  {
+    "id": "maths-c3-010-max-07-065-t1",
+    "connaissance_id": "maths-c3-010-max-07-065",
+    "type": "reponse",
+    "entree": "0,7",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-010-max-07-065-t2",
+    "connaissance_id": "maths-c3-010-max-07-065",
+    "type": "reponse",
+    "entree": "0,65",
+    "attendu": "refuser",
+    "note": "Comparaison de 7 et 65 comme des entiers au lieu de comparer 70 et 65 centièmes."
+  },
+  {
+    "id": "maths-c3-010-max-07-065-t3",
+    "connaissance_id": "maths-c3-010-max-07-065",
+    "type": "reponse",
+    "entree": "0.7",
+    "attendu": "accepter",
+    "note": "Séparateur décimal alternatif."
+  },
+  {
+    "id": "maths-c3-010-min-25-245-t1",
+    "connaissance_id": "maths-c3-010-min-25-245",
+    "type": "reponse",
+    "entree": "2,45",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-010-min-25-245-t2",
+    "connaissance_id": "maths-c3-010-min-25-245",
+    "type": "reponse",
+    "entree": "2,5",
+    "attendu": "refuser",
+    "note": "2,5 vaut 2,50, soit cinq centièmes de plus que 2,45."
+  },
+  {
+    "id": "maths-c3-010-min-25-245-t3",
+    "connaissance_id": "maths-c3-010-min-25-245",
+    "type": "reponse",
+    "entree": "2.45",
+    "attendu": "accepter",
+    "note": "Séparateur décimal alternatif."
+  },
+  {
+    "id": "maths-c3-010-max-309-31-t1",
+    "connaissance_id": "maths-c3-010-max-309-31",
+    "type": "reponse",
+    "entree": "3,1",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-010-max-309-31-t2",
+    "connaissance_id": "maths-c3-010-max-309-31",
+    "type": "reponse",
+    "entree": "3,09",
+    "attendu": "refuser",
+    "note": "3,09 a 9 centièmes et 3,1 en a 10."
+  },
+  {
+    "id": "maths-c3-010-max-309-31-t3",
+    "connaissance_id": "maths-c3-010-max-309-31",
+    "type": "reponse",
+    "entree": "3.1",
+    "attendu": "accepter",
+    "note": "Séparateur décimal alternatif."
+  },
+  {
+    "id": "maths-c3-010-min-008-01-t1",
+    "connaissance_id": "maths-c3-010-min-008-01",
+    "type": "reponse",
+    "entree": "0,08",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-010-min-008-01-t2",
+    "connaissance_id": "maths-c3-010-min-008-01",
+    "type": "reponse",
+    "entree": "0,1",
+    "attendu": "refuser",
+    "note": "0,1 vaut 10 centièmes, et non 1 centième."
+  },
+  {
+    "id": "maths-c3-010-min-008-01-t3",
+    "connaissance_id": "maths-c3-010-min-008-01",
+    "type": "reponse",
+    "entree": "0.08",
+    "attendu": "accepter",
+    "note": "Séparateur décimal alternatif."
+  },
+  {
+    "id": "maths-c3-010-egal-150-15-t1",
+    "connaissance_id": "maths-c3-010-egal-150-15",
+    "type": "reponse",
+    "entree": "oui",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-010-egal-150-15-t2",
+    "connaissance_id": "maths-c3-010-egal-150-15",
+    "type": "reponse",
+    "entree": "non",
+    "attendu": "refuser",
+    "note": "Le zéro final ne modifie pas la valeur : 50 centièmes valent 5 dixièmes."
+  },
+  {
+    "id": "maths-c3-010-egal-150-15-t3",
+    "connaissance_id": "maths-c3-010-egal-150-15",
+    "type": "reponse",
+    "entree": "OUI",
+    "attendu": "accepter",
+    "note": "Majuscules acceptées."
+  },
+  {
+    "id": "maths-c3-010-sup-42-419-t1",
+    "connaissance_id": "maths-c3-010-sup-42-419",
+    "type": "reponse",
+    "entree": "oui",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-010-sup-42-419-t2",
+    "connaissance_id": "maths-c3-010-sup-42-419",
+    "type": "reponse",
+    "entree": "non",
+    "attendu": "refuser",
+    "note": "4,2 vaut 4,20, qui dépasse 4,19 d’un centième."
+  },
+  {
+    "id": "maths-c3-010-sup-42-419-t3",
+    "connaissance_id": "maths-c3-010-sup-42-419",
+    "type": "reponse",
+    "entree": "OUI",
+    "attendu": "accepter",
+    "note": "Majuscules acceptées."
+  },
+  {
+    "id": "maths-c3-010-cube-2-t1",
+    "connaissance_id": "maths-c3-010-cube-2",
+    "type": "reponse",
+    "entree": "8",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-010-cube-2-t2",
+    "connaissance_id": "maths-c3-010-cube-2",
+    "type": "reponse",
+    "entree": "4",
+    "attendu": "refuser",
+    "note": "Calcul d’une seule couche de 2 × 2 cubes."
+  },
+  {
+    "id": "maths-c3-010-cube-2-t3",
+    "connaissance_id": "maths-c3-010-cube-2",
+    "type": "reponse",
+    "entree": "6",
+    "attendu": "refuser",
+    "note": "Addition des trois dimensions au lieu du dénombrement des cubes."
+  },
+  {
+    "id": "maths-c3-010-cube-2-t4",
+    "connaissance_id": "maths-c3-010-cube-2",
+    "type": "reponse",
+    "entree": "8 cm³",
+    "attendu": "accepter",
+    "note": "Unité attendue explicitement saisie."
+  },
+  {
+    "id": "maths-c3-010-pave-234-t1",
+    "connaissance_id": "maths-c3-010-pave-234",
+    "type": "reponse",
+    "entree": "24",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-010-pave-234-t2",
+    "connaissance_id": "maths-c3-010-pave-234",
+    "type": "reponse",
+    "entree": "6",
+    "attendu": "refuser",
+    "note": "Calcul d’une seule couche de 2 × 3 cubes."
+  },
+  {
+    "id": "maths-c3-010-pave-234-t3",
+    "connaissance_id": "maths-c3-010-pave-234",
+    "type": "reponse",
+    "entree": "9",
+    "attendu": "refuser",
+    "note": "Addition des dimensions au lieu de compter les cubes unités."
+  },
+  {
+    "id": "maths-c3-010-pave-234-t4",
+    "connaissance_id": "maths-c3-010-pave-234",
+    "type": "reponse",
+    "entree": "24 cm³",
+    "attendu": "accepter",
+    "note": "Unité attendue explicitement saisie."
+  },
+  {
+    "id": "maths-c3-010-l-dm3-t1",
+    "connaissance_id": "maths-c3-010-l-dm3",
+    "type": "reponse",
+    "entree": "1",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-010-l-dm3-t2",
+    "connaissance_id": "maths-c3-010-l-dm3",
+    "type": "reponse",
+    "entree": "10",
+    "attendu": "refuser",
+    "note": "Application d’un facteur dix qui ne relie pas le litre au dm³."
+  },
+  {
+    "id": "maths-c3-010-l-dm3-t3",
+    "connaissance_id": "maths-c3-010-l-dm3",
+    "type": "reponse",
+    "entree": "1000",
+    "attendu": "refuser",
+    "note": "Confusion avec 1 L = 1000 cm³."
+  },
+  {
+    "id": "maths-c3-010-l-dm3-t4",
+    "connaissance_id": "maths-c3-010-l-dm3",
+    "type": "reponse",
+    "entree": "1 dm³",
+    "attendu": "accepter",
+    "note": "Unité attendue explicitement saisie."
+  },
+  {
+    "id": "maths-c3-010-dm3-cm3-t1",
+    "connaissance_id": "maths-c3-010-dm3-cm3",
+    "type": "reponse",
+    "entree": "1000",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-010-dm3-cm3-t2",
+    "connaissance_id": "maths-c3-010-dm3-cm3",
+    "type": "reponse",
+    "entree": "10",
+    "attendu": "refuser",
+    "note": "Conversion linéaire au lieu de cuber le facteur 10."
+  },
+  {
+    "id": "maths-c3-010-dm3-cm3-t3",
+    "connaissance_id": "maths-c3-010-dm3-cm3",
+    "type": "reponse",
+    "entree": "100",
+    "attendu": "refuser",
+    "note": "Conversion d’aire au lieu de volume."
+  },
+  {
+    "id": "maths-c3-010-dm3-cm3-t4",
+    "connaissance_id": "maths-c3-010-dm3-cm3",
+    "type": "reponse",
+    "entree": "1000 cm³",
+    "attendu": "accepter",
+    "note": "Unité attendue explicitement saisie."
+  },
+  {
+    "id": "maths-c3-010-ml-cm3-t1",
+    "connaissance_id": "maths-c3-010-ml-cm3",
+    "type": "reponse",
+    "entree": "1",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-010-ml-cm3-t2",
+    "connaissance_id": "maths-c3-010-ml-cm3",
+    "type": "reponse",
+    "entree": "1000",
+    "attendu": "refuser",
+    "note": "Confusion entre millilitre et litre."
+  },
+  {
+    "id": "maths-c3-010-ml-cm3-t3",
+    "connaissance_id": "maths-c3-010-ml-cm3",
+    "type": "reponse",
+    "entree": "0.001",
+    "attendu": "refuser",
+    "note": "Application erronée du facteur milli à une unité déjà équivalente."
+  },
+  {
+    "id": "maths-c3-010-ml-cm3-t4",
+    "connaissance_id": "maths-c3-010-ml-cm3",
+    "type": "reponse",
+    "entree": "1 cm³",
+    "attendu": "accepter",
+    "note": "Unité attendue explicitement saisie."
+  },
+  {
+    "id": "maths-c3-010-m3-l-t1",
+    "connaissance_id": "maths-c3-010-m3-l",
+    "type": "reponse",
+    "entree": "1000",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-010-m3-l-t2",
+    "connaissance_id": "maths-c3-010-m3-l",
+    "type": "reponse",
+    "entree": "100",
+    "attendu": "refuser",
+    "note": "Conversion d’aire au lieu de volume."
+  },
+  {
+    "id": "maths-c3-010-m3-l-t3",
+    "connaissance_id": "maths-c3-010-m3-l",
+    "type": "reponse",
+    "entree": "1",
+    "attendu": "refuser",
+    "note": "Confusion entre m³ et dm³."
+  },
+  {
+    "id": "maths-c3-010-m3-l-t4",
+    "connaissance_id": "maths-c3-010-m3-l",
+    "type": "reponse",
+    "entree": "1000 L",
+    "attendu": "accepter",
+    "note": "Unité attendue explicitement saisie."
+  },
+  {
+    "id": "maths-c3-010-24-6-t1",
+    "connaissance_id": "maths-c3-010-24-6",
+    "type": "reponse",
+    "entree": "oui",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-010-24-6-t2",
+    "connaissance_id": "maths-c3-010-24-6",
+    "type": "reponse",
+    "entree": "non",
+    "attendu": "refuser",
+    "note": "6 × 4 = 24 : la division est exacte."
+  },
+  {
+    "id": "maths-c3-010-24-6-t3",
+    "connaissance_id": "maths-c3-010-24-6",
+    "type": "reponse",
+    "entree": "OUI",
+    "attendu": "accepter",
+    "note": "Majuscules acceptées."
+  },
+  {
+    "id": "maths-c3-010-35-4-t1",
+    "connaissance_id": "maths-c3-010-35-4",
+    "type": "reponse",
+    "entree": "non",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-010-35-4-t2",
+    "connaissance_id": "maths-c3-010-35-4",
+    "type": "reponse",
+    "entree": "oui",
+    "attendu": "refuser",
+    "note": "4 × 8 = 32 et 4 × 9 = 36 : 35 n’est pas dans la table de 4."
+  },
+  {
+    "id": "maths-c3-010-35-4-t3",
+    "connaissance_id": "maths-c3-010-35-4",
+    "type": "reponse",
+    "entree": "NON",
+    "attendu": "accepter",
+    "note": "Majuscules acceptées."
+  },
+  {
+    "id": "maths-c3-010-45-9-t1",
+    "connaissance_id": "maths-c3-010-45-9",
+    "type": "reponse",
+    "entree": "oui",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-010-45-9-t2",
+    "connaissance_id": "maths-c3-010-45-9",
+    "type": "reponse",
+    "entree": "non",
+    "attendu": "refuser",
+    "note": "9 × 5 = 45 : la division est exacte."
+  },
+  {
+    "id": "maths-c3-010-45-9-t3",
+    "connaissance_id": "maths-c3-010-45-9",
+    "type": "reponse",
+    "entree": "OUI",
+    "attendu": "accepter",
+    "note": "Majuscules acceptées."
+  },
+  {
+    "id": "maths-c3-010-50-3-t1",
+    "connaissance_id": "maths-c3-010-50-3",
+    "type": "reponse",
+    "entree": "non",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-010-50-3-t2",
+    "connaissance_id": "maths-c3-010-50-3",
+    "type": "reponse",
+    "entree": "oui",
+    "attendu": "refuser",
+    "note": "3 × 16 = 48 et il reste 2."
+  },
+  {
+    "id": "maths-c3-010-50-3-t3",
+    "connaissance_id": "maths-c3-010-50-3",
+    "type": "reponse",
+    "entree": "NON",
+    "attendu": "accepter",
+    "note": "Majuscules acceptées."
+  },
+  {
+    "id": "maths-c3-010-troisieme-7-t1",
+    "connaissance_id": "maths-c3-010-troisieme-7",
+    "type": "reponse",
+    "entree": "21",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-010-troisieme-7-t2",
+    "connaissance_id": "maths-c3-010-troisieme-7",
+    "type": "reponse",
+    "entree": "14",
+    "attendu": "refuser",
+    "note": "Deuxième multiple positif ; on a compté zéro ou oublié un terme."
+  },
+  {
+    "id": "maths-c3-010-troisieme-7-t3",
+    "connaissance_id": "maths-c3-010-troisieme-7",
+    "type": "reponse",
+    "entree": "28",
+    "attendu": "refuser",
+    "note": "Quatrième multiple positif."
+  },
+  {
+    "id": "maths-c3-010-ppcm-4-6-t1",
+    "connaissance_id": "maths-c3-010-ppcm-4-6",
+    "type": "reponse",
+    "entree": "12",
+    "attendu": "accepter",
+    "note": "Réponse attendue."
+  },
+  {
+    "id": "maths-c3-010-ppcm-4-6-t2",
+    "connaissance_id": "maths-c3-010-ppcm-4-6",
+    "type": "reponse",
+    "entree": "24",
+    "attendu": "refuser",
+    "note": "Multiple commun positif, mais 12 est plus petit."
+  },
+  {
+    "id": "maths-c3-010-ppcm-4-6-t3",
+    "connaissance_id": "maths-c3-010-ppcm-4-6",
+    "type": "reponse",
+    "entree": "6",
+    "attendu": "refuser",
+    "note": "Multiple de 6 mais pas de 4."
+  }
+]
