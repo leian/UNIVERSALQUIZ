@@ -26,6 +26,12 @@
    "version": "1.0",
    "dossier": "maths-c3-004-1.0",
    "faits": 24
+  },
+  {
+   "id": "maths-c3-005",
+   "version": "1.0",
+   "dossier": "maths-c3-005-1.0",
+   "faits": 24
   }
  ],
  "notions": {
@@ -39,6 +45,28 @@
      "maths-c3-obtus-120",
      "maths-c3-aigu-60",
      "maths-c3-obtus-150"
+    ]
+   },
+   "cercle-vocabulaire": {
+    "notion": "Cercle et rotations",
+    "ids": [
+     "maths-c3-005-diametre-facteur",
+     "maths-c3-005-rayon3-diametre",
+     "maths-c3-005-diametre10-rayon",
+     "maths-c3-005-angle-plein",
+     "maths-c3-005-demi-tour",
+     "maths-c3-005-quart-tour"
+    ]
+   },
+   "doubles-moities": {
+    "notion": "Doubles et moitiés",
+    "ids": [
+     "maths-c3-005-double-25",
+     "maths-c3-005-double-50",
+     "maths-c3-005-double-15",
+     "maths-c3-005-moitie-100",
+     "maths-c3-005-moitie-50",
+     "maths-c3-005-moitie-30"
     ]
    },
    "durees": {
@@ -69,6 +97,17 @@
      "maths-c3-trois-quarts",
      "maths-c3-dixieme",
      "maths-c3-egalite-fractions"
+    ]
+   },
+   "multiples-diviseurs": {
+    "notion": "Multiples et diviseurs",
+    "ids": [
+     "maths-c3-005-10-fois-10",
+     "maths-c3-005-25-fois-4",
+     "maths-c3-005-100-div-4",
+     "maths-c3-005-1000-div-10",
+     "maths-c3-005-100-div-10",
+     "maths-c3-005-50-fois-2"
     ]
    },
    "numeration-decimaux": {
@@ -146,7 +185,13 @@
      "maths-c3-table-8-8",
      "maths-c3-table-9-7",
      "maths-c3-table-9-9",
-     "maths-c3-table-7-4"
+     "maths-c3-table-7-4",
+     "maths-c3-005-table-3-7",
+     "maths-c3-005-table-3-8",
+     "maths-c3-005-table-3-9",
+     "maths-c3-005-table-4-6",
+     "maths-c3-005-table-4-9",
+     "maths-c3-005-table-5-7"
     ]
    },
    "triangles-quadrilateres": {
@@ -288,7 +333,31 @@
    "maths-c3-triangle-rectangle-angle-droit",
    "maths-c3-rectangle-angles-droits",
    "maths-c3-carre-cotes-egaux",
-   "maths-c3-losange-cotes-egaux"
+   "maths-c3-losange-cotes-egaux",
+   "maths-c3-005-table-3-7",
+   "maths-c3-005-table-3-8",
+   "maths-c3-005-table-3-9",
+   "maths-c3-005-table-4-6",
+   "maths-c3-005-table-4-9",
+   "maths-c3-005-table-5-7",
+   "maths-c3-005-double-25",
+   "maths-c3-005-double-50",
+   "maths-c3-005-double-15",
+   "maths-c3-005-moitie-100",
+   "maths-c3-005-moitie-50",
+   "maths-c3-005-moitie-30",
+   "maths-c3-005-10-fois-10",
+   "maths-c3-005-25-fois-4",
+   "maths-c3-005-100-div-4",
+   "maths-c3-005-1000-div-10",
+   "maths-c3-005-100-div-10",
+   "maths-c3-005-50-fois-2",
+   "maths-c3-005-diametre-facteur",
+   "maths-c3-005-rayon3-diametre",
+   "maths-c3-005-diametre10-rayon",
+   "maths-c3-005-angle-plein",
+   "maths-c3-005-demi-tour",
+   "maths-c3-005-quart-tour"
   ],
   "CE1": [
    "maths-c3-heure-minute",
@@ -315,7 +384,22 @@
    "maths-c3-2h-min",
    "maths-c3-triangle-rectangle-angle-droit",
    "maths-c3-rectangle-angles-droits",
-   "maths-c3-carre-cotes-egaux"
+   "maths-c3-carre-cotes-egaux",
+   "maths-c3-005-table-3-7",
+   "maths-c3-005-table-3-8",
+   "maths-c3-005-table-3-9",
+   "maths-c3-005-table-4-6",
+   "maths-c3-005-table-4-9",
+   "maths-c3-005-table-5-7",
+   "maths-c3-005-double-25",
+   "maths-c3-005-double-50",
+   "maths-c3-005-double-15",
+   "maths-c3-005-moitie-100",
+   "maths-c3-005-moitie-50",
+   "maths-c3-005-moitie-30",
+   "maths-c3-005-10-fois-10",
+   "maths-c3-005-25-fois-4",
+   "maths-c3-005-50-fois-2"
   ],
   "CE2": [
    "maths-c3-heure-minute",
@@ -352,7 +436,25 @@
    "maths-c3-triangle-rectangle-angle-droit",
    "maths-c3-rectangle-angles-droits",
    "maths-c3-carre-cotes-egaux",
-   "maths-c3-losange-cotes-egaux"
+   "maths-c3-losange-cotes-egaux",
+   "maths-c3-005-table-3-7",
+   "maths-c3-005-table-3-8",
+   "maths-c3-005-table-3-9",
+   "maths-c3-005-table-4-6",
+   "maths-c3-005-table-4-9",
+   "maths-c3-005-table-5-7",
+   "maths-c3-005-double-25",
+   "maths-c3-005-double-50",
+   "maths-c3-005-double-15",
+   "maths-c3-005-moitie-100",
+   "maths-c3-005-moitie-50",
+   "maths-c3-005-moitie-30",
+   "maths-c3-005-10-fois-10",
+   "maths-c3-005-25-fois-4",
+   "maths-c3-005-50-fois-2",
+   "maths-c3-005-diametre-facteur",
+   "maths-c3-005-rayon3-diametre",
+   "maths-c3-005-diametre10-rayon"
   ],
   "CM1": [
    "maths-c3-m-cm",
@@ -420,7 +522,28 @@
    "maths-c3-triangle-rectangle-angle-droit",
    "maths-c3-rectangle-angles-droits",
    "maths-c3-carre-cotes-egaux",
-   "maths-c3-losange-cotes-egaux"
+   "maths-c3-losange-cotes-egaux",
+   "maths-c3-005-table-3-7",
+   "maths-c3-005-table-3-8",
+   "maths-c3-005-table-3-9",
+   "maths-c3-005-table-4-6",
+   "maths-c3-005-table-4-9",
+   "maths-c3-005-table-5-7",
+   "maths-c3-005-double-25",
+   "maths-c3-005-double-50",
+   "maths-c3-005-double-15",
+   "maths-c3-005-moitie-100",
+   "maths-c3-005-moitie-50",
+   "maths-c3-005-moitie-30",
+   "maths-c3-005-10-fois-10",
+   "maths-c3-005-25-fois-4",
+   "maths-c3-005-100-div-4",
+   "maths-c3-005-1000-div-10",
+   "maths-c3-005-100-div-10",
+   "maths-c3-005-50-fois-2",
+   "maths-c3-005-diametre-facteur",
+   "maths-c3-005-rayon3-diametre",
+   "maths-c3-005-diametre10-rayon"
   ],
   "CM2": [
    "maths-c3-m-cm",
@@ -507,7 +630,32 @@
    "maths-c3-triangle-rectangle-angle-droit",
    "maths-c3-rectangle-angles-droits",
    "maths-c3-carre-cotes-egaux",
-   "maths-c3-losange-cotes-egaux"
+   "maths-c3-losange-cotes-egaux",
+   "maths-c3-005-table-3-7",
+   "maths-c3-005-table-3-8",
+   "maths-c3-005-table-3-9",
+   "maths-c3-005-table-4-6",
+   "maths-c3-005-table-4-9",
+   "maths-c3-005-table-5-7",
+   "maths-c3-005-double-25",
+   "maths-c3-005-double-50",
+   "maths-c3-005-double-15",
+   "maths-c3-005-moitie-100",
+   "maths-c3-005-moitie-50",
+   "maths-c3-005-moitie-30",
+   "maths-c3-005-10-fois-10",
+   "maths-c3-005-25-fois-4",
+   "maths-c3-005-100-div-4",
+   "maths-c3-005-1000-div-10",
+   "maths-c3-005-100-div-10",
+   "maths-c3-005-50-fois-2",
+   "maths-c3-005-diametre-facteur",
+   "maths-c3-005-rayon3-diametre",
+   "maths-c3-005-diametre10-rayon"
+  ],
+  "CP": [
+   "maths-c3-005-double-50",
+   "maths-c3-005-moitie-100"
   ]
  },
  "sources": {
@@ -549,7 +697,7 @@
    "url": "https://www.education.gouv.fr/sites/default/files/document/Annexe%204%20%E2%80%93%20Programme%20de%20math%C3%A9matiques%20du%20cycle%202-403821.pdf",
    "usage": "verification_only",
    "licence": "non-applicable",
-   "lot": "maths-c3-004"
+   "lot": "maths-c3-005"
   },
   "bo-maths-c3-2025": {
    "titre": "Programme de mathématiques du cycle 3 – BO du 17 avril 2025",
@@ -557,7 +705,7 @@
    "url": "https://www.education.gouv.fr/sites/default/files/programme-de-math-matiques-pour-le-cycle-3-439827.pdf",
    "usage": "verification_only",
    "licence": "non-applicable",
-   "lot": "maths-c3-004"
+   "lot": "maths-c3-005"
   },
   "eduscol-maths-c3": {
    "titre": "Ressources d’accompagnement du programme de mathématiques au cycle 3",
