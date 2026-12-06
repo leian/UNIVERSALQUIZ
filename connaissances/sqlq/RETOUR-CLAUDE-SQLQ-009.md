@@ -5,16 +5,20 @@
 ## Intégration
 - Lot reçu sur la branche `lot/SQLQ-009-v1.0` (PR #35). Données copiées **inchangées** dans `connaissances/sqlq/` : `regles-009.json`, `tests-009.json` (vide), `tests-structures-009.json`, `corpus-009.json`, `A-REPRENDRE-009.md`.
 - `src/sqlq.js` : code de référence repris tel quel après le lot 008 (seul le commentaire anglais traduit).
-- **Adaptateur non étendu** (en attente de l'accord de Yan) : G, A, C, O, X restent `contexte: 'inconnu'`, donc hors périmètre dans `sqlqObserver_`. Les 16 règles sont chargées (**142 règles**) mais **inertes en production**.
+- PR #37 (règles inertes) puis **adaptateur étendu, validé par Yan le 6 déc. 2026** :
+  - `sqlqAdapter_` : G `trous` {texte, reponses = captures des crochets}, X `mots` {texte, cibles = captures des étoiles}, A `paires`, C `categories` ({nom, items}), O `ordre` ; champ complet ou absent (20 éléments de 200 caractères au plus, texte G/X de 600 au plus, 20 éléments en tout pour C) ; `support` G/X sans `q.texte` ; autres formats inchangés.
+  - `sqlqObserver_` : G/A/C/O/X restent `contexte: 'inconnu'` et comptés `horsPerimetre` (jamais validés) ; si le champ dédié est présent, seules les règles 009 sont appelées, compteur à part `partielles`.
+  - **142 règles**, résultat `sqlq` toujours non affiché.
 
 ## Recette (vrai build, vrai parseur)
 | Contrôle | Résultat |
 |---|---|
 | Tests structurés 009 | **98/98** |
-| Corpus 009 en production (85 cas) | **0 constat** (inerte), aucune ligne refusée |
-| Corpus 009, adaptateur proposé **simulé dans le test** | **37/37** attendues, **1 faux positif** (info), 0 oubli |
-| Bibliothèque, adaptateur simulé (29 questions G/A/C/O/X) | 0 constat |
-| Anciens corpus, bibliothèque, durée (100 q ≈ 15 ms) | inchangés, tout vert |
+| Corpus 009, vrai parseur + adaptateur étendu (85 cas) | **37/37** attendues, **1 faux positif connu** (info), 0 oubli, aucune ancienne règle sur G/A/C/O/X |
+| Champs partiels (21 éléments, C > 20, texte > 600) | champ absent |
+| Bibliothèque (29 questions G/A/C/O/X) | 0 constat |
+| Durée : 100 questions G/A/C/O/X | ≈ 2,6 ms |
+| Anciens corpus, bibliothèque, durée (100 q ≈ 14 ms) | inchangés, tout vert |
 
 ## Corrections et constats
 1. **Syntaxe G du corpus fausse** : le corpus écrit `G|consigne|texte|x`, le parseur lit `G|texte|explication` (consigne toujours « Complète. »). Les 24 lignes G seraient toutes refusées ; le test les ramène au vrai format. À corriger dans les prochains corpus.
@@ -22,5 +26,5 @@
 3. `[mot;variante]` : la capture du crochet contient « mot;variante » ; trou-001 compare alors la chaîne entière (prudent, pas de faux positif observé).
 4. Conversions du parseur confirmées : X entièrement étoilé → O (`conversion-XO`), un mot étoilé avec « complète » → G (`conversion-XG`) ; D/R sans alerte 009.
 
-## À trancher par Yan
-Extension de l'adaptateur (champs facultatifs, liste complète ou absente) : G `trous`, A `paires`, C `categories`, O `ordre`, X `mots` ; `support` sans `q.texte` pour G/X ; règles 009 seules appelées sur ces formats.
+## Pour les prochains lots
+Format exact des lignes de corpus ajouté au prompt de `echanges/README.md` (G sans consigne).
