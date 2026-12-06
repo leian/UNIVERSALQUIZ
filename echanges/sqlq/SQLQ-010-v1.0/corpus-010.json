@@ -1,0 +1,391 @@
+{
+  "description": "SQLQ-010, CC BY-NC 4.0, attribution SoccaQuiz (leian). Attendus limités au lot 010.",
+  "cas": [
+    {
+      "id": "leg-001-010-001",
+      "matiere": "sciences",
+      "ligne": "F|support|bibli:cellule-animale\nE|Légende le schéma.|noyau=noyau|membrane=noyau|x|sch=support",
+      "attendu": [
+        "leg-001"
+      ]
+    },
+    {
+      "id": "leg-001-010-002",
+      "matiere": "sciences",
+      "ligne": "F|support|bibli:cellule-animale\nE|Légende le schéma.|noyau=Noyau|membrane=noyau|x|sch=support",
+      "attendu": [
+        "leg-001"
+      ]
+    },
+    {
+      "id": "leg-001-010-003",
+      "matiere": "sciences",
+      "ligne": "F|support|bibli:cellule-animale\nE|Légende le schéma.|noyau=Membrane interne|membrane=membrane   interne|x|sch=support",
+      "attendu": [
+        "leg-001"
+      ]
+    },
+    {
+      "id": "leg-001-010-004",
+      "matiere": "sciences",
+      "ligne": "F|support|bibli:cellule-animale\nE|Légende le schéma.|noyau=noyau|membrane=membrane|x|sch=support",
+      "attendu": []
+    },
+    {
+      "id": "leg-001-010-005",
+      "matiere": "sciences",
+      "ligne": "F|support|bibli:cellule-animale\nE|Légende le schéma.|noyau=membrane interne|membrane=membrane externe|x|sch=support",
+      "attendu": []
+    },
+    {
+      "id": "leg-001-010-006",
+      "matiere": "sciences",
+      "ligne": "F|support|bibli:cellule-animale\nE|Place les étiquettes.|noyau=partie A|membrane=partie B|x|sch=support",
+      "attendu": []
+    },
+    {
+      "id": "leg-002-010-007",
+      "matiere": "sciences",
+      "ligne": "F|support|bibli:cellule-animale\nE|Légende le schéma.|noyau=z1|membrane=membrane|x|sch=support",
+      "attendu": [
+        "leg-002"
+      ]
+    },
+    {
+      "id": "leg-002-010-008",
+      "matiere": "sciences",
+      "ligne": "F|support|bibli:cellule-animale\nE|Légende le schéma.|noyau=zone-3|membrane=membrane|x|sch=support",
+      "attendu": [
+        "leg-002"
+      ]
+    },
+    {
+      "id": "leg-002-010-009",
+      "matiere": "sciences",
+      "ligne": "F|support|bibli:cellule-animale\nE|Légende le schéma.|noyau=Zone 7|membrane=membrane|x|sch=support",
+      "attendu": [
+        "leg-002"
+      ]
+    },
+    {
+      "id": "leg-002-010-010",
+      "matiere": "sciences",
+      "ligne": "F|support|bibli:cellule-animale\nE|Légende le schéma.|noyau=zone centrale|membrane=membrane|x|sch=support",
+      "attendu": []
+    },
+    {
+      "id": "leg-002-010-011",
+      "matiere": "anglais",
+      "ligne": "F|support|bibli:cellule-animale\nE|Légende le schéma.|noyau=zone-3|membrane=membrane|x|sch=support",
+      "attendu": []
+    },
+    {
+      "id": "leg-002-010-012",
+      "matiere": "sciences",
+      "ligne": "F|support|bibli:cellule-animale\nE|Légende le schéma.|noyau=« z1 »|membrane=membrane|x|sch=support",
+      "attendu": []
+    },
+    {
+      "id": "leg-003-010-013",
+      "matiere": "sciences",
+      "ligne": "F|support|bibli:cellule-animale\nE|Place « noyau » sur le noyau.|noyau=noyau|membrane=membrane|x|sch=support",
+      "attendu": [
+        "leg-003"
+      ]
+    },
+    {
+      "id": "leg-003-010-014",
+      "matiere": "sciences",
+      "ligne": "F|support|bibli:cellule-animale\nE|Place « membrane » sur la membrane.|noyau=noyau|membrane=membrane|x|sch=support",
+      "attendu": [
+        "leg-003"
+      ]
+    },
+    {
+      "id": "leg-003-010-015",
+      "matiere": "sciences",
+      "ligne": "F|support|bibli:cellule-animale\nE|Place \"cytoplasme\" sur le cytoplasme.|noyau=noyau|cytoplasme=cytoplasme|x|sch=support",
+      "attendu": [
+        "leg-003"
+      ]
+    },
+    {
+      "id": "leg-003-010-016",
+      "matiere": "sciences",
+      "ligne": "F|support|bibli:cellule-animale\nE|Place « noyau » sur la zone correspondante.|noyau=noyau|membrane=membrane|x|sch=support",
+      "attendu": []
+    },
+    {
+      "id": "leg-003-010-017",
+      "matiere": "sciences",
+      "ligne": "F|support|bibli:cellule-animale\nE|Place « noyau » sur la membrane.|noyau=noyau|membrane=membrane|x|sch=support",
+      "attendu": []
+    },
+    {
+      "id": "leg-003-010-018",
+      "matiere": "sciences",
+      "ligne": "F|support|bibli:cellule-animale\nE|Place « noyau » sur le noyau.|noyau=centre|membrane=membrane|x|sch=support",
+      "attendu": []
+    },
+    {
+      "id": "leg-004-010-019",
+      "matiere": "sciences",
+      "ligne": "F|support|bibli:cellule-animale\nE|Légende la cellule.|noyau=foie|mitochondrie=mitochondrie|x|sch=support",
+      "attendu": [
+        "leg-004"
+      ]
+    },
+    {
+      "id": "leg-004-010-020",
+      "matiere": "sciences",
+      "ligne": "F|support|bibli:cellule-animale\nE|Place les étiquettes.|noyau=rein|mitochondrie=ribosome|x|sch=support",
+      "attendu": [
+        "leg-004"
+      ]
+    },
+    {
+      "id": "leg-004-010-021",
+      "matiere": "sciences",
+      "ligne": "F|support|bibli:cellule-animale\nE|Compare les organes et organites.|noyau=foie|mitochondrie=ribosome|x|sch=support",
+      "attendu": []
+    },
+    {
+      "id": "leg-004-010-022",
+      "matiere": "sciences",
+      "ligne": "F|support|bibli:cellule-animale\nE|Légende le schéma.|noyau=foie|mitochondrie=noyau|x|sch=support",
+      "attendu": []
+    },
+    {
+      "id": "leg-004-010-023",
+      "matiere": "sciences",
+      "ligne": "F|support|bibli:cellule-animale\nE|Légende la cellule.|noyau=chloroplaste|mitochondrie=mitochondrie|x|sch=support",
+      "attendu": []
+    },
+    {
+      "id": "leg-004-010-024",
+      "matiere": "sciences",
+      "ligne": "F|support|bibli:cellule-animale\nE|Légende la cellule.|noyau=« foie »|mitochondrie=mitochondrie|x|sch=support",
+      "attendu": []
+    },
+    {
+      "id": "leg-004-010-025",
+      "matiere": "anglais",
+      "ligne": "F|support|bibli:cellule-animale\nE|Légende la cellule.|noyau=foie|mitochondrie=mitochondrie|x|sch=support",
+      "attendu": []
+    },
+    {
+      "id": "zon-001-010-026",
+      "matiere": "sciences",
+      "ligne": "F|support|bibli:coeur-et-circulation\nZ|Touche la bonne zone.|coeur|x|sch=support",
+      "attendu": [
+        "zon-001"
+      ]
+    },
+    {
+      "id": "zon-001-010-027",
+      "matiere": "sciences",
+      "ligne": "F|support|bibli:coeur-et-circulation\nZ|Clique sur la zone correcte.|coeur|x|sch=support",
+      "attendu": [
+        "zon-001"
+      ]
+    },
+    {
+      "id": "zon-001-010-028",
+      "matiere": "sciences",
+      "ligne": "F|support|bibli:coeur-et-circulation\nZ|Sélectionne la zone demandée.|poumons|x|sch=support",
+      "attendu": [
+        "zon-001"
+      ]
+    },
+    {
+      "id": "zon-001-010-029",
+      "matiere": "sciences",
+      "ligne": "F|support|bibli:coeur-et-circulation\nZ|Touche le cœur.|coeur|x|sch=support",
+      "attendu": []
+    },
+    {
+      "id": "zon-001-010-030",
+      "matiere": "sciences",
+      "ligne": "F|support|bibli:coeur-et-circulation\nZ|Touche la zone qui représente le cœur.|coeur|x|sch=support",
+      "attendu": []
+    },
+    {
+      "id": "zon-001-010-031",
+      "matiere": "sciences",
+      "ligne": "F|support|bibli:coeur-et-circulation\nZ|Touche « la bonne zone ».|coeur|x|sch=support",
+      "attendu": []
+    },
+    {
+      "id": "zon-001-010-032",
+      "matiere": "anglais",
+      "ligne": "F|support|bibli:coeur-et-circulation\nZ|Touche la bonne zone.|coeur|x|sch=support",
+      "attendu": []
+    },
+    {
+      "id": "zon-002-010-033",
+      "matiere": "sciences",
+      "ligne": "F|support|bibli:coeur-et-circulation\nZ|Touche le cœur ou les poumons.|coeur|x|sch=support",
+      "attendu": [
+        "zon-002"
+      ]
+    },
+    {
+      "id": "zon-002-010-034",
+      "matiere": "sciences",
+      "ligne": "F|support|bibli:coeur-et-circulation\nZ|Clique sur les poumons ou le cœur.|poumons|x|sch=support",
+      "attendu": [
+        "zon-002"
+      ]
+    },
+    {
+      "id": "zon-002-010-035",
+      "matiere": "sciences",
+      "ligne": "F|support|bibli:coeur-et-circulation\nZ|Montre le cœur ou la circulation générale.|coeur|x|sch=support",
+      "attendu": [
+        "zon-002"
+      ]
+    },
+    {
+      "id": "zon-002-010-036",
+      "matiere": "sciences",
+      "ligne": "F|support|bibli:coeur-et-circulation\nZ|Touche le cœur.|coeur|x|sch=support",
+      "attendu": []
+    },
+    {
+      "id": "zon-002-010-037",
+      "matiere": "sciences",
+      "ligne": "F|support|bibli:coeur-et-circulation\nZ|Touche le cœur ou le soleil.|coeur|x|sch=support",
+      "attendu": []
+    },
+    {
+      "id": "zon-002-010-038",
+      "matiere": "sciences",
+      "ligne": "F|support|bibli:coeur-et-circulation\nZ|Touche « le cœur ou les poumons ».|coeur|x|sch=support",
+      "attendu": []
+    },
+    {
+      "id": "zon-002-010-039",
+      "matiere": "sciences",
+      "ligne": "F|support|bibli:coeur-et-circulation\nZ|Touche le cœur ou le cœur.|coeur|x|sch=support",
+      "attendu": []
+    },
+    {
+      "id": "ora-001-010-040",
+      "matiere": "anglais",
+      "ligne": "P|Répète la phrase.|Je voudrais un verre d’eau.|x",
+      "attendu": [
+        "ora-001"
+      ]
+    },
+    {
+      "id": "ora-001-010-041",
+      "matiere": "francais",
+      "ligne": "P|Répète la phrase.|I would like a glass of water.|x",
+      "attendu": [
+        "ora-001"
+      ]
+    },
+    {
+      "id": "ora-001-010-042",
+      "matiere": "anglais",
+      "ligne": "P|Répète la phrase.|I would like a glass of water.|x|langue=fr-FR|dire=I would like a glass of water.",
+      "attendu": [
+        "ora-001"
+      ]
+    },
+    {
+      "id": "ora-001-010-043",
+      "matiere": "anglais",
+      "ligne": "P|Répète la phrase.|Je voudrais un verre d’eau.|x|langue=fr-FR|dire=Je voudrais un verre d’eau.",
+      "attendu": []
+    },
+    {
+      "id": "ora-001-010-044",
+      "matiere": "anglais",
+      "ligne": "P|Répète la phrase.|Paris est super.|x",
+      "attendu": []
+    },
+    {
+      "id": "ora-001-010-045",
+      "matiere": "anglais",
+      "ligne": "P|Répète la phrase.|I would like a glass of water.|x",
+      "attendu": []
+    },
+    {
+      "id": "ora-001-010-046",
+      "matiere": "anglais",
+      "ligne": "P|Fais la traduction.|Je voudrais un verre d’eau.|x",
+      "attendu": []
+    },
+    {
+      "id": "ora-001-010-047",
+      "matiere": "anglais",
+      "ligne": "P|Répète la phrase.|« Je voudrais un verre d’eau. »|x",
+      "attendu": []
+    },
+    {
+      "id": "ora-002-010-048",
+      "matiere": "francais",
+      "ligne": "P|Répète la phrase.|Ce matin nous sommes partis de bonne heure pour traverser le village et retrouver les autres élèves devant la bibliothèque avant de prendre ensemble le chemin qui longe la rivière jusqu’au vieux pont.|x",
+      "attendu": [
+        "ora-002"
+      ]
+    },
+    {
+      "id": "ora-002-010-049",
+      "matiere": "francais",
+      "ligne": "P|Redis la phrase à voix haute.|Ce matin nous sommes partis de bonne heure pour traverser le village et retrouver les autres élèves devant la bibliothèque avant de prendre ensemble le chemin qui longe la rivière jusqu’au vieux pont.|x",
+      "attendu": [
+        "ora-002"
+      ]
+    },
+    {
+      "id": "ora-002-010-050",
+      "matiere": "francais",
+      "ligne": "P|Lis le texte.|Ce matin nous sommes partis de bonne heure pour traverser le village et retrouver les autres élèves devant la bibliothèque avant de prendre ensemble le chemin qui longe la rivière jusqu’au vieux pont.|x",
+      "attendu": []
+    },
+    {
+      "id": "ora-002-010-051",
+      "matiere": "francais",
+      "ligne": "P|Répète la phrase.|Bonjour, je vais à la bibliothèque.|x",
+      "attendu": []
+    },
+    {
+      "id": "ora-002-010-052",
+      "matiere": "francais",
+      "ligne": "P|Répète la phrase.|*|x",
+      "attendu": []
+    },
+    {
+      "id": "ora-002-010-053",
+      "matiere": "francais",
+      "ligne": "P|Répète la phrase.|« Ce matin nous sommes partis de bonne heure pour traverser le village et retrouver les autres élèves devant la bibliothèque avant de prendre ensemble le chemin qui longe la rivière jusqu’au vieux pont. »|x",
+      "attendu": []
+    },
+    {
+      "id": "ora-003-010-056",
+      "matiere": "francais",
+      "ligne": "P|Écoute puis répète.|*|x",
+      "attendu": []
+    },
+    {
+      "id": "ora-003-010-057",
+      "matiere": "francais",
+      "ligne": "P|Écoute puis répète.|Je regarde le ciel.|x",
+      "attendu": []
+    },
+    {
+      "id": "ora-003-010-058",
+      "matiere": "francais",
+      "ligne": "P|Décris le paysage.|*|x",
+      "attendu": []
+    },
+    {
+      "id": "ora-003-010-059",
+      "matiere": "anglais",
+      "ligne": "P|Parle librement.|*|x",
+      "attendu": []
+    }
+  ]
+}
