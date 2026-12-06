@@ -99,7 +99,7 @@ Non testé : vrai téléphone (seulement l'émulation Pixel 7), iPhone et Safari
 
 Planche comparative (actuel, reconstruit, proposé) : `schemas-lot-02/comparaison-lot-02.png` dans les fichiers du projet.
 
-PR : voir le lien donné dans le fil (validation de Yan).
+PR : https://github.com/leian/UNIVERSALQUIZ/pull/43 (à valider par Yan).
 
 ## 9. Licence
 
