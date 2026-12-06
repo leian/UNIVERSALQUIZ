@@ -1,0 +1,1622 @@
+[
+  {
+    "id": "sem-001-01",
+    "question": {
+      "type": "S",
+      "question": "Quelle ville est la capitale de la France ?",
+      "answer": "La France",
+      "matiere": "geographie",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la nature de la réponse."
+    },
+    "expected": [
+      "sem-001"
+    ]
+  },
+  {
+    "id": "sem-001-02",
+    "question": {
+      "type": "Q",
+      "question": "Quelle ville est la capitale de l’Italie ?",
+      "answer": "Italie",
+      "matiere": "geographie",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la nature de la réponse.",
+      "choices": [
+        "Italie",
+        "Oslo",
+        "Athènes"
+      ]
+    },
+    "expected": [
+      "sem-001"
+    ]
+  },
+  {
+    "id": "sem-001-03",
+    "question": {
+      "type": "S",
+      "question": "Quelle ville est la capitale du Japon ?",
+      "answer": "Le Japon",
+      "matiere": "geographie",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la nature de la réponse."
+    },
+    "expected": [
+      "sem-001"
+    ]
+  },
+  {
+    "id": "sem-001-04",
+    "question": {
+      "type": "Q",
+      "question": "Quelle ville est la capitale de la France ?",
+      "answer": "Paris",
+      "matiere": "geographie",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la nature de la réponse.",
+      "choices": [
+        "Paris",
+        "Oslo",
+        "Athènes"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "sem-001-05",
+    "question": {
+      "type": "S",
+      "question": "Quelle ville est la capitale du Luxembourg ?",
+      "answer": "Luxembourg",
+      "matiere": "geographie",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la nature de la réponse."
+    },
+    "expected": []
+  },
+  {
+    "id": "sem-001-06",
+    "question": {
+      "type": "Q",
+      "question": "Quel pays a pour capitale Rome ?",
+      "answer": "Italie",
+      "matiere": "geographie",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la nature de la réponse.",
+      "choices": [
+        "Italie",
+        "Oslo",
+        "Athènes"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "sem-001-07",
+    "question": {
+      "type": "S",
+      "question": "Quelle ville est la capitale de la France ?",
+      "answer": "La France",
+      "matiere": "geographie",
+      "support": true,
+      "genere": false
+    },
+    "expected": []
+  },
+  {
+    "id": "sem-001-08",
+    "question": {
+      "type": "S",
+      "question": "Quelle ville est la capitale de la France ?",
+      "answer": "La France",
+      "matiere": "geographie",
+      "support": false,
+      "genere": true
+    },
+    "expected": []
+  },
+  {
+    "id": "sem-001-09",
+    "question": {
+      "type": "S",
+      "question": "Quelle ville est la capitale de la France ?",
+      "answer": "La France",
+      "matiere": "anglais",
+      "support": false,
+      "genere": false
+    },
+    "expected": []
+  },
+  {
+    "id": "sem-002-01",
+    "question": {
+      "type": "S",
+      "question": "Quel pays a pour capitale Paris ?",
+      "answer": "Paris",
+      "matiere": "geographie",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la nature de la réponse."
+    },
+    "expected": [
+      "sem-002"
+    ]
+  },
+  {
+    "id": "sem-002-02",
+    "question": {
+      "type": "Q",
+      "question": "Quel pays a pour capitale Rome ?",
+      "answer": "Rome",
+      "matiere": "geographie",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la nature de la réponse.",
+      "choices": [
+        "Rome",
+        "Oslo",
+        "Athènes"
+      ]
+    },
+    "expected": [
+      "sem-002"
+    ]
+  },
+  {
+    "id": "sem-002-03",
+    "question": {
+      "type": "S",
+      "question": "Quel pays a pour capitale Berlin ?",
+      "answer": "Berlin",
+      "matiere": "geographie",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la nature de la réponse."
+    },
+    "expected": [
+      "sem-002"
+    ]
+  },
+  {
+    "id": "sem-002-04",
+    "question": {
+      "type": "Q",
+      "question": "Quel pays a pour capitale Paris ?",
+      "answer": "France",
+      "matiere": "geographie",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la nature de la réponse.",
+      "choices": [
+        "France",
+        "Oslo",
+        "Athènes"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "sem-002-05",
+    "question": {
+      "type": "S",
+      "question": "Quel pays a pour capitale Luxembourg ?",
+      "answer": "Luxembourg",
+      "matiere": "geographie",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la nature de la réponse."
+    },
+    "expected": []
+  },
+  {
+    "id": "sem-002-06",
+    "question": {
+      "type": "Q",
+      "question": "Quel pays a pour capitale Tokyo ?",
+      "answer": "Japon",
+      "matiere": "geographie",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la nature de la réponse.",
+      "choices": [
+        "Japon",
+        "Oslo",
+        "Athènes"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "sem-002-07",
+    "question": {
+      "type": "S",
+      "question": "Quel pays a pour capitale Paris ?",
+      "answer": "Paris",
+      "matiere": "geographie",
+      "support": true,
+      "genere": false
+    },
+    "expected": []
+  },
+  {
+    "id": "sem-002-08",
+    "question": {
+      "type": "S",
+      "question": "Quel pays a pour capitale Paris ?",
+      "answer": "Paris",
+      "matiere": "geographie",
+      "support": false,
+      "genere": true
+    },
+    "expected": []
+  },
+  {
+    "id": "sem-002-09",
+    "question": {
+      "type": "S",
+      "question": "Quel pays a pour capitale Paris ?",
+      "answer": "Paris",
+      "matiere": "anglais",
+      "support": false,
+      "genere": false
+    },
+    "expected": []
+  },
+  {
+    "id": "sem-003-01",
+    "question": {
+      "type": "S",
+      "question": "Quel animal possède une trompe ?",
+      "answer": "Chêne",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la nature de la réponse."
+    },
+    "expected": [
+      "sem-003"
+    ]
+  },
+  {
+    "id": "sem-003-02",
+    "question": {
+      "type": "Q",
+      "question": "Quel animal vit en Australie ?",
+      "answer": "Sapin",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la nature de la réponse.",
+      "choices": [
+        "Sapin",
+        "Le lichen",
+        "Le corail"
+      ]
+    },
+    "expected": [
+      "sem-003"
+    ]
+  },
+  {
+    "id": "sem-003-03",
+    "question": {
+      "type": "S",
+      "question": "Quel animal possède des plumes ?",
+      "answer": "Tournesol",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la nature de la réponse."
+    },
+    "expected": [
+      "sem-003"
+    ]
+  },
+  {
+    "id": "sem-003-04",
+    "question": {
+      "type": "Q",
+      "question": "Quel animal possède une trompe ?",
+      "answer": "Éléphant",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la nature de la réponse.",
+      "choices": [
+        "Éléphant",
+        "Le lichen",
+        "Le corail"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "sem-003-05",
+    "question": {
+      "type": "S",
+      "question": "Quel animal vit dans les océans ?",
+      "answer": "La baleine",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la nature de la réponse."
+    },
+    "expected": []
+  },
+  {
+    "id": "sem-003-06",
+    "question": {
+      "type": "Q",
+      "question": "Quel animal est représenté par un surnom végétal ?",
+      "answer": "Chêne",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la nature de la réponse.",
+      "choices": [
+        "Chêne",
+        "Le lichen",
+        "Le corail"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "sem-003-07",
+    "question": {
+      "type": "S",
+      "question": "Quel animal possède une trompe ?",
+      "answer": "Chêne",
+      "matiere": "sciences",
+      "support": true,
+      "genere": false
+    },
+    "expected": []
+  },
+  {
+    "id": "sem-003-08",
+    "question": {
+      "type": "S",
+      "question": "Quel animal possède une trompe ?",
+      "answer": "Chêne",
+      "matiere": "sciences",
+      "support": false,
+      "genere": true
+    },
+    "expected": []
+  },
+  {
+    "id": "sem-003-09",
+    "question": {
+      "type": "S",
+      "question": "Quel animal possède une trompe ?",
+      "answer": "Chêne",
+      "matiere": "anglais",
+      "support": false,
+      "genere": false
+    },
+    "expected": []
+  },
+  {
+    "id": "sem-004-01",
+    "question": {
+      "type": "S",
+      "question": "Quel végétal produit des glands ?",
+      "answer": "Dauphin",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la nature de la réponse."
+    },
+    "expected": [
+      "sem-004"
+    ]
+  },
+  {
+    "id": "sem-004-02",
+    "question": {
+      "type": "Q",
+      "question": "Quelle plante produit des graines ?",
+      "answer": "Girafe",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la nature de la réponse.",
+      "choices": [
+        "Girafe",
+        "Le lichen",
+        "Le corail"
+      ]
+    },
+    "expected": [
+      "sem-004"
+    ]
+  },
+  {
+    "id": "sem-004-03",
+    "question": {
+      "type": "S",
+      "question": "Quel arbre porte des aiguilles ?",
+      "answer": "Kangourou",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la nature de la réponse."
+    },
+    "expected": [
+      "sem-004"
+    ]
+  },
+  {
+    "id": "sem-004-04",
+    "question": {
+      "type": "Q",
+      "question": "Quel végétal produit des glands ?",
+      "answer": "Chêne",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la nature de la réponse.",
+      "choices": [
+        "Chêne",
+        "Le lichen",
+        "Le corail"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "sem-004-05",
+    "question": {
+      "type": "S",
+      "question": "Quelle plante pousse dans le jardin ?",
+      "answer": "Rose",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la nature de la réponse."
+    },
+    "expected": []
+  },
+  {
+    "id": "sem-004-06",
+    "question": {
+      "type": "Q",
+      "question": "Quel animal mange des végétaux ?",
+      "answer": "Girafe",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la nature de la réponse.",
+      "choices": [
+        "Girafe",
+        "Le lichen",
+        "Le corail"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "sem-004-07",
+    "question": {
+      "type": "S",
+      "question": "Quel végétal produit des glands ?",
+      "answer": "Dauphin",
+      "matiere": "sciences",
+      "support": true,
+      "genere": false
+    },
+    "expected": []
+  },
+  {
+    "id": "sem-004-08",
+    "question": {
+      "type": "S",
+      "question": "Quel végétal produit des glands ?",
+      "answer": "Dauphin",
+      "matiere": "sciences",
+      "support": false,
+      "genere": true
+    },
+    "expected": []
+  },
+  {
+    "id": "sem-004-09",
+    "question": {
+      "type": "S",
+      "question": "Quel végétal produit des glands ?",
+      "answer": "Dauphin",
+      "matiere": "anglais",
+      "support": false,
+      "genere": false
+    },
+    "expected": []
+  },
+  {
+    "id": "sem-005-01",
+    "question": {
+      "type": "S",
+      "question": "Quel organe du corps humain pompe le sang ?",
+      "answer": "Mitochondrie",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la nature de la réponse."
+    },
+    "expected": [
+      "sem-005"
+    ]
+  },
+  {
+    "id": "sem-005-02",
+    "question": {
+      "type": "Q",
+      "question": "Quel organe humain filtre le sang ?",
+      "answer": "Ribosome",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la nature de la réponse.",
+      "choices": [
+        "Ribosome",
+        "Le lichen",
+        "Le corail"
+      ]
+    },
+    "expected": [
+      "sem-005"
+    ]
+  },
+  {
+    "id": "sem-005-03",
+    "question": {
+      "type": "S",
+      "question": "Quel organe du corps humain produit la bile ?",
+      "answer": "Chloroplaste",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la nature de la réponse."
+    },
+    "expected": [
+      "sem-005"
+    ]
+  },
+  {
+    "id": "sem-005-04",
+    "question": {
+      "type": "Q",
+      "question": "Quel organe du corps humain pompe le sang ?",
+      "answer": "Le cœur",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la nature de la réponse.",
+      "choices": [
+        "Le cœur",
+        "Le lichen",
+        "Le corail"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "sem-005-05",
+    "question": {
+      "type": "S",
+      "question": "Quel organe de la cellule produit de l’énergie ?",
+      "answer": "Mitochondrie",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la nature de la réponse."
+    },
+    "expected": []
+  },
+  {
+    "id": "sem-005-06",
+    "question": {
+      "type": "Q",
+      "question": "Quel organe humain est indiqué ?",
+      "answer": "Le thymus",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la nature de la réponse.",
+      "choices": [
+        "Le thymus",
+        "Le lichen",
+        "Le corail"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "sem-005-07",
+    "question": {
+      "type": "S",
+      "question": "Quel organe du corps humain pompe le sang ?",
+      "answer": "Mitochondrie",
+      "matiere": "sciences",
+      "support": true,
+      "genere": false
+    },
+    "expected": []
+  },
+  {
+    "id": "sem-005-08",
+    "question": {
+      "type": "S",
+      "question": "Quel organe du corps humain pompe le sang ?",
+      "answer": "Mitochondrie",
+      "matiere": "sciences",
+      "support": false,
+      "genere": true
+    },
+    "expected": []
+  },
+  {
+    "id": "sem-005-09",
+    "question": {
+      "type": "S",
+      "question": "Quel organe du corps humain pompe le sang ?",
+      "answer": "Mitochondrie",
+      "matiere": "anglais",
+      "support": false,
+      "genere": false
+    },
+    "expected": []
+  },
+  {
+    "id": "sem-006-01",
+    "question": {
+      "type": "S",
+      "question": "Quel organite réalise la photosynthèse ?",
+      "answer": "Foie",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la nature de la réponse."
+    },
+    "expected": [
+      "sem-006"
+    ]
+  },
+  {
+    "id": "sem-006-02",
+    "question": {
+      "type": "Q",
+      "question": "Quel organite participe à la synthèse des protéines ?",
+      "answer": "Rein",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la nature de la réponse.",
+      "choices": [
+        "Rein",
+        "Le lichen",
+        "Le corail"
+      ]
+    },
+    "expected": [
+      "sem-006"
+    ]
+  },
+  {
+    "id": "sem-006-03",
+    "question": {
+      "type": "S",
+      "question": "Quel organite contient des enzymes respiratoires ?",
+      "answer": "Cœur",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la nature de la réponse."
+    },
+    "expected": [
+      "sem-006"
+    ]
+  },
+  {
+    "id": "sem-006-04",
+    "question": {
+      "type": "Q",
+      "question": "Quel organite réalise la photosynthèse ?",
+      "answer": "Chloroplaste",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la nature de la réponse.",
+      "choices": [
+        "Chloroplaste",
+        "Le lichen",
+        "Le corail"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "sem-006-05",
+    "question": {
+      "type": "S",
+      "question": "Quel organite contient de l’ADN ?",
+      "answer": "Noyau",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la nature de la réponse."
+    },
+    "expected": []
+  },
+  {
+    "id": "sem-006-06",
+    "question": {
+      "type": "Q",
+      "question": "Quel organe produit la bile ?",
+      "answer": "Foie",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la nature de la réponse.",
+      "choices": [
+        "Foie",
+        "Le lichen",
+        "Le corail"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "sem-006-07",
+    "question": {
+      "type": "S",
+      "question": "Quel organite réalise la photosynthèse ?",
+      "answer": "Foie",
+      "matiere": "sciences",
+      "support": true,
+      "genere": false
+    },
+    "expected": []
+  },
+  {
+    "id": "sem-006-08",
+    "question": {
+      "type": "S",
+      "question": "Quel organite réalise la photosynthèse ?",
+      "answer": "Foie",
+      "matiere": "sciences",
+      "support": false,
+      "genere": true
+    },
+    "expected": []
+  },
+  {
+    "id": "sem-006-09",
+    "question": {
+      "type": "S",
+      "question": "Quel organite réalise la photosynthèse ?",
+      "answer": "Foie",
+      "matiere": "anglais",
+      "support": false,
+      "genere": false
+    },
+    "expected": []
+  },
+  {
+    "id": "sem-007-01",
+    "question": {
+      "type": "S",
+      "question": "Quelle unité de longueur est usuelle ?",
+      "answer": "kg",
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la nature de la réponse."
+    },
+    "expected": [
+      "sem-007"
+    ]
+  },
+  {
+    "id": "sem-007-02",
+    "question": {
+      "type": "Q",
+      "question": "Quelle unité pour mesurer une longueur utilise-t-on ici ?",
+      "answer": "litre",
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la nature de la réponse.",
+      "choices": [
+        "litre",
+        "unité A",
+        "unité B"
+      ]
+    },
+    "expected": [
+      "sem-007"
+    ]
+  },
+  {
+    "id": "sem-007-03",
+    "question": {
+      "type": "S",
+      "question": "Quelle unité de longueur convient à une règle ?",
+      "answer": "cm²",
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la nature de la réponse."
+    },
+    "expected": [
+      "sem-007"
+    ]
+  },
+  {
+    "id": "sem-007-04",
+    "question": {
+      "type": "Q",
+      "question": "Quelle unité de longueur convient à une règle ?",
+      "answer": "cm",
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la nature de la réponse.",
+      "choices": [
+        "cm",
+        "unité A",
+        "unité B"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "sem-007-05",
+    "question": {
+      "type": "S",
+      "question": "Quelle unité de longueur est utilisée en astronomie ?",
+      "answer": "année-lumière",
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la nature de la réponse."
+    },
+    "expected": []
+  },
+  {
+    "id": "sem-007-06",
+    "question": {
+      "type": "Q",
+      "question": "Quelle unité de longueur est donnée dans cette citation ?",
+      "answer": "kg",
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la nature de la réponse.",
+      "choices": [
+        "kg",
+        "unité A",
+        "unité B"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "sem-007-07",
+    "question": {
+      "type": "S",
+      "question": "Quelle unité de longueur est usuelle ?",
+      "answer": "kg",
+      "matiere": "maths",
+      "support": true,
+      "genere": false
+    },
+    "expected": []
+  },
+  {
+    "id": "sem-007-08",
+    "question": {
+      "type": "S",
+      "question": "Quelle unité de longueur est usuelle ?",
+      "answer": "kg",
+      "matiere": "maths",
+      "support": false,
+      "genere": true
+    },
+    "expected": []
+  },
+  {
+    "id": "sem-007-09",
+    "question": {
+      "type": "S",
+      "question": "Quelle unité de longueur est usuelle ?",
+      "answer": "kg",
+      "matiere": "anglais",
+      "support": false,
+      "genere": false
+    },
+    "expected": []
+  },
+  {
+    "id": "sem-008-01",
+    "question": {
+      "type": "S",
+      "question": "Quelle unité de masse convient pour un sac ?",
+      "answer": "m",
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la nature de la réponse."
+    },
+    "expected": [
+      "sem-008"
+    ]
+  },
+  {
+    "id": "sem-008-02",
+    "question": {
+      "type": "Q",
+      "question": "Quelle unité de masse utilise-t-on en cuisine ?",
+      "answer": "L",
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la nature de la réponse.",
+      "choices": [
+        "L",
+        "unité A",
+        "unité B"
+      ]
+    },
+    "expected": [
+      "sem-008"
+    ]
+  },
+  {
+    "id": "sem-008-03",
+    "question": {
+      "type": "S",
+      "question": "Quelle unité pour mesurer une masse est courante ?",
+      "answer": "heure",
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la nature de la réponse."
+    },
+    "expected": [
+      "sem-008"
+    ]
+  },
+  {
+    "id": "sem-008-04",
+    "question": {
+      "type": "Q",
+      "question": "Quelle unité de masse convient pour un sac ?",
+      "answer": "kg",
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la nature de la réponse.",
+      "choices": [
+        "kg",
+        "unité A",
+        "unité B"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "sem-008-05",
+    "question": {
+      "type": "S",
+      "question": "Quelle unité de masse est utilisée pour une pierre précieuse ?",
+      "answer": "carat",
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la nature de la réponse."
+    },
+    "expected": []
+  },
+  {
+    "id": "sem-008-06",
+    "question": {
+      "type": "Q",
+      "question": "Quelle unité de masse volumique utilise-t-on ?",
+      "answer": "kg/m³",
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la nature de la réponse.",
+      "choices": [
+        "kg/m³",
+        "unité A",
+        "unité B"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "sem-008-07",
+    "question": {
+      "type": "S",
+      "question": "Quelle unité de masse convient pour un sac ?",
+      "answer": "m",
+      "matiere": "maths",
+      "support": true,
+      "genere": false
+    },
+    "expected": []
+  },
+  {
+    "id": "sem-008-08",
+    "question": {
+      "type": "S",
+      "question": "Quelle unité de masse convient pour un sac ?",
+      "answer": "m",
+      "matiere": "maths",
+      "support": false,
+      "genere": true
+    },
+    "expected": []
+  },
+  {
+    "id": "sem-008-09",
+    "question": {
+      "type": "S",
+      "question": "Quelle unité de masse convient pour un sac ?",
+      "answer": "m",
+      "matiere": "anglais",
+      "support": false,
+      "genere": false
+    },
+    "expected": []
+  },
+  {
+    "id": "sem-009-01",
+    "question": {
+      "type": "S",
+      "question": "Quelle unité de durée convient à une course ?",
+      "answer": "kg",
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la nature de la réponse."
+    },
+    "expected": [
+      "sem-009"
+    ]
+  },
+  {
+    "id": "sem-009-02",
+    "question": {
+      "type": "Q",
+      "question": "Quelle unité de durée utilise-t-on pour une séance sportive ?",
+      "answer": "cm",
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la nature de la réponse.",
+      "choices": [
+        "cm",
+        "unité A",
+        "unité B"
+      ]
+    },
+    "expected": [
+      "sem-009"
+    ]
+  },
+  {
+    "id": "sem-009-03",
+    "question": {
+      "type": "S",
+      "question": "Quelle unité pour mesurer une durée utilise-t-on ?",
+      "answer": "litre",
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la nature de la réponse."
+    },
+    "expected": [
+      "sem-009"
+    ]
+  },
+  {
+    "id": "sem-009-04",
+    "question": {
+      "type": "Q",
+      "question": "Quelle unité de durée convient à une course ?",
+      "answer": "s",
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la nature de la réponse.",
+      "choices": [
+        "s",
+        "unité A",
+        "unité B"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "sem-009-05",
+    "question": {
+      "type": "S",
+      "question": "Quelle unité de durée convient à une période historique ?",
+      "answer": "siècle",
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la nature de la réponse."
+    },
+    "expected": []
+  },
+  {
+    "id": "sem-009-06",
+    "question": {
+      "type": "Q",
+      "question": "Quelle unité de vitesse utilise-t-on ?",
+      "answer": "km/h",
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la nature de la réponse.",
+      "choices": [
+        "km/h",
+        "unité A",
+        "unité B"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "sem-009-07",
+    "question": {
+      "type": "S",
+      "question": "Quelle unité de durée convient à une course ?",
+      "answer": "kg",
+      "matiere": "maths",
+      "support": true,
+      "genere": false
+    },
+    "expected": []
+  },
+  {
+    "id": "sem-009-08",
+    "question": {
+      "type": "S",
+      "question": "Quelle unité de durée convient à une course ?",
+      "answer": "kg",
+      "matiere": "maths",
+      "support": false,
+      "genere": true
+    },
+    "expected": []
+  },
+  {
+    "id": "sem-009-09",
+    "question": {
+      "type": "S",
+      "question": "Quelle unité de durée convient à une course ?",
+      "answer": "kg",
+      "matiere": "anglais",
+      "support": false,
+      "genere": false
+    },
+    "expected": []
+  },
+  {
+    "id": "sem-010-01",
+    "question": {
+      "type": "S",
+      "question": "Quelle unité de contenance convient à une bouteille ?",
+      "answer": "kg",
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la nature de la réponse."
+    },
+    "expected": [
+      "sem-010"
+    ]
+  },
+  {
+    "id": "sem-010-02",
+    "question": {
+      "type": "Q",
+      "question": "Quelle unité de contenance utilise-t-on pour un verre ?",
+      "answer": "cm",
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la nature de la réponse.",
+      "choices": [
+        "cm",
+        "unité A",
+        "unité B"
+      ]
+    },
+    "expected": [
+      "sem-010"
+    ]
+  },
+  {
+    "id": "sem-010-03",
+    "question": {
+      "type": "S",
+      "question": "Quelle unité pour mesurer une contenance utilise-t-on ?",
+      "answer": "minute",
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la nature de la réponse."
+    },
+    "expected": [
+      "sem-010"
+    ]
+  },
+  {
+    "id": "sem-010-04",
+    "question": {
+      "type": "Q",
+      "question": "Quelle unité de contenance convient à une bouteille ?",
+      "answer": "L",
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la nature de la réponse.",
+      "choices": [
+        "L",
+        "unité A",
+        "unité B"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "sem-010-05",
+    "question": {
+      "type": "S",
+      "question": "Quelle unité de contenance peut aussi exprimer un volume ?",
+      "answer": "dm³",
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la nature de la réponse."
+    },
+    "expected": []
+  },
+  {
+    "id": "sem-010-06",
+    "question": {
+      "type": "Q",
+      "question": "Quelle unité de contenance est utilisée dans certains pays ?",
+      "answer": "gallon",
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la nature de la réponse.",
+      "choices": [
+        "gallon",
+        "unité A",
+        "unité B"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "sem-010-07",
+    "question": {
+      "type": "S",
+      "question": "Quelle unité de contenance convient à une bouteille ?",
+      "answer": "kg",
+      "matiere": "maths",
+      "support": true,
+      "genere": false
+    },
+    "expected": []
+  },
+  {
+    "id": "sem-010-08",
+    "question": {
+      "type": "S",
+      "question": "Quelle unité de contenance convient à une bouteille ?",
+      "answer": "kg",
+      "matiere": "maths",
+      "support": false,
+      "genere": true
+    },
+    "expected": []
+  },
+  {
+    "id": "sem-010-09",
+    "question": {
+      "type": "S",
+      "question": "Quelle unité de contenance convient à une bouteille ?",
+      "answer": "kg",
+      "matiere": "anglais",
+      "support": false,
+      "genere": false
+    },
+    "expected": []
+  },
+  {
+    "id": "sem-011-01",
+    "question": {
+      "type": "S",
+      "question": "Quelle unité d’aire convient à un terrain ?",
+      "answer": "m",
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la nature de la réponse."
+    },
+    "expected": [
+      "sem-011"
+    ]
+  },
+  {
+    "id": "sem-011-02",
+    "question": {
+      "type": "Q",
+      "question": "Quelle unité d’aire convient à un cahier ?",
+      "answer": "cm³",
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la nature de la réponse.",
+      "choices": [
+        "cm³",
+        "unité A",
+        "unité B"
+      ]
+    },
+    "expected": [
+      "sem-011"
+    ]
+  },
+  {
+    "id": "sem-011-03",
+    "question": {
+      "type": "S",
+      "question": "Quelle unité pour mesurer une aire utilise-t-on ?",
+      "answer": "kg",
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la nature de la réponse."
+    },
+    "expected": [
+      "sem-011"
+    ]
+  },
+  {
+    "id": "sem-011-04",
+    "question": {
+      "type": "Q",
+      "question": "Quelle unité d’aire convient à un terrain ?",
+      "answer": "m²",
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la nature de la réponse.",
+      "choices": [
+        "m²",
+        "unité A",
+        "unité B"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "sem-011-05",
+    "question": {
+      "type": "S",
+      "question": "Quelle unité d’aire est utilisée en agriculture ?",
+      "answer": "are",
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la nature de la réponse."
+    },
+    "expected": []
+  },
+  {
+    "id": "sem-011-06",
+    "question": {
+      "type": "Q",
+      "question": "Quelle unité d’aire utilise-t-on dans cette formule citée ?",
+      "answer": "cm",
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la nature de la réponse.",
+      "choices": [
+        "cm",
+        "unité A",
+        "unité B"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "sem-011-07",
+    "question": {
+      "type": "S",
+      "question": "Quelle unité d’aire convient à un terrain ?",
+      "answer": "m",
+      "matiere": "maths",
+      "support": true,
+      "genere": false
+    },
+    "expected": []
+  },
+  {
+    "id": "sem-011-08",
+    "question": {
+      "type": "S",
+      "question": "Quelle unité d’aire convient à un terrain ?",
+      "answer": "m",
+      "matiere": "maths",
+      "support": false,
+      "genere": true
+    },
+    "expected": []
+  },
+  {
+    "id": "sem-011-09",
+    "question": {
+      "type": "S",
+      "question": "Quelle unité d’aire convient à un terrain ?",
+      "answer": "m",
+      "matiere": "anglais",
+      "support": false,
+      "genere": false
+    },
+    "expected": []
+  },
+  {
+    "id": "sem-012-01",
+    "question": {
+      "type": "S",
+      "question": "Quelle unité de volume convient à un cube ?",
+      "answer": "cm²",
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la nature de la réponse."
+    },
+    "expected": [
+      "sem-012"
+    ]
+  },
+  {
+    "id": "sem-012-02",
+    "question": {
+      "type": "Q",
+      "question": "Quelle unité de volume convient à une piscine ?",
+      "answer": "m",
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la nature de la réponse.",
+      "choices": [
+        "m",
+        "unité A",
+        "unité B"
+      ]
+    },
+    "expected": [
+      "sem-012"
+    ]
+  },
+  {
+    "id": "sem-012-03",
+    "question": {
+      "type": "S",
+      "question": "Quelle unité pour mesurer un volume utilise-t-on ?",
+      "answer": "kg",
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la nature de la réponse."
+    },
+    "expected": [
+      "sem-012"
+    ]
+  },
+  {
+    "id": "sem-012-04",
+    "question": {
+      "type": "Q",
+      "question": "Quelle unité de volume convient à un cube ?",
+      "answer": "cm³",
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la nature de la réponse.",
+      "choices": [
+        "cm³",
+        "unité A",
+        "unité B"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "sem-012-05",
+    "question": {
+      "type": "S",
+      "question": "Quelle unité de volume convient à une bouteille ?",
+      "answer": "L",
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la nature de la réponse."
+    },
+    "expected": []
+  },
+  {
+    "id": "sem-012-06",
+    "question": {
+      "type": "Q",
+      "question": "Quelle unité de volume est utilisée pour du bois ?",
+      "answer": "stère",
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la nature de la réponse.",
+      "choices": [
+        "stère",
+        "unité A",
+        "unité B"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "sem-012-07",
+    "question": {
+      "type": "S",
+      "question": "Quelle unité de volume convient à un cube ?",
+      "answer": "cm²",
+      "matiere": "maths",
+      "support": true,
+      "genere": false
+    },
+    "expected": []
+  },
+  {
+    "id": "sem-012-08",
+    "question": {
+      "type": "S",
+      "question": "Quelle unité de volume convient à un cube ?",
+      "answer": "cm²",
+      "matiere": "maths",
+      "support": false,
+      "genere": true
+    },
+    "expected": []
+  },
+  {
+    "id": "sem-012-09",
+    "question": {
+      "type": "S",
+      "question": "Quelle unité de volume convient à un cube ?",
+      "answer": "cm²",
+      "matiere": "anglais",
+      "support": false,
+      "genere": false
+    },
+    "expected": []
+  }
+]

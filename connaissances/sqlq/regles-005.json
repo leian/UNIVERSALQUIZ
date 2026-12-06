@@ -1,0 +1,194 @@
+[
+  {
+    "id": "sem-001",
+    "version": 1,
+    "description": "Nom de ville demandé, pays proposé",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q",
+      "S"
+    ],
+    "exceptions": [
+      "Matière ciblée seulement ; supports, D/R, citations, métalangage, négations, surnoms, consignes alternatives et grandeurs composées exclus.",
+      "Lexique fermé ; réponse inconnue ou ambiguë : abstention."
+    ]
+  },
+  {
+    "id": "sem-002",
+    "version": 1,
+    "description": "Nom de pays demandé, ville proposée",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q",
+      "S"
+    ],
+    "exceptions": [
+      "Matière ciblée seulement ; supports, D/R, citations, métalangage, négations, surnoms, consignes alternatives et grandeurs composées exclus.",
+      "Lexique fermé ; réponse inconnue ou ambiguë : abstention."
+    ]
+  },
+  {
+    "id": "sem-003",
+    "version": 1,
+    "description": "Animal demandé, végétal proposé",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q",
+      "S"
+    ],
+    "exceptions": [
+      "Matière ciblée seulement ; supports, D/R, citations, métalangage, négations, surnoms, consignes alternatives et grandeurs composées exclus.",
+      "Lexique fermé ; réponse inconnue ou ambiguë : abstention."
+    ]
+  },
+  {
+    "id": "sem-004",
+    "version": 1,
+    "description": "Végétal demandé, animal proposé",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q",
+      "S"
+    ],
+    "exceptions": [
+      "Matière ciblée seulement ; supports, D/R, citations, métalangage, négations, surnoms, consignes alternatives et grandeurs composées exclus.",
+      "Lexique fermé ; réponse inconnue ou ambiguë : abstention."
+    ]
+  },
+  {
+    "id": "sem-005",
+    "version": 1,
+    "description": "Organe humain demandé, organite proposé",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q",
+      "S"
+    ],
+    "exceptions": [
+      "Matière ciblée seulement ; supports, D/R, citations, métalangage, négations, surnoms, consignes alternatives et grandeurs composées exclus.",
+      "Lexique fermé ; réponse inconnue ou ambiguë : abstention."
+    ]
+  },
+  {
+    "id": "sem-006",
+    "version": 1,
+    "description": "Organite demandé, organe humain proposé",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q",
+      "S"
+    ],
+    "exceptions": [
+      "Matière ciblée seulement ; supports, D/R, citations, métalangage, négations, surnoms, consignes alternatives et grandeurs composées exclus.",
+      "Lexique fermé ; réponse inconnue ou ambiguë : abstention."
+    ]
+  },
+  {
+    "id": "sem-007",
+    "version": 1,
+    "description": "Unité de longueur demandée, autre grandeur proposée",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q",
+      "S"
+    ],
+    "exceptions": [
+      "Matière ciblée seulement ; supports, D/R, citations, métalangage, négations, surnoms, consignes alternatives et grandeurs composées exclus.",
+      "Lexique fermé ; réponse inconnue ou ambiguë : abstention."
+    ]
+  },
+  {
+    "id": "sem-008",
+    "version": 1,
+    "description": "Unité de masse demandée, autre grandeur proposée",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q",
+      "S"
+    ],
+    "exceptions": [
+      "Matière ciblée seulement ; supports, D/R, citations, métalangage, négations, surnoms, consignes alternatives et grandeurs composées exclus.",
+      "Lexique fermé ; réponse inconnue ou ambiguë : abstention."
+    ]
+  },
+  {
+    "id": "sem-009",
+    "version": 1,
+    "description": "Unité de durée demandée, autre grandeur proposée",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q",
+      "S"
+    ],
+    "exceptions": [
+      "Matière ciblée seulement ; supports, D/R, citations, métalangage, négations, surnoms, consignes alternatives et grandeurs composées exclus.",
+      "Lexique fermé ; réponse inconnue ou ambiguë : abstention."
+    ]
+  },
+  {
+    "id": "sem-010",
+    "version": 1,
+    "description": "Unité de contenance demandée, autre grandeur proposée",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q",
+      "S"
+    ],
+    "exceptions": [
+      "Matière ciblée seulement ; supports, D/R, citations, métalangage, négations, surnoms, consignes alternatives et grandeurs composées exclus.",
+      "Lexique fermé ; réponse inconnue ou ambiguë : abstention."
+    ]
+  },
+  {
+    "id": "sem-011",
+    "version": 1,
+    "description": "Unité d’aire demandée, autre grandeur proposée",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q",
+      "S"
+    ],
+    "exceptions": [
+      "Matière ciblée seulement ; supports, D/R, citations, métalangage, négations, surnoms, consignes alternatives et grandeurs composées exclus.",
+      "Lexique fermé ; réponse inconnue ou ambiguë : abstention."
+    ]
+  },
+  {
+    "id": "sem-012",
+    "version": 1,
+    "description": "Unité de volume demandée, autre grandeur proposée",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q",
+      "S"
+    ],
+    "exceptions": [
+      "Matière ciblée seulement ; supports, D/R, citations, métalangage, négations, surnoms, consignes alternatives et grandeurs composées exclus.",
+      "Lexique fermé ; réponse inconnue ou ambiguë : abstention."
+    ]
+  }
+]

@@ -1,0 +1,569 @@
+{
+  "description": "Corpus synthétique SQLQ-005 : attendus limités à sem-*. Cas D/R à vérifier après génération effective.",
+  "cas": [
+    {
+      "id": "sem-001-01",
+      "matiere": "geographie",
+      "ligne": "S|Quelle ville est la capitale de la France ?|La France|Vérifie la nature de la réponse.",
+      "attendu": [
+        "sem-001"
+      ]
+    },
+    {
+      "id": "sem-001-02",
+      "matiere": "geographie",
+      "ligne": "Q|Quelle ville est la capitale de l’Italie ?|Italie|Oslo|Athènes|Vérifie la nature de la réponse.",
+      "attendu": [
+        "sem-001"
+      ]
+    },
+    {
+      "id": "sem-001-03",
+      "matiere": "geographie",
+      "ligne": "S|Quelle ville est la capitale du Japon ?|Le Japon|Vérifie la nature de la réponse.",
+      "attendu": [
+        "sem-001"
+      ]
+    },
+    {
+      "id": "sem-001-04",
+      "matiere": "geographie",
+      "ligne": "Q|Quelle ville est la capitale de la France ?|Paris|Oslo|Athènes|Vérifie la nature de la réponse.",
+      "attendu": []
+    },
+    {
+      "id": "sem-001-05",
+      "matiere": "geographie",
+      "ligne": "S|Quelle ville est la capitale du Luxembourg ?|Luxembourg|Vérifie la nature de la réponse.",
+      "attendu": []
+    },
+    {
+      "id": "sem-001-06",
+      "matiere": "geographie",
+      "ligne": "Q|Quel pays a pour capitale Rome ?|Italie|Oslo|Athènes|Vérifie la nature de la réponse.",
+      "attendu": []
+    },
+    {
+      "id": "sem-002-01",
+      "matiere": "geographie",
+      "ligne": "S|Quel pays a pour capitale Paris ?|Paris|Vérifie la nature de la réponse.",
+      "attendu": [
+        "sem-002"
+      ]
+    },
+    {
+      "id": "sem-002-02",
+      "matiere": "geographie",
+      "ligne": "Q|Quel pays a pour capitale Rome ?|Rome|Oslo|Athènes|Vérifie la nature de la réponse.",
+      "attendu": [
+        "sem-002"
+      ]
+    },
+    {
+      "id": "sem-002-03",
+      "matiere": "geographie",
+      "ligne": "S|Quel pays a pour capitale Berlin ?|Berlin|Vérifie la nature de la réponse.",
+      "attendu": [
+        "sem-002"
+      ]
+    },
+    {
+      "id": "sem-002-04",
+      "matiere": "geographie",
+      "ligne": "Q|Quel pays a pour capitale Paris ?|France|Oslo|Athènes|Vérifie la nature de la réponse.",
+      "attendu": []
+    },
+    {
+      "id": "sem-002-05",
+      "matiere": "geographie",
+      "ligne": "S|Quel pays a pour capitale Luxembourg ?|Luxembourg|Vérifie la nature de la réponse.",
+      "attendu": []
+    },
+    {
+      "id": "sem-002-06",
+      "matiere": "geographie",
+      "ligne": "Q|Quel pays a pour capitale Tokyo ?|Japon|Oslo|Athènes|Vérifie la nature de la réponse.",
+      "attendu": []
+    },
+    {
+      "id": "sem-003-01",
+      "matiere": "sciences",
+      "ligne": "S|Quel animal possède une trompe ?|Chêne|Vérifie la nature de la réponse.",
+      "attendu": [
+        "sem-003"
+      ]
+    },
+    {
+      "id": "sem-003-02",
+      "matiere": "sciences",
+      "ligne": "Q|Quel animal vit en Australie ?|Sapin|Le lichen|Le corail|Vérifie la nature de la réponse.",
+      "attendu": [
+        "sem-003"
+      ]
+    },
+    {
+      "id": "sem-003-03",
+      "matiere": "sciences",
+      "ligne": "S|Quel animal possède des plumes ?|Tournesol|Vérifie la nature de la réponse.",
+      "attendu": [
+        "sem-003"
+      ]
+    },
+    {
+      "id": "sem-003-04",
+      "matiere": "sciences",
+      "ligne": "Q|Quel animal possède une trompe ?|Éléphant|Le lichen|Le corail|Vérifie la nature de la réponse.",
+      "attendu": []
+    },
+    {
+      "id": "sem-003-05",
+      "matiere": "sciences",
+      "ligne": "S|Quel animal vit dans les océans ?|La baleine|Vérifie la nature de la réponse.",
+      "attendu": []
+    },
+    {
+      "id": "sem-003-06",
+      "matiere": "sciences",
+      "ligne": "Q|Quel animal est représenté par un surnom végétal ?|Chêne|Le lichen|Le corail|Vérifie la nature de la réponse.",
+      "attendu": []
+    },
+    {
+      "id": "sem-004-01",
+      "matiere": "sciences",
+      "ligne": "S|Quel végétal produit des glands ?|Dauphin|Vérifie la nature de la réponse.",
+      "attendu": [
+        "sem-004"
+      ]
+    },
+    {
+      "id": "sem-004-02",
+      "matiere": "sciences",
+      "ligne": "Q|Quelle plante produit des graines ?|Girafe|Le lichen|Le corail|Vérifie la nature de la réponse.",
+      "attendu": [
+        "sem-004"
+      ]
+    },
+    {
+      "id": "sem-004-03",
+      "matiere": "sciences",
+      "ligne": "S|Quel arbre porte des aiguilles ?|Kangourou|Vérifie la nature de la réponse.",
+      "attendu": [
+        "sem-004"
+      ]
+    },
+    {
+      "id": "sem-004-04",
+      "matiere": "sciences",
+      "ligne": "Q|Quel végétal produit des glands ?|Chêne|Le lichen|Le corail|Vérifie la nature de la réponse.",
+      "attendu": []
+    },
+    {
+      "id": "sem-004-05",
+      "matiere": "sciences",
+      "ligne": "S|Quelle plante pousse dans le jardin ?|Rose|Vérifie la nature de la réponse.",
+      "attendu": []
+    },
+    {
+      "id": "sem-004-06",
+      "matiere": "sciences",
+      "ligne": "Q|Quel animal mange des végétaux ?|Girafe|Le lichen|Le corail|Vérifie la nature de la réponse.",
+      "attendu": []
+    },
+    {
+      "id": "sem-005-01",
+      "matiere": "sciences",
+      "ligne": "S|Quel organe du corps humain pompe le sang ?|Mitochondrie|Vérifie la nature de la réponse.",
+      "attendu": [
+        "sem-005"
+      ]
+    },
+    {
+      "id": "sem-005-02",
+      "matiere": "sciences",
+      "ligne": "Q|Quel organe humain filtre le sang ?|Ribosome|Le lichen|Le corail|Vérifie la nature de la réponse.",
+      "attendu": [
+        "sem-005"
+      ]
+    },
+    {
+      "id": "sem-005-03",
+      "matiere": "sciences",
+      "ligne": "S|Quel organe du corps humain produit la bile ?|Chloroplaste|Vérifie la nature de la réponse.",
+      "attendu": [
+        "sem-005"
+      ]
+    },
+    {
+      "id": "sem-005-04",
+      "matiere": "sciences",
+      "ligne": "Q|Quel organe du corps humain pompe le sang ?|Le cœur|Le lichen|Le corail|Vérifie la nature de la réponse.",
+      "attendu": []
+    },
+    {
+      "id": "sem-005-05",
+      "matiere": "sciences",
+      "ligne": "S|Quel organe de la cellule produit de l’énergie ?|Mitochondrie|Vérifie la nature de la réponse.",
+      "attendu": []
+    },
+    {
+      "id": "sem-005-06",
+      "matiere": "sciences",
+      "ligne": "Q|Quel organe humain est indiqué ?|Le thymus|Le lichen|Le corail|Vérifie la nature de la réponse.",
+      "attendu": []
+    },
+    {
+      "id": "sem-006-01",
+      "matiere": "sciences",
+      "ligne": "S|Quel organite réalise la photosynthèse ?|Foie|Vérifie la nature de la réponse.",
+      "attendu": [
+        "sem-006"
+      ]
+    },
+    {
+      "id": "sem-006-02",
+      "matiere": "sciences",
+      "ligne": "Q|Quel organite participe à la synthèse des protéines ?|Rein|Le lichen|Le corail|Vérifie la nature de la réponse.",
+      "attendu": [
+        "sem-006"
+      ]
+    },
+    {
+      "id": "sem-006-03",
+      "matiere": "sciences",
+      "ligne": "S|Quel organite contient des enzymes respiratoires ?|Cœur|Vérifie la nature de la réponse.",
+      "attendu": [
+        "sem-006"
+      ]
+    },
+    {
+      "id": "sem-006-04",
+      "matiere": "sciences",
+      "ligne": "Q|Quel organite réalise la photosynthèse ?|Chloroplaste|Le lichen|Le corail|Vérifie la nature de la réponse.",
+      "attendu": []
+    },
+    {
+      "id": "sem-006-05",
+      "matiere": "sciences",
+      "ligne": "S|Quel organite contient de l’ADN ?|Noyau|Vérifie la nature de la réponse.",
+      "attendu": []
+    },
+    {
+      "id": "sem-006-06",
+      "matiere": "sciences",
+      "ligne": "Q|Quel organe produit la bile ?|Foie|Le lichen|Le corail|Vérifie la nature de la réponse.",
+      "attendu": []
+    },
+    {
+      "id": "sem-007-01",
+      "matiere": "maths",
+      "ligne": "S|Quelle unité de longueur est usuelle ?|kg|Vérifie la nature de la réponse.",
+      "attendu": [
+        "sem-007"
+      ]
+    },
+    {
+      "id": "sem-007-02",
+      "matiere": "maths",
+      "ligne": "Q|Quelle unité pour mesurer une longueur utilise-t-on ici ?|litre|unité A|unité B|Vérifie la nature de la réponse.",
+      "attendu": [
+        "sem-007"
+      ]
+    },
+    {
+      "id": "sem-007-03",
+      "matiere": "maths",
+      "ligne": "S|Quelle unité de longueur convient à une règle ?|cm²|Vérifie la nature de la réponse.",
+      "attendu": [
+        "sem-007"
+      ]
+    },
+    {
+      "id": "sem-007-04",
+      "matiere": "maths",
+      "ligne": "Q|Quelle unité de longueur convient à une règle ?|cm|unité A|unité B|Vérifie la nature de la réponse.",
+      "attendu": []
+    },
+    {
+      "id": "sem-007-05",
+      "matiere": "maths",
+      "ligne": "S|Quelle unité de longueur est utilisée en astronomie ?|année-lumière|Vérifie la nature de la réponse.",
+      "attendu": []
+    },
+    {
+      "id": "sem-007-06",
+      "matiere": "maths",
+      "ligne": "Q|Quelle unité de longueur est donnée dans cette citation ?|kg|unité A|unité B|Vérifie la nature de la réponse.",
+      "attendu": []
+    },
+    {
+      "id": "sem-008-01",
+      "matiere": "maths",
+      "ligne": "S|Quelle unité de masse convient pour un sac ?|m|Vérifie la nature de la réponse.",
+      "attendu": [
+        "sem-008"
+      ]
+    },
+    {
+      "id": "sem-008-02",
+      "matiere": "maths",
+      "ligne": "Q|Quelle unité de masse utilise-t-on en cuisine ?|L|unité A|unité B|Vérifie la nature de la réponse.",
+      "attendu": [
+        "sem-008"
+      ]
+    },
+    {
+      "id": "sem-008-03",
+      "matiere": "maths",
+      "ligne": "S|Quelle unité pour mesurer une masse est courante ?|heure|Vérifie la nature de la réponse.",
+      "attendu": [
+        "sem-008"
+      ]
+    },
+    {
+      "id": "sem-008-04",
+      "matiere": "maths",
+      "ligne": "Q|Quelle unité de masse convient pour un sac ?|kg|unité A|unité B|Vérifie la nature de la réponse.",
+      "attendu": []
+    },
+    {
+      "id": "sem-008-05",
+      "matiere": "maths",
+      "ligne": "S|Quelle unité de masse est utilisée pour une pierre précieuse ?|carat|Vérifie la nature de la réponse.",
+      "attendu": []
+    },
+    {
+      "id": "sem-008-06",
+      "matiere": "maths",
+      "ligne": "Q|Quelle unité de masse volumique utilise-t-on ?|kg/m³|unité A|unité B|Vérifie la nature de la réponse.",
+      "attendu": []
+    },
+    {
+      "id": "sem-009-01",
+      "matiere": "maths",
+      "ligne": "S|Quelle unité de durée convient à une course ?|kg|Vérifie la nature de la réponse.",
+      "attendu": [
+        "sem-009"
+      ]
+    },
+    {
+      "id": "sem-009-02",
+      "matiere": "maths",
+      "ligne": "Q|Quelle unité de durée utilise-t-on pour une séance sportive ?|cm|unité A|unité B|Vérifie la nature de la réponse.",
+      "attendu": [
+        "sem-009"
+      ]
+    },
+    {
+      "id": "sem-009-03",
+      "matiere": "maths",
+      "ligne": "S|Quelle unité pour mesurer une durée utilise-t-on ?|litre|Vérifie la nature de la réponse.",
+      "attendu": [
+        "sem-009"
+      ]
+    },
+    {
+      "id": "sem-009-04",
+      "matiere": "maths",
+      "ligne": "Q|Quelle unité de durée convient à une course ?|s|unité A|unité B|Vérifie la nature de la réponse.",
+      "attendu": []
+    },
+    {
+      "id": "sem-009-05",
+      "matiere": "maths",
+      "ligne": "S|Quelle unité de durée convient à une période historique ?|siècle|Vérifie la nature de la réponse.",
+      "attendu": []
+    },
+    {
+      "id": "sem-009-06",
+      "matiere": "maths",
+      "ligne": "Q|Quelle unité de vitesse utilise-t-on ?|km/h|unité A|unité B|Vérifie la nature de la réponse.",
+      "attendu": []
+    },
+    {
+      "id": "sem-010-01",
+      "matiere": "maths",
+      "ligne": "S|Quelle unité de contenance convient à une bouteille ?|kg|Vérifie la nature de la réponse.",
+      "attendu": [
+        "sem-010"
+      ]
+    },
+    {
+      "id": "sem-010-02",
+      "matiere": "maths",
+      "ligne": "Q|Quelle unité de contenance utilise-t-on pour un verre ?|cm|unité A|unité B|Vérifie la nature de la réponse.",
+      "attendu": [
+        "sem-010"
+      ]
+    },
+    {
+      "id": "sem-010-03",
+      "matiere": "maths",
+      "ligne": "S|Quelle unité pour mesurer une contenance utilise-t-on ?|minute|Vérifie la nature de la réponse.",
+      "attendu": [
+        "sem-010"
+      ]
+    },
+    {
+      "id": "sem-010-04",
+      "matiere": "maths",
+      "ligne": "Q|Quelle unité de contenance convient à une bouteille ?|L|unité A|unité B|Vérifie la nature de la réponse.",
+      "attendu": []
+    },
+    {
+      "id": "sem-010-05",
+      "matiere": "maths",
+      "ligne": "S|Quelle unité de contenance peut aussi exprimer un volume ?|dm³|Vérifie la nature de la réponse.",
+      "attendu": []
+    },
+    {
+      "id": "sem-010-06",
+      "matiere": "maths",
+      "ligne": "Q|Quelle unité de contenance est utilisée dans certains pays ?|gallon|unité A|unité B|Vérifie la nature de la réponse.",
+      "attendu": []
+    },
+    {
+      "id": "sem-011-01",
+      "matiere": "maths",
+      "ligne": "S|Quelle unité d’aire convient à un terrain ?|m|Vérifie la nature de la réponse.",
+      "attendu": [
+        "sem-011"
+      ]
+    },
+    {
+      "id": "sem-011-02",
+      "matiere": "maths",
+      "ligne": "Q|Quelle unité d’aire convient à un cahier ?|cm³|unité A|unité B|Vérifie la nature de la réponse.",
+      "attendu": [
+        "sem-011"
+      ]
+    },
+    {
+      "id": "sem-011-03",
+      "matiere": "maths",
+      "ligne": "S|Quelle unité pour mesurer une aire utilise-t-on ?|kg|Vérifie la nature de la réponse.",
+      "attendu": [
+        "sem-011"
+      ]
+    },
+    {
+      "id": "sem-011-04",
+      "matiere": "maths",
+      "ligne": "Q|Quelle unité d’aire convient à un terrain ?|m²|unité A|unité B|Vérifie la nature de la réponse.",
+      "attendu": []
+    },
+    {
+      "id": "sem-011-05",
+      "matiere": "maths",
+      "ligne": "S|Quelle unité d’aire est utilisée en agriculture ?|are|Vérifie la nature de la réponse.",
+      "attendu": []
+    },
+    {
+      "id": "sem-011-06",
+      "matiere": "maths",
+      "ligne": "Q|Quelle unité d’aire utilise-t-on dans cette formule citée ?|cm|unité A|unité B|Vérifie la nature de la réponse.",
+      "attendu": []
+    },
+    {
+      "id": "sem-012-01",
+      "matiere": "maths",
+      "ligne": "S|Quelle unité de volume convient à un cube ?|cm²|Vérifie la nature de la réponse.",
+      "attendu": [
+        "sem-012"
+      ]
+    },
+    {
+      "id": "sem-012-02",
+      "matiere": "maths",
+      "ligne": "Q|Quelle unité de volume convient à une piscine ?|m|unité A|unité B|Vérifie la nature de la réponse.",
+      "attendu": [
+        "sem-012"
+      ]
+    },
+    {
+      "id": "sem-012-03",
+      "matiere": "maths",
+      "ligne": "S|Quelle unité pour mesurer un volume utilise-t-on ?|kg|Vérifie la nature de la réponse.",
+      "attendu": [
+        "sem-012"
+      ]
+    },
+    {
+      "id": "sem-012-04",
+      "matiere": "maths",
+      "ligne": "Q|Quelle unité de volume convient à un cube ?|cm³|unité A|unité B|Vérifie la nature de la réponse.",
+      "attendu": []
+    },
+    {
+      "id": "sem-012-05",
+      "matiere": "maths",
+      "ligne": "S|Quelle unité de volume convient à une bouteille ?|L|Vérifie la nature de la réponse.",
+      "attendu": []
+    },
+    {
+      "id": "sem-012-06",
+      "matiere": "maths",
+      "ligne": "Q|Quelle unité de volume est utilisée pour du bois ?|stère|unité A|unité B|Vérifie la nature de la réponse.",
+      "attendu": []
+    },
+    {
+      "id": "d1",
+      "matiere": "autre",
+      "ligne": "D|la socca|une galette de pois chiches",
+      "attendu": []
+    },
+    {
+      "id": "r1",
+      "matiere": "maths",
+      "ligne": "R|multiplication|6-9|5",
+      "attendu": []
+    },
+    {
+      "id": "v1",
+      "matiere": "francais",
+      "ligne": "V|Les élèves est absents.|F|La forme correcte est sont.",
+      "attendu": []
+    },
+    {
+      "id": "n1",
+      "matiere": "maths",
+      "ligne": "N|Combien font 2 + 3 ?|5|0|Deux plus trois font cinq.",
+      "attendu": []
+    },
+    {
+      "id": "l1",
+      "matiere": "anglais",
+      "ligne": "Q|Translate « Quelle ville ? » into English.|Which city?|Which country?|Which animal?|A city is a ville.",
+      "attendu": []
+    },
+    {
+      "id": "l2",
+      "matiere": "espagnol",
+      "ligne": "Q|¿Qué animal es?|Un perro|Una planta|Una casa|Perro significa chien.",
+      "attendu": []
+    },
+    {
+      "id": "old1",
+      "matiere": "sciences",
+      "ligne": "S|D’après le document, quel organe est visible ?|Le cœur|Observe le document.",
+      "attendu": []
+    },
+    {
+      "id": "old2",
+      "matiere": "histoire",
+      "ligne": "Q|Quand a eu lieu cette cérémonie ?|À Paris|En janvier|En mars|Vérifie le lieu et la date.",
+      "attendu": []
+    },
+    {
+      "id": "old3",
+      "matiere": "maths",
+      "ligne": "Q|Quelle est la moitié de 1 ?|0,5|1/2|2|La moitié de 1 vaut 0,5.",
+      "attendu": []
+    },
+    {
+      "id": "old4",
+      "matiere": "sciences",
+      "ligne": "S|Quelle animal vit dans les océans ?|La baleine|La baleine est un mammifère.",
+      "attendu": []
+    }
+  ]
+}

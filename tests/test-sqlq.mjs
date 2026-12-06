@@ -13,7 +13,7 @@ const lire = f => JSON.parse(readFileSync(join(DS, f), 'utf8'));
 const S = new Function(readFileSync(join(RACINE, 'src', 'sqlq.js'), 'utf8') + '\nreturn { sqlqRegles_, sqlqInspecter_, sqlqAdapter_, sqlqMasque_, sqlqRationnel_, SQLQ_STRUCT_ };')();
 const brutes = readdirSync(DS).filter(f => /^regles-\d{3}\.json$/.test(f)).sort().flatMap(lire);
 const R = S.sqlqRegles_(brutes, S.SQLQ_STRUCT_);
-ok(R.erreurs.length === 0 && R.regles.length === 72, 'règles SQLQ-001 à 004 : 72 acceptées par le schéma strict — ' + R.erreurs.join(' ; '));
+ok(R.erreurs.length === 0 && R.regles.length === 84, 'règles SQLQ-001 à 005 : 84 acceptées par le schéma strict — ' + R.erreurs.join(' ; '));
 
 // 1. recette du lot (règle par règle) : regex sur le champ visé, structurées sur l'objet de l'adaptateur
 const ids = (p, regles = R.regles) => S.sqlqInspecter_(p, regles).map(c => c.id);
@@ -35,6 +35,12 @@ const IDS4 = lire('regles-004.json').map(r => r.id), R4 = R.regles.filter(r => I
 ok(R4.length === 16 && lire('tests-004.json').length === 0, 'lot 004 : 16 règles structurées, aucune regex');
 const ko5 = struct4.filter(t => JSON.stringify(ids(Object.assign({}, t.question), R4).sort()) !== JSON.stringify(t.expected.slice().sort())).map(t => t.id + ':' + ids(Object.assign({}, t.question), R4).join(','));
 ok(ko5.length === 0, `lot 004 : ${struct4.length} cas structurés conformes — ` + ko5.join(' '));
+const IDS5 = lire('regles-005.json').map(r => r.id), R5 = R.regles.filter(r => IDS5.includes(r.id)), struct5 = lire('tests-structures-005.json');
+ok(R5.length === 12 && lire('tests-005.json').length === 0, 'lot 005 : 12 règles structurées, aucune regex');
+const ko6 = struct5.filter(t => JSON.stringify(ids(Object.assign({}, t.question), R5).sort()) !== JSON.stringify(t.expected.slice().sort())).map(t => t.id + ':' + ids(Object.assign({}, t.question), R5).join(','));
+ok(ko6.length === 0, `lot 005 : ${struct5.length} cas structurés conformes — ` + ko6.join(' '));
+const u5 = (a) => ids({ type: 'Q', question: 'Quelle unité de longueur utilise-t-on ?', answer: a, choices: [a, 'x'], matiere: 'maths' }, R5);
+ok(u5('t').includes('sem-007') && !u5('T').length && u5('L').includes('sem-007') && !u5('M').length && !u5('année-lumière').length && !u5('m').length, 'lot 005 : casse des symboles (t tonne, T refusé, L litre, M refusé), terme inconnu jamais classé');
 const ddp = (q, a) => S.sqlqInspecter_({ type: 'Q', question: q, answer: a, choices: [a, 'y'], matiere: 'sciences' }, R.regles);
 const d1 = ddp('Quel planète est rouge ?', 'La planète Mars'), d2 = ddp('Quel planète est rouge ?', 'Mars');
 ok(d1.find(c => c.id === 'agr-009' && c.doublon === 'agr-008') && d1.some(c => c.id === 'agr-008' && !c.doublon) && d2.some(c => c.id === 'agr-009' && !c.doublon),
@@ -96,6 +102,7 @@ function rejouer(fichier, lot, est) {
 }
 rejouer('corpus-002.json', 'SQLQ-002', id => /^(nat|qst)-/.test(id));
 rejouer('corpus-003.json', 'SQLQ-003', id => /^agr-00[1-8]$/.test(id));
+rejouer('corpus-005.json', 'SQLQ-005', id => /^sem-/.test(id));
 rejouer('corpus-004.json', 'SQLQ-004', id => lire('regles-004.json').some(r => r.id === id));
 const types = construire(corpus.map(c => c.ligne), 'francais');
 ok(types.sqlq && types.sqlq.examinees + types.sqlq.horsPerimetre === types.nb && types.sqlq.horsPerimetre === 5, 'adaptateur : Q, V, S, N examinés ; G, X, O, A, C hors périmètre v1 (comptés, jamais validés) — ' + JSON.stringify(types.sqlq && { ex: types.sqlq.examinees, hors: types.sqlq.horsPerimetre, nb: types.nb }));
