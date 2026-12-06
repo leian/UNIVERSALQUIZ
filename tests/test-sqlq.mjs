@@ -10,11 +10,14 @@ const ICI = dirname(fileURLToPath(import.meta.url)), RACINE = join(ICI, '..'), D
 let echecs = 0;
 const ok = (c, m) => { console.log((c ? '✅ ' : '❌ ') + m); if (!c) echecs++; };
 const lire = f => JSON.parse(readFileSync(join(DS, f), 'utf8'));
-const S = new Function(readFileSync(join(RACINE, 'src', 'sqlq.js'), 'utf8') + '\nreturn { sqlqDernieres_, sqlqRegles_, sqlqInspecter_, sqlqAdapter_, sqlqMasque_, sqlqRationnel_, SQLQ_STRUCT_ };')();
+// SQLQ-012 : comme au build, le référentiel SQKE (docs/connaissances/referentiel.json) remplace le marqueur /*__SQLQ_REF12__*/null
+const REF12 = JSON.parse(readFileSync(join(RACINE, 'docs', 'connaissances', 'referentiel.json'), 'utf8'));
+const moteurAvec = ref => new Function(readFileSync(join(RACINE, 'src', 'sqlq.js'), 'utf8').replace('/*__SQLQ_REF12__*/null', () => JSON.stringify(ref)) + '\nreturn { sqlqDernieres_, sqlqRegles_, sqlqInspecter_, sqlqAdapter_, sqlqMasque_, sqlqRationnel_, SQLQ_STRUCT_, sqkRef12_, sqkQuestionCle12_, sqkFactCle12_ };')();
+const S = moteurAvec(REF12);
 const brutes = readdirSync(DS).filter(f => /^regles-\d{3}\.json$/.test(f)).sort().flatMap(lire);
 const R0 = S.sqlqRegles_(brutes, S.SQLQ_STRUCT_);
 const R = S.sqlqRegles_(S.sqlqDernieres_(brutes), S.SQLQ_STRUCT_);
-ok(R.erreurs.length === 0 && R.regles.length === 153, 'règles SQLQ-001 à 011 : 153 acceptées par le schéma strict — ' + R.erreurs.join(' ; '));
+ok(R.erreurs.length === 0 && R.regles.length === 156, 'règles SQLQ-001 à 012 : 156 acceptées par le schéma strict — ' + R.erreurs.join(' ; '));
 ok(R0.erreurs.length === 2 && R0.erreurs.every(e => /^(exp-010|ora-001) : id en double/.test(e)) && R.regles.filter(r => r.id === 'exp-010').length === 1 && R.regles.find(r => r.id === 'exp-010').v === 2 && R.regles.find(r => r.id === 'ora-001').v === 2,
   'exp-010 v2 (lot 008) et ora-001 v2 (lot 011) remplacent leur v1 ; même id redonné sans version plus haute : refusé');
 
@@ -237,6 +240,50 @@ const types = construire(corpus.map(c => c.ligne), 'francais');
 ok(types.sqlq && types.sqlq.examinees + types.sqlq.horsPerimetre === types.nb && types.sqlq.horsPerimetre === 5, 'adaptateur : Q, V, S, N examinés ; G, X, O, A, C hors périmètre v1 (comptés, jamais validés) — ' + JSON.stringify(types.sqlq && { ex: types.sqlq.examinees, hors: types.sqlq.horsPerimetre, nb: types.nb }));
 const sans = g('construireQuiz_')('T|Essai|x|maths|🧪|🔬\nQ|Calcule 2 + 3.|5|6|7|x\nQ|Calcule 4 + 3.|7|6|8|x\nV|Le soleil est une étoile.|V|x');
 ok(sans.nb === 3 && /MoteurQuiz/.test(sans.html) && sans.sqlq.constats.length === 0, 'création inchangée : même nombre de questions, page produite, aucun constat sur un quiz propre');
+
+// lot 012 (rapprochement SQKE, référentiel embarqué au build) : tests structurés, inertie, collisions, corpus par le vrai parseur, sondes d'identification
+{ const IDS12 = lire('regles-012.json').map(r => r.id), R12 = R.regles.filter(r => IDS12.includes(r.id)), struct12 = lire('tests-structures-012.json');
+  const de = (M, q, regles) => M.sqlqInspecter_(Object.assign({}, q), regles).map(c => c.id).filter(id => IDS12.includes(id)).sort();
+  const ko12s = struct12.filter(t => JSON.stringify(de(S, t.question, R12)) !== JSON.stringify(t.expected.slice().sort())).map(t => t.id + ':' + de(S, t.question, R12).join(','));
+  ok(struct12.length === 66 && ko12s.length === 0, `SQLQ-012 : ${struct12.length - ko12s.length}/${struct12.length} tests structurés (référentiel injecté) — ` + ko12s.join(' '));
+  const pos = struct12.filter(t => t.expected.length);
+  const sansRef = moteurAvec(null), Rn = sansRef.sqlqRegles_(sansRef.sqlqDernieres_(brutes), sansRef.SQLQ_STRUCT_).regles.filter(r => IDS12.includes(r.id));
+  ok(pos.every(t => !de(sansRef, t.question, Rn).length), `SQLQ-012 : référentiel absent (marqueur null) → abstention sur les ${pos.length} positifs`);
+  const autre = moteurAvec(Object.assign({}, REF12, { v: 2 })), Ra = autre.sqlqRegles_(autre.sqlqDernieres_(brutes), autre.SQLQ_STRUCT_).regles.filter(r => IDS12.includes(r.id));
+  const mauvais = moteurAvec(Object.assign({}, REF12, { attribution: 'x' })), Rm = mauvais.sqlqRegles_(mauvais.sqlqDernieres_(brutes), mauvais.SQLQ_STRUCT_).regles.filter(r => IDS12.includes(r.id));
+  ok(pos.every(t => !de(autre, t.question, Ra).length && !de(mauvais, t.question, Rm).length), 'SQLQ-012 : version de schéma inconnue ou attribution invalide → abstention');
+  const f0 = REF12.faits.find(f => S.sqkFactCle12_(f) && S.sqkRef12_()[S.sqkFactCle12_(f).k]);
+  const doubleCle = moteurAvec(Object.assign({}, REF12, { faits: REF12.faits.concat([Object.assign({}, f0, { id: f0.id + '-bis' })]) }));
+  ok(f0 && doubleCle.sqkRef12_()[S.sqkFactCle12_(f0).k] === null && S.sqkRef12_()[S.sqkFactCle12_(f0).k].id === f0.id, 'SQLQ-012 : deux faits de même clé → clé bloquée (' + (f0 && f0.id) + ')');
+  const avant = JSON.stringify(struct12), cle = Object.keys(S.sqkRef12_()).filter(k => S.sqkRef12_()[k]).length;
+  struct12.forEach(t => S.sqlqInspecter_(t.question, R12));
+  ok(JSON.stringify(struct12) === avant && cle === 62, `SQLQ-012 : ${cle} clés exploitables sur ${REF12.faits.length} faits ; objets de l'adaptateur jamais modifiés`);
+  rejouer('corpus-012.json', 'SQLQ-012', id => IDS12.includes(id));
+  const q12 = g('construireQuiz_')('T|Essai|x|maths|🧪|🔬\nS|Que vaut 100 ÷ 4 ?|50|x\nQ|Combien font 10 × 10 ?|100|30|40|x\nV|Paris est en France.|V|x');
+  ok(q12.nb === 3 && q12.sqlq.constats.some(c => c.id === 'sqk-003' && c.deja === 'ecartsReferentiel') && /MoteurQuiz/.test(q12.html), 'SQLQ-012 : build réel (référentiel embarqué) : sqk-003 marqué deja=ecartsReferentiel, quiz inchangé (3 questions, page produite)');
+  // sondes : pour chaque fait indexé, consignes canoniques → même fait unique côté SQLQ et dans ecartsReferentiel (copie instrumentée, jamais la page en service)
+  const html = readFileSync(join(RACINE, 'src', 'page-ajouter.html'), 'utf8'); let src = html.slice(html.indexOf('function ecartsReferentiel(quiz, ref) {')); src = src.slice(0, src.indexOf('\n  }\n') + 4);
+  const ancre = '      cand.filter(c => c.manque === mini && c.lus === maxi).forEach(({ x }) => {';
+  const ecarts = src.includes(ancre) ? new Function(src.replace(ancre, '      ecartsReferentiel.vus.push(cand.filter(c => c.manque === mini && c.lus === maxi).map(c => c.x.f.id));\n' + ancre) + '\nreturn ecartsReferentiel;')() : null;
+  const idx = S.sqkRef12_(), sondes = [];
+  for (const f of REF12.faits) {
+    const c = S.sqkFactCle12_(f); if (!c || !idx[c.k] || idx[c.k].id !== f.id) continue;
+    const m = f.fait.match(/^(.+?)\s*=\s*(.+)\.$/), d = f.fait.match(/^(Le double|La moitié) de (\S+) est/i), a = f.fait.match(/^Un (angle plein|demi-tour) mesure/i);
+    const formes = e => ['Combien font ' + e + ' ?', 'Que vaut ' + e + ' ?', 'Calcule ' + e + '.'];
+    if (m) { const e = m[1].trim(), o = e.match(/^(\S+)\s*([×÷+−-])\s*(\S+)$/), neg = o && (/^[−-]/.test(o[1]) || /^[−-]/.test(o[3]));
+      formes(e).forEach(q => sondes.push({ f, q }));
+      if (o && '+×'.includes(o[2]) && o[1] !== o[3]) formes(o[3] + ' ' + o[2] + ' ' + o[1]).forEach(q => sondes.push({ f, q, contre: neg })); }
+    else if (d) sondes.push({ f, q: (/double/i.test(d[1]) ? 'Quel est le double de ' : 'Quelle est la moitié de ') + d[2] + ' ?' });
+    else if (a) sondes.push({ f, q: 'Combien de degrés mesure un ' + a[1] + ' ?' });
+  }
+  const ko12 = [], kc = []; let bons = 0, contres = 0;
+  for (const s of sondes) {
+    const k = S.sqkQuestionCle12_(s.q), sq = k && idx[k] ? idx[k].id : null;
+    ecarts.vus = []; ecarts(`T|x|x|maths|x|x\nS|${s.q}|${s.f.confusions[0]}|x`, REF12); const nav = ecarts.vus[0] || [];
+    if (s.contre) { sq === null ? contres++ : kc.push(s.q); continue; }
+    sq === s.f.id && nav.length === 1 && nav[0] === s.f.id ? bons++ : ko12.push(s.q + ' (sqlq ' + sq + ', navigateur ' + nav.join(',') + ')');
+  }
+  ok(ecarts && bons > 150 && !ko12.length && contres === 3 && !kc.length, `SQLQ-012 : ${bons}/${bons + ko12.length} sondes d'identification (même fait unique côté SQLQ et ecartsReferentiel), ${contres}/3 formes à opérande négatif inversé ignorées — ` + ko12.concat(kc).join(' ')); }
 
 // 5. quiz réels de la bibliothèque : ce que SQLQ y signale (observation)
 const BIB = join(RACINE, 'docs', 'bibliotheque');

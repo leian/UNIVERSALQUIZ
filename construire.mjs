@@ -75,7 +75,17 @@ const valSqlq = new Function(moteurSqlq + '\nreturn sqlqRegles_(arguments[0], SQ
 if (valSqlq.erreurs.length) erreur('SQLQ : règle(s) refusée(s) : ' + valSqlq.erreurs.join(' ; '));
 const jsonSqlq = JSON.stringify(reglesSqlq);
 if (jsonSqlq.includes('//')) erreur('SQLQ : « // » interdit dans les règles (Apps Script le prend pour un commentaire).');
-code = remplacer(code, '/*__SQLQ__*/', () => moteurSqlq.replace('/*__SQLQ_REGLES__*/[]', () => jsonSqlq), 'Code.gs');
+// SQLQ-012 (accord de Yan, 6 déc. 2026) : copie locale du référentiel SQKE dans Code.gs, validée ici ; aucun appel réseau à l'exécution
+const texteRef = lire(join(ICI, 'docs', 'connaissances', 'referentiel.json'));
+const ref12 = JSON.parse(texteRef);
+if (ref12.v !== 1 || ref12.licence !== 'CC-BY-NC-4.0' || ref12.attribution !== 'SoccaQuiz (leian)' || !Array.isArray(ref12.faits) || !ref12.faits.length || ref12.faits.length > 5000)
+  erreur('SQLQ-012 : referentiel.json invalide (schéma v1, licence CC-BY-NC-4.0, attribution SoccaQuiz (leian), 1 à 5000 faits).');
+const jsonRef12 = JSON.stringify(ref12).replace(/\//g, '\\/');   // « / » échappé : jamais « // » dans Code.gs
+const empreinteRef12 = createHash('sha256').update(JSON.stringify(ref12)).digest('hex');
+if (!moteurSqlq.includes('/*__SQLQ_REF12__*/null')) erreur('sqlq.js : marqueur /*__SQLQ_REF12__*/null introuvable.');
+code = remplacer(code, '/*__SQLQ__*/', () => moteurSqlq.replace('/*__SQLQ_REGLES__*/[]', () => jsonSqlq).replace('/*__SQLQ_REF12__*/null', () => jsonRef12)
+  .replace("var SQLQ_REF_EMPREINTE12_ = null;", () => `var SQLQ_REF_EMPREINTE12_ = '${empreinteRef12}';`), 'Code.gs');
+console.log(`🔗 SQLQ-012 : référentiel SQKE embarqué (${ref12.faits.length} faits, ${Buffer.byteLength(jsonRef12)} octets, sha256 ${empreinteRef12.slice(0, 12)}…)`);
 writeFileSync(join(BUILD, 'Code.gs'), code);
 writeFileSync(join(BUILD, 'appsscript.json'), lire(join(SRC, 'appsscript.json')));
 writeFileSync(join(BUILD, 'lib', 'pont.html'), entourer(verifierInline(lire(join(SRC, 'pont.html')), 'pont.html'), 'pont.js'));

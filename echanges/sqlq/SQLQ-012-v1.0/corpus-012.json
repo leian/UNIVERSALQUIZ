@@ -1,0 +1,409 @@
+{
+  "description": "SQLQ-012 v1.0 — SoccaQuiz (leian), CC BY-NC 4.0. Attendus limités au lot 012, info comprise.",
+  "cas": [
+    {
+      "id": "sqk-001-012-001",
+      "matiere": "maths",
+      "ligne": "Q|Combien font 10 × 10 ?|100|30|40|x",
+      "attendu": [
+        "sqk-001"
+      ]
+    },
+    {
+      "id": "sqk-001-012-002",
+      "matiere": "maths",
+      "ligne": "Q|Que vaut 100 ÷ 4 ?|25|30|40|x",
+      "attendu": [
+        "sqk-001"
+      ]
+    },
+    {
+      "id": "sqk-001-012-003",
+      "matiere": "maths",
+      "ligne": "Q|Quel est le double de 15 ?|30|31|32|x",
+      "attendu": [
+        "sqk-001"
+      ]
+    },
+    {
+      "id": "sqk-001-012-004",
+      "matiere": "maths",
+      "ligne": "Q|Combien de degrés mesure un angle plein ?|360°|270°|45°|x",
+      "attendu": [
+        "sqk-001"
+      ]
+    },
+    {
+      "id": "sqk-001-012-005",
+      "matiere": "maths",
+      "ligne": "Q|Calcule 1 000 ÷ 10.|100|200|300|x",
+      "attendu": [
+        "sqk-001"
+      ]
+    },
+    {
+      "id": "sqk-001-012-006",
+      "matiere": "maths",
+      "ligne": "Q|Que vaut 7 × 6 ?|42|30|40|x",
+      "attendu": [
+        "sqk-001"
+      ]
+    },
+    {
+      "id": "sqk-001-012-007",
+      "matiere": "maths",
+      "ligne": "Q|Combien font 10 × 10 ?|100|20|30|x",
+      "attendu": []
+    },
+    {
+      "id": "sqk-001-012-008",
+      "matiere": "maths",
+      "ligne": "Q|Combien font 10 × 10 ?|20|100|30|x",
+      "attendu": []
+    },
+    {
+      "id": "sqk-001-012-009",
+      "matiere": "maths",
+      "ligne": "Q|Combien font 10 × 10 ?|100 cm|30 cm|40 cm|x",
+      "attendu": []
+    },
+    {
+      "id": "sqk-001-012-010",
+      "matiere": "maths",
+      "ligne": "Q|Combien ne font pas 10 × 10 ?|100|30|40|x",
+      "attendu": []
+    },
+    {
+      "id": "sqk-001-012-011",
+      "matiere": "maths",
+      "ligne": "Q|Combien font 10 × 10 ou 25 × 4 ?|100|30|40|x",
+      "attendu": []
+    },
+    {
+      "id": "sqk-001-012-012",
+      "matiere": "anglais",
+      "ligne": "Q|Combien font 10 × 10 ?|100|30|40|x",
+      "attendu": []
+    },
+    {
+      "id": "sqk-001-012-013",
+      "matiere": "maths",
+      "ligne": "Q|Combien font 11 × 13 ?|143|140|150|x",
+      "attendu": []
+    },
+    {
+      "id": "sqk-001-012-014",
+      "matiere": "maths",
+      "ligne": "Q|Combien font 10 × 10 ?|100|100,0|40|x",
+      "attendu": []
+    },
+    {
+      "id": "sqk-001-012-015",
+      "matiere": "maths",
+      "ligne": "Q|Combien font 10 × 10 ?|100|inconnu|40|x",
+      "attendu": []
+    },
+    {
+      "id": "sqk-001-012-016",
+      "matiere": "maths",
+      "ligne": "Q|Que vaut 3,5 × 10 ?|35|3,50|36|x",
+      "attendu": []
+    },
+    {
+      "id": "sqk-001-012-017",
+      "matiere": "maths",
+      "ligne": "Q|Combien font 10 × 10 en écriture décimale ?|100|30|40|x",
+      "attendu": []
+    },
+    {
+      "id": "sqk-001-012-020",
+      "matiere": "maths",
+      "ligne": "Q|Combien font −4 + 6 ?|2|3|4|x",
+      "attendu": [
+        "sqk-001"
+      ]
+    },
+    {
+      "id": "sqk-001-012-021",
+      "matiere": "maths",
+      "ligne": "Q|Combien font 6 + −4 ?|2|3|4|x",
+      "attendu": []
+    },
+    {
+      "id": "sqk-002-012-022",
+      "matiere": "maths",
+      "ligne": "Q|Combien font 10 × 10 ?|100|20|30|On obtient 20.",
+      "attendu": [
+        "sqk-002"
+      ]
+    },
+    {
+      "id": "sqk-002-012-023",
+      "matiere": "maths",
+      "ligne": "Q|Combien font 10 × 10 ?|100|20|30|Le résultat est 20.",
+      "attendu": [
+        "sqk-002"
+      ]
+    },
+    {
+      "id": "sqk-002-012-024",
+      "matiere": "maths",
+      "ligne": "Q|Combien font 10 × 10 ?|100|20|30|Résultat : 20.",
+      "attendu": [
+        "sqk-002"
+      ]
+    },
+    {
+      "id": "sqk-002-012-025",
+      "matiere": "maths",
+      "ligne": "S|Quel est le double de 15 ?|30|On obtient 17.",
+      "attendu": [
+        "sqk-002"
+      ]
+    },
+    {
+      "id": "sqk-002-012-026",
+      "matiere": "maths",
+      "ligne": "N|Combien de degrés mesure un angle plein ?|360 °|0|On obtient 180°.",
+      "attendu": [
+        "sqk-002"
+      ]
+    },
+    {
+      "id": "sqk-002-012-027",
+      "matiere": "maths",
+      "ligne": "N|Combien font 10 × 10 ?|100|0|Le résultat est 20.",
+      "attendu": [
+        "sqk-002"
+      ]
+    },
+    {
+      "id": "sqk-002-012-028",
+      "matiere": "maths",
+      "ligne": "Q|Combien font 10 × 10 ?|100|20|30|On obtient 99.",
+      "attendu": []
+    },
+    {
+      "id": "sqk-002-012-029",
+      "matiere": "maths",
+      "ligne": "Q|Combien font 10 × 10 ?|100|20|30|On n’obtient pas 20.",
+      "attendu": []
+    },
+    {
+      "id": "sqk-002-012-030",
+      "matiere": "maths",
+      "ligne": "Q|Combien font 10 × 10 ?|100|20|30|On obtient 20 cm.",
+      "attendu": []
+    },
+    {
+      "id": "sqk-002-012-031",
+      "matiere": "maths",
+      "ligne": "Q|Combien font 10 × 10 ?|100|20|30|On obtient 20, puis 100.",
+      "attendu": []
+    },
+    {
+      "id": "sqk-002-012-032",
+      "matiere": "maths",
+      "ligne": "Q|Combien font 10 × 10 ?|20|100|30|On obtient 20.",
+      "attendu": []
+    },
+    {
+      "id": "sqk-002-012-033",
+      "matiere": "maths",
+      "ligne": "Q|Combien font 10 × 10 ou 25 × 4 ?|100|20|30|On obtient 20.",
+      "attendu": []
+    },
+    {
+      "id": "sqk-002-012-034",
+      "matiere": "anglais",
+      "ligne": "Q|Combien font 10 × 10 ?|100|20|30|On obtient 20.",
+      "attendu": []
+    },
+    {
+      "id": "sqk-002-012-035",
+      "matiere": "maths",
+      "ligne": "S|Quel est le double de 15 ?|30;17|On obtient 17.",
+      "attendu": []
+    },
+    {
+      "id": "sqk-002-012-036",
+      "matiere": "maths",
+      "ligne": "N|Combien font 10 × 10 ?|100|80|On obtient 20.",
+      "attendu": []
+    },
+    {
+      "id": "sqk-002-012-037",
+      "matiere": "maths",
+      "ligne": "N|Combien de degrés mesure un angle plein ?|360 cm|0|On obtient 180°.",
+      "attendu": []
+    },
+    {
+      "id": "sqk-002-012-038",
+      "matiere": "maths",
+      "ligne": "Q|Combien font 10 × 10 ?|100|20|30|On obtient 100.",
+      "attendu": []
+    },
+    {
+      "id": "sqk-002-012-040",
+      "matiere": "maths",
+      "ligne": "Q|Combien ne font pas 10 × 10 ?|100|20|30|On obtient 20.",
+      "attendu": []
+    },
+    {
+      "id": "sqk-002-012-041",
+      "matiere": "maths",
+      "ligne": "Q|Combien font −4 + 6 ?|2|10|−2|On obtient 10.",
+      "attendu": [
+        "sqk-002"
+      ]
+    },
+    {
+      "id": "sqk-002-012-042",
+      "matiere": "maths",
+      "ligne": "Q|Combien font 6 + −4 ?|2|10|−2|On obtient 10.",
+      "attendu": []
+    },
+    {
+      "id": "sqk-003-012-043",
+      "matiere": "maths",
+      "ligne": "S|Quel est le double de 15 ?|17|x",
+      "attendu": [
+        "sqk-003"
+      ]
+    },
+    {
+      "id": "sqk-003-012-044",
+      "matiere": "maths",
+      "ligne": "S|Que vaut 100 ÷ 4 ?|50|x",
+      "attendu": [
+        "sqk-003"
+      ]
+    },
+    {
+      "id": "sqk-003-012-045",
+      "matiere": "maths",
+      "ligne": "N|Combien font 10 × 10 ?|20|0|x",
+      "attendu": [
+        "sqk-003"
+      ]
+    },
+    {
+      "id": "sqk-003-012-046",
+      "matiere": "maths",
+      "ligne": "N|Combien de degrés mesure un angle plein ?|180 °|0|x",
+      "attendu": [
+        "sqk-003"
+      ]
+    },
+    {
+      "id": "sqk-003-012-047",
+      "matiere": "maths",
+      "ligne": "N|Que vaut 100 ÷ 10 ?|1|0,1|x",
+      "attendu": [
+        "sqk-003"
+      ]
+    },
+    {
+      "id": "sqk-003-012-048",
+      "matiere": "maths",
+      "ligne": "S|Quel est le double de 15 ?|30|x",
+      "attendu": []
+    },
+    {
+      "id": "sqk-003-012-049",
+      "matiere": "maths",
+      "ligne": "S|Quel est le double de 15 ?|31|x",
+      "attendu": []
+    },
+    {
+      "id": "sqk-003-012-050",
+      "matiere": "maths",
+      "ligne": "S|Quel est le double de 15 ?|17;30|x",
+      "attendu": []
+    },
+    {
+      "id": "sqk-003-012-051",
+      "matiere": "maths",
+      "ligne": "N|Combien font 10 × 10 ?|20|80|x",
+      "attendu": []
+    },
+    {
+      "id": "sqk-003-012-052",
+      "matiere": "maths",
+      "ligne": "N|Combien font 10 × 10 ?|20|79,9999999995|x",
+      "attendu": []
+    },
+    {
+      "id": "sqk-003-012-053",
+      "matiere": "maths",
+      "ligne": "N|Combien font 10 × 10 ?|20|79,9|x",
+      "attendu": [
+        "sqk-003"
+      ]
+    },
+    {
+      "id": "sqk-003-012-054",
+      "matiere": "maths",
+      "ligne": "N|Combien font 10 × 10 ?|20 cm|0|x",
+      "attendu": []
+    },
+    {
+      "id": "sqk-003-012-055",
+      "matiere": "maths",
+      "ligne": "S|Combien ne font pas 10 × 10 ?|20|x",
+      "attendu": []
+    },
+    {
+      "id": "sqk-003-012-056",
+      "matiere": "maths",
+      "ligne": "S|Combien font 10 × 10 ou 25 × 4 ?|20|x",
+      "attendu": []
+    },
+    {
+      "id": "sqk-003-012-057",
+      "matiere": "anglais",
+      "ligne": "S|Quel est le double de 15 ?|17|x",
+      "attendu": []
+    },
+    {
+      "id": "sqk-003-012-058",
+      "matiere": "maths",
+      "ligne": "S|Combien font 11 × 13 ?|20|x",
+      "attendu": []
+    },
+    {
+      "id": "sqk-003-012-059",
+      "matiere": "maths",
+      "ligne": "S|Quel est le double de 15 ?|17;17,0|x",
+      "attendu": [
+        "sqk-003"
+      ]
+    },
+    {
+      "id": "sqk-003-012-061",
+      "matiere": "maths",
+      "ligne": "S|Quel est le double de 15 ?|17;inconnu|x",
+      "attendu": []
+    },
+    {
+      "id": "sqk-003-012-063",
+      "matiere": "maths",
+      "ligne": "N|Combien de degrés mesure un angle plein ?|180 cm|0|x",
+      "attendu": []
+    },
+    {
+      "id": "sqk-003-012-065",
+      "matiere": "maths",
+      "ligne": "S|Combien font −4 + 6 ?|10|x",
+      "attendu": [
+        "sqk-003"
+      ]
+    },
+    {
+      "id": "sqk-003-012-066",
+      "matiere": "maths",
+      "ligne": "S|Combien font 6 + −4 ?|10|x",
+      "attendu": []
+    }
+  ]
+}
