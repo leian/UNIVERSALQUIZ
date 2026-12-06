@@ -14,7 +14,7 @@ const S = new Function(readFileSync(join(RACINE, 'src', 'sqlq.js'), 'utf8') + '\
 const brutes = readdirSync(DS).filter(f => /^regles-\d{3}\.json$/.test(f)).sort().flatMap(lire);
 const R0 = S.sqlqRegles_(brutes, S.SQLQ_STRUCT_);
 const R = S.sqlqRegles_(S.sqlqDernieres_(brutes), S.SQLQ_STRUCT_);
-ok(R.erreurs.length === 0 && R.regles.length === 142, 'règles SQLQ-001 à 009 : 142 acceptées par le schéma strict — ' + R.erreurs.join(' ; '));
+ok(R.erreurs.length === 0 && R.regles.length === 151, 'règles SQLQ-001 à 010 : 151 acceptées par le schéma strict — ' + R.erreurs.join(' ; '));
 ok(R0.erreurs.length === 1 && /^exp-010 : id en double/.test(R0.erreurs[0]) && R.regles.filter(r => r.id === 'exp-010').length === 1 && R.regles.find(r => r.id === 'exp-010').v === 2,
   'exp-010 v2 (lot 008) remplace la v1 (lot 007) ; même id redonné sans version plus haute : refusé');
 
@@ -60,6 +60,10 @@ const IDS9 = lire('regles-009.json').map(r => r.id), R9 = R.regles.filter(r => I
 ok(R9.length === 16 && lire('tests-009.json').length === 0, 'lot 009 : 16 règles G, A, C, O, X structurées, aucune regex');
 const ko10 = struct9.filter(t => JSON.stringify(ids(Object.assign({}, t.question), R9).sort()) !== JSON.stringify(t.expected.slice().sort())).map(t => t.id + ':' + ids(Object.assign({}, t.question), R9).join(','));
 ok(ko10.length === 0, `lot 009 : ${struct9.length} cas structurés conformes — ` + ko10.join(' '));
+const IDS10 = lire('regles-010.json').map(r => r.id), R10 = R.regles.filter(r => IDS10.includes(r.id)), struct10 = lire('tests-structures-010.json');
+ok(R10.length === 9 && lire('tests-010.json').length === 0, 'lot 010 : 9 règles Z, E, P structurées, aucune regex');
+const ko11 = struct10.filter(t => JSON.stringify(ids(Object.assign({}, t.question), R10).sort()) !== JSON.stringify(t.expected.slice().sort())).map(t => t.id + ':' + ids(Object.assign({}, t.question), R10).join(','));
+ok(ko11.length === 0, `lot 010 : ${struct10.length} cas structurés conformes — ` + ko11.join(' '));
 { const e10 = struct7.filter(t => t.id.startsWith('exp-010')), k = e10.filter(t => ids(Object.assign({}, t.question), R7).includes('exp-010') !== t.expected.includes('exp-010')).map(t => t.id);
   ok(e10.length >= 12 && k.length === 0, `exp-010 v2 : non-régression des ${e10.length} cas du lot 007 (maths inchangé) — ` + k.join(' ')); }
 { const n = (a, tol, e) => ids({ type: 'N', question: 'Combien vaut 1 + 1 ?', answer: a, tolerance: tol, explanation: e, matiere: 'maths', contexte: 'connu', numeric: true, form: 'value' }, R8);
@@ -165,6 +169,27 @@ rejouer('corpus-008.json', 'SQLQ-008', id => IDS8.includes(id) && lire('regles-0
   const o = g('sqlqObserver_')([{ type: 'trous', q: 'Complète.', texte: 'Le  chat est un [chat] .' }, { type: 'zone', q: 'Touche.', zone: 'a' }], { matiere: 'sciences' });
   ok(o.horsPerimetre === 2 && o.partielles === 1 && o.examinees === 0 && o.constats.every(c => IDS9.includes(c.id)),
     'observateur : G examiné par les règles 009 seules, compté à part (partielles), jamais déclaré examiné ni valide ; Z hors périmètre — ' + JSON.stringify(o.constats.map(c => c.id))); }
+// lot 010 : inerte en production (adaptateur non étendu) ; l'extension proposée est simulée ici seulement.
+// « bibli:ID » est résolu par la page Ajouter (illustrations()) : le test met à sa place docs/illustrations/<ID>.svg.
+{ const cas = lire('corpus-010.json').cas, B10 = ['V|Paris est en France.|V|x', 'Q|Combien de côtés a un carré ?|4|3|5|x'];
+  const svgDe = id => readFileSync(join(RACINE, 'docs', 'illustrations', id + '.svg'), 'utf8').replace(/\s*\n\s*/g, ' ').replace(/\|/g, ' ');
+  const lignes = l => l.replace(/bibli:([a-z0-9-]+)/g, (m, id) => svgDe(id)).split('\n');
+  const ext = q => { const p = S.sqlqAdapter_(q, {});
+    if (p.type === 'E' && Array.isArray(q.legendes)) p.legendes = q.legendes.map(x => x.slice());
+    else if (p.type === 'Z') { const z = [...String(q.svg || '').matchAll(/\sid="([\w-]{1,30})"/g)].map(m => m[1]); if (z.length <= 20 && z.includes(q.zone)) Object.assign(p, { zone: q.zone, zonesSchema: z }); }
+    else if (p.type === 'P') { p.phrase = q.phrase; if (q.langue) p.langue = q.langue; }
+    return p; };
+  let prod = 0, vp = 0; const fp = [], fn = [], refus = [];
+  for (const c of cas) {
+    const txt = `T|Essai|x|${c.matiere}|🧪|🔬\n` + lignes(c.ligne).concat(B10).join('\n');
+    prod += g('construireQuiz_')(txt).sqlq.constats.filter(x => IDS10.includes(x.id)).length;
+    const qs = g('lireFormatLignes_')(txt).questions.map((q, i) => g('normaliserQuestion_')(q, i, [], {})).filter(Boolean);
+    if (qs.length <= B10.length) { refus.push(c.id); c.attendu.forEach(a => fn.push(c.id + ':' + a + ' (refusée)')); continue; }
+    const p = Object.assign(ext(qs[0]), { matiere: c.matiere, declaree: c.matiere }), vus = [...new Set(S.sqlqInspecter_(p, R10).map(x => x.id))];
+    c.attendu.forEach(a => vus.includes(a) ? vp++ : fn.push(c.id + ':' + a)); vus.filter(a => !c.attendu.includes(a)).forEach(a => fp.push(c.id + ':' + a));
+  }
+  ok(prod === 0, `lot 010 en production : aucun constat sur les ${cas.length} cas (inerte tant que l'adaptateur n'est pas étendu)`);
+  console.log(`   SQLQ-010, adaptateur proposé simulé (hors production) : ${vp} attendues trouvées, faux positifs : ${fp.join(' ') || 'aucun'}, oublis : ${fn.join(' ') || 'aucun'}, refusées : ${refus.join(' ') || 'aucune'}`); }
 rejouer('corpus-004.json', 'SQLQ-004', id => lire('regles-004.json').some(r => r.id === id));
 const types = construire(corpus.map(c => c.ligne), 'francais');
 ok(types.sqlq && types.sqlq.examinees + types.sqlq.horsPerimetre === types.nb && types.sqlq.horsPerimetre === 5, 'adaptateur : Q, V, S, N examinés ; G, X, O, A, C hors périmètre v1 (comptés, jamais validés) — ' + JSON.stringify(types.sqlq && { ex: types.sqlq.examinees, hors: types.sqlq.horsPerimetre, nb: types.nb }));
