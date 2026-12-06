@@ -1,0 +1,2316 @@
+[
+  {
+    "id": "var-001-008-001",
+    "question": {
+      "type": "S",
+      "question": "Calcule 6 + 6.",
+      "answer": "12",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "12",
+        "13"
+      ]
+    },
+    "expected": [
+      "var-001"
+    ]
+  },
+  {
+    "id": "var-001-008-002",
+    "question": {
+      "type": "S",
+      "question": "Combien vaut 7 + 4 ?",
+      "answer": "11",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "11",
+        "10"
+      ]
+    },
+    "expected": [
+      "var-001"
+    ]
+  },
+  {
+    "id": "var-001-008-003",
+    "question": {
+      "type": "S",
+      "question": "Quel nombre vaut 2 × 4 ?",
+      "answer": "8",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "8",
+        "9"
+      ]
+    },
+    "expected": [
+      "var-001"
+    ]
+  },
+  {
+    "id": "var-001-008-004",
+    "question": {
+      "type": "S",
+      "question": "Calcule 1 ÷ 2.",
+      "answer": "1/2",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "1/2",
+        "0,5",
+        "50 %"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "var-001-008-005",
+    "question": {
+      "type": "S",
+      "question": "Quel nombre est pair ?",
+      "answer": "2",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "2",
+        "4"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "var-001-008-006",
+    "question": {
+      "type": "S",
+      "question": "Calcule 4 + 2.",
+      "answer": "6",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "6",
+        "six"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "var-001-008-007",
+    "question": {
+      "type": "S",
+      "question": "Calcule 7 + 2.",
+      "answer": "9",
+      "explanation": "x",
+      "matiere": "anglais",
+      "declaree": "anglais",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "9",
+        "8"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "var-002-008-008",
+    "question": {
+      "type": "S",
+      "question": "Quelle est la capitale de la France ?",
+      "answer": "Paris",
+      "explanation": "x",
+      "matiere": "geographie",
+      "declaree": "geographie",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "Paris",
+        "France"
+      ]
+    },
+    "expected": [
+      "var-002"
+    ]
+  },
+  {
+    "id": "var-002-008-009",
+    "question": {
+      "type": "S",
+      "question": "Quel animal possède une trompe ?",
+      "answer": "éléphant",
+      "explanation": "x",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "éléphant",
+        "chêne"
+      ]
+    },
+    "expected": [
+      "var-002"
+    ]
+  },
+  {
+    "id": "var-002-008-010",
+    "question": {
+      "type": "S",
+      "question": "Quel organe du corps humain pompe le sang ?",
+      "answer": "cœur",
+      "explanation": "x",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "cœur",
+        "mitochondrie"
+      ]
+    },
+    "expected": [
+      "var-002"
+    ]
+  },
+  {
+    "id": "var-002-008-011",
+    "question": {
+      "type": "S",
+      "question": "Quelle est la capitale de la France ?",
+      "answer": "Paris",
+      "explanation": "x",
+      "matiere": "geographie",
+      "declaree": "geographie",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "Paris",
+        "Lyon"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "var-002-008-012",
+    "question": {
+      "type": "S",
+      "question": "Quel animal possède une trompe ?",
+      "answer": "éléphant",
+      "explanation": "x",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "éléphant",
+        "tapir"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "var-002-008-013",
+    "question": {
+      "type": "S",
+      "question": "Quel animal possède une trompe ?",
+      "answer": "éléphant",
+      "explanation": "x",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "éléphant",
+        "Éléphant"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "var-002-008-014",
+    "question": {
+      "type": "S",
+      "question": "Quel animal possède une trompe ?",
+      "answer": "éléphant",
+      "explanation": "x",
+      "matiere": "anglais",
+      "declaree": "anglais",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "éléphant",
+        "chêne"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "var-003-008-015",
+    "question": {
+      "type": "S",
+      "question": "Quelle est la capitale de la France ?",
+      "answer": "Paris",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "Paris",
+        "Quelle est la capitale de la France ? Paris"
+      ]
+    },
+    "expected": [
+      "var-003"
+    ]
+  },
+  {
+    "id": "var-003-008-016",
+    "question": {
+      "type": "S",
+      "question": "Quel animal possède une longue trompe ?",
+      "answer": "éléphant",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "éléphant",
+        "Quel animal possède une longue trompe ? éléphant"
+      ]
+    },
+    "expected": [
+      "var-003"
+    ]
+  },
+  {
+    "id": "var-003-008-017",
+    "question": {
+      "type": "S",
+      "question": "Quelle est la longueur du segment AB ?",
+      "answer": "5 cm",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "5 cm",
+        "Quelle est la longueur du segment AB ? 5 cm"
+      ]
+    },
+    "expected": [
+      "var-003"
+    ]
+  },
+  {
+    "id": "var-003-008-018",
+    "question": {
+      "type": "S",
+      "question": "Quelle est la capitale de la France ?",
+      "answer": "Paris",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "Paris",
+        "la capitale"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "var-003-008-019",
+    "question": {
+      "type": "S",
+      "question": "Quel animal possède une longue trompe ?",
+      "answer": "éléphant",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "éléphant",
+        "un éléphant"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "var-003-008-020",
+    "question": {
+      "type": "S",
+      "question": "Calcule 2 + 3.",
+      "answer": "5",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "5",
+        "cinq"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "var-004-008-021",
+    "question": {
+      "type": "S",
+      "question": "Quelle est la capitale de la France ?",
+      "answer": "Paris",
+      "explanation": "x",
+      "matiere": "geographie",
+      "declaree": "geographie",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "Paris",
+        "à compléter"
+      ]
+    },
+    "expected": [
+      "var-004"
+    ]
+  },
+  {
+    "id": "var-004-008-022",
+    "question": {
+      "type": "S",
+      "question": "Quelle est la capitale de la France ?",
+      "answer": "Paris",
+      "explanation": "x",
+      "matiere": "geographie",
+      "declaree": "geographie",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "Paris",
+        "réponse à inventer"
+      ]
+    },
+    "expected": [
+      "var-004"
+    ]
+  },
+  {
+    "id": "var-004-008-023",
+    "question": {
+      "type": "S",
+      "question": "Quelle est la capitale de la France ?",
+      "answer": "Paris",
+      "explanation": "x",
+      "matiere": "geographie",
+      "declaree": "geographie",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "Paris",
+        ""
+      ]
+    },
+    "expected": [
+      "var-004"
+    ]
+  },
+  {
+    "id": "var-004-008-024",
+    "question": {
+      "type": "S",
+      "question": "Quelle est la capitale de la France ?",
+      "answer": "Paris",
+      "explanation": "x",
+      "matiere": "geographie",
+      "declaree": "geographie",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "Paris",
+        "je ne sais pas"
+      ]
+    },
+    "expected": [
+      "var-004"
+    ]
+  },
+  {
+    "id": "var-004-008-025",
+    "question": {
+      "type": "S",
+      "question": "Quelle est la capitale de la France ?",
+      "answer": "Paris",
+      "explanation": "x",
+      "matiere": "geographie",
+      "declaree": "geographie",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "Paris",
+        "paris"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "var-004-008-026",
+    "question": {
+      "type": "S",
+      "question": "Quelle est la capitale de la France ?",
+      "answer": "Je ne sais pas",
+      "explanation": "x",
+      "matiere": "anglais",
+      "declaree": "anglais",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "Je ne sais pas",
+        "Je l’ignore"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "var-004-008-027",
+    "question": {
+      "type": "S",
+      "question": "Quelle est la capitale de la France ?",
+      "answer": "Paris",
+      "explanation": "x",
+      "matiere": "geographie",
+      "declaree": "geographie",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "Paris",
+        "Ville lumière"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "num-001-008-028",
+    "question": {
+      "type": "N",
+      "question": "Calcule 4 + 4.",
+      "answer": "8",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "numeric": true,
+      "form": "value",
+      "tolerance": "-0,1"
+    },
+    "expected": [
+      "num-001"
+    ]
+  },
+  {
+    "id": "num-001-008-029",
+    "question": {
+      "type": "N",
+      "question": "Calcule 4 + 4.",
+      "answer": "6",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "numeric": true,
+      "form": "value",
+      "tolerance": "-1"
+    },
+    "expected": [
+      "num-001"
+    ]
+  },
+  {
+    "id": "num-001-008-030",
+    "question": {
+      "type": "N",
+      "question": "Calcule 4 + 4.",
+      "answer": "2",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "numeric": true,
+      "form": "value",
+      "tolerance": "-0,01"
+    },
+    "expected": [
+      "num-001"
+    ]
+  },
+  {
+    "id": "num-001-008-031",
+    "question": {
+      "type": "N",
+      "question": "Calcule 4 + 4.",
+      "answer": "8",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "numeric": true,
+      "form": "value",
+      "tolerance": "0"
+    },
+    "expected": []
+  },
+  {
+    "id": "num-001-008-032",
+    "question": {
+      "type": "N",
+      "question": "Calcule 4 + 4.",
+      "answer": "8",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "numeric": true,
+      "form": "value",
+      "tolerance": "0,1"
+    },
+    "expected": []
+  },
+  {
+    "id": "num-001-008-033",
+    "question": {
+      "type": "N",
+      "question": "Calcule 4 + 4.",
+      "answer": "8",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "numeric": true,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "num-002-008-034",
+    "question": {
+      "type": "N",
+      "question": "Calcule 4 + 4.",
+      "answer": "8",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "numeric": true,
+      "form": "value",
+      "tolerance": "8"
+    },
+    "expected": [
+      "num-002"
+    ]
+  },
+  {
+    "id": "num-002-008-035",
+    "question": {
+      "type": "N",
+      "question": "Calcule 4 + 4.",
+      "answer": "8",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "numeric": true,
+      "form": "value",
+      "tolerance": "10"
+    },
+    "expected": [
+      "num-002"
+    ]
+  },
+  {
+    "id": "num-002-008-036",
+    "question": {
+      "type": "N",
+      "question": "Calcule 4 + 4.",
+      "answer": "-3",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "numeric": true,
+      "form": "value",
+      "tolerance": "3"
+    },
+    "expected": [
+      "num-002"
+    ]
+  },
+  {
+    "id": "num-002-008-037",
+    "question": {
+      "type": "N",
+      "question": "Calcule 4 + 4.",
+      "answer": "8",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "numeric": true,
+      "form": "value",
+      "tolerance": "0"
+    },
+    "expected": []
+  },
+  {
+    "id": "num-002-008-038",
+    "question": {
+      "type": "N",
+      "question": "Calcule 4 + 4.",
+      "answer": "8",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "numeric": true,
+      "form": "value",
+      "tolerance": "7"
+    },
+    "expected": []
+  },
+  {
+    "id": "num-002-008-039",
+    "question": {
+      "type": "N",
+      "question": "Calcule 4 + 4.",
+      "answer": "0",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "numeric": true,
+      "form": "value",
+      "tolerance": "0"
+    },
+    "expected": []
+  },
+  {
+    "id": "num-002-008-040",
+    "question": {
+      "type": "N",
+      "question": "Calcule 4 + 4.",
+      "answer": "8",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "numeric": true,
+      "form": "value",
+      "tolerance": "inconnue"
+    },
+    "expected": []
+  },
+  {
+    "id": "num-003-008-041",
+    "question": {
+      "type": "N",
+      "question": "Combien de côtés a un carré ?",
+      "answer": "4",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "numeric": true,
+      "form": "value",
+      "tolerance": "0,1"
+    },
+    "expected": [
+      "num-003"
+    ]
+  },
+  {
+    "id": "num-003-008-042",
+    "question": {
+      "type": "N",
+      "question": "Combien de pattes a une araignée ?",
+      "answer": "8",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "numeric": true,
+      "form": "value",
+      "tolerance": "0,1"
+    },
+    "expected": [
+      "num-003"
+    ]
+  },
+  {
+    "id": "num-003-008-043",
+    "question": {
+      "type": "N",
+      "question": "Combien de sommets a un cube ?",
+      "answer": "8",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "numeric": true,
+      "form": "value",
+      "tolerance": "0,1"
+    },
+    "expected": [
+      "num-003"
+    ]
+  },
+  {
+    "id": "num-003-008-044",
+    "question": {
+      "type": "N",
+      "question": "Combien de côtés a un carré ?",
+      "answer": "4",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "numeric": true,
+      "form": "value",
+      "tolerance": "0"
+    },
+    "expected": []
+  },
+  {
+    "id": "num-003-008-045",
+    "question": {
+      "type": "N",
+      "question": "Quelle longueur mesure le segment ?",
+      "answer": "4",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "numeric": true,
+      "form": "value",
+      "tolerance": "0,1"
+    },
+    "expected": []
+  },
+  {
+    "id": "num-003-008-046",
+    "question": {
+      "type": "N",
+      "question": "Combien de côtés a un carré ?",
+      "answer": "4",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "numeric": true,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "num-003-008-047",
+    "question": {
+      "type": "N",
+      "question": "Combien de côtés a un carré ?",
+      "answer": "4",
+      "explanation": "x",
+      "matiere": "anglais",
+      "declaree": "anglais",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "numeric": true,
+      "form": "value",
+      "tolerance": "0,1"
+    },
+    "expected": []
+  },
+  {
+    "id": "num-004-008-048",
+    "question": {
+      "type": "N",
+      "question": "Quelle masse mesure la balance ?",
+      "answer": "4",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "numeric": true,
+      "form": "value",
+      "tolerance": "0",
+      "unit": "L"
+    },
+    "expected": [
+      "num-004"
+    ]
+  },
+  {
+    "id": "num-004-008-049",
+    "question": {
+      "type": "N",
+      "question": "Quelle longueur mesure le segment ?",
+      "answer": "4",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "numeric": true,
+      "form": "value",
+      "tolerance": "0",
+      "unit": "kg"
+    },
+    "expected": [
+      "num-004"
+    ]
+  },
+  {
+    "id": "num-004-008-050",
+    "question": {
+      "type": "N",
+      "question": "Quelle durée indique le chronomètre ?",
+      "answer": "4",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "numeric": true,
+      "form": "value",
+      "tolerance": "0",
+      "unit": "cm"
+    },
+    "expected": [
+      "num-004"
+    ]
+  },
+  {
+    "id": "num-004-008-051",
+    "question": {
+      "type": "N",
+      "question": "Quelle masse mesure la balance ?",
+      "answer": "4",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "numeric": true,
+      "form": "value",
+      "tolerance": "0",
+      "unit": "kg"
+    },
+    "expected": []
+  },
+  {
+    "id": "num-004-008-052",
+    "question": {
+      "type": "N",
+      "question": "Quelle masse volumique caractérise ce matériau ?",
+      "answer": "4",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "numeric": true,
+      "form": "value",
+      "tolerance": "0",
+      "unit": "L"
+    },
+    "expected": []
+  },
+  {
+    "id": "num-004-008-053",
+    "question": {
+      "type": "N",
+      "question": "Quelle masse d’eau contient ce volume ?",
+      "answer": "4",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "numeric": true,
+      "form": "value",
+      "tolerance": "0",
+      "unit": "L"
+    },
+    "expected": []
+  },
+  {
+    "id": "num-004-008-054",
+    "question": {
+      "type": "N",
+      "question": "Quelle masse mesure la balance ?",
+      "answer": "4",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "numeric": true,
+      "form": "value",
+      "tolerance": "0",
+      "unit": "KG"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-011-008-055",
+    "question": {
+      "type": "S",
+      "question": "Calcule 3 + 5.",
+      "answer": "8",
+      "explanation": "Le résultat est 9.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "8",
+        "8,0"
+      ]
+    },
+    "expected": [
+      "exp-011"
+    ]
+  },
+  {
+    "id": "exp-011-008-056",
+    "question": {
+      "type": "S",
+      "question": "Combien vaut 1 ÷ 2 ?",
+      "answer": "0,5",
+      "explanation": "La réponse est 0,7.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "0,5",
+        "1/2"
+      ]
+    },
+    "expected": [
+      "exp-011"
+    ]
+  },
+  {
+    "id": "exp-011-008-057",
+    "question": {
+      "type": "S",
+      "question": "Calcule 4 + 5.",
+      "answer": "9",
+      "explanation": "La valeur est 10.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "9"
+      ]
+    },
+    "expected": [
+      "exp-011"
+    ]
+  },
+  {
+    "id": "exp-011-008-058",
+    "question": {
+      "type": "S",
+      "question": "Calcule 3 + 5.",
+      "answer": "8",
+      "explanation": "Le résultat est 8.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "8",
+        "8,0"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-011-008-059",
+    "question": {
+      "type": "S",
+      "question": "Calcule 3 + 5.",
+      "answer": "1/2",
+      "explanation": "Le résultat est 0,5.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "1/2",
+        "50 %"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-011-008-060",
+    "question": {
+      "type": "S",
+      "question": "Calcule 3 + 5.",
+      "answer": "8",
+      "explanation": "Le résultat est 9.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "8",
+        "huit"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-011-008-061",
+    "question": {
+      "type": "S",
+      "question": "Calcule 3 + 5.",
+      "answer": "8",
+      "explanation": "Ce n’est pas 9 mais 8.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "8",
+        "8,0"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-011-008-062",
+    "question": {
+      "type": "N",
+      "question": "Calcule 3 + 5.",
+      "answer": "8",
+      "explanation": "Le résultat est 8,2.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "numeric": true,
+      "form": "value",
+      "tolerance": "0,1"
+    },
+    "expected": [
+      "exp-011"
+    ]
+  },
+  {
+    "id": "exp-011-008-063",
+    "question": {
+      "type": "N",
+      "question": "Calcule 3 + 5.",
+      "answer": "8",
+      "explanation": "Le résultat est 8,1.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "numeric": true,
+      "form": "value",
+      "tolerance": "0,1"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-011-008-064",
+    "question": {
+      "type": "N",
+      "question": "Calcule 3 + 5.",
+      "answer": "8",
+      "explanation": "Le résultat est 7,9.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "numeric": true,
+      "form": "value",
+      "tolerance": "0,1"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-011-008-065",
+    "question": {
+      "type": "N",
+      "question": "Calcule 3 + 5.",
+      "answer": "8",
+      "explanation": "Le résultat est 8,2.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "numeric": true,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-011-008-066",
+    "question": {
+      "type": "N",
+      "question": "Calcule 3 + 5.",
+      "answer": "8",
+      "explanation": "Le résultat est 8,001.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "numeric": true,
+      "form": "value",
+      "tolerance": "0"
+    },
+    "expected": [
+      "exp-011"
+    ]
+  },
+  {
+    "id": "exp-012-008-067",
+    "question": {
+      "type": "S",
+      "question": "Quelle longueur mesure le segment ?",
+      "answer": "1 m",
+      "explanation": "Le résultat est 2 m.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "1 m",
+        "100 cm"
+      ]
+    },
+    "expected": [
+      "exp-012"
+    ]
+  },
+  {
+    "id": "exp-012-008-068",
+    "question": {
+      "type": "S",
+      "question": "Quelle masse mesure la balance ?",
+      "answer": "1 kg",
+      "explanation": "La réponse est 2 kg.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "1 kg",
+        "1000 g"
+      ]
+    },
+    "expected": [
+      "exp-012"
+    ]
+  },
+  {
+    "id": "exp-012-008-069",
+    "question": {
+      "type": "S",
+      "question": "Quelle contenance mesure le récipient ?",
+      "answer": "1 L",
+      "explanation": "La valeur est 2 L.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "1 L",
+        "1 dm³"
+      ]
+    },
+    "expected": [
+      "exp-012"
+    ]
+  },
+  {
+    "id": "exp-012-008-070",
+    "question": {
+      "type": "S",
+      "question": "Quelle longueur mesure le segment ?",
+      "answer": "1 m",
+      "explanation": "Le résultat est 100 cm.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "1 m",
+        "100 cm"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-012-008-071",
+    "question": {
+      "type": "S",
+      "question": "Quelle longueur mesure le segment ?",
+      "answer": "1 m",
+      "explanation": "Le résultat est 1 m.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "1 m",
+        "100 cm"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-012-008-072",
+    "question": {
+      "type": "S",
+      "question": "Quelle longueur mesure le segment ?",
+      "answer": "1 m",
+      "explanation": "Le résultat est 2 m.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "1 m",
+        "un mètre"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-012-008-073",
+    "question": {
+      "type": "S",
+      "question": "Quelle longueur mesure le segment ?",
+      "answer": "1 m",
+      "explanation": "Le résultat est 100 CM.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "1 m",
+        "100 cm"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-012-008-074",
+    "question": {
+      "type": "N",
+      "question": "Quelle longueur mesure le segment ?",
+      "answer": "1",
+      "explanation": "Le résultat est 120 cm.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "numeric": true,
+      "form": "value",
+      "tolerance": "0,1",
+      "unit": "m"
+    },
+    "expected": [
+      "exp-012"
+    ]
+  },
+  {
+    "id": "exp-012-008-075",
+    "question": {
+      "type": "N",
+      "question": "Quelle longueur mesure le segment ?",
+      "answer": "1",
+      "explanation": "Le résultat est 110 cm.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "numeric": true,
+      "form": "value",
+      "tolerance": "0,1",
+      "unit": "m"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-012-008-076",
+    "question": {
+      "type": "N",
+      "question": "Quelle longueur mesure le segment ?",
+      "answer": "1",
+      "explanation": "Le résultat est 90 cm.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "numeric": true,
+      "form": "value",
+      "tolerance": "0,1",
+      "unit": "m"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-012-008-077",
+    "question": {
+      "type": "N",
+      "question": "Quelle longueur mesure le segment ?",
+      "answer": "1",
+      "explanation": "Le résultat est 101 cm.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "numeric": true,
+      "form": "value",
+      "tolerance": "0",
+      "unit": "m"
+    },
+    "expected": [
+      "exp-012"
+    ]
+  },
+  {
+    "id": "var-003-008-078",
+    "question": {
+      "type": "S",
+      "question": "Recopie intégralement cette question.",
+      "answer": "Recopie intégralement cette question.",
+      "explanation": "x",
+      "matiere": "francais",
+      "declaree": "francais",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "Recopie intégralement cette question."
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "var-001-008-079",
+    "question": {
+      "type": "S",
+      "question": "Combien de nombres pairs peux-tu citer ?",
+      "answer": "2",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "2",
+        "4"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-010-095",
+    "question": {
+      "type": "Q",
+      "question": "Quelle masse correspond à la mesure ?",
+      "answer": "1 L",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "1 L",
+        "1000 mL",
+        "2 L"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": [
+      "exp-010"
+    ]
+  },
+  {
+    "id": "exp-010-096",
+    "question": {
+      "type": "Q",
+      "question": "Quelle longueur mesure le segment ?",
+      "answer": "4 kg",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "4 kg",
+        "3 kg",
+        "5 kg"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": [
+      "exp-010"
+    ]
+  },
+  {
+    "id": "exp-010-097",
+    "question": {
+      "type": "Q",
+      "question": "Quelle aire mesure le carré ?",
+      "answer": "8 cm³",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "8 cm³",
+        "6 cm³",
+        "10 cm³"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": [
+      "exp-010"
+    ]
+  },
+  {
+    "id": "exp-010-098",
+    "question": {
+      "type": "Q",
+      "question": "Quel volume contient le récipient ?",
+      "answer": "2 m²",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "2 m²",
+        "3 m²",
+        "4 m²"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": [
+      "exp-010"
+    ]
+  },
+  {
+    "id": "exp-010-099",
+    "question": {
+      "type": "Q",
+      "question": "Quelle durée faut-il pour terminer ?",
+      "answer": "1 m",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "1 m",
+        "2 m",
+        "3 m"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": [
+      "exp-010"
+    ]
+  },
+  {
+    "id": "exp-010-100",
+    "question": {
+      "type": "Q",
+      "question": "Quelle masse correspond à la mesure ?",
+      "answer": "1 kg",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "1 kg",
+        "1000 mL",
+        "2 L"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-010-101",
+    "question": {
+      "type": "Q",
+      "question": "Quelle masse correspond à la mesure ?",
+      "answer": "1 L",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "1 L",
+        "1000 mL",
+        "Je ne sais pas"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-010-102",
+    "question": {
+      "type": "Q",
+      "question": "Quelle contenance mesure le récipient ?",
+      "answer": "1 L",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "1 L",
+        "1 dm³",
+        "2 L"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-010-103",
+    "question": {
+      "type": "Q",
+      "question": "Quelle masse volumique caractérise ce matériau ?",
+      "answer": "1 kg",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "1 kg",
+        "2 kg",
+        "3 kg"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-010-104",
+    "question": {
+      "type": "Q",
+      "question": "Quelle longueur mesure le segment ?",
+      "answer": "4 T",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "4 T",
+        "3 kg",
+        "5 kg"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-010-105",
+    "question": {
+      "type": "Q",
+      "question": "Quelle longueur mesure le segment ?",
+      "answer": "4 cm",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "4 cm",
+        "3 cm",
+        "5 cm"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-010-115",
+    "question": {
+      "type": "Q",
+      "question": "Quelle masse correspond à la mesure ?",
+      "answer": "1 L",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": true,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "1 L",
+        "1000 mL",
+        "2 L"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-010-008-092",
+    "question": {
+      "type": "Q",
+      "question": "Quelle masse mesure la balance ?",
+      "answer": "1 L",
+      "explanation": "x",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "1 L",
+        "2 L",
+        "3 L"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": [
+      "exp-010"
+    ]
+  },
+  {
+    "id": "exp-010-008-093",
+    "question": {
+      "type": "Q",
+      "question": "Quelle longueur mesure le fil ?",
+      "answer": "2 kg",
+      "explanation": "x",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "2 kg",
+        "3 kg",
+        "4 kg"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": [
+      "exp-010"
+    ]
+  },
+  {
+    "id": "exp-010-008-094",
+    "question": {
+      "type": "Q",
+      "question": "Quelle durée indique le chronomètre ?",
+      "answer": "2 m",
+      "explanation": "x",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "2 m",
+        "3 m",
+        "4 m"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": [
+      "exp-010"
+    ]
+  },
+  {
+    "id": "exp-010-008-095",
+    "question": {
+      "type": "Q",
+      "question": "Quelle aire mesure la plaque ?",
+      "answer": "2 cm³",
+      "explanation": "x",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "2 cm³",
+        "3 cm³",
+        "4 cm³"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": [
+      "exp-010"
+    ]
+  },
+  {
+    "id": "exp-010-008-096",
+    "question": {
+      "type": "Q",
+      "question": "Quel volume contient le récipient ?",
+      "answer": "2 cm²",
+      "explanation": "x",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "2 cm²",
+        "3 cm²",
+        "4 cm²"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": [
+      "exp-010"
+    ]
+  },
+  {
+    "id": "exp-010-008-097",
+    "question": {
+      "type": "Q",
+      "question": "Quelle contenance mesure le récipient ?",
+      "answer": "1 kg",
+      "explanation": "x",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "1 kg",
+        "2 kg",
+        "3 kg"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": [
+      "exp-010"
+    ]
+  },
+  {
+    "id": "exp-010-008-098",
+    "question": {
+      "type": "Q",
+      "question": "Quelle masse volumique caractérise ce matériau ?",
+      "answer": "1 L",
+      "explanation": "x",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "1 L",
+        "2 L",
+        "3 L"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-010-008-099",
+    "question": {
+      "type": "Q",
+      "question": "Quelle masse d’eau à 20 °C correspond à 1 L ?",
+      "answer": "1 L",
+      "explanation": "x",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "1 L",
+        "2 L",
+        "3 L"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-010-008-100",
+    "question": {
+      "type": "Q",
+      "question": "Quelle masse correspond à ce volume de liquide ?",
+      "answer": "1 L",
+      "explanation": "x",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "1 L",
+        "2 L",
+        "3 L"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-010-008-101",
+    "question": {
+      "type": "Q",
+      "question": "Quelle masse molaire caractérise ce composé ?",
+      "answer": "1 L",
+      "explanation": "x",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "1 L",
+        "2 L",
+        "3 L"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-010-008-102",
+    "question": {
+      "type": "Q",
+      "question": "Quelle masse correspond au poids mesuré ?",
+      "answer": "1 L",
+      "explanation": "x",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "1 L",
+        "2 L",
+        "3 L"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-010-008-103",
+    "question": {
+      "type": "Q",
+      "question": "Quelle durée faut-il pour convertir la puissance en énergie ?",
+      "answer": "1 kg",
+      "explanation": "x",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "1 kg",
+        "2 kg",
+        "3 kg"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-010-008-104",
+    "question": {
+      "type": "Q",
+      "question": "Quelle masse ne correspond pas à la mesure ?",
+      "answer": "1 L",
+      "explanation": "x",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "1 L",
+        "2 L",
+        "3 L"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-010-008-105",
+    "question": {
+      "type": "Q",
+      "question": "Quelle unité de masse faut-il choisir ?",
+      "answer": "1 L",
+      "explanation": "x",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "1 L",
+        "2 L",
+        "3 L"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-010-008-106",
+    "question": {
+      "type": "Q",
+      "question": "Quelle masse mesure la balance ?",
+      "answer": "1 L",
+      "explanation": "x",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "1 L",
+        "2 kg",
+        "3 L"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-010-008-107",
+    "question": {
+      "type": "Q",
+      "question": "Quelle masse mesure la balance ?",
+      "answer": "1 L",
+      "explanation": "x",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "1 L",
+        "2 L",
+        "inconnue"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-010-008-108",
+    "question": {
+      "type": "Q",
+      "question": "Quelle masse par litre contient ce mélange ?",
+      "answer": "1 L",
+      "explanation": "x",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "1 L",
+        "2 L",
+        "3 L"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-010-008-109",
+    "question": {
+      "type": "Q",
+      "question": "Quelle concentration caractérise cette solution ?",
+      "answer": "1 L",
+      "explanation": "x",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "1 L",
+        "2 L",
+        "3 L"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-010-008-110",
+    "question": {
+      "type": "Q",
+      "question": "Quelle vitesse mesure le capteur ?",
+      "answer": "1 L",
+      "explanation": "x",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "1 L",
+        "2 L",
+        "3 L"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-010-008-111",
+    "question": {
+      "type": "Q",
+      "question": "Quelle masse indique ce débit ?",
+      "answer": "1 L",
+      "explanation": "x",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "1 L",
+        "2 L",
+        "3 L"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-010-008-112",
+    "question": {
+      "type": "Q",
+      "question": "Quelle masse mesure la balance ?",
+      "answer": "1 L",
+      "explanation": "x",
+      "matiere": "physique-chimie",
+      "declaree": "physique-chimie",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "1 L",
+        "2 L",
+        "3 L"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": [
+      "exp-010"
+    ]
+  },
+  {
+    "id": "exp-010-008-113",
+    "question": {
+      "type": "Q",
+      "question": "Quelle masse mesure la balance ?",
+      "answer": "1 L",
+      "explanation": "x",
+      "matiere": "anglais",
+      "declaree": "anglais",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "1 L",
+        "2 L",
+        "3 L"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": []
+  }
+]
