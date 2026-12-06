@@ -29,7 +29,7 @@ Complète `CLAUDE.md` (architecture et conventions détaillées). Ici : l'état,
 
 ## En attente / à trancher
 - SQLQ : **affichage des constats** au parent (oui / non / comment) ; sort de **typ-006** (bruyant, environ 13 % des questions).
-- SQLQ lot 005 (dictionnaire sémantique, 12 règles sem-*) : validé et fusionné (PR #25). Lot 006 (distracteurs, 8 règles dis-*) validé et fusionné (PR #26) ; à trancher encore : distracteurs proposés depuis les confusions SQKE (étude dans RETOUR-CLAUDE-SQLQ-006.md). Ensuite lot 007 (cohérence des explications), demande `connaissances/sqlq/DEMANDE-SQLQ-007.md`.
+- SQLQ lot 005 (dictionnaire sémantique, 12 règles sem-*) : validé et fusionné (PR #25). Lot 006 v1.0 fusionné (PR #26), remplacé par la v1.1 (22 règles dis-*) en PR, en attente de Yan ; à trancher encore : distracteurs proposés depuis les confusions SQKE (étude dans RETOUR-CLAUDE-SQLQ-006.md). Ensuite lot 007 (cohérence des explications), demande `connaissances/sqlq/DEMANDE-SQLQ-007.md`.
 - SQKE : politique `fraction` du contrat v1.1 (accepter 1/2 pour 0,5 ?) non tranchée.
 - SQKE (bilan, non lancées) : verser les sondes de recette (`/tmp/q3..q15.txt`, hors dépôt) dans le dépôt, `referentiel.js` partagé, contrat v1.1.
 - Fiabilité : « J'avais juste » (réponse de l'enfant ajoutée aux réponses acceptées après accord du parent).

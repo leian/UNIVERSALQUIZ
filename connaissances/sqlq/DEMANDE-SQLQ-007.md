@@ -13,4 +13,6 @@ Juger l'**explication** (`p.explanation`, dernier champ des lignes Q, V, S, N) p
 ## À fournir
 - `regles-007.json`, `tests-structures-007.json` (≥ 6 cas par règle, dont des pièges : négations, « ce n'est pas Lyon mais Paris », explications qui citent volontairement les mauvais choix pour les réfuter), `corpus-007.json` au format en lignes, `A-REPRENDRE.md` avec l'implémentation de référence.
 - Préciser les recouvrements avec coh-008, `pq` (explication d'un mauvais choix `faux~pourquoi`, à exclure de l'analyse) et les D/R (explications fabriquées).
-- Une seule analyse par question, réutilisant `sqlqRationnel_` et le dictionnaire du lot 005.
+- Une seule analyse par question, réutilisant `sqlqRationnel_`, le dictionnaire du lot 005 et la table d'unités `SQLQ_U6_` du lot 006 (conversions exactes).
+- Piste relevée au lot 006 : dimension demandée par la question (« Quelle masse… ») différente de celle de tous les choix (litres) ; à couvrir ici ou au lot suivant.
+- Dépôt : dossier `echanges/sqlq/SQLQ-007-v1.0/` sur une branche + PR (mode d'emploi `echanges/README.md`).

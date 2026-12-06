@@ -1,5 +1,5 @@
 {
-  "description": "Corpus SQLQ-006 ; attendus limités à dis-* ; D/R à vérifier après génération effective.",
+  "description": "Corpus SQLQ-006 v1.1 ; attendus limités à dis-* ; contrôles antérieurs séparés. D/R à vérifier après génération effective. Les anomalies de cohérence factuelle sont hors périmètre.",
   "cas": [
     {
       "id": "dis-001-01",
@@ -12,7 +12,7 @@
     {
       "id": "dis-001-02",
       "matiere": "geographie",
-      "ligne": "Q|Quelle ville est la capitale du Japon ?|Tokyo|Canada|Rome|Vérifie les propositions.",
+      "ligne": "Q|Quelle ville est la capitale du Portugal ?|Lisbonne|Canada|Rome|Vérifie les propositions.",
       "attendu": [
         "dis-001"
       ]
@@ -443,6 +443,639 @@
       "id": "c006-18",
       "matiere": "francais",
       "ligne": "Q|Quel est le contraire de « grand » ?|petit|haut|long|Le contraire est petit.",
+      "attendu": []
+    },
+    {
+      "id": "dis-009-v11-001",
+      "matiere": "maths",
+      "ligne": "Q|Combien vaut le double de 6 ?|12|Paris|14|Vérifie les propositions.",
+      "attendu": [
+        "dis-009"
+      ]
+    },
+    {
+      "id": "dis-009-v11-002",
+      "matiere": "maths",
+      "ligne": "Q|Quel nombre suit 8 ?|neuf|Chêne|dix|Vérifie les propositions.",
+      "attendu": [
+        "dis-009"
+      ]
+    },
+    {
+      "id": "dis-009-v11-003",
+      "matiere": "maths",
+      "ligne": "Q|Combien font 2 + 3 ?|cinq|Girafe|six|Vérifie les propositions.",
+      "attendu": [
+        "dis-009"
+      ]
+    },
+    {
+      "id": "dis-009-v11-004",
+      "matiere": "maths",
+      "ligne": "Q|Combien vaut 7 + 2 ?|neuf|dix|huit|Vérifie les propositions.",
+      "attendu": []
+    },
+    {
+      "id": "dis-009-v11-005",
+      "matiere": "maths",
+      "ligne": "Q|Combien vaut 3 + 4 ?|7|XYZ|8|Vérifie les propositions.",
+      "attendu": []
+    },
+    {
+      "id": "dis-009-v11-006",
+      "matiere": "maths",
+      "ligne": "Q|Quelle ville est en France ?|Paris|Lyon|Nice|Vérifie les propositions.",
+      "attendu": []
+    },
+    {
+      "id": "dis-010-v11-007",
+      "matiere": "maths",
+      "ligne": "Q|Quelle unité de masse convient ?|kg|Paris|g|Vérifie les propositions.",
+      "attendu": [
+        "dis-010"
+      ]
+    },
+    {
+      "id": "dis-010-v11-008",
+      "matiere": "maths",
+      "ligne": "Q|Quelle unité de longueur convient ?|m|France|cm|Vérifie les propositions.",
+      "attendu": [
+        "dis-010"
+      ]
+    },
+    {
+      "id": "dis-010-v11-009",
+      "matiere": "maths",
+      "ligne": "Q|Quelle unité de durée convient ?|s|Rome|min|Vérifie les propositions.",
+      "attendu": [
+        "dis-010"
+      ]
+    },
+    {
+      "id": "dis-010-v11-010",
+      "matiere": "maths",
+      "ligne": "Q|Quelle unité de masse convient ?|kg|T|g|Vérifie les propositions.",
+      "attendu": []
+    },
+    {
+      "id": "dis-010-v11-011",
+      "matiere": "maths",
+      "ligne": "Q|Quelle unité de longueur convient ?|m|lieue|cm|Vérifie les propositions.",
+      "attendu": []
+    },
+    {
+      "id": "dis-010-v11-012",
+      "matiere": "maths",
+      "ligne": "Q|Quelle unité de contenance convient ?|L|dm³|mL|Vérifie les propositions.",
+      "attendu": []
+    },
+    {
+      "id": "dis-011-v11-016",
+      "matiere": "sciences",
+      "ligne": "Q|Quel animal possède une trompe ?|éléphant|girafe|dauphin|Vérifie les propositions.",
+      "attendu": []
+    },
+    {
+      "id": "dis-012-v11-019",
+      "matiere": "sciences",
+      "ligne": "Q|Quel animal possède une trompe ?|éléphant|Je ne sais pas|girafe|Vérifie les propositions.",
+      "attendu": [
+        "dis-012"
+      ]
+    },
+    {
+      "id": "dis-012-v11-020",
+      "matiere": "maths",
+      "ligne": "Q|Combien vaut 3 + 4 ?|7|Je ne sais pas.|8|Vérifie les propositions.",
+      "attendu": [
+        "dis-012"
+      ]
+    },
+    {
+      "id": "dis-012-v11-021",
+      "matiere": "geographie",
+      "ligne": "Q|Quel pays a Rome pour capitale ?|Italie|je ne sais pas|France|Vérifie les propositions.",
+      "attendu": [
+        "dis-012"
+      ]
+    },
+    {
+      "id": "dis-012-v11-022",
+      "matiere": "anglais",
+      "ligne": "Q|What does this mean?|Oui|Je ne sais pas|Non|Vérifie les propositions.",
+      "attendu": []
+    },
+    {
+      "id": "dis-012-v11-023",
+      "matiere": "sciences",
+      "ligne": "Q|Quel animal possède une trompe ?|éléphant|Je ne connais pas cet animal|girafe|Vérifie les propositions.",
+      "attendu": []
+    },
+    {
+      "id": "dis-013-v11-025",
+      "matiere": "sciences",
+      "ligne": "Q|Quel instrument sert à observer des objets microscopiques ?|instrument optique|appareil sonore|objet mécanique|Vérifie les propositions.",
+      "attendu": [
+        "dis-013"
+      ]
+    },
+    {
+      "id": "dis-013-v11-026",
+      "matiere": "geographie",
+      "ligne": "Q|Quelle région possède une façade maritime ?|région littorale|zone montagneuse|territoire désertique|Vérifie les propositions.",
+      "attendu": [
+        "dis-013"
+      ]
+    },
+    {
+      "id": "dis-013-v11-027",
+      "matiere": "histoire",
+      "ligne": "Q|Quel événement met fin à cette guerre mondiale ?|armistice de la guerre mondiale|signature du traité|déclaration officielle|Vérifie les propositions.",
+      "attendu": [
+        "dis-013"
+      ]
+    },
+    {
+      "id": "dis-013-v11-028",
+      "matiere": "sciences",
+      "ligne": "Q|Quel instrument sert à grossir les objets ?|instrument optique|instrument sonore|instrument mécanique|Vérifie les propositions.",
+      "attendu": []
+    },
+    {
+      "id": "dis-013-v11-029",
+      "matiere": "sciences",
+      "ligne": "Q|Quel instrument sert à grossir les objets ?|loupe|microscope|jumelles|Vérifie les propositions.",
+      "attendu": []
+    },
+    {
+      "id": "dis-013-v11-030",
+      "matiere": "sciences",
+      "ligne": "Q|Quel instrument sert à grossir les objets « proches » ?|instrument optique|appareil sonore|objet mécanique|Vérifie les propositions.",
+      "attendu": []
+    },
+    {
+      "id": "dis-014-v11-031",
+      "matiere": "sciences",
+      "ligne": "Q|Complète : le dauphin est un …|mammifère|plante|étoile|Vérifie les propositions.",
+      "attendu": [
+        "dis-014"
+      ]
+    },
+    {
+      "id": "dis-014-v11-032",
+      "matiere": "sciences",
+      "ligne": "Q|Complète : Mars est une …|planète|cube|animal|Vérifie les propositions.",
+      "attendu": [
+        "dis-014"
+      ]
+    },
+    {
+      "id": "dis-014-v11-033",
+      "matiere": "sciences",
+      "ligne": "Q|Complète la phrase : une tulipe est une …|fleur|organe|insecte|Vérifie les propositions.",
+      "attendu": [
+        "dis-014"
+      ]
+    },
+    {
+      "id": "dis-014-v11-034",
+      "matiere": "sciences",
+      "ligne": "Q|Complète : le dauphin est un …|mammifère|poisson|oiseau|Vérifie les propositions.",
+      "attendu": []
+    },
+    {
+      "id": "dis-014-v11-035",
+      "matiere": "sciences",
+      "ligne": "Q|Complète : le dauphin est un …|mammifère|plante|XYZ|Vérifie les propositions.",
+      "attendu": []
+    },
+    {
+      "id": "dis-014-v11-036",
+      "matiere": "francais",
+      "ligne": "Q|Complète : le dauphin est un …|mammifère|plante|étoile|Vérifie les propositions.",
+      "attendu": []
+    },
+    {
+      "id": "dis-015-v11-037",
+      "matiere": "maths",
+      "ligne": "Q|Calcule la longueur et indique l’unité.|5 cm|4|6|Vérifie les propositions.",
+      "attendu": [
+        "dis-015"
+      ]
+    },
+    {
+      "id": "dis-015-v11-038",
+      "matiere": "maths",
+      "ligne": "Q|Donne la masse avec son unité.|2 kg|3|4|Vérifie les propositions.",
+      "attendu": [
+        "dis-015"
+      ]
+    },
+    {
+      "id": "dis-015-v11-039",
+      "matiere": "maths",
+      "ligne": "Q|Calcule la durée avec l’unité.|5 min|2|3|Vérifie les propositions.",
+      "attendu": [
+        "dis-015"
+      ]
+    },
+    {
+      "id": "dis-015-v11-040",
+      "matiere": "maths",
+      "ligne": "Q|Calcule la longueur.|5 cm|4|6|Vérifie les propositions.",
+      "attendu": []
+    },
+    {
+      "id": "dis-015-v11-041",
+      "matiere": "maths",
+      "ligne": "Q|Calcule la longueur et indique l’unité.|5 cm|4 cm|6|Vérifie les propositions.",
+      "attendu": []
+    },
+    {
+      "id": "dis-015-v11-042",
+      "matiere": "maths",
+      "ligne": "Q|Calcule la longueur et indique l’unité.|5 CM|4|6|Vérifie les propositions.",
+      "attendu": []
+    },
+    {
+      "id": "dis-016-v11-043",
+      "matiere": "sciences",
+      "ligne": "Q|Quel est le rôle du cœur ?|assurer la circulation du sang|filtrer|digérer|Vérifie les propositions.",
+      "attendu": [
+        "dis-016"
+      ]
+    },
+    {
+      "id": "dis-016-v11-044",
+      "matiere": "geographie",
+      "ligne": "Q|Quel climat se caractérise par des pluies fréquentes ?|un climat humide tout au long de l’année|aride|polaire|Vérifie les propositions.",
+      "attendu": [
+        "dis-013",
+        "dis-016"
+      ]
+    },
+    {
+      "id": "dis-016-v11-045",
+      "matiere": "histoire",
+      "ligne": "Q|Quel événement a marqué cette période ?|la signature d’un traité de paix international|un vote|un débat|Vérifie les propositions.",
+      "attendu": [
+        "dis-016"
+      ]
+    },
+    {
+      "id": "dis-016-v11-046",
+      "matiere": "sciences",
+      "ligne": "Q|Quel organe pompe le sang ?|cœur|foie|rein|Vérifie les propositions.",
+      "attendu": []
+    },
+    {
+      "id": "dis-016-v11-047",
+      "matiere": "sciences",
+      "ligne": "Q|Quelle proposition est correcte ?|la circulation du sang|la respiration pulmonaire|la digestion des aliments|Vérifie les propositions.",
+      "attendu": []
+    },
+    {
+      "id": "dis-016-v11-048",
+      "matiere": "sciences",
+      "ligne": "Q|Quel est le rôle du cœur ?|assurer la circulation du sang|filtrer|digérer|Vérifie les propositions.|img=🗺️",
+      "attendu": []
+    },
+    {
+      "id": "dis-017-v11-049",
+      "matiere": "sciences",
+      "ligne": "Q|Quel phénomène explique le déplacement de l’eau ?|PRESSION HYDROSTATIQUE|traction mécanique|force magnétique|Vérifie les propositions.",
+      "attendu": [
+        "dis-017"
+      ]
+    },
+    {
+      "id": "dis-017-v11-050",
+      "matiere": "geographie",
+      "ligne": "Q|Quel climat caractérise la région ?|CLIMAT OCÉANIQUE|climat tropical|climat polaire|Vérifie les propositions.",
+      "attendu": [
+        "dis-017"
+      ]
+    },
+    {
+      "id": "dis-017-v11-051",
+      "matiere": "histoire",
+      "ligne": "Q|Quel régime est décrit ?|MONARCHIE ABSOLUE|république fédérale|démocratie directe|Vérifie les propositions.",
+      "attendu": [
+        "dis-017"
+      ]
+    },
+    {
+      "id": "dis-017-v11-052",
+      "matiere": "sciences",
+      "ligne": "Q|Quelle molécule transporte l’information ?|ADN|arn|atp|Vérifie les propositions.",
+      "attendu": []
+    },
+    {
+      "id": "dis-017-v11-053",
+      "matiere": "sciences",
+      "ligne": "Q|Quel phénomène est décrit ?|PRESSION HYDROSTATIQUE|TRACTION MÉCANIQUE|FORCE MAGNÉTIQUE|Vérifie les propositions.",
+      "attendu": []
+    },
+    {
+      "id": "dis-017-v11-054",
+      "matiere": "geographie",
+      "ligne": "Q|Quel territoire est indiqué ?|NOUVELLE ZÉLANDE|Australie|Japon|Vérifie les propositions.",
+      "attendu": []
+    },
+    {
+      "id": "dis-018-v11-055",
+      "matiere": "maths",
+      "ligne": "Q|Quelle masse correspond à la pesée ?|1 kg|1000 g|2 kg|Vérifie les propositions.",
+      "attendu": [
+        "dis-018"
+      ]
+    },
+    {
+      "id": "dis-018-v11-056",
+      "matiere": "maths",
+      "ligne": "Q|Quelle longueur correspond à la mesure ?|1 m|100 cm|2 m|Vérifie les propositions.",
+      "attendu": [
+        "dis-018"
+      ]
+    },
+    {
+      "id": "dis-018-v11-057",
+      "matiere": "maths",
+      "ligne": "Q|Quelle contenance correspond à la mesure ?|1 L|1 dm³|2 L|Vérifie les propositions.",
+      "attendu": [
+        "dis-018"
+      ]
+    },
+    {
+      "id": "dis-018-v11-058",
+      "matiere": "maths",
+      "ligne": "Q|Quelle masse correspond à la mesure en kg ?|1 kg|1000 g|2 kg|Vérifie les propositions.",
+      "attendu": []
+    },
+    {
+      "id": "dis-018-v11-059",
+      "matiere": "maths",
+      "ligne": "Q|Quelle longueur correspond à la mesure ?|1 m|100 cm²|2 m|Vérifie les propositions.",
+      "attendu": []
+    },
+    {
+      "id": "dis-018-v11-060",
+      "matiere": "maths",
+      "ligne": "Q|Quelle masse correspond à la mesure ?|1 kg|1000 G|2 kg|Vérifie les propositions.",
+      "attendu": []
+    },
+    {
+      "id": "dis-018-v11-061",
+      "matiere": "maths",
+      "ligne": "Q|Quelle masse correspond à la mesure ?|2 kg|1 kg|1000 g|Vérifie les propositions.",
+      "attendu": [
+        "dis-018"
+      ]
+    },
+    {
+      "id": "dis-018-v11-062",
+      "matiere": "maths",
+      "ligne": "Q|Quelle durée correspond à la mesure ?|1 h|60 min|30 min|Vérifie les propositions.",
+      "attendu": [
+        "dis-018"
+      ]
+    },
+    {
+      "id": "dis-018-v11-063",
+      "matiere": "maths",
+      "ligne": "Q|Quelle aire correspond à la mesure ?|1 m²|10000 cm²|2 m²|Vérifie les propositions.",
+      "attendu": [
+        "dis-018"
+      ]
+    },
+    {
+      "id": "dis-019-v11-064",
+      "matiere": "sciences",
+      "ligne": "Q|Quelle cellule du sang transporte le dioxygène ?|hématie|globule rouge|leucocyte|Vérifie les propositions.",
+      "attendu": [
+        "dis-019"
+      ]
+    },
+    {
+      "id": "dis-019-v11-065",
+      "matiere": "sciences",
+      "ligne": "Q|Quelle cellule du sang participe à la défense ?|leucocyte|globule blanc|hématie|Vérifie les propositions.",
+      "attendu": [
+        "dis-019"
+      ]
+    },
+    {
+      "id": "dis-019-v11-066",
+      "matiere": "sciences",
+      "ligne": "Q|Quelle cellule du sang participe à la défense ?|leucocyte|hématie|globule rouge|Vérifie les propositions.",
+      "attendu": [
+        "dis-019"
+      ]
+    },
+    {
+      "id": "dis-019-v11-067",
+      "matiere": "sciences",
+      "ligne": "Q|Quelle cellule du sang transporte le dioxygène ?|hématie|globule blanc|leucocyte|Vérifie les propositions.",
+      "attendu": [
+        "dis-019"
+      ]
+    },
+    {
+      "id": "dis-019-v11-068",
+      "matiere": "sciences",
+      "ligne": "Q|Quelle cellule du sang transporte le dioxygène ?|hématie|leucocyte|plaquette sanguine|Vérifie les propositions.",
+      "attendu": []
+    },
+    {
+      "id": "dis-019-v11-069",
+      "matiere": "sciences",
+      "ligne": "Q|Quelle cellule transporte le dioxygène ?|hématie|globule rouge|leucocyte|Vérifie les propositions.",
+      "attendu": []
+    },
+    {
+      "id": "dis-019-v11-070",
+      "matiere": "sciences",
+      "ligne": "Q|Quelle cellule du sang transporte le dioxygène ?|hématie|globule rouge|leucocyte|Vérifie les propositions.|img=🗺️",
+      "attendu": []
+    },
+    {
+      "id": "dis-020-v11-071",
+      "matiere": "maths",
+      "ligne": "Q|Combien vaut le double de 3 ?|6|1/2|0,5|impossible|Vérifie les propositions.",
+      "attendu": [
+        "dis-020"
+      ]
+    },
+    {
+      "id": "dis-020-v11-072",
+      "matiere": "maths",
+      "ligne": "Q|Combien font 3 + 4 ?|7|25 %|1/4|impossible|Vérifie les propositions.",
+      "attendu": [
+        "dis-020"
+      ]
+    },
+    {
+      "id": "dis-020-v11-073",
+      "matiere": "maths",
+      "ligne": "Q|Quel nombre suit 3 ?|4|2/4|50 %|impossible|Vérifie les propositions.",
+      "attendu": [
+        "dis-020"
+      ]
+    },
+    {
+      "id": "dis-020-v11-074",
+      "matiere": "maths",
+      "ligne": "Q|Combien vaut 3 + 4 ?|7|1/2|0,5|8|Vérifie les propositions.",
+      "attendu": []
+    },
+    {
+      "id": "dis-020-v11-075",
+      "matiere": "maths",
+      "ligne": "Q|Combien vaut 3 + 4 ?|7|1/2|0,6|impossible|Vérifie les propositions.",
+      "attendu": []
+    },
+    {
+      "id": "dis-021-v11-077",
+      "matiere": "sciences",
+      "ligne": "Q|Quel organe du corps humain pompe le sang ?|cœur|mitochondrie|foie|Vérifie les propositions.",
+      "attendu": [
+        "dis-021"
+      ]
+    },
+    {
+      "id": "dis-021-v11-078",
+      "matiere": "sciences",
+      "ligne": "Q|Quel organe humain participe à la digestion ?|estomac|ribosome|rein|Vérifie les propositions.",
+      "attendu": [
+        "dis-021"
+      ]
+    },
+    {
+      "id": "dis-021-v11-079",
+      "matiere": "sciences",
+      "ligne": "Q|Quel organe du corps humain filtre le sang ?|rein|chloroplaste|poumon|Vérifie les propositions.",
+      "attendu": [
+        "dis-021"
+      ]
+    },
+    {
+      "id": "dis-021-v11-080",
+      "matiere": "sciences",
+      "ligne": "Q|Quel organe du corps humain pompe le sang ?|cœur|foie|rein|Vérifie les propositions.",
+      "attendu": []
+    },
+    {
+      "id": "dis-021-v11-081",
+      "matiere": "sciences",
+      "ligne": "Q|Quel organe du corps humain pompe le sang ?|cœur|XYZ|rein|Vérifie les propositions.",
+      "attendu": []
+    },
+    {
+      "id": "dis-021-v11-082",
+      "matiere": "sciences",
+      "ligne": "Q|Quel organe du corps humain pompe le sang ?|cœur|mitochondrie|foie|Vérifie les propositions.|img=🗺️",
+      "attendu": []
+    },
+    {
+      "id": "dis-022-v11-083",
+      "matiere": "sciences",
+      "ligne": "Q|Quel organite produit une grande partie de l’ATP ?|mitochondrie|foie|ribosome|Vérifie les propositions.",
+      "attendu": [
+        "dis-022"
+      ]
+    },
+    {
+      "id": "dis-022-v11-084",
+      "matiere": "sciences",
+      "ligne": "Q|Quel organite participe à la photosynthèse ?|chloroplaste|rein|mitochondrie|Vérifie les propositions.",
+      "attendu": [
+        "dis-022"
+      ]
+    },
+    {
+      "id": "dis-022-v11-085",
+      "matiere": "sciences",
+      "ligne": "Q|Quel organite synthétise les protéines ?|ribosome|poumon|chloroplaste|Vérifie les propositions.",
+      "attendu": [
+        "dis-022"
+      ]
+    },
+    {
+      "id": "dis-022-v11-086",
+      "matiere": "sciences",
+      "ligne": "Q|Quel organite synthétise les protéines ?|ribosome|mitochondrie|chloroplaste|Vérifie les propositions.",
+      "attendu": []
+    },
+    {
+      "id": "dis-022-v11-087",
+      "matiere": "sciences",
+      "ligne": "Q|Quel organite synthétise les protéines ?|ribosome|XYZ|chloroplaste|Vérifie les propositions.",
+      "attendu": []
+    },
+    {
+      "id": "dis-009-v11-089",
+      "matiere": "maths",
+      "ligne": "Q|Quel nombre suit 10 ?|11|à Paris|12|Vérifie les propositions.",
+      "attendu": [
+        "dis-009"
+      ]
+    },
+    {
+      "id": "dis-009-v11-090",
+      "matiere": "maths",
+      "ligne": "Q|Combien vaut le double de 6 ?|12|à Paris|14|Vérifie les propositions.",
+      "attendu": []
+    },
+    {
+      "id": "dis-018-v11-093",
+      "matiere": "maths",
+      "ligne": "Q|Quelle est la masse mesurée ?|1 kg|1000 g|2 kg|Vérifie les propositions.",
+      "attendu": [
+        "dis-018"
+      ]
+    },
+    {
+      "id": "dis-018-v11-094",
+      "matiere": "maths",
+      "ligne": "Q|Quelle est la contenance du bidon ?|1 L|1000 mL|2 L|Vérifie les propositions.",
+      "attendu": [
+        "dis-018"
+      ]
+    },
+    {
+      "id": "dis-018-v11-095",
+      "matiere": "maths",
+      "ligne": "Q|Quel volume occupe le cube ?|1 m³|1000 L|2 m³|Vérifie les propositions.",
+      "attendu": [
+        "dis-018"
+      ]
+    },
+    {
+      "id": "dis-018-v11-096",
+      "matiere": "maths",
+      "ligne": "Q|Quelle est la contenance mesurée ?|1 m³|1000 L|2 m³|Vérifie les propositions.",
+      "attendu": [
+        "dis-018"
+      ]
+    },
+    {
+      "id": "dis-018-v11-097",
+      "matiere": "maths",
+      "ligne": "Q|Quelle longueur correspond à la mesure ?|1 km|1 000 m|2 km|Vérifie les propositions.",
+      "attendu": []
+    },
+    {
+      "id": "dis-018-v11-098",
+      "matiere": "maths",
+      "ligne": "Q|Quelle masse correspond à la mesure ?|0,5 kg|500 g|1 kg|Vérifie les propositions.",
+      "attendu": [
+        "dis-018"
+      ]
+    },
+    {
+      "id": "dis-019-v11-099",
+      "matiere": "sciences",
+      "ligne": "Q|Quelle cellule du sang transporte le dioxygène ?|hématies|globule rouge|leucocytes|Vérifie les propositions.",
       "attendu": []
     }
   ]

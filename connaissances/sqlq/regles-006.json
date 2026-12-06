@@ -1,7 +1,7 @@
 [
   {
     "id": "dis-001",
-    "version": 1,
+    "version": 2,
     "description": "Ville attendue : distracteur explicitement classé comme pays",
     "field": "structured",
     "severity": "review",
@@ -10,13 +10,13 @@
       "Q"
     ],
     "exceptions": [
-      "Exclure les supports, les objets générés D/R, les matières de langue, les citations et le métalangage.",
-      "Ne pas conclure sur un terme inconnu. Ne pas répéter coh-002 pour les choix tous numériques."
+      "Exclure les supports, objets générés D/R, langues y compris matière déclarée, citations et métalangage.",
+      "Abstention si contexte inconnu ; respecter la forme demandée pour les équivalences."
     ]
   },
   {
     "id": "dis-002",
-    "version": 1,
+    "version": 2,
     "description": "Pays attendu : distracteur explicitement classé comme ville",
     "field": "structured",
     "severity": "review",
@@ -25,13 +25,13 @@
       "Q"
     ],
     "exceptions": [
-      "Exclure les supports, les objets générés D/R, les matières de langue, les citations et le métalangage.",
-      "Ne pas conclure sur un terme inconnu. Ne pas répéter coh-002 pour les choix tous numériques."
+      "Exclure les supports, objets générés D/R, langues y compris matière déclarée, citations et métalangage.",
+      "Abstention si contexte inconnu ; respecter la forme demandée pour les équivalences."
     ]
   },
   {
     "id": "dis-003",
-    "version": 1,
+    "version": 2,
     "description": "Animal attendu : distracteur végétal connu",
     "field": "structured",
     "severity": "review",
@@ -40,13 +40,13 @@
       "Q"
     ],
     "exceptions": [
-      "Exclure les supports, les objets générés D/R, les matières de langue, les citations et le métalangage.",
-      "Ne pas conclure sur un terme inconnu. Ne pas répéter coh-002 pour les choix tous numériques."
+      "Exclure les supports, objets générés D/R, langues y compris matière déclarée, citations et métalangage.",
+      "Abstention si contexte inconnu ; respecter la forme demandée pour les équivalences."
     ]
   },
   {
     "id": "dis-004",
-    "version": 1,
+    "version": 2,
     "description": "Végétal attendu : distracteur animal connu",
     "field": "structured",
     "severity": "review",
@@ -55,13 +55,13 @@
       "Q"
     ],
     "exceptions": [
-      "Exclure les supports, les objets générés D/R, les matières de langue, les citations et le métalangage.",
-      "Ne pas conclure sur un terme inconnu. Ne pas répéter coh-002 pour les choix tous numériques."
+      "Exclure les supports, objets générés D/R, langues y compris matière déclarée, citations et métalangage.",
+      "Abstention si contexte inconnu ; respecter la forme demandée pour les équivalences."
     ]
   },
   {
     "id": "dis-005",
-    "version": 1,
+    "version": 2,
     "description": "Unité demandée : distracteur de dimension incompatible",
     "field": "structured",
     "severity": "review",
@@ -70,13 +70,13 @@
       "Q"
     ],
     "exceptions": [
-      "Exclure les supports, les objets générés D/R, les matières de langue, les citations et le métalangage.",
-      "Ne pas conclure sur un terme inconnu. Ne pas répéter coh-002 pour les choix tous numériques."
+      "Exclure les supports, objets générés D/R, langues y compris matière déclarée, citations et métalangage.",
+      "Abstention si contexte inconnu ; respecter la forme demandée pour les équivalences."
     ]
   },
   {
     "id": "dis-006",
-    "version": 1,
+    "version": 2,
     "description": "Bonne réponse numériquement équivalente à un distracteur malgré un choix non numérique",
     "field": "structured",
     "severity": "review",
@@ -85,13 +85,13 @@
       "Q"
     ],
     "exceptions": [
-      "Exclure les supports, les objets générés D/R, les matières de langue, les citations et le métalangage.",
-      "Ne pas conclure sur un terme inconnu. Ne pas répéter coh-002 pour les choix tous numériques."
+      "Exclure les supports, objets générés D/R, langues y compris matière déclarée, citations et métalangage.",
+      "Abstention si contexte inconnu ; respecter la forme demandée pour les équivalences."
     ]
   },
   {
     "id": "dis-007",
-    "version": 1,
+    "version": 2,
     "description": "Marqueur explicite de bonne réponse laissé dans un choix",
     "field": "structured",
     "severity": "review",
@@ -100,13 +100,13 @@
       "Q"
     ],
     "exceptions": [
-      "Exclure les supports, les objets générés D/R, les matières de langue, les citations et le métalangage.",
-      "Ne pas conclure sur un terme inconnu. Ne pas répéter coh-002 pour les choix tous numériques."
+      "Exclure les supports, objets générés D/R, langues y compris matière déclarée, citations et métalangage.",
+      "Abstention si contexte inconnu ; respecter la forme demandée pour les équivalences."
     ]
   },
   {
     "id": "dis-008",
-    "version": 1,
+    "version": 2,
     "description": "Distracteur provisoire explicitement marqué comme tel",
     "field": "structured",
     "severity": "review",
@@ -115,8 +115,218 @@
       "Q"
     ],
     "exceptions": [
-      "Exclure les supports, les objets générés D/R, les matières de langue, les citations et le métalangage.",
-      "Ne pas conclure sur un terme inconnu. Ne pas répéter coh-002 pour les choix tous numériques."
+      "Exclure les supports, objets générés D/R, langues y compris matière déclarée, citations et métalangage.",
+      "Abstention si contexte inconnu ; respecter la forme demandée pour les équivalences."
+    ]
+  },
+  {
+    "id": "dis-009",
+    "version": 1,
+    "description": "Quantité attendue : mauvais choix connu de catégorie non quantitative",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q"
+    ],
+    "exceptions": [
+      "Exclure les supports, objets générés D/R, langues y compris matière déclarée, citations et métalangage.",
+      "Voir les conditions fermées et les recouvrements dans A-REPRENDRE.md."
+    ]
+  },
+  {
+    "id": "dis-010",
+    "version": 1,
+    "description": "Unité attendue : mauvais choix de type ville ou pays",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q"
+    ],
+    "exceptions": [
+      "Exclure les supports, objets générés D/R, langues y compris matière déclarée, citations et métalangage.",
+      "Voir les conditions fermées et les recouvrements dans A-REPRENDRE.md."
+    ]
+  },
+  {
+    "id": "dis-011",
+    "version": 1,
+    "description": "Mauvais choix vide après normalisation (déjà contrôlé par le parseur)",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q"
+    ],
+    "exceptions": [
+      "Exclure les supports, objets générés D/R, langues y compris matière déclarée, citations et métalangage.",
+      "Voir les conditions fermées et les recouvrements dans A-REPRENDRE.md."
+    ]
+  },
+  {
+    "id": "dis-012",
+    "version": 1,
+    "description": "Mauvais choix « Je ne sais pas » hors exercice linguistique",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q"
+    ],
+    "exceptions": [
+      "Exclure les supports, objets générés D/R, langues y compris matière déclarée, citations et métalangage.",
+      "Voir les conditions fermées et les recouvrements dans A-REPRENDRE.md."
+    ]
+  },
+  {
+    "id": "dis-013",
+    "version": 1,
+    "description": "Seule la bonne réponse reprend un mot significatif de la question (déjà suspects)",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q"
+    ],
+    "exceptions": [
+      "Exclure les supports, objets générés D/R, langues y compris matière déclarée, citations et métalangage.",
+      "Voir les conditions fermées et les recouvrements dans A-REPRENDRE.md."
+    ]
+  },
+  {
+    "id": "dis-014",
+    "version": 1,
+    "description": "Complétion un/une : seul le choix correct respecte le genre des noms connus",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q"
+    ],
+    "exceptions": [
+      "Exclure les supports, objets générés D/R, langues y compris matière déclarée, citations et métalangage.",
+      "Voir les conditions fermées et les recouvrements dans A-REPRENDRE.md."
+    ]
+  },
+  {
+    "id": "dis-015",
+    "version": 1,
+    "description": "Seule la bonne réponse comporte une unité explicitement demandée",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q"
+    ],
+    "exceptions": [
+      "Exclure les supports, objets générés D/R, langues y compris matière déclarée, citations et métalangage.",
+      "Voir les conditions fermées et les recouvrements dans A-REPRENDRE.md."
+    ]
+  },
+  {
+    "id": "dis-016",
+    "version": 1,
+    "description": "Bonne réponse au moins 20 caractères et plus de 1,8 fois la longueur maximale des distracteurs (déjà suspects)",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q"
+    ],
+    "exceptions": [
+      "Exclure les supports, objets générés D/R, langues y compris matière déclarée, citations et métalangage.",
+      "Voir les conditions fermées et les recouvrements dans A-REPRENDRE.md."
+    ]
+  },
+  {
+    "id": "dis-017",
+    "version": 1,
+    "description": "Seule la bonne réponse est entièrement en capitales, dans des choix de prose",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q"
+    ],
+    "exceptions": [
+      "Exclure les supports, objets générés D/R, langues y compris matière déclarée, citations et métalangage.",
+      "Voir les conditions fermées et les recouvrements dans A-REPRENDRE.md."
+    ]
+  },
+  {
+    "id": "dis-018",
+    "version": 1,
+    "description": "Deux choix de mesure exactement équivalents dans des unités distinctes",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q"
+    ],
+    "exceptions": [
+      "Exclure les supports, objets générés D/R, langues y compris matière déclarée, citations et métalangage.",
+      "Voir les conditions fermées et les recouvrements dans A-REPRENDRE.md."
+    ]
+  },
+  {
+    "id": "dis-019",
+    "version": 1,
+    "description": "Deux choix synonymes du lexique sanguin fermé",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q"
+    ],
+    "exceptions": [
+      "Exclure les supports, objets générés D/R, langues y compris matière déclarée, citations et métalangage.",
+      "Voir les conditions fermées et les recouvrements dans A-REPRENDRE.md."
+    ]
+  },
+  {
+    "id": "dis-020",
+    "version": 1,
+    "description": "Deux mauvais choix rationnels équivalents dans un QCM mixte",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q"
+    ],
+    "exceptions": [
+      "Exclure les supports, objets générés D/R, langues y compris matière déclarée, citations et métalangage.",
+      "Voir les conditions fermées et les recouvrements dans A-REPRENDRE.md."
+    ]
+  },
+  {
+    "id": "dis-021",
+    "version": 1,
+    "description": "Organe humain attendu : distracteur organite connu",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q"
+    ],
+    "exceptions": [
+      "Exclure les supports, objets générés D/R, langues y compris matière déclarée, citations et métalangage.",
+      "Voir les conditions fermées et les recouvrements dans A-REPRENDRE.md."
+    ]
+  },
+  {
+    "id": "dis-022",
+    "version": 1,
+    "description": "Organite attendu : distracteur organe humain connu",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q"
+    ],
+    "exceptions": [
+      "Exclure les supports, objets générés D/R, langues y compris matière déclarée, citations et métalangage.",
+      "Voir les conditions fermées et les recouvrements dans A-REPRENDRE.md."
     ]
   }
 ]

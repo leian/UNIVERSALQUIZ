@@ -13,7 +13,7 @@ const lire = f => JSON.parse(readFileSync(join(DS, f), 'utf8'));
 const S = new Function(readFileSync(join(RACINE, 'src', 'sqlq.js'), 'utf8') + '\nreturn { sqlqRegles_, sqlqInspecter_, sqlqAdapter_, sqlqMasque_, sqlqRationnel_, SQLQ_STRUCT_ };')();
 const brutes = readdirSync(DS).filter(f => /^regles-\d{3}\.json$/.test(f)).sort().flatMap(lire);
 const R = S.sqlqRegles_(brutes, S.SQLQ_STRUCT_);
-ok(R.erreurs.length === 0 && R.regles.length === 92, 'règles SQLQ-001 à 006 : 92 acceptées par le schéma strict — ' + R.erreurs.join(' ; '));
+ok(R.erreurs.length === 0 && R.regles.length === 106, 'règles SQLQ-001 à 006 v1.1 : 106 acceptées par le schéma strict — ' + R.erreurs.join(' ; '));
 
 // 1. recette du lot (règle par règle) : regex sur le champ visé, structurées sur l'objet de l'adaptateur
 const ids = (p, regles = R.regles) => S.sqlqInspecter_(p, regles).map(c => c.id);
@@ -42,7 +42,7 @@ ok(ko6.length === 0, `lot 005 : ${struct5.length} cas structurés conformes — 
 const u5 = (a) => ids({ type: 'Q', question: 'Quelle unité de longueur utilise-t-on ?', answer: a, choices: [a, 'x'], matiere: 'maths' }, R5);
 ok(u5('t').includes('sem-007') && !u5('T').length && u5('L').includes('sem-007') && !u5('M').length && !u5('année-lumière').length && !u5('m').length, 'lot 005 : casse des symboles (t tonne, T refusé, L litre, M refusé), terme inconnu jamais classé');
 const IDS6 = lire('regles-006.json').map(r => r.id), R6 = R.regles.filter(r => IDS6.includes(r.id)), struct6 = lire('tests-structures-006.json');
-ok(R6.length === 8 && lire('tests-006.json').length === 0, 'lot 006 : 8 règles structurées, aucune regex');
+ok(R6.length === 22 && lire('tests-006.json').length === 0, 'lot 006 v1.1 : 22 règles structurées, aucune regex');
 const ko7 = struct6.filter(t => JSON.stringify(ids(Object.assign({}, t.question), R6).sort()) !== JSON.stringify(t.expected.slice().sort())).map(t => t.id + ':' + ids(Object.assign({}, t.question), R6).join(','));
 ok(ko7.length === 0, `lot 006 : ${struct6.length} cas structurés conformes — ` + ko7.join(' '));
 const ddp = (q, a) => S.sqlqInspecter_({ type: 'Q', question: q, answer: a, choices: [a, 'y'], matiere: 'sciences' }, R.regles);
