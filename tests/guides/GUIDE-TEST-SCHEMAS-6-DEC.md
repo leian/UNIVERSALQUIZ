@@ -4,14 +4,14 @@ Pour Yan, sur téléphone, sans rien installer. Durée : 15 à 20 minutes. On te
 
 - les **schémas illustrés** : catalogue v16, 94 schémas, dont les **8 nouveaux** du lot 8 (PR #36) et l'**oreille** et le **squelette** remplacés (PR #43) ;
 - les exercices **Z** (toucher la bonne partie d'un schéma) et **E** (placer des étiquettes) ;
-- les **contrôles de langue SQLQ** (151 règles), qui observent sans jamais rien bloquer ni réécrire.
+- les **contrôles de langue SQLQ** (151 règles), qui observent sans jamais rien bloquer ni réécrire, et leur **mode test** (encadré visible avec le compte test seulement).
 
 Les 3 quiz ci-dessous sont prêts à coller : pas besoin d'IA ni de photo, et ils couvrent les 10 schémas à essayer en priorité. Ils ont été vérifiés sur le vrai code : aucun exercice retiré, 9, 8 et 8 questions.
 
 ## 1. Créer les quiz de test (une fois par quiz)
 
 1. Sur ce téléphone, ouvre ce guide et **copie** le bloc du quiz 1 (appui long sur le texte, « Tout sélectionner », « Copier »).
-2. Ouvre ton **espace parent** (icône SoccaQuiz « parent » de l'écran d'accueil, ou app.soccaquiz.fr/parent), choisis l'enfant de test, puis touche **« Créer un quiz »**.
+2. Ouvre l'**espace parent du compte test** (icône SoccaQuiz « parent » de l'écran d'accueil, ou app.soccaquiz.fr/parent), choisis l'enfant de test, puis touche **« Créer un quiz »**.
 3. Descends jusqu'à l'étape 3 et touche **« 📥 Coller et créer le quiz »**.
    Si le téléphone refuse de lire le presse-papiers : ouvre **« Ça ne marche pas ? »**, colle dans le cadre (appui long, « Coller »), puis touche **« Créer le quiz »**.
 4. Attends le bouton doré **« ▶ Jouer au quiz »**, et touche-le.
@@ -97,10 +97,12 @@ Pour chaque schéma :
 
 Le quiz 1 contient une question **volontairement mal posée** : « Où se trouve le tympan ? », avec des dates pour réponses. Le contrôle doit la repérer (règle nat-002 : « où » attend un lieu, pas une date). Les quiz 2 et 3 ne doivent produire aucun constat.
 
-**Aujourd'hui, ces constats ne s'affichent nulle part sur le téléphone**, c'est voulu (observation seulement). Le quiz est créé normalement, avec la question fautive comprise.
+**Les familles ne voient jamais ces constats** : les contrôles ne font qu'observer. Pour les voir, il faut faire le test avec le **compte test** (soccaquiz.test@gmail.com) :
 
-- Ce que tu peux vérifier dès maintenant : la création n'est **ni bloquée ni modifiée** par les contrôles, et le quiz se joue comme d'habitude.
-- Voir les constats, aujourd'hui : uniquement sur un ordinateur, dans les outils de développement de Chrome (onglet Réseau, réponse de la création du quiz, champ `sqlq`). C'est technique, et c'est pourquoi un **mode test** est proposé à part : à valider avant d'être codé.
+- Une fois la PR 46 (mode test) fusionnée, sous le message « Le quiz est prêt », un encadré **« 🧪 Mode test : contrôles de langue »** liste les constats : numéro de la question, règle, gravité (🔴 bloquant, 🟠 à revoir, 🔵 info) et énoncé.
+- Quiz 1 : **1 constat** attendu, 🟠 nat-002 sur « Où se trouve le tympan ? ». Quiz 2 et 3 : « Aucun constat ».
+- Vérifie aussi que la création n'est **ni bloquée ni modifiée** : le quiz 1 garde ses 9 questions, la question fautive comprise.
+- Avec un autre compte, l'encadré ne doit **pas** apparaître : c'est voulu.
 
 ## 4. Signaler une anomalie
 
