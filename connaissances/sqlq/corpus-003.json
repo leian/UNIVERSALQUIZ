@@ -1,0 +1,521 @@
+{
+  "description": "Nouveaux ids agr uniquement ; alertes 001–002 à compter séparément. D/R : tous les objets fabriqués.",
+  "cas": [
+    {
+      "id": "agr-001-01",
+      "matiere": "francais",
+      "ligne": "Q|Quel est la capitale de la France ?|Paris|Lyon|Nice|Vérifie la consigne.",
+      "attendu": [
+        "agr-001"
+      ]
+    },
+    {
+      "id": "agr-001-02",
+      "matiere": "francais",
+      "ligne": "Q|Quelle est le verbe conjugué ?|mange|chat|table|Vérifie la consigne.",
+      "attendu": [
+        "agr-001"
+      ]
+    },
+    {
+      "id": "agr-001-03",
+      "matiere": "francais",
+      "ligne": "Q|Quel est la planète rouge ?|Mars|Vénus|Jupiter|Vérifie la consigne.",
+      "attendu": [
+        "agr-001"
+      ]
+    },
+    {
+      "id": "agr-001-04",
+      "matiere": "francais",
+      "ligne": "Q|Quelle est la capitale de la France ?|Paris|Lyon|Nice|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "agr-001-05",
+      "matiere": "francais",
+      "ligne": "Q|Quel est le genre du nom élève ?|masculin ou féminin|Autre possibilité|Dernière possibilité|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "agr-001-06",
+      "matiere": "francais",
+      "ligne": "Q|Quel est le rôle de « La planète » ?|titre|Autre possibilité|Dernière possibilité|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "agr-001-07",
+      "matiere": "francais",
+      "ligne": "Q|Quel est le verbe conjugué ?|mange|chat|table|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "agr-001-08",
+      "matiere": "anglais",
+      "ligne": "Q|Quel est la capitale de la France ?|Paris|Lyon|Nice|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "agr-002-01",
+      "matiere": "francais",
+      "ligne": "Q|Quels sont le résultat du calcul ?|12|13|11|Vérifie la consigne.",
+      "attendu": [
+        "agr-002"
+      ]
+    },
+    {
+      "id": "agr-002-02",
+      "matiere": "francais",
+      "ligne": "Q|Quel est les sommets du triangle ?|A, B et C|Autre possibilité|Dernière possibilité|Vérifie la consigne.",
+      "attendu": [
+        "agr-002"
+      ]
+    },
+    {
+      "id": "agr-002-03",
+      "matiere": "francais",
+      "ligne": "Q|Quelles est les cellules observées ?|Les cellules végétales|Autre possibilité|Dernière possibilité|Vérifie la consigne.",
+      "attendu": [
+        "agr-002"
+      ]
+    },
+    {
+      "id": "agr-002-04",
+      "matiere": "francais",
+      "ligne": "Q|Quels sont les sommets du triangle ?|A, B et C|Autre possibilité|Dernière possibilité|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "agr-002-05",
+      "matiere": "francais",
+      "ligne": "Q|Quel est le groupe des élèves ?|Le groupe A|Autre possibilité|Dernière possibilité|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "agr-002-06",
+      "matiere": "francais",
+      "ligne": "Q|Quel est le titre « Les Misérables » ?|Les Misérables|Autre possibilité|Dernière possibilité|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "agr-002-07",
+      "matiere": "francais",
+      "ligne": "Q|Quelle est la fraction proposée ?|1/2|Autre possibilité|Dernière possibilité|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "agr-003-01",
+      "matiere": "francais",
+      "ligne": "Q|Combien de patte a une araignée ?|8|9|7|Vérifie la consigne.",
+      "attendu": [
+        "agr-003"
+      ]
+    },
+    {
+      "id": "agr-003-02",
+      "matiere": "francais",
+      "ligne": "Q|Combien de sommet possède un cube ?|8|9|7|Vérifie la consigne.",
+      "attendu": [
+        "agr-003"
+      ]
+    },
+    {
+      "id": "agr-003-03",
+      "matiere": "francais",
+      "ligne": "Q|Combien de angle a un triangle ?|3|4|2|Vérifie la consigne.",
+      "attendu": [
+        "agr-003"
+      ]
+    },
+    {
+      "id": "agr-003-04",
+      "matiere": "francais",
+      "ligne": "Q|Combien de pattes a une araignée ?|8|9|7|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "agr-003-05",
+      "matiere": "francais",
+      "ligne": "Q|Combien de farine faut-il ?|200 g|Autre possibilité|Dernière possibilité|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "agr-003-06",
+      "matiere": "francais",
+      "ligne": "Q|Combien de temps faut-il ?|2 h|Autre possibilité|Dernière possibilité|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "agr-003-07",
+      "matiere": "francais",
+      "ligne": "Q|Combien de roue possède ce vélo ?|2|3|1|Vérifie la consigne.",
+      "attendu": [
+        "agr-003"
+      ]
+    },
+    {
+      "id": "agr-003-08",
+      "matiere": "francais",
+      "ligne": "Q|Combien de fleur compte ce dessin ?|5|6|4|Vérifie la consigne.",
+      "attendu": [
+        "agr-003"
+      ]
+    },
+    {
+      "id": "agr-004-01",
+      "matiere": "francais",
+      "ligne": "Q|Pourquoi les élèves est absents ?|Ils sont malades.|Autre possibilité|Dernière possibilité|Vérifie la consigne.",
+      "attendu": [
+        "agr-004"
+      ]
+    },
+    {
+      "id": "agr-004-02",
+      "matiere": "francais",
+      "ligne": "Q|Les cellules est visibles au microscope ?|Oui|Non|Impossible à déterminer|Vérifie la consigne.",
+      "attendu": [
+        "agr-004"
+      ]
+    },
+    {
+      "id": "agr-004-03",
+      "matiere": "francais",
+      "ligne": "Q|Pourquoi ces plantes est fragiles ?|Elles manquent d’eau.|Autre possibilité|Dernière possibilité|Vérifie la consigne.",
+      "attendu": [
+        "agr-004"
+      ]
+    },
+    {
+      "id": "agr-004-04",
+      "matiere": "francais",
+      "ligne": "Q|Pourquoi les élèves sont absents ?|Ils sont malades.|Autre possibilité|Dernière possibilité|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "agr-004-05",
+      "matiere": "francais",
+      "ligne": "Q|Pourquoi la plupart des élèves sont absents ?|Ils sont malades.|Autre possibilité|Dernière possibilité|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "agr-004-06",
+      "matiere": "francais",
+      "ligne": "Q|Pourquoi « Les élèves est absents » est-il incorrect ?|Le verbe doit être au pluriel.|Autre possibilité|Dernière possibilité|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "agr-004-07",
+      "matiere": "francais",
+      "ligne": "Q|Les fleurs sont visibles ?|Oui|Non|Impossible à déterminer|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "agr-005-01",
+      "matiere": "francais",
+      "ligne": "Q|Pourquoi les élèves a des cahiers ?|Pour écrire.|Autre possibilité|Dernière possibilité|Vérifie la consigne.",
+      "attendu": [
+        "agr-005"
+      ]
+    },
+    {
+      "id": "agr-005-02",
+      "matiere": "francais",
+      "ligne": "Q|Les plantes a des racines ?|Oui|Non|Impossible à déterminer|Vérifie la consigne.",
+      "attendu": [
+        "agr-005"
+      ]
+    },
+    {
+      "id": "agr-005-03",
+      "matiere": "francais",
+      "ligne": "Q|Pourquoi ces animaux a des pattes ?|Pour se déplacer.|Autre possibilité|Dernière possibilité|Vérifie la consigne.",
+      "attendu": [
+        "agr-005"
+      ]
+    },
+    {
+      "id": "agr-005-04",
+      "matiere": "francais",
+      "ligne": "Q|Pourquoi les élèves ont des cahiers ?|Pour écrire.|Autre possibilité|Dernière possibilité|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "agr-005-05",
+      "matiere": "francais",
+      "ligne": "Q|Le groupe des élèves a des cahiers ?|Oui|Non|Impossible à déterminer|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "agr-005-06",
+      "matiere": "francais",
+      "ligne": "Q|Les élèves de la classe ont des cahiers ?|Oui|Non|Impossible à déterminer|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "agr-005-07",
+      "matiere": "francais",
+      "ligne": "Q|Ces plantes ont des racines ?|Oui|Non|Impossible à déterminer|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "agr-006-01",
+      "matiere": "francais",
+      "ligne": "Q|Pourquoi les élèves fait des exercices ?|Pour apprendre.|Autre possibilité|Dernière possibilité|Vérifie la consigne.",
+      "attendu": [
+        "agr-006"
+      ]
+    },
+    {
+      "id": "agr-006-02",
+      "matiere": "francais",
+      "ligne": "Q|Les animaux fait du bruit ?|Oui|Non|Impossible à déterminer|Vérifie la consigne.",
+      "attendu": [
+        "agr-006"
+      ]
+    },
+    {
+      "id": "agr-006-03",
+      "matiere": "francais",
+      "ligne": "Q|Pourquoi ces plantes fait des fleurs ?|Pour se reproduire.|Autre possibilité|Dernière possibilité|Vérifie la consigne.",
+      "attendu": [
+        "agr-006"
+      ]
+    },
+    {
+      "id": "agr-006-04",
+      "matiere": "francais",
+      "ligne": "Q|Pourquoi les élèves font des exercices ?|Pour apprendre.|Autre possibilité|Dernière possibilité|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "agr-006-05",
+      "matiere": "francais",
+      "ligne": "Q|La classe des élèves fait un exercice ?|Oui|Non|Impossible à déterminer|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "agr-006-06",
+      "matiere": "francais",
+      "ligne": "Q|Les élèves et leur professeur font un exercice ?|Oui|Non|Impossible à déterminer|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "agr-006-07",
+      "matiere": "francais",
+      "ligne": "Q|Ces animaux font du bruit ?|Oui|Non|Impossible à déterminer|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "agr-007-01",
+      "matiere": "francais",
+      "ligne": "Q|Pourquoi la guerre est terminé ?|Un traité a été signé.|Autre possibilité|Dernière possibilité|Vérifie la consigne.",
+      "attendu": [
+        "agr-007"
+      ]
+    },
+    {
+      "id": "agr-007-02",
+      "matiere": "francais",
+      "ligne": "Q|La porte est ouvert ?|Oui|Non|Impossible à déterminer|Vérifie la consigne.",
+      "attendu": [
+        "agr-007"
+      ]
+    },
+    {
+      "id": "agr-007-03",
+      "matiere": "francais",
+      "ligne": "Q|Pourquoi les séances sont terminé ?|Le cours est fini.|Autre possibilité|Dernière possibilité|Vérifie la consigne.",
+      "attendu": [
+        "agr-007"
+      ]
+    },
+    {
+      "id": "agr-007-04",
+      "matiere": "francais",
+      "ligne": "Q|Pourquoi la guerre est terminée ?|Un traité a été signé.|Autre possibilité|Dernière possibilité|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "agr-007-05",
+      "matiere": "francais",
+      "ligne": "Q|Le groupe des élèves est arrivé ?|Oui|Non|Impossible à déterminer|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "agr-007-06",
+      "matiere": "francais",
+      "ligne": "Q|La porte est ouverte et les fenêtres fermées ?|Oui|Non|Impossible à déterminer|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "agr-007-07",
+      "matiere": "francais",
+      "ligne": "Q|La guerre est commencée ?|Oui|Non|Impossible à déterminer|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "agr-007-08",
+      "matiere": "francais",
+      "ligne": "Q|Les exercices sont préparés ?|Oui|Non|Impossible à déterminer|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "agr-007-09",
+      "matiere": "francais",
+      "ligne": "Q|La plupart des séances sont terminées ?|Oui|Non|Impossible à déterminer|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "agr-008-01",
+      "matiere": "francais",
+      "ligne": "Q|Quel planète tourne autour du Soleil en 365 jours environ ?|La planète Terre|La planète Jupiter|La planète Mercure|Vérifie la consigne.",
+      "attendu": [
+        "agr-008"
+      ]
+    },
+    {
+      "id": "agr-008-02",
+      "matiere": "francais",
+      "ligne": "Q|Quelle organe pompe le sang ?|L’organe appelé cœur|Autre possibilité|Dernière possibilité|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "agr-008-03",
+      "matiere": "francais",
+      "ligne": "Q|Quelle triangle a trois côtés égaux ?|Le triangle équilatéral|Le triangle rectangle|Le triangle scalène|Vérifie la consigne.",
+      "attendu": [
+        "agr-008"
+      ]
+    },
+    {
+      "id": "agr-008-04",
+      "matiere": "francais",
+      "ligne": "Q|Quels cellule possède une paroi ?|La cellule végétale|Autre possibilité|Dernière possibilité|Vérifie la consigne.",
+      "attendu": [
+        "agr-008"
+      ]
+    },
+    {
+      "id": "agr-008-05",
+      "matiere": "francais",
+      "ligne": "Q|Quelle planète tourne autour du Soleil en 365 jours environ ?|La planète Terre|La planète Jupiter|La planète Mercure|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "agr-008-06",
+      "matiere": "francais",
+      "ligne": "Q|Quel animal vit dans les océans ?|La baleine|Autre possibilité|Dernière possibilité|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "agr-008-07",
+      "matiere": "francais",
+      "ligne": "Q|Quel élève a répondu ?|Une élève|Autre possibilité|Dernière possibilité|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "agr-008-08",
+      "matiere": "francais",
+      "ligne": "Q|Quelle triangle a trois côtés égaux ?|Un triangle équilatéral|Le triangle rectangle|Le triangle scalène|Vérifie la consigne.",
+      "attendu": [
+        "agr-008"
+      ]
+    },
+    {
+      "id": "agr-008-09",
+      "matiere": "francais",
+      "ligne": "Q|Quel planète est rouge ?|Mars|Vénus|Jupiter|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "agr-008-10",
+      "matiere": "francais",
+      "ligne": "Q|Quelle organe pompe le sang ?|Le cœur|Autre possibilité|Dernière possibilité|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "c003-01",
+      "matiere": "autre",
+      "ligne": "D|la socca|une galette de pois chiches",
+      "attendu": []
+    },
+    {
+      "id": "c003-02",
+      "matiere": "maths",
+      "ligne": "R|multiplication|6-9|5",
+      "attendu": []
+    },
+    {
+      "id": "c003-03",
+      "matiere": "autre",
+      "ligne": "V|Les élèves est absents.|V|Observe la phrase.",
+      "attendu": [
+        "agr-004"
+      ]
+    },
+    {
+      "id": "c003-04",
+      "matiere": "sciences",
+      "ligne": "N|Combien de patte a une araignée ?|8|0|Une araignée a huit pattes.",
+      "attendu": [
+        "agr-003"
+      ]
+    },
+    {
+      "id": "c003-05",
+      "matiere": "sciences",
+      "ligne": "S|Quel planète est rouge ?|La planète Mars|Mars est une planète.",
+      "attendu": [
+        "agr-008"
+      ]
+    },
+    {
+      "id": "c003-06",
+      "matiere": "sciences",
+      "ligne": "Q|D’après le document, où vit le renard ?|dans un terrier|dans un nid|dans une ruche|Observe les lieux.",
+      "attendu": []
+    },
+    {
+      "id": "c003-07",
+      "matiere": "histoire",
+      "ligne": "Q|Quand a lieu la cérémonie ?|à Paris|en mars|en juin|Observe les réponses.",
+      "attendu": []
+    },
+    {
+      "id": "c003-08",
+      "matiere": "maths",
+      "ligne": "Q|Combien vaut la moitié de 1 ?|0,5|1/2|2|La moitié de 1 vaut 0,5.",
+      "attendu": []
+    },
+    {
+      "id": "c003-09",
+      "matiere": "maths",
+      "ligne": "Q|Quel est le résultat de 2 + 3 × 4 ?|14|20|24|La multiplication est prioritaire.",
+      "attendu": []
+    },
+    {
+      "id": "c003-10",
+      "matiere": "anglais",
+      "ligne": "Q|What is the capital of England?|London|Paris|Berlin|London is the capital.",
+      "attendu": []
+    },
+    {
+      "id": "c003-11",
+      "matiere": "espagnol",
+      "ligne": "Q|¿Cuál es la capital de España?|Madrid|Sevilla|Valencia|Madrid es la capital.",
+      "attendu": []
+    },
+    {
+      "id": "c003-12",
+      "matiere": "geographie",
+      "ligne": "Q|Quelle est la capitale de l’Italie ?|Rome|Milan|Turin|Rome est la capitale.",
+      "attendu": []
+    },
+    {
+      "id": "c003-13",
+      "matiere": "sciences",
+      "ligne": "Q|Quelle est la couleur du ciel ?|bleu|vert|rouge|Le ciel paraît bleu.",
+      "attendu": []
+    }
+  ]
+}

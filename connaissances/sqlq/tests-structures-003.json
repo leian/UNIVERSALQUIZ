@@ -1,0 +1,1565 @@
+[
+  {
+    "id": "agr-001-01",
+    "question": {
+      "type": "Q",
+      "question": "Quel est la capitale de la France ?",
+      "answer": "Paris",
+      "choices": [
+        "Paris",
+        "Autre possibilité",
+        "Dernière possibilité"
+      ],
+      "numeric": false,
+      "form": "value",
+      "matiere": "francais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": [
+      "agr-001"
+    ]
+  },
+  {
+    "id": "agr-001-02",
+    "question": {
+      "type": "Q",
+      "question": "Quelle est le verbe conjugué ?",
+      "answer": "mange",
+      "choices": [
+        "mange",
+        "Autre possibilité",
+        "Dernière possibilité"
+      ],
+      "numeric": false,
+      "form": "value",
+      "matiere": "francais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": [
+      "agr-001"
+    ]
+  },
+  {
+    "id": "agr-001-03",
+    "question": {
+      "type": "Q",
+      "question": "Quel est la planète rouge ?",
+      "answer": "Mars",
+      "choices": [
+        "Mars",
+        "Autre possibilité",
+        "Dernière possibilité"
+      ],
+      "numeric": false,
+      "form": "value",
+      "matiere": "francais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": [
+      "agr-001"
+    ]
+  },
+  {
+    "id": "agr-001-04",
+    "question": {
+      "type": "Q",
+      "question": "Quelle est la capitale de la France ?",
+      "answer": "Paris",
+      "choices": [
+        "Paris",
+        "Autre possibilité",
+        "Dernière possibilité"
+      ],
+      "numeric": false,
+      "form": "value",
+      "matiere": "francais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "agr-001-05",
+    "question": {
+      "type": "Q",
+      "question": "Quel est le genre du nom élève ?",
+      "answer": "masculin ou féminin",
+      "choices": [
+        "masculin ou féminin",
+        "Autre possibilité",
+        "Dernière possibilité"
+      ],
+      "numeric": false,
+      "form": "value",
+      "matiere": "francais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "agr-001-06",
+    "question": {
+      "type": "Q",
+      "question": "Quel est le rôle de « La planète » ?",
+      "answer": "titre",
+      "choices": [
+        "titre",
+        "Autre possibilité",
+        "Dernière possibilité"
+      ],
+      "numeric": false,
+      "form": "value",
+      "matiere": "francais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "agr-001-07",
+    "question": {
+      "type": "Q",
+      "question": "Quel est le verbe conjugué ?",
+      "answer": "mange",
+      "choices": [
+        "mange",
+        "Autre possibilité",
+        "Dernière possibilité"
+      ],
+      "numeric": false,
+      "form": "value",
+      "matiere": "francais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "agr-001-08",
+    "question": {
+      "type": "Q",
+      "question": "Quel est la capitale de la France ?",
+      "answer": "Paris",
+      "choices": [
+        "Paris",
+        "Autre possibilité",
+        "Dernière possibilité"
+      ],
+      "numeric": false,
+      "form": "value",
+      "matiere": "anglais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "agr-002-01",
+    "question": {
+      "type": "Q",
+      "question": "Quels sont le résultat du calcul ?",
+      "answer": "12",
+      "choices": [
+        "12",
+        "Autre possibilité",
+        "Dernière possibilité"
+      ],
+      "numeric": false,
+      "form": "value",
+      "matiere": "francais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": [
+      "agr-002"
+    ]
+  },
+  {
+    "id": "agr-002-02",
+    "question": {
+      "type": "Q",
+      "question": "Quel est les sommets du triangle ?",
+      "answer": "A, B et C",
+      "choices": [
+        "A, B et C",
+        "Autre possibilité",
+        "Dernière possibilité"
+      ],
+      "numeric": false,
+      "form": "value",
+      "matiere": "francais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": [
+      "agr-002"
+    ]
+  },
+  {
+    "id": "agr-002-03",
+    "question": {
+      "type": "Q",
+      "question": "Quelles est les cellules observées ?",
+      "answer": "Les cellules végétales",
+      "choices": [
+        "Les cellules végétales",
+        "Autre possibilité",
+        "Dernière possibilité"
+      ],
+      "numeric": false,
+      "form": "value",
+      "matiere": "francais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": [
+      "agr-002"
+    ]
+  },
+  {
+    "id": "agr-002-04",
+    "question": {
+      "type": "Q",
+      "question": "Quels sont les sommets du triangle ?",
+      "answer": "A, B et C",
+      "choices": [
+        "A, B et C",
+        "Autre possibilité",
+        "Dernière possibilité"
+      ],
+      "numeric": false,
+      "form": "value",
+      "matiere": "francais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "agr-002-05",
+    "question": {
+      "type": "Q",
+      "question": "Quel est le groupe des élèves ?",
+      "answer": "Le groupe A",
+      "choices": [
+        "Le groupe A",
+        "Autre possibilité",
+        "Dernière possibilité"
+      ],
+      "numeric": false,
+      "form": "value",
+      "matiere": "francais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "agr-002-06",
+    "question": {
+      "type": "Q",
+      "question": "Quel est le titre « Les Misérables » ?",
+      "answer": "Les Misérables",
+      "choices": [
+        "Les Misérables",
+        "Autre possibilité",
+        "Dernière possibilité"
+      ],
+      "numeric": false,
+      "form": "value",
+      "matiere": "francais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "agr-002-07",
+    "question": {
+      "type": "Q",
+      "question": "Quelle est la fraction proposée ?",
+      "answer": "1/2",
+      "choices": [
+        "1/2",
+        "Autre possibilité",
+        "Dernière possibilité"
+      ],
+      "numeric": false,
+      "form": "value",
+      "matiere": "francais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "agr-003-01",
+    "question": {
+      "type": "Q",
+      "question": "Combien de patte a une araignée ?",
+      "answer": "8",
+      "choices": [
+        "8",
+        "Autre possibilité",
+        "Dernière possibilité"
+      ],
+      "numeric": false,
+      "form": "value",
+      "matiere": "francais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": [
+      "agr-003"
+    ]
+  },
+  {
+    "id": "agr-003-02",
+    "question": {
+      "type": "Q",
+      "question": "Combien de sommet possède un cube ?",
+      "answer": "8",
+      "choices": [
+        "8",
+        "Autre possibilité",
+        "Dernière possibilité"
+      ],
+      "numeric": false,
+      "form": "value",
+      "matiere": "francais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": [
+      "agr-003"
+    ]
+  },
+  {
+    "id": "agr-003-03",
+    "question": {
+      "type": "Q",
+      "question": "Combien de angle a un triangle ?",
+      "answer": "3",
+      "choices": [
+        "3",
+        "Autre possibilité",
+        "Dernière possibilité"
+      ],
+      "numeric": false,
+      "form": "value",
+      "matiere": "francais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": [
+      "agr-003"
+    ]
+  },
+  {
+    "id": "agr-003-04",
+    "question": {
+      "type": "Q",
+      "question": "Combien de pattes a une araignée ?",
+      "answer": "8",
+      "choices": [
+        "8",
+        "Autre possibilité",
+        "Dernière possibilité"
+      ],
+      "numeric": false,
+      "form": "value",
+      "matiere": "francais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "agr-003-05",
+    "question": {
+      "type": "Q",
+      "question": "Combien de farine faut-il ?",
+      "answer": "200 g",
+      "choices": [
+        "200 g",
+        "Autre possibilité",
+        "Dernière possibilité"
+      ],
+      "numeric": false,
+      "form": "value",
+      "matiere": "francais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "agr-003-06",
+    "question": {
+      "type": "Q",
+      "question": "Combien de temps faut-il ?",
+      "answer": "2 h",
+      "choices": [
+        "2 h",
+        "Autre possibilité",
+        "Dernière possibilité"
+      ],
+      "numeric": false,
+      "form": "value",
+      "matiere": "francais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "agr-003-07",
+    "question": {
+      "type": "Q",
+      "question": "Combien de roue possède ce vélo ?",
+      "answer": "2",
+      "choices": [
+        "2",
+        "Autre possibilité",
+        "Dernière possibilité"
+      ],
+      "numeric": false,
+      "form": "value",
+      "matiere": "francais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": [
+      "agr-003"
+    ]
+  },
+  {
+    "id": "agr-003-08",
+    "question": {
+      "type": "Q",
+      "question": "Combien de fleur compte ce dessin ?",
+      "answer": "5",
+      "choices": [
+        "5",
+        "Autre possibilité",
+        "Dernière possibilité"
+      ],
+      "numeric": false,
+      "form": "value",
+      "matiere": "francais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": [
+      "agr-003"
+    ]
+  },
+  {
+    "id": "agr-004-01",
+    "question": {
+      "type": "Q",
+      "question": "Pourquoi les élèves est absents ?",
+      "answer": "Ils sont malades.",
+      "choices": [
+        "Ils sont malades.",
+        "Autre possibilité",
+        "Dernière possibilité"
+      ],
+      "numeric": false,
+      "form": "value",
+      "matiere": "francais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": [
+      "agr-004"
+    ]
+  },
+  {
+    "id": "agr-004-02",
+    "question": {
+      "type": "Q",
+      "question": "Les cellules est visibles au microscope ?",
+      "answer": "Oui",
+      "choices": [
+        "Oui",
+        "Autre possibilité",
+        "Dernière possibilité"
+      ],
+      "numeric": false,
+      "form": "value",
+      "matiere": "francais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": [
+      "agr-004"
+    ]
+  },
+  {
+    "id": "agr-004-03",
+    "question": {
+      "type": "Q",
+      "question": "Pourquoi ces plantes est fragiles ?",
+      "answer": "Elles manquent d’eau.",
+      "choices": [
+        "Elles manquent d’eau.",
+        "Autre possibilité",
+        "Dernière possibilité"
+      ],
+      "numeric": false,
+      "form": "value",
+      "matiere": "francais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": [
+      "agr-004"
+    ]
+  },
+  {
+    "id": "agr-004-04",
+    "question": {
+      "type": "Q",
+      "question": "Pourquoi les élèves sont absents ?",
+      "answer": "Ils sont malades.",
+      "choices": [
+        "Ils sont malades.",
+        "Autre possibilité",
+        "Dernière possibilité"
+      ],
+      "numeric": false,
+      "form": "value",
+      "matiere": "francais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "agr-004-05",
+    "question": {
+      "type": "Q",
+      "question": "Pourquoi la plupart des élèves sont absents ?",
+      "answer": "Ils sont malades.",
+      "choices": [
+        "Ils sont malades.",
+        "Autre possibilité",
+        "Dernière possibilité"
+      ],
+      "numeric": false,
+      "form": "value",
+      "matiere": "francais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "agr-004-06",
+    "question": {
+      "type": "Q",
+      "question": "Pourquoi « Les élèves est absents » est-il incorrect ?",
+      "answer": "Le verbe doit être au pluriel.",
+      "choices": [
+        "Le verbe doit être au pluriel.",
+        "Autre possibilité",
+        "Dernière possibilité"
+      ],
+      "numeric": false,
+      "form": "value",
+      "matiere": "francais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "agr-004-07",
+    "question": {
+      "type": "Q",
+      "question": "Les fleurs sont visibles ?",
+      "answer": "Oui",
+      "choices": [
+        "Oui",
+        "Autre possibilité",
+        "Dernière possibilité"
+      ],
+      "numeric": false,
+      "form": "value",
+      "matiere": "francais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "agr-005-01",
+    "question": {
+      "type": "Q",
+      "question": "Pourquoi les élèves a des cahiers ?",
+      "answer": "Pour écrire.",
+      "choices": [
+        "Pour écrire.",
+        "Autre possibilité",
+        "Dernière possibilité"
+      ],
+      "numeric": false,
+      "form": "value",
+      "matiere": "francais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": [
+      "agr-005"
+    ]
+  },
+  {
+    "id": "agr-005-02",
+    "question": {
+      "type": "Q",
+      "question": "Les plantes a des racines ?",
+      "answer": "Oui",
+      "choices": [
+        "Oui",
+        "Autre possibilité",
+        "Dernière possibilité"
+      ],
+      "numeric": false,
+      "form": "value",
+      "matiere": "francais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": [
+      "agr-005"
+    ]
+  },
+  {
+    "id": "agr-005-03",
+    "question": {
+      "type": "Q",
+      "question": "Pourquoi ces animaux a des pattes ?",
+      "answer": "Pour se déplacer.",
+      "choices": [
+        "Pour se déplacer.",
+        "Autre possibilité",
+        "Dernière possibilité"
+      ],
+      "numeric": false,
+      "form": "value",
+      "matiere": "francais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": [
+      "agr-005"
+    ]
+  },
+  {
+    "id": "agr-005-04",
+    "question": {
+      "type": "Q",
+      "question": "Pourquoi les élèves ont des cahiers ?",
+      "answer": "Pour écrire.",
+      "choices": [
+        "Pour écrire.",
+        "Autre possibilité",
+        "Dernière possibilité"
+      ],
+      "numeric": false,
+      "form": "value",
+      "matiere": "francais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "agr-005-05",
+    "question": {
+      "type": "Q",
+      "question": "Le groupe des élèves a des cahiers ?",
+      "answer": "Oui",
+      "choices": [
+        "Oui",
+        "Autre possibilité",
+        "Dernière possibilité"
+      ],
+      "numeric": false,
+      "form": "value",
+      "matiere": "francais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "agr-005-06",
+    "question": {
+      "type": "Q",
+      "question": "Les élèves de la classe ont des cahiers ?",
+      "answer": "Oui",
+      "choices": [
+        "Oui",
+        "Autre possibilité",
+        "Dernière possibilité"
+      ],
+      "numeric": false,
+      "form": "value",
+      "matiere": "francais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "agr-005-07",
+    "question": {
+      "type": "Q",
+      "question": "Ces plantes ont des racines ?",
+      "answer": "Oui",
+      "choices": [
+        "Oui",
+        "Autre possibilité",
+        "Dernière possibilité"
+      ],
+      "numeric": false,
+      "form": "value",
+      "matiere": "francais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "agr-006-01",
+    "question": {
+      "type": "Q",
+      "question": "Pourquoi les élèves fait des exercices ?",
+      "answer": "Pour apprendre.",
+      "choices": [
+        "Pour apprendre.",
+        "Autre possibilité",
+        "Dernière possibilité"
+      ],
+      "numeric": false,
+      "form": "value",
+      "matiere": "francais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": [
+      "agr-006"
+    ]
+  },
+  {
+    "id": "agr-006-02",
+    "question": {
+      "type": "Q",
+      "question": "Les animaux fait du bruit ?",
+      "answer": "Oui",
+      "choices": [
+        "Oui",
+        "Autre possibilité",
+        "Dernière possibilité"
+      ],
+      "numeric": false,
+      "form": "value",
+      "matiere": "francais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": [
+      "agr-006"
+    ]
+  },
+  {
+    "id": "agr-006-03",
+    "question": {
+      "type": "Q",
+      "question": "Pourquoi ces plantes fait des fleurs ?",
+      "answer": "Pour se reproduire.",
+      "choices": [
+        "Pour se reproduire.",
+        "Autre possibilité",
+        "Dernière possibilité"
+      ],
+      "numeric": false,
+      "form": "value",
+      "matiere": "francais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": [
+      "agr-006"
+    ]
+  },
+  {
+    "id": "agr-006-04",
+    "question": {
+      "type": "Q",
+      "question": "Pourquoi les élèves font des exercices ?",
+      "answer": "Pour apprendre.",
+      "choices": [
+        "Pour apprendre.",
+        "Autre possibilité",
+        "Dernière possibilité"
+      ],
+      "numeric": false,
+      "form": "value",
+      "matiere": "francais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "agr-006-05",
+    "question": {
+      "type": "Q",
+      "question": "La classe des élèves fait un exercice ?",
+      "answer": "Oui",
+      "choices": [
+        "Oui",
+        "Autre possibilité",
+        "Dernière possibilité"
+      ],
+      "numeric": false,
+      "form": "value",
+      "matiere": "francais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "agr-006-06",
+    "question": {
+      "type": "Q",
+      "question": "Les élèves et leur professeur font un exercice ?",
+      "answer": "Oui",
+      "choices": [
+        "Oui",
+        "Autre possibilité",
+        "Dernière possibilité"
+      ],
+      "numeric": false,
+      "form": "value",
+      "matiere": "francais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "agr-006-07",
+    "question": {
+      "type": "Q",
+      "question": "Ces animaux font du bruit ?",
+      "answer": "Oui",
+      "choices": [
+        "Oui",
+        "Autre possibilité",
+        "Dernière possibilité"
+      ],
+      "numeric": false,
+      "form": "value",
+      "matiere": "francais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "agr-007-01",
+    "question": {
+      "type": "Q",
+      "question": "Pourquoi la guerre est terminé ?",
+      "answer": "Un traité a été signé.",
+      "choices": [
+        "Un traité a été signé.",
+        "Autre possibilité",
+        "Dernière possibilité"
+      ],
+      "numeric": false,
+      "form": "value",
+      "matiere": "francais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": [
+      "agr-007"
+    ]
+  },
+  {
+    "id": "agr-007-02",
+    "question": {
+      "type": "Q",
+      "question": "La porte est ouvert ?",
+      "answer": "Oui",
+      "choices": [
+        "Oui",
+        "Autre possibilité",
+        "Dernière possibilité"
+      ],
+      "numeric": false,
+      "form": "value",
+      "matiere": "francais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": [
+      "agr-007"
+    ]
+  },
+  {
+    "id": "agr-007-03",
+    "question": {
+      "type": "Q",
+      "question": "Pourquoi les séances sont terminé ?",
+      "answer": "Le cours est fini.",
+      "choices": [
+        "Le cours est fini.",
+        "Autre possibilité",
+        "Dernière possibilité"
+      ],
+      "numeric": false,
+      "form": "value",
+      "matiere": "francais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": [
+      "agr-007"
+    ]
+  },
+  {
+    "id": "agr-007-04",
+    "question": {
+      "type": "Q",
+      "question": "Pourquoi la guerre est terminée ?",
+      "answer": "Un traité a été signé.",
+      "choices": [
+        "Un traité a été signé.",
+        "Autre possibilité",
+        "Dernière possibilité"
+      ],
+      "numeric": false,
+      "form": "value",
+      "matiere": "francais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "agr-007-05",
+    "question": {
+      "type": "Q",
+      "question": "Le groupe des élèves est arrivé ?",
+      "answer": "Oui",
+      "choices": [
+        "Oui",
+        "Autre possibilité",
+        "Dernière possibilité"
+      ],
+      "numeric": false,
+      "form": "value",
+      "matiere": "francais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "agr-007-06",
+    "question": {
+      "type": "Q",
+      "question": "La porte est ouverte et les fenêtres fermées ?",
+      "answer": "Oui",
+      "choices": [
+        "Oui",
+        "Autre possibilité",
+        "Dernière possibilité"
+      ],
+      "numeric": false,
+      "form": "value",
+      "matiere": "francais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "agr-007-07",
+    "question": {
+      "type": "Q",
+      "question": "La guerre est commencée ?",
+      "answer": "Oui",
+      "choices": [
+        "Oui",
+        "Autre possibilité",
+        "Dernière possibilité"
+      ],
+      "numeric": false,
+      "form": "value",
+      "matiere": "francais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "agr-007-08",
+    "question": {
+      "type": "Q",
+      "question": "Les exercices sont préparés ?",
+      "answer": "Oui",
+      "choices": [
+        "Oui",
+        "Autre possibilité",
+        "Dernière possibilité"
+      ],
+      "numeric": false,
+      "form": "value",
+      "matiere": "francais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "agr-007-09",
+    "question": {
+      "type": "Q",
+      "question": "La plupart des séances sont terminées ?",
+      "answer": "Oui",
+      "choices": [
+        "Oui",
+        "Autre possibilité",
+        "Dernière possibilité"
+      ],
+      "numeric": false,
+      "form": "value",
+      "matiere": "francais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "agr-008-01",
+    "question": {
+      "type": "Q",
+      "question": "Quel planète tourne autour du Soleil en 365 jours environ ?",
+      "answer": "La planète Terre",
+      "choices": [
+        "La planète Terre",
+        "Autre possibilité",
+        "Dernière possibilité"
+      ],
+      "numeric": false,
+      "form": "value",
+      "matiere": "francais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": [
+      "agr-008"
+    ]
+  },
+  {
+    "id": "agr-008-02",
+    "question": {
+      "type": "Q",
+      "question": "Quelle organe pompe le sang ?",
+      "answer": "L’organe appelé cœur",
+      "choices": [
+        "L’organe appelé cœur",
+        "Autre possibilité",
+        "Dernière possibilité"
+      ],
+      "numeric": false,
+      "form": "value",
+      "matiere": "francais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "agr-008-03",
+    "question": {
+      "type": "Q",
+      "question": "Quelle triangle a trois côtés égaux ?",
+      "answer": "Le triangle équilatéral",
+      "choices": [
+        "Le triangle équilatéral",
+        "Autre possibilité",
+        "Dernière possibilité"
+      ],
+      "numeric": false,
+      "form": "value",
+      "matiere": "francais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": [
+      "agr-008"
+    ]
+  },
+  {
+    "id": "agr-008-04",
+    "question": {
+      "type": "Q",
+      "question": "Quels cellule possède une paroi ?",
+      "answer": "La cellule végétale",
+      "choices": [
+        "La cellule végétale",
+        "Autre possibilité",
+        "Dernière possibilité"
+      ],
+      "numeric": false,
+      "form": "value",
+      "matiere": "francais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": [
+      "agr-008"
+    ]
+  },
+  {
+    "id": "agr-008-05",
+    "question": {
+      "type": "Q",
+      "question": "Quelle planète tourne autour du Soleil en 365 jours environ ?",
+      "answer": "La planète Terre",
+      "choices": [
+        "La planète Terre",
+        "Autre possibilité",
+        "Dernière possibilité"
+      ],
+      "numeric": false,
+      "form": "value",
+      "matiere": "francais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "agr-008-06",
+    "question": {
+      "type": "Q",
+      "question": "Quel animal vit dans les océans ?",
+      "answer": "La baleine",
+      "choices": [
+        "La baleine",
+        "Autre possibilité",
+        "Dernière possibilité"
+      ],
+      "numeric": false,
+      "form": "value",
+      "matiere": "francais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "agr-008-07",
+    "question": {
+      "type": "Q",
+      "question": "Quel élève a répondu ?",
+      "answer": "Une élève",
+      "choices": [
+        "Une élève",
+        "Autre possibilité",
+        "Dernière possibilité"
+      ],
+      "numeric": false,
+      "form": "value",
+      "matiere": "francais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "agr-008-08",
+    "question": {
+      "type": "Q",
+      "question": "Quelle triangle a trois côtés égaux ?",
+      "answer": "Un triangle équilatéral",
+      "choices": [
+        "Un triangle équilatéral",
+        "Autre possibilité",
+        "Dernière possibilité"
+      ],
+      "numeric": false,
+      "form": "value",
+      "matiere": "francais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": [
+      "agr-008"
+    ]
+  },
+  {
+    "id": "agr-008-09",
+    "question": {
+      "type": "Q",
+      "question": "Quel planète est rouge ?",
+      "answer": "Mars",
+      "choices": [
+        "Mars",
+        "Autre possibilité",
+        "Dernière possibilité"
+      ],
+      "numeric": false,
+      "form": "value",
+      "matiere": "francais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "agr-008-10",
+    "question": {
+      "type": "Q",
+      "question": "Quelle organe pompe le sang ?",
+      "answer": "Le cœur",
+      "choices": [
+        "Le cœur",
+        "Autre possibilité",
+        "Dernière possibilité"
+      ],
+      "numeric": false,
+      "form": "value",
+      "matiere": "francais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "ex003-01",
+    "question": {
+      "type": "Q",
+      "question": "Quel est la capitale de la France ?",
+      "answer": "Paris",
+      "matiere": "francais",
+      "support": true,
+      "genere": false,
+      "numeric": false,
+      "form": "value",
+      "explanation": "Observe la consigne.",
+      "choices": [
+        "Paris",
+        "Autre possibilité",
+        "Dernière possibilité"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "ex003-02",
+    "question": {
+      "type": "Q",
+      "question": "Quel est la capitale de la France ?",
+      "answer": "Paris",
+      "matiere": "francais",
+      "support": false,
+      "genere": true,
+      "numeric": false,
+      "form": "value",
+      "explanation": "Observe la consigne.",
+      "choices": [
+        "Paris",
+        "Autre possibilité",
+        "Dernière possibilité"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "ex003-03",
+    "question": {
+      "type": "Q",
+      "question": "Quel est la capitale de la France ?",
+      "answer": "Paris",
+      "matiere": "espagnol",
+      "support": false,
+      "genere": false,
+      "numeric": false,
+      "form": "value",
+      "explanation": "Observe la consigne.",
+      "choices": [
+        "Paris",
+        "Autre possibilité",
+        "Dernière possibilité"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "ex003-04",
+    "question": {
+      "type": "Q",
+      "question": "Quel est la capitale de la France ?",
+      "answer": "Paris",
+      "matiere": "",
+      "support": false,
+      "genere": false,
+      "numeric": false,
+      "form": "value",
+      "explanation": "Observe la consigne.",
+      "choices": [
+        "Paris",
+        "Autre possibilité",
+        "Dernière possibilité"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "ex003-05",
+    "question": {
+      "type": "N",
+      "question": "Combien de patte a une araignée ?",
+      "answer": "8",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "numeric": true,
+      "form": "value",
+      "explanation": "Observe la consigne."
+    },
+    "expected": [
+      "agr-003"
+    ]
+  },
+  {
+    "id": "ex003-06",
+    "question": {
+      "type": "S",
+      "question": "Quel planète est rouge ?",
+      "answer": "La planète Mars",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "numeric": false,
+      "form": "value",
+      "explanation": "Observe la consigne."
+    },
+    "expected": [
+      "agr-008"
+    ]
+  },
+  {
+    "id": "ex003-07",
+    "question": {
+      "type": "V",
+      "question": "Les élèves est absents.",
+      "answer": "Vrai",
+      "matiere": "autre",
+      "support": false,
+      "genere": false,
+      "numeric": false,
+      "form": "value",
+      "explanation": "Observe la consigne."
+    },
+    "expected": [
+      "agr-004"
+    ]
+  },
+  {
+    "id": "ex003-08",
+    "question": {
+      "type": "Q",
+      "question": "Quels sont la capitale de la France ?",
+      "answer": "Paris",
+      "matiere": "francais",
+      "support": false,
+      "genere": false,
+      "numeric": false,
+      "form": "value",
+      "explanation": "Observe la consigne.",
+      "choices": [
+        "Paris",
+        "Autre possibilité",
+        "Dernière possibilité"
+      ]
+    },
+    "expected": [
+      "agr-001",
+      "agr-002"
+    ]
+  },
+  {
+    "id": "ex003-09",
+    "question": {
+      "type": "Q",
+      "question": "Quelle est le titre du roman Les Misérables ?",
+      "answer": "Les Misérables",
+      "matiere": "francais",
+      "support": false,
+      "genere": false,
+      "numeric": false,
+      "form": "value",
+      "explanation": "Observe la consigne.",
+      "choices": [
+        "Les Misérables",
+        "Autre possibilité",
+        "Dernière possibilité"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "ex003-10",
+    "question": {
+      "type": "Q",
+      "question": "Quelle est la capitale de la France ?",
+      "answer": "Paris",
+      "matiere": "francais",
+      "support": true,
+      "genere": false,
+      "numeric": false,
+      "form": "value",
+      "explanation": "Observe la consigne.",
+      "choices": [
+        "Paris",
+        "Autre possibilité",
+        "Dernière possibilité"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "ex003-11",
+    "question": {
+      "type": "G",
+      "question": "Les élèves est absents.",
+      "answer": "absents",
+      "matiere": "francais",
+      "support": false,
+      "genere": false,
+      "numeric": false,
+      "form": "value",
+      "explanation": "Observe la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "ex003-12",
+    "question": {
+      "type": "Q",
+      "question": "Quel est la capitale de la France ?",
+      "answer": "Paris",
+      "matiere": "anglais",
+      "support": false,
+      "genere": false,
+      "numeric": false,
+      "form": "value",
+      "explanation": "Observe la consigne.",
+      "choices": [
+        "Paris",
+        "Autre possibilité",
+        "Dernière possibilité"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "ex003-13",
+    "question": {
+      "type": "Q",
+      "question": "Quelle est la capitale de la France ?",
+      "answer": "Paris",
+      "matiere": "francais",
+      "support": false,
+      "genere": true,
+      "numeric": false,
+      "form": "value",
+      "explanation": "Observe la consigne.",
+      "choices": [
+        "Paris",
+        "Autre possibilité",
+        "Dernière possibilité"
+      ]
+    },
+    "expected": []
+  }
+]

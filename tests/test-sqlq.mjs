@@ -13,7 +13,7 @@ const lire = f => JSON.parse(readFileSync(join(DS, f), 'utf8'));
 const S = new Function(readFileSync(join(RACINE, 'src', 'sqlq.js'), 'utf8') + '\nreturn { sqlqRegles_, sqlqInspecter_, sqlqAdapter_, sqlqMasque_, sqlqRationnel_, SQLQ_STRUCT_ };')();
 const brutes = readdirSync(DS).filter(f => /^regles-\d{3}\.json$/.test(f)).sort().flatMap(lire);
 const R = S.sqlqRegles_(brutes, S.SQLQ_STRUCT_);
-ok(R.erreurs.length === 0 && R.regles.length === 48, 'règles SQLQ-001 et 002 : 48 acceptées par le schéma strict — ' + R.erreurs.join(' ; '));
+ok(R.erreurs.length === 0 && R.regles.length === 56, 'règles SQLQ-001 à 003 : 56 acceptées par le schéma strict — ' + R.erreurs.join(' ; '));
 
 // 1. recette du lot (règle par règle) : regex sur le champ visé, structurées sur l'objet de l'adaptateur
 const ids = (p, regles = R.regles) => S.sqlqInspecter_(p, regles).map(c => c.id);
@@ -27,6 +27,10 @@ const R2 = R.regles.filter(r => /^(nat|qst)-/.test(r.id)), struct2 = lire('tests
 ok(R2.length === 16 && lire('tests-002.json').length === 0, 'lot 002 : 16 règles structurées, aucune regex');
 const ko3 = struct2.filter(t => JSON.stringify(ids(Object.assign({}, t.question), R2).sort()) !== JSON.stringify(t.expected.slice().sort())).map(t => t.id + ':' + ids(Object.assign({}, t.question), R2).join(','));
 ok(ko3.length === 0, `lot 002 : ${struct2.length} cas structurés conformes — ` + ko3.join(' '));
+const R3 = R.regles.filter(r => /^agr-/.test(r.id)), struct3 = lire('tests-structures-003.json');
+ok(R3.length === 8 && lire('tests-003.json').length === 0, 'lot 003 : 8 règles structurées, aucune regex');
+const ko4 = struct3.filter(t => JSON.stringify(ids(Object.assign({}, t.question), R3).sort()) !== JSON.stringify(t.expected.slice().sort())).map(t => t.id + ':' + ids(Object.assign({}, t.question), R3).join(','));
+ok(ko4.length === 0, `lot 003 : ${struct3.length} cas structurés conformes — ` + ko4.join(' '));
 
 // 2. schéma strict : ce qui doit être refusé
 const base = { id: 'zzz-001', version: 1, description: 'x', field: 'question', pattern: 'a', flags: 'iu', severity: 'review', action: 'none', formats: ['Q'], exceptions: [] };
@@ -65,22 +69,25 @@ for (const c of corpus) {
 ok(fp.length === 0 && fn.length === 0, `corpus annoté (${corpus.length} questions, tous formats) : ${vp} alertes attendues trouvées, ${fp.length} faux positif(s), ${fn.length} oubli(s) — ` + fp.concat(fn).join(' '));
 // corpus SQLQ-002 par le vrai parseur et l'adaptateur : alertes nat/qst comparées, alertes 001 relevées à part,
 // lignes D et R jugées sur tous les objets réellement fabriqués (aucune fabrication = échec)
-const BOUCHE = ['V|Paris est en France.|V|x', 'V|La Lune est une planète.|F|x', 'Q|Combien de pattes a une araignée ?|8|6|10|x'];
-const corpus2 = lire('corpus-002.json').cas, est2 = id => /^(nat|qst)-/.test(id);
-let vp2 = 0; const fp2 = [], fn2 = [], vus001 = [], refusees = [];
-for (const c of corpus2) {
-  const genere = /^[DR]\|/.test(c.ligne), q = construire([c.ligne].concat(BOUCHE), c.matiere);
-  if (!q.sqlq || q.sqlq.erreur) { fn2.push(c.id + ' (pas de résultat)'); continue; }
-  const propres = q.nb - BOUCHE.length;
-  if (propres < 1) { refusees.push(c.id); if (genere) fn2.push(c.id + ' (rien de fabriqué)'); continue; }
-  const miens = q.sqlq.constats.filter(x => genere ? x.i < propres : x.i === 0);
-  const vus = [...new Set(miens.filter(x => est2(x.id)).map(x => x.id))];
-  c.attendu.forEach(a => vus.includes(a) ? vp2++ : fn2.push(c.id + ':' + a));
-  vus.filter(a => !c.attendu.includes(a)).forEach(a => fp2.push(c.id + ':' + a));
-  miens.filter(x => !est2(x.id) && x.gravite !== 'info' && !x.deja).forEach(x => vus001.push(c.id + ':' + x.id));
+const BOUCHE = ['V|Paris est en France.|V|x', 'V|La Lune est une planète.|F|x', 'Q|Combien de côtés a un carré ?|4|3|5|x'];
+function rejouer(fichier, lot, est) {
+  const cas = lire(fichier).cas; let vp = 0; const fp = [], fn = [], autres = [], refusees = [];
+  for (const c of cas) {
+    const genere = /^[DR]\|/.test(c.ligne), q = construire([c.ligne].concat(BOUCHE), c.matiere);
+    if (!q.sqlq || q.sqlq.erreur) { fn.push(c.id + ' (pas de résultat)'); continue; }
+    const propres = q.nb - BOUCHE.length;
+    if (propres < 1) { refusees.push(c.id); fn.push(c.id + (genere ? ' (rien de fabriqué)' : ' (refusée à la création)')); continue; }
+    const miens = q.sqlq.constats.filter(x => genere ? x.i < propres : x.i === 0);
+    const vus = [...new Set(miens.filter(x => est(x.id)).map(x => x.id))];
+    c.attendu.forEach(a => vus.includes(a) ? vp++ : fn.push(c.id + ':' + a));
+    vus.filter(a => !c.attendu.includes(a)).forEach(a => fp.push(c.id + ':' + a));
+    miens.filter(x => !est(x.id) && x.gravite !== 'info' && !x.deja).forEach(x => autres.push(c.id + ':' + x.id));
+  }
+  ok(fp.length === 0 && fn.length === 0, `corpus ${lot} (${cas.length} cas, vrai parseur) : ${vp} alertes attendues trouvées, ${fp.length} faux positif(s), ${fn.length} oubli(s) — ` + fp.concat(fn).join(' '));
+  console.log(`   ${lot} : questions refusées à la création : ` + (refusees.join(' ') || 'aucune') + ' ; alertes des autres lots (review/block) : ' + (autres.join(' ') || 'aucune'));
 }
-ok(fp2.length === 0 && fn2.length === 0, `corpus SQLQ-002 (${corpus2.length} cas, vrai parseur) : ${vp2} alertes attendues trouvées, ${fp2.length} faux positif(s), ${fn2.length} oubli(s) — ` + fp2.concat(fn2).join(' '));
-console.log('   questions refusées à la création : ' + (refusees.join(' ') || 'aucune') + ' ; alertes 001 (review/block) sur ce corpus : ' + (vus001.join(' ') || 'aucune'));
+rejouer('corpus-002.json', 'SQLQ-002', id => /^(nat|qst)-/.test(id));
+rejouer('corpus-003.json', 'SQLQ-003', id => /^agr-/.test(id));
 const types = construire(corpus.map(c => c.ligne), 'francais');
 ok(types.sqlq && types.sqlq.examinees + types.sqlq.horsPerimetre === types.nb && types.sqlq.horsPerimetre === 5, 'adaptateur : Q, V, S, N examinés ; G, X, O, A, C hors périmètre v1 (comptés, jamais validés) — ' + JSON.stringify(types.sqlq && { ex: types.sqlq.examinees, hors: types.sqlq.horsPerimetre, nb: types.nb }));
 const sans = g('construireQuiz_')('T|Essai|x|maths|🧪|🔬\nQ|Calcule 2 + 3.|5|6|7|x\nQ|Calcule 4 + 3.|7|6|8|x\nV|Le soleil est une étoile.|V|x');
