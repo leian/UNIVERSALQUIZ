@@ -21,6 +21,9 @@ Complète `CLAUDE.md` (architecture et conventions détaillées). Ici : l'état,
 
 - **Échanges ChatGPT ↔ Claude** (6 déc. 2026, idée de Yan) : lots déposés décompressés dans `echanges/sqlq/<lot>/` ou `echanges/sqke/<lot>/` sur une branche + PR, validée par Yan ; retours et demandes de Claude toujours dans `connaissances/sqlq/` et `connaissances/passation/`. Mode d'emploi : `echanges/README.md`.
 
+### Schémas illustrés (`docs/illustrations/`)
+- Lot 8 fusionné (PR #36) : catalogue de 94 schémas. ChatGPT dépose les nouveaux lots sur git (`echanges/README.md`) ; Claude compare au catalogue, contrôle les zones sur mobile, intègre. PR #32 et #34 obsolètes, à fermer sans fusion.
+
 ## Décisions de Yan (5-6 déc. 2026)
 - Licences : connaissances publiées CC BY-NC 4.0 ; sources acceptées CC0, PDM, Licence Ouverte 2.0, CC BY 4.0 (BY-SA, NC, ND refusées).
 - Lots SQKE 001 à 015 validés tels quels (classes et cas limites gardés comme proposés).
