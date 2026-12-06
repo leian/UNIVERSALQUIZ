@@ -728,6 +728,54 @@ SQLQ_IDS10_.forEach(function(id){
 });
 SQLQ_DEJA_['ora-003']='normaliserQuestion_';
 
+/* lot 011 (approfondissement Z, E, P) : ora-001 v2 (signatures de phrases entières FR/EN/DE/ES/IT, garde la v1 via
+   sqlqInter10_), zon-003 et leg-005 (cible explicite de la consigne ≠ zone / destination enregistrée). Mêmes formats et
+   même sélection que le lot 010 dans sqlqObserver_. Ajout de Claude : langue cible aussi tirée de la matière déclarée
+   (ligne T), car le site ramène allemand, espagnol, italien à « autre » (même correction qu'au lot 004). */
+/* SQLQ-011 — CC BY-NC 4.0, SoccaQuiz (leian). Observation uniquement. */
+var SQLQ_IDS11_=['ora-001','zon-003','leg-005'];
+var SQLQ_PHRASES11_={
+ fr:['je ne comprends pas','je suis fatigue','il fait beau aujourd’hui','je voudrais acheter un billet','je vais a l’ecole','quel age as-tu','comment t’appelles-tu','j’ai besoin d’aide'],
+ en:['what is your name','how old are you','i do not understand','i need some help','i would like to buy a ticket','it is sunny today','i am going to school','where do you live'],
+ de:['wie heißt du','ich verstehe das nicht','ich brauche hilfe','ich gehe zur schule','wo wohnst du','wie alt bist du'],
+ es:['como te llamas','no entiendo la pregunta','necesito ayuda','voy a la escuela','donde vives','cuantos anos tienes'],
+ it:['come ti chiami','non capisco la domanda','ho bisogno di aiuto','vado a scuola','dove abiti','quanti anni hai']
+};
+function sqlqInter11_(p){
+ var o=Object.create(null);if(!sqlqPret10_(p))return o;
+ var q=String(p.question||''),n=sqlqN5_(q),cite=/[«»“”"\x60]/;
+ if(p.type==='P'){
+  if(sqlqInter10_(p)['ora-001'])o['ora-001']=true;
+  if(cite.test(q)||cite.test(p.phrase)||!/^(?:repete|redis) la phrase(?: a voix haute)?[.!?]?$/.test(n))return o;
+  var langs={francais:'fr',anglais:'en',allemand:'de',espagnol:'es',italien:'it'},target=langs[p.matiere]||langs[sqlqN5_(p.declaree)]||'';
+  if(p.langue){if(!/^(?:fr|en|de|es|it)(?:-[a-z]{2})?$/i.test(p.langue))return o;target=p.langue.slice(0,2).toLowerCase();}
+  if(!target)return o;
+  var x=sqlqN5_(p.phrase).replace(/^[¿¡]/,'').replace(/[.!?]+$/,'');
+  var found=Object.keys(SQLQ_PHRASES11_).filter(function(k){return SQLQ_PHRASES11_[k].some(function(s){return sqlqN5_(s)===x;});});
+  if(found.length===1&&found[0]!==target)o['ora-001']=true;
+  return o;
+ }
+ if(sqlqLangue_(p)||p.matiere!=='sciences')return o;
+ // Identifiants explicites uniquement ; aucune inférence à partir du dessin.
+ var norm=function(s){return sqlqN5_(s).replace(/-/g,' ');};
+ if(p.type==='Z'&&!cite.test(q)){
+  var m=n.match(/^(?:touche|clique sur|montre|selectionne|designe) (?:le |la |les |l')([a-z]+(?: [a-z]+){0,3})[.!?]?$/);
+  if(!m)return o;
+  var ids=p.zonesSchema.map(norm), target=norm(p.zone);
+  if(new Set(ids).size===ids.length&&ids.indexOf(m[1])>=0&&m[1]!==target)o['zon-003']=true;
+ }
+ if(p.type==='E'){
+  var e=n.match(/^place (?:«\s*([^»]+?)\s*»|"([^"]+)") sur (?:le |la |les |l')([a-z]+(?: [a-z]+){0,3})[.!?]?$/);
+  if(!e)return o;
+  var label=sqlqN5_(e[1]||e[2]), dest=e[3];
+  var keys=p.legendes.map(function(a){return norm(a[0]);});
+  var matches=p.legendes.filter(function(a){return sqlqN5_(a[1])===label;});
+  if(new Set(keys).size===keys.length&&keys.indexOf(dest)>=0&&matches.length===1&&norm(matches[0][0])!==dest&&label!==dest)o['leg-005']=true;
+ }
+ return o;
+}
+SQLQ_IDS11_.forEach(function(id){SQLQ_STRUCT_[id]=function(p){return !!sqlqInter11_(p)[id];};SQLQ_EXCEPTIONS_[id]=function(p){return !sqlqPret10_(p);};});
+
 /* une question (objet de l'adaptateur) → constats ; aucune modification du texte */
 function sqlqInspecter_(p, regles) {
   var out = [], deja = {};
@@ -772,7 +820,7 @@ function sqlqObserver_(questions, d) {
   var t0 = Date.now(), R = sqlqRegles_(SQLQ_REGLES_, SQLQ_STRUCT_), constats = [], hors = 0, partielles = 0;
   var champ9 = { G: 'trous', A: 'paires', C: 'categories', O: 'ordre', X: 'mots', E: 'legendes', Z: 'zone', P: 'phrase' };
   var R9 = R.regles.filter(function (r) { return SQLQ_IDS9_.indexOf(r.id) >= 0; });
-  var R10 = R.regles.filter(function (r) { return SQLQ_IDS10_.indexOf(r.id) >= 0; });
+  var R10 = R.regles.filter(function (r) { return SQLQ_IDS10_.indexOf(r.id) >= 0 || SQLQ_IDS11_.indexOf(r.id) >= 0; });   // E, Z, P : lots 010 et 011
   (questions || []).forEach(function (q, i) {
     var p = sqlqAdapter_(q, d); if (!p) { hors++; return; }
     if (p.contexte !== 'connu') {

@@ -1,0 +1,44 @@
+[
+  {
+    "id": "ora-001",
+    "version": 2,
+    "description": "Signature de phrase entière contredisant la langue attendue, extension fermée à cinq langues",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "P"
+    ],
+    "exceptions": [
+      "Patrons fermés ; abstention hors périmètre ; voir A-REPRENDRE.md."
+    ]
+  },
+  {
+    "id": "zon-003",
+    "version": 1,
+    "description": "Cible explicite de la consigne différente de la zone enregistrée",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Z"
+    ],
+    "exceptions": [
+      "Patrons fermés ; abstention hors périmètre ; voir A-REPRENDRE.md."
+    ]
+  },
+  {
+    "id": "leg-005",
+    "version": 1,
+    "description": "Destination explicite de placement différente de la paire enregistrée",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "E"
+    ],
+    "exceptions": [
+      "Patrons fermés ; abstention hors périmètre ; voir A-REPRENDRE.md."
+    ]
+  }
+]
