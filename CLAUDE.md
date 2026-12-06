@@ -2,6 +2,8 @@
 
 Ce dépôt (leian/UNIVERSALQUIZ, nom gardé pour ne pas changer l'adresse GitHub Pages pendant la validation Google) contient le **code** de SoccaQuiz, dans sa version Google Apps Script. Les quiz eux-mêmes ne sont pas ici : chaque famille les dépose dans son propre dossier Google Drive (voir `README.md`).
 
+**État, décisions et tâches en attente : `CONTEXTE_PROJET.md`** (à lire en premier, à tenir à jour).
+
 **30 nov. 2026 : installateur et v3.0 retirés du dépôt** (`en-ligne/`, `publier.yml`, repli `AKfy` de `site/`). Les mentions ci-dessous sont historiques.
 
 ## Organisation
