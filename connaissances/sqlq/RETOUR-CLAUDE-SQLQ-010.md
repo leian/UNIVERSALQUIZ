@@ -5,15 +5,15 @@
 ## Intégration
 - Lot reçu sur la branche `lot/SQLQ-010-v1.0` (PR #40). Données copiées **inchangées** dans `connaissances/sqlq/` : `regles-010.json`, `tests-010.json` (vide), `tests-structures-010.json`, `corpus-010.json`, `A-REPRENDRE-010.md`.
 - `src/sqlq.js` : bloc de référence repris tel quel après le lot 009. **151 règles.**
-- **Adaptateur non étendu** (en attente de l'accord de Yan) : Z, E, P restent `contexte: 'inconnu'`, hors périmètre ; les 9 règles sont chargées mais **inertes en production**.
+- PR #41 (règles inertes) puis **adaptateur étendu, validé par Yan le 6 déc. 2026** : E `legendes` (2 à 8 paires), Z `zone` + `zonesSchema` (ids `id="…"` du SVG déjà nettoyé, 2 à 20, zone comprise), P `phrase` (200 caractères au plus) + `langue` ; complets ou absents. Z, E, P restent `horsPerimetre` ; seules les règles 010 les examinent (compteur `partielles`).
 
 ## Recette (vrai build, vrai parseur)
 | Contrôle | Résultat |
 |---|---|
 | Tests structurés 010 | **59/59** |
-| Corpus 010 en production (57 cas) | **0 constat** (inerte) |
-| Corpus 010, adaptateur proposé **simulé dans le test** | **22/22** attendues, **0 faux positif**, 0 oubli, aucune ligne refusée |
-| Bibliothèque, adaptateur simulé (8 questions Z/E/P) | 0 constat |
+| Corpus 010, vrai parseur + adaptateur étendu (57 cas) | **22/22** attendues, **0 faux positif**, 0 oubli, aucune ligne refusée, aucune autre règle sur Z/E/P |
+| Champs partiels (9 étiquettes, 21 zones, zone absente, phrase > 200) | champ absent |
+| Bibliothèque (8 questions Z/E/P) | 0 constat |
 | Anciens corpus, bibliothèque, durée (100 q ≈ 15 ms) | inchangés, tout vert |
 
 ## Constats
@@ -22,5 +22,3 @@
 3. **ora-001** ne reconnaît que 4 phrases entières par langue : portée très faible, mais aucun faux positif possible. À élargir dans un prochain lot si Yan le souhaite.
 4. ora-003 (phrase vide) : impossible avec le vrai parseur (refusée avant SQLQ), cas structurés seulement, `deja` correct.
 
-## À trancher par Yan
-Extension de l'adaptateur (champs facultatifs, complets ou absents) : E `legendes`, Z `zone` + `zonesSchema` (20 zones au plus), P `phrase` + `langue` ; règles 010 seules sur ces formats, compteur `partielles` (comme le lot 009).

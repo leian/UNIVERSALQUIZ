@@ -14,7 +14,7 @@ Complète `CLAUDE.md` (architecture et conventions détaillées). Ici : l'état,
 - Campagne maths terminée : 15 lots validés, **363 faits** dans `docs/connaissances/referentiel.json`. Bilan : `connaissances/passation/BILAN-CAMPAGNE-SQKE-MATHS.md`.
 - Aucun nouveau lot sans instruction de Yan.
 
-### SQLQ — langue des questions (PR #20 à #22, #24 à #26, #28, #30, #33, #37 et #38 fusionnées, observation seulement)
+### SQLQ — langue des questions (PR #20 à #22, #24 à #26, #28, #30, #33, #37, #38 et #41 fusionnées, observation seulement)
 - Moteur `src/sqlq.js` (source unique, recopiée dans `Code.gs`), contrat v1 validé, 72 règles : lot 001 (typographie, cohérence, 32), lot 002 (interrogatif ↔ nature de la réponse, 16), lot 003 (accords, 8), lot 004 v1.1 (négations, ambiguïtés, agr-009, 16), puis lots 005 à 009 (142 règles).
 - Résultat `sqlq` renvoyé par `construireQuiz_` / `apiAjouterQuiz`, **jamais affiché**, rien refusé ni réécrit.
 - Mesures : 0 faux positif sur les corpus, la bibliothèque et les sondes SQKE ; 6,5 ms pour 100 questions.
@@ -32,7 +32,7 @@ Complète `CLAUDE.md` (architecture et conventions détaillées). Ici : l'état,
 
 ## En attente / à trancher
 - SQLQ : **affichage des constats** au parent (oui / non / comment) ; sort de **typ-006** (bruyant, environ 13 % des questions).
-- SQLQ lot 005 (dictionnaire sémantique, 12 règles sem-*) : validé et fusionné (PR #25). Lot 006 v1.0 fusionné (PR #26), remplacé par la v1.1 (22 règles dis-*, PR #28 fusionnée) ; à trancher encore : distracteurs proposés depuis les confusions SQKE (étude dans RETOUR-CLAUDE-SQLQ-006.md). Lot 007 (explications, 10 règles exp-*) validé, PR #30. Lot 008 (S et N, exp-010 v2 sciences) validé, PR #33. Lot 009 (16 règles G, A, C, O, X) fusionné (PR #37) ; adaptateur étendu (trous, paires, categories, ordre, mots ; règles 009 seules sur ces formats, compteur `partielles`) fusionné (PR #38). Format exact des lignes de corpus dans le prompt de `echanges/README.md`. Lot 010 (9 règles Z, E, P) intégré **inerte** (151 règles) en PR : extension de l'adaptateur (legendes, zone + zonesSchema, phrase + langue) à valider par Yan avant de la coder (RETOUR-CLAUDE-SQLQ-010.md).
+- SQLQ lot 005 (dictionnaire sémantique, 12 règles sem-*) : validé et fusionné (PR #25). Lot 006 v1.0 fusionné (PR #26), remplacé par la v1.1 (22 règles dis-*, PR #28 fusionnée) ; à trancher encore : distracteurs proposés depuis les confusions SQKE (étude dans RETOUR-CLAUDE-SQLQ-006.md). Lot 007 (explications, 10 règles exp-*) validé, PR #30. Lot 008 (S et N, exp-010 v2 sciences) validé, PR #33. Lot 009 (16 règles G, A, C, O, X) fusionné (PR #37) ; adaptateur étendu (trous, paires, categories, ordre, mots ; règles 009 seules sur ces formats, compteur `partielles`) fusionné (PR #38). Format exact des lignes de corpus dans le prompt de `echanges/README.md`. Lot 010 (9 règles Z, E, P) fusionné (PR #41, 151 règles) ; adaptateur étendu (legendes, zone + zonesSchema, phrase + langue ; règles 010 seules) en PR à valider. Tous les formats avec du texte sont désormais examinés (L, K hors périmètre définitif). Prochain lot SQLQ : sur instruction de Yan.
 - SQKE : politique `fraction` du contrat v1.1 (accepter 1/2 pour 0,5 ?) non tranchée.
 - SQKE (bilan, non lancées) : verser les sondes de recette (`/tmp/q3..q15.txt`, hors dépôt) dans le dépôt, `referentiel.js` partagé, contrat v1.1.
 - Fiabilité : « J'avais juste » (réponse de l'enfant ajoutée aux réponses acceptées après accord du parent).

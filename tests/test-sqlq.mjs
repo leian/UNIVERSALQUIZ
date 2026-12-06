@@ -169,27 +169,31 @@ rejouer('corpus-008.json', 'SQLQ-008', id => IDS8.includes(id) && lire('regles-0
   const o = g('sqlqObserver_')([{ type: 'trous', q: 'Complète.', texte: 'Le  chat est un [chat] .' }, { type: 'zone', q: 'Touche.', zone: 'a' }], { matiere: 'sciences' });
   ok(o.horsPerimetre === 2 && o.partielles === 1 && o.examinees === 0 && o.constats.every(c => IDS9.includes(c.id)),
     'observateur : G examiné par les règles 009 seules, compté à part (partielles), jamais déclaré examiné ni valide ; Z hors périmètre — ' + JSON.stringify(o.constats.map(c => c.id))); }
-// lot 010 : inerte en production (adaptateur non étendu) ; l'extension proposée est simulée ici seulement.
+// lot 010 par le vrai parseur et l'adaptateur étendu (validé par Yan le 6 déc. 2026) : règles 010 seules sur Z, E, P.
 // « bibli:ID » est résolu par la page Ajouter (illustrations()) : le test met à sa place docs/illustrations/<ID>.svg.
 { const cas = lire('corpus-010.json').cas, B10 = ['V|Paris est en France.|V|x', 'Q|Combien de côtés a un carré ?|4|3|5|x'];
   const svgDe = id => readFileSync(join(RACINE, 'docs', 'illustrations', id + '.svg'), 'utf8').replace(/\s*\n\s*/g, ' ').replace(/\|/g, ' ');
   const lignes = l => l.replace(/bibli:([a-z0-9-]+)/g, (m, id) => svgDe(id)).split('\n');
-  const ext = q => { const p = S.sqlqAdapter_(q, {});
-    if (p.type === 'E' && Array.isArray(q.legendes)) p.legendes = q.legendes.map(x => x.slice());
-    else if (p.type === 'Z') { const z = [...String(q.svg || '').matchAll(/\sid="([\w-]{1,30})"/g)].map(m => m[1]); if (z.length <= 20 && z.includes(q.zone)) Object.assign(p, { zone: q.zone, zonesSchema: z }); }
-    else if (p.type === 'P') { p.phrase = q.phrase; if (q.langue) p.langue = q.langue; }
-    return p; };
-  let prod = 0, vp = 0; const fp = [], fn = [], refus = [];
+  let vp = 0; const fp = [], fn = [], refus = [], autres = [];
   for (const c of cas) {
-    const txt = `T|Essai|x|${c.matiere}|🧪|🔬\n` + lignes(c.ligne).concat(B10).join('\n');
-    prod += g('construireQuiz_')(txt).sqlq.constats.filter(x => IDS10.includes(x.id)).length;
-    const qs = g('lireFormatLignes_')(txt).questions.map((q, i) => g('normaliserQuestion_')(q, i, [], {})).filter(Boolean);
-    if (qs.length <= B10.length) { refus.push(c.id); c.attendu.forEach(a => fn.push(c.id + ':' + a + ' (refusée)')); continue; }
-    const p = Object.assign(ext(qs[0]), { matiere: c.matiere, declaree: c.matiere }), vus = [...new Set(S.sqlqInspecter_(p, R10).map(x => x.id))];
+    const q = g('construireQuiz_')(`T|Essai|x|${c.matiere}|🧪|🔬\n` + lignes(c.ligne).concat(B10).join('\n'));
+    if (!q.sqlq || q.sqlq.erreur) { fn.push(c.id + ' (pas de résultat)'); continue; }
+    if (q.nb <= B10.length) { refus.push(c.id); continue; }
+    const miens = q.sqlq.constats.filter(x => x.i === 0), vus = [...new Set(miens.filter(x => IDS10.includes(x.id)).map(x => x.id))];
+    miens.filter(x => !IDS10.includes(x.id)).forEach(x => autres.push(c.id + ':' + x.id));
     c.attendu.forEach(a => vus.includes(a) ? vp++ : fn.push(c.id + ':' + a)); vus.filter(a => !c.attendu.includes(a)).forEach(a => fp.push(c.id + ':' + a));
   }
-  ok(prod === 0, `lot 010 en production : aucun constat sur les ${cas.length} cas (inerte tant que l'adaptateur n'est pas étendu)`);
-  console.log(`   SQLQ-010, adaptateur proposé simulé (hors production) : ${vp} attendues trouvées, faux positifs : ${fp.join(' ') || 'aucun'}, oublis : ${fn.join(' ') || 'aucun'}, refusées : ${refus.join(' ') || 'aucune'}`); }
+  ok(fp.length === 0 && fn.length === 0 && refus.length === 0 && autres.length === 0,
+    `corpus SQLQ-010 (${cas.length} cas, vrai parseur, adaptateur étendu) : ${vp} alertes attendues trouvées, ${fp.length} faux positif(s), ${fn.length} oubli(s), aucune autre règle sur Z/E/P — ` + fp.concat(fn, refus, autres).join(' '));
+  const P = q => S.sqlqAdapter_(q, { matiere: 'sciences' }), svg = '<svg><circle id="a"/><circle id="b"/></svg>';
+  const neuf = Array.from({ length: 9 }, (_, k) => ['z' + k, 'e' + k]), trop = '<svg>' + Array.from({ length: 21 }, (_, k) => `<circle id="z${k}"/>`).join('') + '</svg>';
+  ok(!P({ type: 'legende', q: 'Légende.', legendes: neuf }).legendes && P({ type: 'legende', q: 'Légende.', legendes: neuf.slice(0, 8) }).legendes.length === 8 &&
+    !P({ type: 'zone', q: 'Touche.', zone: 'z1', svg: trop }).zone && !P({ type: 'zone', q: 'Touche.', zone: 'c', svg }).zone &&
+    P({ type: 'zone', q: 'Touche.', zone: 'a', svg }).zonesSchema.join() === 'a,b' && !P({ type: 'parler', q: 'Répète.', phrase: 'x'.repeat(201) }).phrase,
+    'adaptateur 010 : jamais de champ partiel (9 étiquettes, 21 zones, zone absente du schéma, phrase de plus de 200 caractères : champ absent)');
+  const o = g('sqlqObserver_')([{ type: 'parler', q: 'Répète la phrase.', phrase: 'Je voudrais un verre d’eau.', dire: 'Je voudrais un verre d’eau.' }, { type: 'placer', q: 'Place.', notes: ['G4'] }], { matiere: 'anglais' });
+  ok(o.horsPerimetre === 2 && o.partielles === 1 && o.examinees === 0 && o.constats.length === 1 && o.constats[0].id === 'ora-001',
+    'observateur : P examiné par les règles 010 seules, compté à part (partielles), jamais déclaré examiné ; L hors périmètre — ' + JSON.stringify(o.constats.map(c => c.id))); }
 rejouer('corpus-004.json', 'SQLQ-004', id => lire('regles-004.json').some(r => r.id === id));
 const types = construire(corpus.map(c => c.ligne), 'francais');
 ok(types.sqlq && types.sqlq.examinees + types.sqlq.horsPerimetre === types.nb && types.sqlq.horsPerimetre === 5, 'adaptateur : Q, V, S, N examinés ; G, X, O, A, C hors périmètre v1 (comptés, jamais validés) — ' + JSON.stringify(types.sqlq && { ex: types.sqlq.examinees, hors: types.sqlq.horsPerimetre, nb: types.nb }));
