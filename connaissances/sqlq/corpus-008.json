@@ -1,0 +1,737 @@
+{
+  "description": "SQLQ-008, corpus annoté, CC BY-NC 4.0 SoccaQuiz (leian). Attendus limités au lot 008.",
+  "cas": [
+    {
+      "id": "var-001-008-001",
+      "matiere": "maths",
+      "ligne": "S|Calcule 6 + 6.|12;13|x",
+      "attendu": [
+        "var-001"
+      ]
+    },
+    {
+      "id": "var-001-008-002",
+      "matiere": "maths",
+      "ligne": "S|Combien vaut 7 + 4 ?|11;10|x",
+      "attendu": [
+        "var-001"
+      ]
+    },
+    {
+      "id": "var-001-008-003",
+      "matiere": "maths",
+      "ligne": "S|Quel nombre vaut 2 × 4 ?|8;9|x",
+      "attendu": [
+        "var-001"
+      ]
+    },
+    {
+      "id": "var-001-008-004",
+      "matiere": "maths",
+      "ligne": "S|Calcule 1 ÷ 2.|1/2;0,5;50 %|x",
+      "attendu": []
+    },
+    {
+      "id": "var-001-008-005",
+      "matiere": "maths",
+      "ligne": "S|Quel nombre est pair ?|2;4|x",
+      "attendu": []
+    },
+    {
+      "id": "var-001-008-006",
+      "matiere": "maths",
+      "ligne": "S|Calcule 4 + 2.|6;six|x",
+      "attendu": []
+    },
+    {
+      "id": "var-001-008-007",
+      "matiere": "anglais",
+      "ligne": "S|Calcule 7 + 2.|9;8|x",
+      "attendu": []
+    },
+    {
+      "id": "var-002-008-008",
+      "matiere": "geographie",
+      "ligne": "S|Quelle est la capitale de la France ?|Paris;France|x",
+      "attendu": [
+        "var-002"
+      ]
+    },
+    {
+      "id": "var-002-008-009",
+      "matiere": "sciences",
+      "ligne": "S|Quel animal possède une trompe ?|éléphant;chêne|x",
+      "attendu": [
+        "var-002"
+      ]
+    },
+    {
+      "id": "var-002-008-010",
+      "matiere": "sciences",
+      "ligne": "S|Quel organe du corps humain pompe le sang ?|cœur;mitochondrie|x",
+      "attendu": [
+        "var-002"
+      ]
+    },
+    {
+      "id": "var-002-008-011",
+      "matiere": "geographie",
+      "ligne": "S|Quelle est la capitale de la France ?|Paris;Lyon|x",
+      "attendu": []
+    },
+    {
+      "id": "var-002-008-012",
+      "matiere": "sciences",
+      "ligne": "S|Quel animal possède une trompe ?|éléphant;tapir|x",
+      "attendu": []
+    },
+    {
+      "id": "var-002-008-013",
+      "matiere": "sciences",
+      "ligne": "S|Quel animal possède une trompe ?|éléphant;Éléphant|x",
+      "attendu": []
+    },
+    {
+      "id": "var-002-008-014",
+      "matiere": "anglais",
+      "ligne": "S|Quel animal possède une trompe ?|éléphant;chêne|x",
+      "attendu": []
+    },
+    {
+      "id": "var-003-008-015",
+      "matiere": "maths",
+      "ligne": "S|Quelle est la capitale de la France ?|Paris;Quelle est la capitale de la France ? Paris|x",
+      "attendu": [
+        "var-003"
+      ]
+    },
+    {
+      "id": "var-003-008-016",
+      "matiere": "maths",
+      "ligne": "S|Quel animal possède une longue trompe ?|éléphant;Quel animal possède une longue trompe ? éléphant|x",
+      "attendu": [
+        "var-003"
+      ]
+    },
+    {
+      "id": "var-003-008-017",
+      "matiere": "maths",
+      "ligne": "S|Quelle est la longueur du segment AB ?|5 cm;Quelle est la longueur du segment AB ? 5 cm|x",
+      "attendu": [
+        "var-003"
+      ]
+    },
+    {
+      "id": "var-003-008-018",
+      "matiere": "maths",
+      "ligne": "S|Quelle est la capitale de la France ?|Paris;la capitale|x",
+      "attendu": []
+    },
+    {
+      "id": "var-003-008-019",
+      "matiere": "maths",
+      "ligne": "S|Quel animal possède une longue trompe ?|éléphant;un éléphant|x",
+      "attendu": []
+    },
+    {
+      "id": "var-003-008-020",
+      "matiere": "maths",
+      "ligne": "S|Calcule 2 + 3.|5;cinq|x",
+      "attendu": []
+    },
+    {
+      "id": "var-004-008-021",
+      "matiere": "geographie",
+      "ligne": "S|Quelle est la capitale de la France ?|Paris;à compléter|x",
+      "attendu": [
+        "var-004"
+      ]
+    },
+    {
+      "id": "var-004-008-022",
+      "matiere": "geographie",
+      "ligne": "S|Quelle est la capitale de la France ?|Paris;réponse à inventer|x",
+      "attendu": [
+        "var-004"
+      ]
+    },
+    {
+      "id": "var-004-008-024",
+      "matiere": "geographie",
+      "ligne": "S|Quelle est la capitale de la France ?|Paris;je ne sais pas|x",
+      "attendu": [
+        "var-004"
+      ]
+    },
+    {
+      "id": "var-004-008-025",
+      "matiere": "geographie",
+      "ligne": "S|Quelle est la capitale de la France ?|Paris;paris|x",
+      "attendu": []
+    },
+    {
+      "id": "var-004-008-026",
+      "matiere": "anglais",
+      "ligne": "S|Quelle est la capitale de la France ?|Je ne sais pas;Je l’ignore|x",
+      "attendu": []
+    },
+    {
+      "id": "var-004-008-027",
+      "matiere": "geographie",
+      "ligne": "S|Quelle est la capitale de la France ?|Paris;Ville lumière|x",
+      "attendu": []
+    },
+    {
+      "id": "num-001-008-031",
+      "matiere": "maths",
+      "ligne": "N|Calcule 4 + 4.|8|0|x",
+      "attendu": []
+    },
+    {
+      "id": "num-001-008-032",
+      "matiere": "maths",
+      "ligne": "N|Calcule 4 + 4.|8|0,1|x",
+      "attendu": []
+    },
+    {
+      "id": "num-002-008-034",
+      "matiere": "maths",
+      "ligne": "N|Calcule 4 + 4.|8|8|x",
+      "attendu": [
+        "num-002"
+      ]
+    },
+    {
+      "id": "num-002-008-035",
+      "matiere": "maths",
+      "ligne": "N|Calcule 4 + 4.|8|10|x",
+      "attendu": [
+        "num-002"
+      ]
+    },
+    {
+      "id": "num-002-008-036",
+      "matiere": "maths",
+      "ligne": "N|Calcule 4 + 4.|-3|3|x",
+      "attendu": [
+        "num-002"
+      ]
+    },
+    {
+      "id": "num-002-008-037",
+      "matiere": "maths",
+      "ligne": "N|Calcule 4 + 4.|8|0|x",
+      "attendu": []
+    },
+    {
+      "id": "num-002-008-038",
+      "matiere": "maths",
+      "ligne": "N|Calcule 4 + 4.|8|7|x",
+      "attendu": []
+    },
+    {
+      "id": "num-002-008-039",
+      "matiere": "maths",
+      "ligne": "N|Calcule 4 + 4.|0|0|x",
+      "attendu": []
+    },
+    {
+      "id": "num-003-008-041",
+      "matiere": "maths",
+      "ligne": "N|Combien de côtés a un carré ?|4|0,1|x",
+      "attendu": [
+        "num-003"
+      ]
+    },
+    {
+      "id": "num-003-008-042",
+      "matiere": "maths",
+      "ligne": "N|Combien de pattes a une araignée ?|8|0,1|x",
+      "attendu": [
+        "num-003"
+      ]
+    },
+    {
+      "id": "num-003-008-043",
+      "matiere": "maths",
+      "ligne": "N|Combien de sommets a un cube ?|8|0,1|x",
+      "attendu": [
+        "num-003"
+      ]
+    },
+    {
+      "id": "num-003-008-044",
+      "matiere": "maths",
+      "ligne": "N|Combien de côtés a un carré ?|4|0|x",
+      "attendu": []
+    },
+    {
+      "id": "num-003-008-045",
+      "matiere": "maths",
+      "ligne": "N|Quelle longueur mesure le segment ?|4|0,1|x",
+      "attendu": []
+    },
+    {
+      "id": "num-003-008-047",
+      "matiere": "anglais",
+      "ligne": "N|Combien de côtés a un carré ?|4|0,1|x",
+      "attendu": []
+    },
+    {
+      "id": "num-004-008-048",
+      "matiere": "maths",
+      "ligne": "N|Quelle masse mesure la balance ?|4 L|0|x",
+      "attendu": [
+        "num-004"
+      ]
+    },
+    {
+      "id": "num-004-008-049",
+      "matiere": "maths",
+      "ligne": "N|Quelle longueur mesure le segment ?|4 kg|0|x",
+      "attendu": [
+        "num-004"
+      ]
+    },
+    {
+      "id": "num-004-008-050",
+      "matiere": "maths",
+      "ligne": "N|Quelle durée indique le chronomètre ?|4 cm|0|x",
+      "attendu": [
+        "num-004"
+      ]
+    },
+    {
+      "id": "num-004-008-051",
+      "matiere": "maths",
+      "ligne": "N|Quelle masse mesure la balance ?|4 kg|0|x",
+      "attendu": []
+    },
+    {
+      "id": "num-004-008-052",
+      "matiere": "maths",
+      "ligne": "N|Quelle masse volumique caractérise ce matériau ?|4 L|0|x",
+      "attendu": []
+    },
+    {
+      "id": "num-004-008-053",
+      "matiere": "maths",
+      "ligne": "N|Quelle masse d’eau contient ce volume ?|4 L|0|x",
+      "attendu": []
+    },
+    {
+      "id": "num-004-008-054",
+      "matiere": "maths",
+      "ligne": "N|Quelle masse mesure la balance ?|4 KG|0|x",
+      "attendu": []
+    },
+    {
+      "id": "exp-011-008-055",
+      "matiere": "maths",
+      "ligne": "S|Calcule 3 + 5.|8;8,0|Le résultat est 9.",
+      "attendu": [
+        "exp-011"
+      ]
+    },
+    {
+      "id": "exp-011-008-056",
+      "matiere": "maths",
+      "ligne": "S|Combien vaut 1 ÷ 2 ?|0,5;1/2|La réponse est 0,7.",
+      "attendu": [
+        "exp-011"
+      ]
+    },
+    {
+      "id": "exp-011-008-057",
+      "matiere": "maths",
+      "ligne": "S|Calcule 4 + 5.|9|La valeur est 10.",
+      "attendu": [
+        "exp-011"
+      ]
+    },
+    {
+      "id": "exp-011-008-058",
+      "matiere": "maths",
+      "ligne": "S|Calcule 3 + 5.|8;8,0|Le résultat est 8.",
+      "attendu": []
+    },
+    {
+      "id": "exp-011-008-059",
+      "matiere": "maths",
+      "ligne": "S|Calcule 3 + 5.|1/2;50 %|Le résultat est 0,5.",
+      "attendu": []
+    },
+    {
+      "id": "exp-011-008-060",
+      "matiere": "maths",
+      "ligne": "S|Calcule 3 + 5.|8;huit|Le résultat est 9.",
+      "attendu": []
+    },
+    {
+      "id": "exp-011-008-061",
+      "matiere": "maths",
+      "ligne": "S|Calcule 3 + 5.|8;8,0|Ce n’est pas 9 mais 8.",
+      "attendu": []
+    },
+    {
+      "id": "exp-011-008-062",
+      "matiere": "maths",
+      "ligne": "N|Calcule 3 + 5.|8|0,1|Le résultat est 8,2.",
+      "attendu": [
+        "exp-011"
+      ]
+    },
+    {
+      "id": "exp-011-008-063",
+      "matiere": "maths",
+      "ligne": "N|Calcule 3 + 5.|8|0,1|Le résultat est 8,1.",
+      "attendu": []
+    },
+    {
+      "id": "exp-011-008-064",
+      "matiere": "maths",
+      "ligne": "N|Calcule 3 + 5.|8|0,1|Le résultat est 7,9.",
+      "attendu": []
+    },
+    {
+      "id": "exp-011-008-066",
+      "matiere": "maths",
+      "ligne": "N|Calcule 3 + 5.|8|0|Le résultat est 8,001.",
+      "attendu": [
+        "exp-011"
+      ]
+    },
+    {
+      "id": "exp-012-008-067",
+      "matiere": "maths",
+      "ligne": "S|Quelle longueur mesure le segment ?|1 m;100 cm|Le résultat est 2 m.",
+      "attendu": [
+        "exp-012"
+      ]
+    },
+    {
+      "id": "exp-012-008-068",
+      "matiere": "maths",
+      "ligne": "S|Quelle masse mesure la balance ?|1 kg;1000 g|La réponse est 2 kg.",
+      "attendu": [
+        "exp-012"
+      ]
+    },
+    {
+      "id": "exp-012-008-069",
+      "matiere": "maths",
+      "ligne": "S|Quelle contenance mesure le récipient ?|1 L;1 dm³|La valeur est 2 L.",
+      "attendu": [
+        "exp-012"
+      ]
+    },
+    {
+      "id": "exp-012-008-070",
+      "matiere": "maths",
+      "ligne": "S|Quelle longueur mesure le segment ?|1 m;100 cm|Le résultat est 100 cm.",
+      "attendu": []
+    },
+    {
+      "id": "exp-012-008-071",
+      "matiere": "maths",
+      "ligne": "S|Quelle longueur mesure le segment ?|1 m;100 cm|Le résultat est 1 m.",
+      "attendu": []
+    },
+    {
+      "id": "exp-012-008-072",
+      "matiere": "maths",
+      "ligne": "S|Quelle longueur mesure le segment ?|1 m;un mètre|Le résultat est 2 m.",
+      "attendu": []
+    },
+    {
+      "id": "exp-012-008-073",
+      "matiere": "maths",
+      "ligne": "S|Quelle longueur mesure le segment ?|1 m;100 cm|Le résultat est 100 CM.",
+      "attendu": []
+    },
+    {
+      "id": "exp-012-008-074",
+      "matiere": "maths",
+      "ligne": "N|Quelle longueur mesure le segment ?|1 m|0,1|Le résultat est 120 cm.",
+      "attendu": [
+        "exp-012"
+      ]
+    },
+    {
+      "id": "exp-012-008-075",
+      "matiere": "maths",
+      "ligne": "N|Quelle longueur mesure le segment ?|1 m|0,1|Le résultat est 110 cm.",
+      "attendu": []
+    },
+    {
+      "id": "exp-012-008-076",
+      "matiere": "maths",
+      "ligne": "N|Quelle longueur mesure le segment ?|1 m|0,1|Le résultat est 90 cm.",
+      "attendu": []
+    },
+    {
+      "id": "exp-012-008-077",
+      "matiere": "maths",
+      "ligne": "N|Quelle longueur mesure le segment ?|1 m|0|Le résultat est 101 cm.",
+      "attendu": [
+        "exp-012"
+      ]
+    },
+    {
+      "id": "var-003-008-078",
+      "matiere": "francais",
+      "ligne": "S|Recopie intégralement cette question.|Recopie intégralement cette question.|x",
+      "attendu": []
+    },
+    {
+      "id": "var-001-008-079",
+      "matiere": "maths",
+      "ligne": "S|Combien de nombres pairs peux-tu citer ?|2;4|x",
+      "attendu": []
+    },
+    {
+      "id": "exp-010-095",
+      "matiere": "maths",
+      "ligne": "Q|Quelle masse correspond à la mesure ?|1 L|1000 mL|2 L|x",
+      "attendu": [
+        "exp-010"
+      ]
+    },
+    {
+      "id": "exp-010-096",
+      "matiere": "maths",
+      "ligne": "Q|Quelle longueur mesure le segment ?|4 kg|3 kg|5 kg|x",
+      "attendu": [
+        "exp-010"
+      ]
+    },
+    {
+      "id": "exp-010-097",
+      "matiere": "maths",
+      "ligne": "Q|Quelle aire mesure le carré ?|8 cm³|6 cm³|10 cm³|x",
+      "attendu": [
+        "exp-010"
+      ]
+    },
+    {
+      "id": "exp-010-098",
+      "matiere": "maths",
+      "ligne": "Q|Quel volume contient le récipient ?|2 m²|3 m²|4 m²|x",
+      "attendu": [
+        "exp-010"
+      ]
+    },
+    {
+      "id": "exp-010-099",
+      "matiere": "maths",
+      "ligne": "Q|Quelle durée faut-il pour terminer ?|1 m|2 m|3 m|x",
+      "attendu": [
+        "exp-010"
+      ]
+    },
+    {
+      "id": "exp-010-100",
+      "matiere": "maths",
+      "ligne": "Q|Quelle masse correspond à la mesure ?|1 kg|1000 mL|2 L|x",
+      "attendu": []
+    },
+    {
+      "id": "exp-010-101",
+      "matiere": "maths",
+      "ligne": "Q|Quelle masse correspond à la mesure ?|1 L|1000 mL|Je ne sais pas|x",
+      "attendu": []
+    },
+    {
+      "id": "exp-010-102",
+      "matiere": "maths",
+      "ligne": "Q|Quelle contenance mesure le récipient ?|1 L|1 dm³|2 L|x",
+      "attendu": []
+    },
+    {
+      "id": "exp-010-103",
+      "matiere": "maths",
+      "ligne": "Q|Quelle masse volumique caractérise ce matériau ?|1 kg|2 kg|3 kg|x",
+      "attendu": []
+    },
+    {
+      "id": "exp-010-104",
+      "matiere": "maths",
+      "ligne": "Q|Quelle longueur mesure le segment ?|4 T|3 kg|5 kg|x",
+      "attendu": []
+    },
+    {
+      "id": "exp-010-105",
+      "matiere": "maths",
+      "ligne": "Q|Quelle longueur mesure le segment ?|4 cm|3 cm|5 cm|x",
+      "attendu": []
+    },
+    {
+      "id": "exp-010-115",
+      "matiere": "maths",
+      "ligne": "Q|Quelle masse correspond à la mesure ?|1 L|1000 mL|2 L|x|img=🧪",
+      "attendu": []
+    },
+    {
+      "id": "exp-010-008-092",
+      "matiere": "sciences",
+      "ligne": "Q|Quelle masse mesure la balance ?|1 L|2 L|3 L|x",
+      "attendu": [
+        "exp-010"
+      ]
+    },
+    {
+      "id": "exp-010-008-093",
+      "matiere": "sciences",
+      "ligne": "Q|Quelle longueur mesure le fil ?|2 kg|3 kg|4 kg|x",
+      "attendu": [
+        "exp-010"
+      ]
+    },
+    {
+      "id": "exp-010-008-094",
+      "matiere": "sciences",
+      "ligne": "Q|Quelle durée indique le chronomètre ?|2 m|3 m|4 m|x",
+      "attendu": [
+        "exp-010"
+      ]
+    },
+    {
+      "id": "exp-010-008-095",
+      "matiere": "sciences",
+      "ligne": "Q|Quelle aire mesure la plaque ?|2 cm³|3 cm³|4 cm³|x",
+      "attendu": [
+        "exp-010"
+      ]
+    },
+    {
+      "id": "exp-010-008-096",
+      "matiere": "sciences",
+      "ligne": "Q|Quel volume contient le récipient ?|2 cm²|3 cm²|4 cm²|x",
+      "attendu": [
+        "exp-010"
+      ]
+    },
+    {
+      "id": "exp-010-008-097",
+      "matiere": "sciences",
+      "ligne": "Q|Quelle contenance mesure le récipient ?|1 kg|2 kg|3 kg|x",
+      "attendu": [
+        "exp-010"
+      ]
+    },
+    {
+      "id": "exp-010-008-098",
+      "matiere": "sciences",
+      "ligne": "Q|Quelle masse volumique caractérise ce matériau ?|1 L|2 L|3 L|x",
+      "attendu": []
+    },
+    {
+      "id": "exp-010-008-099",
+      "matiere": "sciences",
+      "ligne": "Q|Quelle masse d’eau à 20 °C correspond à 1 L ?|1 L|2 L|3 L|x",
+      "attendu": []
+    },
+    {
+      "id": "exp-010-008-100",
+      "matiere": "sciences",
+      "ligne": "Q|Quelle masse correspond à ce volume de liquide ?|1 L|2 L|3 L|x",
+      "attendu": []
+    },
+    {
+      "id": "exp-010-008-101",
+      "matiere": "sciences",
+      "ligne": "Q|Quelle masse molaire caractérise ce composé ?|1 L|2 L|3 L|x",
+      "attendu": []
+    },
+    {
+      "id": "exp-010-008-102",
+      "matiere": "sciences",
+      "ligne": "Q|Quelle masse correspond au poids mesuré ?|1 L|2 L|3 L|x",
+      "attendu": []
+    },
+    {
+      "id": "exp-010-008-103",
+      "matiere": "sciences",
+      "ligne": "Q|Quelle durée faut-il pour convertir la puissance en énergie ?|1 kg|2 kg|3 kg|x",
+      "attendu": []
+    },
+    {
+      "id": "exp-010-008-104",
+      "matiere": "sciences",
+      "ligne": "Q|Quelle masse ne correspond pas à la mesure ?|1 L|2 L|3 L|x",
+      "attendu": []
+    },
+    {
+      "id": "exp-010-008-105",
+      "matiere": "sciences",
+      "ligne": "Q|Quelle unité de masse faut-il choisir ?|1 L|2 L|3 L|x",
+      "attendu": []
+    },
+    {
+      "id": "exp-010-008-106",
+      "matiere": "sciences",
+      "ligne": "Q|Quelle masse mesure la balance ?|1 L|2 kg|3 L|x",
+      "attendu": []
+    },
+    {
+      "id": "exp-010-008-107",
+      "matiere": "sciences",
+      "ligne": "Q|Quelle masse mesure la balance ?|1 L|2 L|inconnue|x",
+      "attendu": []
+    },
+    {
+      "id": "exp-010-008-108",
+      "matiere": "sciences",
+      "ligne": "Q|Quelle masse par litre contient ce mélange ?|1 L|2 L|3 L|x",
+      "attendu": []
+    },
+    {
+      "id": "exp-010-008-109",
+      "matiere": "sciences",
+      "ligne": "Q|Quelle concentration caractérise cette solution ?|1 L|2 L|3 L|x",
+      "attendu": []
+    },
+    {
+      "id": "exp-010-008-110",
+      "matiere": "sciences",
+      "ligne": "Q|Quelle vitesse mesure le capteur ?|1 L|2 L|3 L|x",
+      "attendu": []
+    },
+    {
+      "id": "exp-010-008-111",
+      "matiere": "sciences",
+      "ligne": "Q|Quelle masse indique ce débit ?|1 L|2 L|3 L|x",
+      "attendu": []
+    },
+    {
+      "id": "exp-010-008-113",
+      "matiere": "anglais",
+      "ligne": "Q|Quelle masse mesure la balance ?|1 L|2 L|3 L|x",
+      "attendu": []
+    },
+    {
+      "id": "gen008-0",
+      "matiere": "sciences",
+      "ligne": "D|socca|Galette de pois chiches",
+      "attendu": []
+    },
+    {
+      "id": "gen008-1",
+      "matiere": "maths",
+      "ligne": "R|multiplication|6-9|5",
+      "attendu": []
+    },
+    {
+      "id": "gen008-2",
+      "matiere": "maths",
+      "ligne": "R|heure|15|3",
+      "attendu": []
+    },
+    {
+      "id": "gen008-3",
+      "matiere": "sciences",
+      "ligne": "V|La Terre tourne autour du Soleil.|V|x",
+      "attendu": []
+    }
+  ]
+}

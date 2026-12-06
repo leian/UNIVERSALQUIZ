@@ -68,7 +68,8 @@ if (!blocR) erreur('moteur-quiz.js : bloc /*R-DEBUT*/ … /*R-FIN*/ introuvable.
 code = remplacer(code, '/*__EXERCICE_R__*/', () => blocR[1].trim(), 'Code.gs');
 // SQLQ (qualité de la langue, observation seulement) : moteur src/sqlq.js + règles connaissances/sqlq/regles-*.json, validées ici
 const DSQLQ = join(ICI, 'connaissances', 'sqlq');
-const reglesSqlq = readdirSync(DSQLQ).filter(f => /^regles-\d{3}\.json$/.test(f)).sort().flatMap(f => JSON.parse(lire(join(DSQLQ, f))));
+const moteurSqlq0 = () => lire(join(SRC, 'sqlq.js'));
+const reglesSqlq = new Function(moteurSqlq0() + '\nreturn sqlqDernieres_(arguments[0]);')(readdirSync(DSQLQ).filter(f => /^regles-\d{3}\.json$/.test(f)).sort().flatMap(f => JSON.parse(lire(join(DSQLQ, f)))));
 const moteurSqlq = lire(join(SRC, 'sqlq.js'));
 const valSqlq = new Function(moteurSqlq + '\nreturn sqlqRegles_(arguments[0], SQLQ_STRUCT_);')(reglesSqlq);
 if (valSqlq.erreurs.length) erreur('SQLQ : règle(s) refusée(s) : ' + valSqlq.erreurs.join(' ; '));

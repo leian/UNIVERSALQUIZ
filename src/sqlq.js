@@ -19,6 +19,13 @@ function sqlqHors002_(p) { return sqlqLangue_(p) || /[«»“”"`]/.test(p.ques
   .forEach(function (id) { SQLQ_EXCEPTIONS_[id] = sqlqHors002_; });   // longueur maximale d'un champ examiné (temps des expressions régulières borné)
 
 /* règles : schéma strict ; une règle refusée est écartée avec sa raison (jamais de code venu des données) */
+/* lot 008 : une règle redonnée avec une version plus haute (exp-010 v2) remplace l'ancienne, à sa place ;
+   même id et même version deux fois : laissé tel quel, refusé par sqlqRegles_ (« id en double »). */
+function sqlqDernieres_(liste) {
+  var max = {};
+  (liste || []).forEach(function (r) { if (r && r.id && r.version > (max[r.id] || 0)) max[r.id] = r.version; });
+  return (liste || []).filter(function (r) { return !(r && r.id && r.version < max[r.id]); });
+}
 function sqlqRegles_(liste, structurees) {
   var regles = [], erreurs = [], vus = {};
   var CHAMPS = { id: 1, version: 1, description: 1, field: 1, pattern: 1, flags: 1, severity: 1, action: 1, formats: 1, exceptions: 1, replacement: 1 };
@@ -81,8 +88,12 @@ function sqlqAdapter_(q, d) {
   if (f === 'Q') { p.answer = cut(q.a); p.choices = (q.opts || []).map(cut); var autres = p.choices.filter(function (c) { return c !== p.answer; });
     p.numeric = autres.length > 0 && autres.every(function (c) { return !!sqlqRationnel_(c); }); p.form = SQLQ_FORME_.test(p.question) ? 'imposee' : 'value'; }
   else if (f === 'V') p.answer = q.a === true ? 'Vrai' : q.a === false ? 'Faux' : '';
-  else if (f === 'S') p.answer = cut((q.ans || [])[0]);
-  else if (f === 'N') { p.answer = cut(q.a); p.numeric = true; p.form = 'value'; if (q.unit) p.unit = cut(q.unit); }
+  else if (f === 'S') { var va = Array.isArray(q.ans) ? q.ans : []; p.answer = cut(va[0]);
+    // lot 008 : toutes les variantes acceptées, jamais une liste partielle (plus de 20 ou trop longues : champ absent)
+    if (va.length >= 1 && va.length <= 20 && va.every(function (x) { return typeof x === 'string' && x.length <= 200; })) p.variants = va.slice(); }
+  else if (f === 'N') { p.answer = cut(q.a); p.numeric = true; p.form = 'value'; if (q.unit) p.unit = cut(q.unit);
+    // lot 008 : tolérance effective (déjà en valeur absolue), chaîne exacte ; absente si non représentable (sqlqRationnel_)
+    if (q.tol != null && q.tol !== '' && sqlqRationnel_(String(q.tol))) p.tolerance = String(q.tol); }
   else p.contexte = 'inconnu';   // G, O, A, C, X, Z, E, P, L, K : réponse non ramenée à une valeur (hors périmètre v1)
   return p;
 }
@@ -502,6 +513,72 @@ SQLQ_IDS7_.forEach(function(id){
  SQLQ_EXCEPTIONS_[id] = sqlqHors007_;
 });
 
+/* ===== Lot SQLQ-008 v1.0 : réponses écrites S et N (var-*, num-*, exp-011, exp-012) et exp-010 v2 (sciences).
+   Référence de ChatGPT (CC BY-NC 4.0, SoccaQuiz (leian)) ; ajouts de Claude marqués « Claude ». Observation seulement. ===== */
+var SQLQ_IDS8_ = ['var-001','var-002','var-003','var-004','num-001','num-002','num-003','num-004','exp-011','exp-012'];
+function sqlqHors008_(p) { return sqlqHors007_(p) || ['S','N'].indexOf(p.type)<0; }
+function sqlqTol8_(p) { if(p.tolerance == null) return null; var t=p.tolerance; if(Array.isArray(t)) return t.length===2 && typeof t[0]==='bigint' && typeof t[1]==='bigint' && t[1]>BigInt(0)?t:null; return sqlqRationnel_(t); }
+function sqlqDiff8_(a,b) { return [a[0]*b[1]-b[0]*a[1],a[1]*b[1]]; }
+function sqlqAbs8_(a){return [a[0]<BigInt(0)?-a[0]:a[0],a[1]];}
+function sqlqLe8_(a,b){return a[0]*b[1]<=b[0]*a[1];}
+// Claude : la correction du site accepte |x - a| <= tol + 1e-9 ; même marge ici (exp-011, exp-012 N)
+function sqlqMarge8_(t){var g=BigInt(1000000000);return [t[0]*g+t[1],t[1]*g];}
+var SQLQ_COMPOSE8_=/\b(?:volumique|surfacique|densite|concentration|debit|vitesse|composee?|derivee?|par unite|par litre|par metre|par seconde|par heure|par kilogramme|molaire|puissance|energie|poids|pesanteur|quantite de matiere)\b/;
+var SQLQ_CONVERT8_=/\b(?:convert\w*|conversion|equival\w*|liquide|eau|huile|temperature|environ|masse molaire)\b/;
+var SQLQ_DIM8_=/^(?:quelle (?:est la |est l')?(longueur|masse|duree|contenance|aire|distance|surface|hauteur)|quel (?:est le )?volume)\b/;
+function sqlqDimQuestion8_(q){var d=q.match(SQLQ_DIM8_);return d?sqlqDim6_(['distance','hauteur'].indexOf(d[1])>=0?'longueur':d[1]==='surface'?'aire':d[1]||'volume'):null;}
+function sqlqScience8_(p){return ['sciences','physique-chimie','physique chimie'].indexOf(sqlqN5_(p.matiere))>=0 || (p.matiere==='autre' && ['physique-chimie','physique chimie'].indexOf(sqlqN5_(p.declaree))>=0);}
+function sqlqNeg8_(q){return /\b(?:ne|pas|ni|non|sauf|excepte|contraire)\b|\bn'/.test(q);}
+function sqlqDimSafe8_(q){return !sqlqNeg8_(q)&&!SQLQ_COMPOSE8_.test(q)&&!SQLQ_CONVERT8_.test(q)&&!/[\/]/.test(q)&&! /\b(?:puis|ensuite|justifie|explique)\b/.test(q);}
+function sqlqExp010v2_(p){
+ if(sqlqHors007_(p)||p.type!=='Q') return false;
+ if(p.matiere==='maths') return !!sqlqExp_(p)['exp-010'];
+ if(!sqlqScience8_(p))return false;
+ var q=sqlqN5_(p.question), dim=sqlqDimQuestion8_(q), c=p.choices;
+ if(!dim||!sqlqDimSafe8_(q)|| /\b(?:masse.*volume|volume.*masse|masse.*contenance|contenance.*masse)\b/.test(q)|| /\d/.test(q)||!Array.isArray(c)||c.length<2||c.length>20||c.indexOf(p.answer)<0)return false;
+ return c.every(function(x){var v=sqlqMesure6_(x);return v&&v.dim!==dim;});
+}
+function sqlqEcrit8_(p){
+ if(p._ecrit8)return p._ecrit8;
+ var o=p._ecrit8=Object.create(null);if(sqlqHors008_(p))return o;
+ var q=sqlqN5_(p.question), m=p.matiere, e=sqlqFin7_(p.explanation), lab=e.match(SQLQ_LABEL7_), target=lab?lab[1].trim():null;
+ var exact=/^(?:calcule|combien (?:vaut|font|fait|de (?:cotes|sommets|aretes|pattes|roues|angles))|que vaut|quel nombre vaut|quelle valeur vaut)\b/.test(q), form=p.form==='imposee'||SQLQ_FORME6_.test(q), approx=/\b(?:environ|approximati\w*|approchee?|arrondi|estime|estimation|precision|tolerance)\b/.test(q);
+ var safe=!sqlqNeg8_(q)&&!form&&!approx&&!/\b(?:puis|ensuite|justifie|explique)\b/.test(q)&&(q.match(/\?/g)||[]).length<=1;
+ var dim=sqlqDimQuestion8_(q), re=target?sqlqRationnel_(target):null, me=target?sqlqMesure6_(target):null;
+ if(p.type==='S'){
+  var v=p.variants;if(!Array.isArray(v)||v.length<1||v.length>20||v[0]!==p.answer||v.some(function(x){return typeof x!=='string'||x.length>200;}))return o;
+  var r=v.map(sqlqRationnel_), c=v.map(sqlqClasse5_), mes=v.map(sqlqMesure6_);
+  if(m==='maths'&&safe&&exact&&v.length>1&&r.every(Boolean)&&r.some(function(x){return !sqlqEgal6_(r[0],x);}))o['var-001']=true;
+  // même catégorie (Paris/Lyon) n'est PAS une contradiction déduite du lexique.
+  var spec=SQLQ_LEXASS7_.filter(function(t){return m===t[0]&&t[1].test(q);});
+  if(m==='geographie'&&/^quelle est la capitale\b/.test(q))spec=[['geographie',null,null,'ville']];
+  if(safe&&v.length>1&&spec.length===1&&c.every(Boolean)&&c.indexOf(spec[0][3])>=0&&c.some(function(x){return x!==spec[0][3]&&['ville','pays','animal','vegetal','organe','organite'].indexOf(x)>=0;}))o['var-002']=true;
+  var qq=sqlqN5_(sqlqFin7_(p.question));
+  if(qq.length>=20&&!/\b(?:recopie|repete|reproduis|transcris)\b/.test(q)&&v.some(function(x){return sqlqN5_(x).indexOf(qq)>=0;}))o['var-003']=true;
+  if(v.some(function(x){return !x.trim()||/^(?:a completer|reponse a inventer|je ne sais pas)$/.test(sqlqN5_(sqlqFin7_(x)));}))o['var-004']=true;
+  if(m==='maths'&&safe&&exact&&re&&r.every(Boolean)&&!r.some(function(x){return sqlqEgal6_(x,re);}))o['exp-011']=true;
+  if(m==='maths'&&safe&&dim&&sqlqDimSafe8_(q)&&me&&mes.every(Boolean)&&mes.every(function(x){return x.dim===me.dim&&x.dim===dim;})&&!mes.some(function(x){return sqlqEgal6_(x.r,me.r);}))o['exp-012']=true;
+ }else{
+  var a=sqlqRationnel_(p.answer), t=sqlqTol8_(p), zero=BigInt(0);if(!a)return o;
+  if(t&&t[0]<zero)o['num-001']=true;
+  if(t&&t[0]>zero&&sqlqLe8_(sqlqAbs8_(a),t))o['num-002']=true;
+  if(t&&t[0]>zero&&safe&&a[0]%a[1]===zero&&a[0]>=zero&&/^combien de (?:cotes|sommets|aretes|pattes|roues|angles)\b/.test(q))o['num-003']=true;
+  var unit=p.unit&&Object.prototype.hasOwnProperty.call(SQLQ_U6_,p.unit)?SQLQ_U6_[p.unit]:null;
+  if((m==='maths'||sqlqScience8_(p))&&dim&&unit&&sqlqDimSafe8_(q)&&unit[0]!==dim)o['num-004']=true;
+  if(m==='maths'&&safe&&t&&t[0]>=zero){
+   if(exact&&!p.unit&&re&&!sqlqLe8_(sqlqAbs8_(sqlqDiff8_(a,re)),sqlqMarge8_(t)))o['exp-011']=true;
+   if(dim&&sqlqDimSafe8_(q)&&unit&&me&&unit[0]===me.dim&&unit[0]===dim){var f=BigInt(unit[1]), ar=[a[0]*f,a[1]], tm=sqlqMarge8_(t), tr=[tm[0]*f,tm[1]];if(!sqlqLe8_(sqlqAbs8_(sqlqDiff8_(ar,me.r)),tr))o['exp-012']=true;}
+  }
+ }
+ return o;
+}
+SQLQ_IDS8_.forEach(function(id){SQLQ_STRUCT_[id]=function(p){return !!sqlqEcrit8_(p)[id];};SQLQ_EXCEPTIONS_[id]=sqlqHors008_;});
+SQLQ_STRUCT_['exp-010']=sqlqExp010v2_;
+// Préserver exp-001/008 Q. Pour N/S, le lot 008 traite les variantes et la tolérance ;
+// l'ancien exp-008 N interdimensionnel reste inchangé pour la non-régression 007.
+
+SQLQ_DEJA_['num-001'] = 'normaliserQuestion_'; SQLQ_DEJA_['num-002'] = 'suspects';
+
 /* une question (objet de l'adaptateur) → constats ; aucune modification du texte */
 function sqlqInspecter_(p, regles) {
   var out = [], deja = {};
@@ -536,6 +613,8 @@ function sqlqInspecter_(p, regles) {
   if (deja['dis-007'] && deja['coh-007']) out.forEach(function (c) { if (c.id === 'coh-007') c.doublon = 'dis-007'; });
   // dis-016 reprend exactement le seuil de coh-007 : un seul constat compté.
   if (deja['coh-007'] && deja['dis-016']) out.forEach(function (c) { if (c.id === 'dis-016') c.doublon = 'coh-007'; });
+  // num-002 : suspects() ne repère la tolérance trop grande que pour une valeur non nulle
+  if (deja['num-002'] && /^-?0*(?:[.,]0*)?$/.test(String(p.answer || '').trim())) out.forEach(function (c) { if (c.id === 'num-002') delete c.deja; });
   return out;
 }
 
