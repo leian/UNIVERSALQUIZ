@@ -1,0 +1,475 @@
+[
+  {
+    "id": "fraction-surface-quarts",
+    "titre": "Lire les quarts sur des surfaces partagées",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "mots": [
+      "fraction",
+      "quart",
+      "unité",
+      "partage",
+      "surface"
+    ],
+    "source": "fraction-surface-quarts.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz (dessin original)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "un-quart",
+        "Un quart",
+        "Une part sur quatre parts de même aire est coloriée.",
+        14.5,
+        48.7692,
+        5.7
+      ],
+      [
+        "deux-quarts",
+        "La moitié",
+        "Deux parts sur quatre sont coloriées, ce qui représente la moitié du rectangle.",
+        36.5,
+        48.7692,
+        5.7
+      ],
+      [
+        "trois-quarts",
+        "Les trois quarts",
+        "Trois parts sur quatre parts de même aire sont coloriées.",
+        58.5,
+        48.7692,
+        5.7
+      ],
+      [
+        "quatre-quarts",
+        "L’unité entière",
+        "Les quatre parts sont coloriées, ce qui représente une unité entière.",
+        80.5,
+        48.7692,
+        5.7
+      ]
+    ]
+  },
+  {
+    "id": "diagramme-barres-effectifs",
+    "titre": "Lire un diagramme en barres",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e",
+      "5e"
+    ],
+    "mots": [
+      "diagramme en barres",
+      "effectif",
+      "catégorie",
+      "hauteur",
+      "statistiques"
+    ],
+    "source": "diagramme-barres-effectifs.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz (dessin original)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "categories",
+        "L’axe des catégories",
+        "Les différentes catégories sont placées côte à côte sur cet axe.",
+        85.7,
+        72.7692,
+        3.5
+      ],
+      [
+        "effectifs",
+        "L’axe des effectifs",
+        "Cet axe indique le nombre d’observations associé à la hauteur d’une barre.",
+        15.0,
+        32.0,
+        3.9
+      ],
+      [
+        "plus-grand",
+        "La barre la plus haute",
+        "Elle correspond à la catégorie dont l’effectif est le plus grand.",
+        76.1,
+        36.9231,
+        4.0
+      ],
+      [
+        "plus-petit",
+        "La barre la plus basse",
+        "Elle correspond à la catégorie dont l’effectif est le plus petit.",
+        27.9,
+        61.2308,
+        3.3
+      ]
+    ]
+  },
+  {
+    "id": "diffraction-laser-fente",
+    "titre": "Diffraction de la lumière par une fente",
+    "matiere": "sciences",
+    "classes": [
+      "Tle"
+    ],
+    "mots": [
+      "diffraction",
+      "laser",
+      "fente fine",
+      "tache centrale",
+      "écran"
+    ],
+    "source": "diffraction-laser-fente.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz (dessin original)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "faisceau",
+        "Le faisceau incident",
+        "La lumière du laser se dirige vers l’ouverture étroite.",
+        23.3,
+        51.5385,
+        4.2
+      ],
+      [
+        "fente",
+        "La fente",
+        "L’ouverture étroite provoque l’étalement du faisceau lumineux.",
+        45.0,
+        51.3846,
+        3.4
+      ],
+      [
+        "ecran",
+        "L’écran",
+        "Cette surface permet d’observer la figure de diffraction.",
+        80.1,
+        73.6923,
+        2.8
+      ],
+      [
+        "tache",
+        "La tache centrale",
+        "Au centre de la figure, cette tache est plus large que les taches latérales.",
+        82.4,
+        51.6923,
+        2.9
+      ]
+    ]
+  },
+  {
+    "id": "reflexion-miroir-plan",
+    "titre": "Reconnaître les rayons lors d’une réflexion sur un miroir",
+    "matiere": "sciences",
+    "classes": [
+      "4e",
+      "3e",
+      "2nde"
+    ],
+    "mots": [
+      "réflexion",
+      "miroir plan",
+      "normale",
+      "rayon incident",
+      "rayon réfléchi"
+    ],
+    "source": "reflexion-miroir-plan.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz (dessin original)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "incident",
+        "Le rayon incident",
+        "Il représente la direction de la lumière avant sa rencontre avec le miroir.",
+        31.8,
+        40.9231,
+        4.8
+      ],
+      [
+        "normale",
+        "La normale",
+        "Cette droite en pointillés est perpendiculaire au miroir au point d’incidence.",
+        50.0,
+        36.6154,
+        4.5
+      ],
+      [
+        "reflechi",
+        "Le rayon réfléchi",
+        "Il repart du miroir en formant avec la normale le même angle que le rayon incident.",
+        68.6,
+        40.4615,
+        4.8
+      ],
+      [
+        "miroir",
+        "Le miroir plan",
+        "Sa surface plane réfléchit une partie de la lumière qui l’atteint.",
+        76.5,
+        64.7692,
+        4.4
+      ]
+    ]
+  },
+  {
+    "id": "bassin-pluvial-retention",
+    "titre": "Retenir et restituer les eaux pluviales",
+    "matiere": "technique",
+    "classes": [
+      "adulte",
+      "cat-C",
+      "cat-B",
+      "cat-A"
+    ],
+    "mots": [
+      "bassin de rétention",
+      "eaux pluviales",
+      "débit de fuite",
+      "surverse"
+    ],
+    "source": "bassin-pluvial-retention.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz (dessin original)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "arrivee",
+        "L’arrivée des eaux",
+        "Le collecteur amène les eaux pluviales vers le bassin.",
+        24.0,
+        48.1538,
+        4.2
+      ],
+      [
+        "stockage",
+        "Le volume de rétention",
+        "Le bassin stocke temporairement l’eau apportée pendant la pluie.",
+        51.7,
+        61.8462,
+        3.9
+      ],
+      [
+        "regulation",
+        "L’organe de régulation",
+        "Il limite le débit restitué à l’aval selon le dispositif prévu.",
+        65.7,
+        68.7692,
+        3.4
+      ],
+      [
+        "surverse",
+        "La surverse",
+        "Elle fournit une voie d’évacuation lorsque le niveau atteint la cote de débordement prévue.",
+        77.1,
+        46.3077,
+        3.9
+      ]
+    ]
+  },
+  {
+    "id": "compostage-matiere-organique",
+    "titre": "Des biodéchets au compost",
+    "matiere": "technique",
+    "classes": [
+      "adulte",
+      "cat-C",
+      "cat-B",
+      "cat-A"
+    ],
+    "mots": [
+      "compostage",
+      "biodéchets",
+      "matière organique",
+      "décomposition",
+      "compost"
+    ],
+    "source": "compostage-matiere-organique.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz (dessin original)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "apports",
+        "Les apports organiques",
+        "Des matières végétales et certains restes alimentaires peuvent alimenter le mélange à composter.",
+        16.0,
+        47.6923,
+        5.5
+      ],
+      [
+        "melange",
+        "Le mélange à composter",
+        "Des matières sèches structurantes peuvent faciliter la circulation de l’air entre les déchets.",
+        38.5,
+        47.6923,
+        5.5
+      ],
+      [
+        "decomposition",
+        "La décomposition",
+        "Des organismes dégradent progressivement les matières organiques en présence d’oxygène.",
+        61.5,
+        47.6923,
+        5.5
+      ],
+      [
+        "compost",
+        "Le compost mûr",
+        "Une fois stabilisé, il peut être utilisé comme amendement selon les pratiques adaptées.",
+        84.0,
+        47.6923,
+        5.5
+      ]
+    ]
+  },
+  {
+    "id": "duerp-evaluer-risques",
+    "titre": "Des situations de travail aux actions de prévention",
+    "matiere": "technique",
+    "classes": [
+      "adulte",
+      "cat-C",
+      "cat-B",
+      "cat-A"
+    ],
+    "mots": [
+      "DUERP",
+      "unité de travail",
+      "risques professionnels",
+      "évaluation",
+      "plan d’action"
+    ],
+    "source": "duerp-evaluer-risques.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz (dessin original)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "unite",
+        "L’unité de travail",
+        "Elle regroupe des situations de travail qui peuvent présenter des expositions similaires.",
+        16.0,
+        47.6923,
+        5.5
+      ],
+      [
+        "reperage",
+        "Le repérage des risques",
+        "L’observation des activités aide à identifier les dangers et les conditions d’exposition.",
+        38.5,
+        47.6923,
+        5.5
+      ],
+      [
+        "evaluation",
+        "L’évaluation des risques",
+        "Les résultats de l’évaluation sont transcrits dans le document unique.",
+        61.5,
+        47.6923,
+        5.5
+      ],
+      [
+        "prevention",
+        "Les actions de prévention",
+        "Les résultats servent à définir les mesures à mettre en œuvre et à en suivre les effets.",
+        84.0,
+        47.6923,
+        5.5
+      ]
+    ]
+  },
+  {
+    "id": "etat-civil-acte-naissance",
+    "titre": "De la déclaration à l’acte de naissance",
+    "matiere": "droit",
+    "classes": [
+      "adulte",
+      "cat-B",
+      "cat-A"
+    ],
+    "mots": [
+      "état civil",
+      "naissance",
+      "déclaration de naissance",
+      "acte de naissance",
+      "mairie"
+    ],
+    "source": "etat-civil-acte-naissance.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz (dessin original)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "declarant",
+        "Le déclarant",
+        "Une personne habilitée signale la naissance à l’état civil selon les règles applicables.",
+        16.0,
+        47.6923,
+        5.5
+      ],
+      [
+        "officier",
+        "L’officier de l’état civil",
+        "Il reçoit la déclaration dans la commune du lieu de naissance, dans le cas général en France.",
+        38.5,
+        47.6923,
+        5.5
+      ],
+      [
+        "acte",
+        "L’acte de naissance",
+        "Ce document consigne les informations d’état civil requises par la loi.",
+        61.5,
+        47.6923,
+        5.5
+      ],
+      [
+        "delivrance",
+        "La délivrance d’un document",
+        "Selon la demande et les règles d’accès, une copie intégrale ou un extrait peut être délivré.",
+        84.0,
+        47.6923,
+        5.5
+      ]
+    ]
+  }
+]
