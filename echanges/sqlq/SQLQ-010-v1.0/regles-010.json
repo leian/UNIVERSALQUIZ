@@ -1,0 +1,128 @@
+[
+  {
+    "id": "leg-001",
+    "version": 1,
+    "description": "Étiquette identique attribuée à des zones distinctes",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "E"
+    ],
+    "exceptions": [
+      "Périmètre et abstentions dans A-REPRENDRE.md."
+    ]
+  },
+  {
+    "id": "leg-002",
+    "version": 1,
+    "description": "Étiquette en forme d’identifiant technique",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "E"
+    ],
+    "exceptions": [
+      "Périmètre et abstentions dans A-REPRENDRE.md."
+    ]
+  },
+  {
+    "id": "leg-003",
+    "version": 1,
+    "description": "Placement explicitement révélé dans la consigne",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "E"
+    ],
+    "exceptions": [
+      "Périmètre et abstentions dans A-REPRENDRE.md."
+    ]
+  },
+  {
+    "id": "leg-004",
+    "version": 1,
+    "description": "Organes et organites mélangés parmi des étiquettes toutes reconnues",
+    "field": "structured",
+    "severity": "info",
+    "action": "none",
+    "formats": [
+      "E"
+    ],
+    "exceptions": [
+      "Périmètre et abstentions dans A-REPRENDRE.md."
+    ]
+  },
+  {
+    "id": "zon-001",
+    "version": 1,
+    "description": "Consigne générique sans cible exprimée",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Z"
+    ],
+    "exceptions": [
+      "Périmètre et abstentions dans A-REPRENDRE.md."
+    ]
+  },
+  {
+    "id": "zon-002",
+    "version": 1,
+    "description": "Alternative entre deux zones existantes",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Z"
+    ],
+    "exceptions": [
+      "Périmètre et abstentions dans A-REPRENDRE.md."
+    ]
+  },
+  {
+    "id": "ora-001",
+    "version": 1,
+    "description": "Signature française ou anglaise contredisant la langue attendue",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "P"
+    ],
+    "exceptions": [
+      "Périmètre et abstentions dans A-REPRENDRE.md."
+    ]
+  },
+  {
+    "id": "ora-002",
+    "version": 1,
+    "description": "Au moins 30 mots dans une phrase à répéter en bloc",
+    "field": "structured",
+    "severity": "info",
+    "action": "none",
+    "formats": [
+      "P"
+    ],
+    "exceptions": [
+      "Périmètre et abstentions dans A-REPRENDRE.md."
+    ]
+  },
+  {
+    "id": "ora-003",
+    "version": 1,
+    "description": "Écoute demandée sans phrase ni audio",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "P"
+    ],
+    "exceptions": [
+      "Périmètre et abstentions dans A-REPRENDRE.md."
+    ]
+  }
+]
