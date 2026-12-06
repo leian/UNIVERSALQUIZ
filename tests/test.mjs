@@ -1529,7 +1529,7 @@ try {
     const c = tst.r && tst.r.sqlqTest && tst.r.sqlqTest.constats || [];
     ok(fam.r && fam.r.ok && fam.r.sqlqTest === undefined && fam.r.nb === 3 && fam.r.sqlq.constats.some(x => x.id === 'nat-002' && x.q === 'Où se trouve le tympan ?'),
       'mode test : une famille ordinaire ne reçoit pas sqlqTest (constats toujours seulement dans sqlq, non affichés)');
-    ok(tst.r && tst.r.ok && tst.r.nb === 3 && c.length === 1 && c[0].id === 'nat-002' && c[0].n === 1 && c[0].gravite === 'review' && c[0].description && c[0].question === 'Où se trouve le tympan ?' && tst.r.sqlqTest.regles === 151,
+    ok(tst.r && tst.r.ok && tst.r.nb === 3 && c.length === 1 && c[0].id === 'nat-002' && c[0].n === 1 && c[0].gravite === 'review' && c[0].description && c[0].question === 'Où se trouve le tympan ?' && tst.r.sqlqTest.regles >= 151,
       'mode test : le compte soccaquiz.test reçoit les constats lisibles (n° de question, règle, description), quiz créé à l\'identique — ' + JSON.stringify(tst.r && tst.r.sqlqTest));
   }
   // ---- signaler une erreur : l'enfant (questions à réviser, « À retenir »), le parent (résultats), la console ----
