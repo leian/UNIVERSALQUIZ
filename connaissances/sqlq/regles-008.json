@@ -1,0 +1,158 @@
+[
+  {
+    "id": "var-001",
+    "version": 1,
+    "description": "Variantes de valeurs rationnelles exactes différentes",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "S"
+    ],
+    "exceptions": [
+      "Voir A-REPRENDRE : langues, citations, supports, D/R, valeurs inconnues et contextes non établis."
+    ]
+  },
+  {
+    "id": "var-002",
+    "version": 1,
+    "description": "Variantes de catégories connues incompatibles avec la catégorie explicite",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "S"
+    ],
+    "exceptions": [
+      "Voir A-REPRENDRE : langues, citations, supports, D/R, valeurs inconnues et contextes non établis."
+    ]
+  },
+  {
+    "id": "var-003",
+    "version": 1,
+    "description": "Variante reproduisant intégralement la consigne",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "S"
+    ],
+    "exceptions": [
+      "Voir A-REPRENDRE : langues, citations, supports, D/R, valeurs inconnues et contextes non établis."
+    ]
+  },
+  {
+    "id": "var-004",
+    "version": 1,
+    "description": "Variante vide ou sentinelle éditoriale",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "S"
+    ],
+    "exceptions": [
+      "Voir A-REPRENDRE : langues, citations, supports, D/R, valeurs inconnues et contextes non établis."
+    ]
+  },
+  {
+    "id": "num-001",
+    "version": 1,
+    "description": "Tolérance déclarée négative",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "N"
+    ],
+    "exceptions": [
+      "Voir A-REPRENDRE : langues, citations, supports, D/R, valeurs inconnues et contextes non établis."
+    ]
+  },
+  {
+    "id": "num-002",
+    "version": 1,
+    "description": "Tolérance positive supérieure ou égale à la valeur absolue attendue",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "N"
+    ],
+    "exceptions": [
+      "Voir A-REPRENDRE : langues, citations, supports, D/R, valeurs inconnues et contextes non établis."
+    ]
+  },
+  {
+    "id": "num-003",
+    "version": 1,
+    "description": "Tolérance positive sur un dénombrement exact",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "N"
+    ],
+    "exceptions": [
+      "Voir A-REPRENDRE : langues, citations, supports, D/R, valeurs inconnues et contextes non établis."
+    ]
+  },
+  {
+    "id": "num-004",
+    "version": 1,
+    "description": "Unité déclarée incompatible avec une grandeur simple",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "N"
+    ],
+    "exceptions": [
+      "Voir A-REPRENDRE : langues, citations, supports, D/R, valeurs inconnues et contextes non établis."
+    ]
+  },
+  {
+    "id": "exp-011",
+    "version": 1,
+    "description": "Explication numérique incompatible avec toutes les variantes ou hors tolérance",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "S",
+      "N"
+    ],
+    "exceptions": [
+      "Voir A-REPRENDRE : langues, citations, supports, D/R, valeurs inconnues et contextes non établis."
+    ]
+  },
+  {
+    "id": "exp-012",
+    "version": 1,
+    "description": "Explication de mesure incompatible avec toutes les variantes ou hors tolérance après conversion",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "S",
+      "N"
+    ],
+    "exceptions": [
+      "Voir A-REPRENDRE : langues, citations, supports, D/R, valeurs inconnues et contextes non établis."
+    ]
+  },
+  {
+    "id": "exp-010",
+    "version": 2,
+    "description": "Grandeur demandée incompatible avec toutes les mesures : maths et sciences",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q"
+    ],
+    "exceptions": [
+      "Voir A-REPRENDRE : langues, citations, supports, D/R, valeurs inconnues et contextes non établis."
+    ]
+  }
+]
