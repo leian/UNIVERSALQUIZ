@@ -16,7 +16,7 @@ Complète `CLAUDE.md` (architecture et conventions détaillées). Ici : l'état,
 
 ### SQLQ — langue des questions (PR #20 à #22, #24 à #26, #28, #30, #33, #37, #38 et #41 fusionnées, observation seulement)
 - Moteur `src/sqlq.js` (source unique, recopiée dans `Code.gs`), contrat v1 validé, 72 règles : lot 001 (typographie, cohérence, 32), lot 002 (interrogatif ↔ nature de la réponse, 16), lot 003 (accords, 8), lot 004 v1.1 (négations, ambiguïtés, agr-009, 16), puis lots 005 à 009 (142 règles).
-- Résultat `sqlq` renvoyé par `construireQuiz_` / `apiAjouterQuiz`, **jamais affiché**, rien refusé ni réécrit.
+- Résultat `sqlq` renvoyé par `construireQuiz_` / `apiAjouterQuiz`, jamais affiché aux familles, rien refusé ni réécrit. **Mode test** (6 déc. 2026, choix de Yan) : pour le seul compte `soccaquiz.test@gmail.com` (`COMPTES_TEST_`, adresse `PROPRIO`), `apiAjouterQuiz` renvoie aussi `sqlqTest`, affiché sous le quiz créé (encadré « 🧪 Mode test », `modeTest()` de `page-ajouter.html`).
 - Mesures : 0 faux positif sur les corpus, la bibliothèque et les sondes SQKE ; 6,5 ms pour 100 questions.
 
 - **Échanges ChatGPT ↔ Claude** (6 déc. 2026, idée de Yan) : lots déposés décompressés dans `echanges/sqlq/<lot>/` ou `echanges/sqke/<lot>/` sur une branche + PR, validée par Yan ; retours et demandes de Claude toujours dans `connaissances/sqlq/` et `connaissances/passation/`. Mode d'emploi : `echanges/README.md`.

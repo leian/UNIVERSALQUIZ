@@ -1820,7 +1820,21 @@ function apiAjouterQuiz(texte, aussi, source, biblioV) {
   const nom = nomLibre_(inst.dossier, titre);
   inst.dossier.createFile(nom + '.html', html, MimeType.HTML);
   viderCatalogue_();
-  return { ok: true, page: nom, titre, nb, jouables, avertissements: avert, sqlq, aussi: copierAussi_(aussi, titre, html) };
+  const r = { ok: true, page: nom, titre, nb, jouables, avertissements: avert, sqlq, aussi: copierAussi_(aussi, titre, html) };
+  if (compteTest_()) r.sqlqTest = sqlqPourTest_(sqlq);
+  return r;
+}
+/* mode test (Yan, 6 déc. 2026) : les constats SQLQ sont montrés sous le quiz créé, seulement pour le compte de test
+   (adresse du parent qui a installé, proprio_()). Observation seulement : rien n'est refusé, réécrit ni enregistré,
+   et les autres familles ne reçoivent pas ce champ. */
+const COMPTES_TEST_ = ['soccaquiz.test@gmail.com'];
+function compteTest_() { try { return COMPTES_TEST_.indexOf(String(proprio_()).toLowerCase()) >= 0; } catch (e) { return false; } }
+function sqlqPourTest_(sqlq) {
+  if (!sqlq || sqlq.erreur) return { erreur: sqlq ? sqlq.erreur : 'pas de résultat' };
+  let desc = {}; try { sqlqRegles_(SQLQ_REGLES_, SQLQ_STRUCT_).regles.forEach(r => { desc[r.id] = r.description; }); } catch (e) {}
+  return { regles: sqlq.regles, examinees: sqlq.examinees, partielles: sqlq.partielles, horsPerimetre: sqlq.horsPerimetre,
+    constats: (sqlq.constats || []).filter(c => !c.doublon).slice(0, 50)
+      .map(c => ({ n: c.i + 1, id: c.id, gravite: c.gravite, description: desc[c.id] || '', question: c.q || '', extrait: c.extrait || '' })) };
 }
 
 /* texte d'un quiz (format en lignes ou JSON) → page du quiz, avec tous les contrôles de la création ;
@@ -1876,6 +1890,7 @@ function construireQuiz_(texte, source, biblioV) {
   const jouables = new Set(questions.map((q, k) => q.g || 'q' + k)).size;
   // SQLQ : observation seulement (rien n'est refusé ni réécrit) ; une panne de SQLQ ne gêne jamais la création
   let sqlq = null; try { sqlq = sqlqObserver_(questions, { matiere, declaree: String(d.matiere || '') }); } catch (e) { sqlq = { erreur: String(e && e.message || e).slice(0, 120) }; }
+  if (sqlq && sqlq.constats) sqlq.constats.forEach(c => { c.q = String(questions[c.i] && questions[c.i].q || '').slice(0, 120); });
   return { html, titre, nb: questions.length, jouables, avert, sqlq };
 }
 
