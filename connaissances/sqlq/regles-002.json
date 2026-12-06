@@ -1,0 +1,240 @@
+[
+  {
+    "id": "nat-001",
+    "version": 1,
+    "description": "Quand / en quelle année : réponse explicitement locative, sans indication temporelle",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q",
+      "S",
+      "N"
+    ],
+    "exceptions": [
+      "Questions de langue ou citation ; réponse mixte ou inconnue."
+    ]
+  },
+  {
+    "id": "nat-002",
+    "version": 1,
+    "description": "Où / dans quel lieu : réponse temporelle explicite et sans lieu",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q",
+      "S",
+      "N"
+    ],
+    "exceptions": [
+      "Où dans un texte, une chronologie ou un calcul ; réponse mixte."
+    ]
+  },
+  {
+    "id": "nat-003",
+    "version": 1,
+    "description": "Qui / quelle personne : réponse constituée uniquement d’une date explicite",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q",
+      "S",
+      "N"
+    ],
+    "exceptions": [
+      "Qui parmi des numéros ou des identifiants ; citation ; personne non classée."
+    ]
+  },
+  {
+    "id": "nat-004",
+    "version": 1,
+    "description": "Combien : réponse exclusivement locative au lieu d’une quantité",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q",
+      "S"
+    ],
+    "exceptions": [
+      "Combien de lieux avec quantité dans la réponse ; support et citations ; nombre en lettres."
+    ]
+  },
+  {
+    "id": "nat-005",
+    "version": 1,
+    "description": "Pourquoi : réponse limitée à une date explicite, sans relation causale",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q",
+      "S"
+    ],
+    "exceptions": [
+      "Une date seule peut parfois suffire : ne viser que Pourquoi au début ; exclure contexte documentaire."
+    ]
+  },
+  {
+    "id": "nat-006",
+    "version": 1,
+    "description": "Par quel procédé / par quelle méthode : date explicite seule",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q",
+      "S"
+    ],
+    "exceptions": [
+      "Comment s’appelle, comment se nomme, comment dit-on ne sont pas des procédés."
+    ]
+  },
+  {
+    "id": "nat-007",
+    "version": 1,
+    "description": "Quel est le nom : réponse uniquement Oui ou Non",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q",
+      "S"
+    ],
+    "exceptions": [
+      "Noms cités, titres, traduction, consigne métalinguistique."
+    ]
+  },
+  {
+    "id": "qst-001",
+    "version": 1,
+    "description": "Question Est-ce que : bonne réponse nominale ou numérique isolée sans polarité",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q",
+      "S",
+      "N"
+    ],
+    "exceptions": [
+      "Alternatives avec ou ; justification demandée ; réponse affirmative ou négative développée."
+    ]
+  },
+  {
+    "id": "qst-002",
+    "version": 1,
+    "description": "Interrogation fermée avec inversion -t-il/-t-elle : réponse de date isolée",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q",
+      "S",
+      "N"
+    ],
+    "exceptions": [
+      "Mot interrogatif en tête ; alternatives ; justification ; V hors périmètre."
+    ]
+  },
+  {
+    "id": "qst-003",
+    "version": 1,
+    "description": "Saisie libre : Cite un exemple de ton choix, réponse de référence unique ou couverture inconnue",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "S"
+    ],
+    "exceptions": [
+      "QCM ; liste explicitement fermée ; variantes non exposées par adaptateur : revue de couverture seulement."
+    ]
+  },
+  {
+    "id": "qst-004",
+    "version": 1,
+    "description": "Saisie libre : Donne un exemple de, ensemble de réponses potentiellement ouvert",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "S"
+    ],
+    "exceptions": [
+      "Choix dans une liste, exemple précis, support présent, citation ; revue de couverture uniquement."
+    ]
+  },
+  {
+    "id": "qst-005",
+    "version": 1,
+    "description": "Saisie libre : Nomme un des éléments, sans ensemble fermé accessible",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "S"
+    ],
+    "exceptions": [
+      "Liste ou support présent ; choix Q ; variantes non exposées."
+    ]
+  },
+  {
+    "id": "nat-008",
+    "version": 1,
+    "description": "QCM temporel : bonne réponse temporelle et distracteur explicitement locatif",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q"
+    ],
+    "exceptions": [
+      "Date et lieu combinés ; heure à midi ; choix textuels inconnus."
+    ]
+  },
+  {
+    "id": "nat-009",
+    "version": 1,
+    "description": "QCM quantitatif : bonne réponse quantité et distracteur exclusivement locatif",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q"
+    ],
+    "exceptions": [
+      "Nombre en lettres ou unité ; ne pas assimiler mot inconnu à mauvais type ; forme imposée."
+    ]
+  },
+  {
+    "id": "qst-006",
+    "version": 1,
+    "description": "QCM : distracteur identique à la consigne entière",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q"
+    ],
+    "exceptions": [
+      "Comparer chaîne entière sans ponctuation finale ; exclure citation, exercice de reformulation et matière de langue."
+    ]
+  },
+  {
+    "id": "qst-007",
+    "version": 1,
+    "description": "QCM : option globale Toutes les réponses ci-dessus",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q"
+    ],
+    "exceptions": [
+      "Si normaliserQuestion_ refuse déjà cette option, aucun constat après parseur ; ne pas appliquer à une citation ou exercice sur les formulations."
+    ]
+  }
+]

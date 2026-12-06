@@ -1,0 +1,425 @@
+{
+  "description": "Corpus SQLQ-002, attendu = nouveaux identifiants qst/nat uniquement ; rejouer aussi les alertes 001 séparément. D/R : tous les objets générés, pas uniquement i=0.",
+  "cas": [
+    {
+      "id": "nat-001-01",
+      "matiere": "histoire",
+      "ligne": "Q|Quand a eu lieu cette cérémonie ?|à Paris|Autre proposition|Dernière proposition|Une réponse doit correspondre à la consigne.",
+      "attendu": [
+        "nat-001"
+      ]
+    },
+    {
+      "id": "nat-001-02",
+      "matiere": "autre",
+      "ligne": "Q|Quand débute la séance ?|à midi|Autre proposition|Dernière proposition|Une réponse doit correspondre à la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "nat-001-03",
+      "matiere": "autre",
+      "ligne": "Q|Quand commence le printemps ?|en mars|Autre proposition|Dernière proposition|Une réponse doit correspondre à la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "nat-002-01",
+      "matiere": "autre",
+      "ligne": "Q|Où se trouve la mairie ?|en janvier|Autre proposition|Dernière proposition|Une réponse doit correspondre à la consigne.",
+      "attendu": [
+        "nat-002"
+      ]
+    },
+    {
+      "id": "nat-002-02",
+      "matiere": "autre",
+      "ligne": "Q|Où se trouve la mairie ?|à Paris|Autre proposition|Dernière proposition|Une réponse doit correspondre à la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "nat-002-03",
+      "matiere": "histoire",
+      "ligne": "Q|Où placer 1789 sur la frise ?|avant 1800|Autre proposition|Dernière proposition|Une réponse doit correspondre à la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "nat-003-01",
+      "matiere": "histoire",
+      "ligne": "Q|Qui a signé ce traité ?|le 14 juillet 1789|Autre proposition|Dernière proposition|Une réponse doit correspondre à la consigne.",
+      "attendu": [
+        "nat-003"
+      ]
+    },
+    {
+      "id": "nat-003-02",
+      "matiere": "histoire",
+      "ligne": "Q|Qui a signé ce traité ?|le roi|Autre proposition|Dernière proposition|Une réponse doit correspondre à la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "nat-003-03",
+      "matiere": "autre",
+      "ligne": "Q|Qui a gagné le concours ?|le numéro 14|Autre proposition|Dernière proposition|Une réponse doit correspondre à la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "nat-004-01",
+      "matiere": "autre",
+      "ligne": "Q|Combien de billets faut-il acheter ?|à Paris|Autre proposition|Dernière proposition|Une réponse doit correspondre à la consigne.",
+      "attendu": [
+        "nat-004"
+      ]
+    },
+    {
+      "id": "nat-004-02",
+      "matiere": "autre",
+      "ligne": "Q|Combien de billets faut-il acheter ?|trois|Autre proposition|Dernière proposition|Une réponse doit correspondre à la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "nat-004-03",
+      "matiere": "autre",
+      "ligne": "Q|Combien de temps dure la séance ?|une demi-heure|Autre proposition|Dernière proposition|Une réponse doit correspondre à la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "nat-005-01",
+      "matiere": "autre",
+      "ligne": "Q|Pourquoi ferme-t-on la porte ?|en janvier|Autre proposition|Dernière proposition|Une réponse doit correspondre à la consigne.",
+      "attendu": [
+        "nat-005"
+      ]
+    },
+    {
+      "id": "nat-005-02",
+      "matiere": "autre",
+      "ligne": "Q|Pourquoi ferme-t-on la porte ?|Pour éviter le courant d’air|Autre proposition|Dernière proposition|Une réponse doit correspondre à la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "nat-005-03",
+      "matiere": "autre",
+      "ligne": "Q|Pourquoi ferme-t-on la porte ?|Il fait froid|Autre proposition|Dernière proposition|Une réponse doit correspondre à la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "nat-006-01",
+      "matiere": "autre",
+      "ligne": "Q|Par quel procédé sépare-t-on ces mélanges ?|en janvier|Autre proposition|Dernière proposition|Une réponse doit correspondre à la consigne.",
+      "attendu": [
+        "nat-006"
+      ]
+    },
+    {
+      "id": "nat-006-02",
+      "matiere": "autre",
+      "ligne": "Q|Par quel procédé sépare-t-on ces mélanges ?|par filtration|Autre proposition|Dernière proposition|Une réponse doit correspondre à la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "nat-006-03",
+      "matiere": "autre",
+      "ligne": "Q|Comment s’appelle ce procédé ?|filtration|Autre proposition|Dernière proposition|Une réponse doit correspondre à la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "nat-007-01",
+      "matiere": "autre",
+      "ligne": "Q|Quel est le nom de cet organe ?|Oui|Autre proposition|Dernière proposition|Une réponse doit correspondre à la consigne.",
+      "attendu": [
+        "nat-007"
+      ]
+    },
+    {
+      "id": "nat-007-02",
+      "matiere": "autre",
+      "ligne": "Q|Quel est le nom de cet organe ?|le foie|Autre proposition|Dernière proposition|Une réponse doit correspondre à la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "nat-007-03",
+      "matiere": "francais",
+      "ligne": "Q|Quel est le nom du mot « oui » dans cette phrase ?|adverbe|Autre proposition|Dernière proposition|Une réponse doit correspondre à la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "qst-001-01",
+      "matiere": "autre",
+      "ligne": "Q|Est-ce que ce solide est un cube ?|12|Autre proposition|Dernière proposition|Une réponse doit correspondre à la consigne.",
+      "attendu": [
+        "qst-001"
+      ]
+    },
+    {
+      "id": "qst-001-02",
+      "matiere": "autre",
+      "ligne": "Q|Est-ce que ce solide est un cube ?|Oui|Autre proposition|Dernière proposition|Une réponse doit correspondre à la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "qst-001-03",
+      "matiere": "autre",
+      "ligne": "Q|Est-ce que ce solide est un cube ou un pavé ?|un cube|Autre proposition|Dernière proposition|Une réponse doit correspondre à la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "qst-002-01",
+      "matiere": "autre",
+      "ligne": "Q|Le train arrive-t-il à l’heure ?|en janvier|Autre proposition|Dernière proposition|Une réponse doit correspondre à la consigne.",
+      "attendu": [
+        "qst-002"
+      ]
+    },
+    {
+      "id": "qst-002-02",
+      "matiere": "autre",
+      "ligne": "Q|Quand arrive-t-il ?|en janvier|Autre proposition|Dernière proposition|Une réponse doit correspondre à la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "qst-002-03",
+      "matiere": "autre",
+      "ligne": "Q|Le train arrive-t-il à l’heure ?|Non, il est en retard.|Autre proposition|Dernière proposition|Une réponse doit correspondre à la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "qst-003-01",
+      "matiere": "autre",
+      "ligne": "S|Cite un animal de ton choix.|chat|Une réponse doit correspondre à la consigne.",
+      "attendu": [
+        "qst-003"
+      ]
+    },
+    {
+      "id": "qst-003-02",
+      "matiere": "autre",
+      "ligne": "S|Cite le seul mammifère de la liste.|chat|Une réponse doit correspondre à la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "qst-003-03",
+      "matiere": "autre",
+      "ligne": "Q|Cite un animal de ton choix.|chat|chêne|rose|Une réponse doit correspondre à la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "qst-004-01",
+      "matiere": "autre",
+      "ligne": "S|Donne un exemple de matériau recyclable.|verre|Une réponse doit correspondre à la consigne.",
+      "attendu": [
+        "qst-004"
+      ]
+    },
+    {
+      "id": "qst-004-02",
+      "matiere": "autre",
+      "ligne": "S|Donne un exemple de la liste ci-dessous.|verre|Une réponse doit correspondre à la consigne.|img=🗺️",
+      "attendu": []
+    },
+    {
+      "id": "qst-004-03",
+      "matiere": "autre",
+      "ligne": "Q|Donne un exemple de matériau recyclable.|verre|béton|sable|Une réponse doit correspondre à la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "qst-005-01",
+      "matiere": "autre",
+      "ligne": "S|Nomme un des continents.|Europe|Une réponse doit correspondre à la consigne.",
+      "attendu": [
+        "qst-005"
+      ]
+    },
+    {
+      "id": "qst-005-02",
+      "matiere": "autre",
+      "ligne": "S|Nomme un des continents indiqués sur cette carte.|Europe|Une réponse doit correspondre à la consigne.|img=🗺️",
+      "attendu": []
+    },
+    {
+      "id": "qst-005-03",
+      "matiere": "autre",
+      "ligne": "Q|Nomme un des continents.|Europe|Paris|Rome|Une réponse doit correspondre à la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "nat-008-01",
+      "matiere": "autre",
+      "ligne": "Q|Quand se déroule la cérémonie ?|en janvier|à Paris|en mars|Une réponse doit correspondre à la consigne.",
+      "attendu": [
+        "nat-008"
+      ]
+    },
+    {
+      "id": "nat-008-02",
+      "matiere": "autre",
+      "ligne": "Q|Quand se déroule la cérémonie ?|en janvier|en mars|en avril|Une réponse doit correspondre à la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "nat-008-03",
+      "matiere": "autre",
+      "ligne": "Q|Où se déroule la cérémonie ?|à Paris|à Lyon|à Nice|Une réponse doit correspondre à la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "nat-009-01",
+      "matiere": "autre",
+      "ligne": "Q|Combien de billets faut-il acheter ?|3|à Paris|4|Une réponse doit correspondre à la consigne.",
+      "attendu": [
+        "nat-009"
+      ]
+    },
+    {
+      "id": "nat-009-02",
+      "matiere": "autre",
+      "ligne": "Q|Combien de billets faut-il acheter ?|3|quatre|5|Une réponse doit correspondre à la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "nat-009-03",
+      "matiere": "autre",
+      "ligne": "Q|Où achète-t-on les billets ?|à Paris|à Lyon|à Nice|Une réponse doit correspondre à la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "qst-006-01",
+      "matiere": "autre",
+      "ligne": "Q|Quel est le rôle du cœur ?|Pomper le sang|Quel est le rôle du cœur ?|Filtrer le sang|Une réponse doit correspondre à la consigne.",
+      "attendu": [
+        "qst-006"
+      ]
+    },
+    {
+      "id": "qst-006-02",
+      "matiere": "autre",
+      "ligne": "Q|Quel est le rôle du cœur ?|Pomper le sang|Filtrer le sang|Produire des hormones|Une réponse doit correspondre à la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "qst-006-03",
+      "matiere": "francais",
+      "ligne": "Q|Quelle phrase est interrogative ?|Où vas-tu ?|Quelle phrase est interrogative ?|Je pars.|Une réponse doit correspondre à la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "qst-007-02",
+      "matiere": "autre",
+      "ligne": "Q|Quel matériau est conducteur ?|cuivre|bois|verre|Une réponse doit correspondre à la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "qst-007-03",
+      "matiere": "francais",
+      "ligne": "Q|Quelle expression contient un déterminant ?|Toutes les réponses ci-dessus|vite|courir|Une réponse doit correspondre à la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "c002-01",
+      "matiere": "maths",
+      "ligne": "N|Combien font −3 + 5 ?|2|0|La somme donne deux.",
+      "attendu": []
+    },
+    {
+      "id": "c002-02",
+      "matiere": "maths",
+      "ligne": "Q|Combien valent 3² ?|9|6|3|Le produit de trois par trois donne neuf.",
+      "attendu": []
+    },
+    {
+      "id": "c002-03",
+      "matiere": "maths",
+      "ligne": "Q|Combien de mètres font 200 cm ?|2 m|20 m|200 m|Cent centimètres correspondent à un mètre.",
+      "attendu": []
+    },
+    {
+      "id": "c002-04",
+      "matiere": "maths",
+      "ligne": "Q|Combien vaut 1/2 en écriture décimale ?|0,5|1/2|2|La division de un par deux donne un demi.",
+      "attendu": []
+    },
+    {
+      "id": "c002-05",
+      "matiere": "francais",
+      "ligne": "Q|Dans « Où vas-tu ? », quel est le mot interrogatif ?|Où|vas|tu|Le mot introduit une interrogation.",
+      "attendu": []
+    },
+    {
+      "id": "c002-06",
+      "matiere": "anglais",
+      "ligne": "Q|When does school start?|In September|In October|In July|The school year begins after summer.",
+      "attendu": []
+    },
+    {
+      "id": "c002-07",
+      "matiere": "anglais",
+      "ligne": "Q|Que veut dire « I don’t know » ?|Je ne sais pas|Je sais|Je comprends|Cette phrase exprime une absence de connaissance.",
+      "attendu": []
+    },
+    {
+      "id": "c002-08",
+      "matiere": "espagnol",
+      "ligne": "Q|¿Dónde está Madrid?|En España|En Francia|En Italia|Madrid es la capital española.",
+      "attendu": []
+    },
+    {
+      "id": "c002-09",
+      "matiere": "espagnol",
+      "ligne": "S|Traduis « ¿Cuándo? » en français.|Quand|Il s’agit d’un mot interrogatif temporel.",
+      "attendu": []
+    },
+    {
+      "id": "c002-10",
+      "matiere": "histoire",
+      "ligne": "V|La Révolution française commence en 1789.|V|Les États généraux se réunissent cette année-là.",
+      "attendu": []
+    },
+    {
+      "id": "c002-11",
+      "matiere": "maths",
+      "ligne": "V|3 × 4 = 12.|V|Le produit est exact.",
+      "attendu": []
+    },
+    {
+      "id": "c002-12",
+      "matiere": "autre",
+      "ligne": "D|la socca|une galette de pois chiches",
+      "attendu": []
+    },
+    {
+      "id": "c002-13",
+      "matiere": "maths",
+      "ligne": "R|multiplication|6-9|5",
+      "attendu": []
+    },
+    {
+      "id": "c002-14",
+      "matiere": "sciences",
+      "ligne": "S|Comment s’appelle le passage de l’eau liquide à l’état gazeux ?|vaporisation|Ce changement d’état peut se produire à la surface ou lors de l’ébullition.",
+      "attendu": []
+    },
+    {
+      "id": "c002-15",
+      "matiere": "maths",
+      "ligne": "Q|Combien de côtés possède un carré ?|4|3|5|Un quadrilatère possède quatre côtés.",
+      "attendu": []
+    },
+    {
+      "id": "c002-16",
+      "matiere": "autre",
+      "ligne": "Q|Est-ce que le train est parti ?|Oui, il est parti à midi.|Non, il est encore là.|La réponse indique un départ.",
+      "attendu": []
+    },
+    {
+      "id": "c002-17",
+      "matiere": "geographie",
+      "ligne": "Q|Où se trouve Paris ?|en France|en Italie|en Espagne|La ville est la capitale française.",
+      "attendu": []
+    },
+    {
+      "id": "c002-18",
+      "matiere": "histoire",
+      "ligne": "S|Quand commence le Moyen Âge en Occident selon la convention de 476 ?|en 476|La date est un repère conventionnel.",
+      "attendu": []
+    }
+  ]
+}
