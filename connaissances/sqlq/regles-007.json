@@ -1,0 +1,162 @@
+[
+  {
+    "id": "exp-001",
+    "version": 1,
+    "description": "Valeur rationnelle finale explicitement différente de la réponse QCM",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q"
+    ],
+    "exceptions": [
+      "Voir SQLQ_EXCEPTIONS_ et A-REPRENDRE.md : langues, citations, supports, D/R, contexte inconnu, métalangage ; V/F de français.",
+      "Abstention lorsque la nature, la valeur ou le contexte ne sont pas établis."
+    ]
+  },
+  {
+    "id": "exp-002",
+    "version": 1,
+    "description": "Explication affirmative désignant un autre terme connu de la catégorie attendue",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q"
+    ],
+    "exceptions": [
+      "Voir SQLQ_EXCEPTIONS_ et A-REPRENDRE.md : langues, citations, supports, D/R, contexte inconnu, métalangage ; V/F de français.",
+      "Abstention lorsque la nature, la valeur ou le contexte ne sont pas établis."
+    ]
+  },
+  {
+    "id": "exp-003",
+    "version": 1,
+    "description": "Explication désignant explicitement comme juste un autre choix connu et non équivalent",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q"
+    ],
+    "exceptions": [
+      "Voir SQLQ_EXCEPTIONS_ et A-REPRENDRE.md : langues, citations, supports, D/R, contexte inconnu, métalangage ; V/F de français.",
+      "Abstention lorsque la nature, la valeur ou le contexte ne sont pas établis."
+    ]
+  },
+  {
+    "id": "exp-004",
+    "version": 1,
+    "description": "Explication Vrai/Faux affirmant explicitement la polarité inverse",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "V"
+    ],
+    "exceptions": [
+      "Voir SQLQ_EXCEPTIONS_ et A-REPRENDRE.md : langues, citations, supports, D/R, contexte inconnu, métalangage ; V/F de français.",
+      "Abstention lorsque la nature, la valeur ou le contexte ne sont pas établis."
+    ]
+  },
+  {
+    "id": "exp-005",
+    "version": 1,
+    "description": "Explication répétant exactement la question sans apport",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q",
+      "V",
+      "S",
+      "N"
+    ],
+    "exceptions": [
+      "Voir SQLQ_EXCEPTIONS_ et A-REPRENDRE.md : langues, citations, supports, D/R, contexte inconnu, métalangage ; V/F de français.",
+      "Abstention lorsque la nature, la valeur ou le contexte ne sont pas établis."
+    ]
+  },
+  {
+    "id": "exp-006",
+    "version": 1,
+    "description": "Explication de renvoi ou formule creuse dans une liste fermée",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q",
+      "V",
+      "S",
+      "N"
+    ],
+    "exceptions": [
+      "Voir SQLQ_EXCEPTIONS_ et A-REPRENDRE.md : langues, citations, supports, D/R, contexte inconnu, métalangage ; V/F de français.",
+      "Abstention lorsque la nature, la valeur ou le contexte ne sont pas établis."
+    ]
+  },
+  {
+    "id": "exp-007",
+    "version": 1,
+    "description": "Explication limitée à une approbation générique très courte",
+    "field": "structured",
+    "severity": "info",
+    "action": "none",
+    "formats": [
+      "Q",
+      "V",
+      "S",
+      "N"
+    ],
+    "exceptions": [
+      "Voir SQLQ_EXCEPTIONS_ et A-REPRENDRE.md : langues, citations, supports, D/R, contexte inconnu, métalangage ; V/F de français.",
+      "Abstention lorsque la nature, la valeur ou le contexte ne sont pas établis."
+    ]
+  },
+  {
+    "id": "exp-008",
+    "version": 1,
+    "description": "Mesure annoncée incompatible avec la réponse : dimension ou valeur exacte",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q",
+      "N"
+    ],
+    "exceptions": [
+      "Voir SQLQ_EXCEPTIONS_ et A-REPRENDRE.md : langues, citations, supports, D/R, contexte inconnu, métalangage ; V/F de français.",
+      "Abstention lorsque la nature, la valeur ou le contexte ne sont pas établis."
+    ]
+  },
+  {
+    "id": "exp-009",
+    "version": 1,
+    "description": "Indice lexical de hors-sujet entre anatomie humaine ou cellulaire et capitale géographique",
+    "field": "structured",
+    "severity": "info",
+    "action": "none",
+    "formats": [
+      "Q"
+    ],
+    "exceptions": [
+      "Voir SQLQ_EXCEPTIONS_ et A-REPRENDRE.md : langues, citations, supports, D/R, contexte inconnu, métalangage ; V/F de français.",
+      "Abstention lorsque la nature, la valeur ou le contexte ne sont pas établis."
+    ]
+  },
+  {
+    "id": "exp-010",
+    "version": 1,
+    "description": "Grandeur demandée incompatible avec la dimension de toutes les mesures proposées",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q"
+    ],
+    "exceptions": [
+      "Voir SQLQ_EXCEPTIONS_ et A-REPRENDRE.md : langues, citations, supports, D/R, contexte inconnu, métalangage ; V/F de français.",
+      "Abstention lorsque la nature, la valeur ou le contexte ne sont pas établis."
+    ]
+  }
+]
