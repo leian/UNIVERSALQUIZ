@@ -14,7 +14,7 @@ Complète `CLAUDE.md` (architecture et conventions détaillées). Ici : l'état,
 - Campagne maths terminée : 15 lots validés, **363 faits** dans `docs/connaissances/referentiel.json`. Bilan : `connaissances/passation/BILAN-CAMPAGNE-SQKE-MATHS.md`.
 - Aucun nouveau lot sans instruction de Yan.
 
-### SQLQ — langue des questions (PR #20 à #22, #24 à #26, #28 et #30 fusionnées, observation seulement)
+### SQLQ — langue des questions (PR #20 à #22, #24 à #26, #28, #30 et #33 fusionnées, observation seulement)
 - Moteur `src/sqlq.js` (source unique, recopiée dans `Code.gs`), contrat v1 validé, 72 règles : lot 001 (typographie, cohérence, 32), lot 002 (interrogatif ↔ nature de la réponse, 16), lot 003 (accords, 8), lot 004 v1.1 (négations, ambiguïtés, agr-009, 16).
 - Résultat `sqlq` renvoyé par `construireQuiz_` / `apiAjouterQuiz`, **jamais affiché**, rien refusé ni réécrit.
 - Mesures : 0 faux positif sur les corpus, la bibliothèque et les sondes SQKE ; 6,5 ms pour 100 questions.
@@ -24,12 +24,12 @@ Complète `CLAUDE.md` (architecture et conventions détaillées). Ici : l'état,
 ## Décisions de Yan (5-6 déc. 2026)
 - Licences : connaissances publiées CC BY-NC 4.0 ; sources acceptées CC0, PDM, Licence Ouverte 2.0, CC BY 4.0 (BY-SA, NC, ND refusées).
 - Lots SQKE 001 à 015 validés tels quels (classes et cas limites gardés comme proposés).
-- SQLQ : contrat v1 validé, observation seulement ; lots 002, 003, 004 v1.1, 005, 006 v1.1 et 007 validés tels quels (116 règles) ; abstention sur les accords dans tout V/F de français (faute volontaire possible).
+- SQLQ : contrat v1 validé, observation seulement ; lots 002, 003, 004 v1.1, 005, 006 v1.1, 007 et 008 validés tels quels (126 règles) ; abstention sur les accords dans tout V/F de français (faute volontaire possible).
 - Contraintes permanentes : aucun appel IA, clé ou abonnement de plus ; déterministe et local ; rien publié sans accord de Yan.
 
 ## En attente / à trancher
 - SQLQ : **affichage des constats** au parent (oui / non / comment) ; sort de **typ-006** (bruyant, environ 13 % des questions).
-- SQLQ lot 005 (dictionnaire sémantique, 12 règles sem-*) : validé et fusionné (PR #25). Lot 006 v1.0 fusionné (PR #26), remplacé par la v1.1 (22 règles dis-*, PR #28 fusionnée) ; à trancher encore : distracteurs proposés depuis les confusions SQKE (étude dans RETOUR-CLAUDE-SQLQ-006.md). Lot 007 (explications, 10 règles exp-*) validé, PR #30. Prochain : lot 008 (réponses S et N, variantes et tolérance ajoutées à l'adaptateur ; exp-010 v2 étendue aux sciences), demande `connaissances/sqlq/DEMANDE-SQLQ-008.md`.
+- SQLQ lot 005 (dictionnaire sémantique, 12 règles sem-*) : validé et fusionné (PR #25). Lot 006 v1.0 fusionné (PR #26), remplacé par la v1.1 (22 règles dis-*, PR #28 fusionnée) ; à trancher encore : distracteurs proposés depuis les confusions SQKE (étude dans RETOUR-CLAUDE-SQLQ-006.md). Lot 007 (explications, 10 règles exp-*) validé, PR #30. Lot 008 (S et N, exp-010 v2 sciences) validé, PR #33. Prochain : lot 009 (G, A, C, O, X ; champs d'adaptateur à faire valider par Yan), demande `connaissances/sqlq/DEMANDE-SQLQ-009.md`.
 - SQKE : politique `fraction` du contrat v1.1 (accepter 1/2 pour 0,5 ?) non tranchée.
 - SQKE (bilan, non lancées) : verser les sondes de recette (`/tmp/q3..q15.txt`, hors dépôt) dans le dépôt, `referentiel.js` partagé, contrat v1.1.
 - Fiabilité : « J'avais juste » (réponse de l'enfant ajoutée aux réponses acceptées après accord du parent).
