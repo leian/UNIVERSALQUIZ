@@ -1,0 +1,249 @@
+{
+  "description": "SQLQ-011, CC BY-NC 4.0, SoccaQuiz (leian). Attendus limités aux trois identifiants du lot ; autres constats possibles.",
+  "cas": [
+    {
+      "id": "ora-001-011-001",
+      "matiere": "anglais",
+      "ligne": "P|Répète la phrase.|What is your name?|Observe et vérifie.|langue=de-DE|dire=What is your name?",
+      "attendu": [
+        "ora-001"
+      ]
+    },
+    {
+      "id": "ora-001-011-002",
+      "matiere": "anglais",
+      "ligne": "P|Répète la phrase.|Wie heißt du?|Observe et vérifie.|langue=en-GB|dire=Wie heißt du?",
+      "attendu": [
+        "ora-001"
+      ]
+    },
+    {
+      "id": "ora-001-011-003",
+      "matiere": "anglais",
+      "ligne": "P|Répète la phrase.|¿Cómo te llamas?|Observe et vérifie.|langue=fr-FR|dire=¿Cómo te llamas?",
+      "attendu": [
+        "ora-001"
+      ]
+    },
+    {
+      "id": "ora-001-011-004",
+      "matiere": "anglais",
+      "ligne": "P|Répète la phrase.|Como te llamas?|Observe et vérifie.|langue=fr-FR|dire=Como te llamas?",
+      "attendu": [
+        "ora-001"
+      ]
+    },
+    {
+      "id": "ora-001-011-005",
+      "matiere": "anglais",
+      "ligne": "P|Répète la phrase.|Come ti chiami?|Observe et vérifie.|langue=es-ES|dire=Come ti chiami?",
+      "attendu": [
+        "ora-001"
+      ]
+    },
+    {
+      "id": "ora-001-011-006",
+      "matiere": "anglais",
+      "ligne": "P|Répète la phrase.|Je ne comprends pas.|Observe et vérifie.|langue=it-IT|dire=Je ne comprends pas.",
+      "attendu": [
+        "ora-001"
+      ]
+    },
+    {
+      "id": "ora-001-011-007",
+      "matiere": "anglais",
+      "ligne": "P|Répète la phrase.|I need some help.|Observe et vérifie.|langue=en-US|dire=I need some help.",
+      "attendu": []
+    },
+    {
+      "id": "ora-001-011-008",
+      "matiere": "anglais",
+      "ligne": "P|Répète la phrase.|Ich brauche Hilfe.|Observe et vérifie.|langue=de-DE|dire=Ich brauche Hilfe.",
+      "attendu": []
+    },
+    {
+      "id": "ora-001-011-009",
+      "matiere": "anglais",
+      "ligne": "P|Répète la phrase.|Necesito ayuda.|Observe et vérifie.|langue=es-ES|dire=Necesito ayuda.",
+      "attendu": []
+    },
+    {
+      "id": "ora-001-011-010",
+      "matiere": "anglais",
+      "ligne": "P|Répète la phrase.|Ho bisogno di aiuto.|Observe et vérifie.|langue=it-IT|dire=Ho bisogno di aiuto.",
+      "attendu": []
+    },
+    {
+      "id": "ora-001-011-011",
+      "matiere": "anglais",
+      "ligne": "P|Répète la phrase.|Je vais à l’école.|Observe et vérifie.|langue=fr-FR|dire=Je vais à l’école.",
+      "attendu": []
+    },
+    {
+      "id": "ora-001-011-012",
+      "matiere": "anglais",
+      "ligne": "P|Répète la phrase.|Bonjour Paris.|Observe et vérifie.|langue=en-GB|dire=Bonjour Paris.",
+      "attendu": []
+    },
+    {
+      "id": "ora-001-011-013",
+      "matiere": "anglais",
+      "ligne": "P|Répète la phrase.|I need some help.|Observe et vérifie.|langue=ja-JP|dire=I need some help.",
+      "attendu": []
+    },
+    {
+      "id": "ora-001-011-014",
+      "matiere": "anglais",
+      "ligne": "P|Répète la phrase.|I need some help and water.|Observe et vérifie.|langue=fr-FR|dire=I need some help and water.",
+      "attendu": []
+    },
+    {
+      "id": "ora-001-011-015",
+      "matiere": "anglais",
+      "ligne": "P|Répète la phrase.|« I need some help. »|Observe et vérifie.|langue=fr-FR|dire=« I need some help. »",
+      "attendu": []
+    },
+    {
+      "id": "ora-001-011-016",
+      "matiere": "anglais",
+      "ligne": "P|Répète la phrase.|I would like a glass of water.|Observe et vérifie.|langue=fr-FR|dire=I would like a glass of water.",
+      "attendu": [
+        "ora-001"
+      ]
+    },
+    {
+      "id": "ora-001-011-017",
+      "matiere": "anglais",
+      "ligne": "P|Traduis la phrase.|Je ne comprends pas.|Observe et vérifie.|langue=en-GB|dire=Je ne comprends pas.",
+      "attendu": []
+    },
+    {
+      "id": "ora-001-011-018",
+      "matiere": "allemand",
+      "ligne": "P|Répète la phrase.|What is your name?|Observe et vérifie.",
+      "attendu": [
+        "ora-001"
+      ]
+    },
+    {
+      "id": "zon-003-011-019",
+      "matiere": "sciences",
+      "ligne": "F|support|bibli:cellule-animale\nZ|Touche le noyau.|membrane|Observe et vérifie.|sch=support",
+      "attendu": [
+        "zon-003"
+      ]
+    },
+    {
+      "id": "zon-003-011-020",
+      "matiere": "sciences",
+      "ligne": "F|support|bibli:cellule-animale\nZ|Désigne la membrane.|noyau|Observe et vérifie.|sch=support",
+      "attendu": [
+        "zon-003"
+      ]
+    },
+    {
+      "id": "zon-003-011-021",
+      "matiere": "sciences",
+      "ligne": "F|support|bibli:cellule-animale\nZ|Montre le cytoplasme.|mitochondrie|Observe et vérifie.|sch=support",
+      "attendu": [
+        "zon-003"
+      ]
+    },
+    {
+      "id": "zon-003-011-022",
+      "matiere": "sciences",
+      "ligne": "F|support|bibli:cellule-animale\nZ|Sélectionne la mitochondrie.|noyau|Observe et vérifie.|sch=support",
+      "attendu": [
+        "zon-003"
+      ]
+    },
+    {
+      "id": "zon-003-011-023",
+      "matiere": "sciences",
+      "ligne": "F|support|bibli:cellule-animale\nZ|Touche le noyau.|noyau|Observe et vérifie.|sch=support",
+      "attendu": []
+    },
+    {
+      "id": "zon-003-011-024",
+      "matiere": "sciences",
+      "ligne": "F|support|bibli:cellule-animale\nZ|Touche la paroi.|noyau|Observe et vérifie.|sch=support",
+      "attendu": []
+    },
+    {
+      "id": "zon-003-011-025",
+      "matiere": "sciences",
+      "ligne": "F|support|bibli:cellule-animale\nZ|Ne touche pas le noyau.|membrane|Observe et vérifie.|sch=support",
+      "attendu": []
+    },
+    {
+      "id": "zon-003-011-026",
+      "matiere": "sciences",
+      "ligne": "F|support|bibli:cellule-animale\nZ|Touche le noyau ou la membrane.|noyau|Observe et vérifie.|sch=support",
+      "attendu": []
+    },
+    {
+      "id": "zon-003-011-027",
+      "matiere": "sciences",
+      "ligne": "F|support|bibli:cellule-animale\nZ|Montre le noyau de la cellule.|membrane|Observe et vérifie.|sch=support",
+      "attendu": []
+    },
+    {
+      "id": "zon-003-011-028",
+      "matiere": "sciences",
+      "ligne": "F|support|bibli:cellule-animale\nZ|Touche « noyau ».|membrane|Observe et vérifie.|sch=support",
+      "attendu": []
+    },
+    {
+      "id": "leg-005-011-029",
+      "matiere": "sciences",
+      "ligne": "F|support|bibli:cellule-animale\nE|Place « centre » sur la membrane.|noyau=centre|membrane=enveloppe|Observe et vérifie.|sch=support",
+      "attendu": [
+        "leg-005"
+      ]
+    },
+    {
+      "id": "leg-005-011-030",
+      "matiere": "sciences",
+      "ligne": "F|support|bibli:cellule-animale\nE|Place \"enveloppe\" sur le noyau.|noyau=centre|membrane=enveloppe|Observe et vérifie.|sch=support",
+      "attendu": [
+        "leg-005"
+      ]
+    },
+    {
+      "id": "leg-005-011-031",
+      "matiere": "sciences",
+      "ligne": "F|support|bibli:cellule-animale\nE|Place « centre » sur le noyau.|noyau=centre|membrane=enveloppe|Observe et vérifie.|sch=support",
+      "attendu": []
+    },
+    {
+      "id": "leg-005-011-032",
+      "matiere": "sciences",
+      "ligne": "F|support|bibli:cellule-animale\nE|Place « centre » sur la paroi.|noyau=centre|membrane=enveloppe|Observe et vérifie.|sch=support",
+      "attendu": []
+    },
+    {
+      "id": "leg-005-011-033",
+      "matiere": "sciences",
+      "ligne": "F|support|bibli:cellule-animale\nE|Place « inconnu » sur le noyau.|noyau=centre|membrane=enveloppe|Observe et vérifie.|sch=support",
+      "attendu": []
+    },
+    {
+      "id": "leg-005-011-034",
+      "matiere": "sciences",
+      "ligne": "F|support|bibli:cellule-animale\nE|Place « centre » sur la membrane.|noyau=centre|membrane=centre|Observe et vérifie.|sch=support",
+      "attendu": []
+    },
+    {
+      "id": "leg-005-011-035",
+      "matiere": "sciences",
+      "ligne": "F|support|bibli:cellule-animale\nE|Légende le schéma.|noyau=centre|membrane=enveloppe|Observe et vérifie.|sch=support",
+      "attendu": []
+    },
+    {
+      "id": "leg-005-011-036",
+      "matiere": "sciences",
+      "ligne": "F|support|bibli:cellule-animale\nE|Place « noyau » sur le noyau.|noyau=centre|membrane=noyau|Observe et vérifie.|sch=support",
+      "attendu": []
+    }
+  ]
+}
