@@ -27,12 +27,12 @@ Complète `CLAUDE.md` (architecture et conventions détaillées). Ici : l'état,
 ## Décisions de Yan (5-6 déc. 2026)
 - Licences : connaissances publiées CC BY-NC 4.0 ; sources acceptées CC0, PDM, Licence Ouverte 2.0, CC BY 4.0 (BY-SA, NC, ND refusées).
 - Lots SQKE 001 à 015 validés tels quels (classes et cas limites gardés comme proposés).
-- SQLQ : contrat v1 validé, observation seulement ; lots 002, 003, 004 v1.1, 005, 006 v1.1, 007 et 008 validés tels quels (126 règles) ; abstention sur les accords dans tout V/F de français (faute volontaire possible).
+- SQLQ : contrat v1 validé, observation seulement ; lots 002, 003, 004 v1.1, 005, 006 v1.1, 007 et 008 validés tels quels (126 règles ; 142 avec le lot 009 en attente) ; abstention sur les accords dans tout V/F de français (faute volontaire possible).
 - Contraintes permanentes : aucun appel IA, clé ou abonnement de plus ; déterministe et local ; rien publié sans accord de Yan.
 
 ## En attente / à trancher
 - SQLQ : **affichage des constats** au parent (oui / non / comment) ; sort de **typ-006** (bruyant, environ 13 % des questions).
-- SQLQ lot 005 (dictionnaire sémantique, 12 règles sem-*) : validé et fusionné (PR #25). Lot 006 v1.0 fusionné (PR #26), remplacé par la v1.1 (22 règles dis-*, PR #28 fusionnée) ; à trancher encore : distracteurs proposés depuis les confusions SQKE (étude dans RETOUR-CLAUDE-SQLQ-006.md). Lot 007 (explications, 10 règles exp-*) validé, PR #30. Lot 008 (S et N, exp-010 v2 sciences) validé, PR #33. Prochain : lot 009 (G, A, C, O, X ; champs d'adaptateur à faire valider par Yan), demande `connaissances/sqlq/DEMANDE-SQLQ-009.md`.
+- SQLQ lot 005 (dictionnaire sémantique, 12 règles sem-*) : validé et fusionné (PR #25). Lot 006 v1.0 fusionné (PR #26), remplacé par la v1.1 (22 règles dis-*, PR #28 fusionnée) ; à trancher encore : distracteurs proposés depuis les confusions SQKE (étude dans RETOUR-CLAUDE-SQLQ-006.md). Lot 007 (explications, 10 règles exp-*) validé, PR #30. Lot 008 (S et N, exp-010 v2 sciences) validé, PR #33. Lot 009 (16 règles G, A, C, O, X) intégré, **inerte** : extension de l'adaptateur (trous, paires, categories, ordre, mots) à valider par Yan avant de la coder ; corpus G à réécrire au vrai format `G|texte|explication` (RETOUR-CLAUDE-SQLQ-009.md).
 - SQKE : politique `fraction` du contrat v1.1 (accepter 1/2 pour 0,5 ?) non tranchée.
 - SQKE (bilan, non lancées) : verser les sondes de recette (`/tmp/q3..q15.txt`, hors dépôt) dans le dépôt, `referentiel.js` partagé, contrat v1.1.
 - Fiabilité : « J'avais juste » (réponse de l'enfant ajoutée aux réponses acceptées après accord du parent).
