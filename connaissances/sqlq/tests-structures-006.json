@@ -1,0 +1,1418 @@
+[
+  {
+    "id": "dis-001-01",
+    "question": {
+      "type": "Q",
+      "question": "Quelle ville est la capitale de la France ?",
+      "answer": "Paris",
+      "choices": [
+        "Paris",
+        "Italie",
+        "Lyon"
+      ],
+      "matiere": "geographie",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false
+    },
+    "expected": [
+      "dis-001"
+    ]
+  },
+  {
+    "id": "dis-001-02",
+    "question": {
+      "type": "Q",
+      "question": "Quelle ville est la capitale du Japon ?",
+      "answer": "Tokyo",
+      "choices": [
+        "Tokyo",
+        "Canada",
+        "Rome"
+      ],
+      "matiere": "geographie",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false
+    },
+    "expected": [
+      "dis-001"
+    ]
+  },
+  {
+    "id": "dis-001-03",
+    "question": {
+      "type": "Q",
+      "question": "Quelle ville est la capitale de l’Italie ?",
+      "answer": "Rome",
+      "choices": [
+        "Rome",
+        "France",
+        "Madrid"
+      ],
+      "matiere": "geographie",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false
+    },
+    "expected": [
+      "dis-001"
+    ]
+  },
+  {
+    "id": "dis-001-04",
+    "question": {
+      "type": "Q",
+      "question": "Quelle ville est la capitale de la France ?",
+      "answer": "Paris",
+      "choices": [
+        "Paris",
+        "Lyon",
+        "Rome"
+      ],
+      "matiere": "geographie",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-001-05",
+    "question": {
+      "type": "Q",
+      "question": "Quelle ville est la capitale du Luxembourg ?",
+      "answer": "Luxembourg",
+      "choices": [
+        "Luxembourg",
+        "France",
+        "Rome"
+      ],
+      "matiere": "geographie",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-001-06",
+    "question": {
+      "type": "Q",
+      "question": "Quelle ville est la capitale de la France ?",
+      "answer": "Paris",
+      "choices": [
+        "Paris",
+        "Luxembourg",
+        "Lyon"
+      ],
+      "matiere": "geographie",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-001-07",
+    "question": {
+      "type": "Q",
+      "question": "Quelle ville est la capitale de la France ?",
+      "answer": "Paris",
+      "choices": [
+        "Paris",
+        "Italie",
+        "Lyon"
+      ],
+      "matiere": "geographie",
+      "support": true,
+      "genere": false,
+      "form": "value",
+      "numeric": false
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-001-08",
+    "question": {
+      "type": "Q",
+      "question": "Quelle ville est la capitale de la France ?",
+      "answer": "Paris",
+      "choices": [
+        "Paris",
+        "Italie",
+        "Lyon"
+      ],
+      "matiere": "geographie",
+      "support": false,
+      "genere": true,
+      "form": "value",
+      "numeric": false
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-001-09",
+    "question": {
+      "type": "Q",
+      "question": "Quelle ville est la capitale de la France ?",
+      "answer": "Paris",
+      "choices": [
+        "Paris",
+        "Italie",
+        "Lyon"
+      ],
+      "matiere": "anglais",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-002-01",
+    "question": {
+      "type": "Q",
+      "question": "Quel pays a pour capitale Paris ?",
+      "answer": "France",
+      "choices": [
+        "France",
+        "Rome",
+        "Italie"
+      ],
+      "matiere": "geographie",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false
+    },
+    "expected": [
+      "dis-002"
+    ]
+  },
+  {
+    "id": "dis-002-02",
+    "question": {
+      "type": "Q",
+      "question": "Quel pays a pour capitale Tokyo ?",
+      "answer": "Japon",
+      "choices": [
+        "Japon",
+        "Lyon",
+        "Canada"
+      ],
+      "matiere": "geographie",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false
+    },
+    "expected": [
+      "dis-002"
+    ]
+  },
+  {
+    "id": "dis-002-03",
+    "question": {
+      "type": "Q",
+      "question": "Quel pays a pour capitale Madrid ?",
+      "answer": "Espagne",
+      "choices": [
+        "Espagne",
+        "Paris",
+        "Maroc"
+      ],
+      "matiere": "geographie",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false
+    },
+    "expected": [
+      "dis-002"
+    ]
+  },
+  {
+    "id": "dis-002-04",
+    "question": {
+      "type": "Q",
+      "question": "Quel pays a pour capitale Paris ?",
+      "answer": "France",
+      "choices": [
+        "France",
+        "Italie",
+        "Canada"
+      ],
+      "matiere": "geographie",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-002-05",
+    "question": {
+      "type": "Q",
+      "question": "Quel pays a pour capitale Luxembourg ?",
+      "answer": "Luxembourg",
+      "choices": [
+        "Luxembourg",
+        "Paris",
+        "France"
+      ],
+      "matiere": "geographie",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-002-06",
+    "question": {
+      "type": "Q",
+      "question": "Quel pays a pour capitale Rome ?",
+      "answer": "Italie",
+      "choices": [
+        "Italie",
+        "Luxembourg",
+        "Japon"
+      ],
+      "matiere": "geographie",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-002-07",
+    "question": {
+      "type": "Q",
+      "question": "Quel pays a pour capitale Paris ?",
+      "answer": "France",
+      "choices": [
+        "France",
+        "Rome",
+        "Italie"
+      ],
+      "matiere": "geographie",
+      "support": true,
+      "genere": false,
+      "form": "value",
+      "numeric": false
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-002-08",
+    "question": {
+      "type": "Q",
+      "question": "Quel pays a pour capitale Paris ?",
+      "answer": "France",
+      "choices": [
+        "France",
+        "Rome",
+        "Italie"
+      ],
+      "matiere": "geographie",
+      "support": false,
+      "genere": true,
+      "form": "value",
+      "numeric": false
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-002-09",
+    "question": {
+      "type": "Q",
+      "question": "Quel pays a pour capitale Paris ?",
+      "answer": "France",
+      "choices": [
+        "France",
+        "Rome",
+        "Italie"
+      ],
+      "matiere": "anglais",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-003-01",
+    "question": {
+      "type": "Q",
+      "question": "Quel animal possède une trompe ?",
+      "answer": "Éléphant",
+      "choices": [
+        "Éléphant",
+        "Chêne",
+        "Girafe"
+      ],
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false
+    },
+    "expected": [
+      "dis-003"
+    ]
+  },
+  {
+    "id": "dis-003-02",
+    "question": {
+      "type": "Q",
+      "question": "Quel animal possède un très long cou ?",
+      "answer": "Girafe",
+      "choices": [
+        "Girafe",
+        "Sapin",
+        "Dauphin"
+      ],
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false
+    },
+    "expected": [
+      "dis-003"
+    ]
+  },
+  {
+    "id": "dis-003-03",
+    "question": {
+      "type": "Q",
+      "question": "Quel animal vit dans les océans ?",
+      "answer": "Dauphin",
+      "choices": [
+        "Dauphin",
+        "Tournesol",
+        "Éléphant"
+      ],
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false
+    },
+    "expected": [
+      "dis-003"
+    ]
+  },
+  {
+    "id": "dis-003-04",
+    "question": {
+      "type": "Q",
+      "question": "Quel animal possède une trompe ?",
+      "answer": "Éléphant",
+      "choices": [
+        "Éléphant",
+        "Girafe",
+        "Dauphin"
+      ],
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-003-05",
+    "question": {
+      "type": "Q",
+      "question": "Quel animal vit dans les océans ?",
+      "answer": "Baleine",
+      "choices": [
+        "Baleine",
+        "Chêne",
+        "Girafe"
+      ],
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-003-06",
+    "question": {
+      "type": "Q",
+      "question": "Quel animal est représenté par un surnom végétal ?",
+      "answer": "Éléphant",
+      "choices": [
+        "Éléphant",
+        "Chêne",
+        "Girafe"
+      ],
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-003-07",
+    "question": {
+      "type": "Q",
+      "question": "Quel animal possède une trompe ?",
+      "answer": "Éléphant",
+      "choices": [
+        "Éléphant",
+        "Chêne",
+        "Girafe"
+      ],
+      "matiere": "sciences",
+      "support": true,
+      "genere": false,
+      "form": "value",
+      "numeric": false
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-003-08",
+    "question": {
+      "type": "Q",
+      "question": "Quel animal possède une trompe ?",
+      "answer": "Éléphant",
+      "choices": [
+        "Éléphant",
+        "Chêne",
+        "Girafe"
+      ],
+      "matiere": "sciences",
+      "support": false,
+      "genere": true,
+      "form": "value",
+      "numeric": false
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-003-09",
+    "question": {
+      "type": "Q",
+      "question": "Quel animal possède une trompe ?",
+      "answer": "Éléphant",
+      "choices": [
+        "Éléphant",
+        "Chêne",
+        "Girafe"
+      ],
+      "matiere": "anglais",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-004-01",
+    "question": {
+      "type": "Q",
+      "question": "Quel arbre produit des glands ?",
+      "answer": "Chêne",
+      "choices": [
+        "Chêne",
+        "Girafe",
+        "Sapin"
+      ],
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false
+    },
+    "expected": [
+      "dis-004"
+    ]
+  },
+  {
+    "id": "dis-004-02",
+    "question": {
+      "type": "Q",
+      "question": "Quelle plante possède une grande fleur jaune ?",
+      "answer": "Tournesol",
+      "choices": [
+        "Tournesol",
+        "Dauphin",
+        "Coquelicot"
+      ],
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false
+    },
+    "expected": [
+      "dis-004"
+    ]
+  },
+  {
+    "id": "dis-004-03",
+    "question": {
+      "type": "Q",
+      "question": "Quel végétal porte des aiguilles ?",
+      "answer": "Sapin",
+      "choices": [
+        "Sapin",
+        "Éléphant",
+        "Chêne"
+      ],
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false
+    },
+    "expected": [
+      "dis-004"
+    ]
+  },
+  {
+    "id": "dis-004-04",
+    "question": {
+      "type": "Q",
+      "question": "Quel arbre produit des glands ?",
+      "answer": "Chêne",
+      "choices": [
+        "Chêne",
+        "Sapin",
+        "Bouleau"
+      ],
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-004-05",
+    "question": {
+      "type": "Q",
+      "question": "Quelle plante pousse dans le jardin ?",
+      "answer": "Rose",
+      "choices": [
+        "Rose",
+        "Girafe",
+        "Sapin"
+      ],
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-004-06",
+    "question": {
+      "type": "Q",
+      "question": "Quelle plante porte un surnom animal ?",
+      "answer": "Tournesol",
+      "choices": [
+        "Tournesol",
+        "Dauphin",
+        "Sapin"
+      ],
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-004-07",
+    "question": {
+      "type": "Q",
+      "question": "Quel arbre produit des glands ?",
+      "answer": "Chêne",
+      "choices": [
+        "Chêne",
+        "Girafe",
+        "Sapin"
+      ],
+      "matiere": "sciences",
+      "support": true,
+      "genere": false,
+      "form": "value",
+      "numeric": false
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-004-08",
+    "question": {
+      "type": "Q",
+      "question": "Quel arbre produit des glands ?",
+      "answer": "Chêne",
+      "choices": [
+        "Chêne",
+        "Girafe",
+        "Sapin"
+      ],
+      "matiere": "sciences",
+      "support": false,
+      "genere": true,
+      "form": "value",
+      "numeric": false
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-004-09",
+    "question": {
+      "type": "Q",
+      "question": "Quel arbre produit des glands ?",
+      "answer": "Chêne",
+      "choices": [
+        "Chêne",
+        "Girafe",
+        "Sapin"
+      ],
+      "matiere": "anglais",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-005-01",
+    "question": {
+      "type": "Q",
+      "question": "Quelle unité de longueur convient pour mesurer une table ?",
+      "answer": "cm",
+      "choices": [
+        "cm",
+        "kg",
+        "m"
+      ],
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false
+    },
+    "expected": [
+      "dis-005"
+    ]
+  },
+  {
+    "id": "dis-005-02",
+    "question": {
+      "type": "Q",
+      "question": "Quelle unité de masse convient pour peser un sac ?",
+      "answer": "kg",
+      "choices": [
+        "kg",
+        "m",
+        "g"
+      ],
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false
+    },
+    "expected": [
+      "dis-005"
+    ]
+  },
+  {
+    "id": "dis-005-03",
+    "question": {
+      "type": "Q",
+      "question": "Quelle unité d’aire convient pour mesurer un terrain ?",
+      "answer": "m²",
+      "choices": [
+        "m²",
+        "cm³",
+        "ha"
+      ],
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false
+    },
+    "expected": [
+      "dis-005"
+    ]
+  },
+  {
+    "id": "dis-005-04",
+    "question": {
+      "type": "Q",
+      "question": "Quelle unité de contenance convient pour une bouteille ?",
+      "answer": "L",
+      "choices": [
+        "L",
+        "dm³",
+        "mL"
+      ],
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-005-05",
+    "question": {
+      "type": "Q",
+      "question": "Quelle unité de longueur est utilisée en astronomie ?",
+      "answer": "année-lumière",
+      "choices": [
+        "année-lumière",
+        "kg",
+        "cm"
+      ],
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-005-06",
+    "question": {
+      "type": "Q",
+      "question": "Quelle unité de masse volumique utilise-t-on ?",
+      "answer": "kg/m³",
+      "choices": [
+        "kg/m³",
+        "g",
+        "cm³"
+      ],
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-005-07",
+    "question": {
+      "type": "Q",
+      "question": "Quelle unité de longueur convient pour mesurer une table ?",
+      "answer": "cm",
+      "choices": [
+        "cm",
+        "kg",
+        "m"
+      ],
+      "matiere": "maths",
+      "support": true,
+      "genere": false,
+      "form": "value",
+      "numeric": false
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-005-08",
+    "question": {
+      "type": "Q",
+      "question": "Quelle unité de longueur convient pour mesurer une table ?",
+      "answer": "cm",
+      "choices": [
+        "cm",
+        "kg",
+        "m"
+      ],
+      "matiere": "maths",
+      "support": false,
+      "genere": true,
+      "form": "value",
+      "numeric": false
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-005-09",
+    "question": {
+      "type": "Q",
+      "question": "Quelle unité de longueur convient pour mesurer une table ?",
+      "answer": "cm",
+      "choices": [
+        "cm",
+        "kg",
+        "m"
+      ],
+      "matiere": "anglais",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-006-01",
+    "question": {
+      "type": "Q",
+      "question": "Combien vaut la moitié de 1 ?",
+      "answer": "0,5",
+      "choices": [
+        "0,5",
+        "1/2",
+        "impossible"
+      ],
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false
+    },
+    "expected": [
+      "dis-006"
+    ]
+  },
+  {
+    "id": "dis-006-02",
+    "question": {
+      "type": "Q",
+      "question": "Combien vaut un quart de 1 ?",
+      "answer": "1/4",
+      "choices": [
+        "1/4",
+        "25 %",
+        "impossible"
+      ],
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false
+    },
+    "expected": [
+      "dis-006"
+    ]
+  },
+  {
+    "id": "dis-006-03",
+    "question": {
+      "type": "Q",
+      "question": "Combien vaut le double de 2 ?",
+      "answer": "4",
+      "choices": [
+        "4",
+        "8/2",
+        "indéterminé"
+      ],
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false
+    },
+    "expected": [
+      "dis-006"
+    ]
+  },
+  {
+    "id": "dis-006-04",
+    "question": {
+      "type": "Q",
+      "question": "Combien vaut la moitié de 1 ?",
+      "answer": "0,5",
+      "choices": [
+        "0,5",
+        "1/2",
+        "2"
+      ],
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": true
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-006-05",
+    "question": {
+      "type": "Q",
+      "question": "Écris la moitié de 1 sous forme décimale.",
+      "answer": "0,5",
+      "choices": [
+        "0,5",
+        "1/2",
+        "impossible"
+      ],
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "form": "imposee",
+      "numeric": false
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-006-06",
+    "question": {
+      "type": "Q",
+      "question": "Combien vaut la moitié de 1 ?",
+      "answer": "0,5",
+      "choices": [
+        "0,5",
+        "1/3",
+        "impossible"
+      ],
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-006-07",
+    "question": {
+      "type": "Q",
+      "question": "Combien vaut la moitié de 1 ?",
+      "answer": "0,5",
+      "choices": [
+        "0,5",
+        "1/2",
+        "impossible"
+      ],
+      "matiere": "maths",
+      "support": true,
+      "genere": false,
+      "form": "value",
+      "numeric": false
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-006-08",
+    "question": {
+      "type": "Q",
+      "question": "Combien vaut la moitié de 1 ?",
+      "answer": "0,5",
+      "choices": [
+        "0,5",
+        "1/2",
+        "impossible"
+      ],
+      "matiere": "maths",
+      "support": false,
+      "genere": true,
+      "form": "value",
+      "numeric": false
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-006-09",
+    "question": {
+      "type": "Q",
+      "question": "Combien vaut la moitié de 1 ?",
+      "answer": "0,5",
+      "choices": [
+        "0,5",
+        "1/2",
+        "impossible"
+      ],
+      "matiere": "anglais",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-007-01",
+    "question": {
+      "type": "Q",
+      "question": "Quel organe pompe le sang ?",
+      "answer": "Réponse correcte : le cœur",
+      "choices": [
+        "Réponse correcte : le cœur",
+        "Le foie",
+        "Le rein"
+      ],
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false
+    },
+    "expected": [
+      "dis-007"
+    ]
+  },
+  {
+    "id": "dis-007-02",
+    "question": {
+      "type": "Q",
+      "question": "Quel animal possède des plumes ?",
+      "answer": "Le merle (bonne réponse)",
+      "choices": [
+        "Le merle (bonne réponse)",
+        "Le chat",
+        "Le chien"
+      ],
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false
+    },
+    "expected": [
+      "dis-007"
+    ]
+  },
+  {
+    "id": "dis-007-03",
+    "question": {
+      "type": "Q",
+      "question": "Quel organe filtre le sang ?",
+      "answer": "Le rein [réponse correcte]",
+      "choices": [
+        "Le rein [réponse correcte]",
+        "Le cœur",
+        "Le foie"
+      ],
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false
+    },
+    "expected": [
+      "dis-007"
+    ]
+  },
+  {
+    "id": "dis-007-04",
+    "question": {
+      "type": "Q",
+      "question": "Quel organe pompe le sang ?",
+      "answer": "Le cœur",
+      "choices": [
+        "Le cœur",
+        "Le foie",
+        "Le rein"
+      ],
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-007-05",
+    "question": {
+      "type": "Q",
+      "question": "Quelle expression contient les mots « bonne réponse » ?",
+      "answer": "Le merle (bonne réponse)",
+      "choices": [
+        "Le merle (bonne réponse)",
+        "Le chat",
+        "Le chien"
+      ],
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-007-06",
+    "question": {
+      "type": "Q",
+      "question": "Quel organe pompe le sang ?",
+      "answer": "Le cœur",
+      "choices": [
+        "Le cœur",
+        "Le foie (organe)",
+        "Le rein"
+      ],
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-007-07",
+    "question": {
+      "type": "Q",
+      "question": "Quel organe pompe le sang ?",
+      "answer": "Réponse correcte : le cœur",
+      "choices": [
+        "Réponse correcte : le cœur",
+        "Le foie",
+        "Le rein"
+      ],
+      "matiere": "sciences",
+      "support": true,
+      "genere": false,
+      "form": "value",
+      "numeric": false
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-007-08",
+    "question": {
+      "type": "Q",
+      "question": "Quel organe pompe le sang ?",
+      "answer": "Réponse correcte : le cœur",
+      "choices": [
+        "Réponse correcte : le cœur",
+        "Le foie",
+        "Le rein"
+      ],
+      "matiere": "sciences",
+      "support": false,
+      "genere": true,
+      "form": "value",
+      "numeric": false
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-007-09",
+    "question": {
+      "type": "Q",
+      "question": "Quel organe pompe le sang ?",
+      "answer": "Réponse correcte : le cœur",
+      "choices": [
+        "Réponse correcte : le cœur",
+        "Le foie",
+        "Le rein"
+      ],
+      "matiere": "anglais",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-008-01",
+    "question": {
+      "type": "Q",
+      "question": "Quel organe pompe le sang ?",
+      "answer": "Le cœur",
+      "choices": [
+        "Le cœur",
+        "Distracteur 1",
+        "Le rein"
+      ],
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false
+    },
+    "expected": [
+      "dis-008"
+    ]
+  },
+  {
+    "id": "dis-008-02",
+    "question": {
+      "type": "Q",
+      "question": "Quel animal possède des plumes ?",
+      "answer": "Le merle",
+      "choices": [
+        "Le merle",
+        "Option à compléter",
+        "Le chien"
+      ],
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false
+    },
+    "expected": [
+      "dis-008"
+    ]
+  },
+  {
+    "id": "dis-008-03",
+    "question": {
+      "type": "Q",
+      "question": "Quel organe filtre le sang ?",
+      "answer": "Le rein",
+      "choices": [
+        "Le rein",
+        "Mauvaise réponse à inventer",
+        "Le foie"
+      ],
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false
+    },
+    "expected": [
+      "dis-008"
+    ]
+  },
+  {
+    "id": "dis-008-04",
+    "question": {
+      "type": "Q",
+      "question": "Quel organe pompe le sang ?",
+      "answer": "Le cœur",
+      "choices": [
+        "Le cœur",
+        "Le foie",
+        "Le rein"
+      ],
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-008-05",
+    "question": {
+      "type": "Q",
+      "question": "Quel mot est écrit dans la consigne « Distracteur 1 » ?",
+      "answer": "Distracteur 1",
+      "choices": [
+        "Distracteur 1",
+        "Le foie",
+        "Le rein"
+      ],
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-008-06",
+    "question": {
+      "type": "Q",
+      "question": "Quel organe pompe le sang ?",
+      "answer": "Le cœur",
+      "choices": [
+        "Le cœur",
+        "Le foie (organe)",
+        "Le rein"
+      ],
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-008-07",
+    "question": {
+      "type": "Q",
+      "question": "Quel organe pompe le sang ?",
+      "answer": "Le cœur",
+      "choices": [
+        "Le cœur",
+        "Distracteur 1",
+        "Le rein"
+      ],
+      "matiere": "sciences",
+      "support": true,
+      "genere": false,
+      "form": "value",
+      "numeric": false
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-008-08",
+    "question": {
+      "type": "Q",
+      "question": "Quel organe pompe le sang ?",
+      "answer": "Le cœur",
+      "choices": [
+        "Le cœur",
+        "Distracteur 1",
+        "Le rein"
+      ],
+      "matiere": "sciences",
+      "support": false,
+      "genere": true,
+      "form": "value",
+      "numeric": false
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-008-09",
+    "question": {
+      "type": "Q",
+      "question": "Quel organe pompe le sang ?",
+      "answer": "Le cœur",
+      "choices": [
+        "Le cœur",
+        "Distracteur 1",
+        "Le rein"
+      ],
+      "matiere": "anglais",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false
+    },
+    "expected": []
+  }
+]

@@ -1,0 +1,449 @@
+{
+  "description": "Corpus SQLQ-006 ; attendus limités à dis-* ; D/R à vérifier après génération effective.",
+  "cas": [
+    {
+      "id": "dis-001-01",
+      "matiere": "geographie",
+      "ligne": "Q|Quelle ville est la capitale de la France ?|Paris|Italie|Lyon|Vérifie les propositions.",
+      "attendu": [
+        "dis-001"
+      ]
+    },
+    {
+      "id": "dis-001-02",
+      "matiere": "geographie",
+      "ligne": "Q|Quelle ville est la capitale du Japon ?|Tokyo|Canada|Rome|Vérifie les propositions.",
+      "attendu": [
+        "dis-001"
+      ]
+    },
+    {
+      "id": "dis-001-03",
+      "matiere": "geographie",
+      "ligne": "Q|Quelle ville est la capitale de l’Italie ?|Rome|France|Madrid|Vérifie les propositions.",
+      "attendu": [
+        "dis-001"
+      ]
+    },
+    {
+      "id": "dis-001-04",
+      "matiere": "geographie",
+      "ligne": "Q|Quelle ville est la capitale de la France ?|Paris|Lyon|Rome|Vérifie les propositions.",
+      "attendu": []
+    },
+    {
+      "id": "dis-001-05",
+      "matiere": "geographie",
+      "ligne": "Q|Quelle ville est la capitale du Luxembourg ?|Luxembourg|France|Rome|Vérifie les propositions.",
+      "attendu": []
+    },
+    {
+      "id": "dis-001-06",
+      "matiere": "geographie",
+      "ligne": "Q|Quelle ville est la capitale de la France ?|Paris|Luxembourg|Lyon|Vérifie les propositions.",
+      "attendu": []
+    },
+    {
+      "id": "dis-002-01",
+      "matiere": "geographie",
+      "ligne": "Q|Quel pays a pour capitale Paris ?|France|Rome|Italie|Vérifie les propositions.",
+      "attendu": [
+        "dis-002"
+      ]
+    },
+    {
+      "id": "dis-002-02",
+      "matiere": "geographie",
+      "ligne": "Q|Quel pays a pour capitale Tokyo ?|Japon|Lyon|Canada|Vérifie les propositions.",
+      "attendu": [
+        "dis-002"
+      ]
+    },
+    {
+      "id": "dis-002-03",
+      "matiere": "geographie",
+      "ligne": "Q|Quel pays a pour capitale Madrid ?|Espagne|Paris|Maroc|Vérifie les propositions.",
+      "attendu": [
+        "dis-002"
+      ]
+    },
+    {
+      "id": "dis-002-04",
+      "matiere": "geographie",
+      "ligne": "Q|Quel pays a pour capitale Paris ?|France|Italie|Canada|Vérifie les propositions.",
+      "attendu": []
+    },
+    {
+      "id": "dis-002-05",
+      "matiere": "geographie",
+      "ligne": "Q|Quel pays a pour capitale Luxembourg ?|Luxembourg|Paris|France|Vérifie les propositions.",
+      "attendu": []
+    },
+    {
+      "id": "dis-002-06",
+      "matiere": "geographie",
+      "ligne": "Q|Quel pays a pour capitale Rome ?|Italie|Luxembourg|Japon|Vérifie les propositions.",
+      "attendu": []
+    },
+    {
+      "id": "dis-003-01",
+      "matiere": "sciences",
+      "ligne": "Q|Quel animal possède une trompe ?|Éléphant|Chêne|Girafe|Vérifie les propositions.",
+      "attendu": [
+        "dis-003"
+      ]
+    },
+    {
+      "id": "dis-003-02",
+      "matiere": "sciences",
+      "ligne": "Q|Quel animal possède un très long cou ?|Girafe|Sapin|Dauphin|Vérifie les propositions.",
+      "attendu": [
+        "dis-003"
+      ]
+    },
+    {
+      "id": "dis-003-03",
+      "matiere": "sciences",
+      "ligne": "Q|Quel animal vit dans les océans ?|Dauphin|Tournesol|Éléphant|Vérifie les propositions.",
+      "attendu": [
+        "dis-003"
+      ]
+    },
+    {
+      "id": "dis-003-04",
+      "matiere": "sciences",
+      "ligne": "Q|Quel animal possède une trompe ?|Éléphant|Girafe|Dauphin|Vérifie les propositions.",
+      "attendu": []
+    },
+    {
+      "id": "dis-003-05",
+      "matiere": "sciences",
+      "ligne": "Q|Quel animal vit dans les océans ?|Baleine|Chêne|Girafe|Vérifie les propositions.",
+      "attendu": []
+    },
+    {
+      "id": "dis-003-06",
+      "matiere": "sciences",
+      "ligne": "Q|Quel animal est représenté par un surnom végétal ?|Éléphant|Chêne|Girafe|Vérifie les propositions.",
+      "attendu": []
+    },
+    {
+      "id": "dis-004-01",
+      "matiere": "sciences",
+      "ligne": "Q|Quel arbre produit des glands ?|Chêne|Girafe|Sapin|Vérifie les propositions.",
+      "attendu": [
+        "dis-004"
+      ]
+    },
+    {
+      "id": "dis-004-02",
+      "matiere": "sciences",
+      "ligne": "Q|Quelle plante possède une grande fleur jaune ?|Tournesol|Dauphin|Coquelicot|Vérifie les propositions.",
+      "attendu": [
+        "dis-004"
+      ]
+    },
+    {
+      "id": "dis-004-03",
+      "matiere": "sciences",
+      "ligne": "Q|Quel végétal porte des aiguilles ?|Sapin|Éléphant|Chêne|Vérifie les propositions.",
+      "attendu": [
+        "dis-004"
+      ]
+    },
+    {
+      "id": "dis-004-04",
+      "matiere": "sciences",
+      "ligne": "Q|Quel arbre produit des glands ?|Chêne|Sapin|Bouleau|Vérifie les propositions.",
+      "attendu": []
+    },
+    {
+      "id": "dis-004-05",
+      "matiere": "sciences",
+      "ligne": "Q|Quelle plante pousse dans le jardin ?|Rose|Girafe|Sapin|Vérifie les propositions.",
+      "attendu": []
+    },
+    {
+      "id": "dis-004-06",
+      "matiere": "sciences",
+      "ligne": "Q|Quelle plante porte un surnom animal ?|Tournesol|Dauphin|Sapin|Vérifie les propositions.",
+      "attendu": []
+    },
+    {
+      "id": "dis-005-01",
+      "matiere": "maths",
+      "ligne": "Q|Quelle unité de longueur convient pour mesurer une table ?|cm|kg|m|Vérifie les propositions.",
+      "attendu": [
+        "dis-005"
+      ]
+    },
+    {
+      "id": "dis-005-02",
+      "matiere": "maths",
+      "ligne": "Q|Quelle unité de masse convient pour peser un sac ?|kg|m|g|Vérifie les propositions.",
+      "attendu": [
+        "dis-005"
+      ]
+    },
+    {
+      "id": "dis-005-03",
+      "matiere": "maths",
+      "ligne": "Q|Quelle unité d’aire convient pour mesurer un terrain ?|m²|cm³|ha|Vérifie les propositions.",
+      "attendu": [
+        "dis-005"
+      ]
+    },
+    {
+      "id": "dis-005-04",
+      "matiere": "maths",
+      "ligne": "Q|Quelle unité de contenance convient pour une bouteille ?|L|dm³|mL|Vérifie les propositions.",
+      "attendu": []
+    },
+    {
+      "id": "dis-005-05",
+      "matiere": "maths",
+      "ligne": "Q|Quelle unité de longueur est utilisée en astronomie ?|année-lumière|kg|cm|Vérifie les propositions.",
+      "attendu": []
+    },
+    {
+      "id": "dis-005-06",
+      "matiere": "maths",
+      "ligne": "Q|Quelle unité de masse volumique utilise-t-on ?|kg/m³|g|cm³|Vérifie les propositions.",
+      "attendu": []
+    },
+    {
+      "id": "dis-006-01",
+      "matiere": "maths",
+      "ligne": "Q|Combien vaut la moitié de 1 ?|0,5|1/2|impossible|Vérifie les propositions.",
+      "attendu": [
+        "dis-006"
+      ]
+    },
+    {
+      "id": "dis-006-02",
+      "matiere": "maths",
+      "ligne": "Q|Combien vaut un quart de 1 ?|1/4|25 %|impossible|Vérifie les propositions.",
+      "attendu": [
+        "dis-006"
+      ]
+    },
+    {
+      "id": "dis-006-03",
+      "matiere": "maths",
+      "ligne": "Q|Combien vaut le double de 2 ?|4|8/2|indéterminé|Vérifie les propositions.",
+      "attendu": [
+        "dis-006"
+      ]
+    },
+    {
+      "id": "dis-006-04",
+      "matiere": "maths",
+      "ligne": "Q|Combien vaut la moitié de 1 ?|0,5|1/2|2|Vérifie les propositions.",
+      "attendu": []
+    },
+    {
+      "id": "dis-006-05",
+      "matiere": "maths",
+      "ligne": "Q|Écris la moitié de 1 sous forme décimale.|0,5|1/2|impossible|Vérifie les propositions.",
+      "attendu": []
+    },
+    {
+      "id": "dis-006-06",
+      "matiere": "maths",
+      "ligne": "Q|Combien vaut la moitié de 1 ?|0,5|1/3|impossible|Vérifie les propositions.",
+      "attendu": []
+    },
+    {
+      "id": "dis-007-01",
+      "matiere": "sciences",
+      "ligne": "Q|Quel organe pompe le sang ?|Réponse correcte : le cœur|Le foie|Le rein|Vérifie les propositions.",
+      "attendu": [
+        "dis-007"
+      ]
+    },
+    {
+      "id": "dis-007-02",
+      "matiere": "sciences",
+      "ligne": "Q|Quel animal possède des plumes ?|Le merle (bonne réponse)|Le chat|Le chien|Vérifie les propositions.",
+      "attendu": [
+        "dis-007"
+      ]
+    },
+    {
+      "id": "dis-007-03",
+      "matiere": "sciences",
+      "ligne": "Q|Quel organe filtre le sang ?|Le rein [réponse correcte]|Le cœur|Le foie|Vérifie les propositions.",
+      "attendu": [
+        "dis-007"
+      ]
+    },
+    {
+      "id": "dis-007-04",
+      "matiere": "sciences",
+      "ligne": "Q|Quel organe pompe le sang ?|Le cœur|Le foie|Le rein|Vérifie les propositions.",
+      "attendu": []
+    },
+    {
+      "id": "dis-007-05",
+      "matiere": "sciences",
+      "ligne": "Q|Quelle expression contient les mots « bonne réponse » ?|Le merle (bonne réponse)|Le chat|Le chien|Vérifie les propositions.",
+      "attendu": []
+    },
+    {
+      "id": "dis-007-06",
+      "matiere": "sciences",
+      "ligne": "Q|Quel organe pompe le sang ?|Le cœur|Le foie (organe)|Le rein|Vérifie les propositions.",
+      "attendu": []
+    },
+    {
+      "id": "dis-008-01",
+      "matiere": "sciences",
+      "ligne": "Q|Quel organe pompe le sang ?|Le cœur|Distracteur 1|Le rein|Vérifie les propositions.",
+      "attendu": [
+        "dis-008"
+      ]
+    },
+    {
+      "id": "dis-008-02",
+      "matiere": "sciences",
+      "ligne": "Q|Quel animal possède des plumes ?|Le merle|Option à compléter|Le chien|Vérifie les propositions.",
+      "attendu": [
+        "dis-008"
+      ]
+    },
+    {
+      "id": "dis-008-03",
+      "matiere": "sciences",
+      "ligne": "Q|Quel organe filtre le sang ?|Le rein|Mauvaise réponse à inventer|Le foie|Vérifie les propositions.",
+      "attendu": [
+        "dis-008"
+      ]
+    },
+    {
+      "id": "dis-008-04",
+      "matiere": "sciences",
+      "ligne": "Q|Quel organe pompe le sang ?|Le cœur|Le foie|Le rein|Vérifie les propositions.",
+      "attendu": []
+    },
+    {
+      "id": "dis-008-05",
+      "matiere": "sciences",
+      "ligne": "Q|Quel mot est écrit dans la consigne « Distracteur 1 » ?|Distracteur 1|Le foie|Le rein|Vérifie les propositions.",
+      "attendu": []
+    },
+    {
+      "id": "dis-008-06",
+      "matiere": "sciences",
+      "ligne": "Q|Quel organe pompe le sang ?|Le cœur|Le foie (organe)|Le rein|Vérifie les propositions.",
+      "attendu": []
+    },
+    {
+      "id": "c006-01",
+      "matiere": "maths",
+      "ligne": "Q|Calcule 2 + 3 × 4.|14|20|24|Le produit est prioritaire.",
+      "attendu": []
+    },
+    {
+      "id": "c006-02",
+      "matiere": "maths",
+      "ligne": "Q|Quelle est la moitié de 1 ?|0,5|1/2|2|La moitié de 1 vaut 0,5.",
+      "attendu": []
+    },
+    {
+      "id": "c006-03",
+      "matiere": "maths",
+      "ligne": "Q|Donne la fraction irréductible égale à 4/8.|1/2|2/4|4/2|On simplifie.",
+      "attendu": []
+    },
+    {
+      "id": "c006-04",
+      "matiere": "maths",
+      "ligne": "Q|Quel nombre est égal à 25 % ?|0,25|1/4|2,5|On divise par cent.",
+      "attendu": []
+    },
+    {
+      "id": "c006-05",
+      "matiere": "maths",
+      "ligne": "Q|Quelle unité de volume convient à un cube ?|cm³|L|dm³|Ces unités expriment un volume.",
+      "attendu": []
+    },
+    {
+      "id": "c006-06",
+      "matiere": "maths",
+      "ligne": "Q|Quelle unité de durée convient à une course ?|s|min|h|Ce sont des durées.",
+      "attendu": []
+    },
+    {
+      "id": "c006-07",
+      "matiere": "sciences",
+      "ligne": "Q|Quel animal possède une trompe ?|Éléphant|Tapir|Fourmilier|La trompe est caractéristique.",
+      "attendu": []
+    },
+    {
+      "id": "c006-08",
+      "matiere": "geographie",
+      "ligne": "Q|Quel pays a pour capitale Oslo ?|Norvège|Paris|Italie|Oslo est en Norvège.",
+      "attendu": []
+    },
+    {
+      "id": "c006-09",
+      "matiere": "anglais",
+      "ligne": "Q|Which animal can fly?|Eagle|Oak|Dog|An eagle is a bird.",
+      "attendu": []
+    },
+    {
+      "id": "c006-10",
+      "matiere": "espagnol",
+      "ligne": "Q|¿Qué animal es un mamífero?|Delfín|Roble|Pino|El delfín es un mamífero.",
+      "attendu": []
+    },
+    {
+      "id": "c006-11",
+      "matiere": "francais",
+      "ligne": "V|Les élèves est absents.|F|Le verbe est au pluriel.",
+      "attendu": []
+    },
+    {
+      "id": "c006-12",
+      "matiere": "sciences",
+      "ligne": "S|Quel animal possède une trompe ?|Éléphant|Les éléphants ont une trompe.",
+      "attendu": []
+    },
+    {
+      "id": "c006-13",
+      "matiere": "maths",
+      "ligne": "N|Combien font 2 + 3 ?|5|0|Deux plus trois font cinq.",
+      "attendu": []
+    },
+    {
+      "id": "c006-14",
+      "matiere": "autre",
+      "ligne": "D|la socca|une galette de pois chiches",
+      "attendu": []
+    },
+    {
+      "id": "c006-15",
+      "matiere": "maths",
+      "ligne": "R|multiplication|6-9|5",
+      "attendu": []
+    },
+    {
+      "id": "c006-16",
+      "matiere": "geographie",
+      "ligne": "Q|Quelle ville est la capitale de la France ?|Paris|Italie|Lyon|Observe la carte.|img=🗺️",
+      "attendu": []
+    },
+    {
+      "id": "c006-17",
+      "matiere": "sciences",
+      "ligne": "Q|Quelle planète est appelée la planète rouge ?|Mars|Vénus|Jupiter|Mars est rougeâtre.",
+      "attendu": []
+    },
+    {
+      "id": "c006-18",
+      "matiere": "francais",
+      "ligne": "Q|Quel est le contraire de « grand » ?|petit|haut|long|Le contraire est petit.",
+      "attendu": []
+    }
+  ]
+}

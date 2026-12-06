@@ -276,7 +276,7 @@ SQLQ_IDS4_.forEach(function (id) {
 
 /* SQLQ-005 : dictionnaire sémantique fermé (A-REPRENDRE-005.md). Compare seulement la NATURE demandée à la bonne réponse
    désignée ; jamais la justesse du fait. Terme inconnu ou ambigu (plusieurs catégories) : aucune classe, aucun constat. */
-var SQLQ_LEX5_ = {"ville": ["paris", "lyon", "nice", "rome", "madrid", "berlin", "lisbonne", "bruxelles", "marseille", "toulouse"], "pays": ["france", "italie", "espagne", "allemagne", "portugal", "belgique", "japon", "canada", "bresil", "maroc"], "animal": ["dauphin", "elephant", "girafe", "kangourou", "crocodile", "manchot", "hippopotame", "rhinoceros", "chimpanze", "ornithorynque"], "vegetal": ["chene", "hetre", "sapin", "bouleau", "tournesol", "coquelicot", "fougere", "pissenlit", "ble", "mais"], "organe": ["coeur", "foie", "rein", "poumon", "estomac", "intestin", "cerveau", "pancreas", "rate", "vesicule biliaire"], "organite": ["mitochondrie", "chloroplaste", "ribosome", "appareil de golgi", "reticulum endoplasmique"], "longueur": ["metre", "centimetre", "millimetre", "kilometre", "decimetre", "m", "cm", "mm", "km", "dm"], "masse": ["gramme", "kilogramme", "milligramme", "tonne", "g", "kg", "mg", "t"], "duree": ["seconde", "minute", "heure", "jour", "semaine", "s", "min", "h"], "contenance": ["litre", "centilitre", "millilitre", "decilitre", "l", "cl", "ml", "dl"], "aire": ["metre carre", "centimetre carre", "kilometre carre", "m²", "cm²", "km²", "ha", "hectare"], "volume": ["metre cube", "centimetre cube", "decimetre cube", "m³", "cm³", "dm³"], "solide": ["cube", "pave droit", "sphere", "cylindre", "cone", "pyramide"], "figure": ["triangle", "rectangle", "carre", "losange", "pentagone", "hexagone", "octogone", "parallelogramme"]};
+var SQLQ_LEX5_ = {"ville": ["paris", "lyon", "nice", "rome", "madrid", "berlin", "lisbonne", "bruxelles", "marseille", "toulouse", "tokyo"], "pays": ["france", "italie", "espagne", "allemagne", "portugal", "belgique", "japon", "canada", "bresil", "maroc"], "animal": ["dauphin", "elephant", "girafe", "kangourou", "crocodile", "manchot", "hippopotame", "rhinoceros", "chimpanze", "ornithorynque"], "vegetal": ["chene", "hetre", "sapin", "bouleau", "tournesol", "coquelicot", "fougere", "pissenlit", "ble", "mais"], "organe": ["coeur", "foie", "rein", "poumon", "estomac", "intestin", "cerveau", "pancreas", "rate", "vesicule biliaire"], "organite": ["mitochondrie", "chloroplaste", "ribosome", "appareil de golgi", "reticulum endoplasmique"], "longueur": ["metre", "centimetre", "millimetre", "kilometre", "decimetre", "m", "cm", "mm", "km", "dm"], "masse": ["gramme", "kilogramme", "milligramme", "tonne", "g", "kg", "mg", "t"], "duree": ["seconde", "minute", "heure", "jour", "semaine", "s", "min", "h"], "contenance": ["litre", "centilitre", "millilitre", "decilitre", "l", "cl", "ml", "dl"], "aire": ["metre carre", "centimetre carre", "kilometre carre", "m²", "cm²", "km²", "ha", "hectare"], "volume": ["metre cube", "centimetre cube", "decimetre cube", "m³", "cm³", "dm³"], "solide": ["cube", "pave droit", "sphere", "cylindre", "cone", "pyramide"], "figure": ["triangle", "rectangle", "carre", "losange", "pentagone", "hexagone", "octogone", "parallelogramme"]};
 var SQLQ_SPEC5_ = [{"id": "sem-001", "matiere": "geographie", "pattern": "^(?:quelle ville|quel est le nom de la ville)\\b", "expected": "ville", "wrong": ["pays"]}, {"id": "sem-002", "matiere": "geographie", "pattern": "^(?:quel pays|quel est le nom du pays)\\b", "expected": "pays", "wrong": ["ville"]}, {"id": "sem-003", "matiere": "sciences", "pattern": "^quel animal\\b", "expected": "animal", "wrong": ["vegetal"]}, {"id": "sem-004", "matiere": "sciences", "pattern": "^(?:quel vegetal|quelle plante|quel arbre)\\b", "expected": "vegetal", "wrong": ["animal"]}, {"id": "sem-005", "matiere": "sciences", "pattern": "^quel organe (?:du corps humain|humain)\\b", "expected": "organe", "wrong": ["organite"]}, {"id": "sem-006", "matiere": "sciences", "pattern": "^quel organite\\b", "expected": "organite", "wrong": ["organe"]}, {"id": "sem-007", "matiere": "maths", "pattern": "^quelle unite (?:de longueur|pour mesurer une longueur)\\b", "expected": "longueur", "wrong": ["masse", "duree", "contenance", "aire", "volume"]}, {"id": "sem-008", "matiere": "maths", "pattern": "^quelle unite (?:de masse|pour mesurer une masse)\\b", "expected": "masse", "wrong": ["longueur", "duree", "contenance", "aire", "volume"]}, {"id": "sem-009", "matiere": "maths", "pattern": "^quelle unite (?:de duree|pour mesurer une duree)\\b", "expected": "duree", "wrong": ["longueur", "masse", "contenance", "aire", "volume"]}, {"id": "sem-010", "matiere": "maths", "pattern": "^quelle unite (?:de contenance|pour mesurer une contenance)\\b", "expected": "contenance", "wrong": ["longueur", "masse", "duree", "aire"]}, {"id": "sem-011", "matiere": "maths", "pattern": "^quelle unite (?:d[' ]aire|pour mesurer une aire)\\b", "expected": "aire", "wrong": ["longueur", "masse", "duree", "contenance", "volume"]}, {"id": "sem-012", "matiere": "maths", "pattern": "^quelle unite (?:de volume|pour mesurer un volume)\\b", "expected": "volume", "wrong": ["longueur", "masse", "duree", "aire"]}];
 function sqlqN5_(s) { return String(s == null ? '' : s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/œ/g, 'oe').replace(/[’‘ʼ]/g, "'").trim().replace(/\s+/g, ' '); }
 var SQLQ_IDX5_ = Object.create(null);
@@ -312,6 +312,44 @@ SQLQ_SPEC5_.forEach(function (r) {
   SQLQ_EXCEPTIONS_[r.id] = sqlqHors005_;
 });
 
+/* SQLQ-006 : qualité des distracteurs des QCM (A-REPRENDRE-006.md). Réutilise le dictionnaire du lot 005 (sqlqClasse5_) et
+   sqlqRationnel_ ; juge la pertinence des mauvais choix, jamais leur vérité. Une seule analyse par question (p._dis). */
+var SQLQ_META6_ = /\b(?:citation|citee?|surnom|metaphore|traduction|titre|roman|film|mot|expression|signifie|designe|code|symbole|homonyme|sauf|except[eé]|contraire|ou|ne|pas|ni|volumique|surfacique|composee?|derivee?)\b/;
+function sqlqHors006_(p) {
+  var q = String(p.question || '');
+  return p.type !== 'Q' || p.support || p.genere || p.contexte === 'inconnu' || !p.matiere || sqlqLangue_(p) || /[«»“”"`\[\]*]/.test(q) || SQLQ_META6_.test(sqlqN5_(q));
+}
+var SQLQ_CAT6_ = [['dis-001', 'geographie', /^quelle ville\b/, 'ville', 'pays'], ['dis-002', 'geographie', /^quel pays\b/, 'pays', 'ville'],
+  ['dis-003', 'sciences', /^quel animal\b/, 'animal', 'vegetal'], ['dis-004', 'sciences', /^(?:quel vegetal|quelle plante|quel arbre)\b/, 'vegetal', 'animal']];
+var SQLQ_UNITES6_ = ['longueur', 'masse', 'duree', 'contenance', 'aire', 'volume'];
+function sqlqDim6_(c) { return c === 'contenance' ? 'volume' : c; }   // litre et unités cubiques : même dimension
+var SQLQ_UNITE6_ = /^quelle unite (?:de |d'|pour mesurer une )(longueur|masse|duree|contenance|aire|volume)\b/;
+var SQLQ_FORME6_ = /\b(?:irreductible|decimale?|fraction|ecriture|arrondi|pourcentage|exacte?|puissance)\b/;
+var SQLQ_REPERE6_ = /^(?:réponse correcte|bonne réponse)\s*:/iu, SQLQ_REPERE6B_ = /\s[([](?:bonne réponse|réponse correcte)[)\]]$/iu;
+var SQLQ_TROU6_ = /^(?:distracteur\s+[1-9]\d?|option à compléter|mauvaise réponse à inventer)$/iu;
+function sqlqDis_(p) {
+  if (p._dis) return p._dis;
+  var o = p._dis = Object.create(null), c = p.choices;
+  if (sqlqHors006_(p) || !Array.isArray(c) || c.length < 2 || c.length > 20 || c.indexOf(p.answer) < 0) return o;
+  var q = sqlqN5_(p.question), m = sqlqN5_(p.matiere), a = sqlqClasse5_(p.answer), d = c.filter(function (x) { return x !== p.answer; }), cats = d.map(sqlqClasse5_);
+  SQLQ_CAT6_.forEach(function (t) { if (m === t[1] && t[2].test(q) && a === t[3] && cats.indexOf(t[4]) >= 0) o[t[0]] = true; });
+  var u = q.match(SQLQ_UNITE6_);
+  if (m === 'maths' && u && SQLQ_UNITES6_.indexOf(a) >= 0 && sqlqDim6_(a) === sqlqDim6_(u[1])
+    && cats.some(function (k) { return SQLQ_UNITES6_.indexOf(k) >= 0 && sqlqDim6_(k) !== sqlqDim6_(a); })) o['dis-005'] = true;
+  // dis-006 : seulement le cas mixte (numeric false) que coh-002 ne voit pas ; jamais quand une forme est imposée
+  if (m === 'maths' && p.form === 'value' && p.numeric === false && !SQLQ_FORME6_.test(q) && /^combien vaut\b/.test(q)) {
+    var r = sqlqRationnel_(p.answer), ds = d.map(sqlqRationnel_);
+    if (r && ds.some(function (x) { return x === null; }) && ds.some(function (x) { return x && r[0] * x[1] === x[0] * r[1]; })) o['dis-006'] = true;
+  }
+  if (c.some(function (x) { return SQLQ_REPERE6_.test(x) || SQLQ_REPERE6B_.test(x); })) o['dis-007'] = true;
+  if (d.some(function (x) { return SQLQ_TROU6_.test(String(x).trim()); })) o['dis-008'] = true;
+  return o;
+}
+['dis-001', 'dis-002', 'dis-003', 'dis-004', 'dis-005', 'dis-006', 'dis-007', 'dis-008'].forEach(function (id) {
+  SQLQ_STRUCT_[id] = function (p) { return !!sqlqDis_(p)[id]; };
+  SQLQ_EXCEPTIONS_[id] = sqlqHors006_;
+});
+
 /* une question (objet de l'adaptateur) → constats ; aucune modification du texte */
 function sqlqInspecter_(p, regles) {
   var out = [], deja = {};
@@ -342,6 +380,8 @@ function sqlqInspecter_(p, regles) {
   // agr-008 et agr-009 sur le même « quel » : même accord. Les deux constats restent (recettes des deux lots),
   // agr-009 est marqué doublon et n'est pas compté : un seul accord à afficher.
   if (deja['agr-008'] && deja['agr-009']) out.forEach(function (c) { if (c.id === 'agr-009') c.doublon = 'agr-008'; });
+  // un repère « (bonne réponse) » allonge le choix : coh-007 (choix trop long) n'est alors qu'une conséquence de dis-007.
+  if (deja['dis-007'] && deja['coh-007']) out.forEach(function (c) { if (c.id === 'coh-007') c.doublon = 'dis-007'; });
   return out;
 }
 

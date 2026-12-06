@@ -1,0 +1,122 @@
+[
+  {
+    "id": "dis-001",
+    "version": 1,
+    "description": "Ville attendue : distracteur explicitement classé comme pays",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q"
+    ],
+    "exceptions": [
+      "Exclure les supports, les objets générés D/R, les matières de langue, les citations et le métalangage.",
+      "Ne pas conclure sur un terme inconnu. Ne pas répéter coh-002 pour les choix tous numériques."
+    ]
+  },
+  {
+    "id": "dis-002",
+    "version": 1,
+    "description": "Pays attendu : distracteur explicitement classé comme ville",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q"
+    ],
+    "exceptions": [
+      "Exclure les supports, les objets générés D/R, les matières de langue, les citations et le métalangage.",
+      "Ne pas conclure sur un terme inconnu. Ne pas répéter coh-002 pour les choix tous numériques."
+    ]
+  },
+  {
+    "id": "dis-003",
+    "version": 1,
+    "description": "Animal attendu : distracteur végétal connu",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q"
+    ],
+    "exceptions": [
+      "Exclure les supports, les objets générés D/R, les matières de langue, les citations et le métalangage.",
+      "Ne pas conclure sur un terme inconnu. Ne pas répéter coh-002 pour les choix tous numériques."
+    ]
+  },
+  {
+    "id": "dis-004",
+    "version": 1,
+    "description": "Végétal attendu : distracteur animal connu",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q"
+    ],
+    "exceptions": [
+      "Exclure les supports, les objets générés D/R, les matières de langue, les citations et le métalangage.",
+      "Ne pas conclure sur un terme inconnu. Ne pas répéter coh-002 pour les choix tous numériques."
+    ]
+  },
+  {
+    "id": "dis-005",
+    "version": 1,
+    "description": "Unité demandée : distracteur de dimension incompatible",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q"
+    ],
+    "exceptions": [
+      "Exclure les supports, les objets générés D/R, les matières de langue, les citations et le métalangage.",
+      "Ne pas conclure sur un terme inconnu. Ne pas répéter coh-002 pour les choix tous numériques."
+    ]
+  },
+  {
+    "id": "dis-006",
+    "version": 1,
+    "description": "Bonne réponse numériquement équivalente à un distracteur malgré un choix non numérique",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q"
+    ],
+    "exceptions": [
+      "Exclure les supports, les objets générés D/R, les matières de langue, les citations et le métalangage.",
+      "Ne pas conclure sur un terme inconnu. Ne pas répéter coh-002 pour les choix tous numériques."
+    ]
+  },
+  {
+    "id": "dis-007",
+    "version": 1,
+    "description": "Marqueur explicite de bonne réponse laissé dans un choix",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q"
+    ],
+    "exceptions": [
+      "Exclure les supports, les objets générés D/R, les matières de langue, les citations et le métalangage.",
+      "Ne pas conclure sur un terme inconnu. Ne pas répéter coh-002 pour les choix tous numériques."
+    ]
+  },
+  {
+    "id": "dis-008",
+    "version": 1,
+    "description": "Distracteur provisoire explicitement marqué comme tel",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q"
+    ],
+    "exceptions": [
+      "Exclure les supports, les objets générés D/R, les matières de langue, les citations et le métalangage.",
+      "Ne pas conclure sur un terme inconnu. Ne pas répéter coh-002 pour les choix tous numériques."
+    ]
+  }
+]
