@@ -99,11 +99,11 @@ Non testé : vrai téléphone (seulement l'émulation Pixel 7), iPhone et Safari
 
 Planche comparative (actuel, reconstruit, proposé) : `schemas-lot-02/comparaison-lot-02.png` dans les fichiers du projet.
 
-PR : https://github.com/leian/UNIVERSALQUIZ/pull/43 (à valider par Yan).
+PR : https://github.com/leian/UNIVERSALQUIZ/pull/43 (validée par Yan le 6 déc. 2026).
 
 ## 9. Licence
 
-ChatGPT propose CC0 1.0 pour ses dessins et déclare n'avoir reproduit aucun visuel externe (sources consultées pour la vérification scientifique seulement : OpenStax, CC BY 4.0). Les dessins sont faits de formes géométriques simples et ne ressemblent à aucune planche connue. Rien n'indique un décalque, sans que ce soit prouvable. **CC0 est cohérent** avec les 69 « dessins originaux SoccaQuiz (CC0) » du catalogue. **À valider par Yan.**
+ChatGPT propose CC0 1.0 pour ses dessins et déclare n'avoir reproduit aucun visuel externe (sources consultées pour la vérification scientifique seulement : OpenStax, CC BY 4.0). Les dessins sont faits de formes géométriques simples et ne ressemblent à aucune planche connue. Rien n'indique un décalque, sans que ce soit prouvable. **CC0 est cohérent** avec les 69 « dessins originaux SoccaQuiz (CC0) » du catalogue. **Validé par Yan le 6 déc. 2026.**
 
 ## 10. Demandes à transmettre à ChatGPT
 
