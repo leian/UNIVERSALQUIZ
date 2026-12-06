@@ -1,0 +1,791 @@
+{
+  "description": "SQLQ-007 ; attendu = ids exp-* review/block uniquement ; info exp-007/009 vérifiées par tests structurés. D/R à tester après fabrication, pq exclu. Cas ancien = contrôler à part les anciens ids.",
+  "cas": [
+    {
+      "id": "exp-001-001",
+      "matiere": "maths",
+      "ligne": "Q|Calcule 4 + 5.|9|8|11|Le résultat est 10.",
+      "attendu": [
+        "exp-001"
+      ]
+    },
+    {
+      "id": "exp-001-002",
+      "matiere": "maths",
+      "ligne": "Q|Combien vaut 3 × 7 ?|21|18|24|La valeur est 20.",
+      "attendu": [
+        "exp-001"
+      ]
+    },
+    {
+      "id": "exp-001-003",
+      "matiere": "maths",
+      "ligne": "Q|Quel nombre est égal à 1/2 ?|0,5|0,75|1,5|La réponse est 0,25.",
+      "attendu": [
+        "exp-001"
+      ]
+    },
+    {
+      "id": "exp-001-004",
+      "matiere": "maths",
+      "ligne": "Q|Combien vaut la moitié de 1 ?|0,5|0,25|2|Le résultat est 1/2.",
+      "attendu": []
+    },
+    {
+      "id": "exp-001-005",
+      "matiere": "maths",
+      "ligne": "Q|Calcule 8 + 4.|12|10|14|12 est la somme de 8 et 4.",
+      "attendu": []
+    },
+    {
+      "id": "exp-001-006",
+      "matiere": "maths",
+      "ligne": "Q|Calcule 9 − 2.|7|8|9|Le résultat n’est pas 8 mais 7.",
+      "attendu": []
+    },
+    {
+      "id": "exp-001-007",
+      "matiere": "maths",
+      "ligne": "Q|Calcule 5 ÷ 2 et arrondis au dixième.|2,5|2|3|Le résultat est 2,50.",
+      "attendu": []
+    },
+    {
+      "id": "exp-001-008",
+      "matiere": "maths",
+      "ligne": "Q|Estime la valeur de 19,8 + 20,3.|40|30|50|Le résultat est 40,1.",
+      "attendu": []
+    },
+    {
+      "id": "exp-001-009",
+      "matiere": "maths",
+      "ligne": "Q|Calcule 6 + 2.|8|6|10|Le résultat est 9 si on ajoute 3.",
+      "attendu": []
+    },
+    {
+      "id": "exp-001-010",
+      "matiere": "maths",
+      "ligne": "N|Calcule 3 + 5.|8|0|Le résultat est 8,01.",
+      "attendu": []
+    },
+    {
+      "id": "exp-001-011",
+      "matiere": "maths",
+      "ligne": "Q|Calcule 6 + 1.|7|5|8|Le résultat est sept.",
+      "attendu": []
+    },
+    {
+      "id": "exp-002-012",
+      "matiere": "geographie",
+      "ligne": "Q|Quelle est la capitale de la France ?|Paris|Rome|Nice|La capitale est Lyon.",
+      "attendu": [
+        "exp-002"
+      ]
+    },
+    {
+      "id": "exp-002-013",
+      "matiere": "geographie",
+      "ligne": "Q|Quel pays se situe en Europe centrale ?|Allemagne|Japon|Canada|Le pays est le Portugal.",
+      "attendu": [
+        "exp-002"
+      ]
+    },
+    {
+      "id": "exp-002-014",
+      "matiere": "sciences",
+      "ligne": "Q|Quel organite réalise la photosynthèse ?|Chloroplaste|Ribosome|Appareil de Golgi|L’organite est la mitochondrie.",
+      "attendu": [
+        "exp-002"
+      ]
+    },
+    {
+      "id": "exp-002-015",
+      "matiere": "sciences",
+      "ligne": "Q|Quel animal possède une longue trompe ?|Éléphant|Girafe|Dauphin|L’animal est le rhinocéros.",
+      "attendu": [
+        "exp-002"
+      ]
+    },
+    {
+      "id": "exp-002-016",
+      "matiere": "geographie",
+      "ligne": "Q|Quelle est la capitale de la France ?|Paris|Lyon|Rome|Ce n’est pas Lyon mais Paris.",
+      "attendu": []
+    },
+    {
+      "id": "exp-002-017",
+      "matiere": "geographie",
+      "ligne": "Q|Quelle est la capitale de la France ?|Paris|Lyon|Rome|Lyon n’est pas la capitale ; Paris est la capitale.",
+      "attendu": []
+    },
+    {
+      "id": "exp-002-018",
+      "matiere": "sciences",
+      "ligne": "Q|Quel organite est le siège de la photosynthèse ?|Chloroplaste|Mitochondrie|Ribosome|Le chloroplaste contient de la chlorophylle.",
+      "attendu": []
+    },
+    {
+      "id": "exp-002-019",
+      "matiere": "geographie",
+      "ligne": "Q|Quelle est la capitale du Japon ?|Tokyo|Rome|Lyon|La capitale est Paris.",
+      "attendu": []
+    },
+    {
+      "id": "exp-002-020",
+      "matiere": "geographie",
+      "ligne": "Q|Quelle est la capitale de la France ?|Paris|Lyon|Rome|La capitale est Paris.",
+      "attendu": []
+    },
+    {
+      "id": "exp-002-021",
+      "matiere": "geographie",
+      "ligne": "Q|Quelle est la capitale de la France ?|Paris|Lyon|Rome|La capitale est « Paris ».",
+      "attendu": []
+    },
+    {
+      "id": "exp-003-022",
+      "matiere": "geographie",
+      "ligne": "Q|Quelle ville est la capitale de la France ?|Paris|Lyon|Rome|La bonne réponse est Lyon.",
+      "attendu": [
+        "exp-003"
+      ]
+    },
+    {
+      "id": "exp-003-023",
+      "matiere": "maths",
+      "ligne": "Q|Calcule 9 + 3.|12|11|13|La réponse correcte est 11.",
+      "attendu": [
+        "exp-003"
+      ]
+    },
+    {
+      "id": "exp-003-024",
+      "matiere": "sciences",
+      "ligne": "Q|Quel animal possède des plumes ?|Manchot|Crocodile|Dauphin|La bonne réponse est crocodile.",
+      "attendu": [
+        "exp-003"
+      ]
+    },
+    {
+      "id": "exp-003-025",
+      "matiere": "maths",
+      "ligne": "Q|Quelle longueur mesure le segment ?|3 cm|3 m|4 cm|La bonne réponse est 3 m.",
+      "attendu": [
+        "exp-003"
+      ]
+    },
+    {
+      "id": "exp-003-026",
+      "matiere": "geographie",
+      "ligne": "Q|Quelle ville est la capitale de la France ?|Paris|Lyon|Rome|La bonne réponse est Paris.",
+      "attendu": []
+    },
+    {
+      "id": "exp-003-027",
+      "matiere": "geographie",
+      "ligne": "Q|Quelle ville est la capitale de la France ?|Paris|Lyon|Rome|Ce n’est pas Lyon mais Paris.",
+      "attendu": []
+    },
+    {
+      "id": "exp-003-028",
+      "matiere": "maths",
+      "ligne": "Q|Combien vaut la moitié de 1 ?|0,5|1/2|2|La bonne réponse est 1/2.",
+      "attendu": []
+    },
+    {
+      "id": "exp-003-029",
+      "matiere": "maths",
+      "ligne": "Q|Quelle longueur mesure le segment ?|1 m|100 cm|2 m|La bonne réponse est 100 cm.",
+      "attendu": []
+    },
+    {
+      "id": "exp-003-030",
+      "matiere": "sciences",
+      "ligne": "Q|Quel animal vit en Australie ?|Kangourou|Le wombat|Dauphin|La bonne réponse est le wombat.",
+      "attendu": []
+    },
+    {
+      "id": "exp-003-031",
+      "matiere": "sciences",
+      "ligne": "Q|Quelle cellule du sang transporte le dioxygène ?|Hématie|Globule rouge|Leucocyte|La bonne réponse est globule rouge.",
+      "attendu": []
+    },
+    {
+      "id": "exp-004-032",
+      "matiere": "sciences",
+      "ligne": "V|La Terre tourne autour du Soleil.|V|C’est faux.",
+      "attendu": [
+        "exp-004"
+      ]
+    },
+    {
+      "id": "exp-004-033",
+      "matiere": "sciences",
+      "ligne": "V|Le Soleil est une planète.|F|Cette affirmation est vraie.",
+      "attendu": [
+        "exp-004"
+      ]
+    },
+    {
+      "id": "exp-004-034",
+      "matiere": "sciences",
+      "ligne": "V|Les dauphins respirent avec des branchies.|F|Cela est vrai.",
+      "attendu": [
+        "exp-004"
+      ]
+    },
+    {
+      "id": "exp-004-035",
+      "matiere": "sciences",
+      "ligne": "V|La Terre n’est pas une étoile.|V|L’affirmation est fausse.",
+      "attendu": [
+        "exp-004"
+      ]
+    },
+    {
+      "id": "exp-004-036",
+      "matiere": "sciences",
+      "ligne": "V|La Terre tourne autour du Soleil.|V|C’est vrai.",
+      "attendu": []
+    },
+    {
+      "id": "exp-004-037",
+      "matiere": "sciences",
+      "ligne": "V|Le Soleil est une planète.|F|Cette affirmation est fausse.",
+      "attendu": []
+    },
+    {
+      "id": "exp-004-038",
+      "matiere": "sciences",
+      "ligne": "V|La Terre est plate.|F|Ce n’est pas vrai.",
+      "attendu": []
+    },
+    {
+      "id": "exp-004-039",
+      "matiere": "sciences",
+      "ligne": "V|La Terre tourne autour du Soleil.|V|Il est faux de dire qu’elle est immobile.",
+      "attendu": []
+    },
+    {
+      "id": "exp-004-040",
+      "matiere": "sciences",
+      "ligne": "V|Le Soleil est une planète.|F|Faux",
+      "attendu": []
+    },
+    {
+      "id": "exp-004-041",
+      "matiere": "sciences",
+      "ligne": "V|Le Soleil est une planète.|F|Il est vrai que le Soleil est une étoile.",
+      "attendu": []
+    },
+    {
+      "id": "exp-004-042",
+      "matiere": "francais",
+      "ligne": "V|Les élèves est absents.|F|C’est vrai.",
+      "attendu": []
+    },
+    {
+      "id": "exp-005-043",
+      "matiere": "sciences",
+      "ligne": "Q|Quel organe du corps humain pompe le sang ?|Cœur|Foie|Rein|Quel organe du corps humain pompe le sang ?",
+      "attendu": [
+        "exp-005"
+      ]
+    },
+    {
+      "id": "exp-005-044",
+      "matiere": "maths",
+      "ligne": "N|Combien de côtés a un hexagone ?|6|0|Combien de côtés a un hexagone ?",
+      "attendu": [
+        "exp-005"
+      ]
+    },
+    {
+      "id": "exp-005-045",
+      "matiere": "geographie",
+      "ligne": "S|Quel pays possède la ville de Rome ?|Italie|Quel pays possède la ville de Rome ?",
+      "attendu": [
+        "exp-005"
+      ]
+    },
+    {
+      "id": "exp-005-046",
+      "matiere": "sciences",
+      "ligne": "V|Le Soleil est une étoile.|V|Le Soleil est une étoile.",
+      "attendu": [
+        "exp-005"
+      ]
+    },
+    {
+      "id": "exp-005-047",
+      "matiere": "sciences",
+      "ligne": "Q|Quel organe du corps humain pompe le sang ?|Cœur|Autre possibilité|Impossible|Le cœur pompe le sang.",
+      "attendu": []
+    },
+    {
+      "id": "exp-005-048",
+      "matiere": "maths",
+      "ligne": "Q|Calcule 5 + 2.|7|Autre possibilité|Impossible|Calcule 5 + 2.",
+      "attendu": []
+    },
+    {
+      "id": "exp-005-049",
+      "matiere": "maths",
+      "ligne": "N|Combien de côtés a un triangle ?|3|0|3",
+      "attendu": []
+    },
+    {
+      "id": "exp-005-050",
+      "matiere": "francais",
+      "ligne": "S|Dans « Le chat dort », quel est le sujet ?|Le chat|Dans « Le chat dort », quel est le sujet ?",
+      "attendu": []
+    },
+    {
+      "id": "exp-005-051",
+      "matiere": "sciences",
+      "ligne": "V|La Terre est une planète.|V|Elle gravite autour du Soleil.",
+      "attendu": []
+    },
+    {
+      "id": "exp-006-052",
+      "matiere": "sciences",
+      "ligne": "Q|Quel organe du corps humain filtre le sang ?|Rein|Cœur|Foie|Voir la leçon.",
+      "attendu": [
+        "exp-006"
+      ]
+    },
+    {
+      "id": "exp-006-053",
+      "matiere": "sciences",
+      "ligne": "Q|Quel organe du corps humain filtre le sang ?|Rein|Cœur|Foie|Vérifie les propositions.",
+      "attendu": [
+        "exp-006"
+      ]
+    },
+    {
+      "id": "exp-006-054",
+      "matiere": "sciences",
+      "ligne": "Q|Quel organe du corps humain filtre le sang ?|Rein|Cœur|Foie|Bonne réponse.",
+      "attendu": [
+        "exp-006"
+      ]
+    },
+    {
+      "id": "exp-006-055",
+      "matiere": "sciences",
+      "ligne": "Q|Quel organe du corps humain filtre le sang ?|Rein|Cœur|Foie|Explication à venir.",
+      "attendu": [
+        "exp-006"
+      ]
+    },
+    {
+      "id": "exp-006-056",
+      "matiere": "sciences",
+      "ligne": "Q|Quel organe du corps humain filtre le sang ?|Rein|Cœur|Foie|C’est comme ça.",
+      "attendu": [
+        "exp-006"
+      ]
+    },
+    {
+      "id": "exp-006-057",
+      "matiere": "sciences",
+      "ligne": "Q|Quel organe du corps humain filtre le sang ?|Rein|Cœur|Foie|Le rein filtre le sang.",
+      "attendu": []
+    },
+    {
+      "id": "exp-006-058",
+      "matiere": "sciences",
+      "ligne": "Q|Quel organe du corps humain filtre le sang ?|Rein|Cœur|Foie|Voir la leçon sur les reins : ils éliminent des déchets du sang.",
+      "attendu": []
+    },
+    {
+      "id": "exp-006-059",
+      "matiere": "sciences",
+      "ligne": "Q|Quel organe du corps humain filtre le sang ?|Rein|Cœur|Foie|Rein",
+      "attendu": []
+    },
+    {
+      "id": "exp-006-060",
+      "matiere": "sciences",
+      "ligne": "Q|Quel organe du corps humain filtre le sang ?|Rein|Cœur|Foie|x",
+      "attendu": []
+    },
+    {
+      "id": "exp-006-062",
+      "matiere": "anglais",
+      "ligne": "Q|What does the kidney do?|It filters blood|It pumps blood|It digests food|Voir la leçon.",
+      "attendu": []
+    },
+    {
+      "id": "exp-007-063",
+      "matiere": "maths",
+      "ligne": "Q|Combien font 4 + 3 ?|7|5|8|Bien sûr.",
+      "attendu": []
+    },
+    {
+      "id": "exp-007-064",
+      "matiere": "maths",
+      "ligne": "Q|Combien font 4 + 3 ?|7|5|8|Tout à fait.",
+      "attendu": []
+    },
+    {
+      "id": "exp-007-065",
+      "matiere": "maths",
+      "ligne": "Q|Combien font 4 + 3 ?|7|5|8|Effectivement.",
+      "attendu": []
+    },
+    {
+      "id": "exp-007-066",
+      "matiere": "maths",
+      "ligne": "Q|Combien font 4 + 3 ?|7|5|8|C’est exact.",
+      "attendu": []
+    },
+    {
+      "id": "exp-007-067",
+      "matiere": "maths",
+      "ligne": "Q|Combien font 4 + 3 ?|7|5|8|4 + 3 = 7.",
+      "attendu": []
+    },
+    {
+      "id": "exp-007-068",
+      "matiere": "maths",
+      "ligne": "Q|Combien font 4 + 3 ?|7|5|8|7",
+      "attendu": []
+    },
+    {
+      "id": "exp-007-069",
+      "matiere": "maths",
+      "ligne": "Q|Combien font 4 + 3 ?|7|5|8|Sept unités.",
+      "attendu": []
+    },
+    {
+      "id": "exp-007-070",
+      "matiere": "maths",
+      "ligne": "Q|Combien font 4 + 3 ?|7|5|8|Effectivement, car 4 + 3 = 7.",
+      "attendu": []
+    },
+    {
+      "id": "exp-007-071",
+      "matiere": "maths",
+      "ligne": "Q|Combien font 4 + 3 ?|7|5|8|Le résultat est 7.",
+      "attendu": []
+    },
+    {
+      "id": "exp-008-072",
+      "matiere": "maths",
+      "ligne": "Q|Quelle longueur mesure le segment ?|5 cm|4 cm|6 cm|Le résultat est 5 m.",
+      "attendu": [
+        "exp-008"
+      ]
+    },
+    {
+      "id": "exp-008-073",
+      "matiere": "maths",
+      "ligne": "Q|Quelle masse correspond à la pesée ?|1 kg|2 kg|3 kg|La réponse est 500 g.",
+      "attendu": [
+        "exp-008"
+      ]
+    },
+    {
+      "id": "exp-008-074",
+      "matiere": "maths",
+      "ligne": "Q|Quel volume contient le récipient ?|2 L|3 L|4 L|Le résultat est 2 kg.",
+      "attendu": [
+        "exp-008"
+      ]
+    },
+    {
+      "id": "exp-008-075",
+      "matiere": "maths",
+      "ligne": "Q|Convertis la longueur en cm.|100 cm|50 cm|200 cm|Le résultat est 100 m.",
+      "attendu": [
+        "exp-008"
+      ]
+    },
+    {
+      "id": "exp-008-077",
+      "matiere": "maths",
+      "ligne": "Q|Quelle longueur mesure le segment ?|100 cm|50 cm|2 m|Le résultat est 1 m.",
+      "attendu": []
+    },
+    {
+      "id": "exp-008-078",
+      "matiere": "maths",
+      "ligne": "Q|Quelle masse correspond à la pesée ?|1 kg|2 kg|3 kg|Le résultat est 1000 g.",
+      "attendu": []
+    },
+    {
+      "id": "exp-008-079",
+      "matiere": "maths",
+      "ligne": "Q|Quel volume contient le récipient ?|1 L|2 L|3 L|Le résultat est 1 dm³.",
+      "attendu": []
+    },
+    {
+      "id": "exp-008-080",
+      "matiere": "maths",
+      "ligne": "Q|Quelle longueur mesure le segment ?|1 km|2 km|3 km|Le résultat est 1 000 m.",
+      "attendu": []
+    },
+    {
+      "id": "exp-008-081",
+      "matiere": "maths",
+      "ligne": "Q|Quelle masse correspond à la pesée ?|1 kg|2 kg|3 kg|Le résultat est 1000 G.",
+      "attendu": []
+    },
+    {
+      "id": "exp-008-082",
+      "matiere": "maths",
+      "ligne": "Q|Quelle longueur mesure le segment ?|5 cm|4 cm|6 cm|Le résultat est 5 m si on multiplie par 100.",
+      "attendu": []
+    },
+    {
+      "id": "exp-008-083",
+      "matiere": "maths",
+      "ligne": "Q|Estime la longueur du segment.|5 cm|3 cm|7 cm|Le résultat est 5,1 cm.",
+      "attendu": []
+    },
+    {
+      "id": "exp-008-084",
+      "matiere": "maths",
+      "ligne": "Q|Quelle longueur mesure le segment ?|5 cm|4 cm|6 cm|On convertit 1 m en 100 cm avant de calculer.",
+      "attendu": []
+    },
+    {
+      "id": "exp-009-086",
+      "matiere": "sciences",
+      "ligne": "Q|Quel organe du corps humain pompe le sang ?|Cœur|Foie|Rein|La capitale de l’Italie est Rome.",
+      "attendu": []
+    },
+    {
+      "id": "exp-009-087",
+      "matiere": "sciences",
+      "ligne": "Q|Quel organite réalise la photosynthèse ?|Chloroplaste|Ribosome|Mitochondrie|La capitale de la France est Paris.",
+      "attendu": []
+    },
+    {
+      "id": "exp-009-088",
+      "matiere": "sciences",
+      "ligne": "Q|Quel organe humain permet de respirer ?|Poumon|Cœur|Foie|La capitale du Portugal est Lisbonne.",
+      "attendu": []
+    },
+    {
+      "id": "exp-009-089",
+      "matiere": "sciences",
+      "ligne": "Q|Quel organe du corps humain filtre le sang ?|Rein|Cœur|Foie|La capitale de l’Allemagne est Berlin.",
+      "attendu": []
+    },
+    {
+      "id": "exp-009-090",
+      "matiere": "sciences",
+      "ligne": "Q|Quel organe du corps humain pompe le sang ?|Cœur|Foie|Rein|Il propulse le liquide vital dans les vaisseaux.",
+      "attendu": []
+    },
+    {
+      "id": "exp-009-091",
+      "matiere": "sciences",
+      "ligne": "Q|Quel organite réalise la photosynthèse ?|Chloroplaste|Ribosome|Mitochondrie|Ce processus produit du glucose grâce à la lumière.",
+      "attendu": []
+    },
+    {
+      "id": "exp-009-092",
+      "matiere": "sciences",
+      "ligne": "Q|Quel organite réalise la photosynthèse ?|Chloroplaste|Ribosome|Mitochondrie|La capitale du Japon est Tokyo.",
+      "attendu": []
+    },
+    {
+      "id": "exp-009-093",
+      "matiere": "sciences",
+      "ligne": "Q|Quel organe humain est surnommé « la pompe » ?|Cœur|Foie|Rein|La capitale de l’Italie est Rome.",
+      "attendu": []
+    },
+    {
+      "id": "exp-009-094",
+      "matiere": "sciences",
+      "ligne": "Q|Quel organe du corps humain pompe le sang ?|Cœur|Foie|Rein|La capitale de l’Italie est Rome, mais le cœur est un organe.",
+      "attendu": []
+    },
+    {
+      "id": "exp-010-095",
+      "matiere": "maths",
+      "ligne": "Q|Quelle masse correspond à la mesure ?|1 L|1000 mL|2 L|x",
+      "attendu": [
+        "exp-010"
+      ]
+    },
+    {
+      "id": "exp-010-096",
+      "matiere": "maths",
+      "ligne": "Q|Quelle longueur mesure le segment ?|4 kg|3 kg|5 kg|x",
+      "attendu": [
+        "exp-010"
+      ]
+    },
+    {
+      "id": "exp-010-097",
+      "matiere": "maths",
+      "ligne": "Q|Quelle aire mesure le carré ?|8 cm³|6 cm³|10 cm³|x",
+      "attendu": [
+        "exp-010"
+      ]
+    },
+    {
+      "id": "exp-010-098",
+      "matiere": "maths",
+      "ligne": "Q|Quel volume contient le récipient ?|2 m²|3 m²|4 m²|x",
+      "attendu": [
+        "exp-010"
+      ]
+    },
+    {
+      "id": "exp-010-099",
+      "matiere": "maths",
+      "ligne": "Q|Quelle durée faut-il pour terminer ?|1 m|2 m|3 m|x",
+      "attendu": [
+        "exp-010"
+      ]
+    },
+    {
+      "id": "exp-010-100",
+      "matiere": "maths",
+      "ligne": "Q|Quelle masse correspond à la mesure ?|1 kg|1000 mL|2 L|x",
+      "attendu": []
+    },
+    {
+      "id": "exp-010-101",
+      "matiere": "maths",
+      "ligne": "Q|Quelle masse correspond à la mesure ?|1 L|1000 mL|Je ne sais pas|x",
+      "attendu": []
+    },
+    {
+      "id": "exp-010-102",
+      "matiere": "maths",
+      "ligne": "Q|Quelle contenance mesure le récipient ?|1 L|1 dm³|2 L|x",
+      "attendu": []
+    },
+    {
+      "id": "exp-010-103",
+      "matiere": "maths",
+      "ligne": "Q|Quelle masse volumique caractérise ce matériau ?|1 kg|2 kg|3 kg|x",
+      "attendu": []
+    },
+    {
+      "id": "exp-010-104",
+      "matiere": "maths",
+      "ligne": "Q|Quelle longueur mesure le segment ?|4 T|3 kg|5 kg|x",
+      "attendu": []
+    },
+    {
+      "id": "exp-010-105",
+      "matiere": "maths",
+      "ligne": "Q|Quelle longueur mesure le segment ?|4 cm|3 cm|5 cm|x",
+      "attendu": []
+    },
+    {
+      "id": "exp-001-106",
+      "matiere": "anglais",
+      "ligne": "Q|Calcule 2 + 3.|5|6|7|Le résultat est 8.",
+      "attendu": []
+    },
+    {
+      "id": "exp-002-107",
+      "matiere": "geographie",
+      "ligne": "Q|Quelle est la capitale de la France ?|Paris|Lyon|Rome|La capitale est Lyon.|img=🧪",
+      "attendu": []
+    },
+    {
+      "id": "exp-006-111",
+      "matiere": "francais",
+      "ligne": "S|Dans « Le chat dort », quel est le sujet ?|Le chat|Voir la leçon.",
+      "attendu": []
+    },
+    {
+      "id": "exp-008-113",
+      "matiere": "maths",
+      "ligne": "Q|Quelle longueur mesure le segment ?|5 cm|4 cm|6 cm|Le résultat est 5 m.|img=🧪",
+      "attendu": []
+    },
+    {
+      "id": "exp-010-115",
+      "matiere": "maths",
+      "ligne": "Q|Quelle masse correspond à la mesure ?|1 L|1000 mL|2 L|x|img=🧪",
+      "attendu": []
+    },
+    {
+      "id": "gen-D1",
+      "matiere": "sciences",
+      "ligne": "D|le cœur|organe qui pompe le sang",
+      "attendu": []
+    },
+    {
+      "id": "gen-D2",
+      "matiere": "autre",
+      "ligne": "D|la socca|une galette de pois chiches",
+      "attendu": []
+    },
+    {
+      "id": "gen-R1",
+      "matiere": "maths",
+      "ligne": "R|multiplication|6-9|5",
+      "attendu": []
+    },
+    {
+      "id": "gen-R2",
+      "matiere": "maths",
+      "ligne": "R|heure|15|4",
+      "attendu": []
+    },
+    {
+      "id": "pq-01",
+      "matiere": "geographie",
+      "ligne": "Q|Quelle est la capitale de la France ?|Paris|Lyon~Lyon est une ville française mais pas la capitale.|Rome~Rome est la capitale de l’Italie.|Paris est la capitale de la France.",
+      "attendu": []
+    },
+    {
+      "id": "pq-02",
+      "matiere": "maths",
+      "ligne": "Q|Calcule 4 + 5.|9|8~Le résultat est 8 si on retire une unité.|10~Ce résultat est trop grand.|4 + 5 = 9.",
+      "attendu": []
+    },
+    {
+      "id": "old-001",
+      "matiere": "maths",
+      "ligne": "Q|Combien vaut la moitié de 1 ?|0,5|1/2|2|x",
+      "attendu": []
+    },
+    {
+      "id": "old-002",
+      "matiere": "geographie",
+      "ligne": "Q|Quand a eu lieu cette cérémonie ?|à Paris|en janvier|en mars|x",
+      "attendu": []
+    },
+    {
+      "id": "old-003",
+      "matiere": "geographie",
+      "ligne": "Q|Quel est la capitale de la France ?|Paris|Rome|Nice|x",
+      "attendu": []
+    },
+    {
+      "id": "old-004",
+      "matiere": "maths",
+      "ligne": "S|Donne le résultat sans arrondir. Arrondis le résultat au dixième.|3,3|x",
+      "attendu": []
+    },
+    {
+      "id": "old-005",
+      "matiere": "sciences",
+      "ligne": "Q|Quel animal possède une trompe ?|Chêne|Sapin|Dauphin|x",
+      "attendu": []
+    },
+    {
+      "id": "old-006",
+      "matiere": "sciences",
+      "ligne": "Q|Quel animal possède une trompe ?|Éléphant|Chêne|Sapin|x",
+      "attendu": []
+    },
+    {
+      "id": "lang-es",
+      "matiere": "espagnol",
+      "ligne": "Q|¿Cuál es la capital de Francia?|París|Madrid|Roma|La bonne réponse est Madrid.",
+      "attendu": []
+    }
+  ]
+}

@@ -400,6 +400,108 @@ SQLQ_IDS6_.forEach(function (id) {
 });
 SQLQ_DEJA_['dis-011'] = 'normaliserQuestion_'; SQLQ_DEJA_['dis-013'] = 'suspects'; SQLQ_DEJA_['dis-016'] = 'suspects';
 
+/* ===== Lot SQLQ-007 v1.0 : cohérence des explications (exp-001 à exp-010), observation seulement.
+   Référence de ChatGPT (CC BY-NC 4.0, SoccaQuiz (leian)), intégrée telle quelle sauf mention. ===== */
+var SQLQ_IDS7_ = ['exp-001','exp-002','exp-003','exp-004','exp-005','exp-006','exp-007','exp-008','exp-009','exp-010'];
+function sqlqHors007_(p) {
+  var q = String(p.question || ''), e = String(p.explanation || '');
+  return ['Q','V','S','N'].indexOf(p.type) < 0 || !p.matiere || p.genere || p.support || p.contexte === 'inconnu' || sqlqLangue_(p) ||
+    (p.type === 'V' && p.matiere === 'francais') || q.length > 2000 || e.length > 2000 ||
+    /[«»“”"`\[\]*]/.test(q + e) || /\b(?:citation|titre|roman|film|traduction|traduis|orthographe|homonyme|faute|grammatical|corrige|mot ecrit)\b/.test(sqlqN5_(q));
+}
+function sqlqPhrase7_(s) { return String(s == null ? '' : s).normalize('NFC').trim().replace(/[’‘ʼ]/g,"'").replace(/\s+/g,' '); }
+function sqlqFin7_(s) { return sqlqPhrase7_(s).replace(/[.!?]$/, '').trim(); }
+// Aucune approximation, aucune égalité de mots inconnus déduite par similarité.
+var SQLQ_LABEL7_ = /^(?:la bonne réponse|la réponse correcte|la réponse|le résultat|la valeur)\s+(?:est|vaut)\s+(.+)$/iu;
+var SQLQ_LEXASS7_ = [
+ ['geographie', /^quelle (?:est la capitale|ville est la capitale)\b/, /^(?:la capitale|la ville) est (.+)$/i, 'ville'],
+ ['geographie', /^quel pays\b/, /^le pays est (.+)$/i, 'pays'],
+ ['sciences', /^quel animal\b/, /^l'animal est (.+)$/i, 'animal'],
+ ['sciences', /^(?:quel vegetal|quelle plante|quel arbre)\b/, /^(?:le végétal|la plante|l'arbre) est (.+)$/iu, 'vegetal'],
+ ['sciences', /^quel organe (?:du corps humain|humain)\b/, /^l'organe est (.+)$/i, 'organe'],
+ ['sciences', /^quel organite\b/, /^l'organite est (.+)$/i, 'organite']
+];
+var SQLQ_CREUX7_ = /^(?:voir (?:la lecon|le cours|le corrig[eé])|verifie les propositions|relis la question|bonne reponse|reponse correcte|c'est comme ca|a completer|explication a venir)$/;
+var SQLQ_BREF7_ = /^(?:bien sur|tout a fait|effectivement|exactement|c'est exact|c'est correct|c'est juste|c'est evident)$/;
+// Diagnostic de décalage lexical, non preuve de hors-sujet. Seuls domaines manifestement distincts et patrons fermés.
+var SQLQ_STOP7_ = new Set('quelle quel quelles quels comment pourquoi combien est sont dans pour avec cette celui celle quel les des une ainsi alors car donc parce comme reponse correcte resultat valeur mesure question explique permet contient possede'.split(' '));
+function sqlqMots7_(s) { return sqlqN5_(s).split(/[^\p{L}]+/u).filter(function(w){return w.length >= 4 && !SQLQ_STOP7_.has(w);}); }
+function sqlqExp_(p) {
+ if (p._exp7) return p._exp7;
+ var o = p._exp7 = Object.create(null);
+ if (sqlqHors007_(p)) return o;
+ var q = sqlqN5_(p.question), a = sqlqFin7_(p.answer), e = sqlqFin7_(p.explanation), en = sqlqN5_(e), m = p.matiere;
+ if (!a || a.length > 2000) return o;
+ var choices = p.type === 'Q' && Array.isArray(p.choices) && p.choices.length >= 2 && p.choices.length <= 20 && p.choices.indexOf(p.answer) >= 0 ? p.choices : [];
+ var neg = /\b(?:sauf|except[eé]|contraire|pas|ni|ne|non)\b/.test(q) || /\bn'/.test(q);
+ var multi = (q.match(/\?/g)||[]).length > 1 || /\b(?:puis|ensuite|justifie|explique)\b/.test(q);
+ var approximation = /\b(?:environ|approximati(?:f|ve|on)|approchee?|arrondi|estime|estimation|precision|tolerance)\b/.test(q);
+ var form = p.form === 'imposee' || SQLQ_FORME6_.test(q) || /\b(?:en (?:mm|cm|dm|m|km|g|kg|mg|t|s|min|h|l|ml|cl|dl|metres?|centimetres?|kilogrammes?|litres?|secondes?|minutes?|heures?)|convertis)\b/.test(q);
+ var rawA = p.type === 'N' && p.unit ? String(p.answer).trim() + ' ' + String(p.unit).trim() : a;
+ var ma = sqlqMesure6_(rawA), ra = sqlqRationnel_(a), cl = sqlqClasse5_(a);
+ // N : la tolérance n'est pas exposée par l'adaptateur v1 ; aucune contradiction de valeur N.
+ // Le repère de dimension ne se fonde que sur des unités effectivement présentes dans tous les choix Q.
+ var d = q.match(/^(?:quelle (?:est la |est l')?(longueur|masse|duree|contenance|aire|distance)|(?:quel (?:est le )?volume))\b/);
+ if (m === 'maths' && choices.length && d && !neg && !/\b(?:volumique|surfacique|composee?|derivee?|par unite|par litre|par metre|par seconde)\b/.test(q)) {
+   var dim = d[1] === 'distance' ? 'longueur' : sqlqDim6_(d[1] || 'volume');
+   var measures = choices.map(sqlqMesure6_);
+   if (measures.every(function(x){return x && x.dim !== dim;})) o['exp-010'] = true;
+ }
+ if (!e || e === 'x') return o; // explication facultative / sentinelle des recettes historiques
+ // Répétition exacte de la consigne, hors répétition de la réponse déjà traitée par coh-008.
+ var sameAnswer = sqlqN5_(a) === en;
+ if (!sameAnswer && sqlqN5_(sqlqFin7_(p.question)) === en && e.length >= 15) o['exp-005'] = true;
+ if (!sameAnswer && SQLQ_CREUX7_.test(en)) o['exp-006'] = true;
+ if (!sameAnswer && SQLQ_BREF7_.test(en)) o['exp-007'] = true;
+ if (p.type === 'V') {
+   if (/^(?:c'est |cela est |cette affirmation est |l'affirmation est )(?:vrai|vraie|faux|fausse)$/.test(en)) {
+     var polarity = /(?:vrai|vraie)$/.test(en);
+     if ((sqlqN5_(a) === 'vrai' && !polarity) || (sqlqN5_(a) === 'faux' && polarity)) o['exp-004'] = true;
+   }
+   return o;
+ }
+ if (neg || multi) return o; // ne pas interpréter une question négative, restrictive ou à exception
+ var lab = e.match(SQLQ_LABEL7_), target = lab ? lab[1].trim() : null;
+ var named = /^(?:la bonne reponse|la reponse correcte)\s+(?:est|vaut)\s+/.test(en);
+ // Cas Q : désignation explicite d'un autre choix textuellement présent, pas une décision de vérité.
+ // Ne pas confondre deux formulations équivalentes ; les égalités sont laissées à coh/dis.
+ if (named && choices.length && target && !form && !approximation && !o['exp-010']) {
+   var t = sqlqN5_(target), knownChoice = choices.some(function(x){return x !== p.answer && sqlqN5_(sqlqFin7_(x)) === t;});
+   var tc = sqlqClasse5_(target), tm = sqlqMesure6_(target), tr = sqlqRationnel_(target);
+   var eqSyn = m === 'sciences' && /\b(?:sang|sanguine?|cellule sanguine)\b/.test(q) && SQLQ_SYN6_.some(function(pr){return pr.indexOf(sqlqAlias6_(a)) >= 0 && pr.indexOf(sqlqAlias6_(target)) >= 0;});
+   // Uniquement des valeurs exactes distinctes de même nature ou des termes connus distincts de même catégorie.
+   // Les expressions algébriques et termes inconnus peuvent être synonymes : abstention.
+   if (knownChoice && t !== sqlqN5_(a) && !eqSyn && ((ra && tr && !p.unit && !sqlqEgal6_(ra,tr)) ||
+     (ma && tm && ma.dim === tm.dim && !sqlqEgal6_(ma.r,tm.r)) || (cl && tc === cl && ['ville','pays','animal','vegetal','organe','organite'].indexOf(cl) >= 0))) o['exp-003'] = true;
+ }
+ // S : l'adaptateur ne donne que la première variante ; ne pas juger les contradictions S.
+ if (!o['exp-003'] && !o['exp-010'] && target && m === 'maths') {
+   var re = sqlqRationnel_(target), me = sqlqMesure6_(target);
+   if (p.type === 'Q' && !form && !approximation && /^(?:calcule|combien|que vaut|quel nombre|quelle valeur)\b/.test(q) && ra && re && !ma && !p.unit && !sqlqEgal6_(ra,re)) o['exp-001'] = true;
+   if (ma && me && ['Q','N'].indexOf(p.type) >= 0 && ma.dim !== me.dim) o['exp-008'] = true;
+   if (p.type === 'Q' && ma && me && !approximation && ma.dim === me.dim && !sqlqEgal6_(ma.r,me.r)) o['exp-008'] = true;
+ }
+ if (p.type === 'Q' && !o['exp-003'] && !form && !o['exp-010']) {
+   SQLQ_LEXASS7_.forEach(function(t){
+     if (m !== t[0] || !t[1].test(q) || cl !== t[3]) return;
+     var match = e.match(t[2]), v = target || (match && match[1]);
+     if (v && sqlqClasse5_(v) === cl && sqlqAlias6_(v) !== sqlqAlias6_(a)) o['exp-002'] = true;
+   });
+ }
+ // Aucune alerte générique « pas de mots communs ». Un indice de hors-sujet info uniquement,
+ // avec deux lexiques manifestement disjoints et une assertion explicite d'un autre domaine.
+ if (p.type === 'Q' && m === 'sciences' && /^quel (?:organe (?:du corps humain|humain)|organite)\b/.test(q) && ['organe','organite'].indexOf(cl) >= 0 &&
+   /^la capitale (?:de |du |des |d').+ est .+$/.test(en) && e.length >= 25) {
+   var capital = en.match(/ est (.+)$/), common = new Set(sqlqMots7_(p.question + ' ' + a));
+   if (capital && sqlqClasse5_(capital[1]) === 'ville' && sqlqMots7_(e).length >= 3 && !sqlqMots7_(e).some(function(w){return common.has(w);})) o['exp-009'] = true;
+ }
+ return o;
+}
+SQLQ_IDS7_.forEach(function(id){
+ SQLQ_STRUCT_[id] = function(p){return !!sqlqExp_(p)[id];};
+ SQLQ_EXCEPTIONS_[id] = sqlqHors007_;
+});
+
 /* une question (objet de l'adaptateur) → constats ; aucune modification du texte */
 function sqlqInspecter_(p, regles) {
   var out = [], deja = {};

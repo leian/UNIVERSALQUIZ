@@ -1,0 +1,2474 @@
+[
+  {
+    "id": "exp-001-001",
+    "question": {
+      "type": "Q",
+      "question": "Calcule 4 + 5.",
+      "answer": "9",
+      "explanation": "Le résultat est 10.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "9",
+        "8",
+        "11"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": [
+      "exp-001"
+    ]
+  },
+  {
+    "id": "exp-001-002",
+    "question": {
+      "type": "Q",
+      "question": "Combien vaut 3 × 7 ?",
+      "answer": "21",
+      "explanation": "La valeur est 20.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "21",
+        "18",
+        "24"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": [
+      "exp-001"
+    ]
+  },
+  {
+    "id": "exp-001-003",
+    "question": {
+      "type": "Q",
+      "question": "Quel nombre est égal à 1/2 ?",
+      "answer": "0,5",
+      "explanation": "La réponse est 0,25.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "0,5",
+        "0,75",
+        "1,5"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": [
+      "exp-001"
+    ]
+  },
+  {
+    "id": "exp-001-004",
+    "question": {
+      "type": "Q",
+      "question": "Combien vaut la moitié de 1 ?",
+      "answer": "0,5",
+      "explanation": "Le résultat est 1/2.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "0,5",
+        "0,25",
+        "2"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-001-005",
+    "question": {
+      "type": "Q",
+      "question": "Calcule 8 + 4.",
+      "answer": "12",
+      "explanation": "12 est la somme de 8 et 4.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "12",
+        "10",
+        "14"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-001-006",
+    "question": {
+      "type": "Q",
+      "question": "Calcule 9 − 2.",
+      "answer": "7",
+      "explanation": "Le résultat n’est pas 8 mais 7.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "7",
+        "8",
+        "9"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-001-007",
+    "question": {
+      "type": "Q",
+      "question": "Calcule 5 ÷ 2 et arrondis au dixième.",
+      "answer": "2,5",
+      "explanation": "Le résultat est 2,50.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "2,5",
+        "2",
+        "3"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-001-008",
+    "question": {
+      "type": "Q",
+      "question": "Estime la valeur de 19,8 + 20,3.",
+      "answer": "40",
+      "explanation": "Le résultat est 40,1.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "40",
+        "30",
+        "50"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-001-009",
+    "question": {
+      "type": "Q",
+      "question": "Calcule 6 + 2.",
+      "answer": "8",
+      "explanation": "Le résultat est 9 si on ajoute 3.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "8",
+        "6",
+        "10"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-001-010",
+    "question": {
+      "type": "N",
+      "question": "Calcule 3 + 5.",
+      "answer": "8",
+      "explanation": "Le résultat est 8,01.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "numeric": true,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-001-011",
+    "question": {
+      "type": "Q",
+      "question": "Calcule 6 + 1.",
+      "answer": "7",
+      "explanation": "Le résultat est sept.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "7",
+        "5",
+        "8"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-002-012",
+    "question": {
+      "type": "Q",
+      "question": "Quelle est la capitale de la France ?",
+      "answer": "Paris",
+      "explanation": "La capitale est Lyon.",
+      "matiere": "geographie",
+      "declaree": "geographie",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "Paris",
+        "Rome",
+        "Nice"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": [
+      "exp-002"
+    ]
+  },
+  {
+    "id": "exp-002-013",
+    "question": {
+      "type": "Q",
+      "question": "Quel pays se situe en Europe centrale ?",
+      "answer": "Allemagne",
+      "explanation": "Le pays est le Portugal.",
+      "matiere": "geographie",
+      "declaree": "geographie",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "Allemagne",
+        "Japon",
+        "Canada"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": [
+      "exp-002"
+    ]
+  },
+  {
+    "id": "exp-002-014",
+    "question": {
+      "type": "Q",
+      "question": "Quel organite réalise la photosynthèse ?",
+      "answer": "Chloroplaste",
+      "explanation": "L’organite est la mitochondrie.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "Chloroplaste",
+        "Ribosome",
+        "Appareil de Golgi"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": [
+      "exp-002"
+    ]
+  },
+  {
+    "id": "exp-002-015",
+    "question": {
+      "type": "Q",
+      "question": "Quel animal possède une longue trompe ?",
+      "answer": "Éléphant",
+      "explanation": "L’animal est le rhinocéros.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "Éléphant",
+        "Girafe",
+        "Dauphin"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": [
+      "exp-002"
+    ]
+  },
+  {
+    "id": "exp-002-016",
+    "question": {
+      "type": "Q",
+      "question": "Quelle est la capitale de la France ?",
+      "answer": "Paris",
+      "explanation": "Ce n’est pas Lyon mais Paris.",
+      "matiere": "geographie",
+      "declaree": "geographie",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "Paris",
+        "Lyon",
+        "Rome"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-002-017",
+    "question": {
+      "type": "Q",
+      "question": "Quelle est la capitale de la France ?",
+      "answer": "Paris",
+      "explanation": "Lyon n’est pas la capitale ; Paris est la capitale.",
+      "matiere": "geographie",
+      "declaree": "geographie",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "Paris",
+        "Lyon",
+        "Rome"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-002-018",
+    "question": {
+      "type": "Q",
+      "question": "Quel organite est le siège de la photosynthèse ?",
+      "answer": "Chloroplaste",
+      "explanation": "Le chloroplaste contient de la chlorophylle.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "Chloroplaste",
+        "Mitochondrie",
+        "Ribosome"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-002-019",
+    "question": {
+      "type": "Q",
+      "question": "Quelle est la capitale du Japon ?",
+      "answer": "Tokyo",
+      "explanation": "La capitale est Paris.",
+      "matiere": "geographie",
+      "declaree": "geographie",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "Tokyo",
+        "Rome",
+        "Lyon"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-002-020",
+    "question": {
+      "type": "Q",
+      "question": "Quelle est la capitale de la France ?",
+      "answer": "Paris",
+      "explanation": "La capitale est Paris.",
+      "matiere": "geographie",
+      "declaree": "geographie",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "Paris",
+        "Lyon",
+        "Rome"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-002-021",
+    "question": {
+      "type": "Q",
+      "question": "Quelle est la capitale de la France ?",
+      "answer": "Paris",
+      "explanation": "La capitale est « Paris ».",
+      "matiere": "geographie",
+      "declaree": "geographie",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "Paris",
+        "Lyon",
+        "Rome"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-003-022",
+    "question": {
+      "type": "Q",
+      "question": "Quelle ville est la capitale de la France ?",
+      "answer": "Paris",
+      "explanation": "La bonne réponse est Lyon.",
+      "matiere": "geographie",
+      "declaree": "geographie",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "Paris",
+        "Lyon",
+        "Rome"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": [
+      "exp-003"
+    ]
+  },
+  {
+    "id": "exp-003-023",
+    "question": {
+      "type": "Q",
+      "question": "Calcule 9 + 3.",
+      "answer": "12",
+      "explanation": "La réponse correcte est 11.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "12",
+        "11",
+        "13"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": [
+      "exp-003"
+    ]
+  },
+  {
+    "id": "exp-003-024",
+    "question": {
+      "type": "Q",
+      "question": "Quel animal possède des plumes ?",
+      "answer": "Manchot",
+      "explanation": "La bonne réponse est crocodile.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "Manchot",
+        "Crocodile",
+        "Dauphin"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": [
+      "exp-003"
+    ]
+  },
+  {
+    "id": "exp-003-025",
+    "question": {
+      "type": "Q",
+      "question": "Quelle longueur mesure le segment ?",
+      "answer": "3 cm",
+      "explanation": "La bonne réponse est 3 m.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "3 cm",
+        "3 m",
+        "4 cm"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": [
+      "exp-003"
+    ]
+  },
+  {
+    "id": "exp-003-026",
+    "question": {
+      "type": "Q",
+      "question": "Quelle ville est la capitale de la France ?",
+      "answer": "Paris",
+      "explanation": "La bonne réponse est Paris.",
+      "matiere": "geographie",
+      "declaree": "geographie",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "Paris",
+        "Lyon",
+        "Rome"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-003-027",
+    "question": {
+      "type": "Q",
+      "question": "Quelle ville est la capitale de la France ?",
+      "answer": "Paris",
+      "explanation": "Ce n’est pas Lyon mais Paris.",
+      "matiere": "geographie",
+      "declaree": "geographie",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "Paris",
+        "Lyon",
+        "Rome"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-003-028",
+    "question": {
+      "type": "Q",
+      "question": "Combien vaut la moitié de 1 ?",
+      "answer": "0,5",
+      "explanation": "La bonne réponse est 1/2.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "0,5",
+        "1/2",
+        "2"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-003-029",
+    "question": {
+      "type": "Q",
+      "question": "Quelle longueur mesure le segment ?",
+      "answer": "1 m",
+      "explanation": "La bonne réponse est 100 cm.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "1 m",
+        "100 cm",
+        "2 m"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-003-030",
+    "question": {
+      "type": "Q",
+      "question": "Quel animal vit en Australie ?",
+      "answer": "Kangourou",
+      "explanation": "La bonne réponse est le wombat.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "Kangourou",
+        "Le wombat",
+        "Dauphin"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-003-031",
+    "question": {
+      "type": "Q",
+      "question": "Quelle cellule du sang transporte le dioxygène ?",
+      "answer": "Hématie",
+      "explanation": "La bonne réponse est globule rouge.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "Hématie",
+        "Globule rouge",
+        "Leucocyte"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-004-032",
+    "question": {
+      "type": "V",
+      "question": "La Terre tourne autour du Soleil.",
+      "answer": "Vrai",
+      "explanation": "C’est faux.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "connu"
+    },
+    "expected": [
+      "exp-004"
+    ]
+  },
+  {
+    "id": "exp-004-033",
+    "question": {
+      "type": "V",
+      "question": "Le Soleil est une planète.",
+      "answer": "Faux",
+      "explanation": "Cette affirmation est vraie.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "connu"
+    },
+    "expected": [
+      "exp-004"
+    ]
+  },
+  {
+    "id": "exp-004-034",
+    "question": {
+      "type": "V",
+      "question": "Les dauphins respirent avec des branchies.",
+      "answer": "Faux",
+      "explanation": "Cela est vrai.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "connu"
+    },
+    "expected": [
+      "exp-004"
+    ]
+  },
+  {
+    "id": "exp-004-035",
+    "question": {
+      "type": "V",
+      "question": "La Terre n’est pas une étoile.",
+      "answer": "Vrai",
+      "explanation": "L’affirmation est fausse.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "connu"
+    },
+    "expected": [
+      "exp-004"
+    ]
+  },
+  {
+    "id": "exp-004-036",
+    "question": {
+      "type": "V",
+      "question": "La Terre tourne autour du Soleil.",
+      "answer": "Vrai",
+      "explanation": "C’est vrai.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "connu"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-004-037",
+    "question": {
+      "type": "V",
+      "question": "Le Soleil est une planète.",
+      "answer": "Faux",
+      "explanation": "Cette affirmation est fausse.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "connu"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-004-038",
+    "question": {
+      "type": "V",
+      "question": "La Terre est plate.",
+      "answer": "Faux",
+      "explanation": "Ce n’est pas vrai.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "connu"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-004-039",
+    "question": {
+      "type": "V",
+      "question": "La Terre tourne autour du Soleil.",
+      "answer": "Vrai",
+      "explanation": "Il est faux de dire qu’elle est immobile.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "connu"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-004-040",
+    "question": {
+      "type": "V",
+      "question": "Le Soleil est une planète.",
+      "answer": "Faux",
+      "explanation": "Faux",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "connu"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-004-041",
+    "question": {
+      "type": "V",
+      "question": "Le Soleil est une planète.",
+      "answer": "Faux",
+      "explanation": "Il est vrai que le Soleil est une étoile.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "connu"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-004-042",
+    "question": {
+      "type": "V",
+      "question": "Les élèves est absents.",
+      "answer": "Faux",
+      "explanation": "C’est vrai.",
+      "matiere": "francais",
+      "declaree": "francais",
+      "support": false,
+      "genere": false,
+      "contexte": "connu"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-005-043",
+    "question": {
+      "type": "Q",
+      "question": "Quel organe du corps humain pompe le sang ?",
+      "answer": "Cœur",
+      "explanation": "Quel organe du corps humain pompe le sang ?",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "Cœur",
+        "Foie",
+        "Rein"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": [
+      "exp-005"
+    ]
+  },
+  {
+    "id": "exp-005-044",
+    "question": {
+      "type": "N",
+      "question": "Combien de côtés a un hexagone ?",
+      "answer": "6",
+      "explanation": "Combien de côtés a un hexagone ?",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "numeric": true,
+      "form": "value"
+    },
+    "expected": [
+      "exp-005"
+    ]
+  },
+  {
+    "id": "exp-005-045",
+    "question": {
+      "type": "S",
+      "question": "Quel pays possède la ville de Rome ?",
+      "answer": "Italie",
+      "explanation": "Quel pays possède la ville de Rome ?",
+      "matiere": "geographie",
+      "declaree": "geographie",
+      "support": false,
+      "genere": false,
+      "contexte": "connu"
+    },
+    "expected": [
+      "exp-005"
+    ]
+  },
+  {
+    "id": "exp-005-046",
+    "question": {
+      "type": "V",
+      "question": "Le Soleil est une étoile.",
+      "answer": "Vrai",
+      "explanation": "Le Soleil est une étoile.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "connu"
+    },
+    "expected": [
+      "exp-005"
+    ]
+  },
+  {
+    "id": "exp-005-047",
+    "question": {
+      "type": "Q",
+      "question": "Quel organe du corps humain pompe le sang ?",
+      "answer": "Cœur",
+      "explanation": "Le cœur pompe le sang.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "Cœur",
+        "Autre possibilité",
+        "Impossible"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-005-048",
+    "question": {
+      "type": "Q",
+      "question": "Calcule 5 + 2.",
+      "answer": "7",
+      "explanation": "Calcule 5 + 2.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "7",
+        "Autre possibilité",
+        "Impossible"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-005-049",
+    "question": {
+      "type": "N",
+      "question": "Combien de côtés a un triangle ?",
+      "answer": "3",
+      "explanation": "3",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "numeric": true,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-005-050",
+    "question": {
+      "type": "S",
+      "question": "Dans « Le chat dort », quel est le sujet ?",
+      "answer": "Le chat",
+      "explanation": "Dans « Le chat dort », quel est le sujet ?",
+      "matiere": "francais",
+      "declaree": "francais",
+      "support": false,
+      "genere": false,
+      "contexte": "connu"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-005-051",
+    "question": {
+      "type": "V",
+      "question": "La Terre est une planète.",
+      "answer": "Vrai",
+      "explanation": "Elle gravite autour du Soleil.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "connu"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-006-052",
+    "question": {
+      "type": "Q",
+      "question": "Quel organe du corps humain filtre le sang ?",
+      "answer": "Rein",
+      "explanation": "Voir la leçon.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "Rein",
+        "Cœur",
+        "Foie"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": [
+      "exp-006"
+    ]
+  },
+  {
+    "id": "exp-006-053",
+    "question": {
+      "type": "Q",
+      "question": "Quel organe du corps humain filtre le sang ?",
+      "answer": "Rein",
+      "explanation": "Vérifie les propositions.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "Rein",
+        "Cœur",
+        "Foie"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": [
+      "exp-006"
+    ]
+  },
+  {
+    "id": "exp-006-054",
+    "question": {
+      "type": "Q",
+      "question": "Quel organe du corps humain filtre le sang ?",
+      "answer": "Rein",
+      "explanation": "Bonne réponse.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "Rein",
+        "Cœur",
+        "Foie"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": [
+      "exp-006"
+    ]
+  },
+  {
+    "id": "exp-006-055",
+    "question": {
+      "type": "Q",
+      "question": "Quel organe du corps humain filtre le sang ?",
+      "answer": "Rein",
+      "explanation": "Explication à venir.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "Rein",
+        "Cœur",
+        "Foie"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": [
+      "exp-006"
+    ]
+  },
+  {
+    "id": "exp-006-056",
+    "question": {
+      "type": "Q",
+      "question": "Quel organe du corps humain filtre le sang ?",
+      "answer": "Rein",
+      "explanation": "C’est comme ça.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "Rein",
+        "Cœur",
+        "Foie"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": [
+      "exp-006"
+    ]
+  },
+  {
+    "id": "exp-006-057",
+    "question": {
+      "type": "Q",
+      "question": "Quel organe du corps humain filtre le sang ?",
+      "answer": "Rein",
+      "explanation": "Le rein filtre le sang.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "Rein",
+        "Cœur",
+        "Foie"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-006-058",
+    "question": {
+      "type": "Q",
+      "question": "Quel organe du corps humain filtre le sang ?",
+      "answer": "Rein",
+      "explanation": "Voir la leçon sur les reins : ils éliminent des déchets du sang.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "Rein",
+        "Cœur",
+        "Foie"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-006-059",
+    "question": {
+      "type": "Q",
+      "question": "Quel organe du corps humain filtre le sang ?",
+      "answer": "Rein",
+      "explanation": "Rein",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "Rein",
+        "Cœur",
+        "Foie"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-006-060",
+    "question": {
+      "type": "Q",
+      "question": "Quel organe du corps humain filtre le sang ?",
+      "answer": "Rein",
+      "explanation": "x",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "Rein",
+        "Cœur",
+        "Foie"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-006-061",
+    "question": {
+      "type": "Q",
+      "question": "Quel organe du corps humain filtre le sang ?",
+      "answer": "Rein",
+      "explanation": "",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "Rein",
+        "Cœur",
+        "Foie"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-006-062",
+    "question": {
+      "type": "Q",
+      "question": "What does the kidney do?",
+      "answer": "It filters blood",
+      "explanation": "Voir la leçon.",
+      "matiere": "anglais",
+      "declaree": "anglais",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "It filters blood",
+        "It pumps blood",
+        "It digests food"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-007-063",
+    "question": {
+      "type": "Q",
+      "question": "Combien font 4 + 3 ?",
+      "answer": "7",
+      "explanation": "Bien sûr.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "7",
+        "5",
+        "8"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": [
+      "exp-007"
+    ]
+  },
+  {
+    "id": "exp-007-064",
+    "question": {
+      "type": "Q",
+      "question": "Combien font 4 + 3 ?",
+      "answer": "7",
+      "explanation": "Tout à fait.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "7",
+        "5",
+        "8"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": [
+      "exp-007"
+    ]
+  },
+  {
+    "id": "exp-007-065",
+    "question": {
+      "type": "Q",
+      "question": "Combien font 4 + 3 ?",
+      "answer": "7",
+      "explanation": "Effectivement.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "7",
+        "5",
+        "8"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": [
+      "exp-007"
+    ]
+  },
+  {
+    "id": "exp-007-066",
+    "question": {
+      "type": "Q",
+      "question": "Combien font 4 + 3 ?",
+      "answer": "7",
+      "explanation": "C’est exact.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "7",
+        "5",
+        "8"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": [
+      "exp-007"
+    ]
+  },
+  {
+    "id": "exp-007-067",
+    "question": {
+      "type": "Q",
+      "question": "Combien font 4 + 3 ?",
+      "answer": "7",
+      "explanation": "4 + 3 = 7.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "7",
+        "5",
+        "8"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-007-068",
+    "question": {
+      "type": "Q",
+      "question": "Combien font 4 + 3 ?",
+      "answer": "7",
+      "explanation": "7",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "7",
+        "5",
+        "8"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-007-069",
+    "question": {
+      "type": "Q",
+      "question": "Combien font 4 + 3 ?",
+      "answer": "7",
+      "explanation": "Sept unités.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "7",
+        "5",
+        "8"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-007-070",
+    "question": {
+      "type": "Q",
+      "question": "Combien font 4 + 3 ?",
+      "answer": "7",
+      "explanation": "Effectivement, car 4 + 3 = 7.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "7",
+        "5",
+        "8"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-007-071",
+    "question": {
+      "type": "Q",
+      "question": "Combien font 4 + 3 ?",
+      "answer": "7",
+      "explanation": "Le résultat est 7.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "7",
+        "5",
+        "8"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-008-072",
+    "question": {
+      "type": "Q",
+      "question": "Quelle longueur mesure le segment ?",
+      "answer": "5 cm",
+      "explanation": "Le résultat est 5 m.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "5 cm",
+        "4 cm",
+        "6 cm"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": [
+      "exp-008"
+    ]
+  },
+  {
+    "id": "exp-008-073",
+    "question": {
+      "type": "Q",
+      "question": "Quelle masse correspond à la pesée ?",
+      "answer": "1 kg",
+      "explanation": "La réponse est 500 g.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "1 kg",
+        "2 kg",
+        "3 kg"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": [
+      "exp-008"
+    ]
+  },
+  {
+    "id": "exp-008-074",
+    "question": {
+      "type": "Q",
+      "question": "Quel volume contient le récipient ?",
+      "answer": "2 L",
+      "explanation": "Le résultat est 2 kg.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "2 L",
+        "3 L",
+        "4 L"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": [
+      "exp-008"
+    ]
+  },
+  {
+    "id": "exp-008-075",
+    "question": {
+      "type": "Q",
+      "question": "Convertis la longueur en cm.",
+      "answer": "100 cm",
+      "explanation": "Le résultat est 100 m.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "100 cm",
+        "50 cm",
+        "200 cm"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": [
+      "exp-008"
+    ]
+  },
+  {
+    "id": "exp-008-076",
+    "question": {
+      "type": "N",
+      "question": "Quelle longueur mesure le segment ?",
+      "answer": "5",
+      "explanation": "La réponse est 5 kg.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "unit": "cm",
+      "numeric": true,
+      "form": "value"
+    },
+    "expected": [
+      "exp-008"
+    ]
+  },
+  {
+    "id": "exp-008-077",
+    "question": {
+      "type": "Q",
+      "question": "Quelle longueur mesure le segment ?",
+      "answer": "100 cm",
+      "explanation": "Le résultat est 1 m.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "100 cm",
+        "50 cm",
+        "2 m"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-008-078",
+    "question": {
+      "type": "Q",
+      "question": "Quelle masse correspond à la pesée ?",
+      "answer": "1 kg",
+      "explanation": "Le résultat est 1000 g.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "1 kg",
+        "2 kg",
+        "3 kg"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-008-079",
+    "question": {
+      "type": "Q",
+      "question": "Quel volume contient le récipient ?",
+      "answer": "1 L",
+      "explanation": "Le résultat est 1 dm³.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "1 L",
+        "2 L",
+        "3 L"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-008-080",
+    "question": {
+      "type": "Q",
+      "question": "Quelle longueur mesure le segment ?",
+      "answer": "1 km",
+      "explanation": "Le résultat est 1 000 m.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "1 km",
+        "2 km",
+        "3 km"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-008-081",
+    "question": {
+      "type": "Q",
+      "question": "Quelle masse correspond à la pesée ?",
+      "answer": "1 kg",
+      "explanation": "Le résultat est 1000 G.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "1 kg",
+        "2 kg",
+        "3 kg"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-008-082",
+    "question": {
+      "type": "Q",
+      "question": "Quelle longueur mesure le segment ?",
+      "answer": "5 cm",
+      "explanation": "Le résultat est 5 m si on multiplie par 100.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "5 cm",
+        "4 cm",
+        "6 cm"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-008-083",
+    "question": {
+      "type": "Q",
+      "question": "Estime la longueur du segment.",
+      "answer": "5 cm",
+      "explanation": "Le résultat est 5,1 cm.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "5 cm",
+        "3 cm",
+        "7 cm"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-008-084",
+    "question": {
+      "type": "Q",
+      "question": "Quelle longueur mesure le segment ?",
+      "answer": "5 cm",
+      "explanation": "On convertit 1 m en 100 cm avant de calculer.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "5 cm",
+        "4 cm",
+        "6 cm"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-008-085",
+    "question": {
+      "type": "N",
+      "question": "Quelle longueur mesure le segment ?",
+      "answer": "5",
+      "explanation": "Le résultat est 5,01 cm.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "unit": "cm",
+      "numeric": true,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-009-086",
+    "question": {
+      "type": "Q",
+      "question": "Quel organe du corps humain pompe le sang ?",
+      "answer": "Cœur",
+      "explanation": "La capitale de l’Italie est Rome.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "Cœur",
+        "Foie",
+        "Rein"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": [
+      "exp-009"
+    ]
+  },
+  {
+    "id": "exp-009-087",
+    "question": {
+      "type": "Q",
+      "question": "Quel organite réalise la photosynthèse ?",
+      "answer": "Chloroplaste",
+      "explanation": "La capitale de la France est Paris.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "Chloroplaste",
+        "Ribosome",
+        "Mitochondrie"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": [
+      "exp-009"
+    ]
+  },
+  {
+    "id": "exp-009-088",
+    "question": {
+      "type": "Q",
+      "question": "Quel organe humain permet de respirer ?",
+      "answer": "Poumon",
+      "explanation": "La capitale du Portugal est Lisbonne.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "Poumon",
+        "Cœur",
+        "Foie"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": [
+      "exp-009"
+    ]
+  },
+  {
+    "id": "exp-009-089",
+    "question": {
+      "type": "Q",
+      "question": "Quel organe du corps humain filtre le sang ?",
+      "answer": "Rein",
+      "explanation": "La capitale de l’Allemagne est Berlin.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "Rein",
+        "Cœur",
+        "Foie"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": [
+      "exp-009"
+    ]
+  },
+  {
+    "id": "exp-009-090",
+    "question": {
+      "type": "Q",
+      "question": "Quel organe du corps humain pompe le sang ?",
+      "answer": "Cœur",
+      "explanation": "Il propulse le liquide vital dans les vaisseaux.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "Cœur",
+        "Foie",
+        "Rein"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-009-091",
+    "question": {
+      "type": "Q",
+      "question": "Quel organite réalise la photosynthèse ?",
+      "answer": "Chloroplaste",
+      "explanation": "Ce processus produit du glucose grâce à la lumière.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "Chloroplaste",
+        "Ribosome",
+        "Mitochondrie"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-009-092",
+    "question": {
+      "type": "Q",
+      "question": "Quel organite réalise la photosynthèse ?",
+      "answer": "Chloroplaste",
+      "explanation": "La capitale du Japon est Tokyo.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "Chloroplaste",
+        "Ribosome",
+        "Mitochondrie"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-009-093",
+    "question": {
+      "type": "Q",
+      "question": "Quel organe humain est surnommé « la pompe » ?",
+      "answer": "Cœur",
+      "explanation": "La capitale de l’Italie est Rome.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "Cœur",
+        "Foie",
+        "Rein"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-009-094",
+    "question": {
+      "type": "Q",
+      "question": "Quel organe du corps humain pompe le sang ?",
+      "answer": "Cœur",
+      "explanation": "La capitale de l’Italie est Rome, mais le cœur est un organe.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "Cœur",
+        "Foie",
+        "Rein"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-010-095",
+    "question": {
+      "type": "Q",
+      "question": "Quelle masse correspond à la mesure ?",
+      "answer": "1 L",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "1 L",
+        "1000 mL",
+        "2 L"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": [
+      "exp-010"
+    ]
+  },
+  {
+    "id": "exp-010-096",
+    "question": {
+      "type": "Q",
+      "question": "Quelle longueur mesure le segment ?",
+      "answer": "4 kg",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "4 kg",
+        "3 kg",
+        "5 kg"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": [
+      "exp-010"
+    ]
+  },
+  {
+    "id": "exp-010-097",
+    "question": {
+      "type": "Q",
+      "question": "Quelle aire mesure le carré ?",
+      "answer": "8 cm³",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "8 cm³",
+        "6 cm³",
+        "10 cm³"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": [
+      "exp-010"
+    ]
+  },
+  {
+    "id": "exp-010-098",
+    "question": {
+      "type": "Q",
+      "question": "Quel volume contient le récipient ?",
+      "answer": "2 m²",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "2 m²",
+        "3 m²",
+        "4 m²"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": [
+      "exp-010"
+    ]
+  },
+  {
+    "id": "exp-010-099",
+    "question": {
+      "type": "Q",
+      "question": "Quelle durée faut-il pour terminer ?",
+      "answer": "1 m",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "1 m",
+        "2 m",
+        "3 m"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": [
+      "exp-010"
+    ]
+  },
+  {
+    "id": "exp-010-100",
+    "question": {
+      "type": "Q",
+      "question": "Quelle masse correspond à la mesure ?",
+      "answer": "1 kg",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "1 kg",
+        "1000 mL",
+        "2 L"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-010-101",
+    "question": {
+      "type": "Q",
+      "question": "Quelle masse correspond à la mesure ?",
+      "answer": "1 L",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "1 L",
+        "1000 mL",
+        "Je ne sais pas"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-010-102",
+    "question": {
+      "type": "Q",
+      "question": "Quelle contenance mesure le récipient ?",
+      "answer": "1 L",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "1 L",
+        "1 dm³",
+        "2 L"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-010-103",
+    "question": {
+      "type": "Q",
+      "question": "Quelle masse volumique caractérise ce matériau ?",
+      "answer": "1 kg",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "1 kg",
+        "2 kg",
+        "3 kg"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-010-104",
+    "question": {
+      "type": "Q",
+      "question": "Quelle longueur mesure le segment ?",
+      "answer": "4 T",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "4 T",
+        "3 kg",
+        "5 kg"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-010-105",
+    "question": {
+      "type": "Q",
+      "question": "Quelle longueur mesure le segment ?",
+      "answer": "4 cm",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "4 cm",
+        "3 cm",
+        "5 cm"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-001-106",
+    "question": {
+      "type": "Q",
+      "question": "Calcule 2 + 3.",
+      "answer": "5",
+      "explanation": "Le résultat est 8.",
+      "matiere": "anglais",
+      "declaree": "anglais",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "5",
+        "6",
+        "7"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-002-107",
+    "question": {
+      "type": "Q",
+      "question": "Quelle est la capitale de la France ?",
+      "answer": "Paris",
+      "explanation": "La capitale est Lyon.",
+      "matiere": "geographie",
+      "declaree": "geographie",
+      "support": true,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "Paris",
+        "Lyon",
+        "Rome"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-003-108",
+    "question": {
+      "type": "Q",
+      "question": "Quelle ville est la capitale de la France ?",
+      "answer": "Paris",
+      "explanation": "La bonne réponse est Lyon.",
+      "matiere": "autre",
+      "declaree": "espagnol",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "Paris",
+        "Lyon",
+        "Rome"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-004-109",
+    "question": {
+      "type": "V",
+      "question": "Le Soleil est une étoile.",
+      "answer": "Vrai",
+      "explanation": "C’est faux.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": true,
+      "contexte": "connu"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-005-110",
+    "question": {
+      "type": "Q",
+      "question": "Quel organe du corps humain pompe le sang ?",
+      "answer": "Cœur",
+      "explanation": "Quel organe du corps humain pompe le sang ?",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": true,
+      "contexte": "connu",
+      "choices": [
+        "Cœur",
+        "Foie",
+        "Rein"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-006-111",
+    "question": {
+      "type": "S",
+      "question": "Dans « Le chat dort », quel est le sujet ?",
+      "answer": "Le chat",
+      "explanation": "Voir la leçon.",
+      "matiere": "francais",
+      "declaree": "francais",
+      "support": false,
+      "genere": false,
+      "contexte": "connu"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-007-112",
+    "question": {
+      "type": "Q",
+      "question": "Quel organite réalise la photosynthèse ?",
+      "answer": "Chloroplaste",
+      "explanation": "Bien sûr.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "choices": [
+        "Chloroplaste",
+        "Ribosome",
+        "Mitochondrie"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-008-113",
+    "question": {
+      "type": "Q",
+      "question": "Quelle longueur mesure le segment ?",
+      "answer": "5 cm",
+      "explanation": "Le résultat est 5 m.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": true,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "5 cm",
+        "4 cm",
+        "6 cm"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-009-114",
+    "question": {
+      "type": "Q",
+      "question": "Quel organite réalise la photosynthèse ?",
+      "answer": "Chloroplaste",
+      "explanation": "La capitale de la France est Paris.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": true,
+      "contexte": "connu",
+      "choices": [
+        "Chloroplaste",
+        "Ribosome",
+        "Mitochondrie"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "exp-010-115",
+    "question": {
+      "type": "Q",
+      "question": "Quelle masse correspond à la mesure ?",
+      "answer": "1 L",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": true,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "1 L",
+        "1000 mL",
+        "2 L"
+      ],
+      "numeric": false,
+      "form": "value"
+    },
+    "expected": []
+  }
+]
