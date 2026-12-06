@@ -12,7 +12,9 @@ var SQLQ_EXCEPTIONS_ = {
   'rep-003': function (p, masque) { return SQLQ_LANGUES_.test(p.matiere || '') || /\uE000/.test(masque.m); }   // « Je ne sais pas » traduit « I don't know »
 };
 // SQLQ-002 : pas de jugement sur une matière de langue, une citation, un support, ni une question fabriquée par le site (D, R)
-function sqlqHors002_(p) { return SQLQ_LANGUES_.test(p.matiere || '') || /[«»“”"`]/.test(p.question || '') || !!p.genere || !!p.support; }
+// matière de langue : celle du quiz, ou celle déclarée par la ligne T quand le site l'a ramenée à « autre » (espagnol…)
+function sqlqLangue_(p) { return SQLQ_LANGUES_.test(p.matiere || '') || SQLQ_LANG3_.test(p.declaree || ''); }
+function sqlqHors002_(p) { return sqlqLangue_(p) || /[«»“”"`]/.test(p.question || '') || !!p.genere || !!p.support; }
 ['nat-001', 'nat-002', 'nat-003', 'nat-004', 'nat-005', 'nat-006', 'nat-007', 'nat-008', 'nat-009', 'qst-001', 'qst-002', 'qst-003', 'qst-004', 'qst-005', 'qst-006', 'qst-007']
   .forEach(function (id) { SQLQ_EXCEPTIONS_[id] = sqlqHors002_; });   // longueur maximale d'un champ examiné (temps des expressions régulières borné)
 
@@ -74,7 +76,7 @@ function sqlqAdapter_(q, d) {
   if (!q || typeof q !== 'object') return null;
   var f = SQLQ_FORMATS_[q.type]; if (!f) return null;
   var cut = function (v) { return String(v == null ? '' : v).slice(0, SQLQ_MAX_); };
-  var p = { type: f, question: cut(q.q), explanation: cut(q.exp), matiere: String(d && d.matiere || '').toLowerCase(),
+  var p = { type: f, question: cut(q.q), explanation: cut(q.exp), matiere: String(d && d.matiere || '').toLowerCase(), declaree: String(d && d.declaree || '').toLowerCase(),
     support: !!(q.img || q.fig || q.svg || q.dire || (q.notes && q.notes.length) || q.texte), genere: !!(q.g || q.r), contexte: 'connu' };
   if (f === 'Q') { p.answer = cut(q.a); p.choices = (q.opts || []).map(cut); var autres = p.choices.filter(function (c) { return c !== p.answer; });
     p.numeric = autres.length > 0 && autres.every(function (c) { return !!sqlqRationnel_(c); }); p.form = SQLQ_FORME_.test(p.question) ? 'imposee' : 'value'; }
@@ -170,7 +172,7 @@ function sqlqN3_(s) { return String(s == null ? '' : s).normalize('NFC').trim().
 // en français, un vrai/faux peut porter volontairement sur une faute : abstention
 function sqlqHors003_(p) {
   var q = String(p.question || '');
-  return p.genere || p.support || !p.matiere || SQLQ_LANGUES_.test(p.matiere) || SQLQ_LANG3_.test(p.matiere) || /[«»“”"`\[\]*]/.test(q) || SQLQ_META3_.test(q)
+  return p.genere || p.support || !p.matiere || sqlqLangue_(p) || SQLQ_LANG3_.test(p.matiere) || /[«»“”"`\[\]*]/.test(q) || SQLQ_META3_.test(q)
     || (p.type === 'V' && /^fran[cç]ais$/i.test(p.matiere));
 }
 var SQLQ_MOT3_ = '([\\p{L}]+)(?= |[?.!,;:]|$)';
@@ -218,6 +220,60 @@ function sqlqAccords_(p) {
   SQLQ_EXCEPTIONS_[id] = sqlqHors003_;
 });
 
+/* SQLQ-004 v1.1 : négations et ambiguïtés de consigne (référence de A-REPRENDRE-004.md, intégrée statiquement).
+   Constructions lexicales fermées seulement : aucune interprétation sémantique (« ou » inclusif, vérité des autres choix). */
+var SQLQ_MAT4_ = { maths: 1, francais: 1, sciences: 1, histoire: 1, geographie: 1, musique: 1, 'culture-territoriale': 1, sst: 1, autre: 1 };
+var SQLQ_META4_ = /\b(?:phrase|formulation|expression|mot|négation|grammatical|grammaticale|orthographe|traduction|titre|roman|film|citation|faute|accord|corrige|logique)\b/u;
+var SQLQ_IDS4_ = ['neg-002', 'neg-003', 'amb-001', 'amb-002', 'amb-003', 'amb-004', 'amb-005', 'amb-006', 'neg-004', 'neg-005', 'neg-006', 'neg-007', 'amb-007', 'amb-008', 'amb-009', 'agr-009'];
+var SQLQ_MASC4_ = ['animal', 'triangle', 'cube', 'sommet', 'angle', 'fleuve', 'segment', 'verbe', 'organe', 'rectangle'];
+var SQLQ_FEM4_ = ['planète', 'cellule', 'figure', 'arête', 'fraction', 'capitale', 'phrase', 'réponse', 'racine', 'étoile'];
+function sqlqN4_(s) { return String(s == null ? '' : s).normalize('NFC').toLowerCase().replace(/[’‘ʼ]/g, "'").replace(/\s+/g, ' ').trim(); }
+// exclusions sur la question d'origine : matières hors liste (langues comprises), citations, métalangage, support, D/R,
+// et tout V/F de français (faute ou négation volontaire possible)
+function sqlqHors004_(p) {
+  var q = sqlqN4_(p.question), m = sqlqN4_(p.matiere);
+  return p.genere || p.support || p.contexte === 'inconnu' || !SQLQ_MAT4_[m] || sqlqLangue_(p) || /[«»“”"`\[\]*]/.test(q) || SQLQ_META4_.test(q) || (p.type === 'V' && m === 'francais');
+}
+// une seule analyse par question (objet éphémère de l'adaptateur)
+function sqlqNegAmb_(p) {
+  if (p._neg) return p._neg;
+  var o = p._neg = Object.create(null);
+  if (sqlqHors004_(p)) return o;
+  var q = sqlqN4_(p.question), a = sqlqN4_(p.answer), t = p.type, QSN = t === 'Q' || t === 'S' || t === 'N', QV = t === 'Q' || t === 'V';
+  var polaire = /^(?:oui|non|vrai|faux)[.!]?$/u.test(a);
+  o['neg-002'] = (t === 'Q' || t === 'S') && polaire && q.slice(-1) === '?'
+    && /^(?:n'est-ce pas que\b|(?:ne|n')\s*(?:est|sont|a|ont|peut|doit|faut|va|fait|existe|[a-zéèêàç]+)-t-(?:il|elle)\s+pas\b|(?:ne|n')\s*(?:est|sont|a|ont|peut|doit|faut|va|fait|existe|[a-zéèêàç]+)-(?:il|elle|ils|elles|on)\s+pas\b)/u.test(q);
+  o['neg-003'] = t !== 'V' && /\b(?:n'est|ne sont)\s+pas\s+(?:non\s+(?:nul|nulle|nuls|nulles|vide|vides|positif|positive|positifs|positives|négatif|négative|négatifs|négatives)|sans\s+[^?.!]{1,60})\s*\?/u.test(q);
+  o['amb-001'] = QSN && /\b(?:réponds|répondez)\s+(?:uniquement|seulement)\s+par\s+(?:oui ou non|vrai ou faux)\s*[.!;:]\s*(?:justifie|justifiez|explique|expliquez|développe|développez)\b/u.test(q);
+  var nb = /(?:^|\s)(?:donne|donnez|écris|écrivez|indique|indiquez)\s+(?:exactement|uniquement)\s+(?:un seul|une seule)\s+(nombre|mot|réponse|exemple)\s*[.!;:]\s*(?:donne|donnez|écris|écrivez|indique|indiquez)\s+(?:exactement|obligatoirement)\s+(?:deux|trois|quatre)\s+(nombres|mots|réponses|exemples)\b/u.exec(q);
+  o['amb-002'] = QSN && !!nb && nb[1] + 's' === nb[2];
+  o['amb-003'] = QSN && /\b(?:sans arrondir|sans aucun arrondi)\s*[.!;:]\s*(?:arrondis|arrondissez)\s+(?:le résultat|la réponse|à)(?=\s|$)/u.test(q);
+  o['amb-004'] = QSN && /\b(?:sans unité|sans aucune unité)\s*[.!;:]\s*(?:indique|indiquez|écris|écrivez|ajoute|ajoutez)\s+(?:obligatoirement\s+)?(?:l'unité|une unité)(?=[\s.!?;:]|$)/u.test(q);
+  o['amb-005'] = QSN && /\b(?:réponds|répondez)\s+(?:uniquement|seulement)\s+(?:en chiffres|avec des chiffres)\s*[.!;:]\s*(?:écris|écrivez|donne|donnez)\s+(?:la réponse|le résultat|ce nombre)\s+(?:uniquement|seulement)\s+en lettres\b/u.test(q);
+  o['amb-006'] = QSN && /^(?:quel jour (?:de la semaine )?serons-nous|quelle sera la date)\s+(?:demain|après-demain)\s*\?$/u.test(q);
+  o['neg-004'] = QV && !o['neg-003'] && /\b(?:n'est pas faux que|n'est pas fausse|n'est pas non (?:nul|nulle|vide|positif|positive|négatif|négative))\b/u.test(q);
+  o['neg-005'] = t === 'Q' && /^(?:quel|quelle|lequel|laquelle|quels|quelles)\b[^?.!]{0,80}\b(?:n'est pas|ne sont pas)\b[^?.!]{0,80}\b(?:sauf|exceptée?)(?=\s|[?.!]|$)/u.test(q);
+  o['neg-006'] = t === 'V' && /^il est (?:faux|vrai) de dire que\b[^.!?]{1,100}\b(?:ne |n')[^.!?]{1,40}\bpas\b/u.test(q);
+  o['neg-007'] = QV && /\bni\s+[\p{L} ]{1,40}\s+ni\s*[.!?]$/u.test(q);
+  o['amb-007'] = /^(?:il|elle|ils|elles|ce dernier|cette dernière)\s+(?:mesure|mesurent|habite|habitent|possède|possèdent|contient|contiennent|représente|représentent|est né|est née|sont nés|sont nées)\b/u.test(q)
+    && !/\b(?:si|lorsque|quand|dans ce cas|car|parce que)\b/u.test(q);
+  o['amb-008'] = t === 'Q' && /^(?:deux|trois) (?:réponses|propositions) sont (?:correctes|exactes|vraies)\s*[.!:]\s*(?:choisis|sélectionne|coche) (?:les deux|les trois|toutes les réponses correctes)\b/u.test(q);
+  o['amb-009'] = t === 'V' && /^(?:la proposition|l'affirmation) [ab] ou (?:la proposition|l'affirmation) [ab] est (?:vraie|fausse)\s*[.!?]?$/u.test(q) && /\ba\b/u.test(q) && /\bb\b/u.test(q);
+  // agr-009 : « quel » + nom connu non épicène, sans jamais consulter la réponse
+  var m = /^(quel|quelle|quels|quelles)\s+([\p{L}]+)(?=\s|[?!.,:]|$)/u.exec(q);
+  if (m && (t === 'Q' || t === 'S')) {
+    var n = m[2], attendu = SQLQ_MASC4_.indexOf(n) >= 0 ? 'quel' : SQLQ_FEM4_.indexOf(n) >= 0 ? 'quelle'
+      : SQLQ_MASC4_.some(function (x) { return (x === 'animal' ? 'animaux' : x + 's') === n; }) ? 'quels'
+      : SQLQ_FEM4_.some(function (x) { return x + 's' === n; }) ? 'quelles' : null;
+    o['agr-009'] = !!attendu && m[1] !== attendu;
+  }
+  return o;
+}
+SQLQ_IDS4_.forEach(function (id) {
+  SQLQ_STRUCT_[id] = function (p) { return !!sqlqNegAmb_(p)[id]; };
+  SQLQ_EXCEPTIONS_[id] = sqlqHors004_;
+});
+
 /* une question (objet de l'adaptateur) → constats ; aucune modification du texte */
 function sqlqInspecter_(p, regles) {
   var out = [], deja = {};
@@ -245,6 +301,9 @@ function sqlqInspecter_(p, regles) {
     if (r.champ !== 'structured' || r.formats.indexOf(p.type) < 0 || (SQLQ_EXCEPTIONS_[r.id] && SQLQ_EXCEPTIONS_[r.id](p, masque))) return;
     if (SQLQ_STRUCT_[r.id](p, deja)) ajout(r, 'structured', p.question);
   });
+  // agr-008 et agr-009 sur le même « quel » : même accord. Les deux constats restent (recettes des deux lots),
+  // agr-009 est marqué doublon et n'est pas compté : un seul accord à afficher.
+  if (deja['agr-008'] && deja['agr-009']) out.forEach(function (c) { if (c.id === 'agr-009') c.doublon = 'agr-008'; });
   return out;
 }
 
@@ -255,6 +314,6 @@ function sqlqObserver_(questions, d) {
     var p = sqlqAdapter_(q, d); if (!p || p.contexte !== 'connu') { hors++; return; }
     sqlqInspecter_(p, R.regles).forEach(function (c) { c.i = i; constats.push(c); });
   });
-  var compte = { info: 0, review: 0, block: 0 }; constats.forEach(function (c) { compte[c.gravite]++; });
+  var compte = { info: 0, review: 0, block: 0 }; constats.forEach(function (c) { if (!c.doublon) compte[c.gravite]++; });
   return { v: SQLQ_V_, regles: R.regles.length, refusees: R.erreurs, examinees: (questions || []).length - hors, horsPerimetre: hors, compte: compte, constats: constats.slice(0, 200), ms: Date.now() - t0 };
 }

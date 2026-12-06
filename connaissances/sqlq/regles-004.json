@@ -1,0 +1,255 @@
+[
+  {
+    "id": "neg-002",
+    "version": 2,
+    "description": "Interrogation négative de confirmation avec réponse polaire isolée",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q",
+      "S"
+    ],
+    "exceptions": [
+      "Matières hors lexique français, citations, supports, objets générés, métalangage ; aucune inférence sur une forme inconnue.",
+      "Révision : abstention supplémentaire en V/F de français et métalangage élargi."
+    ]
+  },
+  {
+    "id": "neg-003",
+    "version": 2,
+    "description": "Négation imbriquée explicite : pas non nul ou pas sans",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q",
+      "S",
+      "N"
+    ],
+    "exceptions": [
+      "Matières hors lexique français, citations, supports, objets générés, métalangage ; aucune inférence sur une forme inconnue.",
+      "Révision : abstention supplémentaire en V/F de français et métalangage élargi."
+    ]
+  },
+  {
+    "id": "amb-001",
+    "version": 2,
+    "description": "Consigne exclusivement polaire suivie d’une justification exigée",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q",
+      "S",
+      "N"
+    ],
+    "exceptions": [
+      "Matières hors lexique français, citations, supports, objets générés, métalangage ; aucune inférence sur une forme inconnue.",
+      "Révision : abstention supplémentaire en V/F de français et métalangage élargi."
+    ]
+  },
+  {
+    "id": "amb-002",
+    "version": 2,
+    "description": "Deux cardinalités de réponse explicitement incompatibles",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q",
+      "S",
+      "N"
+    ],
+    "exceptions": [
+      "Matières hors lexique français, citations, supports, objets générés, métalangage ; aucune inférence sur une forme inconnue.",
+      "Révision : abstention supplémentaire en V/F de français et métalangage élargi."
+    ]
+  },
+  {
+    "id": "amb-003",
+    "version": 2,
+    "description": "Interdiction d’arrondir suivie d’un arrondi exigé",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q",
+      "S",
+      "N"
+    ],
+    "exceptions": [
+      "Matières hors lexique français, citations, supports, objets générés, métalangage ; aucune inférence sur une forme inconnue.",
+      "Révision : abstention supplémentaire en V/F de français et métalangage élargi."
+    ]
+  },
+  {
+    "id": "amb-004",
+    "version": 2,
+    "description": "Unité interdite puis explicitement demandée",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q",
+      "S",
+      "N"
+    ],
+    "exceptions": [
+      "Matières hors lexique français, citations, supports, objets générés, métalangage ; aucune inférence sur une forme inconnue.",
+      "Révision : abstention supplémentaire en V/F de français et métalangage élargi."
+    ]
+  },
+  {
+    "id": "amb-005",
+    "version": 2,
+    "description": "Réponse exclusivement en chiffres puis exclusivement en lettres",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q",
+      "S",
+      "N"
+    ],
+    "exceptions": [
+      "Matières hors lexique français, citations, supports, objets générés, métalangage ; aucune inférence sur une forme inconnue.",
+      "Révision : abstention supplémentaire en V/F de français et métalangage élargi."
+    ]
+  },
+  {
+    "id": "amb-006",
+    "version": 2,
+    "description": "Date relative non ancrée à une date de référence",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q",
+      "S",
+      "N"
+    ],
+    "exceptions": [
+      "Matières hors lexique français, citations, supports, objets générés, métalangage ; aucune inférence sur une forme inconnue.",
+      "Révision : abstention supplémentaire en V/F de français et métalangage élargi."
+    ]
+  },
+  {
+    "id": "neg-004",
+    "version": 1,
+    "description": "Double négation fermée non couverte par lang-004",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q",
+      "V"
+    ],
+    "exceptions": [
+      "Langues, métalangage, citation, support, D/R, matière inconnue ; V/F en français."
+    ]
+  },
+  {
+    "id": "neg-005",
+    "version": 1,
+    "description": "Question négative avec exception explicite : portée à relire",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q"
+    ],
+    "exceptions": [
+      "Langues, métalangage, citation, support, D/R, matière inconnue ; V/F en français."
+    ]
+  },
+  {
+    "id": "neg-006",
+    "version": 1,
+    "description": "Vrai/faux : polarité imbriquée dans un jugement explicite",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "V"
+    ],
+    "exceptions": [
+      "Langues, métalangage, citation, support, D/R, matière inconnue ; V/F en français."
+    ]
+  },
+  {
+    "id": "neg-007",
+    "version": 1,
+    "description": "Coordination ni… ni interrompue en fin de question",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q",
+      "V"
+    ],
+    "exceptions": [
+      "Langues, métalangage, citation, support, D/R, matière inconnue ; V/F en français."
+    ]
+  },
+  {
+    "id": "amb-007",
+    "version": 1,
+    "description": "Référence pronominale initiale sans antécédent visible",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q",
+      "S",
+      "N",
+      "V"
+    ],
+    "exceptions": [
+      "Langues, métalangage, citation, support, D/R, matière inconnue ; V/F en français."
+    ]
+  },
+  {
+    "id": "amb-008",
+    "version": 1,
+    "description": "QCM à choix unique demandant explicitement plusieurs bonnes réponses",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q"
+    ],
+    "exceptions": [
+      "Langues, métalangage, citation, support, D/R, matière inconnue ; V/F en français."
+    ]
+  },
+  {
+    "id": "amb-009",
+    "version": 1,
+    "description": "Vrai/faux à disjonction entre propositions abstraites non définies",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "V"
+    ],
+    "exceptions": [
+      "Langues, métalangage, citation, support, D/R, matière inconnue ; V/F en français."
+    ]
+  },
+  {
+    "id": "agr-009",
+    "version": 1,
+    "description": "Accord direct de quel avec un nom connu non épicène, sans dépendre de la réponse",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q",
+      "S"
+    ],
+    "exceptions": [
+      "Langues, métalangage, citation, support, D/R, matière inconnue ; V/F en français."
+    ]
+  }
+]

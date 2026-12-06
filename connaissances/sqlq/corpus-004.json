@@ -1,0 +1,877 @@
+{
+  "description": "SQLQ-004 révision 1.1 : cas annotés, ids 004 seulement ; autres lots à contrôler séparément. D/R évalués après fabrication effective.",
+  "cas": [
+    {
+      "id": "neg-002-01",
+      "matiere": "sciences",
+      "ligne": "S|N’est-il pas soluble dans l’eau ?|Non|Vérifie la consigne.",
+      "attendu": [
+        "neg-002"
+      ]
+    },
+    {
+      "id": "neg-002-02",
+      "matiere": "sciences",
+      "ligne": "S|Ne peut-on pas recycler le verre ?|Oui|Vérifie la consigne.",
+      "attendu": [
+        "neg-002"
+      ]
+    },
+    {
+      "id": "neg-002-03",
+      "matiere": "sciences",
+      "ligne": "S|N’est-ce pas que la Terre tourne ?|Oui|Vérifie la consigne.",
+      "attendu": [
+        "neg-002"
+      ]
+    },
+    {
+      "id": "neg-002-04",
+      "matiere": "sciences",
+      "ligne": "S|Est-il soluble dans l’eau ?|Oui|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "neg-002-05",
+      "matiere": "sciences",
+      "ligne": "S|N’est-il pas soluble dans l’eau ?|Si, il est soluble|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "neg-002-06",
+      "matiere": "sciences",
+      "ligne": "S|Pourquoi ne peut-on pas respirer sous l’eau ?|Manque de dioxygène disponible|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "neg-003-01",
+      "matiere": "sciences",
+      "ligne": "S|Le nombre n’est-il pas positif ?|Oui|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "neg-003-02",
+      "matiere": "sciences",
+      "ligne": "S|Est-ce que ce nombre n’est pas non nul ?|Oui|Vérifie la consigne.",
+      "attendu": [
+        "neg-003"
+      ]
+    },
+    {
+      "id": "neg-003-03",
+      "matiere": "sciences",
+      "ligne": "S|Est-ce que ces ensembles ne sont pas non vides ?|Non|Vérifie la consigne.",
+      "attendu": [
+        "neg-003"
+      ]
+    },
+    {
+      "id": "neg-003-04",
+      "matiere": "sciences",
+      "ligne": "S|Est-ce que cette action n’est pas sans risque ?|Oui|Vérifie la consigne.",
+      "attendu": [
+        "neg-003"
+      ]
+    },
+    {
+      "id": "neg-003-05",
+      "matiere": "sciences",
+      "ligne": "S|Est-ce que ce nombre est non nul ?|Oui|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "neg-003-06",
+      "matiere": "sciences",
+      "ligne": "S|Est-ce que cette action est sans risque ?|Non|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "neg-003-07",
+      "matiere": "sciences",
+      "ligne": "S|Est-ce que le nombre n’est pas nul ?|Oui|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "amb-001-01",
+      "matiere": "sciences",
+      "ligne": "S|Le verre est-il recyclable ? Réponds uniquement par oui ou non. Justifie ta réponse.|Oui|Vérifie la consigne.",
+      "attendu": [
+        "amb-001"
+      ]
+    },
+    {
+      "id": "amb-001-02",
+      "matiere": "sciences",
+      "ligne": "S|Répondez seulement par vrai ou faux. Expliquez votre choix.|Vrai|Vérifie la consigne.",
+      "attendu": [
+        "amb-001"
+      ]
+    },
+    {
+      "id": "amb-001-03",
+      "matiere": "sciences",
+      "ligne": "S|Réponds seulement par oui ou non ; développe ton raisonnement.|Non|Vérifie la consigne.",
+      "attendu": [
+        "amb-001"
+      ]
+    },
+    {
+      "id": "amb-001-04",
+      "matiere": "sciences",
+      "ligne": "S|Réponds par oui ou non. Justifie ta réponse.|Oui|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "amb-001-05",
+      "matiere": "sciences",
+      "ligne": "S|Réponds uniquement par oui ou non.|Oui|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "amb-001-06",
+      "matiere": "sciences",
+      "ligne": "S|Réponds uniquement par oui ou non. Lis ensuite la correction.|Non|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "amb-002-01",
+      "matiere": "sciences",
+      "ligne": "S|Donne exactement un seul exemple. Donne obligatoirement deux exemples.|Le chat|Vérifie la consigne.",
+      "attendu": [
+        "amb-002"
+      ]
+    },
+    {
+      "id": "amb-002-02",
+      "matiere": "sciences",
+      "ligne": "S|Écris uniquement une seule réponse ; indique exactement trois réponses.|Paris|Vérifie la consigne.",
+      "attendu": [
+        "amb-002"
+      ]
+    },
+    {
+      "id": "amb-002-03",
+      "matiere": "sciences",
+      "ligne": "S|Indique exactement un seul nombre. Écris obligatoirement quatre nombres.|5|Vérifie la consigne.",
+      "attendu": [
+        "amb-002"
+      ]
+    },
+    {
+      "id": "amb-002-04",
+      "matiere": "sciences",
+      "ligne": "S|Donne un exemple. Donne deux arguments.|Le chat|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "amb-002-05",
+      "matiere": "sciences",
+      "ligne": "S|Donne exactement un seul exemple parmi ces deux exemples.|Le chat|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "amb-002-06",
+      "matiere": "sciences",
+      "ligne": "S|Donne exactement un seul nombre. Indique exactement deux chiffres qui le composent.|12|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "amb-003-01",
+      "matiere": "sciences",
+      "ligne": "S|Calcule 10 ÷ 3 sans arrondir. Arrondis le résultat au dixième.|3,3|Vérifie la consigne.",
+      "attendu": [
+        "amb-003"
+      ]
+    },
+    {
+      "id": "amb-003-02",
+      "matiere": "sciences",
+      "ligne": "S|Calcule 7 ÷ 3 sans aucun arrondi ; arrondissez à l’unité.|2|Vérifie la consigne.",
+      "attendu": [
+        "amb-003"
+      ]
+    },
+    {
+      "id": "amb-003-03",
+      "matiere": "sciences",
+      "ligne": "S|Calcule 2 ÷ 7 sans arrondir. Arrondis la réponse au centième.|0,29|Vérifie la consigne.",
+      "attendu": [
+        "amb-003"
+      ]
+    },
+    {
+      "id": "amb-003-04",
+      "matiere": "sciences",
+      "ligne": "S|Calcule sans arrondir les étapes intermédiaires. Arrondis le résultat final.|3,3|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "amb-003-05",
+      "matiere": "sciences",
+      "ligne": "S|Calcule 10 ÷ 3 sans arrondir.|10/3|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "amb-003-06",
+      "matiere": "sciences",
+      "ligne": "S|Arrondis le résultat au dixième.|3,3|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "amb-004-01",
+      "matiere": "sciences",
+      "ligne": "S|Donne la longueur sans unité. Indique obligatoirement l’unité.|5|Vérifie la consigne.",
+      "attendu": [
+        "amb-004"
+      ]
+    },
+    {
+      "id": "amb-004-02",
+      "matiere": "sciences",
+      "ligne": "S|Écris le résultat sans aucune unité ; ajoute une unité.|5|Vérifie la consigne.",
+      "attendu": [
+        "amb-004"
+      ]
+    },
+    {
+      "id": "amb-004-03",
+      "matiere": "sciences",
+      "ligne": "S|Donne la distance sans unité. Écrivez l’unité.|5|Vérifie la consigne.",
+      "attendu": [
+        "amb-004"
+      ]
+    },
+    {
+      "id": "amb-004-04",
+      "matiere": "sciences",
+      "ligne": "S|Donne le nombre sans unité dans le premier champ. Indique l’unité dans le second.|5|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "amb-004-05",
+      "matiere": "sciences",
+      "ligne": "S|Donne le résultat sans unité.|5|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "amb-004-06",
+      "matiere": "sciences",
+      "ligne": "S|Indique l’unité de la longueur.|cm|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "amb-005-01",
+      "matiere": "sciences",
+      "ligne": "S|Réponds uniquement en chiffres. Écris la réponse uniquement en lettres.|5|Vérifie la consigne.",
+      "attendu": [
+        "amb-005"
+      ]
+    },
+    {
+      "id": "amb-005-02",
+      "matiere": "sciences",
+      "ligne": "S|Répondez seulement avec des chiffres ; donnez le résultat seulement en lettres.|5|Vérifie la consigne.",
+      "attendu": [
+        "amb-005"
+      ]
+    },
+    {
+      "id": "amb-005-03",
+      "matiere": "sciences",
+      "ligne": "S|Réponds seulement en chiffres. Écris ce nombre seulement en lettres.|5|Vérifie la consigne.",
+      "attendu": [
+        "amb-005"
+      ]
+    },
+    {
+      "id": "amb-005-04",
+      "matiere": "sciences",
+      "ligne": "S|Écris le nombre en chiffres puis en lettres.|5|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "amb-005-05",
+      "matiere": "sciences",
+      "ligne": "S|Réponds uniquement en chiffres.|5|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "amb-005-06",
+      "matiere": "sciences",
+      "ligne": "S|Réponds uniquement en chiffres. Écris la réponse dans la case.|5|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "amb-006-01",
+      "matiere": "sciences",
+      "ligne": "S|Quel jour serons-nous demain ?|Lundi|Vérifie la consigne.",
+      "attendu": [
+        "amb-006"
+      ]
+    },
+    {
+      "id": "amb-006-02",
+      "matiere": "sciences",
+      "ligne": "S|Quelle sera la date après-demain ?|Le 5 mai|Vérifie la consigne.",
+      "attendu": [
+        "amb-006"
+      ]
+    },
+    {
+      "id": "amb-006-03",
+      "matiere": "sciences",
+      "ligne": "S|Quel jour de la semaine serons-nous après-demain ?|Mardi|Vérifie la consigne.",
+      "attendu": [
+        "amb-006"
+      ]
+    },
+    {
+      "id": "amb-006-04",
+      "matiere": "sciences",
+      "ligne": "S|Si nous sommes lundi, quel jour serons-nous demain ?|Mardi|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "amb-006-05",
+      "matiere": "sciences",
+      "ligne": "S|Quel jour étions-nous le 1er janvier 2024 ?|Lundi|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "amb-006-06",
+      "matiere": "sciences",
+      "ligne": "S|Quelle sera la date demain si nous sommes le 4 mai ?|Le 5 mai|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "extra-01",
+      "matiere": "sciences",
+      "ligne": "Q|N’est-elle pas visible ?|Non|Oui|Si|Vérifie la consigne.",
+      "attendu": [
+        "neg-002"
+      ]
+    },
+    {
+      "id": "extra-02",
+      "matiere": "sciences",
+      "ligne": "V|N’est-elle pas visible ?|F|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "extra-03",
+      "matiere": "anglais",
+      "ligne": "S|N’est-elle pas visible ?|Non|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "extra-04",
+      "matiere": "espagnol",
+      "ligne": "S|N’est-elle pas visible ?|Non|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "extra-07",
+      "matiere": "francais",
+      "ligne": "S|Dans « Est-ce que le nombre n’est pas non nul ? », repère la négation.|pas|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "extra-08",
+      "matiere": "anglais",
+      "ligne": "S|Réponds uniquement par oui ou non. Explique la réponse.|Oui|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "extra-11",
+      "matiere": "maths",
+      "ligne": "N|Calcule 3² − 1.|8|0|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "extra-12",
+      "matiere": "maths",
+      "ligne": "S|Donne la fraction irréductible de 4/8.|1/2|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "extra-13",
+      "matiere": "maths",
+      "ligne": "S|Calcule 5! sans arrondir. Arrondis le résultat au dixième.|120|Vérifie la consigne.",
+      "attendu": [
+        "amb-003"
+      ]
+    },
+    {
+      "id": "extra-15",
+      "matiere": "anglais",
+      "ligne": "S|Quel jour serons-nous demain ?|Lundi|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "extra-17",
+      "matiere": "francais",
+      "ligne": "S|Dans la phrase « Quel jour serons-nous demain ? », trouve le verbe.|serons|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "extra-18",
+      "matiere": "sciences",
+      "ligne": "S|Cite un animal de ton choix.|chat|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "extra-19",
+      "matiere": "sciences",
+      "ligne": "Q|Quelle affirmation n’est pas inexacte ?|La Terre tourne.|La Terre est plate.|La Terre est immobile.|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "extra-20",
+      "matiere": "sciences",
+      "ligne": "N|Combien de pattes a une araignée ?|8|0|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "extra-21",
+      "matiere": "maths",
+      "ligne": "S|Écris 12 en lettres.|douze|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "extra-22",
+      "matiere": "sciences",
+      "ligne": "V|Le Soleil est une étoile.|V|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "extra-23",
+      "matiere": "anglais",
+      "ligne": "S|Traduis « I don’t know » en français.|Je ne sais pas|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "extra-24",
+      "matiere": "espagnol",
+      "ligne": "S|¿Cómo te llamas?|Me llamo Ana|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "extra-25",
+      "matiere": "maths",
+      "ligne": "Q|Quelle est la moitié de 1 ?|0,5|1/2|2|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "gen-d",
+      "matiere": "sciences",
+      "ligne": "D|racine|organe qui ancre la plante et absorbe l’eau",
+      "attendu": []
+    },
+    {
+      "id": "gen-r",
+      "matiere": "maths",
+      "ligne": "R|multiplication|6-9|5",
+      "attendu": []
+    },
+    {
+      "id": "support-q",
+      "matiere": "sciences",
+      "ligne": "Q|N’est-elle pas visible ?|Non|Oui|Si|Vérifie la figure.|img=🌱",
+      "attendu": []
+    },
+    {
+      "id": "neg-004-r1",
+      "matiere": "sciences",
+      "ligne": "V|Il n’est pas faux que la Terre tourne.|V|Vérifie la consigne.",
+      "attendu": [
+        "neg-004"
+      ]
+    },
+    {
+      "id": "neg-004-r2",
+      "matiere": "sciences",
+      "ligne": "Q|Quelle affirmation n’est pas fausse ?|La Terre tourne.|Autre choix|Dernier choix|Vérifie la consigne.",
+      "attendu": [
+        "neg-004"
+      ]
+    },
+    {
+      "id": "neg-004-r3",
+      "matiere": "sciences",
+      "ligne": "V|Cette valeur n’est pas non positive.|F|Vérifie la consigne.",
+      "attendu": [
+        "neg-004"
+      ]
+    },
+    {
+      "id": "neg-004-r4",
+      "matiere": "sciences",
+      "ligne": "V|Il est faux que la Terre soit plate.|V|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "neg-004-r5",
+      "matiere": "sciences",
+      "ligne": "Q|Quel nombre est non nul ?|2|Autre choix|Dernier choix|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "neg-004-r6",
+      "matiere": "francais",
+      "ligne": "V|Il n’est pas faux que la Terre tourne.|V|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "neg-005-r1",
+      "matiere": "sciences",
+      "ligne": "Q|Quel nombre n’est pas premier sauf 2 ?|4|Autre choix|Dernier choix|Vérifie la consigne.",
+      "attendu": [
+        "neg-005"
+      ]
+    },
+    {
+      "id": "neg-005-r2",
+      "matiere": "sciences",
+      "ligne": "Q|Laquelle n’est pas correcte excepté la première ?|B|Autre choix|Dernier choix|Vérifie la consigne.",
+      "attendu": [
+        "neg-005"
+      ]
+    },
+    {
+      "id": "neg-005-r3",
+      "matiere": "sciences",
+      "ligne": "Q|Quels nombres ne sont pas pairs sauf 4 ?|3|Autre choix|Dernier choix|Vérifie la consigne.",
+      "attendu": [
+        "neg-005"
+      ]
+    },
+    {
+      "id": "neg-005-r4",
+      "matiere": "sciences",
+      "ligne": "Q|Quel nombre n’est pas premier ?|4|Autre choix|Dernier choix|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "neg-005-r5",
+      "matiere": "sciences",
+      "ligne": "Q|Tous sont pairs sauf lequel ?|3|Autre choix|Dernier choix|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "neg-005-r6",
+      "matiere": "francais",
+      "ligne": "Q|Dans « Quel nombre n’est pas premier sauf 2 ? », relève le verbe.|est|Autre choix|Dernier choix|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "neg-006-r1",
+      "matiere": "sciences",
+      "ligne": "V|Il est faux de dire que le cuivre ne conduit pas le courant.|V|Vérifie la consigne.",
+      "attendu": [
+        "neg-006"
+      ]
+    },
+    {
+      "id": "neg-006-r2",
+      "matiere": "sciences",
+      "ligne": "V|Il est vrai de dire que la Lune n’émet pas sa propre lumière.|V|Vérifie la consigne.",
+      "attendu": [
+        "neg-006"
+      ]
+    },
+    {
+      "id": "neg-006-r3",
+      "matiere": "sciences",
+      "ligne": "V|Il est faux de dire que les plantes ne respirent pas.|V|Vérifie la consigne.",
+      "attendu": [
+        "neg-006"
+      ]
+    },
+    {
+      "id": "neg-006-r4",
+      "matiere": "sciences",
+      "ligne": "V|Le cuivre ne conduit pas le courant.|F|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "neg-006-r5",
+      "matiere": "sciences",
+      "ligne": "V|Il est faux de dire que la Lune est une étoile.|V|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "neg-006-r6",
+      "matiere": "francais",
+      "ligne": "V|Il est faux de dire que le chat ne dort pas.|V|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "neg-007-r1",
+      "matiere": "sciences",
+      "ligne": "Q|Quel objet ne contient ni fer ni ?|bois|Autre choix|Dernier choix|Vérifie la consigne.",
+      "attendu": [
+        "neg-007"
+      ]
+    },
+    {
+      "id": "neg-007-r2",
+      "matiere": "sciences",
+      "ligne": "V|Ce mélange ne contient ni sel ni.|F|Vérifie la consigne.",
+      "attendu": [
+        "neg-007"
+      ]
+    },
+    {
+      "id": "neg-007-r3",
+      "matiere": "sciences",
+      "ligne": "Q|Quel nombre n’est ni pair ni ?|3|Autre choix|Dernier choix|Vérifie la consigne.",
+      "attendu": [
+        "neg-007"
+      ]
+    },
+    {
+      "id": "neg-007-r4",
+      "matiere": "sciences",
+      "ligne": "Q|Quel nombre n’est ni positif ni négatif ?|0|Autre choix|Dernier choix|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "neg-007-r5",
+      "matiere": "sciences",
+      "ligne": "V|Ce mélange ne contient ni sel ni sucre.|V|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "neg-007-r6",
+      "matiere": "francais",
+      "ligne": "Q|Dans « ni fer ni ? », relève la conjonction.|ni|Autre choix|Dernier choix|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "amb-007-r1",
+      "matiere": "sciences",
+      "ligne": "Q|Il mesure combien de mètres ?|3|Autre choix|Dernier choix|Vérifie la consigne.",
+      "attendu": [
+        "amb-007"
+      ]
+    },
+    {
+      "id": "amb-007-r2",
+      "matiere": "sciences",
+      "ligne": "S|Elle contient quel organe ?|le cœur|Vérifie la consigne.",
+      "attendu": [
+        "amb-007"
+      ]
+    },
+    {
+      "id": "amb-007-r3",
+      "matiere": "sciences",
+      "ligne": "V|Ce dernier représente un volcan.|V|Vérifie la consigne.",
+      "attendu": [
+        "amb-007"
+      ]
+    },
+    {
+      "id": "amb-007-r4",
+      "matiere": "sciences",
+      "ligne": "Q|Il faut combien de mètres de corde ?|3|Autre choix|Dernier choix|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "amb-007-r5",
+      "matiere": "sciences",
+      "ligne": "Q|Le rectangle mesure combien de mètres ?|3|Autre choix|Dernier choix|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "amb-007-r6",
+      "matiere": "sciences",
+      "ligne": "Q|Elle contient quel organe ?|le cœur|Autre choix|Dernier choix|Vérifie la consigne.|img=🫀",
+      "attendu": []
+    },
+    {
+      "id": "amb-008-r1",
+      "matiere": "sciences",
+      "ligne": "Q|Deux réponses sont correctes. Choisis les deux.|A|Autre choix|Dernier choix|Vérifie la consigne.",
+      "attendu": [
+        "amb-008"
+      ]
+    },
+    {
+      "id": "amb-008-r2",
+      "matiere": "sciences",
+      "ligne": "Q|Trois propositions sont exactes. Coche les trois.|A|Autre choix|Dernier choix|Vérifie la consigne.",
+      "attendu": [
+        "amb-008"
+      ]
+    },
+    {
+      "id": "amb-008-r3",
+      "matiere": "sciences",
+      "ligne": "Q|Deux propositions sont vraies : sélectionne toutes les réponses correctes.|A|Autre choix|Dernier choix|Vérifie la consigne.",
+      "attendu": [
+        "amb-008"
+      ]
+    },
+    {
+      "id": "amb-008-r4",
+      "matiere": "sciences",
+      "ligne": "Q|Cite une des planètes du système solaire.|Mars|Autre choix|Dernier choix|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "amb-008-r5",
+      "matiere": "sciences",
+      "ligne": "Q|Deux réponses sont correctes. Choisis une seule.|A|Autre choix|Dernier choix|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "amb-008-r6",
+      "matiere": "francais",
+      "ligne": "Q|Dans « Deux réponses sont correctes. Choisis les deux. », repère le verbe.|choisis|Autre choix|Dernier choix|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "amb-009-r1",
+      "matiere": "sciences",
+      "ligne": "V|La proposition A ou la proposition B est vraie.|V|Vérifie la consigne.",
+      "attendu": [
+        "amb-009"
+      ]
+    },
+    {
+      "id": "amb-009-r2",
+      "matiere": "sciences",
+      "ligne": "V|L’affirmation B ou l’affirmation A est fausse.|F|Vérifie la consigne.",
+      "attendu": [
+        "amb-009"
+      ]
+    },
+    {
+      "id": "amb-009-r3",
+      "matiere": "sciences",
+      "ligne": "V|La proposition B ou l’affirmation A est vraie.|V|Vérifie la consigne.",
+      "attendu": [
+        "amb-009"
+      ]
+    },
+    {
+      "id": "amb-009-r4",
+      "matiere": "sciences",
+      "ligne": "V|Un entier est pair ou impair.|V|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "amb-009-r5",
+      "matiere": "sciences",
+      "ligne": "V|La proposition A ou la proposition B est vraie, ou les deux.|V|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "amb-009-r6",
+      "matiere": "francais",
+      "ligne": "V|La proposition A ou la proposition B est vraie.|V|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "agr-009-r1",
+      "matiere": "sciences",
+      "ligne": "Q|Quelle animal vit dans l’océan ?|La baleine|Autre choix|Dernier choix|Vérifie la consigne.",
+      "attendu": [
+        "agr-009"
+      ]
+    },
+    {
+      "id": "agr-009-r2",
+      "matiere": "sciences",
+      "ligne": "Q|Quel planète est rouge ?|Mars|Autre choix|Dernier choix|Vérifie la consigne.",
+      "attendu": [
+        "agr-009"
+      ]
+    },
+    {
+      "id": "agr-009-r3",
+      "matiere": "sciences",
+      "ligne": "S|Quelles sommets sont nommés A et B ?|A et B|Vérifie la consigne.",
+      "attendu": [
+        "agr-009"
+      ]
+    },
+    {
+      "id": "agr-009-r4",
+      "matiere": "sciences",
+      "ligne": "Q|Quel animal vit dans l’océan ?|La baleine|Autre choix|Dernier choix|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "agr-009-r5",
+      "matiere": "sciences",
+      "ligne": "Q|Quelle élève a répondu ?|Une élève|Autre choix|Dernier choix|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "agr-009-r6",
+      "matiere": "sciences",
+      "ligne": "Q|Quelle planète est rouge ?|Mars|Autre choix|Dernier choix|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "sonde004-1",
+      "matiere": "sciences",
+      "ligne": "V|Il faut agir avant que le gel ne survienne.|V|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "sonde004-2",
+      "matiere": "sciences",
+      "ligne": "V|La plante ne pousse que si elle reçoit de la lumière.|V|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "sonde004-3",
+      "matiere": "francais",
+      "ligne": "V|Il ne mange ni viande ni poisson.|V|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "sonde004-4",
+      "matiere": "francais",
+      "ligne": "V|Il est faux de dire que le chat ne dort pas.|F|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "sonde004-5",
+      "matiere": "anglais",
+      "ligne": "Q|Quelle animal vit dans l’océan ?|La baleine|Autre choix|Dernier choix|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "sonde004-6",
+      "matiere": "sciences",
+      "ligne": "Q|Quel planète est rouge ?|La planète Mars|Autre choix|Dernier choix|Vérifie la consigne.",
+      "attendu": [
+        "agr-009"
+      ]
+    },
+    {
+      "id": "sonde004-7",
+      "matiere": "sciences",
+      "ligne": "Q|Quelle planète est rouge ?|La planète Mars|Autre choix|Dernier choix|Vérifie la consigne.",
+      "attendu": []
+    },
+    {
+      "id": "sonde004-8",
+      "matiere": "maths",
+      "ligne": "Q|Lequel n’est pas non nul ?|0|Autre choix|Dernier choix|Vérifie la consigne.",
+      "attendu": [
+        "neg-003"
+      ]
+    },
+    {
+      "id": "sonde004-9",
+      "matiere": "sciences",
+      "ligne": "V|Il mesure 3 m quand il est déplié.|V|Vérifie la consigne.",
+      "attendu": []
+    }
+  ]
+}

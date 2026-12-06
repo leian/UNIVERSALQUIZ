@@ -1,0 +1,2225 @@
+[
+  {
+    "id": "neg-002-01",
+    "question": {
+      "type": "S",
+      "question": "N’est-il pas soluble dans l’eau ?",
+      "answer": "Non",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": [
+      "neg-002"
+    ]
+  },
+  {
+    "id": "neg-002-02",
+    "question": {
+      "type": "S",
+      "question": "Ne peut-on pas recycler le verre ?",
+      "answer": "Oui",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": [
+      "neg-002"
+    ]
+  },
+  {
+    "id": "neg-002-03",
+    "question": {
+      "type": "S",
+      "question": "N’est-ce pas que la Terre tourne ?",
+      "answer": "Oui",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": [
+      "neg-002"
+    ]
+  },
+  {
+    "id": "neg-002-04",
+    "question": {
+      "type": "S",
+      "question": "Est-il soluble dans l’eau ?",
+      "answer": "Oui",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "neg-002-05",
+    "question": {
+      "type": "S",
+      "question": "N’est-il pas soluble dans l’eau ?",
+      "answer": "Si, il est soluble",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "neg-002-06",
+    "question": {
+      "type": "S",
+      "question": "Pourquoi ne peut-on pas respirer sous l’eau ?",
+      "answer": "Manque de dioxygène disponible",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "neg-003-01",
+    "question": {
+      "type": "S",
+      "question": "Le nombre n’est-il pas positif ?",
+      "answer": "Oui",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "neg-003-02",
+    "question": {
+      "type": "S",
+      "question": "Est-ce que ce nombre n’est pas non nul ?",
+      "answer": "Oui",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": [
+      "neg-003"
+    ]
+  },
+  {
+    "id": "neg-003-03",
+    "question": {
+      "type": "S",
+      "question": "Est-ce que ces ensembles ne sont pas non vides ?",
+      "answer": "Non",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": [
+      "neg-003"
+    ]
+  },
+  {
+    "id": "neg-003-04",
+    "question": {
+      "type": "S",
+      "question": "Est-ce que cette action n’est pas sans risque ?",
+      "answer": "Oui",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": [
+      "neg-003"
+    ]
+  },
+  {
+    "id": "neg-003-05",
+    "question": {
+      "type": "S",
+      "question": "Est-ce que ce nombre est non nul ?",
+      "answer": "Oui",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "neg-003-06",
+    "question": {
+      "type": "S",
+      "question": "Est-ce que cette action est sans risque ?",
+      "answer": "Non",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "neg-003-07",
+    "question": {
+      "type": "S",
+      "question": "Est-ce que le nombre n’est pas nul ?",
+      "answer": "Oui",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "amb-001-01",
+    "question": {
+      "type": "S",
+      "question": "Le verre est-il recyclable ? Réponds uniquement par oui ou non. Justifie ta réponse.",
+      "answer": "Oui",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": [
+      "amb-001"
+    ]
+  },
+  {
+    "id": "amb-001-02",
+    "question": {
+      "type": "S",
+      "question": "Répondez seulement par vrai ou faux. Expliquez votre choix.",
+      "answer": "Vrai",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": [
+      "amb-001"
+    ]
+  },
+  {
+    "id": "amb-001-03",
+    "question": {
+      "type": "S",
+      "question": "Réponds seulement par oui ou non ; développe ton raisonnement.",
+      "answer": "Non",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": [
+      "amb-001"
+    ]
+  },
+  {
+    "id": "amb-001-04",
+    "question": {
+      "type": "S",
+      "question": "Réponds par oui ou non. Justifie ta réponse.",
+      "answer": "Oui",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "amb-001-05",
+    "question": {
+      "type": "S",
+      "question": "Réponds uniquement par oui ou non.",
+      "answer": "Oui",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "amb-001-06",
+    "question": {
+      "type": "S",
+      "question": "Réponds uniquement par oui ou non. Lis ensuite la correction.",
+      "answer": "Non",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "amb-002-01",
+    "question": {
+      "type": "S",
+      "question": "Donne exactement un seul exemple. Donne obligatoirement deux exemples.",
+      "answer": "Le chat",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": [
+      "amb-002"
+    ]
+  },
+  {
+    "id": "amb-002-02",
+    "question": {
+      "type": "S",
+      "question": "Écris uniquement une seule réponse ; indique exactement trois réponses.",
+      "answer": "Paris",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": [
+      "amb-002"
+    ]
+  },
+  {
+    "id": "amb-002-03",
+    "question": {
+      "type": "S",
+      "question": "Indique exactement un seul nombre. Écris obligatoirement quatre nombres.",
+      "answer": "5",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": [
+      "amb-002"
+    ]
+  },
+  {
+    "id": "amb-002-04",
+    "question": {
+      "type": "S",
+      "question": "Donne un exemple. Donne deux arguments.",
+      "answer": "Le chat",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "amb-002-05",
+    "question": {
+      "type": "S",
+      "question": "Donne exactement un seul exemple parmi ces deux exemples.",
+      "answer": "Le chat",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "amb-002-06",
+    "question": {
+      "type": "S",
+      "question": "Donne exactement un seul nombre. Indique exactement deux chiffres qui le composent.",
+      "answer": "12",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "amb-003-01",
+    "question": {
+      "type": "S",
+      "question": "Calcule 10 ÷ 3 sans arrondir. Arrondis le résultat au dixième.",
+      "answer": "3,3",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": [
+      "amb-003"
+    ]
+  },
+  {
+    "id": "amb-003-02",
+    "question": {
+      "type": "S",
+      "question": "Calcule 7 ÷ 3 sans aucun arrondi ; arrondissez à l’unité.",
+      "answer": "2",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": [
+      "amb-003"
+    ]
+  },
+  {
+    "id": "amb-003-03",
+    "question": {
+      "type": "S",
+      "question": "Calcule 2 ÷ 7 sans arrondir. Arrondis la réponse au centième.",
+      "answer": "0,29",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": [
+      "amb-003"
+    ]
+  },
+  {
+    "id": "amb-003-04",
+    "question": {
+      "type": "S",
+      "question": "Calcule sans arrondir les étapes intermédiaires. Arrondis le résultat final.",
+      "answer": "3,3",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "amb-003-05",
+    "question": {
+      "type": "S",
+      "question": "Calcule 10 ÷ 3 sans arrondir.",
+      "answer": "10/3",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "amb-003-06",
+    "question": {
+      "type": "S",
+      "question": "Arrondis le résultat au dixième.",
+      "answer": "3,3",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "amb-004-01",
+    "question": {
+      "type": "S",
+      "question": "Donne la longueur sans unité. Indique obligatoirement l’unité.",
+      "answer": "5",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": [
+      "amb-004"
+    ]
+  },
+  {
+    "id": "amb-004-02",
+    "question": {
+      "type": "S",
+      "question": "Écris le résultat sans aucune unité ; ajoute une unité.",
+      "answer": "5",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": [
+      "amb-004"
+    ]
+  },
+  {
+    "id": "amb-004-03",
+    "question": {
+      "type": "S",
+      "question": "Donne la distance sans unité. Écrivez l’unité.",
+      "answer": "5",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": [
+      "amb-004"
+    ]
+  },
+  {
+    "id": "amb-004-04",
+    "question": {
+      "type": "S",
+      "question": "Donne le nombre sans unité dans le premier champ. Indique l’unité dans le second.",
+      "answer": "5",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "amb-004-05",
+    "question": {
+      "type": "S",
+      "question": "Donne le résultat sans unité.",
+      "answer": "5",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "amb-004-06",
+    "question": {
+      "type": "S",
+      "question": "Indique l’unité de la longueur.",
+      "answer": "cm",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "amb-005-01",
+    "question": {
+      "type": "S",
+      "question": "Réponds uniquement en chiffres. Écris la réponse uniquement en lettres.",
+      "answer": "5",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": [
+      "amb-005"
+    ]
+  },
+  {
+    "id": "amb-005-02",
+    "question": {
+      "type": "S",
+      "question": "Répondez seulement avec des chiffres ; donnez le résultat seulement en lettres.",
+      "answer": "5",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": [
+      "amb-005"
+    ]
+  },
+  {
+    "id": "amb-005-03",
+    "question": {
+      "type": "S",
+      "question": "Réponds seulement en chiffres. Écris ce nombre seulement en lettres.",
+      "answer": "5",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": [
+      "amb-005"
+    ]
+  },
+  {
+    "id": "amb-005-04",
+    "question": {
+      "type": "S",
+      "question": "Écris le nombre en chiffres puis en lettres.",
+      "answer": "5",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "amb-005-05",
+    "question": {
+      "type": "S",
+      "question": "Réponds uniquement en chiffres.",
+      "answer": "5",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "amb-005-06",
+    "question": {
+      "type": "S",
+      "question": "Réponds uniquement en chiffres. Écris la réponse dans la case.",
+      "answer": "5",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "amb-006-01",
+    "question": {
+      "type": "S",
+      "question": "Quel jour serons-nous demain ?",
+      "answer": "Lundi",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": [
+      "amb-006"
+    ]
+  },
+  {
+    "id": "amb-006-02",
+    "question": {
+      "type": "S",
+      "question": "Quelle sera la date après-demain ?",
+      "answer": "Le 5 mai",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": [
+      "amb-006"
+    ]
+  },
+  {
+    "id": "amb-006-03",
+    "question": {
+      "type": "S",
+      "question": "Quel jour de la semaine serons-nous après-demain ?",
+      "answer": "Mardi",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": [
+      "amb-006"
+    ]
+  },
+  {
+    "id": "amb-006-04",
+    "question": {
+      "type": "S",
+      "question": "Si nous sommes lundi, quel jour serons-nous demain ?",
+      "answer": "Mardi",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "amb-006-05",
+    "question": {
+      "type": "S",
+      "question": "Quel jour étions-nous le 1er janvier 2024 ?",
+      "answer": "Lundi",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "amb-006-06",
+    "question": {
+      "type": "S",
+      "question": "Quelle sera la date demain si nous sommes le 4 mai ?",
+      "answer": "Le 5 mai",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "extra-01",
+    "question": {
+      "type": "Q",
+      "question": "N’est-elle pas visible ?",
+      "answer": "Non",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne.",
+      "choices": [
+        "Non",
+        "Oui",
+        "Si"
+      ]
+    },
+    "expected": [
+      "neg-002"
+    ]
+  },
+  {
+    "id": "extra-02",
+    "question": {
+      "type": "V",
+      "question": "N’est-elle pas visible ?",
+      "answer": "Faux",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "extra-03",
+    "question": {
+      "type": "S",
+      "question": "N’est-elle pas visible ?",
+      "answer": "Non",
+      "matiere": "anglais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "extra-04",
+    "question": {
+      "type": "S",
+      "question": "N’est-elle pas visible ?",
+      "answer": "Non",
+      "matiere": "espagnol",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "extra-05",
+    "question": {
+      "type": "S",
+      "question": "N’est-elle pas visible ?",
+      "answer": "Non",
+      "matiere": "sciences",
+      "support": true,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "extra-06",
+    "question": {
+      "type": "S",
+      "question": "N’est-elle pas visible ?",
+      "answer": "Non",
+      "matiere": "sciences",
+      "support": false,
+      "genere": true,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "extra-07",
+    "question": {
+      "type": "S",
+      "question": "Dans « Est-ce que le nombre n’est pas non nul ? », repère la négation.",
+      "answer": "pas",
+      "matiere": "francais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "extra-08",
+    "question": {
+      "type": "S",
+      "question": "Réponds uniquement par oui ou non. Explique la réponse.",
+      "answer": "Oui",
+      "matiere": "anglais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "extra-09",
+    "question": {
+      "type": "S",
+      "question": "Réponds uniquement par oui ou non. Justifie ta réponse.",
+      "answer": "Oui",
+      "matiere": "sciences",
+      "support": false,
+      "genere": true,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "extra-10",
+    "question": {
+      "type": "S",
+      "question": "Réponds uniquement par oui ou non. Justifie ta réponse.",
+      "answer": "Oui",
+      "matiere": "sciences",
+      "support": true,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "extra-11",
+    "question": {
+      "type": "N",
+      "question": "Calcule 3² − 1.",
+      "answer": "8",
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "extra-12",
+    "question": {
+      "type": "S",
+      "question": "Donne la fraction irréductible de 4/8.",
+      "answer": "1/2",
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "extra-13",
+    "question": {
+      "type": "S",
+      "question": "Calcule 5! sans arrondir. Arrondis le résultat au dixième.",
+      "answer": "120",
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": [
+      "amb-003"
+    ]
+  },
+  {
+    "id": "extra-14",
+    "question": {
+      "type": "S",
+      "question": "Quel jour serons-nous demain ?",
+      "answer": "Lundi",
+      "matiere": "sciences",
+      "support": true,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "extra-15",
+    "question": {
+      "type": "S",
+      "question": "Quel jour serons-nous demain ?",
+      "answer": "Lundi",
+      "matiere": "anglais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "extra-16",
+    "question": {
+      "type": "S",
+      "question": "Quelle sera la date demain ?",
+      "answer": "5 mai",
+      "matiere": "sciences",
+      "support": false,
+      "genere": true,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "extra-17",
+    "question": {
+      "type": "S",
+      "question": "Dans la phrase « Quel jour serons-nous demain ? », trouve le verbe.",
+      "answer": "serons",
+      "matiere": "francais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "extra-18",
+    "question": {
+      "type": "S",
+      "question": "Cite un animal de ton choix.",
+      "answer": "chat",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "extra-19",
+    "question": {
+      "type": "Q",
+      "question": "Quelle affirmation n’est pas inexacte ?",
+      "answer": "La Terre tourne.",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne.",
+      "choices": [
+        "La Terre tourne.",
+        "La Terre est plate.",
+        "La Terre est immobile."
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "extra-20",
+    "question": {
+      "type": "N",
+      "question": "Combien de pattes a une araignée ?",
+      "answer": "8",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "extra-21",
+    "question": {
+      "type": "S",
+      "question": "Écris 12 en lettres.",
+      "answer": "douze",
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "extra-22",
+    "question": {
+      "type": "V",
+      "question": "Le Soleil est une étoile.",
+      "answer": "Vrai",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "extra-23",
+    "question": {
+      "type": "S",
+      "question": "Traduis « I don’t know » en français.",
+      "answer": "Je ne sais pas",
+      "matiere": "anglais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "extra-24",
+    "question": {
+      "type": "S",
+      "question": "¿Cómo te llamas?",
+      "answer": "Me llamo Ana",
+      "matiere": "espagnol",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "extra-25",
+    "question": {
+      "type": "Q",
+      "question": "Quelle est la moitié de 1 ?",
+      "answer": "0,5",
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne.",
+      "choices": [
+        "0,5",
+        "1/2",
+        "2"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "extra-26",
+    "question": {
+      "type": "S",
+      "question": "Quel jour serons-nous demain ?",
+      "answer": "Lundi",
+      "matiere": "",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "neg-004-r1",
+    "question": {
+      "type": "V",
+      "question": "Il n’est pas faux que la Terre tourne.",
+      "answer": "Vrai",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": [
+      "neg-004"
+    ]
+  },
+  {
+    "id": "neg-004-r2",
+    "question": {
+      "type": "Q",
+      "question": "Quelle affirmation n’est pas fausse ?",
+      "answer": "La Terre tourne.",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne.",
+      "choices": [
+        "La Terre tourne.",
+        "Autre choix",
+        "Dernier choix"
+      ]
+    },
+    "expected": [
+      "neg-004"
+    ]
+  },
+  {
+    "id": "neg-004-r3",
+    "question": {
+      "type": "V",
+      "question": "Cette valeur n’est pas non positive.",
+      "answer": "Faux",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": [
+      "neg-004"
+    ]
+  },
+  {
+    "id": "neg-004-r4",
+    "question": {
+      "type": "V",
+      "question": "Il est faux que la Terre soit plate.",
+      "answer": "Vrai",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "neg-004-r5",
+    "question": {
+      "type": "Q",
+      "question": "Quel nombre est non nul ?",
+      "answer": "2",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne.",
+      "choices": [
+        "2",
+        "Autre choix",
+        "Dernier choix"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "neg-004-r6",
+    "question": {
+      "type": "V",
+      "question": "Il n’est pas faux que la Terre tourne.",
+      "answer": "Vrai",
+      "matiere": "francais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "neg-005-r1",
+    "question": {
+      "type": "Q",
+      "question": "Quel nombre n’est pas premier sauf 2 ?",
+      "answer": "4",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne.",
+      "choices": [
+        "4",
+        "Autre choix",
+        "Dernier choix"
+      ]
+    },
+    "expected": [
+      "neg-005"
+    ]
+  },
+  {
+    "id": "neg-005-r2",
+    "question": {
+      "type": "Q",
+      "question": "Laquelle n’est pas correcte excepté la première ?",
+      "answer": "B",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne.",
+      "choices": [
+        "B",
+        "Autre choix",
+        "Dernier choix"
+      ]
+    },
+    "expected": [
+      "neg-005"
+    ]
+  },
+  {
+    "id": "neg-005-r3",
+    "question": {
+      "type": "Q",
+      "question": "Quels nombres ne sont pas pairs sauf 4 ?",
+      "answer": "3",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne.",
+      "choices": [
+        "3",
+        "Autre choix",
+        "Dernier choix"
+      ]
+    },
+    "expected": [
+      "neg-005"
+    ]
+  },
+  {
+    "id": "neg-005-r4",
+    "question": {
+      "type": "Q",
+      "question": "Quel nombre n’est pas premier ?",
+      "answer": "4",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne.",
+      "choices": [
+        "4",
+        "Autre choix",
+        "Dernier choix"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "neg-005-r5",
+    "question": {
+      "type": "Q",
+      "question": "Tous sont pairs sauf lequel ?",
+      "answer": "3",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne.",
+      "choices": [
+        "3",
+        "Autre choix",
+        "Dernier choix"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "neg-005-r6",
+    "question": {
+      "type": "Q",
+      "question": "Dans « Quel nombre n’est pas premier sauf 2 ? », relève le verbe.",
+      "answer": "est",
+      "matiere": "francais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne.",
+      "choices": [
+        "est",
+        "Autre choix",
+        "Dernier choix"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "neg-006-r1",
+    "question": {
+      "type": "V",
+      "question": "Il est faux de dire que le cuivre ne conduit pas le courant.",
+      "answer": "Vrai",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": [
+      "neg-006"
+    ]
+  },
+  {
+    "id": "neg-006-r2",
+    "question": {
+      "type": "V",
+      "question": "Il est vrai de dire que la Lune n’émet pas sa propre lumière.",
+      "answer": "Vrai",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": [
+      "neg-006"
+    ]
+  },
+  {
+    "id": "neg-006-r3",
+    "question": {
+      "type": "V",
+      "question": "Il est faux de dire que les plantes ne respirent pas.",
+      "answer": "Vrai",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": [
+      "neg-006"
+    ]
+  },
+  {
+    "id": "neg-006-r4",
+    "question": {
+      "type": "V",
+      "question": "Le cuivre ne conduit pas le courant.",
+      "answer": "Faux",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "neg-006-r5",
+    "question": {
+      "type": "V",
+      "question": "Il est faux de dire que la Lune est une étoile.",
+      "answer": "Vrai",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "neg-006-r6",
+    "question": {
+      "type": "V",
+      "question": "Il est faux de dire que le chat ne dort pas.",
+      "answer": "Vrai",
+      "matiere": "francais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "neg-007-r1",
+    "question": {
+      "type": "Q",
+      "question": "Quel objet ne contient ni fer ni ?",
+      "answer": "bois",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne.",
+      "choices": [
+        "bois",
+        "Autre choix",
+        "Dernier choix"
+      ]
+    },
+    "expected": [
+      "neg-007"
+    ]
+  },
+  {
+    "id": "neg-007-r2",
+    "question": {
+      "type": "V",
+      "question": "Ce mélange ne contient ni sel ni.",
+      "answer": "Faux",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": [
+      "neg-007"
+    ]
+  },
+  {
+    "id": "neg-007-r3",
+    "question": {
+      "type": "Q",
+      "question": "Quel nombre n’est ni pair ni ?",
+      "answer": "3",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne.",
+      "choices": [
+        "3",
+        "Autre choix",
+        "Dernier choix"
+      ]
+    },
+    "expected": [
+      "neg-007"
+    ]
+  },
+  {
+    "id": "neg-007-r4",
+    "question": {
+      "type": "Q",
+      "question": "Quel nombre n’est ni positif ni négatif ?",
+      "answer": "0",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne.",
+      "choices": [
+        "0",
+        "Autre choix",
+        "Dernier choix"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "neg-007-r5",
+    "question": {
+      "type": "V",
+      "question": "Ce mélange ne contient ni sel ni sucre.",
+      "answer": "Vrai",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "neg-007-r6",
+    "question": {
+      "type": "Q",
+      "question": "Dans « ni fer ni ? », relève la conjonction.",
+      "answer": "ni",
+      "matiere": "francais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne.",
+      "choices": [
+        "ni",
+        "Autre choix",
+        "Dernier choix"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "amb-007-r1",
+    "question": {
+      "type": "Q",
+      "question": "Il mesure combien de mètres ?",
+      "answer": "3",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne.",
+      "choices": [
+        "3",
+        "Autre choix",
+        "Dernier choix"
+      ]
+    },
+    "expected": [
+      "amb-007"
+    ]
+  },
+  {
+    "id": "amb-007-r2",
+    "question": {
+      "type": "S",
+      "question": "Elle contient quel organe ?",
+      "answer": "le cœur",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": [
+      "amb-007"
+    ]
+  },
+  {
+    "id": "amb-007-r3",
+    "question": {
+      "type": "V",
+      "question": "Ce dernier représente un volcan.",
+      "answer": "Vrai",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": [
+      "amb-007"
+    ]
+  },
+  {
+    "id": "amb-007-r4",
+    "question": {
+      "type": "Q",
+      "question": "Il faut combien de mètres de corde ?",
+      "answer": "3",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne.",
+      "choices": [
+        "3",
+        "Autre choix",
+        "Dernier choix"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "amb-007-r5",
+    "question": {
+      "type": "Q",
+      "question": "Le rectangle mesure combien de mètres ?",
+      "answer": "3",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne.",
+      "choices": [
+        "3",
+        "Autre choix",
+        "Dernier choix"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "amb-007-r6",
+    "question": {
+      "type": "Q",
+      "question": "Elle contient quel organe ?",
+      "answer": "le cœur",
+      "matiere": "sciences",
+      "support": true,
+      "genere": false,
+      "explanation": "Vérifie la consigne.",
+      "choices": [
+        "le cœur",
+        "Autre choix",
+        "Dernier choix"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "amb-008-r1",
+    "question": {
+      "type": "Q",
+      "question": "Deux réponses sont correctes. Choisis les deux.",
+      "answer": "A",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne.",
+      "choices": [
+        "A",
+        "Autre choix",
+        "Dernier choix"
+      ]
+    },
+    "expected": [
+      "amb-008"
+    ]
+  },
+  {
+    "id": "amb-008-r2",
+    "question": {
+      "type": "Q",
+      "question": "Trois propositions sont exactes. Coche les trois.",
+      "answer": "A",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne.",
+      "choices": [
+        "A",
+        "Autre choix",
+        "Dernier choix"
+      ]
+    },
+    "expected": [
+      "amb-008"
+    ]
+  },
+  {
+    "id": "amb-008-r3",
+    "question": {
+      "type": "Q",
+      "question": "Deux propositions sont vraies : sélectionne toutes les réponses correctes.",
+      "answer": "A",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne.",
+      "choices": [
+        "A",
+        "Autre choix",
+        "Dernier choix"
+      ]
+    },
+    "expected": [
+      "amb-008"
+    ]
+  },
+  {
+    "id": "amb-008-r4",
+    "question": {
+      "type": "Q",
+      "question": "Cite une des planètes du système solaire.",
+      "answer": "Mars",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne.",
+      "choices": [
+        "Mars",
+        "Autre choix",
+        "Dernier choix"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "amb-008-r5",
+    "question": {
+      "type": "Q",
+      "question": "Deux réponses sont correctes. Choisis une seule.",
+      "answer": "A",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne.",
+      "choices": [
+        "A",
+        "Autre choix",
+        "Dernier choix"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "amb-008-r6",
+    "question": {
+      "type": "Q",
+      "question": "Dans « Deux réponses sont correctes. Choisis les deux. », repère le verbe.",
+      "answer": "choisis",
+      "matiere": "francais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne.",
+      "choices": [
+        "choisis",
+        "Autre choix",
+        "Dernier choix"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "amb-009-r1",
+    "question": {
+      "type": "V",
+      "question": "La proposition A ou la proposition B est vraie.",
+      "answer": "Vrai",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": [
+      "amb-009"
+    ]
+  },
+  {
+    "id": "amb-009-r2",
+    "question": {
+      "type": "V",
+      "question": "L’affirmation B ou l’affirmation A est fausse.",
+      "answer": "Faux",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": [
+      "amb-009"
+    ]
+  },
+  {
+    "id": "amb-009-r3",
+    "question": {
+      "type": "V",
+      "question": "La proposition B ou l’affirmation A est vraie.",
+      "answer": "Vrai",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": [
+      "amb-009"
+    ]
+  },
+  {
+    "id": "amb-009-r4",
+    "question": {
+      "type": "V",
+      "question": "Un entier est pair ou impair.",
+      "answer": "Vrai",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "amb-009-r5",
+    "question": {
+      "type": "V",
+      "question": "La proposition A ou la proposition B est vraie, ou les deux.",
+      "answer": "Vrai",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "amb-009-r6",
+    "question": {
+      "type": "V",
+      "question": "La proposition A ou la proposition B est vraie.",
+      "answer": "Vrai",
+      "matiere": "francais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "agr-009-r1",
+    "question": {
+      "type": "Q",
+      "question": "Quelle animal vit dans l’océan ?",
+      "answer": "La baleine",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne.",
+      "choices": [
+        "La baleine",
+        "Autre choix",
+        "Dernier choix"
+      ]
+    },
+    "expected": [
+      "agr-009"
+    ]
+  },
+  {
+    "id": "agr-009-r2",
+    "question": {
+      "type": "Q",
+      "question": "Quel planète est rouge ?",
+      "answer": "Mars",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne.",
+      "choices": [
+        "Mars",
+        "Autre choix",
+        "Dernier choix"
+      ]
+    },
+    "expected": [
+      "agr-009"
+    ]
+  },
+  {
+    "id": "agr-009-r3",
+    "question": {
+      "type": "S",
+      "question": "Quelles sommets sont nommés A et B ?",
+      "answer": "A et B",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": [
+      "agr-009"
+    ]
+  },
+  {
+    "id": "agr-009-r4",
+    "question": {
+      "type": "Q",
+      "question": "Quel animal vit dans l’océan ?",
+      "answer": "La baleine",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne.",
+      "choices": [
+        "La baleine",
+        "Autre choix",
+        "Dernier choix"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "agr-009-r5",
+    "question": {
+      "type": "Q",
+      "question": "Quelle élève a répondu ?",
+      "answer": "Une élève",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne.",
+      "choices": [
+        "Une élève",
+        "Autre choix",
+        "Dernier choix"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "agr-009-r6",
+    "question": {
+      "type": "Q",
+      "question": "Quelle planète est rouge ?",
+      "answer": "Mars",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne.",
+      "choices": [
+        "Mars",
+        "Autre choix",
+        "Dernier choix"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "neg-002-langue",
+    "question": {
+      "type": "S",
+      "question": "N’est-il pas soluble dans l’eau ?",
+      "answer": "Non",
+      "matiere": "anglais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "neg-003-langue",
+    "question": {
+      "type": "S",
+      "question": "Est-ce que ce nombre n’est pas non nul ?",
+      "answer": "Oui",
+      "matiere": "anglais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "amb-001-langue",
+    "question": {
+      "type": "S",
+      "question": "Le verre est-il recyclable ? Réponds uniquement par oui ou non. Justifie ta réponse.",
+      "answer": "Oui",
+      "matiere": "anglais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "amb-002-langue",
+    "question": {
+      "type": "S",
+      "question": "Donne exactement un seul exemple. Donne obligatoirement deux exemples.",
+      "answer": "Le chat",
+      "matiere": "anglais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "amb-003-langue",
+    "question": {
+      "type": "S",
+      "question": "Calcule 10 ÷ 3 sans arrondir. Arrondis le résultat au dixième.",
+      "answer": "3,3",
+      "matiere": "anglais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "amb-004-langue",
+    "question": {
+      "type": "S",
+      "question": "Donne la longueur sans unité. Indique obligatoirement l’unité.",
+      "answer": "5",
+      "matiere": "anglais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "amb-005-langue",
+    "question": {
+      "type": "S",
+      "question": "Réponds uniquement en chiffres. Écris la réponse uniquement en lettres.",
+      "answer": "5",
+      "matiere": "anglais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "amb-006-langue",
+    "question": {
+      "type": "S",
+      "question": "Quel jour serons-nous demain ?",
+      "answer": "Lundi",
+      "matiere": "anglais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "neg-004-langue",
+    "question": {
+      "type": "V",
+      "question": "Il n’est pas faux que la Terre tourne.",
+      "answer": "Vrai",
+      "matiere": "anglais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "neg-005-langue",
+    "question": {
+      "type": "Q",
+      "question": "Quel nombre n’est pas premier sauf 2 ?",
+      "answer": "4",
+      "matiere": "anglais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne.",
+      "choices": [
+        "4",
+        "Autre choix",
+        "Dernier choix"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "neg-006-langue",
+    "question": {
+      "type": "V",
+      "question": "Il est faux de dire que le cuivre ne conduit pas le courant.",
+      "answer": "Vrai",
+      "matiere": "anglais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "neg-007-langue",
+    "question": {
+      "type": "Q",
+      "question": "Quel objet ne contient ni fer ni ?",
+      "answer": "bois",
+      "matiere": "anglais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne.",
+      "choices": [
+        "bois",
+        "Autre choix",
+        "Dernier choix"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "amb-007-langue",
+    "question": {
+      "type": "Q",
+      "question": "Il mesure combien de mètres ?",
+      "answer": "3",
+      "matiere": "anglais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne.",
+      "choices": [
+        "3",
+        "Autre choix",
+        "Dernier choix"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "amb-008-langue",
+    "question": {
+      "type": "Q",
+      "question": "Deux réponses sont correctes. Choisis les deux.",
+      "answer": "A",
+      "matiere": "anglais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne.",
+      "choices": [
+        "A",
+        "Autre choix",
+        "Dernier choix"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "amb-009-langue",
+    "question": {
+      "type": "V",
+      "question": "La proposition A ou la proposition B est vraie.",
+      "answer": "Vrai",
+      "matiere": "anglais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "agr-009-langue",
+    "question": {
+      "type": "Q",
+      "question": "Quelle animal vit dans l’océan ?",
+      "answer": "La baleine",
+      "matiere": "anglais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne.",
+      "choices": [
+        "La baleine",
+        "Autre choix",
+        "Dernier choix"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "sonde004-1",
+    "question": {
+      "type": "V",
+      "question": "Il faut agir avant que le gel ne survienne.",
+      "answer": "Vrai",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "sonde004-2",
+    "question": {
+      "type": "V",
+      "question": "La plante ne pousse que si elle reçoit de la lumière.",
+      "answer": "Vrai",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "sonde004-3",
+    "question": {
+      "type": "V",
+      "question": "Il ne mange ni viande ni poisson.",
+      "answer": "Vrai",
+      "matiere": "francais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "sonde004-4",
+    "question": {
+      "type": "V",
+      "question": "Il est faux de dire que le chat ne dort pas.",
+      "answer": "Faux",
+      "matiere": "francais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  },
+  {
+    "id": "sonde004-5",
+    "question": {
+      "type": "Q",
+      "question": "Quelle animal vit dans l’océan ?",
+      "answer": "La baleine",
+      "matiere": "anglais",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne.",
+      "choices": [
+        "La baleine",
+        "Autre choix",
+        "Dernier choix"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "sonde004-6",
+    "question": {
+      "type": "Q",
+      "question": "Quel planète est rouge ?",
+      "answer": "La planète Mars",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne.",
+      "choices": [
+        "La planète Mars",
+        "Autre choix",
+        "Dernier choix"
+      ]
+    },
+    "expected": [
+      "agr-009"
+    ]
+  },
+  {
+    "id": "sonde004-7",
+    "question": {
+      "type": "Q",
+      "question": "Quelle planète est rouge ?",
+      "answer": "La planète Mars",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne.",
+      "choices": [
+        "La planète Mars",
+        "Autre choix",
+        "Dernier choix"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "sonde004-8",
+    "question": {
+      "type": "Q",
+      "question": "Lequel n’est pas non nul ?",
+      "answer": "0",
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne.",
+      "choices": [
+        "0",
+        "Autre choix",
+        "Dernier choix"
+      ]
+    },
+    "expected": [
+      "neg-003"
+    ]
+  },
+  {
+    "id": "sonde004-9",
+    "question": {
+      "type": "V",
+      "question": "Il mesure 3 m quand il est déplié.",
+      "answer": "Vrai",
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "explanation": "Vérifie la consigne."
+    },
+    "expected": []
+  }
+]
