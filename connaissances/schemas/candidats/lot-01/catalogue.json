@@ -1,0 +1,823 @@
+[
+  {
+    "id": "adn",
+    "titre": "Les composants de l’ADN",
+    "ensemble": "lycee",
+    "matiere": "sciences",
+    "classes": [
+      "2nde",
+      "1re"
+    ],
+    "mots": [
+      "ADN",
+      "nucléotide",
+      "base azotée",
+      "complémentarité"
+    ],
+    "fichier": "adn.webp",
+    "w": 1000,
+    "h": 620,
+    "zones": [
+      {
+        "id": "desoxyribose",
+        "nom": "Le désoxyribose",
+        "definition": "Le désoxyribose est le sucre des nucléotides de l’ADN."
+      },
+      {
+        "id": "phosphate",
+        "nom": "Le phosphate",
+        "definition": "Le groupement phosphate relie deux sucres voisins le long d’un brin."
+      },
+      {
+        "id": "adenine",
+        "nom": "L’adénine",
+        "definition": "L’adénine s’apparie avec la thymine dans l’ADN."
+      },
+      {
+        "id": "thymine",
+        "nom": "La thymine",
+        "definition": "La thymine s’apparie avec l’adénine dans l’ADN."
+      },
+      {
+        "id": "guanine",
+        "nom": "La guanine",
+        "definition": "La guanine s’apparie avec la cytosine dans l’ADN."
+      },
+      {
+        "id": "cytosine",
+        "nom": "La cytosine",
+        "definition": "La cytosine s’apparie avec la guanine dans l’ADN."
+      }
+    ],
+    "credit": "Sten André, domaine public, lettres masquées et image pivotée, https://commons.wikimedia.org/wiki/File:DNA_sketch.png",
+    "source": "https://commons.wikimedia.org/wiki/File:DNA_sketch.png"
+  },
+  {
+    "id": "synapse-chimique",
+    "titre": "La synapse chimique",
+    "ensemble": "lycee",
+    "matiere": "sciences",
+    "classes": [
+      "Tle"
+    ],
+    "mots": [
+      "synapse",
+      "neurone",
+      "neurotransmetteur",
+      "message nerveux"
+    ],
+    "fichier": "synapse-chimique.webp",
+    "w": 1000,
+    "h": 730,
+    "zones": [
+      {
+        "id": "terminaison-presynaptique",
+        "nom": "La terminaison présynaptique",
+        "definition": "La terminaison présynaptique libère des neurotransmetteurs lorsque le signal nerveux y parvient."
+      },
+      {
+        "id": "vesicule-synaptique",
+        "nom": "La vésicule synaptique",
+        "definition": "La vésicule synaptique contient des molécules de neurotransmetteur."
+      },
+      {
+        "id": "fente-synaptique",
+        "nom": "La fente synaptique",
+        "definition": "La fente synaptique est l’espace que traversent les neurotransmetteurs entre les deux cellules."
+      },
+      {
+        "id": "cellule-postsynaptique",
+        "nom": "La cellule postsynaptique",
+        "definition": "La cellule postsynaptique reçoit le message grâce à ses récepteurs membranaires."
+      }
+    ],
+    "credit": "Jak, domaine public, image agrandie et recadrée, https://commons.wikimedia.org/wiki/File:Synapse_blank.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Synapse_blank.png"
+  },
+  {
+    "id": "lentille-convergente",
+    "titre": "L’image formée par une lentille convergente",
+    "ensemble": "lycee",
+    "matiere": "sciences",
+    "classes": [
+      "2nde",
+      "1re"
+    ],
+    "mots": [
+      "lentille",
+      "optique",
+      "image réelle",
+      "rayon lumineux"
+    ],
+    "fichier": "lentille-convergente.webp",
+    "w": 1000,
+    "h": 620,
+    "zones": [
+      {
+        "id": "objet",
+        "nom": "L’objet",
+        "definition": "L’objet fournit les rayons utilisés pour construire son image."
+      },
+      {
+        "id": "lentille",
+        "nom": "La lentille convergente",
+        "definition": "La lentille convergente dévie les rayons parallèles à son axe vers le foyer image."
+      },
+      {
+        "id": "axe-optique",
+        "nom": "L’axe optique",
+        "definition": "L’axe optique traverse le centre de la lentille perpendiculairement à son plan."
+      },
+      {
+        "id": "image-reelle",
+        "nom": "L’image réelle",
+        "definition": "L’image réelle se forme à l’endroit où les rayons émergents issus d’un même point se croisent."
+      }
+    ],
+    "credit": "Fffred, domaine public, textes retirés, https://commons.wikimedia.org/wiki/File:Lentille_convergente_image.svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Lentille_convergente_image.svg"
+  },
+  {
+    "id": "onde-electromagnetique",
+    "titre": "Une onde électromagnétique plane",
+    "ensemble": "lycee",
+    "matiere": "sciences",
+    "classes": [
+      "1re",
+      "Tle"
+    ],
+    "mots": [
+      "onde",
+      "champ électrique",
+      "champ magnétique",
+      "longueur d’onde"
+    ],
+    "fichier": "onde-electromagnetique.webp",
+    "w": 1000,
+    "h": 620,
+    "zones": [
+      {
+        "id": "champ-electrique",
+        "nom": "Le champ électrique",
+        "definition": "Le champ électrique oscille perpendiculairement à la direction de propagation."
+      },
+      {
+        "id": "champ-magnetique",
+        "nom": "Le champ magnétique",
+        "definition": "Le champ magnétique oscille perpendiculairement au champ électrique et à la direction de propagation."
+      },
+      {
+        "id": "longueur-onde",
+        "nom": "La longueur d’onde",
+        "definition": "La longueur d’onde sépare deux points successifs qui oscillent dans le même état le long de la propagation."
+      },
+      {
+        "id": "direction-propagation",
+        "nom": "La direction de propagation",
+        "definition": "La direction de propagation indique le sens dans lequel l’onde se déplace."
+      }
+    ],
+    "credit": "Piotr Fita, CC0 1.0, textes retirés, https://commons.wikimedia.org/wiki/File:Electromagnetic_wave_EN.svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Electromagnetic_wave_EN.svg"
+  },
+  {
+    "id": "subduction",
+    "titre": "La subduction océan-continent",
+    "ensemble": "lycee",
+    "matiere": "sciences",
+    "classes": [
+      "1re"
+    ],
+    "mots": [
+      "subduction",
+      "tectonique",
+      "convergence",
+      "fosse"
+    ],
+    "fichier": "subduction.webp",
+    "w": 1000,
+    "h": 690,
+    "zones": [
+      {
+        "id": "plaque-oceanique",
+        "nom": "La plaque océanique",
+        "definition": "La plaque océanique s’enfonce sous la plaque continentale dans cette zone de convergence."
+      },
+      {
+        "id": "plaque-continentale",
+        "nom": "La plaque continentale",
+        "definition": "La plaque continentale chevauche la plaque océanique dans cette configuration."
+      },
+      {
+        "id": "fosse",
+        "nom": "La fosse océanique",
+        "definition": "La fosse océanique marque la flexion de la plaque plongeante au voisinage de la limite des plaques."
+      },
+      {
+        "id": "volcan",
+        "nom": "L’arc volcanique",
+        "definition": "L’arc volcanique se forme sur la plaque chevauchante au-dessus de la zone de subduction."
+      }
+    ],
+    "credit": "domdomegg, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), rasterisation et recadrage, https://commons.wikimedia.org/wiki/File:Oceanic-continental_destructive_plate_boundary.svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Oceanic-continental_destructive_plate_boundary.svg"
+  },
+  {
+    "id": "arbre-probabilites",
+    "titre": "Un arbre de probabilités conditionnelles",
+    "ensemble": "lycee",
+    "matiere": "maths",
+    "classes": [
+      "1re",
+      "Tle"
+    ],
+    "mots": [
+      "arbre pondéré",
+      "probabilité conditionnelle",
+      "intersection",
+      "événement"
+    ],
+    "fichier": "arbre-probabilites.webp",
+    "w": 1000,
+    "h": 650,
+    "zones": [
+      {
+        "id": "racine",
+        "nom": "La racine",
+        "definition": "La racine représente la situation avant la première étape du tirage."
+      },
+      {
+        "id": "branche",
+        "nom": "La première branche",
+        "definition": "La première branche représente un résultat possible de la première étape."
+      },
+      {
+        "id": "noeud",
+        "nom": "Le nœud intermédiaire",
+        "definition": "Le nœud intermédiaire indique le résultat déjà obtenu et sert de départ à l’étape suivante."
+      },
+      {
+        "id": "branche-conditionnelle",
+        "nom": "La branche conditionnelle",
+        "definition": "La branche conditionnelle correspond à un résultat de la seconde étape sachant le résultat de la première."
+      },
+      {
+        "id": "feuille",
+        "nom": "La feuille",
+        "definition": "La feuille représente une issue complète dont la probabilité est le produit des probabilités du chemin qui y conduit."
+      }
+    ],
+    "credit": "Dessin original, dédié au domaine public (CC0 1.0)",
+    "source": "original"
+  },
+  {
+    "id": "chaine-energie",
+    "titre": "La chaîne d’énergie d’un ventilateur",
+    "ensemble": "lycee",
+    "matiere": "technique",
+    "classes": [
+      "1re",
+      "Tle"
+    ],
+    "mots": [
+      "STI2D",
+      "chaîne d’énergie",
+      "ventilateur",
+      "moteur"
+    ],
+    "fichier": "chaine-energie.webp",
+    "w": 1000,
+    "h": 650,
+    "zones": [
+      {
+        "id": "alimentation",
+        "nom": "L’alimentation",
+        "definition": "L’alimentation met l’énergie électrique à disposition du système."
+      },
+      {
+        "id": "distribution",
+        "nom": "La distribution",
+        "definition": "La distribution autorise ou module l’énergie électrique fournie au moteur."
+      },
+      {
+        "id": "conversion",
+        "nom": "La conversion",
+        "definition": "La conversion transforme l’énergie électrique en énergie mécanique de rotation dans le moteur."
+      },
+      {
+        "id": "transmission",
+        "nom": "La transmission",
+        "definition": "La transmission communique le mouvement du moteur à l’hélice par l’arbre."
+      },
+      {
+        "id": "action",
+        "nom": "L’action",
+        "definition": "L’action des pales met l’air en mouvement."
+      }
+    ],
+    "credit": "Dessin original, dédié au domaine public (CC0 1.0)",
+    "source": "original"
+  },
+  {
+    "id": "pictogrammes-clp",
+    "titre": "Les pictogrammes de danger chimique",
+    "ensemble": "fpt",
+    "matiere": "technique",
+    "classes": [
+      "adulte",
+      "cat-C",
+      "cat-B",
+      "cat-A"
+    ],
+    "mots": [
+      "CLP",
+      "pictogramme",
+      "prévention",
+      "risque chimique"
+    ],
+    "fichier": "pictogrammes-clp.webp",
+    "w": 1000,
+    "h": 660,
+    "zones": [
+      {
+        "id": "inflammable",
+        "nom": "Inflammable",
+        "definition": "Le symbole de la flamme apparaît notamment sur des produits susceptibles de s’enflammer facilement."
+      },
+      {
+        "id": "corrosif",
+        "nom": "Corrosif",
+        "definition": "Le symbole de corrosion indique notamment un risque de brûlures cutanées, de lésions oculaires graves ou de corrosion des métaux."
+      },
+      {
+        "id": "toxicite-aigue",
+        "nom": "Toxicité aiguë",
+        "definition": "Le crâne signale une toxicité aiguë pouvant être mortelle ou toxique après une exposition."
+      },
+      {
+        "id": "irritant",
+        "nom": "Point d’exclamation",
+        "definition": "Le point d’exclamation signale notamment un produit irritant ou nocif selon sa classification."
+      },
+      {
+        "id": "environnement",
+        "nom": "Danger aquatique",
+        "definition": "Le poisson et l’arbre signalent un danger pour le milieu aquatique."
+      },
+      {
+        "id": "gaz-pression",
+        "nom": "Gaz sous pression",
+        "definition": "La bouteille signale un gaz sous pression dont le récipient peut éclater sous l’effet de la chaleur ou, pour un gaz réfrigéré, un risque de brûlures par le froid."
+      }
+    ],
+    "credit": "Auteurs non indiqués sur Commons, domaine public, montage de six fichiers. Fiches sources : https://commons.wikimedia.org/wiki/File:GHS-pictogram-acid.svg, https://commons.wikimedia.org/wiki/File:GHS-pictogram-skull.svg, https://commons.wikimedia.org/wiki/File:GHS-pictogram-exclam.svg, https://commons.wikimedia.org/wiki/File:GHS-pictogram-pollu.svg, https://commons.wikimedia.org/wiki/File:GHS-pictogram-bottle.svg, https://commons.wikimedia.org/wiki/File:GHS-pictogram-flamme.svg",
+    "source": "https://commons.wikimedia.org/wiki/File:GHS-pictogram-flamme.svg"
+  },
+  {
+    "id": "organisation-territoriale",
+    "titre": "Collectivités, intercommunalité et État territorial",
+    "ensemble": "fpt",
+    "matiere": "droit",
+    "classes": [
+      "adulte",
+      "cat-C",
+      "cat-B",
+      "cat-A"
+    ],
+    "mots": [
+      "commune",
+      "EPCI",
+      "département",
+      "région",
+      "préfet"
+    ],
+    "fichier": "organisation-territoriale.webp",
+    "w": 1000,
+    "h": 650,
+    "zones": [
+      {
+        "id": "commune",
+        "nom": "La commune",
+        "definition": "La commune gère les affaires communales par son conseil municipal et son maire."
+      },
+      {
+        "id": "epci",
+        "nom": "L’EPCI",
+        "definition": "L’établissement public de coopération intercommunale exerce les compétences que les communes lui transfèrent ou que la loi lui attribue."
+      },
+      {
+        "id": "departement",
+        "nom": "Le département",
+        "definition": "Le département intervient notamment en matière de solidarités, de collèges et de voirie départementale."
+      },
+      {
+        "id": "region",
+        "nom": "La région",
+        "definition": "La région intervient notamment en matière de développement économique, de lycées et de transports régionaux."
+      },
+      {
+        "id": "prefecture",
+        "nom": "La préfecture",
+        "definition": "La préfecture participe à la représentation de l’État et à la mise en œuvre de ses politiques sur le territoire."
+      }
+    ],
+    "credit": "Dessin original, dédié au domaine public (CC0 1.0)",
+    "source": "original"
+  },
+  {
+    "id": "hierarchie-normes",
+    "titre": "Quatre niveaux de la hiérarchie des normes",
+    "ensemble": "fpt",
+    "matiere": "droit",
+    "classes": [
+      "adulte",
+      "cat-B",
+      "cat-A"
+    ],
+    "mots": [
+      "norme",
+      "constitution",
+      "traité",
+      "loi",
+      "règlement"
+    ],
+    "fichier": "hierarchie-normes.webp",
+    "w": 1000,
+    "h": 650,
+    "zones": [
+      {
+        "id": "constitution",
+        "nom": "La Constitution",
+        "definition": "La Constitution occupe le sommet de l’ordre juridique interne français."
+      },
+      {
+        "id": "traites",
+        "nom": "Les traités",
+        "definition": "Les traités régulièrement ratifiés ou approuvés et publiés priment sur les lois dans les conditions fixées par la Constitution."
+      },
+      {
+        "id": "lois",
+        "nom": "Les lois",
+        "definition": "Les lois fixent les règles qui relèvent du domaine législatif défini par la Constitution."
+      },
+      {
+        "id": "reglements",
+        "nom": "Les règlements",
+        "definition": "Les règlements sont des actes administratifs de portée générale qui doivent respecter les normes supérieures."
+      }
+    ],
+    "credit": "Dessin original, dédié au domaine public (CC0 1.0)",
+    "source": "original"
+  },
+  {
+    "id": "institutions-cinquieme-republique",
+    "titre": "Les institutions de la Ve République",
+    "ensemble": "fpt",
+    "matiere": "droit",
+    "classes": [
+      "adulte",
+      "cat-C",
+      "cat-B",
+      "cat-A"
+    ],
+    "mots": [
+      "Ve République",
+      "Parlement",
+      "Gouvernement",
+      "Conseil constitutionnel",
+      "Président"
+    ],
+    "fichier": "institutions-cinquieme-republique.webp",
+    "w": 1000,
+    "h": 650,
+    "zones": [
+      {
+        "id": "president",
+        "nom": "Le président",
+        "definition": "Le président de la République veille au respect de la Constitution et assure par son arbitrage le fonctionnement régulier des pouvoirs publics."
+      },
+      {
+        "id": "gouvernement",
+        "nom": "Le Gouvernement",
+        "definition": "Le Gouvernement détermine et conduit la politique de la Nation."
+      },
+      {
+        "id": "assemblee",
+        "nom": "L’Assemblée nationale",
+        "definition": "L’Assemblée nationale vote la loi avec le Sénat et peut mettre en cause la responsabilité du Gouvernement."
+      },
+      {
+        "id": "senat",
+        "nom": "Le Sénat",
+        "definition": "Le Sénat participe au vote de la loi et représente les collectivités territoriales de la République."
+      },
+      {
+        "id": "conseil-constitutionnel",
+        "nom": "Le Conseil constitutionnel",
+        "definition": "Le Conseil constitutionnel contrôle notamment la conformité des lois à la Constitution selon les procédures prévues par celle-ci."
+      }
+    ],
+    "credit": "Dessin original, dédié au domaine public (CC0 1.0)",
+    "source": "original"
+  },
+  {
+    "id": "fonction-publique",
+    "titre": "Versants et catégories de la fonction publique",
+    "ensemble": "fpt",
+    "matiere": "droit",
+    "classes": [
+      "adulte",
+      "cat-C",
+      "cat-B",
+      "cat-A"
+    ],
+    "mots": [
+      "fonction publique",
+      "versants",
+      "catégorie A",
+      "catégorie B",
+      "catégorie C"
+    ],
+    "fichier": "fonction-publique.webp",
+    "w": 1000,
+    "h": 650,
+    "zones": [
+      {
+        "id": "etat",
+        "nom": "La fonction publique d’État",
+        "definition": "La fonction publique d’État comprend notamment les agents des administrations centrales et des services déconcentrés de l’État."
+      },
+      {
+        "id": "territoriale",
+        "nom": "Le versant territorial",
+        "definition": "Le versant territorial comprend notamment les agents des collectivités territoriales et de leurs établissements publics administratifs."
+      },
+      {
+        "id": "hospitaliere",
+        "nom": "Le versant hospitalier",
+        "definition": "Le versant hospitalier comprend notamment les agents des établissements publics de santé."
+      },
+      {
+        "id": "categorie-a",
+        "nom": "La catégorie A",
+        "definition": "La catégorie A regroupe notamment des fonctions de conception, de direction ou d’expertise."
+      },
+      {
+        "id": "categorie-b",
+        "nom": "La catégorie B",
+        "definition": "La catégorie B regroupe notamment des fonctions d’application, d’encadrement intermédiaire ou de technicité."
+      },
+      {
+        "id": "categorie-c",
+        "nom": "La catégorie C",
+        "definition": "La catégorie C regroupe principalement des fonctions d’exécution administratives ou techniques."
+      }
+    ],
+    "credit": "Dessin original, dédié au domaine public (CC0 1.0)",
+    "source": "original"
+  },
+  {
+    "id": "cycle-budgetaire",
+    "titre": "Le cycle budgétaire local",
+    "ensemble": "fpt",
+    "matiere": "economie",
+    "classes": [
+      "adulte",
+      "cat-B",
+      "cat-A"
+    ],
+    "mots": [
+      "budget primitif",
+      "CFU",
+      "compte financier unique",
+      "décision modificative",
+      "exécution budgétaire"
+    ],
+    "fichier": "cycle-budgetaire.webp",
+    "w": 1000,
+    "h": 650,
+    "zones": [
+      {
+        "id": "preparation",
+        "nom": "La préparation",
+        "definition": "La préparation budgétaire chiffre les dépenses et les recettes prévisionnelles avant le vote."
+      },
+      {
+        "id": "budget-primitif",
+        "nom": "Le budget primitif",
+        "definition": "Le budget primitif prévoit les recettes et autorise les dépenses de l’exercice."
+      },
+      {
+        "id": "execution",
+        "nom": "L’exécution budgétaire",
+        "definition": "L’exécution budgétaire met en œuvre les autorisations de recettes et de dépenses pendant l’exercice."
+      },
+      {
+        "id": "decision-modificative",
+        "nom": "La décision modificative",
+        "definition": "La décision modificative ajuste les prévisions ou les crédits du budget en cours d’exercice."
+      },
+      {
+        "id": "compte-financier-unique",
+        "nom": "Le compte financier unique",
+        "definition": "Le compte financier unique retrace l’exécution budgétaire et la situation patrimoniale et financière de la collectivité."
+      }
+    ],
+    "credit": "Dessin original, dédié au domaine public (CC0 1.0)",
+    "source": "original"
+  },
+  {
+    "id": "commande-publique",
+    "titre": "Les étapes d’un marché public",
+    "ensemble": "fpt",
+    "matiere": "droit",
+    "classes": [
+      "adulte",
+      "cat-B",
+      "cat-A"
+    ],
+    "mots": [
+      "commande publique",
+      "marché public",
+      "passation",
+      "attribution",
+      "notification"
+    ],
+    "fichier": "commande-publique.webp",
+    "w": 1000,
+    "h": 650,
+    "zones": [
+      {
+        "id": "besoin",
+        "nom": "La définition du besoin",
+        "definition": "La définition du besoin précise les prestations attendues avant d’engager la consultation."
+      },
+      {
+        "id": "consultation",
+        "nom": "La consultation",
+        "definition": "La consultation organise la sollicitation des opérateurs et la remise des offres selon les règles applicables."
+      },
+      {
+        "id": "analyse",
+        "nom": "L’analyse des offres",
+        "definition": "L’analyse des offres applique les critères d’attribution prévus par les documents de la consultation."
+      },
+      {
+        "id": "attribution",
+        "nom": "L’attribution",
+        "definition": "L’attribution désigne l’offre retenue conformément aux critères applicables."
+      },
+      {
+        "id": "notification",
+        "nom": "La notification",
+        "definition": "La notification transmet le marché signé à son titulaire et correspond à sa prise d’effet."
+      },
+      {
+        "id": "execution",
+        "nom": "L’exécution",
+        "definition": "L’exécution couvre la réalisation, le suivi et le règlement des prestations selon les stipulations du marché."
+      }
+    ],
+    "credit": "Dessin original, dédié au domaine public (CC0 1.0)",
+    "source": "original"
+  },
+  {
+    "id": "urbanisme-planification",
+    "titre": "Des orientations au permis de construire",
+    "ensemble": "fpt",
+    "matiere": "droit",
+    "classes": [
+      "adulte",
+      "cat-B",
+      "cat-A"
+    ],
+    "mots": [
+      "urbanisme",
+      "SCoT",
+      "PLU",
+      "PLUi",
+      "permis de construire"
+    ],
+    "fichier": "urbanisme-planification.webp",
+    "w": 1000,
+    "h": 650,
+    "zones": [
+      {
+        "id": "scot",
+        "nom": "Le SCoT",
+        "definition": "Le schéma de cohérence territoriale fixe une stratégie d’aménagement à l’échelle de plusieurs communes ou intercommunalités."
+      },
+      {
+        "id": "plu",
+        "nom": "Le PLU ou PLUi",
+        "definition": "Le plan local d’urbanisme fixe les règles d’aménagement et d’utilisation des sols à l’échelle communale ou intercommunale."
+      },
+      {
+        "id": "zonage",
+        "nom": "Le plan de zonage",
+        "definition": "Le plan de zonage délimite les zones dans lesquelles s’appliquent les règles du plan local d’urbanisme."
+      },
+      {
+        "id": "permis",
+        "nom": "Le permis de construire",
+        "definition": "Le permis de construire autorise un projet soumis à cette formalité au regard des règles applicables."
+      }
+    ],
+    "credit": "Dessin original, dédié au domaine public (CC0 1.0)",
+    "source": "original"
+  },
+  {
+    "id": "hierarchie-prevention",
+    "titre": "Les mesures de prévention des risques",
+    "ensemble": "fpt",
+    "matiere": "technique",
+    "classes": [
+      "adulte",
+      "cat-C",
+      "cat-B",
+      "cat-A"
+    ],
+    "mots": [
+      "prévention",
+      "risque",
+      "protection collective",
+      "EPI",
+      "substitution"
+    ],
+    "fichier": "hierarchie-prevention.webp",
+    "w": 1000,
+    "h": 650,
+    "zones": [
+      {
+        "id": "suppression",
+        "nom": "La suppression du danger",
+        "definition": "La suppression du danger évite l’exposition au risque à sa source."
+      },
+      {
+        "id": "substitution",
+        "nom": "La substitution",
+        "definition": "La substitution remplace ce qui est dangereux par ce qui est moins dangereux ou sans danger."
+      },
+      {
+        "id": "collective",
+        "nom": "La protection collective",
+        "definition": "La protection collective protège les personnes exposées et doit être privilégiée sur la protection individuelle."
+      },
+      {
+        "id": "individuelle",
+        "nom": "La protection individuelle",
+        "definition": "La protection individuelle réduit l’exposition de la personne qui porte l’équipement lorsque les mesures collectives sont insuffisantes."
+      }
+    ],
+    "credit": "Dessin original, dédié au domaine public (CC0 1.0)",
+    "source": "original"
+  },
+  {
+    "id": "empire-romain-trajan",
+    "titre": "L’Empire romain sous Trajan",
+    "ensemble": "lycee",
+    "matiere": "histoire",
+    "classes": [
+      "2nde"
+    ],
+    "mots": [
+      "Rome",
+      "Trajan",
+      "Empire romain",
+      "Méditerranée",
+      "romanisation"
+    ],
+    "fichier": "empire-romain-trajan.webp",
+    "w": 1100,
+    "h": 860,
+    "zones": [
+      {
+        "id": "italie",
+        "nom": "L’Italie",
+        "definition": "L’Italie abrite Rome, capitale de l’Empire sous Trajan."
+      },
+      {
+        "id": "hispanie",
+        "nom": "L’Hispanie",
+        "definition": "L’Hispanie désigne les territoires romains de la péninsule Ibérique."
+      },
+      {
+        "id": "bretagne",
+        "nom": "La Bretagne romaine",
+        "definition": "La Bretagne romaine couvre une grande partie de l’île de Grande-Bretagne sous Trajan."
+      },
+      {
+        "id": "egypte",
+        "nom": "L’Égypte romaine",
+        "definition": "L’Égypte romaine s’organise autour du Nil et fournit du blé à Rome."
+      },
+      {
+        "id": "mediterranee",
+        "nom": "La Méditerranée",
+        "definition": "La Méditerranée relie les provinces de l’Empire et constitue un axe majeur des échanges."
+      }
+    ],
+    "credit": "Joyfulmapper, CC0 1.0, carte redimensionnée, https://commons.wikimedia.org/wiki/File:Map_of_the_Roman_Empire_during_Trajan.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Map_of_the_Roman_Empire_during_Trajan.png"
+  }
+]

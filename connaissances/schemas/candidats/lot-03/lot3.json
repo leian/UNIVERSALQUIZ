@@ -1,0 +1,740 @@
+[
+  {
+    "id": "droite-affine",
+    "titre": "Lire la représentation d’une fonction affine",
+    "matiere": "maths",
+    "classes": [
+      "3e",
+      "2nde"
+    ],
+    "mots": [
+      "fonction affine",
+      "droite",
+      "abscisse",
+      "ordonnée à l’origine"
+    ],
+    "source": "droite-affine.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz (dessin original)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "abscisses",
+        "L’axe des abscisses",
+        "On y lit les valeurs de la variable horizontale.",
+        76.0,
+        72.3077,
+        4.9
+      ],
+      [
+        "ordonnees",
+        "L’axe des ordonnées",
+        "On y lit les valeurs de la variable verticale.",
+        32.5,
+        23.3846,
+        4.5
+      ],
+      [
+        "origine",
+        "L’origine du repère",
+        "Les deux axes s’y croisent et les deux coordonnées y valent zéro.",
+        32.5,
+        72.3077,
+        4.3
+      ],
+      [
+        "ordonne-origine",
+        "L’ordonnée à l’origine",
+        "Cette valeur est l’image de zéro par la fonction représentée.",
+        32.5,
+        51.8462,
+        4.6
+      ],
+      [
+        "droite",
+        "La droite représentative",
+        "Chaque point de ce tracé a pour ordonnée l’image de son abscisse.",
+        70.6,
+        28.4615,
+        4.9
+      ]
+    ]
+  },
+  {
+    "id": "triangle-rect-angle",
+    "titre": "Les côtés d’un triangle rectangle",
+    "matiere": "maths",
+    "classes": [
+      "4e",
+      "3e",
+      "2nde"
+    ],
+    "mots": [
+      "triangle rectangle",
+      "trigonométrie",
+      "hypoténuse",
+      "sinus",
+      "cosinus"
+    ],
+    "source": "triangle-rect-angle.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz (dessin original)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "angle-droit",
+        "L’angle droit",
+        "Sa mesure est de quatre-vingt-dix degrés.",
+        29.5,
+        74.3077,
+        4.0
+      ],
+      [
+        "angle-reference",
+        "L’angle de référence",
+        "Cet angle aigu détermine quel côté est opposé et quel côté est adjacent.",
+        76.8,
+        74.4615,
+        4.3
+      ],
+      [
+        "hypotenuse",
+        "L’hypoténuse",
+        "Ce côté est opposé à l’angle droit et c’est le plus long du triangle.",
+        53.7,
+        48.0,
+        5.1
+      ],
+      [
+        "oppose",
+        "Le côté opposé",
+        "Ce côté se trouve en face de l’angle aigu marqué par l’arc.",
+        27.2,
+        43.2308,
+        4.5
+      ],
+      [
+        "adjacent",
+        "Le côté adjacent",
+        "Ce côté touche l’angle aigu marqué par l’arc et forme aussi l’angle droit.",
+        52.0,
+        77.5385,
+        5.4
+      ]
+    ]
+  },
+  {
+    "id": "refraction-interface",
+    "titre": "La réfraction à une interface plane",
+    "matiere": "sciences",
+    "classes": [
+      "2nde"
+    ],
+    "mots": [
+      "réfraction",
+      "rayon incident",
+      "rayon réfracté",
+      "normale",
+      "dioptre"
+    ],
+    "source": "refraction-interface.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz (dessin original)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "interface",
+        "L’interface",
+        "Cette surface sépare les deux milieux transparents.",
+        78.9,
+        50.0,
+        4.9
+      ],
+      [
+        "normale",
+        "La normale",
+        "Cette droite en pointillés est perpendiculaire à la surface au point d’incidence.",
+        50.0,
+        24.3077,
+        4.0
+      ],
+      [
+        "rayon-incident",
+        "Le rayon incident",
+        "Il représente la direction suivie par la lumière avant son arrivée sur l’interface.",
+        29.6,
+        28.9231,
+        4.7
+      ],
+      [
+        "incidence",
+        "Le point d’incidence",
+        "À cet endroit, le rayon incident rencontre la surface de séparation.",
+        50.0,
+        50.0,
+        3.4
+      ],
+      [
+        "rayon-refracte",
+        "Le rayon réfracté",
+        "Il représente la direction suivie par la lumière transmise dans le second milieu.",
+        57.8,
+        71.3846,
+        4.5
+      ]
+    ]
+  },
+  {
+    "id": "titrage-colorimetrique",
+    "titre": "Le montage d’un titrage colorimétrique",
+    "matiere": "sciences",
+    "classes": [
+      "1re",
+      "Tle"
+    ],
+    "mots": [
+      "titrage",
+      "équivalence",
+      "burette",
+      "solution titrante",
+      "Erlenmeyer"
+    ],
+    "source": "titrage-colorimetrique.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz (dessin original)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "support",
+        "Le support",
+        "Il maintient verticalement la burette à l’aide d’une pince.",
+        32.1,
+        43.8462,
+        3.8
+      ],
+      [
+        "burette",
+        "La burette graduée",
+        "Son échelle permet de mesurer le volume de solution délivré.",
+        56.9,
+        15.3846,
+        3.5
+      ],
+      [
+        "titrant",
+        "La solution titrante",
+        "Sa concentration connue sert à déterminer celle de la solution à doser.",
+        56.7,
+        36.4615,
+        3.4
+      ],
+      [
+        "robinet",
+        "Le robinet",
+        "Il règle l’ajout de solution titrante dans le récipient placé en dessous.",
+        56.9,
+        48.4615,
+        3.0
+      ],
+      [
+        "erlenmeyer",
+        "L’Erlenmeyer",
+        "Sa forme facilite l’agitation sans projection pendant le dosage.",
+        56.7,
+        65.0769,
+        3.4
+      ],
+      [
+        "solution-titree",
+        "La solution titrée",
+        "Elle contient l’espèce dont on cherche la quantité ou la concentration.",
+        56.6,
+        78.3077,
+        4.0
+      ]
+    ]
+  },
+  {
+    "id": "circuit-pile-resistance",
+    "titre": "Un circuit simple à résistance",
+    "matiere": "sciences",
+    "classes": [
+      "4e",
+      "3e",
+      "2nde"
+    ],
+    "mots": [
+      "circuit électrique",
+      "pile",
+      "interrupteur",
+      "résistance électrique",
+      "circuit ouvert"
+    ],
+    "source": "circuit-pile-resistance.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz (dessin original)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "pile",
+        "La pile",
+        "Elle convertit de l’énergie chimique en énergie électrique pour alimenter le circuit.",
+        20.8,
+        50.7692,
+        5.5
+      ],
+      [
+        "interrupteur",
+        "L’interrupteur ouvert",
+        "La séparation des contacts interrompt la circulation du courant dans la boucle.",
+        44.0,
+        28.1538,
+        5.3
+      ],
+      [
+        "conducteur",
+        "Le fil conducteur",
+        "Il relie électriquement les composants et forme ici une partie de la boucle.",
+        70.1,
+        50.1538,
+        4.8
+      ],
+      [
+        "resistance",
+        "La résistance",
+        "Ce dipôle dissipe sous forme de chaleur l’énergie électrique qu’il reçoit.",
+        50.1,
+        68.7692,
+        5.2
+      ]
+    ]
+  },
+  {
+    "id": "institutions-union-europeenne",
+    "titre": "Cinq institutions de l’Union européenne",
+    "matiere": "droit",
+    "classes": [
+      "adulte",
+      "cat-B",
+      "cat-A"
+    ],
+    "mots": [
+      "Union européenne",
+      "Parlement européen",
+      "Commission européenne",
+      "Conseil européen",
+      "CJUE"
+    ],
+    "source": "institutions-union-europeenne.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz (dessin original)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "parlement",
+        "Le Parlement européen",
+        "Élu au suffrage direct, il exerce les fonctions législative et budgétaire avec le Conseil de l’Union européenne.",
+        27.5,
+        35.3846,
+        5.5
+      ],
+      [
+        "conseil-ue",
+        "Le Conseil de l’Union européenne",
+        "Les ministres des États membres y négocient et adoptent les textes avec le Parlement dans la procédure ordinaire.",
+        50.0,
+        35.3846,
+        5.5
+      ],
+      [
+        "commission",
+        "La Commission européenne",
+        "Elle propose la plupart des textes législatifs de l’Union et veille à l’application des traités.",
+        72.5,
+        35.3846,
+        5.5
+      ],
+      [
+        "conseil-europeen",
+        "Le Conseil européen",
+        "Les chefs d’État ou de gouvernement y fixent les grandes orientations politiques de l’Union.",
+        27.5,
+        73.3846,
+        5.5
+      ],
+      [
+        "cour-justice",
+        "La Cour de justice de l’Union européenne",
+        "Elle assure le respect du droit de l’Union dans l’interprétation et l’application des traités.",
+        72.5,
+        73.3846,
+        5.5
+      ]
+    ]
+  },
+  {
+    "id": "mairie-organigramme-type",
+    "titre": "L’organisation type d’une mairie dotée d’une direction générale",
+    "matiere": "droit",
+    "classes": [
+      "adulte",
+      "cat-C",
+      "cat-B",
+      "cat-A"
+    ],
+    "mots": [
+      "mairie",
+      "conseil municipal",
+      "maire",
+      "adjoints",
+      "direction générale des services"
+    ],
+    "source": "mairie-organigramme-type.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz (dessin original)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "conseil",
+        "Le conseil municipal",
+        "Cette assemblée élue règle par ses délibérations les affaires de la commune.",
+        27.0,
+        24.0,
+        5.3
+      ],
+      [
+        "maire",
+        "Le maire",
+        "Élu par le conseil municipal, il exécute ses délibérations et dirige l’administration communale.",
+        50.0,
+        24.0,
+        5.3
+      ],
+      [
+        "adjoints",
+        "Les adjoints",
+        "Ils peuvent recevoir du maire des délégations pour exercer certaines fonctions municipales.",
+        68.5,
+        26.0,
+        5.3
+      ],
+      [
+        "direction",
+        "La direction générale",
+        "Elle coordonne les services municipaux sous l’autorité du maire.",
+        50.0,
+        51.5385,
+        5.3
+      ],
+      [
+        "techniques",
+        "Les services techniques",
+        "Ils assurent notamment l’entretien des bâtiments et des espaces publics selon l’organisation retenue.",
+        27.0,
+        78.6154,
+        5.3
+      ],
+      [
+        "administratifs",
+        "Les services administratifs",
+        "Ils prennent en charge des activités comme les finances, les ressources humaines ou l’accueil.",
+        73.0,
+        78.6154,
+        5.3
+      ]
+    ]
+  },
+  {
+    "id": "station-boues-activees",
+    "titre": "Le traitement des eaux usées par boues activées",
+    "matiere": "technique",
+    "classes": [
+      "adulte",
+      "cat-C",
+      "cat-B",
+      "cat-A"
+    ],
+    "mots": [
+      "assainissement",
+      "station d’épuration",
+      "dégrillage",
+      "boues activées",
+      "clarificateur"
+    ],
+    "source": "station-boues-activees.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz (dessin original)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "degrillage",
+        "Le dégrillage",
+        "Des grilles retiennent les déchets solides de grande taille à l’entrée de la station.",
+        16.0,
+        47.6923,
+        5.5
+      ],
+      [
+        "aeration",
+        "Le bassin d’aération",
+        "L’oxygène aide les micro-organismes à dégrader une partie de la pollution organique.",
+        38.5,
+        47.6923,
+        5.5
+      ],
+      [
+        "clarification",
+        "Le clarificateur",
+        "La décantation sépare l’eau épurée des boues biologiques.",
+        61.5,
+        47.6923,
+        5.5
+      ],
+      [
+        "rejet",
+        "Le rejet des eaux traitées",
+        "Après traitement, l’eau peut rejoindre le milieu récepteur selon les conditions de rejet autorisées.",
+        84.0,
+        47.6923,
+        5.5
+      ],
+      [
+        "boues",
+        "Le traitement des boues",
+        "Les boues excédentaires sont traitées selon la filière retenue par la station.",
+        61.5,
+        83.2308,
+        5.5
+      ]
+    ]
+  },
+  {
+    "id": "eclairage-public-composants",
+    "titre": "Les composants d’une installation d’éclairage public",
+    "matiere": "technique",
+    "classes": [
+      "adulte",
+      "cat-C",
+      "cat-B",
+      "cat-A"
+    ],
+    "mots": [
+      "éclairage public",
+      "luminaire",
+      "mât",
+      "massif",
+      "armoire",
+      "câble"
+    ],
+    "source": "eclairage-public-composants.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz (dessin original)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "armoire",
+        "L’armoire de commande",
+        "Elle regroupe habituellement les dispositifs de protection et de commande d’un réseau d’éclairage.",
+        20.4,
+        54.4615,
+        5.6
+      ],
+      [
+        "cable",
+        "Le câble d’alimentation",
+        "Il transporte l’énergie électrique jusqu’aux points lumineux.",
+        45.0,
+        84.9231,
+        4.8
+      ],
+      [
+        "massif",
+        "Le massif d’ancrage",
+        "Ce bloc de fondation stabilise le support et reprend les efforts transmis par le mât.",
+        77.0,
+        73.2308,
+        3.9
+      ],
+      [
+        "mat",
+        "Le mât",
+        "Il maintient le luminaire en hauteur au-dessus de la zone à éclairer.",
+        70.6,
+        47.6923,
+        5.0
+      ],
+      [
+        "luminaire",
+        "Le luminaire",
+        "Il abrite la source lumineuse et répartit la lumière vers la zone utile.",
+        59.7,
+        18.3077,
+        5.1
+      ]
+    ]
+  },
+  {
+    "id": "sauvegarde-communale-crise",
+    "titre": "Les actions communales de sauvegarde en cas de crise",
+    "matiere": "technique",
+    "classes": [
+      "adulte",
+      "cat-C",
+      "cat-B",
+      "cat-A"
+    ],
+    "mots": [
+      "plan communal de sauvegarde",
+      "maire",
+      "alerte",
+      "mise à l’abri",
+      "crise"
+    ],
+    "source": "sauvegarde-communale-crise.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz (dessin original)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "plan",
+        "Le plan communal de sauvegarde",
+        "Ce document organise à l’avance la réponse communale pour protéger et soutenir la population.",
+        50.0,
+        23.3846,
+        5.5
+      ],
+      [
+        "alerte",
+        "L’alerte de la population",
+        "Elle diffuse rapidement les informations et les consignes adaptées à la situation.",
+        16.0,
+        61.5385,
+        5.5
+      ],
+      [
+        "mobilisation",
+        "La mobilisation communale",
+        "Les équipes et les moyens prévus sont engagés selon les besoins de la situation.",
+        38.5,
+        61.5385,
+        5.5
+      ],
+      [
+        "protection",
+        "La mise à l’abri",
+        "Elle consiste à rejoindre un lieu sûr conformément aux consignes données par les autorités.",
+        61.5,
+        61.5385,
+        5.5
+      ],
+      [
+        "soutien",
+        "Le soutien à la population",
+        "Il peut comprendre l’accueil, l’hébergement temporaire et l’aide matérielle.",
+        84.0,
+        61.5385,
+        5.5
+      ]
+    ]
+  },
+  {
+    "id": "emballages-filiere-tri",
+    "titre": "Le parcours des emballages triés",
+    "matiere": "technique",
+    "classes": [
+      "adulte",
+      "cat-C",
+      "cat-B",
+      "cat-A"
+    ],
+    "mots": [
+      "déchets",
+      "emballages",
+      "collecte sélective",
+      "centre de tri",
+      "recyclage"
+    ],
+    "source": "emballages-filiere-tri.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz (dessin original)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "tri-source",
+        "Le tri à la source",
+        "Les emballages sont séparés des autres déchets conformément aux consignes locales.",
+        16.0,
+        47.6923,
+        5.8
+      ],
+      [
+        "collecte",
+        "La collecte sélective",
+        "Les emballages triés sont ramassés séparément et acheminés vers un site de regroupement ou de tri.",
+        38.5,
+        47.6923,
+        5.8
+      ],
+      [
+        "centre",
+        "Le centre de tri",
+        "Les matériaux sont séparés en flux destinés aux filières de recyclage adaptées.",
+        61.5,
+        47.6923,
+        5.8
+      ],
+      [
+        "recyclage",
+        "Le recyclage",
+        "Les matériaux récupérés sont transformés en nouvelles matières utilisables dans la fabrication.",
+        84.0,
+        47.6923,
+        5.8
+      ]
+    ]
+  }
+]
