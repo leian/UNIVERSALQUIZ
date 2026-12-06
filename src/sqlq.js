@@ -145,6 +145,78 @@ function sqlqNature_(p) {
 }
 ['nat-001', 'nat-002', 'nat-003', 'nat-004', 'nat-005', 'nat-006', 'nat-007', 'nat-008', 'nat-009', 'qst-001', 'qst-002', 'qst-003', 'qst-004', 'qst-005', 'qst-006', 'qst-007']
   .forEach(function (id) { SQLQ_STRUCT_[id] = function (p) { return !!sqlqNature_(p)[id]; }; });
+/* SQLQ-003 : accords grammaticaux ciblés (référence de A-REPRENDRE-003.md, intégrée statiquement). Lexique fermé de noms
+   scolaires (élève épicène : nombre seulement), participes listés ; un mot inconnu ne déclenche jamais rien. Le genre de
+   « quel » ne se déduit jamais d'un référent différent (« Quel animal ? — La baleine » est correct). */
+var SQLQ_NOMS3_ = {
+  m: 'organe verbe triangle côté sommet angle nombre fleuve paysage résultat segment cercle rectangle cube mot élève document exercice animal:animaux',
+  f: 'capitale planète cellule racine patte roue arête fraction figure phrase date guerre révolution réponse expérience plante étoile feuille fleur mesure unité solution question classe porte séance bataille'
+};
+var SQLQ_LEX3_ = Object.create(null);
+Object.keys(SQLQ_NOMS3_).forEach(function (g) {
+  SQLQ_NOMS3_[g].split(' ').forEach(function (x) {
+    var sp = x.split(':'), s = sp[0], pl = sp[1] || s + 's', genre = s === 'élève' ? null : g;
+    SQLQ_LEX3_[s] = { g: genre, n: 's', lemme: s }; SQLQ_LEX3_[pl] = { g: genre, n: 'p', lemme: s };
+  });
+});
+var SQLQ_COMPT3_ = { patte: 1, roue: 1, sommet: 1, 'arête': 1, angle: 1, 'côté': 1, segment: 1, triangle: 1, cellule: 1, 'étoile': 1, fleur: 1, feuille: 1, organe: 1, verbe: 1 };
+var SQLQ_PART3_ = ['terminé', 'commencé', 'achevé', 'fermé', 'ouvert', 'préparé', 'installé', 'construit', 'détruit', 'organisé', 'rangé'];
+var SQLQ_QUEL3_ = { quel: ['m', 's'], quelle: ['f', 's'], quels: ['m', 'p'], quelles: ['f', 'p'] };
+var SQLQ_DET3_ = { le: ['m', 's'], la: ['f', 's'], un: ['m', 's'], une: ['f', 's'], les: [null, 'p'], des: [null, 'p'], ces: [null, 'p'], ce: ['m', 's'], cette: ['f', 's'] };
+var SQLQ_LANG3_ = /\b(?:anglais|espagnol|allemand|italien|portugais|latin|grec|langues?|chinois|arabe|japonais|russe|fle|english|lv[12])\b/i;
+var SQLQ_META3_ = /\b(?:titre|ouvrage|roman|album|film|chanson|citation|expression|traduis|traduction|orthographe|faute|erreur|corrige|correctement|accord|grammatical|mot écrit)\b/iu;
+function sqlqN3_(s) { return String(s == null ? '' : s).normalize('NFC').trim().toLowerCase().replace(/\s+/g, ' ').replace(/[’ʼ]/g, "'"); }
+// exclusions : langues, citations et marques protégées, titres et métalangage, support, D/R, matière absente ;
+// en français, un vrai/faux peut porter volontairement sur une faute : abstention
+function sqlqHors003_(p) {
+  var q = String(p.question || '');
+  return p.genere || p.support || !p.matiere || SQLQ_LANGUES_.test(p.matiere) || SQLQ_LANG3_.test(p.matiere) || /[«»“”"`\[\]*]/.test(q) || SQLQ_META3_.test(q)
+    || (p.type === 'V' && /^fran[cç]ais$/i.test(p.matiere));
+}
+var SQLQ_MOT3_ = '([\\p{L}]+)(?= |[?.!,;:]|$)';
+var SQLQ_RE3_ = {
+  copule: new RegExp('^(quel|quelle|quels|quelles) (est|sont) (le|la|les|un|une|des|ce|cette|ces) ' + SQLQ_MOT3_, 'u'),
+  combien: /^combien de ([\p{L}]+)(?= (?:a|ont|possède|possèdent|compte|comptent|contient|contiennent|y a-t-il|faut-il|peut-on|doit-on)(?![\p{L}])|\s*\?$)/u,
+  sujet: new RegExp('^(?:pourquoi |comment )?(les|des|ces) ([\\p{L}]+) (est|a|fait)(?= |[?.!,;:]|$)', 'u'),
+  participe: new RegExp('^(?:pourquoi |comment )?(le|la|les|ce|cette|ces) ([\\p{L}]+) (est|sont) ' + SQLQ_MOT3_, 'u'),
+  quel: new RegExp('^(quel|quelle|quels|quelles) ' + SQLQ_MOT3_, 'u'),
+  rep: new RegExp('^(le|la|les|un|une|des) ' + SQLQ_MOT3_, 'u')
+};
+// une seule analyse par question (gardée sur l'objet éphémère de l'adaptateur)
+function sqlqAccords_(p) {
+  if (p._agr) return p._agr;
+  var out = p._agr = Object.create(null);
+  if (sqlqHors003_(p)) return out;
+  var q = sqlqN3_(p.question), a = sqlqN3_(p.answer), m, n, d, f;
+  if (p.type === 'Q' && (m = q.match(SQLQ_RE3_.copule)) && (n = SQLQ_LEX3_[m[4]])) {
+    f = SQLQ_QUEL3_[m[1]]; d = SQLQ_DET3_[m[3]];
+    if (n.g && (f[0] !== n.g || (d[0] && d[0] !== n.g))) out['agr-001'] = true;
+    if (f[1] !== n.n || d[1] !== n.n || (m[2] === 'est' ? 's' : 'p') !== n.n) out['agr-002'] = true;
+  }
+  if ((m = q.match(SQLQ_RE3_.combien)) && SQLQ_COMPT3_[m[1]]) out['agr-003'] = true;
+  if ((m = q.match(SQLQ_RE3_.sujet)) && (n = SQLQ_LEX3_[m[2]]) && n.n === 'p') out[{ est: 'agr-004', a: 'agr-005', fait: 'agr-006' }[m[3]]] = true;
+  if ((m = q.match(SQLQ_RE3_.participe)) && (n = SQLQ_LEX3_[m[2]]) && n.g) {
+    d = SQLQ_DET3_[m[1]];
+    if (d[1] === n.n && (!d[0] || d[0] === n.g) && (m[3] === 'est' ? 's' : 'p') === n.n) {
+      var w = m[4];
+      SQLQ_PART3_.some(function (b) {
+        if ([b, b + 'e', b + 's', b + 'es'].indexOf(w) < 0) return false;
+        if (w !== b + (n.g === 'f' ? 'e' : '') + (n.n === 'p' ? 's' : '')) out['agr-007'] = true;
+        return true;
+      });
+    }
+  }
+  var r = a.match(SQLQ_RE3_.rep);
+  if ((p.type === 'Q' || p.type === 'S') && (m = q.match(SQLQ_RE3_.quel)) && r) {
+    n = SQLQ_LEX3_[m[2]]; var rn = SQLQ_LEX3_[r[2]]; d = SQLQ_DET3_[r[1]]; f = SQLQ_QUEL3_[m[1]];
+    if (n && n.g && rn && n.lemme === rn.lemme && n.n === rn.n && d[1] === rn.n && (!d[0] || d[0] === rn.g) && (f[0] !== n.g || f[1] !== n.n)) out['agr-008'] = true;
+  }
+  return out;
+}
+['agr-001', 'agr-002', 'agr-003', 'agr-004', 'agr-005', 'agr-006', 'agr-007', 'agr-008'].forEach(function (id) {
+  SQLQ_STRUCT_[id] = function (p) { return !!sqlqAccords_(p)[id]; };
+  SQLQ_EXCEPTIONS_[id] = sqlqHors003_;
+});
 
 /* une question (objet de l'adaptateur) → constats ; aucune modification du texte */
 function sqlqInspecter_(p, regles) {

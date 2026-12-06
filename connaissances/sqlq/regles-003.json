@@ -1,0 +1,130 @@
+[
+  {
+    "id": "agr-001",
+    "version": 1,
+    "description": "Genre de quel et de l’article devant un nom scolaire de genre certain",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q"
+    ],
+    "exceptions": [
+      "Matière de langue, citation, support, question générée, métalangage ; forme inconnue ignorée."
+    ]
+  },
+  {
+    "id": "agr-002",
+    "version": 1,
+    "description": "Nombre de quel, de la copule et de l’article devant un nom connu",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q"
+    ],
+    "exceptions": [
+      "Matière de langue, citation, support, question générée, métalangage ; forme inconnue ignorée."
+    ]
+  },
+  {
+    "id": "agr-003",
+    "version": 1,
+    "description": "Combien de suivi d’un nom comptable singulier dans une construction fermée",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q",
+      "S",
+      "N",
+      "V"
+    ],
+    "exceptions": [
+      "Matière de langue, citation, support, question générée, métalangage ; forme inconnue ignorée."
+    ]
+  },
+  {
+    "id": "agr-004",
+    "version": 1,
+    "description": "Sujet pluriel simple suivi de est",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q",
+      "S",
+      "N",
+      "V"
+    ],
+    "exceptions": [
+      "Matière de langue, citation, support, question générée, métalangage ; forme inconnue ignorée."
+    ]
+  },
+  {
+    "id": "agr-005",
+    "version": 1,
+    "description": "Sujet pluriel simple suivi de a",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q",
+      "S",
+      "N",
+      "V"
+    ],
+    "exceptions": [
+      "Matière de langue, citation, support, question générée, métalangage ; forme inconnue ignorée."
+    ]
+  },
+  {
+    "id": "agr-006",
+    "version": 1,
+    "description": "Sujet pluriel simple suivi de fait",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q",
+      "S",
+      "N",
+      "V"
+    ],
+    "exceptions": [
+      "Matière de langue, citation, support, question générée, métalangage ; forme inconnue ignorée."
+    ]
+  },
+  {
+    "id": "agr-007",
+    "version": 1,
+    "description": "Accord du participe passé avec être, sujet simple et formes fermées",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q",
+      "S",
+      "N",
+      "V"
+    ],
+    "exceptions": [
+      "Matière de langue, citation, support, question générée, métalangage ; forme inconnue ignorée."
+    ]
+  },
+  {
+    "id": "agr-008",
+    "version": 1,
+    "description": "Accord de quel directement devant son nom, corroboré par le même nom en réponse",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q",
+      "S"
+    ],
+    "exceptions": [
+      "Matière de langue, citation, support, question générée, métalangage ; forme inconnue ignorée."
+    ]
+  }
+]
