@@ -24,10 +24,10 @@
     "id": "dis-001-02",
     "question": {
       "type": "Q",
-      "question": "Quelle ville est la capitale du Japon ?",
-      "answer": "Tokyo",
+      "question": "Quelle ville est la capitale du Portugal ?",
+      "answer": "Lisbonne",
       "choices": [
-        "Tokyo",
+        "Lisbonne",
         "Canada",
         "Rome"
       ],
@@ -1412,6 +1412,2098 @@
       "genere": false,
       "form": "value",
       "numeric": false
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-009-v11-001",
+    "question": {
+      "type": "Q",
+      "question": "Combien vaut le double de 6 ?",
+      "answer": "12",
+      "choices": [
+        "12",
+        "Paris",
+        "14"
+      ],
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": [
+      "dis-009"
+    ]
+  },
+  {
+    "id": "dis-009-v11-002",
+    "question": {
+      "type": "Q",
+      "question": "Quel nombre suit 8 ?",
+      "answer": "neuf",
+      "choices": [
+        "neuf",
+        "Chêne",
+        "dix"
+      ],
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": [
+      "dis-009"
+    ]
+  },
+  {
+    "id": "dis-009-v11-003",
+    "question": {
+      "type": "Q",
+      "question": "Combien font 2 + 3 ?",
+      "answer": "cinq",
+      "choices": [
+        "cinq",
+        "Girafe",
+        "six"
+      ],
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": [
+      "dis-009"
+    ]
+  },
+  {
+    "id": "dis-009-v11-004",
+    "question": {
+      "type": "Q",
+      "question": "Combien vaut 7 + 2 ?",
+      "answer": "neuf",
+      "choices": [
+        "neuf",
+        "dix",
+        "huit"
+      ],
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-009-v11-005",
+    "question": {
+      "type": "Q",
+      "question": "Combien vaut 3 + 4 ?",
+      "answer": "7",
+      "choices": [
+        "7",
+        "XYZ",
+        "8"
+      ],
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-009-v11-006",
+    "question": {
+      "type": "Q",
+      "question": "Quelle ville est en France ?",
+      "answer": "Paris",
+      "choices": [
+        "Paris",
+        "Lyon",
+        "Nice"
+      ],
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-010-v11-007",
+    "question": {
+      "type": "Q",
+      "question": "Quelle unité de masse convient ?",
+      "answer": "kg",
+      "choices": [
+        "kg",
+        "Paris",
+        "g"
+      ],
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": [
+      "dis-010"
+    ]
+  },
+  {
+    "id": "dis-010-v11-008",
+    "question": {
+      "type": "Q",
+      "question": "Quelle unité de longueur convient ?",
+      "answer": "m",
+      "choices": [
+        "m",
+        "France",
+        "cm"
+      ],
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": [
+      "dis-010"
+    ]
+  },
+  {
+    "id": "dis-010-v11-009",
+    "question": {
+      "type": "Q",
+      "question": "Quelle unité de durée convient ?",
+      "answer": "s",
+      "choices": [
+        "s",
+        "Rome",
+        "min"
+      ],
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": [
+      "dis-010"
+    ]
+  },
+  {
+    "id": "dis-010-v11-010",
+    "question": {
+      "type": "Q",
+      "question": "Quelle unité de masse convient ?",
+      "answer": "kg",
+      "choices": [
+        "kg",
+        "T",
+        "g"
+      ],
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-010-v11-011",
+    "question": {
+      "type": "Q",
+      "question": "Quelle unité de longueur convient ?",
+      "answer": "m",
+      "choices": [
+        "m",
+        "lieue",
+        "cm"
+      ],
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-010-v11-012",
+    "question": {
+      "type": "Q",
+      "question": "Quelle unité de contenance convient ?",
+      "answer": "L",
+      "choices": [
+        "L",
+        "dm³",
+        "mL"
+      ],
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-011-v11-013",
+    "question": {
+      "type": "Q",
+      "question": "Quel animal possède une trompe ?",
+      "answer": "éléphant",
+      "choices": [
+        "éléphant",
+        "",
+        "girafe"
+      ],
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": [
+      "dis-011"
+    ]
+  },
+  {
+    "id": "dis-011-v11-014",
+    "question": {
+      "type": "Q",
+      "question": "Combien vaut 4 + 3 ?",
+      "answer": "7",
+      "choices": [
+        "7",
+        " ",
+        "8"
+      ],
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": [
+      "dis-011"
+    ]
+  },
+  {
+    "id": "dis-011-v11-015",
+    "question": {
+      "type": "Q",
+      "question": "Quel pays possède cette frontière ?",
+      "answer": "France",
+      "choices": [
+        "France",
+        "\t",
+        "Italie"
+      ],
+      "matiere": "geographie",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": [
+      "dis-011"
+    ]
+  },
+  {
+    "id": "dis-011-v11-016",
+    "question": {
+      "type": "Q",
+      "question": "Quel animal possède une trompe ?",
+      "answer": "éléphant",
+      "choices": [
+        "éléphant",
+        "girafe",
+        "dauphin"
+      ],
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-011-v11-017",
+    "question": {
+      "type": "Q",
+      "question": "Quel animal possède une trompe ?",
+      "answer": "éléphant",
+      "choices": [
+        "éléphant",
+        "",
+        "girafe"
+      ],
+      "matiere": "sciences",
+      "support": true,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-011-v11-018",
+    "question": {
+      "type": "Q",
+      "question": "Quel animal possède une trompe ?",
+      "answer": "éléphant",
+      "choices": [
+        "éléphant",
+        "",
+        "girafe"
+      ],
+      "matiere": "sciences",
+      "support": false,
+      "genere": true,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-012-v11-019",
+    "question": {
+      "type": "Q",
+      "question": "Quel animal possède une trompe ?",
+      "answer": "éléphant",
+      "choices": [
+        "éléphant",
+        "Je ne sais pas",
+        "girafe"
+      ],
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": [
+      "dis-012"
+    ]
+  },
+  {
+    "id": "dis-012-v11-020",
+    "question": {
+      "type": "Q",
+      "question": "Combien vaut 3 + 4 ?",
+      "answer": "7",
+      "choices": [
+        "7",
+        "Je ne sais pas.",
+        "8"
+      ],
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": [
+      "dis-012"
+    ]
+  },
+  {
+    "id": "dis-012-v11-021",
+    "question": {
+      "type": "Q",
+      "question": "Quel pays a Rome pour capitale ?",
+      "answer": "Italie",
+      "choices": [
+        "Italie",
+        "je ne sais pas",
+        "France"
+      ],
+      "matiere": "geographie",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": [
+      "dis-012"
+    ]
+  },
+  {
+    "id": "dis-012-v11-022",
+    "question": {
+      "type": "Q",
+      "question": "What does this mean?",
+      "answer": "Oui",
+      "choices": [
+        "Oui",
+        "Je ne sais pas",
+        "Non"
+      ],
+      "matiere": "anglais",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-012-v11-023",
+    "question": {
+      "type": "Q",
+      "question": "Quel animal possède une trompe ?",
+      "answer": "éléphant",
+      "choices": [
+        "éléphant",
+        "Je ne connais pas cet animal",
+        "girafe"
+      ],
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-012-v11-024",
+    "question": {
+      "type": "Q",
+      "question": "Quel animal possède une trompe ?",
+      "answer": "éléphant",
+      "choices": [
+        "éléphant",
+        "Je ne sais pas",
+        "girafe"
+      ],
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu",
+      "declaree": "espagnol"
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-013-v11-025",
+    "question": {
+      "type": "Q",
+      "question": "Quel instrument sert à observer des objets microscopiques ?",
+      "answer": "instrument optique",
+      "choices": [
+        "instrument optique",
+        "appareil sonore",
+        "objet mécanique"
+      ],
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": [
+      "dis-013"
+    ]
+  },
+  {
+    "id": "dis-013-v11-026",
+    "question": {
+      "type": "Q",
+      "question": "Quelle région possède une façade maritime ?",
+      "answer": "région littorale",
+      "choices": [
+        "région littorale",
+        "zone montagneuse",
+        "territoire désertique"
+      ],
+      "matiere": "geographie",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": [
+      "dis-013"
+    ]
+  },
+  {
+    "id": "dis-013-v11-027",
+    "question": {
+      "type": "Q",
+      "question": "Quel événement met fin à cette guerre mondiale ?",
+      "answer": "armistice de la guerre mondiale",
+      "choices": [
+        "armistice de la guerre mondiale",
+        "signature du traité",
+        "déclaration officielle"
+      ],
+      "matiere": "histoire",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": [
+      "dis-013"
+    ]
+  },
+  {
+    "id": "dis-013-v11-028",
+    "question": {
+      "type": "Q",
+      "question": "Quel instrument sert à grossir les objets ?",
+      "answer": "instrument optique",
+      "choices": [
+        "instrument optique",
+        "instrument sonore",
+        "instrument mécanique"
+      ],
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-013-v11-029",
+    "question": {
+      "type": "Q",
+      "question": "Quel instrument sert à grossir les objets ?",
+      "answer": "loupe",
+      "choices": [
+        "loupe",
+        "microscope",
+        "jumelles"
+      ],
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-013-v11-030",
+    "question": {
+      "type": "Q",
+      "question": "Quel instrument sert à grossir les objets « proches » ?",
+      "answer": "instrument optique",
+      "choices": [
+        "instrument optique",
+        "appareil sonore",
+        "objet mécanique"
+      ],
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-014-v11-031",
+    "question": {
+      "type": "Q",
+      "question": "Complète : le dauphin est un …",
+      "answer": "mammifère",
+      "choices": [
+        "mammifère",
+        "plante",
+        "étoile"
+      ],
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": [
+      "dis-014"
+    ]
+  },
+  {
+    "id": "dis-014-v11-032",
+    "question": {
+      "type": "Q",
+      "question": "Complète : Mars est une …",
+      "answer": "planète",
+      "choices": [
+        "planète",
+        "cube",
+        "animal"
+      ],
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": [
+      "dis-014"
+    ]
+  },
+  {
+    "id": "dis-014-v11-033",
+    "question": {
+      "type": "Q",
+      "question": "Complète la phrase : une tulipe est une …",
+      "answer": "fleur",
+      "choices": [
+        "fleur",
+        "organe",
+        "insecte"
+      ],
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": [
+      "dis-014"
+    ]
+  },
+  {
+    "id": "dis-014-v11-034",
+    "question": {
+      "type": "Q",
+      "question": "Complète : le dauphin est un …",
+      "answer": "mammifère",
+      "choices": [
+        "mammifère",
+        "poisson",
+        "oiseau"
+      ],
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-014-v11-035",
+    "question": {
+      "type": "Q",
+      "question": "Complète : le dauphin est un …",
+      "answer": "mammifère",
+      "choices": [
+        "mammifère",
+        "plante",
+        "XYZ"
+      ],
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-014-v11-036",
+    "question": {
+      "type": "Q",
+      "question": "Complète : le dauphin est un …",
+      "answer": "mammifère",
+      "choices": [
+        "mammifère",
+        "plante",
+        "étoile"
+      ],
+      "matiere": "francais",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-015-v11-037",
+    "question": {
+      "type": "Q",
+      "question": "Calcule la longueur et indique l’unité.",
+      "answer": "5 cm",
+      "choices": [
+        "5 cm",
+        "4",
+        "6"
+      ],
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": [
+      "dis-015"
+    ]
+  },
+  {
+    "id": "dis-015-v11-038",
+    "question": {
+      "type": "Q",
+      "question": "Donne la masse avec son unité.",
+      "answer": "2 kg",
+      "choices": [
+        "2 kg",
+        "3",
+        "4"
+      ],
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": [
+      "dis-015"
+    ]
+  },
+  {
+    "id": "dis-015-v11-039",
+    "question": {
+      "type": "Q",
+      "question": "Calcule la durée avec l’unité.",
+      "answer": "5 min",
+      "choices": [
+        "5 min",
+        "2",
+        "3"
+      ],
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": [
+      "dis-015"
+    ]
+  },
+  {
+    "id": "dis-015-v11-040",
+    "question": {
+      "type": "Q",
+      "question": "Calcule la longueur.",
+      "answer": "5 cm",
+      "choices": [
+        "5 cm",
+        "4",
+        "6"
+      ],
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-015-v11-041",
+    "question": {
+      "type": "Q",
+      "question": "Calcule la longueur et indique l’unité.",
+      "answer": "5 cm",
+      "choices": [
+        "5 cm",
+        "4 cm",
+        "6"
+      ],
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-015-v11-042",
+    "question": {
+      "type": "Q",
+      "question": "Calcule la longueur et indique l’unité.",
+      "answer": "5 CM",
+      "choices": [
+        "5 CM",
+        "4",
+        "6"
+      ],
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-016-v11-043",
+    "question": {
+      "type": "Q",
+      "question": "Quel est le rôle du cœur ?",
+      "answer": "assurer la circulation du sang",
+      "choices": [
+        "assurer la circulation du sang",
+        "filtrer",
+        "digérer"
+      ],
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": [
+      "dis-016"
+    ]
+  },
+  {
+    "id": "dis-016-v11-044",
+    "question": {
+      "type": "Q",
+      "question": "Quel climat se caractérise par des pluies fréquentes ?",
+      "answer": "un climat humide tout au long de l’année",
+      "choices": [
+        "un climat humide tout au long de l’année",
+        "aride",
+        "polaire"
+      ],
+      "matiere": "geographie",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": [
+      "dis-013",
+      "dis-016"
+    ]
+  },
+  {
+    "id": "dis-016-v11-045",
+    "question": {
+      "type": "Q",
+      "question": "Quel événement a marqué cette période ?",
+      "answer": "la signature d’un traité de paix international",
+      "choices": [
+        "la signature d’un traité de paix international",
+        "un vote",
+        "un débat"
+      ],
+      "matiere": "histoire",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": [
+      "dis-016"
+    ]
+  },
+  {
+    "id": "dis-016-v11-046",
+    "question": {
+      "type": "Q",
+      "question": "Quel organe pompe le sang ?",
+      "answer": "cœur",
+      "choices": [
+        "cœur",
+        "foie",
+        "rein"
+      ],
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-016-v11-047",
+    "question": {
+      "type": "Q",
+      "question": "Quelle proposition est correcte ?",
+      "answer": "la circulation du sang",
+      "choices": [
+        "la circulation du sang",
+        "la respiration pulmonaire",
+        "la digestion des aliments"
+      ],
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-016-v11-048",
+    "question": {
+      "type": "Q",
+      "question": "Quel est le rôle du cœur ?",
+      "answer": "assurer la circulation du sang",
+      "choices": [
+        "assurer la circulation du sang",
+        "filtrer",
+        "digérer"
+      ],
+      "matiere": "sciences",
+      "support": true,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-017-v11-049",
+    "question": {
+      "type": "Q",
+      "question": "Quel phénomène explique le déplacement de l’eau ?",
+      "answer": "PRESSION HYDROSTATIQUE",
+      "choices": [
+        "PRESSION HYDROSTATIQUE",
+        "traction mécanique",
+        "force magnétique"
+      ],
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": [
+      "dis-017"
+    ]
+  },
+  {
+    "id": "dis-017-v11-050",
+    "question": {
+      "type": "Q",
+      "question": "Quel climat caractérise la région ?",
+      "answer": "CLIMAT OCÉANIQUE",
+      "choices": [
+        "CLIMAT OCÉANIQUE",
+        "climat tropical",
+        "climat polaire"
+      ],
+      "matiere": "geographie",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": [
+      "dis-017"
+    ]
+  },
+  {
+    "id": "dis-017-v11-051",
+    "question": {
+      "type": "Q",
+      "question": "Quel régime est décrit ?",
+      "answer": "MONARCHIE ABSOLUE",
+      "choices": [
+        "MONARCHIE ABSOLUE",
+        "république fédérale",
+        "démocratie directe"
+      ],
+      "matiere": "histoire",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": [
+      "dis-017"
+    ]
+  },
+  {
+    "id": "dis-017-v11-052",
+    "question": {
+      "type": "Q",
+      "question": "Quelle molécule transporte l’information ?",
+      "answer": "ADN",
+      "choices": [
+        "ADN",
+        "arn",
+        "atp"
+      ],
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-017-v11-053",
+    "question": {
+      "type": "Q",
+      "question": "Quel phénomène est décrit ?",
+      "answer": "PRESSION HYDROSTATIQUE",
+      "choices": [
+        "PRESSION HYDROSTATIQUE",
+        "TRACTION MÉCANIQUE",
+        "FORCE MAGNÉTIQUE"
+      ],
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-017-v11-054",
+    "question": {
+      "type": "Q",
+      "question": "Quel territoire est indiqué ?",
+      "answer": "NOUVELLE ZÉLANDE",
+      "choices": [
+        "NOUVELLE ZÉLANDE",
+        "Australie",
+        "Japon"
+      ],
+      "matiere": "geographie",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-018-v11-055",
+    "question": {
+      "type": "Q",
+      "question": "Quelle masse correspond à la pesée ?",
+      "answer": "1 kg",
+      "choices": [
+        "1 kg",
+        "1000 g",
+        "2 kg"
+      ],
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": [
+      "dis-018"
+    ]
+  },
+  {
+    "id": "dis-018-v11-056",
+    "question": {
+      "type": "Q",
+      "question": "Quelle longueur correspond à la mesure ?",
+      "answer": "1 m",
+      "choices": [
+        "1 m",
+        "100 cm",
+        "2 m"
+      ],
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": [
+      "dis-018"
+    ]
+  },
+  {
+    "id": "dis-018-v11-057",
+    "question": {
+      "type": "Q",
+      "question": "Quelle contenance correspond à la mesure ?",
+      "answer": "1 L",
+      "choices": [
+        "1 L",
+        "1 dm³",
+        "2 L"
+      ],
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": [
+      "dis-018"
+    ]
+  },
+  {
+    "id": "dis-018-v11-058",
+    "question": {
+      "type": "Q",
+      "question": "Quelle masse correspond à la mesure en kg ?",
+      "answer": "1 kg",
+      "choices": [
+        "1 kg",
+        "1000 g",
+        "2 kg"
+      ],
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-018-v11-059",
+    "question": {
+      "type": "Q",
+      "question": "Quelle longueur correspond à la mesure ?",
+      "answer": "1 m",
+      "choices": [
+        "1 m",
+        "100 cm²",
+        "2 m"
+      ],
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-018-v11-060",
+    "question": {
+      "type": "Q",
+      "question": "Quelle masse correspond à la mesure ?",
+      "answer": "1 kg",
+      "choices": [
+        "1 kg",
+        "1000 G",
+        "2 kg"
+      ],
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-018-v11-061",
+    "question": {
+      "type": "Q",
+      "question": "Quelle masse correspond à la mesure ?",
+      "answer": "2 kg",
+      "choices": [
+        "2 kg",
+        "1 kg",
+        "1000 g"
+      ],
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": [
+      "dis-018"
+    ]
+  },
+  {
+    "id": "dis-018-v11-062",
+    "question": {
+      "type": "Q",
+      "question": "Quelle durée correspond à la mesure ?",
+      "answer": "1 h",
+      "choices": [
+        "1 h",
+        "60 min",
+        "30 min"
+      ],
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": [
+      "dis-018"
+    ]
+  },
+  {
+    "id": "dis-018-v11-063",
+    "question": {
+      "type": "Q",
+      "question": "Quelle aire correspond à la mesure ?",
+      "answer": "1 m²",
+      "choices": [
+        "1 m²",
+        "10000 cm²",
+        "2 m²"
+      ],
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": [
+      "dis-018"
+    ]
+  },
+  {
+    "id": "dis-019-v11-064",
+    "question": {
+      "type": "Q",
+      "question": "Quelle cellule du sang transporte le dioxygène ?",
+      "answer": "hématie",
+      "choices": [
+        "hématie",
+        "globule rouge",
+        "leucocyte"
+      ],
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": [
+      "dis-019"
+    ]
+  },
+  {
+    "id": "dis-019-v11-065",
+    "question": {
+      "type": "Q",
+      "question": "Quelle cellule du sang participe à la défense ?",
+      "answer": "leucocyte",
+      "choices": [
+        "leucocyte",
+        "globule blanc",
+        "hématie"
+      ],
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": [
+      "dis-019"
+    ]
+  },
+  {
+    "id": "dis-019-v11-066",
+    "question": {
+      "type": "Q",
+      "question": "Quelle cellule du sang participe à la défense ?",
+      "answer": "leucocyte",
+      "choices": [
+        "leucocyte",
+        "hématie",
+        "globule rouge"
+      ],
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": [
+      "dis-019"
+    ]
+  },
+  {
+    "id": "dis-019-v11-067",
+    "question": {
+      "type": "Q",
+      "question": "Quelle cellule du sang transporte le dioxygène ?",
+      "answer": "hématie",
+      "choices": [
+        "hématie",
+        "globule blanc",
+        "leucocyte"
+      ],
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": [
+      "dis-019"
+    ]
+  },
+  {
+    "id": "dis-019-v11-068",
+    "question": {
+      "type": "Q",
+      "question": "Quelle cellule du sang transporte le dioxygène ?",
+      "answer": "hématie",
+      "choices": [
+        "hématie",
+        "leucocyte",
+        "plaquette sanguine"
+      ],
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-019-v11-069",
+    "question": {
+      "type": "Q",
+      "question": "Quelle cellule transporte le dioxygène ?",
+      "answer": "hématie",
+      "choices": [
+        "hématie",
+        "globule rouge",
+        "leucocyte"
+      ],
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-019-v11-070",
+    "question": {
+      "type": "Q",
+      "question": "Quelle cellule du sang transporte le dioxygène ?",
+      "answer": "hématie",
+      "choices": [
+        "hématie",
+        "globule rouge",
+        "leucocyte"
+      ],
+      "matiere": "sciences",
+      "support": true,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-020-v11-071",
+    "question": {
+      "type": "Q",
+      "question": "Combien vaut le double de 3 ?",
+      "answer": "6",
+      "choices": [
+        "6",
+        "1/2",
+        "0,5",
+        "impossible"
+      ],
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": [
+      "dis-020"
+    ]
+  },
+  {
+    "id": "dis-020-v11-072",
+    "question": {
+      "type": "Q",
+      "question": "Combien font 3 + 4 ?",
+      "answer": "7",
+      "choices": [
+        "7",
+        "25 %",
+        "1/4",
+        "impossible"
+      ],
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": [
+      "dis-020"
+    ]
+  },
+  {
+    "id": "dis-020-v11-073",
+    "question": {
+      "type": "Q",
+      "question": "Quel nombre suit 3 ?",
+      "answer": "4",
+      "choices": [
+        "4",
+        "2/4",
+        "50 %",
+        "impossible"
+      ],
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": [
+      "dis-020"
+    ]
+  },
+  {
+    "id": "dis-020-v11-074",
+    "question": {
+      "type": "Q",
+      "question": "Combien vaut 3 + 4 ?",
+      "answer": "7",
+      "choices": [
+        "7",
+        "1/2",
+        "0,5",
+        "8"
+      ],
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": true,
+      "contexte": "connu"
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-020-v11-075",
+    "question": {
+      "type": "Q",
+      "question": "Combien vaut 3 + 4 ?",
+      "answer": "7",
+      "choices": [
+        "7",
+        "1/2",
+        "0,6",
+        "impossible"
+      ],
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-020-v11-076",
+    "question": {
+      "type": "Q",
+      "question": "Combien vaut 3 + 4 ?",
+      "answer": "7",
+      "choices": [
+        "7",
+        "1/2",
+        "0,5",
+        "impossible"
+      ],
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "form": "imposee",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-021-v11-077",
+    "question": {
+      "type": "Q",
+      "question": "Quel organe du corps humain pompe le sang ?",
+      "answer": "cœur",
+      "choices": [
+        "cœur",
+        "mitochondrie",
+        "foie"
+      ],
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": [
+      "dis-021"
+    ]
+  },
+  {
+    "id": "dis-021-v11-078",
+    "question": {
+      "type": "Q",
+      "question": "Quel organe humain participe à la digestion ?",
+      "answer": "estomac",
+      "choices": [
+        "estomac",
+        "ribosome",
+        "rein"
+      ],
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": [
+      "dis-021"
+    ]
+  },
+  {
+    "id": "dis-021-v11-079",
+    "question": {
+      "type": "Q",
+      "question": "Quel organe du corps humain filtre le sang ?",
+      "answer": "rein",
+      "choices": [
+        "rein",
+        "chloroplaste",
+        "poumon"
+      ],
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": [
+      "dis-021"
+    ]
+  },
+  {
+    "id": "dis-021-v11-080",
+    "question": {
+      "type": "Q",
+      "question": "Quel organe du corps humain pompe le sang ?",
+      "answer": "cœur",
+      "choices": [
+        "cœur",
+        "foie",
+        "rein"
+      ],
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-021-v11-081",
+    "question": {
+      "type": "Q",
+      "question": "Quel organe du corps humain pompe le sang ?",
+      "answer": "cœur",
+      "choices": [
+        "cœur",
+        "XYZ",
+        "rein"
+      ],
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-021-v11-082",
+    "question": {
+      "type": "Q",
+      "question": "Quel organe du corps humain pompe le sang ?",
+      "answer": "cœur",
+      "choices": [
+        "cœur",
+        "mitochondrie",
+        "foie"
+      ],
+      "matiere": "sciences",
+      "support": true,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-022-v11-083",
+    "question": {
+      "type": "Q",
+      "question": "Quel organite produit une grande partie de l’ATP ?",
+      "answer": "mitochondrie",
+      "choices": [
+        "mitochondrie",
+        "foie",
+        "ribosome"
+      ],
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": [
+      "dis-022"
+    ]
+  },
+  {
+    "id": "dis-022-v11-084",
+    "question": {
+      "type": "Q",
+      "question": "Quel organite participe à la photosynthèse ?",
+      "answer": "chloroplaste",
+      "choices": [
+        "chloroplaste",
+        "rein",
+        "mitochondrie"
+      ],
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": [
+      "dis-022"
+    ]
+  },
+  {
+    "id": "dis-022-v11-085",
+    "question": {
+      "type": "Q",
+      "question": "Quel organite synthétise les protéines ?",
+      "answer": "ribosome",
+      "choices": [
+        "ribosome",
+        "poumon",
+        "chloroplaste"
+      ],
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": [
+      "dis-022"
+    ]
+  },
+  {
+    "id": "dis-022-v11-086",
+    "question": {
+      "type": "Q",
+      "question": "Quel organite synthétise les protéines ?",
+      "answer": "ribosome",
+      "choices": [
+        "ribosome",
+        "mitochondrie",
+        "chloroplaste"
+      ],
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-022-v11-087",
+    "question": {
+      "type": "Q",
+      "question": "Quel organite synthétise les protéines ?",
+      "answer": "ribosome",
+      "choices": [
+        "ribosome",
+        "XYZ",
+        "chloroplaste"
+      ],
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-022-v11-088",
+    "question": {
+      "type": "Q",
+      "question": "Quel organite synthétise les protéines ?",
+      "answer": "ribosome",
+      "choices": [
+        "ribosome",
+        "poumon",
+        "chloroplaste"
+      ],
+      "matiere": "sciences",
+      "support": false,
+      "genere": true,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-009-v11-089",
+    "question": {
+      "type": "Q",
+      "question": "Quel nombre suit 10 ?",
+      "answer": "11",
+      "choices": [
+        "11",
+        "à Paris",
+        "12"
+      ],
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": [
+      "dis-009"
+    ]
+  },
+  {
+    "id": "dis-009-v11-090",
+    "question": {
+      "type": "Q",
+      "question": "Combien vaut le double de 6 ?",
+      "answer": "12",
+      "choices": [
+        "12",
+        "à Paris",
+        "14"
+      ],
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-009-v11-091",
+    "question": {
+      "type": "Q",
+      "question": "Quel nombre suit 10 ?",
+      "answer": "11",
+      "choices": [
+        "11",
+        "Les deux",
+        "12"
+      ],
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-012-v11-092",
+    "question": {
+      "type": "Q",
+      "question": "Quel animal possède une trompe ?",
+      "answer": "éléphant",
+      "choices": [
+        "éléphant",
+        "Aucune",
+        "girafe"
+      ],
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-018-v11-093",
+    "question": {
+      "type": "Q",
+      "question": "Quelle est la masse mesurée ?",
+      "answer": "1 kg",
+      "choices": [
+        "1 kg",
+        "1000 g",
+        "2 kg"
+      ],
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": [
+      "dis-018"
+    ]
+  },
+  {
+    "id": "dis-018-v11-094",
+    "question": {
+      "type": "Q",
+      "question": "Quelle est la contenance du bidon ?",
+      "answer": "1 L",
+      "choices": [
+        "1 L",
+        "1000 mL",
+        "2 L"
+      ],
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": [
+      "dis-018"
+    ]
+  },
+  {
+    "id": "dis-018-v11-095",
+    "question": {
+      "type": "Q",
+      "question": "Quel volume occupe le cube ?",
+      "answer": "1 m³",
+      "choices": [
+        "1 m³",
+        "1000 L",
+        "2 m³"
+      ],
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": [
+      "dis-018"
+    ]
+  },
+  {
+    "id": "dis-018-v11-096",
+    "question": {
+      "type": "Q",
+      "question": "Quelle est la contenance mesurée ?",
+      "answer": "1 m³",
+      "choices": [
+        "1 m³",
+        "1000 L",
+        "2 m³"
+      ],
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": [
+      "dis-018"
+    ]
+  },
+  {
+    "id": "dis-018-v11-097",
+    "question": {
+      "type": "Q",
+      "question": "Quelle longueur correspond à la mesure ?",
+      "answer": "1 km",
+      "choices": [
+        "1 km",
+        "1 000 m",
+        "2 km"
+      ],
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-018-v11-098",
+    "question": {
+      "type": "Q",
+      "question": "Quelle masse correspond à la mesure ?",
+      "answer": "0,5 kg",
+      "choices": [
+        "0,5 kg",
+        "500 g",
+        "1 kg"
+      ],
+      "matiere": "maths",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
+    },
+    "expected": [
+      "dis-018"
+    ]
+  },
+  {
+    "id": "dis-019-v11-099",
+    "question": {
+      "type": "Q",
+      "question": "Quelle cellule du sang transporte le dioxygène ?",
+      "answer": "hématies",
+      "choices": [
+        "hématies",
+        "globule rouge",
+        "leucocytes"
+      ],
+      "matiere": "sciences",
+      "support": false,
+      "genere": false,
+      "form": "value",
+      "numeric": false,
+      "contexte": "connu"
     },
     "expected": []
   }
