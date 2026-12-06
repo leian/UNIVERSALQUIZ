@@ -652,6 +652,72 @@ SQLQ_IDS9_.forEach(function(id){SQLQ_STRUCT_[id]=function(p){return !!sqlqInter9
 ['pair-001','pair-002','ord-001','clic-001','clic-002'].forEach(function(id){SQLQ_DEJA_[id]='suspects';});
 SQLQ_DEJA_['tri-002']='normaliserQuestion_';
 
+/* lot 010 (Z, E, P) : règles inertes tant que l'adaptateur n'expose pas legendes / zone + zonesSchema / phrase + langue
+   (contexte 'inconnu', sqlqObserver_ ne les appelle pas). Extension de l'adaptateur soumise à Yan, non codée. */
+/* SQLQ-010 — SoccaQuiz (leian), CC BY-NC 4.0. Référence des règles candidates. */
+var SQLQ_IDS10_=['leg-001','leg-002','leg-003','leg-004','zon-001','zon-002','ora-001','ora-002','ora-003'];
+function sqlqJetons10_(s) {
+  return sqlqN5_(s).match(/[\p{L}\p{N}]+/gu)||[];
+}
+function sqlqChaine10_(s){return typeof s==='string'&&s.length<=200;}
+function sqlqPret10_(p) {
+  if(!p||p.genere)return false;
+  if(p.type==='E')return Array.isArray(p.legendes)&&p.legendes.length>=2&&p.legendes.length<=8&&
+    p.legendes.every(function(a){return Array.isArray(a)&&a.length===2&&a.every(function(x){return sqlqChaine10_(x)&&x.trim();});});
+  if(p.type==='Z')return sqlqChaine10_(p.zone)&&!!p.zone&&sqlqList9_(p.zonesSchema)&&
+    p.zonesSchema.length>=2&&p.zonesSchema.indexOf(p.zone)>=0;
+  return p.type==='P'&&sqlqChaine10_(p.phrase)&&p.phrase.trim()!=='*'&&(p.langue==null||sqlqChaine10_(p.langue));
+}
+function sqlqInter10_(p){
+  var o=Object.create(null);if(!sqlqPret10_(p))return o;
+  var q=String(p.question||''), n=sqlqN5_(q), cite=/[«»“”"\x60]/;
+  if(p.type==='E'){
+    var labels=p.legendes.map(function(a){return a[1];}), keys=labels.map(function(s){return sqlqN5_(s.normalize('NFC'));});
+    // Une répétition d'id est déjà filtrée par normaliserQuestion_. Comparer les étiquettes entre zones distinctes.
+    var ids=new Set(p.legendes.map(function(a){return a[0];}));
+    if(ids.size!==labels.length)return o;
+    if(new Set(keys).size<labels.length)o['leg-001']=true;
+    if(!sqlqLangue_(p)&&labels.some(function(s){return /^(?:z\d{1,3}|zone[- ]\d{1,3})$/i.test(s.trim());}))o['leg-002']=true;
+    // Citation volontairement admise uniquement dans ce patron de révélation explicite.
+    var m=n.match(/^place (?:«\s*([^»]+?)\s*»|"([^"]+)") sur (?:le |la |les |l')([^.!?]+)[.!?]?$/);
+    if(!sqlqLangue_(p)&&m&&sqlqN5_(m[1]||m[2])===sqlqN5_(m[3])&&keys.indexOf(sqlqN5_(m[3]))>=0)o['leg-003']=true;
+    if(p.matiere==='sciences'&&!cite.test(q)&&!/\b(?:compare|distingue|organes et organites|a plusieurs echelles)\b/.test(n)&&
+       /^(?:legende (?:le schema|la cellule)|place les etiquettes)[.!?]?$/.test(n)&&!labels.some(function(s){return cite.test(s);})&&keys.every(Boolean)){
+      var cats=labels.map(sqlqClasse5_);
+      if(cats.every(function(c){return c==='organe'||c==='organite';})&&new Set(cats).size===2)o['leg-004']=true;
+    }
+  }else if(p.type==='Z'){
+    if(sqlqLangue_(p)||cite.test(q))return o;
+    if(/^(?:touche|clique sur|montre|selectionne) (?:la bonne zone|la zone correcte|la zone demandee)[.!?]?$/.test(n))o['zon-001']=true;
+    var m2=n.match(/^(?:touche|clique sur|montre|selectionne) (?:le |la |les |l')(.+) ou (?:le |la |les |l')([^.!?]+)[.!?]?$/);
+    if(m2&&m2[1]!==m2[2]){
+      var z=p.zonesSchema.map(function(s){return sqlqN5_(s).replace(/-/g,' ');});
+      if(z.indexOf(m2[1])>=0&&z.indexOf(m2[2])>=0)o['zon-002']=true;
+    }
+  }else{
+    var phrase=p.phrase.trim();
+    if(!phrase&&/^(?:ecoute|repete apres avoir ecoute)\b/.test(n)&&!p.support)o['ora-003']=true;
+    if(!phrase||cite.test(phrase)||cite.test(q))return o;
+    if(/^(?:repete|redis) (?:la phrase|ce que tu entends)(?: a voix haute)?[.!?]?$/.test(n)&&sqlqJetons10_(phrase).length>=30)o['ora-002']=true;
+    // Signatures de phrases entières, sans déduction sur les noms, emprunts ou code-switching.
+    var x=sqlqN5_(phrase).replace(/[.!?]+$/,'');
+    var knownFr=/^(?:bonjour comment vas-tu|je vais tres bien merci|je voudrais un verre d'eau|ou se trouve la gare)$/;
+    var knownEn=/^(?:good morning how are you|i am very well thank you|i would like a glass of water|where is the train station)$/;
+    var target=/^(?:anglais|francais)$/.test(p.matiere)?(p.matiere==='anglais'?'en':'fr'):'';
+    if(p.langue){
+      if(!/^(?:fr|en)(?:-[a-z]{2})?$/i.test(p.langue))return o;
+      target=p.langue.slice(0,2).toLowerCase();
+    }
+    if(!/\b(?:traduis|traduction|bilingue)\b/.test(n)&&((target==='en'&&knownFr.test(x))||(target==='fr'&&knownEn.test(x))))o['ora-001']=true;
+  }
+  return o;
+}
+SQLQ_IDS10_.forEach(function(id){
+  SQLQ_STRUCT_[id]=function(p){return !!sqlqInter10_(p)[id];};
+  SQLQ_EXCEPTIONS_[id]=function(p){return !sqlqPret10_(p);};
+});
+SQLQ_DEJA_['ora-003']='normaliserQuestion_';
+
 /* une question (objet de l'adaptateur) → constats ; aucune modification du texte */
 function sqlqInspecter_(p, regles) {
   var out = [], deja = {};
