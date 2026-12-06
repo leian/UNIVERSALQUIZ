@@ -1517,6 +1517,21 @@ try {
     await ev('Session.getActiveUser = globalThis.__sessionAvant;');
   }
 
+  // ---- mode test (6 déc. 2026) : constats SQLQ renvoyés pour l'affichage au seul compte de test ----
+  {
+    const espaceAvant = (await ev('CONFIG.espace')).r;
+    await ev('CONFIG.espace = ""');
+    const src = JSON.stringify("T|Essai mode test|x|sciences|👂|🦻\nQ|Où se trouve le tympan ?|En 1950|En 1900|En 2000|x\nV|Le crâne protège le cerveau.|V|x\nQ|Combien de côtés a un carré ?|4|3|5|x");
+    const fam = await ev(`(() => { const r = apiAjouterQuiz(${src}); apiSupprimerQuiz(r.page + ".html"); return r; })()`);
+    const tst = await ev(`(() => { const P = PropertiesService.getScriptProperties(), avant = P.getProperty("PROPRIO"); P.setProperty("PROPRIO", "soccaquiz.test@gmail.com");
+      try { const r = apiAjouterQuiz(${src}); apiSupprimerQuiz(r.page + ".html"); return r; } finally { P.setProperty("PROPRIO", avant); } })()`);
+    await ev('CONFIG.espace = ' + JSON.stringify(espaceAvant || ''));
+    const c = tst.r && tst.r.sqlqTest && tst.r.sqlqTest.constats || [];
+    ok(fam.r && fam.r.ok && fam.r.sqlqTest === undefined && fam.r.nb === 3 && fam.r.sqlq.constats.some(x => x.id === 'nat-002' && x.q === 'Où se trouve le tympan ?'),
+      'mode test : une famille ordinaire ne reçoit pas sqlqTest (constats toujours seulement dans sqlq, non affichés)');
+    ok(tst.r && tst.r.ok && tst.r.nb === 3 && c.length === 1 && c[0].id === 'nat-002' && c[0].n === 1 && c[0].gravite === 'review' && c[0].description && c[0].question === 'Où se trouve le tympan ?' && tst.r.sqlqTest.regles >= 151,
+      'mode test : le compte soccaquiz.test reçoit les constats lisibles (n° de question, règle, description), quiz créé à l\'identique — ' + JSON.stringify(tst.r && tst.r.sqlqTest));
+  }
   // ---- signaler une erreur : l'enfant (questions à réviser, « À retenir »), le parent (résultats), la console ----
   {
     const espaceAvant = (await ev('CONFIG.espace')).r;

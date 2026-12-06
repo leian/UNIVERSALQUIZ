@@ -411,7 +411,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
         const url = (U.url || '') + '?page=' + encodeURIComponent(r.page);
         res.innerHTML = '<div class="ok"><span class="mascotte m-bravo cr-bravo"></span><p>🎉 Le quiz <b>' + h(r.titre) + '</b> est prêt' + (r.nb ? ' (' + r.nb + ' questions' + (r.jouables && r.jouables < r.nb ? ', dont ' + r.jouables + ' vraiment différentes : les autres reposent une même définition sous une autre forme' : '') + ')' : '') + '.</p>' +
           (r.avertissements && r.avertissements.length ? '<p class="petit">' + r.avertissements.map(h).join('<br>') + '</p>' : '') +
-          aVerifier(texte) +
+          aVerifier(texte) + modeTest(r.sqlqTest) +
           (r.aussi && r.aussi.length ? '<p>Ajouté aussi pour ' + r.aussi.map(h).join(', ') + '.</p>' : '') +
           '<p><a class="btn brille" href="' + h(url) + '" target="_top">▶ Jouer au quiz</a></p>' +
           '<p class="petit">Joue deux ou trois questions pour vérifier : l\'IA peut se tromper si une photo est floue.</p></div>';
@@ -422,6 +422,17 @@ V|La lave est de la roche fondue.|V|…</pre></div>
       .withFailureHandler(e => { p.fin(); if (bouton) bouton.disabled = false; res.innerHTML = '<div class="ko">😕 ' + h(echecGoogle(e)) + '</div>'; fini(null); })
       .apiAjouterQuiz(texte, aussiCoches()));
   }
+  /* mode test (compte de test seulement : le serveur n'envoie sqlqTest qu'à lui) : constats SQLQ, observation seulement */
+  function modeTest(t) {
+    if (!t) return '';
+    const G = { block: '🔴 bloquant', review: '🟠 à revoir', info: '🔵 info' };
+    const corps = t.erreur ? '<p>Contrôle indisponible : ' + h(t.erreur) + '</p>' : !t.constats.length ? '<p>Aucun constat.</p>' :
+      '<ul>' + t.constats.map(c => '<li><b>Question ' + c.n + '</b> · ' + h(G[c.gravite] || c.gravite) + ' · <code>' + h(c.id) + '</code> ' + h(c.description) +
+        (c.question ? '<br><i>' + h(c.question) + '</i>' : '') + (c.extrait && c.extrait !== c.question ? '<br>Extrait : « ' + h(c.extrait) + ' »' : '') + '</li>').join('') + '</ul>';
+    return '<details class="petit mode-test" open><summary>🧪 Mode test : contrôles de langue (' + (t.constats ? t.constats.length : 0) + ' constat' + (t.constats && t.constats.length > 1 ? 's' : '') + ')</summary>' +
+      corps + (t.erreur ? '' : '<p>' + t.regles + ' règles · ' + t.examinees + ' questions examinées, ' + t.partielles + ' en partie, ' + t.horsPerimetre + ' hors périmètre. Rien n\'a été modifié ni refusé.</p>') + '</details>';
+  }
+  window.__modeTest = modeTest;                                // pour les tests
   /* référentiel SoccaQuiz (connaissances validées, docs/connaissances/referentiel.json) : une question dont la bonne réponse
      est une confusion connue d'un fait du référentiel est signalée (contrôle de contexte, jamais de remplacement automatique).
      Correspondance stricte : même matière, tous les nombres et unités du fait présents dans l'énoncé, et tous ses autres mots (2/3 au-delà de 3 mots, sauf en vrai/faux). */
