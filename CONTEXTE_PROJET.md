@@ -15,9 +15,9 @@ Complète `CLAUDE.md` (architecture et conventions détaillées). Ici : l'état,
 - Aucun nouveau lot sans instruction de Yan.
 
 ### SQLQ — langue des questions (PR #20 à #22, fusionnées, observation seulement)
-- Moteur `src/sqlq.js` (source unique, recopiée dans `Code.gs`), contrat v1 validé, 56 règles : lot 001 (typographie, cohérence, 32), lot 002 (interrogatif ↔ nature de la réponse, 16), lot 003 (accords, 8).
+- Moteur `src/sqlq.js` (source unique, recopiée dans `Code.gs`), contrat v1 validé, 72 règles : lot 001 (typographie, cohérence, 32), lot 002 (interrogatif ↔ nature de la réponse, 16), lot 003 (accords, 8), lot 004 v1.1 (négations, ambiguïtés, agr-009, 16 ; PR en attente de Yan).
 - Résultat `sqlq` renvoyé par `construireQuiz_` / `apiAjouterQuiz`, **jamais affiché**, rien refusé ni réécrit.
-- Mesures : 0 faux positif sur les corpus, la bibliothèque et les sondes SQKE ; 4 ms pour 100 questions.
+- Mesures : 0 faux positif sur les corpus, la bibliothèque et les sondes SQKE ; 6,5 ms pour 100 questions.
 
 ## Décisions de Yan (5-6 déc. 2026)
 - Licences : connaissances publiées CC BY-NC 4.0 ; sources acceptées CC0, PDM, Licence Ouverte 2.0, CC BY 4.0 (BY-SA, NC, ND refusées).
@@ -27,7 +27,7 @@ Complète `CLAUDE.md` (architecture et conventions détaillées). Ici : l'état,
 
 ## En attente / à trancher
 - SQLQ : **affichage des constats** au parent (oui / non / comment) ; sort de **typ-006** (bruyant, environ 13 % des questions).
-- SQLQ lot 004 (ChatGPT) : ambiguïtés et négations, demande `connaissances/sqlq/DEMANDE-SQLQ-004.md`. Piste notée : « Quelle animal » (quel + nom connu, sans regarder la réponse).
+- SQLQ lot 005 (ChatGPT) : dictionnaire sémantique et classification des réponses, demande `connaissances/sqlq/DEMANDE-SQLQ-005.md`.
 - SQKE : politique `fraction` du contrat v1.1 (accepter 1/2 pour 0,5 ?) non tranchée.
 - SQKE (bilan, non lancées) : verser les sondes de recette (`/tmp/q3..q15.txt`, hors dépôt) dans le dépôt, `referentiel.js` partagé, contrat v1.1.
 - Fiabilité : « J'avais juste » (réponse de l'enfant ajoutée aux réponses acceptées après accord du parent).

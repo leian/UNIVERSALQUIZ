@@ -1875,7 +1875,7 @@ function construireQuiz_(texte, source, biblioV) {
   // questions vraiment différentes par partie : celles d'un même fait (ligne D, même g) ne comptent qu'une fois
   const jouables = new Set(questions.map((q, k) => q.g || 'q' + k)).size;
   // SQLQ : observation seulement (rien n'est refusé ni réécrit) ; une panne de SQLQ ne gêne jamais la création
-  let sqlq = null; try { sqlq = sqlqObserver_(questions, { matiere }); } catch (e) { sqlq = { erreur: String(e && e.message || e).slice(0, 120) }; }
+  let sqlq = null; try { sqlq = sqlqObserver_(questions, { matiere, declaree: String(d.matiere || '') }); } catch (e) { sqlq = { erreur: String(e && e.message || e).slice(0, 120) }; }
   return { html, titre, nb: questions.length, jouables, avert, sqlq };
 }
 

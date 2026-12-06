@@ -13,7 +13,7 @@ const lire = f => JSON.parse(readFileSync(join(DS, f), 'utf8'));
 const S = new Function(readFileSync(join(RACINE, 'src', 'sqlq.js'), 'utf8') + '\nreturn { sqlqRegles_, sqlqInspecter_, sqlqAdapter_, sqlqMasque_, sqlqRationnel_, SQLQ_STRUCT_ };')();
 const brutes = readdirSync(DS).filter(f => /^regles-\d{3}\.json$/.test(f)).sort().flatMap(lire);
 const R = S.sqlqRegles_(brutes, S.SQLQ_STRUCT_);
-ok(R.erreurs.length === 0 && R.regles.length === 56, 'règles SQLQ-001 à 003 : 56 acceptées par le schéma strict — ' + R.erreurs.join(' ; '));
+ok(R.erreurs.length === 0 && R.regles.length === 72, 'règles SQLQ-001 à 004 : 72 acceptées par le schéma strict — ' + R.erreurs.join(' ; '));
 
 // 1. recette du lot (règle par règle) : regex sur le champ visé, structurées sur l'objet de l'adaptateur
 const ids = (p, regles = R.regles) => S.sqlqInspecter_(p, regles).map(c => c.id);
@@ -27,10 +27,18 @@ const R2 = R.regles.filter(r => /^(nat|qst)-/.test(r.id)), struct2 = lire('tests
 ok(R2.length === 16 && lire('tests-002.json').length === 0, 'lot 002 : 16 règles structurées, aucune regex');
 const ko3 = struct2.filter(t => JSON.stringify(ids(Object.assign({}, t.question), R2).sort()) !== JSON.stringify(t.expected.slice().sort())).map(t => t.id + ':' + ids(Object.assign({}, t.question), R2).join(','));
 ok(ko3.length === 0, `lot 002 : ${struct2.length} cas structurés conformes — ` + ko3.join(' '));
-const R3 = R.regles.filter(r => /^agr-/.test(r.id)), struct3 = lire('tests-structures-003.json');
+const R3 = R.regles.filter(r => /^agr-00[1-8]$/.test(r.id)), struct3 = lire('tests-structures-003.json');
 ok(R3.length === 8 && lire('tests-003.json').length === 0, 'lot 003 : 8 règles structurées, aucune regex');
 const ko4 = struct3.filter(t => JSON.stringify(ids(Object.assign({}, t.question), R3).sort()) !== JSON.stringify(t.expected.slice().sort())).map(t => t.id + ':' + ids(Object.assign({}, t.question), R3).join(','));
 ok(ko4.length === 0, `lot 003 : ${struct3.length} cas structurés conformes — ` + ko4.join(' '));
+const IDS4 = lire('regles-004.json').map(r => r.id), R4 = R.regles.filter(r => IDS4.includes(r.id)), struct4 = lire('tests-structures-004.json');
+ok(R4.length === 16 && lire('tests-004.json').length === 0, 'lot 004 : 16 règles structurées, aucune regex');
+const ko5 = struct4.filter(t => JSON.stringify(ids(Object.assign({}, t.question), R4).sort()) !== JSON.stringify(t.expected.slice().sort())).map(t => t.id + ':' + ids(Object.assign({}, t.question), R4).join(','));
+ok(ko5.length === 0, `lot 004 : ${struct4.length} cas structurés conformes — ` + ko5.join(' '));
+const ddp = (q, a) => S.sqlqInspecter_({ type: 'Q', question: q, answer: a, choices: [a, 'y'], matiere: 'sciences' }, R.regles);
+const d1 = ddp('Quel planète est rouge ?', 'La planète Mars'), d2 = ddp('Quel planète est rouge ?', 'Mars');
+ok(d1.find(c => c.id === 'agr-009' && c.doublon === 'agr-008') && d1.some(c => c.id === 'agr-008' && !c.doublon) && d2.some(c => c.id === 'agr-009' && !c.doublon),
+  'agr-008 et agr-009 sur le même accord : agr-009 marqué doublon (non compté) ; seul, agr-009 compte');
 
 // 2. schéma strict : ce qui doit être refusé
 const base = { id: 'zzz-001', version: 1, description: 'x', field: 'question', pattern: 'a', flags: 'iu', severity: 'review', action: 'none', formats: ['Q'], exceptions: [] };
@@ -81,13 +89,14 @@ function rejouer(fichier, lot, est) {
     const vus = [...new Set(miens.filter(x => est(x.id)).map(x => x.id))];
     c.attendu.forEach(a => vus.includes(a) ? vp++ : fn.push(c.id + ':' + a));
     vus.filter(a => !c.attendu.includes(a)).forEach(a => fp.push(c.id + ':' + a));
-    miens.filter(x => !est(x.id) && x.gravite !== 'info' && !x.deja).forEach(x => autres.push(c.id + ':' + x.id));
+    miens.filter(x => !est(x.id) && x.gravite !== 'info' && !x.deja && !x.doublon).forEach(x => autres.push(c.id + ':' + x.id));
   }
   ok(fp.length === 0 && fn.length === 0, `corpus ${lot} (${cas.length} cas, vrai parseur) : ${vp} alertes attendues trouvées, ${fp.length} faux positif(s), ${fn.length} oubli(s) — ` + fp.concat(fn).join(' '));
   console.log(`   ${lot} : questions refusées à la création : ` + (refusees.join(' ') || 'aucune') + ' ; alertes des autres lots (review/block) : ' + (autres.join(' ') || 'aucune'));
 }
 rejouer('corpus-002.json', 'SQLQ-002', id => /^(nat|qst)-/.test(id));
-rejouer('corpus-003.json', 'SQLQ-003', id => /^agr-/.test(id));
+rejouer('corpus-003.json', 'SQLQ-003', id => /^agr-00[1-8]$/.test(id));
+rejouer('corpus-004.json', 'SQLQ-004', id => lire('regles-004.json').some(r => r.id === id));
 const types = construire(corpus.map(c => c.ligne), 'francais');
 ok(types.sqlq && types.sqlq.examinees + types.sqlq.horsPerimetre === types.nb && types.sqlq.horsPerimetre === 5, 'adaptateur : Q, V, S, N examinés ; G, X, O, A, C hors périmètre v1 (comptés, jamais validés) — ' + JSON.stringify(types.sqlq && { ex: types.sqlq.examinees, hors: types.sqlq.horsPerimetre, nb: types.nb }));
 const sans = g('construireQuiz_')('T|Essai|x|maths|🧪|🔬\nQ|Calcule 2 + 3.|5|6|7|x\nQ|Calcule 4 + 3.|7|6|8|x\nV|Le soleil est une étoile.|V|x');
