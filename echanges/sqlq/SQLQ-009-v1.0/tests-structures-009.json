@@ -1,0 +1,2309 @@
+[
+  {
+    "id": "trou-001-001",
+    "question": {
+      "type": "G",
+      "question": "Complète.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "trous": {
+        "texte": "Le dauphin est un [dauphin] marin.",
+        "reponses": [
+          "dauphin"
+        ]
+      }
+    },
+    "expected": [
+      "trou-001"
+    ]
+  },
+  {
+    "id": "trou-001-002",
+    "question": {
+      "type": "G",
+      "question": "Complète.",
+      "matiere": "geographie",
+      "declaree": "geographie",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "trous": {
+        "texte": "Paris est une ville. La capitale est [Paris].",
+        "reponses": [
+          "Paris"
+        ]
+      }
+    },
+    "expected": [
+      "trou-001"
+    ]
+  },
+  {
+    "id": "trou-001-003",
+    "question": {
+      "type": "G",
+      "question": "Complète.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "trous": {
+        "texte": "Le carbone est présent. On retrouve le [carbone].",
+        "reponses": [
+          "carbone"
+        ]
+      }
+    },
+    "expected": [
+      "trou-001"
+    ]
+  },
+  {
+    "id": "trou-001-004",
+    "question": {
+      "type": "G",
+      "question": "Complète.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "trous": {
+        "texte": "Le dauphin est un [mammifère] marin.",
+        "reponses": [
+          "mammifère"
+        ]
+      }
+    },
+    "expected": []
+  },
+  {
+    "id": "trou-001-005",
+    "question": {
+      "type": "G",
+      "question": "Complète.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "trous": {
+        "texte": "La capitale est [Paris]. Le parisien travaille.",
+        "reponses": [
+          "Paris"
+        ]
+      }
+    },
+    "expected": []
+  },
+  {
+    "id": "trou-001-006",
+    "question": {
+      "type": "G",
+      "question": "Complète.",
+      "matiere": "francais",
+      "declaree": "francais",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "trous": {
+        "texte": "Le carbone est présent. On retrouve le [carbone].",
+        "reponses": [
+          "carbone"
+        ]
+      }
+    },
+    "expected": []
+  },
+  {
+    "id": "trou-002-007",
+    "question": {
+      "type": "G",
+      "question": "Complète.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "trous": {
+        "texte": "Le [carbone] est présent dans le [carbone].",
+        "reponses": [
+          "carbone",
+          "carbone"
+        ]
+      }
+    },
+    "expected": [
+      "trou-002"
+    ]
+  },
+  {
+    "id": "trou-002-008",
+    "question": {
+      "type": "G",
+      "question": "Complète.",
+      "matiere": "geographie",
+      "declaree": "geographie",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "trous": {
+        "texte": "[Paris] est reliée à [Paris].",
+        "reponses": [
+          "Paris",
+          "Paris"
+        ]
+      }
+    },
+    "expected": [
+      "trou-002"
+    ]
+  },
+  {
+    "id": "trou-002-009",
+    "question": {
+      "type": "G",
+      "question": "Complète.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "trous": {
+        "texte": "Le [dauphin] nage près du [dauphin].",
+        "reponses": [
+          "dauphin",
+          "dauphin"
+        ]
+      }
+    },
+    "expected": [
+      "trou-002"
+    ]
+  },
+  {
+    "id": "trou-002-010",
+    "question": {
+      "type": "G",
+      "question": "Complète.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "trous": {
+        "texte": "Le [dauphin] nage près du [requin].",
+        "reponses": [
+          "dauphin",
+          "requin"
+        ]
+      }
+    },
+    "expected": []
+  },
+  {
+    "id": "trou-002-011",
+    "question": {
+      "type": "G",
+      "question": "Complète.",
+      "matiere": "francais",
+      "declaree": "francais",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "trous": {
+        "texte": "Le [carbone] est présent dans le [carbone].",
+        "reponses": [
+          "carbone",
+          "carbone"
+        ]
+      }
+    },
+    "expected": []
+  },
+  {
+    "id": "trou-002-012",
+    "question": {
+      "type": "G",
+      "question": "Complète.",
+      "matiere": "anglais",
+      "declaree": "anglais",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "trous": {
+        "texte": "[London] is near [London].",
+        "reponses": [
+          "London",
+          "London"
+        ]
+      }
+    },
+    "expected": []
+  },
+  {
+    "id": "trou-003-013",
+    "question": {
+      "type": "G",
+      "question": "Complète.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "trous": {
+        "texte": "L'eau [et] l'air sont présents.",
+        "reponses": [
+          "et"
+        ]
+      }
+    },
+    "expected": [
+      "trou-003"
+    ]
+  },
+  {
+    "id": "trou-003-014",
+    "question": {
+      "type": "G",
+      "question": "Complète.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "trous": {
+        "texte": "Le carré a [des] côtés.",
+        "reponses": [
+          "des"
+        ]
+      }
+    },
+    "expected": [
+      "trou-003"
+    ]
+  },
+  {
+    "id": "trou-003-015",
+    "question": {
+      "type": "G",
+      "question": "Complète.",
+      "matiere": "histoire",
+      "declaree": "histoire",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "trous": {
+        "texte": "La ville [de] Rome.",
+        "reponses": [
+          "de"
+        ]
+      }
+    },
+    "expected": [
+      "trou-003"
+    ]
+  },
+  {
+    "id": "trou-003-016",
+    "question": {
+      "type": "G",
+      "question": "Complète.",
+      "matiere": "francais",
+      "declaree": "francais",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "trous": {
+        "texte": "L'eau [et] l'air sont présents.",
+        "reponses": [
+          "et"
+        ]
+      }
+    },
+    "expected": []
+  },
+  {
+    "id": "trou-003-017",
+    "question": {
+      "type": "G",
+      "question": "Complète avec la conjonction.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "trous": {
+        "texte": "L'eau [et] l'air sont présents.",
+        "reponses": [
+          "et"
+        ]
+      }
+    },
+    "expected": []
+  },
+  {
+    "id": "trou-003-018",
+    "question": {
+      "type": "G",
+      "question": "Complète.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "trous": {
+        "texte": "L'eau est [liquide].",
+        "reponses": [
+          "liquide"
+        ]
+      }
+    },
+    "expected": []
+  },
+  {
+    "id": "trou-004-019",
+    "question": {
+      "type": "G",
+      "question": "Complète.",
+      "matiere": "histoire",
+      "declaree": "histoire",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "trous": {
+        "texte": "Cet événement a eu lieu en l'année [Paris].",
+        "reponses": [
+          "Paris"
+        ]
+      }
+    },
+    "expected": [
+      "trou-004"
+    ]
+  },
+  {
+    "id": "trou-004-020",
+    "question": {
+      "type": "G",
+      "question": "Complète.",
+      "matiere": "histoire",
+      "declaree": "histoire",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "trous": {
+        "texte": "Le traité date de l'époque en année [France].",
+        "reponses": [
+          "France"
+        ]
+      }
+    },
+    "expected": [
+      "trou-004"
+    ]
+  },
+  {
+    "id": "trou-004-021",
+    "question": {
+      "type": "G",
+      "question": "Complète.",
+      "matiere": "histoire",
+      "declaree": "histoire",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "trous": {
+        "texte": "La bataille a eu lieu en l'année [Rome].",
+        "reponses": [
+          "Rome"
+        ]
+      }
+    },
+    "expected": [
+      "trou-004"
+    ]
+  },
+  {
+    "id": "trou-004-022",
+    "question": {
+      "type": "G",
+      "question": "Complète.",
+      "matiere": "histoire",
+      "declaree": "histoire",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "trous": {
+        "texte": "Cet événement a eu lieu en l'année [2015].",
+        "reponses": [
+          "2015"
+        ]
+      }
+    },
+    "expected": []
+  },
+  {
+    "id": "trou-004-023",
+    "question": {
+      "type": "G",
+      "question": "Complète.",
+      "matiere": "histoire",
+      "declaree": "histoire",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "trous": {
+        "texte": "Le voyage se déroule en [France].",
+        "reponses": [
+          "France"
+        ]
+      }
+    },
+    "expected": []
+  },
+  {
+    "id": "trou-004-024",
+    "question": {
+      "type": "G",
+      "question": "Complète.",
+      "matiere": "histoire",
+      "declaree": "histoire",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "trous": {
+        "texte": "Cet événement a eu lieu en l'année [inconnue].",
+        "reponses": [
+          "inconnue"
+        ]
+      }
+    },
+    "expected": []
+  },
+  {
+    "id": "pair-001-025",
+    "question": {
+      "type": "A",
+      "question": "Associe.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "paires": [
+        [
+          "chat",
+          "animal"
+        ],
+        [
+          "chat",
+          "mammifère"
+        ]
+      ]
+    },
+    "expected": [
+      "pair-001"
+    ]
+  },
+  {
+    "id": "pair-001-026",
+    "question": {
+      "type": "A",
+      "question": "Associe.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "paires": [
+        [
+          "2",
+          "pair"
+        ],
+        [
+          "2",
+          "positif"
+        ]
+      ]
+    },
+    "expected": [
+      "pair-001"
+    ]
+  },
+  {
+    "id": "pair-001-027",
+    "question": {
+      "type": "A",
+      "question": "Associe.",
+      "matiere": "geographie",
+      "declaree": "geographie",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "paires": [
+        [
+          "Rome",
+          "Italie"
+        ],
+        [
+          "Rome",
+          "Europe"
+        ]
+      ]
+    },
+    "expected": [
+      "pair-001"
+    ]
+  },
+  {
+    "id": "pair-001-028",
+    "question": {
+      "type": "A",
+      "question": "Associe.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "paires": [
+        [
+          "chat",
+          "félin"
+        ],
+        [
+          "chien",
+          "canidé"
+        ]
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "pair-001-029",
+    "question": {
+      "type": "A",
+      "question": "Associe.",
+      "matiere": "anglais",
+      "declaree": "anglais",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "paires": [
+        [
+          "cat",
+          "chat"
+        ],
+        [
+          "cat",
+          "félin"
+        ]
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "pair-001-030",
+    "question": {
+      "type": "A",
+      "question": "Associe.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "paires": [
+        [
+          "chat",
+          "félin"
+        ],
+        [
+          "chaton",
+          "jeune animal"
+        ]
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "pair-002-031",
+    "question": {
+      "type": "A",
+      "question": "Associe.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "paires": [
+        [
+          "chat",
+          "animal"
+        ],
+        [
+          "chien",
+          "animal"
+        ]
+      ]
+    },
+    "expected": [
+      "pair-002"
+    ]
+  },
+  {
+    "id": "pair-002-032",
+    "question": {
+      "type": "A",
+      "question": "Associe.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "paires": [
+        [
+          "2",
+          "pair"
+        ],
+        [
+          "4",
+          "pair"
+        ]
+      ]
+    },
+    "expected": [
+      "pair-002"
+    ]
+  },
+  {
+    "id": "pair-002-033",
+    "question": {
+      "type": "A",
+      "question": "Associe.",
+      "matiere": "geographie",
+      "declaree": "geographie",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "paires": [
+        [
+          "Rome",
+          "Europe"
+        ],
+        [
+          "Paris",
+          "Europe"
+        ]
+      ]
+    },
+    "expected": [
+      "pair-002"
+    ]
+  },
+  {
+    "id": "pair-002-034",
+    "question": {
+      "type": "A",
+      "question": "Associe.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "paires": [
+        [
+          "chat",
+          "félin"
+        ],
+        [
+          "chien",
+          "canidé"
+        ]
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "pair-002-035",
+    "question": {
+      "type": "A",
+      "question": "Associe.",
+      "matiere": "anglais",
+      "declaree": "anglais",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "paires": [
+        [
+          "cat",
+          "animal"
+        ],
+        [
+          "dog",
+          "animal"
+        ]
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "pair-002-036",
+    "question": {
+      "type": "A",
+      "question": "Associe.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "paires": [
+        [
+          "chat",
+          "animal"
+        ],
+        [
+          "chien",
+          "animal domestique"
+        ]
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "pair-003-037",
+    "question": {
+      "type": "A",
+      "question": "Associe chaque pays à sa capitale.",
+      "matiere": "geographie",
+      "declaree": "geographie",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "paires": [
+        [
+          "France",
+          "Italie"
+        ],
+        [
+          "Italie",
+          "Rome"
+        ]
+      ]
+    },
+    "expected": [
+      "pair-003"
+    ]
+  },
+  {
+    "id": "pair-003-038",
+    "question": {
+      "type": "A",
+      "question": "Associe chaque pays à sa capitale.",
+      "matiere": "geographie",
+      "declaree": "geographie",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "paires": [
+        [
+          "Japon",
+          "Canada"
+        ],
+        [
+          "France",
+          "Paris"
+        ]
+      ]
+    },
+    "expected": [
+      "pair-003"
+    ]
+  },
+  {
+    "id": "pair-003-039",
+    "question": {
+      "type": "A",
+      "question": "Associe chaque pays à sa capitale.",
+      "matiere": "geographie",
+      "declaree": "geographie",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "paires": [
+        [
+          "Espagne",
+          "France"
+        ],
+        [
+          "Italie",
+          "Rome"
+        ]
+      ]
+    },
+    "expected": [
+      "pair-003"
+    ]
+  },
+  {
+    "id": "pair-003-040",
+    "question": {
+      "type": "A",
+      "question": "Associe chaque pays à sa capitale.",
+      "matiere": "geographie",
+      "declaree": "geographie",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "paires": [
+        [
+          "France",
+          "Paris"
+        ],
+        [
+          "Italie",
+          "Rome"
+        ]
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "pair-003-041",
+    "question": {
+      "type": "A",
+      "question": "Associe chaque pays à sa capitale.",
+      "matiere": "geographie",
+      "declaree": "geographie",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "paires": [
+        [
+          "France",
+          "Paris"
+        ],
+        [
+          "Japon",
+          "Tokyo"
+        ]
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "pair-003-042",
+    "question": {
+      "type": "A",
+      "question": "Associe.",
+      "matiere": "geographie",
+      "declaree": "geographie",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "paires": [
+        [
+          "France",
+          "Italie"
+        ],
+        [
+          "Italie",
+          "Rome"
+        ]
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "pair-004-043",
+    "question": {
+      "type": "A",
+      "question": "Associe chaque animal à sa description.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "paires": [
+        [
+          "Animal marin : dauphin",
+          "dauphin"
+        ],
+        [
+          "Loup",
+          "canidé"
+        ]
+      ]
+    },
+    "expected": [
+      "pair-004"
+    ]
+  },
+  {
+    "id": "pair-004-044",
+    "question": {
+      "type": "A",
+      "question": "Associe chaque animal à sa description.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "paires": [
+        [
+          "Oiseau : manchot",
+          "manchot"
+        ],
+        [
+          "Loup",
+          "canidé"
+        ]
+      ]
+    },
+    "expected": [
+      "pair-004"
+    ]
+  },
+  {
+    "id": "pair-004-045",
+    "question": {
+      "type": "A",
+      "question": "Associe chaque pays à sa capitale.",
+      "matiere": "geographie",
+      "declaree": "geographie",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "paires": [
+        [
+          "France (Paris)",
+          "Paris"
+        ],
+        [
+          "Italie",
+          "Rome"
+        ]
+      ]
+    },
+    "expected": [
+      "pair-004"
+    ]
+  },
+  {
+    "id": "pair-004-046",
+    "question": {
+      "type": "A",
+      "question": "Associe chaque animal à sa description.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "paires": [
+        [
+          "Dauphin",
+          "mammifère"
+        ],
+        [
+          "Loup",
+          "canidé"
+        ]
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "pair-004-047",
+    "question": {
+      "type": "A",
+      "question": "Associe chaque animal à sa description.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "paires": [
+        [
+          "Dauphin marin",
+          "mar"
+        ],
+        [
+          "Loup",
+          "canidé"
+        ]
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "pair-004-048",
+    "question": {
+      "type": "A",
+      "question": "Associe chaque animal à sa description.",
+      "matiere": "francais",
+      "declaree": "francais",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "paires": [
+        [
+          "Animal marin : dauphin",
+          "dauphin"
+        ],
+        [
+          "Loup",
+          "canidé"
+        ]
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "tri-001-049",
+    "question": {
+      "type": "C",
+      "question": "Classe les éléments.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "categories": [
+        {
+          "nom": "Animaux",
+          "items": [
+            "girafe",
+            "chêne"
+          ]
+        },
+        {
+          "nom": "Végétaux",
+          "items": [
+            "sapin",
+            "ble"
+          ]
+        }
+      ]
+    },
+    "expected": [
+      "tri-001"
+    ]
+  },
+  {
+    "id": "tri-001-050",
+    "question": {
+      "type": "C",
+      "question": "Classe les éléments.",
+      "matiere": "geographie",
+      "declaree": "geographie",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "categories": [
+        {
+          "nom": "Villes",
+          "items": [
+            "Paris",
+            "France"
+          ]
+        },
+        {
+          "nom": "Pays",
+          "items": [
+            "Italie",
+            "Japon"
+          ]
+        }
+      ]
+    },
+    "expected": [
+      "tri-001"
+    ]
+  },
+  {
+    "id": "tri-001-051",
+    "question": {
+      "type": "C",
+      "question": "Classe les éléments.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "categories": [
+        {
+          "nom": "Solides",
+          "items": [
+            "cube",
+            "triangle"
+          ]
+        },
+        {
+          "nom": "Figures planes",
+          "items": [
+            "carré",
+            "rectangle"
+          ]
+        }
+      ]
+    },
+    "expected": [
+      "tri-001"
+    ]
+  },
+  {
+    "id": "tri-001-052",
+    "question": {
+      "type": "C",
+      "question": "Classe les éléments.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "categories": [
+        {
+          "nom": "Animaux",
+          "items": [
+            "girafe",
+            "dauphin"
+          ]
+        },
+        {
+          "nom": "Végétaux",
+          "items": [
+            "sapin",
+            "ble"
+          ]
+        }
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "tri-001-053",
+    "question": {
+      "type": "C",
+      "question": "Classe les éléments.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "categories": [
+        {
+          "nom": "Mammifères",
+          "items": [
+            "truite",
+            "girafe"
+          ]
+        },
+        {
+          "nom": "Poissons",
+          "items": [
+            "saumon",
+            "thon"
+          ]
+        }
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "tri-001-054",
+    "question": {
+      "type": "C",
+      "question": "Classe les éléments.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "categories": [
+        {
+          "nom": "Animaux",
+          "items": [
+            "girafe",
+            "tapir"
+          ]
+        },
+        {
+          "nom": "Végétaux",
+          "items": [
+            "sapin",
+            "ble"
+          ]
+        }
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "tri-002-055",
+    "question": {
+      "type": "C",
+      "question": "Classe les éléments.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "categories": [
+        {
+          "nom": "Animaux",
+          "items": []
+        },
+        {
+          "nom": "Végétaux",
+          "items": [
+            "sapin",
+            "ble"
+          ]
+        }
+      ]
+    },
+    "expected": [
+      "tri-002"
+    ]
+  },
+  {
+    "id": "tri-002-056",
+    "question": {
+      "type": "C",
+      "question": "Classe les éléments.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "categories": [
+        {
+          "nom": "Solides",
+          "items": []
+        },
+        {
+          "nom": "Figures planes",
+          "items": [
+            "carré",
+            "rectangle"
+          ]
+        }
+      ]
+    },
+    "expected": [
+      "tri-002"
+    ]
+  },
+  {
+    "id": "tri-002-057",
+    "question": {
+      "type": "C",
+      "question": "Classe les éléments.",
+      "matiere": "geographie",
+      "declaree": "geographie",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "categories": [
+        {
+          "nom": "Villes",
+          "items": []
+        },
+        {
+          "nom": "Pays",
+          "items": [
+            "Italie",
+            "Japon"
+          ]
+        }
+      ]
+    },
+    "expected": [
+      "tri-002"
+    ]
+  },
+  {
+    "id": "tri-002-058",
+    "question": {
+      "type": "C",
+      "question": "Classe les éléments.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "categories": [
+        {
+          "nom": "Animaux",
+          "items": [
+            "girafe",
+            "dauphin"
+          ]
+        },
+        {
+          "nom": "Végétaux",
+          "items": [
+            "sapin",
+            "ble"
+          ]
+        }
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "tri-002-059",
+    "question": {
+      "type": "C",
+      "question": "Classe les éléments.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "categories": [
+        {
+          "nom": "Solides",
+          "items": [
+            "cube",
+            "sphère"
+          ]
+        },
+        {
+          "nom": "Figures planes",
+          "items": [
+            "carré",
+            "rectangle"
+          ]
+        }
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "tri-002-060",
+    "question": {
+      "type": "C",
+      "question": "Classe les éléments.",
+      "matiere": "anglais",
+      "declaree": "anglais",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "categories": [
+        {
+          "nom": "Animals",
+          "items": []
+        },
+        {
+          "nom": "Plants",
+          "items": [
+            "oak",
+            "pine"
+          ]
+        }
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "tri-003-061",
+    "question": {
+      "type": "C",
+      "question": "Classe les éléments.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "categories": [
+        {
+          "nom": "Animaux",
+          "items": [
+            "girafe"
+          ]
+        },
+        {
+          "nom": "Végétaux",
+          "items": [
+            "sapin",
+            "ble"
+          ]
+        }
+      ]
+    },
+    "expected": [
+      "tri-003"
+    ]
+  },
+  {
+    "id": "tri-003-062",
+    "question": {
+      "type": "C",
+      "question": "Classe les éléments.",
+      "matiere": "geographie",
+      "declaree": "geographie",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "categories": [
+        {
+          "nom": "Villes",
+          "items": [
+            "Paris"
+          ]
+        },
+        {
+          "nom": "Pays",
+          "items": [
+            "Italie",
+            "Japon"
+          ]
+        }
+      ]
+    },
+    "expected": [
+      "tri-003"
+    ]
+  },
+  {
+    "id": "tri-003-063",
+    "question": {
+      "type": "C",
+      "question": "Classe les éléments.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "categories": [
+        {
+          "nom": "Solides",
+          "items": [
+            "cube"
+          ]
+        },
+        {
+          "nom": "Figures planes",
+          "items": [
+            "carré",
+            "rectangle"
+          ]
+        }
+      ]
+    },
+    "expected": [
+      "tri-003"
+    ]
+  },
+  {
+    "id": "tri-003-064",
+    "question": {
+      "type": "C",
+      "question": "Classe les éléments.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "categories": [
+        {
+          "nom": "Animaux",
+          "items": [
+            "girafe",
+            "dauphin"
+          ]
+        },
+        {
+          "nom": "Végétaux",
+          "items": [
+            "sapin",
+            "ble"
+          ]
+        }
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "tri-003-065",
+    "question": {
+      "type": "C",
+      "question": "Classe les éléments.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "categories": [
+        {
+          "nom": "Solides",
+          "items": [
+            "cube",
+            "sphère"
+          ]
+        },
+        {
+          "nom": "Figures planes",
+          "items": [
+            "carré",
+            "rectangle"
+          ]
+        }
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "tri-003-066",
+    "question": {
+      "type": "C",
+      "question": "Classe les éléments.",
+      "matiere": "anglais",
+      "declaree": "anglais",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "categories": [
+        {
+          "nom": "Animals",
+          "items": [
+            "cat"
+          ]
+        },
+        {
+          "nom": "Plants",
+          "items": [
+            "oak",
+            "pine"
+          ]
+        }
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "ord-001-067",
+    "question": {
+      "type": "O",
+      "question": "Range du plus petit au plus grand.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "ordre": [
+        "1",
+        "1",
+        "2"
+      ]
+    },
+    "expected": [
+      "ord-001"
+    ]
+  },
+  {
+    "id": "ord-001-068",
+    "question": {
+      "type": "O",
+      "question": "Range les événements.",
+      "matiere": "histoire",
+      "declaree": "histoire",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "ordre": [
+        "A",
+        "A",
+        "B"
+      ]
+    },
+    "expected": [
+      "ord-001"
+    ]
+  },
+  {
+    "id": "ord-001-069",
+    "question": {
+      "type": "O",
+      "question": "Range dans l’ordre décroissant.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "ordre": [
+        "4",
+        "4",
+        "2"
+      ]
+    },
+    "expected": [
+      "ord-001"
+    ]
+  },
+  {
+    "id": "ord-001-070",
+    "question": {
+      "type": "O",
+      "question": "Range du plus petit au plus grand.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "ordre": [
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "ord-001-071",
+    "question": {
+      "type": "O",
+      "question": "Range les mots.",
+      "matiere": "francais",
+      "declaree": "francais",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "ordre": [
+        "le",
+        "chat",
+        "le",
+        "chien"
+      ]
+    },
+    "expected": [
+      "ord-001"
+    ]
+  },
+  {
+    "id": "ord-001-072",
+    "question": {
+      "type": "O",
+      "question": "Range du plus petit au plus grand.",
+      "matiere": "anglais",
+      "declaree": "anglais",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "ordre": [
+        "1",
+        "1",
+        "2"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "ord-002-073",
+    "question": {
+      "type": "O",
+      "question": "Range du plus petit au plus grand.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "ordre": [
+        "1",
+        "3",
+        "2"
+      ]
+    },
+    "expected": [
+      "ord-002"
+    ]
+  },
+  {
+    "id": "ord-002-074",
+    "question": {
+      "type": "O",
+      "question": "Range dans l’ordre décroissant.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "ordre": [
+        "4",
+        "2",
+        "3"
+      ]
+    },
+    "expected": [
+      "ord-002"
+    ]
+  },
+  {
+    "id": "ord-002-075",
+    "question": {
+      "type": "O",
+      "question": "Range du plus petit au plus grand.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "ordre": [
+        "-2",
+        "-3",
+        "1/2"
+      ]
+    },
+    "expected": [
+      "ord-002"
+    ]
+  },
+  {
+    "id": "ord-002-076",
+    "question": {
+      "type": "O",
+      "question": "Range du plus petit au plus grand.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "ordre": [
+        "-3",
+        "-2",
+        "0,5"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "ord-002-077",
+    "question": {
+      "type": "O",
+      "question": "Range du plus petit au plus grand.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "ordre": [
+        "1/2",
+        "0,5",
+        "1"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "ord-002-078",
+    "question": {
+      "type": "O",
+      "question": "Range du plus petit au plus grand.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "ordre": [
+        "1",
+        "deux",
+        "0"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "ord-002-079",
+    "question": {
+      "type": "O",
+      "question": "Range par valeur absolue dans l’ordre croissant.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "ordre": [
+        "1",
+        "-2",
+        "3"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "ord-002-080",
+    "question": {
+      "type": "O",
+      "question": "Range dans l’ordre croissant.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "ordre": [
+        "1 kg",
+        "2 g"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "clic-001-081",
+    "question": {
+      "type": "X",
+      "question": "Touche les mots demandés.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "mots": {
+        "texte": "Le chat dort.",
+        "cibles": []
+      }
+    },
+    "expected": [
+      "clic-001"
+    ]
+  },
+  {
+    "id": "clic-001-082",
+    "question": {
+      "type": "X",
+      "question": "Touche les mots demandés.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "mots": {
+        "texte": "Deux nombres pairs.",
+        "cibles": []
+      }
+    },
+    "expected": [
+      "clic-001"
+    ]
+  },
+  {
+    "id": "clic-001-083",
+    "question": {
+      "type": "X",
+      "question": "Touche les mots demandés.",
+      "matiere": "geographie",
+      "declaree": "geographie",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "mots": {
+        "texte": "Paris est en France.",
+        "cibles": []
+      }
+    },
+    "expected": [
+      "clic-001"
+    ]
+  },
+  {
+    "id": "clic-001-084",
+    "question": {
+      "type": "X",
+      "question": "Touche les mots demandés.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "mots": {
+        "texte": "Le *chat* dort.",
+        "cibles": [
+          "chat"
+        ]
+      }
+    },
+    "expected": []
+  },
+  {
+    "id": "clic-001-085",
+    "question": {
+      "type": "X",
+      "question": "Touche les mots demandés.",
+      "matiere": "anglais",
+      "declaree": "anglais",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "mots": {
+        "texte": "The cat sleeps.",
+        "cibles": []
+      }
+    },
+    "expected": []
+  },
+  {
+    "id": "clic-001-086",
+    "question": {
+      "type": "X",
+      "question": "Touche les mots demandés.",
+      "matiere": "francais",
+      "declaree": "francais",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "mots": {
+        "texte": "Le *chat* dort.",
+        "cibles": [
+          "chat"
+        ]
+      }
+    },
+    "expected": []
+  },
+  {
+    "id": "clic-002-087",
+    "question": {
+      "type": "X",
+      "question": "Touche les mots demandés.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "mots": {
+        "texte": "*chat* *chien*",
+        "cibles": [
+          "chat",
+          "chien"
+        ]
+      }
+    },
+    "expected": [
+      "clic-002"
+    ]
+  },
+  {
+    "id": "clic-002-088",
+    "question": {
+      "type": "X",
+      "question": "Touche les mots demandés.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "mots": {
+        "texte": "*deux* *quatre*",
+        "cibles": [
+          "deux",
+          "quatre"
+        ]
+      }
+    },
+    "expected": [
+      "clic-002"
+    ]
+  },
+  {
+    "id": "clic-002-089",
+    "question": {
+      "type": "X",
+      "question": "Touche les mots demandés.",
+      "matiere": "geographie",
+      "declaree": "geographie",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "mots": {
+        "texte": "*Paris* *Rome*",
+        "cibles": [
+          "Paris",
+          "Rome"
+        ]
+      }
+    },
+    "expected": [
+      "clic-002"
+    ]
+  },
+  {
+    "id": "clic-002-090",
+    "question": {
+      "type": "X",
+      "question": "Touche les mots demandés.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "mots": {
+        "texte": "Le *chat* dort.",
+        "cibles": [
+          "chat"
+        ]
+      }
+    },
+    "expected": []
+  },
+  {
+    "id": "clic-002-091",
+    "question": {
+      "type": "X",
+      "question": "Touche les mots demandés.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "mots": {
+        "texte": "*chat* et *chien*",
+        "cibles": [
+          "chat",
+          "chien"
+        ]
+      }
+    },
+    "expected": []
+  },
+  {
+    "id": "clic-002-092",
+    "question": {
+      "type": "X",
+      "question": "Touche les mots demandés.",
+      "matiere": "anglais",
+      "declaree": "anglais",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "mots": {
+        "texte": "*cat* *dog*",
+        "cibles": [
+          "cat",
+          "dog"
+        ]
+      }
+    },
+    "expected": []
+  },
+  {
+    "id": "clic-003-093",
+    "question": {
+      "type": "X",
+      "question": "Touche les mots demandés.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "mots": {
+        "texte": "Le *chat* dort.",
+        "cibles": [
+          "chien"
+        ]
+      }
+    },
+    "expected": [
+      "clic-003"
+    ]
+  },
+  {
+    "id": "clic-003-094",
+    "question": {
+      "type": "X",
+      "question": "Touche les mots demandés.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "mots": {
+        "texte": "Le *deux* est pair.",
+        "cibles": [
+          "trois"
+        ]
+      }
+    },
+    "expected": [
+      "clic-003"
+    ]
+  },
+  {
+    "id": "clic-003-095",
+    "question": {
+      "type": "X",
+      "question": "Touche les mots demandés.",
+      "matiere": "geographie",
+      "declaree": "geographie",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "mots": {
+        "texte": "*Paris* est en France.",
+        "cibles": [
+          "Rome"
+        ]
+      }
+    },
+    "expected": [
+      "clic-003"
+    ]
+  },
+  {
+    "id": "clic-003-096",
+    "question": {
+      "type": "X",
+      "question": "Touche les mots demandés.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "mots": {
+        "texte": "Le *chat* dort.",
+        "cibles": [
+          "chat"
+        ]
+      }
+    },
+    "expected": []
+  },
+  {
+    "id": "clic-003-097",
+    "question": {
+      "type": "X",
+      "question": "Touche les mots demandés.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "mots": {
+        "texte": "Le *chat* dort.",
+        "cibles": [
+          "Chat"
+        ]
+      }
+    },
+    "expected": []
+  },
+  {
+    "id": "clic-003-098",
+    "question": {
+      "type": "X",
+      "question": "Touche les mots demandés.",
+      "matiere": "anglais",
+      "declaree": "anglais",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x",
+      "mots": {
+        "texte": "The *cat* sleeps.",
+        "cibles": [
+          "dog"
+        ]
+      }
+    },
+    "expected": []
+  }
+]
