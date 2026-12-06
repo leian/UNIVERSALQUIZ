@@ -41,6 +41,7 @@ Tu travailles avec Claude sur SoccaQuiz (dépôt public GitHub leian/UNIVERSALQU
 
 2. DÉPOSER ton lot :
    - Dossier echanges/sqlq/SQLQ-NNN-vX.Y/ (ou echanges/sqke/<lot>/), fichiers décompressés, pas de zip : regles-NNN.json, tests-NNN.json, tests-structures-NNN.json, corpus-NNN.json, A-REPRENDRE.md.
+   - Lignes de corpus au format exact du parseur (src/consignes.txt) : G|texte avec [trous]|explication (pas de consigne : le site met toujours « Complète. »), O|consigne|élément|…, A|consigne|gauche=droite|…, C|consigne|Catégorie: a;b|…, X|consigne|texte avec *mots*|explication. Ne pas ajouter d'explication en fin de ligne A, C ou O (elle deviendrait un élément).
    - Sur une branche lot/SQLQ-NNN-vX.Y avec une pull request vers main, titre « Lot SQLQ-NNN vX.Y ». Ne touche à aucun autre dossier.
    - Si tu ne peux pas écrire dans le dépôt, donne à Yan un zip avec exactement ce dossier ; il le déposera par GitHub (Add file > Upload files > Create a new branch).
 

@@ -94,7 +94,23 @@ function sqlqAdapter_(q, d) {
   else if (f === 'N') { p.answer = cut(q.a); p.numeric = true; p.form = 'value'; if (q.unit) p.unit = cut(q.unit);
     // lot 008 : tolérance effective (déjà en valeur absolue), chaîne exacte ; absente si non représentable (sqlqRationnel_)
     if (q.tol != null && q.tol !== '' && sqlqRationnel_(String(q.tol))) p.tolerance = String(q.tol); }
-  else p.contexte = 'inconnu';   // G, O, A, C, X, Z, E, P, L, K : réponse non ramenée à une valeur (hors périmètre v1)
+  else {
+    p.contexte = 'inconnu';   // G, O, A, C, X, Z, E, P, L, K : réponse non ramenée à une valeur (hors périmètre v1)
+    // lot 009 (validé par Yan le 6 déc. 2026) : champs facultatifs, complets ou absents (20 éléments de 200 caractères au plus,
+    // texte G/X de 600 caractères au plus, 20 éléments en tout pour C) ; seules les règles 009 les lisent (sqlqObserver_)
+    var liste = function (a) { return Array.isArray(a) && a.length <= 20 && a.every(function (x) { return typeof x === 'string' && x.length <= 200; }); };
+    var captures = function (t, re) { var out = [], m; re.lastIndex = 0; while ((m = re.exec(t))) out.push(m[1]); return out; };
+    if (f === 'G' || f === 'X') {
+      p.support = !!(q.img || q.fig || q.svg || q.dire || (q.notes && q.notes.length));   // le texte G/X est le contenu, pas un support
+      var t = typeof q.texte === 'string' ? q.texte : '', c = captures(t, f === 'G' ? /\[([^\[\]]+)\]/g : /\*([^*]+)\*/g);
+      if (t && t.length <= 600 && liste(c)) { if (f === 'G') p.trous = { texte: t, reponses: c }; else p.mots = { texte: t, cibles: c }; }
+    } else if (f === 'A') {
+      if (Array.isArray(q.paires) && q.paires.length <= 20 && q.paires.every(function (x) { return liste(x) && x.length === 2; })) p.paires = q.paires.map(function (x) { return x.slice(); });
+    } else if (f === 'C') {
+      if (Array.isArray(q.groupes) && q.groupes.length <= 20 && q.groupes.every(function (x) { return x && typeof x.nom === 'string' && x.nom.length <= 200 && liste(x.items); }) &&
+        q.groupes.reduce(function (n, x) { return n + x.items.length; }, 0) <= 20) p.categories = q.groupes.map(function (x) { return { nom: x.nom, items: x.items.slice() }; });
+    } else if (f === 'O') { if (liste(q.items)) p.ordre = q.items.slice(); }
+  }
   return p;
 }
 
@@ -579,8 +595,8 @@ SQLQ_STRUCT_['exp-010']=sqlqExp010v2_;
 
 SQLQ_DEJA_['num-001'] = 'normaliserQuestion_'; SQLQ_DEJA_['num-002'] = 'suspects';
 
-/* lot 009 (G, A, C, O, X) : règles inertes tant que l'adaptateur n'expose pas trous/paires/categories/ordre/mots
-   (contexte 'inconnu' → hors périmètre dans sqlqObserver_). Extension de l'adaptateur soumise à Yan, non codée. */
+/* lot 009 (G, A, C, O, X) : lisent trous/paires/categories/ordre/mots de sqlqAdapter_ ; sqlqObserver_ ne leur passe
+   que ces formats (contexte 'inconnu', règles 009 seules). */
 var SQLQ_IDS9_=['trou-001','trou-002','trou-003','trou-004','pair-001','pair-002','pair-003','pair-004','tri-001','tri-002','tri-003','ord-001','ord-002','clic-001','clic-002','clic-003'];
 function sqlqHors009_(p){return !p||!p.matiere||sqlqLangue_(p)||p.genere||p.support||/[«»“”"\x60]/.test(String(p.question||''))||/\b(?:citation|titre|traduction|traduis|recopie|orthographe)\b/.test(sqlqN5_(p.question));}
 function sqlqN9_(x){return String(x).normalize('NFC').toLowerCase().trim().replace(/[’ʼ]/g,"'").replace(/\s+/g,' ');}
@@ -677,11 +693,18 @@ function sqlqInspecter_(p, regles) {
 
 /* quiz normalisé → observations (rien n'est refusé ni réécrit) */
 function sqlqObserver_(questions, d) {
-  var t0 = Date.now(), R = sqlqRegles_(SQLQ_REGLES_, SQLQ_STRUCT_), constats = [], hors = 0;
+  var t0 = Date.now(), R = sqlqRegles_(SQLQ_REGLES_, SQLQ_STRUCT_), constats = [], hors = 0, partielles = 0;
+  var champ9 = { G: 'trous', A: 'paires', C: 'categories', O: 'ordre', X: 'mots' };
+  var R9 = R.regles.filter(function (r) { return SQLQ_IDS9_.indexOf(r.id) >= 0; });
   (questions || []).forEach(function (q, i) {
-    var p = sqlqAdapter_(q, d); if (!p || p.contexte !== 'connu') { hors++; return; }
+    var p = sqlqAdapter_(q, d); if (!p) { hors++; return; }
+    if (p.contexte !== 'connu') {
+      // G, A, C, O, X : règles du lot 009 seules, si le champ dédié est complet ; la question reste hors périmètre (jamais validée)
+      hors++; if (!champ9[p.type] || !p[champ9[p.type]]) return;
+      partielles++; sqlqInspecter_(p, R9).forEach(function (c) { c.i = i; constats.push(c); }); return;
+    }
     sqlqInspecter_(p, R.regles).forEach(function (c) { c.i = i; constats.push(c); });
   });
   var compte = { info: 0, review: 0, block: 0 }; constats.forEach(function (c) { if (!c.doublon) compte[c.gravite]++; });
-  return { v: SQLQ_V_, regles: R.regles.length, refusees: R.erreurs, examinees: (questions || []).length - hors, horsPerimetre: hors, compte: compte, constats: constats.slice(0, 200), ms: Date.now() - t0 };
+  return { v: SQLQ_V_, regles: R.regles.length, refusees: R.erreurs, examinees: (questions || []).length - hors, horsPerimetre: hors, partielles: partielles, compte: compte, constats: constats.slice(0, 200), ms: Date.now() - t0 };
 }
