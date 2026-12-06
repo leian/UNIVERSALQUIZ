@@ -85,3 +85,11 @@ bruit-travail-source-protection [adulte, cat-C, cat-B, cat-A] : source-bruit, co
 etat-territorial-et-collectivites [adulte, cat-B, cat-A] : etat, prefet, collectivite, competences
 service-public-gestion-locale [adulte, cat-B, cat-A] : autorite, regie, delegation, usagers
 reseau-unitaire-deversoir-principe [adulte, cat-C, cat-B, cat-A] : amont, seuil, station, derivation
+fraction-surface-quarts [CM1, CM2, 6e] : un-quart, deux-quarts, trois-quarts, quatre-quarts
+diagramme-barres-effectifs [CM1, CM2, 6e, 5e] : categories, effectifs, plus-grand, plus-petit
+diffraction-laser-fente [Tle] : faisceau, fente, ecran, tache
+reflexion-miroir-plan [4e, 3e, 2nde] : incident, normale, reflechi, miroir
+bassin-pluvial-retention [adulte, cat-C, cat-B, cat-A] : arrivee, stockage, regulation, surverse
+compostage-matiere-organique [adulte, cat-C, cat-B, cat-A] : apports, melange, decomposition, compost
+duerp-evaluer-risques [adulte, cat-C, cat-B, cat-A] : unite, reperage, evaluation, prevention
+etat-civil-acte-naissance [adulte, cat-B, cat-A] : declarant, officier, acte, delivrance
