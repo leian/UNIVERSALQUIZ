@@ -14,7 +14,7 @@ Complète `CLAUDE.md` (architecture et conventions détaillées). Ici : l'état,
 - Campagne maths terminée : 15 lots validés, **363 faits** dans `docs/connaissances/referentiel.json`. Bilan : `connaissances/passation/BILAN-CAMPAGNE-SQKE-MATHS.md`.
 - Aucun nouveau lot sans instruction de Yan.
 
-### SQLQ — langue des questions (PR #20 à #22, #24 et #25 fusionnées, observation seulement)
+### SQLQ — langue des questions (PR #20 à #22, #24 et #25 fusionnées, lot 006 en PR, observation seulement)
 - Moteur `src/sqlq.js` (source unique, recopiée dans `Code.gs`), contrat v1 validé, 72 règles : lot 001 (typographie, cohérence, 32), lot 002 (interrogatif ↔ nature de la réponse, 16), lot 003 (accords, 8), lot 004 v1.1 (négations, ambiguïtés, agr-009, 16).
 - Résultat `sqlq` renvoyé par `construireQuiz_` / `apiAjouterQuiz`, **jamais affiché**, rien refusé ni réécrit.
 - Mesures : 0 faux positif sur les corpus, la bibliothèque et les sondes SQKE ; 6,5 ms pour 100 questions.
@@ -29,7 +29,7 @@ Complète `CLAUDE.md` (architecture et conventions détaillées). Ici : l'état,
 
 ## En attente / à trancher
 - SQLQ : **affichage des constats** au parent (oui / non / comment) ; sort de **typ-006** (bruyant, environ 13 % des questions).
-- SQLQ lot 005 (dictionnaire sémantique, 12 règles sem-*) : validé et fusionné (PR #25). Prochain : lot 006 (distracteurs), demande `connaissances/sqlq/DEMANDE-SQLQ-006.md`.
+- SQLQ lot 005 (dictionnaire sémantique, 12 règles sem-*) : validé et fusionné (PR #25). Lot 006 (distracteurs, 8 règles dis-*) intégré, en attente de validation de Yan ; à trancher aussi : distracteurs proposés depuis les confusions SQKE (étude dans RETOUR-CLAUDE-SQLQ-006.md). Ensuite lot 007 (cohérence des explications), demande `connaissances/sqlq/DEMANDE-SQLQ-007.md`.
 - SQKE : politique `fraction` du contrat v1.1 (accepter 1/2 pour 0,5 ?) non tranchée.
 - SQKE (bilan, non lancées) : verser les sondes de recette (`/tmp/q3..q15.txt`, hors dépôt) dans le dépôt, `referentiel.js` partagé, contrat v1.1.
 - Fiabilité : « J'avais juste » (réponse de l'enfant ajoutée aux réponses acceptées après accord du parent).
