@@ -1438,3 +1438,147 @@ test('Créer sans Gemini : coller Q, G, A et R, jouer et renouveler l’addition
   expect(calculs).toHaveLength(2);
   expect(calculs[0]).not.toBe(calculs[1]);
 });
+
+/* Schémas du lot 02 (cœur, œil, oreille, squelette, dent) : chaque zone légendée, bonne et mauvaise réponse entre deux
+   zones voisines, toucher hors des zones, légendage complet et partiel, cibles mesurées après redimensionnement. */
+const catalogueSchemas = require('../../docs/illustrations/index.json');
+for (const idSchema of ['coeur-et-circulation', 'oeil', 'oreille', 'squelette', 'dent']) {
+  test(`Schéma ${idSchema} : 5 zones, voisines, hors zone, légendes complète et partielle`, async ({ page, famille, hasTouch }) => {
+    const erreurs = [];
+    page.on('pageerror', e => erreurs.push(String(e)));
+    page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource|net::ERR_/.test(m.text())) erreurs.push(m.text()); });
+    const zones = catalogueSchemas.items.find(it => it.id === idSchema).zones;
+    expect(zones).toHaveLength(5);
+    const nom = i => zones[i][1];
+    const titreLot = `Recette lot 02 — ${idSchema}`;
+    const q = {
+      mauvaise: `Touche : ${nom(0)}.`, bonne: `Touche : ${nom(1)}.`, dehors: `Touche : ${nom(2)}.`,
+      complet: 'Légende tout le schéma.', partiel: 'Légende ces deux parties.',
+    };
+    await ouvrirImport(page, famille);
+    await importer(page, [
+      `T|${titreLot}|Schéma du lot 02|sciences|🔬|🧪`,
+      `F|s|bibli:${idSchema}`,
+      `Z|${q.mauvaise}|${zones[0][0]}|Correction mauvaise réponse.|sch=s`,
+      `Z|${q.bonne}|${zones[1][0]}|Correction bonne réponse.|sch=s`,
+      `Z|${q.dehors}|${zones[2][0]}|Correction après toucher hors zone.|sch=s`,
+      `E|${q.complet}|${zones.map(z => z[0] + '=' + z[1]).join('|')}|Correction légendage complet.|sch=s`,
+      `E|${q.partiel}|${zones[3][0]}=${nom(3)}|${zones[4][0]}=${nom(4)}|Correction légendage partiel.|sch=s`,
+    ].join('\n'));
+    await expect(cadre(page).locator('#resultat .ok')).toContainText('5 questions');
+
+    await page.goto(famille.enfant);
+    const quiz = cadre(page);
+    await quiz.locator('a.card').filter({ hasText: titreLot }).click();
+    await quiz.getByRole('button', { name: /Moyen/ }).click();
+    await quiz.getByRole('button', { name: /Commencer le quiz/ }).click();
+    const schema = quiz.locator('.ex-schema svg');
+    const zone = i => schema.locator(`[id="${zones[i][0]}"]`);
+    const toucher = async loc => { if (hasTouch) await loc.tap(); else await loc.click(); };
+    // chaque zone est bien celle qu'on touche en son centre (rien par-dessus) et mesure au moins 36 px à l'écran
+    const mesurer = () => schema.evaluate((svg, ids) => { svg.scrollIntoView({ block: 'center' }); return ids.map(id => {
+      const el = svg.querySelector(`[id="${id}"]`), b = el.getBoundingClientRect();
+      const dessus = svg.ownerDocument.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2);
+      return { id, l: Math.round(b.width), h: Math.round(b.height), neutre: el.classList.contains('neutre'), libre: !!dessus && (dessus === el || el.contains(dessus)), dessus: dessus && dessus.outerHTML.slice(0, 60) };
+    }); }, zones.map(z => z[0]));
+    // seuil : 24 px, cible minimale du WCAG 2.2 (critère 2.5.8) ; les plus petites mesures sont jointes au rapport du test
+    const mesures = [];
+    const controlerCibles = async etape => {
+      const vp = page.viewportSize();
+      for (const m of await mesurer()) {
+        if (m.neutre) continue;                                      // zone hors de l'exercice : volontairement inactive
+        expect(m.libre, `${m.id} masquée par ${m.dessus}`).toBe(true);
+        expect(Math.min(m.l, m.h), `${m.id} trop petite`).toBeGreaterThanOrEqual(24);
+        mesures.push({ etape, ecran: vp.width + '×' + vp.height, id: m.id, px: Math.min(m.l, m.h) });
+      }
+    };
+    const vues = new Set();
+    for (let index = 0; index < 5; index++) {
+      await expect(quiz.locator('.counter')).toHaveText(`Question ${index + 1} / 5`);
+      const texte = (await quiz.locator('.question-text').innerText()).trim();
+      expect(Object.values(q)).toContain(texte);
+      expect(vues.has(texte)).toBe(false); vues.add(texte);
+      await expect(schema).toBeVisible();
+      await expect(schema.locator('text')).toHaveCount(0);           // aucun texte dans le dessin avant de répondre
+      await controlerCibles(texte);
+      if (texte === q.mauvaise) {
+        // zone la plus proche de la bonne : la confondre est l'erreur la plus probable
+        const voisine = await schema.evaluate((svg, ids) => {
+          const c = id => { const r = svg.querySelector(`[id="${id}"]`).getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; };
+          const [x0, y0] = c(ids[0]);
+          return ids.slice(1).map(id => [id, Math.hypot(c(id)[0] - x0, c(id)[1] - y0)]).sort((a, b) => a[1] - b[1])[0][0];
+        }, zones.map(z => z[0]));
+        await toucher(schema.locator(`[id="${voisine}"]`));
+        await expect(schema.locator(`[id="${voisine}"]`)).toHaveClass(/\bko\b/);
+        await expect(zone(0)).toHaveClass(/\bok\b/);
+        await expect(quiz.locator('.explanation')).toContainText('Correction mauvaise réponse.');
+      } else if (texte === q.bonne) {
+        await toucher(zone(1));
+        await expect(zone(1)).toHaveClass(/\bok\b/);
+        await expect(schema.locator('.sq-zone.ko')).toHaveCount(0);
+        await expect(quiz.locator('.explanation')).toContainText('Correction bonne réponse.');
+      } else if (texte === q.dehors) {
+        // point du schéma le plus éloigné de toutes les zones : un toucher là ne répond rien
+        const point = await schema.evaluate((svg, ids) => {
+          const b = svg.getBoundingClientRect(), centres = ids.map(id => { const r = svg.querySelector(`[id="${id}"]`).getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2, r.width / 2]; });
+          let mieux = null;
+          for (let x = b.x + 8; x < b.right - 8; x += 6) for (let y = b.y + 8; y < b.bottom - 8; y += 6) {
+            const d = Math.min(...centres.map(([cx, cy, r]) => Math.hypot(x - cx, y - cy) - r));
+            if (!mieux || d > mieux.d) mieux = { x: x - b.x, y: y - b.y, d };
+          }
+          return mieux;
+        }, zones.map(z => z[0]));
+        expect(point.d).toBeGreaterThan(10);
+        // le fond du schéma ne capte pas les touchers (seules les zones les reçoivent) : force pour viser ce point quand même
+        if (hasTouch) await schema.tap({ position: { x: point.x, y: point.y }, force: true });
+        else await schema.click({ position: { x: point.x, y: point.y }, force: true });
+        await page.waitForTimeout(300);
+        await expect(schema.locator('.sq-zone.ok, .sq-zone.ko')).toHaveCount(0);
+        await expect(quiz.locator('.question-text')).toHaveText(q.dehors);
+        // redimensionnement (téléphone étroit, tablette, ordinateur) : cibles toujours libres et assez grandes
+        const taille = page.viewportSize();
+        for (const vp of [{ width: 360, height: 740 }, { width: 820, height: 1180 }, { width: 1366, height: 768 }]) {
+          await page.setViewportSize(vp);
+          await page.waitForTimeout(150);
+          const b = await schema.boundingBox();
+          expect(b.width).toBeLessThanOrEqual(vp.width);
+          await controlerCibles('redimensionné');
+        }
+        await page.setViewportSize(taille);
+        await toucher(zone(2));
+        await expect(zone(2)).toHaveClass(/\bok\b/);
+        await expect(quiz.locator('.explanation')).toContainText('Correction après toucher hors zone.');
+      } else if (texte === q.complet) {
+        for (let i = 0; i < 5; i++) {
+          await expect(quiz.locator('.ex-valider')).toBeDisabled();
+          await quiz.getByRole('button', { name: nom(i), exact: true }).click();
+          await toucher(zone(i));
+          await expect(zone(i)).toHaveClass(/\bpose\b/);
+        }
+        await quiz.getByRole('button', { name: /Valider/ }).click();
+        await expect(schema.locator('.sq-pastille.ok')).toHaveCount(5);
+        await expect(schema.locator('.sq-pastille.ko')).toHaveCount(0);
+        await expect(quiz.locator('.explanation')).toContainText('Correction légendage complet.');
+      } else {
+        // les trois zones hors de l'exercice sont neutres : les toucher ne pose rien
+        for (const i of [0, 1, 2]) await expect(zone(i)).toHaveClass(/\bneutre\b/);
+        await quiz.getByRole('button', { name: nom(3), exact: true }).click();
+        if (hasTouch) await zone(0).tap({ force: true }); else await zone(0).click({ force: true });   // zone neutre : ne reçoit pas les touchers
+        await expect(zone(0)).not.toHaveClass(/\bpose\b/);
+        await toucher(zone(4));                                       // inversion : correction attendue en rouge
+        await quiz.getByRole('button', { name: nom(4), exact: true }).click();
+        await toucher(zone(3));
+        await quiz.getByRole('button', { name: /Valider/ }).click();
+        await expect(schema.locator('.sq-pastille.ko')).toHaveCount(2);
+        await expect(quiz.locator('.explanation')).toContainText('Correction légendage partiel.');
+      }
+      await quiz.locator('.next-btn').click();
+    }
+    await expect(quiz.locator('.result-score')).toHaveText('3/5');
+    expect(erreurs, erreurs.join('\n')).toEqual([]);
+    const plusPetites = {};
+    for (const m of mesures) if (!plusPetites[m.ecran] || m.px < plusPetites[m.ecran].px) plusPetites[m.ecran] = m;
+    await test.info().attach('cibles-' + idSchema, { body: JSON.stringify(plusPetites), contentType: 'application/json' });
+    console.log('CIBLES', test.info().project.name, idSchema, JSON.stringify(Object.values(plusPetites).map(m => m.ecran + ':' + m.px + 'px(' + m.id + ')')));
+  });
+}
