@@ -1,4 +1,4 @@
-# Échanges ChatGPT ↔ Claude (SQLQ, SQKE)
+# Échanges ChatGPT ↔ Claude (SQLQ, SQKE, schémas)
 
 Dossier de dépôt des lots, **validé par Yan par pull request**. Rien ici n'est lu par l'application ni publié pour les familles (hors `docs/` et hors des chemins qui republient le relais).
 
@@ -15,6 +15,11 @@ Nommage des lots : `SQLQ-NNN-vX.Y` et `maths-c3-NNN-vX.Y` (le nom du zip d'origi
 2. Yan prévient Claude (« lot déposé, PR n ») ou lui donne simplement le nom de la branche.
 3. Claude lit le lot depuis la branche, l'intègre sur sa propre branche (copie dans `connaissances/…`, code, tests), ajoute `RETOUR-CLAUDE-*` et `DEMANDE-*`, et ouvre sa PR. Le dossier du lot dans `echanges/` est retiré par la PR de Claude une fois copié.
 4. Yan valide (ou non) les deux PR.
+
+## Schémas illustrés (décision de Yan, 6 déc. 2026)
+- ChatGPT dépose les nouveaux schémas directement sur une branche `lot/schemas-<NNN>` : dossier `echanges/schemas/<NNN>/` avec `lot<NNN>.json` (format de `outils/visuels/lot7.json` : coordonnées en %, rayon sur la largeur, crédits), les images (`images/*.webp` ou sources) et `A-REPRENDRE.md`.
+- **Partir du catalogue actuel** : `https://raw.githubusercontent.com/leian/UNIVERSALQUIZ/main/docs/illustrations/index.json` (86 schémas au 6 déc. 2026). Ne jamais redéposer un schéma déjà présent (même `id` ou même thème) ; pour corriger un schéma en service, le dire dans `A-REPRENDRE.md` avec l'`id` et la correction.
+- Claude compare au catalogue, intègre seulement ce qui est nouveau (`python3 outils/integrer-visuel.py`, contrôle des zones et aperçu), ouvre une PR et attend la validation de Yan.
 
 ## Accès de ChatGPT
 - **Lire** : le dépôt est public. Adresses directes, sans compte :
