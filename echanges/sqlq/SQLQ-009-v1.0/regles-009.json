@@ -1,0 +1,226 @@
+[
+  {
+    "id": "trou-001",
+    "version": 1,
+    "description": "Réponse du trou lisible dans le texte visible",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "G"
+    ],
+    "exceptions": [
+      "Langues, citations, supports externes, D/R, données absentes ou hors limites ; autres exclusions dans A-REPRENDRE.md."
+    ]
+  },
+  {
+    "id": "trou-002",
+    "version": 1,
+    "description": "Réponse longue répétée dans des trous proches",
+    "field": "structured",
+    "severity": "info",
+    "action": "none",
+    "formats": [
+      "G"
+    ],
+    "exceptions": [
+      "Langues, citations, supports externes, D/R, données absentes ou hors limites ; autres exclusions dans A-REPRENDRE.md."
+    ]
+  },
+  {
+    "id": "trou-003",
+    "version": 1,
+    "description": "Trou portant sur un mot outil hors leçon de langue",
+    "field": "structured",
+    "severity": "info",
+    "action": "none",
+    "formats": [
+      "G"
+    ],
+    "exceptions": [
+      "Langues, citations, supports externes, D/R, données absentes ou hors limites ; autres exclusions dans A-REPRENDRE.md."
+    ]
+  },
+  {
+    "id": "trou-004",
+    "version": 1,
+    "description": "Année explicitement demandée mais lieu connu dans le trou",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "G"
+    ],
+    "exceptions": [
+      "Langues, citations, supports externes, D/R, données absentes ou hors limites ; autres exclusions dans A-REPRENDRE.md."
+    ]
+  },
+  {
+    "id": "pair-001",
+    "version": 1,
+    "description": "Gauche identique dans plusieurs paires",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "A"
+    ],
+    "exceptions": [
+      "Langues, citations, supports externes, D/R, données absentes ou hors limites ; autres exclusions dans A-REPRENDRE.md."
+    ]
+  },
+  {
+    "id": "pair-002",
+    "version": 1,
+    "description": "Droite identique dans plusieurs paires",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "A"
+    ],
+    "exceptions": [
+      "Langues, citations, supports externes, D/R, données absentes ou hors limites ; autres exclusions dans A-REPRENDRE.md."
+    ]
+  },
+  {
+    "id": "pair-003",
+    "version": 1,
+    "description": "Pays à droite dans une association explicite pays-capitale",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "A"
+    ],
+    "exceptions": [
+      "Langues, citations, supports externes, D/R, données absentes ou hors limites ; autres exclusions dans A-REPRENDRE.md."
+    ]
+  },
+  {
+    "id": "pair-004",
+    "version": 1,
+    "description": "La gauche contient la droite dans une association fermée",
+    "field": "structured",
+    "severity": "info",
+    "action": "none",
+    "formats": [
+      "A"
+    ],
+    "exceptions": [
+      "Langues, citations, supports externes, D/R, données absentes ou hors limites ; autres exclusions dans A-REPRENDRE.md."
+    ]
+  },
+  {
+    "id": "tri-001",
+    "version": 1,
+    "description": "Élément connu appartenant à une autre catégorie explicite",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "C"
+    ],
+    "exceptions": [
+      "Langues, citations, supports externes, D/R, données absentes ou hors limites ; autres exclusions dans A-REPRENDRE.md."
+    ]
+  },
+  {
+    "id": "tri-002",
+    "version": 1,
+    "description": "Catégorie vide",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "C"
+    ],
+    "exceptions": [
+      "Langues, citations, supports externes, D/R, données absentes ou hors limites ; autres exclusions dans A-REPRENDRE.md."
+    ]
+  },
+  {
+    "id": "tri-003",
+    "version": 1,
+    "description": "Catégorie à un seul élément",
+    "field": "structured",
+    "severity": "info",
+    "action": "none",
+    "formats": [
+      "C"
+    ],
+    "exceptions": [
+      "Langues, citations, supports externes, D/R, données absentes ou hors limites ; autres exclusions dans A-REPRENDRE.md."
+    ]
+  },
+  {
+    "id": "ord-001",
+    "version": 1,
+    "description": "Éléments identiques à ranger",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "O"
+    ],
+    "exceptions": [
+      "Langues, citations, supports externes, D/R, données absentes ou hors limites ; autres exclusions dans A-REPRENDRE.md."
+    ]
+  },
+  {
+    "id": "ord-002",
+    "version": 1,
+    "description": "Ordre numérique explicitement demandé contredit",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "O"
+    ],
+    "exceptions": [
+      "Langues, citations, supports externes, D/R, données absentes ou hors limites ; autres exclusions dans A-REPRENDRE.md."
+    ]
+  },
+  {
+    "id": "clic-001",
+    "version": 1,
+    "description": "Aucune cible déclarée",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "X"
+    ],
+    "exceptions": [
+      "Langues, citations, supports externes, D/R, données absentes ou hors limites ; autres exclusions dans A-REPRENDRE.md."
+    ]
+  },
+  {
+    "id": "clic-002",
+    "version": 1,
+    "description": "Tous les groupes de mots sont étoilés",
+    "field": "structured",
+    "severity": "info",
+    "action": "none",
+    "formats": [
+      "X"
+    ],
+    "exceptions": [
+      "Langues, citations, supports externes, D/R, données absentes ou hors limites ; autres exclusions dans A-REPRENDRE.md."
+    ]
+  },
+  {
+    "id": "clic-003",
+    "version": 1,
+    "description": "Cible déclarée absente du texte",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "X"
+    ],
+    "exceptions": [
+      "Langues, citations, supports externes, D/R, données absentes ou hors limites ; autres exclusions dans A-REPRENDRE.md."
+    ]
+  }
+]
