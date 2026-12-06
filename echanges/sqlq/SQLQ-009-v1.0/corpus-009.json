@@ -1,0 +1,589 @@
+{
+  "description": "SQLQ-009, corpus annoté, CC BY-NC 4.0 SoccaQuiz (leian). Attendus limités au lot.",
+  "cas": [
+    {
+      "id": "trou-001-001",
+      "matiere": "sciences",
+      "ligne": "G|Complète.|Le dauphin est un [dauphin] marin.|x",
+      "attendu": [
+        "trou-001"
+      ]
+    },
+    {
+      "id": "trou-001-002",
+      "matiere": "geographie",
+      "ligne": "G|Complète.|Paris est une ville. La capitale est [Paris].|x",
+      "attendu": [
+        "trou-001"
+      ]
+    },
+    {
+      "id": "trou-001-003",
+      "matiere": "sciences",
+      "ligne": "G|Complète.|Le carbone est présent. On retrouve le [carbone].|x",
+      "attendu": [
+        "trou-001"
+      ]
+    },
+    {
+      "id": "trou-001-004",
+      "matiere": "sciences",
+      "ligne": "G|Complète.|Le dauphin est un [mammifère] marin.|x",
+      "attendu": []
+    },
+    {
+      "id": "trou-001-005",
+      "matiere": "sciences",
+      "ligne": "G|Complète.|La capitale est [Paris]. Le parisien travaille.|x",
+      "attendu": []
+    },
+    {
+      "id": "trou-001-006",
+      "matiere": "francais",
+      "ligne": "G|Complète.|Le carbone est présent. On retrouve le [carbone].|x",
+      "attendu": []
+    },
+    {
+      "id": "trou-002-007",
+      "matiere": "sciences",
+      "ligne": "G|Complète.|Le [carbone] est présent dans le [carbone].|x",
+      "attendu": [
+        "trou-002"
+      ]
+    },
+    {
+      "id": "trou-002-008",
+      "matiere": "geographie",
+      "ligne": "G|Complète.|[Paris] est reliée à [Paris].|x",
+      "attendu": [
+        "trou-002"
+      ]
+    },
+    {
+      "id": "trou-002-009",
+      "matiere": "sciences",
+      "ligne": "G|Complète.|Le [dauphin] nage près du [dauphin].|x",
+      "attendu": [
+        "trou-002"
+      ]
+    },
+    {
+      "id": "trou-002-010",
+      "matiere": "sciences",
+      "ligne": "G|Complète.|Le [dauphin] nage près du [requin].|x",
+      "attendu": []
+    },
+    {
+      "id": "trou-002-011",
+      "matiere": "francais",
+      "ligne": "G|Complète.|Le [carbone] est présent dans le [carbone].|x",
+      "attendu": []
+    },
+    {
+      "id": "trou-002-012",
+      "matiere": "anglais",
+      "ligne": "G|Complète.|[London] is near [London].|x",
+      "attendu": []
+    },
+    {
+      "id": "trou-003-013",
+      "matiere": "sciences",
+      "ligne": "G|Complète.|L'eau [et] l'air sont présents.|x",
+      "attendu": [
+        "trou-003"
+      ]
+    },
+    {
+      "id": "trou-003-014",
+      "matiere": "maths",
+      "ligne": "G|Complète.|Le carré a [des] côtés.|x",
+      "attendu": [
+        "trou-003"
+      ]
+    },
+    {
+      "id": "trou-003-015",
+      "matiere": "histoire",
+      "ligne": "G|Complète.|La ville [de] Rome.|x",
+      "attendu": [
+        "trou-003"
+      ]
+    },
+    {
+      "id": "trou-003-016",
+      "matiere": "francais",
+      "ligne": "G|Complète.|L'eau [et] l'air sont présents.|x",
+      "attendu": []
+    },
+    {
+      "id": "trou-003-017",
+      "matiere": "sciences",
+      "ligne": "G|Complète avec la conjonction.|L'eau [et] l'air sont présents.|x",
+      "attendu": []
+    },
+    {
+      "id": "trou-003-018",
+      "matiere": "sciences",
+      "ligne": "G|Complète.|L'eau est [liquide].|x",
+      "attendu": []
+    },
+    {
+      "id": "trou-004-019",
+      "matiere": "histoire",
+      "ligne": "G|Complète.|Cet événement a eu lieu en l'année [Paris].|x",
+      "attendu": [
+        "trou-004"
+      ]
+    },
+    {
+      "id": "trou-004-020",
+      "matiere": "histoire",
+      "ligne": "G|Complète.|Le traité date de l'époque en année [France].|x",
+      "attendu": [
+        "trou-004"
+      ]
+    },
+    {
+      "id": "trou-004-021",
+      "matiere": "histoire",
+      "ligne": "G|Complète.|La bataille a eu lieu en l'année [Rome].|x",
+      "attendu": [
+        "trou-004"
+      ]
+    },
+    {
+      "id": "trou-004-022",
+      "matiere": "histoire",
+      "ligne": "G|Complète.|Cet événement a eu lieu en l'année [2015].|x",
+      "attendu": []
+    },
+    {
+      "id": "trou-004-023",
+      "matiere": "histoire",
+      "ligne": "G|Complète.|Le voyage se déroule en [France].|x",
+      "attendu": []
+    },
+    {
+      "id": "trou-004-024",
+      "matiere": "histoire",
+      "ligne": "G|Complète.|Cet événement a eu lieu en l'année [inconnue].|x",
+      "attendu": []
+    },
+    {
+      "id": "pair-001-025",
+      "matiere": "sciences",
+      "ligne": "A|Associe.|chat=animal|chat=mammifère",
+      "attendu": [
+        "pair-001"
+      ]
+    },
+    {
+      "id": "pair-001-026",
+      "matiere": "maths",
+      "ligne": "A|Associe.|2=pair|2=positif",
+      "attendu": [
+        "pair-001"
+      ]
+    },
+    {
+      "id": "pair-001-027",
+      "matiere": "geographie",
+      "ligne": "A|Associe.|Rome=Italie|Rome=Europe",
+      "attendu": [
+        "pair-001"
+      ]
+    },
+    {
+      "id": "pair-001-028",
+      "matiere": "sciences",
+      "ligne": "A|Associe.|chat=félin|chien=canidé",
+      "attendu": []
+    },
+    {
+      "id": "pair-001-029",
+      "matiere": "anglais",
+      "ligne": "A|Associe.|cat=chat|cat=félin",
+      "attendu": []
+    },
+    {
+      "id": "pair-001-030",
+      "matiere": "sciences",
+      "ligne": "A|Associe.|chat=félin|chaton=jeune animal",
+      "attendu": []
+    },
+    {
+      "id": "pair-002-031",
+      "matiere": "sciences",
+      "ligne": "A|Associe.|chat=animal|chien=animal",
+      "attendu": [
+        "pair-002"
+      ]
+    },
+    {
+      "id": "pair-002-032",
+      "matiere": "maths",
+      "ligne": "A|Associe.|2=pair|4=pair",
+      "attendu": [
+        "pair-002"
+      ]
+    },
+    {
+      "id": "pair-002-033",
+      "matiere": "geographie",
+      "ligne": "A|Associe.|Rome=Europe|Paris=Europe",
+      "attendu": [
+        "pair-002"
+      ]
+    },
+    {
+      "id": "pair-002-034",
+      "matiere": "sciences",
+      "ligne": "A|Associe.|chat=félin|chien=canidé",
+      "attendu": []
+    },
+    {
+      "id": "pair-002-035",
+      "matiere": "anglais",
+      "ligne": "A|Associe.|cat=animal|dog=animal",
+      "attendu": []
+    },
+    {
+      "id": "pair-002-036",
+      "matiere": "sciences",
+      "ligne": "A|Associe.|chat=animal|chien=animal domestique",
+      "attendu": []
+    },
+    {
+      "id": "pair-003-037",
+      "matiere": "geographie",
+      "ligne": "A|Associe chaque pays à sa capitale.|France=Italie|Italie=Rome",
+      "attendu": [
+        "pair-003"
+      ]
+    },
+    {
+      "id": "pair-003-038",
+      "matiere": "geographie",
+      "ligne": "A|Associe chaque pays à sa capitale.|Japon=Canada|France=Paris",
+      "attendu": [
+        "pair-003"
+      ]
+    },
+    {
+      "id": "pair-003-039",
+      "matiere": "geographie",
+      "ligne": "A|Associe chaque pays à sa capitale.|Espagne=France|Italie=Rome",
+      "attendu": [
+        "pair-003"
+      ]
+    },
+    {
+      "id": "pair-003-040",
+      "matiere": "geographie",
+      "ligne": "A|Associe chaque pays à sa capitale.|France=Paris|Italie=Rome",
+      "attendu": []
+    },
+    {
+      "id": "pair-003-041",
+      "matiere": "geographie",
+      "ligne": "A|Associe chaque pays à sa capitale.|France=Paris|Japon=Tokyo",
+      "attendu": []
+    },
+    {
+      "id": "pair-003-042",
+      "matiere": "geographie",
+      "ligne": "A|Associe.|France=Italie|Italie=Rome",
+      "attendu": []
+    },
+    {
+      "id": "pair-004-043",
+      "matiere": "sciences",
+      "ligne": "A|Associe chaque animal à sa description.|Animal marin : dauphin=dauphin|Loup=canidé",
+      "attendu": [
+        "pair-004"
+      ]
+    },
+    {
+      "id": "pair-004-044",
+      "matiere": "sciences",
+      "ligne": "A|Associe chaque animal à sa description.|Oiseau : manchot=manchot|Loup=canidé",
+      "attendu": [
+        "pair-004"
+      ]
+    },
+    {
+      "id": "pair-004-045",
+      "matiere": "geographie",
+      "ligne": "A|Associe chaque pays à sa capitale.|France (Paris)=Paris|Italie=Rome",
+      "attendu": [
+        "pair-004"
+      ]
+    },
+    {
+      "id": "pair-004-046",
+      "matiere": "sciences",
+      "ligne": "A|Associe chaque animal à sa description.|Dauphin=mammifère|Loup=canidé",
+      "attendu": []
+    },
+    {
+      "id": "pair-004-047",
+      "matiere": "sciences",
+      "ligne": "A|Associe chaque animal à sa description.|Dauphin marin=mar|Loup=canidé",
+      "attendu": []
+    },
+    {
+      "id": "pair-004-048",
+      "matiere": "francais",
+      "ligne": "A|Associe chaque animal à sa description.|Animal marin : dauphin=dauphin|Loup=canidé",
+      "attendu": []
+    },
+    {
+      "id": "tri-001-049",
+      "matiere": "sciences",
+      "ligne": "C|Classe les éléments.|Animaux: girafe;chêne|Végétaux: sapin;ble",
+      "attendu": [
+        "tri-001"
+      ]
+    },
+    {
+      "id": "tri-001-050",
+      "matiere": "geographie",
+      "ligne": "C|Classe les éléments.|Villes: Paris;France|Pays: Italie;Japon",
+      "attendu": [
+        "tri-001"
+      ]
+    },
+    {
+      "id": "tri-001-051",
+      "matiere": "maths",
+      "ligne": "C|Classe les éléments.|Solides: cube;triangle|Figures planes: carré;rectangle",
+      "attendu": [
+        "tri-001"
+      ]
+    },
+    {
+      "id": "tri-001-052",
+      "matiere": "sciences",
+      "ligne": "C|Classe les éléments.|Animaux: girafe;dauphin|Végétaux: sapin;ble",
+      "attendu": []
+    },
+    {
+      "id": "tri-001-053",
+      "matiere": "sciences",
+      "ligne": "C|Classe les éléments.|Mammifères: truite;girafe|Poissons: saumon;thon",
+      "attendu": []
+    },
+    {
+      "id": "tri-001-054",
+      "matiere": "sciences",
+      "ligne": "C|Classe les éléments.|Animaux: girafe;tapir|Végétaux: sapin;ble",
+      "attendu": []
+    },
+    {
+      "id": "tri-002-058",
+      "matiere": "sciences",
+      "ligne": "C|Classe les éléments.|Animaux: girafe;dauphin|Végétaux: sapin;ble",
+      "attendu": []
+    },
+    {
+      "id": "tri-002-059",
+      "matiere": "maths",
+      "ligne": "C|Classe les éléments.|Solides: cube;sphère|Figures planes: carré;rectangle",
+      "attendu": []
+    },
+    {
+      "id": "tri-003-061",
+      "matiere": "sciences",
+      "ligne": "C|Classe les éléments.|Animaux: girafe|Végétaux: sapin;ble",
+      "attendu": [
+        "tri-003"
+      ]
+    },
+    {
+      "id": "tri-003-062",
+      "matiere": "geographie",
+      "ligne": "C|Classe les éléments.|Villes: Paris|Pays: Italie;Japon",
+      "attendu": [
+        "tri-003"
+      ]
+    },
+    {
+      "id": "tri-003-063",
+      "matiere": "maths",
+      "ligne": "C|Classe les éléments.|Solides: cube|Figures planes: carré;rectangle",
+      "attendu": [
+        "tri-003"
+      ]
+    },
+    {
+      "id": "tri-003-064",
+      "matiere": "sciences",
+      "ligne": "C|Classe les éléments.|Animaux: girafe;dauphin|Végétaux: sapin;ble",
+      "attendu": []
+    },
+    {
+      "id": "tri-003-065",
+      "matiere": "maths",
+      "ligne": "C|Classe les éléments.|Solides: cube;sphère|Figures planes: carré;rectangle",
+      "attendu": []
+    },
+    {
+      "id": "tri-003-066",
+      "matiere": "anglais",
+      "ligne": "C|Classe les éléments.|Animals: cat|Plants: oak;pine",
+      "attendu": []
+    },
+    {
+      "id": "ord-001-067",
+      "matiere": "maths",
+      "ligne": "O|Range du plus petit au plus grand.|1|1|2",
+      "attendu": [
+        "ord-001"
+      ]
+    },
+    {
+      "id": "ord-001-068",
+      "matiere": "histoire",
+      "ligne": "O|Range les événements.|A|A|B",
+      "attendu": [
+        "ord-001"
+      ]
+    },
+    {
+      "id": "ord-001-069",
+      "matiere": "maths",
+      "ligne": "O|Range dans l’ordre décroissant.|4|4|2",
+      "attendu": [
+        "ord-001"
+      ]
+    },
+    {
+      "id": "ord-001-070",
+      "matiere": "maths",
+      "ligne": "O|Range du plus petit au plus grand.|1|2|3",
+      "attendu": []
+    },
+    {
+      "id": "ord-001-071",
+      "matiere": "francais",
+      "ligne": "O|Range les mots.|le|chat|le|chien",
+      "attendu": [
+        "ord-001"
+      ]
+    },
+    {
+      "id": "ord-001-072",
+      "matiere": "anglais",
+      "ligne": "O|Range du plus petit au plus grand.|1|1|2",
+      "attendu": []
+    },
+    {
+      "id": "ord-002-073",
+      "matiere": "maths",
+      "ligne": "O|Range du plus petit au plus grand.|1|3|2",
+      "attendu": [
+        "ord-002"
+      ]
+    },
+    {
+      "id": "ord-002-074",
+      "matiere": "maths",
+      "ligne": "O|Range dans l’ordre décroissant.|4|2|3",
+      "attendu": [
+        "ord-002"
+      ]
+    },
+    {
+      "id": "ord-002-075",
+      "matiere": "maths",
+      "ligne": "O|Range du plus petit au plus grand.|-2|-3|1/2",
+      "attendu": [
+        "ord-002"
+      ]
+    },
+    {
+      "id": "ord-002-076",
+      "matiere": "maths",
+      "ligne": "O|Range du plus petit au plus grand.|-3|-2|0,5",
+      "attendu": []
+    },
+    {
+      "id": "ord-002-077",
+      "matiere": "maths",
+      "ligne": "O|Range du plus petit au plus grand.|1/2|0,5|1",
+      "attendu": []
+    },
+    {
+      "id": "ord-002-078",
+      "matiere": "maths",
+      "ligne": "O|Range du plus petit au plus grand.|1|deux|0",
+      "attendu": []
+    },
+    {
+      "id": "ord-002-079",
+      "matiere": "maths",
+      "ligne": "O|Range par valeur absolue dans l’ordre croissant.|1|-2|3",
+      "attendu": []
+    },
+    {
+      "id": "ord-002-080",
+      "matiere": "maths",
+      "ligne": "O|Range dans l’ordre croissant.|1 kg|2 g",
+      "attendu": []
+    },
+    {
+      "id": "clic-001-084",
+      "matiere": "sciences",
+      "ligne": "X|Touche les mots demandés.|Le *chat* dort.|x",
+      "attendu": []
+    },
+    {
+      "id": "clic-001-086",
+      "matiere": "francais",
+      "ligne": "X|Touche les mots demandés.|Le *chat* dort.|x",
+      "attendu": []
+    },
+    {
+      "id": "clic-002-090",
+      "matiere": "sciences",
+      "ligne": "X|Touche les mots demandés.|Le *chat* dort.|x",
+      "attendu": []
+    },
+    {
+      "id": "clic-002-091",
+      "matiere": "sciences",
+      "ligne": "X|Touche les mots demandés.|*chat* et *chien*|x",
+      "attendu": []
+    },
+    {
+      "id": "clic-003-096",
+      "matiere": "sciences",
+      "ligne": "X|Touche les mots demandés.|Le *chat* dort.|x",
+      "attendu": []
+    },
+    {
+      "id": "conversion-XO",
+      "matiere": "francais",
+      "ligne": "X|Remets les mots en ordre.|*Le* *chat* *dort*|x",
+      "attendu": []
+    },
+    {
+      "id": "conversion-XG",
+      "matiere": "sciences",
+      "ligne": "X|Complète.|Le chat est un *animal*.|x",
+      "attendu": []
+    },
+    {
+      "id": "gen-D9",
+      "matiere": "sciences",
+      "ligne": "D|socca|Galette de pois chiches",
+      "attendu": []
+    },
+    {
+      "id": "gen-R9",
+      "matiere": "maths",
+      "ligne": "R|multiplication|6-9|5",
+      "attendu": []
+    }
+  ]
+}
