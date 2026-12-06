@@ -1,0 +1,1260 @@
+[
+  {
+    "id": "leg-001-010-001",
+    "question": {
+      "type": "E",
+      "question": "Légende le schéma.",
+      "explanation": "x",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": true,
+      "genere": false,
+      "contexte": "inconnu",
+      "legendes": [
+        [
+          "noyau",
+          "noyau"
+        ],
+        [
+          "membrane",
+          "noyau"
+        ]
+      ]
+    },
+    "expected": [
+      "leg-001"
+    ]
+  },
+  {
+    "id": "leg-001-010-002",
+    "question": {
+      "type": "E",
+      "question": "Légende le schéma.",
+      "explanation": "x",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": true,
+      "genere": false,
+      "contexte": "inconnu",
+      "legendes": [
+        [
+          "noyau",
+          "Noyau"
+        ],
+        [
+          "membrane",
+          "noyau"
+        ]
+      ]
+    },
+    "expected": [
+      "leg-001"
+    ]
+  },
+  {
+    "id": "leg-001-010-003",
+    "question": {
+      "type": "E",
+      "question": "Légende le schéma.",
+      "explanation": "x",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": true,
+      "genere": false,
+      "contexte": "inconnu",
+      "legendes": [
+        [
+          "noyau",
+          "Membrane interne"
+        ],
+        [
+          "membrane",
+          "membrane   interne"
+        ]
+      ]
+    },
+    "expected": [
+      "leg-001"
+    ]
+  },
+  {
+    "id": "leg-001-010-004",
+    "question": {
+      "type": "E",
+      "question": "Légende le schéma.",
+      "explanation": "x",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": true,
+      "genere": false,
+      "contexte": "inconnu",
+      "legendes": [
+        [
+          "noyau",
+          "noyau"
+        ],
+        [
+          "membrane",
+          "membrane"
+        ]
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "leg-001-010-005",
+    "question": {
+      "type": "E",
+      "question": "Légende le schéma.",
+      "explanation": "x",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": true,
+      "genere": false,
+      "contexte": "inconnu",
+      "legendes": [
+        [
+          "noyau",
+          "membrane interne"
+        ],
+        [
+          "membrane",
+          "membrane externe"
+        ]
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "leg-001-010-006",
+    "question": {
+      "type": "E",
+      "question": "Place les étiquettes.",
+      "explanation": "x",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": true,
+      "genere": false,
+      "contexte": "inconnu",
+      "legendes": [
+        [
+          "noyau",
+          "partie A"
+        ],
+        [
+          "membrane",
+          "partie B"
+        ]
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "leg-002-010-007",
+    "question": {
+      "type": "E",
+      "question": "Légende le schéma.",
+      "explanation": "x",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": true,
+      "genere": false,
+      "contexte": "inconnu",
+      "legendes": [
+        [
+          "noyau",
+          "z1"
+        ],
+        [
+          "membrane",
+          "membrane"
+        ]
+      ]
+    },
+    "expected": [
+      "leg-002"
+    ]
+  },
+  {
+    "id": "leg-002-010-008",
+    "question": {
+      "type": "E",
+      "question": "Légende le schéma.",
+      "explanation": "x",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": true,
+      "genere": false,
+      "contexte": "inconnu",
+      "legendes": [
+        [
+          "noyau",
+          "zone-3"
+        ],
+        [
+          "membrane",
+          "membrane"
+        ]
+      ]
+    },
+    "expected": [
+      "leg-002"
+    ]
+  },
+  {
+    "id": "leg-002-010-009",
+    "question": {
+      "type": "E",
+      "question": "Légende le schéma.",
+      "explanation": "x",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": true,
+      "genere": false,
+      "contexte": "inconnu",
+      "legendes": [
+        [
+          "noyau",
+          "Zone 7"
+        ],
+        [
+          "membrane",
+          "membrane"
+        ]
+      ]
+    },
+    "expected": [
+      "leg-002"
+    ]
+  },
+  {
+    "id": "leg-002-010-010",
+    "question": {
+      "type": "E",
+      "question": "Légende le schéma.",
+      "explanation": "x",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": true,
+      "genere": false,
+      "contexte": "inconnu",
+      "legendes": [
+        [
+          "noyau",
+          "zone centrale"
+        ],
+        [
+          "membrane",
+          "membrane"
+        ]
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "leg-002-010-011",
+    "question": {
+      "type": "E",
+      "question": "Légende le schéma.",
+      "explanation": "x",
+      "matiere": "anglais",
+      "declaree": "anglais",
+      "support": true,
+      "genere": false,
+      "contexte": "inconnu",
+      "legendes": [
+        [
+          "noyau",
+          "zone-3"
+        ],
+        [
+          "membrane",
+          "membrane"
+        ]
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "leg-002-010-012",
+    "question": {
+      "type": "E",
+      "question": "Légende le schéma.",
+      "explanation": "x",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": true,
+      "genere": false,
+      "contexte": "inconnu",
+      "legendes": [
+        [
+          "noyau",
+          "« z1 »"
+        ],
+        [
+          "membrane",
+          "membrane"
+        ]
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "leg-003-010-013",
+    "question": {
+      "type": "E",
+      "question": "Place « noyau » sur le noyau.",
+      "explanation": "x",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": true,
+      "genere": false,
+      "contexte": "inconnu",
+      "legendes": [
+        [
+          "noyau",
+          "noyau"
+        ],
+        [
+          "membrane",
+          "membrane"
+        ]
+      ]
+    },
+    "expected": [
+      "leg-003"
+    ]
+  },
+  {
+    "id": "leg-003-010-014",
+    "question": {
+      "type": "E",
+      "question": "Place « membrane » sur la membrane.",
+      "explanation": "x",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": true,
+      "genere": false,
+      "contexte": "inconnu",
+      "legendes": [
+        [
+          "noyau",
+          "noyau"
+        ],
+        [
+          "membrane",
+          "membrane"
+        ]
+      ]
+    },
+    "expected": [
+      "leg-003"
+    ]
+  },
+  {
+    "id": "leg-003-010-015",
+    "question": {
+      "type": "E",
+      "question": "Place \"cytoplasme\" sur le cytoplasme.",
+      "explanation": "x",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": true,
+      "genere": false,
+      "contexte": "inconnu",
+      "legendes": [
+        [
+          "noyau",
+          "noyau"
+        ],
+        [
+          "cytoplasme",
+          "cytoplasme"
+        ]
+      ]
+    },
+    "expected": [
+      "leg-003"
+    ]
+  },
+  {
+    "id": "leg-003-010-016",
+    "question": {
+      "type": "E",
+      "question": "Place « noyau » sur la zone correspondante.",
+      "explanation": "x",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": true,
+      "genere": false,
+      "contexte": "inconnu",
+      "legendes": [
+        [
+          "noyau",
+          "noyau"
+        ],
+        [
+          "membrane",
+          "membrane"
+        ]
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "leg-003-010-017",
+    "question": {
+      "type": "E",
+      "question": "Place « noyau » sur la membrane.",
+      "explanation": "x",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": true,
+      "genere": false,
+      "contexte": "inconnu",
+      "legendes": [
+        [
+          "noyau",
+          "noyau"
+        ],
+        [
+          "membrane",
+          "membrane"
+        ]
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "leg-003-010-018",
+    "question": {
+      "type": "E",
+      "question": "Place « noyau » sur le noyau.",
+      "explanation": "x",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": true,
+      "genere": false,
+      "contexte": "inconnu",
+      "legendes": [
+        [
+          "noyau",
+          "centre"
+        ],
+        [
+          "membrane",
+          "membrane"
+        ]
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "leg-004-010-019",
+    "question": {
+      "type": "E",
+      "question": "Légende la cellule.",
+      "explanation": "x",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": true,
+      "genere": false,
+      "contexte": "inconnu",
+      "legendes": [
+        [
+          "noyau",
+          "foie"
+        ],
+        [
+          "mitochondrie",
+          "mitochondrie"
+        ]
+      ]
+    },
+    "expected": [
+      "leg-004"
+    ]
+  },
+  {
+    "id": "leg-004-010-020",
+    "question": {
+      "type": "E",
+      "question": "Place les étiquettes.",
+      "explanation": "x",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": true,
+      "genere": false,
+      "contexte": "inconnu",
+      "legendes": [
+        [
+          "noyau",
+          "rein"
+        ],
+        [
+          "mitochondrie",
+          "ribosome"
+        ]
+      ]
+    },
+    "expected": [
+      "leg-004"
+    ]
+  },
+  {
+    "id": "leg-004-010-021",
+    "question": {
+      "type": "E",
+      "question": "Compare les organes et organites.",
+      "explanation": "x",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": true,
+      "genere": false,
+      "contexte": "inconnu",
+      "legendes": [
+        [
+          "noyau",
+          "foie"
+        ],
+        [
+          "mitochondrie",
+          "ribosome"
+        ]
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "leg-004-010-022",
+    "question": {
+      "type": "E",
+      "question": "Légende le schéma.",
+      "explanation": "x",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": true,
+      "genere": false,
+      "contexte": "inconnu",
+      "legendes": [
+        [
+          "noyau",
+          "foie"
+        ],
+        [
+          "mitochondrie",
+          "noyau"
+        ]
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "leg-004-010-023",
+    "question": {
+      "type": "E",
+      "question": "Légende la cellule.",
+      "explanation": "x",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": true,
+      "genere": false,
+      "contexte": "inconnu",
+      "legendes": [
+        [
+          "noyau",
+          "chloroplaste"
+        ],
+        [
+          "mitochondrie",
+          "mitochondrie"
+        ]
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "leg-004-010-024",
+    "question": {
+      "type": "E",
+      "question": "Légende la cellule.",
+      "explanation": "x",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": true,
+      "genere": false,
+      "contexte": "inconnu",
+      "legendes": [
+        [
+          "noyau",
+          "« foie »"
+        ],
+        [
+          "mitochondrie",
+          "mitochondrie"
+        ]
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "leg-004-010-025",
+    "question": {
+      "type": "E",
+      "question": "Légende la cellule.",
+      "explanation": "x",
+      "matiere": "anglais",
+      "declaree": "anglais",
+      "support": true,
+      "genere": false,
+      "contexte": "inconnu",
+      "legendes": [
+        [
+          "noyau",
+          "foie"
+        ],
+        [
+          "mitochondrie",
+          "mitochondrie"
+        ]
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "zon-001-010-026",
+    "question": {
+      "type": "Z",
+      "question": "Touche la bonne zone.",
+      "explanation": "x",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": true,
+      "genere": false,
+      "contexte": "inconnu",
+      "zone": "coeur",
+      "zonesSchema": [
+        "poumons",
+        "coeur",
+        "organes",
+        "circulation-pulmonaire",
+        "circulation-generale"
+      ]
+    },
+    "expected": [
+      "zon-001"
+    ]
+  },
+  {
+    "id": "zon-001-010-027",
+    "question": {
+      "type": "Z",
+      "question": "Clique sur la zone correcte.",
+      "explanation": "x",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": true,
+      "genere": false,
+      "contexte": "inconnu",
+      "zone": "coeur",
+      "zonesSchema": [
+        "poumons",
+        "coeur",
+        "organes",
+        "circulation-pulmonaire",
+        "circulation-generale"
+      ]
+    },
+    "expected": [
+      "zon-001"
+    ]
+  },
+  {
+    "id": "zon-001-010-028",
+    "question": {
+      "type": "Z",
+      "question": "Sélectionne la zone demandée.",
+      "explanation": "x",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": true,
+      "genere": false,
+      "contexte": "inconnu",
+      "zone": "poumons",
+      "zonesSchema": [
+        "poumons",
+        "coeur",
+        "organes",
+        "circulation-pulmonaire",
+        "circulation-generale"
+      ]
+    },
+    "expected": [
+      "zon-001"
+    ]
+  },
+  {
+    "id": "zon-001-010-029",
+    "question": {
+      "type": "Z",
+      "question": "Touche le cœur.",
+      "explanation": "x",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": true,
+      "genere": false,
+      "contexte": "inconnu",
+      "zone": "coeur",
+      "zonesSchema": [
+        "poumons",
+        "coeur",
+        "organes",
+        "circulation-pulmonaire",
+        "circulation-generale"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "zon-001-010-030",
+    "question": {
+      "type": "Z",
+      "question": "Touche la zone qui représente le cœur.",
+      "explanation": "x",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": true,
+      "genere": false,
+      "contexte": "inconnu",
+      "zone": "coeur",
+      "zonesSchema": [
+        "poumons",
+        "coeur",
+        "organes",
+        "circulation-pulmonaire",
+        "circulation-generale"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "zon-001-010-031",
+    "question": {
+      "type": "Z",
+      "question": "Touche « la bonne zone ».",
+      "explanation": "x",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": true,
+      "genere": false,
+      "contexte": "inconnu",
+      "zone": "coeur",
+      "zonesSchema": [
+        "poumons",
+        "coeur",
+        "organes",
+        "circulation-pulmonaire",
+        "circulation-generale"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "zon-001-010-032",
+    "question": {
+      "type": "Z",
+      "question": "Touche la bonne zone.",
+      "explanation": "x",
+      "matiere": "anglais",
+      "declaree": "anglais",
+      "support": true,
+      "genere": false,
+      "contexte": "inconnu",
+      "zone": "coeur",
+      "zonesSchema": [
+        "poumons",
+        "coeur",
+        "organes",
+        "circulation-pulmonaire",
+        "circulation-generale"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "zon-002-010-033",
+    "question": {
+      "type": "Z",
+      "question": "Touche le cœur ou les poumons.",
+      "explanation": "x",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": true,
+      "genere": false,
+      "contexte": "inconnu",
+      "zone": "coeur",
+      "zonesSchema": [
+        "poumons",
+        "coeur",
+        "organes",
+        "circulation-pulmonaire",
+        "circulation-generale"
+      ]
+    },
+    "expected": [
+      "zon-002"
+    ]
+  },
+  {
+    "id": "zon-002-010-034",
+    "question": {
+      "type": "Z",
+      "question": "Clique sur les poumons ou le cœur.",
+      "explanation": "x",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": true,
+      "genere": false,
+      "contexte": "inconnu",
+      "zone": "poumons",
+      "zonesSchema": [
+        "poumons",
+        "coeur",
+        "organes",
+        "circulation-pulmonaire",
+        "circulation-generale"
+      ]
+    },
+    "expected": [
+      "zon-002"
+    ]
+  },
+  {
+    "id": "zon-002-010-035",
+    "question": {
+      "type": "Z",
+      "question": "Montre le cœur ou la circulation générale.",
+      "explanation": "x",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": true,
+      "genere": false,
+      "contexte": "inconnu",
+      "zone": "coeur",
+      "zonesSchema": [
+        "poumons",
+        "coeur",
+        "organes",
+        "circulation-pulmonaire",
+        "circulation-generale"
+      ]
+    },
+    "expected": [
+      "zon-002"
+    ]
+  },
+  {
+    "id": "zon-002-010-036",
+    "question": {
+      "type": "Z",
+      "question": "Touche le cœur.",
+      "explanation": "x",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": true,
+      "genere": false,
+      "contexte": "inconnu",
+      "zone": "coeur",
+      "zonesSchema": [
+        "poumons",
+        "coeur",
+        "organes",
+        "circulation-pulmonaire",
+        "circulation-generale"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "zon-002-010-037",
+    "question": {
+      "type": "Z",
+      "question": "Touche le cœur ou le soleil.",
+      "explanation": "x",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": true,
+      "genere": false,
+      "contexte": "inconnu",
+      "zone": "coeur",
+      "zonesSchema": [
+        "poumons",
+        "coeur",
+        "organes",
+        "circulation-pulmonaire",
+        "circulation-generale"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "zon-002-010-038",
+    "question": {
+      "type": "Z",
+      "question": "Touche « le cœur ou les poumons ».",
+      "explanation": "x",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": true,
+      "genere": false,
+      "contexte": "inconnu",
+      "zone": "coeur",
+      "zonesSchema": [
+        "poumons",
+        "coeur",
+        "organes",
+        "circulation-pulmonaire",
+        "circulation-generale"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "zon-002-010-039",
+    "question": {
+      "type": "Z",
+      "question": "Touche le cœur ou le cœur.",
+      "explanation": "x",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": true,
+      "genere": false,
+      "contexte": "inconnu",
+      "zone": "coeur",
+      "zonesSchema": [
+        "poumons",
+        "coeur",
+        "organes",
+        "circulation-pulmonaire",
+        "circulation-generale"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "ora-001-010-040",
+    "question": {
+      "type": "P",
+      "question": "Répète la phrase.",
+      "explanation": "x",
+      "matiere": "anglais",
+      "declaree": "anglais",
+      "support": true,
+      "genere": false,
+      "contexte": "inconnu",
+      "phrase": "Je voudrais un verre d’eau."
+    },
+    "expected": [
+      "ora-001"
+    ]
+  },
+  {
+    "id": "ora-001-010-041",
+    "question": {
+      "type": "P",
+      "question": "Répète la phrase.",
+      "explanation": "x",
+      "matiere": "francais",
+      "declaree": "francais",
+      "support": true,
+      "genere": false,
+      "contexte": "inconnu",
+      "phrase": "I would like a glass of water."
+    },
+    "expected": [
+      "ora-001"
+    ]
+  },
+  {
+    "id": "ora-001-010-042",
+    "question": {
+      "type": "P",
+      "question": "Répète la phrase.",
+      "explanation": "x",
+      "matiere": "anglais",
+      "declaree": "anglais",
+      "support": true,
+      "genere": false,
+      "contexte": "inconnu",
+      "phrase": "I would like a glass of water.",
+      "langue": "fr-FR"
+    },
+    "expected": [
+      "ora-001"
+    ]
+  },
+  {
+    "id": "ora-001-010-043",
+    "question": {
+      "type": "P",
+      "question": "Répète la phrase.",
+      "explanation": "x",
+      "matiere": "anglais",
+      "declaree": "anglais",
+      "support": true,
+      "genere": false,
+      "contexte": "inconnu",
+      "phrase": "Je voudrais un verre d’eau.",
+      "langue": "fr-FR"
+    },
+    "expected": []
+  },
+  {
+    "id": "ora-001-010-044",
+    "question": {
+      "type": "P",
+      "question": "Répète la phrase.",
+      "explanation": "x",
+      "matiere": "anglais",
+      "declaree": "anglais",
+      "support": true,
+      "genere": false,
+      "contexte": "inconnu",
+      "phrase": "Paris est super."
+    },
+    "expected": []
+  },
+  {
+    "id": "ora-001-010-045",
+    "question": {
+      "type": "P",
+      "question": "Répète la phrase.",
+      "explanation": "x",
+      "matiere": "anglais",
+      "declaree": "anglais",
+      "support": true,
+      "genere": false,
+      "contexte": "inconnu",
+      "phrase": "I would like a glass of water."
+    },
+    "expected": []
+  },
+  {
+    "id": "ora-001-010-046",
+    "question": {
+      "type": "P",
+      "question": "Fais la traduction.",
+      "explanation": "x",
+      "matiere": "anglais",
+      "declaree": "anglais",
+      "support": true,
+      "genere": false,
+      "contexte": "inconnu",
+      "phrase": "Je voudrais un verre d’eau."
+    },
+    "expected": []
+  },
+  {
+    "id": "ora-001-010-047",
+    "question": {
+      "type": "P",
+      "question": "Répète la phrase.",
+      "explanation": "x",
+      "matiere": "anglais",
+      "declaree": "anglais",
+      "support": true,
+      "genere": false,
+      "contexte": "inconnu",
+      "phrase": "« Je voudrais un verre d’eau. »"
+    },
+    "expected": []
+  },
+  {
+    "id": "ora-002-010-048",
+    "question": {
+      "type": "P",
+      "question": "Répète la phrase.",
+      "explanation": "x",
+      "matiere": "francais",
+      "declaree": "francais",
+      "support": true,
+      "genere": false,
+      "contexte": "inconnu",
+      "phrase": "Ce matin nous sommes partis de bonne heure pour traverser le village et retrouver les autres élèves devant la bibliothèque avant de prendre ensemble le chemin qui longe la rivière jusqu’au vieux pont."
+    },
+    "expected": [
+      "ora-002"
+    ]
+  },
+  {
+    "id": "ora-002-010-049",
+    "question": {
+      "type": "P",
+      "question": "Redis la phrase à voix haute.",
+      "explanation": "x",
+      "matiere": "francais",
+      "declaree": "francais",
+      "support": true,
+      "genere": false,
+      "contexte": "inconnu",
+      "phrase": "Ce matin nous sommes partis de bonne heure pour traverser le village et retrouver les autres élèves devant la bibliothèque avant de prendre ensemble le chemin qui longe la rivière jusqu’au vieux pont."
+    },
+    "expected": [
+      "ora-002"
+    ]
+  },
+  {
+    "id": "ora-002-010-050",
+    "question": {
+      "type": "P",
+      "question": "Lis le texte.",
+      "explanation": "x",
+      "matiere": "francais",
+      "declaree": "francais",
+      "support": true,
+      "genere": false,
+      "contexte": "inconnu",
+      "phrase": "Ce matin nous sommes partis de bonne heure pour traverser le village et retrouver les autres élèves devant la bibliothèque avant de prendre ensemble le chemin qui longe la rivière jusqu’au vieux pont."
+    },
+    "expected": []
+  },
+  {
+    "id": "ora-002-010-051",
+    "question": {
+      "type": "P",
+      "question": "Répète la phrase.",
+      "explanation": "x",
+      "matiere": "francais",
+      "declaree": "francais",
+      "support": true,
+      "genere": false,
+      "contexte": "inconnu",
+      "phrase": "Bonjour, je vais à la bibliothèque."
+    },
+    "expected": []
+  },
+  {
+    "id": "ora-002-010-052",
+    "question": {
+      "type": "P",
+      "question": "Répète la phrase.",
+      "explanation": "x",
+      "matiere": "francais",
+      "declaree": "francais",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "phrase": "*"
+    },
+    "expected": []
+  },
+  {
+    "id": "ora-002-010-053",
+    "question": {
+      "type": "P",
+      "question": "Répète la phrase.",
+      "explanation": "x",
+      "matiere": "francais",
+      "declaree": "francais",
+      "support": true,
+      "genere": false,
+      "contexte": "inconnu",
+      "phrase": "« Ce matin nous sommes partis de bonne heure pour traverser le village et retrouver les autres élèves devant la bibliothèque avant de prendre ensemble le chemin qui longe la rivière jusqu’au vieux pon"
+    },
+    "expected": []
+  },
+  {
+    "id": "ora-003-010-054",
+    "question": {
+      "type": "P",
+      "question": "Écoute puis répète.",
+      "phrase": "",
+      "matiere": "francais",
+      "declaree": "francais",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x"
+    },
+    "expected": [
+      "ora-003"
+    ]
+  },
+  {
+    "id": "ora-003-010-055",
+    "question": {
+      "type": "P",
+      "question": "Répète après avoir écouté.",
+      "phrase": " ",
+      "matiere": "francais",
+      "declaree": "francais",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "explanation": "x"
+    },
+    "expected": [
+      "ora-003"
+    ]
+  },
+  {
+    "id": "ora-003-010-056",
+    "question": {
+      "type": "P",
+      "question": "Écoute puis répète.",
+      "explanation": "x",
+      "matiere": "francais",
+      "declaree": "francais",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "phrase": "*"
+    },
+    "expected": []
+  },
+  {
+    "id": "ora-003-010-057",
+    "question": {
+      "type": "P",
+      "question": "Écoute puis répète.",
+      "explanation": "x",
+      "matiere": "francais",
+      "declaree": "francais",
+      "support": true,
+      "genere": false,
+      "contexte": "inconnu",
+      "phrase": "Je regarde le ciel."
+    },
+    "expected": []
+  },
+  {
+    "id": "ora-003-010-058",
+    "question": {
+      "type": "P",
+      "question": "Décris le paysage.",
+      "explanation": "x",
+      "matiere": "francais",
+      "declaree": "francais",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "phrase": "*"
+    },
+    "expected": []
+  },
+  {
+    "id": "ora-003-010-059",
+    "question": {
+      "type": "P",
+      "question": "Parle librement.",
+      "explanation": "x",
+      "matiere": "anglais",
+      "declaree": "anglais",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "phrase": "*"
+    },
+    "expected": []
+  }
+]
