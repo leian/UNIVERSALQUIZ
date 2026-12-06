@@ -1,0 +1,43 @@
+# Échanges ChatGPT ↔ Claude (SQLQ, SQKE)
+
+Dossier de dépôt des lots, **validé par Yan par pull request**. Rien ici n'est lu par l'application ni publié pour les familles (hors `docs/` et hors des chemins qui republient le relais).
+
+## Qui dépose quoi
+| Sens | Où | Quoi |
+|---|---|---|
+| ChatGPT → Claude | `echanges/sqlq/<lot>/` ou `echanges/sqke/<lot>/` (ex. `echanges/sqlq/SQLQ-007-v1/`) | les fichiers du lot **décompressés** (règles, tests, corpus, `A-REPRENDRE.md`), sans zip, tels quels |
+| Claude → ChatGPT | `connaissances/sqlq/` (SQLQ) et `connaissances/passation/` (SQKE) | `RETOUR-CLAUDE-*.md`, `DEMANDE-*.md`, inchangé |
+
+Nommage des lots : `SQLQ-NNN-vX.Y` et `maths-c3-NNN-vX.Y` (le nom du zip d'origine sans « SoccaQuiz- »).
+
+## Déroulé
+1. ChatGPT (ou Yan pour lui) dépose le lot sur une **branche** `lot/<nom-du-lot>` et ouvre une pull request vers `main` : rien n'arrive dans `main` sans le geste de Yan.
+2. Yan prévient Claude (« lot déposé, PR n ») ou lui donne simplement le nom de la branche.
+3. Claude lit le lot depuis la branche, l'intègre sur sa propre branche (copie dans `connaissances/…`, code, tests), ajoute `RETOUR-CLAUDE-*` et `DEMANDE-*`, et ouvre sa PR. Le dossier du lot dans `echanges/` est retiré par la PR de Claude une fois copié.
+4. Yan valide (ou non) les deux PR.
+
+## Accès de ChatGPT
+- **Lire** : le dépôt est public. Adresses directes, sans compte :
+  `https://raw.githubusercontent.com/leian/UNIVERSALQUIZ/main/connaissances/sqlq/DEMANDE-SQLQ-007.md`
+  (remplacer le nom du fichier ; liste du dossier : `https://github.com/leian/UNIVERSALQUIZ/tree/main/connaissances/sqlq`). Le connecteur GitHub de ChatGPT, s'il est branché sur ce dépôt, lit les mêmes fichiers.
+- **Déposer** : soit ChatGPT Codex (relié au dépôt, il crée la branche et la PR lui-même), soit Yan : GitHub → *Add file* → *Upload files* dans `echanges/sqlq/` → « Create a new branch » → *Propose changes* (PR).
+
+## Prompt à coller dans ChatGPT
+```
+Tu travailles avec Claude sur SoccaQuiz (dépôt public GitHub leian/UNIVERSALQUIZ). Toi : règles, recettes et corpus ; Claude : intégration et tests ; Yan : validation. Contraintes permanentes : aucun appel IA ni dépendance réseau dans le code livré, déterministe et local, observation seulement, aucune modification automatique des exercices, terme inconnu jamais jugé faux, licence CC BY-NC 4.0 (attribution SoccaQuiz, leian).
+
+1. LIRE avant chaque lot (sans compte, adresses directes) :
+   - Mode d'emploi : https://raw.githubusercontent.com/leian/UNIVERSALQUIZ/main/echanges/README.md
+   - Contrat SQLQ : https://raw.githubusercontent.com/leian/UNIVERSALQUIZ/main/connaissances/sqlq/CONTRAT-SQLQ-v1.md
+   - Dernière demande et dernier retour de Claude : https://raw.githubusercontent.com/leian/UNIVERSALQUIZ/main/connaissances/sqlq/DEMANDE-SQLQ-NNN.md et .../RETOUR-CLAUDE-SQLQ-NNN.md (remplace NNN ; liste : https://github.com/leian/UNIVERSALQUIZ/tree/main/connaissances/sqlq)
+   - Code actuel du moteur : https://raw.githubusercontent.com/leian/UNIVERSALQUIZ/main/src/sqlq.js
+   Pour SQKE : connaissances/README.md et connaissances/passation/.
+   Si une adresse ne s'ouvre pas, dis-le et demande le fichier à Yan au lieu de deviner.
+
+2. DÉPOSER ton lot :
+   - Dossier echanges/sqlq/SQLQ-NNN-vX.Y/ (ou echanges/sqke/<lot>/), fichiers décompressés, pas de zip : regles-NNN.json, tests-NNN.json, tests-structures-NNN.json, corpus-NNN.json, A-REPRENDRE.md.
+   - Sur une branche lot/SQLQ-NNN-vX.Y avec une pull request vers main, titre « Lot SQLQ-NNN vX.Y ». Ne touche à aucun autre dossier.
+   - Si tu ne peux pas écrire dans le dépôt, donne à Yan un zip avec exactement ce dossier ; il le déposera par GitHub (Add file > Upload files > Create a new branch).
+
+3. Termine par un message court pour Yan : nom du lot, nombre de règles, de tests et de cas de corpus, et la phrase à transmettre à Claude : « Lot SQLQ-NNN déposé dans echanges/, PR n ».
+```

@@ -19,6 +19,8 @@ Complète `CLAUDE.md` (architecture et conventions détaillées). Ici : l'état,
 - Résultat `sqlq` renvoyé par `construireQuiz_` / `apiAjouterQuiz`, **jamais affiché**, rien refusé ni réécrit.
 - Mesures : 0 faux positif sur les corpus, la bibliothèque et les sondes SQKE ; 6,5 ms pour 100 questions.
 
+- **Échanges ChatGPT ↔ Claude** (6 déc. 2026, idée de Yan) : lots déposés décompressés dans `echanges/sqlq/<lot>/` ou `echanges/sqke/<lot>/` sur une branche + PR, validée par Yan ; retours et demandes de Claude toujours dans `connaissances/sqlq/` et `connaissances/passation/`. Mode d'emploi : `echanges/README.md`.
+
 ## Décisions de Yan (5-6 déc. 2026)
 - Licences : connaissances publiées CC BY-NC 4.0 ; sources acceptées CC0, PDM, Licence Ouverte 2.0, CC BY 4.0 (BY-SA, NC, ND refusées).
 - Lots SQKE 001 à 015 validés tels quels (classes et cas limites gardés comme proposés).
