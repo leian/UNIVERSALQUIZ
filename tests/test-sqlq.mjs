@@ -14,9 +14,9 @@ const S = new Function(readFileSync(join(RACINE, 'src', 'sqlq.js'), 'utf8') + '\
 const brutes = readdirSync(DS).filter(f => /^regles-\d{3}\.json$/.test(f)).sort().flatMap(lire);
 const R0 = S.sqlqRegles_(brutes, S.SQLQ_STRUCT_);
 const R = S.sqlqRegles_(S.sqlqDernieres_(brutes), S.SQLQ_STRUCT_);
-ok(R.erreurs.length === 0 && R.regles.length === 151, 'règles SQLQ-001 à 010 : 151 acceptées par le schéma strict — ' + R.erreurs.join(' ; '));
-ok(R0.erreurs.length === 1 && /^exp-010 : id en double/.test(R0.erreurs[0]) && R.regles.filter(r => r.id === 'exp-010').length === 1 && R.regles.find(r => r.id === 'exp-010').v === 2,
-  'exp-010 v2 (lot 008) remplace la v1 (lot 007) ; même id redonné sans version plus haute : refusé');
+ok(R.erreurs.length === 0 && R.regles.length === 153, 'règles SQLQ-001 à 011 : 153 acceptées par le schéma strict — ' + R.erreurs.join(' ; '));
+ok(R0.erreurs.length === 2 && R0.erreurs.every(e => /^(exp-010|ora-001) : id en double/.test(e)) && R.regles.filter(r => r.id === 'exp-010').length === 1 && R.regles.find(r => r.id === 'exp-010').v === 2 && R.regles.find(r => r.id === 'ora-001').v === 2,
+  'exp-010 v2 (lot 008) et ora-001 v2 (lot 011) remplacent leur v1 ; même id redonné sans version plus haute : refusé');
 
 // 1. recette du lot (règle par règle) : regex sur le champ visé, structurées sur l'objet de l'adaptateur
 const ids = (p, regles = R.regles) => S.sqlqInspecter_(p, regles).map(c => c.id);
@@ -64,6 +64,20 @@ const IDS10 = lire('regles-010.json').map(r => r.id), R10 = R.regles.filter(r =>
 ok(R10.length === 9 && lire('tests-010.json').length === 0, 'lot 010 : 9 règles Z, E, P structurées, aucune regex');
 const ko11 = struct10.filter(t => JSON.stringify(ids(Object.assign({}, t.question), R10).sort()) !== JSON.stringify(t.expected.slice().sort())).map(t => t.id + ':' + ids(Object.assign({}, t.question), R10).join(','));
 ok(ko11.length === 0, `lot 010 : ${struct10.length} cas structurés conformes — ` + ko11.join(' '));
+const IDS11 = lire('regles-011.json').map(r => r.id), R11 = R.regles.filter(r => IDS11.includes(r.id)), struct11 = lire('tests-structures-011.json');
+ok(R11.length === 3 && lire('tests-011.json').length === 0, 'lot 011 : zon-003, leg-005, ora-001 v2 structurées, aucune regex');
+const ko12 = struct11.filter(t => JSON.stringify(ids(Object.assign({}, t.question), R11).sort()) !== JSON.stringify(t.expected.slice().sort())).map(t => t.id + ':' + ids(Object.assign({}, t.question), R11).join(','));
+ok(struct11.length === 36 && ko12.length === 0, `lot 011 : ${struct11.length} cas structurés conformes — ` + ko12.join(' '));
+// zones du catalogue (docs/illustrations/index.json) : consigne juste « Touche le/la <nom> » → jamais zon-003 ; autre zone enregistrée → zon-003 si le nom est l'identifiant
+{ const idx = JSON.parse(readFileSync(join(RACINE, 'docs', 'illustrations', 'index.json'), 'utf8')).items, Z11 = R11.filter(r => r.id === 'zon-003');
+  let essais = 0, vrais = 0; const fp = [];
+  for (const it of idx) { const z = (it.zones || []).map(x => x[0]); if (z.length < 2) continue;
+    for (const [id, nom] of it.zones) { for (const art of ['le', 'la', "l'"]) {
+      const q = { type: 'Z', question: `Touche ${art === "l'" ? "l'" : art + ' '}${nom}.`, matiere: 'sciences', contexte: 'inconnu', zone: id, zonesSchema: z };
+      essais++; if (ids(q, Z11).length) fp.push(it.id + ':' + id);
+      const autre = z.find(x => x !== id); if (ids(Object.assign({}, q, { zone: autre }), Z11).length) vrais++; } } }
+  console.log(`   zon-003 sur le catalogue : ${essais} consignes justes, ${vrais} alertes quand la zone enregistrée est une autre`);
+  ok(fp.length === 0, `zon-003 : aucune alerte sur ${essais} consignes justes des ${idx.length} schémas du catalogue — ` + fp.slice(0, 10).join(' ')); }
 { const e10 = struct7.filter(t => t.id.startsWith('exp-010')), k = e10.filter(t => ids(Object.assign({}, t.question), R7).includes('exp-010') !== t.expected.includes('exp-010')).map(t => t.id);
   ok(e10.length >= 12 && k.length === 0, `exp-010 v2 : non-régression des ${e10.length} cas du lot 007 (maths inchangé) — ` + k.join(' ')); }
 { const n = (a, tol, e) => ids({ type: 'N', question: 'Combien vaut 1 + 1 ?', answer: a, tolerance: tol, explanation: e, matiere: 'maths', contexte: 'connu', numeric: true, form: 'value' }, R8);
@@ -180,7 +194,8 @@ rejouer('corpus-008.json', 'SQLQ-008', id => IDS8.includes(id) && lire('regles-0
     if (!q.sqlq || q.sqlq.erreur) { fn.push(c.id + ' (pas de résultat)'); continue; }
     if (q.nb <= B10.length) { refus.push(c.id); continue; }
     const miens = q.sqlq.constats.filter(x => x.i === 0), vus = [...new Set(miens.filter(x => IDS10.includes(x.id)).map(x => x.id))];
-    miens.filter(x => !IDS10.includes(x.id)).forEach(x => autres.push(c.id + ':' + x.id));
+    // lot 011 : « Place « noyau » sur la membrane » alors que noyau=noyau : leg-005, vraie contradiction consigne / paires
+    miens.filter(x => !IDS10.includes(x.id) && c.id + ':' + x.id !== 'leg-003-010-017:leg-005').forEach(x => autres.push(c.id + ':' + x.id));
     c.attendu.forEach(a => vus.includes(a) ? vp++ : fn.push(c.id + ':' + a)); vus.filter(a => !c.attendu.includes(a)).forEach(a => fp.push(c.id + ':' + a));
   }
   ok(fp.length === 0 && fn.length === 0 && refus.length === 0 && autres.length === 0,
@@ -194,6 +209,29 @@ rejouer('corpus-008.json', 'SQLQ-008', id => IDS8.includes(id) && lire('regles-0
   const o = g('sqlqObserver_')([{ type: 'parler', q: 'Répète la phrase.', phrase: 'Je voudrais un verre d’eau.', dire: 'Je voudrais un verre d’eau.' }, { type: 'placer', q: 'Place.', notes: ['G4'] }], { matiere: 'anglais' });
   ok(o.horsPerimetre === 2 && o.partielles === 1 && o.examinees === 0 && o.constats.length === 1 && o.constats[0].id === 'ora-001',
     'observateur : P examiné par les règles 010 seules, compté à part (partielles), jamais déclaré examiné ; L hors périmètre — ' + JSON.stringify(o.constats.map(c => c.id))); }
+// lot 011 par le vrai parseur et l'adaptateur 010 : règles 010 et 011 sur Z, E, P ; attendus limités aux règles du lot 011
+{ const cas = lire('corpus-011.json').cas, B11 = ['V|Paris est en France.|V|x', 'Q|Combien de côtés a un carré ?|4|3|5|x'];
+  const svgDe = id => readFileSync(join(RACINE, 'docs', 'illustrations', id + '.svg'), 'utf8').replace(/\s*\n\s*/g, ' ').replace(/\|/g, ' ');
+  let vp = 0; const fp = [], fn = [], refus = [], autres = [];
+  for (const c of cas) {
+    const q = g('construireQuiz_')(`T|Essai|x|${c.matiere}|🧪|🔬\n` + c.ligne.replace(/bibli:([a-z0-9-]+)/g, (m, id) => svgDe(id)).split('\n').concat(B11).join('\n'));
+    if (!q.sqlq || q.sqlq.erreur) { fn.push(c.id + ' (pas de résultat)'); continue; }
+    if (q.nb <= B11.length) { refus.push(c.id); continue; }
+    const miens = q.sqlq.constats.filter(x => x.i === 0), vus = [...new Set(miens.filter(x => IDS11.includes(x.id)).map(x => x.id))];
+    const CONNUS11 = ['zon-003-011-026:zon-002', 'leg-005-011-034:leg-001', 'leg-005-011-036:leg-003'];   // le cas relève aussi d'une règle du lot 010
+    miens.filter(x => !IDS11.includes(x.id) && !CONNUS11.includes(c.id + ':' + x.id)).forEach(x => autres.push(c.id + ':' + x.id));
+    c.attendu.forEach(a => vus.includes(a) ? vp++ : fn.push(c.id + ':' + a)); vus.filter(a => !c.attendu.includes(a)).forEach(a => fp.push(c.id + ':' + a));
+  }
+  ok(cas.length === 36 && fp.length === 0 && fn.length === 0 && refus.length === 0 && autres.length === 0,
+    `corpus SQLQ-011 (${cas.length} cas, vrai parseur, adaptateur 010) : ${vp} alertes attendues trouvées, ${fp.length} faux positif(s), ${fn.length} oubli(s), 3 recouvrements connus avec le lot 010 (zon-002, leg-001, leg-003), aucune autre règle — ` + fp.concat(fn, refus, autres).join(' '));
+  // allemand, espagnol, italien : ramenés à « autre » par le site ; matière déclarée et langue= gardées jusqu'à SQLQ
+  const lg = (m, l) => { const q = g('construireQuiz_')(`T|Essai|x|${m}|🧪|🔬\n${l}\n` + B11.join('\n')); return q.sqlq.constats.filter(x => x.i === 0).map(x => x.id); };
+  ok(lg('allemand', 'P|Répète la phrase.|What is your name?|x').includes('ora-001') && lg('espagnol', 'P|Répète la phrase.|Wie heißt du?|x').includes('ora-001') &&
+    lg('italien', 'P|Répète la phrase.|¿Cómo te llamas?|x').includes('ora-001') && !lg('italien', 'P|Répète la phrase.|Come ti chiami?|x').length &&
+    !lg('espagnol', 'P|Répète la phrase.|¿Cómo te llamas?|x').length && !lg('allemand', 'P|Répète la phrase.|Wie heißt du?|x').length &&
+    lg('anglais', 'P|Répète la phrase.|Come ti chiami?|x|langue=de-DE|dire=Come ti chiami?').includes('ora-001') && !lg('anglais', 'P|Répète la phrase.|Wie heißt du?|x|langue=de-DE|dire=Wie heißt du?').length &&
+    lg('anglais', 'P|Répète la phrase.|Wie heißt du?|x|langue=de-DE').includes('ora-001'),
+    'ora-001 v2 : allemand, espagnol, italien reconnus par le vrai parseur (matière déclarée de la ligne T, ou langue= avec dire= : sans dire=, normaliserQuestion_ ne garde pas langue=), phrase juste jamais signalée'); }
 rejouer('corpus-004.json', 'SQLQ-004', id => lire('regles-004.json').some(r => r.id === id));
 const types = construire(corpus.map(c => c.ligne), 'francais');
 ok(types.sqlq && types.sqlq.examinees + types.sqlq.horsPerimetre === types.nb && types.sqlq.horsPerimetre === 5, 'adaptateur : Q, V, S, N examinés ; G, X, O, A, C hors périmètre v1 (comptés, jamais validés) — ' + JSON.stringify(types.sqlq && { ex: types.sqlq.examinees, hors: types.sqlq.horsPerimetre, nb: types.nb }));

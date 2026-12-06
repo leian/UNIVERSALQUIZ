@@ -1,0 +1,719 @@
+[
+  {
+    "id": "ora-001-011-001",
+    "question": {
+      "type": "P",
+      "question": "Répète la phrase.",
+      "explanation": "Observe et vérifie.",
+      "matiere": "anglais",
+      "declaree": "anglais",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "phrase": "What is your name?",
+      "langue": "de-DE"
+    },
+    "expected": [
+      "ora-001"
+    ]
+  },
+  {
+    "id": "ora-001-011-002",
+    "question": {
+      "type": "P",
+      "question": "Répète la phrase.",
+      "explanation": "Observe et vérifie.",
+      "matiere": "anglais",
+      "declaree": "anglais",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "phrase": "Wie heißt du?",
+      "langue": "en-GB"
+    },
+    "expected": [
+      "ora-001"
+    ]
+  },
+  {
+    "id": "ora-001-011-003",
+    "question": {
+      "type": "P",
+      "question": "Répète la phrase.",
+      "explanation": "Observe et vérifie.",
+      "matiere": "anglais",
+      "declaree": "anglais",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "phrase": "¿Cómo te llamas?",
+      "langue": "fr-FR"
+    },
+    "expected": [
+      "ora-001"
+    ]
+  },
+  {
+    "id": "ora-001-011-004",
+    "question": {
+      "type": "P",
+      "question": "Répète la phrase.",
+      "explanation": "Observe et vérifie.",
+      "matiere": "anglais",
+      "declaree": "anglais",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "phrase": "Como te llamas?",
+      "langue": "fr-FR"
+    },
+    "expected": [
+      "ora-001"
+    ]
+  },
+  {
+    "id": "ora-001-011-005",
+    "question": {
+      "type": "P",
+      "question": "Répète la phrase.",
+      "explanation": "Observe et vérifie.",
+      "matiere": "anglais",
+      "declaree": "anglais",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "phrase": "Come ti chiami?",
+      "langue": "es-ES"
+    },
+    "expected": [
+      "ora-001"
+    ]
+  },
+  {
+    "id": "ora-001-011-006",
+    "question": {
+      "type": "P",
+      "question": "Répète la phrase.",
+      "explanation": "Observe et vérifie.",
+      "matiere": "anglais",
+      "declaree": "anglais",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "phrase": "Je ne comprends pas.",
+      "langue": "it-IT"
+    },
+    "expected": [
+      "ora-001"
+    ]
+  },
+  {
+    "id": "ora-001-011-007",
+    "question": {
+      "type": "P",
+      "question": "Répète la phrase.",
+      "explanation": "Observe et vérifie.",
+      "matiere": "anglais",
+      "declaree": "anglais",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "phrase": "I need some help.",
+      "langue": "en-US"
+    },
+    "expected": []
+  },
+  {
+    "id": "ora-001-011-008",
+    "question": {
+      "type": "P",
+      "question": "Répète la phrase.",
+      "explanation": "Observe et vérifie.",
+      "matiere": "anglais",
+      "declaree": "anglais",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "phrase": "Ich brauche Hilfe.",
+      "langue": "de-DE"
+    },
+    "expected": []
+  },
+  {
+    "id": "ora-001-011-009",
+    "question": {
+      "type": "P",
+      "question": "Répète la phrase.",
+      "explanation": "Observe et vérifie.",
+      "matiere": "anglais",
+      "declaree": "anglais",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "phrase": "Necesito ayuda.",
+      "langue": "es-ES"
+    },
+    "expected": []
+  },
+  {
+    "id": "ora-001-011-010",
+    "question": {
+      "type": "P",
+      "question": "Répète la phrase.",
+      "explanation": "Observe et vérifie.",
+      "matiere": "anglais",
+      "declaree": "anglais",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "phrase": "Ho bisogno di aiuto.",
+      "langue": "it-IT"
+    },
+    "expected": []
+  },
+  {
+    "id": "ora-001-011-011",
+    "question": {
+      "type": "P",
+      "question": "Répète la phrase.",
+      "explanation": "Observe et vérifie.",
+      "matiere": "anglais",
+      "declaree": "anglais",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "phrase": "Je vais à l’école.",
+      "langue": "fr-FR"
+    },
+    "expected": []
+  },
+  {
+    "id": "ora-001-011-012",
+    "question": {
+      "type": "P",
+      "question": "Répète la phrase.",
+      "explanation": "Observe et vérifie.",
+      "matiere": "anglais",
+      "declaree": "anglais",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "phrase": "Bonjour Paris.",
+      "langue": "en-GB"
+    },
+    "expected": []
+  },
+  {
+    "id": "ora-001-011-013",
+    "question": {
+      "type": "P",
+      "question": "Répète la phrase.",
+      "explanation": "Observe et vérifie.",
+      "matiere": "anglais",
+      "declaree": "anglais",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "phrase": "I need some help.",
+      "langue": "ja-JP"
+    },
+    "expected": []
+  },
+  {
+    "id": "ora-001-011-014",
+    "question": {
+      "type": "P",
+      "question": "Répète la phrase.",
+      "explanation": "Observe et vérifie.",
+      "matiere": "anglais",
+      "declaree": "anglais",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "phrase": "I need some help and water.",
+      "langue": "fr-FR"
+    },
+    "expected": []
+  },
+  {
+    "id": "ora-001-011-015",
+    "question": {
+      "type": "P",
+      "question": "Répète la phrase.",
+      "explanation": "Observe et vérifie.",
+      "matiere": "anglais",
+      "declaree": "anglais",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "phrase": "« I need some help. »",
+      "langue": "fr-FR"
+    },
+    "expected": []
+  },
+  {
+    "id": "ora-001-011-016",
+    "question": {
+      "type": "P",
+      "question": "Répète la phrase.",
+      "explanation": "Observe et vérifie.",
+      "matiere": "anglais",
+      "declaree": "anglais",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "phrase": "I would like a glass of water.",
+      "langue": "fr-FR"
+    },
+    "expected": [
+      "ora-001"
+    ]
+  },
+  {
+    "id": "ora-001-011-017",
+    "question": {
+      "type": "P",
+      "question": "Traduis la phrase.",
+      "explanation": "Observe et vérifie.",
+      "matiere": "anglais",
+      "declaree": "anglais",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "phrase": "Je ne comprends pas.",
+      "langue": "en-GB"
+    },
+    "expected": []
+  },
+  {
+    "id": "ora-001-011-018",
+    "question": {
+      "type": "P",
+      "question": "Répète la phrase.",
+      "explanation": "Observe et vérifie.",
+      "matiere": "allemand",
+      "declaree": "allemand",
+      "support": false,
+      "genere": false,
+      "contexte": "inconnu",
+      "phrase": "What is your name?"
+    },
+    "expected": [
+      "ora-001"
+    ]
+  },
+  {
+    "id": "zon-003-011-019",
+    "question": {
+      "type": "Z",
+      "question": "Touche le noyau.",
+      "explanation": "Observe et vérifie.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": true,
+      "genere": false,
+      "contexte": "inconnu",
+      "zone": "membrane",
+      "zonesSchema": [
+        "noyau",
+        "membrane",
+        "cytoplasme",
+        "mitochondrie"
+      ]
+    },
+    "expected": [
+      "zon-003"
+    ]
+  },
+  {
+    "id": "zon-003-011-020",
+    "question": {
+      "type": "Z",
+      "question": "Désigne la membrane.",
+      "explanation": "Observe et vérifie.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": true,
+      "genere": false,
+      "contexte": "inconnu",
+      "zone": "noyau",
+      "zonesSchema": [
+        "noyau",
+        "membrane",
+        "cytoplasme",
+        "mitochondrie"
+      ]
+    },
+    "expected": [
+      "zon-003"
+    ]
+  },
+  {
+    "id": "zon-003-011-021",
+    "question": {
+      "type": "Z",
+      "question": "Montre le cytoplasme.",
+      "explanation": "Observe et vérifie.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": true,
+      "genere": false,
+      "contexte": "inconnu",
+      "zone": "mitochondrie",
+      "zonesSchema": [
+        "noyau",
+        "membrane",
+        "cytoplasme",
+        "mitochondrie"
+      ]
+    },
+    "expected": [
+      "zon-003"
+    ]
+  },
+  {
+    "id": "zon-003-011-022",
+    "question": {
+      "type": "Z",
+      "question": "Sélectionne la mitochondrie.",
+      "explanation": "Observe et vérifie.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": true,
+      "genere": false,
+      "contexte": "inconnu",
+      "zone": "noyau",
+      "zonesSchema": [
+        "noyau",
+        "membrane",
+        "cytoplasme",
+        "mitochondrie"
+      ]
+    },
+    "expected": [
+      "zon-003"
+    ]
+  },
+  {
+    "id": "zon-003-011-023",
+    "question": {
+      "type": "Z",
+      "question": "Touche le noyau.",
+      "explanation": "Observe et vérifie.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": true,
+      "genere": false,
+      "contexte": "inconnu",
+      "zone": "noyau",
+      "zonesSchema": [
+        "noyau",
+        "membrane",
+        "cytoplasme",
+        "mitochondrie"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "zon-003-011-024",
+    "question": {
+      "type": "Z",
+      "question": "Touche la paroi.",
+      "explanation": "Observe et vérifie.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": true,
+      "genere": false,
+      "contexte": "inconnu",
+      "zone": "noyau",
+      "zonesSchema": [
+        "noyau",
+        "membrane",
+        "cytoplasme",
+        "mitochondrie"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "zon-003-011-025",
+    "question": {
+      "type": "Z",
+      "question": "Ne touche pas le noyau.",
+      "explanation": "Observe et vérifie.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": true,
+      "genere": false,
+      "contexte": "inconnu",
+      "zone": "membrane",
+      "zonesSchema": [
+        "noyau",
+        "membrane",
+        "cytoplasme",
+        "mitochondrie"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "zon-003-011-026",
+    "question": {
+      "type": "Z",
+      "question": "Touche le noyau ou la membrane.",
+      "explanation": "Observe et vérifie.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": true,
+      "genere": false,
+      "contexte": "inconnu",
+      "zone": "noyau",
+      "zonesSchema": [
+        "noyau",
+        "membrane",
+        "cytoplasme",
+        "mitochondrie"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "zon-003-011-027",
+    "question": {
+      "type": "Z",
+      "question": "Montre le noyau de la cellule.",
+      "explanation": "Observe et vérifie.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": true,
+      "genere": false,
+      "contexte": "inconnu",
+      "zone": "membrane",
+      "zonesSchema": [
+        "noyau",
+        "membrane",
+        "cytoplasme",
+        "mitochondrie"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "zon-003-011-028",
+    "question": {
+      "type": "Z",
+      "question": "Touche « noyau ».",
+      "explanation": "Observe et vérifie.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": true,
+      "genere": false,
+      "contexte": "inconnu",
+      "zone": "membrane",
+      "zonesSchema": [
+        "noyau",
+        "membrane",
+        "cytoplasme",
+        "mitochondrie"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "leg-005-011-029",
+    "question": {
+      "type": "E",
+      "question": "Place « centre » sur la membrane.",
+      "explanation": "Observe et vérifie.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": true,
+      "genere": false,
+      "contexte": "inconnu",
+      "legendes": [
+        [
+          "noyau",
+          "centre"
+        ],
+        [
+          "membrane",
+          "enveloppe"
+        ]
+      ]
+    },
+    "expected": [
+      "leg-005"
+    ]
+  },
+  {
+    "id": "leg-005-011-030",
+    "question": {
+      "type": "E",
+      "question": "Place \"enveloppe\" sur le noyau.",
+      "explanation": "Observe et vérifie.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": true,
+      "genere": false,
+      "contexte": "inconnu",
+      "legendes": [
+        [
+          "noyau",
+          "centre"
+        ],
+        [
+          "membrane",
+          "enveloppe"
+        ]
+      ]
+    },
+    "expected": [
+      "leg-005"
+    ]
+  },
+  {
+    "id": "leg-005-011-031",
+    "question": {
+      "type": "E",
+      "question": "Place « centre » sur le noyau.",
+      "explanation": "Observe et vérifie.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": true,
+      "genere": false,
+      "contexte": "inconnu",
+      "legendes": [
+        [
+          "noyau",
+          "centre"
+        ],
+        [
+          "membrane",
+          "enveloppe"
+        ]
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "leg-005-011-032",
+    "question": {
+      "type": "E",
+      "question": "Place « centre » sur la paroi.",
+      "explanation": "Observe et vérifie.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": true,
+      "genere": false,
+      "contexte": "inconnu",
+      "legendes": [
+        [
+          "noyau",
+          "centre"
+        ],
+        [
+          "membrane",
+          "enveloppe"
+        ]
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "leg-005-011-033",
+    "question": {
+      "type": "E",
+      "question": "Place « inconnu » sur le noyau.",
+      "explanation": "Observe et vérifie.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": true,
+      "genere": false,
+      "contexte": "inconnu",
+      "legendes": [
+        [
+          "noyau",
+          "centre"
+        ],
+        [
+          "membrane",
+          "enveloppe"
+        ]
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "leg-005-011-034",
+    "question": {
+      "type": "E",
+      "question": "Place « centre » sur la membrane.",
+      "explanation": "Observe et vérifie.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": true,
+      "genere": false,
+      "contexte": "inconnu",
+      "legendes": [
+        [
+          "noyau",
+          "centre"
+        ],
+        [
+          "membrane",
+          "centre"
+        ]
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "leg-005-011-035",
+    "question": {
+      "type": "E",
+      "question": "Légende le schéma.",
+      "explanation": "Observe et vérifie.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": true,
+      "genere": false,
+      "contexte": "inconnu",
+      "legendes": [
+        [
+          "noyau",
+          "centre"
+        ],
+        [
+          "membrane",
+          "enveloppe"
+        ]
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "leg-005-011-036",
+    "question": {
+      "type": "E",
+      "question": "Place « noyau » sur le noyau.",
+      "explanation": "Observe et vérifie.",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "support": true,
+      "genere": false,
+      "contexte": "inconnu",
+      "legendes": [
+        [
+          "noyau",
+          "centre"
+        ],
+        [
+          "membrane",
+          "noyau"
+        ]
+      ]
+    },
+    "expected": []
+  }
+]
