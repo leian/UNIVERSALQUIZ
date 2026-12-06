@@ -110,6 +110,16 @@ function sqlqAdapter_(q, d) {
       if (Array.isArray(q.groupes) && q.groupes.length <= 20 && q.groupes.every(function (x) { return x && typeof x.nom === 'string' && x.nom.length <= 200 && liste(x.items); }) &&
         q.groupes.reduce(function (n, x) { return n + x.items.length; }, 0) <= 20) p.categories = q.groupes.map(function (x) { return { nom: x.nom, items: x.items.slice() }; });
     } else if (f === 'O') { if (liste(q.items)) p.ordre = q.items.slice(); }
+    // lot 010 (validé par Yan le 6 déc. 2026) : E étiquettes, Z zone et zones du schéma (ids du SVG déjà nettoyé), P phrase et langue
+    else if (f === 'E') {
+      if (Array.isArray(q.legendes) && q.legendes.length >= 2 && q.legendes.length <= 8 && q.legendes.every(function (x) { return liste(x) && x.length === 2; }))
+        p.legendes = q.legendes.map(function (x) { return x.slice(); });
+    } else if (f === 'Z') {
+      var z = captures(String(q.svg || ''), /\sid="([\w-]{1,30})"/g);
+      if (typeof q.zone === 'string' && q.zone && z.length >= 2 && z.length <= 20 && z.indexOf(q.zone) >= 0) { p.zone = q.zone; p.zonesSchema = z; }
+    } else if (f === 'P') {
+      if (typeof q.phrase === 'string' && q.phrase.length <= 200) { p.phrase = q.phrase; if (typeof q.langue === 'string' && q.langue.length <= 200) p.langue = q.langue; }
+    }
   }
   return p;
 }
@@ -652,8 +662,8 @@ SQLQ_IDS9_.forEach(function(id){SQLQ_STRUCT_[id]=function(p){return !!sqlqInter9
 ['pair-001','pair-002','ord-001','clic-001','clic-002'].forEach(function(id){SQLQ_DEJA_[id]='suspects';});
 SQLQ_DEJA_['tri-002']='normaliserQuestion_';
 
-/* lot 010 (Z, E, P) : règles inertes tant que l'adaptateur n'expose pas legendes / zone + zonesSchema / phrase + langue
-   (contexte 'inconnu', sqlqObserver_ ne les appelle pas). Extension de l'adaptateur soumise à Yan, non codée. */
+/* lot 010 (Z, E, P) : lisent legendes / zone + zonesSchema / phrase + langue de sqlqAdapter_ ; sqlqObserver_ ne leur passe
+   que ces formats (contexte 'inconnu', règles 010 seules). */
 /* SQLQ-010 — SoccaQuiz (leian), CC BY-NC 4.0. Référence des règles candidates. */
 var SQLQ_IDS10_=['leg-001','leg-002','leg-003','leg-004','zon-001','zon-002','ora-001','ora-002','ora-003'];
 function sqlqJetons10_(s) {
@@ -760,14 +770,15 @@ function sqlqInspecter_(p, regles) {
 /* quiz normalisé → observations (rien n'est refusé ni réécrit) */
 function sqlqObserver_(questions, d) {
   var t0 = Date.now(), R = sqlqRegles_(SQLQ_REGLES_, SQLQ_STRUCT_), constats = [], hors = 0, partielles = 0;
-  var champ9 = { G: 'trous', A: 'paires', C: 'categories', O: 'ordre', X: 'mots' };
+  var champ9 = { G: 'trous', A: 'paires', C: 'categories', O: 'ordre', X: 'mots', E: 'legendes', Z: 'zone', P: 'phrase' };
   var R9 = R.regles.filter(function (r) { return SQLQ_IDS9_.indexOf(r.id) >= 0; });
+  var R10 = R.regles.filter(function (r) { return SQLQ_IDS10_.indexOf(r.id) >= 0; });
   (questions || []).forEach(function (q, i) {
     var p = sqlqAdapter_(q, d); if (!p) { hors++; return; }
     if (p.contexte !== 'connu') {
-      // G, A, C, O, X : règles du lot 009 seules, si le champ dédié est complet ; la question reste hors périmètre (jamais validée)
+      // G, A, C, O, X : règles du lot 009 seules ; E, Z, P : règles du lot 010 seules, si le champ dédié est complet ; la question reste hors périmètre (jamais validée)
       hors++; if (!champ9[p.type] || !p[champ9[p.type]]) return;
-      partielles++; sqlqInspecter_(p, R9).forEach(function (c) { c.i = i; constats.push(c); }); return;
+      partielles++; sqlqInspecter_(p, 'EZP'.indexOf(p.type) >= 0 ? R10 : R9).forEach(function (c) { c.i = i; constats.push(c); }); return;
     }
     sqlqInspecter_(p, R.regles).forEach(function (c) { c.i = i; constats.push(c); });
   });
