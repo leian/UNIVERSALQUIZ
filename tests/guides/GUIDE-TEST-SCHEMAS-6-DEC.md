@@ -4,7 +4,7 @@ Pour Yan, sur téléphone, sans rien installer. Durée : 15 à 20 minutes. On te
 
 - les **schémas illustrés** : catalogue v16, 94 schémas, dont les **8 nouveaux** du lot 8 (PR #36) et l'**oreille** et le **squelette** remplacés (PR #43) ;
 - les exercices **Z** (toucher la bonne partie d'un schéma) et **E** (placer des étiquettes) ;
-- les **contrôles de langue SQLQ** (151 règles), qui observent sans jamais rien bloquer ni réécrire, et leur **mode test** (encadré visible avec le compte test seulement).
+- les **contrôles de langue SQLQ** (153 règles depuis le lot 011), qui observent sans jamais rien bloquer ni réécrire, et leur **mode test** (encadré visible avec le compte test seulement).
 
 Les 3 quiz ci-dessous sont prêts à coller : pas besoin d'IA ni de photo, et ils couvrent les 10 schémas à essayer en priorité. Ils ont été vérifiés sur le vrai code : aucun exercice retiré, 9, 8 et 8 questions.
 
