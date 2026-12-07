@@ -22,13 +22,13 @@ Lot **conforme**, défaut du lot 001 corrigé (graines voisines), aucun second c
 
 ## 3. Constats
 1. **Unité des réponses N (à corriger)** : les lignes N de périmètre et d'aire donnent la valeur sans unité (`N|…|16|0|…`). Le parseur ne pose alors pas `unit`, et la correction du moteur (`egal`, `moteur/commun/moteur-quiz.js`, comparaison des nombres) accepte toute unité tapée par l'enfant : « 16 m » est compté juste pour un périmètre en cm, « 15 cm » pour une aire en cm². Avec la valeur `16 cm` / `15 cm²`, le parseur pose `unit` (vérifié par la recette : `{a:16, unit:'cm'}`), la correction accepte « 16 » et « 16 cm » et refuse « 16 m ». Les QCM et la multiplication ne sont pas concernés.
-2. **Carrés présentés comme rectangles** : 16 des 420 lignes ont longueur = largeur (« rectangle de longueur 5 cm et de largeur 5 cm »). Juste mathématiquement, mais déroutant au CM1 ; proposition dans `DEMANDE-SQGE-003.md` (exclure a = b, domaine 171).
+2. **Carrés présentés comme rectangles** : 16 des 420 lignes ont longueur = largeur (« rectangle de longueur 5 cm et de largeur 5 cm »). Juste mathématiquement, mais déroutant au CM1. **Décision de Yan (7 déc. 2026) : carrés exclus** (longueur > largeur, domaine 171), demandé dans `DEMANDE-SQGE-003.md`.
 3. **Schéma** : deux `enum` contiennent un doublon (`capacite` : `triangulaire` ×2 ; `distracteurs` : `demi-perimetre` ×2). Sans effet, à nettoyer.
 4. **Permutation fixe** : la première consigne ne dépend que de `graine mod taille du domaine` (graines 5 et 126 commencent par la même multiplication). Choix documenté par le lot, voulu et suffisant ; la suite diffère.
 5. **Distracteurs** : tous testés un par un, toujours 2 choix faux distincts et positifs. « moitié du voisin pair » vaut v + 1 : nommé désormais, mais reste le plus faible des trois.
 6. **Classes et sources BO** : les deux adresses mènent bien au BO n° 41 du 31 octobre 2024 (cycle 2) et au BO n° 16 du 17 avril 2025 (cycle 3) ; le site refuse la lecture automatique, donc **les bornes par classe ne sont pas confirmées** sur le texte. Elles restent indicatives (`verification_only`, aucune sélection par classe dans le prototype) ; une relecture humaine est nécessaire avant toute sélection par niveau.
 
-## 4. Intégration proposée (après validation de Yan, activation séparée)
+## 4. Intégration (décision de Yan, 7 déc. 2026 : après le lot SQGE-003 ; activation séparée)
 - `src/sqge.js` (module séparé, décision de Yan) : générateur du prototype, sans catalogue ni schéma recopiés ; `construire.mjs` y insère `modeles-002.json` validé (comme les règles SQLQ) et le bloc R (même extraction que `/*__EXERCICE_R__*/`), et vérifie le catalogue au build (catalogue refusé = construction bloquée).
 - `tests/test-sqge.mjs` lancé par `tests/test.mjs` : rejeu des cas, oracle, graines voisines, identité.
 - Aucune page ne l'appelle : rien ne change pour les familles tant que l'activation n'est pas décidée.
