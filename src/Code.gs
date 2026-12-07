@@ -2270,6 +2270,7 @@ const RG_ = /^(addition|soustraction|multiplication|division|heure|chiffre|range
 /*__EXERCICE_R__*/
 
 /*__SQLQ__*/
+/*__SQGE__*/
 function exercicesGeneres_(gens) {
   const qs = [];
   (gens || []).slice(0, 12).forEach(r => {

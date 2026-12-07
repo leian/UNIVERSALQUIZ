@@ -38,9 +38,11 @@ const appli = spawnSync(process.execPath, [join(ICI, 'test-appli.mjs')], { stdio
 const siteDirect = spawnSync(process.execPath, [join(ICI, 'test-site.mjs')], { stdio: 'inherit' }).status;
 // SQLQ : qualité de la langue (observation), sur build/Code.gs (sans navigateur)
 const sqlq = spawnSync(process.execPath, [join(ICI, 'test-sqlq.mjs')], { stdio: 'inherit' }).status;
+// SQGE : génération d'exercices sans IA, intégration inactive, sur build/Code.gs (sans navigateur)
+const sqge = spawnSync(process.execPath, [join(ICI, 'test-sqge.mjs')], { stdio: 'inherit' }).status;
 
 const ev = async code => (await (await fetch(BASE + '/eval', { method: 'POST', body: code })).json());
-let echecs = (invitations === 0 ? 0 : 1) + (sqke === 0 ? 0 : 1) + (appli === 0 ? 0 : 1) + (siteDirect === 0 ? 0 : 1) + (sqlq === 0 ? 0 : 1);
+let echecs = (invitations === 0 ? 0 : 1) + (sqke === 0 ? 0 : 1) + (appli === 0 ? 0 : 1) + (siteDirect === 0 ? 0 : 1) + (sqlq === 0 ? 0 : 1) + (sqge === 0 ? 0 : 1);
 const ok = (c, m) => { console.log((c ? '✅ ' : '❌ ') + m); if (!c) echecs++; };
 // vérification devenue fausse avec le passage à drive.file, à réécrire avec l'étape indiquée (non comptée comme échec)
 const aRefaire = (etape, c, m) => console.log((c ? '✅ ' : '⏳ ') + m + (c ? '' : ' — à refaire : ' + etape));
