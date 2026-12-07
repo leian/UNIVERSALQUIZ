@@ -6,6 +6,7 @@
    Prérequis : npm i -D playwright && npx playwright install chromium
    ===================================================================== */
 import { spawn, spawnSync } from 'node:child_process';
+import { attendreDemarrage } from './demarrage.mjs';
 import { copyFileSync, writeFileSync, rmSync, existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -31,7 +32,7 @@ const sqke = spawnSync(process.execPath, [join(ICI, 'test-sqke.mjs')], { stdio: 
 if (spawnSync(process.execPath, [join(RACINE, 'construire.mjs')], { stdio: 'inherit' }).status !== 0) process.exit(1);
 rmSync(DRIVE, { recursive: true, force: true }); rmSync(join(ICI, 'corbeille'), { recursive: true, force: true });
 const serveur = spawn(process.execPath, [join(ICI, 'faux-google.mjs'), join(RACINE, 'build'), DRIVE, String(PORT)], { stdio: ['ignore', 'pipe', 'inherit'] });
-await new Promise(ok => serveur.stdout.once('data', ok));
+await attendreDemarrage(serveur, { port: PORT });
 // appli installable (dossier appli/) : son propre faux Google, sur un autre port
 const appli = spawnSync(process.execPath, [join(ICI, 'test-appli.mjs')], { stdio: 'inherit' }).status;
 // appli servie hors de Google (dossier site/) : son propre faux Google et un serveur de fichiers statiques
