@@ -1,0 +1,930 @@
+{
+  "version": "0.4",
+  "modeles": [
+    {
+      "id": "maths-multiplication",
+      "version": 4,
+      "matiere": "maths",
+      "notions": [
+        "multiplication"
+      ],
+      "classes": [
+        {
+          "classe": "CE1",
+          "min": 2,
+          "max": 5,
+          "difficulte": "initiation",
+          "source": "cycle2",
+          "justification": "Bornes indicatives du lot 003, à relire."
+        },
+        {
+          "classe": "CE2",
+          "min": 2,
+          "max": 10,
+          "difficulte": "entrainement",
+          "source": "cycle2",
+          "justification": "Bornes indicatives du lot 003, à relire."
+        },
+        {
+          "classe": "CM1",
+          "min": 2,
+          "max": 12,
+          "difficulte": "consolidation",
+          "source": "cycle3",
+          "justification": "Bornes indicatives du lot 003, à relire."
+        },
+        {
+          "classe": "CM2",
+          "min": 2,
+          "max": 12,
+          "difficulte": "consolidation",
+          "source": "cycle3",
+          "justification": "Bornes indicatives du lot 003, à relire."
+        },
+        {
+          "classe": "6e",
+          "min": 2,
+          "max": 12,
+          "difficulte": "consolidation",
+          "source": "cycle3",
+          "justification": "Bornes indicatives du lot 003, à relire."
+        }
+      ],
+      "formats": [
+        "Q",
+        "N"
+      ],
+      "parametres": {
+        "min": {
+          "min": 2,
+          "max": 12
+        },
+        "max": {
+          "min": 2,
+          "max": 12
+        }
+      },
+      "preconditions": [
+        "min<=max"
+      ],
+      "capacite": "carre",
+      "source": "R:multiplication",
+      "explication": "{a} × {b} = {v}.",
+      "distracteurs": [
+        "addition",
+        "table-suivante",
+        "table-precedente",
+        "voisin-plus-un",
+        "voisin-moins-un",
+        "voisin-plus-deux"
+      ],
+      "provenance": {
+        "auteur": "SoccaQuiz (leian)",
+        "statut": "candidate",
+        "sources": [
+          {
+            "id": "cycle2",
+            "url": "https://www.education.gouv.fr/bo/2024/Hebdo41/MENE2415135A",
+            "usage": "verification_only",
+            "licence": "non-applicable"
+          },
+          {
+            "id": "cycle3",
+            "url": "https://www.education.gouv.fr/bo/2025/Hebdo16/MENE2504620A",
+            "usage": "verification_only",
+            "licence": "non-applicable"
+          }
+        ]
+      },
+      "licence": "CC-BY-NC-4.0"
+    },
+    {
+      "id": "maths-perimetre-rectangle",
+      "version": 4,
+      "matiere": "maths",
+      "notions": [
+        "perimetre-rectangle"
+      ],
+      "classes": [
+        {
+          "classe": "CM1",
+          "min": 2,
+          "max": 10,
+          "difficulte": "initiation",
+          "source": "cycle3",
+          "justification": "Bornes indicatives du lot 003, à relire."
+        },
+        {
+          "classe": "CM2",
+          "min": 2,
+          "max": 15,
+          "difficulte": "entrainement",
+          "source": "cycle3",
+          "justification": "Bornes indicatives du lot 003, à relire."
+        },
+        {
+          "classe": "6e",
+          "min": 2,
+          "max": 20,
+          "difficulte": "consolidation",
+          "source": "cycle3",
+          "justification": "Bornes indicatives du lot 003, à relire."
+        }
+      ],
+      "formats": [
+        "Q",
+        "N"
+      ],
+      "parametres": {
+        "min": {
+          "min": 2,
+          "max": 20
+        },
+        "max": {
+          "min": 2,
+          "max": 20
+        }
+      },
+      "preconditions": [
+        "min<=max",
+        "longueur>largeur"
+      ],
+      "capacite": "triangulaire-stricte",
+      "source": "sqge",
+      "explication": "P = 2 × ({b} + {a}) = {v} cm.",
+      "distracteurs": [
+        "demi-perimetre",
+        "aire",
+        "oubli-un-cote",
+        "voisin-plus-un",
+        "voisin-moins-un",
+        "voisin-plus-deux"
+      ],
+      "provenance": {
+        "auteur": "SoccaQuiz (leian)",
+        "statut": "candidate",
+        "sources": [
+          {
+            "id": "cycle2",
+            "url": "https://www.education.gouv.fr/bo/2024/Hebdo41/MENE2415135A",
+            "usage": "verification_only",
+            "licence": "non-applicable"
+          },
+          {
+            "id": "cycle3",
+            "url": "https://www.education.gouv.fr/bo/2025/Hebdo16/MENE2504620A",
+            "usage": "verification_only",
+            "licence": "non-applicable"
+          }
+        ]
+      },
+      "licence": "CC-BY-NC-4.0"
+    },
+    {
+      "id": "maths-aire-rectangle",
+      "version": 4,
+      "matiere": "maths",
+      "notions": [
+        "aire-rectangle"
+      ],
+      "classes": [
+        {
+          "classe": "CM1",
+          "min": 2,
+          "max": 10,
+          "difficulte": "initiation",
+          "source": "cycle3",
+          "justification": "Bornes indicatives du lot 003, à relire."
+        },
+        {
+          "classe": "CM2",
+          "min": 2,
+          "max": 15,
+          "difficulte": "entrainement",
+          "source": "cycle3",
+          "justification": "Bornes indicatives du lot 003, à relire."
+        },
+        {
+          "classe": "6e",
+          "min": 2,
+          "max": 20,
+          "difficulte": "consolidation",
+          "source": "cycle3",
+          "justification": "Bornes indicatives du lot 003, à relire."
+        }
+      ],
+      "formats": [
+        "Q",
+        "N"
+      ],
+      "parametres": {
+        "min": {
+          "min": 2,
+          "max": 20
+        },
+        "max": {
+          "min": 2,
+          "max": 20
+        }
+      },
+      "preconditions": [
+        "min<=max",
+        "longueur>largeur"
+      ],
+      "capacite": "triangulaire-stricte",
+      "source": "sqge",
+      "explication": "A = {b} × {a} = {v} cm².",
+      "distracteurs": [
+        "perimetre",
+        "demi-perimetre",
+        "cote-supplementaire",
+        "voisin-plus-un",
+        "voisin-moins-un",
+        "voisin-plus-deux"
+      ],
+      "provenance": {
+        "auteur": "SoccaQuiz (leian)",
+        "statut": "candidate",
+        "sources": [
+          {
+            "id": "cycle2",
+            "url": "https://www.education.gouv.fr/bo/2024/Hebdo41/MENE2415135A",
+            "usage": "verification_only",
+            "licence": "non-applicable"
+          },
+          {
+            "id": "cycle3",
+            "url": "https://www.education.gouv.fr/bo/2025/Hebdo16/MENE2504620A",
+            "usage": "verification_only",
+            "licence": "non-applicable"
+          }
+        ]
+      },
+      "licence": "CC-BY-NC-4.0"
+    },
+    {
+      "id": "maths-fraction-moitie",
+      "version": 4,
+      "matiere": "maths",
+      "notions": [
+        "moitie"
+      ],
+      "classes": [
+        {
+          "classe": "CE1",
+          "min": 2,
+          "max": 10,
+          "difficulte": "initiation",
+          "source": "cycle2",
+          "justification": "Bornes indicatives du lot 003, à relire."
+        },
+        {
+          "classe": "CE2",
+          "min": 2,
+          "max": 20,
+          "difficulte": "entrainement",
+          "source": "cycle2",
+          "justification": "Bornes indicatives du lot 003, à relire."
+        },
+        {
+          "classe": "CM1",
+          "min": 2,
+          "max": 30,
+          "difficulte": "consolidation",
+          "source": "cycle3",
+          "justification": "Bornes indicatives du lot 003, à relire."
+        },
+        {
+          "classe": "CM2",
+          "min": 2,
+          "max": 40,
+          "difficulte": "consolidation",
+          "source": "cycle3",
+          "justification": "Bornes indicatives du lot 003, à relire."
+        },
+        {
+          "classe": "6e",
+          "min": 2,
+          "max": 40,
+          "difficulte": "consolidation",
+          "source": "cycle3",
+          "justification": "Bornes indicatives du lot 003, à relire."
+        }
+      ],
+      "formats": [
+        "Q",
+        "N"
+      ],
+      "parametres": {
+        "min": {
+          "min": 2,
+          "max": 40
+        },
+        "max": {
+          "min": 2,
+          "max": 40
+        }
+      },
+      "preconditions": [
+        "min<=max",
+        "operande-pair"
+      ],
+      "capacite": "pairs",
+      "source": "sqge",
+      "explication": "{a} ÷ 2 = {v}.",
+      "distracteurs": [
+        "nombre-lui-meme",
+        "double",
+        "moitie-voisin-pair",
+        "voisin-plus-un",
+        "voisin-moins-un",
+        "voisin-plus-deux"
+      ],
+      "provenance": {
+        "auteur": "SoccaQuiz (leian)",
+        "statut": "candidate",
+        "sources": [
+          {
+            "id": "cycle2",
+            "url": "https://www.education.gouv.fr/bo/2024/Hebdo41/MENE2415135A",
+            "usage": "verification_only",
+            "licence": "non-applicable"
+          },
+          {
+            "id": "cycle3",
+            "url": "https://www.education.gouv.fr/bo/2025/Hebdo16/MENE2504620A",
+            "usage": "verification_only",
+            "licence": "non-applicable"
+          }
+        ]
+      },
+      "licence": "CC-BY-NC-4.0"
+    },
+    {
+      "id": "maths-addition",
+      "version": 4,
+      "matiere": "maths",
+      "notions": [
+        "addition"
+      ],
+      "classes": [
+        {
+          "classe": "CE1",
+          "min": 2,
+          "max": 10,
+          "difficulte": "initiation",
+          "source": "cycle2",
+          "justification": "Bornes indicatives du lot 003, à relire."
+        },
+        {
+          "classe": "CE2",
+          "min": 2,
+          "max": 20,
+          "difficulte": "entrainement",
+          "source": "cycle2",
+          "justification": "Bornes indicatives du lot 003, à relire."
+        },
+        {
+          "classe": "CM1",
+          "min": 2,
+          "max": 25,
+          "difficulte": "consolidation",
+          "source": "cycle3",
+          "justification": "Bornes indicatives du lot 003, à relire."
+        },
+        {
+          "classe": "CM2",
+          "min": 2,
+          "max": 30,
+          "difficulte": "consolidation",
+          "source": "cycle3",
+          "justification": "Bornes indicatives du lot 003, à relire."
+        },
+        {
+          "classe": "6e",
+          "min": 2,
+          "max": 30,
+          "difficulte": "consolidation",
+          "source": "cycle3",
+          "justification": "Bornes indicatives du lot 003, à relire."
+        }
+      ],
+      "formats": [
+        "Q",
+        "N"
+      ],
+      "parametres": {
+        "min": {
+          "min": 2,
+          "max": 30
+        },
+        "max": {
+          "min": 2,
+          "max": 30
+        }
+      },
+      "preconditions": [
+        "min<=max"
+      ],
+      "capacite": "carre",
+      "source": "R:addition",
+      "explication": "R:exp",
+      "distracteurs": [
+        "multiplication-au-lieu-addition",
+        "oubli-un-terme",
+        "double-premier-terme",
+        "addition-voisine",
+        "voisin-plus-un",
+        "voisin-moins-un",
+        "voisin-plus-deux"
+      ],
+      "provenance": {
+        "auteur": "SoccaQuiz (leian)",
+        "statut": "candidate",
+        "sources": [
+          {
+            "id": "cycle2",
+            "url": "https://www.education.gouv.fr/bo/2024/Hebdo41/MENE2415135A",
+            "usage": "verification_only",
+            "licence": "non-applicable"
+          },
+          {
+            "id": "cycle3",
+            "url": "https://www.education.gouv.fr/bo/2025/Hebdo16/MENE2504620A",
+            "usage": "verification_only",
+            "licence": "non-applicable"
+          }
+        ]
+      },
+      "licence": "CC-BY-NC-4.0"
+    },
+    {
+      "id": "maths-soustraction",
+      "version": 4,
+      "matiere": "maths",
+      "notions": [
+        "soustraction"
+      ],
+      "classes": [
+        {
+          "classe": "CE1",
+          "min": 2,
+          "max": 10,
+          "difficulte": "initiation",
+          "source": "cycle2",
+          "justification": "Bornes indicatives du lot 003, à relire."
+        },
+        {
+          "classe": "CE2",
+          "min": 2,
+          "max": 20,
+          "difficulte": "entrainement",
+          "source": "cycle2",
+          "justification": "Bornes indicatives du lot 003, à relire."
+        },
+        {
+          "classe": "CM1",
+          "min": 2,
+          "max": 25,
+          "difficulte": "consolidation",
+          "source": "cycle3",
+          "justification": "Bornes indicatives du lot 003, à relire."
+        },
+        {
+          "classe": "CM2",
+          "min": 2,
+          "max": 30,
+          "difficulte": "consolidation",
+          "source": "cycle3",
+          "justification": "Bornes indicatives du lot 003, à relire."
+        },
+        {
+          "classe": "6e",
+          "min": 2,
+          "max": 30,
+          "difficulte": "consolidation",
+          "source": "cycle3",
+          "justification": "Bornes indicatives du lot 003, à relire."
+        }
+      ],
+      "formats": [
+        "Q",
+        "N"
+      ],
+      "parametres": {
+        "min": {
+          "min": 2,
+          "max": 30
+        },
+        "max": {
+          "min": 2,
+          "max": 30
+        }
+      },
+      "preconditions": [
+        "min<=max",
+        "premier>=second"
+      ],
+      "capacite": "triangulaire-decroissante",
+      "source": "R:soustraction",
+      "explication": "R:exp",
+      "distracteurs": [
+        "addition-au-lieu-soustraction",
+        "oubli-soustraire",
+        "soustraction-voisine",
+        "voisin-plus-un",
+        "voisin-moins-un",
+        "voisin-plus-deux"
+      ],
+      "provenance": {
+        "auteur": "SoccaQuiz (leian)",
+        "statut": "candidate",
+        "sources": [
+          {
+            "id": "cycle2",
+            "url": "https://www.education.gouv.fr/bo/2024/Hebdo41/MENE2415135A",
+            "usage": "verification_only",
+            "licence": "non-applicable"
+          },
+          {
+            "id": "cycle3",
+            "url": "https://www.education.gouv.fr/bo/2025/Hebdo16/MENE2504620A",
+            "usage": "verification_only",
+            "licence": "non-applicable"
+          }
+        ]
+      },
+      "licence": "CC-BY-NC-4.0"
+    },
+    {
+      "id": "maths-division",
+      "version": 4,
+      "matiere": "maths",
+      "notions": [
+        "division"
+      ],
+      "classes": [
+        {
+          "classe": "CE2",
+          "min": 2,
+          "max": 5,
+          "difficulte": "entrainement",
+          "source": "cycle2",
+          "justification": "Bornes indicatives du lot 003, à relire."
+        },
+        {
+          "classe": "CM1",
+          "min": 2,
+          "max": 10,
+          "difficulte": "consolidation",
+          "source": "cycle3",
+          "justification": "Bornes indicatives du lot 003, à relire."
+        },
+        {
+          "classe": "CM2",
+          "min": 2,
+          "max": 12,
+          "difficulte": "consolidation",
+          "source": "cycle3",
+          "justification": "Bornes indicatives du lot 003, à relire."
+        },
+        {
+          "classe": "6e",
+          "min": 2,
+          "max": 12,
+          "difficulte": "consolidation",
+          "source": "cycle3",
+          "justification": "Bornes indicatives du lot 003, à relire."
+        }
+      ],
+      "formats": [
+        "Q",
+        "N"
+      ],
+      "parametres": {
+        "min": {
+          "min": 2,
+          "max": 12
+        },
+        "max": {
+          "min": 2,
+          "max": 12
+        }
+      },
+      "preconditions": [
+        "min<=max",
+        "diviseur-positif"
+      ],
+      "capacite": "carre",
+      "source": "R:division",
+      "explication": "R:exp",
+      "distracteurs": [
+        "dividende-conserve",
+        "diviseur-confondu",
+        "quotient-voisin-superieur",
+        "quotient-voisin-inferieur",
+        "voisin-plus-un",
+        "voisin-moins-un",
+        "voisin-plus-deux"
+      ],
+      "provenance": {
+        "auteur": "SoccaQuiz (leian)",
+        "statut": "candidate",
+        "sources": [
+          {
+            "id": "cycle2",
+            "url": "https://www.education.gouv.fr/bo/2024/Hebdo41/MENE2415135A",
+            "usage": "verification_only",
+            "licence": "non-applicable"
+          },
+          {
+            "id": "cycle3",
+            "url": "https://www.education.gouv.fr/bo/2025/Hebdo16/MENE2504620A",
+            "usage": "verification_only",
+            "licence": "non-applicable"
+          }
+        ]
+      },
+      "licence": "CC-BY-NC-4.0"
+    },
+    {
+      "id": "maths-chiffre",
+      "version": 4,
+      "matiere": "maths",
+      "notions": [
+        "chiffre-rang"
+      ],
+      "classes": [
+        {
+          "classe": "CE1",
+          "min": 10,
+          "max": 39,
+          "difficulte": "initiation",
+          "source": "cycle2",
+          "justification": "Petits nombres à deux chiffres : unités et dizaines."
+        },
+        {
+          "classe": "CE2",
+          "min": 10,
+          "max": 99,
+          "difficulte": "entrainement",
+          "source": "cycle2",
+          "justification": "Tous les nombres à deux chiffres."
+        },
+        {
+          "classe": "CM1",
+          "min": 10,
+          "max": 149,
+          "difficulte": "consolidation",
+          "source": "cycle3",
+          "justification": "Trois chiffres et présence possible de zéro."
+        },
+        {
+          "classe": "CM2",
+          "min": 10,
+          "max": 199,
+          "difficulte": "consolidation",
+          "source": "cycle3",
+          "justification": "Consolidation des trois rangs."
+        },
+        {
+          "classe": "6e",
+          "min": 10,
+          "max": 199,
+          "difficulte": "consolidation",
+          "source": "cycle3",
+          "justification": "Révision des trois rangs, non exhaustive."
+        }
+      ],
+      "formats": [
+        "Q",
+        "N"
+      ],
+      "parametres": {
+        "min": {
+          "min": 10,
+          "max": 199
+        },
+        "max": {
+          "min": 10,
+          "max": 199
+        }
+      },
+      "preconditions": [
+        "min<=max"
+      ],
+      "capacite": "nombre-rang",
+      "source": "R:chiffre",
+      "explication": "R:exp",
+      "distracteurs": [
+        "chiffre-rang-voisin",
+        "chiffre-plus-un",
+        "chiffre-moins-un",
+        "chiffre-deux-ecarts"
+      ],
+      "provenance": {
+        "auteur": "SoccaQuiz (leian)",
+        "statut": "candidate",
+        "sources": [
+          {
+            "id": "cycle2",
+            "url": "https://www.education.gouv.fr/bo/2024/Hebdo41/MENE2415135A",
+            "usage": "verification_only",
+            "licence": "non-applicable"
+          },
+          {
+            "id": "cycle3",
+            "url": "https://www.education.gouv.fr/bo/2025/Hebdo16/MENE2504620A",
+            "usage": "verification_only",
+            "licence": "non-applicable"
+          }
+        ]
+      },
+      "licence": "CC-BY-NC-4.0"
+    },
+    {
+      "id": "maths-double",
+      "version": 4,
+      "matiere": "maths",
+      "notions": [
+        "double"
+      ],
+      "classes": [
+        {
+          "classe": "CE1",
+          "min": 2,
+          "max": 10,
+          "difficulte": "initiation",
+          "source": "cycle2",
+          "justification": "Petits doubles mémorisables."
+        },
+        {
+          "classe": "CE2",
+          "min": 2,
+          "max": 25,
+          "difficulte": "entrainement",
+          "source": "cycle2",
+          "justification": "Passage des dizaines."
+        },
+        {
+          "classe": "CM1",
+          "min": 2,
+          "max": 60,
+          "difficulte": "consolidation",
+          "source": "cycle3",
+          "justification": "Calcul mental à deux chiffres."
+        },
+        {
+          "classe": "CM2",
+          "min": 2,
+          "max": 100,
+          "difficulte": "consolidation",
+          "source": "cycle3",
+          "justification": "Doubles jusqu’à deux centaines."
+        },
+        {
+          "classe": "6e",
+          "min": 2,
+          "max": 121,
+          "difficulte": "consolidation",
+          "source": "cycle3",
+          "justification": "Automatisation du calcul mental."
+        }
+      ],
+      "formats": [
+        "Q",
+        "N"
+      ],
+      "parametres": {
+        "min": {
+          "min": 2,
+          "max": 121
+        },
+        "max": {
+          "min": 2,
+          "max": 121
+        }
+      },
+      "preconditions": [
+        "min<=max"
+      ],
+      "capacite": "entiers",
+      "source": "sqge",
+      "explication": "{a} × 2 = {v}.",
+      "distracteurs": [
+        "nombre-lui-meme",
+        "triple-au-lieu-double",
+        "voisin-plus-un",
+        "voisin-moins-un",
+        "voisin-plus-deux"
+      ],
+      "provenance": {
+        "auteur": "SoccaQuiz (leian)",
+        "statut": "candidate",
+        "sources": [
+          {
+            "id": "cycle2",
+            "url": "https://www.education.gouv.fr/bo/2024/Hebdo41/MENE2415135A",
+            "usage": "verification_only",
+            "licence": "non-applicable"
+          },
+          {
+            "id": "cycle3",
+            "url": "https://www.education.gouv.fr/bo/2025/Hebdo16/MENE2504620A",
+            "usage": "verification_only",
+            "licence": "non-applicable"
+          }
+        ]
+      },
+      "licence": "CC-BY-NC-4.0"
+    },
+    {
+      "id": "maths-conversion-longueur",
+      "version": 4,
+      "matiere": "maths",
+      "notions": [
+        "conversion-longueur"
+      ],
+      "classes": [
+        {
+          "classe": "CE2",
+          "min": 1,
+          "max": 10,
+          "difficulte": "entrainement",
+          "source": "cycle2",
+          "justification": "Petits coefficients entiers."
+        },
+        {
+          "classe": "CM1",
+          "min": 1,
+          "max": 30,
+          "difficulte": "consolidation",
+          "source": "cycle3",
+          "justification": "Deux facteurs et deux sens."
+        },
+        {
+          "classe": "CM2",
+          "min": 1,
+          "max": 80,
+          "difficulte": "consolidation",
+          "source": "cycle3",
+          "justification": "Valeurs plus grandes et contrôle des unités."
+        },
+        {
+          "classe": "6e",
+          "min": 1,
+          "max": 120,
+          "difficulte": "consolidation",
+          "source": "cycle3",
+          "justification": "Consolidation des conversions entières."
+        }
+      ],
+      "formats": [
+        "Q",
+        "N"
+      ],
+      "parametres": {
+        "min": {
+          "min": 1,
+          "max": 120
+        },
+        "max": {
+          "min": 1,
+          "max": 120
+        }
+      },
+      "preconditions": [
+        "min<=max"
+      ],
+      "capacite": "conversion-quatre",
+      "source": "sqge",
+      "explication": "{x} {u} = {v} {c}.",
+      "distracteurs": [
+        "conversion-oubliee",
+        "facteur-errone",
+        "voisin-plus-un",
+        "voisin-moins-un",
+        "voisin-plus-deux"
+      ],
+      "provenance": {
+        "auteur": "SoccaQuiz (leian)",
+        "statut": "candidate",
+        "sources": [
+          {
+            "id": "cycle2",
+            "url": "https://www.education.gouv.fr/bo/2024/Hebdo41/MENE2415135A",
+            "usage": "verification_only",
+            "licence": "non-applicable"
+          },
+          {
+            "id": "cycle3",
+            "url": "https://www.education.gouv.fr/bo/2025/Hebdo16/MENE2504620A",
+            "usage": "verification_only",
+            "licence": "non-applicable"
+          }
+        ]
+      },
+      "licence": "CC-BY-NC-4.0"
+    }
+  ]
+}
