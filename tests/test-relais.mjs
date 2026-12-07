@@ -104,6 +104,36 @@ ok(enr.d.ok && deja.d.deja, 'API enregistrer : partie enregistrée une seule foi
 const resultats = [...fichiers.values()].find(f => /Résultats/.test(f.name));
 ok(resultats && /Rome/.test(resultats.contenu), 'Drive : la partie est dans le fichier des résultats (' + (resultats && resultats.name) + ')');
 
+/* 2 bis. concurrence sur les résultats : deux écritures distinctes et un rejeu identique.
+   Contrôle du contenu persistant et non des seules confirmations HTTP.
+   Les identifiants sont propres à ce scénario et ne changent pas les tests existants. */
+{
+  const requete = id => appel('/f/' + S, {
+    api: 'enregistrer', d: JSON.stringify({ ...partie, _id: id })
+  });
+  const compter = id => {
+    const contenu = JSON.parse(resultats.contenu);
+    // Chaque résultat est une ligne du tableau simulé ; ne compter que la cellule ID.
+    let n = 0;
+    function parcourir(x) {
+      if (Array.isArray(x)) {
+        if (typeof x[0] === 'string' && x[0].startsWith('r:') && x[0].endsWith(':' + id)) n++;
+        else x.forEach(parcourir);
+      } else if (x && typeof x === 'object') Object.values(x).forEach(parcourir);
+    }
+    parcourir(contenu);
+    return n;
+  };
+  const distinctes = await Promise.all([requete('concurrenta'), requete('concurrentb')]);
+  ok(distinctes.every(r => r.statut === 200 && r.d.ok), 'concurrence : deux résultats distincts confirmés');
+  ok(compter('concurrenta') === 1 && compter('concurrentb') === 1,
+    'concurrence : deux résultats distincts persistés exactement une fois');
+  const identiques = await Promise.all([requete('concurrentc'), requete('concurrentc')]);
+  ok(identiques.every(r => r.statut === 200 && r.d.ok) && identiques.some(r => r.d.deja),
+    'concurrence : deux envois identiques confirmés, dont un déjà reçu');
+  ok(compter('concurrentc') === 1, 'concurrence : un seul résultat persistant pour le même identifiant');
+}
+
 /* 3. relais redémarré (autre machine) : tout est relu dans le Drive */
 relais = (await import(WORKER + '?redemarrage=1')).default;
 const avant = lectures;
