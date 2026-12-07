@@ -88,7 +88,7 @@ const test = base.extend({
           const ressource = url.pathname.match(/^\/UNIVERSALQUIZ\/(illustrations|bibliotheque)\/([a-z0-9-]+\.(?:json|svg|webp|txt))$/);
           if (ressource) {
             return route.fulfill({
-              path: join(repo, 'docs', ressource[1], ressource[2]),
+              path: join(repo, ressource[1] === 'bibliotheque' ? 'tests/playwright/fixtures' : 'docs', ressource[1], ressource[2]),
               headers: { 'Access-Control-Allow-Origin': '*' },
             });
           }
