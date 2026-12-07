@@ -1,6 +1,6 @@
 // SQGE (génération d'exercices sans IA) : intégration INACTIVE de src/sqge.js dans build/Code.gs (lancé par tests/test.mjs,
 // après la construction). Vérifie : 1) aucun appel de sqgeGenerer_ hors de sa définition (pages, Code.gs, moteur, site) ;
-// 2) même sortie que tests-005.json (lot SQGE-005 recetté), avec le vrai exerciceR_ de Code.gs ;
+// 2) même sortie que tests-006.json (lot SQGE-006 recetté), avec le vrai exerciceR_ de Code.gs ;
 // 3) catalogue et schéma = fichiers de connaissances/sqge/, empreinte du référentiel sur ses octets, jamais « // ».
 import { readFileSync, readdirSync, statSync } from 'fs'; import vm from 'vm'; import { createHash } from 'crypto';
 import { join, dirname } from 'path'; import { fileURLToPath} from 'url';
@@ -16,17 +16,17 @@ for (const d of ['moteur', 'site', 'appli', 'relais']) (function f(x) { try { fo
 const appelants = fichiers.filter(p => !p.endsWith(join('src', 'sqge.js')) && /sqge[A-Z]\w*_|\bSQGE_[A-Z]/.test(lire(p)));
 ok(!appelants.length, 'aucune page, action ni chemin de production ne l’appelle (src/, moteur/, site/, appli/, relais/) ' + appelants.join(', '));
 ok((code.match(/sqgeGenerer_\s*\(/g) || []).length === 1 && /function sqgeGenerer_\s*\(/.test(code), 'build/Code.gs : sqgeGenerer_ défini, jamais appelé');
-// 2. sorties attendues du lot recetté (tests-005.json : lignes, statut, raison, instantané ; catalogues mutés)
-const tests = JSON.parse(lire(join(S, 'tests-005.json'))); const diff = [];
+// 2. sorties attendues du lot recetté (tests-006.json : lignes, statut, raison, instantané ; catalogues mutés)
+const tests = JSON.parse(lire(join(S, 'tests-006.json'))); const diff = [];
 for (const t of tests.filter(t => t.demande)) { const r = gen(t.demande), a = t.attendu;
   if (r.statut !== a.statut || r.raison !== a.raison || JSON.stringify(r.instantane) !== JSON.stringify(a.instantane) || JSON.stringify(r.exercices.map(e => e.ligne)) !== JSON.stringify(a.lignes)) diff.push(t.id); }
 for (const t of tests.filter(t => t.type === 'catalogue')) { const c = JSON.parse(JSON.stringify(cat)); c.modeles[t.mutation.index][t.mutation.champ] = t.mutation.valeur;
-  const r = gen({ modele: 'maths-multiplication', version: 5, format: 'Q', nombre: 1, graine: 1 }, undefined, c);
+  const r = gen({ modele: 'maths-multiplication', version: 6, format: 'Q', nombre: 1, graine: 1 }, undefined, c);
   if ((r.statut === 'candidat') !== t.attendu) diff.push(t.id); }
-ok(!diff.length, `même sortie que tests-005.json (${tests.length} cas) ${diff.slice(0, 5)}`);
-ok(gen({ modele: 'maths-addition', version: 5, format: 'N', nombre: 1, graine: 1 }, null).raison === 'source_R', 'sans exerciceR_ : refus source_R, jamais de calcul de secours');
+ok(!diff.length, `même sortie que tests-006.json (${tests.length} cas) ${diff.slice(0, 5)}`);
+ok(gen({ modele: 'maths-addition', version: 6, format: 'N', nombre: 1, graine: 1 }, null).raison === 'source_R', 'sans exerciceR_ : refus source_R, jamais de calcul de secours');
 // 3. une seule source, empreinte, Apps Script
-ok(JSON.stringify(cat) === JSON.stringify(JSON.parse(lire(join(S, 'modeles-005.json')))) && JSON.stringify(vm.runInContext('SQGE_SCHEMA_', ctx)) === lire(join(S, 'schema-modeles-005.json')).replace(/\s+(?=(?:[^"]*"[^"]*")*[^"]*$)/g, ''),
+ok(JSON.stringify(cat) === JSON.stringify(JSON.parse(lire(join(S, 'modeles-006.json')))) && JSON.stringify(vm.runInContext('SQGE_SCHEMA_', ctx)) === lire(join(S, 'schema-modeles-006.json')).replace(/\s+(?=(?:[^"]*"[^"]*")*[^"]*$)/g, ''),
   'catalogue et schéma embarqués = fichiers de connaissances/sqge/');
 const sha = createHash('sha256').update(readFileSync(join(R, 'docs', 'connaissances', 'referentiel.json'))).digest('hex');
 ok(vm.runInContext('SQGE_INSTANTANE_.referentiel', ctx) === sha && vm.runInContext('SQGE_INSTANTANE_.catalogue', ctx) === cat.version, 'instantané : version du catalogue et SHA-256 du référentiel (octets)');

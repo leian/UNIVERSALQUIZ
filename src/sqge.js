@@ -1,8 +1,8 @@
 /* ===================== SQGE — génération d'exercices sans IA (INTÉGRATION INACTIVE) =====================
    Source unique : src/sqge.js, recopié par construire.mjs dans build/Code.gs (à la place de SQGE_ICI), avec le catalogue
-   connaissances/sqge/modeles-005.json et le schéma schema-modeles-005.json validés à la construction (une seule source
+   connaissances/sqge/modeles-006.json et le schéma schema-modeles-006.json validés à la construction (une seule source
    des données) et l'empreinte SHA-256 du référentiel SQKE (octets de docs/connaissances/referentiel.json).
-   Repris du prototype du lot SQGE-005 v0.5 (ChatGPT), recette de Claude tests/sqge/recette-005.mjs.
+   Repris du prototype du lot SQGE-006 v0.6 (ChatGPT), recette de Claude tests/sqge/recette-006.mjs.
    Déterministe (graine explicite, ni Math.random ni Date), local, sans IA ni réseau, sans rien écrire.
    Les calculs « R:… » viennent d'exerciceR_ (bloc R du moteur, seule source) ; rien n'est recalculé ici.
    INACTIF : aucune page, aucune action api… ni aucun chemin de production n’appelle sqgeGenerer_ : tests/test-sqge.mjs le vérifie.
@@ -28,7 +28,7 @@ function sqgeValideCatalogue_(c) {
   if (!SQGE_CATALOGUE_ || !SQGE_SCHEMA_ || !sqgeValideSchema_(c, SQGE_SCHEMA_) || new Set(c.modeles.map(m => m.id)).size !== c.modeles.length) return false;
   return c.modeles.every(m => {
     const o = SQGE_CATALOGUE_.modeles.find(x => x.id === m.id);
-    return !!o && ['version', 'matiere', 'notions', 'formats', 'parametres', 'preconditions', 'capacite', 'source', 'explication', 'distracteurs', 'provenance', 'licence']
+    return !!o && m.distracteurs.length === sqgeLeurres_(m.id, 12, 2, 6).length && ['version', 'matiere', 'notions', 'formats', 'parametres', 'preconditions', 'capacite', 'source', 'explication', 'distracteurs', 'provenance', 'licence']
       .every(k => JSON.stringify(m[k]) === JSON.stringify(o[k]))
       && new Set(m.classes.map(x => x.classe)).size === m.classes.length
       && m.classes.every(x => x.min <= x.max && x.min >= m.parametres.min.min && x.max <= m.parametres.max.max && x.source === (x.classe.indexOf('CE') === 0 ? 'cycle2' : 'cycle3'));
@@ -80,7 +80,7 @@ function sqgeLeurres_(id, a, b, v) {
 }
 
 // Les confusions structurelles priment sur les voisins numériques génériques.
-// Seuls les nombres visibles dans la consigne échappent au plafond ; chiffre toujours 0..9.
+// Nombres visibles et trois confusions d'ordre de grandeur : exceptions au plafond ; chiffre toujours 0..9.
 function sqgeVisibles_(id, a, b) {
   if (id === 'maths-division') return [a * b, a];
   if (id === 'maths-conversion-longueur') return [b % 2 ? a * (b < 2 ? 100 : 10) : a];
@@ -92,25 +92,36 @@ function sqgeStructurelle_(regle) {
     'soustraction-voisine', 'quotient-voisin-superieur', 'quotient-voisin-inferieur',
     'chiffre-plus-un', 'chiffre-moins-un', 'chiffre-deux-ecarts', 'moitie-voisin-pair'].indexOf(regle) < 0;
 }
-function sqgeChoix_(id, a, b, v, graine, index) {
+function sqgeOrdreGrandeur_(regle) {
+  return ['facteur-errone', 'multiplication-au-lieu-addition', 'addition-au-lieu-soustraction'].indexOf(regle) >= 0;
+}
+function sqgeChoix_(modele, a, b, v, graine, index) {
+  const id = modele.id, regles = modele.distracteurs;
   const max = id === 'maths-chiffre' ? 9 : Math.max(2, 2 * v);
   const visibles = sqgeVisibles_(id, a, b);
-  const regles = SQGE_CATALOGUE_.modeles.find(m => m.id === id).distracteurs;
   const bruts = sqgeLeurres_(id, a, b, v);
-  const admissibles = x => Number.isSafeInteger(x) && x >= 0 && x !== v &&
-    (x <= max || (id !== 'maths-chiffre' && visibles.indexOf(x) >= 0));
+  const admissibles = (x, i) => Number.isSafeInteger(x) && x >= 0 && x !== v &&
+    (x <= max || (id !== 'maths-chiffre' && (visibles.indexOf(x) >= 0 ||
+      (sqgeOrdreGrandeur_(regles[i]) && x >= v / 10 && x <= 10 * v))));
   const vals = Array.from(new Set(bruts.filter(admissibles)));
-  const structures = new Set(bruts.filter((x, i) => admissibles(x) && sqgeStructurelle_(regles[i])));
+  const structures = new Set(bruts.filter((x, i) => admissibles(x, i) && sqgeStructurelle_(regles[i])));
   const r = sqgeRng_(sqgeMix_(graine ^ Math.imul(index + 1, 0x9e3779b9)));
-  for (let i = vals.length - 1; i > 0; i--) {
-    const j = r(i + 1), t = vals[i]; vals[i] = vals[j]; vals[j] = t;
-  }
   const proche = x => Math.abs(x - v) <= Math.max(1, v / 10);
-  const premiers = vals.filter(proche);
-  if (!premiers.length) return [];
-  const first = premiers.find(x => structures.has(x)) ?? premiers[0];
-  const second = vals.find(x => x !== first && structures.has(x)) ?? vals.find(x => x !== first);
-  return second === undefined ? [] : [first, second];
+  // Une structure tirée uniformément, puis un complément de préférence générique.
+  // La proximité peut être satisfaite par l'un ou l'autre des deux choix.
+  const paires = [];
+  for (const x of vals) for (const y of vals) {
+    if (x === y || (!proche(x) && !proche(y))) continue;
+    if (structures.size && !structures.has(x)) continue;
+    paires.push([x, y]);
+  }
+  if (!paires.length) return [];
+  const premiers = Array.from(new Set(paires.map(p => p[0])));
+  const x = premiers[r(premiers.length)];
+  const secondes = paires.filter(p => p[0] === x).map(p => p[1]);
+  const generiques = secondes.filter(y => !structures.has(y));
+  const choix = generiques.length ? generiques : secondes;
+  return [x, choix[r(choix.length)]];
 }
 
 // demande {modele, version, format 'Q'|'N', nombre 1-20, graine uint32, min?, max?, classe?} → {statut, raison, instantane, exercices}
@@ -188,7 +199,7 @@ function sqgeGenerer_(d, exerciceR, catalogue) {
       if (j !== 2 || q.type !== 'nombre' || q.tol !== 0 || q.q !== stem || q.exp !== exp) return fail('source_R');
     } else q = sqgeGabarit_(m.id, a, b);
     if (!q || !Number.isInteger(q.a) || q.a < 0) return fail('source_R');
-    const faux = d.format === 'Q' ? sqgeChoix_(m.id, a, b, q.a, d.graine, i) : [];
+    const faux = d.format === 'Q' ? sqgeChoix_(m, a, b, q.a, d.graine, i) : [];
     if (d.format === 'Q' && faux.length < 2) return fail('distracteurs');
     const unit = d.format === 'N' ? (m.id === 'maths-perimetre-rectangle' ? ' cm' : m.id === 'maths-aire-rectangle' ? ' cm²' : q.unit ? ' ' + q.unit : '') : '';
     const ligne = [d.format, q.q, String(q.a) + unit].concat(d.format === 'Q' ? faux.slice(0, 2).map(String) : ['0'], [q.exp]).join('|');

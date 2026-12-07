@@ -1,0 +1,28 @@
+# A-REPRENDRE — SQGE-006 v0.6
+CC BY-NC 4.0 — SoccaQuiz (leian). Candidat inactif. 1060 tests réussis, 1913 exercices via demandes, 82718 contrôles exhaustifs Q/N avec le vrai exerciceR_ et l’oracle séparé. Capacités inchangées : {"maths-multiplication":121,"maths-perimetre-rectangle":171,"maths-aire-rectangle":171,"maths-fraction-moitie":20,"maths-addition":841,"maths-soustraction":435,"maths-division":121,"maths-chiffre":38880,"maths-double":119,"maths-conversion-longueur":480}. Graines voisines 0–99 et 1000–1099 : {"maths-multiplication":[100,100],"maths-perimetre-rectangle":[100,100],"maths-aire-rectangle":[100,100],"maths-fraction-moitie":[20,20],"maths-addition":[100,100],"maths-soustraction":[100,100],"maths-division":[100,100],"maths-chiffre":[100,100],"maths-double":[100,100],"maths-conversion-longueur":[100,100]}. Empreinte du référentiel héritée, blob inchangé a1c24bcb7e652c9dcaf76c7f05f16bb9f84a909f. Injection des marqueurs dans V8, sans compilation Apps Script ; recette du build, parseur, SQLQ/SQKE et vraie correction à refaire par Claude.
+## Mesure
+300 graines × 5 QCM par modèle. Couverture vérifiée par oracle indépendant ; attribution des noms par correspondance des valeurs, priorité aux règles structurelles admissibles, premier nom en cas d’égalité. Dénominateur facteur : cas où il est entier. Une valeur commune à deux règles n’est comptée qu’une fois.
+|Modèle/sens|QCM|Avec structure/admissibles|Au moins 2 structures admissibles|Confusions affichées (effectif, part)|Facteur parmi entiers|
+|---|---:|---:|---:|---|---:|
+|maths-multiplication|1500|1500/1500|1500|table-suivante 524 (34.9 %) ; voisin-moins-un 542 (36.1 %) ; voisin-plus-deux 388 (25.9 %) ; table-precedente 505 (33.7 %) ; voisin-plus-un 570 (38.0 %) ; addition 471 (31.4 %)|—|
+|maths-perimetre-rectangle|1500|1500/1500|1500|demi-perimetre 637 (42.5 %) ; voisin-moins-un 534 (35.6 %) ; aire 222 (14.8 %) ; oubli-un-cote 641 (42.7 %) ; voisin-plus-un 510 (34.0 %) ; voisin-plus-deux 456 (30.4 %)|—|
+|maths-aire-rectangle|1500|1500/1500|1500|demi-perimetre 527 (35.1 %) ; voisin-moins-un 533 (35.5 %) ; voisin-plus-deux 430 (28.7 %) ; cote-supplementaire 509 (33.9 %) ; voisin-plus-un 537 (35.8 %) ; perimetre 464 (30.9 %)|—|
+|maths-fraction-moitie|1500|1500/1500|0|nombre-lui-meme 1500 (100.0 %) ; voisin-moins-un 782 (52.1 %) ; moitie-voisin-pair 704 (46.9 %) ; voisin-plus-deux 14 (0.9 %)|—|
+|maths-addition|1500|1500/1500|1486|oubli-un-terme 582 (38.8 %) ; voisin-moins-un 547 (36.5 %) ; voisin-plus-deux 409 (27.3 %) ; double-premier-terme 527 (35.1 %) ; addition-voisine 542 (36.1 %) ; multiplication-au-lieu-addition 393 (26.2 %)|—|
+|maths-soustraction|1500|1500/1500|1170|addition-au-lieu-soustraction 586 (39.1 %) ; voisin-moins-un 672 (44.8 %) ; oubli-soustraire 914 (60.9 %) ; soustraction-voisine 790 (52.7 %) ; voisin-plus-deux 38 (2.5 %)|—|
+|maths-division|1500|1500/1500|1351|dividende-conserve 817 (54.5 %) ; quotient-voisin-inferieur 702 (46.8 %) ; diviseur-confondu 683 (45.5 %) ; quotient-voisin-superieur 743 (49.5 %) ; voisin-plus-deux 55 (3.7 %)|—|
+|maths-chiffre|1500|1417/1417|554|chiffre-rang-voisin 1077 (71.8 %) ; chiffre-moins-un 701 (46.7 %) ; chiffre-deux-ecarts 227 (15.1 %) ; chiffre-plus-un 643 (42.9 %) ; chiffre-autre-rang-voisin 352 (23.5 %)|—|
+|maths-double|1500|1500/1500|1500|nombre-lui-meme 738 (49.2 %) ; voisin-moins-un 525 (35.0 %) ; triple-au-lieu-double 762 (50.8 %) ; voisin-plus-un 518 (34.5 %) ; voisin-plus-deux 457 (30.5 %)|—|
+|maths-conversion-longueur|1500|1500/1500|1162|conversion-oubliee 897 (59.8 %) ; voisin-moins-un 528 (35.2 %) ; voisin-plus-deux 447 (29.8 %) ; facteur-errone 603 (40.2 %) ; voisin-plus-un 525 (35.0 %)|51.89 %|
+|m→cm|381|381/381|381|conversion-oubliee 181 (47.5 %) ; voisin-moins-un 130 (34.1 %) ; voisin-plus-un 123 (32.3 %) ; facteur-errone 200 (52.5 %) ; voisin-plus-deux 128 (33.6 %)|52.49 %|
+|cm→mm|381|381/381|381|conversion-oubliee 187 (49.1 %) ; voisin-plus-deux 123 (32.3 %) ; voisin-plus-un 132 (34.6 %) ; voisin-moins-un 126 (33.1 %) ; facteur-errone 194 (50.9 %)|50.92 %|
+|cm→m|365|365/365|365|facteur-errone 193 (52.9 %) ; voisin-plus-un 125 (34.2 %) ; conversion-oubliee 172 (47.1 %) ; voisin-moins-un 133 (36.4 %) ; voisin-plus-deux 107 (29.3 %)|52.88 %|
+|mm→cm|373|373/373|35|conversion-oubliee 357 (95.7 %) ; voisin-plus-un 145 (38.9 %) ; voisin-moins-un 139 (37.3 %) ; voisin-plus-deux 89 (23.9 %) ; facteur-errone 16 (4.3 %)|45.71 %|
+Critères non satisfaits selon le contrôle (si présents) : aucun.
+## Preuves
+- Q|Convertis 10200 cm en m.|102|1020|103|10200 cm = 102 m.
+- Q|Convertis 30 cm en mm.|300|3000|301|30 cm = 300 mm.
+- Q|Calcule : 14 + 28|42|392|41|14 + 28 = 42.
+- Q|Calcule : 25 − 18|7|43|6|25 − 18 = 7.
+## Décisions et limites
+La moitié reste à 100 % pour le nombre lui-même : une seule confusion structurelle admissible, exception explicite. Pour les domaines où deux structures ne sont pas toujours admissibles, fréquence dépendante de la distribution des cas, voir tableau. Le choix reste déterministe, indépendant des consignes ; aucun état global ni quota persistant. Le catalogue passé à la génération fournit directement le modèle à sqgeChoix_. Invariant de longueur vérifié sur un appel témoin pour chaque modèle (les branches de sqgeLeurres_ ont des longueurs fixes), ordre canonique maintenu par l’égalité avec le catalogue de référence. Deux mutations trop/moins testées. Toutes les bornes par classe sont inchangées, justifications proposées, BO verification_only. Aucun fichier hors dossier, aucun changement de production. Claude : rejouer les cas et les mesures avec son oracle indépendant, vérifier les alias entre règles et les fréquences par sens.
