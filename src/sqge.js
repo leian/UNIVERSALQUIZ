@@ -1,8 +1,8 @@
 /* ===================== SQGE — génération d'exercices sans IA (INTÉGRATION INACTIVE) =====================
    Source unique : src/sqge.js, recopié par construire.mjs dans build/Code.gs (à la place de SQGE_ICI), avec le catalogue
-   connaissances/sqge/modeles-004.json et le schéma schema-modeles-004.json validés à la construction (une seule source
+   connaissances/sqge/modeles-005.json et le schéma schema-modeles-005.json validés à la construction (une seule source
    des données) et l'empreinte SHA-256 du référentiel SQKE (octets de docs/connaissances/referentiel.json).
-   Repris du prototype du lot SQGE-004 v0.4 (ChatGPT), recette de Claude tests/sqge/recette-004.mjs.
+   Repris du prototype du lot SQGE-005 v0.5 (ChatGPT), recette de Claude tests/sqge/recette-005.mjs.
    Déterministe (graine explicite, ni Math.random ni Date), local, sans IA ni réseau, sans rien écrire.
    Les calculs « R:… » viennent d'exerciceR_ (bloc R du moteur, seule source) ; rien n'est recalculé ici.
    INACTIF : aucune page, aucune action api… ni aucun chemin de production n’appelle sqgeGenerer_ : tests/test-sqge.mjs le vérifie.
@@ -44,40 +44,73 @@ function sqgeGabarit_(id, a, b) {
   if (id === 'maths-perimetre-rectangle') { const v = 2 * (a + b); return { type: 'nombre', q: 'Quel est le périmètre, en cm, d’un rectangle de longueur ' + b + ' cm et de largeur ' + a + ' cm ?', a: v, tol: 0, exp: 'P = 2 × (' + b + ' + ' + a + ') = ' + v + ' cm.' }; }
   if (id === 'maths-aire-rectangle') { const v = a * b; return { type: 'nombre', q: 'Quelle est l’aire, en cm², d’un rectangle de longueur ' + b + ' cm et de largeur ' + a + ' cm ?', a: v, tol: 0, exp: 'A = ' + b + ' × ' + a + ' = ' + v + ' cm².' }; }
   if (id === 'maths-fraction-moitie') { const v = a / 2; return { type: 'nombre', q: 'Calcule la moitié de ' + a + '.', a: v, tol: 0, exp: a + ' ÷ 2 = ' + v + '.' }; }
-  if (id === 'maths-double') { const v=a*2; return {type:'nombre',q:'Calcule le double de '+a+'.',a:v,tol:0,exp:a+' × 2 = '+v+'.'}; }
+  if (id === 'maths-double') {
+    const v = a * 2;
+    return { type: 'nombre', q: 'Calcule le double de ' + a + '.', a: v, tol: 0, exp: a + ' × 2 = ' + v + '.' };
+  }
   if (id === 'maths-conversion-longueur') {
-    const u=['m','cm','cm','mm'][b], c=['cm','m','mm','cm'][b], k=[100,100,10,10][b];
-    const x=b%2?a*k:a, v=b%2?a:a*k;
-    return {type:'nombre',q:'Convertis '+x+' '+u+' en '+c+'.',a:v,tol:0,unit:c,exp:x+' '+u+' = '+v+' '+c+'.'};
+    const u = ['m', 'cm', 'cm', 'mm'][b], c = ['cm', 'm', 'mm', 'cm'][b], k = [100, 100, 10, 10][b];
+    const x = b % 2 ? a * k : a, v = b % 2 ? a : a * k;
+    return { type: 'nombre', q: 'Convertis ' + x + ' ' + u + ' en ' + c + '.', a: v, tol: 0, unit: c, exp: x + ' ' + u + ' = ' + v + ' ' + c + '.' };
   }
   return null;
 }
 // distracteurs : confusions nommées (ordre = champ distracteurs du modèle)
-function sqgeLeurres_(id,a,b,v) {
+function sqgeLeurres_(id, a, b, v) {
   let r;
-  if(id==='maths-multiplication')r=[a+b,v+a,v-a];
-  else if(id==='maths-perimetre-rectangle')r=[a+b,a*b,v-a];
-  else if(id==='maths-aire-rectangle')r=[2*(a+b),a+b,v+a];
-  else if(id==='maths-addition')r=[a*b,a,2*a,v+1];
-  else if(id==='maths-soustraction')r=[a+b,a,v+1];
-  else if(id==='maths-division')r=[a*b,a,v+1,v-1];
-  else if(id==='maths-fraction-moitie')r=[a,2*a,(a+2)/2];
-  else if(id==='maths-double')return [a,3*a,v+1,v-1,v+2];
-  else if(id==='maths-chiffre'){const s=String(a),voisin=b+1<s.length?b+1:b-1;return [Number(s[s.length-1-voisin]),v+1,v-1,v<=7?v+2:v-2];}
-  else if(id==='maths-conversion-longueur'){const k=b<2?100:10,autre=k===100?10:100,x=b%2?a*k:a;return [x,b%2?x/autre:x*autre,v+1,v-1,v+2];}
-  else return [];
-  return r.concat([v+1,v-1,v+2]);
+  if (id === 'maths-multiplication') r = [a + b, v + a, v - a];
+  else if (id === 'maths-perimetre-rectangle') r = [a + b, a * b, v - a];
+  else if (id === 'maths-aire-rectangle') r = [2 * (a + b), a + b, v + a];
+  else if (id === 'maths-addition') r = [a * b, a, 2 * a, v + 1];
+  else if (id === 'maths-soustraction') r = [a + b, a, v + 1];
+  else if (id === 'maths-division') r = [a * b, a, v + 1, v - 1];
+  else if (id === 'maths-fraction-moitie') r = [a, 2 * a, (a + 2) / 2];
+  else if (id === 'maths-double') return [a, 3 * a, v + 1, v - 1, v + 2];
+  else if (id === 'maths-chiffre') {
+    const s = String(a);
+    const haut = b + 1 < s.length, bas = b > 0;
+    const voisin = haut ? Number(s[s.length - 2 - b]) : Number(s[s.length - b]);
+    return [voisin, v + 1, v - 1, v <= 7 ? v + 2 : v - 2, haut && bas ? Number(s[s.length - b]) : null];
+  } else if (id === 'maths-conversion-longueur') {
+    const k = b < 2 ? 100 : 10, autre = k === 100 ? 10 : 100;
+    const x = b % 2 ? a * k : a;
+    return [x, b % 2 ? x / autre : x * autre, v + 1, v - 1, v + 2];
+  } else return [];
+  return r.concat([v + 1, v - 1, v + 2]);
 }
-// Tirage indépendant des consignes. Plafond 2v (plancher 2 pour les petits résultats), chiffres 0..9.
-function sqgeChoix_(id,a,b,v,graine,index){
-  const max=id==='maths-chiffre'?9:Math.max(2,2*v);
-  const vals=Array.from(new Set(sqgeLeurres_(id,a,b,v).filter(x=>Number.isSafeInteger(x)&&x>=0&&x<=max&&x!==v)));
-  const r=sqgeRng_(sqgeMix_(graine^Math.imul(index+1,0x9e3779b9)));
-  for(let i=vals.length-1;i>0;i--){const j=r(i+1),t=vals[i];vals[i]=vals[j];vals[j]=t;}
-  const proches=vals.filter(x=>Math.abs(x-v)<=Math.max(1,v/10));
-  if(!proches.length)return [];
-  const first=proches[0],second=vals.find(x=>x!==first);
-  return second===undefined?[]:[first,second];
+
+// Les confusions structurelles priment sur les voisins numériques génériques.
+// Seuls les nombres visibles dans la consigne échappent au plafond ; chiffre toujours 0..9.
+function sqgeVisibles_(id, a, b) {
+  if (id === 'maths-division') return [a * b, a];
+  if (id === 'maths-conversion-longueur') return [b % 2 ? a * (b < 2 ? 100 : 10) : a];
+  if (id === 'maths-chiffre' || id === 'maths-double' || id === 'maths-fraction-moitie') return [a];
+  return [a, b];
+}
+function sqgeStructurelle_(regle) {
+  return ['voisin-plus-un', 'voisin-moins-un', 'voisin-plus-deux', 'addition-voisine',
+    'soustraction-voisine', 'quotient-voisin-superieur', 'quotient-voisin-inferieur',
+    'chiffre-plus-un', 'chiffre-moins-un', 'chiffre-deux-ecarts', 'moitie-voisin-pair'].indexOf(regle) < 0;
+}
+function sqgeChoix_(id, a, b, v, graine, index) {
+  const max = id === 'maths-chiffre' ? 9 : Math.max(2, 2 * v);
+  const visibles = sqgeVisibles_(id, a, b);
+  const regles = SQGE_CATALOGUE_.modeles.find(m => m.id === id).distracteurs;
+  const bruts = sqgeLeurres_(id, a, b, v);
+  const admissibles = x => Number.isSafeInteger(x) && x >= 0 && x !== v &&
+    (x <= max || (id !== 'maths-chiffre' && visibles.indexOf(x) >= 0));
+  const vals = Array.from(new Set(bruts.filter(admissibles)));
+  const structures = new Set(bruts.filter((x, i) => admissibles(x) && sqgeStructurelle_(regles[i])));
+  const r = sqgeRng_(sqgeMix_(graine ^ Math.imul(index + 1, 0x9e3779b9)));
+  for (let i = vals.length - 1; i > 0; i--) {
+    const j = r(i + 1), t = vals[i]; vals[i] = vals[j]; vals[j] = t;
+  }
+  const proche = x => Math.abs(x - v) <= Math.max(1, v / 10);
+  const premiers = vals.filter(proche);
+  if (!premiers.length) return [];
+  const first = premiers.find(x => structures.has(x)) ?? premiers[0];
+  const second = vals.find(x => x !== first && structures.has(x)) ?? vals.find(x => x !== first);
+  return second === undefined ? [] : [first, second];
 }
 
 // demande {modele, version, format 'Q'|'N', nombre 1-20, graine uint32, min?, max?, classe?} → {statut, raison, instantane, exercices}
@@ -96,21 +129,51 @@ function sqgeGenerer_(d, exerciceR, catalogue) {
   const lo = d.min === undefined ? (niveau ? niveau.min : m.parametres.min.min) : d.min, hi = d.max === undefined ? (niveau ? niveau.max : m.parametres.max.max) : d.max;
   if (!Number.isInteger(lo) || !Number.isInteger(hi) || lo < m.parametres.min.min || hi > m.parametres.max.max || lo > hi) return fail('bornes');
   const pool = [];
-  if(m.capacite==='nombre-rang'){for(let a=lo;a<=hi;a++)for(let b=0;b<String(a).length;b++)pool.push([a,b]);}
-  else if(m.capacite==='entiers'){for(let a=lo;a<=hi;a++)pool.push([a]);}
-  else if(m.capacite==='conversion-quatre'){for(let a=lo;a<=hi;a++)for(let b=0;b<4;b++)pool.push([a,b]);}
+  if (m.capacite === 'nombre-rang') {
+    // Domaine virtuel : blocs de 2, 3 et 4 chiffres, pas de tableau de dizaines de milliers de couples.
+  }
+  else if (m.capacite === 'entiers') { for (let a = lo; a <= hi; a++) pool.push([a]); }
+  else if (m.capacite === 'conversion-quatre') { for (let a = lo; a <= hi; a++) for (let b = 0; b < 4; b++) pool.push([a, b]); }
   else if (m.capacite === 'pairs') { for (let a = lo; a <= hi; a++) if (a % 2 === 0) pool.push([a]); }
   else if (m.capacite === 'triangulaire-decroissante') { for (let a = lo; a <= hi; a++) for (let b = lo; b <= a; b++) pool.push([a, b]); }
   else for (let a = lo; a <= hi; a++) for (let b = m.capacite === 'carre' ? lo : a + 1; b <= hi; b++) pool.push([a, b]);
-  if (pool.length < d.nombre) return fail('capacite');
+  const blocs = [];
+  if (m.capacite === 'nombre-rang') {
+    for (let rangs = 2; rangs <= 4; rangs++) {
+      const debut = Math.max(lo, 10 ** (rangs - 1)), fin = Math.min(hi, 10 ** rangs - 1);
+      if (debut <= fin) blocs.push({ debut, rangs, taille: (fin - debut + 1) * rangs });
+    }
+  }
+  const capacite = m.capacite === 'nombre-rang' ? blocs.reduce((s, b) => s + b.taille, 0) : pool.length;
+  if (capacite < d.nombre) return fail('capacite');
   if (m.source.indexOf('R:') === 0 && typeof exerciceR !== 'function') return fail('source_R');
   // permutation fixe du domaine (indépendante de la graine), première position = graine modulo capacité, puis tirage sans remise
   const hasard = sqgeRng_(d.graine), perm = sqgeRng_(0x53514745);
   for (let i = pool.length - 1; i > 0; i--) { const j = perm(i + 1); const x = pool[i]; pool[i] = pool[j]; pool[j] = x; }
   const fr = k => String(k).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  // Pour le domaine virtuel, permutation affine bijective : multiplicateur premier avec la capacité.
+  const pgcd = (a, b) => { while (b) { const r = a % b; a = b; b = r; } return a; };
+  let pas = 7919;
+  while (pgcd(pas, capacite) !== 1) pas += 2;
+  const vus = new Set();
   const exercices = [];
   for (let i = 0; i < d.nombre; i++) {
-    const ab = pool.splice(i === 0 ? d.graine % pool.length : hasard(pool.length), 1)[0], a = ab[0], b = ab[1];
+    let ab;
+    if (m.capacite === 'nombre-rang') {
+      let k;
+      if (i === 0) k = d.graine % capacite;
+      else {
+        k = hasard(capacite - vus.size);
+        for (const j of Array.from(vus).sort((a, b) => a - b)) if (j <= k) k++;
+      }
+      vus.add(k);
+      k = (pas * k + 104729) % capacite;
+      for (const bloc of blocs) {
+        if (k < bloc.taille) { ab = [bloc.debut + Math.floor(k / bloc.rangs), k % bloc.rangs]; break; }
+        k -= bloc.taille;
+      }
+    } else ab = pool.splice(i === 0 ? d.graine % pool.length : hasard(pool.length), 1)[0];
+    const a = ab[0], b = ab[1];
     let q;
     if (m.source.indexOf('R:') === 0) {
       const t = m.source.slice(2), p = [a, b]; let j = 0;
@@ -118,16 +181,16 @@ function sqgeGenerer_(d, exerciceR, catalogue) {
       catch (e) { return fail('source_R'); }
       const op = { addition: '+', soustraction: '−', multiplication: '×', division: '÷' }[t];
       // consigne attendue de R (contrôle, pas recalcul) : le dividende a × b n'est que l'énoncé de la division
-      const rangs=['unités','dizaines','centaines'];
-      const stem=t==='chiffre'?'Dans '+fr(a)+', quel est le chiffre des '+rangs[b]+' ?':'Calcule : '+fr(t==='division'?a*b:a)+' '+op+' '+fr(t==='division'?a:b);
-      if(!q)return fail('source_R');
-      const exp=t==='chiffre'?'Dans '+fr(a)+', le chiffre des '+rangs[b]+' est '+q.a+'.':stem.slice(10)+' = '+fr(q.a)+'.';
-      if(j!==2||q.type!=='nombre'||q.tol!==0||q.q!==stem||q.exp!==exp)return fail('source_R');
+      const rangs = ['unités', 'dizaines', 'centaines', 'unités de mille'];
+      const stem = t === 'chiffre' ? 'Dans ' + fr(a) + ', quel est le chiffre des ' + rangs[b] + ' ?' : 'Calcule : ' + fr(t === 'division' ? a * b : a) + ' ' + op + ' ' + fr(t === 'division' ? a : b);
+      if (!q) return fail('source_R');
+      const exp = t === 'chiffre' ? 'Dans ' + fr(a) + ', le chiffre des ' + rangs[b] + ' est ' + q.a + '.' : stem.slice(10) + ' = ' + fr(q.a) + '.';
+      if (j !== 2 || q.type !== 'nombre' || q.tol !== 0 || q.q !== stem || q.exp !== exp) return fail('source_R');
     } else q = sqgeGabarit_(m.id, a, b);
     if (!q || !Number.isInteger(q.a) || q.a < 0) return fail('source_R');
-    const faux = d.format==='Q'?sqgeChoix_(m.id,a,b,q.a,d.graine,i):[];
+    const faux = d.format === 'Q' ? sqgeChoix_(m.id, a, b, q.a, d.graine, i) : [];
     if (d.format === 'Q' && faux.length < 2) return fail('distracteurs');
-    const unit = d.format === 'N' ? (m.id === 'maths-perimetre-rectangle' ? ' cm' : m.id === 'maths-aire-rectangle' ? ' cm²' : q.unit ? ' '+q.unit : '') : '';
+    const unit = d.format === 'N' ? (m.id === 'maths-perimetre-rectangle' ? ' cm' : m.id === 'maths-aire-rectangle' ? ' cm²' : q.unit ? ' ' + q.unit : '') : '';
     const ligne = [d.format, q.q, String(q.a) + unit].concat(d.format === 'Q' ? faux.slice(0, 2).map(String) : ['0'], [q.exp]).join('|');
     exercices.push({ modele: m.id, version: m.version, graine: d.graine, parametres: b === undefined ? [a] : [a, b], ligne: ligne });
   }

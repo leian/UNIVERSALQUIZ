@@ -1,0 +1,357 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "modeles"
+  ],
+  "properties": {
+    "version": {
+      "enum": [
+        "0.5"
+      ]
+    },
+    "modeles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "version",
+          "matiere",
+          "notions",
+          "classes",
+          "formats",
+          "parametres",
+          "preconditions",
+          "capacite",
+          "source",
+          "explication",
+          "distracteurs",
+          "provenance",
+          "licence"
+        ],
+        "properties": {
+          "id": {
+            "enum": [
+              "maths-multiplication",
+              "maths-perimetre-rectangle",
+              "maths-aire-rectangle",
+              "maths-fraction-moitie",
+              "maths-addition",
+              "maths-soustraction",
+              "maths-division",
+              "maths-chiffre",
+              "maths-double",
+              "maths-conversion-longueur"
+            ]
+          },
+          "version": {
+            "enum": [
+              5
+            ]
+          },
+          "matiere": {
+            "enum": [
+              "maths"
+            ]
+          },
+          "notions": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "multiplication",
+                "perimetre-rectangle",
+                "aire-rectangle",
+                "moitie",
+                "addition",
+                "soustraction",
+                "division",
+                "chiffre-rang",
+                "double",
+                "conversion-longueur"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 20,
+            "uniqueItems": true
+          },
+          "classes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "classe",
+                "min",
+                "max",
+                "difficulte",
+                "source",
+                "justification"
+              ],
+              "properties": {
+                "classe": {
+                  "enum": [
+                    "CE1",
+                    "CE2",
+                    "CM1",
+                    "CM2",
+                    "6e"
+                  ]
+                },
+                "min": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9999
+                },
+                "max": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9999
+                },
+                "difficulte": {
+                  "enum": [
+                    "initiation",
+                    "entrainement",
+                    "consolidation"
+                  ]
+                },
+                "source": {
+                  "enum": [
+                    "cycle2",
+                    "cycle3"
+                  ]
+                },
+                "justification": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                }
+              }
+            },
+            "minItems": 1,
+            "maxItems": 20,
+            "uniqueItems": true
+          },
+          "formats": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "Q",
+                "N"
+              ]
+            },
+            "minItems": 2,
+            "maxItems": 2,
+            "uniqueItems": true
+          },
+          "parametres": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "min",
+              "max"
+            ],
+            "properties": {
+              "min": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "min",
+                  "max"
+                ],
+                "properties": {
+                  "min": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9999
+                  },
+                  "max": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9999
+                  }
+                }
+              },
+              "max": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "min",
+                  "max"
+                ],
+                "properties": {
+                  "min": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9999
+                  },
+                  "max": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9999
+                  }
+                }
+              }
+            }
+          },
+          "preconditions": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "min<=max",
+                "longueur>largeur",
+                "operande-pair",
+                "premier>=second",
+                "diviseur-positif"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 20,
+            "uniqueItems": true
+          },
+          "capacite": {
+            "enum": [
+              "carre",
+              "triangulaire-stricte",
+              "pairs",
+              "triangulaire-decroissante",
+              "nombre-rang",
+              "entiers",
+              "conversion-quatre"
+            ]
+          },
+          "source": {
+            "enum": [
+              "R:multiplication",
+              "sqge",
+              "R:addition",
+              "R:soustraction",
+              "R:division",
+              "R:chiffre"
+            ]
+          },
+          "explication": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "distracteurs": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "addition",
+                "table-suivante",
+                "table-precedente",
+                "voisin-plus-un",
+                "voisin-moins-un",
+                "voisin-plus-deux",
+                "demi-perimetre",
+                "aire",
+                "oubli-un-cote",
+                "perimetre",
+                "cote-supplementaire",
+                "nombre-lui-meme",
+                "double",
+                "moitie-voisin-pair",
+                "multiplication-au-lieu-addition",
+                "oubli-un-terme",
+                "double-premier-terme",
+                "addition-voisine",
+                "addition-au-lieu-soustraction",
+                "oubli-soustraire",
+                "soustraction-voisine",
+                "dividende-conserve",
+                "diviseur-confondu",
+                "quotient-voisin-superieur",
+                "quotient-voisin-inferieur",
+                "chiffre-rang-voisin",
+                "chiffre-plus-un",
+                "chiffre-moins-un",
+                "chiffre-deux-ecarts",
+                "chiffre-autre-rang-voisin",
+                "triple-au-lieu-double",
+                "conversion-oubliee",
+                "facteur-errone"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 20,
+            "uniqueItems": true
+          },
+          "provenance": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "auteur",
+              "statut",
+              "sources"
+            ],
+            "properties": {
+              "auteur": {
+                "enum": [
+                  "SoccaQuiz (leian)"
+                ]
+              },
+              "statut": {
+                "enum": [
+                  "candidate"
+                ]
+              },
+              "sources": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "url",
+                    "usage",
+                    "licence"
+                  ],
+                  "properties": {
+                    "id": {
+                      "enum": [
+                        "cycle2",
+                        "cycle3"
+                      ]
+                    },
+                    "url": {
+                      "enum": [
+                        "https://www.education.gouv.fr/bo/2024/Hebdo41/MENE2415135A",
+                        "https://www.education.gouv.fr/bo/2025/Hebdo16/MENE2504620A"
+                      ]
+                    },
+                    "usage": {
+                      "enum": [
+                        "verification_only"
+                      ]
+                    },
+                    "licence": {
+                      "enum": [
+                        "non-applicable"
+                      ]
+                    }
+                  }
+                },
+                "minItems": 2,
+                "maxItems": 2,
+                "uniqueItems": true
+              }
+            }
+          },
+          "licence": {
+            "enum": [
+              "CC-BY-NC-4.0"
+            ]
+          }
+        }
+      },
+      "minItems": 10,
+      "maxItems": 10,
+      "uniqueItems": true
+    }
+  }
+}
