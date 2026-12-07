@@ -1,0 +1,6 @@
+T|Les spécialités niçoises|Recette locale|autre|🍽️|🍽️
+Q|Quelle spécialité est préparée à partir de pois chiches ?|La socca|La pissaladière|La salade niçoise|La socca est faite de farine de pois chiches.
+Q|Quel ingrédient est utilisé dans la pissaladière ?|Oignons|Chocolat|Pommes|La pissaladière contient des oignons.
+V|La socca est une galette.|V|Oui.
+Q|Quelle ville est associée à ces spécialités ?|Nice|Lille|Brest|Ce sont des spécialités niçoises.
+S|Complète : salade ...|niçoise|La salade niçoise.
