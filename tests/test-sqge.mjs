@@ -12,7 +12,7 @@ const ctx = { console }; vm.createContext(ctx); vm.runInContext(code, ctx);
 const gen = vm.runInContext('sqgeGenerer_', ctx), cat = vm.runInContext('SQGE_CATALOGUE_', ctx);
 // 1. inactif : sqgeGenerer_ / sqge… n'apparaît que dans src/sqge.js (et ses tests) ; Code.gs ne contient que la copie
 const fichiers = []; (function f(d) { for (const n of readdirSync(d)) { const p = join(d, n); if (statSync(p).isDirectory()) f(p); else if (/\.(gs|js|mjs|html)$/.test(n)) fichiers.push(p); } })(R + '/src');
-for (const d of ['moteur', 'site', 'appli', 'relais']) (function f(x) { try { for (const n of readdirSync(x)) { const p = join(x, n); if (statSync(p).isDirectory()) f(p); else if (/\.(gs|js|mjs|html)$/.test(n)) fichiers.push(p); } } catch (e) {} })(join(R, d));
+for (const d of ['moteur', 'site', 'appli', 'relais']) (function f(x) { try { for (const n of readdirSync(x)) { const p = join(x, n); if (statSync(p).isDirectory()) { if (n !== 'dist' && n !== 'node_modules') f(p); } else if (/\.(gs|js|mjs|html)$/.test(n)) fichiers.push(p); } } catch (e) {} })(join(R, d));
 const appelants = fichiers.filter(p => !p.endsWith(join('src', 'sqge.js')) && /sqge[A-Z]\w*_|\bSQGE_[A-Z]/.test(lire(p)));
 ok(!appelants.length, 'aucune page, action ni chemin de production ne l’appelle (src/, moteur/, site/, appli/, relais/) ' + appelants.join(', '));
 ok((code.match(/sqgeGenerer_\s*\(/g) || []).length === 1 && /function sqgeGenerer_\s*\(/.test(code), 'build/Code.gs : sqgeGenerer_ défini, jamais appelé');
