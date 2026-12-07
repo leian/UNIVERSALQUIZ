@@ -1,0 +1,18 @@
+# Contrat SQGE v0.1 — proposition soumise à Yan
+SoccaQuiz Generation Engine. Licence CC BY-NC 4.0, attribution SoccaQuiz (leian).
+
+## But et limites
+Produire des exercices candidats sans IA, à partir d'une demande structurée explicite, d'un modèle validé et, le cas échéant, de connaissances SQKE publiées. Aucun appel réseau, IA, abonnement, stockage ou modification automatique des exercices. Le générateur n'est pas un lecteur de photos ni un interprète général de cours. Une notion inconnue, un niveau non établi, un support absent ou un modèle non validé donne non_couvert, jamais une réponse inventée. Aucun appel IA automatique en secours. Le choix de recourir à l'IA reste explicite.
+
+## Architecture
+1. Catalogue versionné de modèles : id, matière, notions, classes autorisées (à valider), formats, paramètres bornés, préconditions, capacités, provenance, preuve de calcul ou fait SQKE, explication, règles de distracteurs.
+2. Sélection sur identifiants explicites ; ne pas déduire une notion sur une simple ressemblance textuelle. Une photo de leçon ne suffit pas à sélectionner un modèle. Première interface future : matière, notion, niveau, difficulté, quantité, format, graine.
+3. Génération pure avec graine entière explicite, modèle versionné et instantané de données versionné. Même entrée et mêmes versions = même sortie. Pas de Math.random ni Date.now. Limites de nombre et de taille ; épuisement du domaine = refus explicite, pas de doublons ni de réduction silencieuse.
+4. Sortie candidate en format SoccaQuiz existant, accompagnée de provenance technique. Réutiliser lireFormatLignes_, normaliserQuestion_, contradictions_, SQKE et SQLQ sans modifier leurs politiques. Aucun contrôle SQLQ positif ne prouve la justesse ; aucune absence d'alerte ne valide un fait. Pour les exercices calculables, vérification indépendante par invariants ou oracle.
+5. Validation par Yan des modèles et données, puis intégration et recette par Claude, puis activation séparée. Phase 0 : aucun changement de production. Une future UI ne sauvegarde qu'après confirmation explicite du parent.
+
+## Contrat prototype
+Entrée {modele, version:1, format:"Q"|"N", nombre:1..20, graine: entier uint32, min?, max?}. Champs inconnus refusés. Les niveaux ne sont pas encore implémentés, aucune promesse de couverture scolaire. Sortie {statut:"candidat"|"non_couvert",raison,exercices:[{modele,version,parametres,ligne}]}. Le format N a tolérance zéro et unité imposée dans la consigne pour les rectangles (réponse numérique seule). Claude doit vérifier ce choix avec la correction réelle avant activation. Les distracteurs sont des valeurs distinctes et non égales à la solution ; leur qualité pédagogique reste à relire. Le prototype ne doit pas être publié.
+
+## Familles futures
+A : calculs, fractions, grandeurs, proportionnalité, géométrie ; B : faits SQKE munis d'un énoncé de question et d'une explication validés, variantes et confusions contrôlées ; C : lexiques et tables linguistiques validées ; D : schémas avec zones et libellés validés. Ne pas transformer automatiquement les phrases déclaratives SQKE en questions : créer des gabarits explicitement validés. Ne pas supposer que deux définitions différentes sont incompatibles. Les générateurs D/R actuels doivent être inventoriés et réutilisés, pas remplacés sans recette.

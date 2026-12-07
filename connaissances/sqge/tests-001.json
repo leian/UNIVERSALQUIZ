@@ -1,0 +1,1021 @@
+[
+  {
+    "id": "gen-0",
+    "demande": {
+      "modele": "maths-multiplication",
+      "version": 1,
+      "format": "Q",
+      "nombre": 10,
+      "graine": 0
+    },
+    "attendu": {
+      "statut": "candidat",
+      "nombre": 10,
+      "lignes": [
+        "Q|Combien vaut 3 × 7 ?|21|10|24|3 × 7 = 21.",
+        "Q|Combien vaut 3 × 11 ?|33|14|36|3 × 11 = 33.",
+        "Q|Combien vaut 8 × 11 ?|88|19|96|8 × 11 = 88.",
+        "Q|Combien vaut 6 × 12 ?|72|18|78|6 × 12 = 72.",
+        "Q|Combien vaut 4 × 8 ?|32|12|36|4 × 8 = 32.",
+        "Q|Combien vaut 6 × 8 ?|48|14|54|6 × 8 = 48.",
+        "Q|Combien vaut 4 × 5 ?|20|9|24|4 × 5 = 20.",
+        "Q|Combien vaut 6 × 10 ?|60|16|66|6 × 10 = 60.",
+        "Q|Combien vaut 5 × 8 ?|40|13|45|5 × 8 = 40.",
+        "Q|Combien vaut 6 × 6 ?|36|12|42|6 × 6 = 36."
+      ]
+    }
+  },
+  {
+    "id": "gen-1",
+    "demande": {
+      "modele": "maths-multiplication",
+      "version": 1,
+      "format": "Q",
+      "nombre": 10,
+      "graine": 1
+    },
+    "attendu": {
+      "statut": "candidat",
+      "nombre": 10,
+      "lignes": [
+        "Q|Combien vaut 3 × 7 ?|21|10|24|3 × 7 = 21.",
+        "Q|Combien vaut 4 × 8 ?|32|12|36|4 × 8 = 32.",
+        "Q|Combien vaut 5 × 9 ?|45|14|50|5 × 9 = 45.",
+        "Q|Combien vaut 7 × 9 ?|63|16|70|7 × 9 = 63.",
+        "Q|Combien vaut 2 × 5 ?|10|7|12|2 × 5 = 10.",
+        "Q|Combien vaut 4 × 7 ?|28|11|32|4 × 7 = 28.",
+        "Q|Combien vaut 8 × 9 ?|72|17|80|8 × 9 = 72.",
+        "Q|Combien vaut 5 × 12 ?|60|17|65|5 × 12 = 60.",
+        "Q|Combien vaut 2 × 2 ?|4|6|2|2 × 2 = 4.",
+        "Q|Combien vaut 6 × 11 ?|66|17|72|6 × 11 = 66."
+      ]
+    }
+  },
+  {
+    "id": "gen-2",
+    "demande": {
+      "modele": "maths-multiplication",
+      "version": 1,
+      "format": "Q",
+      "nombre": 10,
+      "graine": 42
+    },
+    "attendu": {
+      "statut": "candidat",
+      "nombre": 10,
+      "lignes": [
+        "Q|Combien vaut 3 × 8 ?|24|11|27|3 × 8 = 24.",
+        "Q|Combien vaut 2 × 7 ?|14|9|16|2 × 7 = 14.",
+        "Q|Combien vaut 6 × 6 ?|36|12|42|6 × 6 = 36.",
+        "Q|Combien vaut 3 × 7 ?|21|10|24|3 × 7 = 21.",
+        "Q|Combien vaut 4 × 9 ?|36|13|40|4 × 9 = 36.",
+        "Q|Combien vaut 2 × 3 ?|6|5|8|2 × 3 = 6.",
+        "Q|Combien vaut 5 × 6 ?|30|11|35|5 × 6 = 30.",
+        "Q|Combien vaut 2 × 10 ?|20|12|22|2 × 10 = 20.",
+        "Q|Combien vaut 9 × 11 ?|99|20|108|9 × 11 = 99.",
+        "Q|Combien vaut 12 × 12 ?|144|24|156|12 × 12 = 144."
+      ]
+    }
+  },
+  {
+    "id": "gen-3",
+    "demande": {
+      "modele": "maths-multiplication",
+      "version": 1,
+      "format": "Q",
+      "nombre": 10,
+      "graine": 4294967295
+    },
+    "attendu": {
+      "statut": "candidat",
+      "nombre": 10,
+      "lignes": [
+        "Q|Combien vaut 3 × 7 ?|21|10|24|3 × 7 = 21.",
+        "Q|Combien vaut 3 × 4 ?|12|7|15|3 × 4 = 12.",
+        "Q|Combien vaut 2 × 10 ?|20|12|22|2 × 10 = 20.",
+        "Q|Combien vaut 6 × 10 ?|60|16|66|6 × 10 = 60.",
+        "Q|Combien vaut 7 × 10 ?|70|17|77|7 × 10 = 70.",
+        "Q|Combien vaut 9 × 11 ?|99|20|108|9 × 11 = 99.",
+        "Q|Combien vaut 10 × 10 ?|100|20|110|10 × 10 = 100.",
+        "Q|Combien vaut 7 × 8 ?|56|15|63|7 × 8 = 56.",
+        "Q|Combien vaut 12 × 12 ?|144|24|156|12 × 12 = 144.",
+        "Q|Combien vaut 5 × 7 ?|35|12|40|5 × 7 = 35."
+      ]
+    }
+  },
+  {
+    "id": "gen-4",
+    "demande": {
+      "modele": "maths-multiplication",
+      "version": 1,
+      "format": "N",
+      "nombre": 10,
+      "graine": 0
+    },
+    "attendu": {
+      "statut": "candidat",
+      "nombre": 10,
+      "lignes": [
+        "N|Combien vaut 3 × 7 ?|21|0|3 × 7 = 21.",
+        "N|Combien vaut 3 × 11 ?|33|0|3 × 11 = 33.",
+        "N|Combien vaut 8 × 11 ?|88|0|8 × 11 = 88.",
+        "N|Combien vaut 6 × 12 ?|72|0|6 × 12 = 72.",
+        "N|Combien vaut 4 × 8 ?|32|0|4 × 8 = 32.",
+        "N|Combien vaut 6 × 8 ?|48|0|6 × 8 = 48.",
+        "N|Combien vaut 4 × 5 ?|20|0|4 × 5 = 20.",
+        "N|Combien vaut 6 × 10 ?|60|0|6 × 10 = 60.",
+        "N|Combien vaut 5 × 8 ?|40|0|5 × 8 = 40.",
+        "N|Combien vaut 6 × 6 ?|36|0|6 × 6 = 36."
+      ]
+    }
+  },
+  {
+    "id": "gen-5",
+    "demande": {
+      "modele": "maths-multiplication",
+      "version": 1,
+      "format": "N",
+      "nombre": 10,
+      "graine": 1
+    },
+    "attendu": {
+      "statut": "candidat",
+      "nombre": 10,
+      "lignes": [
+        "N|Combien vaut 3 × 7 ?|21|0|3 × 7 = 21.",
+        "N|Combien vaut 4 × 8 ?|32|0|4 × 8 = 32.",
+        "N|Combien vaut 5 × 9 ?|45|0|5 × 9 = 45.",
+        "N|Combien vaut 7 × 9 ?|63|0|7 × 9 = 63.",
+        "N|Combien vaut 2 × 5 ?|10|0|2 × 5 = 10.",
+        "N|Combien vaut 4 × 7 ?|28|0|4 × 7 = 28.",
+        "N|Combien vaut 8 × 9 ?|72|0|8 × 9 = 72.",
+        "N|Combien vaut 5 × 12 ?|60|0|5 × 12 = 60.",
+        "N|Combien vaut 2 × 2 ?|4|0|2 × 2 = 4.",
+        "N|Combien vaut 6 × 11 ?|66|0|6 × 11 = 66."
+      ]
+    }
+  },
+  {
+    "id": "gen-6",
+    "demande": {
+      "modele": "maths-multiplication",
+      "version": 1,
+      "format": "N",
+      "nombre": 10,
+      "graine": 42
+    },
+    "attendu": {
+      "statut": "candidat",
+      "nombre": 10,
+      "lignes": [
+        "N|Combien vaut 3 × 8 ?|24|0|3 × 8 = 24.",
+        "N|Combien vaut 2 × 7 ?|14|0|2 × 7 = 14.",
+        "N|Combien vaut 6 × 6 ?|36|0|6 × 6 = 36.",
+        "N|Combien vaut 3 × 7 ?|21|0|3 × 7 = 21.",
+        "N|Combien vaut 4 × 9 ?|36|0|4 × 9 = 36.",
+        "N|Combien vaut 2 × 3 ?|6|0|2 × 3 = 6.",
+        "N|Combien vaut 5 × 6 ?|30|0|5 × 6 = 30.",
+        "N|Combien vaut 2 × 10 ?|20|0|2 × 10 = 20.",
+        "N|Combien vaut 9 × 11 ?|99|0|9 × 11 = 99.",
+        "N|Combien vaut 12 × 12 ?|144|0|12 × 12 = 144."
+      ]
+    }
+  },
+  {
+    "id": "gen-7",
+    "demande": {
+      "modele": "maths-multiplication",
+      "version": 1,
+      "format": "N",
+      "nombre": 10,
+      "graine": 4294967295
+    },
+    "attendu": {
+      "statut": "candidat",
+      "nombre": 10,
+      "lignes": [
+        "N|Combien vaut 3 × 7 ?|21|0|3 × 7 = 21.",
+        "N|Combien vaut 3 × 4 ?|12|0|3 × 4 = 12.",
+        "N|Combien vaut 2 × 10 ?|20|0|2 × 10 = 20.",
+        "N|Combien vaut 6 × 10 ?|60|0|6 × 10 = 60.",
+        "N|Combien vaut 7 × 10 ?|70|0|7 × 10 = 70.",
+        "N|Combien vaut 9 × 11 ?|99|0|9 × 11 = 99.",
+        "N|Combien vaut 10 × 10 ?|100|0|10 × 10 = 100.",
+        "N|Combien vaut 7 × 8 ?|56|0|7 × 8 = 56.",
+        "N|Combien vaut 12 × 12 ?|144|0|12 × 12 = 144.",
+        "N|Combien vaut 5 × 7 ?|35|0|5 × 7 = 35."
+      ]
+    }
+  },
+  {
+    "id": "gen-8",
+    "demande": {
+      "modele": "maths-perimetre-rectangle",
+      "version": 1,
+      "format": "Q",
+      "nombre": 10,
+      "graine": 0
+    },
+    "attendu": {
+      "statut": "candidat",
+      "nombre": 10,
+      "lignes": [
+        "Q|Quel est le périmètre, en cm, d'un rectangle de longueur 11 cm et de largeur 4 cm ?|30|15|44|P = 2 × (11 + 4) = 30 cm.",
+        "Q|Quel est le périmètre, en cm, d'un rectangle de longueur 20 cm et de largeur 4 cm ?|48|24|80|P = 2 × (20 + 4) = 48 cm.",
+        "Q|Quel est le périmètre, en cm, d'un rectangle de longueur 15 cm et de largeur 13 cm ?|56|28|195|P = 2 × (15 + 13) = 56 cm.",
+        "Q|Quel est le périmètre, en cm, d'un rectangle de longueur 12 cm et de largeur 10 cm ?|44|22|120|P = 2 × (12 + 10) = 44 cm.",
+        "Q|Quel est le périmètre, en cm, d'un rectangle de longueur 9 cm et de largeur 6 cm ?|30|15|54|P = 2 × (9 + 6) = 30 cm.",
+        "Q|Quel est le périmètre, en cm, d'un rectangle de longueur 15 cm et de largeur 9 cm ?|48|24|135|P = 2 × (15 + 9) = 48 cm.",
+        "Q|Quel est le périmètre, en cm, d'un rectangle de longueur 16 cm et de largeur 5 cm ?|42|21|80|P = 2 × (16 + 5) = 42 cm.",
+        "Q|Quel est le périmètre, en cm, d'un rectangle de longueur 19 cm et de largeur 9 cm ?|56|28|171|P = 2 × (19 + 9) = 56 cm.",
+        "Q|Quel est le périmètre, en cm, d'un rectangle de longueur 18 cm et de largeur 7 cm ?|50|25|126|P = 2 × (18 + 7) = 50 cm.",
+        "Q|Quel est le périmètre, en cm, d'un rectangle de longueur 19 cm et de largeur 8 cm ?|54|27|152|P = 2 × (19 + 8) = 54 cm."
+      ]
+    }
+  },
+  {
+    "id": "gen-9",
+    "demande": {
+      "modele": "maths-perimetre-rectangle",
+      "version": 1,
+      "format": "Q",
+      "nombre": 10,
+      "graine": 1
+    },
+    "attendu": {
+      "statut": "candidat",
+      "nombre": 10,
+      "lignes": [
+        "Q|Quel est le périmètre, en cm, d'un rectangle de longueur 11 cm et de largeur 4 cm ?|30|15|44|P = 2 × (11 + 4) = 30 cm.",
+        "Q|Quel est le périmètre, en cm, d'un rectangle de longueur 6 cm et de largeur 6 cm ?|24|12|36|P = 2 × (6 + 6) = 24 cm.",
+        "Q|Quel est le périmètre, en cm, d'un rectangle de longueur 18 cm et de largeur 7 cm ?|50|25|126|P = 2 × (18 + 7) = 50 cm.",
+        "Q|Quel est le périmètre, en cm, d'un rectangle de longueur 20 cm et de largeur 10 cm ?|60|30|200|P = 2 × (20 + 10) = 60 cm.",
+        "Q|Quel est le périmètre, en cm, d'un rectangle de longueur 11 cm et de largeur 2 cm ?|26|13|22|P = 2 × (11 + 2) = 26 cm.",
+        "Q|Quel est le périmètre, en cm, d'un rectangle de longueur 7 cm et de largeur 6 cm ?|26|13|42|P = 2 × (7 + 6) = 26 cm.",
+        "Q|Quel est le périmètre, en cm, d'un rectangle de longueur 15 cm et de largeur 12 cm ?|54|27|180|P = 2 × (15 + 12) = 54 cm.",
+        "Q|Quel est le périmètre, en cm, d'un rectangle de longueur 15 cm et de largeur 8 cm ?|46|23|120|P = 2 × (15 + 8) = 46 cm.",
+        "Q|Quel est le périmètre, en cm, d'un rectangle de longueur 5 cm et de largeur 2 cm ?|14|7|10|P = 2 × (5 + 2) = 14 cm.",
+        "Q|Quel est le périmètre, en cm, d'un rectangle de longueur 19 cm et de largeur 9 cm ?|56|28|171|P = 2 × (19 + 9) = 56 cm."
+      ]
+    }
+  },
+  {
+    "id": "gen-10",
+    "demande": {
+      "modele": "maths-perimetre-rectangle",
+      "version": 1,
+      "format": "Q",
+      "nombre": 10,
+      "graine": 42
+    },
+    "attendu": {
+      "statut": "candidat",
+      "nombre": 10,
+      "lignes": [
+        "Q|Quel est le périmètre, en cm, d'un rectangle de longueur 14 cm et de largeur 4 cm ?|36|18|56|P = 2 × (14 + 4) = 36 cm.",
+        "Q|Quel est le périmètre, en cm, d'un rectangle de longueur 18 cm et de largeur 2 cm ?|40|20|36|P = 2 × (18 + 2) = 40 cm.",
+        "Q|Quel est le périmètre, en cm, d'un rectangle de longueur 19 cm et de largeur 8 cm ?|54|27|152|P = 2 × (19 + 8) = 54 cm.",
+        "Q|Quel est le périmètre, en cm, d'un rectangle de longueur 9 cm et de largeur 4 cm ?|26|13|36|P = 2 × (9 + 4) = 26 cm.",
+        "Q|Quel est le périmètre, en cm, d'un rectangle de longueur 8 cm et de largeur 6 cm ?|28|14|48|P = 2 × (8 + 6) = 28 cm.",
+        "Q|Quel est le périmètre, en cm, d'un rectangle de longueur 6 cm et de largeur 2 cm ?|16|8|12|P = 2 × (6 + 2) = 16 cm.",
+        "Q|Quel est le périmètre, en cm, d'un rectangle de longueur 9 cm et de largeur 7 cm ?|32|16|63|P = 2 × (9 + 7) = 32 cm.",
+        "Q|Quel est le périmètre, en cm, d'un rectangle de longueur 7 cm et de largeur 3 cm ?|20|10|21|P = 2 × (7 + 3) = 20 cm.",
+        "Q|Quel est le périmètre, en cm, d'un rectangle de longueur 19 cm et de largeur 14 cm ?|66|33|266|P = 2 × (19 + 14) = 66 cm.",
+        "Q|Quel est le périmètre, en cm, d'un rectangle de longueur 20 cm et de largeur 20 cm ?|80|40|400|P = 2 × (20 + 20) = 80 cm."
+      ]
+    }
+  },
+  {
+    "id": "gen-11",
+    "demande": {
+      "modele": "maths-perimetre-rectangle",
+      "version": 1,
+      "format": "Q",
+      "nombre": 10,
+      "graine": 4294967295
+    },
+    "attendu": {
+      "statut": "candidat",
+      "nombre": 10,
+      "lignes": [
+        "Q|Quel est le périmètre, en cm, d'un rectangle de longueur 11 cm et de largeur 4 cm ?|30|15|44|P = 2 × (11 + 4) = 30 cm.",
+        "Q|Quel est le périmètre, en cm, d'un rectangle de longueur 19 cm et de largeur 3 cm ?|44|22|57|P = 2 × (19 + 3) = 44 cm.",
+        "Q|Quel est le périmètre, en cm, d'un rectangle de longueur 9 cm et de largeur 3 cm ?|24|12|27|P = 2 × (9 + 3) = 24 cm.",
+        "Q|Quel est le périmètre, en cm, d'un rectangle de longueur 17 cm et de largeur 9 cm ?|52|26|153|P = 2 × (17 + 9) = 52 cm.",
+        "Q|Quel est le périmètre, en cm, d'un rectangle de longueur 13 cm et de largeur 11 cm ?|48|24|143|P = 2 × (13 + 11) = 48 cm.",
+        "Q|Quel est le périmètre, en cm, d'un rectangle de longueur 18 cm et de largeur 14 cm ?|64|32|252|P = 2 × (18 + 14) = 64 cm.",
+        "Q|Quel est le périmètre, en cm, d'un rectangle de longueur 19 cm et de largeur 15 cm ?|68|34|285|P = 2 × (19 + 15) = 68 cm.",
+        "Q|Quel est le périmètre, en cm, d'un rectangle de longueur 12 cm et de largeur 11 cm ?|46|23|132|P = 2 × (12 + 11) = 46 cm.",
+        "Q|Quel est le périmètre, en cm, d'un rectangle de longueur 20 cm et de largeur 20 cm ?|80|40|400|P = 2 × (20 + 20) = 80 cm.",
+        "Q|Quel est le périmètre, en cm, d'un rectangle de longueur 19 cm et de largeur 7 cm ?|52|26|133|P = 2 × (19 + 7) = 52 cm."
+      ]
+    }
+  },
+  {
+    "id": "gen-12",
+    "demande": {
+      "modele": "maths-perimetre-rectangle",
+      "version": 1,
+      "format": "N",
+      "nombre": 10,
+      "graine": 0
+    },
+    "attendu": {
+      "statut": "candidat",
+      "nombre": 10,
+      "lignes": [
+        "N|Quel est le périmètre, en cm, d'un rectangle de longueur 11 cm et de largeur 4 cm ?|30|0|P = 2 × (11 + 4) = 30 cm.",
+        "N|Quel est le périmètre, en cm, d'un rectangle de longueur 20 cm et de largeur 4 cm ?|48|0|P = 2 × (20 + 4) = 48 cm.",
+        "N|Quel est le périmètre, en cm, d'un rectangle de longueur 15 cm et de largeur 13 cm ?|56|0|P = 2 × (15 + 13) = 56 cm.",
+        "N|Quel est le périmètre, en cm, d'un rectangle de longueur 12 cm et de largeur 10 cm ?|44|0|P = 2 × (12 + 10) = 44 cm.",
+        "N|Quel est le périmètre, en cm, d'un rectangle de longueur 9 cm et de largeur 6 cm ?|30|0|P = 2 × (9 + 6) = 30 cm.",
+        "N|Quel est le périmètre, en cm, d'un rectangle de longueur 15 cm et de largeur 9 cm ?|48|0|P = 2 × (15 + 9) = 48 cm.",
+        "N|Quel est le périmètre, en cm, d'un rectangle de longueur 16 cm et de largeur 5 cm ?|42|0|P = 2 × (16 + 5) = 42 cm.",
+        "N|Quel est le périmètre, en cm, d'un rectangle de longueur 19 cm et de largeur 9 cm ?|56|0|P = 2 × (19 + 9) = 56 cm.",
+        "N|Quel est le périmètre, en cm, d'un rectangle de longueur 18 cm et de largeur 7 cm ?|50|0|P = 2 × (18 + 7) = 50 cm.",
+        "N|Quel est le périmètre, en cm, d'un rectangle de longueur 19 cm et de largeur 8 cm ?|54|0|P = 2 × (19 + 8) = 54 cm."
+      ]
+    }
+  },
+  {
+    "id": "gen-13",
+    "demande": {
+      "modele": "maths-perimetre-rectangle",
+      "version": 1,
+      "format": "N",
+      "nombre": 10,
+      "graine": 1
+    },
+    "attendu": {
+      "statut": "candidat",
+      "nombre": 10,
+      "lignes": [
+        "N|Quel est le périmètre, en cm, d'un rectangle de longueur 11 cm et de largeur 4 cm ?|30|0|P = 2 × (11 + 4) = 30 cm.",
+        "N|Quel est le périmètre, en cm, d'un rectangle de longueur 6 cm et de largeur 6 cm ?|24|0|P = 2 × (6 + 6) = 24 cm.",
+        "N|Quel est le périmètre, en cm, d'un rectangle de longueur 18 cm et de largeur 7 cm ?|50|0|P = 2 × (18 + 7) = 50 cm.",
+        "N|Quel est le périmètre, en cm, d'un rectangle de longueur 20 cm et de largeur 10 cm ?|60|0|P = 2 × (20 + 10) = 60 cm.",
+        "N|Quel est le périmètre, en cm, d'un rectangle de longueur 11 cm et de largeur 2 cm ?|26|0|P = 2 × (11 + 2) = 26 cm.",
+        "N|Quel est le périmètre, en cm, d'un rectangle de longueur 7 cm et de largeur 6 cm ?|26|0|P = 2 × (7 + 6) = 26 cm.",
+        "N|Quel est le périmètre, en cm, d'un rectangle de longueur 15 cm et de largeur 12 cm ?|54|0|P = 2 × (15 + 12) = 54 cm.",
+        "N|Quel est le périmètre, en cm, d'un rectangle de longueur 15 cm et de largeur 8 cm ?|46|0|P = 2 × (15 + 8) = 46 cm.",
+        "N|Quel est le périmètre, en cm, d'un rectangle de longueur 5 cm et de largeur 2 cm ?|14|0|P = 2 × (5 + 2) = 14 cm.",
+        "N|Quel est le périmètre, en cm, d'un rectangle de longueur 19 cm et de largeur 9 cm ?|56|0|P = 2 × (19 + 9) = 56 cm."
+      ]
+    }
+  },
+  {
+    "id": "gen-14",
+    "demande": {
+      "modele": "maths-perimetre-rectangle",
+      "version": 1,
+      "format": "N",
+      "nombre": 10,
+      "graine": 42
+    },
+    "attendu": {
+      "statut": "candidat",
+      "nombre": 10,
+      "lignes": [
+        "N|Quel est le périmètre, en cm, d'un rectangle de longueur 14 cm et de largeur 4 cm ?|36|0|P = 2 × (14 + 4) = 36 cm.",
+        "N|Quel est le périmètre, en cm, d'un rectangle de longueur 18 cm et de largeur 2 cm ?|40|0|P = 2 × (18 + 2) = 40 cm.",
+        "N|Quel est le périmètre, en cm, d'un rectangle de longueur 19 cm et de largeur 8 cm ?|54|0|P = 2 × (19 + 8) = 54 cm.",
+        "N|Quel est le périmètre, en cm, d'un rectangle de longueur 9 cm et de largeur 4 cm ?|26|0|P = 2 × (9 + 4) = 26 cm.",
+        "N|Quel est le périmètre, en cm, d'un rectangle de longueur 8 cm et de largeur 6 cm ?|28|0|P = 2 × (8 + 6) = 28 cm.",
+        "N|Quel est le périmètre, en cm, d'un rectangle de longueur 6 cm et de largeur 2 cm ?|16|0|P = 2 × (6 + 2) = 16 cm.",
+        "N|Quel est le périmètre, en cm, d'un rectangle de longueur 9 cm et de largeur 7 cm ?|32|0|P = 2 × (9 + 7) = 32 cm.",
+        "N|Quel est le périmètre, en cm, d'un rectangle de longueur 7 cm et de largeur 3 cm ?|20|0|P = 2 × (7 + 3) = 20 cm.",
+        "N|Quel est le périmètre, en cm, d'un rectangle de longueur 19 cm et de largeur 14 cm ?|66|0|P = 2 × (19 + 14) = 66 cm.",
+        "N|Quel est le périmètre, en cm, d'un rectangle de longueur 20 cm et de largeur 20 cm ?|80|0|P = 2 × (20 + 20) = 80 cm."
+      ]
+    }
+  },
+  {
+    "id": "gen-15",
+    "demande": {
+      "modele": "maths-perimetre-rectangle",
+      "version": 1,
+      "format": "N",
+      "nombre": 10,
+      "graine": 4294967295
+    },
+    "attendu": {
+      "statut": "candidat",
+      "nombre": 10,
+      "lignes": [
+        "N|Quel est le périmètre, en cm, d'un rectangle de longueur 11 cm et de largeur 4 cm ?|30|0|P = 2 × (11 + 4) = 30 cm.",
+        "N|Quel est le périmètre, en cm, d'un rectangle de longueur 19 cm et de largeur 3 cm ?|44|0|P = 2 × (19 + 3) = 44 cm.",
+        "N|Quel est le périmètre, en cm, d'un rectangle de longueur 9 cm et de largeur 3 cm ?|24|0|P = 2 × (9 + 3) = 24 cm.",
+        "N|Quel est le périmètre, en cm, d'un rectangle de longueur 17 cm et de largeur 9 cm ?|52|0|P = 2 × (17 + 9) = 52 cm.",
+        "N|Quel est le périmètre, en cm, d'un rectangle de longueur 13 cm et de largeur 11 cm ?|48|0|P = 2 × (13 + 11) = 48 cm.",
+        "N|Quel est le périmètre, en cm, d'un rectangle de longueur 18 cm et de largeur 14 cm ?|64|0|P = 2 × (18 + 14) = 64 cm.",
+        "N|Quel est le périmètre, en cm, d'un rectangle de longueur 19 cm et de largeur 15 cm ?|68|0|P = 2 × (19 + 15) = 68 cm.",
+        "N|Quel est le périmètre, en cm, d'un rectangle de longueur 12 cm et de largeur 11 cm ?|46|0|P = 2 × (12 + 11) = 46 cm.",
+        "N|Quel est le périmètre, en cm, d'un rectangle de longueur 20 cm et de largeur 20 cm ?|80|0|P = 2 × (20 + 20) = 80 cm.",
+        "N|Quel est le périmètre, en cm, d'un rectangle de longueur 19 cm et de largeur 7 cm ?|52|0|P = 2 × (19 + 7) = 52 cm."
+      ]
+    }
+  },
+  {
+    "id": "gen-16",
+    "demande": {
+      "modele": "maths-aire-rectangle",
+      "version": 1,
+      "format": "Q",
+      "nombre": 10,
+      "graine": 0
+    },
+    "attendu": {
+      "statut": "candidat",
+      "nombre": 10,
+      "lignes": [
+        "Q|Quelle est l'aire, en cm², d'un rectangle de longueur 11 cm et de largeur 4 cm ?|44|30|15|A = 11 × 4 = 44 cm².",
+        "Q|Quelle est l'aire, en cm², d'un rectangle de longueur 20 cm et de largeur 4 cm ?|80|48|24|A = 20 × 4 = 80 cm².",
+        "Q|Quelle est l'aire, en cm², d'un rectangle de longueur 15 cm et de largeur 13 cm ?|195|56|28|A = 15 × 13 = 195 cm².",
+        "Q|Quelle est l'aire, en cm², d'un rectangle de longueur 12 cm et de largeur 10 cm ?|120|44|22|A = 12 × 10 = 120 cm².",
+        "Q|Quelle est l'aire, en cm², d'un rectangle de longueur 9 cm et de largeur 6 cm ?|54|30|15|A = 9 × 6 = 54 cm².",
+        "Q|Quelle est l'aire, en cm², d'un rectangle de longueur 15 cm et de largeur 9 cm ?|135|48|24|A = 15 × 9 = 135 cm².",
+        "Q|Quelle est l'aire, en cm², d'un rectangle de longueur 16 cm et de largeur 5 cm ?|80|42|21|A = 16 × 5 = 80 cm².",
+        "Q|Quelle est l'aire, en cm², d'un rectangle de longueur 19 cm et de largeur 9 cm ?|171|56|28|A = 19 × 9 = 171 cm².",
+        "Q|Quelle est l'aire, en cm², d'un rectangle de longueur 18 cm et de largeur 7 cm ?|126|50|25|A = 18 × 7 = 126 cm².",
+        "Q|Quelle est l'aire, en cm², d'un rectangle de longueur 19 cm et de largeur 8 cm ?|152|54|27|A = 19 × 8 = 152 cm²."
+      ]
+    }
+  },
+  {
+    "id": "gen-17",
+    "demande": {
+      "modele": "maths-aire-rectangle",
+      "version": 1,
+      "format": "Q",
+      "nombre": 10,
+      "graine": 1
+    },
+    "attendu": {
+      "statut": "candidat",
+      "nombre": 10,
+      "lignes": [
+        "Q|Quelle est l'aire, en cm², d'un rectangle de longueur 11 cm et de largeur 4 cm ?|44|30|15|A = 11 × 4 = 44 cm².",
+        "Q|Quelle est l'aire, en cm², d'un rectangle de longueur 6 cm et de largeur 6 cm ?|36|24|12|A = 6 × 6 = 36 cm².",
+        "Q|Quelle est l'aire, en cm², d'un rectangle de longueur 18 cm et de largeur 7 cm ?|126|50|25|A = 18 × 7 = 126 cm².",
+        "Q|Quelle est l'aire, en cm², d'un rectangle de longueur 20 cm et de largeur 10 cm ?|200|60|30|A = 20 × 10 = 200 cm².",
+        "Q|Quelle est l'aire, en cm², d'un rectangle de longueur 11 cm et de largeur 2 cm ?|22|26|13|A = 11 × 2 = 22 cm².",
+        "Q|Quelle est l'aire, en cm², d'un rectangle de longueur 7 cm et de largeur 6 cm ?|42|26|13|A = 7 × 6 = 42 cm².",
+        "Q|Quelle est l'aire, en cm², d'un rectangle de longueur 15 cm et de largeur 12 cm ?|180|54|27|A = 15 × 12 = 180 cm².",
+        "Q|Quelle est l'aire, en cm², d'un rectangle de longueur 15 cm et de largeur 8 cm ?|120|46|23|A = 15 × 8 = 120 cm².",
+        "Q|Quelle est l'aire, en cm², d'un rectangle de longueur 5 cm et de largeur 2 cm ?|10|14|7|A = 5 × 2 = 10 cm².",
+        "Q|Quelle est l'aire, en cm², d'un rectangle de longueur 19 cm et de largeur 9 cm ?|171|56|28|A = 19 × 9 = 171 cm²."
+      ]
+    }
+  },
+  {
+    "id": "gen-18",
+    "demande": {
+      "modele": "maths-aire-rectangle",
+      "version": 1,
+      "format": "Q",
+      "nombre": 10,
+      "graine": 42
+    },
+    "attendu": {
+      "statut": "candidat",
+      "nombre": 10,
+      "lignes": [
+        "Q|Quelle est l'aire, en cm², d'un rectangle de longueur 14 cm et de largeur 4 cm ?|56|36|18|A = 14 × 4 = 56 cm².",
+        "Q|Quelle est l'aire, en cm², d'un rectangle de longueur 18 cm et de largeur 2 cm ?|36|40|20|A = 18 × 2 = 36 cm².",
+        "Q|Quelle est l'aire, en cm², d'un rectangle de longueur 19 cm et de largeur 8 cm ?|152|54|27|A = 19 × 8 = 152 cm².",
+        "Q|Quelle est l'aire, en cm², d'un rectangle de longueur 9 cm et de largeur 4 cm ?|36|26|13|A = 9 × 4 = 36 cm².",
+        "Q|Quelle est l'aire, en cm², d'un rectangle de longueur 8 cm et de largeur 6 cm ?|48|28|14|A = 8 × 6 = 48 cm².",
+        "Q|Quelle est l'aire, en cm², d'un rectangle de longueur 6 cm et de largeur 2 cm ?|12|16|8|A = 6 × 2 = 12 cm².",
+        "Q|Quelle est l'aire, en cm², d'un rectangle de longueur 9 cm et de largeur 7 cm ?|63|32|16|A = 9 × 7 = 63 cm².",
+        "Q|Quelle est l'aire, en cm², d'un rectangle de longueur 7 cm et de largeur 3 cm ?|21|20|10|A = 7 × 3 = 21 cm².",
+        "Q|Quelle est l'aire, en cm², d'un rectangle de longueur 19 cm et de largeur 14 cm ?|266|66|33|A = 19 × 14 = 266 cm².",
+        "Q|Quelle est l'aire, en cm², d'un rectangle de longueur 20 cm et de largeur 20 cm ?|400|80|40|A = 20 × 20 = 400 cm²."
+      ]
+    }
+  },
+  {
+    "id": "gen-19",
+    "demande": {
+      "modele": "maths-aire-rectangle",
+      "version": 1,
+      "format": "Q",
+      "nombre": 10,
+      "graine": 4294967295
+    },
+    "attendu": {
+      "statut": "candidat",
+      "nombre": 10,
+      "lignes": [
+        "Q|Quelle est l'aire, en cm², d'un rectangle de longueur 11 cm et de largeur 4 cm ?|44|30|15|A = 11 × 4 = 44 cm².",
+        "Q|Quelle est l'aire, en cm², d'un rectangle de longueur 19 cm et de largeur 3 cm ?|57|44|22|A = 19 × 3 = 57 cm².",
+        "Q|Quelle est l'aire, en cm², d'un rectangle de longueur 9 cm et de largeur 3 cm ?|27|24|12|A = 9 × 3 = 27 cm².",
+        "Q|Quelle est l'aire, en cm², d'un rectangle de longueur 17 cm et de largeur 9 cm ?|153|52|26|A = 17 × 9 = 153 cm².",
+        "Q|Quelle est l'aire, en cm², d'un rectangle de longueur 13 cm et de largeur 11 cm ?|143|48|24|A = 13 × 11 = 143 cm².",
+        "Q|Quelle est l'aire, en cm², d'un rectangle de longueur 18 cm et de largeur 14 cm ?|252|64|32|A = 18 × 14 = 252 cm².",
+        "Q|Quelle est l'aire, en cm², d'un rectangle de longueur 19 cm et de largeur 15 cm ?|285|68|34|A = 19 × 15 = 285 cm².",
+        "Q|Quelle est l'aire, en cm², d'un rectangle de longueur 12 cm et de largeur 11 cm ?|132|46|23|A = 12 × 11 = 132 cm².",
+        "Q|Quelle est l'aire, en cm², d'un rectangle de longueur 20 cm et de largeur 20 cm ?|400|80|40|A = 20 × 20 = 400 cm².",
+        "Q|Quelle est l'aire, en cm², d'un rectangle de longueur 19 cm et de largeur 7 cm ?|133|52|26|A = 19 × 7 = 133 cm²."
+      ]
+    }
+  },
+  {
+    "id": "gen-20",
+    "demande": {
+      "modele": "maths-aire-rectangle",
+      "version": 1,
+      "format": "N",
+      "nombre": 10,
+      "graine": 0
+    },
+    "attendu": {
+      "statut": "candidat",
+      "nombre": 10,
+      "lignes": [
+        "N|Quelle est l'aire, en cm², d'un rectangle de longueur 11 cm et de largeur 4 cm ?|44|0|A = 11 × 4 = 44 cm².",
+        "N|Quelle est l'aire, en cm², d'un rectangle de longueur 20 cm et de largeur 4 cm ?|80|0|A = 20 × 4 = 80 cm².",
+        "N|Quelle est l'aire, en cm², d'un rectangle de longueur 15 cm et de largeur 13 cm ?|195|0|A = 15 × 13 = 195 cm².",
+        "N|Quelle est l'aire, en cm², d'un rectangle de longueur 12 cm et de largeur 10 cm ?|120|0|A = 12 × 10 = 120 cm².",
+        "N|Quelle est l'aire, en cm², d'un rectangle de longueur 9 cm et de largeur 6 cm ?|54|0|A = 9 × 6 = 54 cm².",
+        "N|Quelle est l'aire, en cm², d'un rectangle de longueur 15 cm et de largeur 9 cm ?|135|0|A = 15 × 9 = 135 cm².",
+        "N|Quelle est l'aire, en cm², d'un rectangle de longueur 16 cm et de largeur 5 cm ?|80|0|A = 16 × 5 = 80 cm².",
+        "N|Quelle est l'aire, en cm², d'un rectangle de longueur 19 cm et de largeur 9 cm ?|171|0|A = 19 × 9 = 171 cm².",
+        "N|Quelle est l'aire, en cm², d'un rectangle de longueur 18 cm et de largeur 7 cm ?|126|0|A = 18 × 7 = 126 cm².",
+        "N|Quelle est l'aire, en cm², d'un rectangle de longueur 19 cm et de largeur 8 cm ?|152|0|A = 19 × 8 = 152 cm²."
+      ]
+    }
+  },
+  {
+    "id": "gen-21",
+    "demande": {
+      "modele": "maths-aire-rectangle",
+      "version": 1,
+      "format": "N",
+      "nombre": 10,
+      "graine": 1
+    },
+    "attendu": {
+      "statut": "candidat",
+      "nombre": 10,
+      "lignes": [
+        "N|Quelle est l'aire, en cm², d'un rectangle de longueur 11 cm et de largeur 4 cm ?|44|0|A = 11 × 4 = 44 cm².",
+        "N|Quelle est l'aire, en cm², d'un rectangle de longueur 6 cm et de largeur 6 cm ?|36|0|A = 6 × 6 = 36 cm².",
+        "N|Quelle est l'aire, en cm², d'un rectangle de longueur 18 cm et de largeur 7 cm ?|126|0|A = 18 × 7 = 126 cm².",
+        "N|Quelle est l'aire, en cm², d'un rectangle de longueur 20 cm et de largeur 10 cm ?|200|0|A = 20 × 10 = 200 cm².",
+        "N|Quelle est l'aire, en cm², d'un rectangle de longueur 11 cm et de largeur 2 cm ?|22|0|A = 11 × 2 = 22 cm².",
+        "N|Quelle est l'aire, en cm², d'un rectangle de longueur 7 cm et de largeur 6 cm ?|42|0|A = 7 × 6 = 42 cm².",
+        "N|Quelle est l'aire, en cm², d'un rectangle de longueur 15 cm et de largeur 12 cm ?|180|0|A = 15 × 12 = 180 cm².",
+        "N|Quelle est l'aire, en cm², d'un rectangle de longueur 15 cm et de largeur 8 cm ?|120|0|A = 15 × 8 = 120 cm².",
+        "N|Quelle est l'aire, en cm², d'un rectangle de longueur 5 cm et de largeur 2 cm ?|10|0|A = 5 × 2 = 10 cm².",
+        "N|Quelle est l'aire, en cm², d'un rectangle de longueur 19 cm et de largeur 9 cm ?|171|0|A = 19 × 9 = 171 cm²."
+      ]
+    }
+  },
+  {
+    "id": "gen-22",
+    "demande": {
+      "modele": "maths-aire-rectangle",
+      "version": 1,
+      "format": "N",
+      "nombre": 10,
+      "graine": 42
+    },
+    "attendu": {
+      "statut": "candidat",
+      "nombre": 10,
+      "lignes": [
+        "N|Quelle est l'aire, en cm², d'un rectangle de longueur 14 cm et de largeur 4 cm ?|56|0|A = 14 × 4 = 56 cm².",
+        "N|Quelle est l'aire, en cm², d'un rectangle de longueur 18 cm et de largeur 2 cm ?|36|0|A = 18 × 2 = 36 cm².",
+        "N|Quelle est l'aire, en cm², d'un rectangle de longueur 19 cm et de largeur 8 cm ?|152|0|A = 19 × 8 = 152 cm².",
+        "N|Quelle est l'aire, en cm², d'un rectangle de longueur 9 cm et de largeur 4 cm ?|36|0|A = 9 × 4 = 36 cm².",
+        "N|Quelle est l'aire, en cm², d'un rectangle de longueur 8 cm et de largeur 6 cm ?|48|0|A = 8 × 6 = 48 cm².",
+        "N|Quelle est l'aire, en cm², d'un rectangle de longueur 6 cm et de largeur 2 cm ?|12|0|A = 6 × 2 = 12 cm².",
+        "N|Quelle est l'aire, en cm², d'un rectangle de longueur 9 cm et de largeur 7 cm ?|63|0|A = 9 × 7 = 63 cm².",
+        "N|Quelle est l'aire, en cm², d'un rectangle de longueur 7 cm et de largeur 3 cm ?|21|0|A = 7 × 3 = 21 cm².",
+        "N|Quelle est l'aire, en cm², d'un rectangle de longueur 19 cm et de largeur 14 cm ?|266|0|A = 19 × 14 = 266 cm².",
+        "N|Quelle est l'aire, en cm², d'un rectangle de longueur 20 cm et de largeur 20 cm ?|400|0|A = 20 × 20 = 400 cm²."
+      ]
+    }
+  },
+  {
+    "id": "gen-23",
+    "demande": {
+      "modele": "maths-aire-rectangle",
+      "version": 1,
+      "format": "N",
+      "nombre": 10,
+      "graine": 4294967295
+    },
+    "attendu": {
+      "statut": "candidat",
+      "nombre": 10,
+      "lignes": [
+        "N|Quelle est l'aire, en cm², d'un rectangle de longueur 11 cm et de largeur 4 cm ?|44|0|A = 11 × 4 = 44 cm².",
+        "N|Quelle est l'aire, en cm², d'un rectangle de longueur 19 cm et de largeur 3 cm ?|57|0|A = 19 × 3 = 57 cm².",
+        "N|Quelle est l'aire, en cm², d'un rectangle de longueur 9 cm et de largeur 3 cm ?|27|0|A = 9 × 3 = 27 cm².",
+        "N|Quelle est l'aire, en cm², d'un rectangle de longueur 17 cm et de largeur 9 cm ?|153|0|A = 17 × 9 = 153 cm².",
+        "N|Quelle est l'aire, en cm², d'un rectangle de longueur 13 cm et de largeur 11 cm ?|143|0|A = 13 × 11 = 143 cm².",
+        "N|Quelle est l'aire, en cm², d'un rectangle de longueur 18 cm et de largeur 14 cm ?|252|0|A = 18 × 14 = 252 cm².",
+        "N|Quelle est l'aire, en cm², d'un rectangle de longueur 19 cm et de largeur 15 cm ?|285|0|A = 19 × 15 = 285 cm².",
+        "N|Quelle est l'aire, en cm², d'un rectangle de longueur 12 cm et de largeur 11 cm ?|132|0|A = 12 × 11 = 132 cm².",
+        "N|Quelle est l'aire, en cm², d'un rectangle de longueur 20 cm et de largeur 20 cm ?|400|0|A = 20 × 20 = 400 cm².",
+        "N|Quelle est l'aire, en cm², d'un rectangle de longueur 19 cm et de largeur 7 cm ?|133|0|A = 19 × 7 = 133 cm²."
+      ]
+    }
+  },
+  {
+    "id": "gen-24",
+    "demande": {
+      "modele": "maths-fraction-moitie",
+      "version": 1,
+      "format": "Q",
+      "nombre": 10,
+      "graine": 0
+    },
+    "attendu": {
+      "statut": "candidat",
+      "nombre": 10,
+      "lignes": [
+        "Q|Combien vaut la moitié de 10 ?|5|10|6|10 ÷ 2 = 5.",
+        "Q|Combien vaut la moitié de 14 ?|7|14|8|14 ÷ 2 = 7.",
+        "Q|Combien vaut la moitié de 34 ?|17|34|18|34 ÷ 2 = 17.",
+        "Q|Combien vaut la moitié de 28 ?|14|28|15|28 ÷ 2 = 14.",
+        "Q|Combien vaut la moitié de 18 ?|9|18|10|18 ÷ 2 = 9.",
+        "Q|Combien vaut la moitié de 26 ?|13|26|14|26 ÷ 2 = 13.",
+        "Q|Combien vaut la moitié de 12 ?|6|12|7|12 ÷ 2 = 6.",
+        "Q|Combien vaut la moitié de 30 ?|15|30|16|30 ÷ 2 = 15.",
+        "Q|Combien vaut la moitié de 22 ?|11|22|12|22 ÷ 2 = 11.",
+        "Q|Combien vaut la moitié de 24 ?|12|24|13|24 ÷ 2 = 12."
+      ]
+    }
+  },
+  {
+    "id": "gen-25",
+    "demande": {
+      "modele": "maths-fraction-moitie",
+      "version": 1,
+      "format": "Q",
+      "nombre": 10,
+      "graine": 1
+    },
+    "attendu": {
+      "statut": "candidat",
+      "nombre": 10,
+      "lignes": [
+        "Q|Combien vaut la moitié de 10 ?|5|10|6|10 ÷ 2 = 5.",
+        "Q|Combien vaut la moitié de 18 ?|9|18|10|18 ÷ 2 = 9.",
+        "Q|Combien vaut la moitié de 24 ?|12|24|13|24 ÷ 2 = 12.",
+        "Q|Combien vaut la moitié de 30 ?|15|30|16|30 ÷ 2 = 15.",
+        "Q|Combien vaut la moitié de 2 ?|1|2|3|2 ÷ 2 = 1.",
+        "Q|Combien vaut la moitié de 16 ?|8|16|9|16 ÷ 2 = 8.",
+        "Q|Combien vaut la moitié de 34 ?|17|34|18|34 ÷ 2 = 17.",
+        "Q|Combien vaut la moitié de 26 ?|13|26|14|26 ÷ 2 = 13.",
+        "Q|Combien vaut la moitié de 4 ?|2|4|3|4 ÷ 2 = 2.",
+        "Q|Combien vaut la moitié de 32 ?|16|32|17|32 ÷ 2 = 16."
+      ]
+    }
+  },
+  {
+    "id": "gen-26",
+    "demande": {
+      "modele": "maths-fraction-moitie",
+      "version": 1,
+      "format": "Q",
+      "nombre": 10,
+      "graine": 42
+    },
+    "attendu": {
+      "statut": "candidat",
+      "nombre": 10,
+      "lignes": [
+        "Q|Combien vaut la moitié de 12 ?|6|12|7|12 ÷ 2 = 6.",
+        "Q|Combien vaut la moitié de 4 ?|2|4|3|4 ÷ 2 = 2.",
+        "Q|Combien vaut la moitié de 26 ?|13|26|14|26 ÷ 2 = 13.",
+        "Q|Combien vaut la moitié de 10 ?|5|10|6|10 ÷ 2 = 5.",
+        "Q|Combien vaut la moitié de 20 ?|10|20|11|20 ÷ 2 = 10.",
+        "Q|Combien vaut la moitié de 2 ?|1|2|3|2 ÷ 2 = 1.",
+        "Q|Combien vaut la moitié de 24 ?|12|24|13|24 ÷ 2 = 12.",
+        "Q|Combien vaut la moitié de 8 ?|4|8|5|8 ÷ 2 = 4.",
+        "Q|Combien vaut la moitié de 38 ?|19|38|20|38 ÷ 2 = 19.",
+        "Q|Combien vaut la moitié de 40 ?|20|40|21|40 ÷ 2 = 20."
+      ]
+    }
+  },
+  {
+    "id": "gen-27",
+    "demande": {
+      "modele": "maths-fraction-moitie",
+      "version": 1,
+      "format": "Q",
+      "nombre": 10,
+      "graine": 4294967295
+    },
+    "attendu": {
+      "statut": "candidat",
+      "nombre": 10,
+      "lignes": [
+        "Q|Combien vaut la moitié de 10 ?|5|10|6|10 ÷ 2 = 5.",
+        "Q|Combien vaut la moitié de 8 ?|4|8|5|8 ÷ 2 = 4.",
+        "Q|Combien vaut la moitié de 6 ?|3|6|4|6 ÷ 2 = 3.",
+        "Q|Combien vaut la moitié de 28 ?|14|28|15|28 ÷ 2 = 14.",
+        "Q|Combien vaut la moitié de 32 ?|16|32|17|32 ÷ 2 = 16.",
+        "Q|Combien vaut la moitié de 38 ?|19|38|20|38 ÷ 2 = 19.",
+        "Q|Combien vaut la moitié de 36 ?|18|36|19|36 ÷ 2 = 18.",
+        "Q|Combien vaut la moitié de 26 ?|13|26|14|26 ÷ 2 = 13.",
+        "Q|Combien vaut la moitié de 40 ?|20|40|21|40 ÷ 2 = 20.",
+        "Q|Combien vaut la moitié de 18 ?|9|18|10|18 ÷ 2 = 9."
+      ]
+    }
+  },
+  {
+    "id": "gen-28",
+    "demande": {
+      "modele": "maths-fraction-moitie",
+      "version": 1,
+      "format": "N",
+      "nombre": 10,
+      "graine": 0
+    },
+    "attendu": {
+      "statut": "candidat",
+      "nombre": 10,
+      "lignes": [
+        "N|Combien vaut la moitié de 10 ?|5|0|10 ÷ 2 = 5.",
+        "N|Combien vaut la moitié de 14 ?|7|0|14 ÷ 2 = 7.",
+        "N|Combien vaut la moitié de 34 ?|17|0|34 ÷ 2 = 17.",
+        "N|Combien vaut la moitié de 28 ?|14|0|28 ÷ 2 = 14.",
+        "N|Combien vaut la moitié de 18 ?|9|0|18 ÷ 2 = 9.",
+        "N|Combien vaut la moitié de 26 ?|13|0|26 ÷ 2 = 13.",
+        "N|Combien vaut la moitié de 12 ?|6|0|12 ÷ 2 = 6.",
+        "N|Combien vaut la moitié de 30 ?|15|0|30 ÷ 2 = 15.",
+        "N|Combien vaut la moitié de 22 ?|11|0|22 ÷ 2 = 11.",
+        "N|Combien vaut la moitié de 24 ?|12|0|24 ÷ 2 = 12."
+      ]
+    }
+  },
+  {
+    "id": "gen-29",
+    "demande": {
+      "modele": "maths-fraction-moitie",
+      "version": 1,
+      "format": "N",
+      "nombre": 10,
+      "graine": 1
+    },
+    "attendu": {
+      "statut": "candidat",
+      "nombre": 10,
+      "lignes": [
+        "N|Combien vaut la moitié de 10 ?|5|0|10 ÷ 2 = 5.",
+        "N|Combien vaut la moitié de 18 ?|9|0|18 ÷ 2 = 9.",
+        "N|Combien vaut la moitié de 24 ?|12|0|24 ÷ 2 = 12.",
+        "N|Combien vaut la moitié de 30 ?|15|0|30 ÷ 2 = 15.",
+        "N|Combien vaut la moitié de 2 ?|1|0|2 ÷ 2 = 1.",
+        "N|Combien vaut la moitié de 16 ?|8|0|16 ÷ 2 = 8.",
+        "N|Combien vaut la moitié de 34 ?|17|0|34 ÷ 2 = 17.",
+        "N|Combien vaut la moitié de 26 ?|13|0|26 ÷ 2 = 13.",
+        "N|Combien vaut la moitié de 4 ?|2|0|4 ÷ 2 = 2.",
+        "N|Combien vaut la moitié de 32 ?|16|0|32 ÷ 2 = 16."
+      ]
+    }
+  },
+  {
+    "id": "gen-30",
+    "demande": {
+      "modele": "maths-fraction-moitie",
+      "version": 1,
+      "format": "N",
+      "nombre": 10,
+      "graine": 42
+    },
+    "attendu": {
+      "statut": "candidat",
+      "nombre": 10,
+      "lignes": [
+        "N|Combien vaut la moitié de 12 ?|6|0|12 ÷ 2 = 6.",
+        "N|Combien vaut la moitié de 4 ?|2|0|4 ÷ 2 = 2.",
+        "N|Combien vaut la moitié de 26 ?|13|0|26 ÷ 2 = 13.",
+        "N|Combien vaut la moitié de 10 ?|5|0|10 ÷ 2 = 5.",
+        "N|Combien vaut la moitié de 20 ?|10|0|20 ÷ 2 = 10.",
+        "N|Combien vaut la moitié de 2 ?|1|0|2 ÷ 2 = 1.",
+        "N|Combien vaut la moitié de 24 ?|12|0|24 ÷ 2 = 12.",
+        "N|Combien vaut la moitié de 8 ?|4|0|8 ÷ 2 = 4.",
+        "N|Combien vaut la moitié de 38 ?|19|0|38 ÷ 2 = 19.",
+        "N|Combien vaut la moitié de 40 ?|20|0|40 ÷ 2 = 20."
+      ]
+    }
+  },
+  {
+    "id": "gen-31",
+    "demande": {
+      "modele": "maths-fraction-moitie",
+      "version": 1,
+      "format": "N",
+      "nombre": 10,
+      "graine": 4294967295
+    },
+    "attendu": {
+      "statut": "candidat",
+      "nombre": 10,
+      "lignes": [
+        "N|Combien vaut la moitié de 10 ?|5|0|10 ÷ 2 = 5.",
+        "N|Combien vaut la moitié de 8 ?|4|0|8 ÷ 2 = 4.",
+        "N|Combien vaut la moitié de 6 ?|3|0|6 ÷ 2 = 3.",
+        "N|Combien vaut la moitié de 28 ?|14|0|28 ÷ 2 = 14.",
+        "N|Combien vaut la moitié de 32 ?|16|0|32 ÷ 2 = 16.",
+        "N|Combien vaut la moitié de 38 ?|19|0|38 ÷ 2 = 19.",
+        "N|Combien vaut la moitié de 36 ?|18|0|36 ÷ 2 = 18.",
+        "N|Combien vaut la moitié de 26 ?|13|0|26 ÷ 2 = 13.",
+        "N|Combien vaut la moitié de 40 ?|20|0|40 ÷ 2 = 20.",
+        "N|Combien vaut la moitié de 18 ?|9|0|18 ÷ 2 = 9."
+      ]
+    }
+  },
+  {
+    "id": "refus-32",
+    "demande": {
+      "modele": "inconnu",
+      "version": 1,
+      "format": "Q",
+      "nombre": 1,
+      "graine": 42
+    },
+    "attendu": {
+      "statut": "non_couvert",
+      "raison": "modele_ou_format",
+      "nombre": 0
+    }
+  },
+  {
+    "id": "refus-33",
+    "demande": {
+      "modele": "maths-multiplication",
+      "version": 2,
+      "format": "Q",
+      "nombre": 1,
+      "graine": 42
+    },
+    "attendu": {
+      "statut": "non_couvert",
+      "raison": "modele_ou_format",
+      "nombre": 0
+    }
+  },
+  {
+    "id": "refus-34",
+    "demande": {
+      "modele": "maths-multiplication",
+      "version": 1,
+      "format": "G",
+      "nombre": 1,
+      "graine": 42
+    },
+    "attendu": {
+      "statut": "non_couvert",
+      "raison": "modele_ou_format",
+      "nombre": 0
+    }
+  },
+  {
+    "id": "refus-35",
+    "demande": {
+      "modele": "maths-multiplication",
+      "version": 1,
+      "format": "Q",
+      "nombre": 0,
+      "graine": 42
+    },
+    "attendu": {
+      "statut": "non_couvert",
+      "raison": "parametres",
+      "nombre": 0
+    }
+  },
+  {
+    "id": "refus-36",
+    "demande": {
+      "modele": "maths-multiplication",
+      "version": 1,
+      "format": "Q",
+      "nombre": 21,
+      "graine": 42
+    },
+    "attendu": {
+      "statut": "non_couvert",
+      "raison": "parametres",
+      "nombre": 0
+    }
+  },
+  {
+    "id": "refus-37",
+    "demande": {
+      "modele": "maths-multiplication",
+      "version": 1,
+      "format": "Q",
+      "nombre": 1,
+      "graine": -1
+    },
+    "attendu": {
+      "statut": "non_couvert",
+      "raison": "parametres",
+      "nombre": 0
+    }
+  },
+  {
+    "id": "refus-38",
+    "demande": {
+      "modele": "maths-multiplication",
+      "version": 1,
+      "format": "Q",
+      "nombre": 1,
+      "graine": 1.5
+    },
+    "attendu": {
+      "statut": "non_couvert",
+      "raison": "parametres",
+      "nombre": 0
+    }
+  },
+  {
+    "id": "refus-39",
+    "demande": {
+      "modele": "maths-multiplication",
+      "version": 1,
+      "format": "Q",
+      "nombre": 1,
+      "graine": 42,
+      "min": 1
+    },
+    "attendu": {
+      "statut": "non_couvert",
+      "raison": "bornes",
+      "nombre": 0
+    }
+  },
+  {
+    "id": "refus-40",
+    "demande": {
+      "modele": "maths-multiplication",
+      "version": 1,
+      "format": "Q",
+      "nombre": 1,
+      "graine": 42,
+      "max": 99
+    },
+    "attendu": {
+      "statut": "non_couvert",
+      "raison": "bornes",
+      "nombre": 0
+    }
+  },
+  {
+    "id": "refus-41",
+    "demande": {
+      "modele": "maths-multiplication",
+      "version": 1,
+      "format": "Q",
+      "nombre": 1,
+      "graine": 42,
+      "min": 8,
+      "max": 2
+    },
+    "attendu": {
+      "statut": "non_couvert",
+      "raison": "bornes",
+      "nombre": 0
+    }
+  },
+  {
+    "id": "refus-42",
+    "demande": {
+      "modele": "maths-multiplication",
+      "version": 1,
+      "format": "Q",
+      "nombre": 2,
+      "graine": 42,
+      "min": 2,
+      "max": 2
+    },
+    "attendu": {
+      "statut": "non_couvert",
+      "raison": "capacite",
+      "nombre": 0
+    }
+  },
+  {
+    "id": "refus-43",
+    "demande": {
+      "modele": "maths-multiplication",
+      "version": 1,
+      "format": "Q",
+      "nombre": 1,
+      "graine": 42,
+      "niveau": "6e"
+    },
+    "attendu": {
+      "statut": "non_couvert",
+      "raison": "demande",
+      "nombre": 0
+    }
+  }
+]

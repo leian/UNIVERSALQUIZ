@@ -20,6 +20,10 @@ Complète `CLAUDE.md` (architecture et conventions détaillées). Ici : l'état,
 - Mesures : 0 faux positif sur les corpus, la bibliothèque et les sondes SQKE ; 22 ms pour 100 questions (test standard, lot 012).
 - **Lot 012** (rapprochement SQKE, 156 règles) : référentiel SQKE copié dans `Code.gs` par `construire.mjs` (choix de Yan, 6 déc. 2026 ; schéma, licence, attribution vérifiés, SHA-256 dans `SQLQ_REF_EMPREINTE12_`) ; sqk-001 à 003 sur 62 faits ; à chaque lot SQKE : reconstruire, `test-sqlq.mjs`, republier le relais.
 
+### SQGE — génération d'exercices sans IA (7 déc. 2026, phase 0, rien en production)
+- Lot SQGE-001 v0.1 de ChatGPT (PR #49 : contrat v0.1, 4 modèles Q/N, 44 tests) rangé dans `connaissances/sqge/` ; recette `tests/sqge/recette-001.mjs` (hors `tests/test.mjs`) : 44/44, 320/320 à l'oracle, 932 domaines sans refus, vrai parseur 10/10, SQLQ seulement typ-006, SQKE 0 signalement ; défaut : PRNG peu varié sur graines voisines. Retour et demande : `RETOUR-CLAUDE-SQGE-001.md`, `DEMANDE-SQGE-002.md`.
+- Principe : `exerciceR_` (bloc R du moteur) reste la seule source des calculs ; SQGE y passe un `hasard` à graine. **Architecture choisie par Yan (7 déc. 2026) : module `src/sqge.js` séparé qui réutilise `exerciceR_`** (codé seulement après validation des modèles, activation séparée). Contrat v0.1 gardé comme base, formulation des calculs = celle de R (« Calcule : 3 × 7 »), décisions de Yan du 7 déc. 2026. Prochain : lot SQGE-002 de ChatGPT.
+
 - **Échanges ChatGPT ↔ Claude** (6 déc. 2026, idée de Yan) : lots déposés décompressés dans `echanges/sqlq/<lot>/` ou `echanges/sqke/<lot>/` sur une branche + PR, validée par Yan ; retours et demandes de Claude toujours dans `connaissances/sqlq/` et `connaissances/passation/`. Mode d'emploi : `echanges/README.md`.
 
 ### Schémas illustrés (`docs/illustrations/`)
