@@ -1,0 +1,334 @@
+{
+  "version": "0.2",
+  "modeles": [
+    {
+      "id": "maths-multiplication",
+      "version": 2,
+      "matiere": "maths",
+      "notions": [
+        "multiplication"
+      ],
+      "classes": [
+        {
+          "classe": "CE1",
+          "min": 2,
+          "max": 5,
+          "difficulte": "initiation",
+          "source": "cycle2"
+        },
+        {
+          "classe": "CE2",
+          "min": 2,
+          "max": 10,
+          "difficulte": "entrainement",
+          "source": "cycle2"
+        },
+        {
+          "classe": "CM1",
+          "min": 2,
+          "max": 12,
+          "difficulte": "consolidation",
+          "source": "cycle3"
+        },
+        {
+          "classe": "CM2",
+          "min": 2,
+          "max": 12,
+          "difficulte": "consolidation",
+          "source": "cycle3"
+        },
+        {
+          "classe": "6e",
+          "min": 2,
+          "max": 12,
+          "difficulte": "consolidation",
+          "source": "cycle3"
+        }
+      ],
+      "formats": [
+        "Q",
+        "N"
+      ],
+      "parametres": {
+        "min": {
+          "min": 2,
+          "max": 12
+        },
+        "max": {
+          "min": 2,
+          "max": 12
+        }
+      },
+      "preconditions": [
+        "min<=max"
+      ],
+      "capacite": "carre",
+      "source": "R:multiplication",
+      "explication": "{a} × {b} = {v}.",
+      "distracteurs": [
+        "addition",
+        "table-suivante",
+        "table-precedente"
+      ],
+      "provenance": {
+        "auteur": "SoccaQuiz (leian)",
+        "statut": "candidate",
+        "sources": [
+          {
+            "id": "cycle2",
+            "url": "https://www.education.gouv.fr/bo/2024/Hebdo41/MENE2415135A",
+            "usage": "verification_only",
+            "licence": "non-applicable"
+          },
+          {
+            "id": "cycle3",
+            "url": "https://www.education.gouv.fr/bo/2025/Hebdo16/MENE2504620A",
+            "usage": "verification_only",
+            "licence": "non-applicable"
+          }
+        ]
+      },
+      "licence": "CC-BY-NC-4.0"
+    },
+    {
+      "id": "maths-perimetre-rectangle",
+      "version": 2,
+      "matiere": "maths",
+      "notions": [
+        "perimetre-rectangle"
+      ],
+      "classes": [
+        {
+          "classe": "CM1",
+          "min": 2,
+          "max": 10,
+          "difficulte": "initiation",
+          "source": "cycle3"
+        },
+        {
+          "classe": "CM2",
+          "min": 2,
+          "max": 15,
+          "difficulte": "entrainement",
+          "source": "cycle3"
+        },
+        {
+          "classe": "6e",
+          "min": 2,
+          "max": 20,
+          "difficulte": "consolidation",
+          "source": "cycle3"
+        }
+      ],
+      "formats": [
+        "Q",
+        "N"
+      ],
+      "parametres": {
+        "min": {
+          "min": 2,
+          "max": 20
+        },
+        "max": {
+          "min": 2,
+          "max": 20
+        }
+      },
+      "preconditions": [
+        "min<=max"
+      ],
+      "capacite": "triangulaire",
+      "source": "sqge",
+      "explication": "P = 2 × ({b} + {a}) = {v} cm.",
+      "distracteurs": [
+        "demi-perimetre",
+        "aire",
+        "oubli-un-cote"
+      ],
+      "provenance": {
+        "auteur": "SoccaQuiz (leian)",
+        "statut": "candidate",
+        "sources": [
+          {
+            "id": "cycle2",
+            "url": "https://www.education.gouv.fr/bo/2024/Hebdo41/MENE2415135A",
+            "usage": "verification_only",
+            "licence": "non-applicable"
+          },
+          {
+            "id": "cycle3",
+            "url": "https://www.education.gouv.fr/bo/2025/Hebdo16/MENE2504620A",
+            "usage": "verification_only",
+            "licence": "non-applicable"
+          }
+        ]
+      },
+      "licence": "CC-BY-NC-4.0"
+    },
+    {
+      "id": "maths-aire-rectangle",
+      "version": 2,
+      "matiere": "maths",
+      "notions": [
+        "aire-rectangle"
+      ],
+      "classes": [
+        {
+          "classe": "CM1",
+          "min": 2,
+          "max": 10,
+          "difficulte": "initiation",
+          "source": "cycle3"
+        },
+        {
+          "classe": "CM2",
+          "min": 2,
+          "max": 15,
+          "difficulte": "entrainement",
+          "source": "cycle3"
+        },
+        {
+          "classe": "6e",
+          "min": 2,
+          "max": 20,
+          "difficulte": "consolidation",
+          "source": "cycle3"
+        }
+      ],
+      "formats": [
+        "Q",
+        "N"
+      ],
+      "parametres": {
+        "min": {
+          "min": 2,
+          "max": 20
+        },
+        "max": {
+          "min": 2,
+          "max": 20
+        }
+      },
+      "preconditions": [
+        "min<=max"
+      ],
+      "capacite": "triangulaire",
+      "source": "sqge",
+      "explication": "A = {b} × {a} = {v} cm².",
+      "distracteurs": [
+        "perimetre",
+        "demi-perimetre",
+        "cote-supplementaire"
+      ],
+      "provenance": {
+        "auteur": "SoccaQuiz (leian)",
+        "statut": "candidate",
+        "sources": [
+          {
+            "id": "cycle2",
+            "url": "https://www.education.gouv.fr/bo/2024/Hebdo41/MENE2415135A",
+            "usage": "verification_only",
+            "licence": "non-applicable"
+          },
+          {
+            "id": "cycle3",
+            "url": "https://www.education.gouv.fr/bo/2025/Hebdo16/MENE2504620A",
+            "usage": "verification_only",
+            "licence": "non-applicable"
+          }
+        ]
+      },
+      "licence": "CC-BY-NC-4.0"
+    },
+    {
+      "id": "maths-fraction-moitie",
+      "version": 2,
+      "matiere": "maths",
+      "notions": [
+        "moitie"
+      ],
+      "classes": [
+        {
+          "classe": "CE1",
+          "min": 2,
+          "max": 10,
+          "difficulte": "initiation",
+          "source": "cycle2"
+        },
+        {
+          "classe": "CE2",
+          "min": 2,
+          "max": 20,
+          "difficulte": "entrainement",
+          "source": "cycle2"
+        },
+        {
+          "classe": "CM1",
+          "min": 2,
+          "max": 30,
+          "difficulte": "consolidation",
+          "source": "cycle3"
+        },
+        {
+          "classe": "CM2",
+          "min": 2,
+          "max": 40,
+          "difficulte": "consolidation",
+          "source": "cycle3"
+        },
+        {
+          "classe": "6e",
+          "min": 2,
+          "max": 40,
+          "difficulte": "consolidation",
+          "source": "cycle3"
+        }
+      ],
+      "formats": [
+        "Q",
+        "N"
+      ],
+      "parametres": {
+        "min": {
+          "min": 2,
+          "max": 40
+        },
+        "max": {
+          "min": 2,
+          "max": 40
+        }
+      },
+      "preconditions": [
+        "min<=max",
+        "operande-pair"
+      ],
+      "capacite": "pairs",
+      "source": "sqge",
+      "explication": "{a} ÷ 2 = {v}.",
+      "distracteurs": [
+        "nombre-lui-meme",
+        "double",
+        "moitie-voisin-pair"
+      ],
+      "provenance": {
+        "auteur": "SoccaQuiz (leian)",
+        "statut": "candidate",
+        "sources": [
+          {
+            "id": "cycle2",
+            "url": "https://www.education.gouv.fr/bo/2024/Hebdo41/MENE2415135A",
+            "usage": "verification_only",
+            "licence": "non-applicable"
+          },
+          {
+            "id": "cycle3",
+            "url": "https://www.education.gouv.fr/bo/2025/Hebdo16/MENE2504620A",
+            "usage": "verification_only",
+            "licence": "non-applicable"
+          }
+        ]
+      },
+      "licence": "CC-BY-NC-4.0"
+    }
+  ]
+}
