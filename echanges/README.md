@@ -33,6 +33,9 @@ Nommage des lots : `SQLQ-NNN-vX.Y`, `SQGE-NNN-vX.Y` et `maths-c3-NNN-vX.Y` (le n
   (remplacer le nom du fichier ; liste du dossier : `https://github.com/leian/UNIVERSALQUIZ/tree/main/connaissances/sqlq`). Le connecteur GitHub de ChatGPT, s'il est branché sur ce dépôt, lit les mêmes fichiers.
 - **Déposer** : soit ChatGPT Codex (relié au dépôt, il crée la branche et la PR lui-même), soit Yan : GitHub → *Add file* → *Upload files* dans `echanges/sqlq/` → « Create a new branch » → *Propose changes* (PR).
 
+## Prompt par lot (décision de Yan, 7 déc. 2026)
+À chaque lot, Claude dépose dans sa PR `DEMANDE-<CHANTIER>-NNN.md` **et** `PROMPT-<CHANTIER>-NNN.md` (même dossier `connaissances/…`, d'après `connaissances/sqge/PROMPT-MODELE.md` : variables NNN, version vX.Y, lot précédent), puis donne à Yan une seule adresse raw à transmettre à ChatGPT, par ex. `https://raw.githubusercontent.com/leian/UNIVERSALQUIZ/main/connaissances/sqge/PROMPT-SQGE-008.md`. Le prompt général ci-dessous reste la référence de cadre.
+
 ## Prompt à coller dans ChatGPT
 ```
 Tu travailles avec Claude sur SoccaQuiz (dépôt public GitHub leian/UNIVERSALQUIZ). Toi : règles, recettes et corpus ; Claude : intégration et tests ; Yan : validation. Contraintes permanentes : aucun appel IA ni dépendance réseau dans le code livré, déterministe et local, observation seulement, aucune modification automatique des exercices, terme inconnu jamais jugé faux, licence CC BY-NC 4.0 (attribution SoccaQuiz, leian).
