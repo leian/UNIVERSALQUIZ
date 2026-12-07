@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "quiz": [
+    {
+      "id": "specialites-nicoises-test",
+      "titre": "Les spécialités niçoises",
+      "matiere": "autre",
+      "classes": [
+        "PS",
+        "CE2"
+      ],
+      "nb": 5,
+      "ajoute": "2026-01-01"
+    },
+    {
+      "id": "anglais-listen-and-repeat",
+      "titre": "Listen and repeat",
+      "matiere": "anglais",
+      "classes": [
+        "CE2",
+        "CM1"
+      ],
+      "nb": 15,
+      "ajoute": "2026-01-01"
+    }
+  ],
+  "retires": []
+}
