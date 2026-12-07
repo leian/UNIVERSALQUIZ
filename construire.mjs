@@ -89,13 +89,13 @@ console.log(`🔗 SQLQ-012 : référentiel SQKE embarqué (${ref12.faits.length}
 // SQGE (génération d'exercices sans IA) : INTÉGRATION INACTIVE, rien ne l'appelle (activation = validation distincte de Yan).
 // Moteur src/sqge.js + catalogue et schéma de connaissances/sqge/ (seule source), validés ici ; empreinte du référentiel sur ses octets
 const DSQGE = join(ICI, 'connaissances', 'sqge'), moteurSqge = lire(join(SRC, 'sqge.js'));
-const catSqge = JSON.parse(lire(join(DSQGE, 'modeles-006.json'))), schSqge = JSON.parse(lire(join(DSQGE, 'schema-modeles-006.json')));
+const catSqge = JSON.parse(lire(join(DSQGE, 'modeles-007.json'))), schSqge = JSON.parse(lire(join(DSQGE, 'schema-modeles-007.json')));
 const esc2 = o => JSON.stringify(o).replace(/\//g, '\\/');   // « / » échappé : jamais « // » dans Code.gs
 const empreinteSqge = createHash('sha256').update(readFileSync(join(ICI, 'docs', 'connaissances', 'referentiel.json'))).digest('hex');
 for (const m of ['/*__SQGE_CATALOGUE__*/null', '/*__SQGE_SCHEMA__*/null', '/*__SQGE_REFERENTIEL__*/null']) if (!moteurSqge.includes(m)) erreur('sqge.js : marqueur ' + m + ' introuvable.');
 const codeSqge = moteurSqge.replace('/*__SQGE_CATALOGUE__*/null', () => esc2(catSqge)).replace('/*__SQGE_SCHEMA__*/null', () => esc2(schSqge))
   .replace('/*__SQGE_REFERENTIEL__*/null', () => `'${empreinteSqge}'`);
-if (!new Function(codeSqge + '\nreturn sqgeValideCatalogue_(SQGE_CATALOGUE_);')()) erreur('SQGE : connaissances/sqge/modeles-006.json refusé par son schéma ou ses invariants.');
+if (!new Function(codeSqge + '\nreturn sqgeValideCatalogue_(SQGE_CATALOGUE_);')()) erreur('SQGE : connaissances/sqge/modeles-007.json refusé par son schéma ou ses invariants.');
 code = remplacer(code, '/*__SQGE__*/', () => codeSqge, 'Code.gs');
 writeFileSync(join(BUILD, 'Code.gs'), code);
 writeFileSync(join(BUILD, 'appsscript.json'), lire(join(SRC, 'appsscript.json')));

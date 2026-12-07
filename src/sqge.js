@@ -1,8 +1,8 @@
 /* ===================== SQGE — génération d'exercices sans IA (INTÉGRATION INACTIVE) =====================
    Source unique : src/sqge.js, recopié par construire.mjs dans build/Code.gs (à la place de SQGE_ICI), avec le catalogue
-   connaissances/sqge/modeles-006.json et le schéma schema-modeles-006.json validés à la construction (une seule source
+   connaissances/sqge/modeles-007.json et le schéma schema-modeles-007.json validés à la construction (une seule source
    des données) et l'empreinte SHA-256 du référentiel SQKE (octets de docs/connaissances/referentiel.json).
-   Repris du prototype du lot SQGE-006 v0.6 (ChatGPT), recette de Claude tests/sqge/recette-006.mjs.
+   Repris du prototype du lot SQGE-007 v0.7 (ChatGPT), recette de Claude tests/sqge/recette-007.mjs.
    Déterministe (graine explicite, ni Math.random ni Date), local, sans IA ni réseau, sans rien écrire.
    Les calculs « R:… » viennent d'exerciceR_ (bloc R du moteur, seule source) ; rien n'est recalculé ici.
    INACTIF : aucune page, aucune action api… ni aucun chemin de production n’appelle sqgeGenerer_ : tests/test-sqge.mjs le vérifie.
@@ -28,7 +28,7 @@ function sqgeValideCatalogue_(c) {
   if (!SQGE_CATALOGUE_ || !SQGE_SCHEMA_ || !sqgeValideSchema_(c, SQGE_SCHEMA_) || new Set(c.modeles.map(m => m.id)).size !== c.modeles.length) return false;
   return c.modeles.every(m => {
     const o = SQGE_CATALOGUE_.modeles.find(x => x.id === m.id);
-    return !!o && m.distracteurs.length === sqgeLeurres_(m.id, 12, 2, 6).length && ['version', 'matiere', 'notions', 'formats', 'parametres', 'preconditions', 'capacite', 'source', 'explication', 'distracteurs', 'provenance', 'licence']
+    return !!o && sqgeCardinalite_(m) && ['version', 'matiere', 'notions', 'formats', 'parametres', 'preconditions', 'capacite', 'source', 'explication', 'distracteurs', 'provenance', 'licence']
       .every(k => JSON.stringify(m[k]) === JSON.stringify(o[k]))
       && new Set(m.classes.map(x => x.classe)).size === m.classes.length
       && m.classes.every(x => x.min <= x.max && x.min >= m.parametres.min.min && x.max <= m.parametres.max.max && x.source === (x.classe.indexOf('CE') === 0 ? 'cycle2' : 'cycle3'));
@@ -38,6 +38,17 @@ function sqgeMix_(x) { x = (x + 0x9e3779b9) >>> 0; x = Math.imul(x ^ (x >>> 16),
 function sqgeRng_(seed) {
   let s = sqgeMix_(seed);
   return n => { s = (s + 0x6d2b79f5) >>> 0; let t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return Math.floor(((t ^ (t >>> 14)) >>> 0) * n / 4294967296); };
+}
+// Deux coefficients sur dix conservent une conversion mm vers cm non multiple de 100.
+// Les deux résidus tournent dans 1..9 : jamais 0, donc aucune collision avec les multiples de 100.
+// Les trois autres sens et les couples (coefficient, direction) restent inchangés.
+function sqgeMmPetit_(a) {
+  const d = Math.floor((a - 1) / 10), r = a % 10;
+  return r === 1 + (2 * d) % 9 || r === 1 + (2 * d + 1) % 9;
+}
+function sqgeConversionDepart_(a, b) {
+  if (b === 3) return a * (sqgeMmPetit_(a) ? 10 : 100);
+  return b === 1 ? a * 100 : a;
 }
 // gabarits des modèles « sqge » (pas de calcul R équivalent) : formulation et explication validées dans le catalogue
 function sqgeGabarit_(id, a, b) {
@@ -50,7 +61,7 @@ function sqgeGabarit_(id, a, b) {
   }
   if (id === 'maths-conversion-longueur') {
     const u = ['m', 'cm', 'cm', 'mm'][b], c = ['cm', 'm', 'mm', 'cm'][b], k = [100, 100, 10, 10][b];
-    const x = b % 2 ? a * k : a, v = b % 2 ? a : a * k;
+    const x = sqgeConversionDepart_(a, b), v = b % 2 ? x / k : x * k;
     return { type: 'nombre', q: 'Convertis ' + x + ' ' + u + ' en ' + c + '.', a: v, tol: 0, unit: c, exp: x + ' ' + u + ' = ' + v + ' ' + c + '.' };
   }
   return null;
@@ -73,7 +84,7 @@ function sqgeLeurres_(id, a, b, v) {
     return [voisin, v + 1, v - 1, v <= 7 ? v + 2 : v - 2, haut && bas ? Number(s[s.length - b]) : null];
   } else if (id === 'maths-conversion-longueur') {
     const k = b < 2 ? 100 : 10, autre = k === 100 ? 10 : 100;
-    const x = b % 2 ? a * k : a;
+    const x = sqgeConversionDepart_(a, b);
     return [x, b % 2 ? x / autre : x * autre, v + 1, v - 1, v + 2];
   } else return [];
   return r.concat([v + 1, v - 1, v + 2]);
@@ -83,7 +94,7 @@ function sqgeLeurres_(id, a, b, v) {
 // Nombres visibles et trois confusions d'ordre de grandeur : exceptions au plafond ; chiffre toujours 0..9.
 function sqgeVisibles_(id, a, b) {
   if (id === 'maths-division') return [a * b, a];
-  if (id === 'maths-conversion-longueur') return [b % 2 ? a * (b < 2 ? 100 : 10) : a];
+  if (id === 'maths-conversion-longueur') return [sqgeConversionDepart_(a, b)];
   if (id === 'maths-chiffre' || id === 'maths-double' || id === 'maths-fraction-moitie') return [a];
   return [a, b];
 }
@@ -91,6 +102,12 @@ function sqgeStructurelle_(regle) {
   return ['voisin-plus-un', 'voisin-moins-un', 'voisin-plus-deux', 'addition-voisine',
     'soustraction-voisine', 'quotient-voisin-superieur', 'quotient-voisin-inferieur',
     'chiffre-plus-un', 'chiffre-moins-un', 'chiffre-deux-ecarts', 'moitie-voisin-pair'].indexOf(regle) < 0;
+}
+// Plusieurs valeurs et paramètres par modèle, dont limites, chiffre à quatre rangs
+// et les quatre sens de conversion. Les sorties nulles éventuelles comptent comme cases.
+function sqgeCardinalite_(m) {
+  return [[2, 0, 0], [10, 1, 1], [12, 2, 6], [99, 3, 9], [120, 12, 50], [9999, 3, 999]]
+    .every(([a, b, v]) => sqgeLeurres_(m.id, a, b, v).length === m.distracteurs.length);
 }
 function sqgeOrdreGrandeur_(regle) {
   return ['facteur-errone', 'multiplication-au-lieu-addition', 'addition-au-lieu-soustraction'].indexOf(regle) >= 0;
