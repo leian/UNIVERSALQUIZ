@@ -20,6 +20,10 @@ Complète `CLAUDE.md` (architecture et conventions détaillées). Ici : l'état,
 - Mesures : 0 faux positif sur les corpus, la bibliothèque et les sondes SQKE ; 22 ms pour 100 questions (test standard, lot 012).
 - **Lot 012** (rapprochement SQKE, 156 règles) : référentiel SQKE copié dans `Code.gs` par `construire.mjs` (choix de Yan, 6 déc. 2026 ; schéma, licence, attribution vérifiés, SHA-256 dans `SQLQ_REF_EMPREINTE12_`) ; sqk-001 à 003 sur 62 faits ; à chaque lot SQKE : reconstruire, `test-sqlq.mjs`, republier le relais.
 
+### SQGE — génération d'exercices sans IA (7 déc. 2026, phase 0, rien en production)
+- Lot SQGE-001 v0.1 de ChatGPT (PR #49 : contrat v0.1, 4 modèles Q/N, 44 tests) rangé dans `connaissances/sqge/` ; recette `tests/sqge/recette-001.mjs` (hors `tests/test.mjs`) : 44/44, 320/320 à l'oracle, 932 domaines sans refus, vrai parseur 10/10, SQLQ seulement typ-006, SQKE 0 signalement ; défaut : PRNG peu varié sur graines voisines. Retour et demande : `RETOUR-CLAUDE-SQGE-001.md`, `DEMANDE-SQGE-002.md`.
+- Principe : `exerciceR_` (bloc R du moteur) reste la seule source des calculs ; SQGE y passe un `hasard` à graine. **Architecture choisie par Yan (7 déc. 2026) : module `src/sqge.js` séparé qui réutilise `exerciceR_`** (codé seulement après validation des modèles, activation séparée).
+
 - **Échanges ChatGPT ↔ Claude** (6 déc. 2026, idée de Yan) : lots déposés décompressés dans `echanges/sqlq/<lot>/` ou `echanges/sqke/<lot>/` sur une branche + PR, validée par Yan ; retours et demandes de Claude toujours dans `connaissances/sqlq/` et `connaissances/passation/`. Mode d'emploi : `echanges/README.md`.
 
 ### Schémas illustrés (`docs/illustrations/`)
@@ -32,6 +36,7 @@ Complète `CLAUDE.md` (architecture et conventions détaillées). Ici : l'état,
 - Contraintes permanentes : aucun appel IA, clé ou abonnement de plus ; déterministe et local ; rien publié sans accord de Yan.
 
 ## En attente / à trancher
+- SQGE : contrat v0.1 comme base, formulation des calculs (celle de R recommandée). Prochain : lot SQGE-002.
 - SQLQ : **affichage des constats** au parent (oui / non / comment) ; sort de **typ-006** (bruyant, environ 13 % des questions).
 - SQLQ lot 005 (dictionnaire sémantique, 12 règles sem-*) : validé et fusionné (PR #25). Lot 006 v1.0 fusionné (PR #26), remplacé par la v1.1 (22 règles dis-*, PR #28 fusionnée) ; à trancher encore : distracteurs proposés depuis les confusions SQKE (étude dans RETOUR-CLAUDE-SQLQ-006.md). Lot 007 (explications, 10 règles exp-*) validé, PR #30. Lot 008 (S et N, exp-010 v2 sciences) validé, PR #33. Lot 009 (16 règles G, A, C, O, X) fusionné (PR #37) ; adaptateur étendu (trous, paires, categories, ordre, mots ; règles 009 seules sur ces formats, compteur `partielles`) fusionné (PR #38). Format exact des lignes de corpus dans le prompt de `echanges/README.md`. Lot 010 (9 règles Z, E, P) fusionné (PR #41, 151 règles) ; adaptateur étendu (legendes, zone + zonesSchema, phrase + langue ; règles 010 seules) en PR à valider. Tous les formats avec du texte sont désormais examinés (L, K hors périmètre définitif). Lot 011 (zon-003, leg-005, ora-001 v2 FR/EN/DE/ES/IT ; 153 règles) validé tel quel par Yan (PR #45, 6 déc. 2026) : zon-003 / leg-005 sur tout schéma, catalogue compris. Lot 012 intégré (PR à valider). Prochain : DEMANDE-SQLQ-013 (couverture SQKE élargie).
 - SQKE : politique `fraction` du contrat v1.1 (accepter 1/2 pour 0,5 ?) non tranchée.
