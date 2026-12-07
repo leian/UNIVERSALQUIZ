@@ -806,6 +806,9 @@ try {
   ok(ratee && rattrape && !depasse, 'question ratée : elle revient plus loin, annoncée « Reprise (hors score) », sans changer le total du compteur — ' + JSON.stringify({ ratee, total0, depasse }));
   const dur = await page.evaluate(() => [MoteurQuiz.comparer(['60 min'], '60 minutes'), MoteurQuiz.comparer(['12 mois'], '12 mois'), MoteurQuiz.comparer(['7 j'], '7 jours'), MoteurQuiz.comparer(['60 min'], '60 s')]);
   ok(JSON.stringify(dur) === '[1,1,1,0]', 'moteur : durées écrites en toutes lettres acceptées (60 minutes = 60 min, 7 jours = 7 j, mois), autre unité refusée — ' + JSON.stringify(dur));
+  const cm2 = await page.evaluate(() => { const c = (v, u) => MoteurQuiz.comparer(['160'], v, { type: 'nombre', a: 160, unit: u });
+    return [c('160 cm²', 'cm²'), c('160 cm2', 'cm²'), c('160', 'cm²'), c('160 cm', 'cm²'), c('160 m²', 'cm²'), c('160 cm³', 'cm³'), c('160 cm²', 'cm³'), c('160 cm', 'cm'), c('160 m', 'cm'), c('160 cm²', 'cm'), c('160 jours', 'j'), c('160 h', 'j')]; });
+  ok(JSON.stringify(cm2) === '[1,1,1,0,0,1,0,1,0,0,1,0]', 'moteur : unité à exposant acceptée (160 cm² pour une réponse en cm², cm³), autre unité refusée, cm / jours inchangés — ' + JSON.stringify(cm2));
   await page.evaluate(() => document.documentElement.removeAttribute('data-theme'));
   await page.goto(BASE + '/exec?page=ajouter');
   const suspDR = await page.evaluate(() => window.__suspects('T|Les spécialités niçoises|x|autre|🍽️|👨‍🍳\nS|Quel légume donne son nom au gratin de courge ?|Courge|x\nS|Traduis Lou mesclun en français.|Mesclun|x\nV|La trucha figure parmi les spécialités.|V|x\nG|Le vent [soufflera] les feuilles. (souffler, futur)|x\nQ|Quel est le pluriel de « cheval » ?|chevaux|chevals|chevaus|x').map(x => x.i));

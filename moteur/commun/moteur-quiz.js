@@ -153,10 +153,12 @@
     };
   }
   // 1 = juste ; 2 = juste à un accent ou une apostrophe près (compté faux, avec un message) ; 0 = faux
+  // unité attendue (q.unit) ramenée comme celle tapée par nombre() : « cm² » → « cm2 », « jours » → « j »
+  const uniteCanon = u => { const f = forme(u).replace(/²/g, '2').replace(/³/g, '3'); return UNITE_CANON[f] || f; };
   function egal(a, v, R) {
     if (!forme(a)) { const b = x => String(x ?? '').replace(/[’‘ʼ]/g, "'").replace(/\s+/g, '').toLowerCase(); return b(a) && b(a) === b(v) ? 1 : 0; }
     const na = nombre(a), nv = nombre(v);
-    if (na && nv) return Math.abs(na.v - nv.v) < 1e-9 && (nv.u === na.u || !nv.u || (!na.u && (!R.unit || nv.u === (UNITE_CANON[forme(R.unit)] || forme(R.unit))))) ? 1 : 0;
+    if (na && nv) return Math.abs(na.v - nv.v) < 1e-9 && (nv.u === na.u || !nv.u || (!na.u && (!R.unit || nv.u === uniteCanon(R.unit)))) ? 1 : 0;
     const N = R.strict ? STRICT : {}, sa = x => sansArticle(x, R.angl);
     const paires = [[a, v]];
     // l'article est facultatif, sauf si la réponse est un article ou si un mauvais choix ne diffère que par l'article
