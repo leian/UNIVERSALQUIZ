@@ -52,6 +52,7 @@ Conséquence : **le calcul R est déjà mutualisable** sans le réécrire — il
 5. Sortie : ajouter `graine` et `instantane: {catalogue, referentiel: sha256}` ; formulation unique alignée sur R pour la multiplication.
 6. Classes et difficultés : à proposer par ChatGPT avec sources (BO cycles 2-3, licences acceptées), validées par Yan ; jusque-là, aucune promesse de niveau.
 
-## 7. À trancher par Yan
-1. Contrat SQGE v0.1 comme base de travail (oui / à revoir).
-2. Formulation des calculs : celle de R (« Calcule : 3 × 7 ») ou « Combien vaut 3 × 7 ? » partout (changer R change la clé des questions déjà jouées : déconseillé).
+## 7. Décisions de Yan (7 déc. 2026)
+1. Architecture : module SQGE séparé (`src/sqge.js`) qui réutilise `exerciceR_`.
+2. Contrat SQGE v0.1 **gardé comme base** (la v0.2 n'y ajoute que les points de la demande 002).
+3. Formulation des calculs : **celle de R** (« Calcule : 3 × 7 »), pour ne pas dédoubler les clés de questions ni perdre l'historique. Les règles SQKE de SQLQ (`sqkQuestionCle12_`) ne reconnaissent pas encore « Calcule : … » avec deux-points (ni « Combien vaut… ? ») : à ajouter dans un lot SQLQ.

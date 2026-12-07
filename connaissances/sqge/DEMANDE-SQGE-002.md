@@ -2,13 +2,18 @@
 
 Même cadre que SQGE-001 : génération sans IA, déterministe, locale, aucune dépendance réseau ni stockage, aucune modification automatique des exercices, notion inconnue = `non_couvert`, CC BY-NC 4.0 (attribution SoccaQuiz, leian). **Rien n'est intégré ni activé avant validation de Yan.**
 
+## Décisions de Yan (7 déc. 2026)
+- Contrat v0.1 **gardé comme base** : la v0.2 ne fait qu'ajouter les points ci-dessous.
+- Architecture : module séparé `src/sqge.js` qui réutilise `exerciceR_` (aucun second calcul).
+- Formulation des calculs : **celle de R**, « Calcule : 3 × 7 » (jamais « Combien vaut… ? »).
+
 ## À lire d'abord
 - `connaissances/sqge/RETOUR-CLAUDE-SQGE-001.md` (recette, inventaire D/R, adaptations).
 - `connaissances/sqge/CONTRAT-SQGE-v0.1.md`, `prototype-001.mjs`, `tests-001.json`.
 - Bloc `/*R-DEBUT*/ … /*R-FIN*/` de `moteur/commun/moteur-quiz.js` (`exerciceR_`, seule source du calcul R) et `EXERCICES_R_` / `RG_` de `src/Code.gs`.
 
 ## Objet
-1. **PRNG** : mélanger la graine avant le premier tirage (splitmix32 ou mulberry32, à documenter). Critère : graines 0 à 99 → au moins 90 premières questions différentes sur `maths-multiplication` (aujourd'hui 4). Régénérer toutes les lignes attendues.
+1. **Graines voisines (prioritaire)** — PRNG : mélanger la graine avant le premier tirage (splitmix32 ou mulberry32, à documenter). Critère : graines 0 à 99 → au moins 90 premières questions différentes sur `maths-multiplication` (aujourd'hui 4). Régénérer toutes les lignes attendues.
 2. **Pas de second calcul** : un modèle qui recoupe un type R (multiplication aujourd'hui) **déclare sa source** (`"source": "R:multiplication"`) et sa formulation est **celle de R** (« Calcule : a × b ») ; le prototype l'imite pour la recette, Claude branchera `exerciceR_` avec un `hasard(a, b)` à graine. Pour les nouveaux calculs (périmètre, aire, moitié), écrire le gabarit au format de retour de `exerciceR_` (`{type:'nombre'|'qcm', q, a, tol?, opts?, exp}`) afin qu'ils puissent devenir des types R.
 3. **Catalogue versionné** `modeles-002.json` + `schema-modeles-002.json` : `id`, `version`, `matiere`, `notions` (identifiants fermés), `classes` (proposées, avec source), `formats`, `parametres` (bornes min/max par paramètre), `preconditions`, `capacite` (taille du domaine ou formule), `source` (`R:<type>` ou `sqge`), `explication` (gabarit), `distracteurs` (règles nommées, ex. `demi-perimetre`, `operation-voisine`), `provenance`, `licence`. Champs inconnus refusés.
 4. **Sortie** : ajouter `graine` à chaque exercice et `instantane: {catalogue: "<version>", referentiel: "<sha256 de docs/connaissances/referentiel.json>"}` à la réponse.
