@@ -19,6 +19,7 @@ Nommage des lots : `SQLQ-NNN-vX.Y`, `SQGE-NNN-vX.Y` et `maths-c3-NNN-vX.Y` (le n
 ## SQGE — génération d'exercices sans IA (lancé par Yan le 7 déc. 2026)
 - ChatGPT dépose `echanges/sqge/SQGE-NNN-vX.Y/` : contrat (`CONTRAT-SQGE-vX.Y.md`), prototype, catalogue de modèles, tests, oracle séparé, `A-REPRENDRE.md`. Branche `lot/SQGE-NNN-vX.Y`.
 - Claude range le lot dans `connaissances/sqge/` (suffixe `-NNN`), rejoue les tests, la recette (`tests/sqge/recette-NNN.mjs` : oracle indépendant, tous les domaines, graines voisines, vrai parseur, SQLQ, référentiel SQKE), puis écrit `RETOUR-CLAUDE-SQGE-NNN.md` et `DEMANDE-SQGE-NNN.md`.
+- Depuis le lot 003, le générateur est intégré (inactif) dans `src/sqge.js` : les lots suivants livrent une version modifiée de ce fichier (`sqge-NNN.js`, mêmes marqueurs) et non plus un prototype autonome.
 - Règles propres : aucun `Math.random` ni horloge dans un générateur SQGE (graine explicite) ; un calcul qui existe déjà en R n'est jamais recodé (`exerciceR_` est la seule source) ; un prototype n'est jamais publié ; intégration et activation sont deux validations distinctes de Yan.
 
 ## Schémas illustrés (décision de Yan, 6 déc. 2026)

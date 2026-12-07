@@ -86,6 +86,17 @@ if (!moteurSqlq.includes('/*__SQLQ_REF12__*/null')) erreur('sqlq.js : marqueur /
 code = remplacer(code, '/*__SQLQ__*/', () => moteurSqlq.replace('/*__SQLQ_REGLES__*/[]', () => jsonSqlq).replace('/*__SQLQ_REF12__*/null', () => jsonRef12)
   .replace("var SQLQ_REF_EMPREINTE12_ = null;", () => `var SQLQ_REF_EMPREINTE12_ = '${empreinteRef12}';`), 'Code.gs');
 console.log(`🔗 SQLQ-012 : référentiel SQKE embarqué (${ref12.faits.length} faits, ${Buffer.byteLength(jsonRef12)} octets, sha256 ${empreinteRef12.slice(0, 12)}…)`);
+// SQGE (génération d'exercices sans IA) : INTÉGRATION INACTIVE, rien ne l'appelle (activation = validation distincte de Yan).
+// Moteur src/sqge.js + catalogue et schéma de connaissances/sqge/ (seule source), validés ici ; empreinte du référentiel sur ses octets
+const DSQGE = join(ICI, 'connaissances', 'sqge'), moteurSqge = lire(join(SRC, 'sqge.js'));
+const catSqge = JSON.parse(lire(join(DSQGE, 'modeles-003.json'))), schSqge = JSON.parse(lire(join(DSQGE, 'schema-modeles-003.json')));
+const esc2 = o => JSON.stringify(o).replace(/\//g, '\\/');   // « / » échappé : jamais « // » dans Code.gs
+const empreinteSqge = createHash('sha256').update(readFileSync(join(ICI, 'docs', 'connaissances', 'referentiel.json'))).digest('hex');
+for (const m of ['/*__SQGE_CATALOGUE__*/null', '/*__SQGE_SCHEMA__*/null', '/*__SQGE_REFERENTIEL__*/null']) if (!moteurSqge.includes(m)) erreur('sqge.js : marqueur ' + m + ' introuvable.');
+const codeSqge = moteurSqge.replace('/*__SQGE_CATALOGUE__*/null', () => esc2(catSqge)).replace('/*__SQGE_SCHEMA__*/null', () => esc2(schSqge))
+  .replace('/*__SQGE_REFERENTIEL__*/null', () => `'${empreinteSqge}'`);
+if (!new Function(codeSqge + '\nreturn sqgeValideCatalogue_(SQGE_CATALOGUE_);')()) erreur('SQGE : connaissances/sqge/modeles-003.json refusé par son schéma ou ses invariants.');
+code = remplacer(code, '/*__SQGE__*/', () => codeSqge, 'Code.gs');
 writeFileSync(join(BUILD, 'Code.gs'), code);
 writeFileSync(join(BUILD, 'appsscript.json'), lire(join(SRC, 'appsscript.json')));
 writeFileSync(join(BUILD, 'lib', 'pont.html'), entourer(verifierInline(lire(join(SRC, 'pont.html')), 'pont.html'), 'pont.js'));
