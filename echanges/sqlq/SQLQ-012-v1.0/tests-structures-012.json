@@ -1,0 +1,1383 @@
+[
+  {
+    "id": "sqk-001-012-001",
+    "question": {
+      "type": "Q",
+      "question": "Combien font 10 × 10 ?",
+      "answer": "100",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "100",
+        "30",
+        "40"
+      ],
+      "numeric": true,
+      "form": "value"
+    },
+    "expected": [
+      "sqk-001"
+    ]
+  },
+  {
+    "id": "sqk-001-012-002",
+    "question": {
+      "type": "Q",
+      "question": "Que vaut 100 ÷ 4 ?",
+      "answer": "25",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "25",
+        "30",
+        "40"
+      ],
+      "numeric": true,
+      "form": "value"
+    },
+    "expected": [
+      "sqk-001"
+    ]
+  },
+  {
+    "id": "sqk-001-012-003",
+    "question": {
+      "type": "Q",
+      "question": "Quel est le double de 15 ?",
+      "answer": "30",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "30",
+        "31",
+        "32"
+      ],
+      "numeric": true,
+      "form": "value"
+    },
+    "expected": [
+      "sqk-001"
+    ]
+  },
+  {
+    "id": "sqk-001-012-004",
+    "question": {
+      "type": "Q",
+      "question": "Combien de degrés mesure un angle plein ?",
+      "answer": "360°",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "360°",
+        "270°",
+        "45°"
+      ],
+      "numeric": true,
+      "form": "value"
+    },
+    "expected": [
+      "sqk-001"
+    ]
+  },
+  {
+    "id": "sqk-001-012-005",
+    "question": {
+      "type": "Q",
+      "question": "Calcule 1 000 ÷ 10.",
+      "answer": "100",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "100",
+        "200",
+        "300"
+      ],
+      "numeric": true,
+      "form": "value"
+    },
+    "expected": [
+      "sqk-001"
+    ]
+  },
+  {
+    "id": "sqk-001-012-006",
+    "question": {
+      "type": "Q",
+      "question": "Que vaut 7 × 6 ?",
+      "answer": "42",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "42",
+        "30",
+        "40"
+      ],
+      "numeric": true,
+      "form": "value"
+    },
+    "expected": [
+      "sqk-001"
+    ]
+  },
+  {
+    "id": "sqk-001-012-007",
+    "question": {
+      "type": "Q",
+      "question": "Combien font 10 × 10 ?",
+      "answer": "100",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "100",
+        "20",
+        "30"
+      ],
+      "numeric": true,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "sqk-001-012-008",
+    "question": {
+      "type": "Q",
+      "question": "Combien font 10 × 10 ?",
+      "answer": "20",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "20",
+        "100",
+        "30"
+      ],
+      "numeric": true,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "sqk-001-012-009",
+    "question": {
+      "type": "Q",
+      "question": "Combien font 10 × 10 ?",
+      "answer": "100 cm",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "100 cm",
+        "30 cm",
+        "40 cm"
+      ],
+      "numeric": true,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "sqk-001-012-010",
+    "question": {
+      "type": "Q",
+      "question": "Combien ne font pas 10 × 10 ?",
+      "answer": "100",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "100",
+        "30",
+        "40"
+      ],
+      "numeric": true,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "sqk-001-012-011",
+    "question": {
+      "type": "Q",
+      "question": "Combien font 10 × 10 ou 25 × 4 ?",
+      "answer": "100",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "100",
+        "30",
+        "40"
+      ],
+      "numeric": true,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "sqk-001-012-012",
+    "question": {
+      "type": "Q",
+      "question": "Combien font 10 × 10 ?",
+      "answer": "100",
+      "explanation": "x",
+      "matiere": "anglais",
+      "declaree": "anglais",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "100",
+        "30",
+        "40"
+      ],
+      "numeric": true,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "sqk-001-012-013",
+    "question": {
+      "type": "Q",
+      "question": "Combien font 11 × 13 ?",
+      "answer": "143",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "143",
+        "140",
+        "150"
+      ],
+      "numeric": true,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "sqk-001-012-014",
+    "question": {
+      "type": "Q",
+      "question": "Combien font 10 × 10 ?",
+      "answer": "100",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "100",
+        "100,0",
+        "40"
+      ],
+      "numeric": true,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "sqk-001-012-015",
+    "question": {
+      "type": "Q",
+      "question": "Combien font 10 × 10 ?",
+      "answer": "100",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "100",
+        "inconnu",
+        "40"
+      ],
+      "numeric": true,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "sqk-001-012-016",
+    "question": {
+      "type": "Q",
+      "question": "Que vaut 3,5 × 10 ?",
+      "answer": "35",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "35",
+        "3,50",
+        "36"
+      ],
+      "numeric": true,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "sqk-001-012-017",
+    "question": {
+      "type": "Q",
+      "question": "Combien font 10 × 10 en écriture décimale ?",
+      "answer": "100",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "100",
+        "30",
+        "40"
+      ],
+      "numeric": true,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "sqk-001-012-018",
+    "question": {
+      "type": "Q",
+      "question": "Combien font 10 × 10 ?",
+      "answer": "100",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": true,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "100",
+        "30",
+        "40"
+      ],
+      "numeric": true,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "sqk-001-012-019",
+    "question": {
+      "type": "Q",
+      "question": "Combien font 10 × 10 ?",
+      "answer": "100",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "allemand",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "100",
+        "30",
+        "40"
+      ],
+      "numeric": true,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "sqk-001-012-020",
+    "question": {
+      "type": "Q",
+      "question": "Combien font −4 + 6 ?",
+      "answer": "2",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "2",
+        "3",
+        "4"
+      ],
+      "numeric": true,
+      "form": "value"
+    },
+    "expected": [
+      "sqk-001"
+    ]
+  },
+  {
+    "id": "sqk-001-012-021",
+    "question": {
+      "type": "Q",
+      "question": "Combien font 6 + −4 ?",
+      "answer": "2",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "2",
+        "3",
+        "4"
+      ],
+      "numeric": true,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "sqk-002-012-022",
+    "question": {
+      "type": "Q",
+      "question": "Combien font 10 × 10 ?",
+      "answer": "100",
+      "explanation": "On obtient 20.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "100",
+        "20",
+        "30"
+      ],
+      "numeric": true,
+      "form": "value"
+    },
+    "expected": [
+      "sqk-002"
+    ]
+  },
+  {
+    "id": "sqk-002-012-023",
+    "question": {
+      "type": "Q",
+      "question": "Combien font 10 × 10 ?",
+      "answer": "100",
+      "explanation": "Le résultat est 20.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "100",
+        "20",
+        "30"
+      ],
+      "numeric": true,
+      "form": "value"
+    },
+    "expected": [
+      "sqk-002"
+    ]
+  },
+  {
+    "id": "sqk-002-012-024",
+    "question": {
+      "type": "Q",
+      "question": "Combien font 10 × 10 ?",
+      "answer": "100",
+      "explanation": "Résultat : 20.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "100",
+        "20",
+        "30"
+      ],
+      "numeric": true,
+      "form": "value"
+    },
+    "expected": [
+      "sqk-002"
+    ]
+  },
+  {
+    "id": "sqk-002-012-025",
+    "question": {
+      "type": "S",
+      "question": "Quel est le double de 15 ?",
+      "answer": "30",
+      "explanation": "On obtient 17.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "30"
+      ]
+    },
+    "expected": [
+      "sqk-002"
+    ]
+  },
+  {
+    "id": "sqk-002-012-026",
+    "question": {
+      "type": "N",
+      "question": "Combien de degrés mesure un angle plein ?",
+      "answer": "360",
+      "explanation": "On obtient 180°.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "numeric": true,
+      "form": "value",
+      "tolerance": "0",
+      "unit": "°"
+    },
+    "expected": [
+      "sqk-002"
+    ]
+  },
+  {
+    "id": "sqk-002-012-027",
+    "question": {
+      "type": "N",
+      "question": "Combien font 10 × 10 ?",
+      "answer": "100",
+      "explanation": "Le résultat est 20.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "numeric": true,
+      "form": "value",
+      "tolerance": "0"
+    },
+    "expected": [
+      "sqk-002"
+    ]
+  },
+  {
+    "id": "sqk-002-012-028",
+    "question": {
+      "type": "Q",
+      "question": "Combien font 10 × 10 ?",
+      "answer": "100",
+      "explanation": "On obtient 99.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "100",
+        "20",
+        "30"
+      ],
+      "numeric": true,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "sqk-002-012-029",
+    "question": {
+      "type": "Q",
+      "question": "Combien font 10 × 10 ?",
+      "answer": "100",
+      "explanation": "On n’obtient pas 20.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "100",
+        "20",
+        "30"
+      ],
+      "numeric": true,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "sqk-002-012-030",
+    "question": {
+      "type": "Q",
+      "question": "Combien font 10 × 10 ?",
+      "answer": "100",
+      "explanation": "On obtient 20 cm.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "100",
+        "20",
+        "30"
+      ],
+      "numeric": true,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "sqk-002-012-031",
+    "question": {
+      "type": "Q",
+      "question": "Combien font 10 × 10 ?",
+      "answer": "100",
+      "explanation": "On obtient 20, puis 100.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "100",
+        "20",
+        "30"
+      ],
+      "numeric": true,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "sqk-002-012-032",
+    "question": {
+      "type": "Q",
+      "question": "Combien font 10 × 10 ?",
+      "answer": "20",
+      "explanation": "On obtient 20.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "20",
+        "100",
+        "30"
+      ],
+      "numeric": true,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "sqk-002-012-033",
+    "question": {
+      "type": "Q",
+      "question": "Combien font 10 × 10 ou 25 × 4 ?",
+      "answer": "100",
+      "explanation": "On obtient 20.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "100",
+        "20",
+        "30"
+      ],
+      "numeric": true,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "sqk-002-012-034",
+    "question": {
+      "type": "Q",
+      "question": "Combien font 10 × 10 ?",
+      "answer": "100",
+      "explanation": "On obtient 20.",
+      "matiere": "anglais",
+      "declaree": "anglais",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "100",
+        "20",
+        "30"
+      ],
+      "numeric": true,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "sqk-002-012-035",
+    "question": {
+      "type": "S",
+      "question": "Quel est le double de 15 ?",
+      "answer": "30",
+      "explanation": "On obtient 17.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "30",
+        "17"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "sqk-002-012-036",
+    "question": {
+      "type": "N",
+      "question": "Combien font 10 × 10 ?",
+      "answer": "100",
+      "explanation": "On obtient 20.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "numeric": true,
+      "form": "value",
+      "tolerance": "80"
+    },
+    "expected": []
+  },
+  {
+    "id": "sqk-002-012-037",
+    "question": {
+      "type": "N",
+      "question": "Combien de degrés mesure un angle plein ?",
+      "answer": "360",
+      "explanation": "On obtient 180°.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "numeric": true,
+      "form": "value",
+      "tolerance": "0",
+      "unit": "cm"
+    },
+    "expected": []
+  },
+  {
+    "id": "sqk-002-012-038",
+    "question": {
+      "type": "Q",
+      "question": "Combien font 10 × 10 ?",
+      "answer": "100",
+      "explanation": "On obtient 100.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "100",
+        "20",
+        "30"
+      ],
+      "numeric": true,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "sqk-002-012-039",
+    "question": {
+      "type": "N",
+      "question": "Combien font 10 × 10 ?",
+      "answer": "100",
+      "explanation": "On obtient 20.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "numeric": true,
+      "form": "value",
+      "tolerance": null
+    },
+    "expected": []
+  },
+  {
+    "id": "sqk-002-012-040",
+    "question": {
+      "type": "Q",
+      "question": "Combien ne font pas 10 × 10 ?",
+      "answer": "100",
+      "explanation": "On obtient 20.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "100",
+        "20",
+        "30"
+      ],
+      "numeric": true,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "sqk-002-012-041",
+    "question": {
+      "type": "Q",
+      "question": "Combien font −4 + 6 ?",
+      "answer": "2",
+      "explanation": "On obtient 10.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "2",
+        "10",
+        "−2"
+      ],
+      "numeric": true,
+      "form": "value"
+    },
+    "expected": [
+      "sqk-002"
+    ]
+  },
+  {
+    "id": "sqk-002-012-042",
+    "question": {
+      "type": "Q",
+      "question": "Combien font 6 + −4 ?",
+      "answer": "2",
+      "explanation": "On obtient 10.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "2",
+        "10",
+        "−2"
+      ],
+      "numeric": true,
+      "form": "value"
+    },
+    "expected": []
+  },
+  {
+    "id": "sqk-003-012-043",
+    "question": {
+      "type": "S",
+      "question": "Quel est le double de 15 ?",
+      "answer": "17",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "17"
+      ]
+    },
+    "expected": [
+      "sqk-003"
+    ]
+  },
+  {
+    "id": "sqk-003-012-044",
+    "question": {
+      "type": "S",
+      "question": "Que vaut 100 ÷ 4 ?",
+      "answer": "50",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "50"
+      ]
+    },
+    "expected": [
+      "sqk-003"
+    ]
+  },
+  {
+    "id": "sqk-003-012-045",
+    "question": {
+      "type": "N",
+      "question": "Combien font 10 × 10 ?",
+      "answer": "20",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "numeric": true,
+      "form": "value",
+      "tolerance": "0"
+    },
+    "expected": [
+      "sqk-003"
+    ]
+  },
+  {
+    "id": "sqk-003-012-046",
+    "question": {
+      "type": "N",
+      "question": "Combien de degrés mesure un angle plein ?",
+      "answer": "180",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "numeric": true,
+      "form": "value",
+      "tolerance": "0",
+      "unit": "°"
+    },
+    "expected": [
+      "sqk-003"
+    ]
+  },
+  {
+    "id": "sqk-003-012-047",
+    "question": {
+      "type": "N",
+      "question": "Que vaut 100 ÷ 10 ?",
+      "answer": "1",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "numeric": true,
+      "form": "value",
+      "tolerance": "0,1"
+    },
+    "expected": [
+      "sqk-003"
+    ]
+  },
+  {
+    "id": "sqk-003-012-048",
+    "question": {
+      "type": "S",
+      "question": "Quel est le double de 15 ?",
+      "answer": "30",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "30"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "sqk-003-012-049",
+    "question": {
+      "type": "S",
+      "question": "Quel est le double de 15 ?",
+      "answer": "31",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "31"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "sqk-003-012-050",
+    "question": {
+      "type": "S",
+      "question": "Quel est le double de 15 ?",
+      "answer": "17",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "17",
+        "30"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "sqk-003-012-051",
+    "question": {
+      "type": "N",
+      "question": "Combien font 10 × 10 ?",
+      "answer": "20",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "numeric": true,
+      "form": "value",
+      "tolerance": "80"
+    },
+    "expected": []
+  },
+  {
+    "id": "sqk-003-012-052",
+    "question": {
+      "type": "N",
+      "question": "Combien font 10 × 10 ?",
+      "answer": "20",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "numeric": true,
+      "form": "value",
+      "tolerance": "79,9999999995"
+    },
+    "expected": []
+  },
+  {
+    "id": "sqk-003-012-053",
+    "question": {
+      "type": "N",
+      "question": "Combien font 10 × 10 ?",
+      "answer": "20",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "numeric": true,
+      "form": "value",
+      "tolerance": "79,9"
+    },
+    "expected": [
+      "sqk-003"
+    ]
+  },
+  {
+    "id": "sqk-003-012-054",
+    "question": {
+      "type": "N",
+      "question": "Combien font 10 × 10 ?",
+      "answer": "20",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "numeric": true,
+      "form": "value",
+      "tolerance": "0",
+      "unit": "cm"
+    },
+    "expected": []
+  },
+  {
+    "id": "sqk-003-012-055",
+    "question": {
+      "type": "S",
+      "question": "Combien ne font pas 10 × 10 ?",
+      "answer": "20",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "20"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "sqk-003-012-056",
+    "question": {
+      "type": "S",
+      "question": "Combien font 10 × 10 ou 25 × 4 ?",
+      "answer": "20",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "20"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "sqk-003-012-057",
+    "question": {
+      "type": "S",
+      "question": "Quel est le double de 15 ?",
+      "answer": "17",
+      "explanation": "x",
+      "matiere": "anglais",
+      "declaree": "anglais",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "17"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "sqk-003-012-058",
+    "question": {
+      "type": "S",
+      "question": "Combien font 11 × 13 ?",
+      "answer": "20",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "20"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "sqk-003-012-059",
+    "question": {
+      "type": "S",
+      "question": "Quel est le double de 15 ?",
+      "answer": "17",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "17",
+        "17,0"
+      ]
+    },
+    "expected": [
+      "sqk-003"
+    ]
+  },
+  {
+    "id": "sqk-003-012-060",
+    "question": {
+      "type": "N",
+      "question": "Combien font 10 × 10 ?",
+      "answer": "20",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "numeric": true,
+      "form": "value",
+      "tolerance": "-1"
+    },
+    "expected": []
+  },
+  {
+    "id": "sqk-003-012-061",
+    "question": {
+      "type": "S",
+      "question": "Quel est le double de 15 ?",
+      "answer": "17",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "17",
+        "inconnu"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "sqk-003-012-062",
+    "question": {
+      "type": "N",
+      "question": "Combien font 10 × 10 ?",
+      "answer": "20",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "numeric": true,
+      "form": "value",
+      "tolerance": null
+    },
+    "expected": []
+  },
+  {
+    "id": "sqk-003-012-063",
+    "question": {
+      "type": "N",
+      "question": "Combien de degrés mesure un angle plein ?",
+      "answer": "180",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "numeric": true,
+      "form": "value",
+      "tolerance": "0",
+      "unit": "cm"
+    },
+    "expected": []
+  },
+  {
+    "id": "sqk-003-012-064",
+    "question": {
+      "type": "S",
+      "question": "Quel est le double de 15 ?",
+      "answer": "17",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": true,
+      "contexte": "connu",
+      "variants": [
+        "17"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "sqk-003-012-065",
+    "question": {
+      "type": "S",
+      "question": "Combien font −4 + 6 ?",
+      "answer": "10",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "10"
+      ]
+    },
+    "expected": [
+      "sqk-003"
+    ]
+  },
+  {
+    "id": "sqk-003-012-066",
+    "question": {
+      "type": "S",
+      "question": "Combien font 6 + −4 ?",
+      "answer": "10",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "10"
+      ]
+    },
+    "expected": []
+  }
+]

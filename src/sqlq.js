@@ -776,6 +776,141 @@ function sqlqInter11_(p){
 }
 SQLQ_IDS11_.forEach(function(id){SQLQ_STRUCT_[id]=function(p){return !!sqlqInter11_(p)[id];};SQLQ_EXCEPTIONS_[id]=function(p){return !sqlqPret10_(p);};});
 
+/* SQLQ-012 — SoccaQuiz (leian), CC BY-NC 4.0. Candidat, observation seule.
+   Le marqueur reste null tant que Yan n'a pas validé la copie locale du référentiel au build. */
+var SQLQ_REF12_ = /*__SQLQ_REF12__*/null;
+var SQLQ_REF_SOURCE12_ = null, SQLQ_REF_INDEX12_ = null;
+var SQLQ_REF_EMPREINTE12_ = null;   /* SHA-256 du JSON canonique, renseigné au build avec le référentiel */
+var SQLQ_IDS12_ = ['sqk-001','sqk-002','sqk-003'];
+var SQLQ_DEC12_ = '[+-]?(?:\\d{1,18}|\\d{1,3}(?: \\d{3}){1,5})(?:[.,]\\d{1,12})?';
+var SQLQ_DEC_RE12_ = new RegExp('^'+SQLQ_DEC12_+'$');
+var SQLQ_OP_RE12_ = new RegExp('^('+SQLQ_DEC12_+')\\s*([×÷+\\-])\\s*('+SQLQ_DEC12_+')$');
+var SQLQ_DB_RE12_ = new RegExp('^(le double|la moitie) de ('+SQLQ_DEC12_+') est (.+)\\.$');
+var SQLQ_DBQ_RE12_ = new RegExp('^(quel est le double|quelle est la moitie) de ('+SQLQ_DEC12_+')$');
+function sqkTexte12_(s){return sqlqN5_(s).replace(/−/g,'-');}
+function sqkVal12_(s,u){
+  if(typeof s!=='string'||s.length>80)return null;
+  s=s.trim().replace(/−/g,'-').replace(/[\u00a0\u202f]/g,' ');
+  if(u==='°')s=s.replace(/\s*°$/,'').trim();
+  if(!SQLQ_DEC_RE12_.test(s))return null;
+  return sqlqRationnel_(s.replace(/ /g,''));
+}
+function sqkRKey12_(r){
+  if(!r)return null;
+  var a=r[0]<BigInt(0)?-r[0]:r[0], b=r[1],t;
+  while(b){t=a%b;a=b;b=t;}
+  return String(r[0]/a)+'/'+String(r[1]/a);
+}
+function sqkExpr12_(s){
+  var m=s.match(SQLQ_OP_RE12_);
+  if(!m)return null;
+  var a=sqkVal12_(m[1],''),b=sqkVal12_(m[3],'');
+  if(!a||!b||(m[2]==='÷'&&b[0]===BigInt(0)))return null;
+  var k=[sqkRKey12_(a),sqkRKey12_(b)];
+  /* Ne pas permuter les opérandes négatifs : le matcher SQKE actuel ne les reconnaît pas
+     systématiquement sous la forme inversée, malgré la commutativité mathématique. */
+  if((m[2]==='+'||m[2]==='×')&&a[0]>=BigInt(0)&&b[0]>=BigInt(0))k.sort();
+  return 'op:'+m[2]+':'+k.join(':');
+}
+function sqkFactCle12_(f){
+  if(!f||f.matiere!=='maths'||typeof f.fait!=='string'||f.fait.length>200)return null;
+  var s=sqkTexte12_(f.fait), m=s.match(/^(.+?)\s*=\s*(.+)\.$/), k;
+  if(m&&(k=sqkExpr12_(m[1].trim())))return {k:k,u:'',r:m[2]};
+  m=s.match(SQLQ_DB_RE12_);
+  if(m){k=sqkRKey12_(sqkVal12_(m[2],''));if(k)return {k:(m[1]==='le double'?'double:':'moitie:')+k,u:'',r:m[3]};}
+  m=s.match(/^un (angle plein|demi-tour) mesure (\d+)°\.$/);
+  if(m)return {k:'angle:'+m[1],u:'°',r:m[2]};
+  return null;
+}
+function sqkQuestionCle12_(q){
+  if(typeof q!=='string'||q.length>200)return null;
+  var s=sqkTexte12_(q).replace(/[.!?]$/,'').trim(),m,k;
+  m=s.match(/^(?:combien font|que vaut|calcule) (.+)$/);
+  if(m&&(k=sqkExpr12_(m[1])))return k;
+  m=s.match(SQLQ_DBQ_RE12_);
+  if(m){k=sqkRKey12_(sqkVal12_(m[2],''));if(k)return (m[1]==='quel est le double'?'double:':'moitie:')+k;}
+  m=s.match(/^combien de degres mesure un (angle plein|demi-tour)$/);
+  return m?'angle:'+m[1]:null;
+}
+function sqkIndex12_(ref){
+  var idx=Object.create(null);
+  if(!ref||ref.v!==1||ref.licence!=='CC-BY-NC-4.0'||ref.attribution!=='SoccaQuiz (leian)'||
+      !Array.isArray(ref.faits)||ref.faits.length>5000)return idx;
+  ref.faits.forEach(function(f){
+    var c=sqkFactCle12_(f);if(!c)return;
+    /* Deux faits, même clé : bloquer, même si l'un est incomplet ou assorti d'exceptions. */
+    if(Object.prototype.hasOwnProperty.call(idx,c.k)){idx[c.k]=null;return;}
+    idx[c.k]=null;
+    if(typeof f.id!=='string'||!f.id||((f.unite||'')!==c.u)||
+       (f.exceptions!=null&&(!Array.isArray(f.exceptions)||f.exceptions.length))||
+       !Array.isArray(f.variantes)||f.variantes.length>20||
+       !Array.isArray(f.confusions)||!f.confusions.length||f.confusions.length>20)return;
+    var a=sqkVal12_(f.reponse,c.u),r=sqkVal12_(c.r,c.u);
+    if(!a||!r||!sqlqEgal6_(a,r))return;
+    var bons=[a].concat(f.variantes.map(function(v){return sqkVal12_(v,c.u);}));
+    var faux=f.confusions.map(function(v){return sqkVal12_(v,c.u);});
+    if(!bons.every(function(v){return v&&sqlqEgal6_(a,v);})||!faux.every(Boolean))return;
+    faux=faux.filter(function(v){return !bons.some(function(b){return sqlqEgal6_(b,v);});});
+    if(!faux.length)return;
+    idx[c.k]={id:f.id,u:c.u,bons:bons,faux:faux};
+  });
+  return idx;
+}
+function sqkRef12_(){
+  if(SQLQ_REF_INDEX12_===null||SQLQ_REF_SOURCE12_!==SQLQ_REF12_){
+    SQLQ_REF_SOURCE12_=SQLQ_REF12_;SQLQ_REF_INDEX12_=sqkIndex12_(SQLQ_REF12_);
+  }
+  return SQLQ_REF_INDEX12_;
+}
+function sqkPret12_(p){
+  return !!(p&&['Q','S','N'].indexOf(p.type)>=0&&p.matiere==='maths'&&!sqlqLangue_(p)&&
+    p.contexte==='connu'&&p.support===false&&p.genere===false&&p.form!=='imposee'&&
+    typeof p.question==='string'&&p.question.length<=200);
+}
+function sqkDans12_(a,l){return !!(a&&l.some(function(b){return sqlqEgal6_(a,b);}));}
+function sqkInter12_(p){
+  var o=Object.create(null);if(!sqkPret12_(p))return o;
+  var k=sqkQuestionCle12_(p.question),f=k&&sqkRef12_()[k];
+  if(!f||(p.unit!=null&&p.unit!==''&&(p.type!=='N'||p.unit!==f.u)))return o;
+  var a=sqkVal12_(p.answer,f.u);if(!a)return o;
+  var good=sqkDans12_(a,f.bons),bad=sqkDans12_(a,f.faux),vals,t=null;
+  if(p.type==='S'){
+    if(!Array.isArray(p.variants)||!p.variants.length||p.variants.length>20||p.variants[0]!==p.answer)return o;
+    vals=p.variants.map(function(x){return sqkVal12_(x,f.u);});
+    if(!vals.every(function(v){return v&&sqlqEgal6_(a,v);}))return o;
+  }else if(p.type==='N'){
+    t=sqlqTol8_(p);if(!t||t[0]<BigInt(0))return o;
+    if(bad&&f.bons.some(function(v){return sqlqLe8_(sqlqAbs8_(sqlqDiff8_(v,a)),sqlqMarge8_(t));}))bad=false;
+  }else{
+    if(!Array.isArray(p.choices)||p.choices.length<2||p.choices.length>20||p.choices.indexOf(p.answer)<0)return o;
+    vals=p.choices.map(function(x){return sqkVal12_(x,f.u);});
+    if(good&&p.choices.length>=3&&vals.every(Boolean)&&new Set(vals.map(sqkRKey12_)).size===vals.length&&
+       !vals.some(function(v){return sqkDans12_(v,f.faux);}))o['sqk-001']=true;
+  }
+  if(good&&typeof p.explanation==='string'&&p.explanation.length<=200){
+    /* Affirmation finale entière, aucune extraction dans un calcul, exemple, citation ou phrase négative. */
+    var e=sqkTexte12_(p.explanation).replace(/[.!?]$/,'').trim();
+    var m=e.match(/^(?:on obtient |resultat\s*:\s*|le resultat est |la reponse est |la bonne reponse est |la reponse correcte est )(.+)$/);
+    var v=m&&sqkVal12_(m[1],f.u);
+    if(sqkDans12_(v,f.faux)&&(!t||!sqlqLe8_(sqlqAbs8_(sqlqDiff8_(v,a)),sqlqMarge8_(t))))o['sqk-002']=true;
+  }
+  if((p.type==='S'||p.type==='N')&&bad&&!good)o['sqk-003']=true;
+  return o;
+}
+SQLQ_IDS12_.forEach(function(id){
+  SQLQ_STRUCT_[id]=function(p){return !!sqkInter12_(p)[id];};
+  SQLQ_EXCEPTIONS_[id]=function(p){return !sqkPret12_(p);};
+});
+/* Recouvrement fonctionnel avec le contrôle navigateur, pas une preuve d'affichage dans une session donnée. */
+SQLQ_DEJA_['sqk-003']='ecartsReferentiel';
+function sqkDoublons12_(constats){
+  var c=constats.find(function(x){return x.id==='sqk-002';});
+  if(!c)return;
+  var ids=['exp-003','exp-001','exp-008','exp-011','exp-012'];
+  var d=ids.find(function(id){return constats.some(function(x){return x.id===id;});});
+  if(d)c.doublon=d;
+}
+
 /* une question (objet de l'adaptateur) → constats ; aucune modification du texte */
 function sqlqInspecter_(p, regles) {
   var out = [], deja = {};
@@ -812,6 +947,7 @@ function sqlqInspecter_(p, regles) {
   if (deja['coh-007'] && deja['dis-016']) out.forEach(function (c) { if (c.id === 'dis-016') c.doublon = 'coh-007'; });
   // num-002 : suspects() ne repère la tolérance trop grande que pour une valeur non nulle
   if (deja['num-002'] && /^-?0*(?:[.,]0*)?$/.test(String(p.answer || '').trim())) out.forEach(function (c) { if (c.id === 'num-002') delete c.deja; });
+  sqkDoublons12_(out);                                     // sqk-002 : doublon d'une règle exp-* qui a signalé le même résultat
   return out;
 }
 
