@@ -1,0 +1,932 @@
+{
+  "version": "0.7",
+  "modeles": [
+    {
+      "id": "maths-multiplication",
+      "version": 7,
+      "matiere": "maths",
+      "notions": [
+        "multiplication"
+      ],
+      "classes": [
+        {
+          "classe": "CE1",
+          "min": 2,
+          "max": 5,
+          "difficulte": "initiation",
+          "source": "cycle2",
+          "justification": "Petites tables pour installer les produits usuels."
+        },
+        {
+          "classe": "CE2",
+          "min": 2,
+          "max": 10,
+          "difficulte": "entrainement",
+          "source": "cycle2",
+          "justification": "Tables plus larges pour automatiser les produits."
+        },
+        {
+          "classe": "CM1",
+          "min": 2,
+          "max": 12,
+          "difficulte": "consolidation",
+          "source": "cycle3",
+          "justification": "Extension aux facteurs 12 pour travailler les décompositions."
+        },
+        {
+          "classe": "CM2",
+          "min": 2,
+          "max": 12,
+          "difficulte": "consolidation",
+          "source": "cycle3",
+          "justification": "Consolidation des produits et commutations."
+        },
+        {
+          "classe": "6e",
+          "min": 2,
+          "max": 12,
+          "difficulte": "consolidation",
+          "source": "cycle3",
+          "justification": "Révision des produits usuels."
+        }
+      ],
+      "formats": [
+        "Q",
+        "N"
+      ],
+      "parametres": {
+        "min": {
+          "min": 2,
+          "max": 12
+        },
+        "max": {
+          "min": 2,
+          "max": 12
+        }
+      },
+      "preconditions": [
+        "min<=max"
+      ],
+      "capacite": "carre",
+      "source": "R:multiplication",
+      "explication": "{a} × {b} = {v}.",
+      "distracteurs": [
+        "addition",
+        "table-suivante",
+        "table-precedente",
+        "voisin-plus-un",
+        "voisin-moins-un",
+        "voisin-plus-deux"
+      ],
+      "provenance": {
+        "auteur": "SoccaQuiz (leian)",
+        "statut": "candidate",
+        "sources": [
+          {
+            "id": "cycle2",
+            "url": "https://www.education.gouv.fr/bo/2024/Hebdo41/MENE2415135A",
+            "usage": "verification_only",
+            "licence": "non-applicable"
+          },
+          {
+            "id": "cycle3",
+            "url": "https://www.education.gouv.fr/bo/2025/Hebdo16/MENE2504620A",
+            "usage": "verification_only",
+            "licence": "non-applicable"
+          }
+        ]
+      },
+      "licence": "CC-BY-NC-4.0"
+    },
+    {
+      "id": "maths-perimetre-rectangle",
+      "version": 7,
+      "matiere": "maths",
+      "notions": [
+        "perimetre-rectangle"
+      ],
+      "classes": [
+        {
+          "classe": "CM1",
+          "min": 2,
+          "max": 10,
+          "difficulte": "initiation",
+          "source": "cycle3",
+          "justification": "Petites dimensions pour distinguer longueur et largeur."
+        },
+        {
+          "classe": "CM2",
+          "min": 2,
+          "max": 15,
+          "difficulte": "entrainement",
+          "source": "cycle3",
+          "justification": "Dimensions élargies pour consolider le calcul du contour."
+        },
+        {
+          "classe": "6e",
+          "min": 2,
+          "max": 20,
+          "difficulte": "consolidation",
+          "source": "cycle3",
+          "justification": "Consolidation du périmètre et des unités de longueur."
+        }
+      ],
+      "formats": [
+        "Q",
+        "N"
+      ],
+      "parametres": {
+        "min": {
+          "min": 2,
+          "max": 20
+        },
+        "max": {
+          "min": 2,
+          "max": 20
+        }
+      },
+      "preconditions": [
+        "min<=max",
+        "longueur>largeur"
+      ],
+      "capacite": "triangulaire-stricte",
+      "source": "sqge",
+      "explication": "P = 2 × ({b} + {a}) = {v} cm.",
+      "distracteurs": [
+        "demi-perimetre",
+        "aire",
+        "oubli-un-cote",
+        "voisin-plus-un",
+        "voisin-moins-un",
+        "voisin-plus-deux"
+      ],
+      "provenance": {
+        "auteur": "SoccaQuiz (leian)",
+        "statut": "candidate",
+        "sources": [
+          {
+            "id": "cycle2",
+            "url": "https://www.education.gouv.fr/bo/2024/Hebdo41/MENE2415135A",
+            "usage": "verification_only",
+            "licence": "non-applicable"
+          },
+          {
+            "id": "cycle3",
+            "url": "https://www.education.gouv.fr/bo/2025/Hebdo16/MENE2504620A",
+            "usage": "verification_only",
+            "licence": "non-applicable"
+          }
+        ]
+      },
+      "licence": "CC-BY-NC-4.0"
+    },
+    {
+      "id": "maths-aire-rectangle",
+      "version": 7,
+      "matiere": "maths",
+      "notions": [
+        "aire-rectangle"
+      ],
+      "classes": [
+        {
+          "classe": "CM1",
+          "min": 2,
+          "max": 10,
+          "difficulte": "initiation",
+          "source": "cycle3",
+          "justification": "Petites dimensions pour relier quadrillage et produit."
+        },
+        {
+          "classe": "CM2",
+          "min": 2,
+          "max": 15,
+          "difficulte": "entrainement",
+          "source": "cycle3",
+          "justification": "Dimensions élargies pour automatiser le produit."
+        },
+        {
+          "classe": "6e",
+          "min": 2,
+          "max": 20,
+          "difficulte": "consolidation",
+          "source": "cycle3",
+          "justification": "Révision de la formule et distinction aire/périmètre."
+        }
+      ],
+      "formats": [
+        "Q",
+        "N"
+      ],
+      "parametres": {
+        "min": {
+          "min": 2,
+          "max": 20
+        },
+        "max": {
+          "min": 2,
+          "max": 20
+        }
+      },
+      "preconditions": [
+        "min<=max",
+        "longueur>largeur"
+      ],
+      "capacite": "triangulaire-stricte",
+      "source": "sqge",
+      "explication": "A = {b} × {a} = {v} cm².",
+      "distracteurs": [
+        "perimetre",
+        "demi-perimetre",
+        "cote-supplementaire",
+        "voisin-plus-un",
+        "voisin-moins-un",
+        "voisin-plus-deux"
+      ],
+      "provenance": {
+        "auteur": "SoccaQuiz (leian)",
+        "statut": "candidate",
+        "sources": [
+          {
+            "id": "cycle2",
+            "url": "https://www.education.gouv.fr/bo/2024/Hebdo41/MENE2415135A",
+            "usage": "verification_only",
+            "licence": "non-applicable"
+          },
+          {
+            "id": "cycle3",
+            "url": "https://www.education.gouv.fr/bo/2025/Hebdo16/MENE2504620A",
+            "usage": "verification_only",
+            "licence": "non-applicable"
+          }
+        ]
+      },
+      "licence": "CC-BY-NC-4.0"
+    },
+    {
+      "id": "maths-fraction-moitie",
+      "version": 7,
+      "matiere": "maths",
+      "notions": [
+        "moitie"
+      ],
+      "classes": [
+        {
+          "classe": "CE1",
+          "min": 2,
+          "max": 10,
+          "difficulte": "initiation",
+          "source": "cycle2",
+          "justification": "Petits nombres pairs pour le partage en deux."
+        },
+        {
+          "classe": "CE2",
+          "min": 2,
+          "max": 20,
+          "difficulte": "entrainement",
+          "source": "cycle2",
+          "justification": "Partages égaux sur des nombres plus grands."
+        },
+        {
+          "classe": "CM1",
+          "min": 2,
+          "max": 30,
+          "difficulte": "consolidation",
+          "source": "cycle3",
+          "justification": "Passage aux dizaines pour consolider la division par deux."
+        },
+        {
+          "classe": "CM2",
+          "min": 2,
+          "max": 40,
+          "difficulte": "consolidation",
+          "source": "cycle3",
+          "justification": "Automatisation sur les nombres pairs proposés."
+        },
+        {
+          "classe": "6e",
+          "min": 2,
+          "max": 40,
+          "difficulte": "consolidation",
+          "source": "cycle3",
+          "justification": "Révision du lien entre moitié et division."
+        }
+      ],
+      "formats": [
+        "Q",
+        "N"
+      ],
+      "parametres": {
+        "min": {
+          "min": 2,
+          "max": 40
+        },
+        "max": {
+          "min": 2,
+          "max": 40
+        }
+      },
+      "preconditions": [
+        "min<=max",
+        "operande-pair"
+      ],
+      "capacite": "pairs",
+      "source": "sqge",
+      "explication": "{a} ÷ 2 = {v}.",
+      "distracteurs": [
+        "nombre-lui-meme",
+        "double",
+        "moitie-voisin-pair",
+        "voisin-plus-un",
+        "voisin-moins-un",
+        "voisin-plus-deux"
+      ],
+      "provenance": {
+        "auteur": "SoccaQuiz (leian)",
+        "statut": "candidate",
+        "sources": [
+          {
+            "id": "cycle2",
+            "url": "https://www.education.gouv.fr/bo/2024/Hebdo41/MENE2415135A",
+            "usage": "verification_only",
+            "licence": "non-applicable"
+          },
+          {
+            "id": "cycle3",
+            "url": "https://www.education.gouv.fr/bo/2025/Hebdo16/MENE2504620A",
+            "usage": "verification_only",
+            "licence": "non-applicable"
+          }
+        ]
+      },
+      "licence": "CC-BY-NC-4.0"
+    },
+    {
+      "id": "maths-addition",
+      "version": 7,
+      "matiere": "maths",
+      "notions": [
+        "addition"
+      ],
+      "classes": [
+        {
+          "classe": "CE1",
+          "min": 2,
+          "max": 10,
+          "difficulte": "initiation",
+          "source": "cycle2",
+          "justification": "Petits termes pour installer les sommes usuelles."
+        },
+        {
+          "classe": "CE2",
+          "min": 2,
+          "max": 20,
+          "difficulte": "entrainement",
+          "source": "cycle2",
+          "justification": "Termes élargis et franchissement de dizaines."
+        },
+        {
+          "classe": "CM1",
+          "min": 2,
+          "max": 25,
+          "difficulte": "consolidation",
+          "source": "cycle3",
+          "justification": "Calcul mental avec décomposition des termes."
+        },
+        {
+          "classe": "CM2",
+          "min": 2,
+          "max": 30,
+          "difficulte": "consolidation",
+          "source": "cycle3",
+          "justification": "Consolidation de sommes à deux chiffres."
+        },
+        {
+          "classe": "6e",
+          "min": 2,
+          "max": 30,
+          "difficulte": "consolidation",
+          "source": "cycle3",
+          "justification": "Révision ciblée du calcul mental."
+        }
+      ],
+      "formats": [
+        "Q",
+        "N"
+      ],
+      "parametres": {
+        "min": {
+          "min": 2,
+          "max": 30
+        },
+        "max": {
+          "min": 2,
+          "max": 30
+        }
+      },
+      "preconditions": [
+        "min<=max"
+      ],
+      "capacite": "carre",
+      "source": "R:addition",
+      "explication": "R:exp",
+      "distracteurs": [
+        "multiplication-au-lieu-addition",
+        "oubli-un-terme",
+        "double-premier-terme",
+        "addition-voisine",
+        "voisin-plus-un",
+        "voisin-moins-un",
+        "voisin-plus-deux"
+      ],
+      "provenance": {
+        "auteur": "SoccaQuiz (leian)",
+        "statut": "candidate",
+        "sources": [
+          {
+            "id": "cycle2",
+            "url": "https://www.education.gouv.fr/bo/2024/Hebdo41/MENE2415135A",
+            "usage": "verification_only",
+            "licence": "non-applicable"
+          },
+          {
+            "id": "cycle3",
+            "url": "https://www.education.gouv.fr/bo/2025/Hebdo16/MENE2504620A",
+            "usage": "verification_only",
+            "licence": "non-applicable"
+          }
+        ]
+      },
+      "licence": "CC-BY-NC-4.0"
+    },
+    {
+      "id": "maths-soustraction",
+      "version": 7,
+      "matiere": "maths",
+      "notions": [
+        "soustraction"
+      ],
+      "classes": [
+        {
+          "classe": "CE1",
+          "min": 2,
+          "max": 10,
+          "difficulte": "initiation",
+          "source": "cycle2",
+          "justification": "Petits écarts et sens de la différence."
+        },
+        {
+          "classe": "CE2",
+          "min": 2,
+          "max": 20,
+          "difficulte": "entrainement",
+          "source": "cycle2",
+          "justification": "Franchissement des dizaines et calcul de compléments."
+        },
+        {
+          "classe": "CM1",
+          "min": 2,
+          "max": 25,
+          "difficulte": "consolidation",
+          "source": "cycle3",
+          "justification": "Décomposition de nombres à deux chiffres."
+        },
+        {
+          "classe": "CM2",
+          "min": 2,
+          "max": 30,
+          "difficulte": "consolidation",
+          "source": "cycle3",
+          "justification": "Consolidation des différences, y compris zéro."
+        },
+        {
+          "classe": "6e",
+          "min": 2,
+          "max": 30,
+          "difficulte": "consolidation",
+          "source": "cycle3",
+          "justification": "Révision du calcul mental et contrôle de vraisemblance."
+        }
+      ],
+      "formats": [
+        "Q",
+        "N"
+      ],
+      "parametres": {
+        "min": {
+          "min": 2,
+          "max": 30
+        },
+        "max": {
+          "min": 2,
+          "max": 30
+        }
+      },
+      "preconditions": [
+        "min<=max",
+        "premier>=second"
+      ],
+      "capacite": "triangulaire-decroissante",
+      "source": "R:soustraction",
+      "explication": "R:exp",
+      "distracteurs": [
+        "addition-au-lieu-soustraction",
+        "oubli-soustraire",
+        "soustraction-voisine",
+        "voisin-plus-un",
+        "voisin-moins-un",
+        "voisin-plus-deux"
+      ],
+      "provenance": {
+        "auteur": "SoccaQuiz (leian)",
+        "statut": "candidate",
+        "sources": [
+          {
+            "id": "cycle2",
+            "url": "https://www.education.gouv.fr/bo/2024/Hebdo41/MENE2415135A",
+            "usage": "verification_only",
+            "licence": "non-applicable"
+          },
+          {
+            "id": "cycle3",
+            "url": "https://www.education.gouv.fr/bo/2025/Hebdo16/MENE2504620A",
+            "usage": "verification_only",
+            "licence": "non-applicable"
+          }
+        ]
+      },
+      "licence": "CC-BY-NC-4.0"
+    },
+    {
+      "id": "maths-division",
+      "version": 7,
+      "matiere": "maths",
+      "notions": [
+        "division"
+      ],
+      "classes": [
+        {
+          "classe": "CE2",
+          "min": 2,
+          "max": 5,
+          "difficulte": "entrainement",
+          "source": "cycle2",
+          "justification": "Petits diviseurs et quotients pour relier partage et tables."
+        },
+        {
+          "classe": "CM1",
+          "min": 2,
+          "max": 10,
+          "difficulte": "consolidation",
+          "source": "cycle3",
+          "justification": "Extension aux tables usuelles."
+        },
+        {
+          "classe": "CM2",
+          "min": 2,
+          "max": 12,
+          "difficulte": "consolidation",
+          "source": "cycle3",
+          "justification": "Consolidation des quotients exacts jusqu’aux facteurs 12."
+        },
+        {
+          "classe": "6e",
+          "min": 2,
+          "max": 12,
+          "difficulte": "consolidation",
+          "source": "cycle3",
+          "justification": "Révision du lien multiplication/division."
+        }
+      ],
+      "formats": [
+        "Q",
+        "N"
+      ],
+      "parametres": {
+        "min": {
+          "min": 2,
+          "max": 12
+        },
+        "max": {
+          "min": 2,
+          "max": 12
+        }
+      },
+      "preconditions": [
+        "min<=max",
+        "diviseur-positif"
+      ],
+      "capacite": "carre",
+      "source": "R:division",
+      "explication": "R:exp",
+      "distracteurs": [
+        "dividende-conserve",
+        "diviseur-confondu",
+        "quotient-voisin-superieur",
+        "quotient-voisin-inferieur",
+        "voisin-plus-un",
+        "voisin-moins-un",
+        "voisin-plus-deux"
+      ],
+      "provenance": {
+        "auteur": "SoccaQuiz (leian)",
+        "statut": "candidate",
+        "sources": [
+          {
+            "id": "cycle2",
+            "url": "https://www.education.gouv.fr/bo/2024/Hebdo41/MENE2415135A",
+            "usage": "verification_only",
+            "licence": "non-applicable"
+          },
+          {
+            "id": "cycle3",
+            "url": "https://www.education.gouv.fr/bo/2025/Hebdo16/MENE2504620A",
+            "usage": "verification_only",
+            "licence": "non-applicable"
+          }
+        ]
+      },
+      "licence": "CC-BY-NC-4.0"
+    },
+    {
+      "id": "maths-chiffre",
+      "version": 7,
+      "matiere": "maths",
+      "notions": [
+        "chiffre-rang"
+      ],
+      "classes": [
+        {
+          "classe": "CE1",
+          "min": 10,
+          "max": 99,
+          "difficulte": "initiation",
+          "source": "cycle2",
+          "justification": "Unités et dizaines sur deux chiffres."
+        },
+        {
+          "classe": "CE2",
+          "min": 10,
+          "max": 999,
+          "difficulte": "entrainement",
+          "source": "cycle2",
+          "justification": "Trois rangs, y compris les zéros intercalés."
+        },
+        {
+          "classe": "CM1",
+          "min": 10,
+          "max": 9999,
+          "difficulte": "consolidation",
+          "source": "cycle3",
+          "justification": "Quatre rangs jusqu’aux unités de mille."
+        },
+        {
+          "classe": "CM2",
+          "min": 10,
+          "max": 9999,
+          "difficulte": "consolidation",
+          "source": "cycle3",
+          "justification": "Consolidation des quatre rangs et des zéros intercalés."
+        },
+        {
+          "classe": "6e",
+          "min": 10,
+          "max": 9999,
+          "difficulte": "consolidation",
+          "source": "cycle3",
+          "justification": "Révision des quatre rangs ; couverture volontairement limitée."
+        }
+      ],
+      "formats": [
+        "Q",
+        "N"
+      ],
+      "parametres": {
+        "min": {
+          "min": 10,
+          "max": 9999
+        },
+        "max": {
+          "min": 10,
+          "max": 9999
+        }
+      },
+      "preconditions": [
+        "min<=max"
+      ],
+      "capacite": "nombre-rang",
+      "source": "R:chiffre",
+      "explication": "R:exp",
+      "distracteurs": [
+        "chiffre-rang-voisin",
+        "chiffre-plus-un",
+        "chiffre-moins-un",
+        "chiffre-deux-ecarts",
+        "chiffre-autre-rang-voisin"
+      ],
+      "provenance": {
+        "auteur": "SoccaQuiz (leian)",
+        "statut": "candidate",
+        "sources": [
+          {
+            "id": "cycle2",
+            "url": "https://www.education.gouv.fr/bo/2024/Hebdo41/MENE2415135A",
+            "usage": "verification_only",
+            "licence": "non-applicable"
+          },
+          {
+            "id": "cycle3",
+            "url": "https://www.education.gouv.fr/bo/2025/Hebdo16/MENE2504620A",
+            "usage": "verification_only",
+            "licence": "non-applicable"
+          }
+        ]
+      },
+      "licence": "CC-BY-NC-4.0"
+    },
+    {
+      "id": "maths-double",
+      "version": 7,
+      "matiere": "maths",
+      "notions": [
+        "double"
+      ],
+      "classes": [
+        {
+          "classe": "CE1",
+          "min": 2,
+          "max": 10,
+          "difficulte": "initiation",
+          "source": "cycle2",
+          "justification": "Petits doubles mémorisables."
+        },
+        {
+          "classe": "CE2",
+          "min": 2,
+          "max": 25,
+          "difficulte": "entrainement",
+          "source": "cycle2",
+          "justification": "Passage des dizaines."
+        },
+        {
+          "classe": "CM1",
+          "min": 2,
+          "max": 60,
+          "difficulte": "consolidation",
+          "source": "cycle3",
+          "justification": "Calcul mental à deux chiffres."
+        },
+        {
+          "classe": "CM2",
+          "min": 2,
+          "max": 100,
+          "difficulte": "consolidation",
+          "source": "cycle3",
+          "justification": "Doubles jusqu’à deux centaines."
+        },
+        {
+          "classe": "6e",
+          "min": 2,
+          "max": 120,
+          "difficulte": "consolidation",
+          "source": "cycle3",
+          "justification": "Doubles jusqu’à 240 : borne ronde de 120, calcul mental sur dizaines et centaines."
+        }
+      ],
+      "formats": [
+        "Q",
+        "N"
+      ],
+      "parametres": {
+        "min": {
+          "min": 2,
+          "max": 120
+        },
+        "max": {
+          "min": 2,
+          "max": 120
+        }
+      },
+      "preconditions": [
+        "min<=max"
+      ],
+      "capacite": "entiers",
+      "source": "sqge",
+      "explication": "{a} × 2 = {v}.",
+      "distracteurs": [
+        "nombre-lui-meme",
+        "triple-au-lieu-double",
+        "voisin-plus-un",
+        "voisin-moins-un",
+        "voisin-plus-deux"
+      ],
+      "provenance": {
+        "auteur": "SoccaQuiz (leian)",
+        "statut": "candidate",
+        "sources": [
+          {
+            "id": "cycle2",
+            "url": "https://www.education.gouv.fr/bo/2024/Hebdo41/MENE2415135A",
+            "usage": "verification_only",
+            "licence": "non-applicable"
+          },
+          {
+            "id": "cycle3",
+            "url": "https://www.education.gouv.fr/bo/2025/Hebdo16/MENE2504620A",
+            "usage": "verification_only",
+            "licence": "non-applicable"
+          }
+        ]
+      },
+      "licence": "CC-BY-NC-4.0"
+    },
+    {
+      "id": "maths-conversion-longueur",
+      "version": 7,
+      "matiere": "maths",
+      "notions": [
+        "conversion-longueur"
+      ],
+      "classes": [
+        {
+          "classe": "CE2",
+          "min": 1,
+          "max": 10,
+          "difficulte": "entrainement",
+          "source": "cycle2",
+          "justification": "Petits coefficients entiers. Pour mm → cm, majorité de multiples de 100 mm ; coefficient de base inchangé, valeurs exprimées pouvant atteindre 100 fois ce coefficient."
+        },
+        {
+          "classe": "CM1",
+          "min": 1,
+          "max": 30,
+          "difficulte": "consolidation",
+          "source": "cycle3",
+          "justification": "Deux facteurs et deux sens. Pour mm → cm, majorité de multiples de 100 mm ; coefficient de base inchangé, valeurs exprimées pouvant atteindre 100 fois ce coefficient."
+        },
+        {
+          "classe": "CM2",
+          "min": 1,
+          "max": 80,
+          "difficulte": "consolidation",
+          "source": "cycle3",
+          "justification": "Valeurs plus grandes et contrôle des unités. Pour mm → cm, majorité de multiples de 100 mm ; coefficient de base inchangé, valeurs exprimées pouvant atteindre 100 fois ce coefficient."
+        },
+        {
+          "classe": "6e",
+          "min": 1,
+          "max": 120,
+          "difficulte": "consolidation",
+          "source": "cycle3",
+          "justification": "Consolidation des conversions entières. Pour mm → cm, majorité de multiples de 100 mm ; coefficient de base inchangé, valeurs exprimées pouvant atteindre 100 fois ce coefficient."
+        }
+      ],
+      "formats": [
+        "Q",
+        "N"
+      ],
+      "parametres": {
+        "min": {
+          "min": 1,
+          "max": 120
+        },
+        "max": {
+          "min": 1,
+          "max": 120
+        }
+      },
+      "preconditions": [
+        "min<=max",
+        "mm-cm-multiples-100-majoritaires"
+      ],
+      "capacite": "conversion-quatre",
+      "source": "sqge",
+      "explication": "{x} {u} = {v} {c}.",
+      "distracteurs": [
+        "conversion-oubliee",
+        "facteur-errone",
+        "voisin-plus-un",
+        "voisin-moins-un",
+        "voisin-plus-deux"
+      ],
+      "provenance": {
+        "auteur": "SoccaQuiz (leian)",
+        "statut": "candidate",
+        "sources": [
+          {
+            "id": "cycle2",
+            "url": "https://www.education.gouv.fr/bo/2024/Hebdo41/MENE2415135A",
+            "usage": "verification_only",
+            "licence": "non-applicable"
+          },
+          {
+            "id": "cycle3",
+            "url": "https://www.education.gouv.fr/bo/2025/Hebdo16/MENE2504620A",
+            "usage": "verification_only",
+            "licence": "non-applicable"
+          }
+        ]
+      },
+      "licence": "CC-BY-NC-4.0"
+    }
+  ]
+}
