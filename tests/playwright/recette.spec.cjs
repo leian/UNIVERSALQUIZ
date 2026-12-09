@@ -728,7 +728,7 @@ for (const [scenario, fermerOnglet] of [
     await context.setOffline(true);
     try {
       await jouerFormes(page);
-      await expect(quiz.locator('.attente-envoi')).toContainText('Résultat gardé sur cet appareil');
+      await expect(quiz.locator('.attente-envoi')).toContainText('Des résultats restent à envoyer. Réessaie lorsque la connexion revient.');
       expect(await famille.parties()).toBe(0);
       if (fermerOnglet) await page.close();
     } finally {
@@ -784,7 +784,7 @@ test('Deux quiz terminés pendant la même coupure sont synchronisés sans doubl
   try {
     for (const { onglet, erreur } of partiesHorsLigne) {
       await jouerFormes(onglet, erreur);
-      await expect(cadre(onglet).locator('.attente-envoi')).toContainText('Résultat gardé sur cet appareil');
+      await expect(cadre(onglet).locator('.attente-envoi')).toContainText('Des résultats restent à envoyer. Réessaie lorsque la connexion revient.');
     }
     expect(await famille.parties()).toBe(0);
     await page.close();
@@ -829,7 +829,7 @@ test('Une confirmation perdue déclenche un nouvel envoi sans dupliquer la parti
   });
   famille.perdreProchaineConfirmation();
   await jouerFormes(page);
-  await expect(quiz.locator('.attente-envoi')).toContainText('Résultat gardé sur cet appareil');
+  await expect(quiz.locator('.attente-envoi')).toContainText('Des résultats restent à envoyer. Réessaie lorsque la connexion revient.');
   expect(await famille.parties()).toBe(1);
   expect(tentatives).toHaveLength(1);
   expect(tentatives[0]).toBeTruthy();
@@ -867,7 +867,7 @@ test('Deux onglets renvoient la même partie sans doubler le résultat', async (
   await context.setOffline(true);
   try {
     await jouerFormes(page);
-    await expect(quiz.locator('.attente-envoi')).toContainText('Résultat gardé sur cet appareil');
+    await expect(quiz.locator('.attente-envoi')).toContainText('Des résultats restent à envoyer. Réessaie lorsque la connexion revient.');
     expect(await famille.parties()).toBe(0);
   } finally {
     await context.unroute('**/exec**', bloquerDrive);
@@ -960,12 +960,12 @@ for (const [scenario, jouerRobin] of [
     await context.setOffline(true);
     try {
       await jouerFormes(page);
-      await expect(quizCamille.locator('.attente-envoi')).toContainText('Résultat gardé sur cet appareil');
+      await expect(quizCamille.locator('.attente-envoi')).toContainText('Des résultats restent à envoyer. Réessaie lorsque la connexion revient.');
       await expect.poll(() => quizCamille.locator('body').evaluate(() => window.Suivi.enAttente())).toBe(1);
       expect(await famille.parties()).toBe(0);
       if (quizRobin) {
         await jouerFormes(quizRobin, true);
-        await expect(cadre(quizRobin).locator('.attente-envoi')).toContainText('Résultat gardé sur cet appareil');
+        await expect(cadre(quizRobin).locator('.attente-envoi')).toContainText('Des résultats restent à envoyer. Réessaie lorsque la connexion revient.');
         await expect.poll(() => cadre(quizRobin).locator('body').evaluate(() => window.Suivi.enAttente())).toBe(1);
         expect(await famille.parties()).toBe(0);
         await quizRobin.close();

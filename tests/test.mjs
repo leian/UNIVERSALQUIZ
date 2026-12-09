@@ -6,6 +6,7 @@
    Prérequis : npm i -D playwright && npx playwright install chromium
    ===================================================================== */
 import { spawn, spawnSync } from 'node:child_process';
+import { attendreDemarrage } from './demarrage.mjs';
 import { copyFileSync, writeFileSync, rmSync, existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -22,6 +23,24 @@ try { playwright = require('playwright'); } catch (e) {
   catch (e2) { console.error('Installe Playwright : npm i -D playwright && npx playwright install chromium'); process.exit(1); }
 }
 
+// T01 : correction numérique N, sans navigateur.
+if (spawnSync(process.execPath, ['--test', join(ICI, 'nombres-stricts.test.mjs')], { stdio: 'inherit' }).status !== 0) process.exit(1);
+
+// T02 : isolation des profils.
+if (spawnSync(process.execPath, ['--test', join(ICI, 'isolation-profils.test.mjs')], { stdio: 'inherit' }).status !== 0) process.exit(1);
+
+// T04 : déduplication sur tout historique.
+if (spawnSync(process.execPath, ['--test', join(ICI, 'deduplication-durable.test.mjs')], {stdio:'inherit'}).status !== 0) process.exit(1);
+
+// T05 : intégrité des compteurs de résultats.
+if (spawnSync(process.execPath, ['--test', join(ICI, 'integrite-scores.test.mjs')], {stdio:'inherit'}).status !== 0) process.exit(1);
+
+// T06 : confirmations et refus de synchronisation.
+if (spawnSync(process.execPath, ['--test', join(ICI, 'synchronisation-hors-ligne.test.mjs')], {stdio:'inherit'}).status !== 0) process.exit(1);
+
+// T07 : fidélité de l'importation des exercices.
+if (spawnSync(process.execPath, ['--test', join(ICI, 'importation-stricte.test.mjs')], {stdio:'inherit'}).status !== 0) process.exit(1);
+
 // 0. console SoccaQuiz
 const invitations = spawnSync(process.execPath, [join(ICI, 'test-console.mjs')], { stdio: 'inherit' }).status;
 // 0 bis. SQKE : importateur strict des lots de connaissances (sans navigateur)
@@ -31,7 +50,7 @@ const sqke = spawnSync(process.execPath, [join(ICI, 'test-sqke.mjs')], { stdio: 
 if (spawnSync(process.execPath, [join(RACINE, 'construire.mjs')], { stdio: 'inherit' }).status !== 0) process.exit(1);
 rmSync(DRIVE, { recursive: true, force: true }); rmSync(join(ICI, 'corbeille'), { recursive: true, force: true });
 const serveur = spawn(process.execPath, [join(ICI, 'faux-google.mjs'), join(RACINE, 'build'), DRIVE, String(PORT)], { stdio: ['ignore', 'pipe', 'inherit'] });
-await new Promise(ok => serveur.stdout.once('data', ok));
+await attendreDemarrage(serveur, { port: PORT });
 // appli installable (dossier appli/) : son propre faux Google, sur un autre port
 const appli = spawnSync(process.execPath, [join(ICI, 'test-appli.mjs')], { stdio: 'inherit' }).status;
 // appli servie hors de Google (dossier site/) : son propre faux Google et un serveur de fichiers statiques
@@ -1354,7 +1373,7 @@ try {
       o1: qs[0].o || '', o2: qs[1].o || '', proto: ({}).boite, m: typeof m, rv: typeof rv, enfantDetails: enfant.resultats.some(x => x.questions || x.joueur !== undefined) };
   })()`);
   ok(sec.r.ajout === 1 && sec.r.deja === true && sec.r.score === '2' && sec.r.total === '2' && sec.r.mode === 'duel', 'serveur : partie renvoyée avec le même identifiant comptée une seule fois, score borné au total, mode de la partie gardé');
-  ok(!/img/.test(sec.r.cats) && /"A":\{"ok":0,"total":1\}/.test(sec.r.cats) && !/constructor/.test(sec.r.cats), 'serveur : scores par catégorie réduits à des nombres (pas de code dans l\'espace parent)');
+  ok(sec.r.cats === '{}' && !/img|constructor/.test(sec.r.cats), 'serveur : catégorie incohérente avec le score total écartée, pas de code dans l\'espace parent');
   ok(/"q":"Q piège"/.test(sec.r.o1) && !/evil|onerror/.test(sec.r.o1) && sec.r.o2 === '', 'serveur : question ratée revérifiée (champs inconnus retirés, type inconnu refusé)');
   ok(sec.r.proto === undefined && sec.r.m === 'object' && sec.r.rv === 'object', 'serveur : catégories « constructor », « toString » et clé « __proto__ » sans effet sur la maîtrise et les révisions');
   ok(sec.r.enfantDetails === false, 'serveur : le site de l\'enfant ne reçoit jamais le détail des réponses');

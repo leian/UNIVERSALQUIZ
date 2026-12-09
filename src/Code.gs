@@ -86,6 +86,17 @@ function estPremier_() { return enfantId_() === enfants_()[0].id; }
 const avecE_ = (url, id) => url ? url + (url.indexOf('?') < 0 ? '?' : '&') + 'e=' + encodeURIComponent(id) : '';
 /* réglages du premier enfant (ceux écrits dans CONFIG par l'installateur), même pendant qu'un autre est choisi */
 function cfgPremier_() { return PREMIER_CFG_ || CONFIG; }
+/*T02-DEBUT*/
+// Un identifiant explicite ne doit jamais être remplacé par le premier enfant.
+function cibleEnfant_(e, attendu, url) {
+  const ids = [e, attendu, url].filter(v => v !== undefined && v !== null && v !== '');
+  if (ids.some(v => typeof v !== 'string' || !/^[a-z0-9]{1,12}$/.test(v))) return { erreur: 'Identifiant enfant invalide.', __status: 400 };
+  if (new Set(ids).size > 1) return { erreur: 'Identifiants enfant contradictoires.', __status: 400 };
+  const id = ids[0] || '';
+  if (id && !enfants_().some(x => x.id === id)) return { supprime: true, erreur: 'Ce profil enfant n’existe plus.' };
+  return { id };
+}
+/*T02-FIN*/
 function choisirEnfant_(id) {
   const l = enfants_(), x = l.find(y => y.id === String(id || '')) || l[0];
   if (ENFANT_ !== x.id) { INST_ = null; LIGNES_ = null; }
@@ -143,7 +154,9 @@ function siteInstalle_() { const c = cfgPremier_(); return URL_SITE_.test(c.urlP
 function apiPourEnfant(enfant, nom, args) {
   nom = String(nom || '');
   if (!/^api[A-Z]\w{1,40}$/.test(nom) || nom === 'apiPourEnfant' || typeof globalThis[nom] !== 'function') return { __status: 400, erreur: 'Action inconnue.' };
-  choisirEnfant_(enfant);
+  const cible = cibleEnfant_(enfant);
+  if (cible.erreur || !cible.id) return { __status: 400, erreur: 'Profil enfant invalide.' };
+  choisirEnfant_(cible.id);
   return globalThis[nom].apply(null, Array.isArray(args) ? args : []);
 }
 /* retirer un enfant du programme : ses réglages sont effacés (son dossier, lui, n'est pas touché ici).
@@ -326,7 +339,9 @@ function doGet(e) {
   SAISON_FORCEE = SAISONS.indexOf(p.saison) >= 0 ? p.saison : '';
   CLES_PAGE_ = null;     // …/exec?saison=noel : aperçu d'une saison
   INST_ = null; LIGNES_ = null; PROPRIO_ = null; ACCES_ = null; DEMANDE_SUPPR_ = false; PARENT_ = null;
-  choisirEnfant_(p.e);
+  const cible = cibleEnfant_(p.e, p.attendu);
+  if (cible.erreur) return p.api ? reponseJson_(Object.assign({ v: API_V }, cible.supprime ? { supprime: true } : cible)) : pageErreur_('Profil enfant indisponible', cible.erreur);
+  choisirEnfant_(cible.id);
   CADRE_ = p.cadre === '1' && CONFIG.espace !== 'parent';
   CLASSIQUE_ = p.classique === '1';
   REQUETE_ = requete_(p);
@@ -420,7 +435,9 @@ function doPost(e) {
   if (!o || typeof o !== 'object') return reponseJson_({ v: API_V, __status: 400, erreur: 'Demande illisible.' });
   if (CONFIG.espace === 'parent' && o.api !== 'appairer' && o.api !== 'parent') return reponseJson_({ v: API_V, erreur: 'Réservé au site de l\'enfant.' });
   PARENT_ = null; PROPRIO_ = null; ACCES_ = null; INST_ = null; LIGNES_ = null;
-  choisirEnfant_(o.e || (e && e.parameter && e.parameter.e));
+  const cible = cibleEnfant_(o.e, o.attendu, e && e.parameter && e.parameter.e);
+  if (cible.erreur) return reponseJson_(Object.assign({ v: API_V }, cible.supprime && o.api !== 'parent' ? { supprime: true } : { __status: 400, erreur: 'Profil enfant invalide ou indisponible.' }));
+  choisirEnfant_(cible.id);
   if (o.api === 'appairer') return reponseJson_(Object.assign({ v: API_V }, appairer_(o.code, o.nom)));
   if (o.api === 'inviter-installateur') return reponseJson_(Object.assign({ v: API_V }, inviterParInstallateur_(o.cle)));
   if (o.api === 'parent') return reponseJson_(Object.assign({ v: API_V }, actionParent_(o)));
@@ -870,21 +887,74 @@ function trouverFichier_(dossier, nom) {
    API DES RÉSULTATS (appelée par la page via google.script.run)
    Même contrat que l'ancienne fonction Cloudflare /api/resultats.
    ===================================================================== */
+/*T04-DEBUT*/
+// Chercher dans tout l'historique conservé, par blocs pour borner les lectures.
+function retrouverPartie_(sh, idApp) {
+  if (!idApp) return null;
+  const suffixe = ':' + idApp;
+  for (let fin = sh.getLastRow(); fin >= 2;) {
+    const debut = Math.max(2, fin - 499);
+    const lignes = sh.getRange(debut, 1, fin - debut + 1, 1).getValues();
+    for (let i = lignes.length - 1; i >= 0; i--) {
+      const id = String(lignes[i][0] || '');
+      if (id.startsWith('r:') && id.endsWith(suffixe)) return id;
+    }
+    fin = debut - 1;
+  }
+  return null;
+}
+/*T04-FIN*/
+/*T05-DEBUT*/
+// Les compteurs sont des entiers finis. Les anciens envois partiels restent lisibles.
+function compteurResultat_(v) {
+  if (typeof v === 'string' && /^\d+(?:\.\d+)?$/.test(v.trim())) v = Number(v);
+  return typeof v === 'number' && Number.isFinite(v) ? v : null;
+}
+function integriteResultat_(r) {
+  const t = compteurResultat_(r.total), sc = compteurResultat_(r.score);
+  if (t === null || !Number.isInteger(t) || t < 1 || t > 500 || sc === null) return null;
+  let score = Math.max(0, Math.min(t, Math.round(sc)));
+  const qs = Array.isArray(r.questions) ? r.questions : [];
+  // Seulement un détail complet, non tronqué et booléen permet de recalculer.
+  const complet = qs.length === t && t <= 200 && qs.every(q => q && typeof q === 'object' && typeof q.ok === 'boolean');
+  const cats = Object.create(null);
+  const cle = v => { const c = String(v == null ? '' : v).slice(0,80) || '—'; return /^(?:__proto__|constructor|prototype)$/.test(c) ? '—' : c; };
+  if (complet) {
+    score = qs.reduce((n,q) => n + (q.ok ? 1 : 0), 0);
+    qs.forEach(q => { const c = cle(q.cat); if (!cats[c]) cats[c]={ok:0,total:0}; cats[c].total++; if(q.ok) cats[c].ok++; });
+  } else if (r.cats && typeof r.cats === 'object' && !Array.isArray(r.cats)) {
+    let resteOk=score, resteKo=t-score;
+    Object.keys(r.cats).slice(0,60).forEach(k => {
+      if (/^(?:__proto__|constructor|prototype)$/.test(k)) return;
+      const v=r.cats[k]; if (!v || typeof v !== 'object') return;
+      const c=cle(k); if (cats[c]) return;
+      const total=Math.min(t,Math.max(0,Math.round(compteurResultat_(v.total) ?? 0)));
+      const ok=Math.min(resteOk,total,Math.max(0,Math.round(compteurResultat_(v.ok) ?? 0)));
+      const ko=Math.min(resteKo,total-ok);
+      if (ok+ko) {cats[c]={ok,total:ok+ko};resteOk-=ok;resteKo-=ko;}
+    });
+  }
+  const d=compteurResultat_(r.duree);
+  return {total:t,score,cats,duree:d===null||d<0?'':String(Math.round(d)),complet};
+}
+/*T05-FIN*/
 function apiEnregistrer(brut) {
   // essais du parent depuis l'espace parent (« ▶ Tester ») : pas comptés dans les résultats de l'enfant
   if (CONFIG.espace === 'parent') return { ok: true, id: '', essai: true };
   if (typeof brut !== 'string' || brut.length > 200000) return { __status: 400, erreur: 'Données trop volumineuses' };
   let r;
   try { r = JSON.parse(brut); } catch (e) { return { __status: 400, erreur: 'JSON invalide' }; }
-  if (!r || typeof r.quiz !== 'string' || !isFinite(+r.score) || !isFinite(+r.total) || +r.total <= 0) {
+  const integrite = r && typeof r === 'object' ? integriteResultat_(r) : null;
+  if (!integrite || typeof r.quiz !== 'string') {
     return { __status: 400, erreur: 'Champs obligatoires : quiz, score, total' };
   }
   // partie jouée avant la dernière remise à zéro (restée en attente sur un appareil hors connexion, ou envoyée
   // par l'espace parent du même appareil) : ignorée, mais « reçue » pour que l'appareil vide sa file d'attente
   const raz = +(props_().getProperty('RAZ') || 0), joue = Date.parse(r.dateLocale);
+  if (raz && !isFinite(joue)) return { __status: 400, erreur: 'Date de partie invalide après remise à zéro.' };
   if (raz && isFinite(joue) && joue < raz) return { ok: true, id: '', ignore: 'remise à zéro' };
   const str = (v, n) => String(v == null ? '' : v).slice(0, n);
-  const total = Math.min(500, Math.max(1, Math.round(+r.total))), score = Math.min(total, Math.max(0, +r.score));
+  const { total, score, cats, duree } = integrite;
   const date = new Date().toISOString();
   // identifiant envoyé par l'appareil : une partie renvoyée (page fermée pendant l'envoi, deux onglets) n'est pas comptée deux fois
   const idApp = String(r._id || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 24);
@@ -897,7 +967,7 @@ function apiEnregistrer(brut) {
   let joueur = '';
   try { joueur = Session.getActiveUser().getEmail() || ''; } catch (e) {}
   let questions = Array.isArray(r.questions) ? r.questions.slice(0, 200).filter(q => q && typeof q === 'object').map(q => {
-    const x = { q: str(q.q, 400), cat: str(q.cat, 80), donne: str(q.donne, 200), attendu: str(q.attendu, 200), ok: !!q.ok };
+    const x = { q: str(q.q, 400), cat: str(q.cat, 80), donne: str(q.donne, 200), attendu: str(q.attendu, 200), ok: q.ok === true };
     if (q.k) x.k = str(q.k, 40);
     if (q.i) x.i = 1;                                                          // réponse trouvée avec l'indice
     if (!x.ok && typeof q.o === 'string' && q.o.length <= 6000) {               // question entière, pour les révisions : vérifiée comme une question créée
@@ -905,12 +975,6 @@ function apiEnregistrer(brut) {
     }
     return x;
   }) : [];
-  // scores par catégorie : seulement des nombres (ils sont affichés dans l'espace parent)
-  const cats = {};
-  if (r.cats && typeof r.cats === 'object') Object.keys(r.cats).slice(0, 60).forEach(c => {
-    const v = r.cats[c]; if (!v || typeof v !== 'object' || /^(__proto__|constructor|prototype)$/.test(c)) return;
-    cats[str(c, 80)] = { ok: Math.max(0, Math.round(+v.ok) || 0), total: Math.max(0, Math.round(+v.total) || 0) };
-  });
   let jsonQ = JSON.stringify(questions);
   while (jsonQ.length > 49000 && questions.some(q => q.o)) { const q = questions.find(q => q.o); delete q.o; jsonQ = JSON.stringify(questions); }
   if (jsonQ.length > 49000) {         // une cellule Sheets contient au plus 50 000 caractères
@@ -922,7 +986,7 @@ function apiEnregistrer(brut) {
     id, date, joueur,
     quiz: str(r.quiz, 160), titre: str(r.titre, 120), matiere: str(r.matiere, 30),
     score: String(score), total: String(total),
-    duree: r.duree != null && isFinite(+r.duree) ? String(Math.round(+r.duree)) : '',
+    duree,
     dateLocale: str(r.dateLocale, 40), appareil: str(r.appareil, 20),
     cats: JSON.stringify(cats),
     questions: jsonQ,
@@ -932,10 +996,8 @@ function apiEnregistrer(brut) {
   verrou.waitLock(20000);
   try {
     const sh = feuille_();
-    if (idApp) {                                                   // déjà reçue ? (les 300 dernières parties suffisent)
-      const n = sh.getLastRow(), deb = Math.max(2, n - 299);
-      if (n >= 2 && sh.getRange(deb, 1, n - deb + 1, 1).getValues().some(v => String(v[0]).slice(-idApp.length - 1) === ':' + idApp)) return { ok: true, id, deja: true };
-    }
+    const deja = retrouverPartie_(sh, idApp);
+    if (deja) return { ok: true, id: deja, deja: true };
     if (sh.getRange(1, COLONNES.length).getValue() !== 'mode') sh.getRange(1, COLONNES.length).setValue('mode');   // Sheets créé avant la colonne « mode »
     sh.appendRow(COLONNES.map(c => cellule_(ligne[c])));
   } finally { verrou.releaseLock(); }
@@ -1660,6 +1722,47 @@ function nombreStrict_(v) {
   return isFinite(n) ? { v: n, u, c: UNITE_CANON_[uc] || uc } : null;   // c : unité canonique (60 minutes = 60 min)
 }
 
+/*T07-DEBUT*/
+// Tolérer une virgule finale uniquement hors des chaînes JSON.
+function jsonQuizSouple_(texte) {
+  let sortie = '', chaine = false, echappe = false;
+  for (let i = 0; i < texte.length; i++) {
+    const c = texte[i];
+    if (chaine) {
+      sortie += c;
+      if (echappe) echappe = false;
+      else if (c === '\\') echappe = true;
+      else if (c === '"') chaine = false;
+    } else if (c === '"') { chaine = true; sortie += c; }
+    else if (c === ',' && /^\s*[}\]]/.test(texte.slice(i + 1))) continue;
+    else sortie += c;
+  }
+  return JSON.parse(sortie);
+}
+function vraiFauxImport_(v) {
+  if (v === true || /^(v|vrai|true|oui)$/i.test(String(v).trim())) return true;
+  if (v === false || /^(f|faux|false|non)$/i.test(String(v).trim())) return false;
+  return null;
+}
+function cleDoublonImport_(q) {
+  // Garder les différences de casse et d'espacement dans les réponses et les supports.
+  return JSON.stringify([q.type,q.q,q.texte,q.a,q.ans,q.opts,q.items,q.paires,q.groupes,q.svg,q.zone,q.legendes,q.phrase,q.img,q.notes,q.dire,q.langue,q.fig,q.portee,q.unit,q.tol,q.r,q.rg,q.g]);
+}
+function trousValidesImport_(texte) {
+  const trous = Array.from(texte.matchAll(/\[([^\]]*)\]/g));
+  return trous.length >= 1 && trous.length <= 6 && trous.every(m => !m[1].includes('[') && m[1].split(';').some(v => v.trim()));
+}
+function uniteNombreImport_(na, nt, explicite) {
+  const u = String(explicite == null ? '' : explicite).trim();
+  const nu = u ? nombreStrict_('0 ' + u) : null;
+  if (u && (!nu || !nu.u)) return null;
+  const c = nu ? nu.c : na.c || '';
+  if (na.u && nu && na.c !== nu.c) return null;
+  if (nt.u && nt.c !== c) return null;
+  if (nt.v < 0) return null;
+  return {unit:u || na.u || '',tol:nt.v};
+}
+/*T07-FIN*/
 function normaliserQuestion_(q, i, avert, d, souple) {   // souple : question ratée d'un quiz existant (pas les contrôles faits pour l'IA)
   d = d || {};
   const txt = (v, n) => String(v == null ? '' : v).replace(/<\/?script[^>]*>/gi, '').trim().slice(0, n);
@@ -1731,8 +1834,7 @@ function normaliserQuestion_(q, i, avert, d, souple) {   // souple : question ra
     return Object.assign(base, { type: 'qcm', opts: uniques, a: trouve });
   } else if (type === 'vf' || type === 'vrai-faux' || type === 'vraifaux') {
     const v = q.a != null ? q.a : q.reponse;
-    const a = v === true || /^(vrai|true|oui)$/i.test(String(v).trim()) ? true
-            : v === false || /^(faux|false|non)$/i.test(String(v).trim()) ? false : null;
+    const a = vraiFauxImport_(v);
     if (a === null) { avert.push('Question ' + (i + 1) + ' ignorée (réponse ni Vrai ni Faux).'); return null; }
     return Object.assign(base, { type: 'vf', a });
   } else if (type === 'saisie' || type === 'input') {
@@ -1747,8 +1849,8 @@ function normaliserQuestion_(q, i, avert, d, souple) {   // souple : question ra
     const h = txt(q.hint || q.indice, 200); if (h && !qq.ans.some(r => sans(r).length >= 3 && sans(h).includes(sans(r)) || sans(r).split(/\s+/).some(m => m.length >= 4 && sans(h).includes(m)))) qq.hint = h;
     return qq;
   } else if (type === 'trous') {
-    const texte = txt(q.texte, 600), nb = (texte.match(/\[[^\]]+\]/g) || []).length;
-    if (!nb || nb > 6) { avert.push('Question ' + (i + 1) + ' ignorée (texte à trous sans [mot] ou avec trop de trous).'); return null; }
+    const texte = txt(q.texte, 600);
+    if (!trousValidesImport_(texte)) { avert.push('Question ' + (i + 1) + ' ignorée (texte à trous sans [mot] ou avec trop de trous).'); return null; }
     return Object.assign(base, { type: 'trous', q: base.q || 'Complète.', texte });
   } else if (type === 'ordre') {
     const items = (Array.isArray(q.items) ? q.items : []).map(x => txt(x, 120)).filter(Boolean).slice(0, 8);
@@ -1776,7 +1878,9 @@ function normaliserQuestion_(q, i, avert, d, souple) {   // souple : question ra
     const na = nombreStrict_(q.a), nt = q.tol == null || q.tol === '' ? { v: 0, u: '' } : nombreStrict_(q.tol);
     if (!na) { avert.push('Question ' + (i + 1) + ' ignorée (réponse non numérique' + (/^\s*-?\d+\s*\/\s*\d+\s*$/.test(String(q.a)) ? ' : écris la fraction en nombre décimal ou pose une question S' : '') + ').'); return null; }
     if (!nt) { avert.push('Question ' + (i + 1) + ' ignorée (tolérance non numérique).'); return null; }
-    const qq = Object.assign(base, { type: 'nombre', a: na.v, tol: Math.abs(nt.v) }); const u = txt(q.unit || q.unite, 12) || txt(na.u, 12); if (u) qq.unit = u;
+    const unites = uniteNombreImport_(na, nt, q.unit || q.unite);
+    if (!unites) { avert.push('Question ' + (i + 1) + ' ignorée (unités incompatibles ou tolérance négative).'); return null; }
+    const qq = Object.assign(base, { type: 'nombre', a: na.v, tol: unites.tol }); if (unites.unit) qq.unit = unites.unit;
     return qq;
   } else if (type === 'parler') {
     const phrase = txt(q.phrase, 200);
@@ -1846,7 +1950,7 @@ function construireQuiz_(texte, source, biblioV) {
   if (!d) {
     const debut = texte.indexOf('{'), fin = texte.lastIndexOf('}');
     if (debut < 0 || fin <= debut) return { erreur: "Je ne trouve pas le quiz dans ce texte. Copie toute la réponse de l'IA (bouton « Copier » sous sa réponse), puis colle-la ici." };
-    try { d = JSON.parse(texte.slice(debut, fin + 1).replace(/,\s*([}\]])/g, '$1')); }
+    try { d = jsonQuizSouple_(texte.slice(debut, fin + 1)); }
     catch (e) { return { erreur: "La réponse de l'IA est incomplète ou abîmée. Demande-lui : « Redonne-moi le quiz complet », puis recopie sa réponse." }; }
   }
 
@@ -1858,7 +1962,7 @@ function construireQuiz_(texte, source, biblioV) {
   const dejaVues = new Set();
   const gardees = questions.filter(q => {
     // même texte mais autre image, autres notes ou autre phrase à écouter (« Quelle est cette note ? » do4 / do5) : questions différentes
-    const k = (q.type + ' ' + (q.texte || q.q) + ' ' + JSON.stringify(q.items || q.paires || q.a || q.ans || '') + ' ' + JSON.stringify([q.img || '', q.notes || '', q.dire || '', q.fig || ''])).toLowerCase().replace(/\s+/g, ' ');
+    const k = cleDoublonImport_(q);
     if (dejaVues.has(k)) { avert.push('Question en double ignorée : « ' + String(q.texte || q.q).slice(0, 60) + ' ».'); return false; }
     dejaVues.add(k); return true;
   });
@@ -2192,7 +2296,7 @@ function lireFormatLignes_(texte) {
       if (Object.keys(pq).length) q.pq = pq;
       Object.assign(q, { type: 'qcm', opts: reste, a: reste[0] });
     } else if (sorte === 'V') {
-      Object.assign(q, { type: 'vf', a: /^v/i.test(pos[1] || '') ? true : /^f/i.test(pos[1] || '') ? false : pos[1], exp: pos[2] || '' });
+      Object.assign(q, { type: 'vf', a: vraiFauxImport_(pos[1]), exp: pos[2] || '' });
     } else {
       Object.assign(q, { type: 'saisie', ans: String(pos[1] || '').split(';').map(s => s.trim()).filter(Boolean), exp: pos[2] || '' });
     }

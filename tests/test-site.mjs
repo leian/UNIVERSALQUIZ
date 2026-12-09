@@ -7,6 +7,7 @@
    Lancé par tests/test.mjs après la construction ; seul : node construire.mjs && node tests/test-site.mjs
    ===================================================================== */
 import { spawn } from 'node:child_process';
+import { attendreDemarrage } from './demarrage.mjs';
 import http from 'node:http';
 import { readFileSync, rmSync, existsSync } from 'node:fs';
 import { dirname, join, extname } from 'node:path';
@@ -24,7 +25,7 @@ try { playwright = require('playwright'); } catch (e) { playwright = require(pro
 
 rmSync(DRIVE, { recursive: true, force: true });
 const google = spawn(process.execPath, [join(ICI, 'faux-google.mjs'), join(RACINE, 'build'), DRIVE, String(PG)], { stdio: ['ignore', 'pipe', 'inherit'] });
-await new Promise(ok => google.stdout.once('data', ok));
+await attendreDemarrage(google, { port: PG });
 const ev = async code => (await (await fetch(GOOGLE + '/eval', { method: 'POST', body: code })).json());
 await ev('CONFIG.espace = "enfant"; CONFIG.prenom = "Lana"; CONFIG.urlParent = "https://script.google.com/macros/s/AKfycbPARENT_essai_0123456789/exec"; 0');
 

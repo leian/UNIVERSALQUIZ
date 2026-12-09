@@ -29,11 +29,33 @@
 
   // file d'attente : dans le stockage local ; s'il est bloqué (cookies tiers refusés, navigation privée…),
   // en mémoire le temps de la page, pour que la partie parte quand même tout de suite
-  let stockage = true, memoire = [];
+  let stockage = true, memoire = [], refusMemoire = [];
+  const K_REFUS = 'uqSuivi.refus';
   try { localStorage.setItem('uqSuivi.test', '1'); localStorage.removeItem('uqSuivi.test'); } catch (e) { stockage = false; }
   const lireFile = () => stockage ? lire(K_FILE, []) : memoire.slice();
-  const ecrireFile = f => { f = f.slice(-50); if (stockage && ecrire(K_FILE, f)) return; stockage = false; memoire = f; };
+  const ecrireFile = f => { if (stockage && ecrire(K_FILE, f)) return; if (stockage) refusMemoire = lire(K_REFUS, []); stockage = false; memoire = f; };
+  const lireRefus = () => stockage ? lire(K_REFUS, []) : refusMemoire.slice();
+  function garderRefus(r) {
+    const f = lireRefus();
+    if (!f.some(x => cle(x) === cle(r))) f.push(r);
+    // En cas de quota, laisser la partie dans la file plutôt que perdre sa copie.
+    if (stockage) return ecrire(K_REFUS, f);
+    refusMemoire = f; return true;
+  }
 
+  /*T06-DEBUT*/
+  // Une réponse HTTP positive ne suffit pas : le serveur doit confirmer la partie.
+  async function statutEnvoi_(res) {
+    if (res.status === 400 || res.status === 413 || res.status === 422) return 'refuse';
+    if (!res.ok) return 'attente';
+    try {
+      const d = await res.json();
+      if (d && d.supprime) return 'refuse';
+      if (d && d.ok === true && !d.erreur) return d.ignore ? 'ignore' : 'confirme';
+    } catch (e) {}
+    return 'attente';
+  }
+  /*T06-FIN*/
   // un seul envoi à la fois : sinon l'envoi lancé au chargement de la page et celui de fin de partie
   // pouvaient envoyer deux fois la même partie (le serveur écarte aussi un _id déjà reçu)
   let enCours = null;
@@ -52,7 +74,8 @@
         const body = JSON.stringify(r);
         // keepalive : l'envoi survit à la fermeture de la page, mais le navigateur refuse alors plus de 64 Ko
         const res = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body, keepalive: body.length < 60000, credentials: 'same-origin' });
-        if (res.ok || res.status === 400) partis.add(cle(r));   // 400 = données refusées : inutile de réessayer
+        const statut = await statutEnvoi_(res);
+        if (statut === 'confirme' || statut === 'ignore' || (statut === 'refuse' && garderRefus(r))) partis.add(cle(r));
       } catch (e) {}
     }
     // on relit la file : une partie a pu y être ajoutée pendant l'envoi
@@ -66,6 +89,8 @@
     activer: () => { try { localStorage.removeItem(K_OFF); } catch (e) {} },
     enAttente: () => lireFile().length,          // parties gardées sur l'appareil, pas encore envoyées
     historiqueLocal: () => lire(K_LOCAL, []),
+    refuses: () => lireRefus().length,
+    stockageDurable: () => stockage,
     envoyerFile,
 
     debut() { t0 = Date.now(); },
@@ -80,7 +105,7 @@
           q: texte(x.q), cat: texte(x.cat), donne: texte(x.donne), attendu: texte(x.attendu), ok: !!x.ok,
           k: String(x.k || '').slice(0, 40), o: typeof x.o === 'string' ? x.o.slice(0, 6000) : '', i: x.i ? 1 : 0
         }));
-        const cats = {};
+        const cats = Object.create(null);
         questions.forEach(x => { const c = x.cat || '—'; cats[c] = cats[c] || { ok: 0, total: 0 }; cats[c].total++; if (x.ok) cats[c].ok++; });
         const rec = {
           quiz: idQuiz(),

@@ -134,6 +134,29 @@
     const u = forme(m[3]).replace(/²/g, '2').replace(/³/g, '3');
     return UNITES.test(u) ? { v: parseFloat(m[1] + m[2].replace(',', '.')), u: UNITE_CANON[u] || u } : null;
   }
+  /*NOMBRE-STRICT-DEBUT*/
+  // N : unité affichée par le moteur, saisie facultative mais jamais contradictoire.
+  function nombreStrictN(v) {
+    const t = String(v ?? '').replace(/[−–—]/g, '-').replace(/[\u00a0\u202f]/g, ' ').trim();
+    const m = t.match(/^([+-]?)\s*((?:\d{1,3}(?: \d{3})+|\d+)(?:[.,]\d+)?|[.,]\d+)\s*([^\d]*)$/);
+    // Les exposants d'unité ASCII sont traités par le second motif.
+    const z = m || t.match(/^([+-]?)\s*((?:\d{1,3}(?: \d{3})+|\d+)(?:[.,]\d+)?|[.,]\d+)\s*([a-zA-Z]+[23])$/);
+    if (!z) return null;
+    const u = z[3].trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/²/g,'2').replace(/³/g,'3');
+    const unites = /^(?:[mcdk]?m[23]?|dam|hm|[mcdk]?g|t|[mcdh]?l|s|min|h|j|jours?|ans?|annees?|mois|semaines?|minutes?|secondes?|heures?|°c?|%|€|euros?|centimes?|ha|km\/h|m\/s)?$/;
+    const canon = {jour:'j',jours:'j',an:'ans',annee:'ans',annees:'ans',semaine:'semaines',minute:'min',minutes:'min',seconde:'s',secondes:'s',heure:'h',heures:'h',euros:'€',euro:'€',centimes:'centime'};
+    const n = Number(z[1] + z[2].replace(/ /g,'').replace(',','.'));
+    return Number.isFinite(n) && unites.test(u) ? {v:n,u:canon[u] || u} : null;
+  }
+  function bonneNombreN(q, v) {
+    const x = nombreStrictN(v), a = nombreStrictN(q.a), tol = nombreStrictN(q.tol ?? 0);
+    const unite = q.unit ? nombreStrictN('0 ' + q.unit) : null;
+    if (!x || !a || !tol || tol.u || tol.v < 0 || (q.unit && !unite)) return false;
+    if (a.u && unite && a.u !== unite.u) return false;
+    const attendue = unite ? unite.u : a.u;
+    return (!x.u || x.u === attendue) && Math.abs(x.v - a.v) <= tol.v + 1e-9;
+  }
+  /*NOMBRE-STRICT-FIN*/
   // articles tolérés des deux côtés (a, an, the : quiz d'anglais seulement, « a » est aussi un verbe en français)
   function sansArticle(s, angl) {
     const t = String(s ?? '').trim().replace(/[’‘ʼ]/g, "'");
@@ -1774,8 +1797,7 @@
       case 'nombre': {
         const inp = document.getElementById('ans-input'), v = inp ? inp.value.trim() : '';
         if (!v) { if (inp) inp.focus(); return; }
-        const x = parseFloat(v.replace(/\s/g, '').replace(',', '.').replace(/[−–]/, '-')), a = parseFloat(String(q.a).replace(/\s/g, '').replace(',', '.').replace(/[−–]/, '-')), tol = Math.abs(parseFloat(String(q.tol || 0).replace(',', '.'))) || 0;
-        return enregistrer(v, isFinite(x) && Math.abs(x - a) <= tol + 1e-9);
+        return enregistrer(v, bonneNombreN(q, v));
       }
       case 'parler': {
         const R = Reco(); if (!R || !s) return;
@@ -2175,9 +2197,13 @@
   function noteEnvoi(envoi) {
     if (!window.Suivi || !Suivi.enAttente) return;
     Promise.resolve(envoi).then(() => {
-      if (state !== 'result' || !Suivi.enAttente() || appli().querySelector('.attente-envoi')) return;
+      if (state !== 'result' || appli().querySelector('.attente-envoi')) return;
+      const messages = [];
+      if (Suivi.enAttente()) messages.push('Des résultats restent à envoyer. Réessaie lorsque la connexion revient.');
+      if (Suivi.refuses && Suivi.refuses()) messages.push('Des résultats ont été refusés par le serveur. Demande à ton parent de vérifier la situation.');
+      if (Suivi.stockageDurable && !Suivi.stockageDurable() && (Suivi.enAttente() || (Suivi.refuses && Suivi.refuses()))) messages.push('Stockage local indisponible : ne ferme pas cette page, les résultats en mémoire peuvent être perdus.');
       const b = appli().querySelector('.result-btns');
-      if (b) b.insertAdjacentHTML('beforebegin', '<p class="attente-envoi" role="status">Résultat gardé sur cet appareil : il sera envoyé dès que la connexion reviendra.</p>');
+      if (b && messages.length) b.insertAdjacentHTML('beforebegin', '<p class="attente-envoi" role="status">' + messages.join(' ') + '</p>');
     }).catch(() => {});
   }
   function refaireErreurs() {

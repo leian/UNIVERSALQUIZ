@@ -196,22 +196,25 @@ const nomFichierTableur_ = (magasin, t) => {
   const d = (t.parents || []).map(p => magasin.dossiers[p]).find(Boolean);
   return t.name + (d && d.name && d.name !== 'SoccaQuiz' ? ' (' + d.name.replace(/^SoccaQuiz – /, '') + ')' : '') + '.json';
 };
-async function enregistrerMagasin_(env, fam, ctx, fichiers) {
+async function enregistrerMagasin_(env, fam, ctx, fichiers, bail) {
   const jeton = await acces_(env, fam), M = ctx.magasin;
   const ids = Array.from(ctx.sale).filter(id => id !== 'index' && M.tableurs[id]);
   let indexSale = ctx.sale.has('index');
   // tableau mis à la corbeille (ou dans un dossier mis à la corbeille, ex. un enfant supprimé) : son fichier aussi
   const jete = t => t.trashed || (t.parents || []).some(p => M.dossiers[p] && M.dossiers[p].trashed);
-  await Promise.all(Object.keys(M.tableurs).filter(id => fichiers[id] && jete(M.tableurs[id]) && !M.tableurs[id].fichierJete).map(async id => {
+  await verifierVerrou_(env, fam, bail);
+  await attendreEcritures_(Object.keys(M.tableurs).filter(id => fichiers[id] && jete(M.tableurs[id]) && !M.tableurs[id].fichierJete).map(async id => {
     await jsonOk_(await drive_(jeton, 'https://www.googleapis.com/drive/v3/files/' + fichiers[id] + '?fields=id', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ trashed: true }) }), 'corbeille du Drive');
     M.tableurs[id].fichierJete = true; indexSale = true;
   }));
-  await Promise.all(ids.filter(id => !M.tableurs[id].fichierJete).map(async id => {
+  await verifierVerrou_(env, fam, bail);
+  await attendreEcritures_(ids.filter(id => !M.tableurs[id].fichierJete).map(async id => {
     const t = M.tableurs[id], contenu = JSON.stringify({ feuilles: t.feuilles });
     if (fichiers[id]) await ecrireFichier_(jeton, fichiers[id], contenu);
     else { fichiers[id] = await creerFichier_(jeton, nomFichierTableur_(M, t), fam.dossier, contenu); indexSale = true; }
   }));
   if (indexSale) {
+    await verifierVerrou_(env, fam, bail);
     const tableurs = {};
     Object.keys(M.tableurs).forEach(id => { const t = Object.assign({}, M.tableurs[id]); delete t.feuilles; t.fichier = fichiers[id]; tableurs[id] = t; });
     await ecrireFichier_(jeton, fam.index_id, JSON.stringify({ v: 1, dossiers: M.dossiers, tableurs, permissions: M.permissions }));
@@ -221,7 +224,7 @@ async function enregistrerMagasin_(env, fam, ctx, fichiers) {
 /* ---------- faire tourner Code.gs ---------- */
 function executer_(fam, mem, props, email, fn) {
   const ctx = {
-    magasin: structuredClone(mem.magasin), sale: new Set(), props, propsSales: false, cache: mem.cache,
+    magasin: structuredClone(mem.magasin), sale: new Set(), props, propsSales: false, cache: structuredClone(mem.cache),
     famille: fam.id, email, visiteur: '', adresse: 'https://script.google.com/macros/s/' + fam.id + '/exec', revoquer: false
   };
   creerServices_(ctx);
@@ -236,6 +239,31 @@ function executer_(fam, mem, props, email, fn) {
   ctx.sortie = sortie && typeof sortie.getContent === 'function' ? sortie.getContent() : JSON.stringify(sortie == null ? {} : sortie);
   return ctx;
 }
+/*T04B-DEBUT*/
+function conflitVerrou_() {
+  const e = new Error('Une autre demande a modifié la famille. Réessaie dans un instant.');
+  e.statut = 503;
+  return e;
+}
+async function verifierVerrou_(env, fam, bail) {
+  const r = await env.DB.prepare('SELECT rev, verrou FROM familles WHERE id = ?').bind(fam.id).first();
+  if (!r || r.rev !== fam.rev || r.verrou !== bail || bail <= Date.now()) throw conflitVerrou_();
+}
+async function validerVerrou_(env, fam, bail, props, nb) {
+  const maintenant = Date.now();
+  const r = await env.DB.prepare('UPDATE familles SET props_c = ?, nb_enfants = ?, rev = rev + 1, verrou = 0, maj = ? WHERE id = ? AND rev = ? AND verrou = ? AND verrou > ?').bind(props, nb, maintenant, fam.id, fam.rev, bail, maintenant).run();
+  if (!r.meta || r.meta.changes !== 1) throw conflitVerrou_();
+}
+async function libererVerrou_(env, fam, bail) {
+  await env.DB.prepare('UPDATE familles SET verrou = 0 WHERE id = ? AND rev = ? AND verrou = ?').bind(fam.id, fam.rev, bail).run();
+}
+// Attendre même les écritures parallèles encore en cours lorsqu'une autre échoue.
+async function attendreEcritures_(promesses) {
+  const r = await Promise.allSettled(promesses);
+  const e = r.find(x => x.status === 'rejected');
+  if (e) throw e.reason;
+}
+/*T04B-FIN*/
 /* une demande : charger, exécuter, enregistrer ce qui a changé (verrou court si besoin d'écrire, nouvel essai si conflit) */
 async function demande_(env, id, parametres, corps, url) {
   for (let essai = 0; essai < 3; essai++) {
@@ -249,7 +277,10 @@ async function demande_(env, id, parametres, corps, url) {
       : doPost({ parameter: parametres, postData: { contents: corps, type: 'text/plain' } }));
     let objet; try { objet = JSON.parse(ctx.sortie); } catch (e) { objet = { v: API_V, erreur: 'Réponse illisible.' }; }
     const statut = objet && objet.__status ? objet.__status : 200;
-    if (!ctx.sale.size && !ctx.propsSales && !ctx.revoquer) return { objet, statut };
+    if (!ctx.sale.size && !ctx.propsSales && !ctx.revoquer) {
+      if (MEMOIRE_.get(id) === mem && mem.rev === fam.rev) mem.cache = ctx.cache;
+      return { objet, statut };
+    }
     // il faut écrire : verrou de la famille (15 s), puis vérifier que personne n'a écrit entre-temps
     const t = Date.now();
     const pris = await env.DB.prepare('UPDATE familles SET verrou = ? WHERE id = ? AND rev = ? AND verrou < ?').bind(t + 15000, id, fam.rev, t).run();
@@ -258,31 +289,52 @@ async function demande_(env, id, parametres, corps, url) {
       if (ctx.revoquer) {
         // dernier enfant supprimé (apiSupprimerSite → invalidateAuth) : SoccaQuiz quitte entièrement la famille
         const garde = !!(objet && objet.r && objet.r.garde);
-        if (!garde) try { const j = await acces_(env, fam); await drive_(j, 'https://www.googleapis.com/drive/v3/files/' + fam.dossier, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ trashed: true }) }); } catch (e) { console.error(e); }
-        await revoquerFamille_(env, fam);
-        await env.DB.prepare('DELETE FROM familles WHERE id = ?').bind(id).run();
+        await supprimerFamilleConfirmee_(env, Object.assign({}, fam, { verrouSuppression: t + 15000 }), garde);
         MEMOIRE_.delete(id);
         await compterRelais_('suppression');
         if (objet && objet.r) objet.r.complet = true;
         return { objet, statut };
       }
       const fichiers = Object.assign({}, mem.fichiers);
-      if (ctx.sale.size) await enregistrerMagasin_(env, fam, ctx, fichiers);
+      if (ctx.sale.size) await enregistrerMagasin_(env, fam, ctx, fichiers, t + 15000);
       const props_c = ctx.propsSales ? await chiffrer_(env, JSON.stringify(ctx.props)) : fam.props_c;
-      await env.DB.prepare('UPDATE familles SET props_c = ?, nb_enfants = ?, rev = rev + 1, verrou = 0, maj = ? WHERE id = ?').bind(props_c, nbEnfants_(ctx.props), Date.now(), id).run();
+      await validerVerrou_(env, fam, t + 15000, props_c, nbEnfants_(ctx.props));
       MEMOIRE_.set(id, Object.assign(MEMOIRE_.get(id) || {}, { rev: fam.rev + 1, magasin: ctx.magasin, fichiers, cache: ctx.cache }));
       return { objet, statut };
     } catch (e) {
-      await env.DB.prepare('UPDATE familles SET verrou = 0 WHERE id = ?').bind(id).run();
+      await libererVerrou_(env, fam, t + 15000);
       MEMOIRE_.delete(id);
       throw e;
     }
   }
   return { objet: { v: API_V, erreur: 'SoccaQuiz est très occupé, réessaie dans un instant.' }, statut: 503 };
 }
-async function revoquerFamille_(env, fam) {
-  try { await fetch('https://oauth2.googleapis.com/revoke', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ token: await dechiffrer_(env, fam.jeton_c) }) }); } catch (e) {}
+/*T03-DEBUT*/
+// Ne jamais effacer les moyens de reprise avant confirmation des opérations externes.
+async function supprimerFamilleConfirmee_(env, fam, garde) {
+  try {
+    await verifierVerrou_(env, fam, fam.verrouSuppression);
+    if (!garde) {
+      const j = await acces_(env, fam);
+      const r = await drive_(j, 'https://www.googleapis.com/drive/v3/files/' + fam.dossier, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ trashed: true }) });
+      if (!r.ok) throw new Error('Drive');
+    }
+    await verifierVerrou_(env, fam, fam.verrouSuppression);
+    await revoquerFamille_(env, fam);
+    const r = await env.DB.prepare('DELETE FROM familles WHERE id = ? AND rev = ? AND verrou = ? AND verrou > ?').bind(fam.id, fam.rev, fam.verrouSuppression, Date.now()).run();
+    if (!r.meta || r.meta.changes !== 1) throw new Error('D1');
+  } catch (e) {
+    // Ne pas transmettre au navigateur le corps des réponses Google ni des secrets.
+    const erreur = new Error('La suppression complète n’a pas pu être confirmée. Réessaie ou reconnecte ton compte Google.');
+    erreur.statut = 503;
+    throw erreur;
+  }
 }
+async function revoquerFamille_(env, fam) {
+  const r = await fetch('https://oauth2.googleapis.com/revoke', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ token: await dechiffrer_(env, fam.jeton_c) }) });
+  if (!r.ok) throw new Error('Révocation Google non confirmée.');
+}
+/*T03-FIN*/
 
 /* ---------- inscription « Commencer avec Google » ----------
    La page app.soccaquiz.fr/connexion/ reçoit le code de Google et nous le passe avec le prénom et la classe.
@@ -352,11 +404,11 @@ async function demandeInterne_(env, id, fn) {
     if (!pris.meta || !pris.meta.changes) { await new Promise(r => setTimeout(r, 300)); MEMOIRE_.delete(id); continue; }
     try {
       const fichiers = Object.assign({}, mem.fichiers);
-      if (ctx.sale.size) await enregistrerMagasin_(env, fam, ctx, fichiers);
-      await env.DB.prepare('UPDATE familles SET props_c = ?, nb_enfants = ?, rev = rev + 1, verrou = 0, maj = ? WHERE id = ?').bind(await chiffrer_(env, JSON.stringify(ctx.props)), nbEnfants_(ctx.props), Date.now(), id).run();
+      if (ctx.sale.size) await enregistrerMagasin_(env, fam, ctx, fichiers, t + 15000);
+      await validerVerrou_(env, fam, t + 15000, await chiffrer_(env, JSON.stringify(ctx.props)), nbEnfants_(ctx.props));
       MEMOIRE_.set(id, Object.assign(MEMOIRE_.get(id) || {}, { rev: fam.rev + 1, magasin: ctx.magasin, fichiers, cache: ctx.cache }));
       return ctx;
-    } catch (e) { await env.DB.prepare('UPDATE familles SET verrou = 0 WHERE id = ?').bind(id).run(); MEMOIRE_.delete(id); throw e; }
+    } catch (e) { await libererVerrou_(env, fam, t + 15000); MEMOIRE_.delete(id); throw e; }
   }
   throw new Error('SoccaQuiz est très occupé, réessaie dans un instant.');
 }
