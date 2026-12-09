@@ -41,6 +41,9 @@ if (spawnSync(process.execPath, ['--test', join(ICI, 'synchronisation-hors-ligne
 // T07 : fidélité de l'importation des exercices.
 if (spawnSync(process.execPath, ['--test', join(ICI, 'importation-stricte.test.mjs')], {stdio:'inherit'}).status !== 0) process.exit(1);
 
+// T07b : sécurité et limites des imports.
+if (spawnSync(process.execPath, ['--test', join(ICI, 'importation-securisee.test.mjs')], {stdio:'inherit'}).status !== 0) process.exit(1);
+
 // 0. console SoccaQuiz
 const invitations = spawnSync(process.execPath, [join(ICI, 'test-console.mjs')], { stdio: 'inherit' }).status;
 // 0 bis. SQKE : importateur strict des lots de connaissances (sans navigateur)
