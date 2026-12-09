@@ -2212,7 +2212,7 @@ function formatExpliciteImport_(extra) {
   return Object.prototype.hasOwnProperty.call(extra, 'exp');
 }
 function erreurCliquerImport_(q, texte) {
-  if (intentionOrdreImport_(q) || /\b(?:écris|ecris|écrivez|ecrivez|complète|complete|compléter|completer)\b/i.test(q)) return 'consigne X incompatible : utilise O ou G';
+  if (intentionOrdreImport_(q) || /\b(?:ecris|ecrivez|complete|completer)\b/i.test(String(q).normalize('NFD').replace(/[\u0300-\u036f]/g, ''))) return 'consigne X incompatible : utilise O ou G';
   const mots = String(texte).replace(/\*[^*]+\*/g, ' ').match(/[\p{L}\p{N}]+/gu) || [];
   if (mots.length < 2) return 'X : au moins deux mots non sélectionnables sont nécessaires';
   return '';
