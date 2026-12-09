@@ -1673,7 +1673,7 @@ try {
   {
     const avantD = (await ev('CONFIG.espace')).r;
     await ev('CONFIG.espace = ""');
-    const qd = await ev(`apiAjouterQuiz(${JSON.stringify("T|Le matériel de chimie|Reconnaître le matériel|sciences|🧪|⚗️\n## Matériel|🧪\nQ|exp=Comment s'appelle ce matériel ?|Un bécher|Un ballon|Un erlenmeyer|C'est un bécher.|img=labo:becher\nQ|Lequel est le pictogramme « corrosif » ?|danger:corrosif|danger:toxique|danger:inflammable|exp=Il ronge la peau.\nQ|exp=Quelle heure indique l'horloge ?|3 h 45|4 h 15|9 h 20|Petite aiguille entre 3 et 4.|img=heure:3h45\nQ|exp=Comment s'appelle ce pictogramme ?|Port des gants|Port de la blouse|Port du masque|Il protège les mains.|img=pirate:xx")})`);
+    const qd = await ev(`apiAjouterQuiz(${JSON.stringify("T|Le matériel de chimie|Reconnaître le matériel|sciences|🧪|⚗️\n## Matériel|🧪\nQ|Comment s'appelle ce matériel ?|Un bécher|Un ballon|Un erlenmeyer|exp=C'est un bécher.|img=labo:becher\nQ|Lequel est le pictogramme « corrosif » ?|danger:corrosif|danger:toxique|danger:inflammable|exp=Il ronge la peau.\nQ|Quelle heure indique l'horloge ?|3 h 45|4 h 15|9 h 20|exp=Petite aiguille entre 3 et 4.|img=heure:3h45\nQ|Comment s'appelle ce pictogramme ?|Port des gants|Port de la blouse|Port du masque|exp=Il protège les mains.|img=pirate:xx")})`);
     ok(qd.r && qd.r.ok && qd.r.nb === 4, 'dessins : quiz créé avec des noms de dessins — ' + JSON.stringify(qd.r && (qd.r.erreur || qd.r.avertissements)));
     await page.goto(BASE + '/exec?page=' + qd.r.page);
     await page.locator('.start-btn').click();
@@ -1696,7 +1696,7 @@ try {
   {
     const avantG = (await ev('CONFIG.espace')).r;
     await ev('CONFIG.espace = ""');
-    const qg = await ev(`apiAjouterQuiz(${JSON.stringify("T|Les angles|Vocabulaire|maths|📐|📏\n## Angles|📐\nQ|exp=Quel est le sommet de l'angle marqué ?|A|B|C|Le sommet est le point commun aux deux côtés.|fig=A(1,1) B(8,1) C(3,5); [AB]; [AC); angle BAC\nQ|Comment nomme-t-on la droite tracée ?|(d)|[d]|d|exp=Une droite se note entre parenthèses.|fig=A(1,2) B(7,4); (AB)=d\nQ|Quelle figure est dessinée ?|Un carré|Un triangle|Un cercle|exp=Quatre côtés égaux et quatre angles droits.|fig=<script>alert(1)</script> A(1,1)")})`);
+    const qg = await ev(`apiAjouterQuiz(${JSON.stringify("T|Les angles|Vocabulaire|maths|📐|📏\n## Angles|📐\nQ|Quel est le sommet de l'angle marqué ?|A|B|C|exp=Le sommet est le point commun aux deux côtés.|fig=A(1,1) B(8,1) C(3,5); [AB]; [AC); angle BAC\nQ|Comment nomme-t-on la droite tracée ?|(d)|[d]|d|exp=Une droite se note entre parenthèses.|fig=A(1,2) B(7,4); (AB)=d\nQ|Quelle figure est dessinée ?|Un carré|Un triangle|Un cercle|exp=Quatre côtés égaux et quatre angles droits.|fig=<script>alert(1)</script> A(1,1)")})`);
     ok(qg.r && qg.r.ok && qg.r.nb === 3, 'géométrie : quiz avec figures décrites accepté — ' + JSON.stringify(qg.r && (qg.r.erreur || qg.r.avertissements)));
     const tg = (await ev(`apiTexteQuiz(${JSON.stringify(qg.r.page + '.html')})`)).r;
     ok(tg && /fig=A\(1,1\) B\(8,1\) C\(3,5\); \[AB\]; \[AC\); angle BAC/.test(tg.texte || '') && !/script/.test(tg.texte || ''), 'géométrie : figure relue en lignes ; figure avec des caractères interdits écartée');
