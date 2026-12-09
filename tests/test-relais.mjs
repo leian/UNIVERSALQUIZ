@@ -1,10 +1,12 @@
 // Essais du relais (voie 2) en local : faux Google (connexion, Drive) et fausse base D1 (node:sqlite).
 // Usage : node construire.mjs && node relais/construire.mjs && node tests/test-relais.mjs
 import { DatabaseSync } from 'node:sqlite';
+import { spawnSync } from 'node:child_process';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ICI = dirname(fileURLToPath(import.meta.url));
+if (spawnSync(process.execPath, ['--test', join(ICI, 'suppression-famille.test.mjs')], {stdio:'inherit'}).status !== 0) process.exit(1);
 const WORKER = pathToFileURL(join(ICI, '..', 'relais', 'dist', 'worker.js')).href;
 let echecs = 0;
 const ok = (c, m) => { console.log((c ? '✅ ' : '❌ ') + m); if (!c) echecs++; };
