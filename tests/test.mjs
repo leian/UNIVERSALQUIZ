@@ -43,6 +43,7 @@ if (spawnSync(process.execPath, ['--test', join(ICI, 'importation-stricte.test.m
 
 // T07c : transformations explicites.
 if (spawnSync(process.execPath, ['--test', join(ICI, 'transformations-explicites.test.mjs')], {stdio:'inherit'}).status !== 0) process.exit(1);
+if (spawnSync(process.execPath, ['--test', join(ICI, 'relecture-explicite.test.mjs')], {stdio:'inherit'}).status !== 0) process.exit(1);
 
 // 0. console SoccaQuiz
 const invitations = spawnSync(process.execPath, [join(ICI, 'test-console.mjs')], { stdio: 'inherit' }).status;
