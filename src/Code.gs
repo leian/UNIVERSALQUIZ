@@ -1660,6 +1660,47 @@ function nombreStrict_(v) {
   return isFinite(n) ? { v: n, u, c: UNITE_CANON_[uc] || uc } : null;   // c : unité canonique (60 minutes = 60 min)
 }
 
+/*T07-DEBUT*/
+// Tolérer une virgule finale uniquement hors des chaînes JSON.
+function jsonQuizSouple_(texte) {
+  let sortie = '', chaine = false, echappe = false;
+  for (let i = 0; i < texte.length; i++) {
+    const c = texte[i];
+    if (chaine) {
+      sortie += c;
+      if (echappe) echappe = false;
+      else if (c === '\\') echappe = true;
+      else if (c === '"') chaine = false;
+    } else if (c === '"') { chaine = true; sortie += c; }
+    else if (c === ',' && /^\s*[}\]]/.test(texte.slice(i + 1))) continue;
+    else sortie += c;
+  }
+  return JSON.parse(sortie);
+}
+function vraiFauxImport_(v) {
+  if (v === true || /^(v|vrai|true|oui)$/i.test(String(v).trim())) return true;
+  if (v === false || /^(f|faux|false|non)$/i.test(String(v).trim())) return false;
+  return null;
+}
+function cleDoublonImport_(q) {
+  // Garder les différences de casse et d'espacement dans les réponses et les supports.
+  return JSON.stringify([q.type,q.q,q.texte,q.a,q.ans,q.opts,q.items,q.paires,q.groupes,q.svg,q.zone,q.legendes,q.phrase,q.img,q.notes,q.dire,q.langue,q.fig,q.portee,q.unit,q.tol,q.r,q.rg,q.g]);
+}
+function trousValidesImport_(texte) {
+  const trous = Array.from(texte.matchAll(/\[([^\]]*)\]/g));
+  return trous.length >= 1 && trous.length <= 6 && trous.every(m => !m[1].includes('[') && m[1].split(';').some(v => v.trim()));
+}
+function uniteNombreImport_(na, nt, explicite) {
+  const u = String(explicite == null ? '' : explicite).trim();
+  const nu = u ? nombreStrict_('0 ' + u) : null;
+  if (u && (!nu || !nu.u)) return null;
+  const c = nu ? nu.c : na.c || '';
+  if (na.u && nu && na.c !== nu.c) return null;
+  if (nt.u && nt.c !== c) return null;
+  if (nt.v < 0) return null;
+  return {unit:u || na.u || '',tol:nt.v};
+}
+/*T07-FIN*/
 function normaliserQuestion_(q, i, avert, d, souple) {   // souple : question ratée d'un quiz existant (pas les contrôles faits pour l'IA)
   d = d || {};
   const txt = (v, n) => String(v == null ? '' : v).replace(/<\/?script[^>]*>/gi, '').trim().slice(0, n);
@@ -1731,8 +1772,7 @@ function normaliserQuestion_(q, i, avert, d, souple) {   // souple : question ra
     return Object.assign(base, { type: 'qcm', opts: uniques, a: trouve });
   } else if (type === 'vf' || type === 'vrai-faux' || type === 'vraifaux') {
     const v = q.a != null ? q.a : q.reponse;
-    const a = v === true || /^(vrai|true|oui)$/i.test(String(v).trim()) ? true
-            : v === false || /^(faux|false|non)$/i.test(String(v).trim()) ? false : null;
+    const a = vraiFauxImport_(v);
     if (a === null) { avert.push('Question ' + (i + 1) + ' ignorée (réponse ni Vrai ni Faux).'); return null; }
     return Object.assign(base, { type: 'vf', a });
   } else if (type === 'saisie' || type === 'input') {
@@ -1747,8 +1787,8 @@ function normaliserQuestion_(q, i, avert, d, souple) {   // souple : question ra
     const h = txt(q.hint || q.indice, 200); if (h && !qq.ans.some(r => sans(r).length >= 3 && sans(h).includes(sans(r)) || sans(r).split(/\s+/).some(m => m.length >= 4 && sans(h).includes(m)))) qq.hint = h;
     return qq;
   } else if (type === 'trous') {
-    const texte = txt(q.texte, 600), nb = (texte.match(/\[[^\]]+\]/g) || []).length;
-    if (!nb || nb > 6) { avert.push('Question ' + (i + 1) + ' ignorée (texte à trous sans [mot] ou avec trop de trous).'); return null; }
+    const texte = txt(q.texte, 600);
+    if (!trousValidesImport_(texte)) { avert.push('Question ' + (i + 1) + ' ignorée (texte à trous sans [mot] ou avec trop de trous).'); return null; }
     return Object.assign(base, { type: 'trous', q: base.q || 'Complète.', texte });
   } else if (type === 'ordre') {
     const items = (Array.isArray(q.items) ? q.items : []).map(x => txt(x, 120)).filter(Boolean).slice(0, 8);
@@ -1776,7 +1816,9 @@ function normaliserQuestion_(q, i, avert, d, souple) {   // souple : question ra
     const na = nombreStrict_(q.a), nt = q.tol == null || q.tol === '' ? { v: 0, u: '' } : nombreStrict_(q.tol);
     if (!na) { avert.push('Question ' + (i + 1) + ' ignorée (réponse non numérique' + (/^\s*-?\d+\s*\/\s*\d+\s*$/.test(String(q.a)) ? ' : écris la fraction en nombre décimal ou pose une question S' : '') + ').'); return null; }
     if (!nt) { avert.push('Question ' + (i + 1) + ' ignorée (tolérance non numérique).'); return null; }
-    const qq = Object.assign(base, { type: 'nombre', a: na.v, tol: Math.abs(nt.v) }); const u = txt(q.unit || q.unite, 12) || txt(na.u, 12); if (u) qq.unit = u;
+    const unites = uniteNombreImport_(na, nt, q.unit || q.unite);
+    if (!unites) { avert.push('Question ' + (i + 1) + ' ignorée (unités incompatibles ou tolérance négative).'); return null; }
+    const qq = Object.assign(base, { type: 'nombre', a: na.v, tol: unites.tol }); if (unites.unit) qq.unit = unites.unit;
     return qq;
   } else if (type === 'parler') {
     const phrase = txt(q.phrase, 200);
@@ -1846,7 +1888,7 @@ function construireQuiz_(texte, source, biblioV) {
   if (!d) {
     const debut = texte.indexOf('{'), fin = texte.lastIndexOf('}');
     if (debut < 0 || fin <= debut) return { erreur: "Je ne trouve pas le quiz dans ce texte. Copie toute la réponse de l'IA (bouton « Copier » sous sa réponse), puis colle-la ici." };
-    try { d = JSON.parse(texte.slice(debut, fin + 1).replace(/,\s*([}\]])/g, '$1')); }
+    try { d = jsonQuizSouple_(texte.slice(debut, fin + 1)); }
     catch (e) { return { erreur: "La réponse de l'IA est incomplète ou abîmée. Demande-lui : « Redonne-moi le quiz complet », puis recopie sa réponse." }; }
   }
 
@@ -1858,7 +1900,7 @@ function construireQuiz_(texte, source, biblioV) {
   const dejaVues = new Set();
   const gardees = questions.filter(q => {
     // même texte mais autre image, autres notes ou autre phrase à écouter (« Quelle est cette note ? » do4 / do5) : questions différentes
-    const k = (q.type + ' ' + (q.texte || q.q) + ' ' + JSON.stringify(q.items || q.paires || q.a || q.ans || '') + ' ' + JSON.stringify([q.img || '', q.notes || '', q.dire || '', q.fig || ''])).toLowerCase().replace(/\s+/g, ' ');
+    const k = cleDoublonImport_(q);
     if (dejaVues.has(k)) { avert.push('Question en double ignorée : « ' + String(q.texte || q.q).slice(0, 60) + ' ».'); return false; }
     dejaVues.add(k); return true;
   });
@@ -2192,7 +2234,7 @@ function lireFormatLignes_(texte) {
       if (Object.keys(pq).length) q.pq = pq;
       Object.assign(q, { type: 'qcm', opts: reste, a: reste[0] });
     } else if (sorte === 'V') {
-      Object.assign(q, { type: 'vf', a: /^v/i.test(pos[1] || '') ? true : /^f/i.test(pos[1] || '') ? false : pos[1], exp: pos[2] || '' });
+      Object.assign(q, { type: 'vf', a: vraiFauxImport_(pos[1]), exp: pos[2] || '' });
     } else {
       Object.assign(q, { type: 'saisie', ans: String(pos[1] || '').split(';').map(s => s.trim()).filter(Boolean), exp: pos[2] || '' });
     }
