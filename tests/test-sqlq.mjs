@@ -176,13 +176,19 @@ rejouer('corpus-008.json', 'SQLQ-008', id => IDS8.includes(id) && lire('regles-0
 // lot 009 par le vrai parseur et l'adaptateur étendu (validé par Yan le 6 déc. 2026) : règles 009 seules sur G, A, C, O, X.
 // Le corpus écrit G|consigne|texte|x, or le parseur lit G|texte|explication (consigne toujours « Complète. ») : lignes G ramenées au vrai format.
 // trou-003-017 (« Complète avec la conjonction ») : faux positif connu, la consigne G n'est pas transmise ; gravité info.
-{ const cas = lire('corpus-009.json').cas, B9 = ['V|Paris est en France.|V|x', 'Q|Combien de côtés a un carré ?|4|3|5|exp=x'], CONNUS = ['trou-003-017:trou-003'];
+{ const cas = lire('corpus-009.json').cas, B9 = ['V|Paris est en France.|V|x', 'Q|Combien de côtés a un carré ?|4|3|5|exp=x', 'V|Le Soleil est une étoile.|V|x'], CONNUS = ['trou-003-017:trou-003'];
   const ligne = l => /^G\|[^|\[]*\|/.test(l) ? 'G|' + l.split('|').slice(2).join('|') : l;
   let vp = 0; const fp = [], fn = [], refus = [], conv = [], autres = [];
   for (const c of cas) {
     const q = construire([ligne(c.ligne)].concat(B9), c.matiere);
     if (!q.sqlq || q.sqlq.erreur) { fn.push(c.id + ' (pas de résultat)'); continue; }
-    if (q.nb <= B9.length) { refus.push(c.id); continue; }
+    if (q.nb <= B9.length) {
+      const brut = g('lireFormatLignes_')(`T|Essai|x|${c.matiere}|🧪|🔬\n` + ligneRecetteExplicite(ligne(c.ligne)));
+      const av = [], normalisee = brut.questions.length === 1 ? g('normaliserQuestion_')(brut.questions[0], 0, av, {}) : undefined;
+      if (q.nb === B9.length && normalisee === null && av.length) refus.push(c.id);
+      else fn.push(c.id + ' (refus non confirmé)');
+      continue;
+    }
     const t = { G: 'trous', A: 'paires', C: 'classer', O: 'ordre', X: 'cliquer' }[c.ligne[0]];
     const qs = g('lireFormatLignes_')(`T|Essai|x|${c.matiere}|🧪|🔬\n` + [ligne(c.ligne)].concat(B9).map(ligneRecetteExplicite).join('\n')).questions.map((x, i) => g('normaliserQuestion_')(x, i, [], {})).filter(Boolean);
     if (t && qs[0].type !== t) conv.push(c.id + ' ' + t + '→' + qs[0].type);
