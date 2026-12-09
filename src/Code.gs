@@ -882,6 +882,7 @@ function apiEnregistrer(brut) {
   // partie jouée avant la dernière remise à zéro (restée en attente sur un appareil hors connexion, ou envoyée
   // par l'espace parent du même appareil) : ignorée, mais « reçue » pour que l'appareil vide sa file d'attente
   const raz = +(props_().getProperty('RAZ') || 0), joue = Date.parse(r.dateLocale);
+  if (raz && !isFinite(joue)) return { __status: 400, erreur: 'Date de partie invalide après remise à zéro.' };
   if (raz && isFinite(joue) && joue < raz) return { ok: true, id: '', ignore: 'remise à zéro' };
   const str = (v, n) => String(v == null ? '' : v).slice(0, n);
   const total = Math.min(500, Math.max(1, Math.round(+r.total))), score = Math.min(total, Math.max(0, +r.score));
