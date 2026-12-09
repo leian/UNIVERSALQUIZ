@@ -11,8 +11,8 @@ async function scenario(bloc, c) {
   const acces = async () => { ordre.push('acces'); if (c.acces === false) throw new Error('secret'); return 'jeton'; };
   const drive = async () => { ordre.push('drive'); return rep(c.drive); };
   const fetch = async () => { ordre.push('revoke'); return rep(c.revoke); };
-  const env = { DB: { prepare: sql => ({ bind: (...args) => ({ run: async () => { ordre.push('delete'); if (!sql.includes('AND rev = ? AND verrou = ?') || args.join(',') !== 'fam-test,2,12345') throw new Error('garde D1 absente'); if (c.db === 'network') throw new Error('secret D1'); return {meta:{changes:c.db}}; } }) }) } };
-  const fn = new Function('acces_', 'drive_', 'fetch', 'dechiffrer_', bloc + '\nreturn supprimerFamilleConfirmee_;')(acces,drive,fetch,async () => 'jeton-test');
+  const env = { DB: { prepare: sql => ({ bind: (...args) => ({ run: async () => { ordre.push('delete'); if (!sql.includes('AND rev = ? AND verrou = ?') || args.slice(0,3).join(',') !== 'fam-test,2,12345') throw new Error('garde D1 absente'); if (c.db === 'network') throw new Error('secret D1'); return {meta:{changes:c.db}}; } }) }) } };
+  const fn = new Function('acces_', 'drive_', 'fetch', 'dechiffrer_', 'verifierVerrou_', bloc + '\nreturn supprimerFamilleConfirmee_;')(acces,drive,fetch,async () => 'jeton-test', async () => {});
   let ok = true, erreur = '';
   try { await fn(env,fam,c.garde); } catch(e) { ok=false; erreur=e.statut===503 && !/secret|confidentiel/.test(e.message) ? '' : String(e); }
   return {ok, ordre:ordre.join(','), erreur};
