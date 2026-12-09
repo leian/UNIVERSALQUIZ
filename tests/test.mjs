@@ -22,6 +22,9 @@ try { playwright = require('playwright'); } catch (e) {
   catch (e2) { console.error('Installe Playwright : npm i -D playwright && npx playwright install chromium'); process.exit(1); }
 }
 
+// T06 : confirmations et refus de synchronisation.
+if (spawnSync(process.execPath, ['--test', join(ICI, 'synchronisation-hors-ligne.test.mjs')], {stdio:'inherit'}).status !== 0) process.exit(1);
+
 // 0. console SoccaQuiz
 const invitations = spawnSync(process.execPath, [join(ICI, 'test-console.mjs')], { stdio: 'inherit' }).status;
 // 0 bis. SQKE : importateur strict des lots de connaissances (sans navigateur)
