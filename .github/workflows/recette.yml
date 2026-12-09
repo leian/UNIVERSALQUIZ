@@ -1,0 +1,75 @@
+# Recette pré-fusion : aucun secret ni déploiement. Les suites utilisent les simulateurs locaux.
+name: Recette SoccaQuiz
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: recette-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  moteur:
+    name: Moteur, données et relais
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PLAYWRIGHT: ${{ github.workspace }}/tests/playwright/node_modules/playwright
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - name: Installer Playwright (version verrouillée)
+        working-directory: tests/playwright
+        run: npm ci --ignore-scripts
+      - name: Installer Chromium
+        working-directory: tests/playwright
+        run: npx --no-install playwright install --with-deps chromium
+      - name: Vérifier le lancement des simulateurs
+        run: node --test tests/demarrage.test.mjs
+      - name: Construire et tester le relais local
+        run: |
+          node construire.mjs
+          node relais/construire.mjs
+          node tests/test-relais.mjs
+      - name: Recette générale
+        run: node tests/test.mjs
+
+  navigateur:
+    name: Playwright ordinateur et mobile
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - name: Installer Playwright (version verrouillée)
+        working-directory: tests/playwright
+        run: npm ci --ignore-scripts
+      - name: Installer Chromium
+        working-directory: tests/playwright
+        run: npx --no-install playwright install --with-deps chromium
+      - name: Recette des parcours famille
+        working-directory: tests/playwright
+        run: npm test -- --workers=2 --forbid-only
+      - name: Conserver le rapport et les traces
+        if: always()
+        uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08 # v4.6.0
+        with:
+          name: recette-playwright
+          path: |
+            tests/playwright/playwright-report/
+            tests/playwright/test-results/
+          retention-days: 7
+          if-no-files-found: warn

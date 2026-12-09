@@ -12,6 +12,7 @@
    Lancé par tests/test.mjs après la construction ; seul : node construire.mjs && node tests/test-appli.mjs
    ===================================================================== */
 import { spawn } from 'node:child_process';
+import { attendreDemarrage } from './demarrage.mjs';
 import { readFileSync, rmSync } from 'node:fs';
 import { dirname, join, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -33,7 +34,7 @@ try { playwright = require('playwright'); } catch (e) { playwright = require(pro
 
 rmSync(DRIVE, { recursive: true, force: true });
 const serveur = spawn(process.execPath, [join(ICI, 'faux-google.mjs'), join(RACINE, 'build'), DRIVE, String(PORT)], { stdio: ['ignore', 'pipe', 'inherit'] });
-await new Promise(ok => serveur.stdout.once('data', ok));
+await attendreDemarrage(serveur, { port: PORT });
 const ev = async code => (await (await fetch(LOCAL + '/eval', { method: 'POST', body: code })).json());
 // un seul faux Google pour les deux espaces : chaque requête pose d'abord le bon espace (requêtes mises en file)
 let file = Promise.resolve();
