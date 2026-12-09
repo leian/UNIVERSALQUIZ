@@ -32,6 +32,9 @@ if (spawnSync(process.execPath, ['--test', join(ICI, 'isolation-profils.test.mjs
 // T04 : déduplication sur tout historique.
 if (spawnSync(process.execPath, ['--test', join(ICI, 'deduplication-durable.test.mjs')], {stdio:'inherit'}).status !== 0) process.exit(1);
 
+// T05 : intégrité des compteurs de résultats.
+if (spawnSync(process.execPath, ['--test', join(ICI, 'integrite-scores.test.mjs')], {stdio:'inherit'}).status !== 0) process.exit(1);
+
 // 0. console SoccaQuiz
 const invitations = spawnSync(process.execPath, [join(ICI, 'test-console.mjs')], { stdio: 'inherit' }).status;
 // 0 bis. SQKE : importateur strict des lots de connaissances (sans navigateur)
@@ -1364,7 +1367,7 @@ try {
       o1: qs[0].o || '', o2: qs[1].o || '', proto: ({}).boite, m: typeof m, rv: typeof rv, enfantDetails: enfant.resultats.some(x => x.questions || x.joueur !== undefined) };
   })()`);
   ok(sec.r.ajout === 1 && sec.r.deja === true && sec.r.score === '2' && sec.r.total === '2' && sec.r.mode === 'duel', 'serveur : partie renvoyée avec le même identifiant comptée une seule fois, score borné au total, mode de la partie gardé');
-  ok(!/img/.test(sec.r.cats) && /"A":\{"ok":0,"total":1\}/.test(sec.r.cats) && !/constructor/.test(sec.r.cats), 'serveur : scores par catégorie réduits à des nombres (pas de code dans l\'espace parent)');
+  ok(sec.r.cats === '{}' && !/img|constructor/.test(sec.r.cats), 'serveur : catégorie incohérente avec le score total écartée, pas de code dans l\'espace parent');
   ok(/"q":"Q piège"/.test(sec.r.o1) && !/evil|onerror/.test(sec.r.o1) && sec.r.o2 === '', 'serveur : question ratée revérifiée (champs inconnus retirés, type inconnu refusé)');
   ok(sec.r.proto === undefined && sec.r.m === 'object' && sec.r.rv === 'object', 'serveur : catégories « constructor », « toString » et clé « __proto__ » sans effet sur la maîtrise et les révisions');
   ok(sec.r.enfantDetails === false, 'serveur : le site de l\'enfant ne reçoit jamais le détail des réponses');
