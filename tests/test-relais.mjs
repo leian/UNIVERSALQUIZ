@@ -1,10 +1,12 @@
 // Essais du relais (voie 2) en local : faux Google (connexion, Drive) et fausse base D1 (node:sqlite).
 // Usage : node construire.mjs && node relais/construire.mjs && node tests/test-relais.mjs
 import { DatabaseSync } from 'node:sqlite';
+import { spawnSync } from 'node:child_process';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ICI = dirname(fileURLToPath(import.meta.url));
+if (spawnSync(process.execPath, ['--test', join(ICI, 'suppression-famille.test.mjs')], {stdio:'inherit'}).status !== 0) process.exit(1);
 const WORKER = pathToFileURL(join(ICI, '..', 'relais', 'dist', 'worker.js')).href;
 let echecs = 0;
 const ok = (c, m) => { console.log((c ? '✅ ' : '❌ ') + m); if (!c) echecs++; };
@@ -28,6 +30,7 @@ const DB = {
 /* ---------- faux Google ---------- */
 const fichiers = new Map();        // id → { name, mimeType, parents, contenu }
 let n = 0, lectures = 0, revoque = false;
+let erreurCorbeille = 0, erreurRevocation = 0;
 const COMPTE = 'parent.test@exemple.fr';
 const rep = (o, s = 200) => new Response(typeof o === 'string' ? o : JSON.stringify(o), { status: s });
 const vraiFetch = globalThis.fetch;
@@ -40,7 +43,7 @@ globalThis.fetch = async (url, o = {}) => {
     if (p.get('grant_type') === 'authorization_code') return p.get('code') === 'bon-code' ? rep({ access_token: 'acces-1', refresh_token: 'durable-1', expires_in: 3600, scope: 'https://www.googleapis.com/auth/drive.file' }) : rep({ error: 'invalid_grant' }, 400);
     if (p.get('grant_type') === 'refresh_token') return !revoque && p.get('refresh_token') === 'durable-1' ? rep({ access_token: 'acces-2', expires_in: 3600 }) : rep({ error: 'invalid_grant' }, 400);
   }
-  if (u.host === 'oauth2.googleapis.com' && u.pathname === '/revoke') { revoque = true; return rep({}); }
+  if (u.host === 'oauth2.googleapis.com' && u.pathname === '/revoke') { if (erreurRevocation) return rep({ error: 'incident simulé' }, erreurRevocation); revoque = true; return rep({}); }
   if (u.host === 'leian.github.io' && u.pathname === '/UNIVERSALQUIZ/soccaquiz.json') return rep({ propositions: 'https://script.google.com/macros/s/AKfyPROPOSITIONS/exec' });
   if (u.host === 'script.google.com' && u.pathname === '/macros/s/AKfyPROPOSITIONS/exec') { STATS.push(JSON.parse(String(corps))); return rep({ ok: true }); }
   if (u.host === 'www.googleapis.com') {
@@ -58,7 +61,7 @@ globalThis.fetch = async (url, o = {}) => {
     if (m && o.method === 'PATCH') { const f = fichiers.get(m[1]); if (!f) return rep({}, 404); f.contenu = String(corps); return rep({ id: m[1] }); }
     m = u.pathname.match(/^\/drive\/v3\/files\/(\w+)$/);
     if (m && u.searchParams.get('alt') === 'media') { const f = fichiers.get(m[1]); lectures++; return f ? rep(f.contenu) : rep({}, 404); }
-    if (m && o.method === 'PATCH') { const f = fichiers.get(m[1]); if (!f) return rep({}, 404); Object.assign(f, JSON.parse(corps)); return rep({ id: m[1] }); }
+    if (m && o.method === 'PATCH') { const f = fichiers.get(m[1]); if (!f) return rep({}, 404); if (erreurCorbeille && f.mimeType === 'application/vnd.google-apps.folder' && JSON.parse(corps).trashed) return rep({ error: 'incident simulé' }, erreurCorbeille); Object.assign(f, JSON.parse(corps)); return rep({ id: m[1] }); }
   }
   throw new Error('Appel inattendu : ' + u.href);
 };
@@ -232,6 +235,18 @@ const supH = await appel('/f/' + S, { api: 'parent', cle: app.d.cle, action: 'ap
 ok(supH.d.r && supH.d.r.ok && supH.d.r.reste && supH.d.r.reste[0] === 'Lana', 'supprimer Hugo : Lana reste — ' + JSON.stringify(supH.d).slice(0, 140));
 ok([...fichiers.values()].filter(f => /\(Hugo\)\.json$/.test(f.name)).every(f => f.trashed), 'Drive : fichiers de Hugo à la corbeille');
 ok([...fichiers.values()].filter(f => /Résultats\.json$/.test(f.name)).every(f => !f.trashed), 'Drive : fichiers de Lana intacts');
+// T03 : les échecs externes ne doivent ni effacer D1 ni annoncer un succès.
+const supprimerDernier = () => appel('/f/' + S, { api: 'parent', cle: app.d.cle, action: 'apiSupprimerSite', args: [{ confirmation: 'Lana' }] });
+for (const code of [403, 429, 500]) {
+  erreurCorbeille = code;
+  const r = await supprimerDernier();
+  ok(r.statut === 503 && !r.d.r?.complet && !!sql.prepare('SELECT id FROM familles WHERE id = ?').get(S) && !revoque, 'T03 : erreur Drive ' + code + ' conserve D1 et ne révoque pas Google');
+}
+erreurCorbeille = 0;
+erreurRevocation = 500;
+const eRev = await supprimerDernier();
+ok(eRev.statut === 503 && !eRev.d.r?.complet && !!sql.prepare('SELECT id FROM familles WHERE id = ?').get(S) && !revoque, 'T03 : révocation refusée conserve D1 et ne confirme pas la suppression');
+erreurRevocation = 0;
 const supL = await appel('/f/' + S, { api: 'parent', cle: app.d.cle, action: 'apiSupprimerSite', args: [{ confirmation: 'Lana' }] });
 ok(supL.d.r && supL.d.r.ok && supL.d.r.complet, 'supprimer le dernier enfant : suppression complète — ' + JSON.stringify(supL.d).slice(0, 140));
 ok(revoque, 'accès Google retiré (révocation)');
