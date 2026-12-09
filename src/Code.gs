@@ -870,6 +870,23 @@ function trouverFichier_(dossier, nom) {
    API DES RÉSULTATS (appelée par la page via google.script.run)
    Même contrat que l'ancienne fonction Cloudflare /api/resultats.
    ===================================================================== */
+/*T04-DEBUT*/
+// Chercher dans tout l'historique conservé, par blocs pour borner les lectures.
+function retrouverPartie_(sh, idApp) {
+  if (!idApp) return null;
+  const suffixe = ':' + idApp;
+  for (let fin = sh.getLastRow(); fin >= 2;) {
+    const debut = Math.max(2, fin - 499);
+    const lignes = sh.getRange(debut, 1, fin - debut + 1, 1).getValues();
+    for (let i = lignes.length - 1; i >= 0; i--) {
+      const id = String(lignes[i][0] || '');
+      if (id.startsWith('r:') && id.endsWith(suffixe)) return id;
+    }
+    fin = debut - 1;
+  }
+  return null;
+}
+/*T04-FIN*/
 function apiEnregistrer(brut) {
   // essais du parent depuis l'espace parent (« ▶ Tester ») : pas comptés dans les résultats de l'enfant
   if (CONFIG.espace === 'parent') return { ok: true, id: '', essai: true };
@@ -932,10 +949,8 @@ function apiEnregistrer(brut) {
   verrou.waitLock(20000);
   try {
     const sh = feuille_();
-    if (idApp) {                                                   // déjà reçue ? (les 300 dernières parties suffisent)
-      const n = sh.getLastRow(), deb = Math.max(2, n - 299);
-      if (n >= 2 && sh.getRange(deb, 1, n - deb + 1, 1).getValues().some(v => String(v[0]).slice(-idApp.length - 1) === ':' + idApp)) return { ok: true, id, deja: true };
-    }
+    const deja = retrouverPartie_(sh, idApp);
+    if (deja) return { ok: true, id: deja, deja: true };
     if (sh.getRange(1, COLONNES.length).getValue() !== 'mode') sh.getRange(1, COLONNES.length).setValue('mode');   // Sheets créé avant la colonne « mode »
     sh.appendRow(COLONNES.map(c => cellule_(ligne[c])));
   } finally { verrou.releaseLock(); }
