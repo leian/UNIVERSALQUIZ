@@ -86,6 +86,17 @@ function estPremier_() { return enfantId_() === enfants_()[0].id; }
 const avecE_ = (url, id) => url ? url + (url.indexOf('?') < 0 ? '?' : '&') + 'e=' + encodeURIComponent(id) : '';
 /* réglages du premier enfant (ceux écrits dans CONFIG par l'installateur), même pendant qu'un autre est choisi */
 function cfgPremier_() { return PREMIER_CFG_ || CONFIG; }
+/*T02-DEBUT*/
+// Un identifiant explicite ne doit jamais être remplacé par le premier enfant.
+function cibleEnfant_(e, attendu, url) {
+  const ids = [e, attendu, url].filter(v => v !== undefined && v !== null && v !== '');
+  if (ids.some(v => typeof v !== 'string' || !/^[a-z0-9]{1,12}$/.test(v))) return { erreur: 'Identifiant enfant invalide.', __status: 400 };
+  if (new Set(ids).size > 1) return { erreur: 'Identifiants enfant contradictoires.', __status: 400 };
+  const id = ids[0] || '';
+  if (id && !enfants_().some(x => x.id === id)) return { supprime: true, erreur: 'Ce profil enfant n’existe plus.' };
+  return { id };
+}
+/*T02-FIN*/
 function choisirEnfant_(id) {
   const l = enfants_(), x = l.find(y => y.id === String(id || '')) || l[0];
   if (ENFANT_ !== x.id) { INST_ = null; LIGNES_ = null; }
@@ -143,7 +154,9 @@ function siteInstalle_() { const c = cfgPremier_(); return URL_SITE_.test(c.urlP
 function apiPourEnfant(enfant, nom, args) {
   nom = String(nom || '');
   if (!/^api[A-Z]\w{1,40}$/.test(nom) || nom === 'apiPourEnfant' || typeof globalThis[nom] !== 'function') return { __status: 400, erreur: 'Action inconnue.' };
-  choisirEnfant_(enfant);
+  const cible = cibleEnfant_(enfant);
+  if (cible.erreur || !cible.id) return { __status: 400, erreur: 'Profil enfant invalide.' };
+  choisirEnfant_(cible.id);
   return globalThis[nom].apply(null, Array.isArray(args) ? args : []);
 }
 /* retirer un enfant du programme : ses réglages sont effacés (son dossier, lui, n'est pas touché ici).
@@ -326,7 +339,9 @@ function doGet(e) {
   SAISON_FORCEE = SAISONS.indexOf(p.saison) >= 0 ? p.saison : '';
   CLES_PAGE_ = null;     // …/exec?saison=noel : aperçu d'une saison
   INST_ = null; LIGNES_ = null; PROPRIO_ = null; ACCES_ = null; DEMANDE_SUPPR_ = false; PARENT_ = null;
-  choisirEnfant_(p.e);
+  const cible = cibleEnfant_(p.e, p.attendu);
+  if (cible.erreur) return p.api ? reponseJson_(Object.assign({ v: API_V }, cible.supprime ? { supprime: true } : cible)) : pageErreur_('Profil enfant indisponible', cible.erreur);
+  choisirEnfant_(cible.id);
   CADRE_ = p.cadre === '1' && CONFIG.espace !== 'parent';
   CLASSIQUE_ = p.classique === '1';
   REQUETE_ = requete_(p);
@@ -420,7 +435,9 @@ function doPost(e) {
   if (!o || typeof o !== 'object') return reponseJson_({ v: API_V, __status: 400, erreur: 'Demande illisible.' });
   if (CONFIG.espace === 'parent' && o.api !== 'appairer' && o.api !== 'parent') return reponseJson_({ v: API_V, erreur: 'Réservé au site de l\'enfant.' });
   PARENT_ = null; PROPRIO_ = null; ACCES_ = null; INST_ = null; LIGNES_ = null;
-  choisirEnfant_(o.e || (e && e.parameter && e.parameter.e));
+  const cible = cibleEnfant_(o.e, o.attendu, e && e.parameter && e.parameter.e);
+  if (cible.erreur) return reponseJson_(Object.assign({ v: API_V }, cible.supprime && o.api !== 'parent' ? { supprime: true } : { __status: 400, erreur: 'Profil enfant invalide ou indisponible.' }));
+  choisirEnfant_(cible.id);
   if (o.api === 'appairer') return reponseJson_(Object.assign({ v: API_V }, appairer_(o.code, o.nom)));
   if (o.api === 'inviter-installateur') return reponseJson_(Object.assign({ v: API_V }, inviterParInstallateur_(o.cle)));
   if (o.api === 'parent') return reponseJson_(Object.assign({ v: API_V }, actionParent_(o)));
