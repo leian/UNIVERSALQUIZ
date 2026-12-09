@@ -33,7 +33,7 @@
   const K_REFUS = 'uqSuivi.refus';
   try { localStorage.setItem('uqSuivi.test', '1'); localStorage.removeItem('uqSuivi.test'); } catch (e) { stockage = false; }
   const lireFile = () => stockage ? lire(K_FILE, []) : memoire.slice();
-  const ecrireFile = f => { if (stockage && ecrire(K_FILE, f)) return; stockage = false; memoire = f; };
+  const ecrireFile = f => { if (stockage && ecrire(K_FILE, f)) return; if (stockage) refusMemoire = lire(K_REFUS, []); stockage = false; memoire = f; };
   const lireRefus = () => stockage ? lire(K_REFUS, []) : refusMemoire.slice();
   function garderRefus(r) {
     const f = lireRefus();
