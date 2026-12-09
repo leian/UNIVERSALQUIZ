@@ -893,7 +893,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     const vues = {}, enonces = {}, res = [];
     lignes.forEach((brute, i) => {
       const m = brute.trim().match(/^([QVSGAOCXND])\s*\|(.*)$/i); if (!m) return;
-      const t = m[1].toUpperCase(), ch = m[2].split('|').map(s => s.trim()).filter(c => !/^(dire|notes|portee|portée|indice|langue|img|fig|sch|rg)\s*=|^g\s*=\s*f\d|^r\s*=\s*1$/i.test(c)).map(c => c.split('~')[0].trim());
+      const t = m[1].toUpperCase(), ch = m[2].split('|').map(s => s.trim()).filter(c => !/^(exp|dire|notes|portee|portée|indice|langue|img|fig|sch|rg)\s*=|^g\s*=\s*f\d|^r\s*=\s*1$/i.test(c)).map(c => c.split('~')[0].trim());
       const q = t === 'G' ? (ch[0] || '').replace(/\[[^\]]*\]/g, '___') : ch[0] || '';
       const rep = t === 'Q' ? ch[1] : t === 'S' ? String(ch[1] || '').split(';')[0] : t === 'G' ? ((ch[0] || '').match(/\[[^\]]*\]/g) || []).map(x => x.slice(1, -1).split(';')[0]).join(' ') : '';
       const motifs = [];
@@ -908,7 +908,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
         if (k.length >= 3) { if (vues[k]) motifs.push('même réponse qu\'une autre question'); else vues[k] = 1; }
       }
       if (t === 'Q') {
-        const reste = ch.slice(1); if (reste.length >= 4) reste.pop();     // dernier champ = explication
+        const reste = ch.slice(1); if (!/(?:^|\|)\s*exp\s*=/i.test(brute)) { if (reste.length >= 4) reste.pop(); } // ancien texte : contrôle informatif seulement
         const bonne = reste[0] || '', autres = reste.slice(1);
         const vu = new Set(), dbl = reste.slice(0, 1 + autres.length).some(x => { const k = sans(x).replace(/[^a-z0-9]+/g, ''); if (vu.has(k)) return true; vu.add(k); return false; });
         if (dbl) motifs.push('deux propositions identiques');
@@ -922,7 +922,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
         const p = ch.slice(1).map(x => x.split('=')).filter(x => x.length === 2);
         if (enDouble(p.map(x => x[0]))) motifs.push('deux paires avec le même élément : la correspondance n\'est pas unique');
       }
-      if (t === 'O') { const it = ch.slice(1).filter(x => !/[.!]$/.test(x) || x.split(/\s+/).length < 4); if (enDouble(it)) motifs.push('deux éléments identiques à ranger : l\'ordre n\'est pas unique'); }
+      if (t === 'O') { const it = ch.slice(1); if (enDouble(it)) motifs.push('deux éléments identiques à ranger : l\'ordre n\'est pas unique'); }
       if (t === 'C') {
         const vus = {}; let deux = false;
         ch.slice(1).forEach(g => { const k = g.indexOf(':'); if (k < 0) return; const nom = g.slice(0, k).trim(); g.slice(k + 1).split(';').forEach(x => { const c = cle(x); if (!c) return; if (vus[c] && vus[c] !== nom) deux = true; vus[c] = nom; }); });
@@ -931,7 +931,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
       if (t === 'X') {
         const tx = ch[1] || '', etoiles = (tx.match(/\*[^*]+\*/g) || []).length, mots = tx.replace(/\*/g, ' ').split(/\s+/).filter(Boolean).length;
         if (!etoiles) motifs.push('aucun *mot* à toucher');
-        else if (etoiles >= mots && !/ordre|remets|reconstitue/i.test(q)) motifs.push('tous les mots sont à toucher : la consigne ne se joue pas');
+        else if ((tx.replace(/\*[^*]+\*/g, ' ').match(/[\p{L}\p{N}]+/gu) || []).length < 2) motifs.push('tous les mots sont à toucher : la consigne ne se joue pas');
       }
       if (t === 'N') {
         const v = String(ch[1] || '').replace(/[\u00a0\u202f]/g, ' ').replace(/(\d) (?=\d{3}(?!\d))/g, '$1').trim(), x = parseFloat(v.replace(',', '.')), tol = parseFloat(String(ch[2] || '0').replace(',', '.'));
@@ -977,7 +977,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
       const m = brute.trim().match(/^([QV])\s*\|(.*)$/i); if (!m || qs.length >= 30) return;
       const tous = m[2].split('|').map(c => c.trim());
       if (tous.some(c => /^(dire|notes|img|fig|sch)\s*=/i.test(c))) return;
-      const ch = tous.filter(c => !/^(portee|portée|indice|langue|rg)\s*=|^g\s*=\s*f\d|^r\s*=\s*1$/i.test(c));
+      const ch = tous.filter(c => !/^(exp|portee|portée|indice|langue|rg)\s*=|^g\s*=\s*f\d|^r\s*=\s*1$/i.test(c));
       if (!ch[0]) return;
       if (m[1].toUpperCase() === 'V') {
         const a = /^v/i.test(ch[1] || '') ? 'A' : /^f/i.test(ch[1] || '') ? 'B' : ''; if (!a) return;
@@ -986,7 +986,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
       }
       // même découpage que lireFormatLignes_ : dernier champ = explication s'il ressemble à une phrase
       const reste = ch.slice(1).map(x => x.split('~')[0].trim()), der = reste[reste.length - 1] || '';
-      if (reste.length >= 4 || (reste.length === 3 && ((mots(der) >= 4 && mots(der) > 1.5 * Math.max(mots(reste[0]), mots(reste[1]))) || (fin(der) && !fin(reste[0]) && !fin(reste[1]))))) reste.pop();
+      if (!tous.some(c => /^exp\s*=/i.test(c)) && (reste.length >= 4 || (reste.length === 3 && ((mots(der) >= 4 && mots(der) > 1.5 * Math.max(mots(reste[0]), mots(reste[1]))) || (fin(der) && !fin(reste[0]) && !fin(reste[1])))))) reste.pop();
       if (reste.length < 2) return;
       const choix = melange(reste), L = 'ABCDE';
       qs.push({ i, attendu: L[choix.indexOf(reste[0])], choix, texte: '[' + i + '] ' + ch[0] + ' — ' + choix.map((c, k) => L[k] + ') ' + c).join(' | ') });
