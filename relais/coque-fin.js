@@ -289,9 +289,12 @@ async function demande_(env, id, parametres, corps, url) {
       if (ctx.revoquer) {
         // dernier enfant supprimé (apiSupprimerSite → invalidateAuth) : SoccaQuiz quitte entièrement la famille
         const garde = !!(objet && objet.r && objet.r.garde);
+        await verifierVerrou_(env, fam, t + 15000);
         if (!garde) try { const j = await acces_(env, fam); await drive_(j, 'https://www.googleapis.com/drive/v3/files/' + fam.dossier, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ trashed: true }) }); } catch (e) { console.error(e); }
+        await verifierVerrou_(env, fam, t + 15000);
         await revoquerFamille_(env, fam);
-        await env.DB.prepare('DELETE FROM familles WHERE id = ?').bind(id).run();
+        const retire = await env.DB.prepare('DELETE FROM familles WHERE id = ? AND rev = ? AND verrou = ? AND verrou > ?').bind(id, fam.rev, t + 15000, Date.now()).run();
+        if (!retire.meta || retire.meta.changes !== 1) throw conflitVerrou_();
         MEMOIRE_.delete(id);
         await compterRelais_('suppression');
         if (objet && objet.r) objet.r.complet = true;
