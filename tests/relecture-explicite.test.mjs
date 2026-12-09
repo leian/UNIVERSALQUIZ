@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const src = readFileSync(new URL('../src/page-ajouter.html', import.meta.url), 'utf8');
+const a=src.indexOf('function suspects('), b=src.indexOf('window.__suspects',a), c=src.indexOf('function questionsAveugles('), d=src.indexOf('function ecartsAveugles(',c);
+assert.ok(a>=0&&b>a&&c>b&&d>c);
+const {suspects,questionsAveugles}=new Function(src.slice(a,b)+src.slice(c,d)+'\nreturn {suspects,questionsAveugles};')();
+test('Q: conserve les quatre propositions',()=>assert.equal(questionsAveugles('Q|Quel animal ?|chat|chien|lapin|cheval|exp=Le chat.').qs[0].choix.length,4));
+test('Q: ne divulgue pas l’explication',()=>assert.ok(!questionsAveugles('Q|Quel animal ?|chat|chien|exp=Le chat.').qs[0].choix.includes('Le chat.')));
+test('Q: détecte le doublon final',()=>assert.ok(suspects('Q|Quel animal ?|chat|chien|lapin|chat|exp=').some(x=>x.motifs.includes('deux propositions identiques'))));
+test('O: conserve les phrases longues pour détecter les doublons',()=>assert.ok(suspects('O|Range.|Une longue phrase qui termine ici.|Autre|Une longue phrase qui termine ici.|exp=').some(x=>x.motifs.some(m=>m.includes('identiques')))));
+test('X: détecte tous les mots étoilés',()=>assert.ok(suspects('X|Touche.|*chat* *chien*|x').length>0));
