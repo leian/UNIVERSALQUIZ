@@ -1063,8 +1063,8 @@ try {
     // contre-vérification à l'aveugle : Flash-Lite trouve la ligne 4 ambiguë
     if (/parmi les lettres propos/.test(r.request().postData() || '')) return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ candidates: [{ content: { parts: [{ text: '[4] ?\n[5] A\n[6] A' }] } }] }) });
     // relecture ciblée : seules les lignes douteuses reviennent, avec leur numéro
-    if (/Lignes à revoir/.test(r.request().postData() || '')) return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ candidates: [{ content: { parts: [{ text: '```\n[5] Q|Comment dit-on « je suis » en anglais ?|I am|I is|I are|Avec I : am.\n[2] T|piège\n```' }] } }] }) });
-    return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ candidates: [{ content: { parts: [{ text: '```\nT|Le verbe BE|Conjugue to be|anglais|🇬🇧|⭐\n## Conjugaison\nS|They ___ happy.|are|Avec they : are.\nQ|He is = ?|He\'s|His|He is → He\'s.\nQ|Quel verbe est mentionné dans la leçon ?|be|have|do|Le verbe be.\nV|I am = I\'m|V|Oui.\n```' }] } }] }) });
+    if (/Lignes à revoir/.test(r.request().postData() || '')) return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ candidates: [{ content: { parts: [{ text: '```\n[5] Q|Comment dit-on « je suis » en anglais ?|I am|I is|I are|exp=Avec I : am.\n[2] T|piège\n```' }] } }] }) });
+    return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ candidates: [{ content: { parts: [{ text: '```\nT|Le verbe BE|Conjugue to be|anglais|🇬🇧|⭐\n## Conjugaison\nS|They ___ happy.|are|Avec they : are.\nQ|He is = ?|He\'s|His|exp=He is → He\'s.\nQ|Quel verbe est mentionné dans la leçon ?|be|have|do|exp=Le verbe be.\nV|I am = I\'m|V|Oui.\n```' }] } }] }) });
   });
   await page.goto(BASE + '/exec?page=ajouter');
   ok(await page.locator('#g-sans-cle').isVisible() && !(await page.locator('#g-avec-cle').isVisible()), 'Gemini : sans clé, la procédure de création de clé est affichée');
