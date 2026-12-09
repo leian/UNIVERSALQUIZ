@@ -271,7 +271,7 @@ async function demande_(env, id, parametres, corps, url) {
       MEMOIRE_.set(id, Object.assign(MEMOIRE_.get(id) || {}, { rev: fam.rev + 1, magasin: ctx.magasin, fichiers, cache: ctx.cache }));
       return { objet, statut };
     } catch (e) {
-      await env.DB.prepare('UPDATE familles SET verrou = 0 WHERE id = ?').bind(id).run();
+      await env.DB.prepare('UPDATE familles SET verrou = 0 WHERE id = ? AND rev = ? AND verrou = ?').bind(id, fam.rev, t + 15000).run();
       MEMOIRE_.delete(id);
       throw e;
     }
