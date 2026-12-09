@@ -1365,12 +1365,12 @@ function lignesDeQuiz_(c) {
     switch (q.type) {
       case 'qcm': {
         const opts = [q.a].concat((q.opts || []).filter(o => o !== q.a)).map(o => f(o) + (o !== q.a && q.pq && q.pq[o] ? '~' + f(q.pq[o]) : ''));
-        l = ['Q', f(q.q)].concat(opts, [exp || (opts.length >= 3 ? 'La bonne réponse est : ' + opts[0] + '.' : '')]); break;
+        l = ['Q', f(q.q)].concat(opts, ['exp=' + exp]); break;
       }
       case 'vf': l = ['V', f(q.q), q.a ? 'V' : 'F', exp]; break;
       case 'input': l = ['S', f(q.q), (q.ans || []).map(f).join(';'), exp]; break;
       case 'trous': l = ['G', f(q.texte), exp]; break;
-      case 'ordre': l = ['O', f(q.q)].concat((q.items || []).map(f)); break;
+      case 'ordre': l = ['O', f(q.q)].concat((q.items || []).map(f), ['exp=' + exp]); break;
       case 'paires': l = ['A', f(q.q)].concat((q.paires || []).map(p => f(p[0]).replace(/=/g, '-') + '=' + f(p[1]).replace(/=/g, '-'))); break;
       case 'classer': l = ['C', f(q.q)].concat((q.groupes || []).map(g => f(g.nom).replace(/:/g, ' ') + ': ' + (g.items || []).map(x => f(x).replace(/;/g, ',')).join(';'))); break;
       case 'cliquer': l = ['X', f(q.q), f(q.texte), exp]; break;
