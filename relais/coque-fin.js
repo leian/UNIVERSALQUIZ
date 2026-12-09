@@ -258,9 +258,7 @@ async function demande_(env, id, parametres, corps, url) {
       if (ctx.revoquer) {
         // dernier enfant supprimé (apiSupprimerSite → invalidateAuth) : SoccaQuiz quitte entièrement la famille
         const garde = !!(objet && objet.r && objet.r.garde);
-        if (!garde) try { const j = await acces_(env, fam); await drive_(j, 'https://www.googleapis.com/drive/v3/files/' + fam.dossier, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ trashed: true }) }); } catch (e) { console.error(e); }
-        await revoquerFamille_(env, fam);
-        await env.DB.prepare('DELETE FROM familles WHERE id = ?').bind(id).run();
+        await supprimerFamilleConfirmee_(env, Object.assign({}, fam, { verrouSuppression: t + 15000 }), garde);
         MEMOIRE_.delete(id);
         await compterRelais_('suppression');
         if (objet && objet.r) objet.r.complet = true;
@@ -280,9 +278,30 @@ async function demande_(env, id, parametres, corps, url) {
   }
   return { objet: { v: API_V, erreur: 'SoccaQuiz est très occupé, réessaie dans un instant.' }, statut: 503 };
 }
-async function revoquerFamille_(env, fam) {
-  try { await fetch('https://oauth2.googleapis.com/revoke', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ token: await dechiffrer_(env, fam.jeton_c) }) }); } catch (e) {}
+/*T03-DEBUT*/
+// Ne jamais effacer les moyens de reprise avant confirmation des opérations externes.
+async function supprimerFamilleConfirmee_(env, fam, garde) {
+  try {
+    if (!garde) {
+      const j = await acces_(env, fam);
+      const r = await drive_(j, 'https://www.googleapis.com/drive/v3/files/' + fam.dossier, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ trashed: true }) });
+      if (!r.ok) throw new Error('Drive');
+    }
+    await revoquerFamille_(env, fam);
+    const r = await env.DB.prepare('DELETE FROM familles WHERE id = ? AND rev = ? AND verrou = ?').bind(fam.id, fam.rev, fam.verrouSuppression).run();
+    if (!r.meta || r.meta.changes !== 1) throw new Error('D1');
+  } catch (e) {
+    // Ne pas transmettre au navigateur le corps des réponses Google ni des secrets.
+    const erreur = new Error('La suppression complète n’a pas pu être confirmée. Réessaie ou reconnecte ton compte Google.');
+    erreur.statut = 503;
+    throw erreur;
+  }
 }
+async function revoquerFamille_(env, fam) {
+  const r = await fetch('https://oauth2.googleapis.com/revoke', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ token: await dechiffrer_(env, fam.jeton_c) }) });
+  if (!r.ok) throw new Error('Révocation Google non confirmée.');
+}
+/*T03-FIN*/
 
 /* ---------- inscription « Commencer avec Google » ----------
    La page app.soccaquiz.fr/connexion/ reçoit le code de Google et nous le passe avec le prénom et la classe.
