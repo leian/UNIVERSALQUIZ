@@ -89,7 +89,7 @@ test('SQ-QUI-001 · rejette le texte libre et un quiz trop court', async ({ page
   await ouvrirImport(page, famille);
   for (const [texte, message] of [
     ['Voici une leçon sans question à importer.', /ne trouve pas le quiz dans ce texte/i],
-    [[entete, lignes[0]].join('\n'), /1 question\(s\) valable/],
+    [[entete, lignes[0]].join('\n'), /1 question\(s\) différente\(s\) jouable\(s\)/],
   ]) {
     await importer(page, texte);
     await expect(cadre(page).locator('#resultat .ko')).toContainText(message);
