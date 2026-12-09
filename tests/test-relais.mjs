@@ -185,7 +185,7 @@ const texteSch = ['T|Le corps humain|Les organes|sciences|🫀|🩺', '## Organe
   'Z|Touche le cœur.|coeur|Le cœur pompe le sang.|sch=corps',
   'E|Légende le schéma.|coeur=Cœur|poumons=Poumons|estomac=Estomac|Chaque organe a un rôle.|sch=corps',
   'Z|Touche le foie.|foie|Zone absente : ignorée.|sch=corps',
-  'Q|Quel organe fait respirer ?|Les poumons|Le cœur|L\'estomac|Les poumons font respirer.',
+  'Q|Quel organe fait respirer ?|Les poumons|Le cœur|L\'estomac|exp=Les poumons font respirer.',
   'V|Le cœur est un muscle.|V|Oui.', 'S|Organe qui digère ?|estomac|C\'est l\'estomac.', 'M|Le cœur pompe le sang.'].join('\n');
 const ajout = await appel('/f/' + S, { api: 'parent', cle: app.d.cle, action: 'apiAjouterQuiz', args: [texteSch] });
 ok(ajout.d.r && ajout.d.r.ok && ajout.d.r.nb === 5 && (ajout.d.r.avertissements || []).some(a => /schéma ou zone/.test(a)), 'schémas : quiz créé, la zone absente est écartée — ' + JSON.stringify(ajout.d.r).slice(0, 200));
