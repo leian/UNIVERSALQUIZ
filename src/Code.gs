@@ -1770,7 +1770,6 @@ function normaliserQuestion_(q, i, avert, d, souple) {   // souple : question ra
   const type = String(q.type || 'qcm').toLowerCase();
   const base = { cat: txt(q.cat || q.categorie, 60) || 'Questions', q: txt(q.q || q.question, 500), exp: txt(q.exp || q.explication, 500) };
   if (!base.q && type !== 'trous') return null;
-  if (q.formatFidele === true || (!souple && (type === 'ordre' || type === 'cliquer'))) base.formatFidele = true;
   if (/^f\d{1,3}$/.test(String(q.g || ''))) base.g = String(q.g);   // questions tirées d'un même fait (ligne D) : une seule par partie
   if (q.r === 1) base.r = 1;                                         // exercice fabriqué par le site (ligne R)
   if (q.r === 1 && RG_.test(String(q.rg || ''))) base.rg = String(q.rg); // refait par le moteur à chaque partie
@@ -1869,11 +1868,8 @@ function normaliserQuestion_(q, i, avert, d, souple) {   // souple : question ra
   } else if (type === 'cliquer') {
     const texte = txt(q.texte, 600);
     if (!/\*[^*]+\*/.test(texte)) { avert.push('Question ' + (i + 1) + ' ignorée (aucun *mot* à toucher).'); return null; }
-    // tous les mots entre *étoiles* : c'est une phrase à reconstituer, jouée en « remettre dans l'ordre »
-    const mots = texte.match(/\*[^*]+\*|[^\s*]+/g) || [];
-    // un seul mot étoilé avec « écris / complète » : c'est un mot à trouver, joué en texte à trous (sinon la réponse serait affichée)
-    if ((texte.match(/\*[^*]+\*/g) || []).length === 1 && /[ée]cri|compl[eè]t|manqu|trouve/i.test(base.q)) { return Object.assign(base, { type: 'trous', texte: texte.replace(/\*([^*]+)\*/, '[$1]') }); }
-    if (mots.length >= 2 && mots.length <= 8 && mots.every(m => /^\*.+\*$/.test(m)) && intentionOrdreImport_(base.q)) { avert.push('Question ' + (i + 1) + ' : consigne de remise en ordre reconnue, exercice X converti en O.'); return Object.assign(base, { type: 'ordre', items: mots.map(m => m.slice(1, -1).trim()) }); }
+    const erreurX = erreurCliquerImport_(base.q, texte);
+    if (!souple && erreurX) { avert.push('Question ' + (i + 1) + ' ignorée (' + erreurX + ').'); return null; }
     return Object.assign(base, { type: 'cliquer', texte });
   } else if (type === 'nombre') {
     const na = nombreStrict_(q.a), nt = q.tol == null || q.tol === '' ? { v: 0, u: '' } : nombreStrict_(q.tol);
@@ -2215,6 +2211,12 @@ function intentionOrdreImport_(q) {
 function formatExpliciteImport_(extra) {
   return Object.prototype.hasOwnProperty.call(extra, 'exp');
 }
+function erreurCliquerImport_(q, texte) {
+  if (intentionOrdreImport_(q) || /\b(?:écris|ecris|écrivez|ecrivez|complète|complete|compléter|completer)\b/i.test(q)) return 'consigne X incompatible : utilise O ou G';
+  const mots = String(texte).replace(/\*[^*]+\*/g, ' ').match(/[\p{L}\p{N}]+/gu) || [];
+  if (mots.length < 2) return 'X : au moins deux mots non sélectionnables sont nécessaires';
+  return '';
+}
 /*T07C-FIN*/
 function lireFormatLignes_(texte) {
   const d = { questions: [], memo: [], icones: {}, schemas: {}, faits: [], gens: [], avert: [] };
@@ -2264,14 +2266,11 @@ function lireFormatLignes_(texte) {
     if (sorte === 'M') { if (pos.join(' | ')) d.memo.push(pos.join(' | ')); return; }
     const q = { cat, q: pos[0] };
     const expExplicit = formatExpliciteImport_(extra);
+    if ((sorte === 'Q' || sorte === 'O') && !expExplicit) { d.avert.push('Question ' + sorte + ' ignorée : champ exp= obligatoire.'); vu = true; return; }
     if (sorte === 'G') {                       // G|texte avec [mot] ou [mot;variante]|explication
       Object.assign(q, { type: 'trous', q: 'Complète.', texte: pos[0], exp: pos[1] || '' });
     } else if (sorte === 'O') {                // O|consigne|élément 1|élément 2|… (dans le bon ordre)
-      // explication recopiée par l'IA comme dernier élément : on la remet à sa place
-      let items = pos.slice(1);
-      const n = s => String(s).trim().split(/\s+/).length, der = items[items.length - 1] || '';
-      if (!expExplicit && items.length >= 3 && n(der) >= 5 && /[.!]$/.test(der.trim()) && items.slice(0, -1).every(a => n(a) * 2 < n(der))) { q.exp = der; items = items.slice(0, -1); d.avert.push('Ordre : dernier champ interprété comme explication ; utilise exp= pour lever l’ambiguïté.'); }
-      Object.assign(q, { type: 'ordre', items });
+      Object.assign(q, { type: 'ordre', items: pos.slice(1) });
     } else if (sorte === 'A') {                // A|consigne|gauche=droite|…
       pos.slice(1).filter(x => x.split('=').length > 2).forEach(x => d.avert.push('Paire ignorée (plusieurs « = ») : « ' + x.slice(0, 60) + ' ».'));
       Object.assign(q, { type: 'paires', paires: pos.slice(1).map(x => x.split('=')).filter(x => x.length === 2).map(x => [x[0].trim(), x[1].trim()]) });
@@ -2296,12 +2295,6 @@ function lireFormatLignes_(texte) {
       // « faux~pourquoi » : explication propre à ce mauvais choix, montrée à l'enfant qui l'a choisi
       const brut = pos.slice(1), pourquoi = [];
       const reste = brut.map((x, i) => { const k = x.indexOf('~'); if (k > 0 && x.slice(k + 1).trim().length >= 3) { pourquoi[i] = x.slice(k + 1).trim(); return x.slice(0, k).trim(); } return x; });
-      // dernier champ = explication s'il y a au moins 3 choix derrière la question, s'il ressemble à une phrase,
-      // ou s'il est seul à finir par un point (« Q|2+2 ?|4|5|Bien vu. ») ; sinon « Q|q|bonne|faux|faux » perdrait un mauvais choix
-      const mots = t => String(t).trim().split(/\s+/).length, der = reste[reste.length - 1] || '', fin = t => /[.!]$/.test(String(t).trim());
-      const estExp = !expExplicit && (reste.length >= 4 || (reste.length === 3 && !pourquoi[2] && ((mots(der) >= 4 && mots(der) > 1.5 * Math.max(mots(reste[0]), mots(reste[1]))) || (fin(der) && !fin(reste[0]) && !fin(reste[1])))));
-      q.exp = estExp ? (reste.pop(), brut[reste.length]) : '';
-      if (estExp) d.avert.push('QCM : dernier champ interprété comme explication ; utilise exp= pour distinguer les choix.');
       const pq = {};
       reste.forEach((o, i) => { if (i > 0 && pourquoi[i]) pq[o] = pourquoi[i]; });
       if (Object.keys(pq).length) q.pq = pq;
@@ -2311,7 +2304,7 @@ function lireFormatLignes_(texte) {
     } else {
       Object.assign(q, { type: 'saisie', ans: String(pos[1] || '').split(';').map(s => s.trim()).filter(Boolean), exp: pos[2] || '' });
     }
-    if (expExplicit) { q.exp = extra.exp; q.formatFidele = true; }
+    if (expExplicit) q.exp = extra.exp;
     if (typeof extra.dire === 'string') q.dire = extra.dire;
     if (typeof extra.img === 'string') q.img = extra.img;
     if (typeof extra.fig === 'string') q.fig = extra.fig;
