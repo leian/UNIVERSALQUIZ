@@ -870,13 +870,48 @@ function trouverFichier_(dossier, nom) {
    API DES RÉSULTATS (appelée par la page via google.script.run)
    Même contrat que l'ancienne fonction Cloudflare /api/resultats.
    ===================================================================== */
+/*T05-DEBUT*/
+// Les compteurs sont des entiers finis. Les anciens envois partiels restent lisibles.
+function compteurResultat_(v) {
+  if (typeof v === 'string' && /^\d+(?:\.\d+)?$/.test(v.trim())) v = Number(v);
+  return typeof v === 'number' && Number.isFinite(v) ? v : null;
+}
+function integriteResultat_(r) {
+  const t = compteurResultat_(r.total), sc = compteurResultat_(r.score);
+  if (t === null || !Number.isInteger(t) || t < 1 || t > 500 || sc === null) return null;
+  let score = Math.max(0, Math.min(t, Math.round(sc)));
+  const qs = Array.isArray(r.questions) ? r.questions : [];
+  // Seulement un détail complet, non tronqué et booléen permet de recalculer.
+  const complet = qs.length === t && t <= 200 && qs.every(q => q && typeof q === 'object' && typeof q.ok === 'boolean');
+  const cats = Object.create(null);
+  const cle = v => { const c = String(v == null ? '' : v).slice(0,80) || '—'; return /^(?:__proto__|constructor|prototype)$/.test(c) ? '—' : c; };
+  if (complet) {
+    score = qs.reduce((n,q) => n + (q.ok ? 1 : 0), 0);
+    qs.forEach(q => { const c = cle(q.cat); if (!cats[c]) cats[c]={ok:0,total:0}; cats[c].total++; if(q.ok) cats[c].ok++; });
+  } else if (r.cats && typeof r.cats === 'object' && !Array.isArray(r.cats)) {
+    let resteOk=score, resteKo=t-score;
+    Object.keys(r.cats).slice(0,60).forEach(k => {
+      if (/^(?:__proto__|constructor|prototype)$/.test(k)) return;
+      const v=r.cats[k]; if (!v || typeof v !== 'object') return;
+      const c=cle(k); if (cats[c]) return;
+      const total=Math.min(t,Math.max(0,Math.round(compteurResultat_(v.total) ?? 0)));
+      const ok=Math.min(resteOk,total,Math.max(0,Math.round(compteurResultat_(v.ok) ?? 0)));
+      const ko=Math.min(resteKo,total-ok);
+      if (ok+ko) {cats[c]={ok,total:ok+ko};resteOk-=ok;resteKo-=ko;}
+    });
+  }
+  const d=compteurResultat_(r.duree);
+  return {total:t,score,cats,duree:d===null||d<0?'':String(Math.round(d)),complet};
+}
+/*T05-FIN*/
 function apiEnregistrer(brut) {
   // essais du parent depuis l'espace parent (« ▶ Tester ») : pas comptés dans les résultats de l'enfant
   if (CONFIG.espace === 'parent') return { ok: true, id: '', essai: true };
   if (typeof brut !== 'string' || brut.length > 200000) return { __status: 400, erreur: 'Données trop volumineuses' };
   let r;
   try { r = JSON.parse(brut); } catch (e) { return { __status: 400, erreur: 'JSON invalide' }; }
-  if (!r || typeof r.quiz !== 'string' || !isFinite(+r.score) || !isFinite(+r.total) || +r.total <= 0) {
+  const integrite = r && typeof r === 'object' ? integriteResultat_(r) : null;
+  if (!integrite || typeof r.quiz !== 'string') {
     return { __status: 400, erreur: 'Champs obligatoires : quiz, score, total' };
   }
   // partie jouée avant la dernière remise à zéro (restée en attente sur un appareil hors connexion, ou envoyée
@@ -884,7 +919,7 @@ function apiEnregistrer(brut) {
   const raz = +(props_().getProperty('RAZ') || 0), joue = Date.parse(r.dateLocale);
   if (raz && isFinite(joue) && joue < raz) return { ok: true, id: '', ignore: 'remise à zéro' };
   const str = (v, n) => String(v == null ? '' : v).slice(0, n);
-  const total = Math.min(500, Math.max(1, Math.round(+r.total))), score = Math.min(total, Math.max(0, +r.score));
+  const { total, score, cats, duree } = integrite;
   const date = new Date().toISOString();
   // identifiant envoyé par l'appareil : une partie renvoyée (page fermée pendant l'envoi, deux onglets) n'est pas comptée deux fois
   const idApp = String(r._id || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 24);
@@ -897,7 +932,7 @@ function apiEnregistrer(brut) {
   let joueur = '';
   try { joueur = Session.getActiveUser().getEmail() || ''; } catch (e) {}
   let questions = Array.isArray(r.questions) ? r.questions.slice(0, 200).filter(q => q && typeof q === 'object').map(q => {
-    const x = { q: str(q.q, 400), cat: str(q.cat, 80), donne: str(q.donne, 200), attendu: str(q.attendu, 200), ok: !!q.ok };
+    const x = { q: str(q.q, 400), cat: str(q.cat, 80), donne: str(q.donne, 200), attendu: str(q.attendu, 200), ok: q.ok === true };
     if (q.k) x.k = str(q.k, 40);
     if (q.i) x.i = 1;                                                          // réponse trouvée avec l'indice
     if (!x.ok && typeof q.o === 'string' && q.o.length <= 6000) {               // question entière, pour les révisions : vérifiée comme une question créée
@@ -905,12 +940,6 @@ function apiEnregistrer(brut) {
     }
     return x;
   }) : [];
-  // scores par catégorie : seulement des nombres (ils sont affichés dans l'espace parent)
-  const cats = {};
-  if (r.cats && typeof r.cats === 'object') Object.keys(r.cats).slice(0, 60).forEach(c => {
-    const v = r.cats[c]; if (!v || typeof v !== 'object' || /^(__proto__|constructor|prototype)$/.test(c)) return;
-    cats[str(c, 80)] = { ok: Math.max(0, Math.round(+v.ok) || 0), total: Math.max(0, Math.round(+v.total) || 0) };
-  });
   let jsonQ = JSON.stringify(questions);
   while (jsonQ.length > 49000 && questions.some(q => q.o)) { const q = questions.find(q => q.o); delete q.o; jsonQ = JSON.stringify(questions); }
   if (jsonQ.length > 49000) {         // une cellule Sheets contient au plus 50 000 caractères
@@ -922,7 +951,7 @@ function apiEnregistrer(brut) {
     id, date, joueur,
     quiz: str(r.quiz, 160), titre: str(r.titre, 120), matiere: str(r.matiere, 30),
     score: String(score), total: String(total),
-    duree: r.duree != null && isFinite(+r.duree) ? String(Math.round(+r.duree)) : '',
+    duree,
     dateLocale: str(r.dateLocale, 40), appareil: str(r.appareil, 20),
     cats: JSON.stringify(cats),
     questions: jsonQ,
