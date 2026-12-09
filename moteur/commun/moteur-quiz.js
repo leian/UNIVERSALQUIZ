@@ -2197,9 +2197,13 @@
   function noteEnvoi(envoi) {
     if (!window.Suivi || !Suivi.enAttente) return;
     Promise.resolve(envoi).then(() => {
-      if (state !== 'result' || !Suivi.enAttente() || appli().querySelector('.attente-envoi')) return;
+      if (state !== 'result' || appli().querySelector('.attente-envoi')) return;
+      const messages = [];
+      if (Suivi.enAttente()) messages.push('Des résultats restent à envoyer. Réessaie lorsque la connexion revient.');
+      if (Suivi.refuses && Suivi.refuses()) messages.push('Des résultats ont été refusés par le serveur. Demande à ton parent de vérifier la situation.');
+      if (Suivi.stockageDurable && !Suivi.stockageDurable() && (Suivi.enAttente() || (Suivi.refuses && Suivi.refuses()))) messages.push('Stockage local indisponible : ne ferme pas cette page, les résultats en mémoire peuvent être perdus.');
       const b = appli().querySelector('.result-btns');
-      if (b) b.insertAdjacentHTML('beforebegin', '<p class="attente-envoi" role="status">Résultat gardé sur cet appareil : il sera envoyé dès que la connexion reviendra.</p>');
+      if (b && messages.length) b.insertAdjacentHTML('beforebegin', '<p class="attente-envoi" role="status">' + messages.join(' ') + '</p>');
     }).catch(() => {});
   }
   function refaireErreurs() {

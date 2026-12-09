@@ -35,6 +35,9 @@ if (spawnSync(process.execPath, ['--test', join(ICI, 'deduplication-durable.test
 // T05 : intégrité des compteurs de résultats.
 if (spawnSync(process.execPath, ['--test', join(ICI, 'integrite-scores.test.mjs')], {stdio:'inherit'}).status !== 0) process.exit(1);
 
+// T06 : confirmations et refus de synchronisation.
+if (spawnSync(process.execPath, ['--test', join(ICI, 'synchronisation-hors-ligne.test.mjs')], {stdio:'inherit'}).status !== 0) process.exit(1);
+
 // 0. console SoccaQuiz
 const invitations = spawnSync(process.execPath, [join(ICI, 'test-console.mjs')], { stdio: 'inherit' }).status;
 // 0 bis. SQKE : importateur strict des lots de connaissances (sans navigateur)

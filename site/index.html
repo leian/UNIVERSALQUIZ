@@ -392,7 +392,7 @@
       if (apercu && fn === 'apiEnregistrer') return Promise.resolve({ ok: true, id: '', essai: true });   // aperçu du parent : rien ne part
       if (apercu && fn === 'apiSignaler') return Promise.resolve({ ok: true });
       if (fn === 'apiEnregistrer') return poster({ api: 'enregistrer', d: arg }).then(function (r) {
-        if (r && r.ok && !r.deja && !r.essai) ajouterPartie(arg);
+        if (r && r.ok && !r.deja && !r.essai && !r.ignore && !r.supprime) ajouterPartie(arg);
         setTimeout(function () { rafraichir().catch(function () {}); }, 1500);    // le serveur a recalculé révisions et maîtrise
         return r;
       });
