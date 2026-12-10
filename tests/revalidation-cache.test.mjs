@@ -22,3 +22,16 @@ for(const type of ['site','appli']){
  test(type+' : réponse HTTP invalide ne remplace pas le cache',async()=>{const x=simuler(type,{http:true});const {p,w}=x.lire();assert.equal((await p).id,'local');await w;assert.deepEqual(x.trace,[]);});
  test(type+' : activation après préchargement',async()=>{const x=simuler(type);await x.installer();assert.deepEqual(x.trace,type==='site'?['precharge']:['precharge','skip']);});
 }
+
+function versionSimulee(absent=false, panne=false) {
+ const trace=[],handlers={};
+ const fichiers=['./','index.html','parent/','lib/pont.html'];
+ const cache={match:async()=>absent?undefined:{id:'version-A'},addAll:async reqs=>{trace.push(...reqs.map(r=>r.cache));if(panne)throw Error('installation interrompue');},put:async()=>trace.push('put')};
+ const self={addEventListener:(k,f)=>handlers[k]=f,skipWaiting:()=>trace.push('skip'),clients:{claim:()=>trace.push('claim')}};
+ new Function('self','caches','location','fetch','Response','URL','Request',site.replace('__VERSION__','A').replace('__FICHIERS__',JSON.stringify(fichiers)))(self,{open:async()=>cache},new URL('https://test.invalid/sw.js'),async()=>{trace.push('fetch');return {id:'version-B',ok:true};},{error:()=>({id:'error'})},URL,class{constructor(f,o){this.url=f;this.cache=o.cache;}});
+ return {trace,lire(url){let p;handlers.fetch({request:{url,method:'GET'},respondWith:x=>p=x,waitUntil:()=>trace.push('wait')});return p;},installer(){let p;handlers.install({waitUntil:x=>p=x});return p;}};
+}
+test('version : bibliothèques et pages préchargées sans réseau',async()=>{const x=versionSimulee();for(const p of ['/','/index.html?s=site','/parent/?s=site','/lib/pont.html'])assert.equal((await x.lire('https://test.invalid'+p)).id,'version-A');assert.deepEqual(x.trace,[]);});
+test('version : fragment absent ne mélange pas deux versions',async()=>{const x=versionSimulee(true);assert.equal((await x.lire('https://test.invalid/lib/pont.html')).id,'error');assert.deepEqual(x.trace,[]);});
+test('version : installation demande les fichiers frais sans activation forcée',async()=>{const x=versionSimulee();await x.installer();assert.deepEqual(x.trace,['reload','reload','reload','reload']);});
+test('version : installation interrompue rejetée sans activation forcée',async()=>{const x=versionSimulee(false,true);await assert.rejects(x.installer());assert.deepEqual(x.trace,['reload','reload','reload','reload']);});
