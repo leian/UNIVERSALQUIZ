@@ -2526,14 +2526,32 @@ function compacterListeCache_(liste) {
     const ref = v => { if (!index.has(v)) { index.set(v,dictionnaire.length); dictionnaire.push(v); } return index.get(v); };
     lignes.push([l.id,l.date,ref(l.quiz),ref(l.titre),ref(l.matiere),l.score,l.total,l.duree,ref(l.appareil),ref(l.mode),l.autonome,l.bonnesAutonomes]);
   }
-  return {formatListe:1,dictionnaire,lignes};
+  const v1 = {formatListe:1,dictionnaire,lignes};
+  // Ne supprimer le préfixe de l'identifiant que s'il correspond exactement à la date.
+  // Une date ISO canonique peut être représentée par un timestamp sans perte.
+  const v2 = {formatListe:2,dictionnaire,lignes:lignes.map(r=>{
+    const v=r.slice(), prefixe='r:'+r[1]+':', t=Date.parse(r[1]);
+    if (r[0].startsWith(prefixe)) v[0]=[r[0].slice(prefixe.length)];
+    if (Number.isFinite(t) && new Date(t).toISOString()===r[1]) v[1]=t;
+    v[10]=r[10]?1:0;
+    return v;
+  })};
+  return JSON.stringify(v2).length < JSON.stringify(v1).length ? v2 : v1;
 }
 function decompacterListeCache_(o) {
-  if (!o || Array.isArray(o) || o.formatListe !== 1) return o;
+  if (!o || Array.isArray(o) || (o.formatListe !== 1 && o.formatListe !== 2)) return o;
   const d=o.dictionnaire, l=o.lignes;
   if (!Array.isArray(d) || !d.every(v=>typeof v==='string') || !Array.isArray(l)) return null;
   const res=[];
-  for (const r of l) {
+  for (const ligne of l) {
+    if (!Array.isArray(ligne)) return null;
+    const r=ligne.slice();
+    if (o.formatListe===2) {
+      if (typeof r[1]==='number') { if (!Number.isSafeInteger(r[1]) || Math.abs(r[1])>864e13) return null; r[1]=new Date(r[1]).toISOString(); }
+      if (Array.isArray(r[0])) { if (r[0].length!==1 || typeof r[0][0]!=='string') return null; r[0]='r:'+r[1]+':'+r[0][0]; }
+      if (r[10]!==0 && r[10]!==1) return null;
+      r[10]=Boolean(r[10]);
+    }
     if (!Array.isArray(r) || r.length!==12 || typeof r[0]!=='string' || typeof r[1]!=='string' ||
       ![2,3,4,8,9].every(i=>Number.isInteger(r[i])&&r[i]>=0&&r[i]<d.length) ||
       ![5,6,11].every(i=>Number.isFinite(r[i])) || !(r[7]===null||Number.isFinite(r[7])) || typeof r[10]!=='boolean') return null;
