@@ -22,3 +22,12 @@
 ## Mesures et réserves
 Benchmarks synthétiques : 10 000 parties, 232 vers 195 ms en calcul conjoint isolé ; décodages divisés par deux ; 2 470 891 vers 487 016 caractères JSON pour les résumés synthétiques. Six fichiers nécessaires à l'accueil au lieu de dix, sans mesure du trafic total (préchargement SW inchangé).
 Le budget relais est une estimation, pas une limite de tas. Le clone complet du magasin est conservé pour l'atomicité. Limite de 600 000 caractères maintenue ; dépassement = absence de cache, sans troncature. Pas de mesure de production, de concurrence réelle Cloudflare ou de cache chaud. Les seuils de stockage navigateur restent provisoires ; révisions et défi nécessitent le réseau. Cohérence entre versions du moteur et transitions hors ligne sur appareils physiques non démontrées. Relecture finale à poursuivre, notamment invalidation de génération et cohérence de version des assets. Ne pas clôturer exhaustivement AUD-003,023,074,075,077–081. Aucune fusion automatique ni déploiement.
+
+## Revue finale et nouvelle recette (10 décembre 2026)
+
+- `1e9f427` : centralisation de l'invalidation statistique, génération UUID avant retrait des manifestes, y compris remise à zéro et suppression de profil.
+- `68137ac`, `562f6c8` : instantané préchargé du moteur, espace parent inclus dans le versionnement, activation différée sans skipWaiting/claim forcés pour le site. Les fichiers préchargés ne sont plus revalidés individuellement ; les fichiers non préchargés conservent la stratégie précédente.
+- `6aab647`, `ab22d70`, `aab488c`, `70cbe29` : assertions adaptées, quatre nouveaux cas de versionnement et trois d'invalidation. Total ciblé 92 tests intégrés.
+- [Recette finale 48599855595](https://github.com/leian/UNIVERSALQUIZ/actions/runs/48599855595) : moteur/données/relais et Playwright réussis. Tête contrôlée `70cbe2970aa1dca883b9de682866d8b612b2746f`. PR #86 fusionnable sans conflit, non fusionnée.
+
+Développement et CI terminés ; validation explicite de Yan requise. Réserves résiduelles : pas de preuve de cohérence lors d'un déploiement concurrent au préchargement ni sur premier chargement non contrôlé ; cache incomplet d'une version = erreur plutôt que mélange ; délai d'activation tant que les anciens clients restent ouverts ; concurrence réelle du relais, limites mémoire et performances de production non mesurées. Ne pas assimiler la CI à une recette sur appareils physiques. Pas de clôture exhaustive des constats du groupe I.
