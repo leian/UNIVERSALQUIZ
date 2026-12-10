@@ -79,7 +79,7 @@
       if (id && MOTIF.test(id)) localStorage.setItem('sq-site', id);
       else id = localStorage.getItem('sq-site');
     } catch (e) {}
-    if (!id || !MOTIF.test(id)) { arreter('Ouvre le lien de l\'espace parent reçu par mail.'); return; }
+    if (!id || !MOTIF.test(id)) { arreter('Ouvre le lien de l\'espace parent reçu par mail.'); boutonGoogle(); return; }
     BASE = RELAIS + '/f/' + id;
   }
   var enfant = (p.get('e') || '').replace(/[^a-z0-9]/g, '').slice(0, 12);
@@ -303,10 +303,10 @@
     location.replace('/connexion/' + (changer ? '?reconnecter=1' : ''));
   }
   window.addEventListener('storage', function (ev) {
-    if (ev.key === K_CLE && cle && ev.newValue !== cle) quitterSession(false);
+    if (ev.key === K_CLE && cle && ev.newValue !== cle) { cle = ''; location.replace('/connexion/'); }
   });
   window.addEventListener('pageshow', function (ev) {
-    if (ev.persisted && cle && lireCle() !== cle) quitterSession(false);
+    if (ev.persisted && cle && lireCle() !== cle) { cle = ''; location.replace('/connexion/'); }
   });
   window.SQ = {
     deconnexion: function (changer) {
