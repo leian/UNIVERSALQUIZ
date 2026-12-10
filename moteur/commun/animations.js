@@ -120,7 +120,7 @@
     ['aura', 'Battle d’aura'], ['sigma', 'Sigma Boy'], ['duckface', 'Duckface'], ['soupir', 'Chouette française'],
     ['pas-french', 'I don’t wanna be French'], ['spiki', 'Spiki (ｽﾋﾟｷ)'], ['ehho', 'Ehho Ehho'], ['ours', 'Ours polaire (November 2026)'],
     ['last-dance', 'The Last Dance'], ['uk', 'U+K Dance'], ['babydoll', 'Babydoll Dance'], ['cri', 'Chicken Jockey']];
-  const PREMIERE = 10, PAS = 25;        // 1re posture à 10 bonnes réponses, puis une toutes les 25
+  const PREMIERE = 10, PAS = 25;        // 1re posture à 10 bonnes réponses autonomes, puis une toutes les 25
   const IMAGES = 'https:\/\/leian.github.io/UNIVERSALQUIZ/themes/';
   function etatPoses() {
     const U = window.__UQ || {}, P = U.poses;
@@ -135,7 +135,7 @@
     }).filter(Boolean);
     if (!liste.length) return null;
     // bonnes réponses des parties enregistrées (le duel se joue à deux : il ne compte pas)
-    const bonnes = (U.resultats || []).reduce((n, r) => n + (r && r.mode !== 'duel' ? Math.max(0, +r.score || 0) : 0), 0);
+    const bonnes = (U.resultats || []).reduce((n, r) => n + (r && r.mode !== 'duel' ? Math.max(0, Math.min(+r.score || 0, +r.bonnesAutonomes || 0)) : 0), 0);
     liste.forEach((p, k) => { p.seuil = PREMIERE + k * PAS; p.ok = apercu || bonnes >= p.seuil; });
     return { liste, bonnes, apercu, gagnees: liste.filter(p => p.ok) };
   }
@@ -189,7 +189,7 @@
     try { localStorage.setItem('sq.poses', n); } catch (e) {}
     const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
     const prochaine = E.liste.find(p => !p.ok), reste = prochaine ? prochaine.seuil - E.bonnes : 0;
-    const pl = k => k + ' bonne' + (k > 1 ? 's' : '') + ' réponse' + (k > 1 ? 's' : '');
+    const pl = k => k + ' bonne' + (k > 1 ? 's' : '') + ' réponse' + (k > 1 ? 's' : '') + ' sans aide';
     const msg = !n ? 'Encore ' + pl(reste) + ' pour gagner ta première posture !'
       : (neufs ? (neufs > 1 ? neufs + ' nouvelles postures' : 'Nouvelle posture') + ' ! ' : '') + 'Touche une posture pour la voir.' + (prochaine ? ' Prochaine dans ' + pl(reste) + '.' : ' Tu les as toutes !');
     el.innerHTML = '<div class="panneau fx-poses"><h3>🕺 Mes postures <span>' + n + '/' + E.liste.length + '</span></h3><p>' + esc(E.apercu ? 'Aperçu : toutes les postures sont débloquées sur cet appareil. Touche une posture pour la voir.' : msg) + '</p>' +

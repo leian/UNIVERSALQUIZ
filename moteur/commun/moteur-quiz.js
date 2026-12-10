@@ -1064,7 +1064,7 @@
   }
   function montrerIndice() { indicesVus.add(cur); const h = document.getElementById('hint-text'), b = document.getElementById('hint-btn'); if (h) h.style.display = ''; if (b) b.remove(); }
   // réponse à écrire trop difficile : on revient aux propositions, sans pénalité
-  function voirPropositions() { const q = shuffled && shuffled[cur]; if (!q || !q._qcm || selected !== null) return; shuffled[cur] = q._qcm; renderQuestion(); }
+  function voirPropositions() { const q = shuffled && shuffled[cur]; if (!q || !q._qcm || selected !== null) return; indicesVus.add(cur); shuffled[cur] = q._qcm; renderQuestion(); }
 
   /* ---------- écoute : phrase lue (synthèse vocale) et notes de musique ---------- */
   const LETTRES = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
@@ -1968,8 +1968,9 @@
     const answered = selected !== null;
     const ok = answered && answers[cur] && answers[cur].ok;
     const T = custom(q);
+    if (q.hint && !answered && niveauPartie() !== 'costaud' && C.indicesVisibles) indicesVus.add(cur);
     const indice = q.hint && !answered && niveauPartie() !== 'costaud'
-      ? (C.indicesVisibles ? `<div class="input-hint">💡 ${H(q.hint)}</div>`
+      ? (C.indicesVisibles || indicesVus.has(cur) ? `<div class="input-hint">💡 ${H(q.hint)}</div>`
         : `<button class="hint-btn" id="hint-btn" onclick="MoteurQuiz.indice()">💡 Voir un indice</button><div id="hint-text" class="input-hint" style="display:none">💡 ${H(q.hint)}</div>`) : '';
 
     let body;
@@ -2209,13 +2210,14 @@
     defiler('result');
 
     if (normale) { parties.push({ titre: C.titre, matiere: C.matiere, score: sc, total: n }); niveauChoisi = null; }   // niveau reproposé à la prochaine partie
+    const detailsPartie = shuffled.map((q, i) => compte(i) ? resumeQuestion(q, i) : null).filter(Boolean);
     if (window.Suivi) noteEnvoi(Suivi.enregistrer({
       titre: C.titre, matiere: C.matiere, score: sc, total: n, mode: mode !== 'normal' ? mode : pageRevision() ? 'revision' : 'normal',
-      questions: shuffled.map((q, i) => compte(i) ? resumeQuestion(q, i) : null).filter(Boolean)
+      questions: detailsPartie
     }));
-    if (sc === n && normale && window.Badges && Badges.gagner()) {
+    if (sc === n && normale && window.Badges && Badges.gagner(undefined, sc, n, detailsPartie)) {
       const msgEl = appli().querySelector('.result-msg');
-      if (msgEl) msgEl.insertAdjacentHTML('afterend', `<div class="bp-nouveau">${Badges.badgeHTML()}<div><b>Nouveau badge gagné !</b>Sans aucune faute : le badge « ${esc(Badges.titre()) || H(C.titre)} » rejoint tes récompenses.</div></div>`);
+      if (msgEl) msgEl.insertAdjacentHTML('afterend', `<div class="bp-nouveau">${Badges.badgeHTML()}<div><b>Nouveau badge gagné !</b>Sans aucune faute ni aide : le badge « ${esc(Badges.titre()) || H(C.titre)} » rejoint tes récompenses.</div></div>`);
     }
     const P = profil();
     // primaire : la scène du capybara devient une surprise rare (une partie parfaite sur trois)

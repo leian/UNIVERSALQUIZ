@@ -75,7 +75,10 @@
         // keepalive : l'envoi survit à la fermeture de la page, mais le navigateur refuse alors plus de 64 Ko
         const res = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body, keepalive: body.length < 60000, credentials: 'same-origin' });
         const statut = await statutEnvoi_(res);
-        if (statut === 'confirme' || statut === 'ignore' || (statut === 'refuse' && garderRefus(r))) partis.add(cle(r));
+        if (statut === 'confirme' || statut === 'ignore' || (statut === 'refuse' && garderRefus(r))) {
+          partis.add(cle(r));
+          if (statut !== 'confirme') ecrire(K_LOCAL, lire(K_LOCAL, []).filter(x => x._id !== r._id));
+        }
       } catch (e) {}
     }
     // on relit la file : une partie a pu y être ajoutée pendant l'envoi
@@ -89,6 +92,7 @@
     activer: () => { try { localStorage.removeItem(K_OFF); } catch (e) {} },
     enAttente: () => lireFile().length,          // parties gardées sur l'appareil, pas encore envoyées
     historiqueLocal: () => lire(K_LOCAL, []),
+    partiesEnAttente: () => lireFile().slice(),
     refuses: () => lireRefus().length,
     stockageDurable: () => stockage,
     envoyerFile,
@@ -122,7 +126,7 @@
         };
         t0 = null;
         const hist = lire(K_LOCAL, []);
-        hist.push({ quiz: rec.quiz, score: rec.score, total: rec.total, date: rec.dateLocale, mode: rec.mode });
+        hist.push({ _id: rec._id, quiz: rec.quiz, score: rec.score, total: rec.total, date: rec.dateLocale, mode: rec.mode, autonome: rec.total > 0 && rec.score === rec.total && questions.length === rec.total && questions.every(q => q.ok === true && !q.i) });
         ecrire(K_LOCAL, hist.slice(-300));
         if (!Suivi.actif()) return Promise.resolve();
         const file = lireFile();

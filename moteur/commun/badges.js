@@ -5,7 +5,7 @@
    Badges.monter()              → panneau « Mes récompenses » :
         - dans un quiz : fixé à droite sur grand écran, en bas sur téléphone
         - sur la page d'accueil « SoccaQuiz » : dans l'élément #recompenses s'il existe
-   Badges.gagner(cleQuiz) → bool  appelé par le moteur à 100 % ; renvoie
+   Badges.gagner(cleQuiz, score, total, questions) → bool, partie autonome ; renvoie
                                   true si le badge est nouveau
    Sources : historique local de l'appareil + résultats enregistrés sur
    Cloudflare (/api/resultats). Les emblèmes sont dans commun/catalogue.js.
@@ -77,22 +77,31 @@
 
   // seule une partie normale à 100 % compte (pas « Refaire mes erreurs », pas le défi en famille,
   // pas les pages « Mes révisions » / défi du mois) ; les anciennes parties sans mode sont des parties normales
-  function noter(quiz, score, total, date, mode) {
+  function partieAutonome(score, total, questions) {
+    return Number.isInteger(total) && total > 0 && score === total && Array.isArray(questions) && questions.length === total && questions.every(q => q && q.ok === true && !q.i);
+  }
+  function noter(quiz, score, total, date, mode, autonome) {
     if (total > 0 && (!mode || mode === 'normal')) { const k0 = cle(quiz), p = Math.round(score / total * 100); if (!(meilleurs.get(k0) >= p)) meilleurs.set(k0, p); }
-    if (!total || score < total || (mode && mode !== 'normal')) return;
+    if (autonome !== true || !total || score !== total || (mode && mode !== 'normal')) return;
     const k = cle(quiz);
     if (/^(revisions|defi)$/i.test(k)) return;
     if (!gagnes.has(k) || (date && date < gagnes.get(k))) gagnes.set(k, date || new Date().toISOString());
   }
   function chargerLocal() {
-    try { (JSON.parse(localStorage.getItem('uqSuivi.local')) || []).forEach(r => noter(r.quiz, r.score, r.total, r.date, r.mode)); } catch (e) {}
+    try { (JSON.parse(localStorage.getItem('uqSuivi.local')) || []).forEach(r => noter(r.quiz, r.score, r.total, r.date, r.mode, r.autonome)); } catch (e) {}
   }
   async function chargerDistant() {
     if (!/^https?:/.test(location.protocol) && !(window.__UQ && window.__UQ.direct)) return;   // __UQ.direct : page assemblée par l'appli (about:srcdoc)
     try {
       const r = await fetch('/api/resultats', { cache: 'no-store', credentials: 'same-origin' });
       if (!r.ok) return;
-      ((await r.json()).resultats || []).forEach(x => noter(x.quiz, x.score, x.total, x.date, x.mode));
+      const donnees = await r.json();
+      if (!Array.isArray(donnees.resultats)) return;
+      gagnes.clear(); meilleurs.clear();
+      donnees.resultats.forEach(x => noter(x.quiz, x.score, x.total, x.date, x.mode, x.autonome === true));
+      // Seules les parties encore en attente complètent l'historique serveur.
+      const attente = window.Suivi && Suivi.partiesEnAttente ? Suivi.partiesEnAttente() : [];
+      attente.forEach(x => noter(x.quiz, x.score, x.total, x.dateLocale, x.mode, partieAutonome(x.score, x.total, x.questions)));
     } catch (e) {}
   }
 
@@ -107,10 +116,10 @@
       <div class="bp-count">${n} badge${n > 1 ? 's' : ''} sur ${L.length}</div>
       <div class="bp-grid">${tri.map((q, i) => {
         const k = cle(q.fichier), g = gagnes.has(k);
-        const titre = g ? `Badge « ${q.titre} » — gagné le ${fmt(gagnes.get(k))}` : `« ${q.titre} » : réussis ce quiz à 100 % pour gagner ce badge`;
+        const titre = g ? `Badge « ${q.titre} » — gagné le ${fmt(gagnes.get(k))}` : `« ${q.titre} » : réussis ce quiz à 100 % sans aide pour gagner ce badge`;
         return `<a class="bp-badge ${g ? '' : 'verrou'} ${k === dernierNouveau ? 'pop' : ''}" href="${encodeURI(q.fichier)}" title="${titre.replace(/"/g, '&quot;')}" aria-label="${titre.replace(/"/g, '&quot;')}">${svgBadge(q, i)}</a>`;
       }).join('')}</div>
-      ${n === 0 ? '<div class="bp-vide">Réussis un quiz sans aucune faute pour gagner ton premier badge !</div>' : ''}
+      ${n === 0 ? '<div class="bp-vide">Réussis un quiz sans aucune faute ni aide pour gagner ton premier badge !</div>' : ''}
       <button type="button" class="bp-lien-aide" onclick="Badges.aide()">Comment gagner des récompenses ?</button>`;
   }
 
@@ -120,18 +129,19 @@
   function texteAide(partie) {
     const theme = document.documentElement.getAttribute('data-theme') || 'explorateurs';
     const age = theme === 'petits' ? '<h3>👗 La socca à habiller</h3><p>Chaque notion <b>acquise</b> donne un nouvel accessoire pour habiller la mascotte.</p>'
-      : theme === 'college' ? '<h3>🕺 Mes postures</h3><p>Les bonnes réponses font gagner des postures de la mascotte : la première à 10 bonnes réponses, puis une toutes les 25.</p>'
+      : theme === 'college' ? '<h3>🕺 Mes postures</h3><p>Les bonnes réponses sans aide font gagner des postures de la mascotte : la première à 10, puis une toutes les 25.</p>'
       : theme === 'lycee' || theme === 'parent' ? '<h3>🔭 Le cabinet de curiosités</h3><p>Chaque notion <b>maîtrisée</b> ajoute un objet du savoir à ta collection (24 en tout).</p>'
       : '<h3>⭐ L\'album d\'autocollants</h3><p>Chaque notion <b>maîtrisée</b> colle un autocollant dans ton album.</p>';
     const niv = (n, nom, txt) => `<div class="bpa-niv"><img src="${IMG_NIV(n)}" alt=""><div><b>${nom}</b> — ${txt}</div></div>`;
-    const notions = '<h3>🌱 Tes notions</h3><p>Chaque quiz est rangé en notions (les rubriques de ses questions). On regarde tes 10 dernières réponses de chaque notion :</p>' +
+    const notions = '<h3>🌱 Tes notions</h3><p>Chaque quiz est rangé en notions (les rubriques de ses questions). On regarde tes 10 dernières réponses de chaque notion. Une bonne réponse avec aide compte pour une demi-réussite :</p>' +
       niv(0, 'Découverte', 'tu viens de commencer (moins de 3 réponses).') +
       niv(1, 'En progrès', 'moins de 7 bonnes réponses sur 10 : continue !') +
       niv(2, 'Acquis', 'au moins 7 bonnes réponses sur 10.') +
       niv(3, 'Maîtrisé', 'au moins 9 sur 10, <b>et</b> réussi sur 2 jours différents. Rejoue un autre jour pour vérifier que tu t\'en souviens !');
     const reste = '<h3>⭐ Les étoiles</h3><p>Ton meilleur score sur un quiz : 1 étoile à 50 %, 2 étoiles à 70 %, 3 étoiles à 90 %.</p>' +
-      '<h3>🏅 Les badges</h3><p>Un badge par quiz, gagné quand tu le réussis <b>sans aucune faute</b> (100 %).</p>' + age +
-      '<h3>🔁 Les révisions</h3><p>Les questions ratées reviennent quelques jours plus tard dans « Pour toi » : les réussir fait progresser tes notions.</p>';
+      '<h3>🏅 Les badges</h3><p>Un badge par quiz, gagné quand tu le réussis <b>sans aucune faute ni aide</b> (100 %).</p>' + age +
+      '<p>Les accessoires, autocollants et objets déjà gagnés restent acquis même si une notion demande de nouvelles révisions.</p>' +
+      '<h3>🔁 Les révisions</h3><p>Les questions ratées reviennent quelques jours plus tard dans « Pour toi » : les réussir sans aide permet d’espacer les prochaines révisions.</p>';
     return '<h2>Comment gagner des récompenses ?</h2>' + (partie === 'notions' ? notions + reste : reste.replace(/(<h3>🏅)/, notions + '$1'));
   }
   function aide(partie) {
@@ -168,7 +178,8 @@
       if (pct != null && !(avant >= pct)) meilleurs.set(k, pct);
       return avant;
     },
-    gagner(quiz) {
+    gagner(quiz, score, total, questions) {
+      if (!partieAutonome(score, total, questions)) return false;
       const k = cle(quiz || location.pathname);
       if (/^(revisions|defi)$/i.test(k)) return false;
       if (window.__UQ && window.__UQ.apercu) return false;           // aperçu du parent : aucun badge débloqué

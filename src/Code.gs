@@ -1029,7 +1029,8 @@ function questionRatee_(o) {
 
 /* ---------------- « Mes révisions » et défi du mois ----------------
    Répétition espacée (boîtes de Leitner) sur les questions déjà ratées, à partir des résultats :
-   ratée → boîte 0 ; bonne réponse au moins 1, 3, 7 puis 21 jours après la précédente → boîte suivante ;
+   ratée → boîte 0 ; bonne réponse sans indice au moins 1, 3, 7 puis 21 jours après la précédente → boîte suivante ;
+   bonne réponse assistée : conserve la boîte et son échéance ;
    boîte 4 = acquise. Une question est « à revoir » quand son délai est écoulé.
    Défi du mois : les questions ratées le mois précédent et pas encore acquises, proposées tout le mois. */
 const DELAIS_REVISION = [1, 3, 7, 21];
@@ -1051,7 +1052,7 @@ function revisions_(maintenant) {
         s = etat[x.k] = Object.assign(s || {}, { boite: 0, der: d });
         if (o) s.o = o;
         if (d >= debutMoisPrec.getTime() && d < debutMois.getTime()) s.moisPrec = true;
-      } else if (s && s.boite < 4 && d - s.der >= DELAIS_REVISION[s.boite] * JOUR * 0.9) {
+      } else if (!x.i && s && s.boite < 4 && d - s.der >= DELAIS_REVISION[s.boite] * JOUR * 0.9) {
         s.boite++; s.der = d;
       }
     });
@@ -1070,37 +1071,51 @@ function revisions_(maintenant) {
    Question : nombre de réponses et série de bonnes réponses sans indice (sert au tirage et au passage à l'écrit).
    Les réponses données dans « Mes révisions » et le défi comptent pour le quiz d'origine. */
 const NIVEAUX = ['Découverte', 'En progrès', 'Acquis', 'Maîtrisé'];
+// Même calcul pédagogique pour le niveau courant et le maximum historique.
+function niveauNotion_(n) {
+  const taux = Math.round(n.r.reduce((a,b) => a+b,0) / n.r.length * 100);
+  const niv = n.nb < 3 ? 0 : taux < 70 ? 1 : taux >= 90 && n.bonsJours >= 2 ? 3 : 2;
+  return [niv, taux, n.nb, n.bonsJours];
+}
 function maitrise_() {
   const cache = cache_();
-  const c = lireCache_('maitrise'); if (c) return c;
+  const c = lireCache_('maitrise'); if (c && c.versionRecompenses === 2) return c;
   const gen = cache.get('gen') || '';
   const origine = dict_(), notions = dict_(), questions = dict_(), titres = dict_();
+  let ordre = 0;
   lireLignes_().map(complet_).filter(l => l.date).sort((a, b) => a.date.localeCompare(b.date)).forEach(l => {
     const virtuel = l.quiz === 'revisions' || l.quiz === 'defi', jour = jour_(new Date(l.date)) || l.date.slice(0, 10);   // jour à l'heure de Paris
     if (!virtuel && l.titre) titres[l.quiz] = l.titre;
+    const touchees = new Set();
     (l.questions || []).forEach(x => {
       let quiz = l.quiz, cat = x.cat || '—';
       if (x.k) { if (virtuel) { const o = origine[x.k]; if (!o) return; quiz = o[0]; cat = o[1]; } else origine[x.k] = [quiz, cat]; }
       else if (virtuel) return;
       const v = x.ok ? (x.i ? 0.5 : 1) : 0;
-      const n = ((notions[quiz] = notions[quiz] || dict_())[cat] = notions[quiz][cat] || { r: [], j: dict_() });
+      const n = ((notions[quiz] = notions[quiz] || dict_())[cat] = notions[quiz][cat] || { r: [], j: dict_(), nb: 0, bonsJours: 0, maximum: 0, ordreMaitrise: null });
       n.r.push(v); if (n.r.length > 10) n.r.shift();
-      const j = n.j[jour] = n.j[jour] || [0, 0]; j[0] += v; j[1]++;
+      const j = n.j[jour] = n.j[jour] || [0, 0];
+      const avant = j[1] > 0 && j[0] / j[1] >= 0.8;
+      j[0] += v; j[1]++; n.nb++;
+      n.bonsJours += Number(j[0] / j[1] >= 0.8) - Number(avant);
+      touchees.add(n);
       if (x.k) {
         const q = ((questions[quiz] = questions[quiz] || dict_())[x.k] = questions[quiz][x.k] || [0, 0]);
-        q[0]++; q[1] = !x.ok ? 0 : x.i ? q[1] : q[1] + 1;
+        q[0]++; q[1] = !x.ok || x.i ? 0 : q[1] + 1;
       }
     });
+    // Une récompense est acquise à la fin d'une partie, pas au milieu.
+    touchees.forEach(n => {
+      n.maximum = Math.max(n.maximum, niveauNotion_(n)[0]);
+      if (n.maximum === 3 && n.ordreMaitrise === null) n.ordreMaitrise = ++ordre;
+    });
   });
-  const res = { notions: {}, q: questions, titres };
+  const res = { notions: {}, q: questions, titres, versionRecompenses: 2 };
   Object.keys(notions).forEach(quiz => {
     res.notions[quiz] = {};
     Object.keys(notions[quiz]).forEach(cat => {
-      const n = notions[quiz][cat], nb = Object.keys(n.j).reduce((t, d) => t + n.j[d][1], 0);
-      const taux = Math.round(n.r.reduce((a, b) => a + b, 0) / n.r.length * 100);
-      const bonsJours = Object.keys(n.j).filter(d => n.j[d][0] / n.j[d][1] >= 0.8).length;
-      const niv = nb < 3 ? 0 : taux < 70 ? 1 : taux >= 90 && bonsJours >= 2 ? 3 : 2;
-      res.notions[quiz][cat] = [niv, taux, nb, bonsJours];   // bonsJours : pour dire « rejoue un autre jour »
+      const n = notions[quiz][cat];
+      res.notions[quiz][cat] = niveauNotion_(n).concat(n.maximum, n.ordreMaitrise);   // bonsJours : pour dire « rejoue un autre jour »
     });
   });
   mettreEnCache_('maitrise', res, gen);
@@ -1161,6 +1176,19 @@ function apiLister(q) {
 
 /* scores de toutes les parties (sans le détail des réponses) : accueil, badges, meilleur score.
    Gardés en cache jusqu'à la prochaine partie enregistrée ; aussi posés dans la page (__UQ.resultats). */
+function autonomeResume_(l) {
+  const total = +l.total, score = +l.score;
+  if (!Number.isInteger(total) || total <= 0 || score !== total) return false;
+  let questions; try { questions = JSON.parse(l.questions); } catch (e) { return false; }
+  return Array.isArray(questions) && questions.length === total && questions.every(q => q && q.ok === true && !q.i);
+}
+function bonnesAutonomesResume_(l) {
+  const total = +l.total, score = +l.score;
+  if (!Number.isInteger(total) || total <= 0 || !Number.isInteger(score) || score < 0 || score > total) return 0;
+  let questions; try { questions = JSON.parse(l.questions); } catch (e) { return 0; }
+  if (!Array.isArray(questions) || questions.length !== total) return 0;
+  return Math.min(score, questions.filter(q => q && q.ok === true && !q.i).length);
+}
 function listeResumee_() {
   const enCache = lireCache_('liste');
   if (enCache) return enCache;
@@ -1168,7 +1196,7 @@ function listeResumee_() {
   const liste = lireLignes_().map(l => ({
     id: l.id, date: l.date, quiz: l.quiz, titre: l.titre, matiere: l.matiere,
     score: +l.score || 0, total: +l.total || 0, duree: l.duree === '' ? null : +l.duree,
-    appareil: l.appareil, mode: l.mode || 'normal'
+    appareil: l.appareil, mode: l.mode || 'normal', autonome: autonomeResume_(l), bonnesAutonomes: bonnesAutonomesResume_(l)
   }));
   liste.sort((a, b) => String(b.date || b.id).localeCompare(String(a.date || a.id)));
   mettreEnCache_('liste', liste, gen);

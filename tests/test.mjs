@@ -50,6 +50,7 @@ if (spawnSync(process.execPath, ['--test', join(ICI, 'relecture-explicite.test.m
 
 // T08 : accessibilité clavier et préférences sensorielles.
 if (spawnSync(process.execPath, ['--test', join(ICI, 'accessibilite.test.mjs')], {stdio:'inherit'}).status !== 0) process.exit(1);
+if (spawnSync(process.execPath, ['--test', join(ICI, 'badges-autonomes.test.mjs')], {stdio:'inherit'}).status !== 0) process.exit(1);
 
 // 0. console SoccaQuiz
 const invitations = spawnSync(process.execPath, [join(ICI, 'test-console.mjs')], { stdio: 'inherit' }).status;
@@ -524,7 +525,7 @@ try {
     U.poses = { n: [], f: [], m: [], allure: 'n' }; Animations.panneauPoses(el); r.sansDessin = !el.querySelector('.fx-poses');
     localStorage.removeItem('sq.poses');
     U.poses = { n: ['six-seven', 'moue', 'for-sure'], f: ['moue'], m: [], allure: 'f' };
-    U.resultats = [{ score: 30, mode: 'normal' }, { score: 99, mode: 'duel' }, { score: 10, mode: 'erreurs' }];   // 40 bonnes (le duel ne compte pas)
+    U.resultats = [{ score: 35, bonnesAutonomes: 30, mode: 'normal' }, { score: 99, bonnesAutonomes: 99, mode: 'duel' }, { score: 12, bonnesAutonomes: 10, mode: 'erreurs' }];   // 40 bonnes autonomes (les réponses assistées et le duel ne comptent pas)
     Animations.panneauPoses(el);
     const b = [...el.querySelectorAll('.fx-grille button')];
     r.n = b.length; r.verrous = b.filter(x => x.classList.contains('verrou')).length;
