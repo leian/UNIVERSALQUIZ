@@ -47,13 +47,13 @@ const ligne=(j,qs,cat='c')=>({date:'2026-01-'+String(j).padStart(2,'0'),quiz:'a'
 const calcul=(historique,cache=null)=>calculMaitrise(()=>historique,x=>x,d=>d.toISOString().slice(0,10),()=>Object.create(null),()=>({get:()=>''}),()=>cache,()=>{});
 const acquis=[ligne(1,[true,true,true,true,true]),ligne(2,[true,true,true,true,true])];
 const oubli=ligne(3,Array(10).fill(false));
-test('collection : acquisition initiale',()=>assert.deepEqual(calcul(acquis).notions.a.c,[3,100,10,2,3]));
-test('collection : oubli sans perte du maximum',()=>assert.deepEqual(calcul([...acquis,oubli]).notions.a.c,[1,0,20,2,3]));
-test('collection : réacquisition sans duplication',()=>assert.deepEqual(calcul([...acquis,oubli,ligne(4,Array(10).fill(true))]).notions.a.c,[3,100,30,3,3]));
+test('collection : acquisition initiale',()=>assert.deepEqual(calcul(acquis).notions.a.c,[3,100,10,2,3,1]));
+test('collection : oubli sans perte du maximum',()=>assert.deepEqual(calcul([...acquis,oubli]).notions.a.c,[1,0,20,2,3,1]));
+test('collection : réacquisition sans duplication',()=>assert.deepEqual(calcul([...acquis,oubli,ligne(4,Array(10).fill(true))]).notions.a.c,[3,100,30,3,3,1]));
 test('collection : remise à zéro',()=>assert.deepEqual(calcul([]).notions,{}));
-test('collection : ancien cache recalculé',()=>assert.deepEqual(calcul(acquis,{notions:{}}).notions.a.c,[3,100,10,2,3]));
+test('collection : ancien cache recalculé',()=>assert.deepEqual(calcul(acquis,{notions:{}}).notions.a.c,[3,100,10,2,3,1]));
 test('collection : pas de récompense transitoire au milieu de partie',()=>assert.equal(calcul([ligne(1,[true,true,true,false,false,false,false,false,false,false])]).notions.a.c[4],1));
-test('collection : jour initialement réussi puis dégradé',()=>assert.deepEqual(calcul([ligne(1,[true,true,true]),ligne(1,[false,false,false]),ligne(2,Array(10).fill(true))]).notions.a.c,[2,100,16,1,2]));
+test('collection : jour initialement réussi puis dégradé',()=>assert.deepEqual(calcul([ligne(1,[true,true,true]),ligne(1,[false,false,false]),ligne(2,Array(10).fill(true))]).notions.a.c,[2,100,16,1,2,null]));
 
 const accueil=readFileSync(new URL('../moteur/index.html',import.meta.url),'utf8');
 const definitions=accueil.split('\n').filter(l=>/^const (esc|nb|niv|nivRecompense|cle) =/.test(l)).join('\n');
@@ -65,7 +65,7 @@ function afficheCollections(theme, valeurs, disponible=true) {
   collections(document,{__UQ:{maitrise:{notions:data},recompenses:{curiosites:disponible}}},{getItem:()=>null,setItem(){}},[{fichier:'a.html',matiere:'maths',titre:'Quiz A'}]);
   return Object.fromEntries(Object.entries(elements).map(([k,v])=>[k,v.innerHTML.match(/class="alb-n">(\d+)\//)?.[1]??null]));
 }
-const maitris=[1,0,20,2,3], acquisNotion=[1,0,20,1,2], nonAcquis=[1,50,5,0,1];
+const maitris=[1,0,20,2,3,1], acquisNotion=[1,0,20,1,2], nonAcquis=[1,50,5,0,1];
 for(const [theme,valeurs,dispo,attendu] of [
  ['petits',[maitris,acquisNotion,nonAcquis],true,{album:null,socca:'2',curiosites:null}],
  ['lecteurs',[maitris,acquisNotion,nonAcquis],true,{album:'1',socca:null,curiosites:null}],
@@ -78,3 +78,15 @@ for(const [theme,valeurs,dispo,attendu] of [
  ['lecteurs',[[3,100,10,2]],true,{album:'1',socca:null,curiosites:null}],
  ['petits',[],true,{album:null,socca:'0',curiosites:null}]
 ]) test('interface collections '+theme+' '+valeurs.length+' '+dispo,()=>assert.deepEqual(afficheCollections(theme,valeurs,dispo),attendu));
+
+test('rang historique : acquisitions successives',()=>{
+  const r=calcul([...acquis,ligne(3,[true,true,true],'d'),ligne(4,[true,true,true],'d')]);
+  assert.equal(r.notions.a.c[5],1);assert.equal(r.notions.a.d[5],2);
+});
+const ordreCollections=new Function('window','QUIZ',definitions+'\n'+accueil.slice(accueil.indexOf('const ORDRE_ALBUM'),accueil.indexOf('function album()'))+'\nreturn notionsGagnees().map(x=>x.n);');
+test('collections : ordre indépendant du catalogue et sans doublons',()=>{
+  const w={__UQ:{maitrise:{notions:{a:{premiere:[3,100,10,2,3,1]},b:{seconde:[3,100,10,2,3,2]}}}}};
+  const a={fichier:'a.html'},b={fichier:'b.html'};
+  assert.deepEqual(ordreCollections(w,[b,a,b]),['premiere','seconde']);
+  assert.deepEqual(ordreCollections(w,[a,b]),['premiere','seconde']);
+});
