@@ -20,5 +20,5 @@ for(const type of ['site','appli']){
  test(type+' : panne réseau sans cache renvoie une erreur explicite',async()=>{const x=simuler(type,{absent:true,offline:true});const {p,w}=x.lire();assert.equal((await p).id,'error');await w;assert.deepEqual(x.trace,[]);});
  test(type+' : panne du cache ne bloque pas le réseau',async()=>{const x=simuler(type,{cacheEchoue:true});const {p,w}=x.lire();assert.equal((await p).id,'reseau');await w;});
  test(type+' : réponse HTTP invalide ne remplace pas le cache',async()=>{const x=simuler(type,{http:true});const {p,w}=x.lire();assert.equal((await p).id,'local');await w;assert.deepEqual(x.trace,[]);});
- test(type+' : activation après préchargement',async()=>{const x=simuler(type);await x.installer();assert.deepEqual(x.trace,['precharge','skip']);});
+ test(type+' : activation après préchargement',async()=>{const x=simuler(type);await x.installer();assert.deepEqual(x.trace,type==='site'?['precharge']:['precharge','skip']);});
 }
