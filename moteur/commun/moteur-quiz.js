@@ -1037,10 +1037,12 @@
   }
   // bonnes réponses d'affilée jusqu'à la question en cours
   function serieEnCours() { let n = 0; for (let i = cur; i >= 0 && answers[i] && answers[i].ok; i--) n++; return n; }
+  let minuterieAnnonce;
   function annoncer(t) {
     let z = document.getElementById('mq-annonce');
     if (!z) { z = document.createElement('div'); z.id = 'mq-annonce'; z.className = 'sr-only'; z.setAttribute('aria-live', 'polite'); z.setAttribute('role', 'status'); document.body.appendChild(z); }
-    z.textContent = ''; setTimeout(() => { z.textContent = String(t || '').replace(/\s+/g, ' ').trim(); }, 60);
+    clearTimeout(minuterieAnnonce);
+    z.textContent = ''; minuterieAnnonce = setTimeout(() => { z.textContent = String(t || '').replace(/\s+/g, ' ').trim(); }, 60);
   }
   function recompenseReponse() {
     const p = profil();
@@ -1474,7 +1476,7 @@
       monter(q, c) {
         monterSchema(q, c, 'zone', id => c.repondu ? (id === q.zone ? 'ok' : id === c.donne ? 'ko' : '') : '');
       },
-      attendu: () => 'la zone en vert sur le schéma'
+      attendu: q => 'Zone ' + (zonesDe(q).indexOf(q.zone) + 1) + ' (en vert sur le schéma)'
     },
     // E : légender un schéma — E|Légende le schéma.|coeur=Cœur|poumons=Poumons|explication|sch=corps
     legende: {
@@ -1503,7 +1505,7 @@
         const svg = document.querySelector('.ex-schema svg'); if (!svg) return;
         Object.keys(place).forEach(z => pastilleZone(svg, z, String(s.ordre.indexOf(place[z]) + 1), c.repondu ? (juste(z) ? 'ok' : 'ko') : ''));   // même numéro que l'étiquette
       },
-      attendu: q => q.legendes.map(l => '<b>' + esc(l[1]) + '</b>').join(', ') + ' (chacune à sa place sur le schéma)'
+      attendu: q => q.legendes.map(l => 'Zone ' + (zonesDe(q).indexOf(l[0]) + 1) + ' : <b>' + esc(l[1]) + '</b>').join(' ; ')
     },
 
     lettres: {
@@ -1549,11 +1551,11 @@
       corps(q, c) {
         const crans = [...Array(11).keys()].map(i => {
           const cls = c.repondu ? (i === q.k ? 'ok' : i === c.donne ? 'ko' : '') : '';
-          return `<button type="button" class="cran ${cls}" aria-label="Graduation ${i}" ${c.repondu ? 'disabled' : `onclick="${ex('droite', i)}"`}></button>`;
+          return `<button type="button" class="cran ${cls}" aria-label="Graduation ${i}, valeur ${q.min + i * (q.max - q.min) / 10}" ${c.repondu ? 'disabled' : `onclick="${ex('droite', i)}"`}></button>`;
         }).join('');
         return `${c.repondu ? '' : '<div class="ex-legende">Touche la bonne graduation.</div>'}<div class="ex-droite">${crans}</div><div class="ex-bornes"><span>${q.min}</span><span>${q.max}</span></div>`;
       },
-      attendu: q => 'la graduation en vert'
+      attendu: q => String(q.min + q.k * (q.max - q.min) / 10) + ' (graduation ' + q.k + ' depuis la gauche)'
     },
     // G : texte à trous — G|Il [a] faim et [est;était] fatigué.|explication
     trous: {
