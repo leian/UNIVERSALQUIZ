@@ -1413,18 +1413,25 @@
     } catch (e) { return ''; }
   }
   const zonesDe = q => { const l = []; String(q.svg || '').replace(/\sid="([\w-]{1,30})"/g, (t, id) => { if (l.indexOf(id) < 0) l.push(id); return t; }); return l; };
+  // Une activation clavier ne doit ni défiler la page, ni déclencher une seconde action globale.
+  function activationSvg(e, agir) {
+    if (e.defaultPrevented || e.repeat || e.isComposing || e.ctrlKey || e.altKey || e.metaKey || e.shiftKey || (e.key !== 'Enter' && e.key !== ' ')) return;
+    e.preventDefault(); e.stopPropagation(); agir();
+  }
   // relie les zones du schéma affiché aux actions (toucher), et les colore selon l'état
   function monterSchema(q, c, action, etatZone) {
     const boite = document.querySelector('.ex-schema'); if (!boite) return;
     const ids = zonesDe(q), svg = boite.querySelector('svg'); if (!svg) return;
+    if (!c.repondu) { svg.setAttribute('role', 'group'); svg.setAttribute('aria-label', 'Schéma interactif'); }
     ids.forEach((id, i) => {
       const el = svg.querySelector('[id="' + id + '"]'); if (!el) return;
       const cls = etatZone(id);
       el.classList.add('sq-zone'); if (cls) el.classList.add(cls);
       if (!c.repondu && cls !== 'neutre') {
         el.setAttribute('tabindex', '0'); el.setAttribute('role', 'button');
+        el.setAttribute('aria-label', 'Zone ' + (i + 1));
         el.addEventListener('click', () => actionExercice(action, i));
-        el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); actionExercice(action, i); } });
+        el.addEventListener('keydown', e => activationSvg(e, () => actionExercice(action, i)));
       }
     });
     // schéma-image (cartes, plans) : zones petites à l'écran → un toucher vaut pour la zone la plus proche (à 12 % de la largeur du bord au plus ; sans limite pour légender)
@@ -1519,6 +1526,12 @@
           return `<path class="part${pris ? ' pris' : ''}" d="M100 100 L${pt(i)} A90 90 0 0 1 ${pt(i + 1)} Z" ${c.repondu ? '' : `role="button" tabindex="0" aria-label="Part ${i + 1}" aria-pressed="${pris}" onclick="${ex('socca', i)}"`}/>`;
         }).join('');
         return `<svg class="ex-socca" viewBox="0 0 200 200">${parts}</svg>` + (c.repondu ? '' : valider(s.pris.size > 0, 'socca-valider', 'Touche les parts à colorier'));
+      },
+      monter(q, c) {
+        if (c.repondu) return;
+        document.querySelectorAll('.ex-socca .part[role="button"]').forEach((el, i) => {
+          el.addEventListener('keydown', e => activationSvg(e, () => actionExercice('socca', i)));
+        });
       },
       attendu: q => q.num + ' part' + (q.num > 1 ? 's' : '') + ' sur ' + q.den
     },
