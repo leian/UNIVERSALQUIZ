@@ -181,8 +181,8 @@ try {
   await page.goto(BASE + '/exec');
   await page.waitForTimeout(400);
   ok(await page.locator('#uq-chrono').count() === 0, 'chronomètre : « Arrêter le chrono » le retire');
-  const gros = await ev(`(() => { mettreEnCache_('essai', 'é'.repeat(70000)); const t = lireCache_('essai'); const tete = CacheService.getScriptCache().get('essai'); CacheService.getScriptCache().remove('essai:1'); return [t.length, tete, lireCache_('essai')]; })()`);
-  ok(gros.r[0] === 70000 && gros.r[1] === '#3' && gros.r[2] === null, 'cache : grande valeur rangée en morceaux, relue entière, ignorée s\'il manque un morceau');
+  const gros = await ev(`(() => { mettreEnCache_('essai', 'é'.repeat(70000)); const t = lireCache_('essai'); const tete = CacheService.getScriptCache().get('essai'); const m = JSON.parse(tete.slice(1)); CacheService.getScriptCache().remove('essai:' + m.id + ':1'); return [t.length, tete.charAt(0), m.n, lireCache_('essai')]; })()`);
+  ok(gros.r[0] === 70000 && gros.r[1] === '@' && gros.r[2] === 3 && gros.r[3] === null, 'cache : grande valeur rangée en morceaux, relue entière, ignorée s\'il manque un morceau');
   const qz = await ev(`(() => { const i = installer_(); const a = quizEnCache_(i, 'quiz_exemple_capitales'); const k = Object.keys(CacheService.getScriptCache()).length; viderCatalogue_(); return [!!a, CacheService.getScriptCache().get('qgen') !== null]; })()`);
   ok(qz.r[0] && qz.r[1], 'cache : quiz gardé 5 min, oublié quand la liste des quiz change');
 
