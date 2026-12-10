@@ -566,7 +566,14 @@ test('Schéma de la bibliothèque : zone à toucher, légendes et rejet d’une 
     expect(attendues.delete(texte), texte).toBe(true);
     if (texte === toucher) {
       await expect(noyau).toBeVisible();
-      await mitochondrie.click();
+      if (hasTouch) await mitochondrie.tap();
+      else {
+        await expect(mitochondrie).toHaveAttribute('role', 'button');
+        await expect(mitochondrie).toHaveAttribute('aria-label', /^Zone \d+$/);
+        await mitochondrie.focus();
+        await expect(mitochondrie).toBeFocused();
+        await page.keyboard.press('Enter');
+      }
       await expect(mitochondrie).toHaveClass(/\bko\b/);
       await expect(noyau).toHaveClass(/\bok\b/);
       await expect(quiz.locator('.explanation')).toContainText('Le noyau est la grande zone ronde du schéma.');
@@ -574,11 +581,20 @@ test('Schéma de la bibliothèque : zone à toucher, légendes et rejet d’une 
       await expect(quiz.locator('.ex-valider')).toBeDisabled();
       await quiz.getByRole('button', { name: 'Noyau', exact: true }).click();
       if (hasTouch) await noyau.tap();
-      else await noyau.click();
+      else {
+        await noyau.focus();
+        await page.keyboard.press('Space');
+        await expect(noyau).toBeFocused();
+      }
       await expect(noyau).toHaveClass(/\bpose\b/);
       await expect(quiz.locator('.ex-valider')).toBeDisabled();
       await quiz.getByRole('button', { name: 'Mitochondrie', exact: true }).click();
-      await mitochondrie.click();
+      if (hasTouch) await mitochondrie.tap();
+      else {
+        await mitochondrie.focus();
+        await page.keyboard.press('Enter');
+        await expect(mitochondrie).toBeFocused();
+      }
       await quiz.getByRole('button', { name: /Valider/ }).click();
       await expect(schema.locator('.sq-pastille.ok')).toHaveCount(2);
       await expect(quiz.locator('.explanation')).toContainText('Chaque étiquette identifie une structure de la cellule.');
@@ -1056,8 +1072,11 @@ test('Carte à fond image : toucher proche, toucher lointain et légendes', asyn
   const quiz = await lancerQuiz(page, nom);
   await quiz.getByRole('button', { name: /Moyen/ }).click();
   await quiz.getByRole('button', { name: /Commencer le quiz/ }).click();
-  const carte = quiz.getByRole('img', { name: 'Schéma' });
+  const carte = quiz.locator('.ex-schema svg');
+  // En exercice, le SVG expose ses boutons dans un groupe accessible ; en correction, il redevient une image.
   const pointer = async (x, y) => {
+    await expect(carte).toHaveAttribute('role', 'group');
+    await expect(carte).toHaveAttribute('aria-label', 'Schéma interactif');
     const cadreCarte = await carte.boundingBox();
     expect(cadreCarte).not.toBeNull();
     const position = { x: cadreCarte.width * x, y: cadreCarte.height * y };

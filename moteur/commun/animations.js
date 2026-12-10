@@ -105,7 +105,7 @@
   const SON_KO = [[311, 0.12], [262, 0.18]];            // deux notes graves et douces, jamais un buzzer
   const SON_FIN = [[523, 0.11], [659, 0.11], [784, 0.11], [1047, 0.3]];
   const SON_FIN_DOUX = [[523, 0.14], [659, 0.26]];
-  function vibrer(motif) { try { if (navigator.vibrate) navigator.vibrate(motif); } catch (e) {} }
+  function vibrer(motif) { if (calme()) return; try { if (navigator.vibrate) navigator.vibrate(motif); } catch (e) {} }
 
   function animer(el, cls) {
     if (!el || calme()) return;
@@ -146,7 +146,7 @@
     const image = k => { el.style.backgroundPosition = (k * 20) + '% 0'; };
     image(0);
     if (!tours) { el.classList.remove('go'); return; }
-    if (LENT()) { image(2); el.classList.add('go'); el._fxPose = setTimeout(() => { el.classList.remove('go'); fin && fin(); }, 1500); return; }
+    if (LENT()) { image(2); el.classList.remove('go'); el._fxPose = setTimeout(() => { el.classList.remove('go'); fin && fin(); }, 1500); return; }
     el.classList.add('go');
     let k = 0; const total = 6 * tours;
     el._fxPose = setInterval(() => {
@@ -213,7 +213,7 @@
     reponse(ok, serie, theme) {
       installer();
       const q = s => document.querySelector(s);
-      const pose = ok && poseReponse();
+      const pose = ok && !calme() && poseReponse();
       if (!pose) animer(q('.compagnon'), ok ? 'fx-bond' : 'fx-penche');
       if (ok) {
         animer(q('.opt-btn.correct') || q('.explanation'), 'fx-pop');

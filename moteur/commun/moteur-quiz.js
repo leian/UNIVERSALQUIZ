@@ -805,7 +805,7 @@
     if (cle !== lastKey) { lastKey = cle; window.scrollTo(0, 0); return; }
     if (montrerSuivant && !TACTILE) {              // téléphone : voir enregistrer() (pas de défilement pendant que le clavier se ferme)
       const nb = appli().querySelector('.next-btn');
-      if (nb && nb.getBoundingClientRect().bottom > window.innerHeight) nb.scrollIntoView({ behavior: 'smooth', block: 'end' });
+      if (nb && nb.getBoundingClientRect().bottom > window.innerHeight) nb.scrollIntoView({ behavior: mouvementReduit() ? 'auto' : 'smooth', block: 'end' });
     }
   }
 
@@ -1037,14 +1037,16 @@
   }
   // bonnes réponses d'affilée jusqu'à la question en cours
   function serieEnCours() { let n = 0; for (let i = cur; i >= 0 && answers[i] && answers[i].ok; i--) n++; return n; }
+  let minuterieAnnonce;
   function annoncer(t) {
     let z = document.getElementById('mq-annonce');
     if (!z) { z = document.createElement('div'); z.id = 'mq-annonce'; z.className = 'sr-only'; z.setAttribute('aria-live', 'polite'); z.setAttribute('role', 'status'); document.body.appendChild(z); }
-    z.textContent = ''; setTimeout(() => { z.textContent = String(t || '').replace(/\s+/g, ' ').trim(); }, 60);
+    clearTimeout(minuterieAnnonce);
+    z.textContent = ''; minuterieAnnonce = setTimeout(() => { z.textContent = String(t || '').replace(/\s+/g, ' ').trim(); }, 60);
   }
   function recompenseReponse() {
     const p = profil();
-    if (p.animaux !== false && window.celebrate && Math.random() < (p.animal == null ? 1 : p.animal)) celebrate();
+    if (!mouvementReduit() && p.animaux !== false && window.celebrate && Math.random() < (p.animal == null ? 1 : p.animal)) celebrate();
   }
   function handleAnswer(idx) {
     if (selected !== null) return;
@@ -1202,6 +1204,7 @@
     const go = () => { if (/^notes/.test(quoi || '')) jouerNotes(q, /^notes:\d+$/.test(quoi) ? +quoi.slice(6) : null); else direPhrase(q, quoi === 'lent'); };
     if (clavier && !IOS) setTimeout(go, 350); else go();       // iOS : la lecture doit partir dans le toucher
   }
+  const mouvementReduit = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
   const TACTILE = (() => { try { return matchMedia('(pointer: coarse)').matches; } catch (e) { return false; } })();
   function porteeSVG(q) {
     const seq = sequence(q); if (!seq.length) return '';
@@ -1413,18 +1416,26 @@
     } catch (e) { return ''; }
   }
   const zonesDe = q => { const l = []; String(q.svg || '').replace(/\sid="([\w-]{1,30})"/g, (t, id) => { if (l.indexOf(id) < 0) l.push(id); return t; }); return l; };
+  // Une activation clavier ne doit ni défiler la page, ni déclencher une seconde action globale.
+  function activationSvg(e, agir) {
+    if (e.defaultPrevented || e.repeat || e.isComposing || e.ctrlKey || e.altKey || e.metaKey || e.shiftKey || (e.key !== 'Enter' && e.key !== ' ')) return;
+    e.preventDefault(); e.stopPropagation(); agir();
+  }
   // relie les zones du schéma affiché aux actions (toucher), et les colore selon l'état
   function monterSchema(q, c, action, etatZone) {
     const boite = document.querySelector('.ex-schema'); if (!boite) return;
     const ids = zonesDe(q), svg = boite.querySelector('svg'); if (!svg) return;
+    if (!c.repondu) { svg.setAttribute('role', 'group'); svg.setAttribute('aria-label', 'Schéma interactif'); }
     ids.forEach((id, i) => {
       const el = svg.querySelector('[id="' + id + '"]'); if (!el) return;
       const cls = etatZone(id);
       el.classList.add('sq-zone'); if (cls) el.classList.add(cls);
       if (!c.repondu && cls !== 'neutre') {
         el.setAttribute('tabindex', '0'); el.setAttribute('role', 'button');
+        el.setAttribute('aria-label', 'Zone ' + (i + 1));
+        el.setAttribute('data-f', action + ':' + i);
         el.addEventListener('click', () => actionExercice(action, i));
-        el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); actionExercice(action, i); } });
+        el.addEventListener('keydown', e => activationSvg(e, () => actionExercice(action, i)));
       }
     });
     // schéma-image (cartes, plans) : zones petites à l'écran → un toucher vaut pour la zone la plus proche (à 12 % de la largeur du bord au plus ; sans limite pour légender)
@@ -1466,7 +1477,7 @@
       monter(q, c) {
         monterSchema(q, c, 'zone', id => c.repondu ? (id === q.zone ? 'ok' : id === c.donne ? 'ko' : '') : '');
       },
-      attendu: () => 'la zone en vert sur le schéma'
+      attendu: q => 'Zone ' + (zonesDe(q).indexOf(q.zone) + 1) + ' (en vert sur le schéma)'
     },
     // E : légender un schéma — E|Légende le schéma.|coeur=Cœur|poumons=Poumons|explication|sch=corps
     legende: {
@@ -1495,7 +1506,7 @@
         const svg = document.querySelector('.ex-schema svg'); if (!svg) return;
         Object.keys(place).forEach(z => pastilleZone(svg, z, String(s.ordre.indexOf(place[z]) + 1), c.repondu ? (juste(z) ? 'ok' : 'ko') : ''));   // même numéro que l'étiquette
       },
-      attendu: q => q.legendes.map(l => '<b>' + esc(l[1]) + '</b>').join(', ') + ' (chacune à sa place sur le schéma)'
+      attendu: q => q.legendes.map(l => 'Zone ' + (zonesDe(q).indexOf(l[0]) + 1) + ' : <b>' + esc(l[1]) + '</b>').join(' ; ')
     },
 
     lettres: {
@@ -1516,9 +1527,15 @@
         const nb = c.repondu ? Number(c.donne) || 0 : 0;
         const parts = [...Array(q.den).keys()].map(i => {
           const pris = c.repondu ? i < nb : s.pris.has(i);
-          return `<path class="part${pris ? ' pris' : ''}" d="M100 100 L${pt(i)} A90 90 0 0 1 ${pt(i + 1)} Z" ${c.repondu ? '' : `role="button" tabindex="0" aria-label="Part ${i + 1}" aria-pressed="${pris}" onclick="${ex('socca', i)}"`}/>`;
+          return `<path class="part${pris ? ' pris' : ''}" d="M100 100 L${pt(i)} A90 90 0 0 1 ${pt(i + 1)} Z" ${c.repondu ? '' : `role="button" tabindex="0" aria-label="Part ${i + 1}" aria-pressed="${pris}" data-f="socca:${i}" onclick="${ex('socca', i)}"`}/>`;
         }).join('');
         return `<svg class="ex-socca" viewBox="0 0 200 200">${parts}</svg>` + (c.repondu ? '' : valider(s.pris.size > 0, 'socca-valider', 'Touche les parts à colorier'));
+      },
+      monter(q, c) {
+        if (c.repondu) return;
+        document.querySelectorAll('.ex-socca .part[role="button"]').forEach((el, i) => {
+          el.addEventListener('keydown', e => activationSvg(e, () => actionExercice('socca', i)));
+        });
       },
       attendu: q => q.num + ' part' + (q.num > 1 ? 's' : '') + ' sur ' + q.den
     },
@@ -1535,11 +1552,11 @@
       corps(q, c) {
         const crans = [...Array(11).keys()].map(i => {
           const cls = c.repondu ? (i === q.k ? 'ok' : i === c.donne ? 'ko' : '') : '';
-          return `<button type="button" class="cran ${cls}" aria-label="Graduation ${i}" ${c.repondu ? 'disabled' : `onclick="${ex('droite', i)}"`}></button>`;
+          return `<button type="button" class="cran ${cls}" aria-label="Graduation ${i}, valeur ${q.min + i * (q.max - q.min) / 10}" ${c.repondu ? 'disabled' : `onclick="${ex('droite', i)}"`}></button>`;
         }).join('');
         return `${c.repondu ? '' : '<div class="ex-legende">Touche la bonne graduation.</div>'}<div class="ex-droite">${crans}</div><div class="ex-bornes"><span>${q.min}</span><span>${q.max}</span></div>`;
       },
-      attendu: q => 'la graduation en vert'
+      attendu: q => String(q.min + q.k * (q.max - q.min) / 10) + ' (graduation ' + q.k + ' depuis la gauche)'
     },
     // G : texte à trous — G|Il [a] faim et [est;était] fatigué.|explication
     trous: {
@@ -1845,13 +1862,14 @@
   // partie commencée (question affichée) : quitter par le logo en haut à gauche ou par le lien « Espace parent » en bas
   // demande TOUJOURS confirmation, dans une vraie fenêtre (pas de bulle qui disparaît, pas de « second toucher qui quitte »).
   // « Quitter » rejoue ensuite le clic d'origine : le lien suit son chemin habituel (pont, appli, nouvel onglet…).
-  let sortieOk = false, lienSortie = null;
+  let sortieOk = false, lienSortie = null, focusSortie = null;
   const enPartie = () => state === 'q';
   function quitterQuiz(e) {
     if (!enPartie() || sortieOk) return true;
     if (e) { e.preventDefault(); e.stopPropagation(); if (e.stopImmediatePropagation) e.stopImmediatePropagation(); }
     lienSortie = e && e.currentTarget && e.currentTarget.tagName === 'A' ? e.currentTarget : (e && e.target && e.target.closest ? e.target.closest('a') : null);
     let d = document.getElementById('mq-quitter');
+    if (!d || !d.classList.contains('visible')) focusSortie = document.activeElement;
     if (!d) {
       d = document.createElement('div'); d.id = 'mq-quitter';
       d.innerHTML = '<div class="mq-q-boite" role="alertdialog" aria-modal="true" aria-labelledby="mq-q-titre" aria-describedby="mq-q-texte">' +
@@ -1867,10 +1885,19 @@
           setTimeout(() => { sortieOk = false; }, 1500);
         }
       });
-      d.addEventListener('keydown', ev => { if (ev.key === 'Escape') fermerQuitter(); });
+      d.addEventListener('keydown', ev => {
+        if (ev.key === 'Escape') { ev.preventDefault(); ev.stopPropagation(); fermerQuitter(); return; }
+        if (ev.key !== 'Tab') return;
+        const boutons = Array.from(d.querySelectorAll('button:not([disabled])'));
+        if (!boutons.length) return;
+        const i = boutons.indexOf(document.activeElement);
+        if (i < 0 || (ev.shiftKey ? i === 0 : i === boutons.length - 1)) {
+          ev.preventDefault(); boutons[ev.shiftKey ? boutons.length - 1 : 0].focus();
+        }
+      });
     }
     d.className = 'visible';
-    setTimeout(() => { const b = d.querySelector('.mq-q-btns .mq-q-non'); if (b) b.focus(); }, 30);
+    const b = d.querySelector('.mq-q-btns .mq-q-non'); if (b) b.focus({ preventScroll: true });
     return false;
   }
   // le logo en haut à gauche et le lien « Espace parent » en bas de page (ajouté par le pont) : confirmation demandée ici,
@@ -1882,7 +1909,12 @@
       if (a && enPartie() && !sortieOk) quitterQuiz({ preventDefault: () => e.preventDefault(), stopPropagation: () => e.stopPropagation(), stopImmediatePropagation: () => e.stopImmediatePropagation(), currentTarget: a, target: a });
     }, true);
   } catch (e) {}
-  function fermerQuitter() { const d = document.getElementById('mq-quitter'); if (d) d.className = ''; lienSortie = null; }
+  function fermerQuitter() {
+    const d = document.getElementById('mq-quitter'), ouvert = d && d.classList.contains('visible');
+    if (d) d.className = '';
+    if (ouvert && focusSortie && focusSortie.isConnected) try { focusSortie.focus({ preventScroll: true }); } catch (e) {}
+    focusSortie = null; lienSortie = null;
+  }
   function enQuestion(oui) {
     document.body.classList.toggle('en-question', !!oui);
     if (!oui) fermerQuitter();
@@ -2042,7 +2074,7 @@
           ${x.q.exp ? `<div class="review-exp">💡 ${H(x.q.exp)}</div>` : ''}</div>`).join('')}</div>` : ''}
       </div>`;
     defiler('result');
-    if (s[0] !== s[1] && window.celebrate && profil().animaux !== false) celebrate();
+    if (!mouvementReduit() && s[0] !== s[1] && window.celebrate && profil().animaux !== false) celebrate();
     // l'enfant (joueur 1 avec son prénom) : ses réponses comptent pour ses révisions et sa maîtrise
     // (sans prénom dans les réglages : seulement si « Joueur 1 » n'a pas été renommé, un parent peut jouer en premier)
     if (window.Suivi && N[0] === (PRENOM_ENFANT || 'Joueur 1')) {
@@ -2232,11 +2264,12 @@
 
   /* ---------- touche Entrée (écouteur global) ---------- */
   document.addEventListener('keydown', e => {
-    if (e.key !== 'Enter' || e.repeat || !C) return;
+    if (e.key !== 'Enter' || e.repeat || e.defaultPrevented || e.isComposing || e.ctrlKey || e.altKey || e.metaKey || e.shiftKey || !C) return;
+    if (document.querySelector('#mq-quitter.visible')) return;
     const capy = document.getElementById('capy-overlay');
     if (capy) { e.preventDefault(); if (window.closeCapybara) closeCapybara(); else capy.remove(); return; }
     // un bouton ou un lien qui a le focus garde son action (« Défi en famille », « ‹ », lien de retour…)
-    if (e.target && e.target.closest && e.target.closest('button, a[href], [role=button], select, textarea, summary')) return;
+    if (e.target && e.target.closest && e.target.closest('button, a[href], [role=button], select, textarea, summary, [contenteditable]:not([contenteditable=false]), [role=dialog], [role=alertdialog], [aria-modal=true]')) return;
     if (state === 'start') { e.preventDefault(); debloquerVoix(); startQuiz(); return; }
     if (state === 'famille') { e.preventDefault(); lancerDuel(); return; }
     if (state !== 'q') return;
