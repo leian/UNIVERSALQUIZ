@@ -87,6 +87,8 @@
   var memo = function (k, v) { try { if (v === undefined) return sessionStorage.getItem(k); if (v === null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch (e) { return null; } };
   var appareil = function () { var u = navigator.userAgent || ''; return /iPhone|Android.*Mobile|Mobile/.test(u) ? 'Téléphone' : /iPad|Tablet|Android/.test(u) ? 'Tablette' : 'Ordinateur'; };
 
+  var reprendreReconnexion = false;
+
   function versGoogle(reconnexion) {
     var etat = Array.from(crypto.getRandomValues(new Uint8Array(16)), function (x) { return x.toString(16).padStart(2, '0'); }).join('');
     memo('sq-etat', etat);
@@ -101,10 +103,17 @@
     versGoogle(false);
   });
   $('deja').addEventListener('click', function (e) { e.preventDefault(); versGoogle(true); });
-  $('recommencer').addEventListener('click', function () { history.replaceState(null, '', RETOUR); montrer('formulaire'); });
+  $('recommencer').addEventListener('click', function () {
+    if (reprendreReconnexion) { versGoogle(true); return; }
+    history.replaceState(null, '', RETOUR);
+    montrer('formulaire');
+  });
 
   var q = new URLSearchParams(location.search);
   if (q.get('error')) {
+    // Une tentative de reconnexion ne contient aucun renseignement d'inscription.
+    reprendreReconnexion = Boolean(q.get('state') && q.get('state') === memo('sq-etat') &&
+      memo('sq-inscription') === '{}');
     memo('sq-etat', null); memo('sq-inscription', null);
     history.replaceState(null, '', RETOUR);
     probleme(q.get('error') === 'access_denied' ? 'La connexion Google a été annulée. Recommence quand tu veux.' : 'Google a refusé la connexion (' + q.get('error') + ').');
