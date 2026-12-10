@@ -235,7 +235,7 @@ try {
     const etat1 = await fr.locator('body').evaluate(() => ({ apercu: __UQ.apercu === true, corrections: !!document.querySelector('.result-card') }));
     ok(fini1 && etat1.apercu && etat1.corrections && attente1 === 0 && await traces() === 0 && envois.length === 0 && await lignesServeur() === n0,
       'aperçu du parent : bilan affiché, rien en attente, rien gardé ni envoyé, suivi inchangé — ' + JSON.stringify([fini1, etat1, attente1, envois.length]));
-    const badge = await fr.locator('body').evaluate(() => window.Badges ? Badges.gagner() : null);
+    const badge = await fr.locator('body').evaluate(() => window.Badges ? Badges.gagner(undefined, 10, 10, Array.from({length:10},()=>({ok:true}))) : null);
     ok(badge === false, 'aperçu du parent : un score parfait ne débloque aucun badge — ' + badge);
 
     // « Rejouer » puis « Refaire mes erreurs » depuis l'aperçu : même page, même règle
@@ -279,9 +279,15 @@ try {
     for (let i = 0; i < 40 && n1 === n0; i++) { n1 = await lignesServeur(); await pe.waitForTimeout(150); }
     const der = (await ev('LIGNES_ = null; lireLignes_().slice(-1)[0]')).r || {};
     const totalJoue = await fe.locator('body').evaluate(() => { const m = (document.querySelector('.result-card') || document.body).innerText.match(/(\d+)\s*\/\s*(\d+)/); return m ? +m[2] : null; });
-    const b1 = await fe.locator('body').evaluate(() => Badges.gagner()), b2 = await fe.locator('body').evaluate(() => Badges.gagner());
-    ok(finiE && n1 === n0 + 1 && envois.length === 1 && Number(der.total) === totalJoue && b1 === true && b2 === false,
-      'vraie partie de l\'enfant : exactement 1 partie et ' + totalJoue + ' réponses ; badge débloqué une seule fois — ' + JSON.stringify([finiE, n0, n1, envois.length, der.total, totalJoue, b1, b2]));
+    const [sansDetails, assisté, b1, b2] = await fe.locator('body').evaluate(() => {
+      const parfait = Array.from({length: 10}, () => ({ok:true}));
+      const avecIndice = parfait.map((q,i) => i === 0 ? {...q,i:1} : q);
+      // Tester le contrat du badge séparément de la partie volontairement ratée ci-dessus.
+      return [Badges.gagner('test-autonomie'), Badges.gagner('test-autonomie',10,10,avecIndice),
+        Badges.gagner('test-autonomie',10,10,parfait), Badges.gagner('test-autonomie',10,10,parfait)];
+    });
+    ok(finiE && n1 === n0 + 1 && envois.length === 1 && Number(der.total) === totalJoue && sansDetails === false && assisté === false && b1 === true && b2 === false,
+      'vraie partie de l\'enfant : exactement 1 partie et ' + totalJoue + ' réponses ; badge débloqué une seule fois — ' + JSON.stringify([finiE, n0, n1, envois.length, der.total, totalJoue, sansDetails, assisté, b1, b2]));
     await pe.reload();
     await (await cadreDe(pe)).locator('a.card, .start-btn').first().waitFor({ timeout: 10000 });
     await pe.waitForTimeout(1500);
