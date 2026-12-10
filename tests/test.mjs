@@ -48,6 +48,9 @@ if (spawnSync(process.execPath, ['--test', join(ICI, 'importation-securisee.test
 if (spawnSync(process.execPath, ['--test', join(ICI, 'transformations-explicites.test.mjs')], {stdio:'inherit'}).status !== 0) process.exit(1);
 if (spawnSync(process.execPath, ['--test', join(ICI, 'relecture-explicite.test.mjs')], {stdio:'inherit'}).status !== 0) process.exit(1);
 
+// T08 : accessibilité clavier et préférences sensorielles.
+if (spawnSync(process.execPath, ['--test', join(ICI, 'accessibilite.test.mjs')], {stdio:'inherit'}).status !== 0) process.exit(1);
+
 // 0. console SoccaQuiz
 const invitations = spawnSync(process.execPath, [join(ICI, 'test-console.mjs')], { stdio: 'inherit' }).status;
 // 0 bis. SQKE : importateur strict des lots de connaissances (sans navigateur)
@@ -268,7 +271,20 @@ try {
     await page.locator('.barre-quiz a.btn-myquiz').click();
     await page.waitForTimeout(300);
     const resteQ = /page=quiz_Test_verifier/.test(page.url()) && await page.locator('#mq-quitter.visible').count() === 1;
-    await page.locator('#mq-quitter .mq-q-btns .mq-q-non').click();
+    const continuerBtn = page.locator('#mq-quitter .mq-q-btns .mq-q-non');
+    const quitterBtn = page.locator('#mq-quitter .mq-q-oui');
+    const croixBtn = page.locator('#mq-quitter .mq-q-croix');
+    const focusInitial = await continuerBtn.evaluate(el => el === document.activeElement);
+    await quitterBtn.focus(); await page.keyboard.press('Tab');
+    const boucle = await croixBtn.evaluate(el => el === document.activeElement);
+    await page.keyboard.press('Shift+Tab');
+    const inverse = await quitterBtn.evaluate(el => el === document.activeElement);
+    await page.keyboard.press('Escape');
+    const ferme = await page.locator('#mq-quitter.visible').count() === 0;
+    const retour = await page.locator('.barre-quiz a.btn-myquiz').evaluate(el => el === document.activeElement);
+    ok(focusInitial && boucle && inverse && ferme && retour, 'T08 : dialogue de sortie, focus initial, boucle Tab/Maj+Tab, Échap et retour du focus — ' + JSON.stringify({focusInitial,boucle,inverse,ferme,retour}));
+    await page.locator('.barre-quiz a.btn-myquiz').click();
+    await continuerBtn.click();
     const continuer = await page.locator('#mq-quitter.visible').count() === 0 && /page=quiz_Test_verifier/.test(page.url());
     await page.locator('.barre-quiz a.btn-myquiz').click();
     await page.waitForTimeout(300);
