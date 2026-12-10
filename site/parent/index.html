@@ -277,7 +277,7 @@
     pageCourante = page;
     barre.classList.add('actif');
     return parent({ action: 'page', page: page }).then(function (d) {
-      if (pageCourante !== page) return;
+      if (!cle || pageCourante !== page) return;
       if (!d || !d.html) throw new Error((d && d.erreur) || 'Page indisponible');
       var onglet = ongletVoulu, cible = cibleVoulue; ongletVoulu = ''; cibleVoulue = '';
       var r = d.reglages || {};
@@ -296,7 +296,25 @@
   }
 
   /* ---------- ce que les pages demandent à l'appli (pont.html, mode direct) ---------- */
+  function quitterSession(changer) {
+    cle = ''; pageCourante = null; numero++;
+    Array.prototype.forEach.call(document.querySelectorAll('iframe.page'), function (x) { x.remove(); });
+    try { localStorage.removeItem(K_CLE); } catch (e) {}
+    location.replace('/connexion/' + (changer ? '?reconnecter=1' : ''));
+  }
+  window.addEventListener('storage', function (ev) {
+    if (ev.key === K_CLE && cle && ev.newValue !== cle) quitterSession(false);
+  });
+  window.addEventListener('pageshow', function (ev) {
+    if (ev.persisted && cle && lireCle() !== cle) quitterSession(false);
+  });
   window.SQ = {
+    deconnexion: function (changer) {
+      return parent({ action: 'deconnexion' }).then(function (d) {
+        if (!d || !d.ok) throw new Error('Déconnexion non confirmée. Réessaie.');
+        quitterSession(changer);
+      });
+    },
     pret: function (win) { Array.prototype.forEach.call(document.querySelectorAll('iframe.page'), function (x) { if (x.contentWindow === win) prete(x); }); },
     aller: function (page) {
       page = String(page || '');
