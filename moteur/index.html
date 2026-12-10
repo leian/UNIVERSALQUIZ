@@ -209,6 +209,8 @@ document.querySelectorAll("i[data-ic]").forEach(e => { e.outerHTML = I(e.dataset
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
 const nb = v => { v = +v; return isFinite(v) ? v : 0; };                         // chiffres des résultats forcés en nombres
 const niv = v => Math.max(0, Math.min(3, Math.round(nb(Array.isArray(v) ? v[0] : 0))));
+// Les collections utilisent les acquis historiques, pas le niveau courant.
+const nivRecompense = v => niv(Array.isArray(v) && Number.isInteger(v[4]) ? [v[4]] : v);
 // recherche sans accents ni majuscules : « equation » trouve « Les équations »
 const norm = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 // prénom vide (le serveur met alors « mon enfant ») : salut neutre, sans « mon enfant »
@@ -297,7 +299,7 @@ function album() {
   // chaque case garde la notion maîtrisée et son quiz : on les voit au survol ou au toucher
   const N = ((window.__UQ || {}).maitrise || {}).notions || {}, colles = new Array(24).fill(null), surplus = [];
   QUIZ.forEach(q => {
-    const cats = N[cle(q.fichier)] || {}, notions = Object.keys(cats).filter(c => niv(cats[c]) === 3);
+    const cats = N[cle(q.fichier)] || {}, notions = Object.keys(cats).filter(c => nivRecompense(cats[c]) === 3);
     const m = ORDRE_ALBUM.indexOf(q.matiere);
     notions.forEach(c => {
       const info = { n: c, t: q.titre }, place = m < 0 ? -1 : [0, 1, 2, 3].map(k => m * 4 + k).find(k => !colles[k]);
@@ -356,7 +358,7 @@ function socca() {
   const el = document.getElementById("socca");
   if (!el || document.documentElement.dataset.theme !== "petits") return;
   const N = ((window.__UQ || {}).maitrise || {}).notions || {};
-  const nb = Math.min(12, Object.values(N).reduce((t, cats) => t + Object.values(cats || {}).filter(v => niv(v) >= 2).length, 0));
+  const nb = Math.min(12, Object.values(N).reduce((t, cats) => t + Object.values(cats || {}).filter(v => nivRecompense(v) >= 2).length, 0));
   let tenue = -1, vu = 0;
   try { tenue = +(localStorage.getItem("sq.tenue") ?? -1); vu = +localStorage.getItem("sq.accessoires") || 0; localStorage.setItem("sq.accessoires", nb); } catch (e) {}
   if (tenue >= nb) tenue = -1;
@@ -384,7 +386,7 @@ function curiosites() {
   const el = document.getElementById("curiosites"), th = document.documentElement.dataset.theme;
   if (!el || !["lycee", "parent"].includes(th) || !((window.__UQ || {}).recompenses || {}).curiosites) return;
   const N = ((window.__UQ || {}).maitrise || {}).notions || {}, gagnes = [];
-  QUIZ.forEach(q => { const cats = N[cle(q.fichier)] || {}; Object.keys(cats).filter(c => niv(cats[c]) === 3).forEach(c => gagnes.push({ n: c, t: q.titre })); });
+  QUIZ.forEach(q => { const cats = N[cle(q.fichier)] || {}; Object.keys(cats).filter(c => nivRecompense(cats[c]) === 3).forEach(c => gagnes.push({ n: c, t: q.titre })); });
   const nb = Math.min(24, gagnes.length);
   let vu = 0; try { vu = +localStorage.getItem("sq.curiosites") || 0; localStorage.setItem("sq.curiosites", nb); } catch (e) {}
   const cases = CURIOSITES.map((nom, k) => `<span role="button" tabindex="0" data-k="${k}" class="${k < nb ? "" : "vide"}" title="${esc(k < nb ? nom : "Objet à découvrir")}" aria-label="${esc(k < nb ? nom : "Objet à découvrir")}" style="background-position:${(k % 6) * 20}% ${Math.floor(k / 6) * 100 / 3}%"></span>`).join("");
