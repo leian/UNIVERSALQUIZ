@@ -378,6 +378,15 @@ try {
     const man = JSON.parse(readFileSync(join(RACINE, 'build-site', 'parent', 'manifest.webmanifest'), 'utf8'));
     ok(man.display === 'standalone' && man.start_url === './' && man.scope === '/' && man.icons.some(i => i.purpose === 'maskable') && await tel.locator('link[rel="manifest"]').count() === 1,
       'espace parent installable comme une appli (manifeste, icône pleine) ; adresse retenue sur l\'appareil pour l\'ouvrir sans ?s=');
+    // #87 : l'appareil invité peut fermer sa propre session sans toucher à celle du propriétaire.
+    const cleInvite = await tel.evaluate(() => localStorage.getItem('sq-cle:local'));
+    const ft = tel.frameLocator('iframe.page').last();
+    await ft.locator('#o-reglages').click();
+    ok(await ft.locator('#box-compte-parent').isVisible() && /invitation/.test(await ft.locator('#compte-parent-identite').innerText()), 'compte invité : identité et déconnexion accessibles');
+    await ft.locator('#compte-parent-quitter').click();
+    await tel.waitForURL('**/connexion/', {timeout: 15000});
+    const ancien = await (await fetch(GOOGLE + '/exec', {method:'POST',body:JSON.stringify({api:'parent',cle:cleInvite,action:'page',page:'tableau-de-bord'})})).json();
+    ok(!await tel.evaluate(() => localStorage.getItem('sq-cle:local')) && ancien.__status === 401, 'déconnexion navigateur : clé locale effacée et clé serveur refusée');
     await ctxP.close();
   }
 
