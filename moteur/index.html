@@ -293,20 +293,33 @@ function maitrise(q) {
    planche de 24 : 4 par matière dans l'ordre français, maths, sciences, anglais, histoire, géographie ;
    musique et autres matières remplissent la première place libre */
 const ORDRE_ALBUM = ["francais", "maths", "sciences", "anglais", "histoire", "geographie"];
+// Ordre historique, indépendant du tri du catalogue. Les anciens formats ont un repli déterministe.
+function notionsGagnees() {
+  const N = ((window.__UQ || {}).maitrise || {}).notions || {}, liste = [], vus = new Set();
+  QUIZ.forEach(q => {
+    const k = cle(q.fichier), cats = N[k] || {};
+    Object.keys(cats).forEach(n => {
+      if (nivRecompense(cats[n]) !== 3) return;
+      const id = JSON.stringify([k,n]);
+      if (vus.has(id)) return;
+      vus.add(id);
+      const rang = cats[n][5];
+      liste.push({ n, t:q.titre, matiere:q.matiere, id, rang:Number.isInteger(rang) && rang>0 ? rang : Number.MAX_SAFE_INTEGER });
+    });
+  });
+  return liste.sort((a,b) => a.rang-b.rang || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+}
 function album() {
   const el = document.getElementById("album"), th = document.documentElement.dataset.theme || "explorateurs";
   if (!el || !["lecteurs", "explorateurs"].includes(th)) return;
   // chaque case garde la notion maîtrisée et son quiz : on les voit au survol ou au toucher
-  const N = ((window.__UQ || {}).maitrise || {}).notions || {}, colles = new Array(24).fill(null), surplus = [];
-  QUIZ.forEach(q => {
-    const cats = N[cle(q.fichier)] || {}, notions = Object.keys(cats).filter(c => nivRecompense(cats[c]) === 3);
-    const m = ORDRE_ALBUM.indexOf(q.matiere);
-    notions.forEach(c => {
-      const info = { n: c, t: q.titre }, place = m < 0 ? -1 : [0, 1, 2, 3].map(k => m * 4 + k).find(k => !colles[k]);
-      if (place >= 0) colles[place] = info; else surplus.push(info);
-    });
+  const colles = new Array(24).fill(null);
+  notionsGagnees().forEach(info => {
+    const m = ORDRE_ALBUM.indexOf(info.matiere);
+    const pref = m < 0 ? -1 : [0,1,2,3].map(k => m*4+k).find(k => !colles[k]);
+    const place = pref >= 0 ? pref : colles.indexOf(null);
+    if (place >= 0) colles[place] = info;
   });
-  surplus.forEach(info => { const k = colles.indexOf(null); if (k >= 0) colles[k] = info; });
   ALBUM = colles;
   const total = colles.filter(Boolean).length;
   let vu = 0; try { vu = +localStorage.getItem("sq.album") || 0; } catch (e) {}
@@ -385,8 +398,7 @@ const CURIOSITES = ["sablier", "astrolabe", "globe terrestre", "plume et encrier
 function curiosites() {
   const el = document.getElementById("curiosites"), th = document.documentElement.dataset.theme;
   if (!el || !["lycee", "parent"].includes(th) || !((window.__UQ || {}).recompenses || {}).curiosites) return;
-  const N = ((window.__UQ || {}).maitrise || {}).notions || {}, gagnes = [];
-  QUIZ.forEach(q => { const cats = N[cle(q.fichier)] || {}; Object.keys(cats).filter(c => nivRecompense(cats[c]) === 3).forEach(c => gagnes.push({ n: c, t: q.titre })); });
+  const gagnes = notionsGagnees();
   const nb = Math.min(24, gagnes.length);
   let vu = 0; try { vu = +localStorage.getItem("sq.curiosites") || 0; localStorage.setItem("sq.curiosites", nb); } catch (e) {}
   const cases = CURIOSITES.map((nom, k) => `<span role="button" tabindex="0" data-k="${k}" class="${k < nb ? "" : "vide"}" title="${esc(k < nb ? nom : "Objet à découvrir")}" aria-label="${esc(k < nb ? nom : "Objet à découvrir")}" style="background-position:${(k % 6) * 20}% ${Math.floor(k / 6) * 100 / 3}%"></span>`).join("");
