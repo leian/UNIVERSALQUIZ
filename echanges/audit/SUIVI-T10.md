@@ -31,3 +31,7 @@ Le budget relais est une estimation, pas une limite de tas. Le clone complet du 
 - [Recette finale 48599855595](https://github.com/leian/UNIVERSALQUIZ/actions/runs/48599855595) : moteur/données/relais et Playwright réussis. Tête contrôlée `70cbe2970aa1dca883b9de682866d8b612b2746f`. PR #86 fusionnable sans conflit, non fusionnée.
 
 Développement et CI terminés ; validation explicite de Yan requise. Réserves résiduelles : pas de preuve de cohérence lors d'un déploiement concurrent au préchargement ni sur premier chargement non contrôlé ; cache incomplet d'une version = erreur plutôt que mélange ; délai d'activation tant que les anciens clients restent ouverts ; concurrence réelle du relais, limites mémoire et performances de production non mesurées. Ne pas assimiler la CI à une recette sur appareils physiques. Pas de clôture exhaustive des constats du groupe I.
+
+## Validation et fusion
+
+Yan valide explicitement T10 le 10 décembre 2026. PR #86 fusionnée dans main : `ab157ceb3e8a66572094f6d73064fc4963f5e0f2`. Tête testée `70cbe2970aa1dca883b9de682866d8b612b2746f` ; CI 48599855595 verte, 92 tests ciblés et 74/74 Playwright. Réserves de production maintenues. Déploiement non vérifié. Suite : T11 sur branche indépendante.
