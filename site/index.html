@@ -323,24 +323,79 @@
       ecrireJ(K_ETAT, etat);
     } catch (e) {}
   }
-  var quizMemoire = {};
-  function quiz(page) {
-    var t0 = Date.now(), k = K_QUIZ + page;
-    var garde = quizMemoire[page] || (page === 'revisions' || page === 'defi' ? null : lireJ(k));
-    var frais = api('quiz', { page: page }).then(function (q) {
-      if (q && q.html) {
-        quizMemoire[page] = q;
-        if (page !== 'revisions' && page !== 'defi' && !ecrireJ(k, q)) nettoyerQuiz(k, q);
-      }
-      q.ms = Date.now() - t0;
-      return q;
-    });
-    if (garde && garde.html) { frais.catch(function () {}); return Promise.resolve(Object.assign({}, garde, { ms: 0, garde: true })); }
-    return frais;
+  var quizMemoire = new Map(), QUIZ_MEM_MAX = 12, QUIZ_MEM_VOLUME = 2000000;
+  var QUIZ_LOCAL_MAX = 30, QUIZ_LOCAL_VOLUME = 1500000;
+  var K_QUIZ_LRU = K_QUIZ + ':lru';
+  function lireQuizMemoire(page) {
+    var m = quizMemoire.get(page);
+    if (!m) return null;
+    quizMemoire.delete(page); quizMemoire.set(page,m);
+    return m.q;
   }
-  function nettoyerQuiz(k, q) {         // mémoire de l'appareil pleine : on retire les autres quiz gardés, puis on réessaie
-    try { Object.keys(localStorage).forEach(function (x) { if (x.indexOf('sq-quiz:') === 0) localStorage.removeItem(x); }); } catch (e) {}
-    ecrireJ(k, q);
+  function garderQuizMemoire(page,q) {
+    var volume;
+    try { volume = JSON.stringify(q).length; } catch (_) { return; }
+    quizMemoire.delete(page);
+    if (volume > QUIZ_MEM_VOLUME) return;
+    quizMemoire.set(page,{q:q,volume:volume});
+    var total=0; quizMemoire.forEach(function (m) { total+=m.volume; });
+    while (quizMemoire.size>QUIZ_MEM_MAX || total>QUIZ_MEM_VOLUME) {
+      var k=quizMemoire.keys().next().value;
+      total-=quizMemoire.get(k).volume; quizMemoire.delete(k);
+    }
+  }
+  function ordreQuizLocal() {
+    var ordre=lireJ(K_QUIZ_LRU);
+    if (!Array.isArray(ordre)) ordre=[];
+    try {
+      var cles=Object.keys(localStorage).filter(function(k){return k.indexOf(K_QUIZ)===0 && k!==K_QUIZ_LRU;});
+      var valides=new Set(cles);
+      ordre=Array.from(new Set(ordre.filter(function(k){return valides.has(k);})));
+      var connus=new Set(ordre);
+      // Les anciens fichiers sans métadonnées sont les premiers candidats à l'éviction.
+      return cles.filter(function(k){return !connus.has(k);}).concat(ordre);
+    } catch (_) { return []; }
+  }
+  function toucherQuizLocal(k) {
+    var ordre=ordreQuizLocal().filter(function(x){return x!==k;});
+    ordre.push(k); ecrireJ(K_QUIZ_LRU,ordre);
+  }
+  function garderQuizLocal(k,q) {
+    if (k.indexOf(K_QUIZ)!==0 || k===K_QUIZ_LRU) return false;
+    try {
+      var texte=JSON.stringify(q);
+      if (texte.length>QUIZ_LOCAL_VOLUME) return false;
+      var ordre=ordreQuizLocal().filter(function(x){return x!==k;});
+      var total=texte.length;
+      ordre.forEach(function(x){total+=(localStorage.getItem(x)||'').length;});
+      function evincer(){
+        var x=ordre.shift();
+        if (!x) return false;
+        total-=(localStorage.getItem(x)||'').length;
+        localStorage.removeItem(x); return true;
+      }
+      while (ordre.length+1>QUIZ_LOCAL_MAX || total>QUIZ_LOCAL_VOLUME) { if(!evincer()) return false; }
+      for (;;) {
+        try { localStorage.setItem(k,texte); ordre.push(k); ecrireJ(K_QUIZ_LRU,ordre); return true; }
+        catch(e) {
+          if (!e || (e.name!=='QuotaExceededError' && e.name!=='NS_ERROR_DOM_QUOTA_REACHED')) return false;
+          if (!evincer()) return false;
+        }
+      }
+    } catch (_) { return false; }
+  }
+  function quiz(page) {
+    var t0=Date.now(), k=K_QUIZ+page, dynamique=page==='revisions'||page==='defi';
+    // Les pages calculées ne doivent pas conserver des échéances obsolètes.
+    var garde=dynamique?null:(lireQuizMemoire(page)||lireJ(k));
+    if (garde && garde.html) { garderQuizMemoire(page,garde); toucherQuizLocal(k); }
+    var frais=api('quiz',{page:page}).then(function(q){
+      if (q && q.html && !dynamique) { garderQuizMemoire(page,q); garderQuizLocal(k,q); }
+      if (!q) return q;
+      return Object.assign({},q,{ms:Date.now()-t0});
+    });
+    if(garde && garde.html){frais.catch(function(){});return Promise.resolve(Object.assign({},garde,{ms:0,garde:true}));}
+    return frais;
   }
 
   /* ---------- pages ---------- */
