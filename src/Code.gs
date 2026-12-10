@@ -1071,37 +1071,47 @@ function revisions_(maintenant) {
    Question : nombre de réponses et série de bonnes réponses sans indice (sert au tirage et au passage à l'écrit).
    Les réponses données dans « Mes révisions » et le défi comptent pour le quiz d'origine. */
 const NIVEAUX = ['Découverte', 'En progrès', 'Acquis', 'Maîtrisé'];
+// Même calcul pédagogique pour le niveau courant et le maximum historique.
+function niveauNotion_(n) {
+  const taux = Math.round(n.r.reduce((a,b) => a+b,0) / n.r.length * 100);
+  const niv = n.nb < 3 ? 0 : taux < 70 ? 1 : taux >= 90 && n.bonsJours >= 2 ? 3 : 2;
+  return [niv, taux, n.nb, n.bonsJours];
+}
 function maitrise_() {
   const cache = cache_();
-  const c = lireCache_('maitrise'); if (c) return c;
+  const c = lireCache_('maitrise'); if (c && c.versionRecompenses === 1) return c;
   const gen = cache.get('gen') || '';
   const origine = dict_(), notions = dict_(), questions = dict_(), titres = dict_();
   lireLignes_().map(complet_).filter(l => l.date).sort((a, b) => a.date.localeCompare(b.date)).forEach(l => {
     const virtuel = l.quiz === 'revisions' || l.quiz === 'defi', jour = jour_(new Date(l.date)) || l.date.slice(0, 10);   // jour à l'heure de Paris
     if (!virtuel && l.titre) titres[l.quiz] = l.titre;
+    const touchees = new Set();
     (l.questions || []).forEach(x => {
       let quiz = l.quiz, cat = x.cat || '—';
       if (x.k) { if (virtuel) { const o = origine[x.k]; if (!o) return; quiz = o[0]; cat = o[1]; } else origine[x.k] = [quiz, cat]; }
       else if (virtuel) return;
       const v = x.ok ? (x.i ? 0.5 : 1) : 0;
-      const n = ((notions[quiz] = notions[quiz] || dict_())[cat] = notions[quiz][cat] || { r: [], j: dict_() });
+      const n = ((notions[quiz] = notions[quiz] || dict_())[cat] = notions[quiz][cat] || { r: [], j: dict_(), nb: 0, bonsJours: 0, maximum: 0 });
       n.r.push(v); if (n.r.length > 10) n.r.shift();
-      const j = n.j[jour] = n.j[jour] || [0, 0]; j[0] += v; j[1]++;
+      const j = n.j[jour] = n.j[jour] || [0, 0];
+      const avant = j[1] > 0 && j[0] / j[1] >= 0.8;
+      j[0] += v; j[1]++; n.nb++;
+      n.bonsJours += Number(j[0] / j[1] >= 0.8) - Number(avant);
+      touchees.add(n);
       if (x.k) {
         const q = ((questions[quiz] = questions[quiz] || dict_())[x.k] = questions[quiz][x.k] || [0, 0]);
         q[0]++; q[1] = !x.ok || x.i ? 0 : q[1] + 1;
       }
     });
+    // Une récompense est acquise à la fin d'une partie, pas au milieu.
+    touchees.forEach(n => { n.maximum = Math.max(n.maximum, niveauNotion_(n)[0]); });
   });
-  const res = { notions: {}, q: questions, titres };
+  const res = { notions: {}, q: questions, titres, versionRecompenses: 1 };
   Object.keys(notions).forEach(quiz => {
     res.notions[quiz] = {};
     Object.keys(notions[quiz]).forEach(cat => {
-      const n = notions[quiz][cat], nb = Object.keys(n.j).reduce((t, d) => t + n.j[d][1], 0);
-      const taux = Math.round(n.r.reduce((a, b) => a + b, 0) / n.r.length * 100);
-      const bonsJours = Object.keys(n.j).filter(d => n.j[d][0] / n.j[d][1] >= 0.8).length;
-      const niv = nb < 3 ? 0 : taux < 70 ? 1 : taux >= 90 && bonsJours >= 2 ? 3 : 2;
-      res.notions[quiz][cat] = [niv, taux, nb, bonsJours];   // bonsJours : pour dire « rejoue un autre jour »
+      const n = notions[quiz][cat];
+      res.notions[quiz][cat] = niveauNotion_(n).concat(n.maximum);   // bonsJours : pour dire « rejoue un autre jour »
     });
   });
   mettreEnCache_('maitrise', res, gen);
