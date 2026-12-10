@@ -57,6 +57,7 @@ if (spawnSync(process.execPath, ['--test', join(ICI, 'historique-pedagogique.tes
 if (spawnSync(process.execPath, ['--test', join(ICI, 'cache-statistiques.test.mjs')], {stdio:'inherit'}).status !== 0) process.exit(1);
 if (spawnSync(process.execPath, ['--test', join(ICI, 'chargement-bibliotheques.test.mjs')], {stdio:'inherit'}).status !== 0) process.exit(1);
 if (spawnSync(process.execPath, ['--test', join(ICI, 'revalidation-cache.test.mjs')], {stdio:'inherit'}).status !== 0) process.exit(1);
+if (spawnSync(process.execPath, ['--test', join(ICI, 'cache-exercices.test.mjs')], {stdio:'inherit'}).status !== 0) process.exit(1);
 
 // 0. console SoccaQuiz
 const invitations = spawnSync(process.execPath, [join(ICI, 'test-console.mjs')], { stdio: 'inherit' }).status;
