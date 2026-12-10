@@ -1969,7 +1969,7 @@ function limitesImport_(q) {
   return '';
 }
 /*T07B-FIN*/
-function apiAjouterQuiz(texte, aussi, source, biblioV) {
+function apiAjouterQuiz(texte, aussi, source, biblioV, piloteFleur) {
   if (interdit_()) return refusEnfant_();
   texte = String(texte || '').trim();
   if (texte.length < 20) return { erreur: "Colle d'abord la réponse de l'IA dans le cadre." };
@@ -1977,12 +1977,16 @@ function apiAjouterQuiz(texte, aussi, source, biblioV) {
   // Ne plus enregistrer de code HTML fourni par un import. Les quiz existants restent inchangés.
   const q = construireQuiz_(texte, source, biblioV);
   if (q.erreur) return q;
+  const { html, titre, nb, jouables, illustrees, avert, sqlq } = q;
+  if (piloteFleur === true && (nb !== 20 || jouables !== 20 || illustrees < 7)) {
+    return { erreur: 'L’essai a conservé ' + jouables + ' questions différentes, dont ' + illustrees +
+      ' illustrées. Il en faut 20, dont au moins 7 illustrées. Le quiz n’a pas été enregistré.' };
+  }
   const inst = installer_();
-  const { html, titre, nb, jouables, avert, sqlq } = q;
   const nom = nomLibre_(inst.dossier, titre);
   inst.dossier.createFile(nom + '.html', html, MimeType.HTML);
   viderCatalogue_();
-  const r = { ok: true, page: nom, titre, nb, jouables, avertissements: avert, sqlq, aussi: copierAussi_(aussi, titre, html) };
+  const r = { ok: true, page: nom, titre, nb, jouables, illustrees, avertissements: avert, sqlq, aussi: copierAussi_(aussi, titre, html) };
   if (compteTest_()) r.sqlqTest = sqlqPourTest_(sqlq);
   return r;
 }
@@ -2055,7 +2059,8 @@ function construireQuiz_(texte, source, biblioV) {
   // SQLQ : observation seulement (rien n'est refusé ni réécrit) ; une panne de SQLQ ne gêne jamais la création
   let sqlq = null; try { sqlq = sqlqObserver_(questions, { matiere, declaree: String(d.matiere || '') }); } catch (e) { sqlq = { erreur: String(e && e.message || e).slice(0, 120) }; }
   if (sqlq && sqlq.constats) sqlq.constats.forEach(c => { c.q = String(questions[c.i] && questions[c.i].q || '').slice(0, 120); });
-  return { html, titre, nb: questions.length, jouables, avert, sqlq };
+  const illustrees = questions.filter(q => q.type === 'zone' || q.type === 'legende').length;
+  return { html, titre, nb: questions.length, jouables, illustrees, avert, sqlq };
 }
 
 /* même énoncé, même support (image, notes, phrase à écouter, figure) et réponses incompatibles : anomalie certaine,
