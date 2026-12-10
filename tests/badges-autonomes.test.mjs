@@ -30,3 +30,13 @@ for (const [nom,remote,pending,local,attendu] of [
     {getItem:()=>JSON.stringify(local)},{Suivi:suivi},suivi,{protocol:'https:'});
   assert.equal(await run(),attendu);
 });
+
+const animations=readFileSync(new URL('../moteur/commun/animations.js',import.meta.url),'utf8');
+const posesSource=animations.slice(animations.indexOf('  const POSES ='),animations.indexOf('  /* les 6 images'));
+const poses=new Function('window','localStorage',posesSource+'\nreturn etatPoses();');
+for(const [n,attendu,mode,college,preview] of [[0,0],[9,0],[10,1],[34,1],[35,2],[59,2],[60,3],[1000,3],[100,0,'duel'],[100,null,'normal',false],[0,3,'normal',true,true]]) {
+  test('postures '+JSON.stringify([n,mode,college,preview]),()=>{
+    const r=poses({__UQ:{poses:{n:['six-seven','moue','for-sure'],college:college!==false},resultats:[{score:n,bonnesAutonomes:n,mode}]}},{getItem:()=>preview?'1':null});
+    assert.equal(r?r.gagnees.length:null,attendu);
+  });
+}
