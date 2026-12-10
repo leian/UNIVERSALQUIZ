@@ -1430,6 +1430,7 @@
       if (!c.repondu && cls !== 'neutre') {
         el.setAttribute('tabindex', '0'); el.setAttribute('role', 'button');
         el.setAttribute('aria-label', 'Zone ' + (i + 1));
+        el.setAttribute('data-f', action + ':' + i);
         el.addEventListener('click', () => actionExercice(action, i));
         el.addEventListener('keydown', e => activationSvg(e, () => actionExercice(action, i)));
       }
@@ -1523,7 +1524,7 @@
         const nb = c.repondu ? Number(c.donne) || 0 : 0;
         const parts = [...Array(q.den).keys()].map(i => {
           const pris = c.repondu ? i < nb : s.pris.has(i);
-          return `<path class="part${pris ? ' pris' : ''}" d="M100 100 L${pt(i)} A90 90 0 0 1 ${pt(i + 1)} Z" ${c.repondu ? '' : `role="button" tabindex="0" aria-label="Part ${i + 1}" aria-pressed="${pris}" onclick="${ex('socca', i)}"`}/>`;
+          return `<path class="part${pris ? ' pris' : ''}" d="M100 100 L${pt(i)} A90 90 0 0 1 ${pt(i + 1)} Z" ${c.repondu ? '' : `role="button" tabindex="0" aria-label="Part ${i + 1}" aria-pressed="${pris}" data-f="socca:${i}" onclick="${ex('socca', i)}"`}/>`;
         }).join('');
         return `<svg class="ex-socca" viewBox="0 0 200 200">${parts}</svg>` + (c.repondu ? '' : valider(s.pris.size > 0, 'socca-valider', 'Touche les parts à colorier'));
       },
@@ -1858,13 +1859,14 @@
   // partie commencée (question affichée) : quitter par le logo en haut à gauche ou par le lien « Espace parent » en bas
   // demande TOUJOURS confirmation, dans une vraie fenêtre (pas de bulle qui disparaît, pas de « second toucher qui quitte »).
   // « Quitter » rejoue ensuite le clic d'origine : le lien suit son chemin habituel (pont, appli, nouvel onglet…).
-  let sortieOk = false, lienSortie = null;
+  let sortieOk = false, lienSortie = null, focusSortie = null;
   const enPartie = () => state === 'q';
   function quitterQuiz(e) {
     if (!enPartie() || sortieOk) return true;
     if (e) { e.preventDefault(); e.stopPropagation(); if (e.stopImmediatePropagation) e.stopImmediatePropagation(); }
     lienSortie = e && e.currentTarget && e.currentTarget.tagName === 'A' ? e.currentTarget : (e && e.target && e.target.closest ? e.target.closest('a') : null);
     let d = document.getElementById('mq-quitter');
+    if (!d || !d.classList.contains('visible')) focusSortie = document.activeElement;
     if (!d) {
       d = document.createElement('div'); d.id = 'mq-quitter';
       d.innerHTML = '<div class="mq-q-boite" role="alertdialog" aria-modal="true" aria-labelledby="mq-q-titre" aria-describedby="mq-q-texte">' +
@@ -1880,10 +1882,19 @@
           setTimeout(() => { sortieOk = false; }, 1500);
         }
       });
-      d.addEventListener('keydown', ev => { if (ev.key === 'Escape') fermerQuitter(); });
+      d.addEventListener('keydown', ev => {
+        if (ev.key === 'Escape') { ev.preventDefault(); ev.stopPropagation(); fermerQuitter(); return; }
+        if (ev.key !== 'Tab') return;
+        const boutons = Array.from(d.querySelectorAll('button:not([disabled])'));
+        if (!boutons.length) return;
+        const i = boutons.indexOf(document.activeElement);
+        if (i < 0 || (ev.shiftKey ? i === 0 : i === boutons.length - 1)) {
+          ev.preventDefault(); boutons[ev.shiftKey ? boutons.length - 1 : 0].focus();
+        }
+      });
     }
     d.className = 'visible';
-    setTimeout(() => { const b = d.querySelector('.mq-q-btns .mq-q-non'); if (b) b.focus(); }, 30);
+    const b = d.querySelector('.mq-q-btns .mq-q-non'); if (b) b.focus({ preventScroll: true });
     return false;
   }
   // le logo en haut à gauche et le lien « Espace parent » en bas de page (ajouté par le pont) : confirmation demandée ici,
@@ -1895,7 +1906,12 @@
       if (a && enPartie() && !sortieOk) quitterQuiz({ preventDefault: () => e.preventDefault(), stopPropagation: () => e.stopPropagation(), stopImmediatePropagation: () => e.stopImmediatePropagation(), currentTarget: a, target: a });
     }, true);
   } catch (e) {}
-  function fermerQuitter() { const d = document.getElementById('mq-quitter'); if (d) d.className = ''; lienSortie = null; }
+  function fermerQuitter() {
+    const d = document.getElementById('mq-quitter'), ouvert = d && d.classList.contains('visible');
+    if (d) d.className = '';
+    if (ouvert && focusSortie && focusSortie.isConnected) try { focusSortie.focus({ preventScroll: true }); } catch (e) {}
+    focusSortie = null; lienSortie = null;
+  }
   function enQuestion(oui) {
     document.body.classList.toggle('en-question', !!oui);
     if (!oui) fermerQuitter();
@@ -2246,10 +2262,11 @@
   /* ---------- touche Entrée (écouteur global) ---------- */
   document.addEventListener('keydown', e => {
     if (e.key !== 'Enter' || e.repeat || e.defaultPrevented || e.isComposing || e.ctrlKey || e.altKey || e.metaKey || e.shiftKey || !C) return;
+    if (document.querySelector('#mq-quitter.visible')) return;
     const capy = document.getElementById('capy-overlay');
     if (capy) { e.preventDefault(); if (window.closeCapybara) closeCapybara(); else capy.remove(); return; }
     // un bouton ou un lien qui a le focus garde son action (« Défi en famille », « ‹ », lien de retour…)
-    if (e.target && e.target.closest && e.target.closest('button, a[href], [role=button], select, textarea, summary, [contenteditable]:not([contenteditable=false]), [role=dialog], [aria-modal=true]')) return;
+    if (e.target && e.target.closest && e.target.closest('button, a[href], [role=button], select, textarea, summary, [contenteditable]:not([contenteditable=false]), [role=dialog], [role=alertdialog], [aria-modal=true]')) return;
     if (state === 'start') { e.preventDefault(); debloquerVoix(); startQuiz(); return; }
     if (state === 'famille') { e.preventDefault(); lancerDuel(); return; }
     if (state !== 'q') return;
