@@ -2210,13 +2210,14 @@
     defiler('result');
 
     if (normale) { parties.push({ titre: C.titre, matiere: C.matiere, score: sc, total: n }); niveauChoisi = null; }   // niveau reproposé à la prochaine partie
+    const detailsPartie = shuffled.map((q, i) => compte(i) ? resumeQuestion(q, i) : null).filter(Boolean);
     if (window.Suivi) noteEnvoi(Suivi.enregistrer({
       titre: C.titre, matiere: C.matiere, score: sc, total: n, mode: mode !== 'normal' ? mode : pageRevision() ? 'revision' : 'normal',
-      questions: shuffled.map((q, i) => compte(i) ? resumeQuestion(q, i) : null).filter(Boolean)
+      questions: detailsPartie
     }));
-    if (sc === n && normale && window.Badges && Badges.gagner()) {
+    if (sc === n && normale && window.Badges && Badges.gagner(undefined, sc, n, detailsPartie)) {
       const msgEl = appli().querySelector('.result-msg');
-      if (msgEl) msgEl.insertAdjacentHTML('afterend', `<div class="bp-nouveau">${Badges.badgeHTML()}<div><b>Nouveau badge gagné !</b>Sans aucune faute : le badge « ${esc(Badges.titre()) || H(C.titre)} » rejoint tes récompenses.</div></div>`);
+      if (msgEl) msgEl.insertAdjacentHTML('afterend', `<div class="bp-nouveau">${Badges.badgeHTML()}<div><b>Nouveau badge gagné !</b>Sans aucune faute ni aide : le badge « ${esc(Badges.titre()) || H(C.titre)} » rejoint tes récompenses.</div></div>`);
     }
     const P = profil();
     // primaire : la scène du capybara devient une surprise rare (une partie parfaite sur trois)

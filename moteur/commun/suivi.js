@@ -122,7 +122,7 @@
         };
         t0 = null;
         const hist = lire(K_LOCAL, []);
-        hist.push({ quiz: rec.quiz, score: rec.score, total: rec.total, date: rec.dateLocale, mode: rec.mode });
+        hist.push({ quiz: rec.quiz, score: rec.score, total: rec.total, date: rec.dateLocale, mode: rec.mode, autonome: rec.total > 0 && rec.score === rec.total && questions.length === rec.total && questions.every(q => q.ok === true && !q.i) });
         ecrire(K_LOCAL, hist.slice(-300));
         if (!Suivi.actif()) return Promise.resolve();
         const file = lireFile();
