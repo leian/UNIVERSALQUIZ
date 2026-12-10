@@ -21,7 +21,31 @@ const CLASSES_OK_ = ['PS', 'MS', 'GS', 'CP', 'CE1', 'CE2', 'CM1', 'CM2', '6e', '
 // Expiration sur inactivité, éviction du moins récemment utilisé ; les demandes
 // en cours gardent leur référence locale même après éviction.
 const MEMOIRE_MAX_ = 8, MEMOIRE_TTL_ = 5 * 60 * 1000;
+const MEMOIRE_BUDGET_ = 24 * 1024 * 1024; // estimation, pas une mesure du tas
 const MEMOIRE_ = new Map();
+// Estimation bornée, sans fabriquer une seconde chaîne JSON du magasin.
+// Les chaînes sont comptées en UTF-16, avec un coût indicatif par objet/entrée.
+function poidsMemoire_(objet, limite = MEMOIRE_BUDGET_) {
+  let total = 0;
+  function visiter(v, profondeur) {
+    if (total > limite) return;
+    if (profondeur > 64) { total = Infinity; return; }
+    if (typeof v === 'string') { total += 24 + 2 * v.length; return; }
+    if (!v || typeof v !== 'object') { total += 8; return; }
+    total += 64;
+    if (Array.isArray(v)) {
+      for (let i=0; i<v.length && total<=limite; i++) { total+=8; visiter(v[i], profondeur+1); }
+    } else {
+      for (const k in v) {
+        if (!Object.prototype.hasOwnProperty.call(v,k)) continue;
+        total += 32 + 2*k.length; visiter(v[k], profondeur+1);
+        if (total > limite) break;
+      }
+    }
+  }
+  visiter(objet,0);
+  return total;
+}
 function lireMemoire_(id, maintenant = Date.now()) {
   const m = MEMOIRE_.get(id);
   if (!m) return undefined;
@@ -30,12 +54,27 @@ function lireMemoire_(id, maintenant = Date.now()) {
   MEMOIRE_.delete(id); MEMOIRE_.set(id, m);
   return m;
 }
-function garderMemoire_(id, m, maintenant = Date.now()) {
+function garderMemoire_(id, m, maintenant = Date.now(), poidsBase) {
   for (const [k,v] of MEMOIRE_) if (maintenant - v.touche >= MEMOIRE_TTL_) MEMOIRE_.delete(k);
   m.touche = maintenant;
-  MEMOIRE_.delete(id); MEMOIRE_.set(id, m);
-  while (MEMOIRE_.size > MEMOIRE_MAX_) MEMOIRE_.delete(MEMOIRE_.keys().next().value);
+  m.poidsBase = poidsBase === undefined ? poidsMemoire_({magasin:m.magasin,fichiers:m.fichiers,jeton:m.jeton,rev:m.rev,expire:m.expire}) : poidsBase;
+  m.poids = m.poidsBase + poidsMemoire_(m.cache, Math.max(0, MEMOIRE_BUDGET_ - m.poidsBase));
+  MEMOIRE_.delete(id);
+  // Un magasin trop gros reste utilisable par la demande, mais pas retenu.
+  if (m.poids > MEMOIRE_BUDGET_) return m;
+  MEMOIRE_.set(id, m);
+  let poids = 0;
+  for (const v of MEMOIRE_.values()) poids += v.poids;
+  while (MEMOIRE_.size > MEMOIRE_MAX_ || poids > MEMOIRE_BUDGET_) {
+    const k = MEMOIRE_.keys().next().value;
+    poids -= MEMOIRE_.get(k).poids;
+    MEMOIRE_.delete(k);
+  }
   return m;
+}
+function actualiserCacheMemoire_(id, mem, rev, cache) {
+  if (MEMOIRE_.get(id) !== mem || mem.rev !== rev) return;
+  garderMemoire_(id, Object.assign({},mem,{cache}), Date.now(), mem.poidsBase);
 }
 let FAMILLE_ = '';                                  // famille de la demande en cours
 /* liens vers le site de l'enfant : directement app.soccaquiz.fr (pas d'enveloppe leian.github.io/app ni de bandeau Google) */
@@ -309,7 +348,7 @@ async function demande_(env, id, parametres, corps, url) {
     let objet; try { objet = JSON.parse(ctx.sortie); } catch (e) { objet = { v: API_V, erreur: 'Réponse illisible.' }; }
     const statut = objet && objet.__status ? objet.__status : 200;
     if (!ctx.sale.size && !ctx.propsSales && !ctx.revoquer) {
-      if (MEMOIRE_.get(id) === mem && mem.rev === fam.rev) mem.cache = ctx.cache;
+      actualiserCacheMemoire_(id, mem, fam.rev, ctx.cache);
       return { objet, statut };
     }
     // il faut écrire : verrou de la famille (15 s), puis vérifier que personne n'a écrit entre-temps
