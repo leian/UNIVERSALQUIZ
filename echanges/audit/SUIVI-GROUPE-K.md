@@ -9,4 +9,11 @@
 | AUD-071 | La PR [#90](https://github.com/leian/UNIVERSALQUIZ/pull/90) expose le total et la troncature aux plafonds de 200 et 50. La suite SQLQ locale a réussi. | Validation de la PR. |
 | AUD-072 | Deux exécutions identiques sur le moteur construit donnent le même résultat après exclusion de ms. Ce champ mesure le temps écoulé et peut varier. | Exclure ms des comparaisons sémantiques. |
 
-AUD-069, AUD-070 et AUD-073 restent ouverts. Le code de contrôle des unités du navigateur comporte déjà un filtre et une exception pour les confusions explicites. Une recette ciblée doit distinguer une erreur d'unité connue d'une quantité exprimée dans une autre unité. SQGE reste intégré sans activation.
+## Référentiel et couverture
+
+- **AUD-069** : les 15 lots validés ont été recontrôlés sans erreur par `construireIndex()`. Les 363 faits reconstruits sont identiques au JSON publié. La suite SQKE réussit et couvre les refus de faits invalides lors de l'import. La compilation de l'application contrôle l'enveloppe du fichier publié, mais ne reconstruit pas les lots pendant le build.
+- **AUD-073** : sur 363 faits, 62 (17,1 %) produisent une clé SQLQ-012 exploitable. Les 301 autres ont une forme hors du sous-ensemble reconnu. Parmi les 62 faits reconnus, aucune collision et aucun rejet individuel. Cette mesure porte sur l'index SQLQ-012, dont les règles vérifient ensuite séparément le format et le contexte de la question.
+- **AUD-070** : sept cas vérifiés directement dans `ecartsReferentiel` avec le référentiel publié. Pour « Combien de cm dans 1 m ? », 10 et 10 cm déclenchent l'alerte attendue. 10 kg, 10 m, 100 cm et 1 000 mm ne la déclenchent pas. Pour une conversion d'aire demandée en cm², 10 cm ne déclenche pas d'alerte de valeur. L'hypothèse auditée n'est pas reproduite sur ces cas. La couverture des autres formats et unités reste distincte.
+
+SQGE reste intégré sans activation.
+
