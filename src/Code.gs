@@ -99,7 +99,7 @@ function cibleEnfant_(e, attendu, url) {
 /*T02-FIN*/
 function choisirEnfant_(id) {
   const l = enfants_(), x = l.find(y => y.id === String(id || '')) || l[0];
-  if (ENFANT_ !== x.id) { INST_ = null; LIGNES_ = null; }
+  if (ENFANT_ !== x.id) { INST_ = null; LIGNES_ = null; HISTORIQUE_PEDAGOGIQUE_ = null; }
   ENFANT_ = x.id;
   if (x.id === l[0].id) {
     if (PREMIER_CFG_) { Object.assign(CONFIG, PREMIER_CFG_); PREMIER_CFG_ = null; }
@@ -135,6 +135,11 @@ function props_() {
   return o;
 }
 /* mémoire du serveur (CacheService) de l'enfant courant */
+// Invalider avant de retirer les manifestes : une publication tardive de l'ancienne génération reste illisible.
+function invaliderStatsCache_(c) {
+  try { c.put('gen', Utilities.getUuid(), 21600); } catch (_) {}
+  try { c.removeAll(['revisions','maitrise','liste']); } catch (_) {}
+}
 function cache_() {
   const c = CacheService.getScriptCache(), pre = estPremier_() ? '' : enfantId_() + '|';
   const avec = k => pre + k, liste = l => (l || []).map(avec);
@@ -338,7 +343,7 @@ function doGet(e) {
   CHRONO_DEMANDE_ = p.chrono === '1' || p.chrono === '0' ? p.chrono : '';
   SAISON_FORCEE = SAISONS.indexOf(p.saison) >= 0 ? p.saison : '';
   CLES_PAGE_ = null;     // …/exec?saison=noel : aperçu d'une saison
-  INST_ = null; LIGNES_ = null; PROPRIO_ = null; ACCES_ = null; DEMANDE_SUPPR_ = false; PARENT_ = null;
+  INST_ = null; LIGNES_ = null; HISTORIQUE_PEDAGOGIQUE_ = null; PROPRIO_ = null; ACCES_ = null; DEMANDE_SUPPR_ = false; PARENT_ = null;
   const cible = cibleEnfant_(p.e, p.attendu);
   if (cible.erreur) return p.api ? reponseJson_(Object.assign({ v: API_V }, cible.supprime ? { supprime: true } : cible)) : pageErreur_('Profil enfant indisponible', cible.erreur);
   choisirEnfant_(cible.id);
@@ -434,7 +439,7 @@ function doPost(e) {
   try { o = JSON.parse(e && e.postData && e.postData.contents || 'null'); } catch (err) {}
   if (!o || typeof o !== 'object') return reponseJson_({ v: API_V, __status: 400, erreur: 'Demande illisible.' });
   if (CONFIG.espace === 'parent' && o.api !== 'appairer' && o.api !== 'parent') return reponseJson_({ v: API_V, erreur: 'Réservé au site de l\'enfant.' });
-  PARENT_ = null; PROPRIO_ = null; ACCES_ = null; INST_ = null; LIGNES_ = null;
+  PARENT_ = null; PROPRIO_ = null; ACCES_ = null; INST_ = null; LIGNES_ = null; HISTORIQUE_PEDAGOGIQUE_ = null;
   const cible = cibleEnfant_(o.e, o.attendu, e && e.parameter && e.parameter.e);
   if (cible.erreur) return reponseJson_(Object.assign({ v: API_V }, cible.supprime && o.api !== 'parent' ? { supprime: true } : { __status: 400, erreur: 'Profil enfant invalide ou indisponible.' }));
   choisirEnfant_(cible.id);
@@ -1000,9 +1005,9 @@ function apiEnregistrer(brut) {
     if (deja) return { ok: true, id: deja, deja: true };
     if (sh.getRange(1, COLONNES.length).getValue() !== 'mode') sh.getRange(1, COLONNES.length).setValue('mode');   // Sheets créé avant la colonne « mode »
     sh.appendRow(COLONNES.map(c => cellule_(ligne[c])));
+    invaliderStatsCache_(cache);
   } finally { verrou.releaseLock(); }
-  try { cache.removeAll(['revisions', 'maitrise', 'liste']); cache.put('gen', String(Date.now()), 21600); } catch (e) {}
-  LIGNES_ = null;
+  LIGNES_ = null; HISTORIQUE_PEDAGOGIQUE_ = null;
   // le site n'attend pas cette réponse (l'écran de résultat est déjà affiché) : on en profite pour recalculer
   // tout de suite ce que la prochaine page demandera (scores, révisions, maîtrise), elle n'aura qu'à le lire
   try { listeResumee_(); revisions_(); maitrise_(); } catch (e) {}
@@ -1035,6 +1040,16 @@ function questionRatee_(o) {
    Défi du mois : les questions ratées le mois précédent et pas encore acquises, proposées tout le mois. */
 const DELAIS_REVISION = [1, 3, 7, 21];
 const MOIS_FR = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+// Le tableau brut est propre au profil et à l'exécution (lireLignes_).
+// Une nouvelle référence après une écriture ou un changement de profil invalide la préparation.
+let HISTORIQUE_PEDAGOGIQUE_ = null;
+function historiquePedagogique_() {
+  const lignes = lireLignes_();
+  if (HISTORIQUE_PEDAGOGIQUE_ && HISTORIQUE_PEDAGOGIQUE_.source === lignes) return HISTORIQUE_PEDAGOGIQUE_.prepare;
+  const prepare = lignes.map(complet_).filter(l => l.date).sort((a,b) => a.date.localeCompare(b.date));
+  HISTORIQUE_PEDAGOGIQUE_ = {source:lignes,prepare};
+  return prepare;
+}
 function revisions_(maintenant) {
   const cache = cache_();
   if (!maintenant) { const c = lireCache_('revisions'); if (c) return c; }
@@ -1042,7 +1057,7 @@ function revisions_(maintenant) {
   const now = maintenant || new Date(), JOUR = 864e5;
   const debutMois = new Date(now.getFullYear(), now.getMonth(), 1), debutMoisPrec = new Date(now.getFullYear(), now.getMonth() - 1, 1);
   const etat = dict_();
-  lireLignes_().map(complet_).filter(l => l.date).sort((a, b) => a.date.localeCompare(b.date)).forEach(l => {
+  historiquePedagogique_().forEach(l => {
     const d = new Date(l.date).getTime();
     (l.questions || []).forEach(x => {
       if (!x.k) return;
@@ -1083,7 +1098,7 @@ function maitrise_() {
   const gen = cache.get('gen') || '';
   const origine = dict_(), notions = dict_(), questions = dict_(), titres = dict_();
   let ordre = 0;
-  lireLignes_().map(complet_).filter(l => l.date).sort((a, b) => a.date.localeCompare(b.date)).forEach(l => {
+  historiquePedagogique_().forEach(l => {
     const virtuel = l.quiz === 'revisions' || l.quiz === 'defi', jour = jour_(new Date(l.date)) || l.date.slice(0, 10);   // jour à l'heure de Paris
     if (!virtuel && l.titre) titres[l.quiz] = l.titre;
     const touchees = new Set();
@@ -1152,7 +1167,7 @@ function apiLister(q) {
   q = q || {};
   // site de l'enfant : seulement la liste résumée (scores des quiz), jamais le détail des réponses
   if (estEnfant_()) q = {};
-  LIGNES_ = null;
+  LIGNES_ = null; HISTORIQUE_PEDAGOGIQUE_ = null;
   installer_();                // espace parent ouvert par un compte sans accès : refusé ici, avant toute lecture
   if (!q.id && String(q.details) !== '1') return { resultats: listeResumee_() };
   const lignes = lireLignes_();
@@ -1216,8 +1231,8 @@ function apiSupprimer(id) {
     for (let i = ids.length - 1; i >= 0; i--) {
       if (ids[i][0] === id) {
         sh.deleteRow(i + 2);
-        LIGNES_ = null;
-        try { cache_().removeAll(['revisions', 'maitrise', 'liste']); } catch (e) {}
+        LIGNES_ = null; HISTORIQUE_PEDAGOGIQUE_ = null;
+        invaliderStatsCache_(cache_());
         return { ok: true };
       }
     }
@@ -2119,7 +2134,7 @@ function apiRemettreAZero(d) {
     DRV_.getFileById(inst.ss.getId()).setName(NOM_SHEETS + ' (archive du ' + date + ')');
     const ss = creerSheets_(inst.dossier);
     props.setProperty('RESULTATS', ss.getId());
-    INST_ = null; LIGNES_ = null;
+    INST_ = null; LIGNES_ = null; HISTORIQUE_PEDAGOGIQUE_ = null;
     fait.push('résultats archivés');
   }
   const corbeille = re => {
@@ -2129,7 +2144,8 @@ function apiRemettreAZero(d) {
   };
   if (d.quiz) fait.push(corbeille(/\.html?$/i) + ' quiz à la corbeille');
   if (d.resultats) { props.setProperty('RAZ', String(Date.now())); fait.push('mémoire des appareils effacée à leur prochaine visite'); }
-  try { cache.removeAll(['catalogue', 'revisions', 'maitrise', 'liste', 'inst', 'famille', 'famille-inscrit']); cache.put('qgen', String(Date.now()), 21600); cache.put('gen', String(Date.now()), 21600); } catch (e) {}
+  invaliderStatsCache_(cache);
+  try { cache.removeAll(['catalogue', 'inst', 'famille', 'famille-inscrit']); cache.put('qgen', Utilities.getUuid(), 21600); } catch (e) {}
   return { ok: true, fait };
 }
 
@@ -2148,7 +2164,8 @@ function apiSupprimerSite(d) {
   // un enfant parmi d'autres : seuls son dossier et ses réglages partent ; le programme continue pour les autres
   if (enfants_().length > 1) {
     if (!d.garder) inst.dossier.setTrashed(true);
-    try { const c = cache_(); c.removeAll(['catalogue', 'revisions', 'maitrise', 'liste', 'inst']); c.put('qgen', String(Date.now()), 21600); } catch (e) {}
+    invaliderStatsCache_(cache_());
+    try { const c = cache_(); c.removeAll(['catalogue', 'inst']); c.put('qgen', Utilities.getUuid(), 21600); } catch (e) {}
     const id = enfantId_(), prenom = CONFIG.prenom;
     retirerEnfant_(id);
     choisirEnfant_('');
@@ -2165,7 +2182,8 @@ function apiSupprimerSite(d) {
   if (parents.length) partager_(inst.dossier, parents, false);
   if (!d.garder) inst.dossier.setTrashed(true);                    // quiz et tableau des résultats : corbeille du Drive (30 jours)
   props.deleteAllProperties();
-  try { const c = cache_(); c.removeAll(['catalogue', 'revisions', 'maitrise', 'liste', 'inst', 'famille', 'famille-inscrit']); c.put('qgen', String(Date.now()), 21600); } catch (e) {}
+  invaliderStatsCache_(cache_());
+  try { const c = cache_(); c.removeAll(['catalogue', 'inst', 'famille', 'famille-inscrit']); c.put('qgen', Utilities.getUuid(), 21600); } catch (e) {}
   // désinstallation complète : le programme du site (un fichier du Drive) part lui aussi à la corbeille,
   // ce qui arrête ses deux adresses, puis le site retire l'autorisation que le parent lui avait donnée
   let programme = false;
@@ -2503,25 +2521,93 @@ function cellule_(v) { v = String(v == null ? '' : v); return /^[=+\-@]/.test(v)
 function dict_() { return Object.create(null); }      // objet sans prototype : une clé « constructor » ou « __proto__ » ne casse rien
 /* Une valeur du cache de Google fait au plus 100 Ko : au-delà, elle est rangée en morceaux de 30 000 caractères
    (90 Ko au plus en UTF-8), la clé principale ne gardant que « #<nombre de morceaux> ». 20 morceaux au plus. */
+// Format interne du cache liste : colonnes fixes et dictionnaire des chaînes répétées.
+// Aucun changement du contrat de listeResumee_ ni de l'historique durable.
+const COLONNES_CACHE_LISTE_ = ['id','date','quiz','titre','matiere','score','total','duree','appareil','mode','autonome','bonnesAutonomes'];
+function compacterListeCache_(liste) {
+  if (!Array.isArray(liste)) return liste;
+  const dictionnaire = [], index = new Map(), lignes = [];
+  for (const l of liste) {
+    if (!l || typeof l !== 'object' || Object.keys(l).length !== COLONNES_CACHE_LISTE_.length || !COLONNES_CACHE_LISTE_.every(k => Object.prototype.hasOwnProperty.call(l,k))) return liste;
+    if (![l.id,l.date,l.quiz,l.titre,l.matiere,l.appareil,l.mode].every(v => typeof v === 'string') ||
+        ![l.score,l.total,l.bonnesAutonomes].every(Number.isFinite) || !(l.duree === null || Number.isFinite(l.duree)) || typeof l.autonome !== 'boolean') return liste;
+    const ref = v => { if (!index.has(v)) { index.set(v,dictionnaire.length); dictionnaire.push(v); } return index.get(v); };
+    lignes.push([l.id,l.date,ref(l.quiz),ref(l.titre),ref(l.matiere),l.score,l.total,l.duree,ref(l.appareil),ref(l.mode),l.autonome,l.bonnesAutonomes]);
+  }
+  const v1 = {formatListe:1,dictionnaire,lignes};
+  // Ne supprimer le préfixe de l'identifiant que s'il correspond exactement à la date.
+  // Une date ISO canonique peut être représentée par un timestamp sans perte.
+  const v2 = {formatListe:2,dictionnaire,lignes:lignes.map(r=>{
+    const v=r.slice(), prefixe='r:'+r[1]+':', t=Date.parse(r[1]);
+    if (r[0].startsWith(prefixe)) v[0]=[r[0].slice(prefixe.length)];
+    if (Number.isFinite(t) && new Date(t).toISOString()===r[1]) v[1]=t;
+    v[10]=r[10]?1:0;
+    return v;
+  })};
+  return JSON.stringify(v2).length < JSON.stringify(v1).length ? v2 : v1;
+}
+function decompacterListeCache_(o) {
+  if (!o || Array.isArray(o) || (o.formatListe !== 1 && o.formatListe !== 2)) return o;
+  const d=o.dictionnaire, l=o.lignes;
+  if (!Array.isArray(d) || !d.every(v=>typeof v==='string') || !Array.isArray(l)) return null;
+  const res=[];
+  for (const ligne of l) {
+    if (!Array.isArray(ligne)) return null;
+    const r=ligne.slice();
+    if (o.formatListe===2) {
+      if (typeof r[1]==='number') { if (!Number.isSafeInteger(r[1]) || Math.abs(r[1])>864e13) return null; r[1]=new Date(r[1]).toISOString(); }
+      if (Array.isArray(r[0])) { if (r[0].length!==1 || typeof r[0][0]!=='string') return null; r[0]='r:'+r[1]+':'+r[0][0]; }
+      if (r[10]!==0 && r[10]!==1) return null;
+      r[10]=Boolean(r[10]);
+    }
+    if (!Array.isArray(r) || r.length!==12 || typeof r[0]!=='string' || typeof r[1]!=='string' ||
+      ![2,3,4,8,9].every(i=>Number.isInteger(r[i])&&r[i]>=0&&r[i]<d.length) ||
+      ![5,6,11].every(i=>Number.isFinite(r[i])) || !(r[7]===null||Number.isFinite(r[7])) || typeof r[10]!=='boolean') return null;
+    const v=r.slice(); [2,3,4,8,9].forEach(i=>{v[i]=d[r[i]];});
+    res.push(Object.fromEntries(COLONNES_CACHE_LISTE_.map((k,i)=>[k,v[i]])));
+  }
+  return res;
+}
 function mettreEnCache_(cle, valeur, gen, duree) {
   try {
-    const t = JSON.stringify(valeur), c = cache_(), d = duree || 600;
-    if (gen !== undefined && (c.get('gen') || '') !== gen) return;      // une partie a été enregistrée pendant le calcul
-    if (t.length <= 30000) { c.put(cle, t, d); return; }
+    let t = JSON.stringify(valeur);
+    if (cle === 'liste' && Array.isArray(valeur)) { const compact = JSON.stringify(compacterListeCache_(valeur)); if (compact.length < t.length) t = compact; }
+    const c = cache_(), d = duree || 600;
+    const valide = () => gen === undefined || (c.get('gen') || '') === gen;
+    if (!valide()) return;
+    if (t.length <= 30000 && gen === undefined) { c.put(cle, t, d); return; }
     const n = Math.ceil(t.length / 30000);
     if (n > 20) return;
-    const o = {};
-    for (let i = 0; i < n; i++) o[cle + ':' + i] = t.slice(i * 30000, (i + 1) * 30000);
+    // Identifiant unique par publication : deux calculs concurrents ne mélangent pas leurs morceaux.
+    const id = Utilities.getUuid(), o = {};
+    for (let i = 0; i < n; i++) o[cle + ':' + id + ':' + i] = t.slice(i * 30000, (i + 1) * 30000);
     c.putAll(o, d);
-    c.put(cle, '#' + n, d);                      // en dernier : jamais de clé principale sans ses morceaux
+    if (!valide()) return;
+    c.put(cle, '@' + JSON.stringify({id,n,gen:gen === undefined ? null : gen}), d);
   } catch (e) {}
 }
 function lireCache_(cle) {
   try {
     const c = cache_(), v = c.get(cle);
     if (!v) return null;
+    if (v.charAt(0) === '@') {
+      const m = JSON.parse(v.slice(1));
+      if (!m || typeof m.id !== 'string' || !/^[a-zA-Z0-9-]{1,64}$/.test(m.id) || !Number.isInteger(m.n) || m.n < 1 || m.n > 20) return null;
+      const valide = () => m.gen === null || (typeof m.gen === 'string' && (c.get('gen') || '') === m.gen);
+      if (!valide()) return null;
+      const cles = Array.from({length:m.n}, (_,i) => cle + ':' + m.id + ':' + i);
+      const morceaux = c.getAll(cles);
+      let t = '';
+      for (const k of cles) { if (morceaux[k] == null) return null; t += morceaux[k]; }
+      if (!valide()) return null;
+      const resultat = JSON.parse(t);
+      return cle === 'liste' ? decompacterListeCache_(resultat) : resultat;
+    }
+    // Les anciennes statistiques n'ont pas de génération vérifiable : recalculer une fois.
+    if (['liste','revisions','maitrise'].indexOf(cle) >= 0) return null;
     if (v.charAt(0) !== '#') return JSON.parse(v);
     const n = +v.slice(1), cles = [];
+    if (!Number.isInteger(n) || n < 1 || n > 20) return null;
     for (let i = 0; i < n; i++) cles.push(cle + ':' + i);
     const m = c.getAll(cles);
     let t = '';
@@ -2838,7 +2924,7 @@ function creerFichierVirtuel_(sid, nom, contenu) {
 /* tableau des quiz d'un dossier (créé à la demande, avec son onglet « Fichiers ») */
 const TABLEUR_QUIZ_ = {};
 /* Google repart de zéro à chaque exécution ; la simulation des tests, non : elle appelle ceci avant chaque demande */
-function reinitStockage_() { [STOCKS_, TABLEUR_QUIZ_].forEach(o => Object.keys(o).forEach(k => { delete o[k]; })); INST_ = null; LIGNES_ = null; PARENT_ = null; PROPRIO_ = null; ACCES_ = null; choisirEnfant_(''); }
+function reinitStockage_() { [STOCKS_, TABLEUR_QUIZ_].forEach(o => Object.keys(o).forEach(k => { delete o[k]; })); INST_ = null; LIGNES_ = null; HISTORIQUE_PEDAGOGIQUE_ = null; PARENT_ = null; PROPRIO_ = null; ACCES_ = null; choisirEnfant_(''); }
 function tableurQuiz_(dossierId, creer) {
   if (TABLEUR_QUIZ_[dossierId]) return TABLEUR_QUIZ_[dossierId];
   const props = PropertiesService.getScriptProperties(), cle = 'QUIZ:' + dossierId;

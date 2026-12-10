@@ -159,8 +159,8 @@ writeFileSync(join(SITE, 'parent', 'manifest.webmanifest'), lire(join(ICI, 'site
 // inscription « Commencer avec Google » (familles servies par le relais) : page seule, jamais gardée par le service worker
 mkdirSync(join(SITE, 'connexion'), { recursive: true });
 writeFileSync(join(SITE, 'connexion', 'index.html'), lire(join(ICI, 'site', 'connexion', 'index.html')));
-const fichiersSite = ['./', 'index.html', 'manifest.webmanifest', 'icone-192.png', ...libsSite.map(n => 'lib/' + n + '.html')];
-const versionSite = createHash('sha1').update(libsSite.map(n => lire(join(SITE, 'lib', n + '.html'))).join('') + lire(join(SITE, 'index.html'))).digest('hex').slice(0, 10);
+const fichiersSite = ['./', 'index.html', 'parent/', 'parent/index.html', 'parent/manifest.webmanifest', 'manifest.webmanifest', 'icone-192.png', ...libsSite.map(n => 'lib/' + n + '.html')];
+const versionSite = createHash('sha1').update(fichiersSite.filter(n => !n.endsWith('/')).map(n => readFileSync(join(SITE,n))).reduce((h,b)=>h.update(b), createHash('sha1')).digest('hex') + lire(join(ICI,'site','sw.js'))).digest('hex').slice(0, 10);
 writeFileSync(join(SITE, 'sw.js'), lire(join(ICI, 'site', 'sw.js')).replace('__VERSION__', versionSite).replace('__FICHIERS__', JSON.stringify(fichiersSite)));
 
 console.log('✅ Projet construit dans ' + BUILD + ' (appli hors de Google : ' + SITE + ')');

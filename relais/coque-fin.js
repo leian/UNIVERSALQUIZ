@@ -17,7 +17,65 @@ const ORIGINES_ = ['https://app.soccaquiz.fr', 'https://essai.soccaquiz.pages.de
 const RETOUR_GOOGLE_ = 'https://app.soccaquiz.fr/connexion/';
 const ID_FAMILLE_ = /^r[A-Za-z0-9]{23}$/;          // 24 caractères : accepté par deploiement_() de Code.gs ([\w-]{20,200})
 const CLASSES_OK_ = ['PS', 'MS', 'GS', 'CP', 'CE1', 'CE2', 'CM1', 'CM2', '6e', '5e', '4e', '3e', '2de', '1re', 'Tle', 'adulte'];
+// Cache opportuniste par instance : aucune donnée durable n'en dépend.
+// Expiration sur inactivité, éviction du moins récemment utilisé ; les demandes
+// en cours gardent leur référence locale même après éviction.
+const MEMOIRE_MAX_ = 8, MEMOIRE_TTL_ = 5 * 60 * 1000;
+const MEMOIRE_BUDGET_ = 24 * 1024 * 1024; // estimation, pas une mesure du tas
 const MEMOIRE_ = new Map();
+// Estimation bornée, sans fabriquer une seconde chaîne JSON du magasin.
+// Les chaînes sont comptées en UTF-16, avec un coût indicatif par objet/entrée.
+function poidsMemoire_(objet, limite = MEMOIRE_BUDGET_) {
+  let total = 0;
+  function visiter(v, profondeur) {
+    if (total > limite) return;
+    if (profondeur > 64) { total = Infinity; return; }
+    if (typeof v === 'string') { total += 24 + 2 * v.length; return; }
+    if (!v || typeof v !== 'object') { total += 8; return; }
+    total += 64;
+    if (Array.isArray(v)) {
+      for (let i=0; i<v.length && total<=limite; i++) { total+=8; visiter(v[i], profondeur+1); }
+    } else {
+      for (const k in v) {
+        if (!Object.prototype.hasOwnProperty.call(v,k)) continue;
+        total += 32 + 2*k.length; visiter(v[k], profondeur+1);
+        if (total > limite) break;
+      }
+    }
+  }
+  visiter(objet,0);
+  return total;
+}
+function lireMemoire_(id, maintenant = Date.now()) {
+  const m = MEMOIRE_.get(id);
+  if (!m) return undefined;
+  if (maintenant - m.touche >= MEMOIRE_TTL_) { MEMOIRE_.delete(id); return undefined; }
+  m.touche = maintenant;
+  MEMOIRE_.delete(id); MEMOIRE_.set(id, m);
+  return m;
+}
+function garderMemoire_(id, m, maintenant = Date.now(), poidsBase) {
+  for (const [k,v] of MEMOIRE_) if (maintenant - v.touche >= MEMOIRE_TTL_) MEMOIRE_.delete(k);
+  m.touche = maintenant;
+  m.poidsBase = poidsBase === undefined ? poidsMemoire_({magasin:m.magasin,fichiers:m.fichiers,jeton:m.jeton,rev:m.rev,expire:m.expire}) : poidsBase;
+  m.poids = m.poidsBase + poidsMemoire_(m.cache, Math.max(0, MEMOIRE_BUDGET_ - m.poidsBase));
+  MEMOIRE_.delete(id);
+  // Un magasin trop gros reste utilisable par la demande, mais pas retenu.
+  if (m.poids > MEMOIRE_BUDGET_) return m;
+  MEMOIRE_.set(id, m);
+  let poids = 0;
+  for (const v of MEMOIRE_.values()) poids += v.poids;
+  while (MEMOIRE_.size > MEMOIRE_MAX_ || poids > MEMOIRE_BUDGET_) {
+    const k = MEMOIRE_.keys().next().value;
+    poids -= MEMOIRE_.get(k).poids;
+    MEMOIRE_.delete(k);
+  }
+  return m;
+}
+function actualiserCacheMemoire_(id, mem, rev, cache) {
+  if (MEMOIRE_.get(id) !== mem || mem.rev !== rev) return;
+  garderMemoire_(id, Object.assign({},mem,{cache}), Date.now(), mem.poidsBase);
+}
 let FAMILLE_ = '';                                  // famille de la demande en cours
 /* liens vers le site de l'enfant : directement app.soccaquiz.fr (pas d'enveloppe leian.github.io/app ni de bandeau Google) */
 urlAppliBase_ = function () { return FAMILLE_ ? ORIGINE_SITE_ + '/?s=' + FAMILLE_ : ''; };
@@ -116,7 +174,7 @@ async function jetonGoogle_(env, corps, etape) {
   }), etape);
 }
 async function acces_(env, fam) {
-  const mem = MEMOIRE_.get(fam.id);
+  const mem = lireMemoire_(fam.id);
   if (mem && mem.jeton && mem.expire > Date.now() + 60000) return mem.jeton;
   let j;
   try { j = await jetonGoogle_(env, { refresh_token: await dechiffrer_(env, fam.jeton_c), grant_type: 'refresh_token' }, 'accès Google'); }
@@ -124,9 +182,9 @@ async function acces_(env, fam) {
     if (e.google === 400 || e.google === 401) { const x = new Error('SoccaQuiz n\'a plus accès au Drive de cette famille (accès retiré dans le compte Google ?). Le parent doit se reconnecter.'); x.statut = 401; throw x; }
     throw e;
   }
-  const m = MEMOIRE_.get(fam.id) || {};
+  const m = lireMemoire_(fam.id) || {};
   m.jeton = j.access_token; m.expire = Date.now() + (j.expires_in || 3600) * 1000;
-  MEMOIRE_.set(fam.id, m);
+  garderMemoire_(fam.id, m);
   return j.access_token;
 }
 /* chaque appel à l'API Google Drive (toutes familles) est compté : totaux par jour et par minute dans D1 (tables usage_*),
@@ -173,23 +231,35 @@ async function ecrireFichier_(jeton, id, contenu, nom) {
 
 /* ---------- magasin de la famille (Drive) ---------- */
 const NOM_INDEX_ = 'SoccaQuiz – famille.json';
+// Limite par chargement de famille, sans changement du format Drive.
+const LECTURES_DRIVE_MAX_ = 4;
+async function lecturesBornees_(ids, lire) {
+  let suivant = 0, echec = false, erreur;
+  await Promise.all(Array.from({length: Math.min(ids.length, LECTURES_DRIVE_MAX_)}, async () => {
+    while (!echec && suivant < ids.length) {
+      const id = ids[suivant++];
+      try { await lire(id); } catch (e) { if (!echec) { echec = true; erreur = e; } }
+    }
+  }));
+  if (echec) throw erreur;
+}
 async function chargerMagasin_(env, fam) {
-  const mem = MEMOIRE_.get(fam.id);
+  const mem = lireMemoire_(fam.id);
   if (mem && mem.magasin && mem.rev === fam.rev) return mem;
   const jeton = await acces_(env, fam);
   const index = JSON.parse(await lireFichier_(jeton, fam.index_id) || '{}');
   const magasin = { dossiers: index.dossiers || {}, tableurs: {}, permissions: index.permissions || {} }, fichiers = {};
-  await Promise.all(Object.keys(index.tableurs || {}).map(async id => {
+  await lecturesBornees_(Object.keys(index.tableurs || {}), async id => {
     const t = index.tableurs[id];
     fichiers[id] = t.fichier;
     let contenu = { feuilles: [] };
     try { contenu = JSON.parse(await lireFichier_(jeton, t.fichier) || '{}'); } catch (e) { if (e.google !== 404) throw e; }
     const meta = Object.assign({}, t); delete meta.fichier;
     magasin.tableurs[id] = Object.assign(meta, { feuilles: contenu.feuilles || [] });
-  }));
-  const m = MEMOIRE_.get(fam.id) || {};
+  });
+  const m = lireMemoire_(fam.id) || {};
   Object.assign(m, { rev: fam.rev, magasin, fichiers, cache: m.rev === fam.rev && m.cache ? m.cache : {} });
-  MEMOIRE_.set(fam.id, m);
+  garderMemoire_(fam.id, m);
   return m;
 }
 const nomFichierTableur_ = (magasin, t) => {
@@ -278,7 +348,7 @@ async function demande_(env, id, parametres, corps, url) {
     let objet; try { objet = JSON.parse(ctx.sortie); } catch (e) { objet = { v: API_V, erreur: 'Réponse illisible.' }; }
     const statut = objet && objet.__status ? objet.__status : 200;
     if (!ctx.sale.size && !ctx.propsSales && !ctx.revoquer) {
-      if (MEMOIRE_.get(id) === mem && mem.rev === fam.rev) mem.cache = ctx.cache;
+      actualiserCacheMemoire_(id, mem, fam.rev, ctx.cache);
       return { objet, statut };
     }
     // il faut écrire : verrou de la famille (15 s), puis vérifier que personne n'a écrit entre-temps
@@ -299,7 +369,7 @@ async function demande_(env, id, parametres, corps, url) {
       if (ctx.sale.size) await enregistrerMagasin_(env, fam, ctx, fichiers, t + 15000);
       const props_c = ctx.propsSales ? await chiffrer_(env, JSON.stringify(ctx.props)) : fam.props_c;
       await validerVerrou_(env, fam, t + 15000, props_c, nbEnfants_(ctx.props));
-      MEMOIRE_.set(id, Object.assign(MEMOIRE_.get(id) || {}, { rev: fam.rev + 1, magasin: ctx.magasin, fichiers, cache: ctx.cache }));
+      garderMemoire_(id, Object.assign(lireMemoire_(id) || {}, { rev: fam.rev + 1, magasin: ctx.magasin, fichiers, cache: ctx.cache }));
       return { objet, statut };
     } catch (e) {
       await libererVerrou_(env, fam, t + 15000);
@@ -406,7 +476,7 @@ async function demandeInterne_(env, id, fn) {
       const fichiers = Object.assign({}, mem.fichiers);
       if (ctx.sale.size) await enregistrerMagasin_(env, fam, ctx, fichiers, t + 15000);
       await validerVerrou_(env, fam, t + 15000, await chiffrer_(env, JSON.stringify(ctx.props)), nbEnfants_(ctx.props));
-      MEMOIRE_.set(id, Object.assign(MEMOIRE_.get(id) || {}, { rev: fam.rev + 1, magasin: ctx.magasin, fichiers, cache: ctx.cache }));
+      garderMemoire_(id, Object.assign(lireMemoire_(id) || {}, { rev: fam.rev + 1, magasin: ctx.magasin, fichiers, cache: ctx.cache }));
       return ctx;
     } catch (e) { await libererVerrou_(env, fam, t + 15000); MEMOIRE_.delete(id); throw e; }
   }

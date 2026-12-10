@@ -239,12 +239,31 @@
   }
 
   /* ---------- fichiers du moteur (mêmes fichiers que la version Google) ---------- */
-  var L = {};
-  function chargerLibs() {
-    var noms = ['page-index', 'pont'].concat(Object.keys(COMMUN).map(function (f) { return COMMUN[f]; }));
-    return Promise.all(noms.map(function (n) {
-      return fetch('lib/' + n + '.html').then(function (r) { if (!r.ok) throw new Error('lib/' + n); return r.text(); }).then(function (t) { L[n] = t; });
-    }));
+  var L = {}, demandesLibs = {};
+  function chargerLib(n) {
+    if (Object.prototype.hasOwnProperty.call(L,n)) return Promise.resolve(L[n]);
+    if (demandesLibs[n]) return demandesLibs[n];
+    demandesLibs[n] = Promise.resolve().then(function () {
+      return fetch('lib/' + n + '.html');
+    }).then(function (r) {
+      if (!r.ok) throw new Error('lib/' + n);
+      return r.text();
+    }).then(function (t) {
+      L[n] = t; delete demandesLibs[n]; return t;
+    }, function (e) { delete demandesLibs[n]; throw e; });
+    return demandesLibs[n];
+  }
+  function chargerLibsPage(html) {
+    var noms = new Set(['pont', COMMUN['themes.css']]);
+    html.replace(/<link\b[^>]*href=["']commun\/([\w.-]+\.css)["'][^>]*>/gi, function (m,f) {
+      if (COMMUN[f]) noms.add(COMMUN[f]); return m;
+    });
+    html.replace(/<script\b[^>]*src=["']commun\/([\w.-]+\.js)["'][^>]*>\s*<\/script>/gi, function (m,f) {
+      if (COMMUN[f]) noms.add(COMMUN[f]);
+      if (f === 'moteur-quiz.js') ['badges.js','animations.js','dessins.js'].forEach(function (k) { noms.add(COMMUN[k]); });
+      return m;
+    });
+    return Promise.all(Array.from(noms).filter(Boolean).map(chargerLib));
   }
   function lib(nom, avecPrenom) {
     var s = L[nom];
@@ -304,28 +323,83 @@
       ecrireJ(K_ETAT, etat);
     } catch (e) {}
   }
-  var quizMemoire = {};
-  function quiz(page) {
-    var t0 = Date.now(), k = K_QUIZ + page;
-    var garde = quizMemoire[page] || (page === 'revisions' || page === 'defi' ? null : lireJ(k));
-    var frais = api('quiz', { page: page }).then(function (q) {
-      if (q && q.html) {
-        quizMemoire[page] = q;
-        if (page !== 'revisions' && page !== 'defi' && !ecrireJ(k, q)) nettoyerQuiz(k, q);
-      }
-      q.ms = Date.now() - t0;
-      return q;
-    });
-    if (garde && garde.html) { frais.catch(function () {}); return Promise.resolve(Object.assign({}, garde, { ms: 0, garde: true })); }
-    return frais;
+  var quizMemoire = new Map(), QUIZ_MEM_MAX = 12, QUIZ_MEM_VOLUME = 2000000;
+  var QUIZ_LOCAL_MAX = 30, QUIZ_LOCAL_VOLUME = 1500000;
+  var K_QUIZ_LRU = K_QUIZ + ':lru';
+  function lireQuizMemoire(page) {
+    var m = quizMemoire.get(page);
+    if (!m) return null;
+    quizMemoire.delete(page); quizMemoire.set(page,m);
+    return m.q;
   }
-  function nettoyerQuiz(k, q) {         // mémoire de l'appareil pleine : on retire les autres quiz gardés, puis on réessaie
-    try { Object.keys(localStorage).forEach(function (x) { if (x.indexOf('sq-quiz:') === 0) localStorage.removeItem(x); }); } catch (e) {}
-    ecrireJ(k, q);
+  function garderQuizMemoire(page,q) {
+    var volume;
+    try { volume = JSON.stringify(q).length; } catch (_) { return; }
+    quizMemoire.delete(page);
+    if (volume > QUIZ_MEM_VOLUME) return;
+    quizMemoire.set(page,{q:q,volume:volume});
+    var total=0; quizMemoire.forEach(function (m) { total+=m.volume; });
+    while (quizMemoire.size>QUIZ_MEM_MAX || total>QUIZ_MEM_VOLUME) {
+      var k=quizMemoire.keys().next().value;
+      total-=quizMemoire.get(k).volume; quizMemoire.delete(k);
+    }
+  }
+  function ordreQuizLocal() {
+    var ordre=lireJ(K_QUIZ_LRU);
+    if (!Array.isArray(ordre)) ordre=[];
+    try {
+      var cles=Object.keys(localStorage).filter(function(k){return k.indexOf(K_QUIZ)===0 && k!==K_QUIZ_LRU;});
+      var valides=new Set(cles);
+      ordre=Array.from(new Set(ordre.filter(function(k){return valides.has(k);})));
+      var connus=new Set(ordre);
+      // Les anciens fichiers sans métadonnées sont les premiers candidats à l'éviction.
+      return cles.filter(function(k){return !connus.has(k);}).concat(ordre);
+    } catch (_) { return []; }
+  }
+  function toucherQuizLocal(k) {
+    var ordre=ordreQuizLocal().filter(function(x){return x!==k;});
+    ordre.push(k); ecrireJ(K_QUIZ_LRU,ordre);
+  }
+  function garderQuizLocal(k,q) {
+    if (k.indexOf(K_QUIZ)!==0 || k===K_QUIZ_LRU) return false;
+    try {
+      var texte=JSON.stringify(q);
+      if (texte.length>QUIZ_LOCAL_VOLUME) return false;
+      var ordre=ordreQuizLocal().filter(function(x){return x!==k;});
+      var total=texte.length;
+      ordre.forEach(function(x){total+=(localStorage.getItem(x)||'').length;});
+      function evincer(){
+        var x=ordre.shift();
+        if (!x) return false;
+        total-=(localStorage.getItem(x)||'').length;
+        localStorage.removeItem(x); return true;
+      }
+      while (ordre.length+1>QUIZ_LOCAL_MAX || total>QUIZ_LOCAL_VOLUME) { if(!evincer()) return false; }
+      for (;;) {
+        try { localStorage.setItem(k,texte); ordre.push(k); ecrireJ(K_QUIZ_LRU,ordre); return true; }
+        catch(e) {
+          if (!e || (e.name!=='QuotaExceededError' && e.name!=='NS_ERROR_DOM_QUOTA_REACHED')) return false;
+          if (!evincer()) return false;
+        }
+      }
+    } catch (_) { return false; }
+  }
+  function quiz(page) {
+    var t0=Date.now(), k=K_QUIZ+page, dynamique=page==='revisions'||page==='defi';
+    // Les pages calculées ne doivent pas conserver des échéances obsolètes.
+    var garde=dynamique?null:(lireQuizMemoire(page)||lireJ(k));
+    if (garde && garde.html) { garderQuizMemoire(page,garde); toucherQuizLocal(k); }
+    var frais=api('quiz',{page:page}).then(function(q){
+      if (q && q.html && !dynamique) { garderQuizMemoire(page,q); garderQuizLocal(k,q); }
+      if (!q) return q;
+      return Object.assign({},q,{ms:Date.now()-t0});
+    });
+    if(garde && garde.html){frais.catch(function(){});return Promise.resolve(Object.assign({},garde,{ms:0,garde:true}));}
+    return frais;
   }
 
   /* ---------- pages ---------- */
-  var pageCourante = null, numero = 0, annonce = false;
+  var pageCourante = null, numero = 0, numeroAffichage = 0, annonce = false;
   var pageDeLAdresse = function () { var h = location.hash.slice(1); try { h = decodeURIComponent(h); } catch (e) {} return h.replace(/[^\p{L}\p{N}_.\- ]/gu, '').slice(0, 150) || 'index'; };
   function montrer(html) {
     var n = ++numero;
@@ -360,15 +434,21 @@
   function afficher(page) {
     pageCourante = page;
     barre.classList.add('actif');
-    if (page === 'index') { montrer(assembler(lib('page-index', true), 'index', reglages('index'))); return Promise.resolve(); }
-    return quiz(page).then(function (q) {
-      if (pageCourante !== page) return;
-      if (!q || !q.html) {
-        montrer(assembler(lib('page-index', true), 'index', reglages('index')));
-        return;
-      }
-      montrer(assembler(q.html, page, reglages(page, { maitrise: q.maitrise, quarantaine: q.quarantaine || etat.reglages.quarantaine || [], chrono: { etapes: [[q.garde ? 'quiz déjà sur l\'appareil' : 'quiz', q.ms]], total: q.ms, demande: '' } })));
-    }).catch(function (e) {
+    var demande = ++numeroAffichage;
+    function accueil() {
+      return chargerLib('page-index').then(chargerLibsPage).then(function () {
+        if (demande === numeroAffichage) montrer(assembler(lib('page-index', true), 'index', reglages('index')));
+      });
+    }
+    return (page === 'index' ? accueil() : quiz(page).then(function (q) {
+      if (demande !== numeroAffichage) return;
+      if (!q || !q.html) return accueil();
+      return chargerLibsPage(q.html).then(function () {
+        if (demande !== numeroAffichage) return;
+        montrer(assembler(q.html, page, reglages(page, { maitrise: q.maitrise, quarantaine: q.quarantaine || etat.reglages.quarantaine || [], chrono: { etapes: [[q.garde ? 'quiz déjà sur l\'appareil' : 'quiz', q.ms]], total: q.ms, demande: '' } })));
+      });
+    })).catch(function (e) {
+      if (demande !== numeroAffichage) return;
       if (e && e.ancien) return versAncienneAppli();
       if (e && e.supprime) return siteSupprime(true);
       barre.classList.remove('actif');
@@ -404,18 +484,17 @@
   window.addEventListener('hashchange', function () { afficher(pageDeLAdresse()); });
 
   /* ---------- démarrage ---------- */
-  var libs = chargerLibs();
   if (marque) {
     // supprimé (c'est sûr) : on le redit tout de suite ; une vérification discrète remet le site s'il est revenu
     siteSupprime(true);
     api('etat').then(function () { try { localStorage.removeItem(K_SUPPR); } catch (e) {} location.reload(); }, function () {});
   } else if (etat && etat.reglages) {
     // affichage immédiat avec ce qui est gardé sur l'appareil, puis mise à jour discrète
-    libs.then(function () { return afficher(pageDeLAdresse()); }).then(function () {
+    afficher(pageDeLAdresse()).then(function () {
       return rafraichir().then(function (change) { if (change && pageCourante === 'index') afficher('index'); });
     }).catch(function (e) { if (e && e.ancien) return versAncienneAppli(); siPasSupprime(e); });
   } else {
-    Promise.all([libs, rafraichir()]).then(function () { return afficher(pageDeLAdresse()); }).catch(function (e) {
+    rafraichir().then(function () { return afficher(pageDeLAdresse()); }).catch(function (e) {
       if (e && e.ancien) return versAncienneAppli();
       siPasSupprime(e, function () {
         arreter(navigator.onLine === false ? 'Pas de connexion à Internet. Réessaie dans un instant.' : 'SoccaQuiz ne répond pas pour l\'instant. Réessaie dans un instant.', true);

@@ -42,7 +42,7 @@ for(const [n,attendu,mode,college,preview] of [[0,0],[9,0],[10,1],[34,1],[35,2],
 }
 
 const calculMaitrise=new Function('lireLignes_','complet_','jour_','dict_','cache_','lireCache_','mettreEnCache_',
- src.slice(src.indexOf('function niveauNotion_()')>=0?src.indexOf('function niveauNotion_()'):src.indexOf('function niveauNotion_('),src.indexOf('/* page de quiz fabriquée'))+'\nreturn maitrise_();');
+ src.slice(src.indexOf('let HISTORIQUE_PEDAGOGIQUE_'),src.indexOf('function revisions_'))+'\n'+src.slice(src.indexOf('function niveauNotion_()')>=0?src.indexOf('function niveauNotion_()'):src.indexOf('function niveauNotion_('),src.indexOf('/* page de quiz fabriquée'))+'\nreturn maitrise_();');
 const ligne=(j,qs,cat='c')=>({date:'2026-01-'+String(j).padStart(2,'0'),quiz:'a',questions:qs.map(ok=>({ok,cat}))});
 const calcul=(historique,cache=null)=>calculMaitrise(()=>historique,x=>x,d=>d.toISOString().slice(0,10),()=>Object.create(null),()=>({get:()=>''}),()=>cache,()=>{});
 const acquis=[ligne(1,[true,true,true,true,true]),ligne(2,[true,true,true,true,true])];
