@@ -2513,9 +2513,40 @@ function cellule_(v) { v = String(v == null ? '' : v); return /^[=+\-@]/.test(v)
 function dict_() { return Object.create(null); }      // objet sans prototype : une clé « constructor » ou « __proto__ » ne casse rien
 /* Une valeur du cache de Google fait au plus 100 Ko : au-delà, elle est rangée en morceaux de 30 000 caractères
    (90 Ko au plus en UTF-8), la clé principale ne gardant que « #<nombre de morceaux> ». 20 morceaux au plus. */
+// Format interne du cache liste : colonnes fixes et dictionnaire des chaînes répétées.
+// Aucun changement du contrat de listeResumee_ ni de l'historique durable.
+const COLONNES_CACHE_LISTE_ = ['id','date','quiz','titre','matiere','score','total','duree','appareil','mode','autonome','bonnesAutonomes'];
+function compacterListeCache_(liste) {
+  if (!Array.isArray(liste)) return liste;
+  const dictionnaire = [], index = new Map(), lignes = [];
+  for (const l of liste) {
+    if (!l || typeof l !== 'object' || Object.keys(l).length !== COLONNES_CACHE_LISTE_.length || !COLONNES_CACHE_LISTE_.every(k => Object.prototype.hasOwnProperty.call(l,k))) return liste;
+    if (![l.id,l.date,l.quiz,l.titre,l.matiere,l.appareil,l.mode].every(v => typeof v === 'string') ||
+        ![l.score,l.total,l.bonnesAutonomes].every(Number.isFinite) || !(l.duree === null || Number.isFinite(l.duree)) || typeof l.autonome !== 'boolean') return liste;
+    const ref = v => { if (!index.has(v)) { index.set(v,dictionnaire.length); dictionnaire.push(v); } return index.get(v); };
+    lignes.push([l.id,l.date,ref(l.quiz),ref(l.titre),ref(l.matiere),l.score,l.total,l.duree,ref(l.appareil),ref(l.mode),l.autonome,l.bonnesAutonomes]);
+  }
+  return {formatListe:1,dictionnaire,lignes};
+}
+function decompacterListeCache_(o) {
+  if (!o || Array.isArray(o) || o.formatListe !== 1) return o;
+  const d=o.dictionnaire, l=o.lignes;
+  if (!Array.isArray(d) || !d.every(v=>typeof v==='string') || !Array.isArray(l)) return null;
+  const res=[];
+  for (const r of l) {
+    if (!Array.isArray(r) || r.length!==12 || typeof r[0]!=='string' || typeof r[1]!=='string' ||
+      ![2,3,4,8,9].every(i=>Number.isInteger(r[i])&&r[i]>=0&&r[i]<d.length) ||
+      ![5,6,11].every(i=>Number.isFinite(r[i])) || !(r[7]===null||Number.isFinite(r[7])) || typeof r[10]!=='boolean') return null;
+    const v=r.slice(); [2,3,4,8,9].forEach(i=>{v[i]=d[r[i]];});
+    res.push(Object.fromEntries(COLONNES_CACHE_LISTE_.map((k,i)=>[k,v[i]])));
+  }
+  return res;
+}
 function mettreEnCache_(cle, valeur, gen, duree) {
   try {
-    const t = JSON.stringify(valeur), c = cache_(), d = duree || 600;
+    let t = JSON.stringify(valeur);
+    if (cle === 'liste' && Array.isArray(valeur)) { const compact = JSON.stringify(compacterListeCache_(valeur)); if (compact.length < t.length) t = compact; }
+    const c = cache_(), d = duree || 600;
     const valide = () => gen === undefined || (c.get('gen') || '') === gen;
     if (!valide()) return;
     if (t.length <= 30000 && gen === undefined) { c.put(cle, t, d); return; }
@@ -2542,7 +2573,9 @@ function lireCache_(cle) {
       const morceaux = c.getAll(cles);
       let t = '';
       for (const k of cles) { if (morceaux[k] == null) return null; t += morceaux[k]; }
-      return valide() ? JSON.parse(t) : null;
+      if (!valide()) return null;
+      const resultat = JSON.parse(t);
+      return cle === 'liste' ? decompacterListeCache_(resultat) : resultat;
     }
     // Les anciennes statistiques n'ont pas de génération vérifiable : recalculer une fois.
     if (['liste','revisions','maitrise'].indexOf(cle) >= 0) return null;
