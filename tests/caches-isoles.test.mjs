@@ -21,7 +21,7 @@ function simuler(source, type) {
 for(const type of ['site','appli']){
   const source=type==='site'?site:appli;
   test(type+' : isolation du nettoyage',async()=>{const s=simuler(source,type);await s.activer();assert.deepEqual([...s.noms],[s.courant,s.autre,'tiers-v1']);});
-  test(type+' : claim après nettoyage',async()=>{const s=simuler(source,type);await s.activer();assert.deepEqual(s.trace,['delete:'+s.ancien,'claim']);});
+  test(type+' : activation sans prise de contrôle anticipée pour le site',async()=>{const s=simuler(source,type);await s.activer();assert.deepEqual(s.trace,type==='site'?['delete:'+s.ancien]:['delete:'+s.ancien,'claim']);});
   test(type+' : secours hors ligne dans son propre cache',async()=>{const s=simuler(source,type);assert.equal((await s.lire('https://test.invalid/appli/page')).id,'local');});
   test(type+' : ne capture pas POST',async()=>{const s=simuler(source,type);assert.equal(await s.lire('https://test.invalid/appli/page','POST'),null);});
   test(type+' : ne capture pas une origine tierce',async()=>{const s=simuler(source,type);assert.equal(await s.lire('https://autre.invalid/appli/page'),null);});
