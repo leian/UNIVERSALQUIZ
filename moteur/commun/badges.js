@@ -140,6 +140,7 @@
       niv(3, 'Maîtrisé', 'au moins 9 sur 10, <b>et</b> réussi sur 2 jours différents. Rejoue un autre jour pour vérifier que tu t\'en souviens !');
     const reste = '<h3>⭐ Les étoiles</h3><p>Ton meilleur score sur un quiz : 1 étoile à 50 %, 2 étoiles à 70 %, 3 étoiles à 90 %.</p>' +
       '<h3>🏅 Les badges</h3><p>Un badge par quiz, gagné quand tu le réussis <b>sans aucune faute ni aide</b> (100 %).</p>' + age +
+      '<p>Les accessoires, autocollants et objets déjà gagnés restent acquis même si une notion demande de nouvelles révisions.</p>' +
       '<h3>🔁 Les révisions</h3><p>Les questions ratées reviennent quelques jours plus tard dans « Pour toi » : les réussir sans aide permet d’espacer les prochaines révisions.</p>';
     return '<h2>Comment gagner des récompenses ?</h2>' + (partie === 'notions' ? notions + reste : reste.replace(/(<h3>🏅)/, notions + '$1'));
   }
