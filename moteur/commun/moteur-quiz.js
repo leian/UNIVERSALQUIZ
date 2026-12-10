@@ -805,7 +805,7 @@
     if (cle !== lastKey) { lastKey = cle; window.scrollTo(0, 0); return; }
     if (montrerSuivant && !TACTILE) {              // téléphone : voir enregistrer() (pas de défilement pendant que le clavier se ferme)
       const nb = appli().querySelector('.next-btn');
-      if (nb && nb.getBoundingClientRect().bottom > window.innerHeight) nb.scrollIntoView({ behavior: 'smooth', block: 'end' });
+      if (nb && nb.getBoundingClientRect().bottom > window.innerHeight) nb.scrollIntoView({ behavior: mouvementReduit() ? 'auto' : 'smooth', block: 'end' });
     }
   }
 
@@ -1046,7 +1046,7 @@
   }
   function recompenseReponse() {
     const p = profil();
-    if (p.animaux !== false && window.celebrate && Math.random() < (p.animal == null ? 1 : p.animal)) celebrate();
+    if (!mouvementReduit() && p.animaux !== false && window.celebrate && Math.random() < (p.animal == null ? 1 : p.animal)) celebrate();
   }
   function handleAnswer(idx) {
     if (selected !== null) return;
@@ -1204,6 +1204,7 @@
     const go = () => { if (/^notes/.test(quoi || '')) jouerNotes(q, /^notes:\d+$/.test(quoi) ? +quoi.slice(6) : null); else direPhrase(q, quoi === 'lent'); };
     if (clavier && !IOS) setTimeout(go, 350); else go();       // iOS : la lecture doit partir dans le toucher
   }
+  const mouvementReduit = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
   const TACTILE = (() => { try { return matchMedia('(pointer: coarse)').matches; } catch (e) { return false; } })();
   function porteeSVG(q) {
     const seq = sequence(q); if (!seq.length) return '';
@@ -2073,7 +2074,7 @@
           ${x.q.exp ? `<div class="review-exp">💡 ${H(x.q.exp)}</div>` : ''}</div>`).join('')}</div>` : ''}
       </div>`;
     defiler('result');
-    if (s[0] !== s[1] && window.celebrate && profil().animaux !== false) celebrate();
+    if (!mouvementReduit() && s[0] !== s[1] && window.celebrate && profil().animaux !== false) celebrate();
     // l'enfant (joueur 1 avec son prénom) : ses réponses comptent pour ses révisions et sa maîtrise
     // (sans prénom dans les réglages : seulement si « Joueur 1 » n'a pas été renommé, un parent peut jouer en premier)
     if (window.Suivi && N[0] === (PRENOM_ENFANT || 'Joueur 1')) {
