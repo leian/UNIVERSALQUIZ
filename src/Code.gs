@@ -135,6 +135,11 @@ function props_() {
   return o;
 }
 /* mémoire du serveur (CacheService) de l'enfant courant */
+// Invalider avant de retirer les manifestes : une publication tardive de l'ancienne génération reste illisible.
+function invaliderStatsCache_(c) {
+  try { c.put('gen', Utilities.getUuid(), 21600); } catch (_) {}
+  try { c.removeAll(['revisions','maitrise','liste']); } catch (_) {}
+}
 function cache_() {
   const c = CacheService.getScriptCache(), pre = estPremier_() ? '' : enfantId_() + '|';
   const avec = k => pre + k, liste = l => (l || []).map(avec);
@@ -1000,8 +1005,8 @@ function apiEnregistrer(brut) {
     if (deja) return { ok: true, id: deja, deja: true };
     if (sh.getRange(1, COLONNES.length).getValue() !== 'mode') sh.getRange(1, COLONNES.length).setValue('mode');   // Sheets créé avant la colonne « mode »
     sh.appendRow(COLONNES.map(c => cellule_(ligne[c])));
+    invaliderStatsCache_(cache);
   } finally { verrou.releaseLock(); }
-  try { cache.removeAll(['revisions', 'maitrise', 'liste']); cache.put('gen', String(Date.now()), 21600); } catch (e) {}
   LIGNES_ = null; HISTORIQUE_PEDAGOGIQUE_ = null;
   // le site n'attend pas cette réponse (l'écran de résultat est déjà affiché) : on en profite pour recalculer
   // tout de suite ce que la prochaine page demandera (scores, révisions, maîtrise), elle n'aura qu'à le lire
@@ -1227,7 +1232,7 @@ function apiSupprimer(id) {
       if (ids[i][0] === id) {
         sh.deleteRow(i + 2);
         LIGNES_ = null; HISTORIQUE_PEDAGOGIQUE_ = null;
-        try { const c = cache_(); c.put('gen', Utilities.getUuid(), 21600); c.removeAll(['revisions', 'maitrise', 'liste']); } catch (e) {}
+        invaliderStatsCache_(cache_());
         return { ok: true };
       }
     }
@@ -2139,7 +2144,8 @@ function apiRemettreAZero(d) {
   };
   if (d.quiz) fait.push(corbeille(/\.html?$/i) + ' quiz à la corbeille');
   if (d.resultats) { props.setProperty('RAZ', String(Date.now())); fait.push('mémoire des appareils effacée à leur prochaine visite'); }
-  try { cache.removeAll(['catalogue', 'revisions', 'maitrise', 'liste', 'inst', 'famille', 'famille-inscrit']); cache.put('qgen', String(Date.now()), 21600); cache.put('gen', String(Date.now()), 21600); } catch (e) {}
+  invaliderStatsCache_(cache);
+  try { cache.removeAll(['catalogue', 'inst', 'famille', 'famille-inscrit']); cache.put('qgen', Utilities.getUuid(), 21600); } catch (e) {}
   return { ok: true, fait };
 }
 
@@ -2158,7 +2164,8 @@ function apiSupprimerSite(d) {
   // un enfant parmi d'autres : seuls son dossier et ses réglages partent ; le programme continue pour les autres
   if (enfants_().length > 1) {
     if (!d.garder) inst.dossier.setTrashed(true);
-    try { const c = cache_(); c.removeAll(['catalogue', 'revisions', 'maitrise', 'liste', 'inst']); c.put('qgen', String(Date.now()), 21600); } catch (e) {}
+    invaliderStatsCache_(cache_());
+    try { const c = cache_(); c.removeAll(['catalogue', 'inst']); c.put('qgen', Utilities.getUuid(), 21600); } catch (e) {}
     const id = enfantId_(), prenom = CONFIG.prenom;
     retirerEnfant_(id);
     choisirEnfant_('');
@@ -2175,7 +2182,8 @@ function apiSupprimerSite(d) {
   if (parents.length) partager_(inst.dossier, parents, false);
   if (!d.garder) inst.dossier.setTrashed(true);                    // quiz et tableau des résultats : corbeille du Drive (30 jours)
   props.deleteAllProperties();
-  try { const c = cache_(); c.removeAll(['catalogue', 'revisions', 'maitrise', 'liste', 'inst', 'famille', 'famille-inscrit']); c.put('qgen', String(Date.now()), 21600); } catch (e) {}
+  invaliderStatsCache_(cache_());
+  try { const c = cache_(); c.removeAll(['catalogue', 'inst', 'famille', 'famille-inscrit']); c.put('qgen', Utilities.getUuid(), 21600); } catch (e) {}
   // désinstallation complète : le programme du site (un fichier du Drive) part lui aussi à la corbeille,
   // ce qui arrête ses deux adresses, puis le site retire l'autorisation que le parent lui avait donnée
   let programme = false;
