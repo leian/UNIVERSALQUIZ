@@ -146,16 +146,30 @@
     if (enfant) o.e = enfant;
     return fetch(BASE, { method: 'POST', body: JSON.stringify(o), credentials: 'omit' }).then(lireJson);
   }
+  function masquerSession() {
+    cle = ''; pageCourante = null; numero++;
+    Array.prototype.forEach.call(document.querySelectorAll('iframe.page'), function (x) { x.remove(); });
+    barre.classList.remove('actif');
+    document.title = 'SoccaQuiz – Espace parent';
+    document.getElementById('astuce').hidden = true;
+  }
   function nonReconnu() {
-    try { localStorage.removeItem(K_CLE); } catch (e) {}
-    cle = '';
-    arreter('Cet appareil n\'est plus reconnu.', false, 'Demande un nouveau lien au parent qui a installé SoccaQuiz (Réglages → Autre parent et appareils), puis colle-le ici.', true);
+    var ancienne = cle;
+    try { if (ancienne && lireCle() === ancienne) localStorage.removeItem(K_CLE); } catch (e) {}
+    masquerSession();
+    arreter("Cet appareil n'est plus reconnu.", false, "Demande un nouveau lien au parent qui a installé SoccaQuiz ou reconnecte-toi avec Google.", true);
+    boutonGoogle();
     var e = new Error('non reconnu'); e.nonReconnu = true; return e;
   }
   function parent(o) {
-    if (!cle) return Promise.reject(nonReconnu());
-    o.api = 'parent'; o.cle = cle;
-    return poster(o).then(function (d) { if (d && d.__status === 401) throw nonReconnu(); return d; });
+    if (!cle || lireCle() !== cle) return Promise.reject(nonReconnu());
+    var envoyee = cle;
+    o.api = 'parent'; o.cle = envoyee;
+    return poster(o).then(function (d) {
+      if (cle !== envoyee || lireCle() !== envoyee) { var e = new Error('session remplacée'); e.nonReconnu = true; throw e; }
+      if (d && d.__status === 401) throw nonReconnu();
+      return d;
+    });
   }
 
   // nom de l'appareil, pour la liste des Réglages (modifiable plus tard)
@@ -297,19 +311,19 @@
 
   /* ---------- ce que les pages demandent à l'appli (pont.html, mode direct) ---------- */
   function quitterSession(changer) {
-    cle = ''; pageCourante = null; numero++;
-    Array.prototype.forEach.call(document.querySelectorAll('iframe.page'), function (x) { x.remove(); });
+    var ancienne = cle;
+    masquerSession();
     try {
-      localStorage.removeItem(K_CLE);
+      if (lireCle() === ancienne) localStorage.removeItem(K_CLE);
       Object.keys(localStorage).forEach(function (k) { if (k.indexOf('sq-prenom:' + id + ':') === 0) localStorage.removeItem(k); });
     } catch (e) {}
     location.replace('/connexion/' + (changer ? '?reconnecter=1' : ''));
   }
   window.addEventListener('storage', function (ev) {
-    if (ev.key === K_CLE && cle && ev.newValue !== cle) { cle = ''; location.replace('/connexion/'); }
+    if (ev.key === K_CLE && cle && ev.newValue !== cle) { masquerSession(); location.replace('/connexion/'); }
   });
   window.addEventListener('pageshow', function (ev) {
-    if (ev.persisted && cle && lireCle() !== cle) { cle = ''; location.replace('/connexion/'); }
+    if (ev.persisted && cle && lireCle() !== cle) { masquerSession(); location.replace('/connexion/'); }
   });
   window.SQ = {
     deconnexion: function (changer) {
