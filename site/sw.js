@@ -10,9 +10,13 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
   if (e.request.method !== 'GET' || u.origin !== location.origin || u.pathname.indexOf('/connexion') === 0) return;   // inscription : jamais gardée
-  e.respondWith(caches.open(CACHE).then(async c => {
-    const garde = await c.match(e.request, { ignoreSearch: true });
-    const frais = fetch(e.request).then(r => { if (r.ok) c.put(e.request, r.clone()); return r; }).catch(() => garde);
-    return garde || frais;
-  }));
+  // Enregistrer waitUntil pendant la distribution de l'événement, même sur cache chaud.
+  const cache = caches.open(CACHE);
+  const garde = cache.then(c => c.match(e.request, { ignoreSearch: true })).catch(() => undefined);
+  const frais = fetch(e.request).catch(() => undefined);
+  const sauvegarde = frais.then(async r => {
+    if (r && r.ok) { try { const copie = r.clone(); await (await cache).put(e.request, copie); } catch (_) {} }
+  });
+  e.waitUntil(sauvegarde);
+  e.respondWith(garde.then(async r => r || (await frais) || Response.error()));
 });
