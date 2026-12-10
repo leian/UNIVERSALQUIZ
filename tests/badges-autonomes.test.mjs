@@ -54,3 +54,27 @@ test('collection : remise à zéro',()=>assert.deepEqual(calcul([]).notions,{}))
 test('collection : ancien cache recalculé',()=>assert.deepEqual(calcul(acquis,{notions:{}}).notions.a.c,[3,100,10,2,3]));
 test('collection : pas de récompense transitoire au milieu de partie',()=>assert.equal(calcul([ligne(1,[true,true,true,false,false,false,false,false,false,false])]).notions.a.c[4],1));
 test('collection : jour initialement réussi puis dégradé',()=>assert.deepEqual(calcul([ligne(1,[true,true,true]),ligne(1,[false,false,false]),ligne(2,Array(10).fill(true))]).notions.a.c,[2,100,16,1,2]));
+
+const accueil=readFileSync(new URL('../moteur/index.html',import.meta.url),'utf8');
+const definitions=accueil.split('\n').filter(l=>/^const (esc|nb|niv|nivRecompense|cle) =/.test(l)).join('\n');
+const collections=new Function('document','window','localStorage','QUIZ',definitions+'\n'+accueil.slice(accueil.indexOf('const ORDRE_ALBUM'),accueil.indexOf('function calculerStats'))+'\nalbum();socca();curiosites();');
+function afficheCollections(theme, valeurs, disponible=true) {
+  const elements=Object.fromEntries(['album','socca','curiosites'].map(k=>[k,{innerHTML:'',querySelector:()=>({}),querySelectorAll:()=>[],addEventListener(){}}]));
+  const document={documentElement:{dataset:{theme}},getElementById:k=>elements[k],querySelector:()=>null,addEventListener(){}};
+  const data={a:Object.fromEntries(valeurs.map((v,i)=>['notion '+i,v]))};
+  collections(document,{__UQ:{maitrise:{notions:data},recompenses:{curiosites:disponible}}},{getItem:()=>null,setItem(){}},[{fichier:'a.html',matiere:'maths',titre:'Quiz A'}]);
+  return Object.fromEntries(Object.entries(elements).map(([k,v])=>[k,v.innerHTML.match(/class="alb-n">(\d+)\//)?.[1]??null]));
+}
+const maitris=[1,0,20,2,3], acquisNotion=[1,0,20,1,2], nonAcquis=[1,50,5,0,1];
+for(const [theme,valeurs,dispo,attendu] of [
+ ['petits',[maitris,acquisNotion,nonAcquis],true,{album:null,socca:'2',curiosites:null}],
+ ['lecteurs',[maitris,acquisNotion,nonAcquis],true,{album:'1',socca:null,curiosites:null}],
+ ['explorateurs',Array(30).fill(maitris),true,{album:'24',socca:null,curiosites:null}],
+ ['petits',Array(30).fill(acquisNotion),true,{album:null,socca:'12',curiosites:null}],
+ ['lycee',Array(30).fill(maitris),true,{album:null,socca:null,curiosites:'24'}],
+ ['parent',[maitris],true,{album:null,socca:null,curiosites:'1'}],
+ ['lycee',[maitris],false,{album:null,socca:null,curiosites:null}],
+ ['college',[maitris],true,{album:null,socca:null,curiosites:null}],
+ ['lecteurs',[[3,100,10,2]],true,{album:'1',socca:null,curiosites:null}],
+ ['petits',[],true,{album:null,socca:'0',curiosites:null}]
+]) test('interface collections '+theme+' '+valeurs.length+' '+dispo,()=>assert.deepEqual(afficheCollections(theme,valeurs,dispo),attendu));
