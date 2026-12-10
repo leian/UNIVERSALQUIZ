@@ -32,7 +32,7 @@ const DB = {
 const fichiers = new Map();        // id → { name, mimeType, parents, contenu }
 let n = 0, lectures = 0, revoque = false;
 let erreurCorbeille = 0, erreurRevocation = 0;
-const COMPTE = 'parent.test@exemple.fr';
+const COMPTE = 'parent.test@exemple.fr', COMPTE_B = 'autre.test@exemple.fr';
 const rep = (o, s = 200) => new Response(typeof o === 'string' ? o : JSON.stringify(o), { status: s });
 const vraiFetch = globalThis.fetch;
 const STATS = [];
@@ -41,6 +41,8 @@ globalThis.fetch = async (url, o = {}) => {
   if (u.host === 'oauth2.googleapis.com' && u.pathname === '/token') {
     const p = new URLSearchParams(String(corps));
     if (p.get('client_secret') !== 'secret-essai') return rep({ error: 'invalid_client' }, 401);
+    if (p.get('grant_type') === 'authorization_code' && p.get('code') === 'code-b') return rep({access_token:'acces-b',refresh_token:'durable-b',expires_in:3600,scope:'https://www.googleapis.com/auth/drive.file'});
+    if (p.get('grant_type') === 'refresh_token' && p.get('refresh_token') === 'durable-b') return rep({access_token:'acces-b',expires_in:3600});
     if (p.get('grant_type') === 'authorization_code') return p.get('code') === 'bon-code' ? rep({ access_token: 'acces-1', refresh_token: 'durable-1', expires_in: 3600, scope: 'https://www.googleapis.com/auth/drive.file' }) : rep({ error: 'invalid_grant' }, 400);
     if (p.get('grant_type') === 'refresh_token') return !revoque && p.get('refresh_token') === 'durable-1' ? rep({ access_token: 'acces-2', expires_in: 3600 }) : rep({ error: 'invalid_grant' }, 400);
   }
@@ -50,7 +52,7 @@ globalThis.fetch = async (url, o = {}) => {
   if (u.host === 'www.googleapis.com') {
     const auth = (o.headers || {}).Authorization || '';
     if (!/^Bearer acces-/.test(auth)) return rep({ error: 'unauthorized' }, 401);
-    if (u.pathname === '/drive/v3/about') return rep({ user: { emailAddress: COMPTE, displayName: 'Parent' } });
+    if (u.pathname === '/drive/v3/about') return rep({ user: { emailAddress: auth === 'Bearer acces-b' ? COMPTE_B : COMPTE, displayName: 'Parent' } });
     if (u.pathname === '/upload/drive/v3/files' && o.method === 'POST') {
       const b = String(corps), limite = b.split('\r\n')[0], parts = b.split(limite);
       const meta = JSON.parse(parts[1].split('\r\n\r\n')[1]), contenu = parts[2].split('\r\n\r\n').slice(1).join('\r\n\r\n').replace(/\r\n$/, '');
@@ -178,6 +180,21 @@ const renA = await appel('/f/' + S, { api: 'parent', cle: app.d.cle, action: 'ap
 const apps2 = await appel('/f/' + S, { api: 'parent', cle: app.d.cle, action: 'apiAppareils' });
 ok(renA.d.r && renA.d.r.ok && apps2.d.r.appareils.find(x => x.moi).nom === 'Tablette bsalon/b', 'renommer un appareil (nom nettoyé) — ' + JSON.stringify(apps2.d.r && apps2.d.r.appareils));
 
+/* #87 : identité et révocation de la seule clé courante */
+{
+  ok(tb.d.reglages?.compteParent?.emailFamille === COMPTE, 'compte parent : adresse familiale authentifiée');
+  const invitation = await appel('/f/' + S, {api:'parent',cle:app.d.cle,action:'apiInviterAppareil',args:[{role:'parent',nom:'Invité'}]});
+  const invite = await appel('/f/' + S, {api:'appairer',code:invitation.d.r.code,nom:'Invité'});
+  const lecture = await appel('/f/' + S, {api:'parent',cle:invite.d.cle,action:'page',page:'tableau-de-bord'});
+  ok(lecture.d.reglages?.compteParent?.role === 'parent' && lecture.d.reglages?.compteParent?.emailFamille === '', 'compte invité : adresse propriétaire non divulguée');
+  const sortie = await appel('/f/' + S, {api:'parent',cle:invite.d.cle,action:'deconnexion'});
+  const apres = await appel('/f/' + S, {api:'parent',cle:invite.d.cle,action:'page',page:'tableau-de-bord'});
+  const encore = await appel('/f/' + S, {api:'parent',cle:app.d.cle,action:'page',page:'tableau-de-bord'});
+  ok(sortie.d.ok && apres.statut === 401 && !apres.d.html && encore.d.html, 'déconnexion : clé révoquée, autre appareil intact');
+  const publique = await appel('/f/' + S + '?api=etat');
+  ok(!JSON.stringify(publique.d).includes(COMPTE), 'compte Google absent de la réponse enfant publique');
+}
+
 /* 4 bis. schémas : F (SVG nettoyé), Z (toucher la zone), E (légender), aller-retour du texte */
 const svgPiege = '<svg viewBox="0 0 300 200" onload="alert(1)"><script>alert(2)</script><rect id="coeur" x="120" y="60" width="60" height="60" fill="#e57373"/><ellipse id="poumons" cx="70" cy="90" rx="40" ry="60" fill="#90caf9"/><circle id="estomac" cx="230" cy="140" r="35" fill="#ffcc80" style="background:url(javascript:alert(3))"/><a href="javascript:alert(4)"><text x="10" y="20">piège</text></a><text x="150" y="190" text-anchor="middle">Le corps</text></svg>';
 const texteSch = ['T|Le corps humain|Les organes|sciences|🫀|🩺', '## Organes|🫀',
@@ -260,5 +277,20 @@ ok((await appel('/f/rInconnue00000000000000000?api=etat')).statut === 404, 'fami
 ok((await appel('/f/pas-un-id?api=etat')).statut === 404, 'identifiant mal formé : 404');
 
 ok(STATS.length >= 2 && STATS.every(x => x.type === 'stat' && x.evts.length === 1 && Object.keys(x.evts[0]).join() === 'e,v' && x.evts[0].v === 'relais') && STATS.some(x => x.evts[0].e === 'installation') && STATS.some(x => x.evts[0].e === 'suppression'), 'compteurs anonymes envoyés à la console (installation, suppression ; rien d\'autre) — ' + JSON.stringify(STATS));
+/* #87 : deux familles simultanées, aucune clé croisée */
+{
+  revoque = false;
+  const a = await appel('/connexion', {code:'bon-code',prenom:'Alpha',classe:'CM1'});
+  const b = await appel('/connexion', {code:'code-b',prenom:'Beta',classe:'CP'});
+  const ka = await appel('/f/'+a.d.s,{api:'appairer',code:a.d.code});
+  const kb = await appel('/f/'+b.d.s,{api:'appairer',code:b.d.code});
+  const lire = (s,cle) => appel('/f/'+s,{api:'parent',cle,action:'page',page:'tableau-de-bord'});
+  const pa = await lire(a.d.s,ka.d.cle), pb = await lire(b.d.s,kb.d.cle);
+  ok(a.d.s !== b.d.s && pa.d.prenom === 'Alpha' && pb.d.prenom === 'Beta' && pa.d.reglages?.compteParent?.emailFamille === COMPTE && pb.d.reglages?.compteParent?.emailFamille === COMPTE_B, 'deux comptes : familles et identités distinctes');
+  const ab = await lire(a.d.s,kb.d.cle), ba = await lire(b.d.s,ka.d.cle);
+  ok(ab.statut === 401 && ba.statut === 401 && !ab.d.html && !ba.d.html, 'deux comptes : clés croisées refusées');
+  const sortie = await appel('/f/'+a.d.s,{api:'parent',cle:ka.d.cle,action:'deconnexion'});
+  ok(sortie.d.ok && (await lire(a.d.s,ka.d.cle)).statut === 401 && (await lire(b.d.s,kb.d.cle)).d.prenom === 'Beta', 'déconnexion A : B reste accessible');
+}
 console.log(echecs ? '\n' + echecs + ' échec(s).' : '\nTout est vert.');
 process.exit(echecs ? 1 : 0);

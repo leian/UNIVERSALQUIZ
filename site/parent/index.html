@@ -79,7 +79,7 @@
       if (id && MOTIF.test(id)) localStorage.setItem('sq-site', id);
       else id = localStorage.getItem('sq-site');
     } catch (e) {}
-    if (!id || !MOTIF.test(id)) { arreter('Ouvre le lien de l\'espace parent reçu par mail.'); return; }
+    if (!id || !MOTIF.test(id)) { arreter('Ouvre le lien de l\'espace parent reçu par mail.'); boutonGoogle(); return; }
     BASE = RELAIS + '/f/' + id;
   }
   var enfant = (p.get('e') || '').replace(/[^a-z0-9]/g, '').slice(0, 12);
@@ -146,16 +146,30 @@
     if (enfant) o.e = enfant;
     return fetch(BASE, { method: 'POST', body: JSON.stringify(o), credentials: 'omit' }).then(lireJson);
   }
+  function masquerSession() {
+    cle = ''; pageCourante = null; numero++;
+    Array.prototype.forEach.call(document.querySelectorAll('iframe.page'), function (x) { x.remove(); });
+    barre.classList.remove('actif');
+    document.title = 'SoccaQuiz – Espace parent';
+    document.getElementById('astuce').hidden = true;
+  }
   function nonReconnu() {
-    try { localStorage.removeItem(K_CLE); } catch (e) {}
-    cle = '';
-    arreter('Cet appareil n\'est plus reconnu.', false, 'Demande un nouveau lien au parent qui a installé SoccaQuiz (Réglages → Autre parent et appareils), puis colle-le ici.', true);
+    var ancienne = cle;
+    try { if (ancienne && lireCle() === ancienne) localStorage.removeItem(K_CLE); } catch (e) {}
+    masquerSession();
+    arreter("Cet appareil n'est plus reconnu.", false, "Demande un nouveau lien au parent qui a installé SoccaQuiz ou reconnecte-toi avec Google.", true);
+    boutonGoogle();
     var e = new Error('non reconnu'); e.nonReconnu = true; return e;
   }
   function parent(o) {
-    if (!cle) return Promise.reject(nonReconnu());
-    o.api = 'parent'; o.cle = cle;
-    return poster(o).then(function (d) { if (d && d.__status === 401) throw nonReconnu(); return d; });
+    if (!cle || lireCle() !== cle) return Promise.reject(nonReconnu());
+    var envoyee = cle;
+    o.api = 'parent'; o.cle = envoyee;
+    return poster(o).then(function (d) {
+      if (cle !== envoyee || lireCle() !== envoyee) { var e = new Error('session remplacée'); e.nonReconnu = true; throw e; }
+      if (d && d.__status === 401) throw nonReconnu();
+      return d;
+    });
   }
 
   // nom de l'appareil, pour la liste des Réglages (modifiable plus tard)
@@ -277,7 +291,7 @@
     pageCourante = page;
     barre.classList.add('actif');
     return parent({ action: 'page', page: page }).then(function (d) {
-      if (pageCourante !== page) return;
+      if (!cle || pageCourante !== page) return;
       if (!d || !d.html) throw new Error((d && d.erreur) || 'Page indisponible');
       var onglet = ongletVoulu, cible = cibleVoulue; ongletVoulu = ''; cibleVoulue = '';
       var r = d.reglages || {};
@@ -296,7 +310,28 @@
   }
 
   /* ---------- ce que les pages demandent à l'appli (pont.html, mode direct) ---------- */
+  function quitterSession(changer) {
+    var ancienne = cle;
+    masquerSession();
+    try {
+      if (lireCle() === ancienne) localStorage.removeItem(K_CLE);
+      Object.keys(localStorage).forEach(function (k) { if (k.indexOf('sq-prenom:' + id + ':') === 0) localStorage.removeItem(k); });
+    } catch (e) {}
+    location.replace('/connexion/' + (changer ? '?reconnecter=1' : ''));
+  }
+  window.addEventListener('storage', function (ev) {
+    if (ev.key === K_CLE && cle && ev.newValue !== cle) { masquerSession(); location.replace('/connexion/'); }
+  });
+  window.addEventListener('pageshow', function (ev) {
+    if (ev.persisted && cle && lireCle() !== cle) { masquerSession(); location.replace('/connexion/'); }
+  });
   window.SQ = {
+    deconnexion: function (changer) {
+      return parent({ action: 'deconnexion' }).then(function (d) {
+        if (!d || !d.ok) throw new Error('Déconnexion non confirmée. Réessaie.');
+        quitterSession(changer);
+      });
+    },
     pret: function (win) { Array.prototype.forEach.call(document.querySelectorAll('iframe.page'), function (x) { if (x.contentWindow === win) prete(x); }); },
     aller: function (page) {
       page = String(page || '');

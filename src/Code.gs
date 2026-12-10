@@ -640,6 +640,7 @@ function reglagesPage_(page, inst, cat) {
   // espace parent : les autres enfants de la famille (sélecteur en haut, « ajouter aussi pour… »)
   if (!estEnfant_() && ['index', 'tableau-de-bord'].indexOf(page) >= 0 && siteInstalle_()) {
     cfg.proprio = estProprietaire_();
+    if (PARENT_) cfg.compteParent = { role: PARENT_.role, emailFamille: cfg.proprio ? proprio_() : '' };
     if (DEMANDE_SUPPR_) cfg.demandeSuppression = true;    // ouvert par l'installateur (« Supprimer … ») : Réglages → Supprimer
     if (cfg.proprio) try { cfg.parents = parentsDe_(lireFamille_()); cfg.liensParent = liensParent_(); } catch (e) { cfg.parents = []; }
   }
@@ -2757,6 +2758,10 @@ function reconnaitre_(cle) {
 function actionParent_(o) {
   if (!reconnaitre_(o.cle)) return { __status: 401, erreur: 'Cet appareil n\'est plus reconnu. Demande un nouveau lien au parent qui a installé SoccaQuiz.' };
   try {
+    if (o.action === 'deconnexion') {
+      ecrireListe_('CLES', lireListe_('CLES').filter(x => x.h !== PARENT_.h));
+      return { ok: true };
+    }
     if (o.action === 'page') {
       const page = nettoyerNom_(o.page || 'tableau-de-bord');
       if (PAGES_PARENT.indexOf(page) < 0) return { erreur: 'Page inconnue.' };
