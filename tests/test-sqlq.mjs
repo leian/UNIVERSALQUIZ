@@ -116,6 +116,17 @@ ok(JSON.stringify(['1/2', '0,5', '50 %', '-3', '1 000', '2/0', '1e3', '9'.repeat
 const ctx = { console }; vm.createContext(ctx);
 vm.runInContext(readFileSync(join(RACINE, 'build', 'Code.gs'), 'utf8'), ctx, { filename: 'Code.gs' });
 const g = n => vm.runInContext(n, ctx);
+// AUD-071 : les deux plafonds indiquent combien de constats ont été masqués.
+for (const n of [50, 51, 200, 201]) {
+  const questions = Array.from({ length: n }, () => ({ type: 'qcm', q: 'Quelle est la  traduction de cat ?', a: 'chat', opts: ['chat', 'chien'] }));
+  const observation = g('sqlqObserver_')(questions, { matiere: 'anglais' });
+  const apercu = g('sqlqPourTest_')(observation);
+  ok(observation.totalConstats === n && observation.tronque === (n > 200) && observation.constats.length === Math.min(n, 200),
+    'AUD-071 observation : seuil de 200, ' + n + ' constats');
+  ok(apercu.totalConstats === n && apercu.tronque === (n > 50) && apercu.constats.length === Math.min(n, 50),
+    'AUD-071 aperçu : seuil de 50, ' + n + ' constats');
+}
+
 // Migration de fixtures historiques uniquement : les Q des corpus ont tous une explication
 // positionnelle documentée (2 à 4 choix) ; les O du corpus 009 n'en ont aucune.
 // Les données et les attentes originales restent immuables. Aucun usage en production.
