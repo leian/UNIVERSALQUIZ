@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const src=readFileSync(new URL('../src/Code.gs',import.meta.url),'utf8');
-const source=src.slice(src.indexOf('function mettreEnCache_'),src.indexOf('/* liste des quiz modifiée'));
+const source=src.slice(src.indexOf('const COLONNES_CACHE_LISTE_'),src.indexOf('/* liste des quiz modifiée'));
 
 function fabrique(){
   const m=new Map();let seq=0,apresFragments=null,apresLecture=null;
@@ -19,3 +19,11 @@ test('ancienne statistique recalculée',()=>{const x=fabrique();x.m.set('liste',
 test('ancien cache quiz compatible',()=>{const x=fabrique();x.m.set('qz:x','#2');x.m.set('qz:x:0','"abc');x.m.set('qz:x:1','def"');assert.equal(x.get('qz:x'),'abcdef');});
 test('limite exacte',()=>{const x=fabrique();x.put('liste','x'.repeat(599998),'');assert.equal(x.get('liste').length,599998);x.put('maitrise','x'.repeat(599999),'');assert.equal(x.get('maitrise'),null);});
 test('manifestes invalides refusés',()=>{const x=fabrique();for(const n of [0,21,1.5,-1]){x.m.set('liste','@'+JSON.stringify({id:'id-1',n,gen:''}));assert.equal(x.get('liste'),null);}});
+
+function resume(i){return {id:'r:2026-01-01T10:00:00.000Z:'+i,date:'2026-01-01T10:00:00.000Z',quiz:'quiz'+i%25,titre:'Exercice de révision '+i%25,matiere:'maths',score:9,total:10,duree:i%2?null:60,appareil:'mobile',mode:'normal',autonome:false,bonnesAutonomes:9};}
+test('liste compacte : restitution exacte de 1000 parties',()=>{const x=fabrique(),r=Array.from({length:1000},(_,i)=>resume(i));x.put('liste',r,'');assert.deepEqual(x.get('liste'),r);});
+test('liste compacte : rend possible un cache initialement trop gros',()=>{const x=fabrique(),r=Array.from({length:4000},(_,i)=>resume(i));assert.equal(JSON.stringify(r).length>600000,true);x.put('liste',r,'');assert.deepEqual(x.get('liste'),r);});
+test('liste compacte : très gros historique non tronqué',()=>{const x=fabrique(),r=Array.from({length:10000},(_,i)=>resume(i));x.put('liste',r,'');assert.equal(x.get('liste'),null);});
+test('liste compacte : champ supplémentaire conservé',()=>{const x=fabrique(),r=[{...resume(0),futur:'valeur'}];x.put('liste',r,'');assert.deepEqual(x.get('liste'),r);});
+test('liste compacte : dictionnaire invalide refusé',()=>{const x=fabrique();x.put('liste',{formatListe:1,dictionnaire:['x'],lignes:[['id','date',9,0,0,1,1,null,0,0,true,1]]},'');assert.equal(x.get('liste'),null);});
+test('liste compacte : caractères spéciaux, récompenses et durée conservés',()=>{const x=fabrique(),r=[{...resume(0),titre:'漢字 — é 🎯',autonome:true,bonnesAutonomes:10,score:10,duree:null},{...resume(1),mode:'duel'}];x.put('liste',r,'');assert.deepEqual(x.get('liste'),r);});
