@@ -299,7 +299,10 @@
   function quitterSession(changer) {
     cle = ''; pageCourante = null; numero++;
     Array.prototype.forEach.call(document.querySelectorAll('iframe.page'), function (x) { x.remove(); });
-    try { localStorage.removeItem(K_CLE); } catch (e) {}
+    try {
+      localStorage.removeItem(K_CLE);
+      Object.keys(localStorage).forEach(function (k) { if (k.indexOf('sq-prenom:' + id + ':') === 0) localStorage.removeItem(k); });
+    } catch (e) {}
     location.replace('/connexion/' + (changer ? '?reconnecter=1' : ''));
   }
   window.addEventListener('storage', function (ev) {
