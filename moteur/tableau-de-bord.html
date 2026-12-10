@@ -314,6 +314,12 @@ dialog.boite.large{max-width:720px}
 
     <section class="groupe" id="g-famille">
       <h2 class="groupe-titre">Famille et accès</h2>
+      <div class="box carte"><div class="bloc" id="box-compte-parent" hidden>
+        <h3>Mon compte</h3>
+        <p id="compte-parent-identite" class="small" style="overflow-wrap:anywhere"></p>
+        <div class="filtres"><button class="btn" type="button" id="compte-parent-changer">Changer de compte Google</button><button class="btn danger" type="button" id="compte-parent-quitter">Se déconnecter</button></div>
+        <p id="compte-parent-statut" class="small" role="status"></p>
+      </div></div>
       <div class="box carte">
         <div class="bloc" id="box-famille" hidden>
           <h3><i data-ic="cap"></i>Enfants de la famille</h3>
@@ -801,6 +807,18 @@ function afficherAppareil() {       // section « Cet appareil » retirée des R
 /* ---------- gestion des quiz : suppression avec confirmation (le fichier part dans la corbeille du Drive) ---------- */
 const peutSupprimer = !!(window.google && google.script && google.script.run);
 // les autres enfants de la famille (pour « Partager » un quiz avec eux) ; la liste suit les ajouts faits dans Réglages
+(function () {
+  const U = window.__UQ || {}, sq = U.direct && window.parent !== window ? window.parent.SQ : null;
+  if (!sq || !sq.deconnexion || !U.compteParent) return;
+  const $ = id => document.getElementById(id), changer = $("compte-parent-changer"), quitter = $("compte-parent-quitter"), statut = $("compte-parent-statut");
+  $("compte-parent-identite").textContent = U.compteParent.emailFamille ? "Compte Google de la famille : " + U.compteParent.emailFamille : "Appareil parent autorisé par invitation (sans connexion Google personnelle).";
+  $("box-compte-parent").hidden = false;
+  function agir(changement) {
+    changer.disabled = quitter.disabled = true; statut.textContent = "Déconnexion…";
+    sq.deconnexion(changement).catch(function () { statut.textContent = "Déconnexion non confirmée. Réessaie."; changer.disabled = quitter.disabled = false; });
+  }
+  changer.onclick = () => agir(true); quitter.onclick = () => agir(false);
+})();
 const autresEnfants = () => ((window.__UQ || {}).famille || []).filter(x => !x.ici && x.parent);
 function afficherQuiz() {
   const el = document.getElementById("liste-quiz");
