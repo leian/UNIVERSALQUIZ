@@ -1072,8 +1072,11 @@ test('Carte à fond image : toucher proche, toucher lointain et légendes', asyn
   const quiz = await lancerQuiz(page, nom);
   await quiz.getByRole('button', { name: /Moyen/ }).click();
   await quiz.getByRole('button', { name: /Commencer le quiz/ }).click();
-  const carte = quiz.getByRole('img', { name: 'Schéma' });
+  const carte = quiz.locator('.ex-schema svg');
+  // En exercice, le SVG expose ses boutons dans un groupe accessible ; en correction, il redevient une image.
   const pointer = async (x, y) => {
+    await expect(carte).toHaveAttribute('role', 'group');
+    await expect(carte).toHaveAttribute('aria-label', 'Schéma interactif');
     const cadreCarte = await carte.boundingBox();
     expect(cadreCarte).not.toBeNull();
     const position = { x: cadreCarte.width * x, y: cadreCarte.height * y };
