@@ -566,7 +566,14 @@ test('Schéma de la bibliothèque : zone à toucher, légendes et rejet d’une 
     expect(attendues.delete(texte), texte).toBe(true);
     if (texte === toucher) {
       await expect(noyau).toBeVisible();
-      await mitochondrie.click();
+      if (hasTouch) await mitochondrie.tap();
+      else {
+        await expect(mitochondrie).toHaveAttribute('role', 'button');
+        await expect(mitochondrie).toHaveAttribute('aria-label', /^Zone \d+$/);
+        await mitochondrie.focus();
+        await expect(mitochondrie).toBeFocused();
+        await page.keyboard.press('Enter');
+      }
       await expect(mitochondrie).toHaveClass(/\bko\b/);
       await expect(noyau).toHaveClass(/\bok\b/);
       await expect(quiz.locator('.explanation')).toContainText('Le noyau est la grande zone ronde du schéma.');
@@ -574,11 +581,20 @@ test('Schéma de la bibliothèque : zone à toucher, légendes et rejet d’une 
       await expect(quiz.locator('.ex-valider')).toBeDisabled();
       await quiz.getByRole('button', { name: 'Noyau', exact: true }).click();
       if (hasTouch) await noyau.tap();
-      else await noyau.click();
+      else {
+        await noyau.focus();
+        await page.keyboard.press('Space');
+        await expect(noyau).toBeFocused();
+      }
       await expect(noyau).toHaveClass(/\bpose\b/);
       await expect(quiz.locator('.ex-valider')).toBeDisabled();
       await quiz.getByRole('button', { name: 'Mitochondrie', exact: true }).click();
-      await mitochondrie.click();
+      if (hasTouch) await mitochondrie.tap();
+      else {
+        await mitochondrie.focus();
+        await page.keyboard.press('Enter');
+        await expect(mitochondrie).toBeFocused();
+      }
       await quiz.getByRole('button', { name: /Valider/ }).click();
       await expect(schema.locator('.sq-pastille.ok')).toHaveCount(2);
       await expect(quiz.locator('.explanation')).toContainText('Chaque étiquette identifie une structure de la cellule.');
