@@ -5,7 +5,7 @@
    Badges.monter()              → panneau « Mes récompenses » :
         - dans un quiz : fixé à droite sur grand écran, en bas sur téléphone
         - sur la page d'accueil « SoccaQuiz » : dans l'élément #recompenses s'il existe
-   Badges.gagner(cleQuiz) → bool  appelé par le moteur à 100 % ; renvoie
+   Badges.gagner(cleQuiz, score, total, questions) → bool, partie autonome ; renvoie
                                   true si le badge est nouveau
    Sources : historique local de l'appareil + résultats enregistrés sur
    Cloudflare (/api/resultats). Les emblèmes sont dans commun/catalogue.js.
@@ -95,7 +95,7 @@
     try {
       const r = await fetch('/api/resultats', { cache: 'no-store', credentials: 'same-origin' });
       if (!r.ok) return;
-      ((await r.json()).resultats || []).forEach(x => noter(x.quiz, x.score, x.total, x.date, x.mode, partieAutonome(x.score, x.total, x.questions)));
+      ((await r.json()).resultats || []).forEach(x => noter(x.quiz, x.score, x.total, x.date, x.mode, x.autonome === true));
     } catch (e) {}
   }
 
@@ -127,14 +127,14 @@
       : theme === 'lycee' || theme === 'parent' ? '<h3>🔭 Le cabinet de curiosités</h3><p>Chaque notion <b>maîtrisée</b> ajoute un objet du savoir à ta collection (24 en tout).</p>'
       : '<h3>⭐ L\'album d\'autocollants</h3><p>Chaque notion <b>maîtrisée</b> colle un autocollant dans ton album.</p>';
     const niv = (n, nom, txt) => `<div class="bpa-niv"><img src="${IMG_NIV(n)}" alt=""><div><b>${nom}</b> — ${txt}</div></div>`;
-    const notions = '<h3>🌱 Tes notions</h3><p>Chaque quiz est rangé en notions (les rubriques de ses questions). On regarde tes 10 dernières réponses de chaque notion :</p>' +
+    const notions = '<h3>🌱 Tes notions</h3><p>Chaque quiz est rangé en notions (les rubriques de ses questions). On regarde tes 10 dernières réponses de chaque notion. Une bonne réponse avec aide compte pour une demi-réussite :</p>' +
       niv(0, 'Découverte', 'tu viens de commencer (moins de 3 réponses).') +
       niv(1, 'En progrès', 'moins de 7 bonnes réponses sur 10 : continue !') +
       niv(2, 'Acquis', 'au moins 7 bonnes réponses sur 10.') +
       niv(3, 'Maîtrisé', 'au moins 9 sur 10, <b>et</b> réussi sur 2 jours différents. Rejoue un autre jour pour vérifier que tu t\'en souviens !');
     const reste = '<h3>⭐ Les étoiles</h3><p>Ton meilleur score sur un quiz : 1 étoile à 50 %, 2 étoiles à 70 %, 3 étoiles à 90 %.</p>' +
       '<h3>🏅 Les badges</h3><p>Un badge par quiz, gagné quand tu le réussis <b>sans aucune faute ni aide</b> (100 %).</p>' + age +
-      '<h3>🔁 Les révisions</h3><p>Les questions ratées reviennent quelques jours plus tard dans « Pour toi » : les réussir fait progresser tes notions.</p>';
+      '<h3>🔁 Les révisions</h3><p>Les questions ratées reviennent quelques jours plus tard dans « Pour toi » : les réussir sans aide permet d’espacer les prochaines révisions.</p>';
     return '<h2>Comment gagner des récompenses ?</h2>' + (partie === 'notions' ? notions + reste : reste.replace(/(<h3>🏅)/, notions + '$1'));
   }
   function aide(partie) {

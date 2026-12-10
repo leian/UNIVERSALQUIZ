@@ -1089,7 +1089,7 @@ function maitrise_() {
       const j = n.j[jour] = n.j[jour] || [0, 0]; j[0] += v; j[1]++;
       if (x.k) {
         const q = ((questions[quiz] = questions[quiz] || dict_())[x.k] = questions[quiz][x.k] || [0, 0]);
-        q[0]++; q[1] = !x.ok ? 0 : x.i ? q[1] : q[1] + 1;
+        q[0]++; q[1] = !x.ok || x.i ? 0 : q[1] + 1;
       }
     });
   });
@@ -1162,6 +1162,12 @@ function apiLister(q) {
 
 /* scores de toutes les parties (sans le détail des réponses) : accueil, badges, meilleur score.
    Gardés en cache jusqu'à la prochaine partie enregistrée ; aussi posés dans la page (__UQ.resultats). */
+function autonomeResume_(l) {
+  const total = +l.total, score = +l.score;
+  if (!Number.isInteger(total) || total <= 0 || score !== total) return false;
+  let questions; try { questions = JSON.parse(l.questions); } catch (e) { return false; }
+  return Array.isArray(questions) && questions.length === total && questions.every(q => q && q.ok === true && !q.i);
+}
 function listeResumee_() {
   const enCache = lireCache_('liste');
   if (enCache) return enCache;
@@ -1169,7 +1175,7 @@ function listeResumee_() {
   const liste = lireLignes_().map(l => ({
     id: l.id, date: l.date, quiz: l.quiz, titre: l.titre, matiere: l.matiere,
     score: +l.score || 0, total: +l.total || 0, duree: l.duree === '' ? null : +l.duree,
-    appareil: l.appareil, mode: l.mode || 'normal'
+    appareil: l.appareil, mode: l.mode || 'normal', autonome: autonomeResume_(l)
   }));
   liste.sort((a, b) => String(b.date || b.id).localeCompare(String(a.date || a.id)));
   mettreEnCache_('liste', liste, gen);
