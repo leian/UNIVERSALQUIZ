@@ -967,5 +967,5 @@ function sqlqObserver_(questions, d) {
     sqlqInspecter_(p, R.regles).forEach(function (c) { c.i = i; constats.push(c); });
   });
   var compte = { info: 0, review: 0, block: 0 }; constats.forEach(function (c) { if (!c.doublon) compte[c.gravite]++; });
-  return { v: SQLQ_V_, regles: R.regles.length, refusees: R.erreurs, examinees: (questions || []).length - hors, horsPerimetre: hors, partielles: partielles, compte: compte, constats: constats.slice(0, 200), ms: Date.now() - t0 };
+  return { v: SQLQ_V_, regles: R.regles.length, refusees: R.erreurs, examinees: (questions || []).length - hors, horsPerimetre: hors, partielles: partielles, compte: compte, totalConstats: constats.length, tronque: constats.length > 200, constats: constats.slice(0, 200), ms: Date.now() - t0 };
 }
