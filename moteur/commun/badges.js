@@ -95,7 +95,13 @@
     try {
       const r = await fetch('/api/resultats', { cache: 'no-store', credentials: 'same-origin' });
       if (!r.ok) return;
-      ((await r.json()).resultats || []).forEach(x => noter(x.quiz, x.score, x.total, x.date, x.mode, x.autonome === true));
+      const donnees = await r.json();
+      if (!Array.isArray(donnees.resultats)) return;
+      gagnes.clear(); meilleurs.clear();
+      donnees.resultats.forEach(x => noter(x.quiz, x.score, x.total, x.date, x.mode, x.autonome === true));
+      // Seules les parties encore en attente complètent l'historique serveur.
+      const attente = window.Suivi && Suivi.partiesEnAttente ? Suivi.partiesEnAttente() : [];
+      attente.forEach(x => noter(x.quiz, x.score, x.total, x.dateLocale, x.mode, partieAutonome(x.score, x.total, x.questions)));
     } catch (e) {}
   }
 
@@ -123,7 +129,7 @@
   function texteAide(partie) {
     const theme = document.documentElement.getAttribute('data-theme') || 'explorateurs';
     const age = theme === 'petits' ? '<h3>👗 La socca à habiller</h3><p>Chaque notion <b>acquise</b> donne un nouvel accessoire pour habiller la mascotte.</p>'
-      : theme === 'college' ? '<h3>🕺 Mes postures</h3><p>Les bonnes réponses font gagner des postures de la mascotte : la première à 10 bonnes réponses, puis une toutes les 25.</p>'
+      : theme === 'college' ? '<h3>🕺 Mes postures</h3><p>Les bonnes réponses sans aide font gagner des postures de la mascotte : la première à 10, puis une toutes les 25.</p>'
       : theme === 'lycee' || theme === 'parent' ? '<h3>🔭 Le cabinet de curiosités</h3><p>Chaque notion <b>maîtrisée</b> ajoute un objet du savoir à ta collection (24 en tout).</p>'
       : '<h3>⭐ L\'album d\'autocollants</h3><p>Chaque notion <b>maîtrisée</b> colle un autocollant dans ton album.</p>';
     const niv = (n, nom, txt) => `<div class="bpa-niv"><img src="${IMG_NIV(n)}" alt=""><div><b>${nom}</b> — ${txt}</div></div>`;

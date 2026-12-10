@@ -1168,6 +1168,13 @@ function autonomeResume_(l) {
   let questions; try { questions = JSON.parse(l.questions); } catch (e) { return false; }
   return Array.isArray(questions) && questions.length === total && questions.every(q => q && q.ok === true && !q.i);
 }
+function bonnesAutonomesResume_(l) {
+  const total = +l.total, score = +l.score;
+  if (!Number.isInteger(total) || total <= 0 || !Number.isInteger(score) || score < 0 || score > total) return 0;
+  let questions; try { questions = JSON.parse(l.questions); } catch (e) { return 0; }
+  if (!Array.isArray(questions) || questions.length !== total) return 0;
+  return Math.min(score, questions.filter(q => q && q.ok === true && !q.i).length);
+}
 function listeResumee_() {
   const enCache = lireCache_('liste');
   if (enCache) return enCache;
@@ -1175,7 +1182,7 @@ function listeResumee_() {
   const liste = lireLignes_().map(l => ({
     id: l.id, date: l.date, quiz: l.quiz, titre: l.titre, matiere: l.matiere,
     score: +l.score || 0, total: +l.total || 0, duree: l.duree === '' ? null : +l.duree,
-    appareil: l.appareil, mode: l.mode || 'normal', autonome: autonomeResume_(l)
+    appareil: l.appareil, mode: l.mode || 'normal', autonome: autonomeResume_(l), bonnesAutonomes: bonnesAutonomesResume_(l)
   }));
   liste.sort((a, b) => String(b.date || b.id).localeCompare(String(a.date || a.id)));
   mettreEnCache_('liste', liste, gen);
