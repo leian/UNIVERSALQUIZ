@@ -192,20 +192,32 @@ async function ecrireFichier_(jeton, id, contenu, nom) {
 
 /* ---------- magasin de la famille (Drive) ---------- */
 const NOM_INDEX_ = 'SoccaQuiz – famille.json';
+// Limite par chargement de famille, sans changement du format Drive.
+const LECTURES_DRIVE_MAX_ = 4;
+async function lecturesBornees_(ids, lire) {
+  let suivant = 0, echec = false, erreur;
+  await Promise.all(Array.from({length: Math.min(ids.length, LECTURES_DRIVE_MAX_)}, async () => {
+    while (!echec && suivant < ids.length) {
+      const id = ids[suivant++];
+      try { await lire(id); } catch (e) { if (!echec) { echec = true; erreur = e; } }
+    }
+  }));
+  if (echec) throw erreur;
+}
 async function chargerMagasin_(env, fam) {
   const mem = lireMemoire_(fam.id);
   if (mem && mem.magasin && mem.rev === fam.rev) return mem;
   const jeton = await acces_(env, fam);
   const index = JSON.parse(await lireFichier_(jeton, fam.index_id) || '{}');
   const magasin = { dossiers: index.dossiers || {}, tableurs: {}, permissions: index.permissions || {} }, fichiers = {};
-  await Promise.all(Object.keys(index.tableurs || {}).map(async id => {
+  await lecturesBornees_(Object.keys(index.tableurs || {}), async id => {
     const t = index.tableurs[id];
     fichiers[id] = t.fichier;
     let contenu = { feuilles: [] };
     try { contenu = JSON.parse(await lireFichier_(jeton, t.fichier) || '{}'); } catch (e) { if (e.google !== 404) throw e; }
     const meta = Object.assign({}, t); delete meta.fichier;
     magasin.tableurs[id] = Object.assign(meta, { feuilles: contenu.feuilles || [] });
-  }));
+  });
   const m = lireMemoire_(fam.id) || {};
   Object.assign(m, { rev: fam.rev, magasin, fichiers, cache: m.rev === fam.rev && m.cache ? m.cache : {} });
   garderMemoire_(fam.id, m);
