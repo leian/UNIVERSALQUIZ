@@ -525,7 +525,7 @@ try {
     U.poses = { n: [], f: [], m: [], allure: 'n' }; Animations.panneauPoses(el); r.sansDessin = !el.querySelector('.fx-poses');
     localStorage.removeItem('sq.poses');
     U.poses = { n: ['six-seven', 'moue', 'for-sure'], f: ['moue'], m: [], allure: 'f' };
-    U.resultats = [{ score: 30, mode: 'normal' }, { score: 99, mode: 'duel' }, { score: 10, mode: 'erreurs' }];   // 40 bonnes (le duel ne compte pas)
+    U.resultats = [{ score: 35, bonnesAutonomes: 30, mode: 'normal' }, { score: 99, bonnesAutonomes: 99, mode: 'duel' }, { score: 12, bonnesAutonomes: 10, mode: 'erreurs' }];   // 40 bonnes autonomes (les réponses assistées et le duel ne comptent pas)
     Animations.panneauPoses(el);
     const b = [...el.querySelectorAll('.fx-grille button')];
     r.n = b.length; r.verrous = b.filter(x => x.classList.contains('verrou')).length;
