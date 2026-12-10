@@ -383,10 +383,29 @@ try {
     const ft = tel.frameLocator('iframe.page').last();
     await ft.locator('#o-reglages').click();
     ok(await ft.locator('#box-compte-parent').isVisible() && /invitation/.test(await ft.locator('#compte-parent-identite').innerText()), 'compte invité : identité et déconnexion accessibles');
+    const second = await tel.context().newPage();
+    await second.goto(ADR_P);
+    await second.frameLocator('iframe.page').last().locator('#onglets').waitFor({timeout:15000});
     await ft.locator('#compte-parent-quitter').click();
+    await second.waitForURL('**/connexion/', {timeout:15000});
+    ok(await second.locator('iframe.page').count() === 0, 'déconnexion : second onglet masqué et redirigé');
+    await second.goto(ADR_P);
+    await second.locator('#coller').waitFor({state:'visible',timeout:15000});
+    ok(await second.locator('iframe.page').count() === 0, 'ancienne adresse parent : aucune page privée après déconnexion');
+    await second.close();
     await tel.waitForURL('**/connexion/', {timeout: 15000});
     const ancien = await (await fetch(GOOGLE + '/exec', {method:'POST',body:JSON.stringify({api:'parent',cle:cleInvite,action:'page',page:'tableau-de-bord'})})).json();
     ok(!await tel.evaluate(() => localStorage.getItem('sq-cle:local')) && ancien.__status === 401, 'déconnexion navigateur : clé locale effacée et clé serveur refusée');
+    // OAuth annulé : simuler le retour Google sur son origine de production, sans contacter Google.
+    const oauth = await ctxP.newPage();
+    const adrConnexion = 'https://app.soccaquiz.fr/connexion/';
+    await oauth.route(adrConnexion + '**', route => route.fulfill({contentType:'text/html',body:readFileSync(join(RACINE,'site','connexion','index.html'),'utf8')}));
+    await oauth.goto(adrConnexion);
+    await oauth.evaluate(() => { sessionStorage.setItem('sq-etat','etat-test'); sessionStorage.setItem('sq-inscription','{}'); });
+    await oauth.goto(adrConnexion + '?error=access_denied&state=etat-test');
+    ok(await oauth.locator('#probleme').isVisible() && /annulée/.test(await oauth.locator('#texte-probleme').innerText()) && await oauth.evaluate(() => !sessionStorage.getItem('sq-etat') && !sessionStorage.getItem('sq-inscription') && !location.search), 'OAuth annulé : message, URL et données temporaires nettoyées');
+    await oauth.locator('#recommencer').click();
+    ok(await oauth.locator('#formulaire').isVisible(), 'OAuth annulé : nouvelle connexion proposée');
     await ctxP.close();
   }
 
