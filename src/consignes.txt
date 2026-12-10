@@ -41,11 +41,11 @@ Format : écris seulement « ⏳ Je prépare ton quiz… Attends « ✅ Quiz pr�
 # Sujet, # Notions, # Supports : les 3 lignes d'analyse, en tête du bloc
 T|titre|accroche courte|matière|emoji du thème|autre emoji du thème pour le badge gagné à 100 % (jamais ⭐)
 ## Catégorie courte|emoji qui l'illustre (vaut pour les questions qui suivent)
-Q|question|BONNE réponse|faux|faux|explication
+Q|question|BONNE réponse|faux|faux|exp=explication
 V|affirmation|V ou F|explication
 S|question|réponse;variante|explication (réponse courte à taper : un nombre ou 1 à 3 mots, sans symbole absent du clavier ; sinon Q)
 G|phrase avec les [mots] à trouver entre crochets, [mot;variante] possible (un synonyme correct = une variante : [nombreuses;plusieurs] ; jamais un indice qui est un synonyme de la réponse)|explication
-O|consigne|élément 1|élément 2|élément 3 (3 à 6 dont l'ordre a un sens, dans le BON ordre : le site mélange ; pas d'explication)
+O|consigne|élément 1|élément 2|élément 3|exp= (3 à 6 éléments dont l'ordre a un sens, dans le BON ordre : le site mélange ; exp= peut rester vide)
 A|consigne|gauche=droite|gauche=droite (2 à 5 paires)
 C|consigne|Catégorie: élément;élément|Catégorie: élément;élément (2 à 3 catégories, 8 éléments au plus)
 X|consigne|phrase où SEULS les mots à trouver sont entre *étoiles* (les autres restent sans étoiles)|explication
@@ -60,11 +60,12 @@ D|terme avec son article|définition courte qui COMMENCE par un article (un, une
 R|exercice|min-max|nombre : questions fabriquées par le site avec des nombres tirés au hasard. Exercices : addition, soustraction, multiplication, division (min-max = nombres utilisés, ex. R|multiplication|6-9|8 pour les tables de 6 à 9), heure (min = pas en minutes : 5, 15 ou 30), chiffre (min-max = le nombre, ex. 1000-999999 : chiffre des centaines…), ranger (4 nombres entre min et max), note (ex. R|note|C4-C5 : lire la note sur la portée). Seulement si la leçon porte sur ce savoir-faire.
 M|point clé à retenir (3 à 6 lignes M à la fin)
 - X : l'élève TOUCHE des mots dans une phrase (« Touche les verbes au futur. »), avec au moins 2 mots à ne pas toucher ; jamais pour écrire un mot (→ G ou S). Phrase à reconstituer : toujours O (le site mélange les mots), jamais X.
+- Q et O : termine toujours par le champ exp= (vide si aucune explication). Sans ce champ, la ligne est ambiguë. N'utilise jamais une explication comme choix ou élément à ranger.
 - Q : 2 ou 3 mauvais choix, la bonne réponse toujours en premier (le site mélange) ; sur les questions difficiles, un mauvais choix peut porter sa propre explication : faux~pourquoi c'est faux (phrase courte).
 - S : 1 à 3 mots ou un nombre. Variantes seulement si vraiment différentes (22;twenty-two) : majuscules et articles sont déjà tolérés, les accents aussi sauf en français (où ils comptent).
 - Explication : une phrase courte et bienveillante qui rappelle la règle.
 - Image : ajoute img=emoji seulement aux questions qu'un objet ou un être concret illustre vraiment (img=🐘), jamais un emoji qui donne la réponse ; aucune image pour la grammaire ou la conjugaison.
-- Dessins prêts (préférés à un emoji, jamais un dessin qui donne la réponse) : img=labo:becher (tube fiole erlenmeyer becher eprouvette agitateur ballon cristallisoir montre spatule entonnoir verrepied), img=danger:corrosif (explosif inflammable comburant gaz corrosif toxique nocif sante environnement laser uv electrique), img=protection:gants (blouse gants lunettes masque lunettesuv), img=etat:liquide (solide liquide gaz), img=heure:3h45, img=nombre:4293876. Ces noms peuvent aussi être les propositions d'un Q : Q|Quel est le bécher ?|labo:becher|labo:ballon|labo:erlenmeyer|…
+- Dessins prêts (préférés à un emoji, jamais un dessin qui donne la réponse) : img=labo:becher (tube fiole erlenmeyer becher eprouvette agitateur ballon cristallisoir montre spatule entonnoir verrepied), img=danger:corrosif (explosif inflammable comburant gaz corrosif toxique nocif sante environnement laser uv electrique), img=protection:gants (blouse gants lunettes masque lunettesuv), img=etat:liquide (solide liquide gaz), img=heure:3h45, img=nombre:4293876. Ces noms peuvent aussi être les propositions d'un Q : Q|Quel est le bécher ?|labo:becher|labo:ballon|labo:erlenmeyer|exp=…
 - Géométrie : décris la figure, le moteur la dessine — fig=A(1,1) B(8,1) C(3,5); [AB]; (AC)=d; [BC); angle ABC 40°; droit ABC; cercle(A,3); poly ABC; [AB]=5 cm; code [AB] [AC]; grille (coordonnées de 0 à 12, y vers le haut). Ne montre jamais la mesure ou le nom demandé.
 - Schéma : jamais dessiné par toi. Sans « Quiz illustré » dans la demande, n'en mets aucun (ni F, ni Z, ni E). Avec « Quiz illustré », OBLIGATOIRE : prends la liste « Schémas prêts » de la demande, sinon ouvre https://leian.github.io/UNIVERSALQUIZ/illustrations/schemas.txt et garde seulement les schémas de la classe de l'élève (tous si la classe n'est pas donnée ou si aucun n'est pour elle) ; si le thème de la leçon ou de la photo correspond à l'un d'eux, ajoute 2 questions Z ou E (3 au plus) sur ce schéma, avec une ligne F|nom|bibli:ID juste avant, et seulement ses zones listées ; si aucun ne correspond ou si tu ne peux pas ouvrir la liste, aucun schéma.
 - « Exercices : … » dans la demande (langues, musique) : écouter → compréhension orale : dire= sur presque toutes les questions, Q « Que veut dire la phrase entendue ? » et S pour écrire ce qu'on entend ; dictée → surtout des S avec dire=, à écrire exactement comme entendu ; prononcer → jusqu'à 6 P (phrase à dire), le reste en Q ou S avec dire= ; vocabulaire → A (mot = traduction), S et Q de traduction, dire= sur un tiers des questions ; grammaire → G, X, S et Q, dire= sur un tiers des questions ; sons → surtout notes= avec / (sons à comparer : aigu ou grave, long ou court, fort ou doux) ; notes → notes= d'une note ou d'un intervalle, « Quelle note entends-tu ? » ; mélodie → surtout des K (courte mélodie à rejouer au clavier) ; portée → surtout des L (placer la note) et des Q sur la portée ; vocabulaire musical → Q, A et V sur les mots de la leçon.
@@ -88,11 +89,11 @@ Exemple :
 # Supports : Tom ; son âge ; Londres
 T|Le verbe BE|Conjugue to be|anglais|🇬🇧|🎩
 ## Formes contractées|✂️
-Q|He is = ?|He's|His|He'm|He is se contracte en He's.
+Q|He is = ?|He's|His|He'm|exp=He is se contracte en He's.
 V|We are se contracte en We're.|V|We are → We're.
 ## Conjugaison|🧩
 S|Complète avec be : They ___ happy.|are|Avec they, on emploie are.|indice=They = ils, elles
-Q|Que veut dire la phrase entendue ?|Es-tu content ?|Es-tu triste ?|Je suis content.|Are you happy? = Es-tu content ?|dire=Are you happy?
+Q|Que veut dire la phrase entendue ?|Es-tu content ?|Es-tu triste ?|Je suis content.|exp=Are you happy? = Es-tu content ?|dire=Are you happy?
 G|We [are] friends and she [is] my sister. (be)|we → are, she → is.
 A|Relie.|I am=I'm|you are=you're|he is=he's
 ## Vocabulaire|📖
@@ -100,6 +101,6 @@ D|happy|content
 D|sad|triste
 D|tired|fatigué
 D|hungry|affamé
-O|Remets la phrase dans l'ordre.|Are|you|ten|?
+O|Remets la phrase dans l'ordre.|Are|you|ten|?|exp=
 P|Répète.|I am happy.
 M|I am → I'm, you are → you're

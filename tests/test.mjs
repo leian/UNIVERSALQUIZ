@@ -41,6 +41,13 @@ if (spawnSync(process.execPath, ['--test', join(ICI, 'synchronisation-hors-ligne
 // T07 : fidélité de l'importation des exercices.
 if (spawnSync(process.execPath, ['--test', join(ICI, 'importation-stricte.test.mjs')], {stdio:'inherit'}).status !== 0) process.exit(1);
 
+// T07b : sécurité et limites des imports.
+if (spawnSync(process.execPath, ['--test', join(ICI, 'importation-securisee.test.mjs')], {stdio:'inherit'}).status !== 0) process.exit(1);
+
+// T07c : transformations explicites.
+if (spawnSync(process.execPath, ['--test', join(ICI, 'transformations-explicites.test.mjs')], {stdio:'inherit'}).status !== 0) process.exit(1);
+if (spawnSync(process.execPath, ['--test', join(ICI, 'relecture-explicite.test.mjs')], {stdio:'inherit'}).status !== 0) process.exit(1);
+
 // 0. console SoccaQuiz
 const invitations = spawnSync(process.execPath, [join(ICI, 'test-console.mjs')], { stdio: 'inherit' }).status;
 // 0 bis. SQKE : importateur strict des lots de connaissances (sans navigateur)
@@ -597,8 +604,8 @@ try {
     const cree = await ev(`(() => { const d = lireFormatLignes_(${JSON.stringify(il.t)}); return [d.questions.filter(q => q.svg).length, Object.keys(d.schemas).length]; })()`);
     ok(cree.r && cree.r[0] === 2 && cree.r[1] === 1, 'illustré : le serveur lit le schéma de la bibliothèque (Z + E) — ' + JSON.stringify(cree.r));
   }
-  const phrase = await ev(`(() => { const d = lireFormatLignes_('✅ Quiz prêt ! Touche Copier sur le bloc, puis reviens sur SoccaQuiz.\\n\\u0060\\u0060\\u0060\\nT|Titre|Accroche|maths|🔢|🧮\\nQ|2+2 ?|4|3|5|Deux plus deux.\\n\\u0060\\u0060\\u0060'); return d && d.titre + '/' + d.questions.length; })()`);
-  const apres = await ev(`(() => { const d = lireFormatLignes_('⏳ Je prépare ton quiz… Attends « ✅ Quiz prêt ! » sous le bloc avant de copier.\\n\\u0060\\u0060\\u0060\\nT|Titre|Accroche|maths|🔢|🧮\\nQ|2+2 ?|4|3|5|Deux plus deux.\\n\\u0060\\u0060\\u0060\\n✅ Quiz prêt ! Clique sur Copier en haut du bloc, puis sur « Coller et créer le quiz » dans SoccaQuiz.'); return d.titre + '/' + d.questions.length; })()`);
+  const phrase = await ev(`(() => { const d = lireFormatLignes_('✅ Quiz prêt ! Touche Copier sur le bloc, puis reviens sur SoccaQuiz.\\n\\u0060\\u0060\\u0060\\nT|Titre|Accroche|maths|🔢|🧮\\nQ|2+2 ?|4|3|5|exp=Deux plus deux.\\n\\u0060\\u0060\\u0060'); return d && d.titre + '/' + d.questions.length; })()`);
+  const apres = await ev(`(() => { const d = lireFormatLignes_('⏳ Je prépare ton quiz… Attends « ✅ Quiz prêt ! » sous le bloc avant de copier.\\n\\u0060\\u0060\\u0060\\nT|Titre|Accroche|maths|🔢|🧮\\nQ|2+2 ?|4|3|5|exp=Deux plus deux.\\n\\u0060\\u0060\\u0060\\n✅ Quiz prêt ! Clique sur Copier en haut du bloc, puis sur « Coller et créer le quiz » dans SoccaQuiz.'); return d.titre + '/' + d.questions.length; })()`);
   ok(apres.r === 'Titre/1', 'réponse de l\'IA : « ⏳ Je prépare… » avant le bloc et « ✅ Quiz prêt ! » après sont ignorés — ' + JSON.stringify(apres.r));
   ok(phrase.r === 'Titre/1', 'réponse de l\'IA : la phrase « ✅ Quiz prêt ! » avant le bloc est ignorée — ' + JSON.stringify(phrase.r));
   ok(msgs.complet.includes('✅ Quiz prêt !') && await page.locator('.bloc-ia .bloc-copier svg').count() === 1 && await page.locator('ol.ia-pas > li:not([hidden])').count() === 3 && await page.locator('#partage[hidden]').count() === 1 && await page.locator('main #coller-creer:visible').count() === 1 && await page.locator('#secours:not([open])').count() === 1,
@@ -685,11 +692,11 @@ try {
   await page.evaluate(() => { document.getElementById('secours').open = true; });
   await page.fill('#reponse', [
     'Voici le quiz :', '```', 'T|Le verbe BE|Conjugue to be|anglais|🇬🇧|⭐',
-    '## Formes contractées|✂️', 'Q|He is = ?|He\'s|His|He\'m|He is se contracte en He\'s.',
+    '## Formes contractées|✂️', 'Q|He is = ?|He\'s|His|He\'m|exp=He is se contracte en He\'s.',
     'V|We are se contracte en We\'re.|V|We are → We\'re.',
     '## Conjugaison', 'S|Complète : They ___ happy.|are|Avec they, on emploie are.|img=😄',
     'S|Quel organe pompe le sang ?|le cœur|C\'est le cœur.',
-    'Q|Que veut dire la phrase entendue ?|Es-tu content ?|Es-tu triste ?|Je suis content.|Explication.|dire=Are you happy?',
+    'Q|Que veut dire la phrase entendue ?|Es-tu content ?|Es-tu triste ?|Je suis content.|exp=Explication.|dire=Are you happy?',
     'V|Le son monte.|F|Il descend.|notes=G4 C4+E4 E4|portee',
     'Q|Question cassée|seule',
     'M|I am → I\'m', '```', 'Bonnes révisions !'].join('\n'));
@@ -710,11 +717,11 @@ try {
   await page.fill('#reponse', [
     '```', '# Sujet : le futur simple', '## Notions : terminaisons ; verbes en -yer', '# Supports : Léa ; Hugo',
     'T|Le futur|Conjugue|francais|🔮|🎪', '## Conjugaison|🧩',
-    'Q|Futur : je … (essuyer)|j\'essuierai|j\'essuierai ou j\'essuyerai|j\'essuirai|Le y devient i.',
-    'Q|Futur : tu … (jouer)|joueras|Joueras|jouras|On garde le e.',
-    'Q|Futur : nous … (chanter)|chanterons|chanterez|chanteront|-ons avec nous.',
-    'Q|Futur : nous … (chanter)|chanterons|chanterez|chanteront|-ons avec nous.',
-    'X|Écris le mot manquant.|Le nombre du bas est le *dénominateur*.|Le bas.',
+    'Q|Futur : je … (essuyer)|j\'essuierai|j\'essuierai ou j\'essuyerai|j\'essuirai|exp=Le y devient i.',
+    'Q|Futur : tu … (jouer)|joueras|Joueras|jouras|exp=On garde le e.',
+    'Q|Futur : nous … (chanter)|chanterons|chanterez|chanteront|exp=-ons avec nous.',
+    'Q|Futur : nous … (chanter)|chanterons|chanterez|chanteront|exp=-ons avec nous.',
+    'G|Le nombre du bas est le [dénominateur].|Le bas.',
     'X|Touche les verbes au futur.|Demain, je *chanterai* et tu *danseras*.|Deux verbes.',
     'V|Envoyer est irrégulier.|V|J\'enverrai.', 'S|Quel liquide se trouble avec le CO2 ?|eau de chaux|L\'eau de chaux.|indice=Son nom contient « chaux »', '```'].join('\n'));
   await page.locator('#creer').click();
@@ -725,11 +732,11 @@ try {
   const htmlCtrl = await page.content();
   ok(/6 questions/.test(ctrl) && !/Son nom contient/.test(htmlCtrl) && /ambigu/.test(ctrl) && /double/.test(ctrl) && !/"cat":"Notions/.test(htmlCtrl) && !/Sujet/.test(htmlCtrl)
      && /"opts":\["joueras","jouras"\]/.test(htmlCtrl) && /"type":"trous","texte":"Le nombre du bas est le \[dénominateur\]\."/.test(htmlCtrl) && /"type":"cliquer"/.test(htmlCtrl),
-    'contrôles : analyse ignorée, choix « A ou B » et question en double écartés, choix en double fusionnés, X à un seul mot à écrire → texte à trous, indice qui donne la réponse retiré');
+    'contrôles : analyse ignorée, choix « A ou B » et question en double écartés, choix en double fusionnés, texte à trous G explicite, indice qui donne la réponse retiré');
   // bouton unique « Coller et créer » : lit le presse-papiers
   await page.context().grantPermissions(['clipboard-read', 'clipboard-write'], { origin: BASE });
   await page.goto(BASE + '/exec?page=ajouter');
-  await page.evaluate(t => navigator.clipboard.writeText(t), 'T|Les volcans|Révise|sciences|🌋|🔥\n## Volcans\nQ|Que crache un volcan ?|De la lave|De l\'eau|Du sable|La lave.\nV|Un volcan peut dormir.|V|Oui.\nS|Comment appelle-t-on la roche fondue ?|la lave;magma|La lave.');
+  await page.evaluate(t => navigator.clipboard.writeText(t), 'T|Les volcans|Révise|sciences|🌋|🔥\n## Volcans\nQ|Que crache un volcan ?|De la lave|De l\'eau|Du sable|exp=La lave.\nV|Un volcan peut dormir.|V|Oui.\nS|Comment appelle-t-on la roche fondue ?|la lave;magma|La lave.');
   await page.locator('#coller-creer').click();
   await page.locator('#resultat .ok').waitFor({ timeout: 5000 });
   ok(/3 questions/.test(await page.locator('#resultat').innerText()), 'bouton « Coller et créer » : quiz créé en un geste');
@@ -773,7 +780,7 @@ try {
     'moteur : « le mot entendu » sans son devient « le mot français » ; avec dire=, la question ne change pas — ' + JSON.stringify(ecouteMoteur));
   // interactivité (29 nov. 2026) : banque de mots, rattrapage immédiat, jeu des paires
   const inter = await ev(`(function () {
-    const src = 'T|Interactif|x|francais|📖|🎪\\n## Accords|✏️\\nG|Les chats [sont] gris. (être)|Accord.\\nG|Nous [avons] faim. (avoir)|Accord.\\nG|Vous [êtes] là. (être)|Accord.\\n## Mots|📚\\nA|Relie.|chat=cat|chien=dog|poisson=fish|oiseau=bird\\nQ|Un ?|un|deux|trois|Un.\\nQ|Deux ?|deux|un|trois|Deux.\\nQ|Trois ?|trois|un|deux|Trois.';
+    const src = 'T|Interactif|x|francais|📖|🎪\\n## Accords|✏️\\nG|Les chats [sont] gris. (être)|Accord.\\nG|Nous [avons] faim. (avoir)|Accord.\\nG|Vous [êtes] là. (être)|Accord.\\n## Mots|📚\\nA|Relie.|chat=cat|chien=dog|poisson=fish|oiseau=bird\\nQ|Un ?|un|deux|trois|exp=Un.\\nQ|Deux ?|deux|un|trois|exp=Deux.\\nQ|Trois ?|trois|un|deux|exp=Trois.';
     return apiAjouterQuiz(src).page;
   })()`);
   await page.goto(BASE + '/exec?page=' + inter.r);
@@ -1056,8 +1063,8 @@ try {
     // contre-vérification à l'aveugle : Flash-Lite trouve la ligne 4 ambiguë
     if (/parmi les lettres propos/.test(r.request().postData() || '')) return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ candidates: [{ content: { parts: [{ text: '[4] ?\n[5] A\n[6] A' }] } }] }) });
     // relecture ciblée : seules les lignes douteuses reviennent, avec leur numéro
-    if (/Lignes à revoir/.test(r.request().postData() || '')) return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ candidates: [{ content: { parts: [{ text: '```\n[5] Q|Comment dit-on « je suis » en anglais ?|I am|I is|I are|Avec I : am.\n[2] T|piège\n```' }] } }] }) });
-    return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ candidates: [{ content: { parts: [{ text: '```\nT|Le verbe BE|Conjugue to be|anglais|🇬🇧|⭐\n## Conjugaison\nS|They ___ happy.|are|Avec they : are.\nQ|He is = ?|He\'s|His|He is → He\'s.\nQ|Quel verbe est mentionné dans la leçon ?|be|have|do|Le verbe be.\nV|I am = I\'m|V|Oui.\n```' }] } }] }) });
+    if (/Lignes à revoir/.test(r.request().postData() || '')) return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ candidates: [{ content: { parts: [{ text: '```\n[5] Q|Comment dit-on « je suis » en anglais ?|I am|I is|I are|exp=Avec I : am.\n[2] T|piège\n```' }] } }] }) });
+    return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ candidates: [{ content: { parts: [{ text: '```\nT|Le verbe BE|Conjugue to be|anglais|🇬🇧|⭐\n## Conjugaison\nS|They ___ happy.|are|Avec they : are.\nQ|He is = ?|He\'s|His|exp=He is → He\'s.\nQ|Quel verbe est mentionné dans la leçon ?|be|have|do|exp=Le verbe be.\nV|I am = I\'m|V|Oui.\n```' }] } }] }) });
   });
   await page.goto(BASE + '/exec?page=ajouter');
   ok(await page.locator('#g-sans-cle').isVisible() && !(await page.locator('#g-avec-cle').isVisible()), 'Gemini : sans clé, la procédure de création de clé est affichée');
@@ -1145,7 +1152,7 @@ try {
   await page.evaluate(() => { document.getElementById('secours').open = true; });
   await page.fill('#reponse', ['T|Huit types|Essai|autre|🧪|🏆', '## Tout',
     'G|Il [a] faim et [est;était] fatigué.|a / est.',
-    'O|Range du plus petit au plus grand.|1|5|12|40|On range les nombres du plus petit au plus grand.',
+    'O|Range du plus petit au plus grand.|1|5|12|40|exp=On range les nombres du plus petit au plus grand.',
     'A|Relie.|dog=chien|cat=chat|bird=oiseau',
     'C|Classe.|Noms: table;chat|Verbes: courir;lire',
     'X|Touche les verbes.|Le chat *dort* et *ronronne* au soleil.|dort, ronronne.',
@@ -1378,19 +1385,19 @@ try {
   ok(sec.r.proto === undefined && sec.r.m === 'object' && sec.r.rv === 'object', 'serveur : catégories « constructor », « toString » et clé « __proto__ » sans effet sur la maîtrise et les révisions');
   ok(sec.r.enfantDetails === false, 'serveur : le site de l\'enfant ne reçoit jamais le détail des réponses');
   const lf = await ev(`(function () {
-    const d = lireFormatLignes_('T|Verbes|x|francais|📖|🎪\\nQ|Infinitif de « il dit » ?|dire|faire|voir|Le verbe est dire.\\nQ|Contraire de grand ?|petit|haut|large\\nQ|2 + 2 ?|4|5|22|Deux plus deux font quatre, bien sûr.');
+    const d = lireFormatLignes_('T|Verbes|x|francais|📖|🎪\\nQ|Infinitif de « il dit » ?|dire|faire|voir|exp=Le verbe est dire.\\nQ|Contraire de grand ?|petit|haut|large|exp=\\nQ|2 + 2 ?|4|5|22|exp=Deux plus deux font quatre, bien sûr.');
     return d.questions.map(q => ({ a: q.a, n: q.opts.length, exp: q.exp }));
   })()`);
   ok(lf.r[0].a === 'dire' && lf.r[0].n === 3 && lf.r[1].n === 3 && lf.r[1].exp === '' && lf.r[2].n === 3 && /quatre/.test(lf.r[2].exp),
     'format en lignes : une bonne réponse « dire » reste une réponse ; sans explication, aucun mauvais choix n\'est perdu');
   const ecoute2 = await ev(`(function () {
-    const av = [], d = lireFormatLignes_('T|Words|x|anglais|🇬🇧|🎩\\nS|Traduis en anglais le mot entendu en français : « un chat ».|a cat|x\\nQ|Que veut dire la phrase entendue ?|Il aime|Elle aime|x\\nQ|Que veut dire la phrase entendue ?|Il aime les pois.|Elle aime les pois.|He = il.|dire=He likes peas.\\nQ|Quel organe sert à écouter ?|l\\'oreille|le nez|x');
+    const av = [], d = lireFormatLignes_('T|Words|x|anglais|🇬🇧|🎩\\nS|Traduis en anglais le mot entendu en français : « un chat ».|a cat|x\\nQ|Que veut dire la phrase entendue ?|Il aime|Elle aime|exp=x\\nQ|Que veut dire la phrase entendue ?|Il aime les pois.|Elle aime les pois.|exp=He = il.|dire=He likes peas.\\nQ|Quel organe sert à écouter ?|l\\'oreille|le nez|exp=x');
     return { q: d.questions.map((q, i) => normaliserQuestion_(q, i, av, d)).map(q => q && q.q), av: av.join(' ') };
   })()`);
   ok(JSON.stringify(ecoute2.r.q) === JSON.stringify(['Traduis en anglais le mot français : « un chat ».', null, 'Que veut dire la phrase entendue ?', 'Quel organe sert à écouter ?']) && /rien n'est à écouter/.test(ecoute2.r.av),
     'création : « entendu » sans dire= corrigé (mot écrit dans la question) ou écarté (rien à lire) ; « écouter » dans le sujet de la question laissé tel quel — ' + JSON.stringify(ecoute2.r));
   const lf2 = await ev(`(function () {
-    const av = [], d = lireFormatLignes_('Voici le quiz :\\nQ : une phrase de l\\'IA hors du bloc\\n\\u0060\\u0060\\u0060\\nT|Mesures|x|maths|📏|📐\\nQ|2 + 2 ?|4|5|Bien vu.\\nS|Rayon d\\'un cercle de diamètre 10 cm ?|r = 5 cm|La moitié.\\nS|Pesanteur sur Terre ?|g = 9,81 N/kg|x\\nQ|Diamètre ?|deux rayons|un rayon~Non : le rayon va du centre au bord.|trois rayons|Le diamètre vaut deux rayons.\\nA|Relie.|3×4=12|2+3=5=cinq|10÷2=5\\n\\u0060\\u0060\\u0060\\nUne autre phrase.');
+    const av = [], d = lireFormatLignes_('Voici le quiz :\\nQ : une phrase de l\\'IA hors du bloc\\n\\u0060\\u0060\\u0060\\nT|Mesures|x|maths|📏|📐\\nQ|2 + 2 ?|4|5|exp=Bien vu.\\nS|Rayon d\\'un cercle de diamètre 10 cm ?|r = 5 cm|La moitié.\\nS|Pesanteur sur Terre ?|g = 9,81 N/kg|x\\nQ|Diamètre ?|deux rayons|un rayon~Non : le rayon va du centre au bord.|trois rayons|exp=Le diamètre vaut deux rayons.\\nA|Relie.|3×4=12|2+3=5=cinq|10÷2=5\\n\\u0060\\u0060\\u0060\\nUne autre phrase.');
     const qs = d.questions.map((q, i) => normaliserQuestion_(q, i, av, d));
     const c = construireQuiz_(lignesDeQuiz_({ titre: 'Mesures', matiere: 'maths', questions: qs.filter(Boolean) }));
     return { n: qs.length, q0: qs[0], s1: qs[1].ans, s2: qs[2].ans, pq: qs[3].pq, opts: qs[3].opts, avert: d.avert.join(' '), retour: lignesDeQuiz_({ titre: 'M', questions: [qs[3]] }), html: /un rayon/.test(c.html) && /bord/.test(c.html) };
@@ -1409,7 +1416,7 @@ try {
     'N : nombre lu strictement (12abc, 2.5.8, 3/4 refusés ; 1 000, -3,5, 12 cm acceptés ; tolérance contrôlée) — ' + JSON.stringify(nstrict.r));
   // SQKE P0 (Q003, Q005) : même énoncé, même support, réponses incompatibles → les deux écartées ; autre son ou autres choix → gardées
   const contra = await ev(`(function () {
-    const c = construireQuiz_('T|Essai|x|sciences|🧪|🔬\\nQ|Quel organe produit l\\'insuline ?|le foie|le pancréas|le cœur|x\\nQ|Quel organe produit l\\'insuline ?|le pancréas|le foie|le rein|x\\nV|Le magma est de la roche fondue.|V|x\\nV|Le magma est de la roche fondue.|F|x\\nQ|Lequel est un mammifère ?|le chat|le merle|la truite|x\\nQ|Lequel est un mammifère ?|la baleine|le requin|le thon|x\\nQ|Quelle note entends-tu ?|do|ré|mi|x|notes=C4\\nQ|Quelle note entends-tu ?|ré|do|mi|x|notes=D4\\nN|Combien de pattes a une araignée ?|8|0|x\\nN|Combien de pattes a une araignée ?|6|0|x\\nS|Capitale de la France ?|Paris|x');
+    const c = construireQuiz_('T|Essai|x|sciences|🧪|🔬\\nQ|Quel organe produit l\\'insuline ?|le foie|le pancréas|le cœur|exp=x\\nQ|Quel organe produit l\\'insuline ?|le pancréas|le foie|le rein|exp=x\\nV|Le magma est de la roche fondue.|V|x\\nV|Le magma est de la roche fondue.|F|x\\nQ|Lequel est un mammifère ?|le chat|le merle|la truite|exp=x\\nQ|Lequel est un mammifère ?|la baleine|le requin|le thon|exp=x\\nQ|Quelle note entends-tu ?|do|ré|mi|exp=x|notes=C4\\nQ|Quelle note entends-tu ?|ré|do|mi|exp=x|notes=D4\\nN|Combien de pattes a une araignée ?|8|0|x\\nN|Combien de pattes a une araignée ?|6|0|x\\nS|Capitale de la France ?|Paris|x');
     return { nb: c.nb, jouables: c.jouables, av: (c.avert || []).filter(a => /réponse différente/.test(a)).length };
   })()`);
   ok(contra.r.nb === 5 && contra.r.jouables === 5 && contra.r.av === 6, 'création : même question avec deux réponses incompatibles (QCM, V/F, N) écartée ; autres choix ou autre son gardés ; questions jouables comptées — ' + JSON.stringify(contra.r));
@@ -1423,7 +1430,7 @@ try {
   ok(rel.r.titre === "L'eau" && rel.r.desc === 'CM1, niveau: facile // CE2' && /Lutèce/.test(rel.r.ans) && rel.r.exp === 'Bravo' && rel.r.unit === 'km' && rel.r.ou,
     'relecture : catalogue.js avec apostrophes lu sans être exécuté ; questions ratées des quiz faits à la main gardées dans les révisions (t, alts, accept, e, unit)');
   const ecoute = await ev(`(function () {
-    const d = lireFormatLignes_('T|Food|x|anglais|🥦|🍽️\\nQ|Que veut dire la phrase entendue ?|Qui aime les petits pois ?|Il aime les petits pois.|Tu aimes les petits pois ?|Who = qui.|dire=He likes peas.\\nQ|Que veut dire la phrase entendue ?|Il aime les petits pois.|Elle aime les petits pois.|Il n\\'aime pas les petits pois.|He = il.|dire=He likes peas.\\nQ|Que veut dire la phrase entendue ?|Aimes-tu les petits pois ?|Tu aimes les petits pois.|Il aime les petits pois.|Do you… ? = question.|dire=Do you like peas?\\nV|x|V|y');
+    const d = lireFormatLignes_('T|Food|x|anglais|🥦|🍽️\\nQ|Que veut dire la phrase entendue ?|Qui aime les petits pois ?|Il aime les petits pois.|Tu aimes les petits pois ?|exp=Who = qui.|dire=He likes peas.\\nQ|Que veut dire la phrase entendue ?|Il aime les petits pois.|Elle aime les petits pois.|Il n\\'aime pas les petits pois.|exp=He = il.|dire=He likes peas.\\nQ|Que veut dire la phrase entendue ?|Aimes-tu les petits pois ?|Tu aimes les petits pois.|Il aime les petits pois.|exp=Do you… ? = question.|dire=Do you like peas?\\nV|x|V|y');
     const av = [], qs = d.questions.map((q, i) => normaliserQuestion_(q, i, av, d)).filter(Boolean);
     return { n: qs.length, a: qs.map(q => q.a), avert: av.join(' ') };
   })()`);
@@ -1431,7 +1438,7 @@ try {
     'écoute : « He likes peas. » avec la bonne réponse « Qui aime les petits pois ? » écartée (phrase entendue et réponse de forme différente)');
   // quiz → texte en lignes → quiz : rien ne se perd (pour proposer un quiz à la bibliothèque)
   const aller = await ev(`(function () {
-    const src = 'T|Tout|Accroche|anglais|🎧|🦜|langue=en-US\\n## Mots|📚\\nQ|Chat ?|cat|dog|cow|bird|Cat = chat.|indice=Miaou\\nQ|Deux choix ?|yes|no\\nV|Dog = chien.|V|Oui.|dire=Dog\\nS|Chien ?|dog;a dog|Dog.\\n## Phrases|🧩\\nG|I [am;\\'m] happy.|Be.\\nO|Ordre.|I|am|ten\\nA|Relie.|cat=chat|dog=chien\\nC|Classe.|Animaux: cat;dog|Couleurs: red;blue\\nX|Touche les verbes.|I *run* and *jump* fast.|Verbes.\\nN|Racine de 2 ?|1,414|0,01|Environ.\\nP|Répète.|I am happy.\\nK|Rejoue.|C4 D4 E4\\nQ|Note ?|do|ré|mi|C4 = do.|notes=C4 E4+G4|portee\\nM|Point 1\\nM|Point <2>';
+    const src = 'T|Tout|Accroche|anglais|🎧|🦜|langue=en-US\\n## Mots|📚\\nQ|Chat ?|cat|dog|cow|bird|exp=Cat = chat.|indice=Miaou\\nQ|Deux choix ?|yes|no|exp=\\nV|Dog = chien.|V|Oui.|dire=Dog\\nS|Chien ?|dog;a dog|Dog.\\n## Phrases|🧩\\nG|I [am;\\'m] happy.|Be.\\nO|Ordre.|I|am|ten|exp=\\nA|Relie.|cat=chat|dog=chien\\nC|Classe.|Animaux: cat;dog|Couleurs: red;blue\\nX|Touche les verbes.|I *run* and *jump* fast.|Verbes.\\nN|Racine de 2 ?|1,414|0,01|Environ.\\nP|Répète.|I am happy.\\nK|Rejoue.|C4 D4 E4\\nQ|Note ?|do|ré|mi|exp=C4 = do.|notes=C4 E4+G4|portee\\nM|Point 1\\nM|Point <2>';
     const r = apiAjouterQuiz(src);
     const t = apiTexteQuiz(r.page + '.html');
     const norm = s => { const d = lireFormatLignes_(s), av = []; return { titre: d.titre, langue: d.langue, icones: d.icones, memo: d.memo, q: d.questions.map((q, i) => normaliserQuestion_(q, i, av, d)) }; };
@@ -1545,7 +1552,7 @@ try {
   {
     const espaceAvant = (await ev('CONFIG.espace')).r;
     await ev('CONFIG.espace = ""');
-    const src = JSON.stringify("T|Essai mode test|x|sciences|👂|🦻\nQ|Où se trouve le tympan ?|En 1950|En 1900|En 2000|x\nV|Le crâne protège le cerveau.|V|x\nQ|Combien de côtés a un carré ?|4|3|5|x");
+    const src = JSON.stringify("T|Essai mode test|x|sciences|👂|🦻\nQ|Où se trouve le tympan ?|En 1950|En 1900|En 2000|exp=x\nV|Le crâne protège le cerveau.|V|x\nQ|Combien de côtés a un carré ?|4|3|5|exp=x");
     const fam = await ev(`(() => { const r = apiAjouterQuiz(${src}); apiSupprimerQuiz(r.page + ".html"); return r; })()`);
     const tst = await ev(`(() => { const P = PropertiesService.getScriptProperties(), avant = P.getProperty("PROPRIO"); P.setProperty("PROPRIO", "soccaquiz.test@gmail.com");
       try { const r = apiAjouterQuiz(${src}); apiSupprimerQuiz(r.page + ".html"); return r; } finally { P.setProperty("PROPRIO", avant); } })()`);
@@ -1670,7 +1677,7 @@ try {
   {
     const avantD = (await ev('CONFIG.espace')).r;
     await ev('CONFIG.espace = ""');
-    const qd = await ev(`apiAjouterQuiz(${JSON.stringify("T|Le matériel de chimie|Reconnaître le matériel|sciences|🧪|⚗️\n## Matériel|🧪\nQ|Comment s'appelle ce matériel ?|Un bécher|Un ballon|Un erlenmeyer|C'est un bécher.|img=labo:becher\nQ|Lequel est le pictogramme « corrosif » ?|danger:corrosif|danger:toxique|danger:inflammable|Il ronge la peau.\nQ|Quelle heure indique l'horloge ?|3 h 45|4 h 15|9 h 20|Petite aiguille entre 3 et 4.|img=heure:3h45\nQ|Comment s'appelle ce pictogramme ?|Port des gants|Port de la blouse|Port du masque|Il protège les mains.|img=pirate:xx")})`);
+    const qd = await ev(`apiAjouterQuiz(${JSON.stringify("T|Le matériel de chimie|Reconnaître le matériel|sciences|🧪|⚗️\n## Matériel|🧪\nQ|Comment s'appelle ce matériel ?|Un bécher|Un ballon|Un erlenmeyer|exp=C'est un bécher.|img=labo:becher\nQ|Lequel est le pictogramme « corrosif » ?|danger:corrosif|danger:toxique|danger:inflammable|exp=Il ronge la peau.\nQ|Quelle heure indique l'horloge ?|3 h 45|4 h 15|9 h 20|exp=Petite aiguille entre 3 et 4.|img=heure:3h45\nQ|Comment s'appelle ce pictogramme ?|Port des gants|Port de la blouse|Port du masque|exp=Il protège les mains.|img=pirate:xx")})`);
     ok(qd.r && qd.r.ok && qd.r.nb === 4, 'dessins : quiz créé avec des noms de dessins — ' + JSON.stringify(qd.r && (qd.r.erreur || qd.r.avertissements)));
     await page.goto(BASE + '/exec?page=' + qd.r.page);
     await page.locator('.start-btn').click();
@@ -1693,7 +1700,7 @@ try {
   {
     const avantG = (await ev('CONFIG.espace')).r;
     await ev('CONFIG.espace = ""');
-    const qg = await ev(`apiAjouterQuiz(${JSON.stringify("T|Les angles|Vocabulaire|maths|📐|📏\n## Angles|📐\nQ|Quel est le sommet de l'angle marqué ?|A|B|C|Le sommet est le point commun aux deux côtés.|fig=A(1,1) B(8,1) C(3,5); [AB]; [AC); angle BAC\nQ|Comment nomme-t-on la droite tracée ?|(d)|[d]|d|Une droite se note entre parenthèses.|fig=A(1,2) B(7,4); (AB)=d\nQ|Quelle figure est dessinée ?|Un carré|Un triangle|Un cercle|Quatre côtés égaux et quatre angles droits.|fig=<script>alert(1)</script> A(1,1)")})`);
+    const qg = await ev(`apiAjouterQuiz(${JSON.stringify("T|Les angles|Vocabulaire|maths|📐|📏\n## Angles|📐\nQ|Quel est le sommet de l'angle marqué ?|A|B|C|exp=Le sommet est le point commun aux deux côtés.|fig=A(1,1) B(8,1) C(3,5); [AB]; [AC); angle BAC\nQ|Comment nomme-t-on la droite tracée ?|(d)|[d]|d|exp=Une droite se note entre parenthèses.|fig=A(1,2) B(7,4); (AB)=d\nQ|Quelle figure est dessinée ?|Un carré|Un triangle|Un cercle|exp=Quatre côtés égaux et quatre angles droits.|fig=<script>alert(1)</script> A(1,1)")})`);
     ok(qg.r && qg.r.ok && qg.r.nb === 3, 'géométrie : quiz avec figures décrites accepté — ' + JSON.stringify(qg.r && (qg.r.erreur || qg.r.avertissements)));
     const tg = (await ev(`apiTexteQuiz(${JSON.stringify(qg.r.page + '.html')})`)).r;
     ok(tg && /fig=A\(1,1\) B\(8,1\) C\(3,5\); \[AB\]; \[AC\); angle BAC/.test(tg.texte || '') && !/script/.test(tg.texte || ''), 'géométrie : figure relue en lignes ; figure avec des caractères interdits écartée');
@@ -1717,7 +1724,7 @@ try {
   {
     const avantM = (await ev('CONFIG.espace')).r;
     await ev('CONFIG.espace = ""');
-    const qm = await ev(`apiAjouterQuiz(${JSON.stringify("T|Lire et écouter|La portée et le son|musique|🎼|🎵\n## Portée|🎼\nL|Place la note sol sur la portée.|G4|Le sol est sur la 2e ligne.\nL|Place la note do aigu.|C5|Le do aigu est dans le 3e interligne.\n## Écoute|👂\nV|Le 2e son est plus aigu que le 1er.|V|notes=C4 / G4|Le sol est plus aigu que le do.\nQ|Quel son dure le plus longtemps ?|Le son 2|Le son 1|Ils durent pareil|Le 2e est tenu deux fois plus longtemps.|notes=E4 / E4*2\nQ|Quel son est le plus fort ?|Le son 1|Le son 2|Ils sont aussi forts|Le 1er est joué fort.|notes=A4^ / A4_")})`);
+    const qm = await ev(`apiAjouterQuiz(${JSON.stringify("T|Lire et écouter|La portée et le son|musique|🎼|🎵\n## Portée|🎼\nL|Place la note sol sur la portée.|G4|Le sol est sur la 2e ligne.\nL|Place la note do aigu.|C5|Le do aigu est dans le 3e interligne.\n## Écoute|👂\nV|Le 2e son est plus aigu que le 1er.|V|notes=C4 / G4|Le sol est plus aigu que le do.\nQ|Quel son dure le plus longtemps ?|Le son 2|Le son 1|Ils durent pareil|exp=Le 2e est tenu deux fois plus longtemps.|notes=E4 / E4*2\nQ|Quel son est le plus fort ?|Le son 1|Le son 2|Ils sont aussi forts|exp=Le 1er est joué fort.|notes=A4^ / A4_")})`);
     ok(qm.r && qm.r.ok && qm.r.nb === 5, 'musique : quiz avec L, sons à comparer, durées et nuances accepté — ' + JSON.stringify(qm.r && (qm.r.erreur || qm.r.avertissements)));
     const lignes = (await ev(`apiTexteQuiz(${JSON.stringify(qm.r.page + '.html')})`)).r;
     ok(lignes && /\nL\|Place la note sol sur la portée\.\|G4/.test(lignes.texte || '') && /notes=E4 \/ E4\*2/.test(lignes.texte || '') && /notes=A4\^ \/ A4_/.test(lignes.texte || ''), 'musique : relu en lignes sans rien perdre (L, /, *2, ^, _)');
@@ -1825,14 +1832,14 @@ try {
     ok(await page.locator(`#pour-qui input[data-parent="${P2}"]`).count() === 1 && /Hugo/.test(await page.locator('#pour-qui').innerText()), 'famille : « Ajouter aussi pour Hugo » sur la page de création');
     await page.locator(`#pour-qui input[data-parent="${P2}"]`).check();
     await page.locator('#secours').evaluate(d => { d.open = true; });
-    await page.fill('#reponse', 'T|Les fractions|Moitiés et tiers|maths|🍕|🍰\nQ|Combien font une moitié plus une moitié ?|1|2|3|Deux moitiés font un.\nQ|Quelle est la moitié de 10 ?|5|2|4|10 divisé par 2.\nQ|Quel est le tiers de 9 ?|3|6|1|9 divisé par 3.');
+    await page.fill('#reponse', 'T|Les fractions|Moitiés et tiers|maths|🍕|🍰\nQ|Combien font une moitié plus une moitié ?|1|2|3|exp=Deux moitiés font un.\nQ|Quelle est la moitié de 10 ?|5|2|4|exp=10 divisé par 2.\nQ|Quel est le tiers de 9 ?|3|6|1|exp=9 divisé par 3.');
     await page.locator('#creer').click();
     await page.locator('#resultat .ok, #resultat .ko').waitFor({ timeout: 10000 }).catch(() => {});
     const htmlHugo = (await ev('quizDuDossier(' + JSON.stringify(join(DRIVE, 'SoccaQuiz – Hugo')) + ')')).r.map(q => q.nom).filter(n => n.endsWith('.html'));
     ok(/Ajouté aussi pour Hugo/.test(await page.locator('#resultat').innerText()) && htmlHugo.filter(n => /fractions/i.test(n)).length === 1, 'famille : quiz créé pour les deux enfants — ' + htmlHugo.join(','));
     // partager après coup un quiz créé pour un seul enfant (onglet Quiz → « Partager ») ; pas de doublon
     {
-      const T = 'T|Les planètes|Essai|sciences|🪐|🌍\nQ|La plus grosse planète ?|Jupiter|Mars|Vénus|Jupiter.\nQ|La plus proche du Soleil ?|Mercure|Terre|Mars|Mercure.\nQ|La planète rouge ?|Mars|Vénus|Saturne|Mars.';
+      const T = 'T|Les planètes|Essai|sciences|🪐|🌍\nQ|La plus grosse planète ?|Jupiter|Mars|Vénus|exp=Jupiter.\nQ|La plus proche du Soleil ?|Mercure|Terre|Mars|exp=Mercure.\nQ|La planète rouge ?|Mars|Vénus|Saturne|exp=Mars.';
       const part = (await ev(`(() => { const r = apiAjouterQuiz(${JSON.stringify(T)}, []); const f = r.page + ".html"; return [r.ok, apiPartagerQuiz(f, ["${P2}"]), apiPartagerQuiz(f, ["${P2}"]), apiPartagerQuiz(f, []).erreur, apiPartagerQuiz("quiz_inconnu.html", ["${P2}"]).erreur, apiPartagerQuiz(f, ["https://ailleurs.test/x"]).faits.length]; })()`)).r;
       const chezHugo = (await ev('quizDuDossier(' + JSON.stringify(join(DRIVE, 'SoccaQuiz – Hugo')) + ')')).r.map(q => q.nom).filter(n => /planetes/i.test(n));
       ok(part[0] && part[1].ok && JSON.stringify(part[1].faits) === '["Hugo"]' && JSON.stringify(part[2].deja) === '["Hugo"]' && !part[2].faits.length && !!part[3] && !!part[4] && part[5] === 0 && chezHugo.length === 1,
@@ -1844,7 +1851,7 @@ try {
     const nLana = (await ev('quizDuDossier(' + JSON.stringify(join(DRIVE, 'SoccaQuiz')) + ').length')).r;
     await page.goto(BASE + '/exec?e=' + H + '&page=ajouter');
     await page.locator('#secours').evaluate(d => { d.open = true; });
-    await page.fill('#reponse', 'T|Les volcans de Hugo|Essai|sciences|🌋|🌋\nQ|Un volcan crache ?|de la lave|de l\'eau|du sable|Lave.\nQ|Le cratère est ?|en haut|en bas|à côté|En haut.\nQ|L\'Etna est en ?|Italie|France|Espagne|Sicile.');
+    await page.fill('#reponse', 'T|Les volcans de Hugo|Essai|sciences|🌋|🌋\nQ|Un volcan crache ?|de la lave|de l\'eau|du sable|exp=Lave.\nQ|Le cratère est ?|en haut|en bas|à côté|exp=En haut.\nQ|L\'Etna est en ?|Italie|France|Espagne|exp=Sicile.');
     await page.locator('#creer').click();
     await page.locator('#resultat .ok, #resultat .ko').waitFor({ timeout: 10000 }).catch(() => {});
     const apres = (await ev(`[quizDuDossier(${JSON.stringify(join(DRIVE, 'SoccaQuiz – Hugo'))}).map(q => q.nom).join(), quizDuDossier(${JSON.stringify(join(DRIVE, 'SoccaQuiz'))}).length]`)).r;
@@ -1861,7 +1868,7 @@ try {
     await page.goto(BASE + '/exec?page=ajouter');
     ok(/Classe : CM2/.test(await page.locator('#classe-info').innerText()) && !(await page.locator('#classe').isVisible()) && await page.locator('#classe').inputValue() === 'CM2', 'page Ajouter : classe reprise des Réglages, plus de champ à remplir');
     await ev(`apiClasse({ classe: ${JSON.stringify(classeAvant)} })`);
-    const intrus = await ev(`apiAjouterQuiz("T|Essai|x|autre|⭐|⭐\\nQ|Un ?|a|b|c|d\\nQ|Deux ?|a|b|c|d\\nQ|Trois ?|a|b|c|d", ["https://script.google.com/macros/s/INCONNU/exec"]).aussi.length`);
+    const intrus = await ev(`apiAjouterQuiz("T|Essai|x|autre|⭐|⭐\\nQ|Un ?|a|b|c|exp=d\\nQ|Deux ?|a|b|c|exp=d\\nQ|Trois ?|a|b|c|exp=d", ["https://script.google.com/macros/s/INCONNU/exec"]).aussi.length`);
     ok(intrus.r === 0, 'famille : un enfant qui n\'est pas dans la famille est refusé');
     // deux parents : invitation par lien (clé d'appareil, sans compte Google), autre parent, inconnu
     const urlEnfantAvant = (await ev('CONFIG.urlEnfant')).r;

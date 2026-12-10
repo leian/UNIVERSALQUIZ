@@ -89,7 +89,7 @@ test('SQ-QUI-001 · rejette le texte libre et un quiz trop court', async ({ page
   await ouvrirImport(page, famille);
   for (const [texte, message] of [
     ['Voici une leçon sans question à importer.', /ne trouve pas le quiz dans ce texte/i],
-    [[entete, lignes[0]].join('\n'), /1 question\(s\) valable/],
+    [[entete, lignes[0]].join('\n'), /1 question\(s\) différente\(s\) jouable\(s\)/],
   ]) {
     await importer(page, texte);
     await expect(cadre(page).locator('#resultat .ko')).toContainText(message);
@@ -338,7 +338,7 @@ test('QCM, vrai/faux et réponse numérique avec tolérance dans la même partie
   await ouvrirImport(page, famille);
   await importer(page, [
     `T|${titreMixte}|Réviser les formes et les nombres|maths|🔷|⭐`,
-    `Q|${qcm}|Carré|Losange|Trapèze|Le carré possède quatre côtés égaux et quatre angles droits.`,
+    `Q|${qcm}|Carré|Losange|Trapèze|exp=Le carré possède quatre côtés égaux et quatre angles droits.`,
     `N|${nombre}|1,414|0,01|La racine carrée de deux vaut environ 1,414.`,
     `V|${vraiFaux}|V|Un triangle a bien trois sommets.|`,
   ].join('\n'));
@@ -415,7 +415,7 @@ test('Texte à trous, mots à toucher et remise en ordre avec corrections', asyn
     `T|${titreInteractif}|Réviser la grammaire|francais|📘|⭐`,
     'G|Hier, il [jouait] et il [chantait;fredonnait].|Les deux verbes sont à l’imparfait.',
     `X|${mots}|Le chat *dort* et le chien *aboie*.|Dort et aboie sont les verbes conjugués.`,
-    `O|${ordre}|Les enfants|jouent|dans la cour.`,
+    `O|${ordre}|Les enfants|jouent|dans la cour.|exp=`,
   ];
   await ouvrirImport(page, famille);
   await importer(page, textes.join('\n'));
@@ -1153,9 +1153,9 @@ test('Niveaux Facile, Moyen et Costaud et choix recalculé en rejouant', async (
   await ouvrirImport(page, famille);
   await importer(page, [
     `T|${nom}|Les animaux|sciences|🐾|⭐`,
-    'Q|Quel animal miaule ?|Le chat|Le chien|Le cheval|Le mouton|Le chat miaule.',
-    'Q|Quel animal aboie ?|Le chien|Le chat|Le cheval|Le mouton|Le chien aboie.',
-    'Q|Quel animal hennit ?|Le cheval|Le chat|Le chien|Le mouton|Le cheval hennit.',
+    'Q|Quel animal miaule ?|Le chat|Le chien|Le cheval|Le mouton|exp=Le chat miaule.',
+    'Q|Quel animal aboie ?|Le chien|Le chat|Le cheval|Le mouton|exp=Le chien aboie.',
+    'Q|Quel animal hennit ?|Le cheval|Le chat|Le chien|Le mouton|exp=Le cheval hennit.',
   ].join('\n'));
   await expect(cadre(page).locator('#resultat .ok')).toContainText('3 questions');
   await page.goto(famille.enfant);
@@ -1387,7 +1387,7 @@ test('Créer sans Gemini : coller Q, G, A et R, jouer et renouveler l’addition
   await ouvrirImport(page, famille);
   await importer(page, [
     `T|${nom}|Quiz mixte|francais|📘|⭐`,
-    `Q|${qcm}|Le chat|Le chien|Le cheval|Le chat miaule.`,
+    `Q|${qcm}|Le chat|Le chien|Le cheval|exp=Le chat miaule.`,
     'G|Hier, il [jouait] dans la cour.|Le verbe est à l’imparfait.',
     `A|${associer}|haut=bas|jour=nuit`,
     'R|addition|100-999|1',

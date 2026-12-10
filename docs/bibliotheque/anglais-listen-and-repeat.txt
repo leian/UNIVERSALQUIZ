@@ -1,12 +1,12 @@
 T|Listen and repeat|Écoute puis répète|anglais|🎧|🦜
 ## Se présenter|👋
 P|Écoute, puis répète.|Hello, my name is Lana.
-Q|Que veut dire la phrase entendue ?|J'ai dix ans.|J'ai deux ans.|Tu as dix ans.|I am ten years old = J'ai dix ans.|dire=I am ten years old.
+Q|Que veut dire la phrase entendue ?|J'ai dix ans.|J'ai deux ans.|Tu as dix ans.|exp=I am ten years old = J'ai dix ans.|dire=I am ten years old.
 ## Poser une question|❓
-Q|Que veut dire la phrase entendue ?|D'où viens-tu ?|Où vas-tu ?|Je viens de France.|Where are you from? = D'où viens-tu ?|dire=Where are you from?
+Q|Que veut dire la phrase entendue ?|D'où viens-tu ?|Où vas-tu ?|Je viens de France.|exp=Where are you from? = D'où viens-tu ?|dire=Where are you from?
 ## Les goûts|❤️
 S|Écoute et écris le mot qui manque : I like ___ .|cats|On entend « I like cats » : j'aime les chats.|dire=I like cats.
-O|Écoute, puis remets la phrase dans l'ordre.|I|don't|like|milk|dire=I don't like milk.
+O|Écoute, puis remets la phrase dans l'ordre.|I|don't|like|milk|exp=|dire=I don't like milk.
 ## À l'école|🏫
 V|« Sit down, please » veut dire « Assieds-toi, s'il te plaît ».|V|Sit down = s'asseoir.|dire=Sit down, please.
 M|Écoute d'abord la phrase en entier, puis répète-la lentement.

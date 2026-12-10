@@ -1244,7 +1244,7 @@ function apiRemplacerQuiz(nom, texte, o) {
   nom = String(nom || '').split('/').pop();
   if (!/\.html?$/i.test(nom) || nom.length > 200) return { erreur: 'Quiz invalide.' };
   texte = String(texte || '').trim();
-  if (texte.length < 20 || texte.length > 300000) return { erreur: 'Texte du quiz vide ou trop long.' };
+  if (texte.length < 20 || texte.length > 900000) return { erreur: 'Texte du quiz vide ou trop long.' };
   const f = trouverFichier_(installer_().dossier, nom);
   if (!f) return { erreur: 'Ce quiz n\'existe plus.' };
   const ancien = configQuiz_(f.getBlob().getDataAsString('UTF-8'));
@@ -1256,7 +1256,9 @@ function apiRemplacerQuiz(nom, texte, o) {
   if (q.erreur) return q;
   try { f.setContent(q.html); } catch (e) { return { erreur: 'Modification refusée par Google Drive : seul le parent qui a créé ce quiz peut le corriger.' }; }
   viderCatalogue_();
-  return { ok: true, titre: q.titre, nb: q.nb, jouables: q.jouables, avertissements: q.avert };
+  const r = { ok: true, titre: q.titre, nb: q.nb, jouables: q.jouables, avertissements: q.avert, sqlq: q.sqlq };
+  if (compteTest_()) r.sqlqTest = sqlqPourTest_(q.sqlq);
+  return r;
 }
 function configQuiz_(html) {
   const i = html.lastIndexOf('MoteurQuiz.lancer('), fin = html.lastIndexOf(');');
@@ -1365,12 +1367,12 @@ function lignesDeQuiz_(c) {
     switch (q.type) {
       case 'qcm': {
         const opts = [q.a].concat((q.opts || []).filter(o => o !== q.a)).map(o => f(o) + (o !== q.a && q.pq && q.pq[o] ? '~' + f(q.pq[o]) : ''));
-        l = ['Q', f(q.q)].concat(opts, [exp || (opts.length >= 3 ? 'La bonne réponse est : ' + opts[0] + '.' : '')]); break;
+        l = ['Q', f(q.q)].concat(opts, ['exp=' + exp]); break;
       }
       case 'vf': l = ['V', f(q.q), q.a ? 'V' : 'F', exp]; break;
       case 'input': l = ['S', f(q.q), (q.ans || []).map(f).join(';'), exp]; break;
       case 'trous': l = ['G', f(q.texte), exp]; break;
-      case 'ordre': l = ['O', f(q.q)].concat((q.items || []).map(f)); break;
+      case 'ordre': l = ['O', f(q.q)].concat((q.items || []).map(f), ['exp=' + exp]); break;
       case 'paires': l = ['A', f(q.q)].concat((q.paires || []).map(p => f(p[0]).replace(/=/g, '-') + '=' + f(p[1]).replace(/=/g, '-'))); break;
       case 'classer': l = ['C', f(q.q)].concat((q.groupes || []).map(g => f(g.nom).replace(/:/g, ' ') + ': ' + (g.items || []).map(x => f(x).replace(/;/g, ',')).join(';'))); break;
       case 'cliquer': l = ['X', f(q.q), f(q.texte), exp]; break;
@@ -1767,6 +1769,8 @@ function normaliserQuestion_(q, i, avert, d, souple) {   // souple : question ra
   d = d || {};
   const txt = (v, n) => String(v == null ? '' : v).replace(/<\/?script[^>]*>/gi, '').trim().slice(0, n);
   if (!q || typeof q !== 'object') return null;
+  const limite = !souple && limitesImport_(q);
+  if (limite) { avert.push('Question ' + (i + 1) + ' ignorée (' + limite + ').'); return null; }
   const type = String(q.type || 'qcm').toLowerCase();
   const base = { cat: txt(q.cat || q.categorie, 60) || 'Questions', q: txt(q.q || q.question, 500), exp: txt(q.exp || q.explication, 500) };
   if (!base.q && type !== 'trous') return null;
@@ -1868,11 +1872,8 @@ function normaliserQuestion_(q, i, avert, d, souple) {   // souple : question ra
   } else if (type === 'cliquer') {
     const texte = txt(q.texte, 600);
     if (!/\*[^*]+\*/.test(texte)) { avert.push('Question ' + (i + 1) + ' ignorée (aucun *mot* à toucher).'); return null; }
-    // tous les mots entre *étoiles* : c'est une phrase à reconstituer, jouée en « remettre dans l'ordre »
-    const mots = texte.match(/\*[^*]+\*|[^\s*]+/g) || [];
-    // un seul mot étoilé avec « écris / complète » : c'est un mot à trouver, joué en texte à trous (sinon la réponse serait affichée)
-    if ((texte.match(/\*[^*]+\*/g) || []).length === 1 && /[ée]cri|compl[eè]t|manqu|trouve/i.test(base.q)) { return Object.assign(base, { type: 'trous', texte: texte.replace(/\*([^*]+)\*/, '[$1]') }); }
-    if (mots.length >= 2 && mots.length <= 8 && mots.every(m => /^\*.+\*$/.test(m))) { return Object.assign(base, { type: 'ordre', items: mots.map(m => m.slice(1, -1).trim()) }); }
+    const erreurX = erreurCliquerImport_(base.q, texte);
+    if (!souple && erreurX) { avert.push('Question ' + (i + 1) + ' ignorée (' + erreurX + ').'); return null; }
     return Object.assign(base, { type: 'cliquer', texte });
   } else if (type === 'nombre') {
     const na = nombreStrict_(q.a), nt = q.tol == null || q.tol === '' ? { v: 0, u: '' } : nombreStrict_(q.tol);
@@ -1902,24 +1903,37 @@ function normaliserQuestion_(q, i, avert, d, souple) {   // souple : question ra
   return null;
 }
 
+/*T07B-DEBUT*/
+function htmlCompletImport_(texte) {
+  return /(?:<!DOCTYPE\s+html\b|<html(?:\s|>))/i.test(String(texte).trim());
+}
+function blocsQuizImport_(texte) {
+  return Array.from(String(texte).matchAll(/\x60\x60\x60[^\n]*\n([\s\S]*?)\x60\x60\x60/g)).map(m => m[1])
+    .filter(b => /^\s*(?:[-*•]\s+|\d+[.)]\s+)?[TQVSGOACXNPKLZEDR]\s*\|/im.test(b));
+}
+function nombreJouablesImport_(questions) {
+  return new Set(questions.map((q,k) => q.g ? 'g:' + q.g : 'q:' + k)).size;
+}
+function limitesImport_(q) {
+  // Refuser plutôt que tronquer silencieusement les structures pédagogiques.
+  const type = String(q.type || '').toLowerCase();
+  if (type === 'ordre' && Array.isArray(q.items) && q.items.length > 8) return 'plus de 8 éléments à ranger';
+  if (type === 'paires' && Array.isArray(q.paires) && q.paires.length > 6) return 'plus de 6 paires';
+  if (type === 'classer' && Array.isArray(q.groupes) && (q.groupes.length > 4 || q.groupes.some(g => g && Array.isArray(g.items) && g.items.length > 6))) return 'plus de 4 catégories ou de 6 éléments par catégorie';
+  if (type === 'legende' && Array.isArray(q.legendes) && q.legendes.length > 8) return 'plus de 8 légendes';
+  if (type === 'clavier' && Array.isArray(q.notes) && q.notes.length > 8) return 'plus de 8 notes';
+  return '';
+}
+/*T07B-FIN*/
 function apiAjouterQuiz(texte, aussi, source, biblioV) {
   if (interdit_()) return refusEnfant_();
   texte = String(texte || '').trim();
   if (texte.length < 20) return { erreur: "Colle d'abord la réponse de l'IA dans le cadre." };
   if (texte.length > 900000) return { erreur: 'Texte trop long.' };
-  const inst = installer_();
-
-  // cas 1 : un fichier .html complet (ancienne méthode)
-  if (/MoteurQuiz\.lancer\s*\(/.test(texte) && /<html|<!DOCTYPE/i.test(texte)) {
-    const meta = lireMeta_(texte, 'quiz.html', new Date());
-    const nom = nomLibre_(inst.dossier, meta.titre);
-    inst.dossier.createFile(nom + '.html', texte, MimeType.HTML);
-    viderCatalogue_();
-    return { ok: true, page: nom, titre: meta.titre, nb: null, avertissements: [], aussi: copierAussi_(aussi, meta.titre, texte) };
-  }
-
+  // Ne plus enregistrer de code HTML fourni par un import. Les quiz existants restent inchangés.
   const q = construireQuiz_(texte, source, biblioV);
   if (q.erreur) return q;
+  const inst = installer_();
   const { html, titre, nb, jouables, avert, sqlq } = q;
   const nom = nomLibre_(inst.dossier, titre);
   inst.dossier.createFile(nom + '.html', html, MimeType.HTML);
@@ -1944,6 +1958,8 @@ function sqlqPourTest_(sqlq) {
 /* texte d'un quiz (format en lignes ou JSON) → page du quiz, avec tous les contrôles de la création ;
    source : identifiant de la bibliothèque, biblioV : sa version (pour proposer les mises à jour) */
 function construireQuiz_(texte, source, biblioV) {
+  if (htmlCompletImport_(texte)) return { erreur: 'Import HTML non autorisé. Demande à l’IA le quiz au format SoccaQuiz en lignes ou JSON.' };
+  if (blocsQuizImport_(texte).length > 1) return { erreur: 'Plusieurs blocs de quiz détectés. Colle un seul bloc complet pour ne perdre aucune question.' };
   // cas 2 : le format en lignes du message pour l'IA (Q|…, V|…, S|…) — le plus économe en tokens
   // cas 3 : l'ancien format JSON, toujours accepté
   let d = lireFormatLignes_(texte);
@@ -1967,7 +1983,8 @@ function construireQuiz_(texte, source, biblioV) {
     dejaVues.add(k); return true;
   });
   questions.length = 0; contradictions_(gardees, avert).forEach(q => questions.push(q));
-  if (questions.length < 3) return { erreur: "Je n'ai trouvé que " + questions.length + " question(s) valable(s). Redemande le quiz à l'IA." };
+  const jouables = nombreJouablesImport_(questions);
+  if (jouables < 3) return { erreur: "Je n'ai trouvé que " + jouables + " question(s) différente(s) jouable(s). Redemande le quiz à l'IA." };
 
   const titre = txt(d.titre || d.title, 100) || 'Quiz';
   let matiere = String(d.matiere || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z]/g, '');
@@ -1991,7 +2008,6 @@ function construireQuiz_(texte, source, biblioV) {
     biblioV: /^[a-z0-9-]{1,80}$/.test(String(source || '')) && /^\d{1,6}$/.test(String(biblioV || '')) ? String(biblioV) : ''
   });
   // questions vraiment différentes par partie : celles d'un même fait (ligne D, même g) ne comptent qu'une fois
-  const jouables = new Set(questions.map((q, k) => q.g || 'q' + k)).size;
   // SQLQ : observation seulement (rien n'est refusé ni réécrit) ; une panne de SQLQ ne gêne jamais la création
   let sqlq = null; try { sqlq = sqlqObserver_(questions, { matiere, declaree: String(d.matiere || '') }); } catch (e) { sqlq = { erreur: String(e && e.message || e).slice(0, 120) }; }
   if (sqlq && sqlq.constats) sqlq.constats.forEach(c => { c.q = String(questions[c.i] && questions[c.i].q || '').slice(0, 120); });
@@ -2207,13 +2223,26 @@ function emoji_(v) {
   return s && /\p{Extended_Pictographic}|\p{Regional_Indicator}/u.test(s) && !/[\p{L}\p{N}<>"'&|]/u.test(s.replace(/[\u{1F1E6}-\u{1F1FF}]/gu, '')) ? s : '';
 }
 
+/*T07C-DEBUT*/
+function intentionOrdreImport_(q) {
+  return /\b(?:reconstitue|reconstituer|recompose|recomposer|remets|remettre|range|ranger|ordonne|ordonner)\b/i.test(String(q || '')) && /\b(?:ordre|phrase|mots)\b/i.test(String(q || ''));
+}
+function formatExpliciteImport_(extra) {
+  return Object.prototype.hasOwnProperty.call(extra, 'exp');
+}
+function erreurCliquerImport_(q, texte) {
+  if (intentionOrdreImport_(q) || /\b(?:ecris|ecrivez|complete|completer)\b/i.test(String(q).normalize('NFD').replace(/[\u0300-\u036f]/g, ''))) return 'consigne X incompatible : utilise O ou G';
+  const mots = String(texte).replace(/\*[^*]+\*/g, ' ').match(/[\p{L}\p{N}]+/gu) || [];
+  if (mots.length < 2) return 'X : au moins deux mots non sélectionnables sont nécessaires';
+  return '';
+}
+/*T07C-FIN*/
 function lireFormatLignes_(texte) {
   const d = { questions: [], memo: [], icones: {}, schemas: {}, faits: [], gens: [], avert: [] };
   let cat = '', vu = false;
   // réponse avec un bloc de code : seul le dernier bloc qui contient le quiz est lu (une phrase de l'IA autour,
   // « Q : … », ne devient pas une question)
-  const blocs = Array.from(String(texte).matchAll(/```[^\n]*\n([\s\S]*?)```/g)).map(m => m[1]).reverse();
-  const bloc = blocs.find(b => /^\s*[TQVSGOACXNPKLZEDR]\s*\|/im.test(b));
+  const bloc = blocsQuizImport_(texte)[0];
   if (bloc) texte = bloc;
   // un schéma SVG écrit sur plusieurs lignes par l'IA est remis sur une seule
   String(texte).replace(/<svg[\s\S]*?<\/svg>/gi, m => m.replace(/\s*\r?\n\s*/g, ' ')).split(/\r?\n/).forEach(brute => {
@@ -2240,7 +2269,7 @@ function lireFormatLignes_(texte) {
     // seul « portee » peut être écrit seul, et seulement après la question et sa réponse
     champs.forEach(c => {
       // g= et r= seulement avec leurs seules valeurs possibles : « r = 5 cm » ou « g = 9,81 N/kg » restent des réponses
-      const k = c.match(/^(dire|notes|portee|portée|indice|langue|img|fig|sch|rg)\s*=\s*(.+)$/i) || c.match(/^(g)\s*=\s*(f\d{1,3})$/i) || c.match(/^(r)\s*=\s*(1)$/i);
+      const k = c.match(/^(exp)\s*=\s*(.*)$/i) || c.match(/^(dire|notes|portee|portée|indice|langue|img|fig|sch|rg)\s*=\s*(.+)$/i) || c.match(/^(g)\s*=\s*(f\d{1,3})$/i) || c.match(/^(r)\s*=\s*(1)$/i);
       if (k) extra[k[1].toLowerCase().replace('é', 'e')] = k[2].trim();
       else if (/^port[eé]e$/i.test(c) && pos.length >= 3) extra.portee = true;
       else pos.push(c);
@@ -2254,14 +2283,12 @@ function lireFormatLignes_(texte) {
     }
     if (sorte === 'M') { if (pos.join(' | ')) d.memo.push(pos.join(' | ')); return; }
     const q = { cat, q: pos[0] };
+    const expExplicit = formatExpliciteImport_(extra);
+    if ((sorte === 'Q' || sorte === 'O') && !expExplicit) { d.avert.push('Question ' + sorte + ' ignorée : champ exp= obligatoire.'); vu = true; return; }
     if (sorte === 'G') {                       // G|texte avec [mot] ou [mot;variante]|explication
       Object.assign(q, { type: 'trous', q: 'Complète.', texte: pos[0], exp: pos[1] || '' });
     } else if (sorte === 'O') {                // O|consigne|élément 1|élément 2|… (dans le bon ordre)
-      // explication recopiée par l'IA comme dernier élément : on la remet à sa place
-      let items = pos.slice(1);
-      const n = s => String(s).trim().split(/\s+/).length, der = items[items.length - 1] || '';
-      if (items.length >= 3 && n(der) >= 5 && /[.!]$/.test(der.trim()) && items.slice(0, -1).every(a => n(a) * 2 < n(der))) { q.exp = der; items = items.slice(0, -1); }
-      Object.assign(q, { type: 'ordre', items });
+      Object.assign(q, { type: 'ordre', items: pos.slice(1) });
     } else if (sorte === 'A') {                // A|consigne|gauche=droite|…
       pos.slice(1).filter(x => x.split('=').length > 2).forEach(x => d.avert.push('Paire ignorée (plusieurs « = ») : « ' + x.slice(0, 60) + ' ».'));
       Object.assign(q, { type: 'paires', paires: pos.slice(1).map(x => x.split('=')).filter(x => x.length === 2).map(x => [x[0].trim(), x[1].trim()]) });
@@ -2286,11 +2313,6 @@ function lireFormatLignes_(texte) {
       // « faux~pourquoi » : explication propre à ce mauvais choix, montrée à l'enfant qui l'a choisi
       const brut = pos.slice(1), pourquoi = [];
       const reste = brut.map((x, i) => { const k = x.indexOf('~'); if (k > 0 && x.slice(k + 1).trim().length >= 3) { pourquoi[i] = x.slice(k + 1).trim(); return x.slice(0, k).trim(); } return x; });
-      // dernier champ = explication s'il y a au moins 3 choix derrière la question, s'il ressemble à une phrase,
-      // ou s'il est seul à finir par un point (« Q|2+2 ?|4|5|Bien vu. ») ; sinon « Q|q|bonne|faux|faux » perdrait un mauvais choix
-      const mots = t => String(t).trim().split(/\s+/).length, der = reste[reste.length - 1] || '', fin = t => /[.!]$/.test(String(t).trim());
-      const estExp = reste.length >= 4 || (reste.length === 3 && !pourquoi[2] && ((mots(der) >= 4 && mots(der) > 1.5 * Math.max(mots(reste[0]), mots(reste[1]))) || (fin(der) && !fin(reste[0]) && !fin(reste[1]))));
-      q.exp = estExp ? (reste.pop(), brut[reste.length]) : '';
       const pq = {};
       reste.forEach((o, i) => { if (i > 0 && pourquoi[i]) pq[o] = pourquoi[i]; });
       if (Object.keys(pq).length) q.pq = pq;
@@ -2300,6 +2322,7 @@ function lireFormatLignes_(texte) {
     } else {
       Object.assign(q, { type: 'saisie', ans: String(pos[1] || '').split(';').map(s => s.trim()).filter(Boolean), exp: pos[2] || '' });
     }
+    if (expExplicit) q.exp = extra.exp;
     if (typeof extra.dire === 'string') q.dire = extra.dire;
     if (typeof extra.img === 'string') q.img = extra.img;
     if (typeof extra.fig === 'string') q.fig = extra.fig;

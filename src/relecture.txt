@@ -10,7 +10,7 @@ Une bonne ligne :
 2. se comprend sans la leçon (jamais « dans le document », « mentionné », « d'après le texte ») et dit sous quelle forme répondre ;
 3. a une seule bonne réponse, qui ne se lit ni dans la question, ni dans le titre, ni dans le nom de la chose (pas « Quelle spécialité porte le nom d'une salade ? » salade niçoise), ne se devine pas par ressemblance en traduction (salada → salade) et n'est ni la plus longue ni la seule plausible ; mauvais choix plausibles, du même thème, de même forme et de même longueur ;
 4. ne redemande pas ce qu'une autre ligne du quiz demande déjà ; jamais « X existe » ou « X figure parmi… » : demande ce qu'est X ;
-5. garde le format : Q avec la bonne réponse en premier ; G avec les [mots] entre crochets, sur ce qu'il faut savoir ; mêmes champs nommés (dire=, img=, indice=…).
+5. garde le format : Q avec la bonne réponse en premier ; Q et O avec champ exp= obligatoire (vide autorisé), jamais une explication parmi les choix ou éléments ; X seulement pour toucher des mots, avec au moins deux mots non sélectionnables ; G avec les [mots] entre crochets, sur ce qu'il faut savoir ; mêmes champs nommés (dire=, img=, indice=…).
 
 Notions sans question (s'il y en a) : pour chacune, si elle fait vraiment partie de # Notions, ajoute UNE ligne qui la vérifie, précédée de [+] (ex. [+] Q|…), en respectant les mêmes règles ; sinon n'ajoute rien.
 

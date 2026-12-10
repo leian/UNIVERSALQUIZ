@@ -2253,10 +2253,7 @@
       C.questions.forEach(q => {
         if (!q || typeof q !== 'object') return;
         Object.defineProperty(q, '_orig', { value: q, enumerable: false, configurable: true });
-        // X dont tous les mots sont à toucher = phrase à reconstituer : on la joue en « remettre dans l'ordre », mots mélangés
-        if (q.type === 'cliquer') { const m = motsDe(q); if (m.length >= 2 && m.length <= 8 && m.every(x => x.bon)) { q.type = 'ordre'; q.items = m.map(x => x.mot); } }
-        // O : une explication recopiée par l'IA comme dernier élément redevient l'explication
-        if (q.type === 'ordre' && Array.isArray(q.items) && q.items.length >= 3) { const der = String(q.items[q.items.length - 1]); if (estPhraseExplication(der, q.items.slice(0, -1))) { q.items = q.items.slice(0, -1); if (!q.exp) q.exp = der; } }
+
       });
       if (C.titre) document.title = 'Quiz – ' + C.titre.replace(/<[^>]+>/g, '');
       appliquerCouleur(C.couleur);

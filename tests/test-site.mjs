@@ -321,7 +321,7 @@ try {
     fp = await cadreP();
     await fp.locator('#secours').waitFor({ timeout: 10000 });
     await fp.locator('#secours').evaluate(d => { d.open = true; });
-    await fp.locator('#reponse').fill('T|Les planètes|Essai|sciences|🪐|🪐\nQ|La planète rouge ?|Mars|Vénus|Jupiter|Mars.\nQ|La plus grosse ?|Jupiter|Mars|Terre|Jupiter.\nQ|Notre planète ?|la Terre|Mars|la Lune|La Terre.');
+    await fp.locator('#reponse').fill('T|Les planètes|Essai|sciences|🪐|🪐\nQ|La planète rouge ?|Mars|Vénus|Jupiter|exp=Mars.\nQ|La plus grosse ?|Jupiter|Mars|Terre|exp=Jupiter.\nQ|Notre planète ?|la Terre|Mars|la Lune|exp=La Terre.');
     await fp.locator('#creer').click();
     await fp.locator('#resultat .ok, #resultat .ko').waitFor({ timeout: 15000 }).catch(() => {});
     const titres = (await ev('viderCatalogue_(); catalogue_(installer_().dossier).QUIZ.map(q => q.titre).join()')).r;

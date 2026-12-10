@@ -7,28 +7,28 @@ D|le sommet d'un angle|l'origine commune des deux côtés de l'angle|Dans l'angl
 D|les côtés d'un angle|des demi-droites de même origine qui délimitent l'angle|
 D|le degré|l'unité de mesure des angles|On écrit 90° et on lit « 90 degrés ».
 D|le rapporteur|l'instrument qui sert à mesurer un angle|
-Q|Qu'est-ce qu'un angle ?|une ouverture entre deux demi-droites de même origine|une ouverture entre deux droites parallèles|un segment qui relie deux points|Un angle est une ouverture délimitée par deux demi-droites de même origine.
+Q|Qu'est-ce qu'un angle ?|une ouverture entre deux demi-droites de même origine|une ouverture entre deux droites parallèles|un segment qui relie deux points|exp=Un angle est une ouverture délimitée par deux demi-droites de même origine.
 F|angle|<svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg"><line x1="70" y1="170" x2="40" y2="30" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/><line x1="70" y1="170" x2="270" y2="140" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/><path d="M63.7 140.7 A30 30 0 0 1 99.7 165.5" fill="none" stroke="#dc2626" stroke-width="2.5"/><text x="30" y="26" font-size="15" text-anchor="middle" font-weight="700" fill="#1e293b">L</text><text x="282" y="140" font-size="15" text-anchor="middle" font-weight="700" fill="#1e293b">O</text><text x="56" y="190" font-size="15" text-anchor="middle" font-weight="700" fill="#1e293b">N</text><circle id="N" cx="70" cy="170" r="12" fill="#0E7490" fill-opacity="0.12" stroke="#0E7490" stroke-width="2"/><circle id="L" cx="44" cy="50" r="12" fill="#0E7490" fill-opacity="0.12" stroke="#0E7490" stroke-width="2"/><circle id="O" cx="250" cy="143" r="12" fill="#0E7490" fill-opacity="0.12" stroke="#0E7490" stroke-width="2"/></svg>
 Z|Touche le sommet de cet angle.|N|Le sommet est l'origine commune des deux côtés : le point N.|sch=angle
 ## Nommer un angle|🔤
-Q|Dans le nom d'un angle, où écrit-on la lettre du sommet ?|au milieu|en premier|en dernier|Le sommet s'écrit toujours au milieu : LNO, avec un chapeau au-dessus.
-Q|Comment nomme-t-on cet angle ?|LNO|NLO|LON|Le sommet N s'écrit au milieu.|fig=L(2,6) N(4,1) O(11,2); [NL); [NO); angle LNO
-Q|Quel est un autre nom de l'angle LNO ?|ONL|NOL|OLN|On peut lire les lettres dans l'autre sens, mais le sommet N reste au milieu.
+Q|Dans le nom d'un angle, où écrit-on la lettre du sommet ?|au milieu|en premier|en dernier|exp=Le sommet s'écrit toujours au milieu : LNO, avec un chapeau au-dessus.
+Q|Comment nomme-t-on cet angle ?|LNO|NLO|LON|exp=Le sommet N s'écrit au milieu.|fig=L(2,6) N(4,1) O(11,2); [NL); [NO); angle LNO
+Q|Quel est un autre nom de l'angle LNO ?|ONL|NOL|OLN|exp=On peut lire les lettres dans l'autre sens, mais le sommet N reste au milieu.
 S|Quel est le sommet de l'angle RST ? (une lettre)|S|La lettre du milieu est le sommet : S.
-Q|Sur la figure, quel nom désigne aussi l'angle AOB ?|AOK|ABK|OAK|B et K sont sur le même côté [OB) : l'angle AOB est aussi l'angle AOK.|indice=Regarde les points qui sont sur le même côté.|fig=O(1,1) A(5,6) B(6,2) K(11,3); [OA); [OB); angle AOB
+Q|Sur la figure, quel nom désigne aussi l'angle AOB ?|AOK|ABK|OAK|exp=B et K sont sur le même côté [OB) : l'angle AOB est aussi l'angle AOK.|indice=Regarde les points qui sont sur le même côté.|fig=O(1,1) A(5,6) B(6,2) K(11,3); [OA); [OB); angle AOB
 ## Nature des angles|📏
-Q|Quelle est la nature de cet angle ?|aigu|obtus|plat|Il est plus petit qu'un angle droit : il est aigu.|fig=A(9,2) B(1,2) C(7,6); [BA); [BC); angle ABC
-Q|Quelle est la nature de cet angle ?|obtus|aigu|droit|Il est plus grand qu'un angle droit mais plus petit qu'un angle plat : il est obtus.|fig=A(9,2) B(5,2) C(1,5); [BA); [BC); angle ABC
-Q|Quelle est la nature de cet angle ?|plat|obtus|droit|Ses deux côtés forment une droite : c'est un angle plat (180°).|fig=A(10,2) B(5,2) C(1,2); [BA); [BC); angle ABC
+Q|Quelle est la nature de cet angle ?|aigu|obtus|plat|exp=Il est plus petit qu'un angle droit : il est aigu.|fig=A(9,2) B(1,2) C(7,6); [BA); [BC); angle ABC
+Q|Quelle est la nature de cet angle ?|obtus|aigu|droit|exp=Il est plus grand qu'un angle droit mais plus petit qu'un angle plat : il est obtus.|fig=A(9,2) B(5,2) C(1,5); [BA); [BC); angle ABC
+Q|Quelle est la nature de cet angle ?|plat|obtus|droit|exp=Ses deux côtés forment une droite : c'est un angle plat (180°).|fig=A(10,2) B(5,2) C(1,2); [BA); [BC); angle ABC
 V|Un angle droit mesure 90°.|V|L'angle droit mesure 90 degrés.
-Q|Combien mesure un angle plat ?|180°|90°|120°|Un angle plat mesure 180° : ses côtés forment une droite.
+Q|Combien mesure un angle plat ?|180°|90°|120°|exp=Un angle plat mesure 180° : ses côtés forment une droite.
 V|Un angle de 95° est aigu.|F|95° est entre 90° et 180° : c'est un angle obtus.
 C|Classe ces angles selon leur mesure.|Aigu: 27°;80°;12,3°|Obtus: 154°;100°;179,9°
-O|Range ces angles du plus petit au plus grand.|un angle aigu|un angle droit|un angle obtus|un angle plat
+O|Range ces angles du plus petit au plus grand.|un angle aigu|un angle droit|un angle obtus|un angle plat|exp=
 ## Angles égaux|🟰
-Q|Sur une figure, comment montre-t-on que deux angles sont égaux ?|avec le même symbole|avec un petit carré|avec deux symboles différents|Deux angles égaux sont codés avec le même symbole.
-Q|Comment s'appelle un triangle qui a deux côtés égaux ?|isocèle|équilatéral|rectangle|Un triangle isocèle a deux côtés de même longueur.
-Q|Ce triangle ABC est isocèle. Quels angles sont égaux ?|CAB et ABC|ACB et CAB|ABC et BCA|Les deux angles égaux sont à la base, en A et en B, à côté du 3e côté.|indice=Les côtés codés partent tous les deux de C.|fig=A(1,1) B(9,1) C(5,6); poly ABC; code [CA] [CB]
+Q|Sur une figure, comment montre-t-on que deux angles sont égaux ?|avec le même symbole|avec un petit carré|avec deux symboles différents|exp=Deux angles égaux sont codés avec le même symbole.
+Q|Comment s'appelle un triangle qui a deux côtés égaux ?|isocèle|équilatéral|rectangle|exp=Un triangle isocèle a deux côtés de même longueur.
+Q|Ce triangle ABC est isocèle. Quels angles sont égaux ?|CAB et ABC|ACB et CAB|ABC et BCA|exp=Les deux angles égaux sont à la base, en A et en B, à côté du 3e côté.|indice=Les côtés codés partent tous les deux de C.|fig=A(1,1) B(9,1) C(5,6); poly ABC; code [CA] [CB]
 V|Un triangle isocèle a deux angles égaux.|V|Ses deux côtés égaux entraînent deux angles égaux.
 M|Un angle est formé de deux demi-droites de même origine : le sommet.
 M|Dans le nom d'un angle, le sommet est au milieu : LNO.
