@@ -1227,7 +1227,7 @@ function apiSupprimer(id) {
       if (ids[i][0] === id) {
         sh.deleteRow(i + 2);
         LIGNES_ = null; HISTORIQUE_PEDAGOGIQUE_ = null;
-        try { cache_().removeAll(['revisions', 'maitrise', 'liste']); } catch (e) {}
+        try { const c = cache_(); c.put('gen', Utilities.getUuid(), 21600); c.removeAll(['revisions', 'maitrise', 'liste']); } catch (e) {}
         return { ok: true };
       }
     }
@@ -2516,22 +2516,39 @@ function dict_() { return Object.create(null); }      // objet sans prototype : 
 function mettreEnCache_(cle, valeur, gen, duree) {
   try {
     const t = JSON.stringify(valeur), c = cache_(), d = duree || 600;
-    if (gen !== undefined && (c.get('gen') || '') !== gen) return;      // une partie a été enregistrée pendant le calcul
-    if (t.length <= 30000) { c.put(cle, t, d); return; }
+    const valide = () => gen === undefined || (c.get('gen') || '') === gen;
+    if (!valide()) return;
+    if (t.length <= 30000 && gen === undefined) { c.put(cle, t, d); return; }
     const n = Math.ceil(t.length / 30000);
     if (n > 20) return;
-    const o = {};
-    for (let i = 0; i < n; i++) o[cle + ':' + i] = t.slice(i * 30000, (i + 1) * 30000);
+    // Identifiant unique par publication : deux calculs concurrents ne mélangent pas leurs morceaux.
+    const id = Utilities.getUuid(), o = {};
+    for (let i = 0; i < n; i++) o[cle + ':' + id + ':' + i] = t.slice(i * 30000, (i + 1) * 30000);
     c.putAll(o, d);
-    c.put(cle, '#' + n, d);                      // en dernier : jamais de clé principale sans ses morceaux
+    if (!valide()) return;
+    c.put(cle, '@' + JSON.stringify({id,n,gen:gen === undefined ? null : gen}), d);
   } catch (e) {}
 }
 function lireCache_(cle) {
   try {
     const c = cache_(), v = c.get(cle);
     if (!v) return null;
+    if (v.charAt(0) === '@') {
+      const m = JSON.parse(v.slice(1));
+      if (!m || typeof m.id !== 'string' || !/^[a-zA-Z0-9-]{1,64}$/.test(m.id) || !Number.isInteger(m.n) || m.n < 1 || m.n > 20) return null;
+      const valide = () => m.gen === null || (typeof m.gen === 'string' && (c.get('gen') || '') === m.gen);
+      if (!valide()) return null;
+      const cles = Array.from({length:m.n}, (_,i) => cle + ':' + m.id + ':' + i);
+      const morceaux = c.getAll(cles);
+      let t = '';
+      for (const k of cles) { if (morceaux[k] == null) return null; t += morceaux[k]; }
+      return valide() ? JSON.parse(t) : null;
+    }
+    // Les anciennes statistiques n'ont pas de génération vérifiable : recalculer une fois.
+    if (['liste','revisions','maitrise'].indexOf(cle) >= 0) return null;
     if (v.charAt(0) !== '#') return JSON.parse(v);
     const n = +v.slice(1), cles = [];
+    if (!Number.isInteger(n) || n < 1 || n > 20) return null;
     for (let i = 0; i < n; i++) cles.push(cle + ':' + i);
     const m = c.getAll(cles);
     let t = '';
