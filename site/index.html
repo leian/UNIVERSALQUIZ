@@ -239,12 +239,31 @@
   }
 
   /* ---------- fichiers du moteur (mêmes fichiers que la version Google) ---------- */
-  var L = {};
-  function chargerLibs() {
-    var noms = ['page-index', 'pont'].concat(Object.keys(COMMUN).map(function (f) { return COMMUN[f]; }));
-    return Promise.all(noms.map(function (n) {
-      return fetch('lib/' + n + '.html').then(function (r) { if (!r.ok) throw new Error('lib/' + n); return r.text(); }).then(function (t) { L[n] = t; });
-    }));
+  var L = {}, demandesLibs = {};
+  function chargerLib(n) {
+    if (Object.prototype.hasOwnProperty.call(L,n)) return Promise.resolve(L[n]);
+    if (demandesLibs[n]) return demandesLibs[n];
+    demandesLibs[n] = Promise.resolve().then(function () {
+      return fetch('lib/' + n + '.html');
+    }).then(function (r) {
+      if (!r.ok) throw new Error('lib/' + n);
+      return r.text();
+    }).then(function (t) {
+      L[n] = t; delete demandesLibs[n]; return t;
+    }, function (e) { delete demandesLibs[n]; throw e; });
+    return demandesLibs[n];
+  }
+  function chargerLibsPage(html) {
+    var noms = new Set(['pont', COMMUN['themes.css']]);
+    html.replace(/<link\b[^>]*href=["']commun\/([\w.-]+\.css)["'][^>]*>/gi, function (m,f) {
+      if (COMMUN[f]) noms.add(COMMUN[f]); return m;
+    });
+    html.replace(/<script\b[^>]*src=["']commun\/([\w.-]+\.js)["'][^>]*>\s*<\/script>/gi, function (m,f) {
+      if (COMMUN[f]) noms.add(COMMUN[f]);
+      if (f === 'moteur-quiz.js') ['badges.js','animations.js','dessins.js'].forEach(function (k) { noms.add(COMMUN[k]); });
+      return m;
+    });
+    return Promise.all(Array.from(noms).filter(Boolean).map(chargerLib));
   }
   function lib(nom, avecPrenom) {
     var s = L[nom];
@@ -325,7 +344,7 @@
   }
 
   /* ---------- pages ---------- */
-  var pageCourante = null, numero = 0, annonce = false;
+  var pageCourante = null, numero = 0, numeroAffichage = 0, annonce = false;
   var pageDeLAdresse = function () { var h = location.hash.slice(1); try { h = decodeURIComponent(h); } catch (e) {} return h.replace(/[^\p{L}\p{N}_.\- ]/gu, '').slice(0, 150) || 'index'; };
   function montrer(html) {
     var n = ++numero;
@@ -360,15 +379,21 @@
   function afficher(page) {
     pageCourante = page;
     barre.classList.add('actif');
-    if (page === 'index') { montrer(assembler(lib('page-index', true), 'index', reglages('index'))); return Promise.resolve(); }
-    return quiz(page).then(function (q) {
-      if (pageCourante !== page) return;
-      if (!q || !q.html) {
-        montrer(assembler(lib('page-index', true), 'index', reglages('index')));
-        return;
-      }
-      montrer(assembler(q.html, page, reglages(page, { maitrise: q.maitrise, quarantaine: q.quarantaine || etat.reglages.quarantaine || [], chrono: { etapes: [[q.garde ? 'quiz déjà sur l\'appareil' : 'quiz', q.ms]], total: q.ms, demande: '' } })));
-    }).catch(function (e) {
+    var demande = ++numeroAffichage;
+    function accueil() {
+      return chargerLib('page-index').then(chargerLibsPage).then(function () {
+        if (demande === numeroAffichage) montrer(assembler(lib('page-index', true), 'index', reglages('index')));
+      });
+    }
+    return (page === 'index' ? accueil() : quiz(page).then(function (q) {
+      if (demande !== numeroAffichage) return;
+      if (!q || !q.html) return accueil();
+      return chargerLibsPage(q.html).then(function () {
+        if (demande !== numeroAffichage) return;
+        montrer(assembler(q.html, page, reglages(page, { maitrise: q.maitrise, quarantaine: q.quarantaine || etat.reglages.quarantaine || [], chrono: { etapes: [[q.garde ? 'quiz déjà sur l\'appareil' : 'quiz', q.ms]], total: q.ms, demande: '' } })));
+      });
+    })).catch(function (e) {
+      if (demande !== numeroAffichage) return;
       if (e && e.ancien) return versAncienneAppli();
       if (e && e.supprime) return siteSupprime(true);
       barre.classList.remove('actif');
@@ -404,18 +429,17 @@
   window.addEventListener('hashchange', function () { afficher(pageDeLAdresse()); });
 
   /* ---------- démarrage ---------- */
-  var libs = chargerLibs();
   if (marque) {
     // supprimé (c'est sûr) : on le redit tout de suite ; une vérification discrète remet le site s'il est revenu
     siteSupprime(true);
     api('etat').then(function () { try { localStorage.removeItem(K_SUPPR); } catch (e) {} location.reload(); }, function () {});
   } else if (etat && etat.reglages) {
     // affichage immédiat avec ce qui est gardé sur l'appareil, puis mise à jour discrète
-    libs.then(function () { return afficher(pageDeLAdresse()); }).then(function () {
+    afficher(pageDeLAdresse()).then(function () {
       return rafraichir().then(function (change) { if (change && pageCourante === 'index') afficher('index'); });
     }).catch(function (e) { if (e && e.ancien) return versAncienneAppli(); siPasSupprime(e); });
   } else {
-    Promise.all([libs, rafraichir()]).then(function () { return afficher(pageDeLAdresse()); }).catch(function (e) {
+    rafraichir().then(function () { return afficher(pageDeLAdresse()); }).catch(function (e) {
       if (e && e.ancien) return versAncienneAppli();
       siPasSupprime(e, function () {
         arreter(navigator.onLine === false ? 'Pas de connexion à Internet. Réessaie dans un instant.' : 'SoccaQuiz ne répond pas pour l\'instant. Réessaie dans un instant.', true);
