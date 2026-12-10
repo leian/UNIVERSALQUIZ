@@ -2232,11 +2232,11 @@
 
   /* ---------- touche Entrée (écouteur global) ---------- */
   document.addEventListener('keydown', e => {
-    if (e.key !== 'Enter' || e.repeat || !C) return;
+    if (e.key !== 'Enter' || e.repeat || e.defaultPrevented || e.isComposing || e.ctrlKey || e.altKey || e.metaKey || e.shiftKey || !C) return;
     const capy = document.getElementById('capy-overlay');
     if (capy) { e.preventDefault(); if (window.closeCapybara) closeCapybara(); else capy.remove(); return; }
     // un bouton ou un lien qui a le focus garde son action (« Défi en famille », « ‹ », lien de retour…)
-    if (e.target && e.target.closest && e.target.closest('button, a[href], [role=button], select, textarea, summary')) return;
+    if (e.target && e.target.closest && e.target.closest('button, a[href], [role=button], select, textarea, summary, [contenteditable]:not([contenteditable=false]), [role=dialog], [aria-modal=true]')) return;
     if (state === 'start') { e.preventDefault(); debloquerVoix(); startQuiz(); return; }
     if (state === 'famille') { e.preventDefault(); lancerDuel(); return; }
     if (state !== 'q') return;
