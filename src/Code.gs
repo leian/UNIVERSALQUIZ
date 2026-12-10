@@ -1079,9 +1079,10 @@ function niveauNotion_(n) {
 }
 function maitrise_() {
   const cache = cache_();
-  const c = lireCache_('maitrise'); if (c && c.versionRecompenses === 1) return c;
+  const c = lireCache_('maitrise'); if (c && c.versionRecompenses === 2) return c;
   const gen = cache.get('gen') || '';
   const origine = dict_(), notions = dict_(), questions = dict_(), titres = dict_();
+  let ordre = 0;
   lireLignes_().map(complet_).filter(l => l.date).sort((a, b) => a.date.localeCompare(b.date)).forEach(l => {
     const virtuel = l.quiz === 'revisions' || l.quiz === 'defi', jour = jour_(new Date(l.date)) || l.date.slice(0, 10);   // jour à l'heure de Paris
     if (!virtuel && l.titre) titres[l.quiz] = l.titre;
@@ -1091,7 +1092,7 @@ function maitrise_() {
       if (x.k) { if (virtuel) { const o = origine[x.k]; if (!o) return; quiz = o[0]; cat = o[1]; } else origine[x.k] = [quiz, cat]; }
       else if (virtuel) return;
       const v = x.ok ? (x.i ? 0.5 : 1) : 0;
-      const n = ((notions[quiz] = notions[quiz] || dict_())[cat] = notions[quiz][cat] || { r: [], j: dict_(), nb: 0, bonsJours: 0, maximum: 0 });
+      const n = ((notions[quiz] = notions[quiz] || dict_())[cat] = notions[quiz][cat] || { r: [], j: dict_(), nb: 0, bonsJours: 0, maximum: 0, ordreMaitrise: null });
       n.r.push(v); if (n.r.length > 10) n.r.shift();
       const j = n.j[jour] = n.j[jour] || [0, 0];
       const avant = j[1] > 0 && j[0] / j[1] >= 0.8;
@@ -1104,14 +1105,17 @@ function maitrise_() {
       }
     });
     // Une récompense est acquise à la fin d'une partie, pas au milieu.
-    touchees.forEach(n => { n.maximum = Math.max(n.maximum, niveauNotion_(n)[0]); });
+    touchees.forEach(n => {
+      n.maximum = Math.max(n.maximum, niveauNotion_(n)[0]);
+      if (n.maximum === 3 && n.ordreMaitrise === null) n.ordreMaitrise = ++ordre;
+    });
   });
-  const res = { notions: {}, q: questions, titres, versionRecompenses: 1 };
+  const res = { notions: {}, q: questions, titres, versionRecompenses: 2 };
   Object.keys(notions).forEach(quiz => {
     res.notions[quiz] = {};
     Object.keys(notions[quiz]).forEach(cat => {
       const n = notions[quiz][cat];
-      res.notions[quiz][cat] = niveauNotion_(n).concat(n.maximum);   // bonsJours : pour dire « rejoue un autre jour »
+      res.notions[quiz][cat] = niveauNotion_(n).concat(n.maximum, n.ordreMaitrise);   // bonsJours : pour dire « rejoue un autre jour »
     });
   });
   mettreEnCache_('maitrise', res, gen);
