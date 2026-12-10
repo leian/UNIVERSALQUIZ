@@ -91,7 +91,7 @@
     var etat = Array.from(crypto.getRandomValues(new Uint8Array(16)), function (x) { return x.toString(16).padStart(2, '0'); }).join('');
     memo('sq-etat', etat);
     memo('sq-inscription', JSON.stringify(reconnexion ? {} : { prenom: $('prenom').value.trim(), classe: $('classe').value }));
-    var p = new URLSearchParams({ client_id: CLIENT, redirect_uri: RETOUR, response_type: 'code', scope: 'https://www.googleapis.com/auth/drive.file', access_type: 'offline', prompt: 'consent', state: etat });
+    var p = new URLSearchParams({ client_id: CLIENT, redirect_uri: RETOUR, response_type: 'code', scope: 'https://www.googleapis.com/auth/drive.file', access_type: 'offline', prompt: reconnexion ? 'consent select_account' : 'consent', state: etat });
     location.assign('https://accounts.google.com/o/oauth2/v2/auth?' + p.toString());
   }
 
