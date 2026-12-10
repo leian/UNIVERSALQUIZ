@@ -178,6 +178,21 @@ const renA = await appel('/f/' + S, { api: 'parent', cle: app.d.cle, action: 'ap
 const apps2 = await appel('/f/' + S, { api: 'parent', cle: app.d.cle, action: 'apiAppareils' });
 ok(renA.d.r && renA.d.r.ok && apps2.d.r.appareils.find(x => x.moi).nom === 'Tablette bsalon/b', 'renommer un appareil (nom nettoyé) — ' + JSON.stringify(apps2.d.r && apps2.d.r.appareils));
 
+/* #87 : identité et révocation de la seule clé courante */
+{
+  ok(tb.d.reglages?.compteParent?.emailFamille === COMPTE, 'compte parent : adresse familiale authentifiée');
+  const invitation = await appel('/f/' + S, {api:'parent',cle:app.d.cle,action:'apiInviterAppareil',args:[{role:'parent',nom:'Invité'}]});
+  const invite = await appel('/f/' + S, {api:'appairer',code:invitation.d.r.code,nom:'Invité'});
+  const lecture = await appel('/f/' + S, {api:'parent',cle:invite.d.cle,action:'page',page:'tableau-de-bord'});
+  ok(lecture.d.reglages?.compteParent?.role === 'parent' && lecture.d.reglages?.compteParent?.emailFamille === '', 'compte invité : adresse propriétaire non divulguée');
+  const sortie = await appel('/f/' + S, {api:'parent',cle:invite.d.cle,action:'deconnexion'});
+  const apres = await appel('/f/' + S, {api:'parent',cle:invite.d.cle,action:'page',page:'tableau-de-bord'});
+  const encore = await appel('/f/' + S, {api:'parent',cle:app.d.cle,action:'page',page:'tableau-de-bord'});
+  ok(sortie.d.ok && apres.statut === 401 && !apres.d.html && encore.d.html, 'déconnexion : clé révoquée, autre appareil intact');
+  const publique = await appel('/f/' + S + '?api=etat');
+  ok(!JSON.stringify(publique.d).includes(COMPTE), 'compte Google absent de la réponse enfant publique');
+}
+
 /* 4 bis. schémas : F (SVG nettoyé), Z (toucher la zone), E (légender), aller-retour du texte */
 const svgPiege = '<svg viewBox="0 0 300 200" onload="alert(1)"><script>alert(2)</script><rect id="coeur" x="120" y="60" width="60" height="60" fill="#e57373"/><ellipse id="poumons" cx="70" cy="90" rx="40" ry="60" fill="#90caf9"/><circle id="estomac" cx="230" cy="140" r="35" fill="#ffcc80" style="background:url(javascript:alert(3))"/><a href="javascript:alert(4)"><text x="10" y="20">piège</text></a><text x="150" y="190" text-anchor="middle">Le corps</text></svg>';
 const texteSch = ['T|Le corps humain|Les organes|sciences|🫀|🩺', '## Organes|🫀',
