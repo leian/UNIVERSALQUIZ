@@ -400,12 +400,26 @@ try {
     const oauth = await ctxP.newPage();
     const adrConnexion = 'https://app.soccaquiz.fr/connexion/';
     await oauth.route(adrConnexion + '**', route => route.fulfill({contentType:'text/html',body:readFileSync(join(RACINE,'site','connexion','index.html'),'utf8')}));
+    await oauth.route('https://accounts.google.com/o/oauth2/v2/auth?**', route => route.fulfill({body:'Sélecteur Google simulé'}));
     await oauth.goto(adrConnexion);
     await oauth.evaluate(() => { sessionStorage.setItem('sq-etat','etat-test'); sessionStorage.setItem('sq-inscription','{}'); });
     await oauth.goto(adrConnexion + '?error=access_denied&state=etat-test');
     ok(await oauth.locator('#probleme').isVisible() && /annulée/.test(await oauth.locator('#texte-probleme').innerText()) && await oauth.evaluate(() => !sessionStorage.getItem('sq-etat') && !sessionStorage.getItem('sq-inscription') && !location.search), 'OAuth annulé : message, URL et données temporaires nettoyées');
+    await Promise.all([
+      oauth.waitForURL('https://accounts.google.com/o/oauth2/v2/auth?**'),
+      oauth.locator('#recommencer').click()
+    ]);
+    const nouvelleTentative = new URL(oauth.url()).searchParams;
+    ok(nouvelleTentative.get('prompt') === 'consent select_account' && Boolean(nouvelleTentative.get('state')) &&
+      nouvelleTentative.get('state') !== 'etat-test', 'Reconnexion annulée : Recommencer rouvre le sélecteur Google avec un nouvel état');
+    await oauth.goto(adrConnexion);
+    await oauth.evaluate(() => {
+      sessionStorage.setItem('sq-etat', 'etat-inscription');
+      sessionStorage.setItem('sq-inscription', JSON.stringify({prenom:'Tom', classe:'6e'}));
+    });
+    await oauth.goto(adrConnexion + '?error=access_denied&state=etat-inscription');
     await oauth.locator('#recommencer').click();
-    ok(await oauth.locator('#formulaire').isVisible(), 'OAuth annulé : nouvelle connexion proposée');
+    ok(await oauth.locator('#formulaire').isVisible(), 'Inscription annulée : Recommencer revient au formulaire');
     await ctxP.close();
   }
 
