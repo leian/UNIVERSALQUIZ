@@ -40,3 +40,17 @@ for(const [n,attendu,mode,college,preview] of [[0,0],[9,0],[10,1],[34,1],[35,2],
     assert.equal(r?r.gagnees.length:null,attendu);
   });
 }
+
+const calculMaitrise=new Function('lireLignes_','complet_','jour_','dict_','cache_','lireCache_','mettreEnCache_',
+ src.slice(src.indexOf('function niveauNotion_()')>=0?src.indexOf('function niveauNotion_()'):src.indexOf('function niveauNotion_('),src.indexOf('/* page de quiz fabriquée'))+'\nreturn maitrise_();');
+const ligne=(j,qs,cat='c')=>({date:'2026-01-'+String(j).padStart(2,'0'),quiz:'a',questions:qs.map(ok=>({ok,cat}))});
+const calcul=(historique,cache=null)=>calculMaitrise(()=>historique,x=>x,d=>d.toISOString().slice(0,10),()=>Object.create(null),()=>({get:()=>''}),()=>cache,()=>{});
+const acquis=[ligne(1,[true,true,true,true,true]),ligne(2,[true,true,true,true,true])];
+const oubli=ligne(3,Array(10).fill(false));
+test('collection : acquisition initiale',()=>assert.deepEqual(calcul(acquis).notions.a.c,[3,100,10,2,3]));
+test('collection : oubli sans perte du maximum',()=>assert.deepEqual(calcul([...acquis,oubli]).notions.a.c,[1,0,20,2,3]));
+test('collection : réacquisition sans duplication',()=>assert.deepEqual(calcul([...acquis,oubli,ligne(4,Array(10).fill(true))]).notions.a.c,[3,100,30,3,3]));
+test('collection : remise à zéro',()=>assert.deepEqual(calcul([]).notions,{}));
+test('collection : ancien cache recalculé',()=>assert.deepEqual(calcul(acquis,{notions:{}}).notions.a.c,[3,100,10,2,3]));
+test('collection : pas de récompense transitoire au milieu de partie',()=>assert.equal(calcul([ligne(1,[true,true,true,false,false,false,false,false,false,false])]).notions.a.c[4],1));
+test('collection : jour initialement réussi puis dégradé',()=>assert.deepEqual(calcul([ligne(1,[true,true,true]),ligne(1,[false,false,false]),ligne(2,Array(10).fill(true))]).notions.a.c,[2,100,16,1,2]));
