@@ -1064,7 +1064,7 @@
   }
   function montrerIndice() { indicesVus.add(cur); const h = document.getElementById('hint-text'), b = document.getElementById('hint-btn'); if (h) h.style.display = ''; if (b) b.remove(); }
   // réponse à écrire trop difficile : on revient aux propositions, sans pénalité
-  function voirPropositions() { const q = shuffled && shuffled[cur]; if (!q || !q._qcm || selected !== null) return; shuffled[cur] = q._qcm; renderQuestion(); }
+  function voirPropositions() { const q = shuffled && shuffled[cur]; if (!q || !q._qcm || selected !== null) return; indicesVus.add(cur); shuffled[cur] = q._qcm; renderQuestion(); }
 
   /* ---------- écoute : phrase lue (synthèse vocale) et notes de musique ---------- */
   const LETTRES = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
@@ -1968,8 +1968,9 @@
     const answered = selected !== null;
     const ok = answered && answers[cur] && answers[cur].ok;
     const T = custom(q);
+    if (q.hint && !answered && niveauPartie() !== 'costaud' && C.indicesVisibles) indicesVus.add(cur);
     const indice = q.hint && !answered && niveauPartie() !== 'costaud'
-      ? (C.indicesVisibles ? `<div class="input-hint">💡 ${H(q.hint)}</div>`
+      ? (C.indicesVisibles || indicesVus.has(cur) ? `<div class="input-hint">💡 ${H(q.hint)}</div>`
         : `<button class="hint-btn" id="hint-btn" onclick="MoteurQuiz.indice()">💡 Voir un indice</button><div id="hint-text" class="input-hint" style="display:none">💡 ${H(q.hint)}</div>`) : '';
 
     let body;

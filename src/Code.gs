@@ -1029,7 +1029,8 @@ function questionRatee_(o) {
 
 /* ---------------- « Mes révisions » et défi du mois ----------------
    Répétition espacée (boîtes de Leitner) sur les questions déjà ratées, à partir des résultats :
-   ratée → boîte 0 ; bonne réponse au moins 1, 3, 7 puis 21 jours après la précédente → boîte suivante ;
+   ratée → boîte 0 ; bonne réponse sans indice au moins 1, 3, 7 puis 21 jours après la précédente → boîte suivante ;
+   bonne réponse assistée : conserve la boîte et son échéance ;
    boîte 4 = acquise. Une question est « à revoir » quand son délai est écoulé.
    Défi du mois : les questions ratées le mois précédent et pas encore acquises, proposées tout le mois. */
 const DELAIS_REVISION = [1, 3, 7, 21];
@@ -1051,7 +1052,7 @@ function revisions_(maintenant) {
         s = etat[x.k] = Object.assign(s || {}, { boite: 0, der: d });
         if (o) s.o = o;
         if (d >= debutMoisPrec.getTime() && d < debutMois.getTime()) s.moisPrec = true;
-      } else if (s && s.boite < 4 && d - s.der >= DELAIS_REVISION[s.boite] * JOUR * 0.9) {
+      } else if (!x.i && s && s.boite < 4 && d - s.der >= DELAIS_REVISION[s.boite] * JOUR * 0.9) {
         s.boite++; s.der = d;
       }
     });
