@@ -1975,7 +1975,7 @@ function apiAjouterQuiz(texte, aussi, source, biblioV, piloteFleur) {
   if (texte.length < 20) return { erreur: "Colle d'abord la réponse de l'IA dans le cadre." };
   if (texte.length > 900000) return { erreur: 'Texte trop long.' };
   // Ne plus enregistrer de code HTML fourni par un import. Les quiz existants restent inchangés.
-  const q = construireQuiz_(texte, source, biblioV);
+  const q = construireQuiz_(texte, source, biblioV, piloteFleur === true);
   if (q.erreur) return q;
   const { html, titre, nb, jouables, illustrees, avert, sqlq } = q;
   if (piloteFleur === true && (nb !== 20 || jouables !== 20 || illustrees < 7)) {
@@ -2005,7 +2005,7 @@ function sqlqPourTest_(sqlq) {
 
 /* texte d'un quiz (format en lignes ou JSON) → page du quiz, avec tous les contrôles de la création ;
    source : identifiant de la bibliothèque, biblioV : sa version (pour proposer les mises à jour) */
-function construireQuiz_(texte, source, biblioV) {
+function construireQuiz_(texte, source, biblioV, piloteFleur) {
   if (htmlCompletImport_(texte)) return { erreur: 'Import HTML non autorisé. Demande à l’IA le quiz au format SoccaQuiz en lignes ou JSON.' };
   if (blocsQuizImport_(texte).length > 1) return { erreur: 'Plusieurs blocs de quiz détectés. Colle un seul bloc complet pour ne perdre aucune question.' };
   // cas 2 : le format en lignes du message pour l'IA (Q|…, V|…, S|…) — le plus économe en tokens
@@ -2031,6 +2031,13 @@ function construireQuiz_(texte, source, biblioV) {
     dejaVues.add(k); return true;
   });
   questions.length = 0; contradictions_(gardees, avert).forEach(q => questions.push(q));
+  if (piloteFleur) {
+    let illustrees = 0, textuelles = 0;
+    const retenues = questions.filter(q => q.type === 'zone' || q.type === 'legende'
+      ? ++illustrees <= 7 : ++textuelles <= 13);
+    questions.length = 0;
+    retenues.forEach(q => questions.push(q));
+  }
   const jouables = nombreJouablesImport_(questions);
   if (jouables < 3) return { erreur: "Je n'ai trouvé que " + jouables + " question(s) différente(s) jouable(s). Redemande le quiz à l'IA." };
 
