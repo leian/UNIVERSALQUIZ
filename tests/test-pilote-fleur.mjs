@@ -87,7 +87,19 @@ assert.match(eauGrok, /\|condensation\|/);
 assert.match(eauGrok, /\|precipitations=/);
 assert.match(eauGrok, /\|ruissellement=/);
 assert.doesNotMatch(eauGrok, /\|fleuve[|=]/);
-assert.equal(compiler(await pilote.illustrations(eauGrok), '', '', 20).illustrees, 3);
+assert.match(eauGrok, /bibli:eau-changements-etat/);
+assert.match(eauGrok, /\|fusion\|/);
+assert.match(eauGrok, /\|solidification\|/);
+assert.doesNotMatch(eauGrok, /\|(?:vaporisation|liquefaction)[|=]/);
+assert.equal(compiler(await pilote.illustrations(eauGrok), '', '', 20).illustrees, 5);
+const etats = pilote.ajouterQuestionsIllustrees(lecon('fusion ; solidification ; vaporisation ; liquéfaction', questions[0]), catalogue, '6e');
+assert.match(etats, /bibli:eau-changements-etat/);
+assert.doesNotMatch(etats, /bibli:cycle-naturel-eau/);
+assert.equal(compiler(await pilote.illustrations(etats), '', '', 20).illustrees, 3);
+const glace = pilote.ajouterQuestionsIllustrees(lecon('fusion', questions[0]), catalogue, '6e');
+assert.match(glace, /\|fusion\|/);
+assert.doesNotMatch(glace, /\|(?:solidification|vaporisation|liquefaction)[|=]/);
+assert.equal(compiler(await pilote.illustrations(glace), '', '', 20).illustrees, 1);
 const synonymesEau = pilote.ajouterQuestionsIllustrees(lecon('vaporisation ; liquéfaction', questions[0]), catalogue, '6e');
 assert.equal(compiler(await pilote.illustrations(synonymesEau), '', '', 20).illustrees, 2);
 const lune = lecon('pleine Lune', questions[0]);
@@ -130,6 +142,33 @@ const classementGrok = "C|Classe ces changements d'état|Passage à l'état gaze
 const lireFormat = runInContext('lireFormatLignes_', contexte);
 const groupesGrok = lireFormat(lecon('changements d’état', classementGrok)).questions[0].groupes;
 assert.deepEqual(JSON.parse(JSON.stringify(groupesGrok.map(g => g.items))), [['vaporisation'], ['solidification'], ['fusion', 'liquéfaction']]);
+
+// Les schémas sans modèle dédié utilisent le titre et les zones du catalogue.
+const clp = lecon('pictogrammes CLP ; inflammable ; corrosif ; gaz sous pression ; toxique', questions[0])
+  .replace('|sciences|', '|technique|');
+const clpEnrichi = pilote.ajouterQuestionsIllustrees(clp, catalogue, 'adulte');
+assert.match(clpEnrichi, /bibli:pictogrammes-clp/);
+assert.doesNotMatch(clpEnrichi, /\|environnement[|=]|\|irritant[|=]/);
+assert.equal(compiler(await pilote.illustrations(clpEnrichi), '', '', 20).illustrees, 2);
+assert.equal(pilote.ajouterQuestionsIllustrees(clp, catalogue, '6e'), clp);
+assert.match(pilote.ajouterQuestionsIllustrees(clp.replace('|technique|', '|sciences|'), catalogue, 'adulte'), /bibli:pictogrammes-clp/);
+const ambigu = lecon('membrane', questions[0]);
+assert.equal(pilote.ajouterQuestionsIllustrees(ambigu, catalogue, '6e'), ambigu);
+const explicite = clp + '\nF|manuel|bibli:pictogrammes-clp';
+assert.equal(pilote.ajouterQuestionsIllustrees(explicite, catalogue, 'adulte'), explicite);
+
+// Chaque entrée du catalogue dispose d’un chemin de génération et de rendu.
+for (const item of catalogue.items) {
+  const texte = [
+    ['T', item.titre, 'Révision', item.matiere, '📘', '⭐'].join('|'),
+    '# Notions : ' + item.zones.flatMap(([id, libelle]) => [id, libelle]).join(' ; '),
+    'V|La fiche porte un titre.|V|Le titre indique le thème.'
+  ].join('\n');
+  const enrichi = pilote.ajouterQuestionsIllustrees(texte, catalogue, item.classes[0]);
+  assert.ok(enrichi.includes('|bibli:' + item.id + '\n'), item.id);
+  const resultat = compiler(await pilote.illustrations(enrichi), '', '', 20);
+  assert.ok(resultat.illustrees > 0, item.id + ' ' + JSON.stringify(resultat.avert));
+}
 
 // Vérifier l’enregistrement automatique des quiz courts et sans schéma.
 let publications = 0;
