@@ -103,27 +103,18 @@ writeFileSync(join(BUILD, 'lib', 'pont.html'), entourer(verifierInline(lire(join
 writeFileSync(join(BUILD, 'lib', 'exemple-quiz.html'), lire(join(SRC, 'exemple-quiz.html')));
 // Publier les consignes par contenu pour que chaque version puisse garder sa référence.
 let ajouter = lire(join(SRC, 'page-ajouter.html'));
-for (const [fichier, balise] of [
-  ['consignes.txt', 'CONSIGNES'],
-  ['consignes-illustrees.txt', 'CONSIGNES_ILLUSTREES'],
-  ['consignes-pilote-fleur.txt', 'CONSIGNES_PILOTE_FLEUR']
-]) {
-  const contenu = lire(join(SRC, fichier)).replace(/\r\n/g, '\n');
-  verifierInline(contenu, fichier);
-  const id = createHash('sha1').update(contenu).digest('hex').slice(0, 10);
-  const publiees = join(ICI, 'docs', 'consignes', id + '.txt');
-  if (!existsSync(publiees) || lire(publiees) !== contenu) {
-    mkdirSync(dirname(publiees), { recursive: true });
-    writeFileSync(publiees, contenu);
-    console.log('📝 Nouvelles consignes : docs/consignes/' + id + '.txt (à committer)');
-  }
-  ajouter = remplacer(ajouter, new RegExp("'__" + balise + "__'"), () => JSON.stringify(contenu), 'page-ajouter.html');
-  ajouter = remplacer(ajouter, new RegExp('__' + balise + '_ID__'), id, 'page-ajouter.html');
+const fichierConsignes = 'consignes-illustrees.txt';
+const consignes = lire(join(SRC, fichierConsignes)).replace(/\r\n/g, '\n');
+verifierInline(consignes, fichierConsignes);
+const idConsignes = createHash('sha1').update(consignes).digest('hex').slice(0, 10);
+const consignesPubliees = join(ICI, 'docs', 'consignes', idConsignes + '.txt');
+if (!existsSync(consignesPubliees) || lire(consignesPubliees) !== consignes) {
+  mkdirSync(dirname(consignesPubliees), { recursive: true });
+  writeFileSync(consignesPubliees, consignes);
+  console.log('📝 Nouvelles consignes : docs/consignes/' + idConsignes + '.txt (à committer)');
 }
-// relecture du quiz par Gemini (2e appel) : seulement dans la page, pas besoin de la publier
-const relecture = lire(join(SRC, 'relecture.txt')).replace(/\r\n/g, '\n');
-verifierInline(relecture, 'relecture.txt');
-ajouter = remplacer(ajouter, /'__RELECTURE__'/, () => JSON.stringify(relecture), 'page-ajouter.html');
+ajouter = remplacer(ajouter, /'__CONSIGNES_ILLUSTREES__'/, () => JSON.stringify(consignes), 'page-ajouter.html');
+ajouter = remplacer(ajouter, /__CONSIGNES_ILLUSTREES_ID__/, idConsignes, 'page-ajouter.html');
 writeFileSync(join(BUILD, 'lib', 'page-ajouter.html'), ajouter);
 
 // 2. moteur commun
