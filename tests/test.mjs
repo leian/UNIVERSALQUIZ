@@ -612,8 +612,9 @@ try {
       return { nb: window.__illusNb ? window.__illusNb() : 13, normal, coche, cocheComplet, t, sans: await window.__illustrations('Q|Q ?|a|b|c|x'), t2: await window.__illustrations(['T|Parthénon|x|histoire|🏛️|🏛️', 'F|p|bibli:parthenon', 'Z|Touche le naos.|naos|Le naos.|sch=p', 'E|Légende.|naos=Naos|colonnade=Colonnade|x|sch=p', 'Z|Touche la mer.|mer|x|sch=p'].join('\n')) };
     });
     const L = il.t.split('\n');
-    ok(!/illustré/.test(il.normal) && il.coche.length - il.normal.length < 20 && /Quiz illustré/.test(il.coche) && !/Schémas prêts/.test(il.coche) && /Schémas prêts : .*cellule-animale \(membrane, cytoplasme/.test(il.cocheComplet),
-      'illustré : case décochée = rien de plus ; cochée = « Quiz illustré » seulement (liste lue sur GitHub Pages), liste jointe quand l\'IA ne peut pas ouvrir de page (consignes copiées, Gemini)');
+    ok(/https:\/\//.test(il.normal) && il.coche === il.cocheComplet && !/https:\/\//.test(il.coche) &&
+      /nombre demandé est un maximum/.test(il.coche) && /# Notions/.test(il.coche),
+      'illustré : même demande autonome pour les parcours externes, objectifs de quantité et notions explicites');
     const idxI = JSON.parse(readFileSync(join(dossier, 'index.json'), 'utf8')), listeI = readFileSync(join(dossier, 'schemas.txt'), 'utf8');
     ok(idxI.items.every(i => listeI.includes('\n' + i.id + ' [') && listeI.includes(i.zones.map(z => z[0]).join(', '))) && listeI.trim().split('\n').length === idxI.items.length + 1 && /illustrations\/schemas\.txt/.test(readFileSync(join(ICI, '..', 'src', 'consignes.txt'), 'utf8')),
       'illustré : schemas.txt (lu par les IA) à jour avec index.json, adresse dans les consignes — sinon : python3 outils/integrer-visuel.py --liste');

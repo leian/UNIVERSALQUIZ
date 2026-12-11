@@ -1969,19 +1969,15 @@ function limitesImport_(q) {
   return '';
 }
 /*T07B-FIN*/
-function apiAjouterQuiz(texte, aussi, source, biblioV, piloteFleur) {
+function apiAjouterQuiz(texte, aussi, source, biblioV, cibleIllustree) {
   if (interdit_()) return refusEnfant_();
   texte = String(texte || '').trim();
   if (texte.length < 20) return { erreur: "Colle d'abord la réponse de l'IA dans le cadre." };
   if (texte.length > 900000) return { erreur: 'Texte trop long.' };
   // Ne plus enregistrer de code HTML fourni par un import. Les quiz existants restent inchangés.
-  const q = construireQuiz_(texte, source, biblioV, piloteFleur === true);
+  const q = construireQuiz_(texte, source, biblioV, cibleIllustree);
   if (q.erreur) return q;
   const { html, titre, nb, jouables, illustrees, avert, sqlq } = q;
-  if (piloteFleur === true && (nb !== 20 || jouables !== 20 || illustrees < 7)) {
-    return { erreur: 'L’essai a conservé ' + jouables + ' questions différentes, dont ' + illustrees +
-      ' illustrées. Il en faut 20, dont au moins 7 illustrées. Le quiz n’a pas été enregistré.' };
-  }
   const inst = installer_();
   const nom = nomLibre_(inst.dossier, titre);
   inst.dossier.createFile(nom + '.html', html, MimeType.HTML);
@@ -2005,7 +2001,8 @@ function sqlqPourTest_(sqlq) {
 
 /* texte d'un quiz (format en lignes ou JSON) → page du quiz, avec tous les contrôles de la création ;
    source : identifiant de la bibliothèque, biblioV : sa version (pour proposer les mises à jour) */
-function construireQuiz_(texte, source, biblioV, piloteFleur) {
+function construireQuiz_(texte, source, biblioV, cibleIllustree) {
+  const cible = cibleIllustree === true ? 20 : [20, 30, 40].includes(cibleIllustree) ? cibleIllustree : 0;
   if (htmlCompletImport_(texte)) return { erreur: 'Import HTML non autorisé. Demande à l’IA le quiz au format SoccaQuiz en lignes ou JSON.' };
   if (blocsQuizImport_(texte).length > 1) return { erreur: 'Plusieurs blocs de quiz détectés. Colle un seul bloc complet pour ne perdre aucune question.' };
   // cas 2 : le format en lignes du message pour l'IA (Q|…, V|…, S|…) — le plus économe en tokens
@@ -2031,15 +2028,16 @@ function construireQuiz_(texte, source, biblioV, piloteFleur) {
     dejaVues.add(k); return true;
   });
   questions.length = 0; contradictions_(gardees, avert).forEach(q => questions.push(q));
-  if (piloteFleur) {
-    let illustrees = 0, textuelles = 0;
-    const retenues = questions.filter(q => q.type === 'zone' || q.type === 'legende'
-      ? ++illustrees <= 7 : ++textuelles <= 13);
+  const estIllustree = q => q.type === 'zone' || q.type === 'legende';
+  if (cible && questions.length > cible) {
+    const prioritaires = new Set(questions.filter(estIllustree).slice(0, Math.ceil(cible / 3)));
+    let restantes = cible - prioritaires.size;
+    const retenues = questions.filter(q => prioritaires.has(q) || restantes-- > 0);
     questions.length = 0;
     retenues.forEach(q => questions.push(q));
   }
   const jouables = nombreJouablesImport_(questions);
-  if (jouables < 3) return { erreur: "Je n'ai trouvé que " + jouables + " question(s) différente(s) jouable(s). Redemande le quiz à l'IA." };
+  if (jouables < (cible ? 1 : 3)) return { erreur: "Je n'ai trouvé que " + jouables + " question(s) différente(s) jouable(s). Redemande le quiz à l'IA." };
 
   const titre = txt(d.titre || d.title, 100) || 'Quiz';
   let matiere = String(d.matiere || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z]/g, '');
@@ -2066,7 +2064,7 @@ function construireQuiz_(texte, source, biblioV, piloteFleur) {
   // SQLQ : observation seulement (rien n'est refusé ni réécrit) ; une panne de SQLQ ne gêne jamais la création
   let sqlq = null; try { sqlq = sqlqObserver_(questions, { matiere, declaree: String(d.matiere || '') }); } catch (e) { sqlq = { erreur: String(e && e.message || e).slice(0, 120) }; }
   if (sqlq && sqlq.constats) sqlq.constats.forEach(c => { c.q = String(questions[c.i] && questions[c.i].q || '').slice(0, 120); });
-  const illustrees = questions.filter(q => q.type === 'zone' || q.type === 'legende').length;
+  const illustrees = questions.filter(estIllustree).length;
   return { html, titre, nb: questions.length, jouables, illustrees, avert, sqlq };
 }
 
