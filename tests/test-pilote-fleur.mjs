@@ -149,8 +149,21 @@ const clp = lecon('pictogrammes CLP ; inflammable ; corrosif ; gaz sous pression
 const clpEnrichi = pilote.ajouterQuestionsIllustrees(clp, catalogue, 'adulte');
 assert.match(clpEnrichi, /bibli:pictogrammes-clp/);
 assert.doesNotMatch(clpEnrichi, /\|environnement[|=]|\|irritant[|=]/);
-assert.equal(compiler(await pilote.illustrations(clpEnrichi), '', '', 20).illustrees, 2);
+assert.equal(compiler(await pilote.illustrations(clpEnrichi), '', '', 20).illustrees, 3);
 assert.equal(pilote.ajouterQuestionsIllustrees(clp, catalogue, '6e'), clp);
+const securite = lecon('toxique ; nocif irritant ; dangereux pour l’environnement ; gaz sous pression ; comburant', questions[0])
+  .replace('T|Révision|', 'T|Sécurité en laboratoire|');
+const securiteEnrichie = pilote.ajouterQuestionsIllustrees(securite, catalogue, 'adulte');
+assert.match(securiteEnrichie, /bibli:pictogrammes-clp/);
+assert.match(securiteEnrichie, /\|toxicite-aigue\|/);
+assert.match(securiteEnrichie, /\|irritant\|/);
+assert.match(securiteEnrichie, /\|environnement=/);
+assert.doesNotMatch(securiteEnrichie, /\|comburant[|=]/);
+assert.equal(compiler(await pilote.illustrations(securiteEnrichie), '', '', 20).illustrees, 3);
+const securiteSansDangers = securite.replace(/# Notions : [^\n]*/, '# Notions : lunettes de sécurité ; blouse ; gants');
+assert.equal(pilote.ajouterQuestionsIllustrees(securiteSansDangers, catalogue, 'adulte'), securiteSansDangers);
+const securiteSansNotions = securite.replace(/^# Notions.*\n/m, '');
+assert.equal(pilote.ajouterQuestionsIllustrees(securiteSansNotions, catalogue, 'adulte'), securiteSansNotions);
 assert.match(pilote.ajouterQuestionsIllustrees(clp.replace('|technique|', '|sciences|'), catalogue, 'adulte'), /bibli:pictogrammes-clp/);
 const ambigu = lecon('membrane', questions[0]);
 assert.equal(pilote.ajouterQuestionsIllustrees(ambigu, catalogue, '6e'), ambigu);
