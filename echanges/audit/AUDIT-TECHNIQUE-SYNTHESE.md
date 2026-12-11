@@ -35,5 +35,26 @@ AUD-009/018 dispatch ; AUD-004/076 bail et réécriture ; AUD-038/039/050/066/09
 ## Preuves et limites
 Reproductions isolées JS déjà réalisées pour parseFloat permissif (12abc, 12/5, 12+3), V/F voiture/fleur, modification de chaîne JSON, trou sans variante. Les autres constats comprennent des observations statiques, risques conditionnels et propositions pédagogiques ; pas de recette globale exécutée, pas de benchmark ni scan CVE ni certification d'accessibilité/licences. Ne pas traiter les priorités comme preuve d'exploitation.
 
+## État au 11 décembre 2026
+Le plan ci-dessus reste l'instantané du 7–8 décembre. Ce tableau résume ce que les PR #79 à #89 ont traité, d'après les notes SUIVI-* ; « partiel » signifie que seule une partie des références du groupe est citée dans un suivi. Aucun constat n'est déclaré clos par ce tableau.
+
+| Groupe | PR fusionnées | Suivi | État |
+|---|---|---|---|
+| A | #79 (ex-#69, #70) | SUIVI-CONSOLIDATION-001 | Partiel : 001, 002, 006–008 ; 011, 012 non cités |
+| B | #79 (T02) | SUIVI-CONSOLIDATION-001 | Partiel : 014, 015, 018 ; 009, 010, 013, 016, 017 non traités |
+| C | #79 (T03) | SUIVI-CONSOLIDATION-001 | Partiel : 020–022, 027 ; 024–026, 028 non traités |
+| D | #79 (T04, T06) | SUIVI-CONSOLIDATION-001 | Partiel : 004, 005, 032, 033, 035, 037, 061, 062, 076 ; 034, 059 non cités |
+| E | #79 (T01, T05) | SUIVI-CONSOLIDATION-001 | Partiel : 029–031, 038, 039, 066, 093 ; 050 non cité |
+| F | aucune | — | Non cité dans les suivis (040–045) |
+| G | #79 (T07a), #83 (T07b–d, ex-#80–#82) | SUIVI-CONSOLIDATION-001/002 | Partiel : 046–056 ; 091, 092, 094–096 non cités |
+| H | #84 (T08) | SUIVI-T08 | Traité dans le périmètre T08, sans certification WCAG |
+| I | #86 (T10) | SUIVI-T10 | Traité dans le périmètre T10, réserves de production |
+| J | #85 (T09) | SUIVI-T09 | Traité dans le périmètre T09 |
+| K | — (#90 ouverte) | SUIVI-GROUPE-K | En cours : 067–070, 072, 073 vérifiés ; 071 attend la PR #90 |
+| L | aucune | — | Non commencé |
+| M | aucune | — | Non commencé |
+
+Hors plan d'audit : #88 et #89 (compte parent, SUIVI-COMPTE-PARENT). Les PR #91 à #103 (quiz illustrés, 11 décembre) ne relèvent pas de ce plan.
+
 ## GitHub et lancement
-PR 68 audit ouverte, non fusionnée, mergeable=false au contrôle (cause à établir) ; PR 69 CI et PR 70 concurrence ouvertes, non fusionnées, mergeable=true au contrôle ; ceci ne signifie pas tests verts. Revoir état et différences main avant chaque PR. Barrière finale : CI verte et vérifiée, tests P0 satisfaits, risques résiduels explicitement acceptés par Yan, sauvegarde/export des contenus utiles, environnement test distinct, décision explicite de réinitialisation si souhaitée, recette installation neuve et validation manuelle de lancement. Aucun compte supprimé, aucune production modifiée, aucune fusion ni activation SQGE.
+État du 8 décembre, dépassé : PR 68 audit ouverte, mergeable=false au contrôle ; PR 69 CI et PR 70 concurrence ouvertes. Au 11 décembre : #69 et #70 clôturées après intégration dans #79 ; #68 fusionnable sans conflit, documentation seule. Revoir état et différences main avant chaque PR. Barrière finale : CI verte et vérifiée, tests P0 satisfaits, risques résiduels explicitement acceptés par Yan, sauvegarde/export des contenus utiles, environnement test distinct, décision explicite de réinitialisation si souhaitée, recette installation neuve et validation manuelle de lancement. Aucun compte supprimé, aucune production modifiée, aucune fusion ni activation SQGE.
