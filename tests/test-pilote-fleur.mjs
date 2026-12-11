@@ -32,12 +32,19 @@ const bloc = ['T|La plante à fleurs|Révision|sciences|🌼|🌱', '# Notions :
   '# Supports : fleur-en-coupe;organes-plante', ...questions].join('\n');
 assert.equal(pilote.ajouterQuestionsFleur(bloc.replace(';organes-plante', '')), null);
 const enrichi = pilote.ajouterQuestionsFleur(bloc);
+assert.ok(pilote.ajouterQuestionsFleur(bloc.replace(';organes-plante', '|organes-plante')));
 const resolu = await pilote.illustrations(enrichi);
 const contexte = createContext({});
 runInContext(lire('build/Code.gs'), contexte);
 const compiler = runInContext('construireQuiz_', contexte);
 const r = compiler(resolu);
 assert.deepEqual([r.nb, r.jouables, r.illustrees], [20, 20, 7], JSON.stringify(r.avert));
+const reserve = await pilote.illustrations(pilote.ajouterQuestionsFleur(bloc + '\n' +
+  questions[0] + '\nQ|Question sans explication ?|Oui|Non|Peut-être\n' +
+  'S|Comment nomme-t-on une plante juste après sa germination ?|Plantule|La plantule se développe à partir de la graine.'));
+const avecReserve = compiler(reserve, '', '', true);
+assert.deepEqual([avecReserve.nb, avecReserve.jouables, avecReserve.illustrees], [20, 20, 7]);
+assert.equal(compiler(reserve).nb, 21);
 const avecZoneInconnue = await pilote.illustrations(enrichi.replace('|petale|', '|inconnue|'));
 assert.equal(compiler(avecZoneInconnue).illustrees, 6);
 const sansCatalogue = chargerQuiz(async () => { throw new Error('indisponible'); }, ressources, '');
