@@ -437,6 +437,12 @@ V|La lave est de la roche fondue.|V|…</pre></div>
       ['ruissellement', 'ruissellement', 'Touche l’endroit où l’eau s’écoule à la surface du sol.', 'C’est le ruissellement.'],
       ['fleuve', 'fleuve', 'Touche le cours d’eau qui rejoint la mer.', 'Un fleuve se jette dans la mer ou dans l’océan.']
     ],
+    'eau-changements-etat': [
+      ['fusion', 'fusion', 'Touche la flèche qui va de la glace à l’eau liquide.', 'La fusion est le passage de l’état solide à l’état liquide.'],
+      ['solidification', 'solidification', 'Touche la flèche qui va de l’eau liquide à la glace.', 'La solidification est le passage de l’état liquide à l’état solide.'],
+      ['vaporisation', 'vaporisation', 'Touche la flèche qui va de l’eau liquide à la vapeur d’eau.', 'La vaporisation est le passage de l’état liquide à l’état gazeux.', ['évaporation']],
+      ['liquéfaction', 'liquefaction', 'Touche la flèche qui va de la vapeur d’eau à l’eau liquide.', 'La liquéfaction est le passage de l’état gazeux à l’état liquide.', ['condensation liquide', 'condensation']]
+    ],
     'cercle-rayon-corde': [
       ['centre du cercle', 'centre', 'Touche le centre du cercle.', 'Tous les points du cercle sont à la même distance du centre.'],
       ['rayon', 'rayon', 'Touche le rayon représenté.', 'Un rayon relie le centre à un point du cercle.'],
@@ -479,15 +485,25 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     const matiereDeclaree = normaliser(lignes[titre].split('|')[3] || '');
     const matiere = matiereDeclaree === 'mathematiques' ? 'maths' : matiereDeclaree;
     const groupes = [];
+    // Les deux schémas sont complémentaires si la leçon aborde aussi la pluie ou l’écoulement.
+    const indiceCycle = /\bcycle (?:naturel )?(?:de l eau|hydrologique)\b/.test(normaliser(lignes[titre])) ||
+      termes.some(t => ['precipitation', 'precipitations', 'ruissellement', 'fleuve', 'fleuves'].includes(t));
+    const indiceEtats = termes.includes('fusion') || termes.includes('solidification');
+    const transitionDansCycle = { vaporisation: 'evaporation', liquefaction: 'condensation' };
+    const zonesCycle = new Set();
     for (const [id, modeles] of Object.entries(QUESTIONS_ILLUSTREES)) {
       const item = catalogue.items.find(i => i.id === id);
       if (!item || normaliser(item.matiere || '') !== matiere || niveau && !(item.classes || []).some(c => normaliser(c) === niveau)) continue;
-      const questions = modeles.filter(([notion, zone, , , variantes = []]) =>
+      let questions = modeles.filter(([notion, zone, , , variantes = []]) =>
         item.zones.some(z => z[0] === zone) && [notion, ...variantes].some(valeur => {
           const mot = normaliser(valeur);
           return termes.includes(mot) || termes.includes(mot + 's');
         })
       );
+      if (id === 'cycle-naturel-eau' && indiceEtats && !indiceCycle) continue;
+      if (id === 'eau-changements-etat' && !indiceEtats) continue;
+      if (id === 'cycle-naturel-eau') questions.forEach(([, zone]) => zonesCycle.add(zone));
+      if (id === 'eau-changements-etat') questions = questions.filter(([, zone]) => !zonesCycle.has(transitionDansCycle[zone]));
       if (!questions.length) continue;
       const nom = 'sq-' + id;
       const aLegender = questions.length >= 3 ? questions.splice(-2) : [];
