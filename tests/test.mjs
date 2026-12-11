@@ -1132,6 +1132,18 @@ try {
   ok(/flash-lite/.test(gen[3].u) && gen[3].corps.includes('Lignes à revoir') && /\[5\] Q\|Quel verbe est mentionn/.test(gen[3].corps) && /\[4\] Q\|He is[^\n]*\\n +défaut repéré : une autre IA trouve deux bonnes/.test(gen[3].corps) && !/\[3\] S/.test(gen[3].corps)
      && !/"inline_data"/.test(gen[3].corps) && !gen[3].corps.includes('BONNE réponse') && htmlBE.includes('Comment dit-on') && !htmlBE.includes('mentionn') && !htmlBE.includes('piège'),
     'Gemini : relecture ciblée (Flash-Lite, sans photos ni consignes) des seules lignes douteuses, remplacées à leur place');
+  // En mode illustré aussi, une surcharge de Flash ne doit pas bloquer la création.
+  await page.goto(BASE + '/exec?page=ajouter');
+  await page.locator('#illustre').check();
+  await page.setInputFiles('#g-photos', [{ name: 'illustre.png', mimeType: 'image/png', buffer: PNG }]);
+  await page.waitForFunction(() => !document.getElementById('g-creer').disabled);
+  const debutIllustre = appels.length;
+  await page.locator('#g-creer').click();
+  await page.locator('#g-resultat .ok').waitFor({ timeout: 8000 });
+  const genIllustre = appels.slice(debutIllustre);
+  ok(genIllustre.length === 2 && /flash-latest/.test(genIllustre[0].u) && /flash-lite/.test(genIllustre[1].u) &&
+     genIllustre[0].corps === genIllustre[1].corps && /# Notions/.test(genIllustre[1].corps) &&
+     /inline_data/.test(genIllustre[1].corps), 'Gemini illustré : même photo et mêmes consignes après repli sur Flash-Lite');
   await page.unroute(/generativelanguage\.googleapis\.com/);
 
   // quiz d'anglais et de musique : phrases à écouter, notes jouées, portée, badge
