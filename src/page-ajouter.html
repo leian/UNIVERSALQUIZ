@@ -474,6 +474,20 @@ V|La lave est de la roche fondue.|V|…</pre></div>
       ['dernier quartier', 'dernier', 'Touche le dernier quartier.', 'La fraction visible éclairée diminue après la pleine Lune.']
     ]
   };
+  // Termes courants des fiches de sécurité, associés aux zones réellement présentes sur la planche.
+  const ALIAS_ILLUSTRATIONS = {
+    'pictogrammes-clp': {
+      themes: ['pictogrammes de sécurité', 'sécurité en laboratoire', 'pictogrammes de danger'],
+      zones: {
+        inflammable: ['produit inflammable'],
+        corrosif: ['corrosion', 'produit corrosif'],
+        'toxicite-aigue': ['toxique', 'produit toxique'],
+        irritant: ['nocif', 'nocif irritant', 'produit irritant'],
+        environnement: ['dangereux pour l’environnement', 'danger pour l’environnement'],
+        'gaz-pression': ['gaz comprimé']
+      }
+    }
+  };
   // Un schéma peut fournir ses propres questions à partir de ses libellés, même sans modèle rédigé.
   function questionsDuCatalogue(catalogue, { lignes, groupes, titre, termes, niveau, matiere, normaliser }) {
     if (!niveau || !matiere) return [];
@@ -493,7 +507,9 @@ V|La lave est de la roche fondue.|V|…</pre></div>
       if (deja.has(item.id) || !((item.classes || []).some(c => classeCatalogue(c) === classeCatalogue(niveau)))) continue;
       const memeMatiere = normaliser(item.matiere) === matiere;
       const titreExact = contient(canonique(item.titre));
-      const theme = titreExact || (item.mots || []).some(mot => {
+      const alias = ALIAS_ILLUSTRATIONS[item.id];
+      const mots = (item.mots || []).concat(alias?.themes || []);
+      const theme = titreExact || mots.some(mot => {
         const cle = canonique(mot);
         return (cle.includes(' ') || /^[A-Z]{3,}$/.test(mot)) && contient(cle);
       });
@@ -501,7 +517,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
       if (!memeMatiere && !transversal) continue;
       const etiquettes = item.zones.map(([, libelle]) => canonique(libelle));
       const zones = item.zones.filter(([id, libelle], index) => {
-        const cles = [canonique(id), etiquettes[index]];
+        const cles = [canonique(id), etiquettes[index], ...(alias?.zones[id] || []).map(canonique)];
         return libelle && etiquettes[index] && !libelle.includes('=') &&
           etiquettes.indexOf(etiquettes[index]) === etiquettes.lastIndexOf(etiquettes[index]) &&
           !cles.some(cle => zonesDeja.has(cle)) &&
