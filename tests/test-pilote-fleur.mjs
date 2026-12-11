@@ -93,6 +93,28 @@ assert.ok(compiler(sansVisuel).erreur);
 const sansDessins = compiler(await sansCatalogue.illustrations(eauEnrichie), '', '', 20);
 assert.deepEqual([sansDessins.nb, sansDessins.illustrees], [1, 0]);
 
+// Une notion ambiguë ne suffit pas à déclencher un schéma d’une autre matière.
+const cercle = lecon('centre du cercle ; rayon ; diamètre', questions[0]).replace('|sciences|', '|mathématiques|');
+const cercleEnrichi = pilote.ajouterQuestionsIllustrees(cercle, catalogue, '6e');
+assert.match(cercleEnrichi, /bibli:cercle-rayon-corde/);
+assert.doesNotMatch(cercleEnrichi, /corde=/);
+assert.equal(compiler(await pilote.illustrations(cercleEnrichi), '', '', 20).illustrees, 2);
+const cercleSciences = cercle.replace('|mathématiques|', '|sciences|');
+assert.equal(pilote.ajouterQuestionsIllustrees(cercleSciences, catalogue, '6e'), cercleSciences);
+
+const fractions = lecon('un quart ; trois quarts', questions[0]).replace('|sciences|', '|maths|');
+const fractionsEnrichies = pilote.ajouterQuestionsIllustrees(fractions, catalogue, '6e');
+assert.match(fractionsEnrichies, /bibli:fraction-surface-quarts/);
+assert.doesNotMatch(fractionsEnrichies, /deux-quarts|quatre-quarts/);
+assert.equal(compiler(await pilote.illustrations(fractionsEnrichies), '', '', 20).illustrees, 2);
+
+const carte = lecon('Amérique du Nord ; océan Atlantique', questions[0]).replace('|sciences|', '|Géographie|');
+const carteEnrichie = pilote.ajouterQuestionsIllustrees(carte, catalogue, '6e');
+assert.match(carteEnrichie, /bibli:continents-oceans/);
+assert.match(carteEnrichie, /\|amerique-nord\|/);
+assert.match(carteEnrichie, /\|atlantique\|/);
+assert.equal(compiler(await pilote.illustrations(carteEnrichie), '', '', 20).illustrees, 2);
+
 // Vérifier l’enregistrement automatique des quiz courts et sans schéma.
 let publications = 0;
 contexte.enregistrer = () => { publications++; };
