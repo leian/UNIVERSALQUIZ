@@ -1270,7 +1270,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     const p = suivre(res, 0, b);
     p.etape(0, 'Gemini lit les photos (de 20 secondes à 1 minute).');
     try {
-      const texte = cible ? await appelGemini(lot, MODELES.slice(0, 1), consignes, demandeIA()) : await demanderGemini(lot, demande() + '.', n => p.etape(2, 'Gemini revoit ' + n + (n > 1 ? ' questions douteuses' : ' question douteuse') + '…'));
+      const texte = cible ? await appelGemini(lot, MODELES, consignes, demandeIA()) : await demanderGemini(lot, demande() + '.', n => p.etape(2, 'Gemini revoit ' + n + (n > 1 ? ' questions douteuses' : ' question douteuse') + '…'));
       const r = await creer(texte, res, null, fleur, cible);
       if (r && r.erreur && !fleur) res.innerHTML += '<p class="petit">Réponse de Gemini : « ' + h(texte.slice(0, 300)) + (texte.length > 300 ? '…' : '') + ' »</p>';
       else if (r && !r.erreur) {                            // quiz créé : on vide les photos, pour ne pas créer deux fois le même quiz
