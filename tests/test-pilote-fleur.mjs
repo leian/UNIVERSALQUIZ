@@ -153,6 +153,35 @@ const lireFormat = runInContext('lireFormatLignes_', contexte);
 const groupesGrok = lireFormat(lecon('changements d’état', classementGrok)).questions[0].groupes;
 assert.deepEqual(JSON.parse(JSON.stringify(groupesGrok.map(g => g.items))), [['vaporisation'], ['solidification'], ['fusion', 'liquéfaction']]);
 
+// Passation du 11 déc. 2026 : notions et matières telles que les IA les écrivent réellement.
+const planches = (texte, classe) => { const d = {}; pilote.ajouterQuestionsIllustrees(texte, catalogue, classe, d); return d.planches.join(','); };
+const cercleIA = notions => lecon(notions, questions[0]).replace('|sciences|', '|maths|');
+for (const notions of ['Le cercle ; le centre ; le rayon ; le diamètre ; la corde', 'cercle ; centre ; rayons ; diamètres ; cordes',
+  'rayon : segment du centre au cercle ; diamètre : corde passant par le centre ; corde : segment joignant deux points du cercle']) {
+  const enrichiIA = pilote.ajouterQuestionsIllustrees(cercleIA(notions), catalogue, '6e');
+  assert.match(enrichiIA, /^Z\|Touche le rayon représenté\.\|rayon\|/m, notions);
+  assert.match(enrichiIA, /^E\|[^\n]*\|diametre=diamètre\|corde=corde\|/m, notions);
+  assert.equal(compiler(await pilote.illustrations(enrichiIA), '', '', 20).illustrees, 2, notions);
+}
+assert.equal(planches(cercleIA('rayon ; diamètre ; corde').replace('|maths|', '|Géométrie|'), '6e'), 'cercle-rayon-corde');
+for (const m of ['Sciences et technologie', 'Sciences de la vie et de la Terre', 'Physique-chimie', 'SVT'])
+  assert.equal(planches(lecon(notionsGrok, questions[0]).replace('|sciences|', '|' + m + '|'), '6e'), 'cycle-naturel-eau,eau-changements-etat', m);
+assert.equal(planches(lecon('fusion', questions[0]).replace('|sciences|', '|Sciences économiques et sociales|'), '6e'), '');
+for (const m of ['Histoire-géographie', 'Histoire-Géo'])
+  assert.equal(planches(lecon('Afrique ; Asie ; océan Atlantique', questions[0]).replace('|sciences|', '|' + m + '|'), 'CM1'), 'continents-oceans', m);
+// « condensation » au sens du gaz vers le solide ne donne jamais l’étiquette « liquéfaction ».
+for (const notions of ['fusion ; solidification ; condensation (passage direct du gaz au solide)', 'fusion ; solidification ; condensation solide (givre)']) {
+  const gazSolide = pilote.ajouterQuestionsIllustrees(lecon(notions, questions[0]), catalogue, '6e');
+  assert.match(gazSolide, /\|fusion\|/);
+  assert.doesNotMatch(gazSolide, /liquefaction|\|condensation[|=]/, notions);
+}
+// Une leçon de sécurité limitée aux équipements ne reçoit jamais la planche CLP, quel que soit son titre.
+for (const titreSecurite of ['Les règles de sécurité', 'Les pictogrammes de sécurité', 'Sécurité en laboratoire']) {
+  const equipements = ['T|' + titreSecurite + '|Révision|Chimie|🧪|🥽', '# Notions : blouse ; lunettes de protection ; gants ; cheveux attachés ; produits toxiques',
+    'Q|Que signifie le pictogramme avec des lunettes ?|Port de lunettes obligatoire|Produit inflammable|Gaz sous pression|exp=C’est une obligation.'].join('\n');
+  assert.equal(planches(equipements, 'adulte'), '', titreSecurite);
+}
+
 // Les schémas sans modèle dédié utilisent le titre et les zones du catalogue.
 const clp = lecon('pictogrammes CLP ; inflammable ; corrosif ; gaz sous pression ; toxique', questions[0])
   .replace('|sciences|', '|technique|');

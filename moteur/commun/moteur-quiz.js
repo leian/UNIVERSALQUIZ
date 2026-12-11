@@ -703,6 +703,14 @@
   // « Écris… / Tape… / Saisis… » en début de consigne ou de phrase → « Choisis… » (réponse à toucher) ; le reste du texte est gardé tel quel
   const consigneChoix = q => typeof q !== 'string' ? q : q.replace(/(^|[.!?]\s+|<br\s*\/?>\s*)(?:(Écris|Ecris|Tape|Saisis)|(Écrivez|Ecrivez|Tapez|Saisissez))(?![\wÀ-ÿ])/g,
     (m, d, tu, vous) => d + (tu ? 'Choisis' : 'Choisissez'));
+  // Le texte collé au trou ne doit pas trier les choix : « l’ » appelle une voyelle ou un h, « la », « le », « de »…
+  // une consonne (ou un h), et une réponse d’un seul mot ne côtoie que des choix d’un seul mot (et inversement).
+  function indiceDeForme(avant, bonne) {
+    const elision = /(?:^|\s)(?:[ldjmtnsc]|qu)['’]$/i.test(avant);
+    const article = !elision && /(?:^|\s|['’])(?:le|la|de|ce|se|que|je|me|te|ne)\s+$/i.test(avant);
+    const initiale = v => { const f = forme(v); return /^h/i.test(f) ? 'h' : /^[aeiouy]/i.test(f) ? 'v' : 'c'; };
+    return v => /\s/.test(String(v).trim()) !== /\s/.test(String(bonne).trim()) || (elision || article) && initiale(v) !== initiale(bonne);
+  }
   function versAutreForme(p) {
     if (C.verifier || C.optionHTML || C.texteQuestion || C.html || p.dire || p._ecrit) return null;
     const t = typeDe(p._orig || p), R = regles(p), cat = p.cat;
@@ -712,11 +720,8 @@
       const bonne = trous[0].rep[0];
       // Après une apostrophe collée au trou, le choix doit pouvoir compléter le même début de mot.
       // Si le quiz manque de leurres plausibles, la reprise garde le format d’origine.
-      const avant = parts[parts.indexOf(trous[0]) - 1]?.txt || '';
-      const elision = /(?:^|\s)(?:[ldjmtnsc]|qu)['’]$/i.test(avant);
-      const initialeCompatible = v => /^[aeiouy]/i.test(forme(v)) === /^[aeiouy]/i.test(forme(bonne));
-      const l = leurres(bonne, cat, v => comparer(trous[0].rep, v, R) === 1 ||
-        elision && (!initialeCompatible(v) || /\s/.test(v) !== /\s/.test(bonne)));
+      const horsContexte = indiceDeForme(parts[parts.indexOf(trous[0]) - 1]?.txt || '', bonne);
+      const l = leurres(bonne, cat, v => comparer(trous[0].rep, v, R) === 1 || horsContexte(v));
       if (l.length < 2) return null;
       const phrase = parts.map(x => x.txt != null ? x.txt : '_____').join('');
       const q = Object.assign({}, p, { type: 'qcm', q: (p.q ? p.q + '<br>' : 'Complète : ') + phrase, opts: shuffle([bonne, ...l]), a: bonne, _varie: true });
@@ -1255,10 +1260,11 @@
     const niv = niveauPartie(), theme = themeActuel();
     if (niv !== 'facile' && (BANQUE_THEMES.indexOf(theme) < 0 || (niv === 'costaud' && theme === 'explorateurs'))) return null;
     if (q._banque === undefined) {
-      const reps = trousDe(q).filter(p => p.rep), R = regles(q), bonnes = reps.map(p => p.rep[0]);
+      const parts = trousDe(q), reps = parts.filter(p => p.rep), R = regles(q), bonnes = reps.map(p => p.rep[0]);
       const accepte = v => reps.some(p => comparer(p.rep, v, R) === 1);
       const faux = [];
-      bonnes.forEach(r => leurres(r, q.cat, accepte).forEach(v => { if (faux.length < 3 && !faux.some(x => forme(x) === forme(v)) && !bonnes.some(x => forme(x) === forme(v))) faux.push(v); }));
+      // chaque étiquette fausse doit pouvoir aller dans le trou pour lequel elle a été choisie (article, nombre de mots)
+      reps.forEach((t, i) => { const r = bonnes[i], hors = indiceDeForme(parts[parts.indexOf(t) - 1]?.txt || '', r); leurres(r, q.cat, v => accepte(v) || hors(v)).forEach(v => { if (faux.length < 3 && !faux.some(x => forme(x) === forme(v)) && !bonnes.some(x => forme(x) === forme(v))) faux.push(v); }); });
       Object.defineProperty(q, '_banque', { value: faux.length >= 2 && bonnes.length <= 4 ? { tuiles: shuffle(bonnes.concat(faux)), mis: bonnes.map(() => null) } : null, configurable: true });
     }
     return q._banque;

@@ -489,8 +489,8 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     }
   };
   // Un schéma peut fournir ses propres questions à partir de ses libellés, même sans modèle rédigé.
-  function questionsDuCatalogue(catalogue, { lignes, groupes, titre, termes, niveau, matiere, normaliser, diagnostic }) {
-    if (!niveau || !matiere) return [];
+  function questionsDuCatalogue(catalogue, { lignes, groupes, titre, termes, niveau, matieres, normaliser, diagnostic }) {
+    if (!niveau || !matieres[0]) return [];
     const canonique = valeur => normaliser(valeur).replace(/^(?:le |la |les |l |un |une |des )/, '');
     const classeCatalogue = valeur => normaliser(valeur).replace(/^2de$/, '2nde');
     const propres = valeur => String(valeur || '').replace(/[|\r\n]+/g, ' ').trim();
@@ -510,7 +510,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     const candidats = [];
     for (const item of catalogue.items) {
       if (deja.has(item.id) || !((item.classes || []).some(c => classeCatalogue(c) === classeCatalogue(niveau)))) continue;
-      const memeMatiere = normaliser(item.matiere) === matiere;
+      const memeMatiere = matieres.includes(normaliser(item.matiere));
       const titreExact = contient(canonique(item.titre));
       const alias = ALIAS_ILLUSTRATIONS[item.id];
       const mots = (item.mots || []).concat(alias?.themes || []);
@@ -566,12 +566,20 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     });
     if (titre < 0 || !notions || !catalogue) return texte;
     const normaliser = valeur => valeur.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
-    const notionsBrutes = notions.slice(notions.indexOf(':') + 1).split(/[;|]/);
-    const termes = notionsBrutes.flatMap(terme => terme.split(/[(),]|\s+et\s+/i)).map(normaliser);
+    // « condensation (du gaz au solide) » désigne la condensation solide, jamais la liquéfaction du schéma.
+    const notionsBrutes = notions.slice(notions.indexOf(':') + 1).split(/[;|]/)
+      .map(n => /\bcondensation\b/.test(normaliser(n)) && /\bsolides?\b/.test(normaliser(n)) && !/\bliquides?\b/.test(normaliser(n)) ? 'condensation solide' : n);
+    // Une notion suivie de sa définition (« rayon : segment… ») et les articles (« le rayon ») gardent le terme seul.
+    const termes = notionsBrutes.flatMap(terme => terme.split(/[(),:]|\s+et\s+/i)).map(normaliser)
+      .map(t => t.replace(/^(?:le|la|les|l|des|du) /, ''));
     const niveau = normaliser(classe || '');
     const matiereDeclaree = normaliser(lignes[titre].split('|')[3] || '');
-    const matiere = matiereDeclaree === 'mathematiques' ? 'maths' :
-      /^(chimie|physique|physique chimie|svt)$/.test(matiereDeclaree) ? 'sciences' : matiereDeclaree;
+    // Les IA écrivent souvent la discipline du programme : « Sciences et technologie », « Histoire-géographie », « Géométrie ».
+    const matieres = /^(?:math|maths|mathematiques|geometrie)\b/.test(matiereDeclaree) ? ['maths'] :
+      /^(?:chimie|physique(?: chimie)?|svt|technologie|sciences?(?: et technologie| de la vie et de la terre| physiques?(?: et chimiques)?| naturelles)?)$/.test(matiereDeclaree) ? ['sciences'] :
+      /^histoire geo/.test(matiereDeclaree) ? ['histoire', 'geographie'] :
+      /^geo(?:graphie)?$/.test(matiereDeclaree) ? ['geographie'] : [matiereDeclaree];
+    const matiere = matieres[0];
     const groupes = [];
     // Les deux schémas sont complémentaires si la leçon aborde aussi la pluie ou l’écoulement.
     const indiceCycle = /\bcycle (?:naturel )?(?:de l eau|hydrologique)\b/.test(normaliser(lignes[titre])) ||
@@ -581,7 +589,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     const zonesCycle = new Set();
     for (const [id, modeles] of Object.entries(QUESTIONS_ILLUSTREES)) {
       const item = catalogue.items.find(i => i.id === id);
-      if (!item || normaliser(item.matiere || '') !== matiere || niveau && !(item.classes || []).some(c => normaliser(c) === niveau)) continue;
+      if (!item || !matieres.includes(normaliser(item.matiere || '')) || niveau && !(item.classes || []).some(c => normaliser(c) === niveau)) continue;
       let questions = modeles.filter(([notion, zone, , , variantes = []]) =>
         item.zones.some(z => z[0] === zone) && [notion, ...variantes].some(valeur => {
           const mot = normaliser(valeur);
@@ -604,7 +612,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
       }
     }
     groupes.push(...questionsDuCatalogue(catalogue, {
-      lignes, groupes, titre: lignes[titre].split('|')[1] || '', termes: termes.concat(notionsBrutes), niveau, matiere, normaliser, diagnostic
+      lignes, groupes, titre: lignes[titre].split('|')[1] || '', termes: termes.concat(notionsBrutes), niveau, matieres, normaliser, diagnostic
     }));
     if (diagnostic) diagnostic.planches = groupes.filter(ligne => ligne.startsWith('F|')).map(ligne => ligne.split('bibli:')[1]);
     if (!groupes.length) return texte;

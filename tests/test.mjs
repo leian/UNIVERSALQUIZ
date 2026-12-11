@@ -357,6 +357,29 @@ try {
   });
   ok(!cg || cg.type === 'qcm' && /^Choisis /.test(cg.q) && !/Écris/.test(cg.q) && cg.cat === cg.catOrig, 'consigne : « Écris… » devient « Choisis… » devant des boutons, la notion du suivi reste la même — ' + JSON.stringify(cg));
   ok(af.c && af.c[0] === 'qcm' && af.c[1] && af.c[2], 'autre forme : un texte à un trou devient un QCM');
+  // passation du 11 déc. 2026 : en reprise, le mot collé au trou (« l’ », « la », « le ») et le nombre de mots ne trient pas les choix
+  {
+    const pr = await browser.newPage();
+    await pr.route(/^https?:\/\//, r => r.fulfill(r.request().url().startsWith('http://reprise.test/') ? { status: 200, contentType: 'text/html', body: '<html data-theme="explorateurs"><body></body></html>' } : { status: 200, body: '' }));
+    await pr.goto('http://reprise.test/');
+    for (const f of ['dessins.js', 'moteur-quiz.js']) await pr.addScriptTag({ path: join(RACINE, 'moteur', 'commun', f) });
+    const rp = await pr.evaluate(() => {
+      const c = 'Changements d’état', qs = [
+        { type: 'trous', texte: 'L’eau liquide qui devient vapeur, c’est l’[évaporation].', cat: c },
+        { type: 'trous', texte: 'La glace qui fond subit la [fusion].', cat: c },
+        { type: 'trous', texte: 'Le passage direct du gaz au solide s’appelle la [condensation solide].', cat: c },
+        { type: 'input', q: 'Liquide vers gaz ?', a: 'vaporisation', cat: c }, { type: 'input', q: 'Gaz vers liquide ?', a: 'liquéfaction', cat: c },
+        { type: 'input', q: 'Liquide vers solide ?', a: 'solidification', cat: c }, { type: 'input', q: 'Eau qui pénètre le sol ?', a: 'infiltration', cat: c },
+        { type: 'input', q: 'Liquide vers gaz à 100 °C ?', a: 'ébullition', cat: c }];
+      MoteurQuiz.lancer({ titre: 'Eau', matiere: 'sciences', questions: qs });
+      const initiale = v => /^h/i.test(v) ? 'h' : /^[aeiouyàâéèêëîïôûœ]/i.test(v) ? 'v' : 'c', vu = {};
+      for (const [i, q] of qs.slice(0, 3).entries()) for (let k = 0; k < 60; k++) { const v = MoteurQuiz._autreForme(q); vu[i] = vu[i] || new Set(); if (v) v.opts.forEach(o => vu[i].add(o)); else vu[i].add('(origine)'); }
+      const l = [...vu[0]], la = [...vu[1]], deux = [...vu[2]];
+      return { l, la, deux, ok: l.length >= 3 && l.every(o => initiale(o) === 'v') && la.length >= 3 && la.every(o => initiale(o) === 'c' && !/\s/.test(o)) && deux.join() === '(origine)' };
+    });
+    await pr.close();
+    ok(rp.ok, 'reprise d’un texte à trou : après « l’ » seulement des mots à voyelle, après « la » seulement des consonnes, une réponse de deux mots sans leurre de deux mots garde sa forme — ' + JSON.stringify(rp));
+  }
   const afde = await page.evaluate(() => window.__afde);
   ok(afde.d, 'autre forme : un « Relie » devient un QCM (« Qu’est-ce qui va avec … ? »)');
   ok(afde.e, 'autre forme : une remise dans l’ordre devient un QCM (premier, dernier ou juste après)');
