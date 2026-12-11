@@ -489,7 +489,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     }
   };
   // Un schéma peut fournir ses propres questions à partir de ses libellés, même sans modèle rédigé.
-  function questionsDuCatalogue(catalogue, { lignes, groupes, titre, termes, niveau, matiere, normaliser }) {
+  function questionsDuCatalogue(catalogue, { lignes, groupes, titre, termes, niveau, matiere, normaliser, diagnostic }) {
     if (!niveau || !matiere) return [];
     const canonique = valeur => normaliser(valeur).replace(/^(?:le |la |les |l |un |une |des )/, '');
     const classeCatalogue = valeur => normaliser(valeur).replace(/^2de$/, '2nde');
@@ -523,6 +523,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
           !cles.some(cle => zonesDeja.has(cle)) &&
           cles.some(cle => cle && (termesCanoniques.has(cle) || termesCanoniques.has(cle + 's')));
       });
+      if (diagnostic && zones.length) diagnostic.candidats.push(item.id + ' (' + zones.map(([id]) => id).join(', ') + ')');
       if (zones.length < (titreExact && memeMatiere ? 1 : 2)) continue;
       candidats.push({ item, zones, score: (titreExact ? 200 : theme ? 100 : 0) + zones.length });
     }
@@ -545,10 +546,18 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     }
     return contenu;
   }
-  function ajouterQuestionsIllustrees(texte, catalogue, classe) {
+  function ajouterQuestionsIllustrees(texte, catalogue, classe, diagnostic) {
     const lignes = String(texte || '').split(/\r?\n/);
     const titre = lignes.findIndex(l => /^\s*T\s*\|/i.test(l));
     const notions = lignes.find(l => /^\s*#\s*Notions\s*:/i.test(l));
+    if (diagnostic) Object.assign(diagnostic, {
+      classe: classe || '',
+      matiere: titre < 0 ? '' : (lignes[titre].split('|')[3] || '').trim(),
+      notions: notions ? notions.slice(notions.indexOf(':') + 1).trim().slice(0, 1200) : '',
+      catalogueCharge: !!catalogue,
+      candidats: [],
+      planches: []
+    });
     if (titre < 0 || !notions || !catalogue) return texte;
     const normaliser = valeur => valeur.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
     const notionsBrutes = notions.slice(notions.indexOf(':') + 1).split(/[;|]/);
@@ -587,8 +596,9 @@ V|La lave est de la roche fondue.|V|…</pre></div>
       }
     }
     groupes.push(...questionsDuCatalogue(catalogue, {
-      lignes, groupes, titre: lignes[titre].split('|')[1] || '', termes: termes.concat(notionsBrutes), niveau, matiere, normaliser
+      lignes, groupes, titre: lignes[titre].split('|')[1] || '', termes: termes.concat(notionsBrutes), niveau, matiere, normaliser, diagnostic
     }));
+    if (diagnostic) diagnostic.planches = groupes.filter(ligne => ligne.startsWith('F|')).map(ligne => ligne.split('bibli:')[1]);
     if (!groupes.length) return texte;
     lignes.splice(titre + 1, 0, ...groupes, '## La leçon|📘');
     return lignes.join('\n');
@@ -602,13 +612,15 @@ V|La lave est de la roche fondue.|V|…</pre></div>
         return null;
       }
     }
+    let diagnostic = null;
     if (cible && !fleur && /^\s*T\s*\|/im.test(texte)) {
+      diagnostic = {};
       const catalogue = await chargerIllus().catch(() => null);
-      texte = ajouterQuestionsIllustrees(texte, catalogue, $('classe').value || U.classe);
+      texte = ajouterQuestionsIllustrees(texte, catalogue, $('classe').value || U.classe, diagnostic);
     }
-    return creerDirect(await illustrations(texte), res, bouton, cible);
+    return creerDirect(await illustrations(texte), res, bouton, cible, diagnostic);
   }
-  function creerDirect(texte, res, bouton, cible) {
+  function creerDirect(texte, res, bouton, cible, diagnostic) {
     const arret = () => { if (res.__p) res.__p.fin(); };
     if (!String(texte || '').trim()) { arret(); res.innerHTML = '<div class="ko">Rien à coller : clique d\'abord sur « Copier » sous la réponse de l\'IA.</div>'; return Promise.resolve(); }
     // le presse-papiers contient encore notre demande (mise là au clic sur Claude, ChatGPT, Mistral ou Grok), pas la réponse de l'IA
@@ -628,7 +640,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
         const url = (U.url || '') + '?page=' + encodeURIComponent(r.page);
         res.innerHTML = '<div class="ok"><span class="mascotte m-bravo cr-bravo"></span><p>🎉 Le quiz <b>' + h(r.titre) + '</b> est prêt' + (r.nb ? ' (' + r.nb + ' questions' + (r.jouables && r.jouables < r.nb ? ', dont ' + r.jouables + ' vraiment différentes : les autres reposent une même définition sous une autre forme' : '') + ')' : '') + '.</p>' +
           (r.avertissements && r.avertissements.length ? '<p class="petit">' + r.avertissements.map(h).join('<br>') + '</p>' : '') +
-          (cible ? '<p>' + h(r.illustrees) + ' questions illustrées sur ' + h(r.nb) + '.</p>' : '') + aVerifier(texte) + modeTest(r.sqlqTest) +
+          (cible ? '<p>' + h(r.illustrees) + ' questions illustrées sur ' + h(r.nb) + '.</p>' : '') + aVerifier(texte) + modeTest(r.sqlqTest, diagnostic) +
           (r.aussi && r.aussi.length ? '<p>Ajouté aussi pour ' + r.aussi.map(h).join(', ') + '.</p>' : '') +
           '<p><a class="btn brille" href="' + h(url) + '" target="_top">▶ Jouer au quiz</a></p>' +
           '<p class="petit">Joue deux ou trois questions pour vérifier : l\'IA peut se tromper si une photo est floue.</p></div>';
@@ -640,14 +652,20 @@ V|La lave est de la roche fondue.|V|…</pre></div>
       .apiAjouterQuiz(...args));
   }
   /* mode test (compte de test seulement : le serveur n'envoie sqlqTest qu'à lui) : constats SQLQ, observation seulement */
-  function modeTest(t) {
+  function modeTest(t, diagnostic) {
     if (!t) return '';
     const G = { block: '🔴 bloquant', review: '🟠 à revoir', info: '🔵 info' };
     const corps = t.erreur ? '<p>Contrôle indisponible : ' + h(t.erreur) + '</p>' : !t.constats.length ? '<p>Aucun constat.</p>' :
       '<ul>' + t.constats.map(c => '<li><b>Question ' + c.n + '</b> · ' + h(G[c.gravite] || c.gravite) + ' · <code>' + h(c.id) + '</code> ' + h(c.description) +
         (c.question ? '<br><i>' + h(c.question) + '</i>' : '') + (c.extrait && c.extrait !== c.question ? '<br>Extrait : « ' + h(c.extrait) + ' »' : '') + '</li>').join('') + '</ul>';
+    const choix = diagnostic ? '<details><summary>Sélection des illustrations</summary>' +
+      '<p>Niveau : ' + h(diagnostic.classe || 'non renseigné') + ' · Matière reçue : ' + h(diagnostic.matiere || 'absente') +
+      ' · Catalogue : ' + (diagnostic.catalogueCharge ? 'chargé' : 'indisponible') + '</p>' +
+      '<p>Notions reçues : ' + h(diagnostic.notions || 'aucune') + '</p>' +
+      '<p>Zones reconnues dans le catalogue : ' + h(diagnostic.candidats.join(' ; ') || 'aucune') + '</p>' +
+      '<p>Planches sélectionnées automatiquement : ' + h(diagnostic.planches.join(', ') || 'aucune') + '</p></details>' : '';
     return '<details class="petit mode-test" open><summary>🧪 Mode test : contrôles de langue (' + (t.constats ? t.constats.length : 0) + ' constat' + (t.constats && t.constats.length > 1 ? 's' : '') + ')</summary>' +
-      corps + (t.erreur ? '' : '<p>' + t.regles + ' règles · ' + t.examinees + ' questions examinées, ' + t.partielles + ' en partie, ' + t.horsPerimetre + ' hors périmètre. Rien n\'a été modifié ni refusé.</p>') + '</details>';
+      choix + corps + (t.erreur ? '' : '<p>' + t.regles + ' règles · ' + t.examinees + ' questions examinées, ' + t.partielles + ' en partie, ' + t.horsPerimetre + ' hors périmètre. Rien n\'a été modifié ni refusé.</p>') + '</details>';
   }
   window.__modeTest = modeTest;                                // pour les tests
   /* référentiel SoccaQuiz (connaissances validées, docs/connaissances/referentiel.json) : une question dont la bonne réponse

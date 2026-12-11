@@ -153,7 +153,12 @@ assert.equal(compiler(await pilote.illustrations(clpEnrichi), '', '', 20).illust
 assert.equal(pilote.ajouterQuestionsIllustrees(clp, catalogue, '6e'), clp);
 const securite = lecon('toxique ; nocif irritant ; dangereux pour l’environnement ; gaz sous pression ; comburant', questions[0])
   .replace('T|Révision|', 'T|Sécurité en laboratoire|');
-const securiteEnrichie = pilote.ajouterQuestionsIllustrees(securite, catalogue, 'adulte');
+const diagnosticSecurite = {};
+const securiteEnrichie = pilote.ajouterQuestionsIllustrees(securite, catalogue, 'adulte', diagnosticSecurite);
+assert.equal(diagnosticSecurite.matiere, 'sciences');
+assert.match(diagnosticSecurite.notions, /toxique/);
+assert.ok(diagnosticSecurite.candidats.some(x => x.startsWith('pictogrammes-clp (')));
+assert.deepEqual(diagnosticSecurite.planches, ['pictogrammes-clp']);
 assert.match(securiteEnrichie, /bibli:pictogrammes-clp/);
 assert.match(securiteEnrichie, /\|toxicite-aigue\|/);
 assert.match(securiteEnrichie, /\|irritant\|/);
@@ -163,7 +168,10 @@ assert.equal(compiler(await pilote.illustrations(securiteEnrichie), '', '', 20).
 const securiteSansDangers = securite.replace(/# Notions : [^\n]*/, '# Notions : lunettes de sécurité ; blouse ; gants');
 assert.equal(pilote.ajouterQuestionsIllustrees(securiteSansDangers, catalogue, 'adulte'), securiteSansDangers);
 const securiteSansNotions = securite.replace(/^# Notions.*\n/m, '');
-assert.equal(pilote.ajouterQuestionsIllustrees(securiteSansNotions, catalogue, 'adulte'), securiteSansNotions);
+const diagnosticSansNotions = {};
+assert.equal(pilote.ajouterQuestionsIllustrees(securiteSansNotions, catalogue, 'adulte', diagnosticSansNotions), securiteSansNotions);
+assert.equal(diagnosticSansNotions.notions, '');
+assert.deepEqual(diagnosticSansNotions.planches, []);
 assert.match(pilote.ajouterQuestionsIllustrees(clp.replace('|technique|', '|sciences|'), catalogue, 'adulte'), /bibli:pictogrammes-clp/);
 const ambigu = lecon('membrane', questions[0]);
 assert.equal(pilote.ajouterQuestionsIllustrees(ambigu, catalogue, '6e'), ambigu);
