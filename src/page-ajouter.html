@@ -259,10 +259,11 @@ V|La lave est de la roche fondue.|V|…</pre></div>
   const chargerIllus = () => illusIndex ? Promise.resolve(illusIndex) : fetch(URL_ILLUS + 'index.json').then(r => r.json()).then(j => (illusIndex = j));
   chargerIllus().then(() => { try { majLiens(); } catch (e) {} }).catch(() => {});
   const quizIllustre = () => $('illustre').checked;
-  const demande = () => {
+  const demande = (image = false) => {
     const classe = $('classe').value.trim() || (U.classe === 'adulte' ? 'adulte' : '');
     const pour = /^adultes?$/i.test(classe) ? ' pour un adulte' : classe ? ' pour un élève de ' + classe : '';
     const ex = EXERCICES[$('exercices').value] || '';
+    if (image) return `Crée un quiz (${$('nb').value} questions max${classe ? ', ' + classe : ''}) avec les photos` + (ex ? ', ' + ex : '') + '.';
     return `Crée un quiz de révision de ${$('nb').value} questions${pour} à partir des photos jointes` + (ex ? '. Exercices : ' + ex : '');
   };
   const CONSIGNES_ILLUSTREES = '__CONSIGNES_ILLUSTREES__';
@@ -275,8 +276,10 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     : demande() + '.';
   const consignesIA = () => piloteFleur() ? CONSIGNES_PILOTE_FLEUR : quizIllustre() ? CONSIGNES_ILLUSTREES : CONSIGNES;
   const urlConsignesIA = () => piloteFleur() ? URL_CONSIGNES_PILOTE_FLEUR : quizIllustre() ? URL_CONSIGNES_ILLUSTREES : URL_CONSIGNES;
-  const messageCourt = () => demandeIA() + '\nSuis les consignes SoccaQuiz :\n' + urlConsignesIA() +
-    '\nSi tu ne peux pas les ouvrir, réponds seulement « 📋 Colle-moi les consignes. »';
+  const messageCourt = () => demandeIA() + '\nSuis :\n' + urlConsignesIA() +
+    '\nLien inaccessible ? Réponds « 📋 Colle-moi les consignes. »';
+  const messageImage = () => (piloteFleur() ? 'Crée un quiz 6e sur la fleur avec les photos.' : demande(true)) +
+    '\nSuis les consignes :\n' + urlConsignesIA() + '\nLien inaccessible ? Demande les consignes.';
   const messageComplet = () => demandeIA() + '\n\n' + consignesIA();
   window.__consignes = { messageCourt, messageComplet };     // pour les tests
 
@@ -428,8 +431,8 @@ V|La lave est de la roche fondue.|V|…</pre></div>
       ['racine', 'racines', 'Touche les racines.', 'Les racines se développent sous le sol sur ce dessin.']
     ],
     'cycle-naturel-eau': [
-      ['évaporation', 'evaporation', 'Touche la zone où l’eau liquide devient de la vapeur.', 'Ce changement s’appelle l’évaporation.'],
-      ['condensation', 'condensation', 'Touche la zone où la vapeur forme des gouttelettes.', 'La condensation participe à la formation des nuages.'],
+      ['évaporation', 'evaporation', 'Touche la zone où l’eau liquide devient de la vapeur.', 'L’évaporation est une forme de vaporisation.', ['vaporisation']],
+      ['condensation', 'condensation', 'Touche la zone où la vapeur forme des gouttelettes.', 'La vapeur se liquéfie en gouttelettes qui forment les nuages.', ['liquéfaction', 'condensation liquide']],
       ['précipitation', 'precipitations', 'Touche l’endroit où l’eau retombe des nuages.', 'La pluie est une précipitation.'],
       ['ruissellement', 'ruissellement', 'Touche l’endroit où l’eau s’écoule à la surface du sol.', 'C’est le ruissellement.'],
       ['fleuve', 'fleuve', 'Touche le cours d’eau qui rejoint la mer.', 'Un fleuve se jette dans la mer ou dans l’océan.']
@@ -471,7 +474,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     const notions = lignes.find(l => /^\s*#\s*Notions\s*:/i.test(l));
     if (titre < 0 || !notions || !catalogue) return texte;
     const normaliser = valeur => valeur.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
-    const termes = notions.slice(notions.indexOf(':') + 1).split(/[;,|]/).map(normaliser);
+    const termes = notions.slice(notions.indexOf(':') + 1).split(/[;|]/).flatMap(terme => terme.split(/[(),]|\s+et\s+/i)).map(normaliser);
     const niveau = normaliser(classe || '');
     const matiereDeclaree = normaliser(lignes[titre].split('|')[3] || '');
     const matiere = matiereDeclaree === 'mathematiques' ? 'maths' : matiereDeclaree;
@@ -479,10 +482,12 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     for (const [id, modeles] of Object.entries(QUESTIONS_ILLUSTREES)) {
       const item = catalogue.items.find(i => i.id === id);
       if (!item || normaliser(item.matiere || '') !== matiere || niveau && !(item.classes || []).some(c => normaliser(c) === niveau)) continue;
-      const questions = modeles.filter(([notion, zone]) => {
-        const mot = normaliser(notion);
-        return (termes.includes(mot) || termes.includes(mot + 's')) && item.zones.some(z => z[0] === zone);
-      });
+      const questions = modeles.filter(([notion, zone, , , variantes = []]) =>
+        item.zones.some(z => z[0] === zone) && [notion, ...variantes].some(valeur => {
+          const mot = normaliser(valeur);
+          return termes.includes(mot) || termes.includes(mot + 's');
+        })
+      );
       if (!questions.length) continue;
       const nom = 'sq-' + id;
       const aLegender = questions.length >= 3 ? questions.splice(-2) : [];
@@ -832,7 +837,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
   $('partager').addEventListener('click', async () => {
     const info = $('partage-info'), texte = messageCourt();
     if (!fichiersPartage.length) return;
-    let image = null; try { image = await imageDemande(texte); } catch (e) {}
+    let image = null; try { image = await imageDemande(messageImage()); } catch (e) {}
     // la demande ne part que sur l'image (même envoi pour toutes les IA) ; texte seulement si l'image n'a pas pu être faite
     const data = image ? { files: [image].concat(fichiersPartage) } : { files: fichiersPartage, text: texte };
     copier(texte);                             // au cas où l'appli de l'IA ne garde que les photos
@@ -865,10 +870,10 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     catch (e) { if (logo) return dessinerDemande(texte, null); throw e; }   // logo refusé par le navigateur : sans logo
   }
   function dessinerDemande(texte, logo) {
-    const L = 1000, M = 40, T = 24, H = T * 1.35, LOGO = 360, c = document.createElement('canvas'), x = c.getContext('2d');
+    const L = 1000, M = 40, T = 23, H = T * 1.35, LOGO = 440, c = document.createElement('canvas'), x = c.getContext('2d');
     x.font = T + 'px sans-serif';
     const lignes = [];
-    ('DEMANDE (à suivre) :\n' + texte).split('\n').forEach(par => {
+    texte.split('\n').forEach(par => {
       if (/^https:\/\//.test(par)) { lignes.push(par); return; }
       let l = '';
       // Découpe les mots longs pour le retour à la ligne.

@@ -79,6 +79,17 @@ assert.match(eauEnrichie, /bibli:cycle-naturel-eau/);
 assert.match(eauEnrichie, /^E\|/m);
 assert.doesNotMatch(eauEnrichie, /ruissellement|\|fleuve=/);
 assert.equal(pilote.ajouterQuestionsIllustrees(eau, catalogue, 'CP'), eau);
+const notionsGrok = "vaporisation (évaporation) ; élévation de la vapeur d’eau ; liquéfaction et formation des nuages ; précipitation (pluie, neige, grêle) ; solidification ; fusion ; infiltration et nappes souterraines ; ruissellement et cours d’eau ; cycle fermé de l’eau ; quantité d’eau constante sur Terre";
+const eauGrok = pilote.ajouterQuestionsIllustrees(lecon(notionsGrok, questions[0]), catalogue, '6e');
+assert.match(eauGrok, /bibli:cycle-naturel-eau/);
+assert.match(eauGrok, /\|evaporation\|/);
+assert.match(eauGrok, /\|condensation\|/);
+assert.match(eauGrok, /\|precipitations=/);
+assert.match(eauGrok, /\|ruissellement=/);
+assert.doesNotMatch(eauGrok, /\|fleuve[|=]/);
+assert.equal(compiler(await pilote.illustrations(eauGrok), '', '', 20).illustrees, 3);
+const synonymesEau = pilote.ajouterQuestionsIllustrees(lecon('vaporisation ; liquéfaction', questions[0]), catalogue, '6e');
+assert.equal(compiler(await pilote.illustrations(synonymesEau), '', '', 20).illustrees, 2);
 const lune = lecon('pleine Lune', questions[0]);
 const luneEnrichie = pilote.ajouterQuestionsIllustrees(lune, catalogue, '6e');
 assert.match(luneEnrichie, /bibli:lune-quatre-phases/);
@@ -114,6 +125,11 @@ assert.match(carteEnrichie, /bibli:continents-oceans/);
 assert.match(carteEnrichie, /\|amerique-nord\|/);
 assert.match(carteEnrichie, /\|atlantique\|/);
 assert.equal(compiler(await pilote.illustrations(carteEnrichie), '', '', 20).illustrees, 2);
+
+const classementGrok = "C|Classe ces changements d'état|Passage à l'état gazeux: vaporisation; Passage à l'état solide: solidification|Passage à l'état liquide: fusion; liquéfaction|exp=Chaque catégorie correspond à l’état final.";
+const lireFormat = runInContext('lireFormatLignes_', contexte);
+const groupesGrok = lireFormat(lecon('changements d’état', classementGrok)).questions[0].groupes;
+assert.deepEqual(JSON.parse(JSON.stringify(groupesGrok.map(g => g.items))), [['vaporisation'], ['solidification'], ['fusion', 'liquéfaction']]);
 
 // Vérifier l’enregistrement automatique des quiz courts et sans schéma.
 let publications = 0;
