@@ -182,6 +182,25 @@ for (const titreSecurite of ['Les règles de sécurité', 'Les pictogrammes de s
   assert.equal(planches(equipements, 'adulte'), '', titreSecurite);
 }
 
+// Réponse Grok originale sur l’eau (message complet, transmis par Yan le 11 déc. 2026), importée à la main en 6e.
+const grokEau = lire('tests/recettes/grok-eau-original.md');
+const diagnosticGrok = {};
+const grokEauEnrichi = pilote.ajouterQuestionsIllustrees(grokEau, catalogue, '6e', diagnosticGrok);
+assert.deepEqual(diagnosticGrok.planches, ['cycle-naturel-eau', 'eau-changements-etat']);
+const grokEauCompile = compiler(await pilote.illustrations(grokEauEnrichi), '', '', 20);
+assert.deepEqual([grokEauCompile.nb, grokEauCompile.jouables, grokEauCompile.illustrees], [20, 20, 5], JSON.stringify(grokEauCompile.avert));
+const classementEau = runInContext('lireFormatLignes_', contexte)(grokEau).questions.find(q => q.groupes);
+assert.deepEqual(JSON.parse(JSON.stringify(classementEau.groupes.map(g => g.items))), [['vaporisation'], ['solidification'], ['fusion', 'liquéfaction']]);
+const suspectsPage = new Function(fonction('  function suspects(', '  window.__suspects') + 'return suspects;')();
+const etatsSignales = suspectsPage(grokEau).filter(x => x.motifs.some(m => /changement d’état/.test(m)));
+assert.deepEqual(etatsSignales.map(x => x.ligne.slice(0, 60)), ['V|La transformation de la vapeur en cristaux de glace est un']);
+assert.match(etatsSignales[0].motifs.join(), /condensation solide/);
+const etatsJustes = ['T|t|a|sciences|💧|💦', 'Q|Comment s’appelle le passage de l’eau liquide à l’état de vapeur ?|vaporisation|fusion|solidification|exp=x',
+  'V|Le passage direct de l’état gazeux à l’état solide est une condensation solide.|V|x', 'S|Comment appelle-t-on le passage de la glace à l’eau liquide ?|fusion|x'].join('\n');
+assert.equal(suspectsPage(etatsJustes).filter(x => x.motifs.some(m => /changement d’état/.test(m))).length, 0);
+assert.equal(suspectsPage('V|La fusion est le passage de l’état solide à l’état liquide.|F|x')[0].motifs[0], 'changement d’état : l’affirmation semble juste mais est marquée fausse');
+assert.match(suspectsPage('Q|Comment s’appelle le passage direct du gaz au solide ?|sublimation|fusion|vaporisation|exp=x')[0].motifs[0], /condensation solide/);
+
 // Les schémas sans modèle dédié utilisent le titre et les zones du catalogue.
 const clp = lecon('pictogrammes CLP ; inflammable ; corrosif ; gaz sous pression ; toxique', questions[0])
   .replace('|sciences|', '|technique|');

@@ -1133,6 +1133,34 @@ V|La lave est de la roche fondue.|V|…</pre></div>
   /* lignes douteuses, repérées sans IA : seules celles-ci partent en relecture (sans les photos ni les consignes).
      Un faux signalement coûte peu (Gemini recopie la ligne) ; aucun signalement = aucune relecture. */
   function suspects(quiz) {
+    // Changement d’état nommé à contre-sens (« la vapeur devient des cristaux de glace : solidification »), sans IA.
+    // Jugé seulement si l’énoncé donne un départ et une arrivée (deux états exactement) et un seul nom de changement.
+    const NOMS_ETAT = { 'liquide>gaz': ['vaporisation', 'evaporation', 'ebullition'], 'gaz>liquide': ['liquefaction', 'condensation'],
+      'liquide>solide': ['solidification', 'congelation'], 'solide>liquide': ['fusion'], 'solide>gaz': ['sublimation'], 'gaz>solide': ['condensation solide', 'deposition'] };
+    const ETATS = [['gaz', /\b(?:gaz|gazeux|gazeuse|vapeur)\b/g], ['solide', /\b(?:solide|glace|cristaux|givre|neige|grele)\b/g], ['liquide', /\b(?:liquide|gouttes?|gouttelettes?)\b/g]];
+    const NOM_ETAT = { gaz: 'gazeux', solide: 'solide', liquide: 'liquide' };
+    function changementEtat(t, ch, sans) {
+      let texte, nom, affirme = true;
+      if (t === 'Q' || t === 'S') { texte = ch[0]; nom = ch[1]; }
+      else if (t === 'G') { const m = String(ch[0] || '').match(/\[([^\]]+)\]/); if (!m) return ''; texte = ch[0].replace(m[0], ' '); nom = m[1]; }
+      else if (t === 'V') { texte = ch[0]; affirme = /^v/i.test(ch[1] || ''); }
+      else return '';
+      texte = sans(texte); nom = nom == null ? '' : sans(nom).trim();
+      const tous = Object.values(NOMS_ETAT).flat().sort((a, b) => b.length - a.length);
+      if (t === 'V') { const trouves = tous.filter(n => new RegExp('\\b' + n + '\\b').test(texte)); if (!trouves.length) return ''; nom = trouves[0]; }
+      else if (!tous.some(n => new RegExp('^(?:(?:la|le|l\'|une|un)\\s*)?' + n + '$').test(nom))) return '';
+      nom = tous.find(n => new RegExp('\\b' + n + '\\b').test(nom));
+      tous.forEach(n => { texte = texte.replace(new RegExp('\\b' + n + '\\b', 'g'), ' '); });
+      const vus = [];
+      ETATS.forEach(([etat, re]) => { for (const m of texte.matchAll(re)) vus.push([m.index, etat]); });
+      const ordre = [...new Set(vus.sort((a, b) => a[0] - b[0]).map(x => x[1]))];
+      if (ordre.length !== 2) return '';
+      const sens = ordre.join('>'), juste = (NOMS_ETAT[sens] || []).includes(nom);
+      if (juste === affirme) return '';
+      const attendu = NOMS_ETAT[sens][0];
+      return t === 'V' && !affirme ? 'changement d’état : l’affirmation semble juste mais est marquée fausse' :
+        'changement d’état mal nommé : de l’état ' + NOM_ETAT[ordre[0]] + ' à l’état ' + NOM_ETAT[ordre[1]] + ', c’est une ' + attendu;
+    }
     const sans = s => String(s || '').toLowerCase().replace(/œ/g, 'oe').replace(/æ/g, 'ae').normalize('NFD').replace(/[̀-ͯ]/g, '');
     const VIDES = new Set('avec dans pour quel quelle quels quelles comment combien laquelle lequel elles cette celui celle entre faire autre autres chaque sont etait aussi apres avant'.split(' '));
     const mots = s => sans(s).split(/[^a-z0-9]+/).filter(m => m.length >= 5 && !VIDES.has(m));
@@ -1193,6 +1221,8 @@ V|La lave est de la roche fondue.|V|…</pre></div>
         else if (isFinite(tol) && x !== 0 && Math.abs(tol) >= Math.abs(x)) motifs.push('tolérance aussi grande que la valeur');
       }
       if (t === 'D' && ch[0] && ch[1] && commun(ch[0], ch[1])) motifs.push('la définition contient le mot à trouver');
+      const etat = changementEtat(t, ch, sans);
+      if (etat) motifs.push(etat);
       const e = sans(q).replace(/[^a-z0-9]+/g, '');
       if (e.length >= 12 && /[QVSG]/.test(t)) { if (enonces[e]) motifs.push('même question qu\'une autre'); else enonces[e] = 1; }
       if (motifs.length) res.push({ i, ligne: brute.trim(), motifs });

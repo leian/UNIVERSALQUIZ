@@ -709,7 +709,26 @@
     const elision = /(?:^|\s)(?:[ldjmtnsc]|qu)['’]$/i.test(avant);
     const article = !elision && /(?:^|\s|['’])(?:le|la|de|ce|se|que|je|me|te|ne)\s+$/i.test(avant);
     const initiale = v => { const f = forme(v); return /^h/i.test(f) ? 'h' : /^[aeiouy]/i.test(f) ? 'v' : 'c'; };
-    return v => /\s/.test(String(v).trim()) !== /\s/.test(String(bonne).trim()) || (elision || article) && initiale(v) !== initiale(bonne);
+    // après un article, un choix doit être un nom : on ne garde que les mots que le quiz emploie lui-même après un article
+    // au même nombre que la réponse (« l’évapore », « l’indéfiniment » ou « la nuages » trahiraient la réponse)
+    const determinant = /(?:^|\s)l['’]$/i.test(avant) || /(?:^|\s|['’])(?:le|la|les|un|une|des|du)\s+$/i.test(avant);
+    // deux noms propres (« la [France] », « la Belgique ») se valent sans être repris ailleurs dans le quiz
+    const propre = v => /^\p{Lu}/u.test(String(v).trim());
+    const pluriel = v => /[sx]$/.test(minuscules(v).trim());
+    const nom = v => { const m = minuscules(v).trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); return new RegExp('(?:^|[^a-z])(?:l[\'’]\\s*|(?:le|la|les|un|une|des|du)\\s+)' + m + '(?:[^a-z]|$)').test(textesDuQuiz()); };
+    return v => /\s/.test(String(v).trim()) !== /\s/.test(String(bonne).trim()) || (elision || article) && initiale(v) !== initiale(bonne) ||
+      determinant && (!(nom(v) || propre(v) && propre(bonne)) || pluriel(v) !== pluriel(bonne));
+  }
+  // tous les textes du quiz en minuscules sans accents, espaces gardés (une fois par quiz)
+  const minuscules = x => String(x).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’‘ʼ]/g, "'");
+  let textesQuiz = null;
+  function textesDuQuiz() {
+    if (textesQuiz && textesQuiz.q === C.questions) return textesQuiz.t;
+    const morceaux = [];
+    const prendre = x => { if (typeof x === 'string') morceaux.push(x); else if (Array.isArray(x)) x.forEach(prendre); else if (x && typeof x === 'object') Object.values(x).forEach(prendre); };
+    (C.questions || []).forEach(prendre);
+    textesQuiz = { q: C.questions, t: morceaux.map(minuscules).join(' \n ') };
+    return textesQuiz.t;
   }
   function versAutreForme(p) {
     if (C.verifier || C.optionHTML || C.texteQuestion || C.html || p.dire || p._ecrit) return null;

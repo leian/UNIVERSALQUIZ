@@ -368,17 +368,21 @@ try {
         { type: 'trous', texte: 'L’eau liquide qui devient vapeur, c’est l’[évaporation].', cat: c },
         { type: 'trous', texte: 'La glace qui fond subit la [fusion].', cat: c },
         { type: 'trous', texte: 'Le passage direct du gaz au solide s’appelle la [condensation solide].', cat: c },
-        { type: 'input', q: 'Liquide vers gaz ?', a: 'vaporisation', cat: c }, { type: 'input', q: 'Gaz vers liquide ?', a: 'liquéfaction', cat: c },
-        { type: 'input', q: 'Liquide vers solide ?', a: 'solidification', cat: c }, { type: 'input', q: 'Eau qui pénètre le sol ?', a: 'infiltration', cat: c },
-        { type: 'input', q: 'Liquide vers gaz à 100 °C ?', a: 'ébullition', cat: c }];
+        { type: 'input', q: 'Liquide vers gaz ?', a: 'vaporisation', cat: c, exp: 'C’est la vaporisation.' }, { type: 'input', q: 'Gaz vers liquide ?', a: 'liquéfaction', cat: c, exp: 'C’est la liquéfaction.' },
+        { type: 'input', q: 'Liquide vers solide ?', a: 'solidification', cat: c, exp: 'C’est la solidification.' }, { type: 'input', q: 'Eau qui pénètre le sol ?', a: 'infiltration', cat: c, exp: 'C’est l’infiltration.' },
+        { type: 'input', q: 'Liquide vers gaz à 100 °C ?', a: 'ébullition', cat: c, exp: 'C’est l’ébullition.' },
+        { type: 'input', q: 'Les nuages se forment en altitude.', a: 'nuages', cat: c, exp: 'Les gouttes forment des nuages.' },
+        { type: 'input', q: 'Que fait l’eau des mers ?', a: 'évapore', cat: c, exp: 'Elle s’évapore.' }, { type: 'input', q: 'Combien de fois ?', a: 'indéfiniment', cat: c, exp: 'Sans fin.' }];
       MoteurQuiz.lancer({ titre: 'Eau', matiere: 'sciences', questions: qs });
       const initiale = v => /^h/i.test(v) ? 'h' : /^[aeiouyàâéèêëîïôûœ]/i.test(v) ? 'v' : 'c', vu = {};
       for (const [i, q] of qs.slice(0, 3).entries()) for (let k = 0; k < 60; k++) { const v = MoteurQuiz._autreForme(q); vu[i] = vu[i] || new Set(); if (v) v.opts.forEach(o => vu[i].add(o)); else vu[i].add('(origine)'); }
       const l = [...vu[0]], la = [...vu[1]], deux = [...vu[2]];
-      return { l, la, deux, ok: l.length >= 3 && l.every(o => initiale(o) === 'v') && la.length >= 3 && la.every(o => initiale(o) === 'c' && !/\s/.test(o)) && deux.join() === '(origine)' };
+      // seuls les noms employés après un article et au même nombre : jamais « l’évapore », « l’indéfiniment » ni « la nuages »
+      return { l, la, deux, ok: l.length >= 3 && l.every(o => initiale(o) === 'v' && !/^(évapore|indéfiniment)$/.test(o)) && la.length >= 3 &&
+        la.every(o => initiale(o) === 'c' && !/\s/.test(o) && o !== 'nuages') && deux.join() === '(origine)' };
     });
     await pr.close();
-    ok(rp.ok, 'reprise d’un texte à trou : après « l’ » seulement des mots à voyelle, après « la » seulement des consonnes, une réponse de deux mots sans leurre de deux mots garde sa forme — ' + JSON.stringify(rp));
+    ok(rp.ok, 'reprise d’un texte à trou : après « l’ » seulement des noms à voyelle, après « la » seulement des noms singuliers à consonne, une réponse de deux mots sans leurre de deux mots garde sa forme — ' + JSON.stringify(rp));
   }
   const afde = await page.evaluate(() => window.__afde);
   ok(afde.d, 'autre forme : un « Relie » devient un QCM (« Qu’est-ce qui va avec … ? »)');
