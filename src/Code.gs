@@ -2350,7 +2350,9 @@ function lireFormatLignes_(texte) {
       pos.slice(1).filter(x => x.split('=').length > 2).forEach(x => d.avert.push('Paire ignorée (plusieurs « = ») : « ' + x.slice(0, 60) + ' ».'));
       Object.assign(q, { type: 'paires', paires: pos.slice(1).map(x => x.split('=')).filter(x => x.length === 2).map(x => [x[0].trim(), x[1].trim()]) });
     } else if (sorte === 'C') {                // C|consigne|Catégorie: a;b|Catégorie: c;d
-      Object.assign(q, { type: 'classer', groupes: pos.slice(1).map(x => { const i = x.indexOf(':'); return i < 0 ? null : { nom: x.slice(0, i).trim(), items: x.slice(i + 1).split(';').map(y => y.trim()).filter(Boolean) }; }).filter(Boolean) });
+      // Certaines réponses IA séparent aussi les catégories par un point-virgule.
+      const categories = pos.slice(1).flatMap(x => x.split(/;(?=\s*[^;:]+:\s*[^;\s])/));
+      Object.assign(q, { type: 'classer', groupes: categories.map(x => { const i = x.indexOf(':'); return i < 0 ? null : { nom: x.slice(0, i).trim(), items: x.slice(i + 1).split(';').map(y => y.trim()).filter(Boolean) }; }).filter(Boolean) });
     } else if (sorte === 'X') {                // X|consigne|texte avec *mots à toucher*|explication
       Object.assign(q, { type: 'cliquer', texte: pos[1] || '', exp: pos[2] || '' });
     } else if (sorte === 'N') {                // N|question|valeur|tolérance|explication

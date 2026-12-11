@@ -126,6 +126,11 @@ assert.match(carteEnrichie, /\|amerique-nord\|/);
 assert.match(carteEnrichie, /\|atlantique\|/);
 assert.equal(compiler(await pilote.illustrations(carteEnrichie), '', '', 20).illustrees, 2);
 
+const classementGrok = "C|Classe ces changements d'état|Passage à l'état gazeux: vaporisation; Passage à l'état solide: solidification|Passage à l'état liquide: fusion; liquéfaction|exp=Chaque catégorie correspond à l’état final.";
+const lireFormat = runInContext('lireFormatLignes_', contexte);
+const groupesGrok = lireFormat(lecon('changements d’état', classementGrok)).questions[0].groupes;
+assert.deepEqual(JSON.parse(JSON.stringify(groupesGrok.map(g => g.items))), [['vaporisation'], ['solidification'], ['fusion', 'liquéfaction']]);
+
 // Vérifier l’enregistrement automatique des quiz courts et sans schéma.
 let publications = 0;
 contexte.enregistrer = () => { publications++; };

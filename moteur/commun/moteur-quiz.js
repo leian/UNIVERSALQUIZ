@@ -709,7 +709,14 @@
     if (t === 'trous') {
       const parts = trousDe(p), trous = parts.filter(x => x.rep);
       if (trous.length !== 1) return null;
-      const bonne = trous[0].rep[0], l = leurres(bonne, cat, v => comparer(trous[0].rep, v, R) === 1);
+      const bonne = trous[0].rep[0];
+      // Après une apostrophe collée au trou, le choix doit pouvoir compléter le même début de mot.
+      // Si le quiz manque de leurres plausibles, la reprise garde le format d’origine.
+      const avant = parts[parts.indexOf(trous[0]) - 1]?.txt || '';
+      const elision = /(?:^|\s)(?:[ldjmtnsc]|qu)['’]$/i.test(avant);
+      const initialeCompatible = v => /^[aeiouy]/i.test(forme(v)) === /^[aeiouy]/i.test(forme(bonne));
+      const l = leurres(bonne, cat, v => comparer(trous[0].rep, v, R) === 1 ||
+        elision && (!initialeCompatible(v) || /\s/.test(v) !== /\s/.test(bonne)));
       if (l.length < 2) return null;
       const phrase = parts.map(x => x.txt != null ? x.txt : '_____').join('');
       const q = Object.assign({}, p, { type: 'qcm', q: (p.q ? p.q + '<br>' : 'Complète : ') + phrase, opts: shuffle([bonne, ...l]), a: bonne, _varie: true });
