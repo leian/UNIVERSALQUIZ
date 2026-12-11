@@ -1994,9 +1994,11 @@ function compteTest_() { try { return COMPTES_TEST_.indexOf(String(proprio_()).t
 function sqlqPourTest_(sqlq) {
   if (!sqlq || sqlq.erreur) return { erreur: sqlq ? sqlq.erreur : 'pas de résultat' };
   let desc = {}; try { sqlqRegles_(SQLQ_REGLES_, SQLQ_STRUCT_).regles.forEach(r => { desc[r.id] = r.description; }); } catch (e) {}
+  const constats = (sqlq.constats || []).filter(c => !c.doublon).slice(0, 50)
+    .map(c => ({ n: c.i + 1, id: c.id, gravite: c.gravite, description: desc[c.id] || '', question: c.q || '', extrait: c.extrait || '' }));
+  const totalConstats = sqlq.compte.info + sqlq.compte.review + sqlq.compte.block;
   return { regles: sqlq.regles, examinees: sqlq.examinees, partielles: sqlq.partielles, horsPerimetre: sqlq.horsPerimetre,
-    constats: (sqlq.constats || []).filter(c => !c.doublon).slice(0, 50)
-      .map(c => ({ n: c.i + 1, id: c.id, gravite: c.gravite, description: desc[c.id] || '', question: c.q || '', extrait: c.extrait || '' })) };
+    totalConstats: totalConstats, tronque: totalConstats > constats.length, constats: constats };
 }
 
 /* texte d'un quiz (format en lignes ou JSON) → page du quiz, avec tous les contrôles de la création ;
