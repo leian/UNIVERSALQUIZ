@@ -593,6 +593,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
       if (id === 'cycle-naturel-eau') questions.forEach(([, zone]) => zonesCycle.add(zone));
       if (id === 'eau-changements-etat') questions = questions.filter(([, zone]) => !zonesCycle.has(transitionDansCycle[zone]));
       if (!questions.length) continue;
+      if (diagnostic) diagnostic.candidats.push(id + ' (' + questions.map(([, zone]) => zone).join(', ') + ')');
       const nom = 'sq-' + id;
       const aLegender = questions.length >= 3 ? questions.splice(-2) : [];
       groupes.push('## ' + item.titre + '|🖼️', 'F|' + nom + '|bibli:' + id,

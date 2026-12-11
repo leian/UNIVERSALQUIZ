@@ -122,6 +122,16 @@ const cercleEnrichi = pilote.ajouterQuestionsIllustrees(cercle, catalogue, '6e')
 assert.match(cercleEnrichi, /bibli:cercle-rayon-corde/);
 assert.doesNotMatch(cercleEnrichi, /corde=/);
 assert.equal(compiler(await pilote.illustrations(cercleEnrichi), '', '', 20).illustrees, 2);
+const diagnosticCercle = {};
+const cercleObserve = pilote.ajouterQuestionsIllustrees(
+  lecon('cercle ; centre ; rayon ; diamètre ; corde', questions[0]).replace('|sciences|', '|mathématiques|'),
+  catalogue, '6e', diagnosticCercle);
+assert.deepEqual(diagnosticCercle.candidats, ['cercle-rayon-corde (rayon, diametre, corde)']);
+assert.deepEqual(diagnosticCercle.planches, ['cercle-rayon-corde']);
+assert.match(cercleObserve, /\|rayon\|/);
+assert.match(cercleObserve, /\|diametre=diamètre\|corde=corde\|/);
+assert.equal(compiler(await pilote.illustrations(cercleObserve), '', '', 20).illustrees, 2);
+
 const cercleSciences = cercle.replace('|mathématiques|', '|sciences|');
 assert.equal(pilote.ajouterQuestionsIllustrees(cercleSciences, catalogue, '6e'), cercleSciences);
 
