@@ -172,6 +172,20 @@ const diagnosticSansNotions = {};
 assert.equal(pilote.ajouterQuestionsIllustrees(securiteSansNotions, catalogue, 'adulte', diagnosticSansNotions), securiteSansNotions);
 assert.equal(diagnosticSansNotions.notions, '');
 assert.deepEqual(diagnosticSansNotions.planches, []);
+const retourGemini = [
+  'T|Sécurité en laboratoire|Révision|Chimie|🧪|⚠️',
+  '# Notions : Pictogramme de sécurité ; Règle impérative ; Équipement de protection ; Manipulation de tube ; Risque chimique ; Danger environnemental',
+  'Q|Quel danger indique le pictogramme de la flamme ?|Inflammable|Corrosif|Gaz sous pression|exp=La flamme indique un danger d’incendie.',
+  'Q|Que signifie le pictogramme de la bouteille ?|Gaz sous pression|Inflammable|Corrosif|exp=La bouteille signale un gaz sous pression.'
+].join('\n');
+const clpDepuisReponses = pilote.ajouterQuestionsIllustrees(retourGemini, catalogue, 'adulte');
+assert.match(clpDepuisReponses, /bibli:pictogrammes-clp/);
+assert.match(clpDepuisReponses, /\|inflammable\|/);
+assert.match(clpDepuisReponses, /\|gaz-pression=/);
+assert.doesNotMatch(clpDepuisReponses, /\|corrosif[|=]/);
+assert.equal(compiler(await pilote.illustrations(clpDepuisReponses), '', '', 20).illustrees, 2);
+const sansQuestionsVisuelles = retourGemini.replace(/pictogramme de la /g, 'danger de la ');
+assert.equal(pilote.ajouterQuestionsIllustrees(sansQuestionsVisuelles, catalogue, 'adulte'), sansQuestionsVisuelles);
 assert.match(pilote.ajouterQuestionsIllustrees(clp.replace('|technique|', '|sciences|'), catalogue, 'adulte'), /bibli:pictogrammes-clp/);
 const ambigu = lecon('membrane', questions[0]);
 assert.equal(pilote.ajouterQuestionsIllustrees(ambigu, catalogue, '6e'), ambigu);

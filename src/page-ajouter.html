@@ -483,7 +483,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
         corrosif: ['corrosion', 'produit corrosif'],
         'toxicite-aigue': ['toxique', 'produit toxique'],
         irritant: ['nocif', 'nocif irritant', 'produit irritant'],
-        environnement: ['dangereux pour l’environnement', 'danger pour l’environnement'],
+        environnement: ['dangereux pour l’environnement', 'danger pour l’environnement', 'danger environnemental'],
         'gaz-pression': ['gaz comprimé']
       }
     }
@@ -496,6 +496,11 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     const propres = valeur => String(valeur || '').replace(/[|\r\n]+/g, ' ').trim();
     const termesCanoniques = new Set(termes.map(canonique).filter(Boolean));
     const recherche = [titre, ...termes].map(canonique);
+    const reponsesVisuelles = new Set(lignes.flatMap(ligne => {
+      const [format, question, bonne] = ligne.trim().split('|');
+      return /^Q$/i.test(format) && bonne && /\b(?:pictogramme|symbole)s?\b/i.test(question)
+        ? [canonique(bonne)] : [];
+    }));
     const contient = texte => texte && recherche.some(entree => (' ' + entree + ' ').includes(' ' + texte + ' '));
     const deja = new Set(lignes.concat(groupes).map(l => (l.match(/^\s*F\s*\|[^|]*\|\s*bibli:([a-z0-9-]+)\s*$/i) || [])[1]).filter(Boolean));
     const zonesDeja = new Set(catalogue.items.filter(item => deja.has(item.id)).flatMap(item => [
@@ -521,7 +526,8 @@ V|La lave est de la roche fondue.|V|…</pre></div>
         return libelle && etiquettes[index] && !libelle.includes('=') &&
           etiquettes.indexOf(etiquettes[index]) === etiquettes.lastIndexOf(etiquettes[index]) &&
           !cles.some(cle => zonesDeja.has(cle)) &&
-          cles.some(cle => cle && (termesCanoniques.has(cle) || termesCanoniques.has(cle + 's')));
+          cles.some(cle => cle && (termesCanoniques.has(cle) || termesCanoniques.has(cle + 's') ||
+            alias && theme && reponsesVisuelles.has(cle)));
       });
       if (diagnostic && zones.length) diagnostic.candidats.push(item.id + ' (' + zones.map(([id]) => id).join(', ') + ')');
       if (zones.length < (titreExact && memeMatiere ? 1 : 2)) continue;
@@ -564,7 +570,8 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     const termes = notionsBrutes.flatMap(terme => terme.split(/[(),]|\s+et\s+/i)).map(normaliser);
     const niveau = normaliser(classe || '');
     const matiereDeclaree = normaliser(lignes[titre].split('|')[3] || '');
-    const matiere = matiereDeclaree === 'mathematiques' ? 'maths' : matiereDeclaree;
+    const matiere = matiereDeclaree === 'mathematiques' ? 'maths' :
+      /^(chimie|physique|physique chimie|svt)$/.test(matiereDeclaree) ? 'sciences' : matiereDeclaree;
     const groupes = [];
     // Les deux schémas sont complémentaires si la leçon aborde aussi la pluie ou l’écoulement.
     const indiceCycle = /\bcycle (?:naturel )?(?:de l eau|hydrologique)\b/.test(normaliser(lignes[titre])) ||
