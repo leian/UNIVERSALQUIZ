@@ -778,6 +778,7 @@ try {
 
   // lignes D (faits) et R (exercices fabriqués) : le site écrit lui-même les questions
   await page.goto(BASE + '/exec?page=ajouter');
+  await page.locator('#nb').selectOption('40');
   await page.evaluate(() => { document.getElementById('secours').open = true; });
   await page.fill('#reponse', ['T|Cuisine niçoise|Découvre|autre|🫓|🫒', '## Plats|🥘', 'D|la trouchia|une omelette aux blettes', 'D|la pissaladière|une tarte aux oignons', 'D|le pan bagnat|un pain rond garni', 'D|la socca|une galette de pois chiches',
     '## Calcul|➕', 'R|multiplication|6-9|5', 'R|heure|15|3', 'R|note|C4-C5|2', 'R|inconnu|1-2|3'].join('\n'));
