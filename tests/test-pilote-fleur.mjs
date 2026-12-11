@@ -39,6 +39,27 @@ runInContext(lire('build/Code.gs'), contexte);
 const compiler = runInContext('construireQuiz_', contexte);
 const r = compiler(resolu);
 assert.deepEqual([r.nb, r.jouables, r.illustrees], [20, 20, 7], JSON.stringify(r.avert));
+const reponseGrok = `T|La fleur et les organes de la plante|Découvre les secrets de la fleur et de la plante !|sciences|🌸|🌱
+# Notions : pétale, sépale, pistil, étamine, ovaire, pédoncule floral, fleur, fruit, tige, entre-nœud, bourgeon axillaire, feuille, limbe, pétiole, racine pivotante, racine latérale, système caulinaire, système racinaire
+# Supports : fleur-en-coupe|organes-plante
+Q|Quel est le nom de la partie colorée de la fleur qui attire les insectes ?|Pétale|Sépale|Étamine|exp=Le pétale est la pièce colorée de la fleur qui attire les pollinisateurs.
+Q|Comment s'appelle la partie verte située à la base de la fleur qui protège le bourgeon ?|Sépale|Pétale|Pistil|exp=Le sépale est la pièce verte qui protège la fleur avant son éclosion.
+V|L'étamine est l'organe mâle de la fleur.|V|L'étamine produit le pollen et constitue l'organe reproducteur mâle.
+S|Quel organe de la fleur contient l'ovaire ?|Le pistil|Le pistil est l'organe femelle qui porte l'ovaire à sa base.
+Q|Quelle partie de la fleur porte le pistil et les étamines ?|Pédoncule floral|Pétale|Limbe|exp=Le pédoncule floral est la tige qui soutient la fleur.
+V|L'ovaire se trouve au sommet du pistil.|F|L'ovaire est situé à la base du pistil.
+S|Nomme les deux parties principales d'une feuille.|Limbe et pétiole|Le limbe est la partie plate et le pétiole relie la feuille à la tige.
+Q|Comment s'appelle la tige souterraine qui ancre la plante et absorbe l'eau ?|Racine|Tige|Pétiole|exp=La racine fixe la plante dans le sol et absorbe l'eau et les sels minéraux.
+V|Le système caulinaire est la partie aérienne de la plante.|V|Le système caulinaire comprend la tige, les feuilles et les fleurs.
+O|Ordonne les organes de la plante de haut en bas.|Fleur|Tige|Racine|exp=La fleur est en haut, la tige au milieu et la racine en bas.
+Q|Quel organe se développe après la fleur et contient les graines ?|Fruit|Bourgeon axillaire|Entre-nœud|exp=Le fruit se forme après la fécondation et protège les graines.
+S|Comment s'appelle l'espace entre deux nœuds sur la tige ?|Entre-nœud|L'entre-nœud est la portion de tige située entre deux nœuds.
+V|Le bourgeon axillaire se trouve à l'aisselle d'une feuille.|V|Le bourgeon axillaire est situé à l'angle formé par la feuille et la tige.`;
+const grokEnrichi = pilote.ajouterQuestionsFleur(reponseGrok);
+assert.ok(grokEnrichi, 'La réponse brute de Grok utilise | entre les deux supports');
+const grokCompile = compiler(await pilote.illustrations(grokEnrichi), '', '', true);
+assert.deepEqual([grokCompile.nb, grokCompile.jouables, grokCompile.illustrees], [20, 20, 7]);
+
 const reserve = await pilote.illustrations(pilote.ajouterQuestionsFleur(bloc + '\n' +
   questions[0] + '\nQ|Question sans explication ?|Oui|Non|Peut-être\n' +
   'S|Comment nomme-t-on une plante juste après sa germination ?|Plantule|La plantule se développe à partir de la graine.'));
