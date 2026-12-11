@@ -645,7 +645,7 @@ try {
   const urlConsignes = (msgs.court.match(/https:\/\/leian\.github\.io\/UNIVERSALQUIZ\/consignes\/(\w+)\.txt/) || [])[1];
   const publiees = urlConsignes && existsSync(join(RACINE, 'docs', 'consignes', urlConsignes + '.txt')) ? readFileSync(join(RACINE, 'docs', 'consignes', urlConsignes + '.txt'), 'utf8') : '';
   ok(hrefs.length === 4 && hrefs.some(h => h.startsWith('https://chat.mistral.ai/chat?q=')) && hrefs.every(h => decodeURIComponent(h.split('?q=')[1]) === msgs.court) && msgs.court.length < 600
-     && publiees === readFileSync(join(RACINE, 'src', 'consignes.txt'), 'utf8').replace(/\r\n/g, '\n') && msgs.complet.endsWith(publiees),
+     && publiees === readFileSync(join(RACINE, 'src', 'consignes-illustrees.txt'), 'utf8').replace(/\r\n/g, '\n') && msgs.complet.endsWith(publiees),
     'liens Claude / ChatGPT / Mistral / Grok : message court (' + msgs.court.length + ' car.) qui renvoie aux consignes publiées sur GitHub Pages');
   // téléphone étroit : aucune liste déroulante (Questions) ne dépasse la largeur de l'écran
   {
