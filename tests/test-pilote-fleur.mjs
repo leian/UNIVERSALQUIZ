@@ -9,7 +9,7 @@ const catalogue = JSON.parse(lire('docs/illustrations/index.json'));
 const chargerQuiz = new Function('chargerIllus', 'fetch', 'URL_ILLUS',
   fonction('  async function illustrations(', '  window.__illustrations') +
   fonction('  function ajouterQuestionsFleur(', '  async function creer(') +
-  'return { ajouterQuestionsFleur, illustrations };');
+  'return { ajouterQuestionsFleur, ajouterQuestionsIllustrees, illustrations };');
 const ressources = async url => ({ ok: true, text: async () => lire('docs/illustrations/' + url.split('/').pop()) });
 const pilote = chargerQuiz(async () => catalogue, ressources, 'https://leian.github.io/UNIVERSALQUIZ/illustrations/');
 
@@ -71,9 +71,44 @@ assert.equal(compiler(avecZoneInconnue).illustrees, 6);
 const sansCatalogue = chargerQuiz(async () => { throw new Error('indisponible'); }, ressources, '');
 assert.equal(compiler(await sansCatalogue.illustrations(enrichi)).illustrees, 0);
 
-// Vérifier le refus avant toute tentative de publication Drive.
-runInContext('interdit_ = () => false; installer_ = () => { throw new Error("Écriture inattendue"); };', contexte);
+// Les leçons partielles ne déclenchent que les zones explicitement étudiées.
+const lecon = (notions, q) => ['T|Révision|La leçon|sciences|📘|⭐', '# Notions : ' + notions, q].join('\n');
+const eau = lecon('évaporation ; condensation ; précipitations', questions[0]);
+const eauEnrichie = pilote.ajouterQuestionsIllustrees(eau, catalogue, '6e');
+assert.match(eauEnrichie, /bibli:cycle-naturel-eau/);
+assert.match(eauEnrichie, /^E\|/m);
+assert.doesNotMatch(eauEnrichie, /ruissellement|\|fleuve=/);
+assert.equal(pilote.ajouterQuestionsIllustrees(eau, catalogue, 'CP'), eau);
+const lune = lecon('pleine Lune', questions[0]);
+const luneEnrichie = pilote.ajouterQuestionsIllustrees(lune, catalogue, '6e');
+assert.match(luneEnrichie, /bibli:lune-quatre-phases/);
+assert.doesNotMatch(luneEnrichie, /premier quartier/);
+const sansVisuel = lecon('orbites des planètes', questions[0]);
+assert.equal(pilote.ajouterQuestionsIllustrees(sansVisuel, catalogue, '6e'), sansVisuel);
+assert.equal(pilote.ajouterQuestionsIllustrees(eau, null, '6e'), eau);
+const eauCompile = compiler(await pilote.illustrations(eauEnrichie), '', '', 20);
+assert.deepEqual([eauCompile.nb, eauCompile.illustrees], [3, 2]);
+assert.deepEqual([compiler(sansVisuel, '', '', 20).nb, compiler(sansVisuel, '', '', 20).illustrees], [1, 0]);
+assert.ok(compiler(sansVisuel).erreur);
+const sansDessins = compiler(await sansCatalogue.illustrations(eauEnrichie), '', '', 20);
+assert.deepEqual([sansDessins.nb, sansDessins.illustrees], [1, 0]);
+
+// Vérifier l’enregistrement automatique des quiz courts et sans schéma.
+let publications = 0;
+contexte.enregistrer = () => { publications++; };
+runInContext(`
+  interdit_ = () => false;
+  installer_ = () => ({ dossier: { createFile: enregistrer } });
+  nomLibre_ = () => 'revision';
+  viderCatalogue_ = () => {};
+  copierAussi_ = () => [];
+  compteTest_ = () => false;
+  var MimeType = { HTML: 'text/html' };
+`, contexte);
 const publier = runInContext('apiAjouterQuiz', contexte);
-assert.match(publier(avecZoneInconnue, [], '', '', true).erreur, /6 illustrées/);
-assert.match(publier(resolu.replace(questions[0] + '\n', ''), [], '', '', true).erreur, /19 questions/);
-console.log('Pilote fleur : 20 questions jouables dont 7 illustrées, zones et publication contrôlées.');
+assert.equal(publier(avecZoneInconnue, [], '', '', 20).ok, true);
+assert.equal(publier(resolu.replace(questions[0] + '\n', ''), [], '', '', 20).nb, 19);
+assert.equal(publier(sansVisuel, [], '', '', 20).ok, true);
+assert.ok(publier(sansVisuel, [], '', '', false).erreur);
+assert.equal(publications, 3);
+console.log('Quiz illustrés : sélection locale, leçons partielles et publication automatique vérifiées.');
