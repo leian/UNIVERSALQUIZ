@@ -265,26 +265,19 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     const ex = EXERCICES[$('exercices').value] || '';
     return `Crée un quiz de révision de ${$('nb').value} questions${pour} à partir des photos jointes` + (ex ? '. Exercices : ' + ex : '');
   };
-  const consignesIllustrees = () => demande() + '. Le nombre demandé est un maximum. Lis la leçon et relève seulement les notions qu’elle explique. ' +
-    'Sans photo, demande-la. Si la leçon est courte, écris moins de questions, sans répétition ni ajout hors sujet. ' +
-    'Rends un seul bloc de code, puis « ✅ Quiz prêt ! ». Commence par T|titre|accroche|matière|emoji|badge, puis # Notions : notion 1 ; notion 2. ' +
-    'Écris une ligne par question, avec une courte explication. Une réponse écrite doit être courte. ' +
-    'Formats : Q|question|bonne réponse|faux|faux|exp=explication ; V|affirmation|V ou F|explication ; S|question|réponse|explication ; ' +
-    'G|phrase avec [mot] à trouver|explication ; O|consigne|étape 1|étape 2|étape 3|exp=explication ; ' +
-    'A|consigne|terme=définition|terme=définition ; C|consigne|Catégorie: élément;élément|Catégorie: élément;élément ; ' +
-    'X|consigne|phrase avec les *mots* à toucher|explication ; N|question|valeur|tolérance|explication. Choisis les formats adaptés à la leçon. ' +
-    'SoccaQuiz choisira et ajoutera les schémas. Pour l’écoute, ajoute dire=texte et langue=code à une question Q ou S ; ' +
-    'pour prononcer, P|consigne|phrase ; pour la portée, L|consigne|note ; pour une mélodie, K|consigne|notes.';
-  const PILOTE_FLEUR = 'Crée un quiz SoccaQuiz de 6e sur la fleur et les organes de la plante. Lis la photo et relève les notions lisibles. ' +
-    'Sans photo, demande-la. Si la leçon ne couvre pas les pétales, sépales, étamines, pistil, feuilles, tige et racines, signale les notions manquantes et arrête-toi. ' +
-    'Sinon, réponds par un seul bloc de code suivi de « ✅ Quiz prêt ! ». SoccaQuiz ajoute 7 questions sur les schémas : écris 16 questions textuelles différentes, fidèles à la photo. SoccaQuiz retiendra 13 questions valides et utilisera les autres en réserve. ' +
-    'Commence par T|titre|accroche|sciences|🌼|🌱 puis # Notions : notions lues, puis # Supports : fleur-en-coupe;organes-plante. ' +
-    'Alterne les formats selon la leçon. Q|question|bonne réponse|faux|faux|exp=explication ; V|affirmation|V ou F|explication ; ' +
-    'S|question|réponse courte|explication ; O|consigne|étape 1|étape 2|étape 3|exp=explication. Une ligne par question. Explique chaque réponse en une phrase.';
+  const CONSIGNES_ILLUSTREES = '__CONSIGNES_ILLUSTREES__';
+  const CONSIGNES_PILOTE_FLEUR = '__CONSIGNES_PILOTE_FLEUR__';
+  const URL_CONSIGNES_ILLUSTREES = 'https:\/\/leian.github.io/UNIVERSALQUIZ/consignes/__CONSIGNES_ILLUSTREES_ID__.txt';
+  const URL_CONSIGNES_PILOTE_FLEUR = 'https:\/\/leian.github.io/UNIVERSALQUIZ/consignes/__CONSIGNES_PILOTE_FLEUR_ID__.txt';
   const piloteFleur = () => $('pilote-fleur').checked;
-  const messageCourt = () => piloteFleur() ? PILOTE_FLEUR : quizIllustre() ? consignesIllustrees() : demande() + '. Suis exactement les consignes de cette page : ' + URL_CONSIGNES +
-    '\nSi tu ne peux pas l\'ouvrir, réponds seulement « 📋 Colle-moi les consignes. »';
-  const messageComplet = () => piloteFleur() ? PILOTE_FLEUR : quizIllustre() ? consignesIllustrees() : demande() + '.\n\n' + CONSIGNES;
+  const demandeIA = () => piloteFleur()
+    ? 'Crée un quiz SoccaQuiz de 6e sur la fleur et les organes de la plante à partir des photos jointes.'
+    : demande() + '.';
+  const consignesIA = () => piloteFleur() ? CONSIGNES_PILOTE_FLEUR : quizIllustre() ? CONSIGNES_ILLUSTREES : CONSIGNES;
+  const urlConsignesIA = () => piloteFleur() ? URL_CONSIGNES_PILOTE_FLEUR : quizIllustre() ? URL_CONSIGNES_ILLUSTREES : URL_CONSIGNES;
+  const messageCourt = () => demandeIA() + '\nSuis les consignes SoccaQuiz :\n' + urlConsignesIA() +
+    '\nSi tu ne peux pas les ouvrir, réponds seulement « 📋 Colle-moi les consignes. »';
+  const messageComplet = () => demandeIA() + '\n\n' + consignesIA();
   window.__consignes = { messageCourt, messageComplet };     // pour les tests
 
   const liensIA = Array.from(document.querySelectorAll('a.ia'));
@@ -850,8 +843,9 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     x.font = T + 'px sans-serif';
     const lignes = [];
     ('DEMANDE (à suivre) :\n' + texte).split('\n').forEach(par => {
+      if (/^https:\/\//.test(par)) { lignes.push(par); return; }
       let l = '';
-      // mots trop longs (l'adresse des consignes) coupés en morceaux de 30 caractères
+      // Découpe les mots longs pour le retour à la ligne.
       par.split(/(\s+)/).filter(Boolean).forEach(w => (w.match(/.{1,30}/g) || []).forEach(m => {
         if (l && x.measureText(l + m).width > L - 2 * M) { lignes.push(l.trimEnd()); l = m.trimStart(); } else l += m;
       }));
@@ -865,7 +859,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     if (!logo) { x.fillStyle = '#c62828'; x.font = 'bold 46px sans-serif'; x.fillText('SoccaQuiz', L / 2, M); }
     x.fillStyle = '#ddd'; x.fillRect(M, haut - 14, L - 2 * M, 2);
     x.textAlign = 'left'; x.fillStyle = '#555'; x.font = T + 'px sans-serif';
-    lignes.forEach((l, i) => x.fillText(l, M, haut + i * H));
+    lignes.forEach((l, i) => x.fillText(l, M, haut + i * H, L - 2 * M));
     return new Promise((ok, ko) => { try { c.toBlob(b => { c.width = c.height = 0; b ? ok(new File([b], 'demande.jpg', { type: 'image/jpeg' })) : ko(new Error('image')); }, 'image/jpeg', 0.9); } catch (e) { ko(e); } });
   }
   $('g-changer').addEventListener('click', ev => { ev.preventDefault(); cle = ''; etatGemini(); $('g-resultat').innerHTML = ''; });
@@ -1165,12 +1159,12 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     if (creation || !photos.length) return;
     const res = $('g-resultat'), b = $('g-creer'), lot = photos.slice();
     const fleur = piloteFleur(), cible = fleur ? 20 : quizIllustre() ? Number($('nb').value) : 0;
-    const consignes = fleur ? PILOTE_FLEUR : cible ? consignesIllustrees() : '';
+    const consignes = cible ? consignesIA() : '';
     creation = true; choixPhotos(false);
     const p = suivre(res, 0, b);
     p.etape(0, 'Gemini lit les photos (de 20 secondes à 1 minute).');
     try {
-      const texte = cible ? await appelGemini(lot, MODELES.slice(0, 1), consignes, 'Lis les photos jointes.') : await demanderGemini(lot, demande() + '.', n => p.etape(2, 'Gemini revoit ' + n + (n > 1 ? ' questions douteuses' : ' question douteuse') + '…'));
+      const texte = cible ? await appelGemini(lot, MODELES.slice(0, 1), consignes, demandeIA()) : await demanderGemini(lot, demande() + '.', n => p.etape(2, 'Gemini revoit ' + n + (n > 1 ? ' questions douteuses' : ' question douteuse') + '…'));
       const r = await creer(texte, res, null, fleur, cible);
       if (r && r.erreur && !fleur) res.innerHTML += '<p class="petit">Réponse de Gemini : « ' + h(texte.slice(0, 300)) + (texte.length > 300 ? '…' : '') + ' »</p>';
       else if (r && !r.erreur) {                            // quiz créé : on vide les photos, pour ne pas créer deux fois le même quiz

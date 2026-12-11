@@ -101,20 +101,25 @@ writeFileSync(join(BUILD, 'Code.gs'), code);
 writeFileSync(join(BUILD, 'appsscript.json'), lire(join(SRC, 'appsscript.json')));
 writeFileSync(join(BUILD, 'lib', 'pont.html'), entourer(verifierInline(lire(join(SRC, 'pont.html')), 'pont.html'), 'pont.js'));
 writeFileSync(join(BUILD, 'lib', 'exemple-quiz.html'), lire(join(SRC, 'exemple-quiz.html')));
-// consignes pour l'IA : une seule source (src/consignes.txt), insérée dans la page « Ajouter » et publiée sur GitHub Pages
-// sous un nom tiré de son contenu (docs/consignes/<id>.txt) : un site d'une ancienne version garde ses consignes
-const consignes = lire(join(SRC, 'consignes.txt')).replace(/\r\n/g, '\n');
-verifierInline(consignes, 'consignes.txt');
-const idConsignes = createHash('sha1').update(consignes).digest('hex').slice(0, 10);
-const publiees = join(ICI, 'docs', 'consignes', idConsignes + '.txt');
-if (!existsSync(publiees) || lire(publiees) !== consignes) {
-  mkdirSync(dirname(publiees), { recursive: true });
-  writeFileSync(publiees, consignes);
-  console.log('📝 Nouvelles consignes : docs/consignes/' + idConsignes + '.txt (à committer)');
-}
+// Publier les consignes par contenu pour que chaque version puisse garder sa référence.
 let ajouter = lire(join(SRC, 'page-ajouter.html'));
-ajouter = remplacer(ajouter, /'__CONSIGNES__'/, () => JSON.stringify(consignes), 'page-ajouter.html');
-ajouter = remplacer(ajouter, /__CONSIGNES_ID__/, idConsignes, 'page-ajouter.html');
+for (const [fichier, balise] of [
+  ['consignes.txt', 'CONSIGNES'],
+  ['consignes-illustrees.txt', 'CONSIGNES_ILLUSTREES'],
+  ['consignes-pilote-fleur.txt', 'CONSIGNES_PILOTE_FLEUR']
+]) {
+  const contenu = lire(join(SRC, fichier)).replace(/\r\n/g, '\n');
+  verifierInline(contenu, fichier);
+  const id = createHash('sha1').update(contenu).digest('hex').slice(0, 10);
+  const publiees = join(ICI, 'docs', 'consignes', id + '.txt');
+  if (!existsSync(publiees) || lire(publiees) !== contenu) {
+    mkdirSync(dirname(publiees), { recursive: true });
+    writeFileSync(publiees, contenu);
+    console.log('📝 Nouvelles consignes : docs/consignes/' + id + '.txt (à committer)');
+  }
+  ajouter = remplacer(ajouter, new RegExp("'__" + balise + "__'"), () => JSON.stringify(contenu), 'page-ajouter.html');
+  ajouter = remplacer(ajouter, new RegExp('__' + balise + '_ID__'), id, 'page-ajouter.html');
+}
 // relecture du quiz par Gemini (2e appel) : seulement dans la page, pas besoin de la publier
 const relecture = lire(join(SRC, 'relecture.txt')).replace(/\r\n/g, '\n');
 verifierInline(relecture, 'relecture.txt');
