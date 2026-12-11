@@ -275,8 +275,8 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     : demande() + '.';
   const consignesIA = () => piloteFleur() ? CONSIGNES_PILOTE_FLEUR : quizIllustre() ? CONSIGNES_ILLUSTREES : CONSIGNES;
   const urlConsignesIA = () => piloteFleur() ? URL_CONSIGNES_PILOTE_FLEUR : quizIllustre() ? URL_CONSIGNES_ILLUSTREES : URL_CONSIGNES;
-  const messageCourt = () => demandeIA() + '\nSuis les consignes SoccaQuiz :\n' + urlConsignesIA() +
-    '\nSi tu ne peux pas les ouvrir, réponds seulement « 📋 Colle-moi les consignes. »';
+  const messageCourt = () => demandeIA() + '\nSuis :\n' + urlConsignesIA() +
+    '\nLien inaccessible ? Réponds « 📋 Colle-moi les consignes. »';
   const messageComplet = () => demandeIA() + '\n\n' + consignesIA();
   window.__consignes = { messageCourt, messageComplet };     // pour les tests
 
@@ -428,8 +428,8 @@ V|La lave est de la roche fondue.|V|…</pre></div>
       ['racine', 'racines', 'Touche les racines.', 'Les racines se développent sous le sol sur ce dessin.']
     ],
     'cycle-naturel-eau': [
-      ['évaporation', 'evaporation', 'Touche la zone où l’eau liquide devient de la vapeur.', 'Ce changement s’appelle l’évaporation.'],
-      ['condensation', 'condensation', 'Touche la zone où la vapeur forme des gouttelettes.', 'La condensation participe à la formation des nuages.'],
+      ['évaporation', 'evaporation', 'Touche la zone où l’eau liquide devient de la vapeur.', 'L’évaporation est une forme de vaporisation.', ['vaporisation']],
+      ['condensation', 'condensation', 'Touche la zone où la vapeur forme des gouttelettes.', 'La vapeur se liquéfie en gouttelettes qui forment les nuages.', ['liquéfaction', 'condensation liquide']],
       ['précipitation', 'precipitations', 'Touche l’endroit où l’eau retombe des nuages.', 'La pluie est une précipitation.'],
       ['ruissellement', 'ruissellement', 'Touche l’endroit où l’eau s’écoule à la surface du sol.', 'C’est le ruissellement.'],
       ['fleuve', 'fleuve', 'Touche le cours d’eau qui rejoint la mer.', 'Un fleuve se jette dans la mer ou dans l’océan.']
@@ -471,7 +471,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     const notions = lignes.find(l => /^\s*#\s*Notions\s*:/i.test(l));
     if (titre < 0 || !notions || !catalogue) return texte;
     const normaliser = valeur => valeur.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
-    const termes = notions.slice(notions.indexOf(':') + 1).split(/[;,|]/).map(normaliser);
+    const termes = notions.slice(notions.indexOf(':') + 1).split(/[;|]/).flatMap(terme => terme.split(/[(),]|\s+et\s+/i)).map(normaliser);
     const niveau = normaliser(classe || '');
     const matiereDeclaree = normaliser(lignes[titre].split('|')[3] || '');
     const matiere = matiereDeclaree === 'mathematiques' ? 'maths' : matiereDeclaree;
@@ -479,10 +479,12 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     for (const [id, modeles] of Object.entries(QUESTIONS_ILLUSTREES)) {
       const item = catalogue.items.find(i => i.id === id);
       if (!item || normaliser(item.matiere || '') !== matiere || niveau && !(item.classes || []).some(c => normaliser(c) === niveau)) continue;
-      const questions = modeles.filter(([notion, zone]) => {
-        const mot = normaliser(notion);
-        return (termes.includes(mot) || termes.includes(mot + 's')) && item.zones.some(z => z[0] === zone);
-      });
+      const questions = modeles.filter(([notion, zone, , , variantes = []]) =>
+        item.zones.some(z => z[0] === zone) && [notion, ...variantes].some(valeur => {
+          const mot = normaliser(valeur);
+          return termes.includes(mot) || termes.includes(mot + 's');
+        })
+      );
       if (!questions.length) continue;
       const nom = 'sq-' + id;
       const aLegender = questions.length >= 3 ? questions.splice(-2) : [];
