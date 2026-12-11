@@ -30,7 +30,7 @@ textarea{width:100%;font:13px/1.4 ui-monospace,Consolas,monospace;padding:10px;b
 .ligne{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:8px 0}
 /* une liste déroulante ne dépasse jamais la largeur de l'écran (sa largeur suit sinon le choix le plus long) */
 select{max-width:100%;min-width:0;text-overflow:ellipsis}
-#exercices{flex:1 1 220px;width:100%}
+.btn.btn-secondaire{font-size:.9rem;padding:8px 14px;min-height:44px;margin-top:8px}
 details{margin-top:10px} summary{cursor:pointer;color:var(--soft);font-size:.9rem}
 #resultat{margin-top:12px}
 .ok{border-left:5px solid var(--ok);padding:10px 14px;background:color-mix(in srgb,var(--ok) 10%,var(--card));border-radius:10px}
@@ -107,7 +107,7 @@ a.btn.brille::after{content:"";position:absolute;top:0;left:-60%;width:40%;heigh
 
   <section class="etape">
     <h2><span class="num">1</span> Prends la leçon en photo</h2>
-    <p>Une photo par page, bien droite et bien nette. Cadre seulement la leçon, sans la page d'à côté : l'IA en lit moins, ça va plus vite.</p>
+    <p>Une photo par page, bien droite et bien nette.</p>
     <p class="petit">Pas de leçon sous la main ? Une simple photo suffit : une part de socca donne un quiz sur la cuisine niçoise, un chat et un chien un quiz sur les animaux de compagnie.</p>
     <p class="petit">Ne photographie ni le nom ni le visage de l'enfant.</p>
     <div class="ligne">
@@ -117,28 +117,6 @@ a.btn.brille::after{content:"";position:absolute;top:0;left:-60%;width:40%;heigh
       <label for="nb">Questions</label>
       <select id="nb"><option selected>20</option><option>30</option><option>40</option></select>
     </div>
-    <div class="ligne">
-      <label class="choix-illus" title="Schémas à toucher ou à légender, pris dans la bibliothèque de SoccaQuiz"><input type="checkbox" id="illustre"> Quiz plus illustré</label>
-      <label for="exercices">Exercices</label>
-      <select id="exercices">
-        <option value="" selected>L'IA choisit (conseillé)</option>
-        <optgroup label="Langues">
-          <option value="ecouter">Écouter et comprendre</option>
-          <option value="dictee">Dictée : écouter puis écrire</option>
-          <option value="prononcer">Prononcer (micro)</option>
-          <option value="vocabulaire">Vocabulaire</option>
-          <option value="grammaire">Grammaire et conjugaison</option>
-        </optgroup>
-        <optgroup label="Musique">
-          <option value="sons">Sons : aigu, grave, long, court</option>
-          <option value="notes">Notes entendues</option>
-          <option value="melodie">Rejouer une mélodie</option>
-          <option value="portee">Lire et placer des notes sur la portée</option>
-          <option value="vocamus">Vocabulaire musical</option>
-        </optgroup>
-      </select>
-    </div>
-    <label class="choix-illus"><input type="checkbox" id="pilote-fleur"> Essai 6e · La fleur et les organes de la plante (20 questions)</label>
     <div id="pour-qui" class="pour-qui" hidden></div>
     <p class="petit">20 questions suffisent pour une partie. 30 ou 40 font varier les questions d'une partie à l'autre, mais l'IA met plus longtemps.</p>
   </section>
@@ -190,7 +168,10 @@ a.btn.brille::after{content:"";position:absolute;top:0;left:-60%;width:40%;heigh
           <button class="btn" id="partager" type="button" disabled>📤 Envoyer à une IA</button>
           <p class="petit" id="partage-info" aria-live="polite"></p>
         </div>
-        <details class="petit" id="partage-autre"><summary>Ou ouvrir le site d'une IA et y joindre les photos</summary></details></li>
+        <button class="btn leger btn-secondaire" id="partage-autre" type="button" aria-expanded="false" aria-controls="partage-sites">Ouvrir le site d’une IA</button>
+        <div id="partage-sites" hidden>
+          <p>Joins les photos sur le site de l’IA choisie.</p>
+        </div></li>
       <li id="ouvrir-ia"><b>Ouvre une IA</b>, joins les photos (📎 ou +) et envoie : la demande est déjà écrite.
         <div class="ias">
           <a class="btn leger ia" data-ia="https://claude.ai/new?q=" href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a>
@@ -246,54 +227,31 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     if (U.url) { r.href = U.url + '?page=tableau-de-bord#quiz'; r.target = '_top'; } else r.href = 'tableau-de-bord.html#quiz';
   }
 
-  // consignes : une seule source, src/consignes.txt, insérée ici à la construction et publiée sur GitHub Pages
-  const CONSIGNES = '__CONSIGNES__';
-  const RELECTURE = '__RELECTURE__';      // src/relecture.txt : 2e passage de Gemini, qui corrige les questions hors sujet ou ambiguës
-  const URL_CONSIGNES = 'https:\/\/leian.github.io/UNIVERSALQUIZ/consignes/__CONSIGNES_ID__.txt';
-  // langues et musique : le parent peut orienter les exercices (un mot ajouté à la demande, détaillé dans src/consignes.txt)
-  const EXERCICES = { ecouter: 'écouter', dictee: 'dictée', prononcer: 'prononcer', vocabulaire: 'vocabulaire', grammaire: 'grammaire',
-    sons: 'sons', notes: 'notes', melodie: 'mélodie', portee: 'portée', vocamus: 'vocabulaire musical' };
   // bibliothèque d'illustrations (docs/illustrations, GitHub Pages) : l'IA n'écrit que le nom et les zones, le site met le dessin
   const URL_ILLUS = 'https:\/\/leian.github.io/UNIVERSALQUIZ/illustrations/';
   let illusIndex = null;
   const chargerIllus = () => illusIndex ? Promise.resolve(illusIndex) : fetch(URL_ILLUS + 'index.json').then(r => r.json()).then(j => (illusIndex = j));
   chargerIllus().then(() => { try { majLiens(); } catch (e) {} }).catch(() => {});
-  const quizIllustre = () => $('illustre').checked;
-  const demande = (image = false) => {
+  const CONSIGNES_ILLUSTREES = '__CONSIGNES_ILLUSTREES__';
+  const URL_CONSIGNES_ILLUSTREES = 'https:\/\/leian.github.io/UNIVERSALQUIZ/consignes/__CONSIGNES_ILLUSTREES_ID__.txt';
+  const demandeIA = (image = false) => {
     const classe = $('classe').value.trim() || (U.classe === 'adulte' ? 'adulte' : '');
     const pour = /^adultes?$/i.test(classe) ? ' pour un adulte' : classe ? ' pour un élève de ' + classe : '';
-    const ex = EXERCICES[$('exercices').value] || '';
-    if (image) return `Crée un quiz (${$('nb').value} questions max${classe ? ', ' + classe : ''}) avec les photos` + (ex ? ', ' + ex : '') + '.';
-    return `Crée un quiz de révision de ${$('nb').value} questions${pour} à partir des photos jointes` + (ex ? '. Exercices : ' + ex : '');
+    const nb = $('nb').value;
+    if (image) return `Crée un quiz (${nb} questions max${classe ? ', ' + classe : ''}) avec les photos.`;
+    return `Crée un quiz de révision de ${nb} questions${pour} à partir des photos jointes.`;
   };
-  const CONSIGNES_ILLUSTREES = '__CONSIGNES_ILLUSTREES__';
-  const CONSIGNES_PILOTE_FLEUR = '__CONSIGNES_PILOTE_FLEUR__';
-  const URL_CONSIGNES_ILLUSTREES = 'https:\/\/leian.github.io/UNIVERSALQUIZ/consignes/__CONSIGNES_ILLUSTREES_ID__.txt';
-  const URL_CONSIGNES_PILOTE_FLEUR = 'https:\/\/leian.github.io/UNIVERSALQUIZ/consignes/__CONSIGNES_PILOTE_FLEUR_ID__.txt';
-  const piloteFleur = () => $('pilote-fleur').checked;
-  const demandeIA = () => piloteFleur()
-    ? 'Crée un quiz SoccaQuiz de 6e sur la fleur et les organes de la plante à partir des photos jointes.'
-    : demande() + '.';
-  const consignesIA = () => piloteFleur() ? CONSIGNES_PILOTE_FLEUR : quizIllustre() ? CONSIGNES_ILLUSTREES : CONSIGNES;
-  const urlConsignesIA = () => piloteFleur() ? URL_CONSIGNES_PILOTE_FLEUR : quizIllustre() ? URL_CONSIGNES_ILLUSTREES : URL_CONSIGNES;
-  const messageCourt = () => demandeIA() + '\nSuis :\n' + urlConsignesIA() +
+  const messageCourt = () => demandeIA() + '\nSuis :\n' + URL_CONSIGNES_ILLUSTREES +
     '\nLien inaccessible ? Réponds « 📋 Colle-moi les consignes. »';
-  const messageImage = () => (piloteFleur() ? 'Crée un quiz 6e sur la fleur avec les photos.' : demande(true)) +
-    '\nSuis les consignes :\n' + urlConsignesIA() + '\nLien inaccessible ? Demande les consignes.';
-  const messageComplet = () => demandeIA() + '\n\n' + consignesIA();
+  const messageImage = () => demandeIA(true) +
+    '\nSuis les consignes :\n' + URL_CONSIGNES_ILLUSTREES + '\nLien inaccessible ? Demande les consignes.';
+  const messageComplet = () => demandeIA() + '\n\n' + CONSIGNES_ILLUSTREES;
   window.__consignes = { messageCourt, messageComplet };     // pour les tests
 
   const liensIA = Array.from(document.querySelectorAll('a.ia'));
   function majLiens() { const m = messageCourt(); liensIA.forEach(a => { a.href = a.dataset.ia + encodeURIComponent(m); }); }
-  $('pilote-fleur').addEventListener('change', () => {
-    if (piloteFleur()) $('nb').value = '20';
-    $('nb').disabled = piloteFleur();
-    majLiens();
-  });
   $('classe').addEventListener('input', majLiens);
   $('nb').addEventListener('change', majLiens);
-  $('exercices').addEventListener('change', majLiens);
-  $('illustre').addEventListener('change', majLiens);
   // classe : celle des Réglages de l'espace parent (montée automatique chaque 1er septembre) ;
   // à taper ici seulement si elle n'y est pas renseignée (site installé à la main, ancien site)
   if (U.classe) {
@@ -397,26 +355,6 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     return p;
   }
   window.__suivre = suivre;                                    // pour les tests
-  function ajouterQuestionsFleur(texte) {
-    const lignes = String(texte || '').split(/\r?\n/);
-    const supports = lignes.findIndex(l => /^# Supports *: *fleur-en-coupe *[;|,] *organes-plante *$/i.test(l.trim()));
-    if (supports < 0 || !lignes.slice(0, supports).some(l => /^T\|/i.test(l.trim()))) return null;
-    // Deux groupes de schémas. Chaque ligne compte pour une question du pilote.
-    lignes.splice(supports + 1, 0,
-      '## Fleur en coupe|🌼',
-      'F|coupe|bibli:fleur-en-coupe',
-      'Z|Touche un pétale.|petale|Les pétales entourent les organes reproducteurs.|sch=coupe',
-      'Z|Touche un sépale.|sepale|Les sépales se trouvent à la base de la fleur.|sch=coupe',
-      'Z|Touche une étamine.|etamine|Une étamine produit du pollen.|sch=coupe',
-      'E|Place les étiquettes des deux organes reproducteurs.|etamine=Étamine|pistil=Pistil|L’étamine et le pistil sont les organes reproducteurs représentés.|sch=coupe',
-      '## Organes de la plante|🌱',
-      'F|plante|bibli:organes-plante',
-      'Z|Touche l’organe qui absorbe l’eau du sol.|racines|Les racines absorbent l’eau du sol.|sch=plante',
-      'Z|Touche l’organe qui porte les feuilles.|tige|La tige porte les feuilles.|sch=plante',
-      'E|Place les étiquettes des organes aériens.|fleur=Fleur|feuille=Feuille|La fleur et les feuilles sont deux organes aériens sur ce schéma.|sch=plante',
-      '## La leçon|📘');
-    return lignes.join('\n');
-  }
   // Chaque question déclare la notion attendue et l’identifiant de zone du catalogue.
   const QUESTIONS_ILLUSTREES = {
     'fleur-en-coupe': [
@@ -611,17 +549,9 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     lignes.splice(titre + 1, 0, ...groupes, '## La leçon|📘');
     return lignes.join('\n');
   }
-  async function creer(texte, res, bouton, fleur, cible) {
-    if (fleur) {
-      texte = ajouterQuestionsFleur(texte);
-      if (!texte) {
-        if (res.__p) res.__p.fin();
-        res.innerHTML = '<div class="ko">Cet essai nécessite une photo de leçon qui couvre la fleur et les organes de la plante, puis la réponse complète de l’IA.</div>';
-        return null;
-      }
-    }
+  async function creer(texte, res, bouton, cible) {
     let diagnostic = null;
-    if (cible && !fleur && /^\s*T\s*\|/im.test(texte)) {
+    if (/\s*T\s*\|/im.test(texte)) {
       diagnostic = {};
       const catalogue = await chargerIllus().catch(() => null);
       texte = ajouterQuestionsIllustrees(texte, catalogue, $('classe').value || U.classe, diagnostic);
@@ -640,7 +570,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     if (!(window.google && google.script && google.script.run)) { arret(); res.innerHTML = '<div class="ko">Connexion à Google indisponible : recharge la page.</div>'; return Promise.resolve(); }
     const p = res.__p || suivre(res, 3, bouton);
     p.etape(3, '');
-    const args = cible ? [texte, aussiCoches(), '', '', cible] : [texte, aussiCoches()];
+    const args = [texte, aussiCoches(), '', '', cible];
     return new Promise(fini => google.script.run
       .withSuccessHandler(r => {
         p.fin(); if (bouton) bouton.disabled = false;
@@ -648,7 +578,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
         const url = (U.url || '') + '?page=' + encodeURIComponent(r.page);
         res.innerHTML = '<div class="ok"><span class="mascotte m-bravo cr-bravo"></span><p>🎉 Le quiz <b>' + h(r.titre) + '</b> est prêt' + (r.nb ? ' (' + r.nb + ' questions' + (r.jouables && r.jouables < r.nb ? ', dont ' + r.jouables + ' vraiment différentes : les autres reposent une même définition sous une autre forme' : '') + ')' : '') + '.</p>' +
           (r.avertissements && r.avertissements.length ? '<p class="petit">' + r.avertissements.map(h).join('<br>') + '</p>' : '') +
-          (cible ? '<p>' + h(r.illustrees) + ' questions illustrées sur ' + h(r.nb) + '.</p>' : '') + aVerifier(texte) + modeTest(r.sqlqTest, diagnostic) +
+          '<p>' + h(r.illustrees) + ' questions illustrées sur ' + h(r.nb) + '.</p>' + aVerifier(texte) + modeTest(r.sqlqTest, diagnostic) +
           (r.aussi && r.aussi.length ? '<p>Ajouté aussi pour ' + r.aussi.map(h).join(', ') + '.</p>' : '') +
           '<p><a class="btn brille" href="' + h(url) + '" target="_top">▶ Jouer au quiz</a></p>' +
           '<p class="petit">Joue deux ou trois questions pour vérifier : l\'IA peut se tromper si une photo est floue.</p></div>';
@@ -864,16 +794,9 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     creerColle(texte, $('resultat'), $('coller-creer'));
   });
   $('creer').addEventListener('click', () => creerColle($('reponse').value, $('resultat'), $('creer')));
-  // quiz collé (Claude, ChatGPT, Mistral, Grok) : avec une clé Gemini, les seules lignes douteuses sont revues
-  // (sans photos ni consignes, quota gratuit) ; sans clé, elles sont signalées au parent après la création
-  async function creerColle(texte, res, bouton) {
-    const fleur = piloteFleur(), cible = fleur ? 20 : quizIllustre() ? Number($('nb').value) : 0;
-    let t = String(texte || '');
-    if (t.trim()) suivre(res, 2, bouton);
-    if (!cible && cle && t.trim() && nbQuestions(t) >= 3 && (suspects(t).length || notionsSansQuestion(t).length)) {
-      try { t = await relire(t, n => { if (res.__p) res.__p.etape(2, 'Gemini revoit ' + n + (n > 1 ? ' questions douteuses' : ' question douteuse') + '…'); }); } catch (e) {}
-    }
-    return creer(t, res, bouton, fleur, cible);
+  function creerColle(texte, res, bouton) {
+    if (texte.trim()) suivre(res, 2, bouton);
+    return creer(texte, res, bouton, Number($('nb').value));
   }
 
   /* ---------- Gemini : les photos partent du navigateur vers Google, la clé est gardée par le site ---------- */
@@ -924,7 +847,12 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     $('partage').hidden = false;
     // les liens vers les sites des IA restent, repliés sous le partage
     const li = $('ouvrir-ia'); li.hidden = true;
-    const d = $('partage-autre'); d.appendChild(li.querySelector('.ias')); d.appendChild($('copie-ok'));
+    $('partage-sites').append(li.querySelector('.ias'), $('copie-ok'));
+    $('partage-autre').addEventListener('click', () => afficherSitesIA($('partage-sites').hidden));
+  }
+  function afficherSitesIA(ouvert) {
+    $('partage-sites').hidden = !ouvert;
+    $('partage-autre').setAttribute('aria-expanded', String(ouvert));
   }
   // photo prise (appareil photo) ou choisie (galerie) : elle s'ajoute aux précédentes, jusqu'à MAX_PHOTOS
   async function ajouterPartage(ev) {
@@ -967,7 +895,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
       if (e && e.name === 'AbortError') { partiIA = false; info.textContent = ''; return; }
       partiIA = false;
       info.textContent = 'Ce navigateur n\'a pas pu envoyer les photos. Ouvre plutôt le site d\'une IA ci-dessous et joins-y les photos.';
-      $('partage-autre').open = true;
+      afficherSitesIA(true);
     }
   });
 
@@ -1120,10 +1048,8 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     }
     throw new Error(derniere || 'Gemini ne répond pas. Réessaie dans un instant.');
   }
-  const nbQuestions = t => (String(t).match(/^\s*[QVSGOACXNPKLZEDR]\s*\|/gim) || []).length;
 
-  /* lignes douteuses, repérées sans IA : seules celles-ci partent en relecture (sans les photos ni les consignes).
-     Un faux signalement coûte peu (Gemini recopie la ligne) ; aucun signalement = aucune relecture. */
+  /* Les lignes douteuses sont signalées au parent après la création. */
   function suspects(quiz) {
     const sans = s => String(s || '').toLowerCase().replace(/œ/g, 'oe').replace(/æ/g, 'ae').normalize('NFD').replace(/[̀-ͯ]/g, '');
     const VIDES = new Set('avec dans pour quel quelle quels quelles comment combien laquelle lequel elles cette celui celle entre faire autre autres chaque sont etait aussi apres avant'.split(' '));
@@ -1213,108 +1139,17 @@ V|La lave est de la roche fondue.|V|…</pre></div>
      (choix mélangés). Un autre choix que celui du quiz, « ? » (deux réponses justes, question ambiguë) ou « 0 » (aucune
      juste) rend la ligne douteuse : c'est le seul contrôle qui attrape une bonne réponse fausse. Questions qui demandent
      un son, une image ou un schéma : pas vérifiées (l'IA ne les voit pas). */
-  const AVEUGLE = 'Tu es un élève très fort qui passe un contrôle. Pour chaque question numérotée, choisis la seule bonne réponse parmi les lettres proposées. Réponds une ligne par question, rien d\'autre : [n] A. Si deux choix sont justes ou si la question est ambiguë, écris [n] ?. Si aucun choix n\'est juste, écris [n] 0.';
-  function questionsAveugles(quiz) {
-    const lignes = String(quiz).split(/\r?\n/), titre = ((lignes.find(l => /^\s*T\s*\|/i.test(l)) || '').split('|')[1] || '').trim(), qs = [];
-    const mots = t => String(t).trim().split(/\s+/).length, fin = t => /[.!]$/.test(String(t).trim());
-    const melange = l => { const c = l.slice(); for (let i = c.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [c[i], c[j]] = [c[j], c[i]]; } return c; };
-    lignes.forEach((brute, i) => {
-      const m = brute.trim().match(/^([QV])\s*\|(.*)$/i); if (!m || qs.length >= 30) return;
-      const tous = m[2].split('|').map(c => c.trim());
-      if (tous.some(c => /^(dire|notes|img|fig|sch)\s*=/i.test(c))) return;
-      const ch = tous.filter(c => !/^(exp|portee|portée|indice|langue|rg)\s*=|^g\s*=\s*f\d|^r\s*=\s*1$/i.test(c));
-      if (!ch[0]) return;
-      if (m[1].toUpperCase() === 'V') {
-        const a = /^v/i.test(ch[1] || '') ? 'A' : /^f/i.test(ch[1] || '') ? 'B' : ''; if (!a) return;
-        qs.push({ i, attendu: a, choix: ['Vrai', 'Faux'], texte: '[' + i + '] Vrai ou faux : ' + ch[0] + ' — A) Vrai | B) Faux' });
-        return;
-      }
-      // même découpage que lireFormatLignes_ : dernier champ = explication s'il ressemble à une phrase
-      const reste = ch.slice(1).map(x => x.split('~')[0].trim()), der = reste[reste.length - 1] || '';
-      if (!tous.some(c => /^exp\s*=/i.test(c)) && (reste.length >= 4 || (reste.length === 3 && ((mots(der) >= 4 && mots(der) > 1.5 * Math.max(mots(reste[0]), mots(reste[1]))) || (fin(der) && !fin(reste[0]) && !fin(reste[1])))))) reste.pop();
-      if (reste.length < 2) return;
-      const choix = melange(reste), L = 'ABCDE';
-      qs.push({ i, attendu: L[choix.indexOf(reste[0])], choix, texte: '[' + i + '] ' + ch[0] + ' — ' + choix.map((c, k) => L[k] + ') ' + c).join(' | ') });
-    });
-    return { titre, qs };
-  }
-  // réponse de Flash-Lite → lignes douteuses { i, motifs } ; une ligne sans réponse lisible n'est pas jugée
-  function ecartsAveugles(qs, reponse) {
-    const lu = {};
-    String(reponse || '').split(/\r?\n/).forEach(l => { const m = l.trim().match(/^\[(\d+)\]\s*\(?([A-E?0])\b|^\[(\d+)\]\s*([?0])/i); if (m) lu[m[1] || m[3]] = (m[2] || m[4]).toUpperCase(); });
-    return qs.map(q => {
-      const r = lu[q.i];
-      if (!r || r === q.attendu) return null;
-      const motif = r === '?' ? 'une autre IA trouve deux bonnes réponses ou une question ambiguë'
-        : r === '0' ? 'une autre IA ne trouve aucun choix juste'
-        : q.choix['ABCDE'.indexOf(r)] != null ? 'une autre IA répond « ' + q.choix['ABCDE'.indexOf(r)] + ' » : vérifie la bonne réponse' : '';
-      return motif ? { i: q.i, motifs: [motif] } : null;
-    }).filter(Boolean);
-  }
-  window.__aveugle = { questions: questionsAveugles, ecarts: ecartsAveugles };   // pour les tests
-  async function verifierAveugle(quiz) {
-    const { titre, qs } = questionsAveugles(quiz);
-    if (!qs.length) return [];
-    try {
-      const r = await appelGemini([], MODELES.slice().reverse(), AVEUGLE, (titre ? 'Thème : ' + titre + '\n\n' : '') + qs.map(q => q.texte).join('\n'));
-      return ecartsAveugles(qs, r);
-    } catch (e) { return []; }
-  }
-
-  // 1. création ; 2. relecture ciblée par Flash-Lite (autre quota gratuit) des seules lignes douteuses,
-  // sans photos ni consignes. Si elle échoue ou répond mal, on garde le premier quiz.
-  async function demanderGemini(lot, texte, etape) {
-    return relire(await appelGemini(lot, MODELES, CONSIGNES, texte), etape);
-  }
-  // relecture seule : sert aussi aux quiz collés depuis Claude, ChatGPT, Mistral ou Grok quand la famille a une clé Gemini
-  async function relire(quiz, etape) {
-    if (nbQuestions(quiz) < 3) return quiz;
-    // les écarts de la contre-vérification passent en premier (bonne réponse peut-être fausse), puis les autres suspects
-    const s = [], lignesQ = String(quiz).split(/\r?\n/);
-    (await verifierAveugle(quiz)).concat(ecartsReferentiel(quiz, REF), suspects(quiz)).forEach(x => {
-      const deja = s.find(y => y.i === x.i);
-      if (deja) deja.motifs = deja.motifs.concat(x.motifs); else s.push({ i: x.i, ligne: x.ligne || lignesQ[x.i].trim(), motifs: x.motifs.slice() });
-    });
-    s.splice(15);
-    const manque = notionsSansQuestion(quiz).slice(0, 5);
-    if (!s.length && !manque.length) return quiz;
-    etape && etape(s.length + manque.length);
-    try {
-      const relu = await appelGemini([], MODELES.slice().reverse(), RELECTURE,
-        'Quiz complet :\n' + quiz + '\n\nLignes à revoir :\n' + (s.length ? s.map(x => '[' + x.i + '] ' + x.ligne + '\n    défaut repéré : ' + x.motifs.join(' ; ')).join('\n') : '(aucune)') +
-        (manque.length ? '\n\nNotions sans question :\n' + manque.map(n => '- ' + n).join('\n') : ''));
-      const lignes = quiz.split(/\r?\n/), permises = new Set(s.map(x => x.i)), ajouts = [];
-      String(relu).split(/\r?\n/).forEach(l => {
-        // [+] nouvelle ligne pour une notion sans question (au plus une par notion signalée)
-        const plus = l.trim().match(/^\[\+\]\s*(.+)$/);
-        if (plus) { if (ajouts.length < manque.length && /^[QVSGOACXND]\s*\|/i.test(plus[1].trim())) ajouts.push(plus[1].trim()); return; }
-        const m = l.trim().match(/^\[(\d+)\]\s*(.+)$/);
-        if (!m || !permises.has(+m[1])) return;
-        const nouvelle = m[2].trim(), avant = lignes[+m[1]].trim();
-        // même sorte de ligne qu'avant (une question reste une question), au bon format
-        if (/^[QVSGOACXND]\s*\|/i.test(nouvelle) && /^[QVSGOACXND]\s*\|/i.test(avant) && /^D/i.test(nouvelle) === /^D/i.test(avant)) lignes[+m[1]] = nouvelle;
-      });
-      if (ajouts.length) {                     // avant les lignes « À retenir » (M), sinon à la fin du bloc
-        let k = lignes.findIndex(l => /^\s*M\s*\|/i.test(l));
-        if (k < 0) { k = lignes.length; while (k > 0 && /^\s*(```)?\s*$/.test(lignes[k - 1])) k--; }
-        lignes.splice(k, 0, ...ajouts);
-      }
-      return lignes.join('\n');
-    } catch (e) {}
-    return quiz;
-  }
   $('g-creer').addEventListener('click', async () => {
     if (creation || !photos.length) return;
     const res = $('g-resultat'), b = $('g-creer'), lot = photos.slice();
-    const fleur = piloteFleur(), cible = fleur ? 20 : quizIllustre() ? Number($('nb').value) : 0;
-    const consignes = cible ? consignesIA() : '';
+    const cible = Number($('nb').value);
     creation = true; choixPhotos(false);
     const p = suivre(res, 0, b);
     p.etape(0, 'Gemini lit les photos (de 20 secondes à 1 minute).');
     try {
-      const texte = cible ? await appelGemini(lot, MODELES, consignes, demandeIA()) : await demanderGemini(lot, demande() + '.', n => p.etape(2, 'Gemini revoit ' + n + (n > 1 ? ' questions douteuses' : ' question douteuse') + '…'));
-      const r = await creer(texte, res, null, fleur, cible);
-      if (r && r.erreur && !fleur) res.innerHTML += '<p class="petit">Réponse de Gemini : « ' + h(texte.slice(0, 300)) + (texte.length > 300 ? '…' : '') + ' »</p>';
+      const texte = await appelGemini(lot, MODELES, CONSIGNES_ILLUSTREES, demandeIA());
+      const r = await creer(texte, res, null, cible);
+      if (r && r.erreur) res.innerHTML += '<p class="petit">Réponse de Gemini : « ' + h(texte.slice(0, 300)) + (texte.length > 300 ? '…' : '') + ' »</p>';
       else if (r && !r.erreur) {                            // quiz créé : on vide les photos, pour ne pas créer deux fois le même quiz
         photos = []; $('g-vignettes').innerHTML = '';
         res.insertAdjacentHTML('beforeend', '<p class="petit">Pour un autre quiz, choisis de nouvelles photos.</p>');

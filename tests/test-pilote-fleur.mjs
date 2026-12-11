@@ -8,37 +8,15 @@ const fonction = (nom, fin) => page.slice(page.indexOf(nom), page.indexOf(fin));
 const catalogue = JSON.parse(lire('docs/illustrations/index.json'));
 const chargerQuiz = new Function('chargerIllus', 'fetch', 'URL_ILLUS',
   fonction('  async function illustrations(', '  window.__illustrations') +
-  fonction('  function ajouterQuestionsFleur(', '  async function creer(') +
-  'return { ajouterQuestionsFleur, ajouterQuestionsIllustrees, illustrations };');
+  fonction('  // Chaque question déclare', '  async function creer(') +
+  'return { ajouterQuestionsIllustrees, illustrations };');
 const ressources = async url => ({ ok: true, text: async () => lire('docs/illustrations/' + url.split('/').pop()) });
 const pilote = chargerQuiz(async () => catalogue, ressources, 'https://leian.github.io/UNIVERSALQUIZ/illustrations/');
 
-const questions = [
-  'S|Que transporte le pollen ?|Les cellules reproductrices mâles|Le pollen les contient.',
-  'V|Une fleur peut devenir un fruit.|V|Le fruit se forme après la fécondation.',
-  'Q|Que deviennent les ovules fécondés ?|Des graines|Des feuilles|Des racines|exp=Ils se transforment en graines.',
-  'S|Comment appelle-t-on le transport du pollen ?|Pollinisation|Le pollen arrive sur une fleur.',
-  'Q|Quel animal peut transporter le pollen ?|Une abeille|Un poisson|Un escargot|exp=Le pollen adhère au corps de l’abeille.',
-  'V|Le vent peut transporter du pollen.|V|Le pollen de certaines plantes voyage par le vent.',
-  'Q|Quel gaz les feuilles prélèvent-elles pour fabriquer des sucres ?|Dioxyde de carbone|Oxygène|Hélium|exp=Les feuilles utilisent le dioxyde de carbone.',
-  'V|Les feuilles utilisent la lumière pour fabriquer des sucres.|V|C’est la photosynthèse.',
-  'S|Que prélève la plante dans le sol avec les sels minéraux ?|De l’eau|L’eau et les sels minéraux sont absorbés ensemble.',
-  'Q|Quelle partie de la fleur se transforme en fruit ?|L’ovaire|Le pétale|Le sépale|exp=L’ovaire se développe après la fécondation.',
-  'V|Un grain de pollen pèse autant qu’une graine.|F|Le pollen est généralement bien plus petit.',
-  'O|Range ces étapes de la reproduction.|Pollinisation|Fécondation|Formation des graines|exp=Le pollen arrive avant la fécondation.',
-  'S|Que peut donner une graine qui germe ?|Une jeune plante|La germination permet le développement de la plantule.'
-];
-const bloc = ['T|La plante à fleurs|Révision|sciences|🌼|🌱', '# Notions : reproduction et organes',
-  '# Supports : fleur-en-coupe;organes-plante', ...questions].join('\n');
-assert.equal(pilote.ajouterQuestionsFleur(bloc.replace(';organes-plante', '')), null);
-const enrichi = pilote.ajouterQuestionsFleur(bloc);
-assert.ok(pilote.ajouterQuestionsFleur(bloc.replace(';organes-plante', '|organes-plante')));
-const resolu = await pilote.illustrations(enrichi);
+const question = 'S|Que transporte le pollen ?|Les cellules reproductrices mâles|Le pollen les contient.';
 const contexte = createContext({});
 runInContext(lire('build/Code.gs'), contexte);
 const compiler = runInContext('construireQuiz_', contexte);
-const r = compiler(resolu);
-assert.deepEqual([r.nb, r.jouables, r.illustrees], [20, 20, 7], JSON.stringify(r.avert));
 const reponseGrok = `T|La fleur et les organes de la plante|Découvre les secrets de la fleur et de la plante !|sciences|🌸|🌱
 # Notions : pétale, sépale, pistil, étamine, ovaire, pédoncule floral, fleur, fruit, tige, entre-nœud, bourgeon axillaire, feuille, limbe, pétiole, racine pivotante, racine latérale, système caulinaire, système racinaire
 # Supports : fleur-en-coupe|organes-plante
@@ -55,32 +33,22 @@ O|Ordonne les organes de la plante de haut en bas.|Fleur|Tige|Racine|exp=La fleu
 Q|Quel organe se développe après la fleur et contient les graines ?|Fruit|Bourgeon axillaire|Entre-nœud|exp=Le fruit se forme après la fécondation et protège les graines.
 S|Comment s'appelle l'espace entre deux nœuds sur la tige ?|Entre-nœud|L'entre-nœud est la portion de tige située entre deux nœuds.
 V|Le bourgeon axillaire se trouve à l'aisselle d'une feuille.|V|Le bourgeon axillaire est situé à l'angle formé par la feuille et la tige.`;
-const grokEnrichi = pilote.ajouterQuestionsFleur(reponseGrok);
-assert.ok(grokEnrichi, 'La réponse brute de Grok utilise | entre les deux supports');
-const grokCompile = compiler(await pilote.illustrations(grokEnrichi), '', '', true);
-assert.deepEqual([grokCompile.nb, grokCompile.jouables, grokCompile.illustrees], [20, 20, 7]);
-
-const reserve = await pilote.illustrations(pilote.ajouterQuestionsFleur(bloc + '\n' +
-  questions[0] + '\nQ|Question sans explication ?|Oui|Non|Peut-être\n' +
-  'S|Comment nomme-t-on une plante juste après sa germination ?|Plantule|La plantule se développe à partir de la graine.'));
-const avecReserve = compiler(reserve, '', '', true);
-assert.deepEqual([avecReserve.nb, avecReserve.jouables, avecReserve.illustrees], [20, 20, 7]);
-assert.equal(compiler(reserve).nb, 21);
-const avecZoneInconnue = await pilote.illustrations(enrichi.replace('|petale|', '|inconnue|'));
-assert.equal(compiler(avecZoneInconnue).illustrees, 6);
-const sansCatalogue = chargerQuiz(async () => { throw new Error('indisponible'); }, ressources, '');
-assert.equal(compiler(await sansCatalogue.illustrations(enrichi)).illustrees, 0);
+const grokEnrichi = pilote.ajouterQuestionsIllustrees(reponseGrok, catalogue, '6e');
+assert.match(grokEnrichi, /bibli:fleur-en-coupe/);
+assert.match(grokEnrichi, /bibli:organes-plante/);
+const grokCompile = compiler(await pilote.illustrations(grokEnrichi), '', '', 20);
+assert.ok(grokCompile.illustrees > 0 && grokCompile.nb <= 20);
 
 // Les leçons partielles ne déclenchent que les zones explicitement étudiées.
 const lecon = (notions, q) => ['T|Révision|La leçon|sciences|📘|⭐', '# Notions : ' + notions, q].join('\n');
-const eau = lecon('évaporation ; condensation ; précipitations', questions[0]);
+const eau = lecon('évaporation ; condensation ; précipitations', question);
 const eauEnrichie = pilote.ajouterQuestionsIllustrees(eau, catalogue, '6e');
 assert.match(eauEnrichie, /bibli:cycle-naturel-eau/);
 assert.match(eauEnrichie, /^E\|/m);
 assert.doesNotMatch(eauEnrichie, /ruissellement|\|fleuve=/);
 assert.equal(pilote.ajouterQuestionsIllustrees(eau, catalogue, 'CP'), eau);
 const notionsGrok = "vaporisation (évaporation) ; élévation de la vapeur d’eau ; liquéfaction et formation des nuages ; précipitation (pluie, neige, grêle) ; solidification ; fusion ; infiltration et nappes souterraines ; ruissellement et cours d’eau ; cycle fermé de l’eau ; quantité d’eau constante sur Terre";
-const eauGrok = pilote.ajouterQuestionsIllustrees(lecon(notionsGrok, questions[0]), catalogue, '6e');
+const eauGrok = pilote.ajouterQuestionsIllustrees(lecon(notionsGrok, question), catalogue, '6e');
 assert.match(eauGrok, /bibli:cycle-naturel-eau/);
 assert.match(eauGrok, /\|evaporation\|/);
 assert.match(eauGrok, /\|condensation\|/);
@@ -92,39 +60,40 @@ assert.match(eauGrok, /\|fusion\|/);
 assert.match(eauGrok, /\|solidification\|/);
 assert.doesNotMatch(eauGrok, /\|(?:vaporisation|liquefaction)[|=]/);
 assert.equal(compiler(await pilote.illustrations(eauGrok), '', '', 20).illustrees, 5);
-const etats = pilote.ajouterQuestionsIllustrees(lecon('fusion ; solidification ; vaporisation ; liquéfaction', questions[0]), catalogue, '6e');
+const etats = pilote.ajouterQuestionsIllustrees(lecon('fusion ; solidification ; vaporisation ; liquéfaction', question), catalogue, '6e');
 assert.match(etats, /bibli:eau-changements-etat/);
 assert.doesNotMatch(etats, /bibli:cycle-naturel-eau/);
 assert.equal(compiler(await pilote.illustrations(etats), '', '', 20).illustrees, 3);
-const glace = pilote.ajouterQuestionsIllustrees(lecon('fusion', questions[0]), catalogue, '6e');
+const glace = pilote.ajouterQuestionsIllustrees(lecon('fusion', question), catalogue, '6e');
 assert.match(glace, /\|fusion\|/);
 assert.doesNotMatch(glace, /\|(?:solidification|vaporisation|liquefaction)[|=]/);
 assert.equal(compiler(await pilote.illustrations(glace), '', '', 20).illustrees, 1);
-const synonymesEau = pilote.ajouterQuestionsIllustrees(lecon('vaporisation ; liquéfaction', questions[0]), catalogue, '6e');
+const synonymesEau = pilote.ajouterQuestionsIllustrees(lecon('vaporisation ; liquéfaction', question), catalogue, '6e');
 assert.equal(compiler(await pilote.illustrations(synonymesEau), '', '', 20).illustrees, 2);
-const lune = lecon('pleine Lune', questions[0]);
+const lune = lecon('pleine Lune', question);
 const luneEnrichie = pilote.ajouterQuestionsIllustrees(lune, catalogue, '6e');
 assert.match(luneEnrichie, /bibli:lune-quatre-phases/);
 assert.doesNotMatch(luneEnrichie, /premier quartier/);
-const sansVisuel = lecon('orbites des planètes', questions[0]);
+const sansVisuel = lecon('orbites des planètes', question);
 assert.equal(pilote.ajouterQuestionsIllustrees(sansVisuel, catalogue, '6e'), sansVisuel);
 assert.equal(pilote.ajouterQuestionsIllustrees(eau, null, '6e'), eau);
 const eauCompile = compiler(await pilote.illustrations(eauEnrichie), '', '', 20);
 assert.deepEqual([eauCompile.nb, eauCompile.illustrees], [3, 2]);
 assert.deepEqual([compiler(sansVisuel, '', '', 20).nb, compiler(sansVisuel, '', '', 20).illustrees], [1, 0]);
 assert.ok(compiler(sansVisuel).erreur);
+const sansCatalogue = chargerQuiz(async () => { throw new Error("Catalogue indisponible"); }, ressources, "");
 const sansDessins = compiler(await sansCatalogue.illustrations(eauEnrichie), '', '', 20);
 assert.deepEqual([sansDessins.nb, sansDessins.illustrees], [1, 0]);
 
 // Une notion ambiguë ne suffit pas à déclencher un schéma d’une autre matière.
-const cercle = lecon('centre du cercle ; rayon ; diamètre', questions[0]).replace('|sciences|', '|mathématiques|');
+const cercle = lecon('centre du cercle ; rayon ; diamètre', question).replace('|sciences|', '|mathématiques|');
 const cercleEnrichi = pilote.ajouterQuestionsIllustrees(cercle, catalogue, '6e');
 assert.match(cercleEnrichi, /bibli:cercle-rayon-corde/);
 assert.doesNotMatch(cercleEnrichi, /corde=/);
 assert.equal(compiler(await pilote.illustrations(cercleEnrichi), '', '', 20).illustrees, 2);
 const diagnosticCercle = {};
 const cercleObserve = pilote.ajouterQuestionsIllustrees(
-  lecon('cercle ; centre ; rayon ; diamètre ; corde', questions[0]).replace('|sciences|', '|mathématiques|'),
+  lecon('cercle ; centre ; rayon ; diamètre ; corde', question).replace('|sciences|', '|mathématiques|'),
   catalogue, '6e', diagnosticCercle);
 assert.deepEqual(diagnosticCercle.candidats, ['cercle-rayon-corde (rayon, diametre, corde)']);
 assert.deepEqual(diagnosticCercle.planches, ['cercle-rayon-corde']);
@@ -135,13 +104,13 @@ assert.equal(compiler(await pilote.illustrations(cercleObserve), '', '', 20).ill
 const cercleSciences = cercle.replace('|mathématiques|', '|sciences|');
 assert.equal(pilote.ajouterQuestionsIllustrees(cercleSciences, catalogue, '6e'), cercleSciences);
 
-const fractions = lecon('un quart ; trois quarts', questions[0]).replace('|sciences|', '|maths|');
+const fractions = lecon('un quart ; trois quarts', question).replace('|sciences|', '|maths|');
 const fractionsEnrichies = pilote.ajouterQuestionsIllustrees(fractions, catalogue, '6e');
 assert.match(fractionsEnrichies, /bibli:fraction-surface-quarts/);
 assert.doesNotMatch(fractionsEnrichies, /deux-quarts|quatre-quarts/);
 assert.equal(compiler(await pilote.illustrations(fractionsEnrichies), '', '', 20).illustrees, 2);
 
-const carte = lecon('Amérique du Nord ; océan Atlantique', questions[0]).replace('|sciences|', '|Géographie|');
+const carte = lecon('Amérique du Nord ; océan Atlantique', question).replace('|sciences|', '|Géographie|');
 const carteEnrichie = pilote.ajouterQuestionsIllustrees(carte, catalogue, '6e');
 assert.match(carteEnrichie, /bibli:continents-oceans/);
 assert.match(carteEnrichie, /\|amerique-nord\|/);
@@ -154,14 +123,14 @@ const groupesGrok = lireFormat(lecon('changements d’état', classementGrok)).q
 assert.deepEqual(JSON.parse(JSON.stringify(groupesGrok.map(g => g.items))), [['vaporisation'], ['solidification'], ['fusion', 'liquéfaction']]);
 
 // Les schémas sans modèle dédié utilisent le titre et les zones du catalogue.
-const clp = lecon('pictogrammes CLP ; inflammable ; corrosif ; gaz sous pression ; toxique', questions[0])
+const clp = lecon('pictogrammes CLP ; inflammable ; corrosif ; gaz sous pression ; toxique', question)
   .replace('|sciences|', '|technique|');
 const clpEnrichi = pilote.ajouterQuestionsIllustrees(clp, catalogue, 'adulte');
 assert.match(clpEnrichi, /bibli:pictogrammes-clp/);
 assert.doesNotMatch(clpEnrichi, /\|environnement[|=]|\|irritant[|=]/);
 assert.equal(compiler(await pilote.illustrations(clpEnrichi), '', '', 20).illustrees, 3);
 assert.equal(pilote.ajouterQuestionsIllustrees(clp, catalogue, '6e'), clp);
-const securite = lecon('toxique ; nocif irritant ; dangereux pour l’environnement ; gaz sous pression ; comburant', questions[0])
+const securite = lecon('toxique ; nocif irritant ; dangereux pour l’environnement ; gaz sous pression ; comburant', question)
   .replace('T|Révision|', 'T|Sécurité en laboratoire|');
 const diagnosticSecurite = {};
 const securiteEnrichie = pilote.ajouterQuestionsIllustrees(securite, catalogue, 'adulte', diagnosticSecurite);
@@ -197,7 +166,7 @@ assert.equal(compiler(await pilote.illustrations(clpDepuisReponses), '', '', 20)
 const sansQuestionsVisuelles = retourGemini.replace(/pictogramme de la /g, 'danger de la ');
 assert.equal(pilote.ajouterQuestionsIllustrees(sansQuestionsVisuelles, catalogue, 'adulte'), sansQuestionsVisuelles);
 assert.match(pilote.ajouterQuestionsIllustrees(clp.replace('|technique|', '|sciences|'), catalogue, 'adulte'), /bibli:pictogrammes-clp/);
-const ambigu = lecon('membrane', questions[0]);
+const ambigu = lecon('membrane', question);
 assert.equal(pilote.ajouterQuestionsIllustrees(ambigu, catalogue, '6e'), ambigu);
 const explicite = clp + '\nF|manuel|bibli:pictogrammes-clp';
 assert.equal(pilote.ajouterQuestionsIllustrees(explicite, catalogue, 'adulte'), explicite);
@@ -228,8 +197,11 @@ runInContext(`
   var MimeType = { HTML: 'text/html' };
 `, contexte);
 const publier = runInContext('apiAjouterQuiz', contexte);
+const avecZoneInconnue = await pilote.illustrations(grokEnrichi.replace(/^(Z\|[^|]*\|)[^|]+/m, '$1inconnue'));
 assert.equal(publier(avecZoneInconnue, [], '', '', 20).ok, true);
-assert.equal(publier(resolu.replace(questions[0] + '\n', ''), [], '', '', 20).nb, 19);
+const quizCourt = publier(await pilote.illustrations(eauEnrichie), [], '', '', 20);
+assert.equal(quizCourt.nb, eauCompile.nb);
+assert.ok(quizCourt.nb < 20);
 assert.equal(publier(sansVisuel, [], '', '', 20).ok, true);
 assert.ok(publier(sansVisuel, [], '', '', false).erreur);
 assert.equal(publications, 3);

@@ -594,7 +594,7 @@ try {
   await page.locator('a', { hasText: 'Créer un quiz' }).click();
   await page.waitForURL(/page=ajouter/);
   const msgs = await page.evaluate(() => ({ court: window.__consignes.messageCourt(), complet: window.__consignes.messageComplet() }));
-  ok(msgs.complet.includes('Q|question|BONNE réponse') && !/Q\|question/.test(await page.locator('main').innerText()), 'page « Ajouter » : consignes prêtes, jamais affichées');
+  ok(msgs.complet.includes('Q|question|bonne réponse') && !/Q\|question/.test(await page.locator('main').innerText()), 'page « Ajouter » : consignes prêtes, jamais affichées');
   // quiz plus illustré : la bibliothèque (docs/illustrations) fournit le dessin, l'IA n'écrit que le nom et les zones
   {
     const dossier = join(ICI, '..', 'docs', 'illustrations');
@@ -604,23 +604,20 @@ try {
     });
     await page.reload(); await page.waitForFunction(() => window.__illustrations);
     const il = await page.evaluate(async () => {
-      const normal = window.__consignes.messageCourt();
-      document.getElementById('illustre').click(); await new Promise(r => setTimeout(r, 300));
-      const coche = window.__consignes.messageCourt(), cocheComplet = window.__consignes.messageComplet();
+      const court = window.__consignes.messageCourt(), complet = window.__consignes.messageComplet();
       const t = await window.__illustrations(['T|Cellule|x|sciences|🔬|🧫', 'F|c|bibli:cellule-animale', 'Z|Touche le noyau.|noyau|Le noyau.|sch=c', 'Z|Touche le cœur.|coeur|x|sch=c', 'E|Légende.|noyau=Noyau|membrane=Membrane|x|sch=c', 'E|Légende.|noyau=Noyau|ribosome=Ribosome|x|sch=c', 'F|d|bibli:inconnu', 'Z|Touche.|noyau|x|sch=d', 'Q|Q ?|a|b|c|x'].join('\n'));
-      document.getElementById('illustre').click();
-      return { nb: window.__illusNb ? window.__illusNb() : 13, normal, coche, cocheComplet, t, sans: await window.__illustrations('Q|Q ?|a|b|c|x'), t2: await window.__illustrations(['T|Parthénon|x|histoire|🏛️|🏛️', 'F|p|bibli:parthenon', 'Z|Touche le naos.|naos|Le naos.|sch=p', 'E|Légende.|naos=Naos|colonnade=Colonnade|x|sch=p', 'Z|Touche la mer.|mer|x|sch=p'].join('\n')) };
+      return { nb: window.__illusNb ? window.__illusNb() : 13, court, complet, t, sans: await window.__illustrations('Q|Q ?|a|b|c|x'), t2: await window.__illustrations(['T|Parthénon|x|histoire|🏛️|🏛️', 'F|p|bibli:parthenon', 'Z|Touche le naos.|naos|Le naos.|sch=p', 'E|Légende.|naos=Naos|colonnade=Colonnade|x|sch=p', 'Z|Touche la mer.|mer|x|sch=p'].join('\n')) };
     });
     const L = il.t.split('\n');
-    const lienIllustre = (il.coche.match(/consignes\/(\w+)\.txt/) || [])[1];
+    const lienIllustre = (il.court.match(/consignes\/(\w+)\.txt/) || [])[1];
     const consignesIllustrees = readFileSync(join(RACINE, 'src', 'consignes-illustrees.txt'), 'utf8');
-    ok(lienIllustre && il.coche.length < 400 && !/Q\|question|# Notions/.test(il.coche) &&
-      /Colle-moi les consignes/.test(il.coche) && il.cocheComplet.endsWith(consignesIllustrees) &&
+    ok(lienIllustre && il.court.length < 400 && !/Q\|question|# Notions/.test(il.court) &&
+      /Colle-moi les consignes/.test(il.court) && il.complet.endsWith(consignesIllustrees) &&
       readFileSync(join(RACINE, 'docs', 'consignes', lienIllustre + '.txt'), 'utf8') === consignesIllustrees,
       'illustré : demande courte, consignes détaillées publiées et disponibles par copie');
     const idxI = JSON.parse(readFileSync(join(dossier, 'index.json'), 'utf8')), listeI = readFileSync(join(dossier, 'schemas.txt'), 'utf8');
-    ok(idxI.items.every(i => listeI.includes('\n' + i.id + ' [') && listeI.includes(i.zones.map(z => z[0]).join(', '))) && listeI.trim().split('\n').length === idxI.items.length + 1 && /illustrations\/schemas\.txt/.test(readFileSync(join(ICI, '..', 'src', 'consignes.txt'), 'utf8')),
-      'illustré : schemas.txt (lu par les IA) à jour avec index.json, adresse dans les consignes — sinon : python3 outils/integrer-visuel.py --liste');
+    ok(idxI.items.every(i => listeI.includes('\n' + i.id + ' [') && listeI.includes(i.zones.map(z => z[0]).join(', '))) && listeI.trim().split('\n').length === idxI.items.length + 1,
+      'illustré : schemas.txt à jour avec index.json — sinon : python3 outils/integrer-visuel.py --liste');
     ok(L.filter(l => /^F\|c\|<svg/.test(l)).length === 1 && L.filter(l => /^Z\|/.test(l)).length === 1 && L.filter(l => /^E\|/.test(l)).length === 1 && !L.some(l => /ribosome|coeur|sch=d|bibli:/.test(l)) && L.some(l => /^Q\|/.test(l)) && il.sans === 'Q|Q ?|a|b|c|x',
       'illustré : dessin inséré, zone inconnue ou dessin introuvable = question retirée, le reste intact — ' + L.map(l => l.slice(0, 18)).join(' / '));
     const L2 = il.t2.split('\n'), f2 = (L2.find(l => /^F\|p\|/.test(l)) || '').slice(4);
@@ -650,7 +647,7 @@ try {
   ok(hrefs.length === 4 && hrefs.some(h => h.startsWith('https://chat.mistral.ai/chat?q=')) && hrefs.every(h => decodeURIComponent(h.split('?q=')[1]) === msgs.court) && msgs.court.length < 600
      && publiees === readFileSync(join(RACINE, 'src', 'consignes.txt'), 'utf8').replace(/\r\n/g, '\n') && msgs.complet.endsWith(publiees),
     'liens Claude / ChatGPT / Mistral / Grok : message court (' + msgs.court.length + ' car.) qui renvoie aux consignes publiées sur GitHub Pages');
-  // téléphone étroit : aucune liste déroulante (Exercices, Questions…) ne dépasse la largeur de l'écran
+  // téléphone étroit : aucune liste déroulante (Questions) ne dépasse la largeur de l'écran
   {
     const avantV = page.viewportSize();
     await page.setViewportSize({ width: 360, height: 760 });
@@ -669,7 +666,14 @@ try {
     });
     await p2.goto(BASE + '/exec?page=ajouter');
     const PNG2 = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAFklEQVR4nGP4z8DAwMDAxMDAwMDAAAANHQEDasKb6QAAAABJRU5ErkJggg==', 'base64');
-    const avant = await p2.locator('#partage:visible').count() === 1 && await p2.locator('#ouvrir-ia[hidden]').count() === 1 && await p2.locator('#partage-autre a.ia').count() === 4 && await p2.locator('#partager:disabled').count() === 1;
+    const avant = await p2.locator('#partage:visible').count() === 1 && await p2.locator('#ouvrir-ia[hidden]').count() === 1 && await p2.locator('#partage-sites a.ia').count() === 4 && await p2.locator('#partager:disabled').count() === 1;
+    const autre = p2.getByRole('button', { name: 'Ouvrir le site d’une IA' });
+    const liens = p2.locator('#partage-sites a.ia');
+    const masque = await liens.first().isHidden();
+    await autre.click();
+    const ouvert = await liens.first().isVisible() && await autre.getAttribute('aria-expanded') === 'true';
+    await autre.click();
+    const replie = await liens.first().isHidden() && await autre.getAttribute('aria-expanded') === 'false';
     await p2.setInputFiles('#p-photos', [{ name: 'a.png', mimeType: 'image/png', buffer: PNG2 }, { name: 'b.png', mimeType: 'image/png', buffer: PNG2 }]);
     await p2.waitForFunction(() => !document.getElementById('partager').disabled);
     await p2.locator('#partager').click();
@@ -678,7 +682,7 @@ try {
     await p2.evaluate(() => window.dispatchEvent(new Event('focus')));
     const barreP = await p2.locator('#barre-retour:not([hidden])').count() === 1;
     await c2.close();
-    ok(avant && pt.p.n === 3 && pt.p.types.every(t => t === 'image/jpeg') && pt.p.tailles.every(t => t > 0) && pt.p.text === undefined && /Photos envoyées/.test(pt.info) && barreP,
+    ok(avant && masque && ouvert && replie && pt.p.n === 3 && pt.p.types.every(t => t === 'image/jpeg') && pt.p.tailles.every(t => t > 0) && pt.p.text === undefined && /Photos envoyées/.test(pt.info) && barreP,
       'autres IA : photos choisies sur la page, puis envoyées par le menu Partager avec la demande écrite seulement sur une 1re image (pas de texte, même envoi pour toutes les IA) ; liens vers les sites des IA repliés dessous ; « Coller et créer » au retour');
   }
   const reponseIA = 'Voici ton quiz :\n```json\n' + JSON.stringify({
@@ -1072,13 +1076,6 @@ try {
   ok(ref15.join() === '1,3,5,6,7,8,10', 'référentiel : 10π ≠ 10 et 4π cm² ≠ 4π cm³, hauteur « perpendiculaire » implicite, prisme ≠ pyramide, L/min et km/h en une unité, « combien de temps » = durée, coordonnées (2 ; 3) ≠ (−2 ; 3), axe ≠ centre, « axiale ou centrale » — ' + ref15.join());
   const manque = await page.evaluate(() => window.__notionsSansQuestion('# Sujet : le futur\n# Notions : terminaisons du futur ; verbes irréguliers (être, avoir) ; I am ; le conditionnel présent\nT|Le futur|x|francais|📖|🔮\nQ|Futur : je … (chanter)|chanterai|chantrai|chanterais|Terminaison -ai.\nG|Nous [serons] contents. (être, futur)|Être est irrégulier.'));
   ok(JSON.stringify(manque) === '["le conditionnel présent"]', 'notions sans question repérées sans IA (mots-clés) ; notion sans mot de 4 lettres non jugée — ' + JSON.stringify(manque));
-  // contre-vérification à l'aveugle : QCM et V/F sans la bonne réponse ; son, image, schéma non envoyés
-  const av = await page.evaluate(() => { const r = window.__aveugle.questions('T|Les volcans|x|sciences|🌋|🔥\nQ|Que rejette un volcan effusif ?|de la lave fluide|des nuées ardentes|de la neige|Explication assez longue ici.\nV|Le magma est de la roche fondue.|V|x\nQ|Écoute.|cat|dog|dire=cat\nS|Nom du cratère ?|cratère|x'); return { n: r.qs.length, i: r.qs.map(q => q.i), sansBonne: r.qs[0].texte.indexOf('Explication') < 0 && r.qs[0].choix.length === 3, vf: r.qs[1].attendu, titre: r.titre }; });
-  ok(av.n === 2 && av.i.join() === '1,2' && av.sansBonne && av.vf === 'A' && av.titre === 'Les volcans', 'contre-vérification : QCM (sans explication) et V/F envoyés, question à écouter et saisie écartées — ' + JSON.stringify(av));
-  const ec = await page.evaluate(() => { const qs = [{ i: 1, attendu: 'B', choix: ['x', 'lave', 'neige'] }, { i: 2, attendu: 'A', choix: ['Vrai', 'Faux'] }, { i: 3, attendu: 'A', choix: ['a', 'b'] }, { i: 4, attendu: 'A', choix: ['a', 'b'] }, { i: 5, attendu: 'A', choix: ['a', 'b'] }];
-    return window.__aveugle.ecarts(qs, '[1] B\n[2] B\n[3] ?\n[4] 0').map(x => x.i + ':' + x.motifs[0]); });
-  ok(ec.length === 3 && /^2:.*« Faux »/.test(ec[0]) && /^3:.*deux bonnes/.test(ec[1]) && /^4:.*aucun choix/.test(ec[2]), 'contre-vérification : réponse différente, ambiguë ou aucune juste signalées ; même réponse ou pas de réponse non signalées — ' + JSON.stringify(ec));
-
   // Gemini : clé vérifiée et gardée par le site, photos envoyées depuis le navigateur, repli sur le second modèle
   const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAFklEQVR4nGP4z8DAwMDAxMDAwMDAAAANHQEDasKb6QAAAABJRU5ErkJggg==', 'base64');
   const appels = [];
@@ -1088,10 +1085,6 @@ try {
     if (cleUtilisee !== 'AQ.Ab8TEST-cle_de_test_0123456789abcdef') return r.fulfill({ status: 400, contentType: 'application/json', body: JSON.stringify({ error: { status: 'INVALID_ARGUMENT', message: 'API key not valid. API_KEY_INVALID' } }) });
     if (/\/models\?/.test(u)) return r.fulfill({ status: 200, contentType: 'application/json', body: '{"models":[]}' });
     if (/gemini-flash-latest:/.test(u)) return r.fulfill({ status: 503, contentType: 'application/json', body: '{"error":{"status":"UNAVAILABLE","message":"overloaded"}}' });
-    // contre-vérification à l'aveugle : Flash-Lite trouve la ligne 4 ambiguë
-    if (/parmi les lettres propos/.test(r.request().postData() || '')) return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ candidates: [{ content: { parts: [{ text: '[4] ?\n[5] A\n[6] A' }] } }] }) });
-    // relecture ciblée : seules les lignes douteuses reviennent, avec leur numéro
-    if (/Lignes à revoir/.test(r.request().postData() || '')) return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ candidates: [{ content: { parts: [{ text: '```\n[5] Q|Comment dit-on « je suis » en anglais ?|I am|I is|I are|exp=Avec I : am.\n[2] T|piège\n```' }] } }] }) });
     return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ candidates: [{ content: { parts: [{ text: '```\nT|Le verbe BE|Conjugue to be|anglais|🇬🇧|⭐\n## Conjugaison\nS|They ___ happy.|are|Avec they : are.\nQ|He is = ?|He\'s|His|exp=He is → He\'s.\nQ|Quel verbe est mentionné dans la leçon ?|be|have|do|exp=Le verbe be.\nV|I am = I\'m|V|Oui.\n```' }] } }] }) });
   });
   await page.goto(BASE + '/exec?page=ajouter');
@@ -1123,27 +1116,9 @@ try {
   await page.locator('#g-creer').click();
   await page.locator('#g-resultat .ok').waitFor({ timeout: 8000 });
   const gen = appels.filter(a => /generateContent/.test(a.u));
-  ok(/4 questions/.test(await page.locator('#g-resultat').innerText()) && gen.length === 4 && /flash-lite/.test(gen[1].u)
-     && (gen[1].corps.match(/"inline_data"/g) || []).length === 2 && /"system_instruction".*Q\|question\|BONNE réponse/.test(gen[1].corps),
+  ok(/4 questions/.test(await page.locator('#g-resultat').innerText()) && gen.length === 2 && /flash-lite/.test(gen[1].u)
+     && (gen[1].corps.match(/"inline_data"/g) || []).length === 2 && /"system_instruction".*Q\|question\|bonne réponse/.test(gen[1].corps),
     'Gemini : 2 photos + consignes (instruction système) envoyées, repli sur le 2e modèle, quiz créé sans copier-coller');
-  const htmlBE = await (await fetch(BASE + '/exec?page=' + (await page.locator('#g-resultat a.btn').getAttribute('href')).match(/page=([^&#]+)/)[1])).text();
-  ok(/flash-lite/.test(gen[2].u) && /parmi les lettres/.test(gen[2].corps) && /\[4\] He is = \?/.test(gen[2].corps) && !/"inline_data"/.test(gen[2].corps) && !gen[2].corps.includes('Avec I') && !/\[3\]/.test(gen[2].corps),
-    'Gemini : contre-vérification à l\'aveugle (QCM et V/F, sans photos, sans explication ni saisie)');
-  ok(/flash-lite/.test(gen[3].u) && gen[3].corps.includes('Lignes à revoir') && /\[5\] Q\|Quel verbe est mentionn/.test(gen[3].corps) && /\[4\] Q\|He is[^\n]*\\n +défaut repéré : une autre IA trouve deux bonnes/.test(gen[3].corps) && !/\[3\] S/.test(gen[3].corps)
-     && !/"inline_data"/.test(gen[3].corps) && !gen[3].corps.includes('BONNE réponse') && htmlBE.includes('Comment dit-on') && !htmlBE.includes('mentionn') && !htmlBE.includes('piège'),
-    'Gemini : relecture ciblée (Flash-Lite, sans photos ni consignes) des seules lignes douteuses, remplacées à leur place');
-  // En mode illustré aussi, une surcharge de Flash ne doit pas bloquer la création.
-  await page.goto(BASE + '/exec?page=ajouter');
-  await page.locator('#illustre').check();
-  await page.setInputFiles('#g-photos', [{ name: 'illustre.png', mimeType: 'image/png', buffer: PNG }]);
-  await page.waitForFunction(() => !document.getElementById('g-creer').disabled);
-  const debutIllustre = appels.length;
-  await page.locator('#g-creer').click();
-  await page.locator('#g-resultat .ok').waitFor({ timeout: 8000 });
-  const genIllustre = appels.slice(debutIllustre);
-  ok(genIllustre.length === 2 && /flash-latest/.test(genIllustre[0].u) && /flash-lite/.test(genIllustre[1].u) &&
-     genIllustre[0].corps === genIllustre[1].corps && /# Notions/.test(genIllustre[1].corps) &&
-     /inline_data/.test(genIllustre[1].corps), 'Gemini illustré : même photo et mêmes consignes après repli sur Flash-Lite');
   await page.unroute(/generativelanguage\.googleapis\.com/);
 
   // quiz d'anglais et de musique : phrases à écouter, notes jouées, portée, badge
