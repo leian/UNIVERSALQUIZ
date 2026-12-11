@@ -277,7 +277,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
   // le reste (photo absente, schémas, exercices…) est dans les consignes : le message et l'image « demande » restent courts
   const PILOTE_FLEUR = 'Crée un quiz SoccaQuiz de 6e sur la fleur et les organes de la plante. Lis la photo et relève les notions lisibles. ' +
     'Sans photo, demande-la. Si la leçon ne couvre pas les pétales, sépales, étamines, pistil, feuilles, tige et racines, signale les notions manquantes et arrête-toi. ' +
-    'Sinon, réponds par un seul bloc de code, sans texte autour. SoccaQuiz ajoute 7 questions sur les schémas : écris exactement 13 autres questions, fidèles à la photo et sans répétition. ' +
+    'Sinon, réponds par un seul bloc de code suivi de « ✅ Quiz prêt ! ». SoccaQuiz ajoute 7 questions sur les schémas : écris exactement 13 autres questions, fidèles à la photo et sans répétition. ' +
     'Commence par T|titre|accroche|sciences|🌼|🌱 puis # Notions : notions lues, puis # Supports : fleur-en-coupe;organes-plante. ' +
     'Alterne les formats selon la leçon. Q|question|bonne réponse|faux|faux|exp=explication ; V|affirmation|V ou F|explication ; ' +
     'S|question|réponse courte|explication ; O|consigne|étape 1|étape 2|étape 3|exp=explication. Une ligne par question. Explique chaque réponse en une phrase.';
@@ -393,7 +393,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
         if (!actif) return; actif = false; clearInterval(minuteur);
         document.removeEventListener('visibilitychange', garder); window.removeEventListener('beforeunload', retenir);
         try { verrou && verrou.release(); } catch (e) {}
-        if (bouton) { bouton.innerHTML = lib; bouton.classList.remove('occupe'); }
+        if (bouton) { bouton.disabled = false; bouton.innerHTML = lib; bouton.classList.remove('occupe'); }
         if (res.__p === p) res.__p = null;
       }
     };
