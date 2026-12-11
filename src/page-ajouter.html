@@ -468,13 +468,69 @@ V|La lave est de la roche fondue.|V|…</pre></div>
       ['dernier quartier', 'dernier', 'Touche le dernier quartier.', 'La fraction visible éclairée diminue après la pleine Lune.']
     ]
   };
+  // Un schéma peut fournir ses propres questions à partir de ses libellés, même sans modèle rédigé.
+  function questionsDuCatalogue(catalogue, { lignes, groupes, titre, termes, niveau, matiere, normaliser }) {
+    if (!niveau || !matiere) return [];
+    const canonique = valeur => normaliser(valeur).replace(/^(?:le |la |les |l |un |une |des )/, '');
+    const classeCatalogue = valeur => normaliser(valeur).replace(/^2de$/, '2nde');
+    const propres = valeur => String(valeur || '').replace(/[|\r\n]+/g, ' ').trim();
+    const termesCanoniques = new Set(termes.map(canonique).filter(Boolean));
+    const recherche = [titre, ...termes].map(canonique);
+    const contient = texte => texte && recherche.some(entree => (' ' + entree + ' ').includes(' ' + texte + ' '));
+    const deja = new Set(lignes.concat(groupes).map(l => (l.match(/^\s*F\s*\|[^|]*\|\s*bibli:([a-z0-9-]+)\s*$/i) || [])[1]).filter(Boolean));
+    const zonesDeja = new Set(catalogue.items.filter(item => deja.has(item.id)).flatMap(item => [
+      ...item.zones.flatMap(([id, libelle]) => [id, libelle]),
+      ...(QUESTIONS_ILLUSTREES[item.id] || []).flatMap(([notion, , , , variantes = []]) => [notion, ...variantes])
+    ]).map(canonique));
+    const candidats = [];
+    for (const item of catalogue.items) {
+      if (deja.has(item.id) || !((item.classes || []).some(c => classeCatalogue(c) === classeCatalogue(niveau)))) continue;
+      const memeMatiere = normaliser(item.matiere) === matiere;
+      const titreExact = contient(canonique(item.titre));
+      const theme = titreExact || (item.mots || []).some(mot => {
+        const cle = canonique(mot);
+        return (cle.includes(' ') || /^[A-Z]{3,}$/.test(mot)) && contient(cle);
+      });
+      const transversal = /^(technique|droit|economie)$/.test(item.matiere) && theme;
+      if (!memeMatiere && !transversal) continue;
+      const etiquettes = item.zones.map(([, libelle]) => canonique(libelle));
+      const zones = item.zones.filter(([id, libelle], index) => {
+        const cles = [canonique(id), etiquettes[index]];
+        return libelle && etiquettes[index] && !libelle.includes('=') &&
+          etiquettes.indexOf(etiquettes[index]) === etiquettes.lastIndexOf(etiquettes[index]) &&
+          !cles.some(cle => zonesDeja.has(cle)) &&
+          cles.some(cle => cle && (termesCanoniques.has(cle) || termesCanoniques.has(cle + 's')));
+      });
+      if (zones.length < (titreExact && memeMatiere ? 1 : 2)) continue;
+      candidats.push({ item, zones, score: (titreExact ? 200 : theme ? 100 : 0) + zones.length });
+    }
+    candidats.sort((a, b) => b.score - a.score);
+    const choix = candidats[0];
+    if (!choix || choix.score === candidats[1]?.score) return [];
+    const noms = lignes.concat(groupes).map(l => (l.match(/^\s*F\s*\|\s*([\w-]+)\s*\|/i) || [])[1]);
+    let suffixe = 1;
+    while (noms.includes('sq-catalogue-' + suffixe)) suffixe++;
+    const nom = 'sq-catalogue-' + suffixe;
+    const zones = choix.zones.slice(0, 4);
+    const aLegender = zones.length >= 3 ? zones.splice(-2) : [];
+    const contenu = ['## ' + propres(choix.item.titre) + '|🖼️', 'F|' + nom + '|bibli:' + choix.item.id];
+    for (const [id, libelle, explication] of zones) {
+      contenu.push('Z|Touche la zone « ' + propres(libelle) + ' ».|' + id + '|' + propres(explication) + '|sch=' + nom);
+    }
+    if (aLegender.length) {
+      contenu.push('E|Place les étiquettes sur le schéma.|' + aLegender.map(([id, libelle]) => id + '=' + propres(libelle)).join('|') +
+        '|' + aLegender.map(([, , explication]) => propres(explication)).filter(Boolean).join(' ') + '|sch=' + nom);
+    }
+    return contenu;
+  }
   function ajouterQuestionsIllustrees(texte, catalogue, classe) {
     const lignes = String(texte || '').split(/\r?\n/);
     const titre = lignes.findIndex(l => /^\s*T\s*\|/i.test(l));
     const notions = lignes.find(l => /^\s*#\s*Notions\s*:/i.test(l));
     if (titre < 0 || !notions || !catalogue) return texte;
     const normaliser = valeur => valeur.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
-    const termes = notions.slice(notions.indexOf(':') + 1).split(/[;|]/).flatMap(terme => terme.split(/[(),]|\s+et\s+/i)).map(normaliser);
+    const notionsBrutes = notions.slice(notions.indexOf(':') + 1).split(/[;|]/);
+    const termes = notionsBrutes.flatMap(terme => terme.split(/[(),]|\s+et\s+/i)).map(normaliser);
     const niveau = normaliser(classe || '');
     const matiereDeclaree = normaliser(lignes[titre].split('|')[3] || '');
     const matiere = matiereDeclaree === 'mathematiques' ? 'maths' : matiereDeclaree;
@@ -498,6 +554,9 @@ V|La lave est de la roche fondue.|V|…</pre></div>
         groupes.push('E|Place les étiquettes sur le schéma.|' + etiquettes.join('|') + '|Repère les deux éléments de la leçon.|sch=' + nom);
       }
     }
+    groupes.push(...questionsDuCatalogue(catalogue, {
+      lignes, groupes, titre: lignes[titre].split('|')[1] || '', termes: termes.concat(notionsBrutes), niveau, matiere, normaliser
+    }));
     if (!groupes.length) return texte;
     lignes.splice(titre + 1, 0, ...groupes, '## La leçon|📘');
     return lignes.join('\n');
