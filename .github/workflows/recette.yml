@@ -40,6 +40,7 @@ jobs:
           node construire.mjs
           node relais/construire.mjs
           node tests/test-relais.mjs
+          node tests/test-pilote-fleur.mjs
       - name: Recette générale
         run: node tests/test.mjs
 
