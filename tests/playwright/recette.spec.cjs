@@ -85,19 +85,16 @@ test('SQ-ACC-001 · accès parent et persistance de l’appareil autorisé', asy
   await expect(cadre(page).getByText(/Aucune partie enregistrée/)).toBeVisible();
 });
 
-test('SQ-QUI-001 · rejette le texte libre et un quiz trop court', async ({ page, famille }) => {
+test('SQ-QUI-001 · rejette le texte libre et accepte une leçon courte', async ({ page, famille }) => {
   await ouvrirImport(page, famille);
-  for (const [texte, message] of [
-    ['Voici une leçon sans question à importer.', /ne trouve pas le quiz dans ce texte/i],
-    [[entete, lignes[0]].join('\n'), /1 question\(s\) différente\(s\) jouable\(s\)/],
-  ]) {
-    await importer(page, texte);
-    await expect(cadre(page).locator('#resultat .ko')).toContainText(message);
-    await expect(cadre(page).locator('#resultat .ok')).toHaveCount(0);
-  }
+  await importer(page, 'Voici une leçon sans question à importer.');
+  await expect(cadre(page).locator('#resultat .ko')).toContainText(/ne trouve pas le quiz dans ce texte/i);
+  await expect(cadre(page).locator('#resultat .ok')).toHaveCount(0);
+
+  await importer(page, [entete, lignes[0]].join('\n'));
+  await expect(cadre(page).locator('#resultat .ok')).toContainText(/1 question/);
   await page.goto(famille.enfant);
-  await expect(cadre(page).locator('a.card')).toHaveCount(1);
-  await expect(cadre(page).getByText(titre, { exact: true })).toHaveCount(0);
+  await expect(cadre(page).getByText(titre, { exact: true })).toBeVisible();
 });
 
 test('SQ-QUI-002/005 · import, filtre et persistance du quiz', async ({ page, famille }) => {
