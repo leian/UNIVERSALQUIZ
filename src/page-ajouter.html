@@ -434,6 +434,30 @@ V|La lave est de la roche fondue.|V|…</pre></div>
       ['ruissellement', 'ruissellement', 'Touche l’endroit où l’eau s’écoule à la surface du sol.', 'C’est le ruissellement.'],
       ['fleuve', 'fleuve', 'Touche le cours d’eau qui rejoint la mer.', 'Un fleuve se jette dans la mer ou dans l’océan.']
     ],
+    'cercle-rayon-corde': [
+      ['centre du cercle', 'centre', 'Touche le centre du cercle.', 'Tous les points du cercle sont à la même distance du centre.'],
+      ['rayon', 'rayon', 'Touche le rayon représenté.', 'Un rayon relie le centre à un point du cercle.'],
+      ['diamètre', 'diametre', 'Touche le diamètre représenté.', 'Un diamètre joint deux points du cercle en passant par le centre.'],
+      ['corde', 'corde', 'Touche la corde qui ne passe pas par le centre.', 'Une corde joint deux points du cercle.']
+    ],
+    'fraction-surface-quarts': [
+      ['un quart', 'un-quart', 'Touche la figure dont un quart est colorié.', 'Une part sur quatre parts égales représente un quart.'],
+      ['deux quarts', 'deux-quarts', 'Touche la figure dont deux quarts sont coloriés.', 'Deux quarts représentent la moitié.'],
+      ['trois quarts', 'trois-quarts', 'Touche la figure dont trois quarts sont coloriés.', 'Trois parts sur quatre parts égales représentent trois quarts.'],
+      ['quatre quarts', 'quatre-quarts', 'Touche la figure dont les quatre quarts sont coloriés.', 'Quatre quarts forment une unité entière.']
+    ],
+    'continents-oceans': [
+      ['Amérique du Nord', 'amerique-nord', 'Touche l’Amérique du Nord.', 'Elle est située entre le Pacifique et l’Atlantique.'],
+      ['Amérique du Sud', 'amerique-sud', 'Touche l’Amérique du Sud.', 'Elle s’étend au sud de l’Amérique centrale.'],
+      ['Europe', 'europe', 'Touche l’Europe.', 'La Méditerranée sépare l’Europe de l’Afrique.'],
+      ['Afrique', 'afrique', 'Touche l’Afrique.', 'L’équateur traverse l’Afrique.'],
+      ['Asie', 'asie', 'Touche l’Asie.', 'L’Asie s’étend à l’est de l’Europe.'],
+      ['Océanie', 'oceanie', 'Touche l’Océanie.', 'L’Australie fait partie de l’Océanie.'],
+      ['Antarctique', 'antarctique', 'Touche l’Antarctique.', 'Le pôle Sud se trouve sur ce continent.'],
+      ['océan Pacifique', 'pacifique', 'Touche l’océan Pacifique.', 'Il s’étend entre les Amériques, l’Asie et l’Océanie.'],
+      ['océan Atlantique', 'atlantique', 'Touche l’océan Atlantique.', 'Il sépare les Amériques de l’Europe et de l’Afrique.'],
+      ['océan Indien', 'indien', 'Touche l’océan Indien.', 'Il se trouve notamment entre l’Afrique, l’Asie et l’Australie.']
+    ],
     'lune-quatre-phases': [
       ['nouvelle lune', 'nouvelle', 'Touche la nouvelle Lune.', 'La face tournée vers nous est presque entièrement sombre.'],
       ['premier quartier', 'premier', 'Touche le premier quartier.', 'La fraction visible éclairée augmente après la nouvelle Lune.'],
@@ -449,16 +473,18 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     const normaliser = valeur => valeur.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
     const termes = notions.slice(notions.indexOf(':') + 1).split(/[;,|]/).map(normaliser);
     const niveau = normaliser(classe || '');
+    const matiereDeclaree = normaliser(lignes[titre].split('|')[3] || '');
+    const matiere = matiereDeclaree === 'mathematiques' ? 'maths' : matiereDeclaree;
     const groupes = [];
     for (const [id, modeles] of Object.entries(QUESTIONS_ILLUSTREES)) {
       const item = catalogue.items.find(i => i.id === id);
-      if (!item || niveau && !(item.classes || []).some(c => normaliser(c) === niveau)) continue;
+      if (!item || normaliser(item.matiere || '') !== matiere || niveau && !(item.classes || []).some(c => normaliser(c) === niveau)) continue;
       const questions = modeles.filter(([notion, zone]) => {
         const mot = normaliser(notion);
         return (termes.includes(mot) || termes.includes(mot + 's')) && item.zones.some(z => z[0] === zone);
       });
       if (!questions.length) continue;
-      const nom = 'sq-auto-' + id;
+      const nom = 'sq-' + id;
       const aLegender = questions.length >= 3 ? questions.splice(-2) : [];
       groupes.push('## ' + item.titre + '|🖼️', 'F|' + nom + '|bibli:' + id,
         ...questions.map(([, zone, consigne, explication]) => 'Z|' + consigne + '|' + zone + '|' + explication + '|sch=' + nom));
