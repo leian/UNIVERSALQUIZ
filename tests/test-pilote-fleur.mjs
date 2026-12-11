@@ -153,6 +153,54 @@ const lireFormat = runInContext('lireFormatLignes_', contexte);
 const groupesGrok = lireFormat(lecon('changements d’état', classementGrok)).questions[0].groupes;
 assert.deepEqual(JSON.parse(JSON.stringify(groupesGrok.map(g => g.items))), [['vaporisation'], ['solidification'], ['fusion', 'liquéfaction']]);
 
+// Passation du 11 déc. 2026 : notions et matières telles que les IA les écrivent réellement.
+const planches = (texte, classe) => { const d = {}; pilote.ajouterQuestionsIllustrees(texte, catalogue, classe, d); return d.planches.join(','); };
+const cercleIA = notions => lecon(notions, questions[0]).replace('|sciences|', '|maths|');
+for (const notions of ['Le cercle ; le centre ; le rayon ; le diamètre ; la corde', 'cercle ; centre ; rayons ; diamètres ; cordes',
+  'rayon : segment du centre au cercle ; diamètre : corde passant par le centre ; corde : segment joignant deux points du cercle']) {
+  const enrichiIA = pilote.ajouterQuestionsIllustrees(cercleIA(notions), catalogue, '6e');
+  assert.match(enrichiIA, /^Z\|Touche le rayon représenté\.\|rayon\|/m, notions);
+  assert.match(enrichiIA, /^E\|[^\n]*\|diametre=diamètre\|corde=corde\|/m, notions);
+  assert.equal(compiler(await pilote.illustrations(enrichiIA), '', '', 20).illustrees, 2, notions);
+}
+assert.equal(planches(cercleIA('rayon ; diamètre ; corde').replace('|maths|', '|Géométrie|'), '6e'), 'cercle-rayon-corde');
+for (const m of ['Sciences et technologie', 'Sciences de la vie et de la Terre', 'Physique-chimie', 'SVT'])
+  assert.equal(planches(lecon(notionsGrok, questions[0]).replace('|sciences|', '|' + m + '|'), '6e'), 'cycle-naturel-eau,eau-changements-etat', m);
+assert.equal(planches(lecon('fusion', questions[0]).replace('|sciences|', '|Sciences économiques et sociales|'), '6e'), '');
+for (const m of ['Histoire-géographie', 'Histoire-Géo'])
+  assert.equal(planches(lecon('Afrique ; Asie ; océan Atlantique', questions[0]).replace('|sciences|', '|' + m + '|'), 'CM1'), 'continents-oceans', m);
+// « condensation » au sens du gaz vers le solide ne donne jamais l’étiquette « liquéfaction ».
+for (const notions of ['fusion ; solidification ; condensation (passage direct du gaz au solide)', 'fusion ; solidification ; condensation solide (givre)']) {
+  const gazSolide = pilote.ajouterQuestionsIllustrees(lecon(notions, questions[0]), catalogue, '6e');
+  assert.match(gazSolide, /\|fusion\|/);
+  assert.doesNotMatch(gazSolide, /liquefaction|\|condensation[|=]/, notions);
+}
+// Une leçon de sécurité limitée aux équipements ne reçoit jamais la planche CLP, quel que soit son titre.
+for (const titreSecurite of ['Les règles de sécurité', 'Les pictogrammes de sécurité', 'Sécurité en laboratoire']) {
+  const equipements = ['T|' + titreSecurite + '|Révision|Chimie|🧪|🥽', '# Notions : blouse ; lunettes de protection ; gants ; cheveux attachés ; produits toxiques',
+    'Q|Que signifie le pictogramme avec des lunettes ?|Port de lunettes obligatoire|Produit inflammable|Gaz sous pression|exp=C’est une obligation.'].join('\n');
+  assert.equal(planches(equipements, 'adulte'), '', titreSecurite);
+}
+
+// Réponse Grok originale sur l’eau (message complet, transmis par Yan le 11 déc. 2026), importée à la main en 6e.
+const grokEau = lire('tests/recettes/grok-eau-original.md');
+const diagnosticGrok = {};
+const grokEauEnrichi = pilote.ajouterQuestionsIllustrees(grokEau, catalogue, '6e', diagnosticGrok);
+assert.deepEqual(diagnosticGrok.planches, ['cycle-naturel-eau', 'eau-changements-etat']);
+const grokEauCompile = compiler(await pilote.illustrations(grokEauEnrichi), '', '', 20);
+assert.deepEqual([grokEauCompile.nb, grokEauCompile.jouables, grokEauCompile.illustrees], [20, 20, 5], JSON.stringify(grokEauCompile.avert));
+const classementEau = runInContext('lireFormatLignes_', contexte)(grokEau).questions.find(q => q.groupes);
+assert.deepEqual(JSON.parse(JSON.stringify(classementEau.groupes.map(g => g.items))), [['vaporisation'], ['solidification'], ['fusion', 'liquéfaction']]);
+const suspectsPage = new Function(fonction('  function suspects(', '  window.__suspects') + 'return suspects;')();
+const etatsSignales = suspectsPage(grokEau).filter(x => x.motifs.some(m => /changement d’état/.test(m)));
+assert.deepEqual(etatsSignales.map(x => x.ligne.slice(0, 60)), ['V|La transformation de la vapeur en cristaux de glace est un']);
+assert.match(etatsSignales[0].motifs.join(), /condensation solide/);
+const etatsJustes = ['T|t|a|sciences|💧|💦', 'Q|Comment s’appelle le passage de l’eau liquide à l’état de vapeur ?|vaporisation|fusion|solidification|exp=x',
+  'V|Le passage direct de l’état gazeux à l’état solide est une condensation solide.|V|x', 'S|Comment appelle-t-on le passage de la glace à l’eau liquide ?|fusion|x'].join('\n');
+assert.equal(suspectsPage(etatsJustes).filter(x => x.motifs.some(m => /changement d’état/.test(m))).length, 0);
+assert.equal(suspectsPage('V|La fusion est le passage de l’état solide à l’état liquide.|F|x')[0].motifs[0], 'changement d’état : l’affirmation semble juste mais est marquée fausse');
+assert.match(suspectsPage('Q|Comment s’appelle le passage direct du gaz au solide ?|sublimation|fusion|vaporisation|exp=x')[0].motifs[0], /condensation solide/);
+
 // Les schémas sans modèle dédié utilisent le titre et les zones du catalogue.
 const clp = lecon('pictogrammes CLP ; inflammable ; corrosif ; gaz sous pression ; toxique', questions[0])
   .replace('|sciences|', '|technique|');
