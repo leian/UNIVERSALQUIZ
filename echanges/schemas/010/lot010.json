@@ -1919,5 +1919,217 @@
         4
       ]
     ]
+  },
+  {
+    "id": "campement-paleolithique",
+    "titre": "Un campement paléolithique",
+    "matiere": "histoire",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "nomadisme",
+      "chasse",
+      "taille"
+    ],
+    "source": "campement-paleolithique.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "abri",
+        "abri",
+        "Construction de branches et de peaux qui protège les occupants du campement des intempéries.",
+        23,
+        24,
+        7
+      ],
+      [
+        "foyer",
+        "foyer",
+        "Emplacement où l’on entretient le feu pour se chauffer et cuire les aliments.",
+        54,
+        58,
+        4.5
+      ],
+      [
+        "silex",
+        "silex",
+        "Roche dont on détache des éclats aux bords tranchants pour fabriquer des outils.",
+        17,
+        73,
+        8
+      ],
+      [
+        "peaux",
+        "peau tendue",
+        "Enveloppe retirée à un animal et étirée sur un cadre pour être préparée.",
+        82,
+        27,
+        7
+      ]
+    ]
+  },
+  {
+    "id": "village-neolithique",
+    "titre": "Un village néolithique",
+    "matiere": "histoire",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "agriculture",
+      "élevage",
+      "sédentarisation"
+    ],
+    "source": "village-neolithique.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "maison",
+        "maison",
+        "Habitation durable en bois et en terre, couverte ici d’un toit de chaume.",
+        28,
+        23,
+        7
+      ],
+      [
+        "enclos",
+        "enclos",
+        "Espace entouré d’une clôture où les éleveurs gardent leurs animaux.",
+        88,
+        60,
+        2.7
+      ],
+      [
+        "champ",
+        "champ",
+        "Parcelle de terre cultivée où poussent ici des céréales.",
+        84,
+        25,
+        4.5
+      ],
+      [
+        "meule",
+        "meule",
+        "Pierre fixe sur laquelle on écrase des grains à l’aide d’une autre pierre mobile.",
+        66,
+        86,
+        4
+      ]
+    ]
+  },
+  {
+    "id": "cite-mesopotamie",
+    "titre": "Une cité de Mésopotamie",
+    "matiere": "histoire",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "cité",
+      "irrigation",
+      "pouvoir"
+    ],
+    "source": "cite-mesopotamie.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "rempart",
+        "rempart",
+        "Mur épais qui entoure la cité pour la protéger.",
+        54,
+        68,
+        4.5
+      ],
+      [
+        "canal",
+        "canal",
+        "Voie d’eau creusée pour acheminer l’eau vers les cultures.",
+        70,
+        87,
+        3.8
+      ],
+      [
+        "temple",
+        "temple",
+        "Sanctuaire consacré à une divinité, représenté ici au sommet d’une tour à étages.",
+        53,
+        11.3,
+        2.5
+      ],
+      [
+        "champs",
+        "champs",
+        "Parcelles cultivées à l’extérieur de la ville et alimentées en eau par irrigation.",
+        92,
+        92,
+        4
+      ]
+    ]
+  },
+  {
+    "id": "atelier-scribe",
+    "titre": "Écrire sur l’argile",
+    "matiere": "histoire",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "écriture",
+      "scribe",
+      "argile"
+    ],
+    "source": "atelier-scribe.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "calame",
+        "calame",
+        "Tige de roseau taillée dont on presse le bout dans la terre humide pour y tracer des signes.",
+        15,
+        48,
+        3
+      ],
+      [
+        "tablette",
+        "tablette",
+        "Support aplati et lissé sur lequel le scribe imprime des signes.",
+        43,
+        50,
+        8
+      ],
+      [
+        "paton",
+        "pâton",
+        "Masse d’argile humide que le scribe façonne avant de préparer son support.",
+        81,
+        49,
+        8
+      ]
+    ]
   }
 ]

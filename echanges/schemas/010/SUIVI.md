@@ -1,5 +1,5 @@
 # SUIVI.md — Lot 010
-Phase 2 en cours. Paquets 01 à 07 vérifiés. 28 faits, 16 à faire, 0 raté, 0 retiré. Prochain : 29, campement-paleolithique (29 à 32).
+Phase 2 en cours. Paquets 01 à 08 vérifiés. 32 faits, 12 à faire, 0 raté, 0 retiré. Prochain : 33, cite-grecque (33 à 36).
 Programme [cycle 3, 2026-2027](https://eduscol.education.gouv.fr/4356/enseigner-au-cycle-3). Catalogue v17 vérifié.
 
 |n°|id|titre|matiere|classes|mots|zones|pourquoi c’est utile en image|statut|Réserves|
@@ -32,10 +32,10 @@ Programme [cycle 3, 2026-2027](https://eduscol.education.gouv.fr/4356/enseigner-
 |26|angles-eventails|Comparer des ouvertures|maths|["6e"]|angle, mesure, sommet|trente, soixante, cent-vingt|Comparer trois éventails ouverts|fait|Rayon commun de 270 px. Ouvertures de 30°, 60° et 120°.|
 |27|donnees-pictogrammes|Une enquête sur les trajets|maths|["6e"]|données, effectif, pictogramme|marche, velo, bus|Compter les réponses par rangée|fait|Exemple fictif, un symbole par élève. 5 à pied, 4 à vélo, 6 en bus.|
 |28|hasard-sacs|Les chances de tirer du bleu|maths|["6e"]|hasard, issue, probabilité|impossible, equiprobable, certain|Comparer le contenu de trois sacs transparents|fait|Tirage au hasard sans regarder, boules identiques au toucher. 0, 3 ou 6 bleues sur 6.|
-|29|campement-paleolithique|Un campement paléolithique|histoire|["6e"]|nomadisme, chasse, taille|abri, foyer, silex, peaux|Relier les vestiges aux activités|à faire|Reconstitution possible|
-|30|village-neolithique|Un village néolithique|histoire|["6e"]|agriculture, élevage, sédentarisation|maison, enclos, champ, meule|Repérer les indices de production alimentaire|à faire|Scène européenne|
-|31|cite-mesopotamie|Une cité de Mésopotamie|histoire|["6e"]|cité, irrigation, pouvoir|rempart, canal, temple, champs|Relier ville fortifiée et cultures|à faire|Reconstitution schématique|
-|32|atelier-scribe|Écrire sur l’argile|histoire|["6e"]|écriture, scribe, argile|calame, tablette, paton|Identifier outil, support et matière|à faire|Tablette vierge|
+|29|campement-paleolithique|Un campement paléolithique|histoire|["6e"]|nomadisme, chasse, taille|abri, foyer, silex, peaux|Relier les vestiges aux activités|fait|Reconstitution possible|
+|30|village-neolithique|Un village néolithique|histoire|["6e"]|agriculture, élevage, sédentarisation|maison, enclos, champ, meule|Repérer les indices de production alimentaire|fait|Reconstitution européenne. Enclos ciblé sur la clôture.|
+|31|cite-mesopotamie|Une cité de Mésopotamie|histoire|["6e"]|cité, irrigation, pouvoir|rempart, canal, temple, champs|Relier ville fortifiée et cultures|fait|Reconstitution schématique. Temple au sommet de la ziggourat.|
+|32|atelier-scribe|Écrire sur l’argile|histoire|["6e"]|écriture, scribe, argile|calame, tablette, paton|Identifier outil, support et matière|fait|Tablette vierge|
 |33|cite-grecque|Une cité grecque côtière|histoire|["6e"]|acropole, agora, port|acropole, agora, port, remparts|Situer les fonctions urbaines du relief au rivage|à faire|Cité fictive|
 |34|theatre-grec|Le théâtre grec|histoire|["6e"]|théâtre, gradins, orchestra|gradins, orchestra, batiment-scene|Distinguer public, chœur et décor|à faire|Modèle hellénistique|
 |35|forum-romain|La vie au forum|histoire|["6e"]|forum, basilique, vie civique|place, basilique, temple, tribune|Associer bâtiments et activités publiques|à faire|Vue dégagée|
