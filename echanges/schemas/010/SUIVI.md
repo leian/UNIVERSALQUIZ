@@ -1,5 +1,5 @@
 # SUIVI.md — Lot 010
-Phase 2 en cours. Paquets 01 à 10 vérifiés. 40 faits, 4 à faire, 0 raté, 0 retiré. Prochain : 41, littoral-portuaire (41 à 44).
+Phase 2 terminée. 44 faits, 0 à faire, 0 raté, 0 retiré. 151 zones et 254 cercles contrôlés. Prochaine étape après validation de Yan : phase 3, bilan et reprises.
 Programme [cycle 3, 2026-2027](https://eduscol.education.gouv.fr/4356/enseigner-au-cycle-3). Catalogue v17 vérifié.
 
 |n°|id|titre|matiere|classes|mots|zones|pourquoi c’est utile en image|statut|Réserves|
@@ -44,9 +44,11 @@ Programme [cycle 3, 2026-2027](https://eduscol.education.gouv.fr/4356/enseigner-
 |38|metropole-quartiers|Les quartiers d’une métropole|geographie|["6e"]|métropole, habitat, activités|affaires, habitat-collectif, pavillons, gare|Comparer hauteur et fonction des bâtiments|fait|Métropole française fictive.|
 |39|oasis-desert|Habiter une oasis|geographie|["6e"]|aridité, irrigation, faible densité|palmeraie, canal, village, desert|Relier eau, cultures et habitat groupé|fait|Vue oblique|
 |40|montagne-habitee|Habiter une haute vallée|geographie|["6e"]|altitude, pente, aménagement|terrasses, hameau, route, alpage|Voir comment les activités suivent la pente|fait|Exemple alpin|
-|41|littoral-portuaire|Un port de commerce|geographie|["6e"]|littoral, échanges, conteneur|quai, portique, navire, entrepot|Suivre la marchandise de la mer à terre|à faire|Grands éléments séparés|
-|42|littoral-touristique|Une station balnéaire|geographie|["6e"]|tourisme, littoral, aménagement|plage, hotels, marina, digue|Distinguer rivage et équipements de loisirs|à faire|Vue oblique|
-|43|densites-comparees|Trois densités de population|geographie|["6e"]|population, superficie, densité|faible, moyenne, forte|Comparer des nombres d’habitants à surface égale|à faire|Même symbole par personne|
-|44|foyers-mondiaux|Les grands foyers de peuplement|geographie|["6e"]|population, foyer, répartition|asie-est, asie-sud, europe|Situer trois concentrations sur un planisphère|à faire|Données à sourcer, cibles espacées|
+|41|littoral-portuaire|Un port de commerce|geographie|["6e"]|littoral, échanges, conteneur|quai, portique, navire, entrepot|Suivre la marchandise de la mer à terre|fait|Grands éléments séparés|
+|42|littoral-touristique|Une station balnéaire|geographie|["6e"]|tourisme, littoral, aménagement|plage, hotels, marina, digue|Distinguer rivage et équipements de loisirs|fait|Vue oblique|
+|43|densites-comparees|Trois densités de population|geographie|["6e"]|population, superficie, densité|faible, moyenne, forte|Comparer des nombres d’habitants à surface égale|fait|Exemple fictif, 2, 8 et 16 personnes à surface égale.|
+|44|foyers-mondiaux|Les grands foyers de peuplement|geographie|["6e"]|population, foyer, répartition|asie-est, asie-sud, europe|Situer trois concentrations sur un planisphère|fait|Repères de localisation uniquement, sans pondération démographique.|
 
 Écartés : dates isolées, conversions écrites, règles de calcul, déchiffrage des écritures antiques et croyances sans support matériel. Ils exigeraient du texte ou des chiffres dans l’image.
+
+44 — Fond redessiné à partir de [Natural Earth, Land 1:110m](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/) (domaine public). Choix des trois foyers selon [Réviz, répartition de la population mondiale](https://www.revizapp.fr/fiches/6e/geographie/la-repartition-de-la-population-mondiale). Les cercles indiquent des positions approximatives, sans délimiter les régions.

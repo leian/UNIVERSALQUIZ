@@ -2562,5 +2562,209 @@
         6
       ]
     ]
+  },
+  {
+    "id": "littoral-portuaire",
+    "titre": "Un port de commerce",
+    "matiere": "geographie",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "littoral",
+      "échanges",
+      "conteneur"
+    ],
+    "source": "littoral-portuaire.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "quai",
+        "quai",
+        "Surface aménagée au bord de l’eau où les bateaux accostent pour charger ou décharger des marchandises.",
+        81,
+        72,
+        7
+      ],
+      [
+        "portique",
+        "portique",
+        "Grande grue qui soulève les conteneurs pour les transférer entre le bateau et la terre.",
+        59,
+        19,
+        2.7
+      ],
+      [
+        "navire",
+        "navire porte-conteneurs",
+        "Grand bateau qui transporte des marchandises dans des caisses métalliques empilées.",
+        51,
+        77,
+        2.5
+      ],
+      [
+        "entrepot",
+        "entrepôt",
+        "Grand bâtiment où les marchandises sont stockées avant leur expédition.",
+        85,
+        38,
+        5
+      ]
+    ]
+  },
+  {
+    "id": "littoral-touristique",
+    "titre": "Une station balnéaire",
+    "matiere": "geographie",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "tourisme",
+      "littoral",
+      "aménagement"
+    ],
+    "source": "littoral-touristique.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "plage",
+        "plage",
+        "Bande de sable au bord de la mer où les vacanciers peuvent se baigner et se reposer.",
+        10,
+        51,
+        2.8
+      ],
+      [
+        "hotels",
+        "hôtels",
+        "Bâtiments où les touristes louent une chambre pour leur séjour.",
+        15,
+        24,
+        4
+      ],
+      [
+        "marina",
+        "marina",
+        "Port de plaisance où les bateaux de loisirs sont amarrés à des pontons.",
+        69,
+        40,
+        6
+      ],
+      [
+        "digue",
+        "digue",
+        "Ouvrage de protection qui atténue les vagues à l’entrée du port.",
+        38,
+        71,
+        3
+      ]
+    ]
+  },
+  {
+    "id": "densites-comparees",
+    "titre": "Trois densités de population",
+    "matiere": "geographie",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "population",
+      "superficie",
+      "densité"
+    ],
+    "source": "densites-comparees.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "faible",
+        "faible densité",
+        "La même surface accueille ici seulement deux habitants.",
+        17.4,
+        50,
+        7
+      ],
+      [
+        "moyenne",
+        "densité moyenne",
+        "Avec huit habitants, cette surface se situe entre les deux autres pour le nombre de personnes.",
+        50,
+        50,
+        7
+      ],
+      [
+        "forte",
+        "forte densité",
+        "Seize habitants occupent cette surface, soit huit fois plus que dans la zone la moins peuplée.",
+        82.6,
+        50,
+        7
+      ]
+    ]
+  },
+  {
+    "id": "foyers-mondiaux",
+    "titre": "Les grands foyers de peuplement",
+    "matiere": "geographie",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "population",
+      "foyer",
+      "répartition"
+    ],
+    "source": "foyers-mondiaux.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "asie-est",
+        "Asie de l’Est",
+        "Ce foyer de peuplement comprend notamment la Chine orientale, la péninsule coréenne et le Japon.",
+        82.5,
+        31.11,
+        2.5
+      ],
+      [
+        "asie-sud",
+        "Asie du Sud",
+        "Ce foyer comprend notamment l’Inde, le Pakistan et le Bangladesh.",
+        72.5,
+        36.67,
+        2.5
+      ],
+      [
+        "europe",
+        "Europe",
+        "Ce foyer de peuplement comprend notamment le Royaume-Uni, la France et l’Allemagne.",
+        52.78,
+        22.22,
+        2.5
+      ]
+    ]
   }
 ]
