@@ -2335,5 +2335,232 @@
         7
       ]
     ]
+  },
+  {
+    "id": "basilique-chretienne",
+    "titre": "Une basilique chrétienne antique",
+    "matiere": "histoire",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "christianisme",
+      "nef",
+      "abside"
+    ],
+    "source": "basilique-chretienne.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "nef",
+        "nef centrale",
+        "Grand espace situé entre les deux rangées de colonnes où se rassemblent les fidèles.",
+        50,
+        63,
+        8
+      ],
+      [
+        "bas-cotes",
+        "bas-côtés",
+        "Passages latéraux séparés de la partie centrale par des rangées de colonnes.",
+        17,
+        76,
+        4.5,
+        [
+          [
+            83,
+            76,
+            4.5
+          ]
+        ]
+      ],
+      [
+        "abside",
+        "abside",
+        "Partie arrondie située au fond de la basilique, derrière la table de célébration.",
+        50,
+        16,
+        6
+      ],
+      [
+        "autel",
+        "autel",
+        "Table sur laquelle le prêtre célèbre l’eucharistie.",
+        50,
+        38,
+        3
+      ]
+    ]
+  },
+  {
+    "id": "metropole-quartiers",
+    "titre": "Les quartiers d’une métropole",
+    "matiere": "geographie",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "métropole",
+      "habitat",
+      "activités"
+    ],
+    "source": "metropole-quartiers.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "affaires",
+        "quartier d’affaires",
+        "Secteur où se concentrent les bureaux et les sièges des entreprises.",
+        20,
+        20,
+        7
+      ],
+      [
+        "habitat-collectif",
+        "habitat collectif",
+        "Immeubles qui regroupent plusieurs logements dans un même bâtiment.",
+        61,
+        36,
+        4
+      ],
+      [
+        "pavillons",
+        "pavillons",
+        "Maisons individuelles souvent entourées de jardins.",
+        27,
+        85,
+        4
+      ],
+      [
+        "gare",
+        "gare",
+        "Lieu où les voyageurs montent dans les trains et en descendent.",
+        79,
+        58,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "oasis-desert",
+    "titre": "Habiter une oasis",
+    "matiere": "geographie",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "aridité",
+      "irrigation",
+      "faible densité"
+    ],
+    "source": "oasis-desert.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "palmeraie",
+        "palmeraie",
+        "Plantation de dattiers qui peut abriter d’autres cultures à l’ombre de leurs feuilles.",
+        34,
+        31,
+        7
+      ],
+      [
+        "canal",
+        "canal d’irrigation",
+        "Conduit aménagé pour distribuer l’eau aux parcelles cultivées.",
+        57,
+        78,
+        7
+      ],
+      [
+        "village",
+        "village",
+        "Groupe de maisons construit près des terres cultivées et de la ressource en eau.",
+        85,
+        27,
+        6
+      ],
+      [
+        "desert",
+        "désert",
+        "Milieu très aride où la végétation est rare, ici couvert de dunes.",
+        54,
+        9,
+        4
+      ]
+    ]
+  },
+  {
+    "id": "montagne-habitee",
+    "titre": "Habiter une haute vallée",
+    "matiere": "geographie",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "altitude",
+      "pente",
+      "aménagement"
+    ],
+    "source": "montagne-habitee.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "terrasses",
+        "terrasses",
+        "Parcelles en gradins soutenues par des murs pour permettre la culture sur une pente.",
+        19,
+        64,
+        7
+      ],
+      [
+        "hameau",
+        "hameau",
+        "Petit groupe de maisons réunies à flanc de montagne.",
+        53,
+        50,
+        6
+      ],
+      [
+        "route",
+        "route en lacets",
+        "Voie qui multiplie les virages pour franchir une forte pente.",
+        88,
+        91,
+        2.5
+      ],
+      [
+        "alpage",
+        "alpage",
+        "Prairie de montagne où les troupeaux viennent pâturer pendant la belle saison.",
+        81,
+        29,
+        6
+      ]
+    ]
   }
 ]

@@ -1,5 +1,5 @@
 # SUIVI.md — Lot 010
-Phase 2 en cours. Paquets 01 à 09 vérifiés. 36 faits, 8 à faire, 0 raté, 0 retiré. Prochain : 37, basilique-chretienne (37 à 40).
+Phase 2 en cours. Paquets 01 à 10 vérifiés. 40 faits, 4 à faire, 0 raté, 0 retiré. Prochain : 41, littoral-portuaire (41 à 44).
 Programme [cycle 3, 2026-2027](https://eduscol.education.gouv.fr/4356/enseigner-au-cycle-3). Catalogue v17 vérifié.
 
 |n°|id|titre|matiere|classes|mots|zones|pourquoi c’est utile en image|statut|Réserves|
@@ -40,10 +40,10 @@ Programme [cycle 3, 2026-2027](https://eduscol.education.gouv.fr/4356/enseigner-
 |34|theatre-grec|Le théâtre grec|histoire|["6e"]|théâtre, gradins, orchestra|gradins, orchestra, batiment-scene|Distinguer public, chœur et décor|fait|Modèle hellénistique|
 |35|forum-romain|La vie au forum|histoire|["6e"]|forum, basilique, vie civique|place, basilique, temple, tribune|Associer bâtiments et activités publiques|fait|Forum romain générique, basilique civile.|
 |36|jerusalem-temple|Le second Temple de Jérusalem|histoire|["6e"]|judaïsme, Temple, sanctuaire|esplanade, portiques, sanctuaire|Repérer les espaces emboîtés|fait|Époque hérodienne, restitution simplifiée sans échelle.|
-|37|basilique-chretienne|Une basilique chrétienne antique|histoire|["6e"]|christianisme, nef, abside|nef, bas-cotes, abside, autel|Lire le plan en vue écorchée|à faire|IVe siècle|
-|38|metropole-quartiers|Les quartiers d’une métropole|geographie|["6e"]|métropole, habitat, activités|affaires, habitat-collectif, pavillons, gare|Comparer hauteur et fonction des bâtiments|à faire|Exemple possible|
-|39|oasis-desert|Habiter une oasis|geographie|["6e"]|aridité, irrigation, faible densité|palmeraie, canal, village, desert|Relier eau, cultures et habitat groupé|à faire|Vue oblique|
-|40|montagne-habitee|Habiter une haute vallée|geographie|["6e"]|altitude, pente, aménagement|terrasses, hameau, route, alpage|Voir comment les activités suivent la pente|à faire|Exemple alpin|
+|37|basilique-chretienne|Une basilique chrétienne antique|histoire|["6e"]|christianisme, nef, abside|nef, bas-cotes, abside, autel|Lire le plan en vue écorchée|fait|IVe siècle, restitution simplifiée. Les deux bas-côtés sont acceptés.|
+|38|metropole-quartiers|Les quartiers d’une métropole|geographie|["6e"]|métropole, habitat, activités|affaires, habitat-collectif, pavillons, gare|Comparer hauteur et fonction des bâtiments|fait|Métropole française fictive.|
+|39|oasis-desert|Habiter une oasis|geographie|["6e"]|aridité, irrigation, faible densité|palmeraie, canal, village, desert|Relier eau, cultures et habitat groupé|fait|Vue oblique|
+|40|montagne-habitee|Habiter une haute vallée|geographie|["6e"]|altitude, pente, aménagement|terrasses, hameau, route, alpage|Voir comment les activités suivent la pente|fait|Exemple alpin|
 |41|littoral-portuaire|Un port de commerce|geographie|["6e"]|littoral, échanges, conteneur|quai, portique, navire, entrepot|Suivre la marchandise de la mer à terre|à faire|Grands éléments séparés|
 |42|littoral-touristique|Une station balnéaire|geographie|["6e"]|tourisme, littoral, aménagement|plage, hotels, marina, digue|Distinguer rivage et équipements de loisirs|à faire|Vue oblique|
 |43|densites-comparees|Trois densités de population|geographie|["6e"]|population, superficie, densité|faible, moyenne, forte|Comparer des nombres d’habitants à surface égale|à faire|Même symbole par personne|
