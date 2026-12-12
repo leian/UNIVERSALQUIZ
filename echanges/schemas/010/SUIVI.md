@@ -1,5 +1,5 @@
 # SUIVI.md — Lot 010
-Phase 2 terminée. 44 faits, 0 à faire, 0 raté, 0 retiré. 151 zones et 254 cercles contrôlés. Prochaine étape après validation de Yan : phase 3, bilan et reprises.
+Phase 3 terminée. 44 faits, 0 à faire, 0 raté, 0 retiré. 151 zones et 254 cercles contrôlés. Aucun schéma à reprendre. Suite prévue pour Claude — intégration et aperçu des zones, puis PR soumise à Yan.
 Programme [cycle 3, 2026-2027](https://eduscol.education.gouv.fr/4356/enseigner-au-cycle-3). Catalogue v17 vérifié.
 
 |n°|id|titre|matiere|classes|mots|zones|pourquoi c’est utile en image|statut|Réserves|
