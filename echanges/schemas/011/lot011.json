@@ -1458,5 +1458,227 @@
         3
       ]
     ]
+  },
+  {
+    "id": "triangle-au-compas",
+    "titre": "Construire un triangle avec trois longueurs",
+    "matiere": "maths",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "compas",
+      "distance",
+      "intersection"
+    ],
+    "source": "triangle-au-compas.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "base",
+        "base AB",
+        "Segment de longueur connue tracé en premier entre les deux centres du compas.",
+        50,
+        85.71,
+        4
+      ],
+      [
+        "arc-a",
+        "arc de centre A",
+        "La pointe du compas reste en A et son ouverture est égale à la longueur AC.",
+        52.26,
+        44.38,
+        3.3
+      ],
+      [
+        "arc-b",
+        "arc de centre B",
+        "La pointe du compas reste en B et son ouverture est égale à la longueur BC.",
+        38.08,
+        49,
+        3.3
+      ],
+      [
+        "sommet",
+        "sommet C",
+        "Point où les deux arcs se croisent au-dessus du segment de départ.",
+        45,
+        28.57,
+        3
+      ]
+    ]
+  },
+  {
+    "id": "diagonales-parallelogramme",
+    "titre": "Les diagonales du parallélogramme",
+    "matiere": "maths",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "parallélogramme",
+      "diagonale",
+      "milieu"
+    ],
+    "source": "diagonales-parallelogramme.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "diagonale-ac",
+        "diagonale AC",
+        "Segment bleu reliant deux sommets opposés, avec un trait sur chacune de ses moitiés.",
+        38.52,
+        59,
+        3.4,
+        [
+          [
+            61.48,
+            41,
+            3.4
+          ]
+        ]
+      ],
+      [
+        "diagonale-bd",
+        "diagonale BD",
+        "Segment orange reliant deux sommets opposés, avec deux traits sur chacune de ses moitiés.",
+        65.75,
+        74.11,
+        3,
+        [
+          [
+            34.25,
+            25.89,
+            3
+          ]
+        ]
+      ],
+      [
+        "milieu",
+        "milieu commun",
+        "Point où les deux diagonales se coupent, chacune en deux parties de même longueur.",
+        50,
+        50,
+        3
+      ]
+    ]
+  },
+  {
+    "id": "patron-prisme",
+    "titre": "Déplier un prisme droit",
+    "matiere": "maths",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "prisme droit",
+      "base",
+      "face latérale"
+    ],
+    "source": "patron-prisme.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "base-a",
+        "base triangulaire du haut",
+        "Face à trois côtés située au-dessus de la bande de rectangles.",
+        43.5,
+        22,
+        4.4
+      ],
+      [
+        "base-b",
+        "base triangulaire du bas",
+        "Face à trois côtés située sous la bande et superposable à celle du haut.",
+        43.5,
+        78,
+        4.4
+      ],
+      [
+        "rectangles",
+        "faces latérales",
+        "Trois rectangles qui entourent le solide après pliage.",
+        46.5,
+        50,
+        7,
+        [
+          [
+            18.5,
+            50,
+            7
+          ],
+          [
+            78,
+            50,
+            7
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "patron-cylindre",
+    "titre": "Déplier un cylindre",
+    "matiere": "maths",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "cylindre",
+      "disque",
+      "périmètre"
+    ],
+    "source": "patron-cylindre.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "disque-haut",
+        "disque supérieur",
+        "Base ronde qui touche le bord du haut de la surface déroulée.",
+        35.5,
+        19.29,
+        7
+      ],
+      [
+        "disque-bas",
+        "disque inférieur",
+        "Base ronde de même rayon qui touche le bord du bas de la surface déroulée.",
+        64.5,
+        80.71,
+        7
+      ],
+      [
+        "rectangle",
+        "rectangle",
+        "Surface latérale déroulée dont la longueur égale le périmètre de chaque base.",
+        50,
+        50,
+        7
+      ]
+    ]
   }
 ]

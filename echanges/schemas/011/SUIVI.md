@@ -1,6 +1,6 @@
 # SUIVI.md — Lot 011 · 5e
 
-Phase 2 en cours. 28 faits, 28 à faire, 0 raté, 0 retiré. Prochain — 29, triangle-au-compas, paquet 08 sur 14.
+Phase 2 en cours. 32 faits, 24 à faire, 0 raté, 0 retiré. Prochain — 33, aire-triangle, paquet 09 sur 14.
 
 [Programme du cycle 4, rentrée 2026](https://eduscol.education.gouv.fr/4362/enseigner-au-cycle-4) · [Mathématiques](https://eduscol.education.gouv.fr/5736/ressources-d-accompagnement-du-programme-de-mathematiques-au-cycle-4) · Catalogue v18, 138 entrées consultées, lot 010 inclus.
 
@@ -36,10 +36,10 @@ Phase 2 en cours. 28 faits, 28 à faire, 0 raté, 0 retiré. Prochain — 29, tr
 |26|recette-proportionnelle|Retrouver le bon dosage|maths|["5e"]|rapport, proportionnalité, double|modele, double, erreur|Comparer les quantités de deux ingrédients|fait|Modèle à gauche. Demander le double exact des deux quantités.|
 |27|demi-tour-figure|Un demi-tour autour d’un point|maths|["5e"]|symétrie centrale, centre, image|original, centre, image, intrus|Distinguer demi-tour et simple déplacement|fait|Motif asymétrique|
 |28|angles-du-triangle|Les trois angles réunis|maths|["5e"]|triangle, angle plat, somme|sommet-a, sommet-b, sommet-c, angle-plat|Juxtaposer les trois coins sur une droite|fait|Secteurs distingués par couleur et par un, deux ou trois arcs.|
-|29|triangle-au-compas|Construire un triangle avec trois longueurs|maths|["5e"]|compas, distance, intersection|base, arc-a, arc-b, sommet|Voir pourquoi les arcs se rencontrent|à faire|Une intersection dans le demi-plan choisi|
-|30|diagonales-parallelogramme|Les diagonales du parallélogramme|maths|["5e"]|parallélogramme, diagonale, milieu|diagonale-ac, diagonale-bd, milieu|Lire les égalités sur les demi-diagonales|à faire|Cibles éloignées du croisement|
-|31|patron-prisme|Déplier un prisme droit|maths|["5e"]|prisme droit, base, face latérale|base-a, base-b, rectangles|Reconnaître les deux triangles superposables|à faire|Vérifier les longueurs communes|
-|32|patron-cylindre|Déplier un cylindre|maths|["5e"]|cylindre, disque, périmètre|disque-haut, disque-bas, rectangle|Relier le tour du disque à la longueur du rectangle|à faire|Longueur calculée avec π|
+|29|triangle-au-compas|Construire un triangle avec trois longueurs|maths|["5e"]|compas, distance, intersection|base, arc-a, arc-b, sommet|Voir pourquoi les arcs se rencontrent|fait|Une intersection dans le demi-plan choisi|
+|30|diagonales-parallelogramme|Les diagonales du parallélogramme|maths|["5e"]|parallélogramme, diagonale, milieu|diagonale-ac, diagonale-bd, milieu|Lire les égalités sur les demi-diagonales|fait|Les deux moitiés de chaque diagonale sont sélectionnables.|
+|31|patron-prisme|Déplier un prisme droit|maths|["5e"]|prisme droit, base, face latérale|base-a, base-b, rectangles|Reconnaître les deux triangles superposables|fait|Longueurs vérifiées. Les trois rectangles sont sélectionnables.|
+|32|patron-cylindre|Déplier un cylindre|maths|["5e"]|cylindre, disque, périmètre|disque-haut, disque-bas, rectangle|Relier le tour du disque à la longueur du rectangle|fait|Longueur calculée avec π|
 |33|aire-triangle|Quelle hauteur pour quelle base ?|maths|["5e"]|aire, hauteur, perpendicularité|base, hauteur, cote-oblique|Distinguer hauteur et côté incliné|à faire|Marque d’angle droit|
 |34|volume-par-couches|Compter des cubes par couches|maths|["5e"]|volume, unité, couche|couche-basse, couche-mediane, couche-haute|Décomposer un assemblage en étages|à faire|Vue éclatée, cubes identiques|
 |35|secteurs-statistiques|Lire une répartition circulaire|maths|["5e"]|effectif, fréquence, secteur|majoritaire, intermediaire, minoritaire|Comparer trois parts d’un même total|à faire|Angles de 210°, 100° et 50°|
