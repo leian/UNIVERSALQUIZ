@@ -1,0 +1,46 @@
+# Prompt — schémas, lot 010 : programme de 6e (en 3 phases, sans t'interrompre)
+
+Tu travailles pour SoccaQuiz, un site de quiz de révision pour enfants. Il te faut des **schémas illustrés de 6e** en physique-chimie, SVT, maths, histoire et géographie. Chaque schéma porte des pastilles (zones) que l'enfant touche pour répondre.
+
+Le travail se fait en **3 phases**. Yan valide entre chaque phase. À l'intérieur d'une phase, tu ne demandes **jamais** de confirmation.
+
+## Règle anti-interruption (la plus importante)
+1. Tu tiens un fichier d'état `echanges/schemas/010/SUIVI.md` : phase en cours, liste des schémas avec leur statut (`à faire` / `fait` / `raté` / `retiré`) et le prochain à traiter.
+2. Chaque réponse traite **un paquet de 4 schémas au plus**. Elle se termine **toujours** par le bloc `SUIVI.md` complet et à jour, puis par la ligne exacte : `▶ Suite : écris « continue »`.
+3. Quand Yan écrit « continue », ou si tu es coupé, tu repars du `SUIVI.md`, sans rien redemander ni refaire ce qui est `fait`.
+4. Pas de questions pendant une phase : un doute va dans la colonne « Réserves » du suivi, et tu avances.
+5. Si tu ne peux pas écrire sur Git, livre à chaque paquet un zip `lot010-paquet-NN.zip` (images + JSON du paquet + `SUIVI.md`) : Yan le déposera.
+
+## À lire d'abord
+- Le catalogue actuel (v17) : https://raw.githubusercontent.com/leian/UNIVERSALQUIZ/main/docs/illustrations/index.json
+- Le format attendu : https://raw.githubusercontent.com/leian/UNIVERSALQUIZ/main/outils/visuels/lot-reprise-illustrations.json
+- Les règles de dépôt : https://raw.githubusercontent.com/leian/UNIVERSALQUIZ/main/echanges/README.md (section « Schémas illustrés »)
+
+**Déjà au catalogue pour la 6e, à ne pas refaire** (même sujet sous un autre nom compris) : continents-oceans, europe-pays, france-regions, amphitheatre-romain, parthenon, angles-quatre-familles, cercle-rayon-corde, diagramme-barres-effectifs, fraction-surface-quarts, pave-faces-aretes-sommets, symetrie-axiale-triangle, appareil-digestif, appareil-respiratoire, cellule-animale, cellule-vegetale, coeur-et-circulation, cycle-naturel-eau, dent, eau-changements-etat (reprise en cours, lot 009), fleur-en-coupe, graine-et-germination, levier-point-appui, lune-quatre-phases, microscope-optique-elements, oeil, oreille, organes-plante, squelette.
+
+## Phase 1 — Le tableau (puis tu t'arrêtes pour la validation de Yan)
+Dresse un tableau large, **40 à 60 schémas nouveaux**, couvrant le programme officiel de 6e (cycle 3) :
+- SVT et physique-chimie (sciences et technologie) : matière et ses états, mélanges, énergie, mouvements, vivant, classification, chaînes alimentaires, Terre (planète, séismes, volcans, paysages), objets techniques ;
+- maths : nombres (décimaux, droite graduée, fractions), géométrie (figures, droites, solides, patrons), grandeurs et mesures (périmètre, aire, durées, angles), données ;
+- histoire : la préhistoire, les premiers États et l'écriture, le monde grec, Rome, les débuts du judaïsme et du christianisme ;
+- géographie : habiter une métropole, un espace à faible densité, le littoral, le monde (répartition de la population).
+
+Colonnes : `n°` · `id` (minuscules et tirets) · `titre` · `matiere` (sciences, maths, histoire, geographie) · `classes` (`["6e"]`, avec `"CM2"` ou `"5e"` si c'est utile) · `mots` (3 à 5 notions du programme) · `zones` (3 à 6 identifiants : ce que l'enfant touche) · `pourquoi c'est utile en image`.
+Écarte ce qui ne se montre pas sans texte : dis-le dans une ligne « écartés ». Ajoute le tableau à `SUIVI.md` (statut `à faire`), puis arrête-toi et écris : `Phase 1 terminée : valide, retire ou modifie des lignes, puis écris « phase 2 ».`
+
+## Phase 2 — Les images (sans t'interrompre)
+Pour chaque ligne validée, dans l'ordre du tableau, par paquets de 4 :
+- image WebP de 1000 × 650 px, 150 Ko au plus, **sans aucun texte lisible**, sans cercle ni numéro dessiné, dessin original de style illustré clair, conventions françaises (circulation à droite, unités du système international) ;
+- entrée JSON au format de `lot-reprise-illustrations.json` : `id, titre, matiere, classes, mots, source: "<id>.webp", rotation: 0, largeur: 1000, credit: {licence: "CC0", auteur: "SoccaQuiz", fichier: ""}, zones` ;
+- zones `[id, nom, définition (140 caractères au plus, sans la réponse), x %, y %, r %]`, avec un 7ᵉ champ facultatif `[[x, y, r], …]` pour une même zone en plusieurs endroits ; rayon ≥ 3 % ; aucun chevauchement ni débordement ;
+- contrôle de chaque image avant de passer à la suivante : exactitude scientifique, zone bien sur l'objet, pas de texte. Une image ratée est marquée `raté` dans le suivi, avec la raison, et tu continues.
+
+À la fin du dernier paquet, écris : `Phase 2 terminée : valide les images, puis écris « phase 3 ».`
+
+## Phase 3 — Le bilan et les reprises
+Écris `BILAN.md` : un tableau `id · statut · défaut constaté · correction prévue`, avec les images `raté` et celles que Yan a refusées. Reprends ensuite ces images avec la même règle des paquets de 4 et du `SUIVI.md`. Ce qui reste impossible passe en `retiré` dans `A-REPRENDRE.md`, avec la raison.
+
+## Livraison
+Branche `lot/schemas-010`, dossier `echanges/schemas/010/` : `lot010.json` (toutes les entrées réussies), `images/<id>.webp`, `SUIVI.md`, `BILAN.md`, `A-REPRENDRE.md`. Ne touche ni à `docs/` ni à `main`. Claude intègre, vérifie l'aperçu des zones, ouvre une PR, et Yan valide.
+
+**Commence maintenant par la phase 1.**
