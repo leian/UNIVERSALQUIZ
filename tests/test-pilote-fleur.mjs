@@ -124,7 +124,7 @@ assert.deepEqual(JSON.parse(JSON.stringify(groupesGrok.map(g => g.items))), [['v
 
 // Passation du 11 déc. 2026 : notions et matières telles que les IA les écrivent réellement.
 const planches = (texte, classe) => { const d = {}; pilote.ajouterQuestionsIllustrees(texte, catalogue, classe, d); return d.planches.join(','); };
-const cercleIA = notions => lecon(notions, questions[0]).replace('|sciences|', '|maths|');
+const cercleIA = notions => lecon(notions, question).replace('|sciences|', '|maths|');
 for (const notions of ['Le cercle ; le centre ; le rayon ; le diamètre ; la corde', 'cercle ; centre ; rayons ; diamètres ; cordes',
   'rayon : segment du centre au cercle ; diamètre : corde passant par le centre ; corde : segment joignant deux points du cercle']) {
   const enrichiIA = pilote.ajouterQuestionsIllustrees(cercleIA(notions), catalogue, '6e');
@@ -134,13 +134,13 @@ for (const notions of ['Le cercle ; le centre ; le rayon ; le diamètre ; la cor
 }
 assert.equal(planches(cercleIA('rayon ; diamètre ; corde').replace('|maths|', '|Géométrie|'), '6e'), 'cercle-rayon-corde');
 for (const m of ['Sciences et technologie', 'Sciences de la vie et de la Terre', 'Physique-chimie', 'SVT'])
-  assert.equal(planches(lecon(notionsGrok, questions[0]).replace('|sciences|', '|' + m + '|'), '6e'), 'cycle-naturel-eau,eau-changements-etat', m);
-assert.equal(planches(lecon('fusion', questions[0]).replace('|sciences|', '|Sciences économiques et sociales|'), '6e'), '');
+  assert.equal(planches(lecon(notionsGrok, question).replace('|sciences|', '|' + m + '|'), '6e'), 'cycle-naturel-eau,eau-changements-etat', m);
+assert.equal(planches(lecon('fusion', question).replace('|sciences|', '|Sciences économiques et sociales|'), '6e'), '');
 for (const m of ['Histoire-géographie', 'Histoire-Géo'])
-  assert.equal(planches(lecon('Afrique ; Asie ; océan Atlantique', questions[0]).replace('|sciences|', '|' + m + '|'), 'CM1'), 'continents-oceans', m);
+  assert.equal(planches(lecon('Afrique ; Asie ; océan Atlantique', question).replace('|sciences|', '|' + m + '|'), 'CM1'), 'continents-oceans', m);
 // « condensation » au sens du gaz vers le solide ne donne jamais l’étiquette « liquéfaction ».
 for (const notions of ['fusion ; solidification ; condensation (passage direct du gaz au solide)', 'fusion ; solidification ; condensation solide (givre)']) {
-  const gazSolide = pilote.ajouterQuestionsIllustrees(lecon(notions, questions[0]), catalogue, '6e');
+  const gazSolide = pilote.ajouterQuestionsIllustrees(lecon(notions, question), catalogue, '6e');
   assert.match(gazSolide, /\|fusion\|/);
   assert.doesNotMatch(gazSolide, /liquefaction|\|condensation[|=]/, notions);
 }
