@@ -194,5 +194,222 @@
         4
       ]
     ]
+  },
+  {
+    "id": "palier-de-fusion",
+    "titre": "La fusion d’un corps pur",
+    "matiere": "sciences",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "température",
+      "fusion",
+      "palier"
+    ],
+    "source": "palier-de-fusion.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "solide",
+        "état solide",
+        "Avant la fusion, la température augmente et la matière conserve sa forme.",
+        23.7,
+        62.27,
+        4
+      ],
+      [
+        "palier",
+        "palier de fusion",
+        "Les deux états coexistent et la température reste constante pendant le changement d’état.",
+        50.75,
+        46.36,
+        4
+      ],
+      [
+        "liquide",
+        "état liquide",
+        "Après la fusion complète, la température augmente de nouveau et la matière peut couler.",
+        79.35,
+        29.45,
+        4
+      ]
+    ]
+  },
+  {
+    "id": "montages-deux-lampes",
+    "titre": "Deux lampes et leurs branches",
+    "matiere": "sciences",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "série",
+      "dérivation",
+      "boucle"
+    ],
+    "source": "montages-deux-lampes.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "serie",
+        "lampes en série",
+        "Le courant traverse successivement les deux récepteurs dans une seule boucle.",
+        17.4,
+        49,
+        6
+      ],
+      [
+        "derivation",
+        "dérivation à deux branches fermées",
+        "Chaque lampe dispose de son propre trajet complet entre les bornes du générateur.",
+        43.5,
+        36,
+        4
+      ],
+      [
+        "branche-ouverte",
+        "dérivation avec une branche ouverte",
+        "L’interrupteur coupe le trajet du bas. Seule la lampe du haut reste alimentée.",
+        76.1,
+        36,
+        4
+      ]
+    ]
+  },
+  {
+    "id": "dipoles-en-symboles",
+    "titre": "Des objets aux symboles électriques",
+    "matiere": "sciences",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "dipôle",
+      "symbole",
+      "circuit"
+    ],
+    "source": "dipoles-en-symboles.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "lampe",
+        "lampe",
+        "Récepteur qui transforme une partie de l’énergie électrique en lumière.",
+        17.4,
+        70.8,
+        4,
+        [
+          [
+            17.4,
+            25.4,
+            5
+          ]
+        ]
+      ],
+      [
+        "interrupteur",
+        "interrupteur ouvert",
+        "Dispositif dont les contacts sont séparés, ce qui empêche le courant de passer.",
+        50,
+        69,
+        3.8,
+        [
+          [
+            50,
+            38,
+            3
+          ]
+        ]
+      ],
+      [
+        "pile",
+        "pile",
+        "Générateur dont la borne positive est représentée par le trait le plus long.",
+        82.6,
+        70.8,
+        4,
+        [
+          [
+            82.6,
+            30,
+            4
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "lumiere-et-ombre",
+    "titre": "Comment se forme une ombre ?",
+    "matiere": "sciences",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "propagation rectiligne",
+      "ombre propre",
+      "ombre portée"
+    ],
+    "source": "lumiere-et-ombre.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "source",
+        "source lumineuse",
+        "Point qui émet la lumière dans ce modèle.",
+        10,
+        50,
+        3.5
+      ],
+      [
+        "objet",
+        "objet opaque éclairé",
+        "Face de la boule qui reçoit directement les rayons lumineux.",
+        44.5,
+        50,
+        2.7
+      ],
+      [
+        "ombre-propre",
+        "ombre propre",
+        "Partie de la boule qui ne reçoit pas directement la lumière.",
+        53.5,
+        50,
+        4
+      ],
+      [
+        "ombre-portee",
+        "ombre portée",
+        "Zone sombre de l’écran où la boule empêche la lumière de parvenir.",
+        90,
+        50,
+        2.5
+      ]
+    ]
   }
 ]

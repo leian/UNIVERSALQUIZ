@@ -1,6 +1,6 @@
 # SUIVI.md — Lot 011 · 5e
 
-Phase 2 en cours. 4 faits, 52 à faire, 0 raté, 0 retiré. Prochain — 05, palier-de-fusion, paquet 02 sur 14.
+Phase 2 en cours. 8 faits, 48 à faire, 0 raté, 0 retiré. Prochain — 09, sources-et-diffusion, paquet 03 sur 14.
 
 [Programme du cycle 4, rentrée 2026](https://eduscol.education.gouv.fr/4362/enseigner-au-cycle-4) · [Mathématiques](https://eduscol.education.gouv.fr/5736/ressources-d-accompagnement-du-programme-de-mathematiques-au-cycle-4) · Catalogue v18, 138 entrées consultées, lot 010 inclus.
 
@@ -12,10 +12,10 @@ Phase 2 en cours. 4 faits, 52 à faire, 0 raté, 0 retiré. Prochain — 05, pal
 |02|balances-et-volumes|Même volume, masses différentes|sciences|["5e"]|masse, volume, équilibre|gauche-lourde, equilibre, droite-lourde|Lire l’inclinaison de trois balances|fait|Cubes de même taille|
 |03|volume-par-immersion|Le volume d’un galet|sciences|["5e"]|immersion, déplacement, volume|niveau-initial, galet, niveau-final|Observer la montée du liquide|fait|Éprouvettes identiques, galet entièrement immergé|
 |04|solution-saturee|Quand le sel ne se dissout plus|sciences|["5e"]|soluté, solvant, saturation|sel, eau, solution-saturee, exces|Repérer le solide restant au fond|fait|Après agitation et repos, température fixe|
-|05|palier-de-fusion|La fusion d’un corps pur|sciences|["5e"]|température, fusion, palier|solide, palier, liquide|Associer les trois portions de courbe aux états|à faire|Temps horizontal, température verticale, pression constante|
-|06|montages-deux-lampes|Deux lampes et leurs branches|sciences|["5e"]|série, dérivation, boucle|serie, derivation, branche-ouverte|Suivre les chemins du courant|à faire|Trois montages distincts, piles basse tension|
-|07|dipoles-en-symboles|Des objets aux symboles électriques|sciences|["5e"]|dipôle, symbole, circuit|lampe, interrupteur, pile|Relier les composants à leur représentation|à faire|Symboles normalisés sans lettres|
-|08|lumiere-et-ombre|Comment se forme une ombre ?|sciences|["5e"]|propagation rectiligne, ombre propre, ombre portée|source, objet, ombre-propre, ombre-portee|Séparer la face sombre de la silhouette sur écran|à faire|Source ponctuelle, cible objet sur face éclairée|
+|05|palier-de-fusion|La fusion d’un corps pur|sciences|["5e"]|température, fusion, palier|solide, palier, liquide|Associer les trois portions de courbe aux états|fait|Temps horizontal, température verticale, pression constante|
+|06|montages-deux-lampes|Deux lampes et leurs branches|sciences|["5e"]|série, dérivation, boucle|serie, derivation, branche-ouverte|Suivre les chemins du courant|fait|Deux circuits en dérivation. Préciser si les deux branches sont fermées ou si une est ouverte.|
+|07|dipoles-en-symboles|Des objets aux symboles électriques|sciences|["5e"]|dipôle, symbole, circuit|lampe, interrupteur, pile|Relier les composants à leur représentation|fait|Objet et symbole acceptés pour chaque réponse.|
+|08|lumiere-et-ombre|Comment se forme une ombre ?|sciences|["5e"]|propagation rectiligne, ombre propre, ombre portée|source, objet, ombre-propre, ombre-portee|Séparer la face sombre de la silhouette sur écran|fait|Source ponctuelle, cible objet sur face éclairée|
 |09|sources-et-diffusion|Voir un livre sous une lampe|sciences|["5e"]|source primaire, diffusion, vision|lampe, page, observateur|Suivre le trajet lumineux vers l’œil|à faire|Rayons orientés, aucune flèche numérotée|
 |10|corde-vibrante|Comment une guitare produit-elle un son ?|sciences|["5e"]|vibration, source sonore, propagation|corde, table, air|Relier la vibration au milieu de propagation|à faire|Gros plan et fronts d’onde schématiques|
 |11|branchies-poisson|Le trajet de l’eau chez le poisson|sciences|["5e"]|respiration, branchies, échanges|bouche, branchies, opercule|Suivre l’eau de l’entrée à la sortie|à faire|Opercule soulevé|
