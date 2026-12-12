@@ -480,5 +480,217 @@
         5
       ]
     ]
+  },
+  {
+    "id": "cycle-grenouille",
+    "titre": "Du têtard à la grenouille",
+    "matiere": "sciences",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "ponte",
+      "larve",
+      "métamorphose"
+    ],
+    "source": "cycle-grenouille.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "oeufs",
+        "œufs",
+        "Boules gélatineuses pondues dans l’eau, chacune contenant un embryon.",
+        24,
+        26,
+        8
+      ],
+      [
+        "tetard",
+        "têtard sans pattes",
+        "Larve aquatique qui nage en ondulant sa queue avant l’apparition des membres.",
+        62,
+        24,
+        4
+      ],
+      [
+        "tetard-a-pattes",
+        "têtard à pattes",
+        "Larve dont les membres arrière se sont développés alors que sa longue queue est encore visible.",
+        15,
+        68,
+        4.5
+      ],
+      [
+        "adulte",
+        "grenouille adulte",
+        "Amphibien sans queue qui se déplace en sautant ou en nageant.",
+        71,
+        67,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "sol-litiere",
+    "titre": "La vie sous les feuilles",
+    "matiere": "sciences",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "sol",
+      "litière",
+      "décomposition"
+    ],
+    "source": "sol-litiere.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "feuilles",
+        "feuilles mortes",
+        "Débris végétaux tombés des arbres qui forment une partie de la litière.",
+        18,
+        11,
+        3
+      ],
+      [
+        "cloporte",
+        "cloporte",
+        "Petit crustacé terrestre à carapace articulée qui mange des débris végétaux.",
+        21,
+        41,
+        5
+      ],
+      [
+        "lombric",
+        "lombric",
+        "Ver annelé qui creuse des galeries et mélange les matières du sol.",
+        77,
+        46,
+        3.5
+      ],
+      [
+        "filaments",
+        "filaments de champignon",
+        "Réseau de fins tubes appelé mycélium qui absorbe des nutriments dans le sol.",
+        48,
+        76,
+        7
+      ]
+    ]
+  },
+  {
+    "id": "terre-jour-nuit",
+    "titre": "La Terre éclairée",
+    "matiere": "sciences",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "rotation",
+      "jour",
+      "nuit"
+    ],
+    "source": "terre-jour-nuit.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "soleil",
+        "Soleil",
+        "Étoile dont la lumière éclaire une moitié de la Terre.",
+        9.5,
+        45,
+        5
+      ],
+      [
+        "jour",
+        "jour",
+        "Partie de la Terre qui reçoit directement la lumière de notre étoile.",
+        46,
+        50,
+        7
+      ],
+      [
+        "nuit",
+        "nuit",
+        "Partie de la Terre tournée à l’opposé de notre étoile et privée de son éclairage direct.",
+        74,
+        50,
+        7
+      ],
+      [
+        "limite",
+        "limite jour-nuit",
+        "Frontière entre la partie éclairée de la Terre et celle qui est dans l’ombre.",
+        59.5,
+        50,
+        2.5
+      ]
+    ]
+  },
+  {
+    "id": "seisme-en-ville",
+    "titre": "Les effets d’un séisme",
+    "matiere": "sciences",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "séisme",
+      "aléa",
+      "vulnérabilité"
+    ],
+    "source": "seisme-en-ville.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "sol-fissure",
+        "sol fissuré",
+        "Une fracture ouverte dans le terrain sépare deux blocs de terre.",
+        25,
+        74,
+        3.2
+      ],
+      [
+        "mur-effondre",
+        "mur effondré",
+        "Des pierres et des briques tombées au pied de la maison laissent une pièce à découvert.",
+        27,
+        30,
+        5
+      ],
+      [
+        "route-decalee",
+        "route décalée",
+        "Les deux tronçons de la chaussée ne sont plus alignés de part et d’autre de la rupture.",
+        77,
+        52,
+        3.5
+      ]
+    ]
   }
 ]

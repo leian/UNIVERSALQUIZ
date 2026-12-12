@@ -1,5 +1,5 @@
 # SUIVI.md — Lot 010
-Phase 2 en cours. Paquets 01 et 02 vérifiés. 8 faits, 36 à faire, 0 raté, 0 retiré. Prochain : 09, cycle-grenouille (09 à 12).
+Phase 2 en cours. Paquets 01 à 03 vérifiés. 12 faits, 32 à faire, 0 raté, 0 retiré. Prochain : 13, relief-volcanique (13 à 16).
 Programme [cycle 3, 2026-2027](https://eduscol.education.gouv.fr/4356/enseigner-au-cycle-3). Catalogue v17 vérifié.
 
 |n°|id|titre|matiere|classes|mots|zones|pourquoi c’est utile en image|statut|Réserves|
@@ -12,10 +12,10 @@ Programme [cycle 3, 2026-2027](https://eduscol.education.gouv.fr/4356/enseigner-
 |06|vitesse-billes|Trois billes en mouvement|sciences|["6e"]|vitesse, durée, distance|uniforme, accelere, ralenti|Comparer les écarts entre positions successives|fait|Lire de gauche à droite à intervalles de temps égaux|
 |07|attributs-animaux|Des caractères pour classer|sciences|["6e"]|classification, attribut, squelette externe|plumes, poils, antennes, coquille|Comparer quatre détails anatomiques|fait|Gros plans|
 |08|prairie-alimentaire|Qui mange qui dans la prairie ?|sciences|["6e"]|producteur, herbivore, prédateur|herbe, criquet, grenouille, couleuvre|Reconstituer la chaîne en touchant ses maillons|fait|Sans flèches|
-|09|cycle-grenouille|Du têtard à la grenouille|sciences|["6e"]|ponte, larve, métamorphose|oeufs, tetard, tetard-a-pattes, adulte|Repérer l’apparition des pattes et la perte de la queue|à faire|Même espèce|
-|10|sol-litiere|La vie sous les feuilles|sciences|["6e"]|sol, litière, décomposition|feuilles, cloporte, lombric, filaments|Découvrir les organismes cachés dans une coupe|à faire|Filaments de champignon agrandis|
-|11|terre-jour-nuit|La Terre éclairée|sciences|["6e"]|rotation, jour, nuit|soleil, jour, nuit, limite|Situer les deux hémisphères éclairé et sombre|à faire|Distances hors échelle|
-|12|seisme-en-ville|Les effets d’un séisme|sciences|["6e"]|séisme, aléa, vulnérabilité|sol-fissure, mur-effondre, route-decalee|Localiser trois dégâts sur un quartier|à faire|Séisme précisé en question|
+|09|cycle-grenouille|Du têtard à la grenouille|sciences|["6e"]|ponte, larve, métamorphose|oeufs, tetard, tetard-a-pattes, adulte|Repérer l’apparition des pattes et la perte de la queue|fait|Même espèce|
+|10|sol-litiere|La vie sous les feuilles|sciences|["6e"]|sol, litière, décomposition|feuilles, cloporte, lombric, filaments|Découvrir les organismes cachés dans une coupe|fait|Filaments de champignon agrandis|
+|11|terre-jour-nuit|La Terre éclairée|sciences|["6e"]|rotation, jour, nuit|soleil, jour, nuit, limite|Situer les deux hémisphères éclairé et sombre|fait|Tailles et distances hors échelle|
+|12|seisme-en-ville|Les effets d’un séisme|sciences|["6e"]|séisme, aléa, vulnérabilité|sol-fissure, mur-effondre, route-decalee|Localiser trois dégâts sur un quartier|fait|Séisme précisé en question|
 |13|relief-volcanique|Après une éruption|sciences|["6e"]|volcanisme, relief, lave|cone, coulee-solidifiee, lac-de-cratere|Lire les traces en surface|à faire|Vue aérienne sans coupe|
 |14|vallee-fluviale|Une rivière modèle la vallée|sciences|["6e"]|érosion, transport, dépôt|berge-creusee, banc-galets, meandre|Opposer les deux rives d’un virage|à faire|Deux virages distincts|
 |15|transmission-velo|Du pédalier à la roue|sciences|["6e"]|rotation, transmission, mouvement|pedale, plateau, chaine, pignon|Suivre les pièces en contact|à faire|Vue côté chaîne|
