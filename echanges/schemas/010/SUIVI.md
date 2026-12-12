@@ -1,5 +1,5 @@
 # SUIVI.md — Lot 010
-Phase 2 en cours. Paquets 01 à 05 vérifiés. 20 faits, 24 à faire, 0 raté, 0 retiré. Prochain : 21, triangles-cotes (21 à 24).
+Phase 2 en cours. Paquets 01 à 06 vérifiés. 24 faits, 20 à faire, 0 raté, 0 retiré. Prochain : 25, durees-cadrans (25 à 28).
 Programme [cycle 3, 2026-2027](https://eduscol.education.gouv.fr/4356/enseigner-au-cycle-3). Catalogue v17 vérifié.
 
 |n°|id|titre|matiere|classes|mots|zones|pourquoi c’est utile en image|statut|Réserves|
@@ -24,10 +24,10 @@ Programme [cycle 3, 2026-2027](https://eduscol.education.gouv.fr/4356/enseigner-
 |18|droite-en-dix|Entre zéro et un|maths|["6e"]|abscisse, graduation, dixième|deux-dixiemes, cinq-dixiemes, huit-dixiemes|Compter des intervalles réguliers|fait|Préciser que les deux grandes graduations valent 0 et 1|
 |19|fractions-collections|Des jetons en deux couleurs|maths|["6e"]|fraction, collection, proportion|tiers, moitie, deux-tiers|Comparer les parts bleues de trois lots de six|fait|Anneaux bleus, rayures jaunes. Les six jetons de chaque lot sont sélectionnables.|
 |20|droites-du-plan|Trois couples de droites|maths|["6e"]|parallèles, sécantes, perpendiculaires|paralleles, obliques, perpendiculaires|Repérer croisement et angle droit|fait|Obliques sécantes non perpendiculaires|
-|21|triangles-cotes|Classer par les côtés|maths|["6e"]|triangle, isocèle, équilatéral|equilateral, deux-egaux, tous-differents|Lire les marques d’égalité|à faire|Deux côtés égaux exactement|
-|22|solides-ronds|Les solides qui roulent|maths|["6e"]|boule, cône, cylindre|boule, cone, cylindre|Comparer bases et surfaces courbes|à faire|Solides pleins|
-|23|patrons-cube|Quels patrons donnent un cube ?|maths|["6e"]|cube, patron, pliage|croix, escalier, rectangle|Anticiper les superpositions au pliage|à faire|Vérifier chaque assemblage de six carrés|
-|24|aire-contour|Même aire, contours différents|maths|["6e"]|aire, périmètre, carreau|carre, rectangle, bande|Comparer trois assemblages de seize cases|à faire|Grilles de 4×4, 2×8 et 1×16|
+|21|triangles-cotes|Classer par les côtés|maths|["6e"]|triangle, isocèle, équilatéral|equilateral, deux-egaux, tous-differents|Lire les marques d’égalité|fait|Deux côtés égaux exactement|
+|22|solides-ronds|Les solides qui roulent|maths|["6e"]|boule, cône, cylindre|boule, cone, cylindre|Comparer bases et surfaces courbes|fait|Solides pleins|
+|23|patrons-cube|Quels patrons donnent un cube ?|maths|["6e"]|cube, patron, pliage|croix, escalier, rectangle|Anticiper les superpositions au pliage|fait|Pliage vérifié. Croix et escalier valides. En réponse unique, demander lequel ne forme pas un cube.|
+|24|aire-contour|Même aire, contours différents|maths|["6e"]|aire, périmètre, carreau|carre, rectangle, bande|Comparer trois assemblages de seize cases|fait|Grilles de 4×4, 2×8 et 1×16. Périmètres respectifs de 16, 20 et 34 unités.|
 |25|durees-cadrans|Le temps écoulé depuis midi|maths|["6e"]|durée, minute, heure|quart, demie, trois-quarts|Lire trois horloges sans chiffres|à faire|Déplacer aussi la petite aiguille|
 |26|angles-eventails|Comparer des ouvertures|maths|["6e"]|angle, mesure, sommet|trente, soixante, cent-vingt|Comparer trois éventails ouverts|à faire|Rayons identiques|
 |27|donnees-pictogrammes|Une enquête sur les trajets|maths|["6e"]|données, effectif, pictogramme|marche, velo, bus|Compter les réponses par rangée|à faire|Un symbole par élève|

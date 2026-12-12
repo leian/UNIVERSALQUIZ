@@ -1165,5 +1165,505 @@
         7
       ]
     ]
+  },
+  {
+    "id": "triangles-cotes",
+    "titre": "Classer par les côtés",
+    "matiere": "maths",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "triangle",
+      "isocèle",
+      "équilatéral"
+    ],
+    "source": "triangles-cotes.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "equilateral",
+        "triangle équilatéral",
+        "Ses trois côtés ont la même longueur.",
+        17.4,
+        58,
+        5
+      ],
+      [
+        "deux-egaux",
+        "triangle isocèle non équilatéral",
+        "Exactement deux de ses côtés ont la même longueur.",
+        50,
+        59,
+        4.5
+      ],
+      [
+        "tous-differents",
+        "triangle scalène",
+        "Ses trois côtés ont des longueurs différentes.",
+        80,
+        59,
+        4.5
+      ]
+    ]
+  },
+  {
+    "id": "solides-ronds",
+    "titre": "Les solides qui roulent",
+    "matiere": "maths",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "boule",
+      "cône",
+      "cylindre"
+    ],
+    "source": "solides-ronds.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "boule",
+        "boule",
+        "Solide plein dont tous les points de la surface sont à la même distance du centre.",
+        17.4,
+        51,
+        8
+      ],
+      [
+        "cone",
+        "cône",
+        "Solide à base circulaire dont la surface latérale se termine en pointe.",
+        50,
+        58,
+        6
+      ],
+      [
+        "cylindre",
+        "cylindre",
+        "Solide qui possède deux bases circulaires identiques et parallèles, reliées par une surface courbe.",
+        82.6,
+        51,
+        8
+      ]
+    ]
+  },
+  {
+    "id": "patrons-cube",
+    "titre": "Quels patrons donnent un cube ?",
+    "matiere": "maths",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "cube",
+      "patron",
+      "pliage"
+    ],
+    "source": "patrons-cube.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "croix",
+        "croix",
+        "Quatre carrés alignés et deux carrés latéraux forment les six faces du cube après pliage.",
+        17.4,
+        43.2,
+        2.6,
+        [
+          [
+            10.6,
+            43.2,
+            2.6
+          ],
+          [
+            24.2,
+            43.2,
+            2.6
+          ],
+          [
+            17.4,
+            29.6,
+            2.6
+          ],
+          [
+            17.4,
+            56.8,
+            2.6
+          ],
+          [
+            17.4,
+            70.4,
+            2.6
+          ]
+        ]
+      ],
+      [
+        "escalier",
+        "escalier",
+        "Trois paires de carrés décalées se replient sans superposition pour former le cube.",
+        46.6,
+        50,
+        2.6,
+        [
+          [
+            39.8,
+            36.4,
+            2.6
+          ],
+          [
+            46.6,
+            36.4,
+            2.6
+          ],
+          [
+            53.4,
+            50,
+            2.6
+          ],
+          [
+            53.4,
+            63.6,
+            2.6
+          ],
+          [
+            60.2,
+            63.6,
+            2.6
+          ]
+        ]
+      ],
+      [
+        "rectangle",
+        "rectangle de six carrés",
+        "Cet assemblage de deux rangées de trois cases ne peut pas se replier en cube.",
+        82.6,
+        43.2,
+        2.6,
+        [
+          [
+            75.8,
+            43.2,
+            2.6
+          ],
+          [
+            89.4,
+            43.2,
+            2.6
+          ],
+          [
+            75.8,
+            56.8,
+            2.6
+          ],
+          [
+            82.6,
+            56.8,
+            2.6
+          ],
+          [
+            89.4,
+            56.8,
+            2.6
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "aire-contour",
+    "titre": "Même aire, contours différents",
+    "matiere": "maths",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "aire",
+      "périmètre",
+      "carreau"
+    ],
+    "source": "aire-contour.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "carre",
+        "carré de seize carreaux",
+        "Quatre rangées de quatre cases donnent un périmètre de seize unités.",
+        16.2,
+        30.8,
+        2.6,
+        [
+          [
+            10.2,
+            18.8,
+            2.6
+          ],
+          [
+            10.2,
+            30.8,
+            2.6
+          ],
+          [
+            10.2,
+            42.8,
+            2.6
+          ],
+          [
+            10.2,
+            54.8,
+            2.6
+          ],
+          [
+            16.2,
+            18.8,
+            2.6
+          ],
+          [
+            16.2,
+            42.8,
+            2.6
+          ],
+          [
+            16.2,
+            54.8,
+            2.6
+          ],
+          [
+            22.2,
+            18.8,
+            2.6
+          ],
+          [
+            22.2,
+            30.8,
+            2.6
+          ],
+          [
+            22.2,
+            42.8,
+            2.6
+          ],
+          [
+            22.2,
+            54.8,
+            2.6
+          ],
+          [
+            28.2,
+            18.8,
+            2.6
+          ],
+          [
+            28.2,
+            30.8,
+            2.6
+          ],
+          [
+            28.2,
+            42.8,
+            2.6
+          ],
+          [
+            28.2,
+            54.8,
+            2.6
+          ]
+        ]
+      ],
+      [
+        "rectangle",
+        "rectangle de deux par huit",
+        "Deux rangées de huit cases donnent un périmètre de vingt unités.",
+        63.2,
+        30.8,
+        2.6,
+        [
+          [
+            45.2,
+            30.8,
+            2.6
+          ],
+          [
+            45.2,
+            42.8,
+            2.6
+          ],
+          [
+            51.2,
+            30.8,
+            2.6
+          ],
+          [
+            51.2,
+            42.8,
+            2.6
+          ],
+          [
+            57.2,
+            30.8,
+            2.6
+          ],
+          [
+            57.2,
+            42.8,
+            2.6
+          ],
+          [
+            63.2,
+            42.8,
+            2.6
+          ],
+          [
+            69.2,
+            30.8,
+            2.6
+          ],
+          [
+            69.2,
+            42.8,
+            2.6
+          ],
+          [
+            75.2,
+            30.8,
+            2.6
+          ],
+          [
+            75.2,
+            42.8,
+            2.6
+          ],
+          [
+            81.2,
+            30.8,
+            2.6
+          ],
+          [
+            81.2,
+            42.8,
+            2.6
+          ],
+          [
+            87.2,
+            30.8,
+            2.6
+          ],
+          [
+            87.2,
+            42.8,
+            2.6
+          ]
+        ]
+      ],
+      [
+        "bande",
+        "bande de seize carreaux",
+        "Une seule rangée de seize cases donne un périmètre de trente-quatre unités.",
+        47,
+        82.4,
+        2.6,
+        [
+          [
+            5,
+            82.4,
+            2.6
+          ],
+          [
+            11,
+            82.4,
+            2.6
+          ],
+          [
+            17,
+            82.4,
+            2.6
+          ],
+          [
+            23,
+            82.4,
+            2.6
+          ],
+          [
+            29,
+            82.4,
+            2.6
+          ],
+          [
+            35,
+            82.4,
+            2.6
+          ],
+          [
+            41,
+            82.4,
+            2.6
+          ],
+          [
+            53,
+            82.4,
+            2.6
+          ],
+          [
+            59,
+            82.4,
+            2.6
+          ],
+          [
+            65,
+            82.4,
+            2.6
+          ],
+          [
+            71,
+            82.4,
+            2.6
+          ],
+          [
+            77,
+            82.4,
+            2.6
+          ],
+          [
+            83,
+            82.4,
+            2.6
+          ],
+          [
+            89,
+            82.4,
+            2.6
+          ],
+          [
+            95,
+            82.4,
+            2.6
+          ]
+        ]
+      ]
+    ]
   }
 ]
