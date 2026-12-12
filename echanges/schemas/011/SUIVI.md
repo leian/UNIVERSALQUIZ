@@ -1,6 +1,6 @@
 # SUIVI.md — Lot 011 · 5e
 
-Phase 2 en cours. 8 faits, 48 à faire, 0 raté, 0 retiré. Prochain — 09, sources-et-diffusion, paquet 03 sur 14.
+Phase 2 en cours. 12 faits, 44 à faire, 0 raté, 0 retiré. Prochain — 13, racine-absorption, paquet 04 sur 14.
 
 [Programme du cycle 4, rentrée 2026](https://eduscol.education.gouv.fr/4362/enseigner-au-cycle-4) · [Mathématiques](https://eduscol.education.gouv.fr/5736/ressources-d-accompagnement-du-programme-de-mathematiques-au-cycle-4) · Catalogue v18, 138 entrées consultées, lot 010 inclus.
 
@@ -16,10 +16,10 @@ Phase 2 en cours. 8 faits, 48 à faire, 0 raté, 0 retiré. Prochain — 09, sou
 |06|montages-deux-lampes|Deux lampes et leurs branches|sciences|["5e"]|série, dérivation, boucle|serie, derivation, branche-ouverte|Suivre les chemins du courant|fait|Deux circuits en dérivation. Préciser si les deux branches sont fermées ou si une est ouverte.|
 |07|dipoles-en-symboles|Des objets aux symboles électriques|sciences|["5e"]|dipôle, symbole, circuit|lampe, interrupteur, pile|Relier les composants à leur représentation|fait|Objet et symbole acceptés pour chaque réponse.|
 |08|lumiere-et-ombre|Comment se forme une ombre ?|sciences|["5e"]|propagation rectiligne, ombre propre, ombre portée|source, objet, ombre-propre, ombre-portee|Séparer la face sombre de la silhouette sur écran|fait|Source ponctuelle, cible objet sur face éclairée|
-|09|sources-et-diffusion|Voir un livre sous une lampe|sciences|["5e"]|source primaire, diffusion, vision|lampe, page, observateur|Suivre le trajet lumineux vers l’œil|à faire|Rayons orientés, aucune flèche numérotée|
-|10|corde-vibrante|Comment une guitare produit-elle un son ?|sciences|["5e"]|vibration, source sonore, propagation|corde, table, air|Relier la vibration au milieu de propagation|à faire|Gros plan et fronts d’onde schématiques|
-|11|branchies-poisson|Le trajet de l’eau chez le poisson|sciences|["5e"]|respiration, branchies, échanges|bouche, branchies, opercule|Suivre l’eau de l’entrée à la sortie|à faire|Opercule soulevé|
-|12|respiration-insecte|L’air dans le corps du criquet|sciences|["5e"]|respiration, stigmate, trachée|stigmate, trachee, tracheoles, muscle|Suivre les ramifications jusqu’au muscle|à faire|Coupe agrandie|
+|09|sources-et-diffusion|Voir un livre sous une lampe|sciences|["5e"]|source primaire, diffusion, vision|lampe, page, observateur|Suivre le trajet lumineux vers l’œil|fait|Rayons orientés, aucune flèche numérotée|
+|10|corde-vibrante|Comment une guitare produit-elle un son ?|sciences|["5e"]|vibration, source sonore, propagation|corde, table, air|Relier la vibration au milieu de propagation|fait|Sélection de la corde dans le médaillon agrandi. Arcs bleus schématiques.|
+|11|branchies-poisson|Le trajet de l’eau chez le poisson|sciences|["5e"]|respiration, branchies, échanges|bouche, branchies, opercule|Suivre l’eau de l’entrée à la sortie|fait|Opercule soulevé|
+|12|respiration-insecte|L’air dans le corps du criquet|sciences|["5e"]|respiration, stigmate, trachée|stigmate, trachee, tracheoles, muscle|Suivre les ramifications jusqu’au muscle|fait|Coupe agrandie|
 |13|racine-absorption|La zone absorbante d’une racine|sciences|["5e"]|absorption, poil absorbant, eau|poils, sol, eau, vaisseau|Voir les contacts entre racine et sol|à faire|Coupe locale agrandie|
 |14|nutrition-feuille|Les échanges à la surface d’une feuille|sciences|["5e"]|stomate, échanges gazeux, photosynthèse|stomate, cellules, air, nervure|Repérer les ouvertures et les tissus|à faire|Ne pas faire deviner la nature des gaz|
 |15|interactions-du-verger|Trois relations dans un verger|sciences|["5e"]|pollinisation, prédation, parasitisme|abeille-fleur, coccinelle-puceron, tique-chevreuil|Comparer trois interactions visibles|à faire|Trois vignettes, grossissements différents|

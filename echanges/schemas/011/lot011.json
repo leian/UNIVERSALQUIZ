@@ -411,5 +411,201 @@
         2.5
       ]
     ]
+  },
+  {
+    "id": "sources-et-diffusion",
+    "titre": "Voir un livre sous une lampe",
+    "matiere": "sciences",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "source primaire",
+      "diffusion",
+      "vision"
+    ],
+    "source": "sources-et-diffusion.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "lampe",
+        "lampe",
+        "Source primaire qui produit la lumière reçue par le livre.",
+        22,
+        25,
+        5
+      ],
+      [
+        "page",
+        "page",
+        "Surface éclairée qui diffuse une partie de la lumière vers les yeux du lecteur.",
+        64,
+        88,
+        3
+      ],
+      [
+        "observateur",
+        "observateur",
+        "Personne dont l’œil reçoit la lumière diffusée par le livre.",
+        87,
+        36,
+        5
+      ]
+    ]
+  },
+  {
+    "id": "corde-vibrante",
+    "titre": "Comment une guitare produit-elle un son ?",
+    "matiere": "sciences",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "vibration",
+      "source sonore",
+      "propagation"
+    ],
+    "source": "corde-vibrante.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "corde",
+        "corde vibrante",
+        "Fil tendu qui oscille après avoir été pincé et transmet ses vibrations au chevalet.",
+        15,
+        22,
+        2.5
+      ],
+      [
+        "table",
+        "table d’harmonie",
+        "Plaque de bois qui vibre sous l’action du chevalet et met le milieu environnant en mouvement.",
+        46,
+        35,
+        5
+      ],
+      [
+        "air",
+        "air",
+        "Milieu gazeux dans lequel se propage le son, représenté ici par des arcs bleus.",
+        89,
+        61,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "branchies-poisson",
+    "titre": "Le trajet de l’eau chez le poisson",
+    "matiere": "sciences",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "respiration",
+      "branchies",
+      "échanges"
+    ],
+    "source": "branchies-poisson.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "bouche",
+        "bouche",
+        "Ouverture par laquelle l’eau entre avant de passer sur les organes respiratoires.",
+        21,
+        51,
+        4
+      ],
+      [
+        "branchies",
+        "branchies",
+        "Organes rouges où le sang capte du dioxygène et rejette du dioxyde de carbone dans l’eau.",
+        61,
+        50,
+        7
+      ],
+      [
+        "opercule",
+        "opercule",
+        "Plaque mobile qui protège les organes respiratoires et sous laquelle l’eau ressort.",
+        82,
+        40,
+        5
+      ]
+    ]
+  },
+  {
+    "id": "respiration-insecte",
+    "titre": "L’air dans le corps du criquet",
+    "matiere": "sciences",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "respiration",
+      "stigmate",
+      "trachée"
+    ],
+    "source": "respiration-insecte.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "stigmate",
+        "stigmate",
+        "Orifice situé à la surface du corps par lequel l’air entre et sort.",
+        11.7,
+        60,
+        2.5
+      ],
+      [
+        "trachee",
+        "trachée",
+        "Tube renforcé par des épaississements en spirale qui conduit l’air dans le corps.",
+        34,
+        58,
+        5.5
+      ],
+      [
+        "tracheoles",
+        "trachéoles",
+        "Fines ramifications terminales qui acheminent le dioxygène au voisinage des cellules.",
+        83,
+        35,
+        4
+      ],
+      [
+        "muscle",
+        "muscle",
+        "Ensemble de fibres qui consomment du dioxygène pour fournir un effort.",
+        94,
+        82,
+        4
+      ]
+    ]
   }
 ]
