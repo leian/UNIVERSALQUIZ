@@ -64,7 +64,7 @@ async function jouerFormes(page, faireUneErreur = false) {
     await quiz.locator('.opt-btn').filter({ has: quiz.getByText(choix, { exact: true }) }).click();
     await expect(quiz.locator('.explanation')).toContainText(correction);
     await expect(quiz.locator('.opt-btn.correct')).toContainText(reponse);
-    await expect(quiz.locator('.score-badge')).toContainText(`${numero + 1 - Number(faireUneErreur)} pts`);
+    await expect(quiz.locator('.score-badge')).toContainText(new RegExp(`^\\s*${numero + 1 - Number(faireUneErreur)} pts?$`));
     await quiz.locator('.next-btn').click();
   }
   await expect(quiz.locator('.result-score')).toHaveText(faireUneErreur ? '4/5' : '5/5');
@@ -253,7 +253,7 @@ test('SQ-JEU-002 · saisie vide, casse, espaces, variante, erreur et suivi filtr
   const champ = quiz.locator('#ans-input');
   await quiz.getByRole('button', { name: /Valider/ }).click();
   await expect(champ).toBeEnabled();
-  await expect(quiz.locator('.score-badge')).toContainText('0 pts');
+  await expect(quiz.locator('.score-badge')).toContainText('0 pt');
   await expect(quiz.locator('.explanation')).toHaveCount(0);
 
   const posees = new Set();
@@ -394,7 +394,7 @@ test('Annuler la sortie conserve la réponse, quitter abandonne la partie sans r
   await dialogue.getByRole('button', { name: 'Continuer', exact: true }).click();
   await expect(dialogue).toBeHidden();
   await expect(quiz.locator('.counter')).toHaveText('Question 2 / 5');
-  await expect(quiz.locator('.score-badge')).toContainText('1 pts');
+  await expect(quiz.locator('.score-badge')).toContainText('1 pt');
 
   await quitter.click();
   await dialogue.getByRole('button', { name: 'Quitter', exact: true }).click();

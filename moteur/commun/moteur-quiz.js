@@ -2041,7 +2041,7 @@
     }
     const nextLabel = cur + 1 >= shuffled.length ? 'Voir le résultat ›' : duel ? `Au tour de ${esc(duel.noms[joueur(cur + 1)])} ›` : 'Question suivante ›';
     const points = duel ? `<span class="score-badge duel"><span class="j0">${esc(duel.noms[0])} ${scoreDe(0)}</span><span class="j1">${esc(duel.noms[1])} ${scoreDe(1)}</span></span>`
-      : `<span class="score-badge">${ic('etoile', 'fill:#e8a83a;stroke:#e8a83a')} ${score()} pts</span>`;
+      : `<span class="score-badge">${ic('etoile', 'fill:#e8a83a;stroke:#e8a83a')} ${score()} ${score() > 1 ? 'pts' : 'pt'}</span>`;
 
     appli().innerHTML = `
       <div class="barre-quiz">
@@ -2053,7 +2053,7 @@
       <div class="streak-bar">${dots}</div>
       <div class="question-card">
         ${duel ? `<div class="duel-tour j${joueur(cur)}">${ic('duo')} À toi, ${esc(duel.noms[joueur(cur)])} !</div>` : ''}
-        <span class="cat-tag">${C.icones && C.icones[q.cat] ? emojiImg(C.icones[q.cat]) + ' ' : ''}${H(q.cat || '')}</span>${q._rattrapage ? '<span class="cat-tag rattrapage">🔁 On réessaie</span>' : ''}
+        ${q.cat && q.cat !== 'Questions' ? `<span class="cat-tag">${C.icones && C.icones[q.cat] ? emojiImg(C.icones[q.cat]) + ' ' : ''}${H(q.cat)}</span>` : ''}${q._rattrapage ? '<span class="cat-tag rattrapage">🔁 On réessaie</span>' : ''}
         ${!answered && q.svg && niveauPartie() === 'costaud' && (q.type === 'qcm' || q.type === 'input')
           ? (q._cache ? `<button type="button" class="hint-btn" onclick="MoteurQuiz.schema(true)">👀 Revoir le schéma</button>` : visuel(q) + `<button type="button" class="hint-btn" onclick="MoteurQuiz.schema(false)">🙈 J’ai bien regardé, cacher le schéma</button>`)
           : visuel(q)}
