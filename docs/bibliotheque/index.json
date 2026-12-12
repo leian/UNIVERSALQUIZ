@@ -2,17 +2,6 @@
   "version": 1,
   "quiz": [
     {
-      "id": "maths-claude-premieres-notions-de-geometrie",
-      "titre": "CLAUDE Premieres notions de geometrie",
-      "matiere": "maths",
-      "classes": [
-        "6e"
-      ],
-      "nb": 20,
-      "ajoute": "2026-12-05",
-      "v": 2
-    },
-    {
       "id": "maths-claude-position-de-deux-droites",
       "titre": "CLAUDE Position de deux droites",
       "matiere": "maths",
@@ -61,5 +50,23 @@
       "ajoute": "2026-11-15"
     }
   ],
-  "retires": []
+  "retires": [
+    {
+      "id": "maths-claude-premieres-notions-de-geometrie",
+      "titre": "CLAUDE Premieres notions de geometrie",
+      "date": "2026-12-12",
+      "raison": "",
+      "entree": {
+        "id": "maths-claude-premieres-notions-de-geometrie",
+        "titre": "CLAUDE Premieres notions de geometrie",
+        "matiere": "maths",
+        "classes": [
+          "6e"
+        ],
+        "nb": 20,
+        "ajoute": "2026-12-05",
+        "v": 2
+      }
+    }
+  ]
 }
