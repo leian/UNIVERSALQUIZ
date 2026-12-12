@@ -692,5 +692,209 @@
         3.5
       ]
     ]
+  },
+  {
+    "id": "relief-volcanique",
+    "titre": "Après une éruption",
+    "matiere": "sciences",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "volcanisme",
+      "relief",
+      "lave"
+    ],
+    "source": "relief-volcanique.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "cone",
+        "cône volcanique",
+        "Relief formé par l’accumulation de matériaux projetés autour d’une ouverture éruptive.",
+        28,
+        22,
+        5
+      ],
+      [
+        "coulee-solidifiee",
+        "coulée de lave solidifiée",
+        "Langue de roche formée par le refroidissement de matière en fusion sur une pente.",
+        67,
+        75,
+        5
+      ],
+      [
+        "lac-de-cratere",
+        "lac de cratère",
+        "Étendue d’eau qui occupe une dépression circulaire d’origine volcanique.",
+        80,
+        33,
+        3.5
+      ]
+    ]
+  },
+  {
+    "id": "vallee-fluviale",
+    "titre": "Une rivière modèle la vallée",
+    "matiere": "sciences",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "érosion",
+      "transport",
+      "dépôt"
+    ],
+    "source": "vallee-fluviale.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "berge-creusee",
+        "berge creusée",
+        "Rive extérieure du virage où le courant arrache des matériaux.",
+        84,
+        51,
+        4
+      ],
+      [
+        "banc-galets",
+        "banc de galets",
+        "Accumulation de cailloux arrondis déposés à l’intérieur du virage.",
+        41,
+        54,
+        4
+      ],
+      [
+        "meandre",
+        "méandre",
+        "Grande boucle dessinée par un cours d’eau dans une vallée.",
+        22,
+        25.5,
+        2.8
+      ]
+    ]
+  },
+  {
+    "id": "transmission-velo",
+    "titre": "Du pédalier à la roue",
+    "matiere": "sciences",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "rotation",
+      "transmission",
+      "mouvement"
+    ],
+    "source": "transmission-velo.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "pedale",
+        "pédale",
+        "Pièce sur laquelle le cycliste appuie avec le pied pour faire tourner la manivelle.",
+        86,
+        87,
+        2.5
+      ],
+      [
+        "plateau",
+        "plateau",
+        "Grande roue dentée entraînée par les manivelles.",
+        56.5,
+        35.8,
+        2.5
+      ],
+      [
+        "chaine",
+        "chaîne",
+        "Suite de maillons articulés qui transmet le mouvement entre les deux roues dentées.",
+        18.2,
+        83,
+        3
+      ],
+      [
+        "pignon",
+        "pignon",
+        "Petite roue dentée située sur le moyeu de la roue arrière.",
+        10.8,
+        40,
+        4
+      ]
+    ]
+  },
+  {
+    "id": "materiaux-cartable",
+    "titre": "Les matériaux des fournitures",
+    "matiere": "sciences",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "matière",
+      "matériau",
+      "usage"
+    ],
+    "source": "materiaux-cartable.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "bois",
+        "bois",
+        "Matière issue du tronc des arbres qui entoure ici la mine du crayon.",
+        39,
+        17,
+        4
+      ],
+      [
+        "metal",
+        "métal",
+        "Matériau conducteur et résistant dont sont faits le corps et la lame de ce taille-crayon.",
+        84,
+        26,
+        4
+      ],
+      [
+        "caoutchouc",
+        "caoutchouc",
+        "Matière élastique utilisée ici pour fabriquer une gomme.",
+        24,
+        69,
+        6
+      ],
+      [
+        "papier",
+        "papier",
+        "Matériau obtenu en assemblant des fibres de cellulose en feuilles minces.",
+        71,
+        69,
+        7
+      ]
+    ]
   }
 ]

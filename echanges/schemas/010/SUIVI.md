@@ -1,5 +1,5 @@
 # SUIVI.md — Lot 010
-Phase 2 en cours. Paquets 01 à 03 vérifiés. 12 faits, 32 à faire, 0 raté, 0 retiré. Prochain : 13, relief-volcanique (13 à 16).
+Phase 2 en cours. Paquets 01 à 04 vérifiés. 16 faits, 28 à faire, 0 raté, 0 retiré. Prochain : 17, decimaux-plaques (17 à 20).
 Programme [cycle 3, 2026-2027](https://eduscol.education.gouv.fr/4356/enseigner-au-cycle-3). Catalogue v17 vérifié.
 
 |n°|id|titre|matiere|classes|mots|zones|pourquoi c’est utile en image|statut|Réserves|
@@ -16,10 +16,10 @@ Programme [cycle 3, 2026-2027](https://eduscol.education.gouv.fr/4356/enseigner-
 |10|sol-litiere|La vie sous les feuilles|sciences|["6e"]|sol, litière, décomposition|feuilles, cloporte, lombric, filaments|Découvrir les organismes cachés dans une coupe|fait|Filaments de champignon agrandis|
 |11|terre-jour-nuit|La Terre éclairée|sciences|["6e"]|rotation, jour, nuit|soleil, jour, nuit, limite|Situer les deux hémisphères éclairé et sombre|fait|Tailles et distances hors échelle|
 |12|seisme-en-ville|Les effets d’un séisme|sciences|["6e"]|séisme, aléa, vulnérabilité|sol-fissure, mur-effondre, route-decalee|Localiser trois dégâts sur un quartier|fait|Séisme précisé en question|
-|13|relief-volcanique|Après une éruption|sciences|["6e"]|volcanisme, relief, lave|cone, coulee-solidifiee, lac-de-cratere|Lire les traces en surface|à faire|Vue aérienne sans coupe|
-|14|vallee-fluviale|Une rivière modèle la vallée|sciences|["6e"]|érosion, transport, dépôt|berge-creusee, banc-galets, meandre|Opposer les deux rives d’un virage|à faire|Deux virages distincts|
-|15|transmission-velo|Du pédalier à la roue|sciences|["6e"]|rotation, transmission, mouvement|pedale, plateau, chaine, pignon|Suivre les pièces en contact|à faire|Vue côté chaîne|
-|16|materiaux-cartable|Les matériaux des fournitures|sciences|["6e"]|matière, matériau, usage|bois, metal, caoutchouc, papier|Relier texture et fonction|à faire|Objets sans inscriptions|
+|13|relief-volcanique|Après une éruption|sciences|["6e"]|volcanisme, relief, lave|cone, coulee-solidifiee, lac-de-cratere|Lire les traces en surface|fait|Vue aérienne sans coupe|
+|14|vallee-fluviale|Une rivière modèle la vallée|sciences|["6e"]|érosion, transport, dépôt|berge-creusee, banc-galets, meandre|Opposer les deux rives d’un virage|fait|Deux virages distincts|
+|15|transmission-velo|Du pédalier à la roue|sciences|["6e"]|rotation, transmission, mouvement|pedale, plateau, chaine, pignon|Suivre les pièces en contact|fait|Vue côté chaîne, zone sur le gros plan des maillons|
+|16|materiaux-cartable|Les matériaux des fournitures|sciences|["6e"]|matière, matériau, usage|bois, metal, caoutchouc, papier|Relier texture et fonction|fait|Objets sans inscriptions|
 |17|decimaux-plaques|L’unité découpée|maths|["6e"]|unité, dixième, centième|plaque, bande, carreau|Comparer trois surfaces emboîtables|à faire|Même échelle, unité fixée|
 |18|droite-en-dix|Entre zéro et un|maths|["6e"]|abscisse, graduation, dixième|deux-dixiemes, cinq-dixiemes, huit-dixiemes|Compter des intervalles réguliers|à faire|Bornes données oralement ou en question|
 |19|fractions-collections|Des jetons en deux couleurs|maths|["6e"]|fraction, collection, proportion|tiers, moitie, deux-tiers|Comparer les parts bleues de trois lots de six|à faire|Motifs pour distinguer les couleurs|
