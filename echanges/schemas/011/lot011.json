@@ -1023,5 +1023,236 @@
         3
       ]
     ]
+  },
+  {
+    "id": "arrosage-automatique",
+    "titre": "Un pot qui s’arrose seul",
+    "matiere": "sciences",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "capteur",
+      "traitement",
+      "actionneur"
+    ],
+    "source": "arrosage-automatique.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "sonde",
+        "sonde d’humidité",
+        "Ses deux tiges plongées dans la terre permettent de savoir si le substrat est sec.",
+        19.6,
+        68.6,
+        2.5
+      ],
+      [
+        "carte",
+        "carte de commande",
+        "Elle traite la mesure reçue et décide de déclencher ou de couper l’arrosage.",
+        46,
+        84,
+        5
+      ],
+      [
+        "pompe",
+        "pompe",
+        "Elle met l’eau en mouvement depuis le réservoir vers le pot.",
+        81,
+        83,
+        4.5
+      ],
+      [
+        "tuyau",
+        "tuyau",
+        "Conduit souple qui transporte l’eau jusqu’au pied de la plante.",
+        49.5,
+        45.4,
+        3
+      ]
+    ]
+  },
+  {
+    "id": "robot-suiveur",
+    "titre": "Comment un robot suit-il une ligne ?",
+    "matiere": "sciences",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "capteur",
+      "information",
+      "commande"
+    ],
+    "source": "robot-suiveur.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "piste",
+        "piste",
+        "Bande sombre tracée sur un fond clair que le robot doit suivre.",
+        92.2,
+        66,
+        2.5
+      ],
+      [
+        "capteurs",
+        "capteurs optiques",
+        "Ils détectent le contraste entre la bande sombre et le fond clair.",
+        32.4,
+        86,
+        2.5,
+        [
+          [
+            23.4,
+            86,
+            2.5
+          ],
+          [
+            41.4,
+            86,
+            2.5
+          ]
+        ]
+      ],
+      [
+        "carte",
+        "carte de commande",
+        "Elle compare les signaux reçus pour ajuster la vitesse des moteurs.",
+        32.5,
+        47,
+        7
+      ],
+      [
+        "roues",
+        "roues motrices",
+        "Elles entraînent le robot et le font tourner lorsque leurs vitesses diffèrent.",
+        7.6,
+        46,
+        3.8,
+        [
+          [
+            56.8,
+            46,
+            3.8
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "altitudes-relatives",
+    "titre": "Au-dessus et au-dessous de la mer",
+    "matiere": "maths",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "nombre relatif",
+      "zéro",
+      "opposé"
+    ],
+    "source": "altitudes-relatives.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "sommet",
+        "sommet",
+        "Le point le plus haut du relief est situé cinq graduations au-dessus du niveau de référence.",
+        31.3,
+        14.286,
+        2.5
+      ],
+      [
+        "surface",
+        "surface de la mer",
+        "Cette ligne sépare les altitudes positives des altitudes négatives et correspond à zéro.",
+        71,
+        50,
+        3
+      ],
+      [
+        "plongeur",
+        "plongeur",
+        "Son repère en pointillés se trouve cinq graduations sous le niveau de référence.",
+        76,
+        85.714,
+        2.5
+      ]
+    ]
+  },
+  {
+    "id": "repere-du-plan",
+    "titre": "Se déplacer dans un repère",
+    "matiere": "maths",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "abscisse",
+      "ordonnée",
+      "origine"
+    ],
+    "source": "repere-du-plan.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "origine",
+        "origine O",
+        "Intersection des deux axes, de coordonnées (0 ; 0).",
+        50,
+        50,
+        2.5
+      ],
+      [
+        "point-a",
+        "point A",
+        "Quatre unités à gauche de l’origine et deux vers le haut.",
+        22,
+        30,
+        2.5
+      ],
+      [
+        "point-b",
+        "point B",
+        "Trois unités à droite de l’origine et trois vers le haut.",
+        71,
+        20,
+        2.5
+      ],
+      [
+        "point-c",
+        "point C",
+        "Deux unités à gauche de l’origine et trois vers le bas.",
+        36,
+        80,
+        2.5
+      ]
+    ]
   }
 ]

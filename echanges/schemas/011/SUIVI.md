@@ -1,6 +1,6 @@
 # SUIVI.md — Lot 011 · 5e
 
-Phase 2 en cours. 20 faits, 36 à faire, 0 raté, 0 retiré. Prochain — 21, arrosage-automatique, paquet 06 sur 14.
+Phase 2 en cours. 24 faits, 32 à faire, 0 raté, 0 retiré. Prochain — 25, fractions-equivalentes, paquet 07 sur 14.
 
 [Programme du cycle 4, rentrée 2026](https://eduscol.education.gouv.fr/4362/enseigner-au-cycle-4) · [Mathématiques](https://eduscol.education.gouv.fr/5736/ressources-d-accompagnement-du-programme-de-mathematiques-au-cycle-4) · Catalogue v18, 138 entrées consultées, lot 010 inclus.
 
@@ -28,10 +28,10 @@ Phase 2 en cours. 20 faits, 36 à faire, 0 raté, 0 retiré. Prochain — 21, ar
 |18|station-meteo|Que mesure une station météo ?|sciences|["5e"]|précipitations, vent, température|pluviometre, anemometre, girouette, abri|Associer forme et grandeur mesurée|fait|Distinguer abri et thermomètre|
 |19|climat-et-altitude|La végétation selon l’altitude|sciences|["5e"]|climat, altitude, étagement|feuillus, coniferes, pelouse, roche|Lire les étages sur un versant|fait|Exemple alpin, même exposition|
 |20|muscle-en-effort|Le muscle et son approvisionnement|sciences|["5e"]|effort, muscle, circulation|muscle, artere, capillaires, veine|Suivre les vaisseaux autour des fibres|fait|Flux de gauche à droite. Rouge et bleu conventionnels.|
-|21|arrosage-automatique|Un pot qui s’arrose seul|sciences|["5e"]|capteur, traitement, actionneur|sonde, carte, pompe, tuyau|Relier mesure et apport d’eau|à faire|Connexions simplifiées|
-|22|robot-suiveur|Comment un robot suit-il une ligne ?|sciences|["5e"]|capteur, information, commande|piste, capteurs, carte, roues|Voir ce que détecte le robot|à faire|Vue de dessous et carte visible|
-|23|altitudes-relatives|Au-dessus et au-dessous de la mer|maths|["5e"]|nombre relatif, zéro, opposé|sommet, surface, plongeur|Comparer des positions de part et d’autre du zéro|à faire|Écarts opposés sur graduation verticale|
-|24|repere-du-plan|Se déplacer dans un repère|maths|["5e"]|abscisse, ordonnée, origine|origine, point-a, point-b, point-c|Combiner deux déplacements signés|à faire|Axes orientés, pas unitaire donné|
+|21|arrosage-automatique|Un pot qui s’arrose seul|sciences|["5e"]|capteur, traitement, actionneur|sonde, carte, pompe, tuyau|Relier mesure et apport d’eau|fait|Connexions simplifiées, tuyau ciblé dans le médaillon|
+|22|robot-suiveur|Comment un robot suit-il une ligne ?|sciences|["5e"]|capteur, information, commande|piste, capteurs, carte, roues|Voir ce que détecte le robot|fait|Vue de dessous, trois capteurs et deux roues sélectionnables|
+|23|altitudes-relatives|Au-dessus et au-dessous de la mer|maths|["5e"]|nombre relatif, zéro, opposé|sommet, surface, plongeur|Comparer des positions de part et d’autre du zéro|fait|Sommet à +5 et plongeur à −5 graduations, zéro à la surface|
+|24|repere-du-plan|Se déplacer dans un repère|maths|["5e"]|abscisse, ordonnée, origine|origine, point-a, point-b, point-c|Combiner deux déplacements signés|fait|Un carreau par unité. A (−4 ; 2), B (3 ; 3), C (−2 ; −3).|
 |25|fractions-equivalentes|Des bandes de même longueur|maths|["5e"]|fraction, égalité, partage|deux-tiers, quatre-sixiemes, trois-quarts|Aligner les extrémités des parties coloriées|à faire|Deux réponses égales, préciser le découpage|
 |26|recette-proportionnelle|Retrouver le bon dosage|maths|["5e"]|rapport, proportionnalité, double|modele, double, erreur|Comparer les quantités de deux ingrédients|à faire|Unités identiques, ingrédients distincts|
 |27|demi-tour-figure|Un demi-tour autour d’un point|maths|["5e"]|symétrie centrale, centre, image|original, centre, image, intrus|Distinguer demi-tour et simple déplacement|à faire|Motif asymétrique|
