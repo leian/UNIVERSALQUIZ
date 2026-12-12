@@ -896,5 +896,274 @@
         7
       ]
     ]
+  },
+  {
+    "id": "decimaux-plaques",
+    "titre": "L’unité découpée",
+    "matiere": "maths",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "unité",
+      "dixième",
+      "centième"
+    ],
+    "source": "decimaux-plaques.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "plaque",
+        "unité",
+        "Grande plaque composée de dix rangées de dix carreaux identiques.",
+        35.8,
+        49,
+        8
+      ],
+      [
+        "bande",
+        "dixième",
+        "Bande de dix carreaux. Il en faut dix pour recouvrir la plaque entière.",
+        78.4,
+        49,
+        2.7
+      ],
+      [
+        "carreau",
+        "centième",
+        "Petit carreau isolé. Il en faut cent pour recouvrir la plaque entière.",
+        92.4,
+        49.32,
+        2.6
+      ]
+    ]
+  },
+  {
+    "id": "droite-en-dix",
+    "titre": "Entre zéro et un",
+    "matiere": "maths",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "abscisse",
+      "graduation",
+      "dixième"
+    ],
+    "source": "droite-en-dix.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "deux-dixiemes",
+        "deux dixièmes",
+        "Deux intervalles après zéro quand le segment de zéro à un est divisé en dix parts égales.",
+        24.8,
+        50,
+        2.5
+      ],
+      [
+        "cinq-dixiemes",
+        "cinq dixièmes",
+        "Point situé exactement à mi-chemin entre zéro et un.",
+        50,
+        50,
+        2.5
+      ],
+      [
+        "huit-dixiemes",
+        "huit dixièmes",
+        "Point situé deux graduations avant un sur cette droite partagée en dix intervalles égaux.",
+        75.2,
+        50,
+        2.5
+      ]
+    ]
+  },
+  {
+    "id": "fractions-collections",
+    "titre": "Des jetons en deux couleurs",
+    "matiere": "maths",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "fraction",
+      "collection",
+      "proportion"
+    ],
+    "source": "fractions-collections.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "tiers",
+        "un tiers",
+        "Deux jetons sur les six portent un anneau. Cela représente une part sur trois.",
+        10.8,
+        48.7,
+        4.6,
+        [
+          [
+            10.8,
+            24.44,
+            4.6
+          ],
+          [
+            23.9,
+            24.44,
+            4.6
+          ],
+          [
+            23.9,
+            48.7,
+            4.6
+          ],
+          [
+            10.8,
+            72.96,
+            4.6
+          ],
+          [
+            23.9,
+            72.96,
+            4.6
+          ]
+        ]
+      ],
+      [
+        "moitie",
+        "une moitié",
+        "Trois jetons sur les six portent un anneau. Les deux groupes ont le même effectif.",
+        43.4,
+        48.7,
+        4.6,
+        [
+          [
+            43.4,
+            24.44,
+            4.6
+          ],
+          [
+            56.5,
+            24.44,
+            4.6
+          ],
+          [
+            56.5,
+            48.7,
+            4.6
+          ],
+          [
+            43.4,
+            72.96,
+            4.6
+          ],
+          [
+            56.5,
+            72.96,
+            4.6
+          ]
+        ]
+      ],
+      [
+        "deux-tiers",
+        "deux tiers",
+        "Quatre jetons sur les six portent un anneau. Cela représente deux parts sur trois.",
+        76,
+        48.7,
+        4.6,
+        [
+          [
+            76,
+            24.44,
+            4.6
+          ],
+          [
+            89.1,
+            24.44,
+            4.6
+          ],
+          [
+            89.1,
+            48.7,
+            4.6
+          ],
+          [
+            76,
+            72.96,
+            4.6
+          ],
+          [
+            89.1,
+            72.96,
+            4.6
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "droites-du-plan",
+    "titre": "Trois couples de droites",
+    "matiere": "maths",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "parallèles",
+      "sécantes",
+      "perpendiculaires"
+    ],
+    "source": "droites-du-plan.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "paralleles",
+        "droites parallèles",
+        "Elles gardent le même écart et ne se rencontrent jamais, même prolongées.",
+        17.4,
+        50,
+        8
+      ],
+      [
+        "obliques",
+        "droites sécantes non perpendiculaires",
+        "Elles se coupent en un point sans former d’angle droit.",
+        50,
+        50,
+        7
+      ],
+      [
+        "perpendiculaires",
+        "droites perpendiculaires",
+        "Elles se coupent en formant quatre angles droits.",
+        82.6,
+        50,
+        7
+      ]
+    ]
   }
 ]
