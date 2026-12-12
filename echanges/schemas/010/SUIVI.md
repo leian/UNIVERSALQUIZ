@@ -1,0 +1,52 @@
+# SUIVI.md — Lot 010
+Phase 1 terminée. Validation de Yan attendue. 44 propositions, 0 image. Prochaine ligne après validation : 01 (paquet 01 à 04).
+Programme [cycle 3, 2026-2027](https://eduscol.education.gouv.fr/4356/enseigner-au-cycle-3). Catalogue v17 vérifié.
+
+|n°|id|titre|matiere|classes|mots|zones|pourquoi c’est utile en image|statut|Réserves|
+|---|---|---|---|---|---|---|---|---|---|
+|01|etats-dans-un-flacon|Trois états de la matière|sciences|["6e"]|état, volume, forme|glacon, eau, bulle|Comparer les contours dans l’eau|à faire|Bulle d’air|
+|02|melanges-au-repos|Trois mélanges au repos|sciences|["6e"]|mélange, miscibilité, dépôt|eau-huile, eau-sable, eau-sel|Distinguer couches, dépôt et liquide limpide|à faire|Préciser les ingrédients en question|
+|03|filtration-du-sable|Filtrer une eau sableuse|sciences|["6e"]|filtration, résidu, filtrat|filtre, residu, filtrat, entonnoir|Suivre ce qui traverse le papier|à faire|Papier replié bien visible|
+|04|sources-energie|Les ressources d’une île|sciences|["6e"]|énergie, soleil, vent, eau|soleil, manche-a-air, cascade|Associer une ressource à un indice visible|à faire|Le tissu révèle le vent|
+|05|trajectoires-parc|Les mouvements au parc|sciences|["6e"]|trajectoire, cercle, droite|roue, train-droit, toboggan-courbe|Suivre le trajet d’un siège ou véhicule|à faire|Roue de fête foraine|
+|06|vitesse-billes|Trois billes en mouvement|sciences|["6e"]|vitesse, durée, distance|uniforme, accelere, ralenti|Comparer les écarts entre positions successives|à faire|Intervalles de temps égaux|
+|07|attributs-animaux|Des caractères pour classer|sciences|["6e"]|classification, attribut, squelette externe|plumes, poils, antennes, coquille|Comparer quatre détails anatomiques|à faire|Gros plans|
+|08|prairie-alimentaire|Qui mange qui dans la prairie ?|sciences|["6e"]|producteur, herbivore, prédateur|herbe, criquet, grenouille, couleuvre|Reconstituer la chaîne en touchant ses maillons|à faire|Sans flèches|
+|09|cycle-grenouille|Du têtard à la grenouille|sciences|["6e"]|ponte, larve, métamorphose|oeufs, tetard, tetard-a-pattes, adulte|Repérer l’apparition des pattes et la perte de la queue|à faire|Même espèce|
+|10|sol-litiere|La vie sous les feuilles|sciences|["6e"]|sol, litière, décomposition|feuilles, cloporte, lombric, filaments|Découvrir les organismes cachés dans une coupe|à faire|Filaments de champignon agrandis|
+|11|terre-jour-nuit|La Terre éclairée|sciences|["6e"]|rotation, jour, nuit|soleil, jour, nuit, limite|Situer les deux hémisphères éclairé et sombre|à faire|Distances hors échelle|
+|12|seisme-en-ville|Les effets d’un séisme|sciences|["6e"]|séisme, aléa, vulnérabilité|sol-fissure, mur-effondre, route-decalee|Localiser trois dégâts sur un quartier|à faire|Séisme précisé en question|
+|13|relief-volcanique|Après une éruption|sciences|["6e"]|volcanisme, relief, lave|cone, coulee-solidifiee, lac-de-cratere|Lire les traces en surface|à faire|Vue aérienne sans coupe|
+|14|vallee-fluviale|Une rivière modèle la vallée|sciences|["6e"]|érosion, transport, dépôt|berge-creusee, banc-galets, meandre|Opposer les deux rives d’un virage|à faire|Deux virages distincts|
+|15|transmission-velo|Du pédalier à la roue|sciences|["6e"]|rotation, transmission, mouvement|pedale, plateau, chaine, pignon|Suivre les pièces en contact|à faire|Vue côté chaîne|
+|16|materiaux-cartable|Les matériaux des fournitures|sciences|["6e"]|matière, matériau, usage|bois, metal, caoutchouc, papier|Relier texture et fonction|à faire|Objets sans inscriptions|
+|17|decimaux-plaques|L’unité découpée|maths|["6e"]|unité, dixième, centième|plaque, bande, carreau|Comparer trois surfaces emboîtables|à faire|Même échelle, unité fixée|
+|18|droite-en-dix|Entre zéro et un|maths|["6e"]|abscisse, graduation, dixième|deux-dixiemes, cinq-dixiemes, huit-dixiemes|Compter des intervalles réguliers|à faire|Bornes données oralement ou en question|
+|19|fractions-collections|Des jetons en deux couleurs|maths|["6e"]|fraction, collection, proportion|tiers, moitie, deux-tiers|Comparer les parts bleues de trois lots de six|à faire|Motifs pour distinguer les couleurs|
+|20|droites-du-plan|Trois couples de droites|maths|["6e"]|parallèles, sécantes, perpendiculaires|paralleles, obliques, perpendiculaires|Repérer croisement et angle droit|à faire|Obliques sécantes non perpendiculaires|
+|21|triangles-cotes|Classer par les côtés|maths|["6e"]|triangle, isocèle, équilatéral|equilateral, deux-egaux, tous-differents|Lire les marques d’égalité|à faire|Deux côtés égaux exactement|
+|22|solides-ronds|Les solides qui roulent|maths|["6e"]|boule, cône, cylindre|boule, cone, cylindre|Comparer bases et surfaces courbes|à faire|Solides pleins|
+|23|patrons-cube|Quels patrons donnent un cube ?|maths|["6e"]|cube, patron, pliage|croix, escalier, rectangle|Anticiper les superpositions au pliage|à faire|Vérifier chaque assemblage de six carrés|
+|24|aire-contour|Même aire, contours différents|maths|["6e"]|aire, périmètre, carreau|carre, rectangle, bande|Comparer trois assemblages de seize cases|à faire|Grilles de 4×4, 2×8 et 1×16|
+|25|durees-cadrans|Le temps écoulé depuis midi|maths|["6e"]|durée, minute, heure|quart, demie, trois-quarts|Lire trois horloges sans chiffres|à faire|Déplacer aussi la petite aiguille|
+|26|angles-eventails|Comparer des ouvertures|maths|["6e"]|angle, mesure, sommet|trente, soixante, cent-vingt|Comparer trois éventails ouverts|à faire|Rayons identiques|
+|27|donnees-pictogrammes|Une enquête sur les trajets|maths|["6e"]|données, effectif, pictogramme|marche, velo, bus|Compter les réponses par rangée|à faire|Un symbole par élève|
+|28|hasard-sacs|Les chances de tirer du bleu|maths|["6e"]|hasard, issue, probabilité|impossible, equiprobable, certain|Comparer le contenu de trois sacs transparents|à faire|Boules identiques au toucher|
+|29|campement-paleolithique|Un campement paléolithique|histoire|["6e"]|nomadisme, chasse, taille|abri, foyer, silex, peaux|Relier les vestiges aux activités|à faire|Reconstitution possible|
+|30|village-neolithique|Un village néolithique|histoire|["6e"]|agriculture, élevage, sédentarisation|maison, enclos, champ, meule|Repérer les indices de production alimentaire|à faire|Scène européenne|
+|31|cite-mesopotamie|Une cité de Mésopotamie|histoire|["6e"]|cité, irrigation, pouvoir|rempart, canal, temple, champs|Relier ville fortifiée et cultures|à faire|Reconstitution schématique|
+|32|atelier-scribe|Écrire sur l’argile|histoire|["6e"]|écriture, scribe, argile|calame, tablette, paton|Identifier outil, support et matière|à faire|Tablette vierge|
+|33|cite-grecque|Une cité grecque côtière|histoire|["6e"]|acropole, agora, port|acropole, agora, port, remparts|Situer les fonctions urbaines du relief au rivage|à faire|Cité fictive|
+|34|theatre-grec|Le théâtre grec|histoire|["6e"]|théâtre, gradins, orchestra|gradins, orchestra, batiment-scene|Distinguer public, chœur et décor|à faire|Modèle hellénistique|
+|35|forum-romain|La vie au forum|histoire|["6e"]|forum, basilique, vie civique|place, basilique, temple, tribune|Associer bâtiments et activités publiques|à faire|Vue dégagée|
+|36|jerusalem-temple|Le second Temple de Jérusalem|histoire|["6e"]|judaïsme, Temple, sanctuaire|esplanade, portiques, sanctuaire|Repérer les espaces emboîtés|à faire|Époque hérodienne, restitution|
+|37|basilique-chretienne|Une basilique chrétienne antique|histoire|["6e"]|christianisme, nef, abside|nef, bas-cotes, abside, autel|Lire le plan en vue écorchée|à faire|IVe siècle|
+|38|metropole-quartiers|Les quartiers d’une métropole|geographie|["6e"]|métropole, habitat, activités|affaires, habitat-collectif, pavillons, gare|Comparer hauteur et fonction des bâtiments|à faire|Exemple possible|
+|39|oasis-desert|Habiter une oasis|geographie|["6e"]|aridité, irrigation, faible densité|palmeraie, canal, village, desert|Relier eau, cultures et habitat groupé|à faire|Vue oblique|
+|40|montagne-habitee|Habiter une haute vallée|geographie|["6e"]|altitude, pente, aménagement|terrasses, hameau, route, alpage|Voir comment les activités suivent la pente|à faire|Exemple alpin|
+|41|littoral-portuaire|Un port de commerce|geographie|["6e"]|littoral, échanges, conteneur|quai, portique, navire, entrepot|Suivre la marchandise de la mer à terre|à faire|Grands éléments séparés|
+|42|littoral-touristique|Une station balnéaire|geographie|["6e"]|tourisme, littoral, aménagement|plage, hotels, marina, digue|Distinguer rivage et équipements de loisirs|à faire|Vue oblique|
+|43|densites-comparees|Trois densités de population|geographie|["6e"]|population, superficie, densité|faible, moyenne, forte|Comparer des nombres d’habitants à surface égale|à faire|Même symbole par personne|
+|44|foyers-mondiaux|Les grands foyers de peuplement|geographie|["6e"]|population, foyer, répartition|asie-est, asie-sud, europe|Situer trois concentrations sur un planisphère|à faire|Données à sourcer, cibles espacées|
+
+Écartés : dates isolées, conversions écrites, règles de calcul, déchiffrage des écritures antiques et croyances sans support matériel. Ils exigeraient du texte ou des chiffres dans l’image.
