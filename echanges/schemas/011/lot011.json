@@ -1680,5 +1680,280 @@
         7
       ]
     ]
+  },
+  {
+    "id": "aire-triangle",
+    "titre": "Quelle hauteur pour quelle base ?",
+    "matiere": "maths",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "aire",
+      "hauteur",
+      "perpendicularité"
+    ],
+    "source": "aire-triangle.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "base",
+        "base",
+        "Côté horizontal choisi pour calculer l’aire du triangle.",
+        55,
+        85,
+        4.8
+      ],
+      [
+        "hauteur",
+        "hauteur",
+        "Segment qui part du sommet opposé et rejoint le côté choisi à angle droit.",
+        34,
+        50,
+        4.2
+      ],
+      [
+        "cote-oblique",
+        "côté oblique",
+        "Un des deux segments inclinés qui relient le sommet du haut aux extrémités du côté horizontal.",
+        62.5,
+        48.33,
+        4.3,
+        [
+          [
+            21.5,
+            48.33,
+            3.8
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "volume-par-couches",
+    "titre": "Compter des cubes par couches",
+    "matiere": "maths",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "volume",
+      "unité",
+      "couche"
+    ],
+    "source": "volume-par-couches.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "couche-basse",
+        "couche basse",
+        "Étage de huit cubes qui soutient les deux autres une fois le solide assemblé.",
+        23.5,
+        87.5,
+        5.3,
+        [
+          [
+            37.5,
+            87.5,
+            5.3
+          ],
+          [
+            51.5,
+            87.5,
+            5.3
+          ],
+          [
+            65.5,
+            87.5,
+            5.3
+          ]
+        ]
+      ],
+      [
+        "couche-mediane",
+        "couche médiane",
+        "Étage de huit cubes placé entre les deux autres.",
+        23.5,
+        55,
+        5.3,
+        [
+          [
+            37.5,
+            55,
+            5.3
+          ],
+          [
+            51.5,
+            55,
+            5.3
+          ],
+          [
+            65.5,
+            55,
+            5.3
+          ]
+        ]
+      ],
+      [
+        "couche-haute",
+        "couche haute",
+        "Étage de huit cubes qui forme le dessus du solide assemblé.",
+        23.5,
+        22.5,
+        5.3,
+        [
+          [
+            37.5,
+            22.5,
+            5.3
+          ],
+          [
+            51.5,
+            22.5,
+            5.3
+          ],
+          [
+            65.5,
+            22.5,
+            5.3
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "secteurs-statistiques",
+    "titre": "Lire une répartition circulaire",
+    "matiere": "maths",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "effectif",
+      "fréquence",
+      "secteur"
+    ],
+    "source": "secteurs-statistiques.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "majoritaire",
+        "secteur majoritaire",
+        "Cette part représente plus de la moitié de l’effectif total.",
+        70.28,
+        56.79,
+        8.5
+      ],
+      [
+        "intermediaire",
+        "secteur intermédiaire",
+        "Cette part est plus grande que la plus petite et représente moins de la moitié du total.",
+        29.32,
+        54.56,
+        8.5
+      ],
+      [
+        "minoritaire",
+        "secteur minoritaire",
+        "La plus petite des trois parts correspond à l’effectif le plus faible.",
+        41.13,
+        26.21,
+        6.5
+      ]
+    ]
+  },
+  {
+    "id": "roue-aleatoire",
+    "titre": "Des chances inégales sur une roue",
+    "matiere": "maths",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "probabilité",
+      "issue",
+      "événement"
+    ],
+    "source": "roue-aleatoire.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "rouge",
+        "rouge",
+        "Les quatre cases à pois donnent une chance sur deux de gagner si on choisit ce motif sur une roue équilibrée.",
+        58.5,
+        24.36,
+        6.1,
+        [
+          [
+            70.51,
+            60.62,
+            6.1
+          ],
+          [
+            41.5,
+            75.64,
+            6.1
+          ],
+          [
+            29.49,
+            39.38,
+            6.1
+          ]
+        ]
+      ],
+      [
+        "bleu",
+        "bleu",
+        "Les trois cases à carré donnent trois chances sur huit d’obtenir ce motif sur une roue équilibrée.",
+        70.51,
+        39.38,
+        6.1,
+        [
+          [
+            58.5,
+            75.64,
+            6.1
+          ],
+          [
+            41.5,
+            24.36,
+            6.1
+          ]
+        ]
+      ],
+      [
+        "jaune",
+        "jaune",
+        "Une seule case porte un triangle. Sur une roue équilibrée, ce motif a une chance sur huit de sortir.",
+        29.49,
+        60.62,
+        6.1
+      ]
+    ]
   }
 ]
