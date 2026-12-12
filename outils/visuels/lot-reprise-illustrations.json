@@ -1,0 +1,3441 @@
+[
+  {
+    "id": "arbre-probabilites",
+    "titre": "Un arbre de probabilités conditionnelles",
+    "matiere": "maths",
+    "classes": [
+      "1re",
+      "Tle"
+    ],
+    "mots": [
+      "arbre pondéré",
+      "probabilité conditionnelle",
+      "intersection",
+      "événement"
+    ],
+    "source": "arbre-probabilites.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "racine",
+        "La racine",
+        "Situation avant la première étape du tirage.",
+        12,
+        50,
+        4.5
+      ],
+      [
+        "branche",
+        "La première branche",
+        "Résultat possible de la première étape.",
+        28,
+        38.05,
+        3,
+        [
+          [
+            28,
+            61.95,
+            3
+          ]
+        ]
+      ],
+      [
+        "noeud",
+        "Le nœud intermédiaire",
+        "Résultat déjà obtenu servant de départ à l’étape suivante.",
+        46,
+        24.62,
+        4.2,
+        [
+          [
+            46,
+            75.38,
+            4.2
+          ]
+        ]
+      ],
+      [
+        "branche-conditionnelle",
+        "La branche conditionnelle",
+        "Résultat de la seconde étape sachant celui de la première.",
+        67,
+        18.23,
+        3,
+        [
+          [
+            67,
+            31.0,
+            3
+          ],
+          [
+            67,
+            68.62,
+            3
+          ],
+          [
+            67,
+            81.4,
+            3
+          ]
+        ]
+      ],
+      [
+        "feuille",
+        "La feuille",
+        "Issue complète dont la probabilité est le produit des probabilités du chemin suivi.",
+        89,
+        11.54,
+        3.8,
+        [
+          [
+            89,
+            37.69,
+            3.8
+          ],
+          [
+            89,
+            61.54,
+            3.8
+          ],
+          [
+            89,
+            87.69,
+            3.8
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "chaine-energie",
+    "titre": "La chaîne d’énergie d’un ventilateur",
+    "matiere": "technique",
+    "classes": [
+      "1re",
+      "Tle"
+    ],
+    "mots": [
+      "STI2D",
+      "chaîne d’énergie",
+      "ventilateur",
+      "moteur"
+    ],
+    "source": "chaine-energie.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "alimentation",
+        "L’alimentation",
+        "Met l’énergie électrique à disposition du système.",
+        12.0,
+        48.0,
+        7.0
+      ],
+      [
+        "distribution",
+        "La distribution",
+        "Autorise ou module l’énergie électrique fournie au moteur.",
+        31.0,
+        48.0,
+        7.0
+      ],
+      [
+        "conversion",
+        "La conversion",
+        "Transforme l’énergie électrique en énergie mécanique de rotation dans le moteur.",
+        50.0,
+        48.0,
+        7.0
+      ],
+      [
+        "transmission",
+        "La transmission",
+        "Communique le mouvement du moteur à l’hélice par l’arbre.",
+        69.0,
+        48.0,
+        7.0
+      ],
+      [
+        "action",
+        "L’action",
+        "Les pales mettent l’air en mouvement.",
+        88.0,
+        48.0,
+        7.0
+      ]
+    ]
+  },
+  {
+    "id": "organisation-territoriale",
+    "titre": "Collectivités, intercommunalité et État territorial",
+    "matiere": "droit",
+    "classes": [
+      "adulte",
+      "cat-C",
+      "cat-B",
+      "cat-A"
+    ],
+    "mots": [
+      "commune",
+      "EPCI",
+      "département",
+      "région",
+      "préfet"
+    ],
+    "source": "organisation-territoriale.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "commune",
+        "La commune",
+        "Gère les affaires locales par son conseil municipal et son maire.",
+        31.0,
+        63.0,
+        6.0
+      ],
+      [
+        "epci",
+        "L’EPCI",
+        "Exerce les compétences transférées par les communes ou attribuées par la loi.",
+        50.0,
+        61.0,
+        6.0
+      ],
+      [
+        "departement",
+        "Le département",
+        "Intervient notamment dans les solidarités, les collèges et la voirie de son territoire.",
+        69.0,
+        37.0,
+        6.0
+      ],
+      [
+        "region",
+        "La région",
+        "Intervient notamment dans le développement économique, les lycées et les transports régionaux.",
+        85.0,
+        72.0,
+        6.0
+      ],
+      [
+        "prefecture",
+        "La préfecture",
+        "Participe à la représentation de l’État et à la mise en œuvre de ses politiques sur le territoire.",
+        12.0,
+        23.0,
+        6.0
+      ]
+    ]
+  },
+  {
+    "id": "hierarchie-normes",
+    "titre": "Quatre niveaux de la hiérarchie des normes",
+    "matiere": "droit",
+    "classes": [
+      "adulte",
+      "cat-B",
+      "cat-A"
+    ],
+    "mots": [
+      "norme",
+      "constitution",
+      "traité",
+      "loi",
+      "règlement"
+    ],
+    "source": "hierarchie-normes.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "constitution",
+        "La Constitution",
+        "Occupe le sommet de l’ordre juridique interne français.",
+        50.0,
+        17.0,
+        6.0
+      ],
+      [
+        "traites",
+        "Les traités",
+        "Régulièrement ratifiés ou approuvés et publiés, ces accords priment sur les lois dans les conditions fixées par la Constitution.",
+        50.0,
+        39.0,
+        6.0
+      ],
+      [
+        "lois",
+        "Les lois",
+        "Fixent les règles relevant du domaine législatif défini par la Constitution.",
+        50.0,
+        61.0,
+        6.0
+      ],
+      [
+        "reglements",
+        "Les règlements",
+        "Actes administratifs de portée générale qui doivent respecter les normes supérieures.",
+        50.0,
+        83.0,
+        6.0
+      ]
+    ]
+  },
+  {
+    "id": "institutions-cinquieme-republique",
+    "titre": "Les institutions de la Ve République",
+    "matiere": "droit",
+    "classes": [
+      "adulte",
+      "cat-C",
+      "cat-B",
+      "cat-A"
+    ],
+    "mots": [
+      "Ve République",
+      "Parlement",
+      "Gouvernement",
+      "Conseil constitutionnel",
+      "Président"
+    ],
+    "source": "institutions-cinquieme-republique.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "president",
+        "Le président",
+        "Veille au respect de la Constitution et assure par son arbitrage le fonctionnement régulier des pouvoirs publics.",
+        22.5,
+        27.0,
+        7.0
+      ],
+      [
+        "gouvernement",
+        "Le Gouvernement",
+        "Détermine et conduit la politique de la Nation.",
+        22.5,
+        68.0,
+        7.0
+      ],
+      [
+        "assemblee",
+        "L’Assemblée nationale",
+        "Vote la loi avec l’autre chambre et peut mettre en cause la responsabilité du Gouvernement.",
+        77.0,
+        27.0,
+        7.0
+      ],
+      [
+        "senat",
+        "Le Sénat",
+        "Participe au vote de la loi et représente les collectivités territoriales de la République.",
+        77.0,
+        68.0,
+        7.0
+      ],
+      [
+        "conseil-constitutionnel",
+        "Le Conseil constitutionnel",
+        "Contrôle notamment la conformité des lois à la Constitution selon les procédures prévues par celle-ci.",
+        50.0,
+        47.0,
+        7.0
+      ]
+    ]
+  },
+  {
+    "id": "fonction-publique",
+    "titre": "Versants et catégories de la fonction publique",
+    "matiere": "droit",
+    "classes": [
+      "adulte",
+      "cat-C",
+      "cat-B",
+      "cat-A"
+    ],
+    "mots": [
+      "fonction publique",
+      "versants",
+      "catégorie A",
+      "catégorie B",
+      "catégorie C"
+    ],
+    "source": "fonction-publique.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "etat",
+        "La fonction publique d’État",
+        "Comprend notamment les agents des administrations centrales et des services déconcentrés de l’État.",
+        21.0,
+        30.0,
+        7.0
+      ],
+      [
+        "territoriale",
+        "Le versant territorial",
+        "Comprend notamment les agents des collectivités territoriales et de leurs établissements publics administratifs.",
+        50.0,
+        30.0,
+        7.0
+      ],
+      [
+        "hospitaliere",
+        "Le versant hospitalier",
+        "Comprend notamment les agents des établissements publics de santé.",
+        78.0,
+        30.0,
+        7.0
+      ],
+      [
+        "categorie-a",
+        "La catégorie A",
+        "Regroupe notamment des fonctions de conception, de direction ou d’expertise.",
+        21.0,
+        72.0,
+        7.0
+      ],
+      [
+        "categorie-b",
+        "La catégorie B",
+        "Regroupe notamment des fonctions d’application, d’encadrement intermédiaire ou de technicité.",
+        50.0,
+        72.0,
+        7.0
+      ],
+      [
+        "categorie-c",
+        "La catégorie C",
+        "Regroupe principalement des fonctions d’exécution administratives ou techniques.",
+        78.0,
+        72.0,
+        7.0
+      ]
+    ]
+  },
+  {
+    "id": "cycle-budgetaire",
+    "titre": "Le cycle budgétaire local",
+    "matiere": "economie",
+    "classes": [
+      "adulte",
+      "cat-B",
+      "cat-A"
+    ],
+    "mots": [
+      "budget primitif",
+      "CFU",
+      "compte financier unique",
+      "décision modificative",
+      "exécution budgétaire"
+    ],
+    "source": "cycle-budgetaire.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "preparation",
+        "La préparation",
+        "Chiffre les dépenses et les recettes prévisionnelles avant le vote.",
+        19.0,
+        23.0,
+        8.0
+      ],
+      [
+        "budget-primitif",
+        "Le budget primitif",
+        "Prévoit les recettes et autorise les dépenses de l’exercice.",
+        80.0,
+        23.0,
+        8.0
+      ],
+      [
+        "execution",
+        "L’exécution budgétaire",
+        "Met en œuvre les autorisations de recettes et de dépenses pendant l’exercice.",
+        80.0,
+        78.0,
+        8.0
+      ],
+      [
+        "decision-modificative",
+        "La décision modificative",
+        "Ajuste les prévisions ou les crédits en cours d’exercice.",
+        50.0,
+        59.0,
+        8.0
+      ],
+      [
+        "compte-financier-unique",
+        "Le compte financier unique",
+        "Retrace l’exécution budgétaire et la situation patrimoniale et financière de la collectivité.",
+        19.0,
+        79.0,
+        8.0
+      ]
+    ]
+  },
+  {
+    "id": "commande-publique",
+    "titre": "Les étapes d’un marché public",
+    "matiere": "droit",
+    "classes": [
+      "adulte",
+      "cat-B",
+      "cat-A"
+    ],
+    "mots": [
+      "commande publique",
+      "marché public",
+      "passation",
+      "attribution",
+      "notification"
+    ],
+    "source": "commande-publique.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "besoin",
+        "La définition du besoin",
+        "Précise les prestations attendues avant de solliciter les opérateurs.",
+        11.0,
+        49.0,
+        5.5
+      ],
+      [
+        "consultation",
+        "La consultation",
+        "Organise la sollicitation des opérateurs et la remise des offres selon les règles applicables.",
+        26.5,
+        49.0,
+        5.5
+      ],
+      [
+        "analyse",
+        "L’analyse des offres",
+        "Applique les critères d’attribution prévus par les documents remis aux candidats.",
+        42.0,
+        49.0,
+        5.5
+      ],
+      [
+        "attribution",
+        "L’attribution",
+        "Désigne l’offre retenue conformément aux critères applicables.",
+        57.5,
+        49.0,
+        5.5
+      ],
+      [
+        "notification",
+        "La notification",
+        "Transmet le marché signé à son titulaire et correspond à sa prise d’effet.",
+        73.0,
+        49.0,
+        5.5
+      ],
+      [
+        "execution",
+        "L’exécution",
+        "Couvre la réalisation, le suivi et le règlement des prestations selon les stipulations du marché.",
+        88.5,
+        49.0,
+        5.5
+      ]
+    ]
+  },
+  {
+    "id": "urbanisme-planification",
+    "titre": "Des orientations au permis de construire",
+    "matiere": "droit",
+    "classes": [
+      "adulte",
+      "cat-B",
+      "cat-A"
+    ],
+    "mots": [
+      "urbanisme",
+      "SCoT",
+      "PLU",
+      "PLUi",
+      "permis de construire"
+    ],
+    "source": "urbanisme-planification.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "scot",
+        "Le SCoT",
+        "Fixe une stratégie d’aménagement à l’échelle de plusieurs communes ou intercommunalités.",
+        14.0,
+        49.0,
+        7.0
+      ],
+      [
+        "plu",
+        "Le PLU ou PLUi",
+        "Fixe les règles d’aménagement et d’utilisation des sols à l’échelle communale ou intercommunale.",
+        38.0,
+        49.0,
+        7.0
+      ],
+      [
+        "zonage",
+        "Le plan de zonage",
+        "Délimite les zones dans lesquelles s’appliquent les règles du document local d’urbanisme.",
+        61.0,
+        49.0,
+        7.0
+      ],
+      [
+        "permis",
+        "Le permis de construire",
+        "Autorise un projet soumis à cette formalité au regard des règles applicables.",
+        85.0,
+        49.0,
+        7.0
+      ]
+    ]
+  },
+  {
+    "id": "hierarchie-prevention",
+    "titre": "Les mesures de prévention des risques",
+    "matiere": "technique",
+    "classes": [
+      "adulte",
+      "cat-C",
+      "cat-B",
+      "cat-A"
+    ],
+    "mots": [
+      "prévention",
+      "risque",
+      "protection collective",
+      "EPI",
+      "substitution"
+    ],
+    "source": "hierarchie-prevention.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "suppression",
+        "La suppression du danger",
+        "Évite l’exposition au risque à sa source.",
+        50.0,
+        17.0,
+        6.0
+      ],
+      [
+        "substitution",
+        "La substitution",
+        "Remplace ce qui est dangereux par ce qui est moins dangereux ou sans danger.",
+        50.0,
+        39.0,
+        6.0
+      ],
+      [
+        "collective",
+        "La protection collective",
+        "Protège les personnes exposées et doit être privilégiée sur les équipements portés individuellement.",
+        50.0,
+        61.0,
+        6.0
+      ],
+      [
+        "individuelle",
+        "La protection individuelle",
+        "Réduit l’exposition de la personne portant l’équipement lorsque les mesures collectives sont insuffisantes.",
+        50.0,
+        83.0,
+        6.0
+      ]
+    ]
+  },
+  {
+    "id": "droite-affine",
+    "titre": "Lire la représentation d’une fonction affine",
+    "matiere": "maths",
+    "classes": [
+      "3e",
+      "2nde"
+    ],
+    "mots": [
+      "fonction affine",
+      "droite",
+      "abscisse",
+      "ordonnée à l’origine"
+    ],
+    "source": "droite-affine.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "abscisses",
+        "L’axe des abscisses",
+        "On y lit les valeurs de la variable horizontale.",
+        72.3,
+        83.6,
+        3.5
+      ],
+      [
+        "ordonnees",
+        "L’axe des ordonnées",
+        "On y lit les valeurs de la variable verticale.",
+        32.9,
+        29.4,
+        3.5
+      ],
+      [
+        "origine",
+        "L’origine du repère",
+        "Les deux axes s’y croisent et les deux coordonnées y valent zéro.",
+        32.9,
+        83.6,
+        2.8
+      ],
+      [
+        "ordonne-origine",
+        "L’ordonnée à l’origine",
+        "Cette valeur est l’image de zéro par la fonction représentée.",
+        32.9,
+        60.3,
+        2.8
+      ],
+      [
+        "droite",
+        "La droite représentative",
+        "Chaque point de ce tracé a pour ordonnée l’image de son abscisse.",
+        66.2,
+        28.4,
+        3.5
+      ]
+    ]
+  },
+  {
+    "id": "triangle-rect-angle",
+    "titre": "Les côtés d’un triangle rectangle",
+    "matiere": "maths",
+    "classes": [
+      "4e",
+      "3e",
+      "2nde"
+    ],
+    "mots": [
+      "triangle rectangle",
+      "trigonométrie",
+      "hypoténuse",
+      "sinus",
+      "cosinus"
+    ],
+    "source": "triangle-rect-angle.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "angle-droit",
+        "L’angle droit",
+        "Sa mesure est de quatre-vingt-dix degrés.",
+        15.4,
+        83.3,
+        2.5
+      ],
+      [
+        "angle-reference",
+        "L’angle de référence",
+        "Cet angle aigu détermine quel côté est opposé et quel côté est adjacent.",
+        76.7,
+        83.3,
+        2.8
+      ],
+      [
+        "hypotenuse",
+        "L’hypoténuse",
+        "Ce côté est opposé à l’angle droit et c’est le plus long du triangle.",
+        49.0,
+        47.3,
+        3.2
+      ],
+      [
+        "oppose",
+        "Le côté opposé",
+        "Ce côté se trouve en face de l’angle aigu marqué par l’arc.",
+        11.1,
+        44.4,
+        3.2
+      ],
+      [
+        "adjacent",
+        "Le côté adjacent",
+        "Ce côté touche l’angle aigu marqué par l’arc et forme aussi l’angle droit.",
+        45.9,
+        89.2,
+        3.2
+      ]
+    ]
+  },
+  {
+    "id": "refraction-interface",
+    "titre": "La réfraction à une interface plane",
+    "matiere": "sciences",
+    "classes": [
+      "2nde"
+    ],
+    "mots": [
+      "réfraction",
+      "rayon incident",
+      "rayon réfracté",
+      "normale",
+      "dioptre"
+    ],
+    "source": "refraction-interface.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "interface",
+        "L’interface",
+        "Cette surface sépare les deux milieux transparents.",
+        80.3,
+        50.3,
+        3
+      ],
+      [
+        "normale",
+        "La normale",
+        "Cette droite en pointillés est perpendiculaire à la surface au point d’incidence.",
+        50.3,
+        19.1,
+        3
+      ],
+      [
+        "rayon-incident",
+        "Le rayon incident",
+        "Il représente la direction suivie par la lumière avant son arrivée sur l’interface.",
+        30.0,
+        27.6,
+        3
+      ],
+      [
+        "incidence",
+        "Le point d’incidence",
+        "À cet endroit, le rayon incident rencontre la surface de séparation.",
+        50.3,
+        50.3,
+        2.5
+      ],
+      [
+        "rayon-refracte",
+        "Le rayon réfracté",
+        "Il représente la direction suivie par la lumière transmise dans le second milieu.",
+        58.1,
+        74.4,
+        3
+      ]
+    ]
+  },
+  {
+    "id": "titrage-colorimetrique",
+    "titre": "Le montage d’un titrage colorimétrique",
+    "matiere": "sciences",
+    "classes": [
+      "1re",
+      "Tle"
+    ],
+    "mots": [
+      "titrage",
+      "équivalence",
+      "burette",
+      "solution titrante",
+      "Erlenmeyer"
+    ],
+    "source": "titrage-colorimetrique.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "support",
+        "Le support",
+        "Il maintient verticalement la burette à l’aide d’une pince.",
+        39.0,
+        42.5,
+        2.5
+      ],
+      [
+        "burette",
+        "La burette graduée",
+        "Son échelle permet de mesurer le volume de solution délivré.",
+        60.9,
+        16.5,
+        2.5
+      ],
+      [
+        "titrant",
+        "La solution titrante",
+        "Sa concentration connue sert à déterminer celle de la solution à doser.",
+        60.9,
+        32.4,
+        2.5
+      ],
+      [
+        "robinet",
+        "Le robinet",
+        "Il règle l’ajout de solution titrante dans le récipient placé en dessous.",
+        61.7,
+        48.7,
+        2.5
+      ],
+      [
+        "erlenmeyer",
+        "L’Erlenmeyer",
+        "Sa forme facilite l’agitation sans projection pendant le dosage.",
+        61.1,
+        67.9,
+        2.5
+      ],
+      [
+        "solution-titree",
+        "La solution titrée",
+        "Elle contient l’espèce dont on cherche la quantité ou la concentration.",
+        61.1,
+        84.5,
+        2.5
+      ]
+    ]
+  },
+  {
+    "id": "circuit-pile-resistance",
+    "titre": "Un circuit simple à résistance",
+    "matiere": "sciences",
+    "classes": [
+      "4e",
+      "3e",
+      "2nde"
+    ],
+    "mots": [
+      "circuit électrique",
+      "pile",
+      "interrupteur",
+      "résistance électrique",
+      "circuit ouvert"
+    ],
+    "source": "circuit-pile-resistance.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "pile",
+        "La pile",
+        "Elle convertit de l’énergie chimique en énergie électrique pour alimenter le circuit.",
+        14.9,
+        49.2,
+        3.3
+      ],
+      [
+        "interrupteur",
+        "L’interrupteur ouvert",
+        "La séparation des contacts interrompt la circulation du courant dans la boucle.",
+        52.5,
+        19.6,
+        3.3
+      ],
+      [
+        "conducteur",
+        "Le fil conducteur",
+        "Il relie électriquement les composants et forme ici une partie de la boucle.",
+        93.3,
+        53.2,
+        3.3
+      ],
+      [
+        "resistance",
+        "La résistance",
+        "Ce dipôle dissipe sous forme de chaleur l’énergie électrique qu’il reçoit.",
+        54.6,
+        79.2,
+        3.3
+      ]
+    ]
+  },
+  {
+    "id": "institutions-union-europeenne",
+    "titre": "Cinq institutions de l’Union européenne",
+    "matiere": "droit",
+    "classes": [
+      "adulte",
+      "cat-B",
+      "cat-A"
+    ],
+    "mots": [
+      "Union européenne",
+      "Parlement européen",
+      "Commission européenne",
+      "Conseil européen",
+      "CJUE"
+    ],
+    "source": "institutions-union-europeenne.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "parlement",
+        "Le Parlement européen",
+        "Élu au suffrage direct, il exerce les fonctions législative et budgétaire avec le Conseil de l’Union européenne.",
+        27.5,
+        35.4,
+        5.5
+      ],
+      [
+        "conseil-ue",
+        "Le Conseil de l’Union européenne",
+        "Les ministres des États membres y négocient et adoptent les textes avec le Parlement dans la procédure ordinaire.",
+        50.0,
+        35.4,
+        5.5
+      ],
+      [
+        "commission",
+        "La Commission européenne",
+        "Elle propose la plupart des textes législatifs de l’Union et veille à l’application des traités.",
+        72.5,
+        35.4,
+        5.5
+      ],
+      [
+        "conseil-europeen",
+        "Le Conseil européen",
+        "Les chefs d’État ou de gouvernement y fixent les grandes orientations politiques de l’Union.",
+        27.5,
+        73.4,
+        5.5
+      ],
+      [
+        "cour-justice",
+        "La Cour de justice de l’Union européenne",
+        "Elle assure le respect du droit de l’Union dans l’interprétation et l’application des traités.",
+        72.5,
+        73.4,
+        5.5
+      ]
+    ]
+  },
+  {
+    "id": "mairie-organigramme-type",
+    "titre": "L’organisation type d’une mairie dotée d’une direction générale",
+    "matiere": "droit",
+    "classes": [
+      "adulte",
+      "cat-C",
+      "cat-B",
+      "cat-A"
+    ],
+    "mots": [
+      "mairie",
+      "conseil municipal",
+      "maire",
+      "adjoints",
+      "direction générale des services"
+    ],
+    "source": "mairie-organigramme-type.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "conseil",
+        "Le conseil municipal",
+        "Cette assemblée élue règle par ses délibérations les affaires de la commune.",
+        19.46,
+        32.25,
+        4.0
+      ],
+      [
+        "maire",
+        "Le maire",
+        "Élu par le conseil municipal, il exécute ses délibérations et dirige l’administration communale.",
+        50.42,
+        31.56,
+        4.0
+      ],
+      [
+        "adjoints",
+        "Les adjoints",
+        "Ils peuvent recevoir du maire des délégations pour exercer certaines fonctions municipales.",
+        79.69,
+        31.56,
+        4.0
+      ],
+      [
+        "direction",
+        "La direction générale",
+        "Elle coordonne les services municipaux sous l’autorité du maire.",
+        50.42,
+        57.08,
+        4.0
+      ],
+      [
+        "techniques",
+        "Les services techniques",
+        "Ils assurent notamment l’entretien des bâtiments et des espaces publics selon l’organisation retenue.",
+        15.65,
+        66.74,
+        4.0
+      ],
+      [
+        "administratifs",
+        "Les services administratifs",
+        "Ils prennent en charge des activités comme les finances, les ressources humaines ou l’accueil.",
+        83.08,
+        66.74,
+        4.0
+      ]
+    ]
+  },
+  {
+    "id": "station-boues-activees",
+    "titre": "Le traitement des eaux usées par boues activées",
+    "matiere": "technique",
+    "classes": [
+      "adulte",
+      "cat-C",
+      "cat-B",
+      "cat-A"
+    ],
+    "mots": [
+      "assainissement",
+      "station d’épuration",
+      "dégrillage",
+      "boues activées",
+      "clarificateur"
+    ],
+    "source": "station-boues-activees.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "degrillage",
+        "Le dégrillage",
+        "Des grilles retiennent les déchets solides de grande taille à l’entrée de la station.",
+        16.0,
+        47.7,
+        5.5
+      ],
+      [
+        "aeration",
+        "Le bassin d’aération",
+        "L’oxygène aide les micro-organismes à dégrader une partie de la pollution organique.",
+        38.5,
+        47.7,
+        5.5
+      ],
+      [
+        "clarification",
+        "Le clarificateur",
+        "La décantation sépare l’eau épurée des boues biologiques.",
+        61.5,
+        47.7,
+        5.5
+      ],
+      [
+        "rejet",
+        "Le rejet des eaux traitées",
+        "Après traitement, l’eau peut rejoindre le milieu récepteur selon les conditions de rejet autorisées.",
+        84.0,
+        47.7,
+        5.5
+      ],
+      [
+        "boues",
+        "Le traitement des boues",
+        "Les boues excédentaires sont traitées selon la filière retenue par la station.",
+        61.5,
+        83.2,
+        5.5
+      ]
+    ]
+  },
+  {
+    "id": "sauvegarde-communale-crise",
+    "titre": "Les actions communales de sauvegarde en cas de crise",
+    "matiere": "technique",
+    "classes": [
+      "adulte",
+      "cat-C",
+      "cat-B",
+      "cat-A"
+    ],
+    "mots": [
+      "plan communal de sauvegarde",
+      "maire",
+      "alerte",
+      "mise à l’abri",
+      "crise"
+    ],
+    "source": "sauvegarde-communale-crise.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "plan",
+        "Le plan communal de sauvegarde",
+        "Ce document organise à l’avance la réponse communale pour protéger et soutenir la population.",
+        50.0,
+        23.4,
+        5.5
+      ],
+      [
+        "alerte",
+        "L’alerte de la population",
+        "Elle diffuse rapidement les informations et les consignes adaptées à la situation.",
+        16.0,
+        61.5,
+        5.5
+      ],
+      [
+        "mobilisation",
+        "La mobilisation communale",
+        "Les équipes et les moyens prévus sont engagés selon les besoins de la situation.",
+        38.5,
+        61.5,
+        5.5
+      ],
+      [
+        "protection",
+        "La mise à l’abri",
+        "Elle consiste à rejoindre un lieu sûr conformément aux consignes données par les autorités.",
+        61.5,
+        61.5,
+        5.5
+      ],
+      [
+        "soutien",
+        "Le soutien à la population",
+        "Il peut comprendre l’accueil, l’hébergement temporaire et l’aide matérielle.",
+        84.0,
+        61.5,
+        5.5
+      ]
+    ]
+  },
+  {
+    "id": "emballages-filiere-tri",
+    "titre": "Le parcours des emballages triés",
+    "matiere": "technique",
+    "classes": [
+      "adulte",
+      "cat-C",
+      "cat-B",
+      "cat-A"
+    ],
+    "mots": [
+      "déchets",
+      "emballages",
+      "collecte sélective",
+      "centre de tri",
+      "recyclage"
+    ],
+    "source": "emballages-filiere-tri.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "tri-source",
+        "Le tri à la source",
+        "Les emballages sont séparés des autres déchets conformément aux consignes locales.",
+        10.54,
+        55.57,
+        4.0
+      ],
+      [
+        "collecte",
+        "La collecte sélective",
+        "Les emballages triés sont ramassés séparément et acheminés vers un site de regroupement ou de tri.",
+        34.86,
+        55.57,
+        4.0
+      ],
+      [
+        "centre",
+        "Le centre de tri",
+        "Les matériaux sont séparés en flux destinés aux filières de recyclage adaptées.",
+        60.95,
+        55.57,
+        4.0
+      ],
+      [
+        "recyclage",
+        "Le recyclage",
+        "Les matériaux récupérés sont transformés en nouvelles matières utilisables dans la fabrication.",
+        85.44,
+        54.34,
+        4.0
+      ]
+    ]
+  },
+  {
+    "id": "cercle-rayon-corde",
+    "titre": "Le cercle, son rayon et ses cordes",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "mots": [
+      "cercle",
+      "centre",
+      "rayon",
+      "diamètre",
+      "corde"
+    ],
+    "source": "cercle-rayon-corde.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "centre",
+        "Le centre",
+        "Tous les points du cercle sont à la même distance de ce point.",
+        48.5,
+        50,
+        4.0
+      ],
+      [
+        "rayon",
+        "Le rayon",
+        "Ce segment joint le centre à un point du cercle.",
+        48.5,
+        30.8,
+        4.0
+      ],
+      [
+        "diametre",
+        "Le diamètre",
+        "Ce segment relie deux points du cercle et passe par le centre.",
+        61.4,
+        50,
+        4.0
+      ],
+      [
+        "corde",
+        "La corde",
+        "Ce segment joint deux points du cercle sans passer par le centre dans cet exemple.",
+        48.5,
+        76,
+        4.0
+      ],
+      [
+        "cercle",
+        "Le cercle",
+        "Cette ligne courbe rassemble les points situés à la même distance du centre.",
+        65,
+        25.8,
+        4.0
+      ]
+    ]
+  },
+  {
+    "id": "cycle-naturel-eau",
+    "titre": "Le cycle naturel de l’eau",
+    "matiere": "sciences",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e",
+      "5e"
+    ],
+    "mots": [
+      "cycle de l’eau",
+      "évaporation",
+      "condensation",
+      "précipitations",
+      "ruissellement"
+    ],
+    "source": "cycle-naturel-eau.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "evaporation",
+        "L’évaporation",
+        "L’eau liquide passe à l’état de vapeur et rejoint l’atmosphère.",
+        17.45,
+        56.18,
+        4.0
+      ],
+      [
+        "condensation",
+        "La condensation",
+        "En se refroidissant, la vapeur d’eau peut former les gouttelettes d’un nuage.",
+        16.63,
+        34.74,
+        4.0
+      ],
+      [
+        "precipitations",
+        "Les précipitations",
+        "L’eau tombe des nuages sous forme de pluie, de neige ou de grêle.",
+        50.33,
+        46.85,
+        4.0
+      ],
+      [
+        "ruissellement",
+        "Le ruissellement",
+        "L’eau s’écoule à la surface du sol vers les cours d’eau et les zones basses.",
+        83.04,
+        57.94,
+        4.0
+      ],
+      [
+        "fleuve",
+        "Le cours d’eau",
+        "Il transporte une partie de l’eau de surface vers un lac, la mer ou un autre cours d’eau.",
+        70.05,
+        71.31,
+        4.0
+      ]
+    ]
+  },
+  {
+    "id": "dorsale-oceanique-divergence",
+    "titre": "Formation de la croûte au niveau d’une dorsale",
+    "matiere": "sciences",
+    "classes": [
+      "4e",
+      "3e",
+      "1re"
+    ],
+    "mots": [
+      "dorsale océanique",
+      "divergence",
+      "croûte océanique",
+      "manteau",
+      "magma"
+    ],
+    "source": "dorsale-oceanique-divergence.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "dorsale",
+        "L’axe de la dorsale",
+        "Cet endroit marque la limite où deux plaques océaniques s’écartent.",
+        50.0,
+        36.97,
+        3
+      ],
+      [
+        "croute",
+        "La croûte océanique",
+        "Cette couche superficielle solide se renouvelle au niveau de la dorsale.",
+        72.44,
+        61.39,
+        2.5,
+        [
+          [
+            27.18,
+            59.62,
+            2.5
+          ]
+        ]
+      ],
+      [
+        "manteau",
+        "Le manteau",
+        "Les roches de cette enveloppe se trouvent sous la croûte océanique.",
+        23.15,
+        81.21,
+        3.5,
+        [
+          [
+            76.78,
+            80.51,
+            3.5
+          ]
+        ]
+      ],
+      [
+        "magma",
+        "La remontée du magma",
+        "Une partie du liquide issu de la fusion partielle du manteau remonte vers l’axe.",
+        50.06,
+        80.51,
+        3.5
+      ],
+      [
+        "divergence",
+        "L’écartement des plaques",
+        "Les mouvements opposés écartent les deux plaques de part et d’autre de l’axe.",
+        38.34,
+        32.37,
+        3.5,
+        [
+          [
+            60.97,
+            32.37,
+            3.5
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "tarif-par-paliers",
+    "titre": "Lire un tarif par paliers",
+    "matiere": "maths",
+    "classes": [
+      "2nde",
+      "1re"
+    ],
+    "mots": [
+      "tarif par paliers",
+      "graphique",
+      "fonction en escalier",
+      "seuil"
+    ],
+    "source": "tarif-par-paliers.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "quantite",
+        "L’axe des quantités",
+        "On y lit le nombre d’unités utilisées pour déterminer le tarif.",
+        80,
+        76.15,
+        3.5
+      ],
+      [
+        "prix",
+        "L’axe des prix",
+        "On y lit le montant associé à la quantité choisie.",
+        12,
+        35,
+        3.5
+      ],
+      [
+        "palier",
+        "Le palier",
+        "Segment horizontal indiquant que le montant reste constant entre deux limites.",
+        43,
+        47.69,
+        3.5,
+        [
+          [
+            70.5,
+            25.38,
+            3.5
+          ],
+          [
+            24,
+            69.23,
+            3.5
+          ]
+        ]
+      ],
+      [
+        "seuil",
+        "Le seuil",
+        "Abscisse où le montant passe à la tranche suivante.",
+        57,
+        76.15,
+        3.5,
+        [
+          [
+            36,
+            76.15,
+            3.5
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "bain-marie-laboratoire",
+    "titre": "Chauffer un échantillon au bain-marie",
+    "matiere": "sciences",
+    "classes": [
+      "2nde",
+      "1re",
+      "Tle"
+    ],
+    "mots": [
+      "bain-marie",
+      "chauffage",
+      "échantillon",
+      "tube à essai",
+      "laboratoire"
+    ],
+    "source": "bain-marie-laboratoire.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "support",
+        "La pince",
+        "Elle maintient le tube en position pendant le chauffage.",
+        50.49,
+        21.47,
+        3.2
+      ],
+      [
+        "tube",
+        "Le tube",
+        "Ce récipient contient la substance à chauffer et plonge dans le bain.",
+        59.31,
+        34.11,
+        2.5
+      ],
+      [
+        "echantillon",
+        "L’échantillon",
+        "La substance à chauffer reçoit de la chaleur à travers la paroi du tube.",
+        59.43,
+        56.04,
+        2.5
+      ],
+      [
+        "eau",
+        "L’eau du bain",
+        "Elle transmet la chaleur au tube et limite les écarts de température dans le récipient.",
+        49.89,
+        52.32,
+        3.2
+      ],
+      [
+        "chauffage",
+        "La plaque chauffante",
+        "Elle apporte l’énergie nécessaire pour chauffer l’eau du bain.",
+        58.71,
+        82.06,
+        4
+      ]
+    ]
+  },
+  {
+    "id": "chaussee-coupe-structure",
+    "titre": "Les couches d’une chaussée en coupe",
+    "matiere": "technique",
+    "classes": [
+      "adulte",
+      "cat-C",
+      "cat-B",
+      "cat-A"
+    ],
+    "mots": [
+      "chaussée",
+      "couche de roulement",
+      "couche de base",
+      "fondation",
+      "couche de forme"
+    ],
+    "source": "chaussee-coupe-structure.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "roulement",
+        "La couche de roulement",
+        "Les pneumatiques sont directement en contact avec cette couche supérieure.",
+        69,
+        29.85,
+        2.5
+      ],
+      [
+        "base",
+        "La couche de base",
+        "Elle répartit les charges du trafic vers les couches inférieures de la structure.",
+        69,
+        43.38,
+        2.5
+      ],
+      [
+        "fondation",
+        "La couche de fondation",
+        "Située sous la base sur cette coupe, elle contribue à répartir les charges vers le support.",
+        69,
+        56.92,
+        2.5
+      ],
+      [
+        "forme",
+        "La couche de forme",
+        "Lorsqu’elle est prévue, elle améliore et homogénéise les caractéristiques du support de chaussée.",
+        69,
+        70.46,
+        2.5
+      ],
+      [
+        "sol",
+        "Le sol support",
+        "Le terrain en place ou remblayé porte l’ensemble de la structure représentée.",
+        69,
+        84.0,
+        2.5
+      ]
+    ]
+  },
+  {
+    "id": "eau-potable-captage-distribution",
+    "titre": "Du captage à la distribution d’eau potable",
+    "matiere": "technique",
+    "classes": [
+      "adulte",
+      "cat-C",
+      "cat-B",
+      "cat-A"
+    ],
+    "mots": [
+      "eau potable",
+      "captage",
+      "potabilisation",
+      "réservoir",
+      "distribution"
+    ],
+    "source": "eau-potable-captage-distribution.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "captage",
+        "Le captage",
+        "Le prélèvement se fait dans une ressource souterraine ou superficielle.",
+        12.16,
+        50.0,
+        4.0
+      ],
+      [
+        "traitement",
+        "Le traitement",
+        "Les opérations nécessaires dépendent de la qualité de l’eau brute prélevée.",
+        36.24,
+        50.0,
+        4.0
+      ],
+      [
+        "stockage",
+        "Le stockage",
+        "Un réservoir permet notamment d’ajuster la production d’eau aux variations de la consommation.",
+        58.29,
+        39.19,
+        4.0
+      ],
+      [
+        "distribution",
+        "La distribution",
+        "Les canalisations acheminent l’eau potable du réseau vers les usagers.",
+        83.3,
+        60.57,
+        4.0
+      ]
+    ]
+  },
+  {
+    "id": "departement-assemblee-competences",
+    "titre": "Le département et ses domaines d’intervention",
+    "matiere": "droit",
+    "classes": [
+      "adulte",
+      "cat-C",
+      "cat-B",
+      "cat-A"
+    ],
+    "mots": [
+      "conseil départemental",
+      "président du département",
+      "solidarités",
+      "collèges",
+      "voirie départementale"
+    ],
+    "source": "departement-assemblee-competences.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "conseil",
+        "Le conseil départemental",
+        "Cette assemblée élue règle par ses délibérations les affaires du département.",
+        47.4,
+        31.77,
+        5
+      ],
+      [
+        "president",
+        "Le président du conseil départemental",
+        "Élu par l’assemblée, il prépare et exécute ses délibérations.",
+        12.53,
+        80.18,
+        4.5
+      ],
+      [
+        "solidarites",
+        "Les solidarités",
+        "Le département intervient notamment dans la protection de l’enfance et le soutien à l’autonomie.",
+        34.56,
+        80.18,
+        4.5
+      ],
+      [
+        "colleges",
+        "Les collèges publics",
+        "Le département est notamment chargé des bâtiments et de l’équipement des collèges publics.",
+        59.02,
+        80.18,
+        5
+      ],
+      [
+        "routes",
+        "Les routes départementales",
+        "La collectivité gère les voies appartenant à son réseau routier départemental.",
+        84.56,
+        80.18,
+        5
+      ]
+    ]
+  },
+  {
+    "id": "region-assemblee-competences",
+    "titre": "La région et ses domaines d’intervention",
+    "matiere": "droit",
+    "classes": [
+      "adulte",
+      "cat-C",
+      "cat-B",
+      "cat-A"
+    ],
+    "mots": [
+      "conseil régional",
+      "président de région",
+      "lycées",
+      "transports régionaux",
+      "développement économique"
+    ],
+    "source": "region-assemblee-competences.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "conseil",
+        "Le conseil régional",
+        "Cette assemblée élue règle par ses délibérations les affaires de la région.",
+        49.7,
+        29.15,
+        5
+      ],
+      [
+        "president",
+        "Le président du conseil régional",
+        "Élu par l’assemblée, il prépare et exécute ses délibérations.",
+        14.96,
+        80.35,
+        4.5
+      ],
+      [
+        "lycees",
+        "Les lycées publics",
+        "La région est notamment chargée des bâtiments et de l’équipement des lycées publics.",
+        36.38,
+        80.35,
+        5
+      ],
+      [
+        "transport",
+        "Les transports régionaux",
+        "La région organise notamment les services ferroviaires de voyageurs d’intérêt régional.",
+        60.59,
+        80.35,
+        5
+      ],
+      [
+        "developpement",
+        "Le développement économique",
+        "La région définit des orientations pour le développement économique et les aides aux entreprises.",
+        84.2,
+        80.35,
+        5
+      ]
+    ]
+  },
+  {
+    "id": "prevention-territoriale-reperes",
+    "titre": "Les acteurs et outils de la prévention territoriale",
+    "matiere": "technique",
+    "classes": [
+      "adulte",
+      "cat-C",
+      "cat-B",
+      "cat-A"
+    ],
+    "mots": [
+      "prévention territoriale",
+      "autorité territoriale",
+      "assistant de prévention",
+      "ACFI",
+      "registre santé sécurité"
+    ],
+    "source": "prevention-territoriale-reperes.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "autorite",
+        "L’autorité territoriale",
+        "Elle veille à la sécurité et à la protection de la santé des agents placés sous son autorité.",
+        50,
+        23.1,
+        5.5
+      ],
+      [
+        "assistant",
+        "L’assistant de prévention",
+        "Il conseille l’autorité territoriale et l’assiste dans la mise en œuvre de la prévention.",
+        16,
+        62.3,
+        5.5
+      ],
+      [
+        "acfi",
+        "L’agent chargé de l’inspection",
+        "Il contrôle l’application des règles de santé et de sécurité et propose des mesures d’amélioration.",
+        38.5,
+        62.3,
+        5.5
+      ],
+      [
+        "registre",
+        "Le registre de santé et de sécurité",
+        "Les agents peuvent y consigner leurs observations et suggestions sur les risques et les conditions de travail.",
+        61.5,
+        62.3,
+        5.5
+      ],
+      [
+        "agents",
+        "Les agents territoriaux",
+        "Ils contribuent à la prévention, notamment en signalant les situations à risque qu’ils observent.",
+        84,
+        62.3,
+        5.5
+      ]
+    ]
+  },
+  {
+    "id": "chloroplaste-structure",
+    "titre": "Les compartiments du chloroplaste",
+    "matiere": "sciences",
+    "classes": [
+      "1re",
+      "Tle"
+    ],
+    "mots": [
+      "chloroplaste",
+      "photosynthèse",
+      "thylakoïde",
+      "granum",
+      "stroma"
+    ],
+    "source": "chloroplaste-structure.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "enveloppe",
+        "L’enveloppe double",
+        "Deux membranes séparent le chloroplaste du cytoplasme de la cellule.",
+        49.31,
+        11.88,
+        2.5
+      ],
+      [
+        "stroma",
+        "Le stroma",
+        "Ce milieu interne contient notamment les enzymes qui participent à la fixation du dioxyde de carbone.",
+        48.68,
+        28.1,
+        3.2
+      ],
+      [
+        "granum",
+        "Le granum",
+        "Cet empilement de thylakoïdes fait partie du réseau membranaire du chloroplaste.",
+        30.25,
+        48.04,
+        4,
+        [
+          [
+            71.55,
+            48.04,
+            4
+          ]
+        ]
+      ],
+      [
+        "lamelles",
+        "Les lamelles intergranaires",
+        "Ces membranes relient les empilements de thylakoïdes entre eux.",
+        49.95,
+        45.31,
+        2.5
+      ],
+      [
+        "amidon",
+        "Le grain d’amidon",
+        "Ce dépôt constitue une réserve temporaire de glucides dans certains chloroplastes éclairés.",
+        49.95,
+        68.18,
+        3.5
+      ]
+    ]
+  },
+  {
+    "id": "prisme-spectre-visible",
+    "titre": "La dispersion de la lumière par un prisme",
+    "matiere": "sciences",
+    "classes": [
+      "2nde"
+    ],
+    "mots": [
+      "spectre visible",
+      "prisme",
+      "dispersion",
+      "lumière blanche",
+      "radiations"
+    ],
+    "source": "prisme-spectre-visible.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "incident",
+        "Le faisceau incident",
+        "La lumière blanche arrive sur le prisme avant d’être dispersée.",
+        21.6,
+        38.6,
+        4.0
+      ],
+      [
+        "prisme",
+        "Le prisme",
+        "Ce bloc transparent et triangulaire dévie différemment les radiations du faisceau.",
+        43,
+        56,
+        5
+      ],
+      [
+        "rouge",
+        "La radiation rouge",
+        "Dans le verre usuel, cette radiation est moins déviée que la radiation violette.",
+        83.5,
+        49.8,
+        2.7
+      ],
+      [
+        "violet",
+        "La radiation violette",
+        "Dans cette configuration, elle est davantage déviée que la radiation rouge.",
+        83.5,
+        77.4,
+        2.8
+      ]
+    ]
+  },
+  {
+    "id": "translation-vecteurs",
+    "titre": "Une translation de figure",
+    "matiere": "maths",
+    "classes": [
+      "4e",
+      "3e",
+      "2nde"
+    ],
+    "mots": [
+      "translation",
+      "vecteur",
+      "figure image",
+      "direction",
+      "déplacement"
+    ],
+    "source": "translation-vecteurs.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "figure",
+        "La figure de départ",
+        "Ses sommets sont les points auxquels on applique le même déplacement.",
+        22,
+        55,
+        3.1
+      ],
+      [
+        "image",
+        "La figure image",
+        "Elle a la même forme et les mêmes dimensions après le déplacement.",
+        68,
+        36,
+        3.1
+      ],
+      [
+        "vecteur",
+        "Le vecteur de translation",
+        "Les trois flèches ont la même direction, le même sens et la même longueur.",
+        40.5,
+        33.08,
+        3.3,
+        [
+          [
+            37.5,
+            63.08,
+            3.3
+          ],
+          [
+            57.5,
+            46.92,
+            3.3
+          ]
+        ]
+      ],
+      [
+        "sommet",
+        "Le sommet de départ marqué",
+        "Ce point est l’origine de la flèche correspondant au sommet supérieur.",
+        18,
+        42.31,
+        2.8
+      ],
+      [
+        "sommet-image",
+        "Le sommet image marqué",
+        "Ce point est obtenu en appliquant au sommet de départ le déplacement indiqué.",
+        63,
+        23.85,
+        2.8
+      ]
+    ]
+  },
+  {
+    "id": "forces-caisse-horizontale",
+    "titre": "Les forces sur une caisse tirée sur un sol horizontal",
+    "matiere": "sciences",
+    "classes": [
+      "2nde",
+      "1re"
+    ],
+    "mots": [
+      "forces",
+      "poids",
+      "réaction normale",
+      "frottement",
+      "traction"
+    ],
+    "source": "forces-caisse-horizontale.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "poids",
+        "Le poids",
+        "La Terre exerce cette force verticale dirigée vers le bas.",
+        49.8,
+        65.38461538461539,
+        4.0
+      ],
+      [
+        "normale",
+        "La réaction normale",
+        "Le sol exerce sur la caisse une composante de contact perpendiculaire au sol.",
+        49.8,
+        30.307692307692307,
+        4.0
+      ],
+      [
+        "traction",
+        "La force de traction",
+        "Dans l’exemple, elle tire la caisse horizontalement vers la droite.",
+        66.3,
+        51.23076923076923,
+        4.0
+      ],
+      [
+        "frottement",
+        "La force de frottement",
+        "Lorsque la caisse glisse vers la droite, cette composante du contact s’oppose au glissement.",
+        33.1,
+        51.23076923076923,
+        4.0
+      ]
+    ]
+  },
+  {
+    "id": "chromatographie-depots",
+    "titre": "Lire un chromatogramme",
+    "matiere": "sciences",
+    "classes": [
+      "2nde",
+      "1re"
+    ],
+    "mots": [
+      "chromatographie",
+      "ligne de dépôt",
+      "front du solvant",
+      "mélange",
+      "tache"
+    ],
+    "source": "chromatographie-depots.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "support",
+        "Le support",
+        "Cette phase fixe permet une migration différente selon les espèces chimiques.",
+        32,
+        40,
+        2.8
+      ],
+      [
+        "depot",
+        "La ligne de dépôt",
+        "On place les échantillons sur cette ligne avant la migration.",
+        50,
+        76.9,
+        3.8
+      ],
+      [
+        "front",
+        "Le front du solvant",
+        "Cette ligne repère la limite atteinte par le solvant au moment de l’arrêt.",
+        50,
+        25.5,
+        3.6
+      ],
+      [
+        "tache-orange",
+        "La tache la plus haute",
+        "Elle correspond à l’espèce qui a le plus migré parmi les deux visibles.",
+        38.2,
+        43.5,
+        3.1,
+        [
+          [
+            50,
+            43.5,
+            3.1
+          ]
+        ]
+      ],
+      [
+        "tache-violette",
+        "La tache la plus basse",
+        "Elle correspond à l’espèce qui a le moins migré parmi les deux visibles.",
+        50,
+        60.5,
+        3.1,
+        [
+          [
+            61.8,
+            60.5,
+            3.1
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "controle-legalite-actes",
+    "titre": "Le contrôle de légalité des actes locaux",
+    "matiere": "droit",
+    "classes": [
+      "adulte",
+      "cat-B",
+      "cat-A"
+    ],
+    "mots": [
+      "actes locaux",
+      "contrôle de légalité",
+      "préfecture",
+      "déféré préfectoral",
+      "tribunal administratif"
+    ],
+    "source": "controle-legalite-actes.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "acte",
+        "L’acte de la collectivité",
+        "Il peut s’agir d’une délibération du conseil ou d’une décision de l’exécutif local.",
+        16,
+        47.7,
+        5.5
+      ],
+      [
+        "transmission",
+        "La transmission au préfet",
+        "Les actes soumis à cette obligation sont transmis au représentant de l’État.",
+        38.5,
+        47.7,
+        5.5
+      ],
+      [
+        "controle",
+        "L’examen de légalité",
+        "Le représentant de l’État vérifie la conformité de l’acte aux règles qui lui sont applicables.",
+        61.5,
+        47.7,
+        5.5
+      ],
+      [
+        "tribunal",
+        "Le tribunal administratif",
+        "Saisi notamment par un déféré préfectoral, il peut annuler un acte qu’il juge illégal.",
+        84,
+        47.7,
+        5.5
+      ]
+    ]
+  },
+  {
+    "id": "dt-dict-roles-documents",
+    "titre": "Préparer des travaux à proximité des réseaux",
+    "matiere": "technique",
+    "classes": [
+      "adulte",
+      "cat-C",
+      "cat-B",
+      "cat-A"
+    ],
+    "mots": [
+      "DT",
+      "DICT",
+      "réseaux enterrés",
+      "exploitant de réseau",
+      "marquage-piquetage"
+    ],
+    "source": "dt-dict-roles-documents.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "dt",
+        "La déclaration de projet de travaux",
+        "Le responsable du projet la transmet aux exploitants concernés afin de connaître les réseaux présents.",
+        16,
+        47.7,
+        5.5
+      ],
+      [
+        "dict",
+        "La déclaration d’intention de commencement de travaux",
+        "L’exécutant la transmet aux exploitants concernés avant l’intervention, selon les règles applicables.",
+        38.5,
+        47.7,
+        5.5
+      ],
+      [
+        "reponses",
+        "Les réponses des exploitants",
+        "Selon les cas, elles fournissent des informations de localisation et des indications utiles pour préparer les travaux.",
+        61.5,
+        47.7,
+        5.5
+      ],
+      [
+        "marquage",
+        "Le marquage-piquetage",
+        "Il matérialise au sol la localisation des réseaux conformément aux données disponibles.",
+        84,
+        47.7,
+        5.5
+      ]
+    ]
+  },
+  {
+    "id": "bureau-de-vote-operations",
+    "titre": "Les opérations dans un bureau de vote",
+    "matiere": "droit",
+    "classes": [
+      "adulte",
+      "cat-C",
+      "cat-B",
+      "cat-A"
+    ],
+    "mots": [
+      "élections",
+      "bureau de vote",
+      "isoloir",
+      "urne",
+      "émargement",
+      "dépouillement"
+    ],
+    "source": "bureau-de-vote-operations.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "isoloir",
+        "L’isoloir",
+        "L’électeur s’y rend pour préparer son enveloppe de vote dans le secret.",
+        16,
+        47.7,
+        5.5
+      ],
+      [
+        "urne",
+        "L’urne",
+        "L’électeur y introduit personnellement son enveloppe de vote.",
+        38.5,
+        47.7,
+        5.5
+      ],
+      [
+        "emargement",
+        "L’émargement",
+        "La signature en face du nom de l’électeur atteste sa participation au scrutin.",
+        61.5,
+        47.7,
+        5.5
+      ],
+      [
+        "depouillement",
+        "Le dépouillement",
+        "Après la clôture du vote, les bulletins sont examinés et les suffrages sont comptés.",
+        84,
+        47.7,
+        5.5
+      ]
+    ]
+  },
+  {
+    "id": "noue-vegetalisee-infiltration",
+    "titre": "Une noue végétalisée pour les eaux pluviales",
+    "matiere": "technique",
+    "classes": [
+      "adulte",
+      "cat-C",
+      "cat-B",
+      "cat-A"
+    ],
+    "mots": [
+      "eaux pluviales",
+      "noue",
+      "ruissellement",
+      "stockage temporaire",
+      "infiltration"
+    ],
+    "source": "noue-vegetalisee-infiltration.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "surface",
+        "La surface imperméable",
+        "Une partie de la pluie tombée sur ce revêtement ruisselle vers la noue.",
+        10,
+        43,
+        2.5
+      ],
+      [
+        "arrivee",
+        "L’arrivée du ruissellement",
+        "La pente dirige l’eau de surface vers la dépression végétalisée.",
+        18,
+        40.5,
+        2.5
+      ],
+      [
+        "noue",
+        "Le fond de la noue",
+        "La dépression permet de retenir temporairement une partie de l’eau de pluie.",
+        52,
+        49,
+        2.5
+      ],
+      [
+        "vegetation",
+        "La végétation de berge",
+        "Les plantes protègent le sol de l’érosion et ralentissent certains écoulements.",
+        75,
+        41,
+        2.5
+      ],
+      [
+        "infiltration",
+        "L’infiltration",
+        "Lorsque le sol s’y prête, l’eau pénètre sous la surface vers les couches du sol.",
+        51.6,
+        61,
+        2.5,
+        [
+          [
+            43.6,
+            61,
+            2.5
+          ],
+          [
+            60,
+            61,
+            2.5
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "diagramme-boite-quartiles",
+    "titre": "Lire un diagramme en boîte",
+    "matiere": "maths",
+    "classes": [
+      "2nde",
+      "1re"
+    ],
+    "mots": [
+      "diagramme en boîte",
+      "quartile",
+      "médiane",
+      "minimum",
+      "maximum"
+    ],
+    "source": "diagramme-boite-quartiles.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "minimum",
+        "Le minimum",
+        "Dans cette convention, la moustache de gauche se termine à la plus petite valeur observée.",
+        16.67,
+        42.4,
+        3
+      ],
+      [
+        "premier-quartile",
+        "Le premier quartile",
+        "Au moins un quart des valeurs sont inférieures ou égales à cette valeur.",
+        30.73,
+        42.4,
+        3
+      ],
+      [
+        "mediane",
+        "La médiane",
+        "Au moins la moitié des valeurs lui sont inférieures ou égales, et au moins la moitié supérieures ou égales.",
+        51.74,
+        42.4,
+        3
+      ],
+      [
+        "troisieme-quartile",
+        "Le troisième quartile",
+        "Au moins trois quarts des valeurs sont inférieures ou égales à cette valeur.",
+        70.14,
+        42.4,
+        3
+      ],
+      [
+        "maximum",
+        "Le maximum",
+        "Dans cette convention, la moustache de droite se termine à la plus grande valeur observée.",
+        82.81,
+        42.4,
+        3
+      ]
+    ]
+  },
+  {
+    "id": "pave-faces-aretes-sommets",
+    "titre": "Reconnaître les éléments d’un pavé droit",
+    "matiere": "maths",
+    "classes": [
+      "CE2",
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "mots": [
+      "pavé droit",
+      "face",
+      "arête",
+      "sommet",
+      "solide"
+    ],
+    "source": "pave-faces-aretes-sommets.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "sommet",
+        "Le sommet marqué",
+        "Trois arêtes se rejoignent à ce coin du solide.",
+        11.8,
+        40.13,
+        2.5
+      ],
+      [
+        "face-dessus",
+        "La face supérieure",
+        "Ce rectangle forme le dessus du pavé.",
+        46.71,
+        30.02,
+        4
+      ],
+      [
+        "face-avant",
+        "La face avant",
+        "Ce rectangle bleu forme la paroi de devant.",
+        41.58,
+        61.3,
+        5
+      ],
+      [
+        "face-droite",
+        "La face droite",
+        "Ce rectangle vert est visible à droite du solide.",
+        82.86,
+        56.24,
+        3.8
+      ],
+      [
+        "arete",
+        "L’arête colorée",
+        "Ce segment violet est commun aux deux faces qu’il sépare.",
+        81.62,
+        31.28,
+        2.5
+      ]
+    ]
+  },
+  {
+    "id": "lune-quatre-phases",
+    "titre": "Les quatre phases principales de la Lune",
+    "matiere": "sciences",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e",
+      "5e"
+    ],
+    "mots": [
+      "Lune",
+      "nouvelle Lune",
+      "premier quartier",
+      "pleine Lune",
+      "dernier quartier"
+    ],
+    "source": "lune-quatre-phases.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "nouvelle",
+        "La nouvelle Lune",
+        "Vue depuis la Terre, la face tournée vers nous est presque entièrement sombre.",
+        16.44,
+        49.08,
+        5
+      ],
+      [
+        "premier",
+        "Le premier quartier",
+        "On voit une moitié du disque éclairée et la fraction visible éclairée augmente au fil des jours.",
+        38.41,
+        49.08,
+        5
+      ],
+      [
+        "pleine",
+        "La pleine Lune",
+        "La face visible depuis la Terre apparaît presque entièrement éclairée.",
+        60.9,
+        49.08,
+        5
+      ],
+      [
+        "dernier",
+        "Le dernier quartier",
+        "On voit une moitié du disque éclairée et la fraction visible éclairée diminue au fil des jours.",
+        83.73,
+        49.08,
+        5
+      ]
+    ]
+  },
+  {
+    "id": "levier-point-appui",
+    "titre": "Les éléments d’un levier",
+    "matiere": "sciences",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e",
+      "5e"
+    ],
+    "mots": [
+      "levier",
+      "point d’appui",
+      "charge",
+      "force",
+      "bras de levier"
+    ],
+    "source": "levier-point-appui.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "effort",
+        "L’effort appliqué",
+        "La flèche indique la force exercée vers le bas pour faire pivoter le levier.",
+        19.05,
+        39.2,
+        3
+      ],
+      [
+        "barre",
+        "La barre rigide",
+        "Cette pièce pivote autour de son appui et transmet l’effort appliqué.",
+        32.06,
+        54.35,
+        2.5
+      ],
+      [
+        "appui",
+        "Le point d’appui",
+        "C’est autour de ce point de contact que le levier peut pivoter.",
+        49.91,
+        55.5,
+        2.5
+      ],
+      [
+        "charge",
+        "La charge",
+        "Cet objet placé de l’autre côté de l’appui peut être soulevé par le levier.",
+        79.83,
+        44.06,
+        3.5
+      ]
+    ]
+  },
+  {
+    "id": "triangle-du-feu",
+    "titre": "Les conditions nécessaires au feu",
+    "matiere": "technique",
+    "classes": [
+      "adulte",
+      "cat-C",
+      "cat-B",
+      "cat-A"
+    ],
+    "mots": [
+      "triangle du feu",
+      "incendie",
+      "combustible",
+      "comburant",
+      "inflammation"
+    ],
+    "source": "triangle-du-feu.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "energie",
+        "La source d’inflammation",
+        "Une étincelle, une flamme ou un point chaud peut fournir l’énergie initiale.",
+        49.85,
+        21.13,
+        4
+      ],
+      [
+        "combustible",
+        "Le combustible",
+        "Le bois représenté peut brûler lorsque les autres conditions sont réunies.",
+        22.76,
+        76.71,
+        4.5
+      ],
+      [
+        "comburant",
+        "Le comburant",
+        "L’oxygène de l’air permet généralement au feu de se maintenir.",
+        75.33,
+        81.96,
+        4.5
+      ],
+      [
+        "combustion",
+        "La combustion",
+        "Cette réaction chimique libère de l’énergie lorsque les conditions du triangle sont réunies.",
+        49.85,
+        57.26,
+        4.5
+      ]
+    ]
+  },
+  {
+    "id": "giratoire-amenagement",
+    "titre": "Les éléments d’un carrefour giratoire",
+    "matiere": "technique",
+    "classes": [
+      "adulte",
+      "cat-C",
+      "cat-B",
+      "cat-A"
+    ],
+    "mots": [
+      "giratoire",
+      "îlot central",
+      "anneau",
+      "entrée",
+      "sortie",
+      "passage piéton"
+    ],
+    "source": "giratoire-amenagement.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "ilot",
+        "L’îlot central",
+        "Cet espace est au milieu de l’anneau de circulation.",
+        49.74,
+        47.44,
+        5
+      ],
+      [
+        "anneau",
+        "L’anneau de circulation",
+        "Cette chaussée permet de tourner autour de l’îlot central avant de sortir.",
+        64.11,
+        42.32,
+        2.5
+      ],
+      [
+        "entree",
+        "La voie d’entrée",
+        "La flèche bleue montre le sens d’accès à la chaussée annulaire.",
+        54.99,
+        79.23,
+        2.5
+      ],
+      [
+        "sortie",
+        "La voie de sortie",
+        "La flèche verte indique comment quitter l’anneau sur cette branche.",
+        43.43,
+        79.23,
+        2.5
+      ],
+      [
+        "passage",
+        "Le passage piéton",
+        "Les bandes blanches signalent un point de traversée de la branche.",
+        73.92,
+        47.44,
+        2.5
+      ]
+    ]
+  },
+  {
+    "id": "archives-collectivite-cycle",
+    "titre": "Du dossier de travail à la consultation des archives",
+    "matiere": "droit",
+    "classes": [
+      "adulte",
+      "cat-C",
+      "cat-B",
+      "cat-A"
+    ],
+    "mots": [
+      "archives publiques",
+      "collectivité",
+      "archives courantes",
+      "conservation",
+      "communicabilité"
+    ],
+    "source": "archives-collectivite-cycle.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "production",
+        "Le dossier courant",
+        "Le service produit ou reçoit les documents et les utilise pour son activité quotidienne.",
+        21.6,
+        53.38,
+        5.5
+      ],
+      [
+        "conservation",
+        "La conservation intermédiaire",
+        "Le dossier est conservé pendant la durée nécessaire à la gestion ou justifiée par les obligations applicables.",
+        42.6,
+        59.54,
+        5.5
+      ],
+      [
+        "archives",
+        "La conservation définitive",
+        "Les documents sélectionnés pour leur intérêt sont conservés durablement après leur durée d’utilité administrative.",
+        59.6,
+        52.62,
+        5.5
+      ],
+      [
+        "consultation",
+        "La consultation",
+        "L’accès aux archives publiques dépend des règles de communicabilité applicables aux documents concernés.",
+        77.1,
+        53.38,
+        5.5
+      ]
+    ]
+  },
+  {
+    "id": "symetrie-axiale-triangle",
+    "titre": "Reconnaître une symétrie axiale",
+    "matiere": "maths",
+    "classes": [
+      "CM2",
+      "6e",
+      "5e"
+    ],
+    "mots": [
+      "symétrie axiale",
+      "axe de symétrie",
+      "triangle",
+      "image",
+      "point symétrique"
+    ],
+    "source": "symetrie-axiale-triangle.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "axe",
+        "L’axe de symétrie",
+        "Les deux figures se superposent si on replie le dessin le long de cette droite.",
+        50.0,
+        60.0,
+        4
+      ],
+      [
+        "initial",
+        "Le triangle de départ",
+        "Ses sommets servent à construire les sommets correspondants de l’autre triangle.",
+        26.0,
+        53.85,
+        4.6
+      ],
+      [
+        "image",
+        "Le triangle image",
+        "Ses côtés et ses angles ont les mêmes mesures que ceux du triangle de départ.",
+        74.0,
+        53.85,
+        4.6
+      ],
+      [
+        "point",
+        "Le point marqué de départ",
+        "Il est à la même distance de l’axe que son image.",
+        26.0,
+        23.85,
+        3
+      ],
+      [
+        "point-image",
+        "Le point image marqué",
+        "Il se trouve sur la perpendiculaire à l’axe passant par le point marqué de départ.",
+        74.0,
+        23.85,
+        3
+      ]
+    ]
+  },
+  {
+    "id": "angles-quatre-familles",
+    "titre": "Les quatre familles d’angles",
+    "matiere": "maths",
+    "classes": [
+      "CM1",
+      "CM2",
+      "6e"
+    ],
+    "mots": [
+      "angle aigu",
+      "angle droit",
+      "angle obtus",
+      "angle plat",
+      "géométrie"
+    ],
+    "source": "angles-quatre-familles.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "aigu",
+        "L’angle aigu",
+        "Son ouverture est plus petite que celle d’un angle droit.",
+        17.5,
+        52.0,
+        3
+      ],
+      [
+        "droit",
+        "L’angle droit",
+        "Ses deux côtés sont perpendiculaires.",
+        40.0,
+        51.54,
+        3
+      ],
+      [
+        "obtus",
+        "L’angle obtus",
+        "Son ouverture est comprise entre celle d’un angle droit et celle d’un angle plat.",
+        61.0,
+        50.0,
+        3
+      ],
+      [
+        "plat",
+        "L’angle plat",
+        "Ses deux côtés sont des demi-droites opposées issues du même point.",
+        83.5,
+        50.77,
+        3
+      ]
+    ]
+  },
+  {
+    "id": "microscope-optique-elements",
+    "titre": "Les éléments d’un microscope optique",
+    "matiere": "sciences",
+    "classes": [
+      "6e",
+      "5e",
+      "4e",
+      "2nde"
+    ],
+    "mots": [
+      "microscope",
+      "oculaire",
+      "objectif",
+      "platine",
+      "mise au point",
+      "lampe"
+    ],
+    "source": "microscope-optique-elements.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "oculaire",
+        "L’oculaire",
+        "On place l’œil devant cette lentille pour observer l’image agrandie.",
+        40.2,
+        29.69,
+        3.8
+      ],
+      [
+        "objectif",
+        "L’objectif",
+        "Cette lentille située près de l’échantillon forme une image agrandie.",
+        47.3,
+        49.23,
+        3
+      ],
+      [
+        "platine",
+        "La platine",
+        "Elle supporte la lame qui porte la préparation à observer.",
+        42.2,
+        54.31,
+        3
+      ],
+      [
+        "lampe",
+        "La lampe",
+        "Elle éclaire la préparation par-dessous dans ce type de microscope.",
+        48.2,
+        63.85,
+        3
+      ],
+      [
+        "reglage",
+        "La vis de mise au point",
+        "Elle permet d’obtenir une image nette en ajustant la distance entre l’objectif et la préparation.",
+        60.0,
+        60.77,
+        4
+      ]
+    ]
+  },
+  {
+    "id": "signal-sonore-periodique",
+    "titre": "Lire un signal sonore périodique",
+    "matiere": "sciences",
+    "classes": [
+      "2nde",
+      "1re"
+    ],
+    "mots": [
+      "son",
+      "signal périodique",
+      "période",
+      "amplitude",
+      "oscillation"
+    ],
+    "source": "signal-sonore-periodique.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "temps",
+        "L’axe du temps",
+        "Il permet de lire la durée écoulée au cours de l’enregistrement.",
+        93.0,
+        50.0,
+        2.7
+      ],
+      [
+        "signal",
+        "La courbe du signal",
+        "Elle représente ici une grandeur mesurée qui varie régulièrement dans le temps.",
+        52.5,
+        69.23,
+        3.5
+      ],
+      [
+        "periode",
+        "La période",
+        "Cette durée sépare deux états identiques successifs du signal qui se répète.",
+        28.5,
+        77.69,
+        3.9
+      ],
+      [
+        "amplitude",
+        "L’amplitude",
+        "Pour ce signal centré, elle correspond à l’écart maximal entre le niveau moyen et un sommet.",
+        64.5,
+        40.77,
+        3.7
+      ]
+    ]
+  },
+  {
+    "id": "service-public-gestion-locale",
+    "titre": "Deux modes de gestion d’un service public local",
+    "matiere": "droit",
+    "classes": [
+      "adulte",
+      "cat-B",
+      "cat-A"
+    ],
+    "mots": [
+      "service public local",
+      "régie",
+      "délégation de service public",
+      "concession",
+      "usagers"
+    ],
+    "source": "service-public-gestion-locale.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "autorite",
+        "La collectivité responsable",
+        "Elle organise le service et choisit, lorsque les textes le permettent, son mode de gestion.",
+        50.4,
+        39.85,
+        5.5
+      ],
+      [
+        "regie",
+        "La régie",
+        "La personne publique assure elle-même la gestion du service dans le cadre prévu pour la régie.",
+        23.7,
+        63.54,
+        5.5
+      ],
+      [
+        "delegation",
+        "La délégation de service public",
+        "Un contrat confie la gestion du service à un opérateur qui supporte un risque d’exploitation.",
+        76.3,
+        63.54,
+        5.5
+      ],
+      [
+        "usagers",
+        "Les usagers",
+        "Ce sont les personnes qui utilisent le service, quel que soit le mode de gestion retenu.",
+        48.7,
+        63.54,
+        5.5
+      ]
+    ]
+  }
+]
