@@ -2,17 +2,6 @@
   "version": 1,
   "quiz": [
     {
-      "id": "maths-claude-position-de-deux-droites",
-      "titre": "CLAUDE Position de deux droites",
-      "matiere": "maths",
-      "classes": [
-        "6e"
-      ],
-      "nb": 17,
-      "ajoute": "2026-12-05",
-      "v": 2
-    },
-    {
       "id": "maths-claude-les-angles",
       "titre": "CLAUDE Les angles",
       "matiere": "maths",
@@ -64,6 +53,23 @@
           "6e"
         ],
         "nb": 20,
+        "ajoute": "2026-12-05",
+        "v": 2
+      }
+    },
+    {
+      "id": "maths-claude-position-de-deux-droites",
+      "titre": "CLAUDE Position de deux droites",
+      "date": "2026-12-12",
+      "raison": "",
+      "entree": {
+        "id": "maths-claude-position-de-deux-droites",
+        "titre": "CLAUDE Position de deux droites",
+        "matiere": "maths",
+        "classes": [
+          "6e"
+        ],
+        "nb": 17,
         "ajoute": "2026-12-05",
         "v": 2
       }
