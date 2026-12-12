@@ -40,7 +40,7 @@
   #fx-pose-coin { position:fixed; right:10px; bottom:10px; z-index:60; height:clamp(100px, 22vw, 150px); pointer-events:none; opacity:0; }
   #fx-pose-coin.go { animation:fx-pose-vu 1.9s ease forwards; }
   @keyframes fx-pose-vu { 0% { opacity:0; transform:translateY(20px); } 12%, 85% { opacity:1; transform:none; } 100% { opacity:0; } }
-  .compagnon.fx-pose-en-cours { background-size:600% 100% !important; background-repeat:no-repeat !important; animation:none !important; transition:none !important; transform:scale(1.35); }
+  .compagnon.fx-pose-en-cours { background-size:600% 100% !important; background-repeat:no-repeat !important; animation:none !important; transition:none !important; }
   .fx-poses h3 { margin:0 0 4px; font-size:1rem; display:flex; align-items:center; gap:8px; }
   .fx-poses h3 span { margin-left:auto; font-size:.85rem; color:var(--soft); font-weight:600; }
   .fx-poses p { margin:0 0 10px; font-size:.82rem; color:var(--soft); }
