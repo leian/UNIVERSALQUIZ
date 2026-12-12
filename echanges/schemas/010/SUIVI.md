@@ -1,5 +1,5 @@
 # SUIVI.md — Lot 010
-Phase 2 en cours. Paquets 01 à 06 vérifiés. 24 faits, 20 à faire, 0 raté, 0 retiré. Prochain : 25, durees-cadrans (25 à 28).
+Phase 2 en cours. Paquets 01 à 07 vérifiés. 28 faits, 16 à faire, 0 raté, 0 retiré. Prochain : 29, campement-paleolithique (29 à 32).
 Programme [cycle 3, 2026-2027](https://eduscol.education.gouv.fr/4356/enseigner-au-cycle-3). Catalogue v17 vérifié.
 
 |n°|id|titre|matiere|classes|mots|zones|pourquoi c’est utile en image|statut|Réserves|
@@ -28,10 +28,10 @@ Programme [cycle 3, 2026-2027](https://eduscol.education.gouv.fr/4356/enseigner-
 |22|solides-ronds|Les solides qui roulent|maths|["6e"]|boule, cône, cylindre|boule, cone, cylindre|Comparer bases et surfaces courbes|fait|Solides pleins|
 |23|patrons-cube|Quels patrons donnent un cube ?|maths|["6e"]|cube, patron, pliage|croix, escalier, rectangle|Anticiper les superpositions au pliage|fait|Pliage vérifié. Croix et escalier valides. En réponse unique, demander lequel ne forme pas un cube.|
 |24|aire-contour|Même aire, contours différents|maths|["6e"]|aire, périmètre, carreau|carre, rectangle, bande|Comparer trois assemblages de seize cases|fait|Grilles de 4×4, 2×8 et 1×16. Périmètres respectifs de 16, 20 et 34 unités.|
-|25|durees-cadrans|Le temps écoulé depuis midi|maths|["6e"]|durée, minute, heure|quart, demie, trois-quarts|Lire trois horloges sans chiffres|à faire|Déplacer aussi la petite aiguille|
-|26|angles-eventails|Comparer des ouvertures|maths|["6e"]|angle, mesure, sommet|trente, soixante, cent-vingt|Comparer trois éventails ouverts|à faire|Rayons identiques|
-|27|donnees-pictogrammes|Une enquête sur les trajets|maths|["6e"]|données, effectif, pictogramme|marche, velo, bus|Compter les réponses par rangée|à faire|Un symbole par élève|
-|28|hasard-sacs|Les chances de tirer du bleu|maths|["6e"]|hasard, issue, probabilité|impossible, equiprobable, certain|Comparer le contenu de trois sacs transparents|à faire|Boules identiques au toucher|
+|25|durees-cadrans|Le temps écoulé depuis midi|maths|["6e"]|durée, minute, heure|quart, demie, trois-quarts|Lire trois horloges sans chiffres|fait|12 h 15, 12 h 30, 12 h 45. Petite aiguille ajustée.|
+|26|angles-eventails|Comparer des ouvertures|maths|["6e"]|angle, mesure, sommet|trente, soixante, cent-vingt|Comparer trois éventails ouverts|fait|Rayon commun de 270 px. Ouvertures de 30°, 60° et 120°.|
+|27|donnees-pictogrammes|Une enquête sur les trajets|maths|["6e"]|données, effectif, pictogramme|marche, velo, bus|Compter les réponses par rangée|fait|Exemple fictif, un symbole par élève. 5 à pied, 4 à vélo, 6 en bus.|
+|28|hasard-sacs|Les chances de tirer du bleu|maths|["6e"]|hasard, issue, probabilité|impossible, equiprobable, certain|Comparer le contenu de trois sacs transparents|fait|Tirage au hasard sans regarder, boules identiques au toucher. 0, 3 ou 6 bleues sur 6.|
 |29|campement-paleolithique|Un campement paléolithique|histoire|["6e"]|nomadisme, chasse, taille|abri, foyer, silex, peaux|Relier les vestiges aux activités|à faire|Reconstitution possible|
 |30|village-neolithique|Un village néolithique|histoire|["6e"]|agriculture, élevage, sédentarisation|maison, enclos, champ, meule|Repérer les indices de production alimentaire|à faire|Scène européenne|
 |31|cite-mesopotamie|Une cité de Mésopotamie|histoire|["6e"]|cité, irrigation, pouvoir|rempart, canal, temple, champs|Relier ville fortifiée et cultures|à faire|Reconstitution schématique|

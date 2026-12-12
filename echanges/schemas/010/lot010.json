@@ -1665,5 +1665,259 @@
         ]
       ]
     ]
+  },
+  {
+    "id": "durees-cadrans",
+    "titre": "Le temps écoulé depuis midi",
+    "matiere": "maths",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "durée",
+      "minute",
+      "heure"
+    ],
+    "source": "durees-cadrans.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "quart",
+        "un quart d’heure",
+        "Quinze minutes se sont écoulées depuis midi.",
+        13,
+        60,
+        3.8
+      ],
+      [
+        "demie",
+        "une demi-heure",
+        "Trente minutes se sont écoulées depuis midi.",
+        44,
+        50,
+        3.8
+      ],
+      [
+        "trois-quarts",
+        "trois quarts d’heure",
+        "Quarante-cinq minutes se sont écoulées depuis midi.",
+        87,
+        60,
+        3.8
+      ]
+    ]
+  },
+  {
+    "id": "angles-eventails",
+    "titre": "Comparer des ouvertures",
+    "matiere": "maths",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "angle",
+      "mesure",
+      "sommet"
+    ],
+    "source": "angles-eventails.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "trente",
+        "angle de 30°",
+        "Cette ouverture mesure le tiers d’un angle droit.",
+        12,
+        37,
+        4
+      ],
+      [
+        "soixante",
+        "angle de 60°",
+        "Cette ouverture mesure les deux tiers d’un angle droit.",
+        38,
+        37,
+        5
+      ],
+      [
+        "cent-vingt",
+        "angle de 120°",
+        "Cette ouverture dépasse un angle droit de trente degrés.",
+        74.2,
+        37,
+        5
+      ]
+    ]
+  },
+  {
+    "id": "donnees-pictogrammes",
+    "titre": "Une enquête sur les trajets",
+    "matiere": "maths",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "données",
+      "effectif",
+      "pictogramme"
+    ],
+    "source": "donnees-pictogrammes.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "marche",
+        "marche à pied",
+        "Cinq silhouettes représentent cinq élèves qui se déplacent sans véhicule.",
+        42.2,
+        18,
+        4,
+        [
+          [
+            11.4,
+            18,
+            4
+          ],
+          [
+            26.8,
+            18,
+            4
+          ],
+          [
+            57.6,
+            18,
+            4
+          ],
+          [
+            73,
+            18,
+            4
+          ]
+        ]
+      ],
+      [
+        "velo",
+        "vélo",
+        "Quatre élèves utilisent un deux-roues à pédales.",
+        42.2,
+        49.67,
+        4,
+        [
+          [
+            11.4,
+            49.67,
+            4
+          ],
+          [
+            26.8,
+            49.67,
+            4
+          ],
+          [
+            57.6,
+            49.67,
+            4
+          ]
+        ]
+      ],
+      [
+        "bus",
+        "bus",
+        "Six élèves empruntent un transport collectif routier.",
+        42.2,
+        81.33,
+        4,
+        [
+          [
+            11.4,
+            81.33,
+            4
+          ],
+          [
+            26.8,
+            81.33,
+            4
+          ],
+          [
+            57.6,
+            81.33,
+            4
+          ],
+          [
+            73,
+            81.33,
+            4
+          ],
+          [
+            88.4,
+            81.33,
+            4
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "hasard-sacs",
+    "titre": "Les chances de tirer du bleu",
+    "matiere": "maths",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "hasard",
+      "issue",
+      "probabilité"
+    ],
+    "source": "hasard-sacs.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "impossible",
+        "bleu impossible",
+        "Aucune des six boules n’est bleue.",
+        17.4,
+        37,
+        4
+      ],
+      [
+        "equiprobable",
+        "couleurs équiprobables",
+        "Trois boules sur six sont bleues. Chaque couleur a une chance sur deux de sortir.",
+        50,
+        37,
+        4
+      ],
+      [
+        "certain",
+        "bleu certain",
+        "Les six boules sont bleues. On obtient donc toujours cette couleur.",
+        82.6,
+        37,
+        4
+      ]
+    ]
   }
 ]
