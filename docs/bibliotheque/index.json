@@ -2,17 +2,6 @@
   "version": 1,
   "quiz": [
     {
-      "id": "maths-claude-les-angles",
-      "titre": "CLAUDE Les angles",
-      "matiere": "maths",
-      "classes": [
-        "6e"
-      ],
-      "nb": 18,
-      "ajoute": "2026-12-05",
-      "v": 2
-    },
-    {
       "id": "francais-claude-les-fractions",
       "titre": "CLAUDE Les fractions",
       "matiere": "maths",
@@ -70,6 +59,23 @@
           "6e"
         ],
         "nb": 17,
+        "ajoute": "2026-12-05",
+        "v": 2
+      }
+    },
+    {
+      "id": "maths-claude-les-angles",
+      "titre": "CLAUDE Les angles",
+      "date": "2026-12-12",
+      "raison": "",
+      "entree": {
+        "id": "maths-claude-les-angles",
+        "titre": "CLAUDE Les angles",
+        "matiere": "maths",
+        "classes": [
+          "6e"
+        ],
+        "nb": 18,
         "ajoute": "2026-12-05",
         "v": 2
       }
