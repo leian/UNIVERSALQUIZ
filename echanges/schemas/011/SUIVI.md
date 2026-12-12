@@ -1,6 +1,6 @@
 # SUIVI.md — Lot 011 · 5e
 
-Phase 1 terminée. Validation de Yan attendue avant la phase 2. 56 à faire, 0 fait, 0 raté, 0 retiré. Prochain après validation — 01, particules-et-melanges, paquet 01 sur 14.
+Phase 2 en cours. 4 faits, 52 à faire, 0 raté, 0 retiré. Prochain — 05, palier-de-fusion, paquet 02 sur 14.
 
 [Programme du cycle 4, rentrée 2026](https://eduscol.education.gouv.fr/4362/enseigner-au-cycle-4) · [Mathématiques](https://eduscol.education.gouv.fr/5736/ressources-d-accompagnement-du-programme-de-mathematiques-au-cycle-4) · Catalogue v18, 138 entrées consultées, lot 010 inclus.
 
@@ -8,10 +8,10 @@ Phase 1 terminée. Validation de Yan attendue avant la phase 2. 56 à faire, 0 f
 
 |n°|id|titre|matiere|classes|mots|zones|pourquoi c’est utile en image|statut|Réserves|
 |---|---|---|---|---|---|---|---|---|---|
-|01|particules-et-melanges|Corps pur ou mélange ?|sciences|["5e"]|particule, corps pur, mélange|pur, melange-uniforme, deux-phases|Comparer les espèces et leur répartition|à faire|Formes distinctes, modèle simplifié|
-|02|balances-et-volumes|Même volume, masses différentes|sciences|["5e"]|masse, volume, équilibre|gauche-lourde, equilibre, droite-lourde|Lire l’inclinaison de trois balances|à faire|Cubes de même taille|
-|03|volume-par-immersion|Le volume d’un galet|sciences|["5e"]|immersion, déplacement, volume|niveau-initial, galet, niveau-final|Observer la montée du liquide|à faire|Éprouvettes identiques, galet entièrement immergé|
-|04|solution-saturee|Quand le sel ne se dissout plus|sciences|["5e"]|soluté, solvant, saturation|sel, eau, solution-saturee, exces|Repérer le solide restant au fond|à faire|Après agitation et repos, température fixe|
+|01|particules-et-melanges|Corps pur ou mélange ?|sciences|["5e"]|particule, corps pur, mélange|pur, melange-uniforme, deux-phases|Comparer les espèces et leur répartition|fait|Formes distinctes, modèle simplifié|
+|02|balances-et-volumes|Même volume, masses différentes|sciences|["5e"]|masse, volume, équilibre|gauche-lourde, equilibre, droite-lourde|Lire l’inclinaison de trois balances|fait|Cubes de même taille|
+|03|volume-par-immersion|Le volume d’un galet|sciences|["5e"]|immersion, déplacement, volume|niveau-initial, galet, niveau-final|Observer la montée du liquide|fait|Éprouvettes identiques, galet entièrement immergé|
+|04|solution-saturee|Quand le sel ne se dissout plus|sciences|["5e"]|soluté, solvant, saturation|sel, eau, solution-saturee, exces|Repérer le solide restant au fond|fait|Après agitation et repos, température fixe|
 |05|palier-de-fusion|La fusion d’un corps pur|sciences|["5e"]|température, fusion, palier|solide, palier, liquide|Associer les trois portions de courbe aux états|à faire|Temps horizontal, température verticale, pression constante|
 |06|montages-deux-lampes|Deux lampes et leurs branches|sciences|["5e"]|série, dérivation, boucle|serie, derivation, branche-ouverte|Suivre les chemins du courant|à faire|Trois montages distincts, piles basse tension|
 |07|dipoles-en-symboles|Des objets aux symboles électriques|sciences|["5e"]|dipôle, symbole, circuit|lampe, interrupteur, pile|Relier les composants à leur représentation|à faire|Symboles normalisés sans lettres|

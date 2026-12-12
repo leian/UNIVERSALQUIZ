@@ -1,0 +1,198 @@
+[
+  {
+    "id": "particules-et-melanges",
+    "titre": "Corps pur ou mélange ?",
+    "matiere": "sciences",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "particule",
+      "corps pur",
+      "mélange"
+    ],
+    "source": "particules-et-melanges.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "pur",
+        "corps pur",
+        "Toutes les particules représentées sont de la même espèce.",
+        17.4,
+        49,
+        6
+      ],
+      [
+        "melange-uniforme",
+        "mélange homogène",
+        "Les deux espèces de particules sont réparties uniformément dans une seule phase.",
+        50,
+        49,
+        6
+      ],
+      [
+        "deux-phases",
+        "mélange à deux phases",
+        "Les particules de chaque espèce se regroupent dans une couche distincte.",
+        82.6,
+        49,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "balances-et-volumes",
+    "titre": "Même volume, masses différentes",
+    "matiere": "sciences",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "masse",
+      "volume",
+      "équilibre"
+    ],
+    "source": "balances-et-volumes.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "gauche-lourde",
+        "cube de gauche plus lourd",
+        "Le cube de gauche a une masse supérieure à celle du cube de droite.",
+        17.4,
+        30,
+        4
+      ],
+      [
+        "equilibre",
+        "équilibre",
+        "Les deux cubes ont la même masse et le fléau reste horizontal.",
+        50,
+        30,
+        4
+      ],
+      [
+        "droite-lourde",
+        "cube de droite plus lourd",
+        "Le cube de droite a une masse supérieure à celle du cube de gauche.",
+        82.6,
+        30,
+        4
+      ]
+    ]
+  },
+  {
+    "id": "volume-par-immersion",
+    "titre": "Le volume d’un galet",
+    "matiere": "sciences",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "immersion",
+      "déplacement",
+      "volume"
+    ],
+    "source": "volume-par-immersion.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "niveau-initial",
+        "niveau initial",
+        "Position de la surface de l’eau avant immersion de la pierre.",
+        27.5,
+        48.53,
+        4
+      ],
+      [
+        "galet",
+        "galet",
+        "Solide entièrement immergé qui déplace un volume d’eau égal au sien.",
+        72.5,
+        77.8,
+        5
+      ],
+      [
+        "niveau-final",
+        "niveau final",
+        "Position de la surface de l’eau après immersion de la pierre.",
+        72.5,
+        42.65,
+        4
+      ]
+    ]
+  },
+  {
+    "id": "solution-saturee",
+    "titre": "Quand le sel ne se dissout plus",
+    "matiere": "sciences",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "soluté",
+      "solvant",
+      "saturation"
+    ],
+    "source": "solution-saturee.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "sel",
+        "sel solide",
+        "Cristaux que l’on ajoute au liquide pour les dissoudre.",
+        19,
+        56,
+        8
+      ],
+      [
+        "eau",
+        "eau",
+        "Liquide qui joue le rôle de solvant avant tout ajout de cristaux.",
+        52,
+        55,
+        7
+      ],
+      [
+        "solution-saturee",
+        "solution saturée",
+        "À cette température, le liquide a dissous le maximum de sel possible.",
+        85,
+        48,
+        4.7
+      ],
+      [
+        "exces",
+        "sel en excès",
+        "Cristaux restés au fond après agitation et repos, à température constante.",
+        85,
+        65,
+        4
+      ]
+    ]
+  }
+]
