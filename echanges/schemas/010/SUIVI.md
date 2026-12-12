@@ -1,5 +1,5 @@
 # SUIVI.md — Lot 010
-Phase 2 en cours. Paquets 01 à 08 vérifiés. 32 faits, 12 à faire, 0 raté, 0 retiré. Prochain : 33, cite-grecque (33 à 36).
+Phase 2 en cours. Paquets 01 à 09 vérifiés. 36 faits, 8 à faire, 0 raté, 0 retiré. Prochain : 37, basilique-chretienne (37 à 40).
 Programme [cycle 3, 2026-2027](https://eduscol.education.gouv.fr/4356/enseigner-au-cycle-3). Catalogue v17 vérifié.
 
 |n°|id|titre|matiere|classes|mots|zones|pourquoi c’est utile en image|statut|Réserves|
@@ -36,10 +36,10 @@ Programme [cycle 3, 2026-2027](https://eduscol.education.gouv.fr/4356/enseigner-
 |30|village-neolithique|Un village néolithique|histoire|["6e"]|agriculture, élevage, sédentarisation|maison, enclos, champ, meule|Repérer les indices de production alimentaire|fait|Reconstitution européenne. Enclos ciblé sur la clôture.|
 |31|cite-mesopotamie|Une cité de Mésopotamie|histoire|["6e"]|cité, irrigation, pouvoir|rempart, canal, temple, champs|Relier ville fortifiée et cultures|fait|Reconstitution schématique. Temple au sommet de la ziggourat.|
 |32|atelier-scribe|Écrire sur l’argile|histoire|["6e"]|écriture, scribe, argile|calame, tablette, paton|Identifier outil, support et matière|fait|Tablette vierge|
-|33|cite-grecque|Une cité grecque côtière|histoire|["6e"]|acropole, agora, port|acropole, agora, port, remparts|Situer les fonctions urbaines du relief au rivage|à faire|Cité fictive|
-|34|theatre-grec|Le théâtre grec|histoire|["6e"]|théâtre, gradins, orchestra|gradins, orchestra, batiment-scene|Distinguer public, chœur et décor|à faire|Modèle hellénistique|
-|35|forum-romain|La vie au forum|histoire|["6e"]|forum, basilique, vie civique|place, basilique, temple, tribune|Associer bâtiments et activités publiques|à faire|Vue dégagée|
-|36|jerusalem-temple|Le second Temple de Jérusalem|histoire|["6e"]|judaïsme, Temple, sanctuaire|esplanade, portiques, sanctuaire|Repérer les espaces emboîtés|à faire|Époque hérodienne, restitution|
+|33|cite-grecque|Une cité grecque côtière|histoire|["6e"]|acropole, agora, port|acropole, agora, port, remparts|Situer les fonctions urbaines du relief au rivage|fait|Cité fictive. Port ciblé sur le bassin.|
+|34|theatre-grec|Le théâtre grec|histoire|["6e"]|théâtre, gradins, orchestra|gradins, orchestra, batiment-scene|Distinguer public, chœur et décor|fait|Modèle hellénistique|
+|35|forum-romain|La vie au forum|histoire|["6e"]|forum, basilique, vie civique|place, basilique, temple, tribune|Associer bâtiments et activités publiques|fait|Forum romain générique, basilique civile.|
+|36|jerusalem-temple|Le second Temple de Jérusalem|histoire|["6e"]|judaïsme, Temple, sanctuaire|esplanade, portiques, sanctuaire|Repérer les espaces emboîtés|fait|Époque hérodienne, restitution simplifiée sans échelle.|
 |37|basilique-chretienne|Une basilique chrétienne antique|histoire|["6e"]|christianisme, nef, abside|nef, bas-cotes, abside, autel|Lire le plan en vue écorchée|à faire|IVe siècle|
 |38|metropole-quartiers|Les quartiers d’une métropole|geographie|["6e"]|métropole, habitat, activités|affaires, habitat-collectif, pavillons, gare|Comparer hauteur et fonction des bâtiments|à faire|Exemple possible|
 |39|oasis-desert|Habiter une oasis|geographie|["6e"]|aridité, irrigation, faible densité|palmeraie, canal, village, desert|Relier eau, cultures et habitat groupé|à faire|Vue oblique|

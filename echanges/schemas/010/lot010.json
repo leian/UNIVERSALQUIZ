@@ -2131,5 +2131,209 @@
         8
       ]
     ]
+  },
+  {
+    "id": "cite-grecque",
+    "titre": "Une cité grecque côtière",
+    "matiere": "histoire",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "acropole",
+      "agora",
+      "port"
+    ],
+    "source": "cite-grecque.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "acropole",
+        "acropole",
+        "Partie haute et fortifiée de la cité, où se dressent souvent des sanctuaires.",
+        20,
+        17,
+        5
+      ],
+      [
+        "agora",
+        "agora",
+        "Place publique où les habitants se rencontrent, commercent et discutent des affaires de la cité.",
+        52,
+        63,
+        3.8
+      ],
+      [
+        "port",
+        "port",
+        "Bassin abrité où les navires accostent pour charger ou décharger leurs marchandises.",
+        75.8,
+        37.5,
+        2.7
+      ],
+      [
+        "remparts",
+        "remparts",
+        "Murailles et tours qui protègent la ville contre les attaques.",
+        42,
+        87,
+        3.3
+      ]
+    ]
+  },
+  {
+    "id": "theatre-grec",
+    "titre": "Le théâtre grec",
+    "matiere": "histoire",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "théâtre",
+      "gradins",
+      "orchestra"
+    ],
+    "source": "theatre-grec.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "gradins",
+        "gradins",
+        "Rangées de sièges en pente où les spectateurs prennent place.",
+        14,
+        58,
+        7
+      ],
+      [
+        "orchestra",
+        "orchestra",
+        "Espace circulaire où le chœur chante et danse pendant la représentation.",
+        49,
+        61,
+        8
+      ],
+      [
+        "batiment-scene",
+        "bâtiment de scène",
+        "Construction qui sert de décor et derrière laquelle les acteurs peuvent se préparer.",
+        50,
+        34,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "forum-romain",
+    "titre": "La vie au forum",
+    "matiere": "histoire",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "forum",
+      "basilique",
+      "vie civique"
+    ],
+    "source": "forum-romain.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "place",
+        "place du forum",
+        "Espace public à ciel ouvert où se rassemblent les habitants de la ville romaine.",
+        38,
+        77,
+        8
+      ],
+      [
+        "basilique",
+        "basilique civile",
+        "Grande halle couverte où se traitent des affaires commerciales et où l’on rend la justice.",
+        30,
+        20,
+        6
+      ],
+      [
+        "temple",
+        "temple",
+        "Édifice consacré à une divinité, ici sur un podium accessible par un large escalier.",
+        85,
+        20,
+        7
+      ],
+      [
+        "tribune",
+        "tribune",
+        "Plateforme surélevée depuis laquelle un orateur peut s’adresser à la foule.",
+        72,
+        74,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "jerusalem-temple",
+    "titre": "Le second Temple de Jérusalem",
+    "matiere": "histoire",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "judaïsme",
+      "Temple",
+      "sanctuaire"
+    ],
+    "source": "jerusalem-temple.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "esplanade",
+        "esplanade",
+        "Grande surface plane et découverte qui entoure les cours intérieures du Temple.",
+        52,
+        58,
+        4.5
+      ],
+      [
+        "portiques",
+        "portiques",
+        "Galeries couvertes bordées de colonnes qui longent le pourtour du complexe.",
+        55,
+        76,
+        3.5
+      ],
+      [
+        "sanctuaire",
+        "sanctuaire",
+        "Édifice sacré au cœur du Temple de Jérusalem, auquel seuls certains prêtres avaient accès.",
+        59,
+        25,
+        7
+      ]
+    ]
   }
 ]
