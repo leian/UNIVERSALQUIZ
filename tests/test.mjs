@@ -1104,6 +1104,12 @@ try {
   ok(ref15.join() === '1,3,5,6,7,8,10', 'référentiel : 10π ≠ 10 et 4π cm² ≠ 4π cm³, hauteur « perpendiculaire » implicite, prisme ≠ pyramide, L/min et km/h en une unité, « combien de temps » = durée, coordonnées (2 ; 3) ≠ (−2 ; 3), axe ≠ centre, « axiale ou centrale » — ' + ref15.join());
   const manque = await page.evaluate(() => window.__notionsSansQuestion('# Sujet : le futur\n# Notions : terminaisons du futur ; verbes irréguliers (être, avoir) ; I am ; le conditionnel présent\nT|Le futur|x|francais|📖|🔮\nQ|Futur : je … (chanter)|chanterai|chantrai|chanterais|Terminaison -ai.\nG|Nous [serons] contents. (être, futur)|Être est irrégulier.'));
   ok(JSON.stringify(manque) === '["le conditionnel présent"]', 'notions sans question repérées sans IA (mots-clés) ; notion sans mot de 4 lettres non jugée — ' + JSON.stringify(manque));
+  // contre-vérification à l'aveugle : QCM et V/F sans la bonne réponse ; son, image, schéma non envoyés
+  const av = await page.evaluate(() => { const r = window.__aveugle.questions('T|Les volcans|x|sciences|🌋|🔥\nQ|Que rejette un volcan effusif ?|de la lave fluide|des nuées ardentes|de la neige|Explication assez longue ici.\nV|Le magma est de la roche fondue.|V|x\nQ|Écoute.|cat|dog|dire=cat\nS|Nom du cratère ?|cratère|x'); return { n: r.qs.length, i: r.qs.map(q => q.i), sansBonne: r.qs[0].texte.indexOf('Explication') < 0 && r.qs[0].choix.length === 3, vf: r.qs[1].attendu, titre: r.titre }; });
+  ok(av.n === 2 && av.i.join() === '1,2' && av.sansBonne && av.vf === 'A' && av.titre === 'Les volcans', 'contre-vérification : QCM (sans explication) et V/F envoyés, question à écouter et saisie écartées — ' + JSON.stringify(av));
+  const ec = await page.evaluate(() => { const qs = [{ i: 1, attendu: 'B', choix: ['x', 'lave', 'neige'] }, { i: 2, attendu: 'A', choix: ['Vrai', 'Faux'] }, { i: 3, attendu: 'A', choix: ['a', 'b'] }, { i: 4, attendu: 'A', choix: ['a', 'b'] }, { i: 5, attendu: 'A', choix: ['a', 'b'] }];
+    return window.__aveugle.ecarts(qs, '[1] B\n[2] B\n[3] ?\n[4] 0').map(x => x.i + ':' + x.motifs[0]); });
+  ok(ec.length === 3 && /^2:.*« Faux »/.test(ec[0]) && /^3:.*deux bonnes/.test(ec[1]) && /^4:.*aucun choix/.test(ec[2]), 'contre-vérification : réponse différente, ambiguë ou aucune juste signalées ; même réponse ou pas de réponse non signalées — ' + JSON.stringify(ec));
   // Gemini : clé vérifiée et gardée par le site, photos envoyées depuis le navigateur, repli sur le second modèle
   const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAFklEQVR4nGP4z8DAwMDAxMDAwMDAAAANHQEDasKb6QAAAABJRU5ErkJggg==', 'base64');
   const appels = [];
@@ -1113,6 +1119,10 @@ try {
     if (cleUtilisee !== 'AQ.Ab8TEST-cle_de_test_0123456789abcdef') return r.fulfill({ status: 400, contentType: 'application/json', body: JSON.stringify({ error: { status: 'INVALID_ARGUMENT', message: 'API key not valid. API_KEY_INVALID' } }) });
     if (/\/models\?/.test(u)) return r.fulfill({ status: 200, contentType: 'application/json', body: '{"models":[]}' });
     if (/gemini-flash-latest:/.test(u)) return r.fulfill({ status: 503, contentType: 'application/json', body: '{"error":{"status":"UNAVAILABLE","message":"overloaded"}}' });
+    // contre-vérification à l'aveugle : Flash-Lite trouve la ligne 4 ambiguë
+    if (/parmi les lettres propos/.test(r.request().postData() || '')) return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ candidates: [{ content: { parts: [{ text: '[4] ?\n[5] A\n[6] A' }] } }] }) });
+    // relecture ciblée : seules les lignes douteuses reviennent, avec leur numéro
+    if (/Lignes à revoir/.test(r.request().postData() || '')) return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ candidates: [{ content: { parts: [{ text: '```\n[5] Q|Comment dit-on « je suis » en anglais ?|I am|I is|I are|exp=Avec I : am.\n[2] T|piège\n```' }] } }] }) });
     return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ candidates: [{ content: { parts: [{ text: '```\nT|Le verbe BE|Conjugue to be|anglais|🇬🇧|⭐\n## Conjugaison\nS|They ___ happy.|are|Avec they : are.\nQ|He is = ?|He\'s|His|exp=He is → He\'s.\nQ|Quel verbe est mentionné dans la leçon ?|be|have|do|exp=Le verbe be.\nV|I am = I\'m|V|Oui.\n```' }] } }] }) });
   });
   await page.goto(BASE + '/exec?page=ajouter');
@@ -1144,9 +1154,15 @@ try {
   await page.locator('#g-creer').click();
   await page.locator('#g-resultat .ok').waitFor({ timeout: 8000 });
   const gen = appels.filter(a => /generateContent/.test(a.u));
-  ok(/4 questions/.test(await page.locator('#g-resultat').innerText()) && gen.length === 2 && /flash-lite/.test(gen[1].u)
-     && (gen[1].corps.match(/"inline_data"/g) || []).length === 2 && /"system_instruction".*Q\|question\|bonne réponse/.test(gen[1].corps),
+  ok(/4 questions/.test(await page.locator('#g-resultat').innerText()) && gen.length === 4 && /flash-lite/.test(gen[1].u)
+     && (gen[1].corps.match(/"inline_data"/g) || []).length === 2 && /"system_instruction".*Q\|question\|BONNE réponse/.test(gen[1].corps),
     'Gemini : 2 photos + consignes (instruction système) envoyées, repli sur le 2e modèle, quiz créé sans copier-coller');
+  const htmlBE = await (await fetch(BASE + '/exec?page=' + (await page.locator('#g-resultat a.btn').getAttribute('href')).match(/page=([^&#]+)/)[1])).text();
+  ok(/flash-lite/.test(gen[2].u) && /parmi les lettres/.test(gen[2].corps) && /\[4\] He is = \?/.test(gen[2].corps) && !/"inline_data"/.test(gen[2].corps) && !gen[2].corps.includes('Avec I') && !/\[3\]/.test(gen[2].corps),
+    'Gemini : contre-vérification à l\'aveugle (QCM et V/F, sans photos, sans explication ni saisie)');
+  ok(/flash-lite/.test(gen[3].u) && gen[3].corps.includes('Lignes à revoir') && /\[5\] Q\|Quel verbe est mentionn/.test(gen[3].corps) && /\[4\] Q\|He is[^\n]*\\n +défaut repéré : une autre IA trouve deux bonnes/.test(gen[3].corps) && !/\[3\] S/.test(gen[3].corps)
+     && !/"inline_data"/.test(gen[3].corps) && !gen[3].corps.includes('BONNE réponse') && htmlBE.includes('Comment dit-on') && !htmlBE.includes('mentionn') && !htmlBE.includes('piège'),
+    'Gemini : relecture ciblée (Flash-Lite, sans photos ni consignes) des seules lignes douteuses, remplacées à leur place');
   await page.unroute(/generativelanguage\.googleapis\.com/);
 
   // quiz d'anglais et de musique : phrases à écouter, notes jouées, portée, badge
