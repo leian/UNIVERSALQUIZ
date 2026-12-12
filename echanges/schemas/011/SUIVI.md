@@ -1,6 +1,6 @@
 # SUIVI.md — Lot 011 · 5e
 
-Phase 2 en cours. 16 faits, 40 à faire, 0 raté, 0 retiré. Prochain — 17, depots-sedimentaires, paquet 05 sur 14.
+Phase 2 en cours. 20 faits, 36 à faire, 0 raté, 0 retiré. Prochain — 21, arrosage-automatique, paquet 06 sur 14.
 
 [Programme du cycle 4, rentrée 2026](https://eduscol.education.gouv.fr/4362/enseigner-au-cycle-4) · [Mathématiques](https://eduscol.education.gouv.fr/5736/ressources-d-accompagnement-du-programme-de-mathematiques-au-cycle-4) · Catalogue v18, 138 entrées consultées, lot 010 inclus.
 
@@ -24,10 +24,10 @@ Phase 2 en cours. 16 faits, 40 à faire, 0 raté, 0 retiré. Prochain — 17, de
 |14|nutrition-feuille|Les échanges à la surface d’une feuille|sciences|["5e"]|stomate, échanges gazeux, photosynthèse|stomate, cellules, air, nervure|Repérer les ouvertures et les tissus|fait|Ne pas faire deviner la nature des gaz|
 |15|interactions-du-verger|Trois relations dans un verger|sciences|["5e"]|pollinisation, prédation, parasitisme|abeille-fleur, coccinelle-puceron, tique-chevreuil|Comparer trois interactions visibles|fait|Trois vignettes, grossissements différents|
 |16|falaise-marine|Le recul d’une falaise|sciences|["5e"]|érosion, altération, éboulement|fissure, encoche, eboulis|Relier attaque du pied et chute des blocs|fait|Fissure ciblée dans le médaillon.|
-|17|depots-sedimentaires|Du dépôt à la roche|sciences|["5e"]|sédimentation, compaction, cimentation|grains-libres, grains-tasses, roche|Comparer les espaces entre grains|à faire|Trois grossissements à même échelle|
-|18|station-meteo|Que mesure une station météo ?|sciences|["5e"]|précipitations, vent, température|pluviometre, anemometre, girouette, abri|Associer forme et grandeur mesurée|à faire|Distinguer abri et thermomètre|
-|19|climat-et-altitude|La végétation selon l’altitude|sciences|["5e"]|climat, altitude, étagement|feuillus, coniferes, pelouse, roche|Lire les étages sur un versant|à faire|Exemple alpin, même exposition|
-|20|muscle-en-effort|Le muscle et son approvisionnement|sciences|["5e"]|effort, muscle, circulation|muscle, artere, capillaires, veine|Suivre les vaisseaux autour des fibres|à faire|Coupe locale, sens du flux indiqué|
+|17|depots-sedimentaires|Du dépôt à la roche|sciences|["5e"]|sédimentation, compaction, cimentation|grains-libres, grains-tasses, roche|Comparer les espaces entre grains|fait|Grains de taille comparable, modèle qualitatif sans échelle de mesure|
+|18|station-meteo|Que mesure une station météo ?|sciences|["5e"]|précipitations, vent, température|pluviometre, anemometre, girouette, abri|Associer forme et grandeur mesurée|fait|Distinguer abri et thermomètre|
+|19|climat-et-altitude|La végétation selon l’altitude|sciences|["5e"]|climat, altitude, étagement|feuillus, coniferes, pelouse, roche|Lire les étages sur un versant|fait|Exemple alpin, même exposition|
+|20|muscle-en-effort|Le muscle et son approvisionnement|sciences|["5e"]|effort, muscle, circulation|muscle, artere, capillaires, veine|Suivre les vaisseaux autour des fibres|fait|Flux de gauche à droite. Rouge et bleu conventionnels.|
 |21|arrosage-automatique|Un pot qui s’arrose seul|sciences|["5e"]|capteur, traitement, actionneur|sonde, carte, pompe, tuyau|Relier mesure et apport d’eau|à faire|Connexions simplifiées|
 |22|robot-suiveur|Comment un robot suit-il une ligne ?|sciences|["5e"]|capteur, information, commande|piste, capteurs, carte, roues|Voir ce que détecte le robot|à faire|Vue de dessous et carte visible|
 |23|altitudes-relatives|Au-dessus et au-dessous de la mer|maths|["5e"]|nombre relatif, zéro, opposé|sommet, surface, plongeur|Comparer des positions de part et d’autre du zéro|à faire|Écarts opposés sur graduation verticale|

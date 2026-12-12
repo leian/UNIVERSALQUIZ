@@ -811,5 +811,217 @@
         7
       ]
     ]
+  },
+  {
+    "id": "depots-sedimentaires",
+    "titre": "Du dépôt à la roche",
+    "matiere": "sciences",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "sédimentation",
+      "compaction",
+      "cimentation"
+    ],
+    "source": "depots-sedimentaires.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "grains-libres",
+        "grains libres",
+        "Après le dépôt, de nombreux espaces remplis d’eau séparent les particules.",
+        17,
+        47,
+        8
+      ],
+      [
+        "grains-tasses",
+        "grains tassés",
+        "Sous le poids des couches supérieures, les particules se rapprochent et une partie de l’eau est expulsée.",
+        50,
+        47,
+        8
+      ],
+      [
+        "roche",
+        "roche cimentée",
+        "Un ciment minéral relie les particules et donne sa cohésion au grès.",
+        83,
+        47,
+        8
+      ]
+    ]
+  },
+  {
+    "id": "station-meteo",
+    "titre": "Que mesure une station météo ?",
+    "matiere": "sciences",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "précipitations",
+      "vent",
+      "température"
+    ],
+    "source": "station-meteo.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "pluviometre",
+        "pluviomètre",
+        "Son entonnoir recueille la pluie pour mesurer la hauteur des précipitations.",
+        12.7,
+        57,
+        4
+      ],
+      [
+        "anemometre",
+        "anémomètre",
+        "Ses coupelles tournent sous l’effet du vent et permettent de mesurer sa vitesse.",
+        25.8,
+        25,
+        2.6
+      ],
+      [
+        "girouette",
+        "girouette",
+        "Sa flèche pivote et indique la direction d’où vient le vent.",
+        52.5,
+        26,
+        2.5
+      ],
+      [
+        "abri",
+        "abri météorologique",
+        "Cette boîte ventilée protège les instruments du soleil direct et des précipitations.",
+        85,
+        46,
+        7
+      ]
+    ]
+  },
+  {
+    "id": "climat-et-altitude",
+    "titre": "La végétation selon l’altitude",
+    "matiere": "sciences",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "climat",
+      "altitude",
+      "étagement"
+    ],
+    "source": "climat-et-altitude.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "feuillus",
+        "feuillus",
+        "Ces arbres à feuilles larges forment ici la forêt au pied du versant.",
+        26,
+        78,
+        8
+      ],
+      [
+        "coniferes",
+        "conifères",
+        "Ces arbres à aiguilles et à cônes dominent ici la forêt au-dessus des arbres à feuilles larges.",
+        61,
+        59,
+        7
+      ],
+      [
+        "pelouse",
+        "pelouse alpine",
+        "Au-dessus de la limite des arbres, une végétation basse couvre encore le versant.",
+        92,
+        38.5,
+        3.8
+      ],
+      [
+        "roche",
+        "roche nue",
+        "Près du sommet, le terrain minéral affleure là où la végétation devient rare.",
+        86,
+        12,
+        4
+      ]
+    ]
+  },
+  {
+    "id": "muscle-en-effort",
+    "titre": "Le muscle et son approvisionnement",
+    "matiere": "sciences",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "effort",
+      "muscle",
+      "circulation"
+    ],
+    "source": "muscle-en-effort.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "muscle",
+        "muscle",
+        "Ses fibres se contractent et consomment davantage de dioxygène et de nutriments pendant un effort.",
+        52,
+        81,
+        3.2
+      ],
+      [
+        "artere",
+        "artère",
+        "Ce vaisseau apporte aux organes le sang qui vient du cœur.",
+        7,
+        43,
+        3
+      ],
+      [
+        "capillaires",
+        "capillaires",
+        "Réseau de très fins vaisseaux où se font les échanges entre le sang et les tissus.",
+        51,
+        48,
+        7
+      ],
+      [
+        "veine",
+        "veine",
+        "Ce vaisseau ramène le sang des organes vers le cœur.",
+        94,
+        44,
+        3
+      ]
+    ]
   }
 ]
