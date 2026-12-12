@@ -21,11 +21,30 @@ Tu reprends les **10 illustrations** que ta consolidation « SoccaQuiz-illustrat
 | `etat-territorial-et-collectivites` | etat, prefet, collectivite, competences | Distinguer la déconcentration (État → préfet, lien hiérarchique) et la libre administration (collectivité élue, lien de contrôle de légalité en pointillés, pas de hiérarchie). |
 | `reseau-unitaire-deversoir-principe` | amont, seuil, station, derivation | Hydraulique cohérente : niveau amont qui monte au-dessus du seuil par temps de pluie, surverse vers le milieu naturel (dérivation), débit de temps sec vers la station. |
 
-## Règles
-- Garder **id, titre, matière, classes, notions (`mots`) et identifiants de zones** du catalogue. Ne changent que l'image, les coordonnées et, si besoin, les définitions (140 caractères au plus, sans la réponse).
-- Images en WebP 1000 × 650 px, 150 Ko au plus chacune, **sans texte lisible**, sans cercles dessinés, dessin original (CC0, auteur « SoccaQuiz », `credit.fichier` = `""`).
-- Zones : `[id, nom, définition, x %, y %, r %]`, avec un 7ᵉ champ facultatif `[[x, y, r], …]` pour les autres points de la même zone. Aucun chevauchement, aucun débordement, rayon ≥ 3 %.
-- Un schéma que tu ne peux pas réussir proprement : ne le livre pas, explique pourquoi dans `A-REPRENDRE.md`.
+## Règles propres à cette reprise
+- Garde **id, titre, matière, classes, notions (`mots`) et identifiants de zones** du catalogue. Ne changent que l'image, les coordonnées et, si besoin, les définitions. La hauteur de l'image reste celle de l'image actuelle.
+- Crédit : `{licence: "CC0", auteur: "SoccaQuiz", fichier: ""}`.
+- Un schéma que tu ne peux pas réussir proprement : ne le livre pas, et explique pourquoi dans `A-REPRENDRE.md`.
+- Traite les 10 sans demander de confirmation, par paquets de 4 au plus. Termine chaque réponse par l'état (`fait` / `raté` pour chaque id), puis par `▶ Suite : écris « continue »`. Après « continue », reprends là où tu t'étais arrêté.
+
+## Style (celui des 51 illustrations déjà validées)
+- Dessin réaliste, comme une illustration de manuel scolaire ou d'encyclopédie : volumes, ombres douces, matières crédibles (métal, végétal, tissu, eau, peau…), proportions et couleurs justes.
+- Lisible en petit : sur téléphone, l'image fait au plus 360 px de haut. Chaque élément interrogé se distingue nettement de ce qui l'entoure. Fond blanc ou très clair et uni, jamais chargé.
+- **AUCUN TEXTE** : ni lettre, ni chiffre, ni légende, ni flèche numérotée, ni logo. Seule exception : les lettres des points de géométrie.
+- Exactitude scientifique et technique, conventions françaises : circulation à droite, signalisation et équipements français, phases de la Lune vues depuis la France, programmes de l'Éducation nationale, droit français en vigueur.
+- Aucune personne réelle identifiable, aucune marque, aucun personnage connu. Tu dessines toi-même, sans copier d'œuvre existante. Licence CC0.
+
+## Zones
+- Format : `[id, nom, définition, x %, y %, r %]`. x et y donnent le centre, en % de la largeur et de la hauteur. r est un rayon en % de la **largeur**, entre 2,5 et 9.
+- Un 7ᵉ champ facultatif `[[x, y, r], …]` donne les autres endroits d'une même zone.
+- Chaque cercle tombe au centre de l'élément nommé, sans déborder sur un autre. Les cercles ne se chevauchent pas et ne sortent pas de l'image.
+- Définition : 140 caractères au plus, sans le nom de l'élément.
+
+## Image
+1000 px de large, entre 500 et 800 px de haut, en WebP de 150 Ko au plus.
+
+## Avant de déposer
+Vérifie chaque image une par une : aucun texte, chaque zone sur le bon élément, conventions françaises respectées, lisible une fois réduite à 360 px de haut.
 
 ## Livraison
 Branche `lot/schemas-009`, dossier `echanges/schemas/009/` :
