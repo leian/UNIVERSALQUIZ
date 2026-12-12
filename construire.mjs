@@ -103,9 +103,10 @@ writeFileSync(join(BUILD, 'lib', 'pont.html'), entourer(verifierInline(lire(join
 writeFileSync(join(BUILD, 'lib', 'exemple-quiz.html'), lire(join(SRC, 'exemple-quiz.html')));
 // Publier les consignes par contenu pour que chaque version puisse garder sa référence.
 let ajouter = lire(join(SRC, 'page-ajouter.html'));
-const fichierConsignes = 'consignes-illustrees.txt';
-const consignes = lire(join(SRC, fichierConsignes)).replace(/\r\n/g, '\n');
-verifierInline(consignes, fichierConsignes);
+// Le parent ne voit qu'une phrase et le lien ; l'IA (et Gemini, en instruction système) lit les consignes complètes
+// (consignes.txt), suivies des compléments propres à la création actuelle (consignes-illustrees.txt).
+const FICHIERS_CONSIGNES = ['consignes.txt', 'consignes-illustrees.txt'];
+const consignes = FICHIERS_CONSIGNES.map(f => { const t = lire(join(SRC, f)).replace(/\r\n/g, '\n').trim(); verifierInline(t, f); return t; }).join('\n\nCompléments :\n') + '\n';
 const idConsignes = createHash('sha1').update(consignes).digest('hex').slice(0, 10);
 const consignesPubliees = join(ICI, 'docs', 'consignes', idConsignes + '.txt');
 if (!existsSync(consignesPubliees) || lire(consignesPubliees) !== consignes) {
