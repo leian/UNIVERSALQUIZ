@@ -1254,5 +1254,209 @@
         2.5
       ]
     ]
+  },
+  {
+    "id": "fractions-equivalentes",
+    "titre": "Des bandes de même longueur",
+    "matiere": "maths",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "fraction",
+      "égalité",
+      "partage"
+    ],
+    "source": "fractions-equivalentes.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "deux-tiers",
+        "deux tiers",
+        "Deux des trois parts égales sont colorées.",
+        22,
+        20,
+        4.5
+      ],
+      [
+        "quatre-sixiemes",
+        "quatre sixièmes",
+        "Quatre des six parts égales sont colorées, soit la même longueur que sur la première bande.",
+        29,
+        50,
+        4.5
+      ],
+      [
+        "trois-quarts",
+        "trois quarts",
+        "Trois des quatre parts égales sont colorées. Cette longueur dépasse les deux tiers de la bande.",
+        39.5,
+        80,
+        4.5
+      ]
+    ]
+  },
+  {
+    "id": "recette-proportionnelle",
+    "titre": "Retrouver le bon dosage",
+    "matiere": "maths",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "rapport",
+      "proportionnalité",
+      "double"
+    ],
+    "source": "recette-proportionnelle.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "modele",
+        "recette modèle",
+        "Le groupe de départ contient deux fraises et un citron.",
+        17.4,
+        48,
+        3
+      ],
+      [
+        "double",
+        "quantités doublées",
+        "Quatre fraises et deux citrons conservent le rapport de la recette de départ.",
+        50,
+        38,
+        3
+      ],
+      [
+        "erreur",
+        "dosage incorrect",
+        "Le nombre de fraises a été multiplié par deux mais celui des citrons est resté inchangé.",
+        82.6,
+        38,
+        3
+      ]
+    ]
+  },
+  {
+    "id": "demi-tour-figure",
+    "titre": "Un demi-tour autour d’un point",
+    "matiere": "maths",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "symétrie centrale",
+      "centre",
+      "image"
+    ],
+    "source": "demi-tour-figure.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "original",
+        "figure originale",
+        "La forme bleue sert de point de départ à la transformation.",
+        21,
+        30,
+        4
+      ],
+      [
+        "centre",
+        "centre de symétrie",
+        "Ce point est le milieu de chaque segment reliant un point de départ à son image.",
+        50,
+        50,
+        2.5
+      ],
+      [
+        "image",
+        "image par symétrie centrale",
+        "La forme obtenue après un demi-tour autour de O a son disque blanc en bas à droite.",
+        79,
+        70,
+        4
+      ],
+      [
+        "intrus",
+        "intrus",
+        "Cette forme a été déplacée sans tourner. Son disque blanc est resté en haut à gauche.",
+        76,
+        30,
+        4
+      ]
+    ]
+  },
+  {
+    "id": "angles-du-triangle",
+    "titre": "Les trois angles réunis",
+    "matiere": "maths",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "triangle",
+      "angle plat",
+      "somme"
+    ],
+    "source": "angles-du-triangle.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "sommet-a",
+        "angle en A",
+        "Le secteur bleu à un arc correspond au coin inférieur gauche du triangle.",
+        12.5,
+        72,
+        2.7
+      ],
+      [
+        "sommet-b",
+        "angle en B",
+        "Le secteur orange à deux arcs correspond au coin inférieur droit du triangle.",
+        45.6,
+        73.6,
+        2.6
+      ],
+      [
+        "sommet-c",
+        "angle en C",
+        "Le secteur vert à trois arcs correspond au coin supérieur du triangle.",
+        24,
+        27,
+        2.5
+      ],
+      [
+        "angle-plat",
+        "angle plat",
+        "Les trois secteurs juxtaposés recouvrent un demi-disque et totalisent 180 degrés.",
+        78,
+        63,
+        3
+      ]
+    ]
   }
 ]
