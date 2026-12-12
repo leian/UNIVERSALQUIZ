@@ -1,13 +1,13 @@
 # SUIVI.md — Lot 010
-Phase 1 terminée. Validation de Yan attendue. 44 propositions, 0 image. Prochaine ligne après validation : 01 (paquet 01 à 04).
+Phase 2 en cours. Paquet 01 vérifié. 4 faits, 40 à faire, 0 raté, 0 retiré. Prochain : 05, trajectoires-parc (05 à 08).
 Programme [cycle 3, 2026-2027](https://eduscol.education.gouv.fr/4356/enseigner-au-cycle-3). Catalogue v17 vérifié.
 
 |n°|id|titre|matiere|classes|mots|zones|pourquoi c’est utile en image|statut|Réserves|
 |---|---|---|---|---|---|---|---|---|---|
-|01|etats-dans-un-flacon|Trois états de la matière|sciences|["6e"]|état, volume, forme|glacon, eau, bulle|Comparer les contours dans l’eau|à faire|Bulle d’air|
-|02|melanges-au-repos|Trois mélanges au repos|sciences|["6e"]|mélange, miscibilité, dépôt|eau-huile, eau-sable, eau-sel|Distinguer couches, dépôt et liquide limpide|à faire|Préciser les ingrédients en question|
-|03|filtration-du-sable|Filtrer une eau sableuse|sciences|["6e"]|filtration, résidu, filtrat|filtre, residu, filtrat, entonnoir|Suivre ce qui traverse le papier|à faire|Papier replié bien visible|
-|04|sources-energie|Les ressources d’une île|sciences|["6e"]|énergie, soleil, vent, eau|soleil, manche-a-air, cascade|Associer une ressource à un indice visible|à faire|Le tissu révèle le vent|
+|01|etats-dans-un-flacon|Trois états de la matière|sciences|["6e"]|état, volume, forme|glacon, eau, bulle|Comparer les contours dans l’eau|fait|Bulle d’air|
+|02|melanges-au-repos|Trois mélanges au repos|sciences|["6e"]|mélange, miscibilité, dépôt|eau-huile, eau-sable, eau-sel|Distinguer couches, dépôt et liquide limpide|fait|Préciser les ingrédients en question|
+|03|filtration-du-sable|Filtrer une eau sableuse|sciences|["6e"]|filtration, résidu, filtrat|filtre, residu, filtrat, entonnoir|Suivre ce qui traverse le papier|fait|Papier replié bien visible|
+|04|sources-energie|Les ressources d’une île|sciences|["6e"]|énergie, soleil, vent, eau|soleil, manche-a-air, cascade|Associer une ressource à un indice visible|fait|Le tissu révèle le vent|
 |05|trajectoires-parc|Les mouvements au parc|sciences|["6e"]|trajectoire, cercle, droite|roue, train-droit, toboggan-courbe|Suivre le trajet d’un siège ou véhicule|à faire|Roue de fête foraine|
 |06|vitesse-billes|Trois billes en mouvement|sciences|["6e"]|vitesse, durée, distance|uniforme, accelere, ralenti|Comparer les écarts entre positions successives|à faire|Intervalles de temps égaux|
 |07|attributs-animaux|Des caractères pour classer|sciences|["6e"]|classification, attribut, squelette externe|plumes, poils, antennes, coquille|Comparer quatre détails anatomiques|à faire|Gros plans|

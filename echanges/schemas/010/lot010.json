@@ -1,0 +1,199 @@
+[
+  {
+    "id": "etats-dans-un-flacon",
+    "titre": "Trois états de la matière",
+    "matiere": "sciences",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "état",
+      "volume",
+      "forme"
+    ],
+    "source": "etats-dans-un-flacon.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "glacon",
+        "glaçon",
+        "Morceau d’eau à l’état solide qui flotte dans le récipient.",
+        29,
+        42,
+        8
+      ],
+      [
+        "eau",
+        "eau liquide",
+        "Matière qui prend la forme du récipient sans remplir tout l’espace disponible.",
+        46,
+        68,
+        7
+      ],
+      [
+        "bulle",
+        "bulle d’air",
+        "Petite quantité de gaz entourée de liquide.",
+        68,
+        67,
+        8
+      ]
+    ]
+  },
+  {
+    "id": "melanges-au-repos",
+    "titre": "Trois mélanges au repos",
+    "matiere": "sciences",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "mélange",
+      "miscibilité",
+      "dépôt"
+    ],
+    "source": "melanges-au-repos.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "eau-huile",
+        "eau et huile",
+        "Deux liquides non miscibles forment des couches distinctes.",
+        18,
+        37,
+        4
+      ],
+      [
+        "eau-sable",
+        "eau et sable",
+        "Des grains solides se déposent au fond du verre.",
+        51,
+        71,
+        5
+      ],
+      [
+        "eau-sel",
+        "eau et sel",
+        "Les cristaux dissous ne sont plus visibles à l’œil nu.",
+        83,
+        54,
+        8
+      ]
+    ]
+  },
+  {
+    "id": "filtration-du-sable",
+    "titre": "Filtrer une eau sableuse",
+    "matiere": "sciences",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "filtration",
+      "résidu",
+      "filtrat"
+    ],
+    "source": "filtration-du-sable.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "filtre",
+        "papier filtre",
+        "Feuille poreuse qui retient les grains et laisse passer le liquide.",
+        50,
+        29,
+        4
+      ],
+      [
+        "residu",
+        "résidu",
+        "Matière solide retenue pendant la séparation.",
+        50,
+        16,
+        3.2
+      ],
+      [
+        "filtrat",
+        "filtrat",
+        "Liquide recueilli après son passage à travers le papier poreux.",
+        50,
+        81,
+        6
+      ],
+      [
+        "entonnoir",
+        "entonnoir",
+        "Ustensile conique dont la tige dirige le liquide vers le récipient.",
+        50,
+        55,
+        2.5
+      ]
+    ]
+  },
+  {
+    "id": "sources-energie",
+    "titre": "Les ressources d’une île",
+    "matiere": "sciences",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "énergie",
+      "soleil",
+      "vent",
+      "eau"
+    ],
+    "source": "sources-energie.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "soleil",
+        "Soleil",
+        "Étoile dont le rayonnement apporte lumière et chaleur à la Terre.",
+        14.2,
+        17,
+        5.5
+      ],
+      [
+        "manche-a-air",
+        "manche à air",
+        "Tube de tissu soulevé par le vent qui en indique la direction.",
+        74,
+        12,
+        3
+      ],
+      [
+        "cascade",
+        "cascade",
+        "Chute d’eau dont le mouvement peut entraîner une turbine.",
+        50,
+        58,
+        3.5
+      ]
+    ]
+  }
+]
