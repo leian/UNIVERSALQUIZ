@@ -1,5 +1,5 @@
 # SUIVI.md — Lot 010
-Phase 2 en cours. Paquet 01 vérifié. 4 faits, 40 à faire, 0 raté, 0 retiré. Prochain : 05, trajectoires-parc (05 à 08).
+Phase 2 en cours. Paquets 01 et 02 vérifiés. 8 faits, 36 à faire, 0 raté, 0 retiré. Prochain : 09, cycle-grenouille (09 à 12).
 Programme [cycle 3, 2026-2027](https://eduscol.education.gouv.fr/4356/enseigner-au-cycle-3). Catalogue v17 vérifié.
 
 |n°|id|titre|matiere|classes|mots|zones|pourquoi c’est utile en image|statut|Réserves|
@@ -8,10 +8,10 @@ Programme [cycle 3, 2026-2027](https://eduscol.education.gouv.fr/4356/enseigner-
 |02|melanges-au-repos|Trois mélanges au repos|sciences|["6e"]|mélange, miscibilité, dépôt|eau-huile, eau-sable, eau-sel|Distinguer couches, dépôt et liquide limpide|fait|Préciser les ingrédients en question|
 |03|filtration-du-sable|Filtrer une eau sableuse|sciences|["6e"]|filtration, résidu, filtrat|filtre, residu, filtrat, entonnoir|Suivre ce qui traverse le papier|fait|Papier replié bien visible|
 |04|sources-energie|Les ressources d’une île|sciences|["6e"]|énergie, soleil, vent, eau|soleil, manche-a-air, cascade|Associer une ressource à un indice visible|fait|Le tissu révèle le vent|
-|05|trajectoires-parc|Les mouvements au parc|sciences|["6e"]|trajectoire, cercle, droite|roue, train-droit, toboggan-courbe|Suivre le trajet d’un siège ou véhicule|à faire|Roue de fête foraine|
-|06|vitesse-billes|Trois billes en mouvement|sciences|["6e"]|vitesse, durée, distance|uniforme, accelere, ralenti|Comparer les écarts entre positions successives|à faire|Intervalles de temps égaux|
-|07|attributs-animaux|Des caractères pour classer|sciences|["6e"]|classification, attribut, squelette externe|plumes, poils, antennes, coquille|Comparer quatre détails anatomiques|à faire|Gros plans|
-|08|prairie-alimentaire|Qui mange qui dans la prairie ?|sciences|["6e"]|producteur, herbivore, prédateur|herbe, criquet, grenouille, couleuvre|Reconstituer la chaîne en touchant ses maillons|à faire|Sans flèches|
+|05|trajectoires-parc|Les mouvements au parc|sciences|["6e"]|trajectoire, cercle, droite|roue, train-droit, toboggan-courbe|Suivre le trajet d’un siège ou véhicule|fait|Roue de fête foraine|
+|06|vitesse-billes|Trois billes en mouvement|sciences|["6e"]|vitesse, durée, distance|uniforme, accelere, ralenti|Comparer les écarts entre positions successives|fait|Lire de gauche à droite à intervalles de temps égaux|
+|07|attributs-animaux|Des caractères pour classer|sciences|["6e"]|classification, attribut, squelette externe|plumes, poils, antennes, coquille|Comparer quatre détails anatomiques|fait|Gros plans|
+|08|prairie-alimentaire|Qui mange qui dans la prairie ?|sciences|["6e"]|producteur, herbivore, prédateur|herbe, criquet, grenouille, couleuvre|Reconstituer la chaîne en touchant ses maillons|fait|Sans flèches|
 |09|cycle-grenouille|Du têtard à la grenouille|sciences|["6e"]|ponte, larve, métamorphose|oeufs, tetard, tetard-a-pattes, adulte|Repérer l’apparition des pattes et la perte de la queue|à faire|Même espèce|
 |10|sol-litiere|La vie sous les feuilles|sciences|["6e"]|sol, litière, décomposition|feuilles, cloporte, lombric, filaments|Découvrir les organismes cachés dans une coupe|à faire|Filaments de champignon agrandis|
 |11|terre-jour-nuit|La Terre éclairée|sciences|["6e"]|rotation, jour, nuit|soleil, jour, nuit, limite|Situer les deux hémisphères éclairé et sombre|à faire|Distances hors échelle|

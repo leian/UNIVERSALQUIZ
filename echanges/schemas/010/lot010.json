@@ -195,5 +195,290 @@
         3.5
       ]
     ]
+  },
+  {
+    "id": "trajectoires-parc",
+    "titre": "Les mouvements au parc",
+    "matiere": "sciences",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "trajectoire",
+      "cercle",
+      "droite"
+    ],
+    "source": "trajectoires-parc.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "roue",
+        "grande roue",
+        "Chaque nacelle suit un cercle autour d’un axe fixe.",
+        24.5,
+        29,
+        2.5
+      ],
+      [
+        "train-droit",
+        "petit train",
+        "Sur ce tronçon, les wagons suivent une ligne droite.",
+        25,
+        80,
+        3
+      ],
+      [
+        "toboggan-courbe",
+        "toboggan",
+        "La descente suit une courbe qui change de direction.",
+        56,
+        58,
+        3.5
+      ]
+    ]
+  },
+  {
+    "id": "vitesse-billes",
+    "titre": "Trois billes en mouvement",
+    "matiere": "sciences",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "vitesse",
+      "durée",
+      "distance"
+    ],
+    "source": "vitesse-billes.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "uniforme",
+        "mouvement uniforme",
+        "Les distances parcourues pendant des durées égales restent identiques.",
+        58,
+        16.67,
+        3.7,
+        [
+          [
+            10,
+            16.67,
+            3.7
+          ],
+          [
+            26,
+            16.67,
+            3.7
+          ],
+          [
+            42,
+            16.67,
+            3.7
+          ],
+          [
+            74,
+            16.67,
+            3.7
+          ],
+          [
+            90,
+            16.67,
+            3.7
+          ]
+        ]
+      ],
+      [
+        "accelere",
+        "mouvement accéléré",
+        "De gauche à droite, les distances parcourues pendant des durées égales augmentent.",
+        49,
+        50,
+        3.7,
+        [
+          [
+            10,
+            50,
+            3.7
+          ],
+          [
+            20,
+            50,
+            3.7
+          ],
+          [
+            33,
+            50,
+            3.7
+          ],
+          [
+            68,
+            50,
+            3.7
+          ],
+          [
+            90,
+            50,
+            3.7
+          ]
+        ]
+      ],
+      [
+        "ralenti",
+        "mouvement ralenti",
+        "De gauche à droite, les distances parcourues pendant des durées égales diminuent.",
+        67,
+        83.33,
+        3.7,
+        [
+          [
+            10,
+            83.33,
+            3.7
+          ],
+          [
+            32,
+            83.33,
+            3.7
+          ],
+          [
+            51,
+            83.33,
+            3.7
+          ],
+          [
+            80,
+            83.33,
+            3.7
+          ],
+          [
+            90,
+            83.33,
+            3.7
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "attributs-animaux",
+    "titre": "Des caractères pour classer",
+    "matiere": "sciences",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "classification",
+      "attribut",
+      "squelette externe"
+    ],
+    "source": "attributs-animaux.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "plumes",
+        "plumes",
+        "Éléments qui recouvrent le corps des oiseaux et forment la surface de leurs ailes.",
+        24,
+        25,
+        7
+      ],
+      [
+        "poils",
+        "poils",
+        "Filaments qui composent le pelage des mammifères.",
+        76,
+        25,
+        7
+      ],
+      [
+        "antennes",
+        "antennes",
+        "Appendices sensoriels articulés portés par la tête des insectes.",
+        30,
+        60,
+        3
+      ],
+      [
+        "coquille",
+        "coquille",
+        "Enveloppe rigide et spiralée qui protège le corps mou de l’escargot.",
+        74,
+        74,
+        8
+      ]
+    ]
+  },
+  {
+    "id": "prairie-alimentaire",
+    "titre": "Qui mange qui dans la prairie ?",
+    "matiere": "sciences",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "producteur",
+      "herbivore",
+      "prédateur"
+    ],
+    "source": "prairie-alimentaire.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "herbe",
+        "herbe",
+        "Végétal qui produit sa matière grâce à la lumière, à l’eau, au dioxyde de carbone et aux sels minéraux.",
+        21,
+        35,
+        5
+      ],
+      [
+        "criquet",
+        "criquet",
+        "Insecte herbivore aux longues pattes arrière adaptées au saut.",
+        70,
+        27,
+        5
+      ],
+      [
+        "grenouille",
+        "grenouille",
+        "Amphibien qui capture notamment des insectes à l’âge adulte.",
+        21,
+        71,
+        4.5
+      ],
+      [
+        "couleuvre",
+        "couleuvre à collier",
+        "Serpent qui chasse notamment des amphibiens près des points d’eau.",
+        72,
+        84,
+        5
+      ]
+    ]
   }
 ]
