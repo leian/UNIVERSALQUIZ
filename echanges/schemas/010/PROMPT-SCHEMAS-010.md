@@ -28,12 +28,30 @@ Dresse un tableau large, **40 à 60 schémas nouveaux**, couvrant le programme o
 Colonnes : `n°` · `id` (minuscules et tirets) · `titre` · `matiere` (sciences, maths, histoire, geographie) · `classes` (`["6e"]`, avec `"CM2"` ou `"5e"` si c'est utile) · `mots` (3 à 5 notions du programme) · `zones` (3 à 6 identifiants : ce que l'enfant touche) · `pourquoi c'est utile en image`.
 Écarte ce qui ne se montre pas sans texte : dis-le dans une ligne « écartés ». Ajoute le tableau à `SUIVI.md` (statut `à faire`), puis arrête-toi et écris : `Phase 1 terminée : valide, retire ou modifie des lignes, puis écris « phase 2 ».`
 
+## Style (celui des 51 illustrations déjà validées)
+- Dessin réaliste, comme une illustration de manuel scolaire ou d'encyclopédie : volumes, ombres douces, matières crédibles (métal, végétal, tissu, eau, peau…), proportions et couleurs justes.
+- Lisible en petit : sur téléphone, l'image fait au plus 360 px de haut. Chaque élément interrogé se distingue nettement de ce qui l'entoure. Fond blanc ou très clair et uni, jamais chargé.
+- **AUCUN TEXTE** : ni lettre, ni chiffre, ni légende, ni flèche numérotée, ni logo. Seule exception : les lettres des points de géométrie.
+- Exactitude scientifique et technique, conventions françaises : circulation à droite, signalisation et équipements français, phases de la Lune vues depuis la France, programmes de l'Éducation nationale, droit français en vigueur.
+- Aucune personne réelle identifiable, aucune marque, aucun personnage connu. Tu dessines toi-même, sans copier d'œuvre existante. Licence CC0.
+
+## Zones
+- Format : `[id, nom, définition, x %, y %, r %]`. x et y donnent le centre, en % de la largeur et de la hauteur. r est un rayon en % de la **largeur**, entre 2,5 et 9.
+- Un 7ᵉ champ facultatif `[[x, y, r], …]` donne les autres endroits d'une même zone.
+- Chaque cercle tombe au centre de l'élément nommé, sans déborder sur un autre. Les cercles ne se chevauchent pas et ne sortent pas de l'image.
+- Définition : 140 caractères au plus, sans le nom de l'élément.
+
+## Image
+1000 px de large, entre 500 et 800 px de haut, en WebP de 150 Ko au plus.
+
+## Avant de déposer
+Vérifie chaque image une par une : aucun texte, chaque zone sur le bon élément, conventions françaises respectées, lisible une fois réduite à 360 px de haut.
+
 ## Phase 2 — Les images (sans t'interrompre)
 Pour chaque ligne validée, dans l'ordre du tableau, par paquets de 4 :
-- image WebP de 1000 × 650 px, 150 Ko au plus, **sans aucun texte lisible**, sans cercle ni numéro dessiné, dessin original de style illustré clair, conventions françaises (circulation à droite, unités du système international) ;
-- entrée JSON au format de `lot-reprise-illustrations.json` : `id, titre, matiere, classes, mots, source: "<id>.webp", rotation: 0, largeur: 1000, credit: {licence: "CC0", auteur: "SoccaQuiz", fichier: ""}, zones` ;
-- zones `[id, nom, définition (140 caractères au plus, sans la réponse), x %, y %, r %]`, avec un 7ᵉ champ facultatif `[[x, y, r], …]` pour une même zone en plusieurs endroits ; rayon ≥ 3 % ; aucun chevauchement ni débordement ;
-- contrôle de chaque image avant de passer à la suivante : exactitude scientifique, zone bien sur l'objet, pas de texte. Une image ratée est marquée `raté` dans le suivi, avec la raison, et tu continues.
+- une image qui suit les sections Style, Zones et Image ci-dessus ;
+- une entrée JSON au format de `lot-reprise-illustrations.json` : `id, titre, matiere, classes, mots, source: "<id>.webp", rotation: 0, largeur: 1000, credit: {licence: "CC0", auteur: "SoccaQuiz", fichier: ""}, zones` ;
+- la vérification « Avant de déposer », image par image, avant de passer à la suivante. Une image ratée est marquée `raté` dans le suivi, avec la raison, et tu continues.
 
 À la fin du dernier paquet, écris : `Phase 2 terminée : valide les images, puis écris « phase 3 ».`
 
