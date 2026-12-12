@@ -2,17 +2,6 @@
   "version": 1,
   "quiz": [
     {
-      "id": "francais-claude-les-fractions",
-      "titre": "CLAUDE Les fractions",
-      "matiere": "maths",
-      "classes": [
-        "6e"
-      ],
-      "nb": 22,
-      "ajoute": "2026-12-05",
-      "v": 2
-    },
-    {
       "id": "anglais-listen-and-repeat",
       "titre": "Listen and repeat",
       "matiere": "anglais",
@@ -76,6 +65,23 @@
           "6e"
         ],
         "nb": 18,
+        "ajoute": "2026-12-05",
+        "v": 2
+      }
+    },
+    {
+      "id": "francais-claude-les-fractions",
+      "titre": "CLAUDE Les fractions",
+      "date": "2026-12-12",
+      "raison": "",
+      "entree": {
+        "id": "francais-claude-les-fractions",
+        "titre": "CLAUDE Les fractions",
+        "matiere": "maths",
+        "classes": [
+          "6e"
+        ],
+        "nb": 22,
         "ajoute": "2026-12-05",
         "v": 2
       }
