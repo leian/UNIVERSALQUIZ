@@ -607,5 +607,209 @@
         4
       ]
     ]
+  },
+  {
+    "id": "racine-absorption",
+    "titre": "La zone absorbante d’une racine",
+    "matiere": "sciences",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "absorption",
+      "poil absorbant",
+      "eau"
+    ],
+    "source": "racine-absorption.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "poils",
+        "poils absorbants",
+        "Prolongements de cellules de la racine qui augmentent la surface de contact avec le sol.",
+        14.3,
+        76.4,
+        2.5
+      ],
+      [
+        "sol",
+        "sol",
+        "Milieu composé notamment de grains minéraux et de matière organique dans lequel la racine se développe.",
+        7,
+        23,
+        6
+      ],
+      [
+        "eau",
+        "eau du sol",
+        "Liquide présent entre les grains et contenant des sels minéraux dissous.",
+        79.5,
+        79,
+        3.8
+      ],
+      [
+        "vaisseau",
+        "vaisseau du xylème",
+        "Conduit qui transporte la sève brute vers les parties aériennes de la plante.",
+        51.3,
+        31,
+        3.5
+      ]
+    ]
+  },
+  {
+    "id": "nutrition-feuille",
+    "titre": "Les échanges à la surface d’une feuille",
+    "matiere": "sciences",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "stomate",
+      "échanges gazeux",
+      "photosynthèse"
+    ],
+    "source": "nutrition-feuille.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "stomate",
+        "stomate",
+        "Ouverture bordée de deux cellules de garde qui régulent les échanges gazeux avec l’extérieur.",
+        17,
+        73,
+        6
+      ],
+      [
+        "cellules",
+        "cellules chlorophylliennes",
+        "Éléments allongés riches en chloroplastes où se déroule la photosynthèse.",
+        37,
+        27,
+        5
+      ],
+      [
+        "air",
+        "air",
+        "Mélange de gaz qui occupe les espaces entre les cellules de la feuille.",
+        56,
+        54.5,
+        2.5
+      ],
+      [
+        "nervure",
+        "nervure",
+        "Faisceau de vaisseaux qui assure le transport des sèves dans la feuille.",
+        79,
+        46,
+        8
+      ]
+    ]
+  },
+  {
+    "id": "interactions-du-verger",
+    "titre": "Trois relations dans un verger",
+    "matiere": "sciences",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "pollinisation",
+      "prédation",
+      "parasitisme"
+    ],
+    "source": "interactions-du-verger.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "abeille-fleur",
+        "pollinisation",
+        "En visitant les fleurs, une abeille peut transporter du pollen des étamines au pistil.",
+        21,
+        43,
+        7
+      ],
+      [
+        "coccinelle-puceron",
+        "prédation",
+        "Une coccinelle capture un puceron pour le manger.",
+        55,
+        60,
+        6
+      ],
+      [
+        "tique-chevreuil",
+        "parasitisme",
+        "Une tique se nourrit du sang du chevreuil au détriment de celui-ci.",
+        82,
+        64,
+        7
+      ]
+    ]
+  },
+  {
+    "id": "falaise-marine",
+    "titre": "Le recul d’une falaise",
+    "matiere": "sciences",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "érosion",
+      "altération",
+      "éboulement"
+    ],
+    "source": "falaise-marine.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "fissure",
+        "fissure",
+        "Fente dans la roche qui fragilise un bloc au sommet de la falaise.",
+        84.7,
+        21.9,
+        2.5
+      ],
+      [
+        "encoche",
+        "encoche",
+        "Creux formé par l’action des vagues au pied de la paroi rocheuse.",
+        33,
+        65,
+        4.5
+      ],
+      [
+        "eboulis",
+        "éboulis",
+        "Accumulation de blocs tombés de la paroi et déposés au bord de la mer.",
+        79,
+        82,
+        7
+      ]
+    ]
   }
 ]
