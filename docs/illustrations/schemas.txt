@@ -93,3 +93,47 @@ angles-quatre-familles [CM1, CM2, 6e] : aigu, droit, obtus, plat
 microscope-optique-elements [6e, 5e, 4e, 2nde] : oculaire, objectif, platine, lampe, reglage
 signal-sonore-periodique [2nde, 1re] : temps, signal, periode, amplitude
 service-public-gestion-locale [adulte, cat-B, cat-A] : autorite, regie, delegation, usagers
+etats-dans-un-flacon [6e] : glacon, eau, bulle
+melanges-au-repos [6e] : eau-huile, eau-sable, eau-sel
+filtration-du-sable [6e] : filtre, residu, filtrat, entonnoir
+sources-energie [6e] : soleil, manche-a-air, cascade
+trajectoires-parc [6e] : roue, train-droit, toboggan-courbe
+vitesse-billes [6e] : uniforme, accelere, ralenti
+attributs-animaux [6e] : plumes, poils, antennes, coquille
+prairie-alimentaire [6e] : herbe, criquet, grenouille, couleuvre
+cycle-grenouille [6e] : oeufs, tetard, tetard-a-pattes, adulte
+sol-litiere [6e] : feuilles, cloporte, lombric, filaments
+terre-jour-nuit [6e] : soleil, jour, nuit, limite
+seisme-en-ville [6e] : sol-fissure, mur-effondre, route-decalee
+relief-volcanique [6e] : cone, coulee-solidifiee, lac-de-cratere
+vallee-fluviale [6e] : berge-creusee, banc-galets, meandre
+transmission-velo [6e] : pedale, plateau, chaine, pignon
+materiaux-cartable [6e] : bois, metal, caoutchouc, papier
+decimaux-plaques [6e] : plaque, bande, carreau
+droite-en-dix [6e] : deux-dixiemes, cinq-dixiemes, huit-dixiemes
+fractions-collections [6e] : tiers, moitie, deux-tiers
+droites-du-plan [6e] : paralleles, obliques, perpendiculaires
+triangles-cotes [6e] : equilateral, deux-egaux, tous-differents
+solides-ronds [6e] : boule, cone, cylindre
+patrons-cube [6e] : croix, escalier, rectangle
+aire-contour [6e] : carre, rectangle, bande
+durees-cadrans [6e] : quart, demie, trois-quarts
+angles-eventails [6e] : trente, soixante, cent-vingt
+donnees-pictogrammes [6e] : marche, velo, bus
+hasard-sacs [6e] : impossible, equiprobable, certain
+campement-paleolithique [6e] : abri, foyer, silex, peaux
+village-neolithique [6e] : maison, enclos, champ, meule
+cite-mesopotamie [6e] : rempart, canal, temple, champs
+atelier-scribe [6e] : calame, tablette, paton
+cite-grecque [6e] : acropole, agora, port, remparts
+theatre-grec [6e] : gradins, orchestra, batiment-scene
+forum-romain [6e] : place, basilique, temple, tribune
+jerusalem-temple [6e] : esplanade, portiques, sanctuaire
+basilique-chretienne [6e] : nef, bas-cotes, abside, autel
+metropole-quartiers [6e] : affaires, habitat-collectif, pavillons, gare
+oasis-desert [6e] : palmeraie, canal, village, desert
+montagne-habitee [6e] : terrasses, hameau, route, alpage
+littoral-portuaire [6e] : quai, portique, navire, entrepot
+littoral-touristique [6e] : plage, hotels, marina, digue
+densites-comparees [6e] : faible, moyenne, forte
+foyers-mondiaux [6e] : asie-est, asie-sud, europe

@@ -1,0 +1,2770 @@
+[
+ {
+  "id": "etats-dans-un-flacon",
+  "titre": "Trois états de la matière",
+  "matiere": "sciences",
+  "classes": [
+   "6e"
+  ],
+  "mots": [
+   "état",
+   "volume",
+   "forme"
+  ],
+  "source": "etats-dans-un-flacon.webp",
+  "rotation": 0,
+  "largeur": 1000,
+  "credit": {
+   "licence": "CC0",
+   "auteur": "SoccaQuiz",
+   "fichier": ""
+  },
+  "zones": [
+   [
+    "glacon",
+    "glaçon",
+    "Morceau d’eau à l’état solide qui flotte dans le récipient.",
+    29,
+    42,
+    8
+   ],
+   [
+    "eau",
+    "eau liquide",
+    "Matière qui prend la forme du récipient sans remplir tout l’espace disponible.",
+    46,
+    68,
+    7
+   ],
+   [
+    "bulle",
+    "bulle d’air",
+    "Petite quantité de gaz entourée de liquide.",
+    68,
+    67,
+    8
+   ]
+  ]
+ },
+ {
+  "id": "melanges-au-repos",
+  "titre": "Trois mélanges au repos",
+  "matiere": "sciences",
+  "classes": [
+   "6e"
+  ],
+  "mots": [
+   "mélange",
+   "miscibilité",
+   "dépôt"
+  ],
+  "source": "melanges-au-repos.webp",
+  "rotation": 0,
+  "largeur": 1000,
+  "credit": {
+   "licence": "CC0",
+   "auteur": "SoccaQuiz",
+   "fichier": ""
+  },
+  "zones": [
+   [
+    "eau-huile",
+    "eau et huile",
+    "Deux liquides non miscibles forment des couches distinctes.",
+    18,
+    37,
+    4
+   ],
+   [
+    "eau-sable",
+    "eau et sable",
+    "Des grains solides se déposent au fond du verre.",
+    51,
+    71,
+    5
+   ],
+   [
+    "eau-sel",
+    "eau et sel",
+    "Les cristaux dissous ne sont plus visibles à l’œil nu.",
+    83,
+    54,
+    8
+   ]
+  ]
+ },
+ {
+  "id": "filtration-du-sable",
+  "titre": "Filtrer une eau sableuse",
+  "matiere": "sciences",
+  "classes": [
+   "6e"
+  ],
+  "mots": [
+   "filtration",
+   "résidu",
+   "filtrat"
+  ],
+  "source": "filtration-du-sable.webp",
+  "rotation": 0,
+  "largeur": 1000,
+  "credit": {
+   "licence": "CC0",
+   "auteur": "SoccaQuiz",
+   "fichier": ""
+  },
+  "zones": [
+   [
+    "filtre",
+    "papier filtre",
+    "Feuille poreuse qui retient les grains et laisse passer le liquide.",
+    50,
+    29,
+    4
+   ],
+   [
+    "residu",
+    "résidu",
+    "Matière solide retenue pendant la séparation.",
+    50,
+    16,
+    3.2
+   ],
+   [
+    "filtrat",
+    "filtrat",
+    "Liquide recueilli après son passage à travers le papier poreux.",
+    50,
+    81,
+    6
+   ],
+   [
+    "entonnoir",
+    "entonnoir",
+    "Ustensile conique dont la tige dirige le liquide vers le récipient.",
+    50,
+    55,
+    2.9
+   ]
+  ]
+ },
+ {
+  "id": "sources-energie",
+  "titre": "Les ressources d’une île",
+  "matiere": "sciences",
+  "classes": [
+   "6e"
+  ],
+  "mots": [
+   "énergie",
+   "soleil",
+   "vent",
+   "eau"
+  ],
+  "source": "sources-energie.webp",
+  "rotation": 0,
+  "largeur": 1000,
+  "credit": {
+   "licence": "CC0",
+   "auteur": "SoccaQuiz",
+   "fichier": ""
+  },
+  "zones": [
+   [
+    "soleil",
+    "Soleil",
+    "Étoile dont le rayonnement apporte lumière et chaleur à la Terre.",
+    14.2,
+    17,
+    5.5
+   ],
+   [
+    "manche-a-air",
+    "manche à air",
+    "Tube de tissu soulevé par le vent qui en indique la direction.",
+    74,
+    12,
+    3
+   ],
+   [
+    "cascade",
+    "cascade",
+    "Chute d’eau dont le mouvement peut entraîner une turbine.",
+    50,
+    58,
+    3.5
+   ]
+  ]
+ },
+ {
+  "id": "trajectoires-parc",
+  "titre": "Les mouvements au parc",
+  "matiere": "sciences",
+  "classes": [
+   "6e"
+  ],
+  "mots": [
+   "trajectoire",
+   "cercle",
+   "droite"
+  ],
+  "source": "trajectoires-parc.webp",
+  "rotation": 0,
+  "largeur": 1000,
+  "credit": {
+   "licence": "CC0",
+   "auteur": "SoccaQuiz",
+   "fichier": ""
+  },
+  "zones": [
+   [
+    "roue",
+    "grande roue",
+    "Chaque nacelle suit un cercle autour d’un axe fixe.",
+    24.5,
+    29,
+    2.9
+   ],
+   [
+    "train-droit",
+    "petit train",
+    "Sur ce tronçon, les wagons suivent une ligne droite.",
+    25,
+    80,
+    3
+   ],
+   [
+    "toboggan-courbe",
+    "toboggan",
+    "La descente suit une courbe qui change de direction.",
+    56,
+    58,
+    3.5
+   ]
+  ]
+ },
+ {
+  "id": "vitesse-billes",
+  "titre": "Trois billes en mouvement",
+  "matiere": "sciences",
+  "classes": [
+   "6e"
+  ],
+  "mots": [
+   "vitesse",
+   "durée",
+   "distance"
+  ],
+  "source": "vitesse-billes.webp",
+  "rotation": 0,
+  "largeur": 1000,
+  "credit": {
+   "licence": "CC0",
+   "auteur": "SoccaQuiz",
+   "fichier": ""
+  },
+  "zones": [
+   [
+    "uniforme",
+    "mouvement uniforme",
+    "Les distances parcourues pendant des durées égales restent identiques.",
+    58,
+    16.67,
+    3.7,
+    [
+     [
+      10,
+      16.67,
+      3.7
+     ],
+     [
+      26,
+      16.67,
+      3.7
+     ],
+     [
+      42,
+      16.67,
+      3.7
+     ],
+     [
+      74,
+      16.67,
+      3.7
+     ],
+     [
+      90,
+      16.67,
+      3.7
+     ]
+    ]
+   ],
+   [
+    "accelere",
+    "mouvement accéléré",
+    "De gauche à droite, les distances parcourues pendant des durées égales augmentent.",
+    49,
+    50,
+    3.7,
+    [
+     [
+      10,
+      50,
+      3.7
+     ],
+     [
+      20,
+      50,
+      3.7
+     ],
+     [
+      33,
+      50,
+      3.7
+     ],
+     [
+      68,
+      50,
+      3.7
+     ],
+     [
+      90,
+      50,
+      3.7
+     ]
+    ]
+   ],
+   [
+    "ralenti",
+    "mouvement ralenti",
+    "De gauche à droite, les distances parcourues pendant des durées égales diminuent.",
+    67,
+    83.33,
+    3.7,
+    [
+     [
+      10,
+      83.33,
+      3.7
+     ],
+     [
+      32,
+      83.33,
+      3.7
+     ],
+     [
+      51,
+      83.33,
+      3.7
+     ],
+     [
+      80,
+      83.33,
+      3.7
+     ],
+     [
+      90,
+      83.33,
+      3.7
+     ]
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "attributs-animaux",
+  "titre": "Des caractères pour classer",
+  "matiere": "sciences",
+  "classes": [
+   "6e"
+  ],
+  "mots": [
+   "classification",
+   "attribut",
+   "squelette externe"
+  ],
+  "source": "attributs-animaux.webp",
+  "rotation": 0,
+  "largeur": 1000,
+  "credit": {
+   "licence": "CC0",
+   "auteur": "SoccaQuiz",
+   "fichier": ""
+  },
+  "zones": [
+   [
+    "plumes",
+    "plumes",
+    "Éléments qui recouvrent le corps des oiseaux et forment la surface de leurs ailes.",
+    24,
+    25,
+    7
+   ],
+   [
+    "poils",
+    "poils",
+    "Filaments qui composent le pelage des mammifères.",
+    76,
+    25,
+    7
+   ],
+   [
+    "antennes",
+    "antennes",
+    "Appendices sensoriels articulés portés par la tête des insectes.",
+    30,
+    60,
+    3
+   ],
+   [
+    "coquille",
+    "coquille",
+    "Enveloppe rigide et spiralée qui protège le corps mou de l’escargot.",
+    74,
+    74,
+    8
+   ]
+  ]
+ },
+ {
+  "id": "prairie-alimentaire",
+  "titre": "Qui mange qui dans la prairie ?",
+  "matiere": "sciences",
+  "classes": [
+   "6e"
+  ],
+  "mots": [
+   "producteur",
+   "herbivore",
+   "prédateur"
+  ],
+  "source": "prairie-alimentaire.webp",
+  "rotation": 0,
+  "largeur": 1000,
+  "credit": {
+   "licence": "CC0",
+   "auteur": "SoccaQuiz",
+   "fichier": ""
+  },
+  "zones": [
+   [
+    "herbe",
+    "herbe",
+    "Végétal qui produit sa matière grâce à la lumière, à l’eau, au dioxyde de carbone et aux sels minéraux.",
+    21,
+    35,
+    5
+   ],
+   [
+    "criquet",
+    "criquet",
+    "Insecte herbivore aux longues pattes arrière adaptées au saut.",
+    70,
+    27,
+    5
+   ],
+   [
+    "grenouille",
+    "grenouille",
+    "Amphibien qui capture notamment des insectes à l’âge adulte.",
+    21,
+    71,
+    4.5
+   ],
+   [
+    "couleuvre",
+    "couleuvre à collier",
+    "Serpent qui chasse notamment des amphibiens près des points d’eau.",
+    72,
+    84,
+    5
+   ]
+  ]
+ },
+ {
+  "id": "cycle-grenouille",
+  "titre": "Du têtard à la grenouille",
+  "matiere": "sciences",
+  "classes": [
+   "6e"
+  ],
+  "mots": [
+   "ponte",
+   "larve",
+   "métamorphose"
+  ],
+  "source": "cycle-grenouille.webp",
+  "rotation": 0,
+  "largeur": 1000,
+  "credit": {
+   "licence": "CC0",
+   "auteur": "SoccaQuiz",
+   "fichier": ""
+  },
+  "zones": [
+   [
+    "oeufs",
+    "œufs",
+    "Boules gélatineuses pondues dans l’eau, chacune contenant un embryon.",
+    24,
+    26,
+    8
+   ],
+   [
+    "tetard",
+    "têtard sans pattes",
+    "Larve aquatique qui nage en ondulant sa queue avant l’apparition des membres.",
+    62,
+    24,
+    4
+   ],
+   [
+    "tetard-a-pattes",
+    "têtard à pattes",
+    "Larve dont les membres arrière se sont développés alors que sa longue queue est encore visible.",
+    15,
+    68,
+    4.5
+   ],
+   [
+    "adulte",
+    "grenouille adulte",
+    "Amphibien sans queue qui se déplace en sautant ou en nageant.",
+    71,
+    67,
+    6
+   ]
+  ]
+ },
+ {
+  "id": "sol-litiere",
+  "titre": "La vie sous les feuilles",
+  "matiere": "sciences",
+  "classes": [
+   "6e"
+  ],
+  "mots": [
+   "sol",
+   "litière",
+   "décomposition"
+  ],
+  "source": "sol-litiere.webp",
+  "rotation": 0,
+  "largeur": 1000,
+  "credit": {
+   "licence": "CC0",
+   "auteur": "SoccaQuiz",
+   "fichier": ""
+  },
+  "zones": [
+   [
+    "feuilles",
+    "feuilles mortes",
+    "Débris végétaux tombés des arbres qui forment une partie de la litière.",
+    18,
+    11,
+    3
+   ],
+   [
+    "cloporte",
+    "cloporte",
+    "Petit crustacé terrestre à carapace articulée qui mange des débris végétaux.",
+    21,
+    41,
+    5
+   ],
+   [
+    "lombric",
+    "lombric",
+    "Ver annelé qui creuse des galeries et mélange les matières du sol.",
+    77,
+    46,
+    3.5
+   ],
+   [
+    "filaments",
+    "filaments de champignon",
+    "Réseau de fins tubes appelé mycélium qui absorbe des nutriments dans le sol.",
+    48,
+    76,
+    7
+   ]
+  ]
+ },
+ {
+  "id": "terre-jour-nuit",
+  "titre": "La Terre éclairée",
+  "matiere": "sciences",
+  "classes": [
+   "6e"
+  ],
+  "mots": [
+   "rotation",
+   "jour",
+   "nuit"
+  ],
+  "source": "terre-jour-nuit.webp",
+  "rotation": 0,
+  "largeur": 1000,
+  "credit": {
+   "licence": "CC0",
+   "auteur": "SoccaQuiz",
+   "fichier": ""
+  },
+  "zones": [
+   [
+    "soleil",
+    "Soleil",
+    "Étoile dont la lumière éclaire une moitié de la Terre.",
+    9.5,
+    45,
+    5
+   ],
+   [
+    "jour",
+    "jour",
+    "Partie de la Terre qui reçoit directement la lumière de notre étoile.",
+    46,
+    50,
+    7
+   ],
+   [
+    "nuit",
+    "nuit",
+    "Partie de la Terre tournée à l’opposé de notre étoile et privée de son éclairage direct.",
+    74,
+    50,
+    7
+   ],
+   [
+    "limite",
+    "limite jour-nuit",
+    "Frontière entre la partie éclairée de la Terre et celle qui est dans l’ombre.",
+    59.5,
+    50,
+    2.9
+   ]
+  ]
+ },
+ {
+  "id": "seisme-en-ville",
+  "titre": "Les effets d’un séisme",
+  "matiere": "sciences",
+  "classes": [
+   "6e"
+  ],
+  "mots": [
+   "séisme",
+   "aléa",
+   "vulnérabilité"
+  ],
+  "source": "seisme-en-ville.webp",
+  "rotation": 0,
+  "largeur": 1000,
+  "credit": {
+   "licence": "CC0",
+   "auteur": "SoccaQuiz",
+   "fichier": ""
+  },
+  "zones": [
+   [
+    "sol-fissure",
+    "sol fissuré",
+    "Une fracture ouverte dans le terrain sépare deux blocs de terre.",
+    25,
+    74,
+    3.2
+   ],
+   [
+    "mur-effondre",
+    "mur effondré",
+    "Des pierres et des briques tombées au pied de la maison laissent une pièce à découvert.",
+    27,
+    30,
+    5
+   ],
+   [
+    "route-decalee",
+    "route décalée",
+    "Les deux tronçons de la chaussée ne sont plus alignés de part et d’autre de la rupture.",
+    77,
+    52,
+    3.5
+   ]
+  ]
+ },
+ {
+  "id": "relief-volcanique",
+  "titre": "Après une éruption",
+  "matiere": "sciences",
+  "classes": [
+   "6e"
+  ],
+  "mots": [
+   "volcanisme",
+   "relief",
+   "lave"
+  ],
+  "source": "relief-volcanique.webp",
+  "rotation": 0,
+  "largeur": 1000,
+  "credit": {
+   "licence": "CC0",
+   "auteur": "SoccaQuiz",
+   "fichier": ""
+  },
+  "zones": [
+   [
+    "cone",
+    "cône volcanique",
+    "Relief formé par l’accumulation de matériaux projetés autour d’une ouverture éruptive.",
+    28,
+    22,
+    5
+   ],
+   [
+    "coulee-solidifiee",
+    "coulée de lave solidifiée",
+    "Langue de roche formée par le refroidissement de matière en fusion sur une pente.",
+    67,
+    75,
+    5
+   ],
+   [
+    "lac-de-cratere",
+    "lac de cratère",
+    "Étendue d’eau qui occupe une dépression circulaire d’origine volcanique.",
+    80,
+    33,
+    3.5
+   ]
+  ]
+ },
+ {
+  "id": "vallee-fluviale",
+  "titre": "Une rivière modèle la vallée",
+  "matiere": "sciences",
+  "classes": [
+   "6e"
+  ],
+  "mots": [
+   "érosion",
+   "transport",
+   "dépôt"
+  ],
+  "source": "vallee-fluviale.webp",
+  "rotation": 0,
+  "largeur": 1000,
+  "credit": {
+   "licence": "CC0",
+   "auteur": "SoccaQuiz",
+   "fichier": ""
+  },
+  "zones": [
+   [
+    "berge-creusee",
+    "berge creusée",
+    "Rive extérieure du virage où le courant arrache des matériaux.",
+    84,
+    51,
+    4
+   ],
+   [
+    "banc-galets",
+    "banc de galets",
+    "Accumulation de cailloux arrondis déposés à l’intérieur du virage.",
+    41,
+    54,
+    4
+   ],
+   [
+    "meandre",
+    "méandre",
+    "Grande boucle dessinée par un cours d’eau dans une vallée.",
+    22,
+    25.5,
+    2.9
+   ]
+  ]
+ },
+ {
+  "id": "transmission-velo",
+  "titre": "Du pédalier à la roue",
+  "matiere": "sciences",
+  "classes": [
+   "6e"
+  ],
+  "mots": [
+   "rotation",
+   "transmission",
+   "mouvement"
+  ],
+  "source": "transmission-velo.webp",
+  "rotation": 0,
+  "largeur": 1000,
+  "credit": {
+   "licence": "CC0",
+   "auteur": "SoccaQuiz",
+   "fichier": ""
+  },
+  "zones": [
+   [
+    "pedale",
+    "pédale",
+    "Pièce sur laquelle le cycliste appuie avec le pied pour faire tourner la manivelle.",
+    86,
+    87,
+    2.9
+   ],
+   [
+    "plateau",
+    "plateau",
+    "Grande roue dentée entraînée par les manivelles.",
+    56.5,
+    35.8,
+    2.9
+   ],
+   [
+    "chaine",
+    "chaîne",
+    "Suite de maillons articulés qui transmet le mouvement entre les deux roues dentées.",
+    18.2,
+    83,
+    3
+   ],
+   [
+    "pignon",
+    "pignon",
+    "Petite roue dentée située sur le moyeu de la roue arrière.",
+    10.8,
+    40,
+    4
+   ]
+  ]
+ },
+ {
+  "id": "materiaux-cartable",
+  "titre": "Les matériaux des fournitures",
+  "matiere": "sciences",
+  "classes": [
+   "6e"
+  ],
+  "mots": [
+   "matière",
+   "matériau",
+   "usage"
+  ],
+  "source": "materiaux-cartable.webp",
+  "rotation": 0,
+  "largeur": 1000,
+  "credit": {
+   "licence": "CC0",
+   "auteur": "SoccaQuiz",
+   "fichier": ""
+  },
+  "zones": [
+   [
+    "bois",
+    "bois",
+    "Matière issue du tronc des arbres qui entoure ici la mine du crayon.",
+    39,
+    17,
+    4
+   ],
+   [
+    "metal",
+    "métal",
+    "Matériau conducteur et résistant dont sont faits le corps et la lame de ce taille-crayon.",
+    84,
+    26,
+    4
+   ],
+   [
+    "caoutchouc",
+    "caoutchouc",
+    "Matière élastique utilisée ici pour fabriquer une gomme.",
+    24,
+    69,
+    6
+   ],
+   [
+    "papier",
+    "papier",
+    "Matériau obtenu en assemblant des fibres de cellulose en feuilles minces.",
+    71,
+    69,
+    7
+   ]
+  ]
+ },
+ {
+  "id": "decimaux-plaques",
+  "titre": "L’unité découpée",
+  "matiere": "maths",
+  "classes": [
+   "6e"
+  ],
+  "mots": [
+   "unité",
+   "dixième",
+   "centième"
+  ],
+  "source": "decimaux-plaques.webp",
+  "rotation": 0,
+  "largeur": 1000,
+  "credit": {
+   "licence": "CC0",
+   "auteur": "SoccaQuiz",
+   "fichier": ""
+  },
+  "zones": [
+   [
+    "plaque",
+    "unité",
+    "Grande plaque composée de dix rangées de dix carreaux identiques.",
+    35.8,
+    49,
+    8
+   ],
+   [
+    "bande",
+    "dixième",
+    "Bande de dix carreaux. Il en faut dix pour recouvrir la plaque entière.",
+    78.4,
+    49,
+    2.9
+   ],
+   [
+    "carreau",
+    "centième",
+    "Petit carreau isolé. Il en faut cent pour recouvrir la plaque entière.",
+    92.4,
+    49.32,
+    2.9
+   ]
+  ]
+ },
+ {
+  "id": "droite-en-dix",
+  "titre": "Entre zéro et un",
+  "matiere": "maths",
+  "classes": [
+   "6e"
+  ],
+  "mots": [
+   "abscisse",
+   "graduation",
+   "dixième"
+  ],
+  "source": "droite-en-dix.webp",
+  "rotation": 0,
+  "largeur": 1000,
+  "credit": {
+   "licence": "CC0",
+   "auteur": "SoccaQuiz",
+   "fichier": ""
+  },
+  "zones": [
+   [
+    "deux-dixiemes",
+    "deux dixièmes",
+    "Deux intervalles après zéro quand le segment de zéro à un est divisé en dix parts égales.",
+    24.8,
+    50,
+    2.9
+   ],
+   [
+    "cinq-dixiemes",
+    "cinq dixièmes",
+    "Point situé exactement à mi-chemin entre zéro et un.",
+    50,
+    50,
+    2.9
+   ],
+   [
+    "huit-dixiemes",
+    "huit dixièmes",
+    "Point situé deux graduations avant un sur cette droite partagée en dix intervalles égaux.",
+    75.2,
+    50,
+    2.9
+   ]
+  ]
+ },
+ {
+  "id": "fractions-collections",
+  "titre": "Des jetons en deux couleurs",
+  "matiere": "maths",
+  "classes": [
+   "6e"
+  ],
+  "mots": [
+   "fraction",
+   "collection",
+   "proportion"
+  ],
+  "source": "fractions-collections.webp",
+  "rotation": 0,
+  "largeur": 1000,
+  "credit": {
+   "licence": "CC0",
+   "auteur": "SoccaQuiz",
+   "fichier": ""
+  },
+  "zones": [
+   [
+    "tiers",
+    "un tiers",
+    "Deux jetons sur les six portent un anneau. Cela représente une part sur trois.",
+    10.8,
+    48.7,
+    4.6,
+    [
+     [
+      10.8,
+      24.44,
+      4.6
+     ],
+     [
+      23.9,
+      24.44,
+      4.6
+     ],
+     [
+      23.9,
+      48.7,
+      4.6
+     ],
+     [
+      10.8,
+      72.96,
+      4.6
+     ],
+     [
+      23.9,
+      72.96,
+      4.6
+     ]
+    ]
+   ],
+   [
+    "moitie",
+    "une moitié",
+    "Trois jetons sur les six portent un anneau. Les deux groupes ont le même effectif.",
+    43.4,
+    48.7,
+    4.6,
+    [
+     [
+      43.4,
+      24.44,
+      4.6
+     ],
+     [
+      56.5,
+      24.44,
+      4.6
+     ],
+     [
+      56.5,
+      48.7,
+      4.6
+     ],
+     [
+      43.4,
+      72.96,
+      4.6
+     ],
+     [
+      56.5,
+      72.96,
+      4.6
+     ]
+    ]
+   ],
+   [
+    "deux-tiers",
+    "deux tiers",
+    "Quatre jetons sur les six portent un anneau. Cela représente deux parts sur trois.",
+    76,
+    48.7,
+    4.6,
+    [
+     [
+      76,
+      24.44,
+      4.6
+     ],
+     [
+      89.1,
+      24.44,
+      4.6
+     ],
+     [
+      89.1,
+      48.7,
+      4.6
+     ],
+     [
+      76,
+      72.96,
+      4.6
+     ],
+     [
+      89.1,
+      72.96,
+      4.6
+     ]
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "droites-du-plan",
+  "titre": "Trois couples de droites",
+  "matiere": "maths",
+  "classes": [
+   "6e"
+  ],
+  "mots": [
+   "parallèles",
+   "sécantes",
+   "perpendiculaires"
+  ],
+  "source": "droites-du-plan.webp",
+  "rotation": 0,
+  "largeur": 1000,
+  "credit": {
+   "licence": "CC0",
+   "auteur": "SoccaQuiz",
+   "fichier": ""
+  },
+  "zones": [
+   [
+    "paralleles",
+    "droites parallèles",
+    "Elles gardent le même écart et ne se rencontrent jamais, même prolongées.",
+    17.4,
+    50,
+    8
+   ],
+   [
+    "obliques",
+    "droites sécantes non perpendiculaires",
+    "Elles se coupent en un point sans former d’angle droit.",
+    50,
+    50,
+    7
+   ],
+   [
+    "perpendiculaires",
+    "droites perpendiculaires",
+    "Elles se coupent en formant quatre angles droits.",
+    82.6,
+    50,
+    7
+   ]
+  ]
+ },
+ {
+  "id": "triangles-cotes",
+  "titre": "Classer par les côtés",
+  "matiere": "maths",
+  "classes": [
+   "6e"
+  ],
+  "mots": [
+   "triangle",
+   "isocèle",
+   "équilatéral"
+  ],
+  "source": "triangles-cotes.webp",
+  "rotation": 0,
+  "largeur": 1000,
+  "credit": {
+   "licence": "CC0",
+   "auteur": "SoccaQuiz",
+   "fichier": ""
+  },
+  "zones": [
+   [
+    "equilateral",
+    "triangle équilatéral",
+    "Ses trois côtés ont la même longueur.",
+    17.4,
+    58,
+    5
+   ],
+   [
+    "deux-egaux",
+    "triangle isocèle non équilatéral",
+    "Exactement deux de ses côtés ont la même longueur.",
+    50,
+    59,
+    4.5
+   ],
+   [
+    "tous-differents",
+    "triangle scalène",
+    "Ses trois côtés ont des longueurs différentes.",
+    80,
+    59,
+    4.5
+   ]
+  ]
+ },
+ {
+  "id": "solides-ronds",
+  "titre": "Les solides qui roulent",
+  "matiere": "maths",
+  "classes": [
+   "6e"
+  ],
+  "mots": [
+   "boule",
+   "cône",
+   "cylindre"
+  ],
+  "source": "solides-ronds.webp",
+  "rotation": 0,
+  "largeur": 1000,
+  "credit": {
+   "licence": "CC0",
+   "auteur": "SoccaQuiz",
+   "fichier": ""
+  },
+  "zones": [
+   [
+    "boule",
+    "boule",
+    "Solide plein dont tous les points de la surface sont à la même distance du centre.",
+    17.4,
+    51,
+    8
+   ],
+   [
+    "cone",
+    "cône",
+    "Solide à base circulaire dont la surface latérale se termine en pointe.",
+    50,
+    58,
+    6
+   ],
+   [
+    "cylindre",
+    "cylindre",
+    "Solide qui possède deux bases circulaires identiques et parallèles, reliées par une surface courbe.",
+    82.6,
+    51,
+    8
+   ]
+  ]
+ },
+ {
+  "id": "patrons-cube",
+  "titre": "Quels patrons donnent un cube ?",
+  "matiere": "maths",
+  "classes": [
+   "6e"
+  ],
+  "mots": [
+   "cube",
+   "patron",
+   "pliage"
+  ],
+  "source": "patrons-cube.webp",
+  "rotation": 0,
+  "largeur": 1000,
+  "credit": {
+   "licence": "CC0",
+   "auteur": "SoccaQuiz",
+   "fichier": ""
+  },
+  "zones": [
+   [
+    "croix",
+    "croix",
+    "Quatre carrés alignés et deux carrés latéraux forment les six faces du cube après pliage.",
+    17.4,
+    43.2,
+    2.9,
+    [
+     [
+      10.6,
+      43.2,
+      2.9
+     ],
+     [
+      24.2,
+      43.2,
+      2.9
+     ],
+     [
+      17.4,
+      29.6,
+      2.9
+     ],
+     [
+      17.4,
+      56.8,
+      2.9
+     ],
+     [
+      17.4,
+      70.4,
+      2.9
+     ]
+    ]
+   ],
+   [
+    "escalier",
+    "escalier",
+    "Trois paires de carrés décalées se replient sans superposition pour former le cube.",
+    46.6,
+    50,
+    2.9,
+    [
+     [
+      39.8,
+      36.4,
+      2.9
+     ],
+     [
+      46.6,
+      36.4,
+      2.9
+     ],
+     [
+      53.4,
+      50,
+      2.9
+     ],
+     [
+      53.4,
+      63.6,
+      2.9
+     ],
+     [
+      60.2,
+      63.6,
+      2.9
+     ]
+    ]
+   ],
+   [
+    "rectangle",
+    "rectangle de six carrés",
+    "Cet assemblage de deux rangées de trois cases ne peut pas se replier en cube.",
+    82.6,
+    43.2,
+    2.9,
+    [
+     [
+      75.8,
+      43.2,
+      2.9
+     ],
+     [
+      89.4,
+      43.2,
+      2.9
+     ],
+     [
+      75.8,
+      56.8,
+      2.9
+     ],
+     [
+      82.6,
+      56.8,
+      2.9
+     ],
+     [
+      89.4,
+      56.8,
+      2.9
+     ]
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "aire-contour",
+  "titre": "Même aire, contours différents",
+  "matiere": "maths",
+  "classes": [
+   "6e"
+  ],
+  "mots": [
+   "aire",
+   "périmètre",
+   "carreau"
+  ],
+  "source": "aire-contour.webp",
+  "rotation": 0,
+  "largeur": 1000,
+  "credit": {
+   "licence": "CC0",
+   "auteur": "SoccaQuiz",
+   "fichier": ""
+  },
+  "zones": [
+   [
+    "carre",
+    "carré de seize carreaux",
+    "Quatre rangées de quatre cases donnent un périmètre de seize unités.",
+    16.2,
+    30.8,
+    2.9,
+    [
+     [
+      10.2,
+      18.8,
+      2.9
+     ],
+     [
+      10.2,
+      30.8,
+      2.9
+     ],
+     [
+      10.2,
+      42.8,
+      2.9
+     ],
+     [
+      10.2,
+      54.8,
+      2.9
+     ],
+     [
+      16.2,
+      18.8,
+      2.9
+     ],
+     [
+      16.2,
+      42.8,
+      2.9
+     ],
+     [
+      16.2,
+      54.8,
+      2.9
+     ],
+     [
+      22.2,
+      18.8,
+      2.9
+     ],
+     [
+      22.2,
+      30.8,
+      2.9
+     ],
+     [
+      22.2,
+      42.8,
+      2.9
+     ],
+     [
+      22.2,
+      54.8,
+      2.9
+     ],
+     [
+      28.2,
+      18.8,
+      2.9
+     ],
+     [
+      28.2,
+      30.8,
+      2.9
+     ],
+     [
+      28.2,
+      42.8,
+      2.9
+     ],
+     [
+      28.2,
+      54.8,
+      2.9
+     ]
+    ]
+   ],
+   [
+    "rectangle",
+    "rectangle de deux par huit",
+    "Deux rangées de huit cases donnent un périmètre de vingt unités.",
+    63.2,
+    30.8,
+    2.9,
+    [
+     [
+      45.2,
+      30.8,
+      2.9
+     ],
+     [
+      45.2,
+      42.8,
+      2.9
+     ],
+     [
+      51.2,
+      30.8,
+      2.9
+     ],
+     [
+      51.2,
+      42.8,
+      2.9
+     ],
+     [
+      57.2,
+      30.8,
+      2.9
+     ],
+     [
+      57.2,
+      42.8,
+      2.9
+     ],
+     [
+      63.2,
+      42.8,
+      2.9
+     ],
+     [
+      69.2,
+      30.8,
+      2.9
+     ],
+     [
+      69.2,
+      42.8,
+      2.9
+     ],
+     [
+      75.2,
+      30.8,
+      2.9
+     ],
+     [
+      75.2,
+      42.8,
+      2.9
+     ],
+     [
+      81.2,
+      30.8,
+      2.9
+     ],
+     [
+      81.2,
+      42.8,
+      2.9
+     ],
+     [
+      87.2,
+      30.8,
+      2.9
+     ],
+     [
+      87.2,
+      42.8,
+      2.9
+     ]
+    ]
+   ],
+   [
+    "bande",
+    "bande de seize carreaux",
+    "Une seule rangée de seize cases donne un périmètre de trente-quatre unités.",
+    47,
+    82.4,
+    2.9,
+    [
+     [
+      5,
+      82.4,
+      2.9
+     ],
+     [
+      11,
+      82.4,
+      2.9
+     ],
+     [
+      17,
+      82.4,
+      2.9
+     ],
+     [
+      23,
+      82.4,
+      2.9
+     ],
+     [
+      29,
+      82.4,
+      2.9
+     ],
+     [
+      35,
+      82.4,
+      2.9
+     ],
+     [
+      41,
+      82.4,
+      2.9
+     ],
+     [
+      53,
+      82.4,
+      2.9
+     ],
+     [
+      59,
+      82.4,
+      2.9
+     ],
+     [
+      65,
+      82.4,
+      2.9
+     ],
+     [
+      71,
+      82.4,
+      2.9
+     ],
+     [
+      77,
+      82.4,
+      2.9
+     ],
+     [
+      83,
+      82.4,
+      2.9
+     ],
+     [
+      89,
+      82.4,
+      2.9
+     ],
+     [
+      95,
+      82.4,
+      2.9
+     ]
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "durees-cadrans",
+  "titre": "Le temps écoulé depuis midi",
+  "matiere": "maths",
+  "classes": [
+   "6e"
+  ],
+  "mots": [
+   "durée",
+   "minute",
+   "heure"
+  ],
+  "source": "durees-cadrans.webp",
+  "rotation": 0,
+  "largeur": 1000,
+  "credit": {
+   "licence": "CC0",
+   "auteur": "SoccaQuiz",
+   "fichier": ""
+  },
+  "zones": [
+   [
+    "quart",
+    "un quart d’heure",
+    "Quinze minutes se sont écoulées depuis midi.",
+    13,
+    60,
+    3.8
+   ],
+   [
+    "demie",
+    "une demi-heure",
+    "Trente minutes se sont écoulées depuis midi.",
+    44,
+    50,
+    3.8
+   ],
+   [
+    "trois-quarts",
+    "trois quarts d’heure",
+    "Quarante-cinq minutes se sont écoulées depuis midi.",
+    87,
+    60,
+    3.8
+   ]
+  ]
+ },
+ {
+  "id": "angles-eventails",
+  "titre": "Comparer des ouvertures",
+  "matiere": "maths",
+  "classes": [
+   "6e"
+  ],
+  "mots": [
+   "angle",
+   "mesure",
+   "sommet"
+  ],
+  "source": "angles-eventails.webp",
+  "rotation": 0,
+  "largeur": 1000,
+  "credit": {
+   "licence": "CC0",
+   "auteur": "SoccaQuiz",
+   "fichier": ""
+  },
+  "zones": [
+   [
+    "trente",
+    "angle de 30°",
+    "Cette ouverture mesure le tiers d’un angle droit.",
+    12,
+    37,
+    4
+   ],
+   [
+    "soixante",
+    "angle de 60°",
+    "Cette ouverture mesure les deux tiers d’un angle droit.",
+    38,
+    37,
+    5
+   ],
+   [
+    "cent-vingt",
+    "angle de 120°",
+    "Cette ouverture dépasse un angle droit de trente degrés.",
+    74.2,
+    37,
+    5
+   ]
+  ]
+ },
+ {
+  "id": "donnees-pictogrammes",
+  "titre": "Une enquête sur les trajets",
+  "matiere": "maths",
+  "classes": [
+   "6e"
+  ],
+  "mots": [
+   "données",
+   "effectif",
+   "pictogramme"
+  ],
+  "source": "donnees-pictogrammes.webp",
+  "rotation": 0,
+  "largeur": 1000,
+  "credit": {
+   "licence": "CC0",
+   "auteur": "SoccaQuiz",
+   "fichier": ""
+  },
+  "zones": [
+   [
+    "marche",
+    "marche à pied",
+    "Cinq silhouettes représentent cinq élèves qui se déplacent sans véhicule.",
+    42.2,
+    18,
+    4,
+    [
+     [
+      11.4,
+      18,
+      4
+     ],
+     [
+      26.8,
+      18,
+      4
+     ],
+     [
+      57.6,
+      18,
+      4
+     ],
+     [
+      73,
+      18,
+      4
+     ]
+    ]
+   ],
+   [
+    "velo",
+    "vélo",
+    "Quatre élèves utilisent un deux-roues à pédales.",
+    42.2,
+    49.67,
+    4,
+    [
+     [
+      11.4,
+      49.67,
+      4
+     ],
+     [
+      26.8,
+      49.67,
+      4
+     ],
+     [
+      57.6,
+      49.67,
+      4
+     ]
+    ]
+   ],
+   [
+    "bus",
+    "bus",
+    "Six élèves empruntent un transport collectif routier.",
+    42.2,
+    81.33,
+    4,
+    [
+     [
+      11.4,
+      81.33,
+      4
+     ],
+     [
+      26.8,
+      81.33,
+      4
+     ],
+     [
+      57.6,
+      81.33,
+      4
+     ],
+     [
+      73,
+      81.33,
+      4
+     ],
+     [
+      88.4,
+      81.33,
+      4
+     ]
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "hasard-sacs",
+  "titre": "Les chances de tirer du bleu",
+  "matiere": "maths",
+  "classes": [
+   "6e"
+  ],
+  "mots": [
+   "hasard",
+   "issue",
+   "probabilité"
+  ],
+  "source": "hasard-sacs.webp",
+  "rotation": 0,
+  "largeur": 1000,
+  "credit": {
+   "licence": "CC0",
+   "auteur": "SoccaQuiz",
+   "fichier": ""
+  },
+  "zones": [
+   [
+    "impossible",
+    "bleu impossible",
+    "Aucune des six boules n’est bleue.",
+    17.4,
+    37,
+    4
+   ],
+   [
+    "equiprobable",
+    "couleurs équiprobables",
+    "Trois boules sur six sont bleues. Chaque couleur a une chance sur deux de sortir.",
+    50,
+    37,
+    4
+   ],
+   [
+    "certain",
+    "bleu certain",
+    "Les six boules sont bleues. On obtient donc toujours cette couleur.",
+    82.6,
+    37,
+    4
+   ]
+  ]
+ },
+ {
+  "id": "campement-paleolithique",
+  "titre": "Un campement paléolithique",
+  "matiere": "histoire",
+  "classes": [
+   "6e"
+  ],
+  "mots": [
+   "nomadisme",
+   "chasse",
+   "taille"
+  ],
+  "source": "campement-paleolithique.webp",
+  "rotation": 0,
+  "largeur": 1000,
+  "credit": {
+   "licence": "CC0",
+   "auteur": "SoccaQuiz",
+   "fichier": ""
+  },
+  "zones": [
+   [
+    "abri",
+    "abri",
+    "Construction de branches et de peaux qui protège les occupants du campement des intempéries.",
+    23,
+    24,
+    7
+   ],
+   [
+    "foyer",
+    "foyer",
+    "Emplacement où l’on entretient le feu pour se chauffer et cuire les aliments.",
+    54,
+    58,
+    4.5
+   ],
+   [
+    "silex",
+    "silex",
+    "Roche dont on détache des éclats aux bords tranchants pour fabriquer des outils.",
+    17,
+    73,
+    8
+   ],
+   [
+    "peaux",
+    "peau tendue",
+    "Enveloppe retirée à un animal et étirée sur un cadre pour être préparée.",
+    82,
+    27,
+    7
+   ]
+  ]
+ },
+ {
+  "id": "village-neolithique",
+  "titre": "Un village néolithique",
+  "matiere": "histoire",
+  "classes": [
+   "6e"
+  ],
+  "mots": [
+   "agriculture",
+   "élevage",
+   "sédentarisation"
+  ],
+  "source": "village-neolithique.webp",
+  "rotation": 0,
+  "largeur": 1000,
+  "credit": {
+   "licence": "CC0",
+   "auteur": "SoccaQuiz",
+   "fichier": ""
+  },
+  "zones": [
+   [
+    "maison",
+    "maison",
+    "Habitation durable en bois et en terre, couverte ici d’un toit de chaume.",
+    28,
+    23,
+    7
+   ],
+   [
+    "enclos",
+    "enclos",
+    "Espace entouré d’une clôture où les éleveurs gardent leurs animaux.",
+    88,
+    60,
+    2.9
+   ],
+   [
+    "champ",
+    "champ",
+    "Parcelle de terre cultivée où poussent ici des céréales.",
+    84,
+    25,
+    4.5
+   ],
+   [
+    "meule",
+    "meule",
+    "Pierre fixe sur laquelle on écrase des grains à l’aide d’une autre pierre mobile.",
+    66,
+    86,
+    4
+   ]
+  ]
+ },
+ {
+  "id": "cite-mesopotamie",
+  "titre": "Une cité de Mésopotamie",
+  "matiere": "histoire",
+  "classes": [
+   "6e"
+  ],
+  "mots": [
+   "cité",
+   "irrigation",
+   "pouvoir"
+  ],
+  "source": "cite-mesopotamie.webp",
+  "rotation": 0,
+  "largeur": 1000,
+  "credit": {
+   "licence": "CC0",
+   "auteur": "SoccaQuiz",
+   "fichier": ""
+  },
+  "zones": [
+   [
+    "rempart",
+    "rempart",
+    "Mur épais qui entoure la cité pour la protéger.",
+    54,
+    68,
+    4.5
+   ],
+   [
+    "canal",
+    "canal",
+    "Voie d’eau creusée pour acheminer l’eau vers les cultures.",
+    70,
+    87,
+    3.8
+   ],
+   [
+    "temple",
+    "temple",
+    "Sanctuaire consacré à une divinité, représenté ici au sommet d’une tour à étages.",
+    53,
+    11.3,
+    2.9
+   ],
+   [
+    "champs",
+    "champs",
+    "Parcelles cultivées à l’extérieur de la ville et alimentées en eau par irrigation.",
+    92,
+    92,
+    4
+   ]
+  ]
+ },
+ {
+  "id": "atelier-scribe",
+  "titre": "Écrire sur l’argile",
+  "matiere": "histoire",
+  "classes": [
+   "6e"
+  ],
+  "mots": [
+   "écriture",
+   "scribe",
+   "argile"
+  ],
+  "source": "atelier-scribe.webp",
+  "rotation": 0,
+  "largeur": 1000,
+  "credit": {
+   "licence": "CC0",
+   "auteur": "SoccaQuiz",
+   "fichier": ""
+  },
+  "zones": [
+   [
+    "calame",
+    "calame",
+    "Tige de roseau taillée dont on presse le bout dans la terre humide pour y tracer des signes.",
+    15,
+    48,
+    3
+   ],
+   [
+    "tablette",
+    "tablette",
+    "Support aplati et lissé sur lequel le scribe imprime des signes.",
+    43,
+    50,
+    8
+   ],
+   [
+    "paton",
+    "pâton",
+    "Masse d’argile humide que le scribe façonne avant de préparer son support.",
+    81,
+    49,
+    8
+   ]
+  ]
+ },
+ {
+  "id": "cite-grecque",
+  "titre": "Une cité grecque côtière",
+  "matiere": "histoire",
+  "classes": [
+   "6e"
+  ],
+  "mots": [
+   "acropole",
+   "agora",
+   "port"
+  ],
+  "source": "cite-grecque.webp",
+  "rotation": 0,
+  "largeur": 1000,
+  "credit": {
+   "licence": "CC0",
+   "auteur": "SoccaQuiz",
+   "fichier": ""
+  },
+  "zones": [
+   [
+    "acropole",
+    "acropole",
+    "Partie haute et fortifiée de la cité, où se dressent souvent des sanctuaires.",
+    20,
+    17,
+    5
+   ],
+   [
+    "agora",
+    "agora",
+    "Place publique où les habitants se rencontrent, commercent et discutent des affaires de la cité.",
+    52,
+    63,
+    3.8
+   ],
+   [
+    "port",
+    "port",
+    "Bassin abrité où les navires accostent pour charger ou décharger leurs marchandises.",
+    75.8,
+    37.5,
+    2.9
+   ],
+   [
+    "remparts",
+    "remparts",
+    "Murailles et tours qui protègent la ville contre les attaques.",
+    42,
+    87,
+    3.3
+   ]
+  ]
+ },
+ {
+  "id": "theatre-grec",
+  "titre": "Le théâtre grec",
+  "matiere": "histoire",
+  "classes": [
+   "6e"
+  ],
+  "mots": [
+   "théâtre",
+   "gradins",
+   "orchestra"
+  ],
+  "source": "theatre-grec.webp",
+  "rotation": 0,
+  "largeur": 1000,
+  "credit": {
+   "licence": "CC0",
+   "auteur": "SoccaQuiz",
+   "fichier": ""
+  },
+  "zones": [
+   [
+    "gradins",
+    "gradins",
+    "Rangées de sièges en pente où les spectateurs prennent place.",
+    14,
+    58,
+    7
+   ],
+   [
+    "orchestra",
+    "orchestra",
+    "Espace circulaire où le chœur chante et danse pendant la représentation.",
+    49,
+    61,
+    8
+   ],
+   [
+    "batiment-scene",
+    "bâtiment de scène",
+    "Construction qui sert de décor et derrière laquelle les acteurs peuvent se préparer.",
+    50,
+    34,
+    6
+   ]
+  ]
+ },
+ {
+  "id": "forum-romain",
+  "titre": "La vie au forum",
+  "matiere": "histoire",
+  "classes": [
+   "6e"
+  ],
+  "mots": [
+   "forum",
+   "basilique",
+   "vie civique"
+  ],
+  "source": "forum-romain.webp",
+  "rotation": 0,
+  "largeur": 1000,
+  "credit": {
+   "licence": "CC0",
+   "auteur": "SoccaQuiz",
+   "fichier": ""
+  },
+  "zones": [
+   [
+    "place",
+    "place du forum",
+    "Espace public à ciel ouvert où se rassemblent les habitants de la ville romaine.",
+    38,
+    77,
+    8
+   ],
+   [
+    "basilique",
+    "basilique civile",
+    "Grande halle couverte où se traitent des affaires commerciales et où l’on rend la justice.",
+    30,
+    20,
+    6
+   ],
+   [
+    "temple",
+    "temple",
+    "Édifice consacré à une divinité, ici sur un podium accessible par un large escalier.",
+    85,
+    20,
+    7
+   ],
+   [
+    "tribune",
+    "tribune",
+    "Plateforme surélevée depuis laquelle un orateur peut s’adresser à la foule.",
+    72,
+    74,
+    6
+   ]
+  ]
+ },
+ {
+  "id": "jerusalem-temple",
+  "titre": "Le second Temple de Jérusalem",
+  "matiere": "histoire",
+  "classes": [
+   "6e"
+  ],
+  "mots": [
+   "judaïsme",
+   "Temple",
+   "sanctuaire"
+  ],
+  "source": "jerusalem-temple.webp",
+  "rotation": 0,
+  "largeur": 1000,
+  "credit": {
+   "licence": "CC0",
+   "auteur": "SoccaQuiz",
+   "fichier": ""
+  },
+  "zones": [
+   [
+    "esplanade",
+    "esplanade",
+    "Grande surface plane et découverte qui entoure les cours intérieures du Temple.",
+    52,
+    58,
+    4.5
+   ],
+   [
+    "portiques",
+    "portiques",
+    "Galeries couvertes bordées de colonnes qui longent le pourtour du complexe.",
+    55,
+    76,
+    3.5
+   ],
+   [
+    "sanctuaire",
+    "sanctuaire",
+    "Édifice sacré au cœur du Temple de Jérusalem, auquel seuls certains prêtres avaient accès.",
+    59,
+    25,
+    7
+   ]
+  ]
+ },
+ {
+  "id": "basilique-chretienne",
+  "titre": "Une basilique chrétienne antique",
+  "matiere": "histoire",
+  "classes": [
+   "6e"
+  ],
+  "mots": [
+   "christianisme",
+   "nef",
+   "abside"
+  ],
+  "source": "basilique-chretienne.webp",
+  "rotation": 0,
+  "largeur": 1000,
+  "credit": {
+   "licence": "CC0",
+   "auteur": "SoccaQuiz",
+   "fichier": ""
+  },
+  "zones": [
+   [
+    "nef",
+    "nef centrale",
+    "Grand espace situé entre les deux rangées de colonnes où se rassemblent les fidèles.",
+    50,
+    63,
+    8
+   ],
+   [
+    "bas-cotes",
+    "bas-côtés",
+    "Passages latéraux séparés de la partie centrale par des rangées de colonnes.",
+    17,
+    76,
+    4.5,
+    [
+     [
+      83,
+      76,
+      4.5
+     ]
+    ]
+   ],
+   [
+    "abside",
+    "abside",
+    "Partie arrondie située au fond de la basilique, derrière la table de célébration.",
+    50,
+    16,
+    6
+   ],
+   [
+    "autel",
+    "autel",
+    "Table sur laquelle le prêtre célèbre l’eucharistie.",
+    50,
+    38,
+    3
+   ]
+  ]
+ },
+ {
+  "id": "metropole-quartiers",
+  "titre": "Les quartiers d’une métropole",
+  "matiere": "geographie",
+  "classes": [
+   "6e"
+  ],
+  "mots": [
+   "métropole",
+   "habitat",
+   "activités"
+  ],
+  "source": "metropole-quartiers.webp",
+  "rotation": 0,
+  "largeur": 1000,
+  "credit": {
+   "licence": "CC0",
+   "auteur": "SoccaQuiz",
+   "fichier": ""
+  },
+  "zones": [
+   [
+    "affaires",
+    "quartier d’affaires",
+    "Secteur où se concentrent les bureaux et les sièges des entreprises.",
+    20,
+    20,
+    7
+   ],
+   [
+    "habitat-collectif",
+    "habitat collectif",
+    "Immeubles qui regroupent plusieurs logements dans un même bâtiment.",
+    61,
+    36,
+    4
+   ],
+   [
+    "pavillons",
+    "pavillons",
+    "Maisons individuelles souvent entourées de jardins.",
+    27,
+    85,
+    4
+   ],
+   [
+    "gare",
+    "gare",
+    "Lieu où les voyageurs montent dans les trains et en descendent.",
+    79,
+    58,
+    6
+   ]
+  ]
+ },
+ {
+  "id": "oasis-desert",
+  "titre": "Habiter une oasis",
+  "matiere": "geographie",
+  "classes": [
+   "6e"
+  ],
+  "mots": [
+   "aridité",
+   "irrigation",
+   "faible densité"
+  ],
+  "source": "oasis-desert.webp",
+  "rotation": 0,
+  "largeur": 1000,
+  "credit": {
+   "licence": "CC0",
+   "auteur": "SoccaQuiz",
+   "fichier": ""
+  },
+  "zones": [
+   [
+    "palmeraie",
+    "palmeraie",
+    "Plantation de dattiers qui peut abriter d’autres cultures à l’ombre de leurs feuilles.",
+    34,
+    31,
+    7
+   ],
+   [
+    "canal",
+    "canal d’irrigation",
+    "Conduit aménagé pour distribuer l’eau aux parcelles cultivées.",
+    57,
+    78,
+    7
+   ],
+   [
+    "village",
+    "village",
+    "Groupe de maisons construit près des terres cultivées et de la ressource en eau.",
+    85,
+    27,
+    6
+   ],
+   [
+    "desert",
+    "désert",
+    "Milieu très aride où la végétation est rare, ici couvert de dunes.",
+    54,
+    9,
+    4
+   ]
+  ]
+ },
+ {
+  "id": "montagne-habitee",
+  "titre": "Habiter une haute vallée",
+  "matiere": "geographie",
+  "classes": [
+   "6e"
+  ],
+  "mots": [
+   "altitude",
+   "pente",
+   "aménagement"
+  ],
+  "source": "montagne-habitee.webp",
+  "rotation": 0,
+  "largeur": 1000,
+  "credit": {
+   "licence": "CC0",
+   "auteur": "SoccaQuiz",
+   "fichier": ""
+  },
+  "zones": [
+   [
+    "terrasses",
+    "terrasses",
+    "Parcelles en gradins soutenues par des murs pour permettre la culture sur une pente.",
+    19,
+    64,
+    7
+   ],
+   [
+    "hameau",
+    "hameau",
+    "Petit groupe de maisons réunies à flanc de montagne.",
+    53,
+    50,
+    6
+   ],
+   [
+    "route",
+    "route en lacets",
+    "Voie qui multiplie les virages pour franchir une forte pente.",
+    88,
+    91,
+    2.9
+   ],
+   [
+    "alpage",
+    "alpage",
+    "Prairie de montagne où les troupeaux viennent pâturer pendant la belle saison.",
+    81,
+    29,
+    6
+   ]
+  ]
+ },
+ {
+  "id": "littoral-portuaire",
+  "titre": "Un port de commerce",
+  "matiere": "geographie",
+  "classes": [
+   "6e"
+  ],
+  "mots": [
+   "littoral",
+   "échanges",
+   "conteneur"
+  ],
+  "source": "littoral-portuaire.webp",
+  "rotation": 0,
+  "largeur": 1000,
+  "credit": {
+   "licence": "CC0",
+   "auteur": "SoccaQuiz",
+   "fichier": ""
+  },
+  "zones": [
+   [
+    "quai",
+    "quai",
+    "Surface aménagée au bord de l’eau où les bateaux accostent pour charger ou décharger des marchandises.",
+    81,
+    72,
+    7
+   ],
+   [
+    "portique",
+    "portique",
+    "Grande grue qui soulève les conteneurs pour les transférer entre le bateau et la terre.",
+    59,
+    19,
+    2.9
+   ],
+   [
+    "navire",
+    "navire porte-conteneurs",
+    "Grand bateau qui transporte des marchandises dans des caisses métalliques empilées.",
+    51,
+    77,
+    2.9
+   ],
+   [
+    "entrepot",
+    "entrepôt",
+    "Grand bâtiment où les marchandises sont stockées avant leur expédition.",
+    85,
+    38,
+    5
+   ]
+  ]
+ },
+ {
+  "id": "littoral-touristique",
+  "titre": "Une station balnéaire",
+  "matiere": "geographie",
+  "classes": [
+   "6e"
+  ],
+  "mots": [
+   "tourisme",
+   "littoral",
+   "aménagement"
+  ],
+  "source": "littoral-touristique.webp",
+  "rotation": 0,
+  "largeur": 1000,
+  "credit": {
+   "licence": "CC0",
+   "auteur": "SoccaQuiz",
+   "fichier": ""
+  },
+  "zones": [
+   [
+    "plage",
+    "plage",
+    "Bande de sable au bord de la mer où les vacanciers peuvent se baigner et se reposer.",
+    10,
+    51,
+    2.9
+   ],
+   [
+    "hotels",
+    "hôtels",
+    "Bâtiments où les touristes louent une chambre pour leur séjour.",
+    15,
+    24,
+    4
+   ],
+   [
+    "marina",
+    "marina",
+    "Port de plaisance où les bateaux de loisirs sont amarrés à des pontons.",
+    69,
+    40,
+    6
+   ],
+   [
+    "digue",
+    "digue",
+    "Ouvrage de protection qui atténue les vagues à l’entrée du port.",
+    38,
+    71,
+    3
+   ]
+  ]
+ },
+ {
+  "id": "densites-comparees",
+  "titre": "Trois densités de population",
+  "matiere": "geographie",
+  "classes": [
+   "6e"
+  ],
+  "mots": [
+   "population",
+   "superficie",
+   "densité"
+  ],
+  "source": "densites-comparees.webp",
+  "rotation": 0,
+  "largeur": 1000,
+  "credit": {
+   "licence": "CC0",
+   "auteur": "SoccaQuiz",
+   "fichier": ""
+  },
+  "zones": [
+   [
+    "faible",
+    "faible densité",
+    "La même surface accueille ici seulement deux habitants.",
+    17.4,
+    50,
+    7
+   ],
+   [
+    "moyenne",
+    "densité moyenne",
+    "Avec huit habitants, cette surface se situe entre les deux autres pour le nombre de personnes.",
+    50,
+    50,
+    7
+   ],
+   [
+    "forte",
+    "forte densité",
+    "Seize habitants occupent cette surface, soit huit fois plus que dans la zone la moins peuplée.",
+    82.6,
+    50,
+    7
+   ]
+  ]
+ },
+ {
+  "id": "foyers-mondiaux",
+  "titre": "Les grands foyers de peuplement",
+  "matiere": "geographie",
+  "classes": [
+   "6e"
+  ],
+  "mots": [
+   "population",
+   "foyer",
+   "répartition"
+  ],
+  "source": "foyers-mondiaux.webp",
+  "rotation": 0,
+  "largeur": 1000,
+  "credit": {
+   "licence": "CC0",
+   "auteur": "SoccaQuiz",
+   "fichier": ""
+  },
+  "zones": [
+   [
+    "asie-est",
+    "Asie de l’Est",
+    "Ce foyer de peuplement comprend notamment la Chine orientale, la péninsule coréenne et le Japon.",
+    82.5,
+    31.11,
+    2.9
+   ],
+   [
+    "asie-sud",
+    "Asie du Sud",
+    "Ce foyer comprend notamment l’Inde, le Pakistan et le Bangladesh.",
+    72.5,
+    36.67,
+    2.9
+   ],
+   [
+    "europe",
+    "Europe",
+    "Ce foyer de peuplement comprend notamment le Royaume-Uni, la France et l’Allemagne.",
+    52.78,
+    22.22,
+    2.9
+   ]
+  ]
+ }
+]
