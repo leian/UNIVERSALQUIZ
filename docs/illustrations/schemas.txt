@@ -253,3 +253,43 @@ canal-panama [4e] : entree-pacifique, ecluses, lac, sortie-atlantique
 hinterland-portuaire [4e] : train, barge, camion, plateforme
 chaine-mondiale-textile [4e] : coton, confection, transport, magasin
 reseau-numerique-mondial [4e] : centre-donnees, station-cotiere, fibre-sous-marine
+structure-atome [3e] : proton, neutron, electron
+ions-comparaison [3e] : atome, cation, anion
+ph-indicateur [3e] : acide, neutre, basique
+dilution-acide [3e] : initiale, intermediaire, diluee
+univers-emboite [3e] : terre, systeme-planetaire, galaxie
+poids-lune [3e] : objet, dynamometre-terre, dynamometre-lune
+energie-skateur [3e] : sommet, pente, fond
+centrale-hydraulique [3e] : retenue, conduite, turbine, alternateur
+barrieres-organisme [3e] : epiderme, mucus, cils
+phagocytose [3e] : contact, ingestion, digestion
+anticorps-specifiques [3e] : antigene, compatible, incompatible
+memoire-immunitaire [3e] : premier-contact, premiere-reponse, seconde-reponse
+alleles-paire [3e] : paire-uniforme, paire-mixte, autre-paire
+gametes-diversite [3e] : cellule-initiale, gamete-un, gamete-deux
+selection-milieu [3e] : population-initiale, individus-visibles, population-finale
+crise-biologique [3e] : couche-ancienne, limite, couche-recente
+reseau-local [3e] : commutateur, routeur, borne-wifi, serveur
+impression-additive [3e] : bobine, buse, plateau, objet
+reparabilite-telephone [3e] : batterie, ecran, connecteur
+serre-regulee [3e] : sonde, carte, ventilateur
+thales-ombres [3e] : baton, ombre-baton, ombre-arbre
+thales-papillon [3e] : sommet-commun, base-proche, base-lointaine
+rotation-motif [3e] : centre, depart, image, leurre
+homothetie-centre [3e] : centre, figure, image
+trigonometrie-echelle [3e] : oppose, adjacent, hypotenuse
+lecture-fonction [3e] : antecedent-gauche, antecedent-droit, image
+identite-remarquable [3e] : grand-carre, petit-carre, rectangles
+boule-section [3e] : centre, grand-disque, petit-disque
+front-1916 [3e] : abri, caillebotis, brancard
+mobilisation-arriere [3e] : atelier, champs, hopital
+exode-1940 [3e] : famille, bagages, charrette
+presse-clandestine [3e] : duplicateur, feuilles, distribution
+berlin-divisee [3e] : mur, rue-interrompue, immeubles
+societe-consommation [3e] : televiseur, refrigerateur, lave-linge
+aire-attraction [3e] : pole, couronne, navettes
+faible-densite [3e] : hameau, bourg, trajet
+espace-productif [3e] : assemblage, recherche, piste
+amenagement-lgv [3e] : gare-nouvelle, ligne-rapide, ligne-locale
+outremer-insularite [3e] : port, aeroport, route-cotiere
+frontiere-europeenne [3e] : rive-francaise, rive-allemande, tramway
