@@ -27,4 +27,4 @@ Le marqueur `# Entrainement <modèle> <version> <classe> <graine>` d'une série 
 - Réponses rondes en mm → cm : 78 à 81 % selon la classe (CE2 307/389, CM1 292/365, CM2 327/404, 6e 290/373, recalculé en v0.9).
 
 ## 5. Suite
-Lot SQGE-010 v1.0 (`DEMANDE-SQGE-010.md`, prompt `PROMPT-SQGE-010.md`) : un modèle de plus, la lecture de l'heure, calculée par R.
+Pas de lot SQGE-010 pour l'instant (décision de Yan, 13 déc. 2026). La règle du point 2 vaudra pour le prochain lot.
