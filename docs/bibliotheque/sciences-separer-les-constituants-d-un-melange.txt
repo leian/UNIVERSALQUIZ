@@ -1,0 +1,21 @@
+T|Séparer les constituants d’un mélange|Décantation, filtration et évaporation|sciences|⚗️|🫗
+# Notions : décantation ; filtration ; évaporation d’un mélange homogène ; vaporisation de l’eau ; filtre ; résidu ; filtrat ; entonnoir
+## Filtrer une eau sableuse|🖼️
+F|filtre|bibli:filtration-du-sable
+Z|Touche le résidu.|residu|Le résidu est le solide retenu par le filtre.|sch=filtre
+Z|Touche le filtrat.|filtrat|Le filtrat est le liquide recueilli après son passage à travers le filtre.|sch=filtre
+E|Complète le schéma muet.|filtre=Papier filtre|residu=Résidu|filtrat=Filtrat|entonnoir=Entonnoir|Les noms à retenir : papier filtre, résidu, filtrat, entonnoir.|sch=filtre|mode = muet
+E|Place chaque définition sur sa pastille.|filtre=Feuille poreuse qui retient les grains et laisse passer le liquide.|residu=Matière solide retenue pendant la séparation.|filtrat=Liquide recueilli après son passage à travers le papier poreux.|entonnoir=Ustensile conique dont la tige dirige le liquide vers le récipient.|Papier filtre, résidu, filtrat et entonnoir : les quatre éléments d’une filtration.|sch=filtre|mode = definir
+## Les changements d’état de l’eau|🖼️
+F|etats|bibli:eau-changements-etat
+Z|Touche la flèche de la vaporisation.|vaporisation|La vaporisation est le passage de l’état liquide à l’état gazeux.|sch=etats
+## Séparer un mélange hétérogène|🫗
+A|Associe chaque technique à sa description.|Décantation=Les particules solides se déposent au fond du récipient au repos|Filtration=Le mélange passe à travers un filtre qui retient les solides|Évaporation=L’eau disparaît et laisse un dépôt au fond du récipient
+O|Remets dans l’ordre les étapes d’une filtration.|Placer le filtre en papier plié dans l’entonnoir|Poser l’entonnoir sur l’erlenmeyer|Verser doucement le mélange dans le filtre|Récupérer le filtrat dans l’erlenmeyer|exp=On installe d’abord le filtre et l’entonnoir, puis on verse le mélange et on récupère le filtrat.
+V|Pour une décantation, il faut laisser reposer le mélange longtemps.|V|Les particules solides ont besoin de temps pour se déposer au fond du récipient.
+Q|Julia égoutte ses pâtes avec une passoire. Quelle technique utilise-t-elle ?|La filtration|La décantation|L’évaporation|La dissolution|exp=La passoire joue le rôle d’un filtre : elle retient les pâtes et laisse passer l’eau.
+Q|Comment séparer le gaz dissous d’une eau pétillante ?|En ouvrant la bouteille et en agitant l’eau|En filtrant l’eau|En laissant l’eau décanter|En ajoutant du sel|exp=Une fois la bouteille ouverte, le dioxyde de carbone dissous s’échappe sous forme de bulles.
+## Séparer un mélange homogène|💧
+Q|Quelle technique permet de récupérer les sels minéraux d’une eau minérale ?|L’évaporation|La filtration|La décantation|La dissolution|exp=Les sels dissous traversent le filtre ; quand l’eau disparaît, ils restent en dépôt au fond du cristallisoir.
+V|On peut récupérer le sel d’une eau salée par filtration.|F|Le sel dissous passe à travers le filtre : il faut faire évaporer l’eau.
+Q|Rachid laisse évaporer une eau peu sucrée et une eau très sucrée. Laquelle laisse le plus de dépôt blanc ?|L’eau très sucrée|L’eau peu sucrée|Les deux autant|Aucune des deux|exp=Plus l’eau contenait de sucre dissous, plus le dépôt de sucre est important après l’évaporation.
