@@ -1,5 +1,5 @@
 {
- "v": 19,
+ "v": 20,
  "items": [
   {
    "id": "cellule-animale",
@@ -12021,6 +12021,3793 @@
        77.7,
        17.8,
        2.9
+      ]
+     ]
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "modeles-moleculaires",
+   "titre": "Reconnaître trois molécules",
+   "matiere": "sciences",
+   "classes": [
+    "4e"
+   ],
+   "mots": [
+    "atome",
+    "molécule",
+    "liaison"
+   ],
+   "image": "modeles-moleculaires.webp",
+   "w": 1000,
+   "h": 560,
+   "zones": [
+    [
+     "eau",
+     "eau",
+     "Molécule coudée formée de deux atomes d’hydrogène et d’un atome d’oxygène.",
+     25.0,
+     24.5,
+     6.8
+    ],
+    [
+     "dioxygene",
+     "dioxygène",
+     "Molécule composée de deux atomes d’oxygène liés entre eux.",
+     74.5,
+     27.1,
+     6.9
+    ],
+    [
+     "dioxyde-carbone",
+     "dioxyde de carbone",
+     "Molécule linéaire où un atome de carbone se trouve entre deux atomes d’oxygène.",
+     50.0,
+     75.5,
+     7.2
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "combustion-methane",
+   "titre": "Que deviennent les atomes lors de la combustion du méthane ?",
+   "matiere": "sciences",
+   "classes": [
+    "4e"
+   ],
+   "mots": [
+    "combustion",
+    "réactif",
+    "produit",
+    "conservation"
+   ],
+   "image": "combustion-methane.webp",
+   "w": 1000,
+   "h": 620,
+   "zones": [
+    [
+     "methane",
+     "méthane",
+     "Combustible dont chaque molécule contient un atome de carbone et quatre atomes d’hydrogène.",
+     22.0,
+     26.8,
+     4.5
+    ],
+    [
+     "dioxygene",
+     "dioxygène",
+     "Réactif formé de molécules à deux atomes d’oxygène qui permet la combustion.",
+     12.5,
+     72.6,
+     4.2,
+     [
+      [
+       31.5,
+       72.6,
+       4.2
+      ]
+     ]
+    ],
+    [
+     "eau",
+     "eau",
+     "Produit de la combustion dont chaque molécule associe deux atomes d’hydrogène et un atome d’oxygène.",
+     68.5,
+     69.5,
+     4.2,
+     [
+      [
+       87.5,
+       69.5,
+       4.2
+      ]
+     ]
+    ],
+    [
+     "dioxyde-carbone",
+     "dioxyde de carbone",
+     "Produit de la combustion dont chaque molécule contient un atome de carbone et deux atomes d’oxygène.",
+     78.0,
+     26.8,
+     4.3
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "fer-et-soufre",
+   "titre": "Du mélange au sulfure de fer",
+   "matiere": "sciences",
+   "classes": [
+    "4e"
+   ],
+   "mots": [
+    "mélange",
+    "transformation chimique",
+    "réactif",
+    "produit"
+   ],
+   "image": "fer-et-soufre.webp",
+   "w": 1000,
+   "h": 667,
+   "zones": [
+    [
+     "fer",
+     "fer",
+     "Métal gris présenté ici sous forme de limaille.",
+     24.4,
+     24.9,
+     7.9
+    ],
+    [
+     "soufre",
+     "soufre",
+     "Corps simple jaune présenté ici en poudre.",
+     75.1,
+     24.6,
+     8.0
+    ],
+    [
+     "melange",
+     "mélange",
+     "Échantillon où les particules métalliques et la poudre jaune restent visibles séparément.",
+     24.3,
+     73.9,
+     8.0
+    ],
+    [
+     "produit",
+     "sulfure de fer",
+     "Solide noir obtenu par transformation chimique des deux corps simples présentés en haut.",
+     70.6,
+     69.7,
+     4.3,
+     [
+      [
+       84.2,
+       75.1,
+       4.3
+      ]
+     ]
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "masse-volumique-cubes",
+   "titre": "Masse volumique : bois ou métal ?",
+   "matiere": "sciences",
+   "classes": [
+    "4e"
+   ],
+   "mots": [
+    "masse volumique",
+    "masse",
+    "volume"
+   ],
+   "image": "masse-volumique-cubes.webp",
+   "w": 1000,
+   "h": 690,
+   "zones": [
+    [
+     "cube-bois",
+     "cube de bois",
+     "Échantillon le moins lourd à volume égal. Sa masse volumique est la plus faible.",
+     19.2,
+     47.1,
+     5.5
+    ],
+    [
+     "cube-metal",
+     "cube de métal",
+     "Échantillon qui fait descendre son plateau. À volume égal, sa masse volumique est la plus élevée.",
+     78.2,
+     70.3,
+     5.5
+    ],
+    [
+     "fleau",
+     "fléau",
+     "Barre rigide qui pivote autour de son centre et porte les deux plateaux.",
+     35.7,
+     20.6,
+     3.1,
+     [
+      [
+       64.6,
+       32.0,
+       3.1
+      ]
+     ]
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "multimetres-lampe",
+   "titre": "Mesurer aux bornes et dans la boucle",
+   "matiere": "sciences",
+   "classes": [
+    "4e"
+   ],
+   "mots": [
+    "multimètre",
+    "intensité",
+    "tension"
+   ],
+   "image": "multimetres-lampe.webp",
+   "w": 1000,
+   "h": 640,
+   "zones": [
+    [
+     "amperemetre",
+     "ampèremètre",
+     "Multimètre inséré en série dans la branche principale pour mesurer l’intensité du courant.",
+     22.5,
+     47.5,
+     6.6
+    ],
+    [
+     "voltmetre",
+     "voltmètre",
+     "Multimètre branché en dérivation pour mesurer la tension aux bornes de la lampe.",
+     67.5,
+     21.1,
+     6.6
+    ],
+    [
+     "lampe",
+     "lampe",
+     "Récepteur qui transforme une partie de l’énergie électrique en lumière.",
+     67.5,
+     52.2,
+     4.7
+    ],
+    [
+     "generateur",
+     "générateur",
+     "Pile qui fournit de l’énergie électrique au circuit.",
+     50.0,
+     83.6,
+     4.0
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "noeuds-intensites",
+   "titre": "Comment le courant se partage-t-il ?",
+   "matiere": "sciences",
+   "classes": [
+    "4e"
+   ],
+   "mots": [
+    "intensité",
+    "nœud",
+    "dérivation"
+   ],
+   "image": "noeuds-intensites.webp",
+   "w": 1000,
+   "h": 640,
+   "zones": [
+    [
+     "branche-principale",
+     "branche principale",
+     "Chemin qui contient la pile. L’intensité y est égale à la somme des intensités dans les deux autres chemins.",
+     50.0,
+     83.6,
+     4.1,
+     [
+      [
+       31.0,
+       83.6,
+       3.4
+      ]
+     ]
+    ],
+    [
+     "branche-haute",
+     "branche dérivée supérieure",
+     "Chemin bleu qui relie les deux nœuds en passant par la lampe du haut.",
+     50.0,
+     17.0,
+     4.8,
+     [
+      [
+       31.0,
+       17.0,
+       3.4
+      ]
+     ]
+    ],
+    [
+     "branche-basse",
+     "branche dérivée inférieure",
+     "Chemin vert qui relie les deux nœuds en passant par la lampe du milieu.",
+     50.0,
+     50.5,
+     4.8,
+     [
+      [
+       31.0,
+       50.5,
+       3.4
+      ]
+     ]
+    ],
+    [
+     "noeud",
+     "nœud",
+     "Point où se rejoignent au moins trois conducteurs et où le courant se partage ou se rassemble.",
+     16.0,
+     50.5,
+     3.2,
+     [
+      [
+       84.0,
+       50.5,
+       3.2
+      ]
+     ]
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "tensions-en-serie",
+   "titre": "Quelles tensions additionner ?",
+   "matiere": "sciences",
+   "classes": [
+    "4e"
+   ],
+   "mots": [
+    "tension",
+    "série",
+    "additivité"
+   ],
+   "image": "tensions-en-serie.webp",
+   "w": 1000,
+   "h": 640,
+   "zones": [
+    [
+     "paire-generateur",
+     "mesure aux bornes du générateur",
+     "Les deux sondes touchent la pile. La tension mesurée est la somme des tensions des deux récepteurs en série.",
+     13.5,
+     26.6,
+     3.1,
+     [
+      [
+       26.5,
+       26.6,
+       3.1
+      ],
+      [
+       20.0,
+       9.1,
+       3.6
+      ]
+     ]
+    ],
+    [
+     "paire-lampe",
+     "mesure aux bornes de la lampe",
+     "Les sondes encadrent le récepteur qui émet de la lumière.",
+     43.5,
+     26.6,
+     3.1,
+     [
+      [
+       56.5,
+       26.6,
+       3.1
+      ],
+      [
+       50.0,
+       9.1,
+       3.6
+      ]
+     ]
+    ],
+    [
+     "paire-moteur",
+     "mesure aux bornes du moteur",
+     "Les sondes encadrent le récepteur qui fait tourner l’hélice.",
+     73.5,
+     26.6,
+     3.1,
+     [
+      [
+       86.5,
+       26.6,
+       3.1
+      ],
+      [
+       80.0,
+       9.1,
+       3.6
+      ]
+     ]
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "eclair-tonnerre",
+   "titre": "Pourquoi voit-on l’éclair avant le tonnerre ?",
+   "matiere": "sciences",
+   "classes": [
+    "4e"
+   ],
+   "mots": [
+    "lumière",
+    "son",
+    "vitesse",
+    "propagation"
+   ],
+   "image": "eclair-tonnerre.webp",
+   "w": 1000,
+   "h": 667,
+   "zones": [
+    [
+     "source",
+     "source de l’éclair et du tonnerre",
+     "Décharge électrique qui produit un flash lumineux et chauffe brutalement l’air, provoquant un bruit.",
+     12.6,
+     24.9,
+     4.3
+    ],
+    [
+     "observateur",
+     "observateur",
+     "Personne qui voit la lumière avant d’entendre le bruit, car le son se propage moins vite dans l’air.",
+     90.0,
+     21.6,
+     6.3,
+     [
+      [
+       90.0,
+       71.7,
+       6.3
+      ]
+     ]
+    ],
+    [
+     "front-sonore",
+     "front sonore",
+     "Les arcs orange représentent la progression du bruit de l’orage vers la fenêtre.",
+     29.5,
+     26.2,
+     4.8,
+     [
+      [
+       69.0,
+       75.3,
+       5.0
+      ]
+     ]
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "synthese-additive",
+   "titre": "Superposer trois faisceaux colorés",
+   "matiere": "sciences",
+   "classes": [
+    "4e"
+   ],
+   "mots": [
+    "couleur",
+    "lumière",
+    "synthèse additive"
+   ],
+   "image": "synthese-additive.webp",
+   "w": 1000,
+   "h": 740,
+   "zones": [
+    [
+     "cyan",
+     "cyan",
+     "Couleur obtenue en superposant les lumières verte et bleue.",
+     50.0,
+     71.0,
+     4.6
+    ],
+    [
+     "magenta",
+     "magenta",
+     "Couleur obtenue en superposant les lumières rouge et bleue.",
+     62.0,
+     42.6,
+     4.4
+    ],
+    [
+     "jaune",
+     "jaune",
+     "Couleur obtenue en superposant les lumières rouge et verte.",
+     38.0,
+     42.6,
+     4.4
+    ],
+    [
+     "blanc",
+     "blanc",
+     "Résultat de la superposition des trois lumières rouge, verte et bleue avec des intensités équilibrées.",
+     50.0,
+     52.3,
+     5.1
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "lentille-divergente",
+   "titre": "Un faisceau qui s’élargit",
+   "matiere": "sciences",
+   "classes": [
+    "4e"
+   ],
+   "mots": [
+    "lentille divergente",
+    "rayon",
+    "optique"
+   ],
+   "image": "lentille-divergente.webp",
+   "w": 1000,
+   "h": 600,
+   "zones": [
+    [
+     "faisceau-parallele",
+     "faisceau parallèle",
+     "Avant de traverser le verre, les rayons lumineux gardent le même écart.",
+     30.0,
+     29.2,
+     3.3,
+     [
+      [
+       30.0,
+       70.8,
+       3.3
+      ]
+     ]
+    ],
+    [
+     "lentille",
+     "lentille divergente",
+     "Pièce transparente plus mince au centre que sur les bords, qui écarte les rayons initialement parallèles.",
+     50.0,
+     39.5,
+     3.1,
+     [
+      [
+       50.0,
+       60.5,
+       3.1
+      ]
+     ]
+    ],
+    [
+     "faisceau-divergent",
+     "faisceau divergent",
+     "Après la traversée du verre, les rayons lumineux s’éloignent les uns des autres.",
+     75.8,
+     20.2,
+     3.3,
+     [
+      [
+       75.8,
+       79.8,
+       3.3
+      ]
+     ]
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "hauteur-et-audition",
+   "titre": "Du grave à l’aigu sur un clavier",
+   "matiere": "sciences",
+   "classes": [
+    "4e"
+   ],
+   "mots": [
+    "fréquence",
+    "audition",
+    "hauteur"
+   ],
+   "image": "hauteur-et-audition.webp",
+   "w": 1000,
+   "h": 500,
+   "zones": [
+    [
+     "grave",
+     "registre grave",
+     "Partie gauche du clavier où les notes ont les fréquences les plus basses.",
+     19.2,
+     69.0,
+     5.7
+    ],
+    [
+     "medium",
+     "registre médium",
+     "Partie centrale du clavier où les notes ont des fréquences intermédiaires.",
+     50.0,
+     69.0,
+     5.7
+    ],
+    [
+     "aigu",
+     "registre aigu",
+     "Partie droite du clavier où les notes ont les fréquences les plus élevées.",
+     80.8,
+     69.0,
+     5.7
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "mouvement-train",
+   "titre": "Immobile pour qui ?",
+   "matiere": "sciences",
+   "classes": [
+    "4e"
+   ],
+   "mots": [
+    "mouvement",
+    "référentiel",
+    "vitesse"
+   ],
+   "image": "mouvement-train.webp",
+   "w": 1000,
+   "h": 667,
+   "zones": [
+    [
+     "voyageur",
+     "voyageur",
+     "Personne en orange qui reste immobile par rapport au train et se déplace par rapport à la gare.",
+     23.5,
+     24.0,
+     3.1,
+     [
+      [
+       80.5,
+       74.2,
+       3.1
+      ]
+     ]
+    ],
+    [
+     "siege",
+     "siège",
+     "Fauteuil bleu qui garde la même position par rapport à la fenêtre jaune du train.",
+     15.7,
+     20.5,
+     3.1,
+     [
+      [
+       73.2,
+       74.2,
+       3.1
+      ]
+     ]
+    ],
+    [
+     "quai",
+     "quai",
+     "Surface de la gare où se trouve le banc fixe, utilisée comme repère pour observer le déplacement du train.",
+     36.7,
+     45.7,
+     3.1,
+     [
+      [
+       36.7,
+       95.0,
+       3.1
+      ]
+     ]
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "appareil-reproducteur-feminin",
+   "titre": "Le trajet de l’ovule",
+   "matiere": "sciences",
+   "classes": [
+    "4e"
+   ],
+   "mots": [
+    "puberté",
+    "reproduction",
+    "ovulation"
+   ],
+   "image": "appareil-reproducteur-feminin.webp",
+   "w": 1000,
+   "h": 660,
+   "zones": [
+    [
+     "ovaire",
+     "ovaire",
+     "Organe où mûrissent les ovocytes et qui produit des hormones sexuelles.",
+     18.8,
+     41.2,
+     4.6,
+     [
+      [
+       81.2,
+       41.2,
+       4.6
+      ]
+     ]
+    ],
+    [
+     "trompe",
+     "trompe utérine",
+     "Conduit qui recueille l’ovocyte après l’ovulation et où se produit généralement la fécondation.",
+     18.1,
+     13.3,
+     3.1,
+     [
+      [
+       81.9,
+       13.3,
+       3.1
+      ]
+     ]
+    ],
+    [
+     "uterus",
+     "utérus",
+     "Organe musculaire creux où l’embryon s’implante et se développe.",
+     50.0,
+     31.4,
+     7.6
+    ],
+    [
+     "col",
+     "col de l’utérus",
+     "Partie étroite située au bas de la cavité utérine et qui s’ouvre dans le vagin.",
+     50.0,
+     59.4,
+     4.2
+    ],
+    [
+     "vagin",
+     "vagin",
+     "Canal musculaire qui relie le col de l’utérus à l’extérieur du corps.",
+     50.0,
+     79.5,
+     5.4
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "appareil-reproducteur-masculin",
+   "titre": "Le trajet des spermatozoïdes",
+   "matiere": "sciences",
+   "classes": [
+    "4e"
+   ],
+   "mots": [
+    "puberté",
+    "reproduction",
+    "spermatozoïde"
+   ],
+   "image": "appareil-reproducteur-masculin.webp",
+   "w": 1000,
+   "h": 660,
+   "zones": [
+    [
+     "testicule",
+     "testicule",
+     "Organe qui produit les spermatozoïdes à partir de la puberté et sécrète la testostérone.",
+     73.7,
+     76.5,
+     7.0
+    ],
+    [
+     "epididyme",
+     "épididyme",
+     "Conduit très enroulé où les spermatozoïdes mûrissent et sont stockés.",
+     85.5,
+     73.2,
+     3.1
+    ],
+    [
+     "canal-deferent",
+     "canal déférent",
+     "Conduit qui transporte les spermatozoïdes depuis l’épididyme vers le canal éjaculateur.",
+     87.5,
+     27.0,
+     3.1
+    ],
+    [
+     "prostate",
+     "prostate",
+     "Glande située sous la vessie qui produit une partie du liquide composant le sperme.",
+     43.3,
+     49.9,
+     3.1
+    ],
+    [
+     "uretre",
+     "urètre",
+     "Conduit qui permet à l’urine ou au sperme de sortir du corps à des moments différents.",
+     27.4,
+     67.7,
+     3.2
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "cycle-ovarien",
+   "titre": "De la puberté aux cycles ovariens",
+   "matiere": "sciences",
+   "classes": [
+    "4e"
+   ],
+   "mots": [
+    "puberté",
+    "follicule",
+    "ovulation"
+   ],
+   "image": "cycle-ovarien.webp",
+   "w": 1000,
+   "h": 660,
+   "zones": [
+    [
+     "follicule",
+     "follicule ovarien",
+     "Structure de l’ovaire dans laquelle un ovocyte mûrit.",
+     27.4,
+     63.8,
+     8.5
+    ],
+    [
+     "ovulation",
+     "ovulation",
+     "Libération d’un ovocyte à la surface de l’ovaire.",
+     50.4,
+     18.3,
+     5.9
+    ],
+    [
+     "corps-jaune",
+     "corps jaune",
+     "Structure qui se forme à partir du follicule après la libération de l’ovocyte et qui sécrète notamment de la progestérone.",
+     76.3,
+     58.0,
+     7.9
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "fecondation-nidation",
+   "titre": "De la fécondation à la nidation",
+   "matiere": "sciences",
+   "classes": [
+    "4e"
+   ],
+   "mots": [
+    "gamètes",
+    "cellule-œuf",
+    "embryon",
+    "nidation"
+   ],
+   "image": "fecondation-nidation.webp",
+   "w": 1000,
+   "h": 660,
+   "zones": [
+    [
+     "rencontre",
+     "rencontre des gamètes",
+     "Étape pendant laquelle un spermatozoïde entre en contact avec l’ovocyte dans une trompe.",
+     12.0,
+     24.7,
+     4.2
+    ],
+    [
+     "cellule-oeuf",
+     "cellule-œuf",
+     "Première cellule issue de la fécondation, représentée ici avec les deux noyaux parentaux encore distincts.",
+     74.7,
+     24.9,
+     8.5
+    ],
+    [
+     "divisions",
+     "premières divisions",
+     "Étapes où le nombre de cellules augmente sans que la taille totale de l’embryon augmente.",
+     24.7,
+     73.9,
+     8.5
+    ],
+    [
+     "implantation",
+     "nidation",
+     "Fixation de l’embryon dans la muqueuse de l’utérus, qui commence vers la fin de la première semaine après la fécondation.",
+     74.7,
+     81.1,
+     6.4
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "arc-reflexe",
+   "titre": "Le réflexe du genou",
+   "matiere": "sciences",
+   "classes": [
+    "4e"
+   ],
+   "mots": [
+    "réflexe",
+    "moelle épinière",
+    "nerf",
+    "muscle"
+   ],
+   "image": "arc-reflexe.webp",
+   "w": 1000,
+   "h": 660,
+   "zones": [
+    [
+     "recepteur",
+     "récepteur musculaire",
+     "Structure sensible à l’étirement du quadriceps qui déclenche un message nerveux sensitif.",
+     19.0,
+     22.9,
+     3.1
+    ],
+    [
+     "voie-sensitive",
+     "voie sensitive",
+     "Trajet du message nerveux depuis le muscle étiré vers la moelle épinière.",
+     39.1,
+     9.4,
+     3.2
+    ],
+    [
+     "moelle",
+     "moelle épinière",
+     "Centre nerveux où le neurone sensitif transmet son message au neurone moteur lors de ce réflexe.",
+     87.6,
+     34.5,
+     6.5
+    ],
+    [
+     "voie-motrice",
+     "voie motrice",
+     "Trajet du message nerveux depuis la moelle épinière vers le quadriceps.",
+     53.3,
+     42.1,
+     3.1
+    ],
+    [
+     "muscle",
+     "muscle effecteur",
+     "Quadriceps qui se contracte en réponse au message nerveux et provoque l’extension de la jambe.",
+     7.6,
+     27.6,
+     4.5
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "centres-cerebraux",
+   "titre": "Voir puis saisir un objet",
+   "matiere": "sciences",
+   "classes": [
+    "4e"
+   ],
+   "mots": [
+    "cerveau",
+    "vision",
+    "motricité"
+   ],
+   "image": "centres-cerebraux.webp",
+   "w": 1000,
+   "h": 703,
+   "zones": [
+    [
+     "aire-visuelle",
+     "aire visuelle",
+     "Région située à l’arrière du cerveau qui participe au traitement des informations reçues des yeux.",
+     86.1,
+     51.6,
+     3.1
+    ],
+    [
+     "aire-motrice",
+     "aire motrice",
+     "Région du cortex qui participe à la commande des mouvements volontaires, comme saisir un objet.",
+     43.1,
+     21.3,
+     3.1
+    ],
+    [
+     "cervelet",
+     "cervelet",
+     "Partie de l’encéphale qui contribue à la coordination et à la précision des mouvements.",
+     69.0,
+     68.8,
+     6.46
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "structure-neurone",
+   "titre": "Comment un neurone est-il organisé ?",
+   "matiere": "sciences",
+   "classes": [
+    "4e"
+   ],
+   "mots": [
+    "neurone",
+    "message nerveux",
+    "axone"
+   ],
+   "image": "structure-neurone.webp",
+   "w": 1000,
+   "h": 637,
+   "zones": [
+    [
+     "dendrites",
+     "dendrites",
+     "Prolongements ramifiés qui reçoivent des messages provenant notamment d’autres neurones.",
+     17.8,
+     27.0,
+     4.85,
+     [
+      [
+       16.2,
+       71.3,
+       5.35
+      ]
+     ]
+    ],
+    [
+     "corps-cellulaire",
+     "corps cellulaire",
+     "Partie du neurone qui contient le noyau.",
+     23.4,
+     47.7,
+     5.35
+    ],
+    [
+     "axone",
+     "axone",
+     "Long prolongement qui conduit le message nerveux vers les ramifications terminales.",
+     35.7,
+     48.6,
+     3.48,
+     [
+      [
+       57.2,
+       48.8,
+       3.1
+      ]
+     ]
+    ],
+    [
+     "terminaisons",
+     "terminaisons axonales",
+     "Extrémités ramifiées qui transmettent le message à d’autres cellules.",
+     88.8,
+     48.2,
+     6.59
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "villosite-intestinale",
+   "titre": "Le passage des nutriments dans le sang",
+   "matiere": "sciences",
+   "classes": [
+    "4e"
+   ],
+   "mots": [
+    "digestion",
+    "absorption",
+    "nutriment"
+   ],
+   "image": "villosite-intestinale.webp",
+   "w": 1000,
+   "h": 703,
+   "zones": [
+    [
+     "lumiere",
+     "lumière intestinale",
+     "Espace intérieur de l’intestin où se trouvent les nutriments issus de la digestion.",
+     20.3,
+     23.4,
+     7.69,
+     [
+      [
+       78.0,
+       23.4,
+       7.55
+      ]
+     ]
+    ],
+    [
+     "villosite",
+     "villosité intestinale",
+     "Petit repli en forme de doigt qui augmente la surface disponible pour absorber les nutriments.",
+     48.6,
+     7.2,
+     3.1
+    ],
+    [
+     "capillaires",
+     "capillaires sanguins",
+     "Très fins vaisseaux qui recueillent notamment le glucose après son passage à travers la paroi intestinale.",
+     42.2,
+     53.5,
+     3.1,
+     [
+      [
+       55.2,
+       57.6,
+       3.1
+      ]
+     ]
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "microbiote-colon",
+   "titre": "Les habitants microscopiques du côlon",
+   "matiere": "sciences",
+   "classes": [
+    "4e"
+   ],
+   "mots": [
+    "microbiote",
+    "bactérie",
+    "intestin"
+   ],
+   "image": "microbiote-colon.webp",
+   "w": 1000,
+   "h": 660,
+   "zones": [
+    [
+     "bacteries",
+     "bactéries",
+     "Micro-organismes de formes variées qui constituent une grande partie du microbiote intestinal.",
+     21.2,
+     10.0,
+     4.2,
+     [
+      [
+       64.1,
+       13.6,
+       4.4
+      ],
+      [
+       8.3,
+       9.4,
+       3.8
+      ]
+     ]
+    ],
+    [
+     "mucus",
+     "mucus",
+     "Couche protectrice sécrétée par certaines cellules de la paroi du côlon.",
+     48.4,
+     47.0,
+     7.1
+    ],
+    [
+     "epithelium",
+     "épithélium",
+     "Ensemble de cellules jointives qui tapisse la face interne du côlon.",
+     35.4,
+     78.6,
+     6.9
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "foyer-sismique",
+   "titre": "Où commence un séisme ?",
+   "matiere": "sciences",
+   "classes": [
+    "4e"
+   ],
+   "mots": [
+    "faille",
+    "foyer",
+    "épicentre",
+    "onde"
+   ],
+   "image": "foyer-sismique.webp",
+   "w": 1000,
+   "h": 660,
+   "zones": [
+    [
+     "faille",
+     "faille",
+     "Fracture le long de laquelle deux blocs de roche se déplacent l’un par rapport à l’autre.",
+     57.2,
+     74.2,
+     3.1
+    ],
+    [
+     "foyer",
+     "foyer",
+     "Point en profondeur où commence la rupture à l’origine du séisme.",
+     50.0,
+     60.6,
+     3.4
+    ],
+    [
+     "epicentre",
+     "épicentre",
+     "Point de la surface situé à la verticale du lieu où débute la rupture.",
+     50.0,
+     19.7,
+     3.4
+    ],
+    [
+     "ondes",
+     "ondes sismiques",
+     "Vibrations qui se propagent dans les roches à partir de la rupture.",
+     79.6,
+     60.6,
+     3.5,
+     [
+      [
+       20.4,
+       60.6,
+       3.5
+      ]
+     ]
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "plaques-coulissantes",
+   "titre": "Deux plaques qui coulissent",
+   "matiere": "sciences",
+   "classes": [
+    "4e"
+   ],
+   "mots": [
+    "tectonique",
+    "faille",
+    "séisme"
+   ],
+   "image": "plaques-coulissantes.webp",
+   "w": 1000,
+   "h": 660,
+   "zones": [
+    [
+     "bloc-ouest",
+     "bloc ouest",
+     "Partie du terrain située à gauche de la fracture, qui se déplace ici vers le nord.",
+     22.6,
+     65.5,
+     6.0
+    ],
+    [
+     "bloc-est",
+     "bloc est",
+     "Partie du terrain située à droite de la fracture, qui se déplace ici vers le sud.",
+     77.4,
+     34.5,
+     6.0
+    ],
+    [
+     "trace-faille",
+     "trace de la faille",
+     "Ligne à la surface du sol qui sépare les deux terrains en mouvement relatif.",
+     50.0,
+     7.9,
+     3.1,
+     [
+      [
+       50.0,
+       85.5,
+       3.3
+      ]
+     ]
+    ],
+    [
+     "cours-decale",
+     "cours d’eau décalé",
+     "Rivière dont le tracé forme un coude à cause du glissement horizontal des deux terrains.",
+     50.0,
+     50.3,
+     4.5,
+     [
+      [
+       36.9,
+       31.5,
+       3.2
+      ],
+      [
+       62.5,
+       67.4,
+       3.3
+      ]
+     ]
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "caryotype-humain",
+   "titre": "Classer les chromosomes par paires",
+   "matiere": "sciences",
+   "classes": [
+    "4e",
+    "3e"
+   ],
+   "mots": [
+    "génétique",
+    "chromosome",
+    "noyau",
+    "caryotype"
+   ],
+   "image": "caryotype-humain.webp",
+   "w": 1000,
+   "h": 660,
+   "zones": [
+    [
+     "cellule",
+     "cellule en division",
+     "Structure représentée à gauche, dans laquelle les chromosomes condensés sont visibles.",
+     17.8,
+     50.0,
+     8.7
+    ],
+    [
+     "chromosomes-disperses",
+     "chromosomes dispersés",
+     "Six éléments agrandis, encore en désordre, que l’on peut comparer par leur taille, leur forme et leurs bandes.",
+     45.4,
+     24.6,
+     3.6,
+     [
+      [
+       57.9,
+       23.0,
+       3.6
+      ],
+      [
+       47.7,
+       51.2,
+       4.2
+      ],
+      [
+       58.8,
+       49.2,
+       3.1
+      ],
+      [
+       45.7,
+       75.8,
+       3.1
+      ],
+      [
+       57.0,
+       74.2,
+       4.0
+      ]
+     ]
+    ],
+    [
+     "paire-classee",
+     "paire classée",
+     "Deux chromosomes homologues placés côte à côte dans cet extrait de caryotype.",
+     84.8,
+     22.0,
+     7.3,
+     [
+      [
+       84.8,
+       48.5,
+       7.3
+      ],
+      [
+       84.8,
+       76.4,
+       7.3
+      ]
+     ]
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "corridor-faune",
+   "titre": "Rétablir un passage entre deux forêts",
+   "matiere": "sciences",
+   "classes": [
+    "4e"
+   ],
+   "mots": [
+    "écosystème",
+    "fragmentation",
+    "biodiversité"
+   ],
+   "image": "corridor-faune.webp",
+   "w": 1000,
+   "h": 500,
+   "zones": [
+    [
+     "foret",
+     "forêt",
+     "Milieu boisé où vivent de nombreux animaux, ici séparé en deux massifs.",
+     12.6,
+     14.6,
+     5.5,
+     [
+      [
+       86.3,
+       78.6,
+       7.0
+      ]
+     ]
+    ],
+    [
+     "route",
+     "route",
+     "Voie de circulation qui fragmente le milieu naturel et rend la traversée dangereuse pour la faune.",
+     50.0,
+     78.6,
+     6.3,
+     [
+      [
+       50.0,
+       19.4,
+       3.1
+      ]
+     ]
+    ],
+    [
+     "ecopont",
+     "écopont",
+     "Passage végétalisé qui permet aux animaux de rejoindre l’autre massif au-dessus de la circulation.",
+     44.0,
+     36.6,
+     3.2,
+     [
+      [
+       60.1,
+       35.8,
+       3.4
+      ]
+     ]
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "porte-automatique",
+   "titre": "Comment la porte détecte-t-elle une arrivée ?",
+   "matiere": "sciences",
+   "classes": [
+    "4e"
+   ],
+   "mots": [
+    "capteur",
+    "traitement",
+    "actionneur"
+   ],
+   "image": "porte-automatique.webp",
+   "w": 1000,
+   "h": 500,
+   "zones": [
+    [
+     "detecteur",
+     "détecteur",
+     "Capteur qui repère une personne à proximité de la porte et transmet un signal.",
+     49.9,
+     7.6,
+     3.1
+    ],
+    [
+     "carte",
+     "carte électronique",
+     "Composant qui traite les informations du capteur et commande le moteur.",
+     87.3,
+     17.2,
+     3.7
+    ],
+    [
+     "moteur",
+     "moteur",
+     "Actionneur qui transforme l’énergie électrique en mouvement de rotation pour entraîner la courroie.",
+     13.6,
+     18.6,
+     3.3
+    ],
+    [
+     "vantail",
+     "vantail",
+     "Panneau vitré mobile qui coulisse pour ouvrir ou fermer le passage.",
+     27.2,
+     63.0,
+     7.7,
+     [
+      [
+       72.5,
+       63.0,
+       7.7
+      ]
+     ]
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "engrenages-reducteur",
+   "titre": "Faire tourner une roue plus lentement",
+   "matiere": "sciences",
+   "classes": [
+    "4e"
+   ],
+   "mots": [
+    "engrenage",
+    "rotation",
+    "transmission"
+   ],
+   "image": "engrenages-reducteur.webp",
+   "w": 1000,
+   "h": 660,
+   "zones": [
+    [
+     "pignon",
+     "pignon",
+     "Petite roue de 18 dents qui entraîne la grande dans le sens opposé.",
+     27.0,
+     38.8,
+     3.1,
+     [
+      [
+       27.0,
+       61.2,
+       3.1
+      ]
+     ]
+    ],
+    [
+     "roue-dentee",
+     "roue dentée",
+     "Pièce de 36 dents qui effectue un tour pendant que le pignon en effectue deux.",
+     62.1,
+     27.4,
+     3.1,
+     [
+      [
+       62.1,
+       72.6,
+       3.1
+      ]
+     ]
+    ],
+    [
+     "axe-sortie",
+     "axe de sortie",
+     "Arbre central solidaire de la grande roue qui transmet la rotation ralentie.",
+     62.1,
+     50.0,
+     3.8
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "bielle-manivelle",
+   "titre": "Transformer une rotation en va-et-vient",
+   "matiere": "sciences",
+   "classes": [
+    "4e"
+   ],
+   "mots": [
+    "mouvement",
+    "transmission",
+    "transformation"
+   ],
+   "image": "bielle-manivelle.webp",
+   "w": 1000,
+   "h": 660,
+   "zones": [
+    [
+     "manivelle",
+     "manivelle",
+     "Bras qui tourne autour du pivot fixe de gauche et entraîne la tige articulée.",
+     28.4,
+     40.0,
+     3.6
+    ],
+    [
+     "bielle",
+     "bielle",
+     "Tige articulée à ses deux extrémités qui relie le bras tournant au bloc mobile.",
+     47.8,
+     36.4,
+     3.1
+    ],
+    [
+     "coulisseau",
+     "coulisseau",
+     "Bloc mobile qui effectue un va-et-vient rectiligne entre les rails.",
+     74.9,
+     52.1,
+     5.3
+    ],
+    [
+     "glissiere",
+     "glissière",
+     "Guide fixe qui impose au bloc mobile un déplacement en ligne droite.",
+     60.6,
+     67.3,
+     3.1,
+     [
+      [
+       84.7,
+       36.8,
+       3.1
+      ]
+     ]
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "doublements-successifs",
+   "titre": "Les puissances de deux par pliage",
+   "matiere": "maths",
+   "classes": [
+    "4e"
+   ],
+   "mots": [
+    "puissance",
+    "exposant",
+    "doublement"
+   ],
+   "image": "doublements-successifs.webp",
+   "w": 1000,
+   "h": 500,
+   "zones": [
+    [
+     "deux-parts",
+     "deux parts",
+     "Un seul pli en deux sépare la feuille en deux régions de même aire.",
+     17.0,
+     50.0,
+     8.1
+    ],
+    [
+     "quatre-parts",
+     "quatre parts",
+     "Après deux pliages en deux, la feuille dépliée présente deux rangées de deux rectangles.",
+     50.0,
+     50.0,
+     8.1
+    ],
+    [
+     "huit-parts",
+     "huit parts",
+     "Après trois pliages en deux, la feuille dépliée présente quatre rangées de deux rectangles.",
+     83.0,
+     50.0,
+     8.1
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "carres-pythagore",
+   "titre": "Les trois carrés de Pythagore",
+   "matiere": "maths",
+   "classes": [
+    "4e"
+   ],
+   "mots": [
+    "Pythagore",
+    "aire",
+    "hypoténuse"
+   ],
+   "image": "carres-pythagore.webp",
+   "w": 1000,
+   "h": 748,
+   "zones": [
+    [
+     "petit-carre",
+     "petit carré",
+     "Surface construite sur le côté le plus court du triangle. Elle contient neuf cases.",
+     34.7,
+     50.0,
+     5.4
+    ],
+    [
+     "moyen-carre",
+     "carré moyen",
+     "Surface construite sur le plus long des deux côtés de l’angle droit. Elle contient seize cases.",
+     56.4,
+     21.0,
+     7.2
+    ],
+    [
+     "grand-carre",
+     "grand carré",
+     "Surface construite sur l’hypoténuse. Ses vingt-cinq cases correspondent aux neuf et seize cases réunies.",
+     65.7,
+     66.6,
+     9.0
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "triangles-semblables",
+   "titre": "Quelle figure a la même forme ?",
+   "matiere": "maths",
+   "classes": [
+    "4e"
+   ],
+   "mots": [
+    "similitude",
+    "angle",
+    "agrandissement"
+   ],
+   "image": "triangles-semblables.webp",
+   "w": 1000,
+   "h": 520,
+   "zones": [
+    [
+     "modele",
+     "triangle modèle",
+     "Figure de référence en jaune dont les trois angles sont codés par des arcs.",
+     14.6,
+     55.8,
+     4.2
+    ],
+    [
+     "semblable",
+     "triangle semblable",
+     "Figure bleue agrandie et tournée qui conserve les trois angles de la figure de référence.",
+     49.3,
+     45.0,
+     5.67
+    ],
+    [
+     "intrus",
+     "intrus",
+     "Figure isocèle dont deux côtés sont égaux, alors que le triangle jaune a trois côtés de longueurs différentes.",
+     82.3,
+     55.8,
+     4.2
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "cosinus-sur-cercle",
+   "titre": "Comment varie le cosinus ?",
+   "matiere": "maths",
+   "classes": [
+    "4e",
+    "3e"
+   ],
+   "mots": [
+    "cosinus",
+    "projection",
+    "angle aigu"
+   ],
+   "image": "cosinus-sur-cercle.webp",
+   "w": 1000,
+   "h": 500,
+   "zones": [
+    [
+     "projection-longue",
+     "projection longue",
+     "Le plus petit angle aigu donne le plus grand cosinus et donc le segment orange le plus long à rayon égal.",
+     16.2,
+     77.6,
+     3.2
+    ],
+    [
+     "projection-moyenne",
+     "projection moyenne",
+     "Le segment orange a une longueur intermédiaire car la valeur du cosinus se situe entre les deux autres.",
+     45.8,
+     77.6,
+     3.2
+    ],
+    [
+     "projection-courte",
+     "projection courte",
+     "Le plus grand angle aigu donne le plus petit cosinus et donc le segment orange le plus court à rayon égal.",
+     74.2,
+     77.6,
+     3.1
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "graphes-proportionnels",
+   "titre": "Quel graphique traduit une proportionnalité ?",
+   "matiere": "maths",
+   "classes": [
+    "4e"
+   ],
+   "mots": [
+    "proportionnalité",
+    "origine",
+    "alignement"
+   ],
+   "image": "graphes-proportionnels.webp",
+   "w": 1000,
+   "h": 500,
+   "zones": [
+    [
+     "droite-origine",
+     "droite passant par l’origine",
+     "Les points sont alignés avec le point de coordonnées (0, 0). Ce tracé représente une situation de proportionnalité.",
+     18.6,
+     49.7,
+     5.8
+    ],
+    [
+     "droite-decalee",
+     "droite décalée",
+     "Les points sont alignés, mais le tracé coupe l’axe vertical au-dessus de l’origine.",
+     51.4,
+     38.5,
+     5.8
+    ],
+    [
+     "courbe",
+     "courbe",
+     "Le tracé passe par l’origine, mais ses points ne sont pas alignés.",
+     84.2,
+     56.5,
+     5.8
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "distributivite-aires",
+   "titre": "Découper pour développer un produit",
+   "matiere": "maths",
+   "classes": [
+    "4e"
+   ],
+   "mots": [
+    "distributivité",
+    "expression littérale",
+    "aire"
+   ],
+   "image": "distributivite-aires.webp",
+   "w": 1000,
+   "h": 500,
+   "zones": [
+    [
+     "rectangle-entier",
+     "rectangle entier",
+     "Figure avant découpage. Son aire est le produit de la hauteur par la somme des deux largeurs.",
+     23.2,
+     50.0,
+     8.6
+    ],
+    [
+     "partie-gauche",
+     "partie gauche",
+     "La surface verte a pour aire la hauteur commune multipliée par la plus grande des deux largeurs.",
+     68.8,
+     50.0,
+     7.6
+    ],
+    [
+     "partie-droite",
+     "partie droite",
+     "La surface jaune a pour aire la hauteur commune multipliée par la plus petite des deux largeurs.",
+     88.8,
+     50.0,
+     6.1
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "hauteur-pyramide",
+   "titre": "La hauteur d’une pyramide",
+   "matiere": "maths",
+   "classes": [
+    "4e"
+   ],
+   "mots": [
+    "pyramide",
+    "hauteur",
+    "base"
+   ],
+   "image": "hauteur-pyramide.webp",
+   "w": 1000,
+   "h": 700,
+   "zones": [
+    [
+     "sommet",
+     "sommet principal",
+     "Point commun aux quatre faces triangulaires de la pyramide.",
+     50.0,
+     8.1,
+     3.5
+    ],
+    [
+     "base",
+     "base",
+     "Face carrée représentée en perspective par un parallélogramme vert.",
+     39.2,
+     78.6,
+     4.8
+    ],
+    [
+     "hauteur",
+     "hauteur",
+     "Segment issu du sommet principal et perpendiculaire au plan de la face carrée.",
+     50.0,
+     40.1,
+     4.1
+    ],
+    [
+     "arete-laterale",
+     "arête latérale",
+     "Segment qui relie le sommet principal à un sommet du carré.",
+     30.5,
+     48.1,
+     3.8,
+     [
+      [
+       69.5,
+       32.4,
+       3.8
+      ],
+      [
+       57.5,
+       48.1,
+       3.1
+      ],
+      [
+       42.5,
+       32.4,
+       3.1
+      ]
+     ]
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "cone-revolution",
+   "titre": "Du triangle au cône par rotation",
+   "matiere": "maths",
+   "classes": [
+    "4e"
+   ],
+   "mots": [
+    "rotation",
+    "cône",
+    "génératrice"
+   ],
+   "image": "cone-revolution.webp",
+   "w": 1000,
+   "h": 660,
+   "zones": [
+    [
+     "axe",
+     "axe de rotation",
+     "Côté du triangle rectangle qui reste fixe pendant que la figure tourne. Il porte la hauteur du cône.",
+     13.9,
+     48.9,
+     3.4,
+     [
+      [
+       73.1,
+       48.9,
+       3.4
+      ]
+     ]
+    ],
+    [
+     "rayon",
+     "rayon de la base",
+     "Segment qui relie le centre du disque à un point de son bord.",
+     25.4,
+     76.7,
+     3.1,
+     [
+      [
+       84.6,
+       76.7,
+       3.1
+      ]
+     ]
+    ],
+    [
+     "generatrice",
+     "génératrice",
+     "Hypoténuse du triangle rectangle qui, en tournant, engendre la surface latérale du cône.",
+     23.9,
+     45.9,
+     3.2,
+     [
+      [
+       83.1,
+       45.9,
+       3.2
+      ]
+     ]
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "coupes-du-cube",
+   "titre": "Quels polygones obtient-on en coupant un cube ?",
+   "matiere": "maths",
+   "classes": [
+    "4e",
+    "3e"
+   ],
+   "mots": [
+    "section",
+    "plan",
+    "solide"
+   ],
+   "image": "coupes-du-cube.webp",
+   "w": 1000,
+   "h": 500,
+   "zones": [
+    [
+     "section-triangle",
+     "section triangulaire",
+     "Le plan coupe trois arêtes issues du même sommet du cube. La figure obtenue a trois côtés.",
+     14.4,
+     54.1,
+     3.2
+    ],
+    [
+     "section-carree",
+     "section carrée",
+     "Le plan est parallèle à une face du cube. La figure obtenue a quatre côtés égaux et quatre angles droits.",
+     50.0,
+     50.0,
+     4.3
+    ],
+    [
+     "section-hexagone",
+     "section hexagonale",
+     "Le plan passe par les milieux de six arêtes du cube. La figure obtenue a six côtés.",
+     83.2,
+     50.0,
+     4.3
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "mediane-impair",
+   "titre": "La valeur du milieu",
+   "matiere": "maths",
+   "classes": [
+    "4e"
+   ],
+   "mots": [
+    "médiane",
+    "série",
+    "ordre"
+   ],
+   "image": "mediane-impair.webp",
+   "w": 1000,
+   "h": 530,
+   "zones": [
+    [
+     "minimum",
+     "minimum",
+     "Plus petite valeur de la série, représentée par la tige la plus courte.",
+     10.1,
+     77.2,
+     3.6
+    ],
+    [
+     "mediane",
+     "médiane",
+     "Quatrième valeur de la série ordonnée. Trois valeurs sont plus petites et trois sont plus grandes.",
+     50.0,
+     64.9,
+     3.6
+    ],
+    [
+     "maximum",
+     "maximum",
+     "Plus grande valeur de la série, représentée par la tige la plus haute.",
+     89.9,
+     48.2,
+     3.6
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "deux-lancers-piece",
+   "titre": "Deux lancers de pièce",
+   "matiere": "maths",
+   "classes": [
+    "4e"
+   ],
+   "mots": [
+    "probabilité",
+    "issue",
+    "équiprobabilité"
+   ],
+   "image": "deux-lancers-piece.webp",
+   "w": 1000,
+   "h": 620,
+   "zones": [
+    [
+     "deux-faces",
+     "deux faces",
+     "Le soleil apparaît au premier lancer puis au second.",
+     15.3,
+     26.3,
+     5.8,
+     [
+      [
+       35.9,
+       26.3,
+       5.8
+      ]
+     ]
+    ],
+    [
+     "deux-piles",
+     "deux piles",
+     "La lune apparaît au premier lancer puis au second.",
+     64.1,
+     26.3,
+     5.8,
+     [
+      [
+       84.7,
+       26.3,
+       5.8
+      ]
+     ]
+    ],
+    [
+     "face-pile",
+     "face puis pile",
+     "Le premier lancer donne un soleil et le second une lune.",
+     15.3,
+     73.7,
+     5.8,
+     [
+      [
+       35.9,
+       73.7,
+       5.8
+      ]
+     ]
+    ],
+    [
+     "pile-face",
+     "pile puis face",
+     "Le premier lancer donne une lune et le second un soleil.",
+     64.1,
+     73.7,
+     5.8,
+     [
+      [
+       84.7,
+       73.7,
+       5.8
+      ]
+     ]
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "salon-lumieres",
+   "titre": "Où circulent les idées des Lumières ?",
+   "matiere": "histoire",
+   "classes": [
+    "4e"
+   ],
+   "mots": [
+    "Lumières",
+    "salon",
+    "diffusion"
+   ],
+   "image": "salon-lumieres.webp",
+   "w": 1000,
+   "h": 667,
+   "zones": [
+    [
+     "lecteur",
+     "lecteur",
+     "Personne qui lit un texte à voix haute pour en partager les idées et ouvrir la discussion.",
+     14.0,
+     15.6,
+     4.9,
+     [
+      [
+       8.9,
+       33.4,
+       4.5
+      ]
+     ]
+    ],
+    [
+     "auditoire",
+     "auditoire",
+     "Ensemble des personnes réunies pour écouter la lecture et échanger leurs points de vue.",
+     69.0,
+     35.4,
+     4.0,
+     [
+      [
+       84.3,
+       40.9,
+       4.0
+      ],
+      [
+       93.8,
+       50.5,
+       3.6
+      ],
+      [
+       81.2,
+       24.7,
+       3.2
+      ],
+      [
+       93.8,
+       26.4,
+       3.2
+      ]
+     ]
+    ],
+    [
+     "ouvrage",
+     "ouvrage",
+     "Livre ouvert dont le texte peut être lu, commenté et diffusé dans les salons.",
+     22.4,
+     42.0,
+     3.9
+    ],
+    [
+     "instruments",
+     "instruments scientifiques",
+     "La sphère armillaire et la lunette illustrent l’intérêt pour l’astronomie au siècle des Lumières.",
+     35.2,
+     55.8,
+     6.3,
+     [
+      [
+       52.2,
+       56.8,
+       3.1
+      ]
+     ]
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "comptoir-commercial",
+   "titre": "Un comptoir européen en Asie au XVIIIe siècle",
+   "matiere": "histoire",
+   "classes": [
+    "4e"
+   ],
+   "mots": [
+    "expansion",
+    "comptoir",
+    "commerce"
+   ],
+   "image": "comptoir-commercial.webp",
+   "w": 1000,
+   "h": 560,
+   "zones": [
+    [
+     "fort",
+     "fort",
+     "Ensemble de bâtiments entouré de remparts qui protège le comptoir et abrite son administration.",
+     26.2,
+     30.2,
+     5.4
+    ],
+    [
+     "entrepots",
+     "entrepôts",
+     "Grands bâtiments proches du rivage où sont stockées les marchandises avant leur expédition.",
+     11.4,
+     60.4,
+     6.2,
+     [
+      [
+       27.0,
+       55.4,
+       3.8
+      ]
+     ]
+    ],
+    [
+     "barques",
+     "barques",
+     "Petites embarcations qui transportent les ballots entre la plage et le grand voilier.",
+     58.4,
+     71.6,
+     3.1,
+     [
+      [
+       70.3,
+       60.4,
+       3.1
+      ]
+     ]
+    ],
+    [
+     "navire",
+     "navire marchand",
+     "Grand voilier qui reste au large et transporte des cargaisons sur de longues distances.",
+     89.3,
+     37.9,
+     5.9
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "traite-atlantique",
+   "titre": "Les routes de la traite atlantique",
+   "matiere": "histoire",
+   "classes": [
+    "4e"
+   ],
+   "mots": [
+    "traite",
+    "déportation",
+    "esclavage"
+   ],
+   "image": "traite-atlantique.webp",
+   "w": 1000,
+   "h": 660,
+   "zones": [
+    [
+     "europe-afrique",
+     "trajet de l’Europe vers l’Afrique",
+     "Des négociants européens envoient des marchandises sur la côte africaine pour y acheter des personnes captives.",
+     77.7,
+     30.8,
+     3.2
+    ],
+    [
+     "passage-atlantique",
+     "traversée forcée de l’Atlantique",
+     "Des hommes, des femmes et des enfants capturés en Afrique sont déportés vers les Amériques et réduits en esclavage.",
+     59.8,
+     77.1,
+     4.0
+    ],
+    [
+     "retour-europe",
+     "retour vers l’Europe",
+     "Les bateaux repartent des Antilles avec des produits issus du travail forcé, comme le sucre.",
+     66.6,
+     20.9,
+     3.9
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "plantation-sucriere",
+   "titre": "Produire du sucre dans les Antilles esclavagistes",
+   "matiere": "histoire",
+   "classes": [
+    "4e"
+   ],
+   "mots": [
+    "plantation",
+    "esclavage",
+    "sucre"
+   ],
+   "image": "plantation-sucriere.webp",
+   "w": 1000,
+   "h": 560,
+   "zones": [
+    [
+     "cannes",
+     "champ de canne à sucre",
+     "Parcelle où des personnes réduites en esclavage cultivent et coupent les tiges sucrées.",
+     16.5,
+     63.7,
+     5.6
+    ],
+    [
+     "moulin",
+     "moulin",
+     "Installation qui utilise ici le vent pour actionner les rouleaux qui écrasent les tiges et en extraient le jus.",
+     20.8,
+     33.9,
+     4.6
+    ],
+    [
+     "sucrerie",
+     "sucrerie",
+     "Bâtiment où des travailleurs réduits en esclavage chauffent le jus dans des chaudières pour le concentrer.",
+     65.9,
+     43.6,
+     5.6
+    ],
+    [
+     "logements",
+     "logements",
+     "Cases où vivent les personnes réduites en esclavage sur la plantation.",
+     81.3,
+     68.9,
+     4.5,
+     [
+      [
+       92.5,
+       73.8,
+       4.4
+      ]
+     ]
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "etats-generaux",
+   "titre": "Les trois ordres réunis en 1789",
+   "matiere": "histoire",
+   "classes": [
+    "4e"
+   ],
+   "mots": [
+    "Révolution",
+    "clergé",
+    "noblesse",
+    "tiers état"
+   ],
+   "image": "etats-generaux.webp",
+   "w": 1000,
+   "h": 560,
+   "zones": [
+    [
+     "clerge",
+     "clergé",
+     "Ordre représenté ici par un évêque en habit violet, portant une croix sur la poitrine.",
+     17.2,
+     37.3,
+     7.1
+    ],
+    [
+     "noblesse",
+     "noblesse",
+     "Ordre dont le député porte ici un vêtement orné de broderies dorées et un chapeau à plumes.",
+     50.0,
+     40.5,
+     7.5
+    ],
+    [
+     "tiers-etat",
+     "tiers état",
+     "Ordre représenté ici par un député en habit noir sobre, avec une cravate blanche et un chapeau sans plumes.",
+     82.7,
+     39.5,
+     7.2
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "symboles-revolution",
+   "titre": "Reconnaître les symboles révolutionnaires",
+   "matiere": "histoire",
+   "classes": [
+    "4e"
+   ],
+   "mots": [
+    "Révolution",
+    "liberté",
+    "citoyenneté"
+   ],
+   "image": "symboles-revolution.webp",
+   "w": 1000,
+   "h": 653,
+   "zones": [
+    [
+     "cocarde",
+     "cocarde tricolore",
+     "Rosette bleue, blanche et rouge que les révolutionnaires portent notamment au chapeau.",
+     18.1,
+     47.2,
+     8.52
+    ],
+    [
+     "bonnet-phrygien",
+     "bonnet phrygien",
+     "Coiffe rouge à pointe retombante qui symbolise la liberté pendant la Révolution.",
+     48.9,
+     54.0,
+     8.39
+    ],
+    [
+     "arbre-liberte",
+     "arbre de la liberté",
+     "Végétal planté lors de fêtes civiques et décoré ici de rubans aux couleurs de la nation.",
+     81.4,
+     22.9,
+     8.26,
+     [
+      [
+       81.4,
+       49.2,
+       3.93
+      ]
+     ]
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "lycee-imperial",
+   "titre": "Un lycée sous le Premier Empire",
+   "matiere": "histoire",
+   "classes": [
+    "4e"
+   ],
+   "mots": [
+    "Empire",
+    "lycée",
+    "enseignement"
+   ],
+   "image": "lycee-imperial.webp",
+   "w": 1000,
+   "h": 653,
+   "zones": [
+    [
+     "uniforme",
+     "uniforme",
+     "Tenue commune imposée aux élèves, reconnaissable ici à la redingote verte à boutons dorés.",
+     16.4,
+     28.1,
+     4.98
+    ],
+    [
+     "pensionnat",
+     "dortoir du pensionnat",
+     "Pièce où les internes passent la nuit dans des lits alignés sur deux rangées.",
+     54.0,
+     41.0,
+     4.72,
+     [
+      [
+       84.9,
+       41.6,
+       4.72
+      ]
+     ]
+    ],
+    [
+     "salle-etude",
+     "salle d’étude",
+     "Pièce équipée de pupitres où les élèves travaillent sous surveillance.",
+     57.7,
+     84.9,
+     6.42,
+     [
+      [
+       76.9,
+       84.7,
+       6.16
+      ]
+     ]
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "filature-industrielle",
+   "titre": "Dans une filature du XIXe siècle",
+   "matiere": "histoire",
+   "classes": [
+    "4e"
+   ],
+   "mots": [
+    "industrialisation",
+    "usine",
+    "mécanisation"
+   ],
+   "image": "filature-industrielle.webp",
+   "w": 1000,
+   "h": 680,
+   "zones": [
+    [
+     "machine-vapeur",
+     "machine à vapeur",
+     "Moteur qui utilise la pression de l’eau chauffée devenue gazeuse pour entraîner la grande roue.",
+     24.5,
+     62.6,
+     7.47,
+     [
+      [
+       8.5,
+       53.9,
+       6.29
+      ]
+     ]
+    ],
+    [
+     "courroies",
+     "courroies",
+     "Bandes souples qui transmettent le mouvement entre les poulies de l’atelier.",
+     34.9,
+     22.2,
+     3.1,
+     [
+      [
+       48.5,
+       27.4,
+       3.15
+      ],
+      [
+       65.4,
+       30.8,
+       3.15
+      ]
+     ]
+    ],
+    [
+     "metiers",
+     "métiers à filer",
+     "Machines qui transforment les fibres textiles en fils et les enroulent sur des bobines.",
+     59.1,
+     62.4,
+     6.82,
+     [
+      [
+       62.6,
+       79.4,
+       5.11
+      ]
+     ]
+    ],
+    [
+     "ouvriers",
+     "ouvriers",
+     "Personnes salariées qui surveillent les machines et interviennent par exemple lorsqu’un fil casse.",
+     79.7,
+     63.0,
+     4.59,
+     [
+      [
+       94.9,
+       52.2,
+       3.15
+      ]
+     ]
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "gare-industrielle",
+   "titre": "Le chemin de fer transforme les villes",
+   "matiere": "histoire",
+   "classes": [
+    "4e"
+   ],
+   "mots": [
+    "chemin de fer",
+    "urbanisation",
+    "industrie"
+   ],
+   "image": "gare-industrielle.webp",
+   "w": 1000,
+   "h": 680,
+   "zones": [
+    [
+     "locomotive",
+     "locomotive",
+     "Engin à vapeur placé en tête du train pour tirer les voitures.",
+     40.4,
+     59.3,
+     7.99
+    ],
+    [
+     "quai-voyageurs",
+     "quai des voyageurs",
+     "Plateforme surélevée le long de la voie où les passagers attendent de monter dans le train.",
+     14.7,
+     64.0,
+     7.6
+    ],
+    [
+     "wagons-marchandises",
+     "wagons de marchandises",
+     "Véhicules sur rails destinés au transport de produits, ici chargés de charbon.",
+     91.1,
+     75.1,
+     6.55,
+     [
+      [
+       81.1,
+       65.9,
+       4.19
+      ]
+     ]
+    ],
+    [
+     "faubourg",
+     "faubourg industriel",
+     "Quartier développé en périphérie de la ville où les maisons côtoient les usines à hautes cheminées.",
+     77.7,
+     31.0,
+     7.86,
+     [
+      [
+       91.3,
+       42.2,
+       5.64
+      ]
+     ]
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "conquete-algerie",
+   "titre": "La colonisation transforme les campagnes algériennes",
+   "matiere": "histoire",
+   "classes": [
+    "4e"
+   ],
+   "mots": [
+    "conquête",
+    "colonisation",
+    "terres"
+   ],
+   "image": "conquete-algerie.webp",
+   "w": 1000,
+   "h": 667,
+   "zones": [
+    [
+     "village-ancien",
+     "village ancien",
+     "Habitat groupé, déjà présent avant la conquête, où les maisons suivent des ruelles sinueuses.",
+     19.9,
+     35.7,
+     7.1,
+     [
+      [
+       33.2,
+       39.8,
+       5.73
+      ]
+     ]
+    ],
+    [
+     "lotissement-colonial",
+     "lotissement colonial",
+     "Ensemble de parcelles régulières destinées aux colons, ici sur des terres dont les habitants ont été dépossédés.",
+     74.9,
+     31.4,
+     6.4,
+     [
+      [
+       88.3,
+       37.5,
+       6.51
+      ]
+     ]
+    ],
+    [
+     "route",
+     "route",
+     "Large voie rectiligne qui relie les lieux habités et facilite le transport des récoltes.",
+     48.8,
+     80.1,
+     5.6,
+     [
+      [
+       49.6,
+       55.9,
+       3.26
+      ]
+     ]
+    ],
+    [
+     "vignoble",
+     "vignoble",
+     "Terrain planté de rangées de ceps qui produisent du raisin.",
+     78.0,
+     71.7,
+     8.72
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "ecole-republique",
+   "titre": "Une classe sous la Troisième République",
+   "matiere": "histoire",
+   "classes": [
+    "4e"
+   ],
+   "mots": [
+    "République",
+    "école",
+    "instruction"
+   ],
+   "image": "ecole-republique.webp",
+   "w": 1000,
+   "h": 667,
+   "zones": [
+    [
+     "pupitres",
+     "pupitres",
+     "Tables en bois à plateau incliné où les élèves écrivent.",
+     15.6,
+     60.5,
+     5.47,
+     [
+      [
+       85.4,
+       60.5,
+       5.47
+      ],
+      [
+       22.3,
+       89.3,
+       6.25
+      ]
+     ]
+    ],
+    [
+     "encrier",
+     "encrier",
+     "Petit récipient inséré dans la table où les élèves trempent leur plume.",
+     80.9,
+     88.3,
+     4.95
+    ],
+    [
+     "tableau",
+     "tableau",
+     "Grande surface sombre sur laquelle le maître ou la maîtresse écrit à la craie.",
+     40.4,
+     27.1,
+     8.85
+    ],
+    [
+     "carte-murale",
+     "carte murale",
+     "Représentation de la France accrochée devant la classe pour les leçons de géographie.",
+     82.0,
+     25.2,
+     8.59
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "suffrage-masculin",
+   "titre": "Qui peut voter en France en 1848 ?",
+   "matiere": "histoire",
+   "classes": [
+    "4e"
+   ],
+   "mots": [
+    "suffrage",
+    "citoyenneté",
+    "République"
+   ],
+   "image": "suffrage-masculin.webp",
+   "w": 1000,
+   "h": 667,
+   "zones": [
+    [
+     "electeur",
+     "électeur",
+     "Français de 38 ans qui remplit les conditions pour voter aux élections d’avril 1848.",
+     18.2,
+     30.9,
+     8.59,
+     [
+      [
+       17.6,
+       68.4,
+       8.85
+      ]
+     ]
+    ],
+    [
+     "femme-adulte",
+     "femme adulte",
+     "Française de 35 ans exclue du vote en 1848 en raison de son sexe.",
+     53.5,
+     31.6,
+     8.46,
+     [
+      [
+       53.3,
+       69.3,
+       8.59
+      ]
+     ]
+    ],
+    [
+     "mineur",
+     "mineur",
+     "Garçon de 10 ans qui n’a pas atteint les 21 ans requis pour voter en 1848.",
+     85.3,
+     39.3,
+     7.81,
+     [
+      [
+       84.6,
+       72.1,
+       8.07
+      ]
+     ]
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "conurbation",
+   "titre": "Quand plusieurs villes se rejoignent",
+   "matiere": "geographie",
+   "classes": [
+    "4e"
+   ],
+   "mots": [
+    "mégapole",
+    "agglomération",
+    "conurbation"
+   ],
+   "image": "conurbation.webp",
+   "w": 1000,
+   "h": 667,
+   "zones": [
+    [
+     "centre-ouest",
+     "centre ouest",
+     "Noyau urbain situé à gauche, repérable au groupe de tours si le nord est en haut.",
+     9.1,
+     35.0,
+     7.81
+    ],
+    [
+     "centre-est",
+     "centre est",
+     "Noyau urbain situé à droite, repérable au groupe de tours si le nord est en haut.",
+     90.8,
+     34.8,
+     7.55
+    ],
+    [
+     "continuite-batie",
+     "continuité bâtie",
+     "Succession de quartiers qui relie les deux villes sans interruption par des champs ou des espaces naturels.",
+     49.9,
+     49.0,
+     8.85,
+     [
+      [
+       31.2,
+       48.6,
+       7.94
+      ],
+      [
+       68.6,
+       48.2,
+       7.81
+      ]
+     ]
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "metropole-contrastes",
+   "titre": "Des quartiers inégalement desservis",
+   "matiere": "geographie",
+   "classes": [
+    "4e"
+   ],
+   "mots": [
+    "métropole",
+    "inégalités",
+    "habitat"
+   ],
+   "image": "metropole-contrastes.webp",
+   "w": 1000,
+   "h": 667,
+   "zones": [
+    [
+     "habitat-informel",
+     "habitat informel",
+     "Maisons construites en dehors du cadre officiel de l’urbanisme, ici serrées le long de ruelles.",
+     17.2,
+     32.2,
+     8.46,
+     [
+      [
+       12.4,
+       72.8,
+       7.94
+      ]
+     ]
+    ],
+    [
+     "residence-fermee",
+     "résidence fermée",
+     "Ensemble de maisons entouré d’un mur avec un portail qui limite les entrées.",
+     70.3,
+     28.3,
+     7.03,
+     [
+      [
+       87.0,
+       43.4,
+       8.07
+      ],
+      [
+       87.9,
+       74.2,
+       5.08
+      ]
+     ]
+    ],
+    [
+     "voie-rapide",
+     "voie rapide",
+     "Grand axe routier à plusieurs files qui sépare ici deux quartiers.",
+     38.9,
+     77.7,
+     7.16,
+     [
+      [
+       60.4,
+       75.4,
+       6.12
+      ]
+     ]
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "reconversion-urbaine",
+   "titre": "Une friche devient un quartier habité",
+   "matiere": "geographie",
+   "classes": [
+    "4e"
+   ],
+   "mots": [
+    "urbanisation",
+    "reconversion",
+    "friche"
+   ],
+   "image": "reconversion-urbaine.webp",
+   "w": 1000,
+   "h": 667,
+   "zones": [
+    [
+     "halle-desaffectee",
+     "halle désaffectée",
+     "Ancien bâtiment industriel abandonné dont la toiture est endommagée et les vitres brisées.",
+     31.9,
+     48.8,
+     8.59,
+     [
+      [
+       13.3,
+       50.0,
+       7.42
+      ]
+     ]
+    ],
+    [
+     "parc",
+     "parc",
+     "Espace vert aménagé avec des arbres, des allées et des bancs sur une ancienne friche.",
+     75.4,
+     72.5,
+     8.59
+    ],
+    [
+     "logements",
+     "logements",
+     "Appartements construits sur le site autrefois occupé par une usine.",
+     78.7,
+     34.8,
+     5.47,
+     [
+      [
+       59.0,
+       33.0,
+       4.69
+      ],
+      [
+       93.5,
+       28.5,
+       5.21
+      ]
+     ]
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "migration-frontiere",
+   "titre": "Une migration entre deux pays",
+   "matiere": "geographie",
+   "classes": [
+    "4e"
+   ],
+   "mots": [
+    "migration",
+    "frontière",
+    "transit"
+   ],
+   "image": "migration-frontiere.webp",
+   "w": 1000,
+   "h": 667,
+   "zones": [
+    [
+     "depart",
+     "départ",
+     "Village où la personne habitait avant de quitter son pays.",
+     12.6,
+     58.8,
+     5.34
+    ],
+    [
+     "passage-frontalier",
+     "passage frontalier",
+     "Point où le trajet traverse la limite entre les deux pays, près de la barrière.",
+     43.5,
+     43.0,
+     3.91
+    ],
+    [
+     "etape",
+     "étape",
+     "Village où la personne fait une halte avant de revenir au carrefour pour rejoindre la ville.",
+     72.3,
+     18.4,
+     4.56
+    ],
+    [
+     "destination",
+     "destination",
+     "Ville où la personne s’installe à la fin de son trajet.",
+     89.3,
+     68.8,
+     7.16
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "tourisme-international",
+   "titre": "Un séjour touristique à l’étranger",
+   "matiere": "geographie",
+   "classes": [
+    "4e"
+   ],
+   "mots": [
+    "mobilité",
+    "tourisme",
+    "transport"
+   ],
+   "image": "tourisme-international.webp",
+   "w": 1000,
+   "h": 667,
+   "zones": [
+    [
+     "aeroport",
+     "aéroport",
+     "Ensemble de pistes et de bâtiments où les voyageurs arrivent en avion.",
+     14.2,
+     65.6,
+     8.07,
+     [
+      [
+       12.8,
+       33.8,
+       4.95
+      ]
+     ]
+    ],
+    [
+     "hotel",
+     "hôtel",
+     "Établissement où les touristes louent une chambre pendant leur séjour.",
+     47.1,
+     40.6,
+     7.16,
+     [
+      [
+       59.1,
+       60.2,
+       4.43
+      ]
+     ]
+    ],
+    [
+     "site-visite",
+     "site visité",
+     "Temple antique que les voyageurs viennent découvrir pendant leurs vacances.",
+     85.5,
+     13.7,
+     5.47
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "canal-panama",
+   "titre": "Franchir un isthme par un canal",
+   "matiere": "geographie",
+   "classes": [
+    "4e"
+   ],
+   "mots": [
+    "mondialisation",
+    "canal",
+    "écluse"
+   ],
+   "image": "canal-panama.webp",
+   "w": 1000,
+   "h": 667,
+   "zones": [
+    [
+     "entree-pacifique",
+     "entrée côté Pacifique",
+     "Début du trajet à gauche, au niveau de la mer, avant la montée vers le lac Gatún.",
+     6.4,
+     60.7,
+     4.17
+    ],
+    [
+     "ecluses",
+     "écluses",
+     "Bassins munis de portes où le niveau de l’eau varie pour faire monter ou descendre les navires.",
+     16.3,
+     54.5,
+     3.13,
+     [
+      [
+       25.7,
+       46.3,
+       3.1
+      ],
+      [
+       34.1,
+       41.0,
+       3.1
+      ],
+      [
+       68.1,
+       41.0,
+       3.1
+      ],
+      [
+       77.0,
+       46.7,
+       3.1
+      ],
+      [
+       85.5,
+       54.3,
+       3.13
+      ]
+     ]
+    ],
+    [
+     "lac",
+     "lac Gatún",
+     "Grande étendue d’eau artificielle que les navires traversent en altitude entre les deux séries de bassins.",
+     51.2,
+     39.5,
+     6.25
+    ],
+    [
+     "sortie-atlantique",
+     "sortie côté Atlantique",
+     "Fin du trajet à droite, où les navires rejoignent la mer des Caraïbes.",
+     94.5,
+     60.9,
+     4.17
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "hinterland-portuaire",
+   "titre": "Du terminal à l’intérieur des terres",
+   "matiere": "geographie",
+   "classes": [
+    "4e"
+   ],
+   "mots": [
+    "port",
+    "arrière-pays",
+    "intermodalité"
+   ],
+   "image": "hinterland-portuaire.webp",
+   "w": 1000,
+   "h": 667,
+   "zones": [
+    [
+     "train",
+     "train",
+     "Ensemble de wagons tirés par une locomotive pour acheminer des conteneurs sur les rails.",
+     14.2,
+     54.1,
+     7.68,
+     [
+      [
+       29.9,
+       48.0,
+       3.91
+      ]
+     ]
+    ],
+    [
+     "barge",
+     "barge",
+     "Bateau à fond plat qui transporte des marchandises sur un fleuve ou un canal.",
+     85.9,
+     45.1,
+     4.95
+    ],
+    [
+     "camion",
+     "camion",
+     "Véhicule routier qui livre ici un conteneur sur une remorque.",
+     58.3,
+     69.7,
+     8.33,
+     [
+      [
+       46.6,
+       59.4,
+       4.3
+      ]
+     ]
+    ],
+    [
+     "plateforme",
+     "plateforme logistique",
+     "Espace où les marchandises sont regroupées, stockées et réparties entre plusieurs modes de transport.",
+     29.7,
+     30.7,
+     6.38,
+     [
+      [
+       10.0,
+       33.8,
+       3.78
+      ]
+     ]
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "chaine-mondiale-textile",
+   "titre": "Le voyage mondial d’un vêtement",
+   "matiere": "geographie",
+   "classes": [
+    "4e"
+   ],
+   "mots": [
+    "production",
+    "flux",
+    "mondialisation"
+   ],
+   "image": "chaine-mondiale-textile.webp",
+   "w": 1000,
+   "h": 667,
+   "zones": [
+    [
+     "coton",
+     "coton",
+     "Fibre végétale blanche que l’on transforme en fil pour fabriquer du tissu.",
+     15.9,
+     31.1,
+     7.94,
+     [
+      [
+       30.2,
+       12.1,
+       5.21
+      ]
+     ]
+    ],
+    [
+     "confection",
+     "confection",
+     "Étape où les pièces de tissu sont assemblées et cousues pour former un vêtement.",
+     60.5,
+     30.5,
+     7.55,
+     [
+      [
+       77.7,
+       20.7,
+       8.46
+      ],
+      [
+       73.7,
+       42.6,
+       4.04
+      ]
+     ]
+    ],
+    [
+     "transport",
+     "transport maritime",
+     "Acheminement des vêtements entre les pays dans des conteneurs chargés sur un navire.",
+     25.7,
+     75.8,
+     8.46
+    ],
+    [
+     "magasin",
+     "magasin",
+     "Lieu où les vêtements sont présentés et vendus aux clients.",
+     73.0,
+     78.7,
+     8.72
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "reseau-numerique-mondial",
+   "titre": "Comment les données traversent-elles les océans ?",
+   "matiere": "geographie",
+   "classes": [
+    "4e"
+   ],
+   "mots": [
+    "réseau",
+    "mondialisation",
+    "télécommunications"
+   ],
+   "image": "reseau-numerique-mondial.webp",
+   "w": 1000,
+   "h": 667,
+   "zones": [
+    [
+     "centre-donnees",
+     "centre de données",
+     "Bâtiment abritant des serveurs qui stockent et traitent des informations numériques.",
+     10.7,
+     23.1,
+     8.2
+    ],
+    [
+     "station-cotiere",
+     "station côtière",
+     "Installation du littoral qui relie le réseau terrestre au câble océanique.",
+     33.1,
+     28.9,
+     4.43
+    ],
+    [
+     "fibre-sous-marine",
+     "fibre optique sous-marine",
+     "Fil de verre protégé par un câble posé au fond de la mer, qui transmet les informations par impulsions lumineuses.",
+     38.7,
+     56.8,
+     3.39,
+     [
+      [
+       58.1,
+       87.1,
+       3.39
+      ],
+      [
+       82.5,
+       86.9,
+       3.39
+      ],
+      [
+       43.9,
+       79.7,
+       3.1
       ]
      ]
     ]

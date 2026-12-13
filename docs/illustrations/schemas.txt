@@ -193,3 +193,63 @@ recul-glaciaire [5e] : ancien-front, front-recent, moraine
 crue-et-adaptation [5e] : lit-mineur, lit-majeur, maison-surelevee, zone-expansion
 chaleur-en-ville [5e] : ombrage, toit-vegetal, sol-permeable
 protection-du-littoral [5e] : dune, ganivelles, passerelle, recul-bati
+modeles-moleculaires [4e] : eau, dioxygene, dioxyde-carbone
+combustion-methane [4e] : methane, dioxygene, eau, dioxyde-carbone
+fer-et-soufre [4e] : fer, soufre, melange, produit
+masse-volumique-cubes [4e] : cube-bois, cube-metal, fleau
+multimetres-lampe [4e] : amperemetre, voltmetre, lampe, generateur
+noeuds-intensites [4e] : branche-principale, branche-haute, branche-basse, noeud
+tensions-en-serie [4e] : paire-generateur, paire-lampe, paire-moteur
+eclair-tonnerre [4e] : source, observateur, front-sonore
+synthese-additive [4e] : cyan, magenta, jaune, blanc
+lentille-divergente [4e] : faisceau-parallele, lentille, faisceau-divergent
+hauteur-et-audition [4e] : grave, medium, aigu
+mouvement-train [4e] : voyageur, siege, quai
+appareil-reproducteur-feminin [4e] : ovaire, trompe, uterus, col, vagin
+appareil-reproducteur-masculin [4e] : testicule, epididyme, canal-deferent, prostate, uretre
+cycle-ovarien [4e] : follicule, ovulation, corps-jaune
+fecondation-nidation [4e] : rencontre, cellule-oeuf, divisions, implantation
+arc-reflexe [4e] : recepteur, voie-sensitive, moelle, voie-motrice, muscle
+centres-cerebraux [4e] : aire-visuelle, aire-motrice, cervelet
+structure-neurone [4e] : dendrites, corps-cellulaire, axone, terminaisons
+villosite-intestinale [4e] : lumiere, villosite, capillaires
+microbiote-colon [4e] : bacteries, mucus, epithelium
+foyer-sismique [4e] : faille, foyer, epicentre, ondes
+plaques-coulissantes [4e] : bloc-ouest, bloc-est, trace-faille, cours-decale
+caryotype-humain [4e, 3e] : cellule, chromosomes-disperses, paire-classee
+corridor-faune [4e] : foret, route, ecopont
+porte-automatique [4e] : detecteur, carte, moteur, vantail
+engrenages-reducteur [4e] : pignon, roue-dentee, axe-sortie
+bielle-manivelle [4e] : manivelle, bielle, coulisseau, glissiere
+doublements-successifs [4e] : deux-parts, quatre-parts, huit-parts
+carres-pythagore [4e] : petit-carre, moyen-carre, grand-carre
+triangles-semblables [4e] : modele, semblable, intrus
+cosinus-sur-cercle [4e, 3e] : projection-longue, projection-moyenne, projection-courte
+graphes-proportionnels [4e] : droite-origine, droite-decalee, courbe
+distributivite-aires [4e] : rectangle-entier, partie-gauche, partie-droite
+hauteur-pyramide [4e] : sommet, base, hauteur, arete-laterale
+cone-revolution [4e] : axe, rayon, generatrice
+coupes-du-cube [4e, 3e] : section-triangle, section-carree, section-hexagone
+mediane-impair [4e] : minimum, mediane, maximum
+deux-lancers-piece [4e] : deux-faces, deux-piles, face-pile, pile-face
+salon-lumieres [4e] : lecteur, auditoire, ouvrage, instruments
+comptoir-commercial [4e] : fort, entrepots, barques, navire
+traite-atlantique [4e] : europe-afrique, passage-atlantique, retour-europe
+plantation-sucriere [4e] : cannes, moulin, sucrerie, logements
+etats-generaux [4e] : clerge, noblesse, tiers-etat
+symboles-revolution [4e] : cocarde, bonnet-phrygien, arbre-liberte
+lycee-imperial [4e] : uniforme, pensionnat, salle-etude
+filature-industrielle [4e] : machine-vapeur, courroies, metiers, ouvriers
+gare-industrielle [4e] : locomotive, quai-voyageurs, wagons-marchandises, faubourg
+conquete-algerie [4e] : village-ancien, lotissement-colonial, route, vignoble
+ecole-republique [4e] : pupitres, encrier, tableau, carte-murale
+suffrage-masculin [4e] : electeur, femme-adulte, mineur
+conurbation [4e] : centre-ouest, centre-est, continuite-batie
+metropole-contrastes [4e] : habitat-informel, residence-fermee, voie-rapide
+reconversion-urbaine [4e] : halle-desaffectee, parc, logements
+migration-frontiere [4e] : depart, passage-frontalier, etape, destination
+tourisme-international [4e] : aeroport, hotel, site-visite
+canal-panama [4e] : entree-pacifique, ecluses, lac, sortie-atlantique
+hinterland-portuaire [4e] : train, barge, camion, plateforme
+chaine-mondiale-textile [4e] : coton, confection, transport, magasin
+reseau-numerique-mondial [4e] : centre-donnees, station-cotiere, fibre-sous-marine
