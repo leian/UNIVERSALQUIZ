@@ -275,6 +275,8 @@ try {
       await pe.keyboard.press('Enter'); await pe.waitForTimeout(50);
     } return false; };
     const finiE = await finirE();
+    { const sig = await fe.locator('body').evaluate(() => ({ revue: document.querySelectorAll('.review-item').length, boutons: document.querySelectorAll('.review-item .signaler').length, espace: __UQ.espace, run: !!(window.google && google.script && google.script.run) }));
+      ok(sig.revue > 0 && sig.boutons === sig.revue, 'site de l\'enfant (appli) : « Signaler une erreur » sous chaque question à réviser — ' + JSON.stringify(sig)); }
     let n1 = n0;
     for (let i = 0; i < 40 && n1 === n0; i++) { n1 = await lignesServeur(); await pe.waitForTimeout(150); }
     const der = (await ev('LIGNES_ = null; lireLignes_().slice(-1)[0]')).r || {};

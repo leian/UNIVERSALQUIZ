@@ -2234,18 +2234,19 @@
   }
 
   /* ---------- signaler une erreur (site de l'enfant) ----------
-     Sous chaque question à réviser et sous « À retenir » : l'enfant dit ce qui ne va pas ; le signalement va à son
-     parent (onglet Résultats de l'espace parent), qui corrige le quiz ou l'envoie à SoccaQuiz. */
+     Sous chaque question à réviser et sous « À retenir » (ou, sans « À retenir », en bas du bilan, pour tout le quiz :
+     i = -2) : l'enfant dit ce qui ne va pas ; le signalement va à son parent (onglet Résultats de l'espace parent), qui corrige le quiz ou l'envoie à SoccaQuiz. */
   const peutSignaler = () => !!(window.__UQ && __UQ.espace === 'enfant' && !__UQ.apercu && window.google && google.script && google.script.run);
   const sansBalises = h => String(h == null ? '' : h).replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
   function boutonSignaler(i) {
-    return peutSignaler() ? `<div class="signaler-zone" data-i="${i}"><button type="button" class="signaler" onclick="MoteurQuiz.signaler(${i}, this)">${ic('drapeau')} Signaler une erreur</button></div>` : '';
+    return peutSignaler() ? `<div class="signaler-zone" data-i="${i}"><button type="button" class="signaler" onclick="MoteurQuiz.signaler(${i}, this)">${ic('drapeau')} Signaler une erreur${i === -2 ? ' dans ce quiz' : ''}</button></div>` : '';
   }
   function signaler(i, bouton) {
     const zone = bouton && bouton.closest('.signaler-zone');
     if (!zone || zone.querySelector('form')) return;
     const q = i >= 0 ? shuffled[i] : null;
     const motifs = q ? [['reponse', 'La bonne réponse est fausse'], ['question', 'La question est mal écrite ou je ne la comprends pas'], ['autre', 'Autre chose']]
+      : i === -2 ? [['question', 'Une question ou une réponse est fausse'], ['autre', 'Autre chose']]
       : [['rappel', 'Un rappel de la leçon est faux'], ['autre', 'Autre chose']];
     zone.insertAdjacentHTML('beforeend', `<form class="signaler-form" onsubmit="return false">
         <fieldset><legend>Qu'est-ce qui ne va pas ?</legend>
@@ -2259,7 +2260,8 @@
     f.querySelector('.signaler-oui').onclick = () => {
       const ok = f.querySelector('.signaler-oui'); ok.disabled = true; msg.textContent = 'Envoi…';
       const src = q ? (q._orig || q) : null, motif = (f.querySelector('input[type=radio]:checked') || {}).value || 'autre';
-      let memo = ''; if (!q) { try { memo = typeof C.memo === 'function' ? C.memo() : (C.memo || ''); } catch (e) {} }
+      const rq = f.querySelector('textarea').value;
+      let memo = ''; if (!q && i !== -2) { try { memo = typeof C.memo === 'function' ? C.memo() : (C.memo || ''); } catch (e) {} }
       google.script.run
         .withSuccessHandler(r => {
           if (!r || r.erreur) { ok.disabled = false; msg.textContent = (r && r.erreur) || 'Envoi impossible. Réessaie plus tard.'; return; }
@@ -2270,9 +2272,9 @@
         .withFailureHandler(() => { ok.disabled = false; msg.textContent = 'Envoi impossible (connexion ?). Réessaie plus tard.'; })
         .apiSignaler({
           page: (window.__UQ && __UQ.page) || '', titre: (src && src.src) || C.titre,
-          question: q ? sansBalises(texteQuestion(q)) : 'À retenir : ' + sansBalises(memo).replace(/^📝\s*À retenir\s*/, '').slice(0, 300),
+          question: q ? sansBalises(texteQuestion(q)) : i === -2 ? 'Tout le quiz' + (rq.trim() ? ' : ' + rq.trim().slice(0, 300) : '') : 'À retenir : ' + sansBalises(memo).replace(/^📝\s*À retenir\s*/, '').slice(0, 300),
           attendu: q ? sansBalises(attendu(q)) : '', k: q ? cleQuestion(q) : '',
-          motif, remarque: f.querySelector('textarea').value
+          motif, remarque: rq
         });
     };
     const premier = f.querySelector('input'); if (premier) premier.focus();
@@ -2346,7 +2348,7 @@
           ${MES_QUIZ}
         </div>
         ${reviewSection}
-        ${memo}${memo ? boutonSignaler(-1) : ''}
+        ${memo}${boutonSignaler(memo ? -1 : -2)}
       </div>`;
     envelopperLarges(appli());
     defiler('result');
