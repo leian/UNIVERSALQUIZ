@@ -1,6 +1,6 @@
 # SUIVI.md — Lot 011 · 5e
 
-Phase 2 en cours. 40 faits, 16 à faire, 0 raté, 0 retiré. Prochain — 41, ville-marchande, paquet 11 sur 14.
+Phase 2 en cours. 44 faits, 12 à faire, 0 raté, 0 retiré. Prochain — 45, traversees-oceaniques, paquet 12 sur 14.
 
 [Programme du cycle 4, rentrée 2026](https://eduscol.education.gouv.fr/4362/enseigner-au-cycle-4) · [Mathématiques](https://eduscol.education.gouv.fr/5736/ressources-d-accompagnement-du-programme-de-mathematiques-au-cycle-4) · Catalogue v18, 138 entrées consultées, lot 010 inclus.
 
@@ -48,10 +48,10 @@ Phase 2 en cours. 40 faits, 16 à faire, 0 raté, 0 retiré. Prochain — 41, vi
 |38|mosquee-medievale|Une grande mosquée médiévale|histoire|["5e"]|islam, prière, architecture|minaret, cour, salle, mihrab|Situer les espaces autour de la cour|fait|Plan hypostyle en coupe|
 |39|chateau-medieval|Les défenses du château fort|histoire|["5e"]|féodalité, fortification, seigneur|donjon, enceinte, fosse, pont-levis|Lire les obstacles successifs|fait|Exemple de la fin du Moyen Âge|
 |40|seigneurie-rurale|Le travail dans la seigneurie|histoire|["5e"]|seigneurie, paysans, redevances|moulin, four, labours, vignes|Relier activités agricoles et équipements collectifs|fait|Droits précisés dans la question|
-|41|ville-marchande|La ville des marchands|histoire|["5e"]|bourg, artisanat, commerce|halle, echoppe, beffroi, porte|Identifier les lieux de la vie urbaine|à faire|Ville du nord de l’Europe|
-|42|cathedrale-gothique|Comment s’élève une cathédrale ?|histoire|["5e"]|chrétienté, gothique, voûte|ogives, arc-boutant, contrefort, vitrail|Suivre les appuis de la voûte|à faire|Coupe transversale|
-|43|abbaye-medievale|Une journée à l’abbaye|histoire|["5e"]|monachisme, prière, communauté|abbatiale, cloitre, refectoire, potager|Associer les lieux aux activités|à faire|Réfectoire ouvert sur les tables|
-|44|sacre-du-roi|Les insignes du sacre royal|histoire|["5e"]|monarchie, sacre, pouvoir|couronne, sceptre, main-justice, manteau|Distinguer les symboles de l’autorité|à faire|Royaume de France, objets isolés|
+|41|ville-marchande|La ville des marchands|histoire|["5e"]|bourg, artisanat, commerce|halle, echoppe, beffroi, porte|Identifier les lieux de la vie urbaine|fait|Ville du nord de l’Europe|
+|42|cathedrale-gothique|Comment s’élève une cathédrale ?|histoire|["5e"]|chrétienté, gothique, voûte|ogives, arc-boutant, contrefort, vitrail|Suivre les appuis de la voûte|fait|Coupe transversale|
+|43|abbaye-medievale|Une journée à l’abbaye|histoire|["5e"]|monachisme, prière, communauté|abbatiale, cloitre, refectoire, potager|Associer les lieux aux activités|fait|Réfectoire ouvert sur les tables|
+|44|sacre-du-roi|Les insignes du sacre royal|histoire|["5e"]|monarchie, sacre, pouvoir|couronne, sceptre, main-justice, manteau|Distinguer les symboles de l’autorité|fait|Royaume de France, objets isolés|
 |45|traversees-oceaniques|Naviguer au temps des explorations|histoire|["5e"]|exploration, navigation, caravelle|caravelle, boussole, astrolabe|Associer navire et instruments aux traversées|à faire|Rose sans lettres, échelles distinctes|
 |46|perspective-renaissance|La perspective à la Renaissance|histoire|["5e"]|perspective, profondeur, point de fuite|premier-plan, horizon, fuite|Suivre les lignes d’une place italienne|à faire|Horizon ciblé loin du point de fuite|
 |47|imprimerie-reforme|Imprimer et diffuser les idées de la Réforme|histoire|["5e"]|imprimerie, Réforme, diffusion|presse, caracteres, tampons, feuilles|Reconnaître les étapes matérielles de reproduction|à faire|Caractères vus de dos, feuilles retournées|

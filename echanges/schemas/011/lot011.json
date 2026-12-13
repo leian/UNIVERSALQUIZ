@@ -2175,5 +2175,225 @@
         7.94
       ]
     ]
+  },
+  {
+    "id": "ville-marchande",
+    "titre": "La ville des marchands",
+    "matiere": "histoire",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "bourg",
+      "artisanat",
+      "commerce"
+    ],
+    "source": "ville-marchande.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "halle",
+        "halle",
+        "Grand abri ouvert où les marchands installent leurs étals les jours de marché.",
+        24.87,
+        62.5,
+        8.2
+      ],
+      [
+        "echoppe",
+        "échoppe",
+        "Petite boutique ouverte sur la rue où un marchand présente ici ses tissus.",
+        87.76,
+        81.45,
+        6.77
+      ],
+      [
+        "beffroi",
+        "beffroi",
+        "Tour de la ville dont la cloche rythme la journée et peut donner l’alerte.",
+        21.74,
+        21.09,
+        4.95
+      ],
+      [
+        "porte",
+        "porte fortifiée",
+        "Passage entre deux tours qui permet de contrôler les entrées et les sorties de la ville.",
+        76.3,
+        34.57,
+        4.95
+      ]
+    ]
+  },
+  {
+    "id": "cathedrale-gothique",
+    "titre": "Comment s’élève une cathédrale ?",
+    "matiere": "histoire",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "chrétienté",
+      "gothique",
+      "voûte"
+    ],
+    "source": "cathedrale-gothique.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "ogives",
+        "ogives",
+        "Nervures de pierre qui se croisent en diagonale sous la voûte.",
+        31.64,
+        14.06,
+        4.82
+      ],
+      [
+        "arc-boutant",
+        "arc-boutant",
+        "Construction courbe qui transmet la poussée de la voûte à un appui extérieur.",
+        73.96,
+        35.35,
+        2.6
+      ],
+      [
+        "contrefort",
+        "contrefort",
+        "Épais pilier extérieur qui reçoit la poussée transmise par la construction courbe.",
+        92.71,
+        60.74,
+        3.78
+      ],
+      [
+        "vitrail",
+        "vitrail",
+        "Assemblage de morceaux de verre coloré qui laisse entrer la lumière dans l’église.",
+        28.78,
+        56.64,
+        6.9
+      ]
+    ]
+  },
+  {
+    "id": "abbaye-medievale",
+    "titre": "Une journée à l’abbaye",
+    "matiere": "histoire",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "monachisme",
+      "prière",
+      "communauté"
+    ],
+    "source": "abbaye-medievale.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "abbatiale",
+        "église abbatiale",
+        "Lieu où les moines se rassemblent plusieurs fois par jour pour prier et chanter.",
+        21.61,
+        19.73,
+        5.47
+      ],
+      [
+        "cloitre",
+        "cloître",
+        "Cour entourée de galeries couvertes qui relient les bâtiments de la communauté.",
+        60.68,
+        44.73,
+        6.51
+      ],
+      [
+        "refectoire",
+        "réfectoire",
+        "Grande salle où les moines prennent leurs repas ensemble.",
+        27.47,
+        72.85,
+        8.2
+      ],
+      [
+        "potager",
+        "potager",
+        "Jardin où les moines cultivent des légumes pour nourrir la communauté.",
+        71.61,
+        81.05,
+        5.6
+      ]
+    ]
+  },
+  {
+    "id": "sacre-du-roi",
+    "titre": "Les insignes du sacre royal",
+    "matiere": "histoire",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "monarchie",
+      "sacre",
+      "pouvoir"
+    ],
+    "source": "sacre-du-roi.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "couronne",
+        "couronne",
+        "Insigne précieux posé sur la tête du roi lors du sacre.",
+        18.1,
+        48.34,
+        4.62
+      ],
+      [
+        "sceptre",
+        "sceptre",
+        "Bâton orné ici d’une fleur de lys qui symbolise le pouvoir de commander.",
+        37.7,
+        11.72,
+        3.32
+      ],
+      [
+        "main-justice",
+        "main de justice",
+        "Bâton surmonté de trois doigts levés qui rappelle le devoir du roi de rendre des jugements équitables.",
+        54.36,
+        20.21,
+        3.52
+      ],
+      [
+        "manteau",
+        "manteau royal",
+        "Vêtement de cérémonie bleu semé de fleurs de lys et bordé d’hermine.",
+        79.75,
+        53.13,
+        8.66
+      ]
+    ]
   }
 ]
