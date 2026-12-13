@@ -1,6 +1,6 @@
 # Lot 013 · Proposition de 3e
 
-Phase 1 soumise à Yan. Niveau et sélection à confirmer, en l’absence de prompt dédié au lancement. 40 à faire, 0 fait, 0 raté, 0 retiré. Après validation, commencer par 01 à 04.
+Phase 2 en cours. 4 faits, 36 à faire, 0 raté, 0 retiré. Prochain — 05, univers-emboite, paquet 2 sur 10.
 
 [Cycle 4](https://eduscol.education.gouv.fr/4362/enseigner-au-cycle-4) · [Catalogue v21, 254 entrées](../../../docs/illustrations/index.json) · [Règles](../../README.md). Sélection pour réviser en fin de cycle, incluant des acquis des années précédentes.
 
@@ -14,10 +14,10 @@ Aucun texte dans les images. Contrôler les pastilles à 360 px de haut. Conserv
 
 |N°|id|Titre|Matière|Classes|Mots|Zones|Intérêt pédagogique et contexte à donner|Statut|Provenance|
 |---|---|---|---|---|---|---|---|---|---|
-|01|structure-atome|À l’intérieur d’un atome|sciences|["3e"]|atome, noyau, électron|proton, neutron, electron|Distinguer les particules sur un noyau agrandi|à faire|En attente de création|
-|02|ions-comparaison|Un même élément sous trois formes|sciences|["3e"]|ion, charge, électron|atome, cation, anion|Comparer les effectifs avec un code couleur donné|à faire|En attente de création|
-|03|ph-indicateur|Trois solutions et un indicateur universel|sciences|["3e"]|pH, acidité, basicité|acide, neutre, basique|Associer les tubes à une échelle donnée en question|à faire|En attente de création|
-|04|dilution-acide|Diluer une solution acide|sciences|["3e"]|dilution, concentration, acidité|initiale, intermediaire, diluee|Comparer des volumes égaux avec un modèle particulaire|à faire|En attente de création|
+|01|structure-atome|À l’intérieur d’un atome|sciences|["3e"]|atome, noyau, électron|proton, neutron, electron|Distinguer les particules sur un noyau agrandi|fait|Code SVG avec IA, aucune référence importée. Hélium 4. Rouge positif, gris neutre, bleu négatif. Modèle hors échelle, cercle symbolique.|
+|02|ions-comparaison|Un même élément sous trois formes|sciences|["3e"]|ion, charge, électron|atome, cation, anion|Comparer les effectifs avec un code couleur donné|fait|Code SVG avec IA, aucune référence importée. Hydrogène isolé. Rouge positif, bleu négatif. Cercles de comparaison sans valeur physique.|
+|03|ph-indicateur|Trois solutions et un indicateur universel|sciences|["3e"]|pH, acidité, basicité|acide, neutre, basique|Associer les tubes à une échelle donnée en question|fait|Code SVG avec IA, aucune référence importée. À 25 °C. Donner le nuancier de l’indicateur dans la question.|
+|04|dilution-acide|Diluer une solution acide|sciences|["3e"]|dilution, concentration, acidité|initiale, intermediaire, diluee|Comparer des volumes égaux avec un modèle particulaire|fait|Code SVG avec IA, aucune référence importée. Même volume prélevé après chaque doublement du volume total. Seuls les ions oxonium sont figurés en rouge, eau et autres ions omis.|
 |05|univers-emboite|De la Terre à la Voie lactée|sciences|["3e"]|Univers, étoile, galaxie|terre, systeme-planetaire, galaxie|Relier trois échelles en médaillons|à faire|En attente de création|
 |06|poids-lune|Le même objet sur Terre et sur la Lune|sciences|["3e"]|masse, poids, gravité|objet, dynamometre-terre, dynamometre-lune|Comparer les allongements de ressorts identiques|à faire|En attente de création|
 |07|energie-skateur|Énergie sur une rampe en U|sciences|["3e"]|énergie, altitude, vitesse|sommet, pente, fond|Repérer les conversions sans frottements depuis le repos|à faire|En attente de création|

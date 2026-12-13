@@ -1,0 +1,272 @@
+[
+  {
+    "id": "structure-atome",
+    "titre": "À l’intérieur d’un atome",
+    "matiere": "sciences",
+    "classes": [
+      "3e"
+    ],
+    "mots": [
+      "atome",
+      "noyau",
+      "électron"
+    ],
+    "source": "structure-atome.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "proton",
+        "proton",
+        "Particule du noyau portant une charge électrique positive.",
+        43.9,
+        39.83,
+        5.2,
+        [
+          [
+            56.1,
+            60.17,
+            5.2
+          ]
+        ]
+      ],
+      [
+        "neutron",
+        "neutron",
+        "Particule du noyau sans charge électrique.",
+        56.1,
+        39.83,
+        5.2,
+        [
+          [
+            43.9,
+            60.17,
+            5.2
+          ]
+        ]
+      ],
+      [
+        "electron",
+        "électron",
+        "Particule de charge électrique négative située autour du noyau.",
+        25.6,
+        50,
+        3.4,
+        [
+          [
+            74.4,
+            50,
+            3.4
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "ions-comparaison",
+    "titre": "Un même élément sous trois formes",
+    "matiere": "sciences",
+    "classes": [
+      "3e"
+    ],
+    "mots": [
+      "ion",
+      "charge",
+      "électron"
+    ],
+    "source": "ions-comparaison.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "atome",
+        "atome neutre",
+        "Le seul proton est compensé par un seul électron.",
+        18,
+        50,
+        9,
+        [
+          [
+            18,
+            28.83,
+            2.9
+          ]
+        ]
+      ],
+      [
+        "cation",
+        "cation",
+        "Ion positif obtenu ici par perte du seul électron de l’hydrogène.",
+        50,
+        50,
+        9
+      ],
+      [
+        "anion",
+        "anion",
+        "Ion négatif possédant ici deux électrons pour un seul proton.",
+        82,
+        50,
+        9,
+        [
+          [
+            82,
+            28.83,
+            2.9
+          ],
+          [
+            82,
+            71.17,
+            2.9
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "ph-indicateur",
+    "titre": "Trois solutions et un indicateur universel",
+    "matiere": "sciences",
+    "classes": [
+      "3e"
+    ],
+    "mots": [
+      "pH",
+      "acidité",
+      "basicité"
+    ],
+    "source": "ph-indicateur.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "acide",
+        "solution acide",
+        "Le rouge de cet indicateur correspond à un pH inférieur à 7.",
+        18,
+        47,
+        7.4,
+        [
+          [
+            18,
+            73,
+            7.1
+          ]
+        ]
+      ],
+      [
+        "neutre",
+        "solution neutre",
+        "Le vert de cet indicateur correspond à un pH de 7 à 25 °C.",
+        50,
+        47,
+        7.4,
+        [
+          [
+            50,
+            73,
+            7.1
+          ]
+        ]
+      ],
+      [
+        "basique",
+        "solution basique",
+        "Le bleu de cet indicateur correspond à un pH supérieur à 7 à 25 °C.",
+        82,
+        47,
+        7.4,
+        [
+          [
+            82,
+            73,
+            7.1
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "dilution-acide",
+    "titre": "Diluer une solution acide",
+    "matiere": "sciences",
+    "classes": [
+      "3e"
+    ],
+    "mots": [
+      "dilution",
+      "concentration",
+      "acidité"
+    ],
+    "source": "dilution-acide.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "initiale",
+        "solution initiale",
+        "Avant tout ajout d’eau, le prélèvement contient le plus de particules représentées.",
+        18,
+        47,
+        7.4,
+        [
+          [
+            18,
+            73,
+            7.1
+          ]
+        ]
+      ],
+      [
+        "intermediaire",
+        "dilution intermédiaire",
+        "Après un premier ajout d’eau, un même volume contient deux fois moins de particules représentées.",
+        50,
+        47,
+        7.4,
+        [
+          [
+            50,
+            73,
+            7.1
+          ]
+        ]
+      ],
+      [
+        "diluee",
+        "solution la plus diluée",
+        "Après deux ajouts d’eau, la concentration représentée vaut un quart de celle du départ.",
+        82,
+        47,
+        7.4,
+        [
+          [
+            82,
+            73,
+            7.1
+          ]
+        ]
+      ]
+    ]
+  }
+]
