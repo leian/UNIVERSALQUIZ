@@ -2,6 +2,16 @@
   "version": 1,
   "quiz": [
     {
+      "id": "francais-les-monstres-dans-les-recits",
+      "titre": "les monstres dans les récits",
+      "matiere": "francais",
+      "classes": [
+        "6e"
+      ],
+      "nb": 32,
+      "ajoute": "2026-12-13"
+    },
+    {
       "id": "francais-le-schema-narratif-et-ses-5-etapes",
       "titre": "le schéma narratif et ses 5 étapes",
       "matiere": "francais",
