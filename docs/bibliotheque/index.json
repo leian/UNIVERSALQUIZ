@@ -2,6 +2,16 @@
   "version": 1,
   "quiz": [
     {
+      "id": "francais-quatre-contes",
+      "titre": "quatre contes",
+      "matiere": "francais",
+      "classes": [
+        "6e"
+      ],
+      "nb": 40,
+      "ajoute": "2026-12-13"
+    },
+    {
       "id": "sciences-realiser-des-melanges",
       "titre": "Réaliser des mélanges",
       "matiere": "sciences",
