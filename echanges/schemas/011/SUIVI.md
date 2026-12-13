@@ -1,6 +1,6 @@
 # SUIVI.md — Lot 011 · 5e
 
-Phase 2 en cours. 52 faits, 4 à faire, 0 raté, 0 retiré. Prochain — 53, recul-glaciaire, paquet 14 sur 14.
+Phase 2 terminée. 56 faits, 0 à faire, 0 raté, 0 retiré. Prochaine étape — validation des images par Yan avant la phase 3.
 
 [Programme du cycle 4, rentrée 2026](https://eduscol.education.gouv.fr/4362/enseigner-au-cycle-4) · [Mathématiques](https://eduscol.education.gouv.fr/5736/ressources-d-accompagnement-du-programme-de-mathematiques-au-cycle-4) · Catalogue v18, 138 entrées consultées, lot 010 inclus.
 
@@ -60,9 +60,9 @@ Phase 2 en cours. 52 faits, 4 à faire, 0 raté, 0 retiré. Prochain — 53, rec
 |50|partage-de-leau|Qui utilise l’eau du réservoir ?|geographie|["5e"]|ressource, irrigation, usages|retenue, ferme, usine, habitations|Suivre les différentes destinations de l’eau|fait|Aucun débit implicite|
 |51|parc-eolien-marin|Transporter l’électricité depuis la mer|geographie|["5e"]|énergie, ressource, réseau|eoliennes, cable, poste, littoral|Suivre le raccordement jusqu’à terre|fait|Coupe simplifiée|
 |52|agriculture-vivriere|Du champ au marché local|geographie|["5e"]|alimentation, agriculture, stockage|recolte, grenier, marche|Repérer les étapes de l’approvisionnement|fait|Exemple de culture céréalière|
-|53|recul-glaciaire|Un glacier à deux dates|geographie|["5e"]|climat, glacier, recul|ancien-front, front-recent, moraine|Comparer deux positions sur des reliefs fixes|à faire|Dates et durée données en question|
-|54|crue-et-adaptation|Habiter une plaine inondable|geographie|["5e"]|aléa, vulnérabilité, prévention|lit-mineur, lit-majeur, maison-surelevee, zone-expansion|Repérer les espaces exposés et les adaptations|à faire|Secteurs distincts|
-|55|chaleur-en-ville|Adapter la ville aux fortes chaleurs|geographie|["5e"]|climat, adaptation, végétalisation|ombrage, toit-vegetal, sol-permeable|Identifier les aménagements d’une cour|à faire|Pas de température déduite|
-|56|protection-du-littoral|Face au recul du trait de côte|geographie|["5e"]|érosion, risque, adaptation|dune, ganivelles, passerelle, recul-bati|Lire les mesures de protection du cordon dunaire|à faire|Ancienne implantation indiquée en question|
+|53|recul-glaciaire|Un glacier à deux dates|geographie|["5e"]|climat, glacier, recul|ancien-front, front-recent, moraine|Comparer deux positions sur des reliefs fixes|fait|Dates et durée données en question|
+|54|crue-et-adaptation|Habiter une plaine inondable|geographie|["5e"]|aléa, vulnérabilité, prévention|lit-mineur, lit-majeur, maison-surelevee, zone-expansion|Repérer les espaces exposés et les adaptations|fait|Secteurs distincts|
+|55|chaleur-en-ville|Adapter la ville aux fortes chaleurs|geographie|["5e"]|climat, adaptation, végétalisation|ombrage, toit-vegetal, sol-permeable|Identifier les aménagements d’une cour|fait|Pas de température déduite|
+|56|protection-du-littoral|Face au recul du trait de côte|geographie|["5e"]|érosion, risque, adaptation|dune, ganivelles, passerelle, recul-bati|Lire les mesures de protection du cordon dunaire|fait|Ancienne implantation indiquée en question|
 
 **Écartés** — Équations et calculs signés écrits, lecture de valeurs chiffrées sans échelle légendée, dates isolées, différences doctrinales de la Réforme et classement des pays par IDH. Ces réponses exigeraient du texte ou des chiffres absents du visuel.

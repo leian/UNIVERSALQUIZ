@@ -2875,5 +2875,216 @@
         8.33
       ]
     ]
+  },
+  {
+    "id": "recul-glaciaire",
+    "titre": "Un glacier à deux dates",
+    "matiere": "geographie",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "climat",
+      "glacier",
+      "recul"
+    ],
+    "source": "recul-glaciaire.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "ancien-front",
+        "ancien front glaciaire",
+        "Sur la vue de gauche, extrémité de la langue de glace qui descendait loin dans la vallée.",
+        26.17,
+        73.63,
+        4.95
+      ],
+      [
+        "front-recent",
+        "front glaciaire récent",
+        "Sur la vue de droite, limite de la glace située plus haut dans la même vallée.",
+        79.56,
+        29.49,
+        2.6
+      ],
+      [
+        "moraine",
+        "moraine frontale",
+        "Bourrelet de débris rocheux laissé dans la vallée par le glacier à une ancienne position de son extrémité.",
+        73.31,
+        80.66,
+        2.99
+      ]
+    ]
+  },
+  {
+    "id": "crue-et-adaptation",
+    "titre": "Habiter une plaine inondable",
+    "matiere": "geographie",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "aléa",
+      "vulnérabilité",
+      "prévention"
+    ],
+    "source": "crue-et-adaptation.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "lit-mineur",
+        "lit mineur",
+        "Chenal où la rivière coule habituellement entre ses berges.",
+        60.94,
+        68.95,
+        7.55
+      ],
+      [
+        "lit-majeur",
+        "lit majeur",
+        "Ensemble des terrains que la rivière peut recouvrir en crue, dont la portion inondée à gauche.",
+        16.93,
+        75.78,
+        8.46
+      ],
+      [
+        "maison-surelevee",
+        "maison surélevée",
+        "Habitation dont le plancher repose sur des piliers pour limiter les dégâts en cas de montée des eaux.",
+        14.84,
+        30.47,
+        7.29
+      ],
+      [
+        "zone-expansion",
+        "zone d’expansion des crues",
+        "Partie du lit majeur laissée libre de constructions, ici la prairie de droite, où l’eau peut s’étaler temporairement.",
+        85.94,
+        46.68,
+        7.42
+      ]
+    ]
+  },
+  {
+    "id": "chaleur-en-ville",
+    "titre": "Adapter la ville aux fortes chaleurs",
+    "matiere": "geographie",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "climat",
+      "adaptation",
+      "végétalisation"
+    ],
+    "source": "chaleur-en-ville.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "ombrage",
+        "ombrage",
+        "Espace sous les branches où le feuillage protège du rayonnement direct du soleil.",
+        35.94,
+        66.8,
+        6.64
+      ],
+      [
+        "toit-vegetal",
+        "toiture végétalisée",
+        "Couverture du bâtiment plantée de végétaux qui retiennent une partie de la pluie.",
+        72.4,
+        16.02,
+        5.08
+      ],
+      [
+        "sol-permeable",
+        "sol perméable",
+        "Revêtement dont les ouvertures permettent à la pluie de s’infiltrer dans la terre.",
+        77.08,
+        80.47,
+        8.46
+      ]
+    ]
+  },
+  {
+    "id": "protection-du-littoral",
+    "titre": "Face au recul du trait de côte",
+    "matiere": "geographie",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "érosion",
+      "risque",
+      "adaptation"
+    ],
+    "source": "protection-du-littoral.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "dune",
+        "dune",
+        "Relief de sable formé par le vent et en partie stabilisé par les racines des plantes.",
+        48.7,
+        37.3,
+        6.77
+      ],
+      [
+        "ganivelles",
+        "ganivelles",
+        "Clôtures de lattes espacées qui ralentissent le vent et favorisent le dépôt de sable.",
+        20.05,
+        74.22,
+        3.78
+      ],
+      [
+        "passerelle",
+        "passerelle",
+        "Chemin en bois surélevé qui permet de traverser le relief sableux sans piétiner la végétation.",
+        60.55,
+        76.37,
+        8.07
+      ],
+      [
+        "recul-bati",
+        "habitations en retrait",
+        "Maisons situées derrière le cordon de sable, à distance du rivage pour limiter leur exposition à l’érosion.",
+        90.23,
+        17.77,
+        2.6,
+        [
+          [
+            77.73,
+            17.77,
+            2.6
+          ]
+        ]
+      ]
+    ]
   }
 ]
