@@ -15,5 +15,9 @@
 - **AUD-073** : sur 363 faits, 62 (17,1 %) produisent une clé SQLQ-012 exploitable. Les 301 autres ont une forme hors du sous-ensemble reconnu. Parmi les 62 faits reconnus, aucune collision et aucun rejet individuel. Cette mesure porte sur l'index SQLQ-012, dont les règles vérifient ensuite séparément le format et le contexte de la question.
 - **AUD-070** : sept cas vérifiés directement dans `ecartsReferentiel` avec le référentiel publié. Pour « Combien de cm dans 1 m ? », 10 et 10 cm déclenchent l'alerte attendue. 10 kg, 10 m, 100 cm et 1 000 mm ne la déclenchent pas. Pour une conversion d'aire demandée en cm², 10 cm ne déclenche pas d'alerte de valeur. L'hypothèse auditée n'est pas reproduite sur ces cas. La couverture des autres formats et unités reste distincte.
 
+## Unités des réponses N (13 décembre 2026)
+
+- **AUD-066** : recette de bout en bout `tests/sqge/recette-aud066.mjs` (vraie chaîne : `sqgeGenerer_` de `build/Code.gs` → `construireQuiz_` → `bonneNombreN` du moteur, bloc NOMBRE-STRICT extrait tel quel). 10 modèles × 40 graines × 20 réponses N = 8 000 questions, 103 920 saisies : unité gardée par le parseur sur 100 % des lignes (cm, cm², mm, m) ; nombre seul, bonne unité, espace des milliers, virgule acceptés ; mauvaise unité, autre grandeur (cm pour cm²), « 12abc », « 12/5 », « 12+3 », « 1 12 », valeur voisine refusés. **0 écart** : le préfixe numérique d'AUD-038 n'existe plus pour les réponses N. Critère levé pour l'activation, qui reste une décision de Yan.
+
 SQGE reste intégré sans activation.
 
