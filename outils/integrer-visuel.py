@@ -34,6 +34,13 @@ def main():
     spec = json.load(open(sys.argv[1], encoding='utf-8')); src = sys.argv[2]
     apercu = sys.argv[sys.argv.index('--apercu') + 1] if '--apercu' in sys.argv else None
     idx = json.load(open(os.path.join(DOC, 'index.json'), encoding='utf-8'))
+    connus = {i['id'] for i in idx['items']}
+    for s in spec:                          # licence des nouveaux schémas : CC BY-NC 4.0 (décision de Yan, 13 déc. 2026)
+        c = s.get('credit') or {}
+        if not c.get('licence') or not c.get('auteur'):
+            sys.exit('%s : crédit absent ou incomplet (licence et auteur obligatoires)' % s['id'])
+        if s['id'] not in connus and c['licence'] == 'CC0' and c['auteur'].startswith('SoccaQuiz') and '--cc0' not in sys.argv:
+            sys.exit('%s : nouveau schéma en CC0 ; les nouveaux schémas SoccaQuiz sont en CC BY-NC 4.0 (forcer avec --cc0)' % s['id'])
     for s in spec:
         im = charger(os.path.join(src, s['source']), s.get('largeur', 1000))
         w0, h0 = im.size
@@ -79,11 +86,11 @@ def main():
         if not c: continue
         f = c.get('fichier') or []          # '' = dessin original ; liste = montage de plusieurs fichiers
         f = [f] if isinstance(f, str) else f
-        src = ', '.join('<a href="%s">fiche Wikimedia Commons%s</a>' % (html.escape(u), ' %d' % (k + 1) if len(f) > 1 else '') for k, u in enumerate(f)) or 'Dessin original'
+        src = ', '.join('<a href="%s">fiche Wikimedia Commons%s</a>' % (html.escape(u), ' %d' % (k + 1) if len(f) > 1 else '') for k, u in enumerate(f)) or 'Création SoccaQuiz'
         lignes.append('<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>' % (html.escape(it['titre']), html.escape(c['auteur']), html.escape(c['licence']), src))
     page = ('<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Crédits des illustrations – SoccaQuiz</title>'
             '<style>body{font:16px/1.5 system-ui,sans-serif;max-width:820px;margin:24px auto;padding:0 14px;color:#222}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #ddd;padding:6px 8px;text-align:left;vertical-align:top}</style>'
-            '<h1>Crédits des illustrations</h1><p>Les images ci-dessous viennent de Wikimedia Commons (domaine public, CC0 ou licence libre) ou sont des dessins originaux de SoccaQuiz (CC0). Elles sont recadrées, redimensionnées et complétées de zones cliquables ; les légendes sont retirées ou masquées pour le quiz.</p>'
+            '<h1>Crédits des illustrations</h1><p>Les images ci-dessous viennent de Wikimedia Commons (domaine public, CC0 ou licence libre, auteur et lien indiqués) ou ont été créées pour SoccaQuiz, en partie avec des outils d’intelligence artificielle. Les créations SoccaQuiz déjà publiées sont en <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.fr">CC0</a> ; les nouvelles sont sous <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.fr">CC BY-NC 4.0</a> (attribution « SoccaQuiz (leian) », pas d’usage commercial). Les images sont recadrées, redimensionnées et complétées de zones cliquables ; les légendes sont retirées ou masquées pour le quiz.</p>'
             '<table><tr><th>Image</th><th>Auteur</th><th>Licence</th><th>Source</th></tr>' + ''.join(lignes) + '</table></html>')
     open(os.path.join(DOC, 'credits.html'), 'w', encoding='utf-8').write(page)
 main()
