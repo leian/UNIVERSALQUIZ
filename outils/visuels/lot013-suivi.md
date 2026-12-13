@@ -1,8 +1,8 @@
-# Lot 013 · Proposition de 3e
+# Lot 013 · Schémas de 3e
 
-Phase 2 terminée. 40 faits, 0 à faire, 0 raté, 0 retiré. Contrôle avant intégration dans A-REPRENDRE.md.
+40 schémas intégrés, 124 zones et 232 points de contact. Les sources avant compression restent accessibles dans [le dépôt initial](https://github.com/leian/UNIVERSALQUIZ/tree/aaa6099d4ab97fdee939d5098e431355719561ec/echanges/schemas/013).
 
-[Cycle 4](https://eduscol.education.gouv.fr/4362/enseigner-au-cycle-4) · [Catalogue v21, 254 entrées](../../../docs/illustrations/index.json) · [Règles](../../README.md). Sélection pour réviser en fin de cycle, incluant des acquis des années précédentes.
+[Cycle 4](https://eduscol.education.gouv.fr/4362/enseigner-au-cycle-4) · [Catalogue v22, 294 entrées](../../docs/illustrations/index.json) · [Règles](../../echanges/README.md). Sélection pour réviser en fin de cycle, incluant des acquis des années précédentes.
 
 Créations SoccaQuiz réalisées avec des outils d’IA, par code ou génération. Aucune image importée ni reprise de fichier tiers. Consigner le procédé et toute référence par ligne lors de la production. Redessiner toute partie de provenance inconnue. Crédit exigé pour chaque nouvelle entrée :
 
