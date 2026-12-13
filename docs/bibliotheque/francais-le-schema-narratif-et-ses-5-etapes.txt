@@ -1,0 +1,45 @@
+# Sujet : le schéma narratif et ses 5 étapes
+# Notions : le schéma narratif organise le récit en 5 étapes pour le rendre clair et captivant ; situation initiale : début de l’histoire où tout est calme (« Il était une fois… ») ; élément perturbateur : élément qui casse le calme et débute l’action ; péripéties : série d’actions et d’aventures que vivent les personnages pour résoudre le problème ; dénouement : moment où le problème est résolu ; situation finale : état final des personnages, différent de la situation initiale ; ordre des 5 étapes
+# Supports : Barbe-Bleue ; Le Petit Poucet ; Cendrillon ; La Belle et la Bête ; La Belle au bois dormant ; histoires inventées (exemples pour reconnaître les étapes)
+T|Le schéma narratif|Les 5 étapes d’un conte|francais|📖|🗝️
+## Les 5 étapes|🪜
+D|la situation initiale|le début de l’histoire, quand tout est calme
+D|l’élément perturbateur|l’événement qui casse le calme et lance l’action
+D|les péripéties|la série d’actions et d’aventures pour résoudre le problème
+D|le dénouement|le moment où le problème est résolu
+D|la situation finale|l’état des personnages à la fin de l’histoire
+S|Combien d’étapes compte le schéma narratif ?|5;cinq|Situation initiale, élément perturbateur, péripéties, dénouement et situation finale.
+Q|À quoi sert le schéma narratif ?|À organiser le récit pour le rendre clair|À décrire le physique des personnages|À donner la morale de l’histoire|exp=Il organise le récit en 5 étapes pour le rendre clair et captivant.
+O|Remets les étapes du schéma narratif dans l’ordre.|La situation initiale|L’élément perturbateur|Les péripéties|Le dénouement|La situation finale|exp=
+V|« Il était une fois… » annonce souvent la situation initiale.|V|C’est la formule qui ouvre beaucoup de contes, quand tout est encore calme.
+V|La situation finale est toujours la même que la situation initiale.|F|Elle est différente : les personnages ont vécu l’histoire et leur vie a changé.
+## Barbe-Bleue : les étapes|🔑
+A|Relie chaque moment de Barbe-Bleue à son étape.|Barbe-Bleue a une épouse, ils sont heureux=situation initiale|Il part en lui confiant ses clés=élément perturbateur|Les frères arrivent et le tuent=dénouement|Elle hérite et épouse un gentil homme=situation finale
+Q|Pourquoi le départ de Barbe-Bleue est-il l’élément perturbateur ?|Il interdit une pièce et casse le calme|Il termine l’histoire de façon heureuse|Il présente les personnages au début|exp=En confiant ses clés et en interdisant une pièce secrète, il lance l’action.
+G|Quand les frères tuent Barbe-Bleue, le problème est résolu : c’est le [dénouement].|Le dénouement est le moment où le problème est résolu.|indice=Cette étape vient juste avant la situation finale.
+## Barbe-Bleue : les péripéties|🩸
+O|Remets les péripéties de Barbe-Bleue dans l’ordre.|L’épouse ouvre le cabinet interdit|Elle essaie de laver la clé, sans y arriver|Barbe-Bleue menace de la tuer|Elle attend l’arrivée de ses frères|exp=Ces actions s’enchaînent avant que le problème soit résolu.
+V|Quand l’épouse appelle sa sœur à l’aide, le problème est déjà résolu.|F|C’est une péripétie : elle est encore en danger.
+V|Quand l’épouse ouvre le cabinet interdit, on est dans les péripéties.|V|Elle désobéit, et les aventures s’enchaînent.
+S|L’épouse découvre les épouses précédentes de Barbe-Bleue. Les actions qui s’enchaînent ainsi s’appellent les…|péripéties;les péripéties|Les péripéties sont la série d’actions et d’aventures des personnages.|indice=Elles se trouvent entre l’élément perturbateur et le dénouement.
+## Dans d’autres contes|🏰
+Q|Cendrillon : le fils du roi donne un bal. Quelle étape est-ce ?|L’élément perturbateur|La situation initiale|Le dénouement|exp=Le bal casse la vie habituelle de Cendrillon et lance l’action.
+Q|Cendrillon va au bal grâce à sa marraine, puis perd sa pantoufle. Quelle étape est-ce ?|Les péripéties|La situation finale|La situation initiale|exp=Ce sont des actions et des aventures qui s’enchaînent.
+S|La pantoufle de verre va à Cendrillon : le prince l’a retrouvée. Quelle étape est-ce ?|dénouement;le dénouement|Le problème est résolu : c’est le dénouement.
+Q|Le Petit Poucet : ses parents décident de perdre leurs enfants dans la forêt. Quelle étape est-ce ?|L’élément perturbateur|Les péripéties|La situation finale|exp=Cette décision casse le calme et lance l’action.
+V|La Belle et la Bête : quand le père cueille une rose chez la Bête, l’action commence.|V|C’est l’élément perturbateur : la Bête se fâche et tout change.
+Q|La Belle accepte d’épouser la Bête, qui redevient un prince. Quelle étape est-ce ?|Le dénouement|L’élément perturbateur|La situation initiale|exp=Le mauvais sort est rompu : le problème est résolu.
+V|La Belle au bois dormant : la vieille fée qui jette un sort à la princesse fait partie du dénouement.|F|Ce sort casse le calme et lance l’action : c’est l’élément perturbateur.
+C|Début ou fin de l’histoire ? Range chaque phrase.|Situation initiale: Un bûcheron pauvre a sept garçons;Un riche marchand a trois fils et trois filles;Une jeune fille vit avec sa belle-mère et ses demi-sœurs|Situation finale: Cendrillon épouse le prince;La Belle épouse le prince;La famille du Petit Poucet vit à son aise
+## Une histoire inventée|🐇
+Q|« Il était une fois un roi et une reine qui vivaient heureux. » Que va-t-il sans doute arriver ensuite ?|Un élément perturbateur va casser le calme|Le dénouement va résoudre le problème|La situation finale va être décrite|exp=Après la situation initiale vient l’élément perturbateur.|indice=Pense à l’ordre des 5 étapes.
+Q|« Un matin, un dragon enlève la princesse. » Quelle étape est-ce ?|L’élément perturbateur|La situation finale|Le dénouement|exp=L’enlèvement casse le calme et lance l’action.
+G|« Le chevalier traverse la forêt, combat un loup puis franchit la rivière. » Ces aventures sont des [péripéties].|Le chevalier vit une série d’actions pour résoudre le problème.
+Q|« Depuis ce jour, le village vit en paix et le chevalier est devenu roi. » Quelle étape est-ce ?|La situation finale|L’élément perturbateur|Les péripéties|exp=C’est l’état des personnages à la fin, différent du début.
+O|Remets cette histoire dans l’ordre.|Un petit lapin vit tranquille dans son terrier|Un renard s’installe devant son terrier|Le lapin demande de l’aide à ses amis|Ses amis chassent le renard|Le lapin vit de nouveau en paix|exp=Situation initiale, élément perturbateur, péripéties, dénouement, situation finale.
+M|Le schéma narratif organise un récit en 5 étapes.
+M|Situation initiale : le début, tout est calme (« Il était une fois… »).
+M|Élément perturbateur : il casse le calme et lance l’action.
+M|Péripéties : les actions et aventures pour résoudre le problème.
+M|Dénouement : le problème est résolu.
+M|Situation finale : l’état des personnages à la fin, différent du début.
