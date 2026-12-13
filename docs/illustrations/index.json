@@ -1,5 +1,5 @@
 {
- "v": 20,
+ "v": 21,
  "items": [
   {
    "id": "cellule-animale",
@@ -6583,9 +6583,9 @@
      "antennes",
      "antennes",
      "Appendices sensoriels articulés portés par la tête des insectes.",
-     30.0,
-     60.0,
-     3.0
+     29.5,
+     56.5,
+     3.3
     ],
     [
      "coquille",
