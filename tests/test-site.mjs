@@ -314,6 +314,11 @@ try {
     await fp.locator('#onglets').waitFor({ timeout: 15000 }).catch(() => {});
     const cleGardee = await pp.evaluate(() => Object.keys(localStorage).some(k => /^sq-cle:/.test(k)));
     ok(await fp.locator('#onglets').isVisible() && cleGardee && !/i=/.test(await pp.evaluate(() => location.hash)), 'espace parent hors de Google : le lien d\'invitation ouvre le tableau de bord, la clé est gardée, le code disparaît de l\'adresse');
+    // 13 déc. 2026 : « SQIllustrations is not defined » sur « Mettre à jour » de la bibliothèque. Une coquille publiée
+    // avant illustrations.js retire la balise qu'elle ne connaît pas : le programme insère lui-même ce fichier.
+    ok(await fp.locator('body').evaluate(() => typeof SQIllustrations === 'object' && typeof SQIllustrations.resoudre === 'function'), 'espace parent hors de Google : SQIllustrations défini dans le tableau de bord (« Mettre à jour », « Ajouter à mon site »)');
+    const ancienne = (await ev(`const h = communInconnus_(lib_(PAGES["tableau-de-bord"], true)); const a = communInconnus_(lib_(PAGES.ajouter, true)); const n = communInconnus_(lib_(PAGES["tableau-de-bord"], true), Object.keys(COMMUN)); h.includes("racine.SQIllustrations") && !/src=["']commun\\/illustrations/.test(h) && a.includes("racine.SQIllustrations") && /src=["']commun\\/illustrations\\.js/.test(n) && !n.includes("racine.SQIllustrations")`)).r;
+    ok(ancienne === true, 'espace parent hors de Google : une coquille publiée avant illustrations.js reçoit le fichier dans la page (tableau de bord et Ajouter) ; une coquille à jour le charge elle-même — ' + ancienne);
     await fp.locator('#o-reglages').click();
     await fp.locator('#parents [data-retirer-appareil]').waitFor({ timeout: 10000 }).catch(() => {});
     ok(/cet appareil/.test(await fp.locator('#parents').innerText()) && await fp.locator('#parents [data-inviter="parent"]').count() === 1, 'espace parent hors de Google : Réglages → cet appareil dans la liste, « Inviter l\'autre parent »');
