@@ -1276,6 +1276,11 @@ try {
     poser({ type: 'trous', q: 'Complète.', texte: 'Il [a] faim et [était] très fatigué.' });
     const w = [...document.querySelectorAll('.ex-trou')].map(i => i.style.width);
     r.largeurs = w.length === 2 && w[0] === w[1];
+    // mauvaise réponse : la phrase reste en style normal, seuls les mots attendus sont mis en évidence
+    document.querySelectorAll('.ex-trou').forEach(i => { i.value = 'jj'; }); document.querySelector('.ex-valider').click();
+    const ph = document.querySelector('.explanation .phrase-attendue'), mk = ph ? [...ph.querySelectorAll('mark.mot-attendu')] : [];
+    r.motsAttendus = !!ph && !ph.closest('strong') && mk.map(m => m.textContent).join('|') === 'a|était' && getComputedStyle(ph).fontWeight === '400'
+      && +getComputedStyle(mk[0]).fontWeight >= 700 && getComputedStyle(mk[0]).textDecorationLine.includes('underline') && /Il a faim et était très fatigué\./.test(ph.textContent);
     poser({ type: 'nombre', q: 'Température ?', a: '-5', tol: 0 });
     r.moins = document.getElementById('ans-input').getAttribute('inputmode') === 'text';
     return r;
@@ -1283,6 +1288,7 @@ try {
   ok(meca.attentePaires === 'Encore 2 paires à former' && meca.droiteDabord, 'paires : Valider grisé dit ce qui manque, on peut commencer par la colonne de droite');
   ok(meca.clignote && meca.repris, 'classer : toucher une case sans mot choisi fait clignoter la consigne ; un mot rangé se reprend en main d\'un toucher');
   ok(meca.largeurs, 'texte à trous : même largeur pour tous les trous (pas d\'indice sur la longueur)');
+  ok(meca.motsAttendus, 'texte à trous raté : phrase en style normal, mots attendus surlignés, soulignés et en gras (un par trou, réponse de référence)');
   ok(meca.moins, 'nombre négatif : clavier texte (le pavé décimal de l\'iPhone n\'a pas de signe moins)');
   // schéma muet, définitions à placer, glisser-déposer
   const SVG_T = '<svg viewBox="0 0 300 120"><rect id="a" x="10" y="10" width="60" height="60" fill="#ddd"/><rect id="b" x="120" y="10" width="60" height="60" fill="#ddd"/><rect id="c" x="230" y="10" width="60" height="60" fill="#ddd"/></svg>';

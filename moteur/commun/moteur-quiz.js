@@ -1724,7 +1724,7 @@
         if (suivant && suivant !== document.activeElement) return suivant.focus();
         actionExercice('trous');
       },
-      attendu: q => trousDe(q).map(p => p.txt != null ? esc(p.txt) : `<b>${esc(p.rep[0])}</b>`).join('')
+      attendu: q => trousDe(q).map(p => p.txt != null ? esc(p.txt) : `<mark class="mot-attendu">${esc(p.rep[0])}</mark>`).join('')
     },
     // O : remettre dans l'ordre — O|consigne|élément 1|élément 2|élément 3 (écrits dans le bon ordre)
     ordre: {
@@ -2141,7 +2141,9 @@
       const att = String(attendu(q)).replace(/\s+$/, ''), fin = /[.!?…»]$/.test(att.replace(/<[^>]*>/g, '')) ? '' : '.';
       const accents = !ok && answers[cur] && answers[cur].note === 'accents';
       const frappe = ok && answers[cur] && answers[cur].note === 'coquille';
-      const intro = frappe ? `${ton().ok} Petite faute de frappe : ça s'écrit <strong>${att}</strong>${fin}` : ok ? ton().ok : accents ? `⚠️ Attention à l'orthographe (accents, apostrophes, traits d'union) : la bonne réponse s'écrit <strong>${att}</strong>${fin}` : `${ton().ko} <strong>${att}</strong>${fin}`;
+      // phrase à trous : la phrase reste en style normal, seuls les mots attendus sont surlignés, soulignés et en gras
+      const fort = /class="mot-attendu"/.test(att) ? `<span class="phrase-attendue">${att}${fin}</span>` : `<strong>${att}</strong>${fin}`;
+      const intro = frappe ? `${ton().ok} Petite faute de frappe : ça s'écrit ${fort}` : ok ? ton().ok : accents ? `⚠️ Attention à l'orthographe (accents, apostrophes, traits d'union) : la bonne réponse s'écrit ${fort}` : `${ton().ko} ${fort}`;
       // mauvais choix qui a sa propre explication (« faux~pourquoi ») : elle passe avant l'explication générale
       const pq = !ok && q.pq && typeof selected === 'string' && Object.prototype.hasOwnProperty.call(q.pq, selected) ? H(q.pq[selected]) : '';
       const exp = [pq, H(q.exp || q.e || '')].filter(Boolean).join('<br>');
