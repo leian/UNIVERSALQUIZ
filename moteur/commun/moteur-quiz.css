@@ -235,6 +235,9 @@
 .ex-texte { font-size: 18px; line-height: 2.1; margin: 10px 0; }
 .ex-trou { box-sizing: content-box; display: inline-block; max-width: 60%; font: inherit; font-size: 17px; border: none; border-bottom: 2px solid var(--main); background: var(--main-bg); border-radius: 6px 6px 0 0; padding: 2px 6px; margin: 0 3px; text-align: center; min-width: 3em; }
 .ex-trou:focus { outline: 2px solid var(--main-border); }
+.phrase-attendue { font-weight: 400; }
+.mot-attendu { background: #fde68a; color: #1c1917; font-weight: 800; padding: 0 3px; border-radius: 4px; text-decoration: underline 3px #b45309; text-underline-offset: 3px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+@media (forced-colors: active) { .mot-attendu { background: Mark; color: MarkText; } }
 .ex-mot { display: inline-block; padding: 0 8px; border-radius: 8px; font-weight: 700; margin: 0 2px; }
 .ex-mot.ok, .ex-puce.ok, .ex-motbtn.ok { background: #f0fdf4; color: #14532d; border-color: #16a34a; }
 .ex-mot.ko, .ex-puce.ko, .ex-motbtn.ko { background: #fef2f2; color: #7f1d1d; border-color: #dc2626; }
