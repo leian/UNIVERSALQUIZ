@@ -1,0 +1,32 @@
+T|Anglais · À la maison et à l’école|Retrouve les mots sur les images.|anglais|🌍|⭐
+## Le corps|🌍
+F|img0|bibli:en-body
+E|Place les mots en anglais sur le dessin.|head=head|shoulder=shoulder|hand=hand|knee=knee|foot=foot|head — la tête · shoulder — l’épaule · hand — la main · knee — le genou · foot — le pied|sch=img0
+## Le visage|🌍
+F|img1|bibli:en-face
+E|Place les mots en anglais sur le dessin.|hair=hair|eye=eye|ear=ear|nose=nose|mouth=mouth|hair — les cheveux · eye — un œil · ear — une oreille · nose — le nez · mouth — la bouche|sch=img1
+## Les pièces de la maison|🌍
+F|img2|bibli:en-home
+E|Place les mots en anglais sur le dessin.|bedroom=bedroom|kitchen=kitchen|bathroom=bathroom|living-room=living room|bedroom — la chambre · kitchen — la cuisine · bathroom — la salle de bains · living room — le salon|sch=img2
+## La chambre|🌍
+F|img3|bibli:en-bedroom
+E|Place les mots en anglais sur le dessin.|bed=bed|desk=desk|wardrobe=wardrobe|lamp=lamp|chair=chair|bed — un lit · desk — un bureau · wardrobe — une armoire · lamp — une lampe · chair — une chaise|sch=img3
+## La classe|🌍
+F|img4|bibli:en-classroom
+E|Place les mots en anglais sur le dessin.|board=board|window=window|desk=desk|chair=chair|board — le tableau · window — la fenêtre · desk — le pupitre · chair — la chaise|sch=img4
+## La trousse|🌍
+F|img5|bibli:en-pencil-case
+E|Place les mots en anglais sur le dessin.|pencil=pencil|ruler=ruler|rubber=rubber|pencil — un crayon · ruler — une règle · rubber — une gomme|sch=img5
+## La famille|🌍
+F|img6|bibli:en-family
+E|Place les mots en anglais sur le dessin.|mother=mother|father=father|daughter=daughter|son=son|mother — la mère · father — le père · daughter — la fille · son — le fils|sch=img6
+## Les vêtements|🌍
+F|img7|bibli:en-clothes
+E|Place les mots en anglais sur le dessin.|t-shirt=T-shirt|trousers=trousers|shoes=shoes|T-shirt — un tee-shirt · trousers — un pantalon · shoes — des chaussures|sch=img7
+## Au marché|🌍
+F|img8|bibli:en-food
+E|Place les mots en anglais sur le dessin.|apple=apple|bread=bread|cheese=cheese|apple — une pomme · bread — du pain · cheese — du fromage|sch=img8
+## Le petit-déjeuner|🌍
+F|img9|bibli:en-breakfast
+E|Place les mots en anglais sur le dessin.|milk=milk|egg=egg|toast=toast|milk — du lait · egg — un œuf · toast — du pain grillé|sch=img9
+FIN

@@ -1,0 +1,32 @@
+T|Allemand · À la maison et à l’école|Retrouve les mots sur les images.|autre|🌍|⭐
+## Le corps|🌍
+F|img0|bibli:en-body
+E|Place les mots en allemand sur le dessin.|head=Kopf|shoulder=Schulter|hand=Hand|knee=Knie|foot=Fuß|Kopf — la tête · Schulter — l’épaule · Hand — la main · Knie — le genou · Fuß — le pied|sch=img0
+## Le visage|🌍
+F|img1|bibli:en-face
+E|Place les mots en allemand sur le dessin.|hair=Haare|eye=Auge|ear=Ohr|nose=Nase|mouth=Mund|Haare — les cheveux · Auge — un œil · Ohr — une oreille · Nase — le nez · Mund — la bouche|sch=img1
+## Les pièces de la maison|🌍
+F|img2|bibli:en-home
+E|Place les mots en allemand sur le dessin.|bedroom=Schlafzimmer|kitchen=Küche|bathroom=Badezimmer|living-room=Wohnzimmer|Schlafzimmer — la chambre · Küche — la cuisine · Badezimmer — la salle de bains · Wohnzimmer — le salon|sch=img2
+## La chambre|🌍
+F|img3|bibli:en-bedroom
+E|Place les mots en allemand sur le dessin.|bed=Bett|desk=Schreibtisch|wardrobe=Kleiderschrank|lamp=Lampe|chair=Stuhl|Bett — un lit · Schreibtisch — un bureau · Kleiderschrank — une armoire · Lampe — une lampe · Stuhl — une chaise|sch=img3
+## La classe|🌍
+F|img4|bibli:en-classroom
+E|Place les mots en allemand sur le dessin.|board=Tafel|window=Fenster|desk=Schultisch|chair=Stuhl|Tafel — le tableau · Fenster — la fenêtre · Schultisch — le pupitre · Stuhl — la chaise|sch=img4
+## La trousse|🌍
+F|img5|bibli:en-pencil-case
+E|Place les mots en allemand sur le dessin.|pencil=Bleistift|ruler=Lineal|rubber=Radiergummi|Bleistift — un crayon · Lineal — une règle · Radiergummi — une gomme|sch=img5
+## La famille|🌍
+F|img6|bibli:en-family
+E|Place les mots en allemand sur le dessin.|mother=Mutter|father=Vater|daughter=Tochter|son=Sohn|Mutter — la mère · Vater — le père · Tochter — la fille · Sohn — le fils|sch=img6
+## Les vêtements|🌍
+F|img7|bibli:en-clothes
+E|Place les mots en allemand sur le dessin.|t-shirt=T-Shirt|trousers=Hose|shoes=Schuhe|T-Shirt — un tee-shirt · Hose — un pantalon · Schuhe — des chaussures|sch=img7
+## Au marché|🌍
+F|img8|bibli:en-food
+E|Place les mots en allemand sur le dessin.|apple=Apfel|bread=Brot|cheese=Käse|Apfel — une pomme · Brot — du pain · Käse — du fromage|sch=img8
+## Le petit-déjeuner|🌍
+F|img9|bibli:en-breakfast
+E|Place les mots en allemand sur le dessin.|milk=Milch|egg=Ei|toast=Toastbrot|Milch — du lait · Ei — un œuf · Toastbrot — du pain grillé|sch=img9
+FIN

@@ -1,0 +1,32 @@
+T|Allemand · Le monde autour de nous|Retrouve les mots sur les images.|autre|🌍|⭐
+## Les animaux|🌍
+F|img0|bibli:en-wildlife
+E|Place les mots en allemand sur le dessin.|fish=Fisch|bird=Vogel|butterfly=Schmetterling|Fisch — un poisson · Vogel — un oiseau · Schmetterling — un papillon|sch=img0
+## Les fruits|🌍
+F|img1|bibli:en-fruit
+E|Place les mots en allemand sur le dessin.|orange=Orange|banana=Banane|watermelon=Wassermelone|Orange — une orange · Banane — une banane · Wassermelone — une pastèque|sch=img1
+## Les légumes|🌍
+F|img2|bibli:en-vegetables
+E|Place les mots en allemand sur le dessin.|carrot=Karotte|tomato=Tomate|cucumber=Gurke|Karotte — une carotte · Tomate — une tomate · Gurke — un concombre|sch=img2
+## Les couleurs|🌍
+F|img3|bibli:en-colours
+E|Place les mots en allemand sur le dessin.|red=rot|blue=blau|yellow=gelb|rot — rouge · blau — bleu · gelb — jaune|sch=img3
+## Les formes|🌍
+F|img4|bibli:en-shapes
+E|Place les mots en allemand sur le dessin.|circle=Kreis|square=Quadrat|triangle=Dreieck|Kreis — un cercle · Quadrat — un carré · Dreieck — un triangle|sch=img4
+## À table|🌍
+F|img5|bibli:en-table
+E|Place les mots en allemand sur le dessin.|fork=Gabel|plate=Teller|spoon=Löffel|Gabel — une fourchette · Teller — une assiette · Löffel — une cuillère|sch=img5
+## La nature|🌍
+F|img6|bibli:en-nature
+E|Place les mots en allemand sur le dessin.|mountain=Berg|tree=Baum|river=Fluss|Berg — une montagne · Baum — un arbre · Fluss — une rivière|sch=img6
+## Les moments de la journée|🌍
+F|img7|bibli:en-day
+E|Place les mots en allemand sur le dessin.|sunrise=Sonnenaufgang|noon=Mittag|night=Nacht|Sonnenaufgang — le lever du soleil · Mittag — midi · Nacht — la nuit|sch=img7
+## L’heure|🌍
+F|img8|bibli:en-time
+E|Place les mots en allemand sur le dessin.|three-oclock=drei Uhr|six-oclock=sechs Uhr|nine-oclock=neun Uhr|drei Uhr — trois heures · sechs Uhr — six heures · neun Uhr — neuf heures|sch=img8
+## Les directions|🌍
+F|img9|bibli:en-directions
+E|Place les mots en allemand sur le dessin.|left=nach links|straight-ahead=geradeaus|right=nach rechts|nach links — à gauche · geradeaus — tout droit · nach rechts — à droite|sch=img9
+FIN

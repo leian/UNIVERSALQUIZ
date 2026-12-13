@@ -1,0 +1,2882 @@
+[
+  {
+    "id": "planetes-soleil",
+    "titre": "Les familles du Système solaire",
+    "matiere": "sciences",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "Les familles du Système solaire",
+      "Soleil",
+      "planètes rocheuses",
+      "ceinture d’astéroïdes",
+      "planètes géantes"
+    ],
+    "source": "planetes-soleil.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "soleil",
+        "Soleil",
+        "Étoile autour de laquelle gravitent les huit planètes. Les tailles et distances sont schématiques.",
+        9.4,
+        50.0,
+        6
+      ],
+      [
+        "planetes-rocheuses",
+        "planètes rocheuses",
+        "Mercure, Vénus, la Terre et Mars possèdent une surface solide.",
+        32.9,
+        50.0,
+        9,
+        [
+          [
+            43.3,
+            50,
+            2.4
+          ],
+          [
+            22.8,
+            50,
+            2
+          ]
+        ]
+      ],
+      [
+        "ceinture-dasteroides",
+        "ceinture d’astéroïdes",
+        "Cette région riche en petits corps se situe entre Mars et Jupiter.",
+        48.4,
+        40.43,
+        4
+      ],
+      [
+        "planetes-geantes",
+        "planètes géantes",
+        "Jupiter, Saturne, Uranus et Neptune sont les quatre planètes externes.",
+        67.4,
+        50.0,
+        10,
+        [
+          [
+            88,
+            50,
+            6
+          ],
+          [
+            95.7,
+            50,
+            3
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "saisons-terre",
+    "titre": "La Terre au fil des saisons",
+    "matiere": "sciences",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "La Terre au fil des saisons",
+      "axe incliné",
+      "orbite",
+      "rayons solaires"
+    ],
+    "source": "saisons-terre.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "axe-incline",
+        "axe incliné",
+        "Son orientation reste presque constante pendant la révolution terrestre.",
+        19.6,
+        33.14,
+        4,
+        [
+          [
+            90.8,
+            33.1,
+            4
+          ]
+        ]
+      ],
+      [
+        "orbite",
+        "orbite",
+        "La Terre parcourt ce trajet en une année.",
+        49.6,
+        23.57,
+        6
+      ],
+      [
+        "rayons-solaires",
+        "rayons solaires",
+        "Selon la saison, ils frappent le sol plus ou moins obliquement.",
+        68.3,
+        43.71,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "eclipse-soleil",
+    "titre": "Éclipse de Soleil",
+    "matiere": "sciences",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "Éclipse de Soleil",
+      "Soleil",
+      "Lune",
+      "ombre lunaire",
+      "Terre"
+    ],
+    "source": "eclipse-soleil.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "soleil",
+        "Soleil",
+        "Les distances et les diamètres ne sont pas à l’échelle. Le Soleil éclaire les deux astres.",
+        9.7,
+        50.0,
+        6
+      ],
+      [
+        "lune",
+        "Lune",
+        "Elle se place entre le Soleil et la Terre.",
+        45.7,
+        50.0,
+        6
+      ],
+      [
+        "ombre-lunaire",
+        "ombre lunaire",
+        "La Lune intercepte les rayons solaires.",
+        65.0,
+        50.0,
+        4
+      ],
+      [
+        "terre",
+        "Terre",
+        "Une petite zone de sa surface se trouve dans l’ombre.",
+        87.3,
+        50.0,
+        4
+      ]
+    ]
+  },
+  {
+    "id": "eclipse-lune",
+    "titre": "Éclipse de Lune",
+    "matiere": "sciences",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "Éclipse de Lune",
+      "Soleil",
+      "Terre",
+      "ombre terrestre",
+      "Lune"
+    ],
+    "source": "eclipse-lune.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "soleil",
+        "Soleil",
+        "Les distances et les diamètres ne sont pas à l’échelle. Le Soleil éclaire les deux astres.",
+        9.7,
+        50.0,
+        6
+      ],
+      [
+        "terre",
+        "Terre",
+        "Elle se place entre le Soleil et la Lune.",
+        45.7,
+        50.0,
+        6
+      ],
+      [
+        "ombre-terrestre",
+        "ombre terrestre",
+        "Cette région ne reçoit pas directement la lumière solaire.",
+        65.0,
+        50.0,
+        4
+      ],
+      [
+        "lune",
+        "Lune",
+        "Elle traverse l’ombre de la Terre.",
+        83.1,
+        50.0,
+        4
+      ]
+    ]
+  },
+  {
+    "id": "terre-interieur",
+    "titre": "Coupe simplifiée de la Terre",
+    "matiere": "sciences",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "Coupe simplifiée de la Terre",
+      "croûte",
+      "manteau",
+      "noyau externe",
+      "noyau interne"
+    ],
+    "source": "terre-interieur.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "croute",
+        "croûte",
+        "Fine enveloppe rocheuse externe, épaissie ici pour la rendre visible.",
+        50.0,
+        10.29,
+        3
+      ],
+      [
+        "manteau",
+        "manteau",
+        "Épaisse couche de roches principalement solides.",
+        29.6,
+        50.0,
+        6
+      ],
+      [
+        "noyau-externe",
+        "noyau externe",
+        "Couche métallique liquide.",
+        60.8,
+        50.0,
+        4
+      ],
+      [
+        "noyau-interne",
+        "noyau interne",
+        "Partie métallique solide au centre de la Terre.",
+        50.0,
+        50.0,
+        5
+      ]
+    ]
+  },
+  {
+    "id": "fossilisation-poisson",
+    "titre": "Les étapes de la fossilisation",
+    "matiere": "sciences",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "Les étapes de la fossilisation",
+      "organisme mort",
+      "sédiments",
+      "fossile dégagé"
+    ],
+    "source": "fossilisation-poisson.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "organisme-mort",
+        "organisme mort",
+        "Le poisson tombe au fond de l’eau.",
+        17.0,
+        57.0,
+        6
+      ],
+      [
+        "sediments",
+        "sédiments",
+        "Des dépôts successifs recouvrent les restes.",
+        50.0,
+        51.71,
+        6
+      ],
+      [
+        "fossile-degage",
+        "fossile dégagé",
+        "L’érosion rend visibles les traces conservées dans la roche.",
+        83.0,
+        58.57,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "groupes-emboites",
+    "titre": "Lire une classification emboîtée",
+    "matiere": "sciences",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "Lire une classification emboîtée",
+      "vertébrés",
+      "tétrapodes",
+      "oiseaux"
+    ],
+    "source": "groupes-emboites.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "vertebres",
+        "vertébrés",
+        "Le groupe extérieur réunit ces trois animaux qui ont une colonne vertébrale.",
+        18.4,
+        22.86,
+        6,
+        [
+          [
+            18.6,
+            51,
+            6
+          ]
+        ]
+      ],
+      [
+        "tetrapodes",
+        "tétrapodes",
+        "La tortue et l’oiseau ont quatre membres, dont deux ailes chez l’oiseau.",
+        42.8,
+        31.0,
+        6,
+        [
+          [
+            42,
+            50,
+            6
+          ]
+        ]
+      ],
+      [
+        "oiseaux",
+        "oiseaux",
+        "Les plumes distinguent ici l’oiseau des deux autres animaux.",
+        67.7,
+        51.29,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "reseau-trophique",
+    "titre": "Un réseau alimentaire simplifié",
+    "matiere": "sciences",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "Un réseau alimentaire simplifié",
+      "producteur",
+      "lapin",
+      "chenille",
+      "grand-duc"
+    ],
+    "source": "reseau-trophique.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "producteur",
+        "producteur",
+        "La plante produit de la matière organique à la lumière.",
+        12.8,
+        46.14,
+        6
+      ],
+      [
+        "lapin",
+        "lapin",
+        "Il mange des végétaux et peut être mangé par le grand-duc.",
+        52.0,
+        21.43,
+        6
+      ],
+      [
+        "chenille",
+        "chenille",
+        "Cette larve consomme des feuilles.",
+        50.1,
+        74.29,
+        6
+      ],
+      [
+        "grand-duc",
+        "grand-duc",
+        "Ce rapace peut manger de petits mammifères et des insectes.",
+        87.2,
+        50.0,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "mare-ecosysteme",
+    "titre": "Les composantes d’une mare",
+    "matiere": "sciences",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "Les composantes d’une mare",
+      "eau",
+      "plantes aquatiques",
+      "poisson",
+      "vase"
+    ],
+    "source": "mare-ecosysteme.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "eau",
+        "eau",
+        "Milieu de vie du poisson et de nombreux autres êtres vivants.",
+        45.1,
+        49.57,
+        6
+      ],
+      [
+        "plantes-aquatiques",
+        "plantes aquatiques",
+        "Elles utilisent la lumière pour produire leur matière organique.",
+        24.7,
+        57.14,
+        6
+      ],
+      [
+        "poisson",
+        "poisson",
+        "Il prélève le dioxygène dissous avec ses branchies.",
+        59.3,
+        62.86,
+        6
+      ],
+      [
+        "vase",
+        "vase",
+        "Ce dépôt du fond contient des débris organiques.",
+        53.4,
+        94.57,
+        3.5
+      ]
+    ]
+  },
+  {
+    "id": "floraison-fruits",
+    "titre": "Du jeune plant aux fruits",
+    "matiere": "sciences",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "Du jeune plant aux fruits",
+      "jeune plant",
+      "fleur",
+      "fruit"
+    ],
+    "source": "floraison-fruits.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "jeune-plant",
+        "jeune plant",
+        "Les premières feuilles se développent.",
+        17.0,
+        63.86,
+        6
+      ],
+      [
+        "fleur",
+        "fleur",
+        "Elle contient les organes reproducteurs.",
+        50.0,
+        30.0,
+        6
+      ],
+      [
+        "fruit",
+        "fruit",
+        "Il se forme à partir de l’ovaire et peut contenir des graines.",
+        83.0,
+        33.71,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "transport-pollen",
+    "titre": "La pollinisation par un insecte",
+    "matiere": "sciences",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "La pollinisation par un insecte",
+      "fleur de départ",
+      "insecte pollinisateur",
+      "pollen",
+      "fleur visitée"
+    ],
+    "source": "transport-pollen.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "fleur-de-depart",
+        "fleur de départ",
+        "Ses étamines libèrent les grains de pollen.",
+        19.0,
+        60.57,
+        11
+      ],
+      [
+        "insecte-pollinisateur",
+        "insecte pollinisateur",
+        "Il transporte des grains en visitant les fleurs.",
+        50.0,
+        32.86,
+        6
+      ],
+      [
+        "pollen",
+        "pollen",
+        "Ces grains se fixent au corps de l’insecte.",
+        49.0,
+        45.86,
+        3
+      ],
+      [
+        "fleur-visitee",
+        "fleur visitée",
+        "Du pollen peut être déposé sur le stigmate.",
+        81.6,
+        60.29,
+        11
+      ]
+    ]
+  },
+  {
+    "id": "voyage-graines",
+    "titre": "La dispersion des fruits et graines",
+    "matiere": "sciences",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "La dispersion des fruits et graines",
+      "vent",
+      "eau",
+      "pelage"
+    ],
+    "source": "voyage-graines.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "vent",
+        "vent",
+        "Une aigrette facilite le transport dans l’air.",
+        17.0,
+        49.29,
+        10
+      ],
+      [
+        "eau",
+        "eau",
+        "La noix de coco peut flotter et dériver.",
+        50.0,
+        49.29,
+        10
+      ],
+      [
+        "pelage",
+        "pelage",
+        "Les crochets du fruit se fixent aux poils des animaux.",
+        83.0,
+        49.29,
+        10
+      ]
+    ]
+  },
+  {
+    "id": "metamorphose-papillon",
+    "titre": "La métamorphose du papillon",
+    "matiere": "sciences",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "La métamorphose du papillon",
+      "œufs",
+      "chenille",
+      "chrysalide",
+      "papillon adulte"
+    ],
+    "source": "metamorphose-papillon.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "oeufs",
+        "œufs",
+        "Ils sont pondus sur une plante.",
+        12.5,
+        49.43,
+        6
+      ],
+      [
+        "chenille",
+        "chenille",
+        "La larve se nourrit et grandit.",
+        35.4,
+        50.0,
+        6
+      ],
+      [
+        "chrysalide",
+        "chrysalide",
+        "La transformation se poursuit dans cette enveloppe.",
+        60.4,
+        45.71,
+        6
+      ],
+      [
+        "papillon-adulte",
+        "papillon adulte",
+        "Il peut se reproduire.",
+        86.1,
+        50.0,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "lait-yaourt",
+    "titre": "Du lait au yaourt",
+    "matiere": "sciences",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "Du lait au yaourt",
+      "lait",
+      "ferments lactiques",
+      "yaourt"
+    ],
+    "source": "lait-yaourt.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "lait",
+        "lait",
+        "Il contient notamment du lactose.",
+        17.0,
+        49.29,
+        10
+      ],
+      [
+        "ferments-lactiques",
+        "ferments lactiques",
+        "Ces bactéries transforment le lactose et acidifient le lait.",
+        50.0,
+        49.29,
+        10
+      ],
+      [
+        "yaourt",
+        "yaourt",
+        "Le lait s’épaissit sous l’effet de cette acidification.",
+        83.0,
+        49.29,
+        10
+      ]
+    ]
+  },
+  {
+    "id": "pain-levure",
+    "titre": "La fabrication du pain",
+    "matiere": "sciences",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "La fabrication du pain",
+      "farine",
+      "pâte levée",
+      "pain cuit"
+    ],
+    "source": "pain-levure.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "farine",
+        "farine",
+        "On la mélange notamment avec de l’eau et de la levure.",
+        17.0,
+        49.29,
+        10
+      ],
+      [
+        "pate-levee",
+        "pâte levée",
+        "La levure dégage du dioxyde de carbone qui fait gonfler la pâte.",
+        50.0,
+        49.29,
+        10
+      ],
+      [
+        "pain-cuit",
+        "pain cuit",
+        "La cuisson fixe la structure de la mie.",
+        83.0,
+        49.29,
+        10
+      ]
+    ]
+  },
+  {
+    "id": "aliments-conserver",
+    "titre": "Conserver les aliments",
+    "matiere": "sciences",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "Conserver les aliments",
+      "réfrigération",
+      "congélation",
+      "conserve"
+    ],
+    "source": "aliments-conserver.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "refrigeration",
+        "réfrigération",
+        "Le froid ralentit la multiplication de nombreux microorganismes.",
+        17.0,
+        49.29,
+        10
+      ],
+      [
+        "congelation",
+        "congélation",
+        "L’eau des aliments gèle en grande partie.",
+        50.0,
+        49.29,
+        10
+      ],
+      [
+        "conserve",
+        "conserve",
+        "Un traitement thermique et un récipient fermé permettent une conservation prolongée.",
+        83.0,
+        49.29,
+        10
+      ]
+    ]
+  },
+  {
+    "id": "decantation-eau",
+    "titre": "Décantation d’une eau boueuse",
+    "matiere": "sciences",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "Décantation d’une eau boueuse",
+      "surnageant",
+      "particules en suspension",
+      "dépôt"
+    ],
+    "source": "decantation-eau.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "surnageant",
+        "surnageant",
+        "Liquide plus clair au-dessus du dépôt.",
+        50.2,
+        37.29,
+        6
+      ],
+      [
+        "particules-en-suspension",
+        "particules en suspension",
+        "Elles n’ont pas encore atteint le fond.",
+        49.8,
+        61.71,
+        6
+      ],
+      [
+        "depot",
+        "dépôt",
+        "Les particules plus denses s’accumulent au fond.",
+        50.4,
+        79.0,
+        4
+      ]
+    ]
+  },
+  {
+    "id": "eprouvette-graduee",
+    "titre": "Lire une éprouvette graduée",
+    "matiere": "sciences",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "Lire une éprouvette graduée",
+      "graduations",
+      "ménisque",
+      "œil"
+    ],
+    "source": "eprouvette-graduee.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "graduations",
+        "graduations",
+        "Les traits permettent de mesurer le volume.",
+        43.1,
+        28.14,
+        4
+      ],
+      [
+        "menisque",
+        "ménisque",
+        "Pour l’eau on lit le bas de la surface incurvée.",
+        51.4,
+        42.71,
+        4
+      ],
+      [
+        "oeil",
+        "œil",
+        "Il doit être à la hauteur du niveau à lire.",
+        81.4,
+        43.0,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "boucle-lumineuse",
+    "titre": "Une lampe dans une boucle fermée",
+    "matiere": "sciences",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "Une lampe dans une boucle fermée",
+      "pile",
+      "lampe",
+      "interrupteur fermé",
+      "fil"
+    ],
+    "source": "boucle-lumineuse.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "pile",
+        "pile",
+        "Elle fournit de l’énergie électrique.",
+        19.1,
+        48.86,
+        6
+      ],
+      [
+        "lampe",
+        "lampe",
+        "Elle convertit une partie de cette énergie en lumière.",
+        80.5,
+        47.0,
+        6
+      ],
+      [
+        "interrupteur-ferme",
+        "interrupteur fermé",
+        "Il assure la continuité du circuit.",
+        50.6,
+        75.71,
+        6
+      ],
+      [
+        "fil",
+        "fil",
+        "Il relie les dipôles.",
+        48.1,
+        22.0,
+        4
+      ]
+    ]
+  },
+  {
+    "id": "signal-sonore-chaine",
+    "titre": "La transmission d’un signal sonore",
+    "matiere": "sciences",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "La transmission d’un signal sonore",
+      "émetteur",
+      "signal sonore",
+      "récepteur"
+    ],
+    "source": "signal-sonore-chaine.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "emetteur",
+        "émetteur",
+        "Le haut-parleur produit le signal sonore.",
+        21.4,
+        50.0,
+        6
+      ],
+      [
+        "signal-sonore",
+        "signal sonore",
+        "Une vibration se propage dans l’air.",
+        46.6,
+        50.0,
+        6
+      ],
+      [
+        "recepteur",
+        "récepteur",
+        "L’oreille capte le signal.",
+        77.3,
+        46.57,
+        9
+      ]
+    ]
+  },
+  {
+    "id": "placer-rapporteur",
+    "titre": "Bien placer le rapporteur",
+    "matiere": "maths",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "Bien placer le rapporteur",
+      "centre du rapporteur",
+      "ligne de base",
+      "graduation visée"
+    ],
+    "source": "placer-rapporteur.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "centre-du-rapporteur",
+        "centre du rapporteur",
+        "On le place sur le sommet de l’angle.",
+        50.0,
+        75.86,
+        4
+      ],
+      [
+        "ligne-de-base",
+        "ligne de base",
+        "Elle est alignée sur un côté de l’angle.",
+        73.1,
+        75.71,
+        5
+      ],
+      [
+        "graduation-visee",
+        "graduation visée",
+        "On suit le deuxième côté jusqu’à la graduation.",
+        32.0,
+        31.29,
+        4
+      ]
+    ]
+  },
+  {
+    "id": "construire-angle",
+    "titre": "Construire un angle à partir d’une demi-droite",
+    "matiere": "maths",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "Construire un angle à partir d’une demi-droite",
+      "sommet",
+      "point repère",
+      "demi-droite initiale"
+    ],
+    "source": "construire-angle.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "sommet",
+        "sommet",
+        "Le rapporteur est centré sur ce point.",
+        17.3,
+        77.71,
+        6
+      ],
+      [
+        "point-repere",
+        "point repère",
+        "Le second côté passe par ce point marqué à la mesure choisie.",
+        48.9,
+        51.57,
+        6
+      ],
+      [
+        "demi-droite-initiale",
+        "demi-droite initiale",
+        "Elle sert de départ à la mesure.",
+        62.1,
+        77.71,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "mediatrice-segment",
+    "titre": "La médiatrice d’un segment",
+    "matiere": "maths",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "La médiatrice d’un segment",
+      "milieu",
+      "médiatrice",
+      "extrémité gauche"
+    ],
+    "source": "mediatrice-segment.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "milieu",
+        "milieu",
+        "Il partage le segment en deux parties de même longueur.",
+        49.9,
+        50.14,
+        6
+      ],
+      [
+        "mediatrice",
+        "médiatrice",
+        "Cette droite est perpendiculaire au segment en son milieu.",
+        49.9,
+        22.29,
+        6
+      ],
+      [
+        "extremite-gauche",
+        "extrémité gauche",
+        "Ce point délimite le segment à gauche.",
+        22.4,
+        50.14,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "angle-bissectrice",
+    "titre": "Partager un angle en deux angles égaux",
+    "matiere": "maths",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "Partager un angle en deux angles égaux",
+      "bissectrice",
+      "sommet commun",
+      "côté supérieur"
+    ],
+    "source": "angle-bissectrice.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "bissectrice",
+        "bissectrice",
+        "Elle partage l’angle en deux angles de même mesure.",
+        62.0,
+        50.0,
+        6
+      ],
+      [
+        "sommet-commun",
+        "sommet commun",
+        "Les trois demi-droites ont la même origine.",
+        14.7,
+        50.0,
+        6
+      ],
+      [
+        "cote-superieur",
+        "côté supérieur",
+        "Ce côté délimite l’angle par le haut.",
+        62.0,
+        23.14,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "distance-droite",
+    "titre": "La distance d’un point à une droite",
+    "matiere": "maths",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "La distance d’un point à une droite",
+      "pied de la perpendiculaire",
+      "segment perpendiculaire",
+      "segment oblique"
+    ],
+    "source": "distance-droite.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "pied-de-la-perpendiculaire",
+        "pied de la perpendiculaire",
+        "Point de la droite le plus proche du point extérieur.",
+        38.5,
+        76.43,
+        6
+      ],
+      [
+        "segment-perpendiculaire",
+        "segment perpendiculaire",
+        "Sa longueur donne la distance cherchée.",
+        38.5,
+        49.29,
+        6
+      ],
+      [
+        "segment-oblique",
+        "segment oblique",
+        "Il est plus long que le trajet perpendiculaire.",
+        63.3,
+        52.86,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "quadrilateres-familles",
+    "titre": "Reconnaître trois quadrilatères particuliers",
+    "matiere": "maths",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "Reconnaître trois quadrilatères particuliers",
+      "carré",
+      "rectangle non carré",
+      "losange non carré"
+    ],
+    "source": "quadrilateres-familles.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "carre",
+        "carré",
+        "Ses quatre côtés sont égaux et ses quatre angles sont droits.",
+        17.0,
+        49.29,
+        10
+      ],
+      [
+        "rectangle-non-carre",
+        "rectangle non carré",
+        "Il a quatre angles droits et deux dimensions différentes.",
+        50.0,
+        49.29,
+        10
+      ],
+      [
+        "losange-non-carre",
+        "losange non carré",
+        "Il a quatre côtés égaux et ses angles ne sont pas droits.",
+        83.0,
+        49.29,
+        10
+      ]
+    ]
+  },
+  {
+    "id": "disque-interieur",
+    "titre": "Cercle et intérieur du disque",
+    "matiere": "maths",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "Cercle et intérieur du disque",
+      "cercle",
+      "intérieur du disque",
+      "extérieur du disque"
+    ],
+    "source": "disque-interieur.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "cercle",
+        "cercle",
+        "Le contour réunit les points situés à une même distance du centre.",
+        49.2,
+        15.43,
+        4
+      ],
+      [
+        "interieur-du-disque",
+        "intérieur du disque",
+        "Les points de cette région sont strictement plus proches du centre.",
+        38.3,
+        53.29,
+        6
+      ],
+      [
+        "exterieur-du-disque",
+        "extérieur du disque",
+        "La distance au centre dépasse le rayon.",
+        83.9,
+        60.14,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "compas-ouverture",
+    "titre": "Utiliser un compas",
+    "matiere": "maths",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "Utiliser un compas",
+      "pointe fixe",
+      "mine",
+      "ouverture"
+    ],
+    "source": "compas-ouverture.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "pointe-fixe",
+        "pointe fixe",
+        "Elle reste sur le centre.",
+        29.4,
+        68.57,
+        6
+      ],
+      [
+        "mine",
+        "mine",
+        "Elle trace un arc de cercle.",
+        72.0,
+        68.29,
+        6
+      ],
+      [
+        "ouverture",
+        "ouverture",
+        "La distance entre les deux pointes correspond au rayon.",
+        50.0,
+        68.57,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "symetrie-quadrillage",
+    "titre": "Reporter des distances sur un quadrillage",
+    "matiere": "maths",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "Reporter des distances sur un quadrillage",
+      "figure de départ",
+      "axe vertical",
+      "figure symétrique"
+    ],
+    "source": "symetrie-quadrillage.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "figure-de-depart",
+        "figure de départ",
+        "La figure bleue sert de modèle.",
+        28.2,
+        43.71,
+        6
+      ],
+      [
+        "axe-vertical",
+        "axe vertical",
+        "Deux points symétriques ont la même distance à cet axe.",
+        50.0,
+        48.57,
+        6
+      ],
+      [
+        "figure-symetrique",
+        "figure symétrique",
+        "La figure jaune inverse la gauche et la droite.",
+        72.4,
+        45.86,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "aire-forme-l",
+    "titre": "Décomposer une surface en L",
+    "matiere": "maths",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "Décomposer une surface en L",
+      "grand rectangle",
+      "petit rectangle",
+      "partie manquante"
+    ],
+    "source": "aire-forme-l.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "grand-rectangle",
+        "grand rectangle",
+        "Cette partie couvre douze carreaux.",
+        33.8,
+        48.57,
+        6
+      ],
+      [
+        "petit-rectangle",
+        "petit rectangle",
+        "Cette partie couvre six carreaux.",
+        63.6,
+        62.86,
+        6
+      ],
+      [
+        "partie-manquante",
+        "partie manquante",
+        "On peut aussi retrancher cette partie au rectangle complet.",
+        64.5,
+        35.14,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "escalier-cubes",
+    "titre": "Un escalier en cubes",
+    "matiere": "maths",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "Un escalier en cubes",
+      "colonne de trois cubes",
+      "colonne de deux cubes",
+      "cube isolé au sol"
+    ],
+    "source": "escalier-cubes.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "colonne-de-trois-cubes",
+        "colonne de trois cubes",
+        "Elle comporte trois étages.",
+        29.6,
+        31.29,
+        6
+      ],
+      [
+        "colonne-de-deux-cubes",
+        "colonne de deux cubes",
+        "Elle comporte deux étages.",
+        46.1,
+        54.14,
+        6
+      ],
+      [
+        "cube-isole-au-sol",
+        "cube isolé au sol",
+        "Il compose la marche la plus basse.",
+        63.2,
+        80.43,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "pourcentages-surfaces",
+    "titre": "Pourcentages de surfaces coloriées",
+    "matiere": "maths",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "Pourcentages de surfaces coloriées",
+      "vingt pour cent",
+      "quarante pour cent",
+      "quatre-vingts pour cent"
+    ],
+    "source": "pourcentages-surfaces.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "vingt-pour-cent",
+        "vingt pour cent",
+        "Une bande sur cinq représente 20 %.",
+        17.0,
+        49.29,
+        10
+      ],
+      [
+        "quarante-pour-cent",
+        "quarante pour cent",
+        "Deux bandes sur cinq représentent 40 %.",
+        50.0,
+        49.29,
+        10
+      ],
+      [
+        "quatre-vingts-pour-cent",
+        "quatre-vingts pour cent",
+        "Quatre bandes sur cinq représentent 80 %.",
+        83.0,
+        49.29,
+        10
+      ]
+    ]
+  },
+  {
+    "id": "robot-trajet",
+    "titre": "Programmer un déplacement sur quadrillage",
+    "matiere": "maths",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "Programmer un déplacement sur quadrillage",
+      "départ",
+      "premier virage",
+      "arrivée"
+    ],
+    "source": "robot-trajet.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "depart",
+        "départ",
+        "Le robot bleu commence sur cette case.",
+        14.1,
+        23.14,
+        6
+      ],
+      [
+        "premier-virage",
+        "premier virage",
+        "Le robot change de direction pour aller vers la droite de la feuille.",
+        15.7,
+        78.57,
+        6
+      ],
+      [
+        "arrivee",
+        "arrivée",
+        "Le disque vert marque la destination.",
+        66.5,
+        23.29,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "outils-prehistoire",
+    "titre": "Des outils de la Préhistoire",
+    "matiere": "histoire",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "Des outils de la Préhistoire",
+      "biface",
+      "lame de silex",
+      "hache polie"
+    ],
+    "source": "outils-prehistoire.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "biface",
+        "biface",
+        "La pierre est taillée sur deux faces.",
+        16.6,
+        46.71,
+        6
+      ],
+      [
+        "lame-de-silex",
+        "lame de silex",
+        "Un éclat allongé offre un bord tranchant.",
+        50.5,
+        47.14,
+        6
+      ],
+      [
+        "hache-polie",
+        "hache polie",
+        "On reconnaît cet outil du Néolithique à sa pierre lisse.",
+        81.1,
+        28.14,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "paroi-ornee",
+    "titre": "Une paroi ornée reconstituée",
+    "matiere": "histoire",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "Une paroi ornée reconstituée",
+      "animal",
+      "empreinte de main",
+      "signes ponctués"
+    ],
+    "source": "paroi-ornee.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "animal",
+        "animal",
+        "Une silhouette évoque un grand herbivore.",
+        35.5,
+        48.86,
+        11
+      ],
+      [
+        "empreinte-de-main",
+        "empreinte de main",
+        "Un pigment reproduit la forme de la main.",
+        76.5,
+        45.43,
+        6
+      ],
+      [
+        "signes-ponctues",
+        "signes ponctués",
+        "Ces points sont des marques dont le sens reste incertain.",
+        74.9,
+        70.43,
+        5
+      ]
+    ]
+  },
+  {
+    "id": "elevage-neolithique",
+    "titre": "L’élevage au Néolithique",
+    "matiere": "histoire",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "L’élevage au Néolithique",
+      "habitation",
+      "troupeau",
+      "enclos"
+    ],
+    "source": "elevage-neolithique.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "habitation",
+        "habitation",
+        "Les éleveurs peuvent habiter durablement dans un village.",
+        18.4,
+        41.14,
+        6
+      ],
+      [
+        "troupeau",
+        "troupeau",
+        "Des animaux domestiques sont élevés pour leurs ressources.",
+        74.7,
+        59.0,
+        6
+      ],
+      [
+        "enclos",
+        "enclos",
+        "Une clôture maintient les bêtes dans un espace délimité.",
+        58.3,
+        80.29,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "vallee-nil",
+    "titre": "L’Égypte ancienne dans la vallée du Nil",
+    "matiere": "histoire",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "L’Égypte ancienne dans la vallée du Nil",
+      "Nil",
+      "terres cultivées",
+      "désert",
+      "village"
+    ],
+    "source": "vallee-nil.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "nil",
+        "Nil",
+        "Le fleuve apporte de l’eau et permet de circuler.",
+        51.7,
+        71.57,
+        6
+      ],
+      [
+        "terres-cultivees",
+        "terres cultivées",
+        "Les cultures se concentrent dans la vallée fertile.",
+        29.7,
+        68.86,
+        6
+      ],
+      [
+        "desert",
+        "désert",
+        "Les espaces arides bordent la vallée.",
+        87.9,
+        48.0,
+        6
+      ],
+      [
+        "village",
+        "village",
+        "Les habitations sont proches du fleuve.",
+        68.8,
+        28.43,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "pyramide-coupe",
+    "titre": "Coupe simplifiée d’une pyramide égyptienne",
+    "matiere": "histoire",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "Coupe simplifiée d’une pyramide égyptienne",
+      "entrée",
+      "galerie",
+      "chambre funéraire"
+    ],
+    "source": "pyramide-coupe.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "entree",
+        "entrée",
+        "Elle donne accès aux passages intérieurs.",
+        22.2,
+        56.86,
+        4
+      ],
+      [
+        "galerie",
+        "galerie",
+        "Ce passage relie différentes parties du monument.",
+        39.3,
+        71.71,
+        4
+      ],
+      [
+        "chambre-funeraire",
+        "chambre funéraire",
+        "Cette pièce abrite le sarcophage.",
+        53.2,
+        49.14,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "sanctuaire-delphes",
+    "titre": "Un sanctuaire grec inspiré de Delphes",
+    "matiere": "histoire",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "Un sanctuaire grec inspiré de Delphes",
+      "temple",
+      "théâtre",
+      "voie sacrée"
+    ],
+    "source": "sanctuaire-delphes.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "temple",
+        "temple",
+        "Ce bâtiment est consacré à une divinité.",
+        52.3,
+        36.29,
+        6
+      ],
+      [
+        "theatre",
+        "théâtre",
+        "Les gradins accueillent les spectateurs.",
+        21.1,
+        81.0,
+        6
+      ],
+      [
+        "voie-sacree",
+        "voie sacrée",
+        "Les visiteurs suivent ce chemin vers le sanctuaire.",
+        69.0,
+        77.0,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "jeux-olympie",
+    "titre": "Une course aux Jeux antiques",
+    "matiere": "histoire",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "Une course aux Jeux antiques",
+      "athlètes",
+      "piste",
+      "spectateurs"
+    ],
+    "source": "jeux-olympie.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "athletes",
+        "athlètes",
+        "Les concurrents participent aux épreuves.",
+        47.4,
+        49.14,
+        6
+      ],
+      [
+        "piste",
+        "piste",
+        "La course se déroule sur un sol aménagé.",
+        79.5,
+        37.29,
+        4
+      ],
+      [
+        "spectateurs",
+        "spectateurs",
+        "Le public se place sur les bords du stade.",
+        49.0,
+        79.57,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "assemblee-athenes",
+    "titre": "Une assemblée de citoyens à Athènes",
+    "matiere": "histoire",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "Une assemblée de citoyens à Athènes",
+      "orateur",
+      "citoyens réunis",
+      "urne"
+    ],
+    "source": "assemblee-athenes.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "orateur",
+        "orateur",
+        "Il prend la parole devant les citoyens.",
+        19.7,
+        47.0,
+        6
+      ],
+      [
+        "citoyens-reunis",
+        "citoyens réunis",
+        "Ils débattent et votent les décisions.",
+        73.6,
+        55.43,
+        10
+      ],
+      [
+        "urne",
+        "urne",
+        "Un récipient pouvait recevoir des bulletins lors de certains votes.",
+        43.1,
+        79.57,
+        4
+      ]
+    ]
+  },
+  {
+    "id": "aqueduc-romain",
+    "titre": "Un pont-aqueduc romain",
+    "matiere": "histoire",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "Un pont-aqueduc romain",
+      "canal",
+      "arche",
+      "pile"
+    ],
+    "source": "aqueduc-romain.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "canal",
+        "canal",
+        "Il transporte l’eau par gravité.",
+        50.8,
+        18.43,
+        4
+      ],
+      [
+        "arche",
+        "arche",
+        "Sa forme permet de franchir les vides entre les piles.",
+        38.9,
+        33.14,
+        4
+      ],
+      [
+        "pile",
+        "pile",
+        "Ce support vertical porte les arches.",
+        50.1,
+        62.71,
+        4
+      ]
+    ]
+  },
+  {
+    "id": "villa-romaine",
+    "titre": "Un domaine agricole gallo-romain",
+    "matiere": "histoire",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "Un domaine agricole gallo-romain",
+      "résidence",
+      "dépendances",
+      "champs"
+    ],
+    "source": "villa-romaine.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "residence",
+        "résidence",
+        "Le propriétaire occupe la partie résidentielle.",
+        27.8,
+        45.43,
+        6
+      ],
+      [
+        "dependances",
+        "dépendances",
+        "Ces bâtiments sont liés au travail agricole.",
+        74.7,
+        44.43,
+        6
+      ],
+      [
+        "champs",
+        "champs",
+        "Ces terres assurent une partie de la production du domaine.",
+        52.3,
+        81.43,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "routes-soie",
+    "titre": "Les caravanes des routes de la soie",
+    "matiere": "histoire",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "Les caravanes des routes de la soie",
+      "caravane",
+      "relais",
+      "marchandises"
+    ],
+    "source": "routes-soie.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "caravane",
+        "caravane",
+        "Les marchands voyagent en groupe avec des animaux de bât.",
+        35.6,
+        61.14,
+        6
+      ],
+      [
+        "relais",
+        "relais",
+        "Les étapes permettent de se ravitailler et d’échanger.",
+        83.8,
+        42.71,
+        6
+      ],
+      [
+        "marchandises",
+        "marchandises",
+        "Des produits précieux comme la soie circulent sur plusieurs routes.",
+        86.3,
+        75.14,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "globe-reperes",
+    "titre": "Les repères du globe terrestre",
+    "matiere": "geographie",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "Les repères du globe terrestre",
+      "équateur",
+      "pôle Nord",
+      "pôle Sud",
+      "parallèle nord"
+    ],
+    "source": "globe-reperes.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "equateur",
+        "équateur",
+        "Ce parallèle sépare les hémisphères Nord et Sud.",
+        33.7,
+        50.0,
+        6
+      ],
+      [
+        "pole-nord",
+        "pôle Nord",
+        "Extrémité nord de l’axe de rotation.",
+        50.0,
+        8.71,
+        4
+      ],
+      [
+        "pole-sud",
+        "pôle Sud",
+        "Extrémité sud de l’axe de rotation.",
+        50.0,
+        91.43,
+        4
+      ],
+      [
+        "parallele-nord",
+        "parallèle nord",
+        "Cette ligne est située au nord de l’équateur.",
+        65.2,
+        29.71,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "coordonnees-terre",
+    "titre": "Se repérer par latitude et longitude",
+    "matiere": "geographie",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "Se repérer par latitude et longitude",
+      "parallèle du lieu",
+      "méridien du lieu",
+      "lieu repéré"
+    ],
+    "source": "coordonnees-terre.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "parallele-du-lieu",
+        "parallèle du lieu",
+        "Cette ligne rouge indique une même latitude.",
+        42.8,
+        29.43,
+        6
+      ],
+      [
+        "meridien-du-lieu",
+        "méridien du lieu",
+        "Le demi-cercle bleu passant par le lieu relie les pôles à longitude constante.",
+        65.4,
+        52.14,
+        6
+      ],
+      [
+        "lieu-repere",
+        "lieu repéré",
+        "Ce point est à l’intersection des deux lignes.",
+        63.5,
+        29.43,
+        4
+      ]
+    ]
+  },
+  {
+    "id": "climats-latitude",
+    "titre": "Les grandes zones thermiques",
+    "matiere": "geographie",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "Les grandes zones thermiques",
+      "zone froide nord",
+      "zone tempérée nord",
+      "zone chaude"
+    ],
+    "source": "climats-latitude.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "zone-froide-nord",
+        "zone froide nord",
+        "Elle se trouve aux hautes latitudes près du pôle Nord.",
+        50.0,
+        11.57,
+        2.4
+      ],
+      [
+        "zone-temperee-nord",
+        "zone tempérée nord",
+        "Elle est située entre les régions tropicales et polaires.",
+        49.9,
+        25.0,
+        6
+      ],
+      [
+        "zone-chaude",
+        "zone chaude",
+        "Elle s’étend entre les deux tropiques.",
+        50.2,
+        57.14,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "reliefs-terrestres",
+    "titre": "Les grandes formes du relief",
+    "matiere": "geographie",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "Les grandes formes du relief",
+      "plaine",
+      "plateau",
+      "montagne"
+    ],
+    "source": "reliefs-terrestres.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "plaine",
+        "plaine",
+        "Surface basse et peu accidentée.",
+        15.0,
+        81.86,
+        6
+      ],
+      [
+        "plateau",
+        "plateau",
+        "Surface relativement plane dominant la plaine.",
+        49.8,
+        55.71,
+        6
+      ],
+      [
+        "montagne",
+        "montagne",
+        "Relief élevé avec des pentes marquées.",
+        81.6,
+        36.71,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "foret-habitee",
+    "titre": "Habiter une forêt équatoriale",
+    "matiere": "geographie",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "Habiter une forêt équatoriale",
+      "forêt dense",
+      "maisons sur pilotis",
+      "voie fluviale"
+    ],
+    "source": "foret-habitee.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "foret-dense",
+        "forêt dense",
+        "Un couvert végétal épais entoure le village.",
+        12.6,
+        34.14,
+        6
+      ],
+      [
+        "maisons-sur-pilotis",
+        "maisons sur pilotis",
+        "Le plancher surélevé limite les effets des hautes eaux.",
+        33.9,
+        57.43,
+        6
+      ],
+      [
+        "voie-fluviale",
+        "voie fluviale",
+        "Les habitants peuvent se déplacer en bateau.",
+        76.2,
+        84.71,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "habiter-arctique",
+    "titre": "Habiter un espace arctique",
+    "matiere": "geographie",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "Habiter un espace arctique",
+      "habitations",
+      "motoneige",
+      "sol enneigé"
+    ],
+    "source": "habiter-arctique.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "habitations",
+        "habitations",
+        "Les logements sont isolés contre le froid.",
+        24.0,
+        42.86,
+        6
+      ],
+      [
+        "motoneige",
+        "motoneige",
+        "Ce véhicule circule sur la neige.",
+        50.2,
+        74.14,
+        6
+      ],
+      [
+        "sol-enneige",
+        "sol enneigé",
+        "Le froid et la neige compliquent les déplacements.",
+        82.4,
+        58.86,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "agriculture-mecanisee",
+    "titre": "Une exploitation de grande culture",
+    "matiere": "geographie",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "Une exploitation de grande culture",
+      "tracteur",
+      "parcelles",
+      "bâtiment agricole"
+    ],
+    "source": "agriculture-mecanisee.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "tracteur",
+        "tracteur",
+        "La mécanisation permet de travailler de grandes surfaces.",
+        37.8,
+        64.43,
+        6
+      ],
+      [
+        "parcelles",
+        "parcelles",
+        "Les terres cultivées sont organisées en champs.",
+        70.3,
+        82.0,
+        6
+      ],
+      [
+        "batiment-agricole",
+        "bâtiment agricole",
+        "Il peut servir à abriter les machines.",
+        79.8,
+        44.0,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "ville-demain",
+    "titre": "Imaginer une ville plus durable",
+    "matiere": "geographie",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "Imaginer une ville plus durable",
+      "panneaux solaires",
+      "transport collectif",
+      "espaces verts"
+    ],
+    "source": "ville-demain.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "panneaux-solaires",
+        "panneaux solaires",
+        "Ils utilisent le rayonnement du Soleil.",
+        31.7,
+        9.0,
+        4
+      ],
+      [
+        "transport-collectif",
+        "transport collectif",
+        "Un bus transporte plusieurs personnes sur un même trajet.",
+        46.8,
+        74.57,
+        6
+      ],
+      [
+        "espaces-verts",
+        "espaces verts",
+        "Les arbres apportent de l’ombre et contribuent au rafraîchissement.",
+        74.5,
+        45.86,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "tableau-formes",
+    "titre": "Lire un tableau à double entrée",
+    "matiere": "maths",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "Lire un tableau à double entrée",
+      "colonne bleue",
+      "ligne des carrés",
+      "case commune"
+    ],
+    "source": "tableau-formes.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "colonne-bleue",
+        "colonne bleue",
+        "Son en-tête indique la couleur recherchée.",
+        56.7,
+        20.0,
+        5
+      ],
+      [
+        "ligne-des-carres",
+        "ligne des carrés",
+        "La première case de la ligne indique la forme.",
+        28.7,
+        60.0,
+        5
+      ],
+      [
+        "case-commune",
+        "case commune",
+        "Le carré bleu est au croisement de la ligne et de la colonne.",
+        56.7,
+        60.0,
+        5
+      ]
+    ]
+  },
+  {
+    "id": "agrandir-quadrillage",
+    "titre": "Agrandir sans déformer sur papier quadrillé",
+    "matiere": "maths",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "Agrandir sans déformer sur papier quadrillé",
+      "modèle",
+      "agrandissement",
+      "déformation"
+    ],
+    "source": "agrandir-quadrillage.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "modele",
+        "modèle",
+        "Le triangle bleu mesure deux carreaux de base pour trois de hauteur.",
+        17.2,
+        61.0,
+        4
+      ],
+      [
+        "agrandissement",
+        "agrandissement",
+        "Le triangle vert double la base et la hauteur.",
+        53.7,
+        57.29,
+        6
+      ],
+      [
+        "deformation",
+        "déformation",
+        "La hauteur change sans que la base change dans le même rapport.",
+        82.2,
+        59.43,
+        4
+      ]
+    ]
+  },
+  {
+    "id": "ecritures-antiques",
+    "titre": "Deux systèmes d’écriture anciens",
+    "matiere": "histoire",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "Deux systèmes d’écriture anciens",
+      "tablette d’argile",
+      "signes cunéiformes",
+      "hiéroglyphes"
+    ],
+    "source": "ecritures-antiques.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "tablette-dargile",
+        "tablette d’argile",
+        "Les scribes de Mésopotamie imprimaient des signes sur l’argile fraîche.",
+        8.1,
+        48.71,
+        3
+      ],
+      [
+        "signes-cuneiformes",
+        "signes cunéiformes",
+        "Des empreintes en forme de coins composent ces signes stylisés.",
+        29.2,
+        49.14,
+        9
+      ],
+      [
+        "hieroglyphes",
+        "hiéroglyphes",
+        "Des signes figuratifs comme l’œil font partie de l’écriture égyptienne.",
+        73.8,
+        47.71,
+        11
+      ]
+    ]
+  },
+  {
+    "id": "quartiers-metropole",
+    "titre": "Habiter des quartiers contrastés",
+    "matiere": "geographie",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "Habiter des quartiers contrastés",
+      "immeubles",
+      "maisons rapprochées",
+      "axe de circulation"
+    ],
+    "source": "quartiers-metropole.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "immeubles",
+        "immeubles",
+        "Des bâtiments élevés concentrent logements ou bureaux.",
+        21.8,
+        34.86,
+        6
+      ],
+      [
+        "maisons-rapprochees",
+        "maisons rapprochées",
+        "De nombreuses maisons occupent un espace réduit.",
+        77.4,
+        65.0,
+        6
+      ],
+      [
+        "axe-de-circulation",
+        "axe de circulation",
+        "Cette voie facilite les déplacements entre les quartiers.",
+        43.4,
+        70.0,
+        4
+      ]
+    ]
+  },
+  {
+    "id": "peuplements-anciens",
+    "titre": "Premières migrations hors d’Afrique",
+    "matiere": "histoire",
+    "classes": [
+      "6e"
+    ],
+    "mots": [
+      "Premières migrations hors d’Afrique",
+      "Afrique",
+      "Europe",
+      "Asie"
+    ],
+    "source": "peuplements-anciens.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "afrique",
+        "Afrique",
+        "Les plus anciennes traces connues du genre Homo proviennent de ce continent.",
+        33.2,
+        51.29,
+        6
+      ],
+      [
+        "europe",
+        "Europe",
+        "Cette partie occidentale de l’Eurasie est peuplée par étapes.",
+        33.1,
+        20.57,
+        6
+      ],
+      [
+        "asie",
+        "Asie",
+        "Des groupes humains atteignent très tôt ce continent. Les flèches résument des directions générales.",
+        67.4,
+        26.29,
+        9
+      ]
+    ]
+  }
+]

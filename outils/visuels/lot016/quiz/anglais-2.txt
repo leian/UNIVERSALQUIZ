@@ -1,0 +1,32 @@
+T|Anglais · Sorties et activités|Retrouve les mots sur les images.|anglais|🌍|⭐
+## Les animaux familiers|🌍
+F|img0|bibli:en-pets
+E|Place les mots en anglais sur le dessin.|dog=dog|cat=cat|rabbit=rabbit|dog — un chien · cat — un chat · rabbit — un lapin|sch=img0
+## En ville|🌍
+F|img1|bibli:en-town
+E|Place les mots en anglais sur le dessin.|school=school|hospital=hospital|train-station=train station|school — une école · hospital — un hôpital · train station — une gare|sch=img1
+## Les transports|🌍
+F|img2|bibli:en-transport
+E|Place les mots en anglais sur le dessin.|bus=bus|train=train|bike=bike|bus — un bus · train — un train · bike — un vélo|sch=img2
+## La météo|🌍
+F|img3|bibli:en-weather
+E|Place les mots en anglais sur le dessin.|sunny=sunny|cloudy=cloudy|rainy=rainy|sunny — ensoleillé · cloudy — nuageux · rainy — pluvieux|sch=img3
+## Où est la balle ?|🌍
+F|img4|bibli:en-prepositions
+E|Place les mots en anglais sur le dessin.|under=under|behind=behind|on=on|under — sous · behind — derrière · on — sur|sch=img4
+## Les activités quotidiennes|🌍
+F|img5|bibli:en-routines
+E|Place les mots en anglais sur le dessin.|wake-up=wake up|eat=eat|sleep=sleep|wake up — se réveiller · eat — manger · sleep — dormir|sch=img5
+## Les émotions|🌍
+F|img6|bibli:en-feelings
+E|Place les mots en anglais sur le dessin.|happy=happy|sad=sad|angry=angry|happy — heureux · sad — triste · angry — en colère|sch=img6
+## Les sports|🌍
+F|img7|bibli:en-sports
+E|Place les mots en anglais sur le dessin.|swimming=swimming|running=running|cycling=cycling|swimming — la natation · running — la course à pied · cycling — le cyclisme|sch=img7
+## Londres|🌍
+F|img8|bibli:en-london
+E|Place les mots en anglais sur le dessin.|elizabeth-tower=Elizabeth Tower|tower-bridge=Tower Bridge|thames=Thames|Elizabeth Tower — la tour qui abrite Big Ben · Tower Bridge — le célèbre pont à deux tours · Thames — la Tamise|sch=img8
+## Le Royaume-Uni|🌍
+F|img9|bibli:en-uk
+E|Place les mots en anglais sur le dessin.|scotland=Scotland|england=England|wales=Wales|northern-ireland=Northern Ireland|Scotland — l’Écosse · England — l’Angleterre · Wales — le pays de Galles · Northern Ireland — l’Irlande du Nord|sch=img9
+FIN

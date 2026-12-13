@@ -1,0 +1,32 @@
+T|Italien · Le monde autour de nous|Retrouve les mots sur les images.|autre|🌍|⭐
+## Les animaux|🌍
+F|img0|bibli:en-wildlife
+E|Place les mots en italien sur le dessin.|fish=pesce|bird=uccello|butterfly=farfalla|pesce — un poisson · uccello — un oiseau · farfalla — un papillon|sch=img0
+## Les fruits|🌍
+F|img1|bibli:en-fruit
+E|Place les mots en italien sur le dessin.|orange=arancia|banana=banana|watermelon=anguria|arancia — une orange · banana — une banane · anguria — une pastèque|sch=img1
+## Les légumes|🌍
+F|img2|bibli:en-vegetables
+E|Place les mots en italien sur le dessin.|carrot=carota|tomato=pomodoro|cucumber=cetriolo|carota — une carotte · pomodoro — une tomate · cetriolo — un concombre|sch=img2
+## Les couleurs|🌍
+F|img3|bibli:en-colours
+E|Place les mots en italien sur le dessin.|red=rosso|blue=blu|yellow=giallo|rosso — rouge · blu — bleu · giallo — jaune|sch=img3
+## Les formes|🌍
+F|img4|bibli:en-shapes
+E|Place les mots en italien sur le dessin.|circle=cerchio|square=quadrato|triangle=triangolo|cerchio — un cercle · quadrato — un carré · triangolo — un triangle|sch=img4
+## À table|🌍
+F|img5|bibli:en-table
+E|Place les mots en italien sur le dessin.|fork=forchetta|plate=piatto|spoon=cucchiaio|forchetta — une fourchette · piatto — une assiette · cucchiaio — une cuillère|sch=img5
+## La nature|🌍
+F|img6|bibli:en-nature
+E|Place les mots en italien sur le dessin.|mountain=montagna|tree=albero|river=fiume|montagna — une montagne · albero — un arbre · fiume — une rivière|sch=img6
+## Les moments de la journée|🌍
+F|img7|bibli:en-day
+E|Place les mots en italien sur le dessin.|sunrise=alba|noon=mezzogiorno|night=notte|alba — le lever du soleil · mezzogiorno — midi · notte — la nuit|sch=img7
+## L’heure|🌍
+F|img8|bibli:en-time
+E|Place les mots en italien sur le dessin.|three-oclock=le tre|six-oclock=le sei|nine-oclock=le nove|le tre — trois heures · le sei — six heures · le nove — neuf heures|sch=img8
+## Les directions|🌍
+F|img9|bibli:en-directions
+E|Place les mots en italien sur le dessin.|left=a sinistra|straight-ahead=sempre dritto|right=a destra|a sinistra — à gauche · sempre dritto — tout droit · a destra — à droite|sch=img9
+FIN

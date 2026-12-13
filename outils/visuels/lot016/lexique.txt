@@ -1,0 +1,30 @@
+en-body|Le corps|cabeza;hombro;mano;rodilla;pie|testa;spalla;mano;ginocchio;piede|Kopf;Schulter;Hand;Knie;Fuß
+en-face|Le visage|pelo;ojo;oreja;nariz;boca|capelli;occhio;orecchio;naso;bocca|Haare;Auge;Ohr;Nase;Mund
+en-home|Les pièces de la maison|dormitorio;cocina;cuarto de baño;salón|camera da letto;cucina;bagno;soggiorno|Schlafzimmer;Küche;Badezimmer;Wohnzimmer
+en-bedroom|La chambre|cama;escritorio;armario;lámpara;silla|letto;scrivania;armadio;lampada;sedia|Bett;Schreibtisch;Kleiderschrank;Lampe;Stuhl
+en-classroom|La classe|pizarra;ventana;pupitre;silla|lavagna;finestra;banco;sedia|Tafel;Fenster;Schultisch;Stuhl
+en-pencil-case|La trousse|lápiz;regla;goma de borrar|matita;righello;gomma da cancellare|Bleistift;Lineal;Radiergummi
+en-family|La famille|madre;padre;hija;hijo|madre;padre;figlia;figlio|Mutter;Vater;Tochter;Sohn
+en-clothes|Les vêtements|camiseta;pantalones;zapatos|maglietta;pantaloni;scarpe|T-Shirt;Hose;Schuhe
+en-food|Au marché|manzana;pan;queso|mela;pane;formaggio|Apfel;Brot;Käse
+en-breakfast|Le petit-déjeuner|leche;huevo;tostada|latte;uovo;pane tostato|Milch;Ei;Toastbrot
+en-pets|Les animaux familiers|perro;gato;conejo|cane;gatto;coniglio|Hund;Katze;Kaninchen
+en-town|En ville|escuela;hospital;estación de tren|scuola;ospedale;stazione ferroviaria|Schule;Krankenhaus;Bahnhof
+en-transport|Les transports|autobús;tren;bicicleta|autobus;treno;bicicletta|Bus;Zug;Fahrrad
+en-weather|La météo|soleado;nublado;lluvioso|soleggiato;nuvoloso;piovoso|sonnig;bewölkt;regnerisch
+en-prepositions|Où est la balle ?|debajo de;detrás de;encima de|sotto;dietro;sopra|unter;hinter;auf
+en-routines|Les activités quotidiennes|despertarse;comer;dormir|svegliarsi;mangiare;dormire|aufwachen;essen;schlafen
+en-feelings|Les émotions|feliz;triste;enfadado|felice;triste;arrabbiato|glücklich;traurig;wütend
+en-sports|Les sports|natación;carrera a pie;ciclismo|nuoto;corsa;ciclismo|Schwimmen;Laufen;Radfahren
+en-london|Londres|torre de Isabel;Tower Bridge;Támesis|Elizabeth Tower;Tower Bridge;Tamigi|Elizabeth Tower;Tower Bridge;Themse
+en-uk|Le Royaume-Uni|Escocia;Inglaterra;Gales;Irlanda del Norte|Scozia;Inghilterra;Galles;Irlanda del Nord|Schottland;England;Wales;Nordirland
+en-wildlife|Les animaux|pez;pájaro;mariposa|pesce;uccello;farfalla|Fisch;Vogel;Schmetterling
+en-fruit|Les fruits|naranja;plátano;sandía|arancia;banana;anguria|Orange;Banane;Wassermelone
+en-vegetables|Les légumes|zanahoria;tomate;pepino|carota;pomodoro;cetriolo|Karotte;Tomate;Gurke
+en-colours|Les couleurs|rojo;azul;amarillo|rosso;blu;giallo|rot;blau;gelb
+en-shapes|Les formes|círculo;cuadrado;triángulo|cerchio;quadrato;triangolo|Kreis;Quadrat;Dreieck
+en-table|À table|tenedor;plato;cuchara|forchetta;piatto;cucchiaio|Gabel;Teller;Löffel
+en-nature|La nature|montaña;árbol;río|montagna;albero;fiume|Berg;Baum;Fluss
+en-day|Les moments de la journée|amanecer;mediodía;noche|alba;mezzogiorno;notte|Sonnenaufgang;Mittag;Nacht
+en-time|L’heure|las tres;las seis;las nueve|le tre;le sei;le nove|drei Uhr;sechs Uhr;neun Uhr
+en-directions|Les directions|a la izquierda;todo recto;a la derecha|a sinistra;sempre dritto;a destra|nach links;geradeaus;nach rechts

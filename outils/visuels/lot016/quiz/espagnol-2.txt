@@ -1,0 +1,32 @@
+T|Espagnol · Sorties et activités|Retrouve les mots sur les images.|autre|🌍|⭐
+## Les animaux familiers|🌍
+F|img0|bibli:en-pets
+E|Place les mots en espagnol sur le dessin.|dog=perro|cat=gato|rabbit=conejo|perro — un chien · gato — un chat · conejo — un lapin|sch=img0
+## En ville|🌍
+F|img1|bibli:en-town
+E|Place les mots en espagnol sur le dessin.|school=escuela|hospital=hospital|train-station=estación de tren|escuela — une école · hospital — un hôpital · estación de tren — une gare|sch=img1
+## Les transports|🌍
+F|img2|bibli:en-transport
+E|Place les mots en espagnol sur le dessin.|bus=autobús|train=tren|bike=bicicleta|autobús — un bus · tren — un train · bicicleta — un vélo|sch=img2
+## La météo|🌍
+F|img3|bibli:en-weather
+E|Place les mots en espagnol sur le dessin.|sunny=soleado|cloudy=nublado|rainy=lluvioso|soleado — ensoleillé · nublado — nuageux · lluvioso — pluvieux|sch=img3
+## Où est la balle ?|🌍
+F|img4|bibli:en-prepositions
+E|Place les mots en espagnol sur le dessin.|under=debajo de|behind=detrás de|on=encima de|debajo de — sous · detrás de — derrière · encima de — sur|sch=img4
+## Les activités quotidiennes|🌍
+F|img5|bibli:en-routines
+E|Place les mots en espagnol sur le dessin.|wake-up=despertarse|eat=comer|sleep=dormir|despertarse — se réveiller · comer — manger · dormir — dormir|sch=img5
+## Les émotions|🌍
+F|img6|bibli:en-feelings
+E|Place les mots en espagnol sur le dessin.|happy=feliz|sad=triste|angry=enfadado|feliz — heureux · triste — triste · enfadado — en colère|sch=img6
+## Les sports|🌍
+F|img7|bibli:en-sports
+E|Place les mots en espagnol sur le dessin.|swimming=natación|running=carrera a pie|cycling=ciclismo|natación — la natation · carrera a pie — la course à pied · ciclismo — le cyclisme|sch=img7
+## Londres|🌍
+F|img8|bibli:en-london
+E|Place les mots en espagnol sur le dessin.|elizabeth-tower=torre de Isabel|tower-bridge=Tower Bridge|thames=Támesis|torre de Isabel — la tour qui abrite Big Ben · Tower Bridge — le célèbre pont à deux tours · Támesis — la Tamise|sch=img8
+## Le Royaume-Uni|🌍
+F|img9|bibli:en-uk
+E|Place les mots en espagnol sur le dessin.|scotland=Escocia|england=Inglaterra|wales=Gales|northern-ireland=Irlanda del Norte|Escocia — l’Écosse · Inglaterra — l’Angleterre · Gales — le pays de Galles · Irlanda del Norte — l’Irlande du Nord|sch=img9
+FIN

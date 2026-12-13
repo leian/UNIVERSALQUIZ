@@ -21,9 +21,9 @@ adn [2nde, 1re, 2de, Tle] : desoxyribose, phosphate, adenine, thymine, guanine, 
 synapse-chimique [Tle, 2de, 2nde, 1re] : terminaison-presynaptique, vesicule-synaptique, fente-synaptique, cellule-postsynaptique
 lentille-convergente [2nde, 1re, 2de, Tle] : objet, lentille, axe-optique, image-reelle
 onde-electromagnetique [1re, Tle, 2de, 2nde] : champ-electrique, champ-magnetique, longueur-onde, direction-propagation
-subduction [1re, 2de, 2nde, Tle] : plaque-oceanique, plaque-continentale, fosse, volcan
+subduction [1re, 5e, 6e, 4e, 3e, 2de, 2nde, Tle] : plaque-oceanique, plaque-continentale, fosse, volcan
 pictogrammes-clp [adulte, cat-C, cat-B, cat-A] : inflammable, corrosif, toxicite-aigue, irritant, environnement, gaz-pression
-empire-romain-trajan [2nde, 2de, 1re, Tle] : italie, hispanie, bretagne, egypte, mediterranee
+empire-romain-trajan [2nde, 6e, 5e, 4e, 3e, 2de, 1re, Tle] : italie, hispanie, bretagne, egypte, mediterranee
 eclairage-public-composants [adulte, cat-C, cat-B, cat-A] : armoire, cable, massif, mat, luminaire
 epci-fiscalite-propre-formes [adulte, cat-B, cat-A] : cc, ca, cu, metropole
 eau-changements-etat [CM1, CM2, 6e, 5e, CP, CE1, CE2, 4e, 3e] : fusion, solidification, vaporisation, liquefaction
@@ -43,7 +43,7 @@ compostage-matiere-organique [adulte, cat-C, cat-B, cat-A] : apports, melange, d
 duerp-evaluer-risques [adulte, cat-C, cat-B, cat-A] : unite, reperage, evaluation, prevention
 etat-civil-acte-naissance [adulte, cat-B, cat-A] : declarant, officier, acte, delivrance
 arbre-probabilites [1re, Tle, 2de, 2nde] : racine, branche, noeud, branche-conditionnelle, feuille
-chaine-energie [1re, Tle, 2de, 2nde] : alimentation, distribution, conversion, transmission, action
+chaine-energie [1re, Tle, 5e, 6e, 4e, 3e, 2de, 2nde] : alimentation, distribution, conversion, transmission, action
 organisation-territoriale [adulte, cat-C, cat-B, cat-A] : commune, epci, departement, region, prefecture
 hierarchie-normes [adulte, cat-B, cat-A] : constitution, traites, lois, reglements
 institutions-cinquieme-republique [adulte, cat-C, cat-B, cat-A] : president, gouvernement, assemblee, senat, conseil-constitutionnel
@@ -66,17 +66,17 @@ cercle-rayon-corde [CM1, CM2, 6e, CP, CE1, CE2, 5e, 4e, 3e] : centre, rayon, dia
 cycle-naturel-eau [CM1, CM2, 6e, 5e, CP, CE1, CE2, 4e, 3e] : evaporation, condensation, precipitations, ruissellement, fleuve
 dorsale-oceanique-divergence [4e, 3e, 1re, 6e, 5e, 2de, 2nde, Tle] : dorsale, croute, manteau, magma, divergence
 tarif-par-paliers [2nde, 1re, 2de, Tle] : quantite, prix, palier, seuil
-bain-marie-laboratoire [2nde, 1re, Tle, 2de] : support, tube, echantillon, eau, chauffage
+bain-marie-laboratoire [2nde, 1re, Tle, 6e, 5e, 4e, 3e, 2de] : support, tube, echantillon, eau, chauffage
 chaussee-coupe-structure [adulte, cat-C, cat-B, cat-A] : roulement, base, fondation, forme, sol
 eau-potable-captage-distribution [adulte, cat-C, cat-B, cat-A] : captage, traitement, stockage, distribution
 departement-assemblee-competences [adulte, cat-C, cat-B, cat-A] : conseil, president, solidarites, colleges, routes
 region-assemblee-competences [adulte, cat-C, cat-B, cat-A] : conseil, president, lycees, transport, developpement
 prevention-territoriale-reperes [adulte, cat-C, cat-B, cat-A] : autorite, assistant, acfi, registre, agents
 chloroplaste-structure [1re, Tle, 2de, 2nde] : enveloppe, stroma, granum, lamelles, amidon
-prisme-spectre-visible [2nde, 2de, 1re, Tle] : incident, prisme, rouge, violet
+prisme-spectre-visible [2nde, 5e, 6e, 4e, 3e, 2de, 1re, Tle] : incident, prisme, rouge, violet
 translation-vecteurs [4e, 3e, 2nde, 6e, 5e, 2de, 1re, Tle] : figure, image, vecteur, sommet, sommet-image
 forces-caisse-horizontale [2nde, 1re, 2de, Tle] : poids, normale, traction, frottement
-chromatographie-depots [2nde, 1re, 2de, Tle] : support, depot, front, tache-orange, tache-violette
+chromatographie-depots [2nde, 1re, 5e, 6e, 4e, 3e, 2de, Tle] : support, depot, front, tache-orange, tache-violette
 controle-legalite-actes [adulte, cat-B, cat-A] : acte, transmission, controle, tribunal
 dt-dict-roles-documents [adulte, cat-C, cat-B, cat-A] : dt, dict, reponses, marquage
 bureau-de-vote-operations [adulte, cat-C, cat-B, cat-A] : isoloir, urne, emargement, depouillement
@@ -293,3 +293,147 @@ espace-productif [3e, 6e, 5e, 4e] : assemblage, recherche, piste
 amenagement-lgv [3e, 6e, 5e, 4e] : gare-nouvelle, ligne-rapide, ligne-locale
 outremer-insularite [3e, 6e, 5e, 4e] : port, aeroport, route-cotiere
 frontiere-europeenne [3e, 6e, 5e, 4e] : rive-francaise, rive-allemande, tramway
+planetes-soleil [6e, 5e, 4e, 3e] : soleil, planetes-rocheuses, ceinture-dasteroides, planetes-geantes
+saisons-terre [6e, 5e, 4e, 3e] : axe-incline, orbite, rayons-solaires
+eclipse-soleil [6e, 5e, 4e, 3e] : soleil, lune, ombre-lunaire, terre
+eclipse-lune [6e, 5e, 4e, 3e] : soleil, terre, ombre-terrestre, lune
+terre-interieur [6e, 5e, 4e, 3e] : croute, manteau, noyau-externe, noyau-interne
+fossilisation-poisson [6e, 5e, 4e, 3e] : organisme-mort, sediments, fossile-degage
+groupes-emboites [6e, 5e, 4e, 3e] : vertebres, tetrapodes, oiseaux
+reseau-trophique [6e, 5e, 4e, 3e] : producteur, lapin, chenille, grand-duc
+mare-ecosysteme [6e, 5e, 4e, 3e] : eau, plantes-aquatiques, poisson, vase
+floraison-fruits [6e, 5e, 4e, 3e] : jeune-plant, fleur, fruit
+transport-pollen [6e, 5e, 4e, 3e] : fleur-de-depart, insecte-pollinisateur, pollen, fleur-visitee
+voyage-graines [6e, 5e, 4e, 3e] : vent, eau, pelage
+metamorphose-papillon [6e, 5e, 4e, 3e] : oeufs, chenille, chrysalide, papillon-adulte
+lait-yaourt [6e, 5e, 4e, 3e] : lait, ferments-lactiques, yaourt
+pain-levure [6e, 5e, 4e, 3e] : farine, pate-levee, pain-cuit
+aliments-conserver [6e, 5e, 4e, 3e] : refrigeration, congelation, conserve
+decantation-eau [6e, 5e, 4e, 3e] : surnageant, particules-en-suspension, depot
+eprouvette-graduee [6e, 5e, 4e, 3e] : graduations, menisque, oeil
+boucle-lumineuse [6e, 5e, 4e, 3e] : pile, lampe, interrupteur-ferme, fil
+signal-sonore-chaine [6e, 5e, 4e, 3e] : emetteur, signal-sonore, recepteur
+placer-rapporteur [6e, 5e, 4e, 3e] : centre-du-rapporteur, ligne-de-base, graduation-visee
+construire-angle [6e, 5e, 4e, 3e] : sommet, point-repere, demi-droite-initiale
+mediatrice-segment [6e, 5e, 4e, 3e] : milieu, mediatrice, extremite-gauche
+angle-bissectrice [6e, 5e, 4e, 3e] : bissectrice, sommet-commun, cote-superieur
+distance-droite [6e, 5e, 4e, 3e] : pied-de-la-perpendiculaire, segment-perpendiculaire, segment-oblique
+quadrilateres-familles [6e, 5e, 4e, 3e] : carre, rectangle-non-carre, losange-non-carre
+disque-interieur [6e, 5e, 4e, 3e] : cercle, interieur-du-disque, exterieur-du-disque
+compas-ouverture [6e, 5e, 4e, 3e] : pointe-fixe, mine, ouverture
+symetrie-quadrillage [6e, 5e, 4e, 3e] : figure-de-depart, axe-vertical, figure-symetrique
+aire-forme-l [6e, 5e, 4e, 3e] : grand-rectangle, petit-rectangle, partie-manquante
+escalier-cubes [6e, 5e, 4e, 3e] : colonne-de-trois-cubes, colonne-de-deux-cubes, cube-isole-au-sol
+pourcentages-surfaces [6e, 5e, 4e, 3e] : vingt-pour-cent, quarante-pour-cent, quatre-vingts-pour-cent
+robot-trajet [6e, 5e, 4e, 3e] : depart, premier-virage, arrivee
+outils-prehistoire [6e, 5e, 4e, 3e] : biface, lame-de-silex, hache-polie
+paroi-ornee [6e, 5e, 4e, 3e] : animal, empreinte-de-main, signes-ponctues
+elevage-neolithique [6e, 5e, 4e, 3e] : habitation, troupeau, enclos
+vallee-nil [6e, 5e, 4e, 3e] : nil, terres-cultivees, desert, village
+pyramide-coupe [6e, 5e, 4e, 3e] : entree, galerie, chambre-funeraire
+sanctuaire-delphes [6e, 5e, 4e, 3e] : temple, theatre, voie-sacree
+jeux-olympie [6e, 5e, 4e, 3e] : athletes, piste, spectateurs
+assemblee-athenes [6e, 5e, 4e, 3e] : orateur, citoyens-reunis, urne
+aqueduc-romain [6e, 5e, 4e, 3e] : canal, arche, pile
+villa-romaine [6e, 5e, 4e, 3e] : residence, dependances, champs
+routes-soie [6e, 5e, 4e, 3e] : caravane, relais, marchandises
+globe-reperes [6e, 5e, 4e, 3e] : equateur, pole-nord, pole-sud, parallele-nord
+coordonnees-terre [6e, 5e, 4e, 3e] : parallele-du-lieu, meridien-du-lieu, lieu-repere
+climats-latitude [6e, 5e, 4e, 3e] : zone-froide-nord, zone-temperee-nord, zone-chaude
+reliefs-terrestres [6e, 5e, 4e, 3e] : plaine, plateau, montagne
+foret-habitee [6e, 5e, 4e, 3e] : foret-dense, maisons-sur-pilotis, voie-fluviale
+habiter-arctique [6e, 5e, 4e, 3e] : habitations, motoneige, sol-enneige
+agriculture-mecanisee [6e, 5e, 4e, 3e] : tracteur, parcelles, batiment-agricole
+ville-demain [6e, 5e, 4e, 3e] : panneaux-solaires, transport-collectif, espaces-verts
+tableau-formes [6e, 5e, 4e, 3e] : colonne-bleue, ligne-des-carres, case-commune
+agrandir-quadrillage [6e, 5e, 4e, 3e] : modele, agrandissement, deformation
+ecritures-antiques [6e, 5e, 4e, 3e] : tablette-dargile, signes-cuneiformes, hieroglyphes
+quartiers-metropole [6e, 5e, 4e, 3e] : immeubles, maisons-rapprochees, axe-de-circulation
+peuplements-anciens [6e, 5e, 4e, 3e] : afrique, europe, asie
+alveoles-grappe [5e, 6e, 4e, 3e] : bronchiole, alveole, capillaire-pulmonaire
+gaz-alveolaires [5e, 6e, 4e, 3e] : air-alveolaire, dioxygene, dioxyde-de-carbone, sang
+echanges-muscle [5e, 6e, 4e, 3e] : apport-de-dioxygene, apport-de-glucose, rejet-de-dioxyde-de-carbone, muscle
+appareil-urinaire [5e, 6e, 4e, 3e] : rein, uretere, vessie, uretre
+deux-seves [5e, 6e, 4e, 3e] : seve-brute, seve-elaboree, racines, feuille
+stomate-feuille [5e, 6e, 4e, 3e] : ostiole, cellule-de-garde, epiderme
+photosynthese-bilan [5e, 6e, 4e, 3e] : lumiere, dioxyde-de-carbone, dioxygene, eau
+reserves-plantes [5e, 6e, 4e, 3e] : racine-charnue, tubercule, bulbe
+reproduction-gametes [5e, 6e, 4e, 3e] : gametes, cellule-oeuf, embryon
+fraisier-stolon [5e, 6e, 4e, 3e] : pied-mere, stolon, jeune-pied
+eruptions-comparer [5e, 6e, 4e, 3e] : coulee-de-lave, panache-de-cendres, projections
+circulation-ocean [5e, 6e, 4e, 3e] : courant-de-surface, plongee, courant-profond, remontee
+particules-etats [5e, 6e, 4e, 3e] : etat-solide, etat-liquide, etat-gazeux
+dissolution-sel [5e, 6e, 4e, 3e] : cristal-de-sel, dissolution-en-cours, solution-homogene
+masse-dissolution [5e, 6e, 4e, 3e] : avant-dissolution, apres-dissolution, indication-de-masse
+distillation-simple [5e, 6e, 4e, 3e] : ballon, refrigerant, distillat
+air-composition [5e, 6e, 4e, 3e] : diazote, dioxygene, autres-gaz
+masse-volume-liquide [5e, 6e, 4e, 3e] : balance, becher, eprouvette
+conducteur-isolants [5e, 6e, 4e, 3e] : metal, bois-sec, verre
+contact-interrupteur [5e, 6e, 4e, 3e] : contact-ouvert, contact-ferme, lampe-allumee
+courant-convention [5e, 6e, 4e, 3e] : borne-positive, courant-aller, courant-retour
+ombre-penombre [5e, 6e, 4e, 3e] : source-etendue, objet-opaque, ombre-totale, penombre
+chaine-information [5e, 6e, 4e, 3e] : acquerir, traiter, communiquer
+addition-relatifs [5e, 6e, 4e, 3e] : origine, position-initiale, deplacement-rouge, resultat
+soustraire-positif [5e, 6e, 4e, 3e] : origine, position-initiale, deplacement-rouge, resultat
+distance-zero [5e, 6e, 4e, 3e] : oppose-negatif, zero, oppose-positif
+comparer-parts [5e, 6e, 4e, 3e] : deux-tiers, trois-quarts, une-moitie
+addition-sixiemes [5e, 6e, 4e, 3e] : deux-sixiemes, trois-sixiemes, somme
+triple-quart [5e, 6e, 4e, 3e] : premier-quart, troisieme-quart, produit
+arbre-calcul [5e, 6e, 4e, 3e] : multiplication, troisieme-valeur, addition-finale
+balance-equation [5e, 6e, 4e, 3e] : inconnue, equilibre, masses-connues
+echelle-graphique [5e, 6e, 4e, 3e] : extremite-de-depart, distance-sur-le-plan, echelle-graphique
+alternes-internes [5e, 6e, 4e, 3e] : angle-bleu, angle-orange, secante
+angles-correspondants [5e, 6e, 4e, 3e] : angle-bleu, angle-orange, secante
+parallelogramme-construction [5e, 6e, 4e, 3e] : premiere-parallele, seconde-parallele, quatrieme-sommet
+parallelogramme-surface [5e, 6e, 4e, 3e] : base, hauteur-associee, triangle-a-deplacer
+construction-diametre [5e, 6e, 4e, 3e] : segment-initial, milieu-construit, cercle-final
+aix-palais [5e, 6e, 4e, 3e] : salle-daudience, chapelle-palatine, cour
+ville-islam-medieval [5e, 6e, 4e, 3e] : mosquee, souk, habitations
+mediterranee-echanges [5e, 6e, 4e, 3e] : port-de-depart, navire-marchand, port-darrivee
+hommage-medieval [5e, 6e, 4e, 3e] : seigneur, mains-reunies, vassal
+ordres-medievaux [5e, 6e, 4e, 3e] : clerge, noblesse, travailleurs
+assolement-triennal [5e, 6e, 4e, 3e] : cereales, terre-semee, jachere
+atelier-renaissance [5e, 6e, 4e, 3e] : chevalet, peintre, palette
+versailles-jardins [5e, 6e, 4e, 3e] : chateau, parterres, bassin
+transition-demographique [5e, 6e, 4e, 3e] : baisse-de-la-mortalite, baisse-de-la-natalite, fort-accroissement-naturel
+pyramide-ages [5e, 6e, 4e, 3e] : jeunes, personnes-agees, classe-dage-intermediaire
+inegalites-soins [5e, 6e, 4e, 3e] : centre-de-soins, village, maison-eloignee
+ressources-energie [5e, 6e, 4e, 3e] : rayonnement-solaire, charbon, vent
+systemes-agricoles [5e, 6e, 4e, 3e] : culture-intensive, elevage-extensif, ferme
+effet-serre [5e, 6e, 4e, 3e] : rayonnement-solaire, infrarouge-terrestre, rayonnement-vers-le-sol, rayonnement-vers-lespace
+risque-glissement [5e, 6e, 4e, 3e] : alea, enjeux, protection
+lampe-court-circuitee [5e, 6e, 4e, 3e] : lampe-contournee, branche-de-derivation, resistance-en-serie
+rayon-ouvertures [5e, 6e, 4e, 3e] : source-lumineuse, ouverture-centrale, ecran
+empire-carolingien [5e, 6e, 4e, 3e] : couronne-imperiale, acte-ecrit, eglise
+extension-domaine-royal [5e, 6e, 4e, 3e] : domaine-initial, territoire-acquis, domaine-agrandi
+acces-eau-potable [5e, 6e, 4e, 3e] : eau-stockee, puits, robinet
+en-body [6e, 5e, 4e, 3e] : head, shoulder, hand, knee, foot
+en-face [6e, 5e, 4e, 3e] : hair, eye, ear, nose, mouth
+en-home [6e, 5e, 4e, 3e] : bedroom, kitchen, bathroom, living-room
+en-bedroom [6e, 5e, 4e, 3e] : bed, desk, wardrobe, lamp, chair
+en-classroom [6e, 5e, 4e, 3e] : board, window, desk, chair
+en-pencil-case [6e, 5e, 4e, 3e] : pencil, ruler, rubber
+en-family [6e, 5e, 4e, 3e] : mother, father, daughter, son
+en-clothes [6e, 5e, 4e, 3e] : t-shirt, trousers, shoes
+en-food [6e, 5e, 4e, 3e] : apple, bread, cheese
+en-breakfast [6e, 5e, 4e, 3e] : milk, egg, toast
+en-pets [6e, 5e, 4e, 3e] : dog, cat, rabbit
+en-town [6e, 5e, 4e, 3e] : school, hospital, train-station
+en-transport [6e, 5e, 4e, 3e] : bus, train, bike
+en-weather [6e, 5e, 4e, 3e] : sunny, cloudy, rainy
+en-prepositions [6e, 5e, 4e, 3e] : under, behind, on
+en-routines [6e, 5e, 4e, 3e] : wake-up, eat, sleep
+en-feelings [6e, 5e, 4e, 3e] : happy, sad, angry
+en-sports [6e, 5e, 4e, 3e] : swimming, running, cycling
+en-london [6e, 5e, 4e, 3e] : elizabeth-tower, tower-bridge, thames
+en-uk [6e, 5e, 4e, 3e] : scotland, england, wales, northern-ireland
+en-wildlife [6e, 5e, 4e, 3e] : fish, bird, butterfly
+en-fruit [6e, 5e, 4e, 3e] : orange, banana, watermelon
+en-vegetables [6e, 5e, 4e, 3e] : carrot, tomato, cucumber
+en-colours [6e, 5e, 4e, 3e] : red, blue, yellow
+en-shapes [6e, 5e, 4e, 3e] : circle, square, triangle
+en-table [6e, 5e, 4e, 3e] : fork, plate, spoon
+en-nature [6e, 5e, 4e, 3e] : mountain, tree, river
+en-day [6e, 5e, 4e, 3e] : sunrise, noon, night
+en-time [6e, 5e, 4e, 3e] : three-oclock, six-oclock, nine-oclock
+en-directions [6e, 5e, 4e, 3e] : left, straight-ahead, right
