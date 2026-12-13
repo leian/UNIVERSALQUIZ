@@ -42,7 +42,8 @@ const COMMUN = {
   'themes.css':      ['themes-css', t => t],
   'suivi.js':        ['suivi-js', t => remplacer(t, /location\.pathname/g, CHEMIN, 'suivi.js')],
   'recompenses.js':  ['recompenses-js', t => t],
-  'moteur-quiz.js':  ['moteur-quiz-js', t => t],
+  'moteur-quiz.js':  ['moteur-quiz-js', t => remplacer(t, '/*__SQPE__*/', () =>
+    lire(join(SRC,'sqpe-001.mjs')).replace('export function diagnostic(', 'function diagnostic('), 'moteur-quiz.js')],
   'animations.js':   ['animations-js', t => t],
   'dessins.js':      ['dessins-js', t => t],
   'badges.js':       ['badges-js', t => remplacer(t, /location\.pathname/g, CHEMIN, 'badges.js')],
