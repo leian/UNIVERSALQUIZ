@@ -52,6 +52,7 @@ assert.match(eauEnrichie, /^E\|/m);
 assert.doesNotMatch(eauEnrichie, /ruissellement|\|fleuve=/);
 assert.match(pilote.ajouterQuestionsIllustrees(eau, catalogue, 'CP'), /bibli:cycle-naturel-eau/);
 assert.equal(pilote.ajouterQuestionsIllustrees(eau, catalogue, 'PS'), eau);
+assert.equal(pilote.ajouterQuestionsIllustrees(eau, catalogue, '2de'), eau);
 const notionsGrok = "vaporisation (évaporation) ; élévation de la vapeur d’eau ; liquéfaction et formation des nuages ; précipitation (pluie, neige, grêle) ; solidification ; fusion ; infiltration et nappes souterraines ; ruissellement et cours d’eau ; cycle fermé de l’eau ; quantité d’eau constante sur Terre";
 const eauGrok = pilote.ajouterQuestionsIllustrees(lecon(notionsGrok, question), catalogue, '6e');
 assert.match(eauGrok, /bibli:cycle-naturel-eau/);
