@@ -1920,5 +1920,594 @@
         ]
       ]
     ]
+  },
+  {
+    "id": "front-1916",
+    "titre": "La vie quotidienne au front en 1916",
+    "matiere": "histoire",
+    "classes": [
+      "3e"
+    ],
+    "mots": [
+      "guerre",
+      "tranchée",
+      "combattants"
+    ],
+    "source": "front-1916.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "abri",
+        "abri",
+        "Cet espace creusé dans la paroi permet aux soldats de se reposer à couvert.",
+        18.2,
+        55.71,
+        5
+      ],
+      [
+        "caillebotis",
+        "caillebotis",
+        "Ces planches permettent de marcher au-dessus de la boue.",
+        47.7,
+        78.86,
+        5
+      ],
+      [
+        "brancard",
+        "brancard",
+        "Cette toile tendue entre deux barres sert à transporter les blessés.",
+        80.2,
+        70.71,
+        5
+      ]
+    ]
+  },
+  {
+    "id": "mobilisation-arriere",
+    "titre": "La population civile mobilisée pendant la Grande Guerre",
+    "matiere": "histoire",
+    "classes": [
+      "3e"
+    ],
+    "mots": [
+      "mobilisation",
+      "industrie",
+      "arrière"
+    ],
+    "source": "mobilisation-arriere.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "atelier",
+        "atelier",
+        "Les usines mobilisent la main-d’œuvre civile pour la production de guerre.",
+        8.7,
+        49.0,
+        5
+      ],
+      [
+        "champs",
+        "champs",
+        "Les travaux agricoles continuent pour nourrir les civils et les soldats.",
+        40.9,
+        84.14,
+        5
+      ],
+      [
+        "hopital",
+        "hôpital",
+        "Le personnel soignant accueille les blessés évacués du front.",
+        86.1,
+        64.29,
+        5
+      ]
+    ]
+  },
+  {
+    "id": "exode-1940",
+    "titre": "Sur les routes de l’exode en juin 1940",
+    "matiere": "histoire",
+    "classes": [
+      "3e"
+    ],
+    "mots": [
+      "exode",
+      "civils",
+      "invasion"
+    ],
+    "source": "exode-1940.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "famille",
+        "famille en fuite",
+        "Des adultes et des enfants quittent leur domicile face à l’avancée allemande.",
+        13.7,
+        59.86,
+        5
+      ],
+      [
+        "bagages",
+        "bagages",
+        "Les valises contiennent les affaires que les civils peuvent emporter.",
+        73.2,
+        38.29,
+        5
+      ],
+      [
+        "charrette",
+        "charrette",
+        "Ce véhicule permet de transporter les affaires sur la route de l’exode.",
+        76.1,
+        76.29,
+        5
+      ]
+    ]
+  },
+  {
+    "id": "presse-clandestine",
+    "titre": "Diffuser un journal clandestin sous l’Occupation",
+    "matiere": "histoire",
+    "classes": [
+      "3e"
+    ],
+    "mots": [
+      "Résistance",
+      "presse",
+      "clandestinité"
+    ],
+    "source": "presse-clandestine.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "duplicateur",
+        "duplicateur",
+        "Cette machine reproduit le même texte en de nombreux exemplaires.",
+        14.9,
+        44.29,
+        5
+      ],
+      [
+        "feuilles",
+        "feuilles imprimées",
+        "Les exemplaires du journal sont préparés avant leur diffusion.",
+        48.6,
+        53.71,
+        5
+      ],
+      [
+        "distribution",
+        "distribution clandestine",
+        "Le journal passe discrètement de main en main pour échapper à la censure.",
+        84.7,
+        61.0,
+        5
+      ]
+    ]
+  },
+  {
+    "id": "berlin-divisee",
+    "titre": "Une rue coupée par le mur de Berlin",
+    "matiere": "histoire",
+    "classes": [
+      "3e"
+    ],
+    "mots": [
+      "Berlin",
+      "division",
+      "guerre-froide"
+    ],
+    "source": "berlin-divisee.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "mur",
+        "mur de Berlin",
+        "À partir de 1961, cette barrière sépare Berlin-Est de Berlin-Ouest.",
+        49.0,
+        56.86,
+        5,
+        [
+          [
+            26.6,
+            56.57,
+            4
+          ],
+          [
+            71.9,
+            56.57,
+            4
+          ]
+        ]
+      ],
+      [
+        "rue-interrompue",
+        "rue interrompue",
+        "La chaussée bute sur le mur et les déplacements habituels sont interrompus.",
+        49.1,
+        82.29,
+        5
+      ],
+      [
+        "immeubles",
+        "immeubles",
+        "De part et d’autre de la séparation, les habitants de quartiers voisins sont coupés les uns des autres.",
+        24.1,
+        28.0,
+        5
+      ]
+    ]
+  },
+  {
+    "id": "societe-consommation",
+    "titre": "Le foyer français des années 1960",
+    "matiere": "histoire",
+    "classes": [
+      "3e"
+    ],
+    "mots": [
+      "consommation",
+      "équipement",
+      "croissance"
+    ],
+    "source": "societe-consommation.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "televiseur",
+        "téléviseur",
+        "La télévision se diffuse dans les foyers et transforme les loisirs.",
+        16.0,
+        50.57,
+        5
+      ],
+      [
+        "refrigerateur",
+        "réfrigérateur",
+        "Le froid permet de conserver plus longtemps les aliments à la maison.",
+        52.4,
+        48.43,
+        5
+      ],
+      [
+        "lave-linge",
+        "lave-linge",
+        "Cet appareil automatise une partie du travail domestique.",
+        82.6,
+        62.14,
+        5
+      ]
+    ]
+  },
+  {
+    "id": "aire-attraction",
+    "titre": "Habiter et travailler autour d’un pôle urbain",
+    "matiere": "geographie",
+    "classes": [
+      "3e"
+    ],
+    "mots": [
+      "pôle",
+      "couronne",
+      "mobilités"
+    ],
+    "source": "aire-attraction.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "pole",
+        "pôle urbain",
+        "Sur ce territoire fictif, le centre concentre de nombreux emplois.",
+        49.5,
+        50.14,
+        5
+      ],
+      [
+        "couronne",
+        "couronne",
+        "Les communes autour du pôle lui sont liées par les déplacements des actifs.",
+        76.8,
+        20.57,
+        5
+      ],
+      [
+        "navettes",
+        "navettes domicile-travail",
+        "Les flèches représentent les trajets des résidents de la couronne vers leur lieu de travail dans le pôle.",
+        26.8,
+        51.29,
+        5,
+        [
+          [
+            73.1,
+            51.29,
+            4
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "faible-densite",
+    "titre": "L’accès aux services dans un espace peu dense",
+    "matiere": "geographie",
+    "classes": [
+      "3e"
+    ],
+    "mots": [
+      "ruralité",
+      "services",
+      "distance"
+    ],
+    "source": "faible-densite.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "hameau",
+        "hameau",
+        "Un petit groupe de maisons est isolé des principaux services.",
+        15.7,
+        25.29,
+        5
+      ],
+      [
+        "bourg",
+        "bourg",
+        "Le bourg regroupe davantage de logements et des services comme la pharmacie.",
+        81.6,
+        60.43,
+        5
+      ],
+      [
+        "trajet",
+        "trajet vers les services",
+        "La route impose un détour aux habitants du hameau pour rejoindre le bourg.",
+        45.2,
+        47.57,
+        5,
+        [
+          [
+            58.2,
+            58.71,
+            4
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "espace-productif",
+    "titre": "Un pôle aéronautique français",
+    "matiere": "geographie",
+    "classes": [
+      "3e"
+    ],
+    "mots": [
+      "industrie",
+      "innovation",
+      "production"
+    ],
+    "source": "espace-productif.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "assemblage",
+        "hall d’assemblage",
+        "Les équipes réunissent les éléments de l’avion dans ce grand atelier.",
+        30.7,
+        42.71,
+        5
+      ],
+      [
+        "recherche",
+        "bureau de recherche",
+        "Les ingénieurs étudient la forme des avions à l’aide de modèles numériques.",
+        77.9,
+        27.71,
+        5
+      ],
+      [
+        "piste",
+        "piste",
+        "Cette longue bande dégagée sert aux décollages et aux atterrissages des avions.",
+        42.1,
+        84.29,
+        5
+      ]
+    ]
+  },
+  {
+    "id": "amenagement-lgv",
+    "titre": "Une ligne à grande vitesse et ses effets locaux",
+    "matiere": "geographie",
+    "classes": [
+      "3e"
+    ],
+    "mots": [
+      "aménagement",
+      "accessibilité",
+      "transports"
+    ],
+    "source": "amenagement-lgv.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "gare-nouvelle",
+        "gare nouvelle",
+        "La commune de droite dispose ici d’une gare sur la ligne à grande vitesse.",
+        65.1,
+        39.71,
+        5
+      ],
+      [
+        "ligne-rapide",
+        "ligne à grande vitesse",
+        "Sur ce schéma fictif, le tracé rouge dessert directement la nouvelle gare.",
+        85.4,
+        53.71,
+        5,
+        [
+          [
+            45.9,
+            53.71,
+            4
+          ],
+          [
+            31.6,
+            53.71,
+            4
+          ]
+        ]
+      ],
+      [
+        "ligne-locale",
+        "ligne locale",
+        "Le tracé bleu relie les deux communes, y compris celle que le train rapide traverse sans arrêt.",
+        55.4,
+        78.57,
+        5,
+        [
+          [
+            15.9,
+            36.57,
+            4
+          ],
+          [
+            42.4,
+            67.14,
+            4
+          ],
+          [
+            78.7,
+            78.57,
+            4
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "outremer-insularite",
+    "titre": "Les liaisons d’une île française d’outre-mer",
+    "matiere": "geographie",
+    "classes": [
+      "3e"
+    ],
+    "mots": [
+      "insularité",
+      "outre-mer",
+      "éloignement"
+    ],
+    "source": "outremer-insularite.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "port",
+        "port",
+        "Les quais permettent aux bateaux de débarquer des passagers et des marchandises.",
+        12.6,
+        56.86,
+        5
+      ],
+      [
+        "aeroport",
+        "aéroport",
+        "La piste permet des liaisons aériennes avec des territoires éloignés.",
+        72.7,
+        49.14,
+        5
+      ],
+      [
+        "route-cotiere",
+        "route côtière",
+        "Sur cette île fictive, la route contourne le relief central et relie les localités du littoral.",
+        50.7,
+        78.86,
+        5,
+        [
+          [
+            47.8,
+            17.71,
+            4
+          ],
+          [
+            82.9,
+            63.14,
+            4
+          ],
+          [
+            25.7,
+            25.29,
+            4
+          ]
+        ]
+      ]
+    ]
   }
 ]
