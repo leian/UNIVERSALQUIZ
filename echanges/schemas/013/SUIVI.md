@@ -1,6 +1,6 @@
 # Lot 013 · Proposition de 3e
 
-Phase 2 en cours. 16 faits, 24 à faire, 0 raté, 0 retiré. Prochain — 17, reseau-local, paquet 5 sur 10.
+Phase 2 en cours. 20 faits, 20 à faire, 0 raté, 0 retiré. Prochain — 21, thales-ombres, paquet 6 sur 10.
 
 [Cycle 4](https://eduscol.education.gouv.fr/4362/enseigner-au-cycle-4) · [Catalogue v21, 254 entrées](../../../docs/illustrations/index.json) · [Règles](../../README.md). Sélection pour réviser en fin de cycle, incluant des acquis des années précédentes.
 
@@ -30,10 +30,10 @@ Aucun texte dans les images. Contrôler les pastilles à 360 px de haut. Conserv
 |14|gametes-diversite|Répartition de deux paires de chromosomes|sciences|["3e"]|méiose, gamète, diversité|cellule-initiale, gamete-un, gamete-deux|Repérer un chromosome de chaque paire dans chaque gamète|fait|Code SVG avec IA, aucune référence importée. Espèce fictive à quatre chromosomes. Deux exemples de gamètes parmi les combinaisons possibles.|
 |15|selection-milieu|Camouflage et sélection naturelle|sciences|["3e"]|variation, sélection, population|population-initiale, individus-visibles, population-finale|Comparer des fréquences sur un substrat sombre après plusieurs générations|fait|Code SVG avec IA, aucune référence importée. Comparer les groupes latéraux. Au centre, deux détails agrandis. Hypothèses : couleur héréditaire et prédation accrue sur les individus clairs.|
 |16|crise-biologique|Une rupture dans les archives fossiles|sciences|["3e"]|fossile, extinction, biodiversité|couche-ancienne, limite, couche-recente|Repérer la disparition de plusieurs groupes dans une série fictive|fait|Code SVG avec IA, aucune référence importée. Série fictive non renversée. Une disparition locale ne suffit pas à démontrer une extinction mondiale.|
-|17|reseau-local|Un collège connecté à Internet|sciences|["3e"]|réseau, routeur, commutateur|commutateur, routeur, borne-wifi, serveur|Suivre une liaison filaire et une liaison radio|à faire|En attente de création|
-|18|impression-additive|Comment une imprimante 3D dépose la matière|sciences|["3e"]|fabrication, prototype, impression|bobine, buse, plateau, objet|Suivre le filament jusqu’aux couches déposées|à faire|En attente de création|
-|19|reparabilite-telephone|Remplacer une pièce de téléphone|sciences|["3e"]|réparation, durabilité, démontage|batterie, ecran, connecteur|Identifier les modules sur une vue éclatée|à faire|En attente de création|
-|20|serre-regulee|Réguler la température d’une serre|sciences|["3e"]|capteur, commande, régulation|sonde, carte, ventilateur|Distinguer mesure, décision et action|à faire|En attente de création|
+|17|reseau-local|Un collège connecté à Internet|sciences|["3e"]|réseau, routeur, commutateur|commutateur, routeur, borne-wifi, serveur|Suivre une liaison filaire et une liaison radio|fait|Code SVG avec IA, aucune référence importée. Globe pour Internet, bleu pour les câbles, arcs orange pour les ondes radio.|
+|18|impression-additive|Comment une imprimante 3D dépose la matière|sciences|["3e"]|fabrication, prototype, impression|bobine, buse, plateau, objet|Suivre le filament jusqu’aux couches déposées|fait|Code SVG avec IA, aucune référence importée. Vue de principe avec buse agrandie.|
+|19|reparabilite-telephone|Remplacer une pièce de téléphone|sciences|["3e"]|réparation, durabilité, démontage|batterie, ecran, connecteur|Identifier les modules sur une vue éclatée|fait|Code SVG avec IA, aucune référence importée. Vue éclatée fictive, traits gris pour les emplacements.|
+|20|serre-regulee|Réguler la température d’une serre|sciences|["3e"]|capteur, commande, régulation|sonde, carte, ventilateur|Distinguer mesure, décision et action|fait|Code SVG avec IA, aucune référence importée. Schéma fonctionnel, liaisons de commande simplifiées.|
 |21|thales-ombres|Mesurer un arbre grâce aux ombres|maths|["3e"]|Thalès, proportionnalité, parallélisme|baton, ombre-baton, ombre-arbre|Associer les longueurs homologues sur un terrain plan|à faire|En attente de création|
 |22|thales-papillon|Deux triangles de part et d’autre du sommet|maths|["3e"]|Thalès, parallèles, triangles|sommet-commun, base-proche, base-lointaine|Identifier les côtés parallèles sur une configuration croisée|à faire|En attente de création|
 |23|rotation-motif|Un quart de tour autour d’un point|maths|["3e"]|rotation, centre, angle|centre, depart, image, leurre|Distinguer le sens donné avec un motif asymétrique|à faire|En attente de création|

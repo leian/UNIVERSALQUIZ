@@ -1186,5 +1186,245 @@
         ]
       ]
     ]
+  },
+  {
+    "id": "reseau-local",
+    "titre": "Un collège connecté à Internet",
+    "matiere": "sciences",
+    "classes": [
+      "3e"
+    ],
+    "mots": [
+      "réseau",
+      "routeur",
+      "commutateur"
+    ],
+    "source": "reseau-local.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "commutateur",
+        "commutateur",
+        "Relie les appareils du réseau local par câble et transmet les données vers le port approprié.",
+        50,
+        47.83,
+        5.5,
+        [
+          [
+            41,
+            47.83,
+            3.3
+          ],
+          [
+            59,
+            47.83,
+            3.3
+          ]
+        ]
+      ],
+      [
+        "routeur",
+        "routeur",
+        "Achemine les données entre le réseau du collège et Internet.",
+        15.4,
+        47.67,
+        4.8
+      ],
+      [
+        "borne-wifi",
+        "borne Wi-Fi",
+        "Permet à la tablette de rejoindre le réseau local par ondes radio.",
+        50,
+        80.17,
+        4.8
+      ],
+      [
+        "serveur",
+        "serveur",
+        "Ordinateur qui fournit des services ou des fichiers aux autres appareils du collège.",
+        83.5,
+        47.83,
+        7.9
+      ]
+    ]
+  },
+  {
+    "id": "impression-additive",
+    "titre": "Comment une imprimante 3D dépose la matière",
+    "matiere": "sciences",
+    "classes": [
+      "3e"
+    ],
+    "mots": [
+      "fabrication",
+      "prototype",
+      "impression"
+    ],
+    "source": "impression-additive.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "bobine",
+        "bobine",
+        "Support sur lequel est enroulé le filament de plastique.",
+        12.1,
+        42.67,
+        8.9
+      ],
+      [
+        "buse",
+        "buse",
+        "Embout par lequel sort le plastique chauffé pour former chaque couche.",
+        54,
+        47.17,
+        2.5
+      ],
+      [
+        "plateau",
+        "plateau",
+        "Surface sur laquelle repose la pièce pendant sa fabrication.",
+        36.5,
+        73.83,
+        2.8,
+        [
+          [
+            70.4,
+            73.83,
+            2.8
+          ],
+          [
+            53.5,
+            74.67,
+            2.5
+          ]
+        ]
+      ],
+      [
+        "objet",
+        "objet imprimé",
+        "Pièce rouge qui prend forme par superposition de couches de matière.",
+        54,
+        60.17,
+        4.7
+      ]
+    ]
+  },
+  {
+    "id": "reparabilite-telephone",
+    "titre": "Remplacer une pièce de téléphone",
+    "matiere": "sciences",
+    "classes": [
+      "3e"
+    ],
+    "mots": [
+      "réparation",
+      "durabilité",
+      "démontage"
+    ],
+    "source": "reparabilite-telephone.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "batterie",
+        "batterie",
+        "Module rechargeable qui stocke de l’énergie et alimente le téléphone.",
+        82.7,
+        32.33,
+        8.8
+      ],
+      [
+        "ecran",
+        "écran",
+        "Surface qui affiche les images et les informations du téléphone.",
+        17,
+        49.33,
+        9,
+        [
+          [
+            17,
+            24.33,
+            5.2
+          ],
+          [
+            17,
+            74.33,
+            5.2
+          ]
+        ]
+      ],
+      [
+        "connecteur",
+        "connecteur de charge",
+        "Prise dans laquelle se branche le câble pour recharger le téléphone.",
+        83,
+        83.83,
+        4.5
+      ]
+    ]
+  },
+  {
+    "id": "serre-regulee",
+    "titre": "Réguler la température d’une serre",
+    "matiere": "sciences",
+    "classes": [
+      "3e"
+    ],
+    "mots": [
+      "capteur",
+      "commande",
+      "régulation"
+    ],
+    "source": "serre-regulee.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "sonde",
+        "sonde de température",
+        "Capteur qui mesure la température de l’air dans la serre.",
+        20.1,
+        49.33,
+        4
+      ],
+      [
+        "carte",
+        "carte de commande",
+        "Circuit qui compare la mesure à une consigne et décide de démarrer ou non la ventilation.",
+        50,
+        30.83,
+        5.9
+      ],
+      [
+        "ventilateur",
+        "ventilateur",
+        "Actionneur dont les pales mettent l’air en mouvement pour renouveler celui de la serre.",
+        79.2,
+        52.83,
+        8.1
+      ]
+    ]
   }
 ]
