@@ -230,10 +230,6 @@ V|La lave est de la roche fondue.|V|…</pre></div>
   // bibliothèque d'illustrations (docs/illustrations, GitHub Pages) : l'IA n'écrit que le nom et les zones, le site met le dessin
   const URL_ILLUS = 'https:\/\/leian.github.io/UNIVERSALQUIZ/illustrations/';
   let illusIndex = null;
-  // mention sous le schéma quand la licence exige une attribution (CC BY, CC BY-NC…) ; rien pour CC0 et domaine public
-  const creditVisible = it => { const c = it && it.credit; if (!c || !/^CC BY/i.test(c.licence || '')) return '';
-    const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    return 'Schéma : ' + esc(c.auteur) + ', ' + esc(c.licence) + (c.fichier && (Array.isArray(c.fichier) ? c.fichier.length : true) ? ', modifié' : ''); };
   const chargerIllus = () => illusIndex ? Promise.resolve(illusIndex) : fetch(URL_ILLUS + 'index.json').then(r => r.json()).then(j => (illusIndex = j));
   chargerIllus().then(() => { try { majLiens(); } catch (e) {} }).catch(() => {});
   const CONSIGNES_ILLUSTREES = '__CONSIGNES_ILLUSTREES__';
@@ -292,6 +288,10 @@ V|La lave est de la roche fondue.|V|…</pre></div>
   /* ---------- création du quiz à partir d'un texte (réponse d'une IA) ---------- */
   // F|nom|bibli:id → le dessin de la bibliothèque ; une question Z ou E qui vise une zone absente (ou un dessin introuvable) est retirée
   async function illustrations(texte) {
+    // mention sous le schéma quand la licence exige une attribution (CC BY, CC BY-NC…) ; rien pour CC0 et domaine public
+    const creditVisible = it => { const c = it && it.credit; if (!c || !/^CC BY/i.test(c.licence || '')) return '';
+      const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      return 'Schéma : ' + esc(c.auteur) + ', ' + esc(c.licence) + (c.fichier && (Array.isArray(c.fichier) ? c.fichier.length : true) ? ', modifié' : ''); };
     const lignes = String(texte || '').split(/\r?\n/);
     if (!lignes.some(l => /^\s*F\s*\|[^|]*\|\s*bibli:/i.test(l))) return texte;
     let idx = null; try { idx = await chargerIllus(); } catch (e) {}
