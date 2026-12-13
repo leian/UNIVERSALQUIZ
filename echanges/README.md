@@ -25,6 +25,7 @@ Nommage des lots : `SQLQ-NNN-vX.Y`, `SQGE-NNN-vX.Y` et `maths-c3-NNN-vX.Y` (le n
 ## Schémas illustrés (décision de Yan, 6 déc. 2026)
 - ChatGPT dépose les nouveaux schémas directement sur une branche `lot/schemas-<NNN>` : dossier `echanges/schemas/<NNN>/` avec `lot<NNN>.json` (format de `outils/visuels/lot7.json` : coordonnées en %, rayon sur la largeur, crédits), les images (`images/*.webp` ou sources) et `A-REPRENDRE.md`.
 - **Partir du catalogue actuel** : `https://raw.githubusercontent.com/leian/UNIVERSALQUIZ/main/docs/illustrations/index.json` (86 schémas au 6 déc. 2026). Ne jamais redéposer un schéma déjà présent (même `id` ou même thème) ; pour corriger un schéma en service, le dire dans `A-REPRENDRE.md` avec l'`id` et la correction.
+- **Licence des illustrations (décision de Yan, 13 déc. 2026)** : les schémas déjà publiés (lots 1 à 012, reprise de 51) gardent CC0, qui est irrévocable. Tout nouveau schéma (à partir du lot 013) porte `credit: {licence: "CC BY-NC 4.0", auteur: "SoccaQuiz (leian)", fichier: ""}`. Une source tierce (fond de carte, pictogramme) est indiquée dans `fichier` et dans `SUIVI.md` avec sa licence ; aucune image n'est importée ni décalquée sans accord de Yan. Ne jamais écrire « dessin original » pour une image produite avec une IA.
 - Claude compare au catalogue, intègre seulement ce qui est nouveau (`python3 outils/integrer-visuel.py`, contrôle des zones et aperçu), ouvre une PR et attend la validation de Yan.
 
 ## Accès de ChatGPT
