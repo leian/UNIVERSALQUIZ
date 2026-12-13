@@ -1,6 +1,6 @@
 # SUIVI.md — Lot 012 · 4e
 
-Phase 2 en cours. 28 faits, 32 à faire, 0 raté, 0 retiré. Prochain — 29, doublements-successifs, paquet 08 sur 15.
+Phase 2 en cours. 32 faits, 28 à faire, 0 raté, 0 retiré. Prochain — 33, graphes-proportionnels, paquet 09 sur 15.
 
 [Programmes du cycle 4, rentrée 2026](https://eduscol.education.gouv.fr/4362/enseigner-au-cycle-4) · [Catalogue v19](../../../docs/illustrations/index.json) de 194 schémas · [Format](../../../outils/visuels/lot-reprise-illustrations.json) · [Règles de dépôt](../../README.md)
 
@@ -36,10 +36,10 @@ Phase 2 en cours. 28 faits, 32 à faire, 0 raté, 0 retiré. Prochain — 29, do
 |26|porte-automatique|Comment la porte détecte-t-elle une arrivée ?|sciences|["4e"]|capteur, traitement, actionneur|detecteur, carte, moteur, vantail|Relier la détection à l’ouverture|fait|Capot ouvert, composants agrandis|
 |27|engrenages-reducteur|Faire tourner une roue plus lentement|sciences|["4e"]|engrenage, rotation, transmission|pignon, roue-dentee, axe-sortie|Comparer les nombres de dents et les sens de rotation|fait|18 et 36 dents, rapport de réduction de 2.|
 |28|bielle-manivelle|Transformer une rotation en va-et-vient|sciences|["4e"]|mouvement, transmission, transformation|manivelle, bielle, coulisseau, glissiere|Distinguer les pièces mobiles de leur guide|fait|Maquette mécanique|
-|29|doublements-successifs|Les puissances de deux par pliage|maths|["4e"]|puissance, exposant, doublement|deux-parts, quatre-parts, huit-parts|Compter les régions après chaque dépliage|à faire|Trois feuilles identiques|
-|30|carres-pythagore|Les trois carrés de Pythagore|maths|["4e"]|Pythagore, aire, hypoténuse|petit-carre, moyen-carre, grand-carre|Comparer les surfaces sur les trois côtés|à faire|Triangle de côtés 3, 4 et 5, quadrillage|
-|31|triangles-semblables|Quelle figure a la même forme ?|maths|["4e"]|similitude, angle, agrandissement|modele, semblable, intrus|Comparer des triangles tournés et agrandis|à faire|Angles homologues codés|
-|32|cosinus-sur-cercle|Comment varie le cosinus ?|maths|["4e","3e"]|cosinus, projection, angle aigu|projection-longue, projection-moyenne, projection-courte|Comparer les longueurs projetées pour trois angles|à faire|Trois figures séparées en quart de disque, même échelle|
+|29|doublements-successifs|Les puissances de deux par pliage|maths|["4e"]|puissance, exposant, doublement|deux-parts, quatre-parts, huit-parts|Compter les régions après chaque dépliage|fait|Trois feuilles identiques|
+|30|carres-pythagore|Les trois carrés de Pythagore|maths|["4e"]|Pythagore, aire, hypoténuse|petit-carre, moyen-carre, grand-carre|Comparer les surfaces sur les trois côtés|fait|Triangle de côtés 3, 4 et 5, quadrillage|
+|31|triangles-semblables|Quelle figure a la même forme ?|maths|["4e"]|similitude, angle, agrandissement|modele, semblable, intrus|Comparer des triangles tournés et agrandis|fait|Angles homologues codés. Rotation de 90° et agrandissement de rapport 1,35.|
+|32|cosinus-sur-cercle|Comment varie le cosinus ?|maths|["4e","3e"]|cosinus, projection, angle aigu|projection-longue, projection-moyenne, projection-courte|Comparer les longueurs projetées pour trois angles|fait|Rayons identiques. Angles de 24°, 48° et 70° de gauche à droite.|
 |33|graphes-proportionnels|Quel graphique traduit une proportionnalité ?|maths|["4e"]|proportionnalité, origine, alignement|droite-origine, droite-decalee, courbe|Tester deux critères sur trois tracés|à faire|Origines visibles, axes sans nombres|
 |34|distributivite-aires|Découper pour développer un produit|maths|["4e"]|distributivité, expression littérale, aire|rectangle-entier, partie-gauche, partie-droite|Retrouver les deux produits dans une surface|à faire|Avant et après, longueurs en question|
 |35|hauteur-pyramide|La hauteur d’une pyramide|maths|["4e"]|pyramide, hauteur, base|sommet, base, hauteur, arete-laterale|Distinguer perpendiculaire intérieure et bord incliné|à faire|Base carrée transparente|

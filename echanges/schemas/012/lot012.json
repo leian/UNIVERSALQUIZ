@@ -1774,5 +1774,194 @@
         ]
       ]
     ]
+  },
+  {
+    "id": "doublements-successifs",
+    "titre": "Les puissances de deux par pliage",
+    "matiere": "maths",
+    "classes": [
+      "4e"
+    ],
+    "mots": [
+      "puissance",
+      "exposant",
+      "doublement"
+    ],
+    "source": "doublements-successifs.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "deux-parts",
+        "deux parts",
+        "Un seul pli en deux sépare la feuille en deux régions de même aire.",
+        17,
+        50,
+        8.1
+      ],
+      [
+        "quatre-parts",
+        "quatre parts",
+        "Après deux pliages en deux, la feuille dépliée présente deux rangées de deux rectangles.",
+        50,
+        50,
+        8.1
+      ],
+      [
+        "huit-parts",
+        "huit parts",
+        "Après trois pliages en deux, la feuille dépliée présente quatre rangées de deux rectangles.",
+        83,
+        50,
+        8.1
+      ]
+    ]
+  },
+  {
+    "id": "carres-pythagore",
+    "titre": "Les trois carrés de Pythagore",
+    "matiere": "maths",
+    "classes": [
+      "4e"
+    ],
+    "mots": [
+      "Pythagore",
+      "aire",
+      "hypoténuse"
+    ],
+    "source": "carres-pythagore.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "petit-carre",
+        "petit carré",
+        "Surface construite sur le côté le plus court du triangle. Elle contient neuf cases.",
+        34.7,
+        50,
+        5.4
+      ],
+      [
+        "moyen-carre",
+        "carré moyen",
+        "Surface construite sur le plus long des deux côtés de l’angle droit. Elle contient seize cases.",
+        56.4,
+        20.99,
+        7.2
+      ],
+      [
+        "grand-carre",
+        "grand carré",
+        "Surface construite sur l’hypoténuse. Ses vingt-cinq cases correspondent aux neuf et seize cases réunies.",
+        65.7,
+        66.58,
+        9
+      ]
+    ]
+  },
+  {
+    "id": "triangles-semblables",
+    "titre": "Quelle figure a la même forme ?",
+    "matiere": "maths",
+    "classes": [
+      "4e"
+    ],
+    "mots": [
+      "similitude",
+      "angle",
+      "agrandissement"
+    ],
+    "source": "triangles-semblables.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "modele",
+        "triangle modèle",
+        "Figure de référence en jaune dont les trois angles sont codés par des arcs.",
+        14.6,
+        55.77,
+        4.2
+      ],
+      [
+        "semblable",
+        "triangle semblable",
+        "Figure bleue agrandie et tournée qui conserve les trois angles de la figure de référence.",
+        49.33,
+        45.02,
+        5.67
+      ],
+      [
+        "intrus",
+        "intrus",
+        "Figure isocèle dont deux côtés sont égaux, alors que le triangle jaune a trois côtés de longueurs différentes.",
+        82.3,
+        55.77,
+        4.2
+      ]
+    ]
+  },
+  {
+    "id": "cosinus-sur-cercle",
+    "titre": "Comment varie le cosinus ?",
+    "matiere": "maths",
+    "classes": [
+      "4e",
+      "3e"
+    ],
+    "mots": [
+      "cosinus",
+      "projection",
+      "angle aigu"
+    ],
+    "source": "cosinus-sur-cercle.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "projection-longue",
+        "projection longue",
+        "Le plus petit angle aigu donne le plus grand cosinus et donc le segment orange le plus long à rayon égal.",
+        16.2,
+        77.6,
+        3.2
+      ],
+      [
+        "projection-moyenne",
+        "projection moyenne",
+        "Le segment orange a une longueur intermédiaire car la valeur du cosinus se situe entre les deux autres.",
+        45.77,
+        77.6,
+        3.2
+      ],
+      [
+        "projection-courte",
+        "projection courte",
+        "Le plus grand angle aigu donne le plus petit cosinus et donc le segment orange le plus court à rayon égal.",
+        74.23,
+        77.6,
+        2.5
+      ]
+    ]
   }
 ]
