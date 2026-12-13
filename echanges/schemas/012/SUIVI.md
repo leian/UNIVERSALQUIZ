@@ -1,6 +1,6 @@
 # SUIVI.md — Lot 012 · 4e
 
-Phase 1 terminée, validation de Yan attendue. 60 à faire, 0 fait, 0 raté, 0 retiré. Après validation, commencer par 01, modeles-moleculaires, paquet 01 sur 15.
+Phase 2 en cours. 4 faits, 56 à faire, 0 raté, 0 retiré. Prochain — 05, multimetres-lampe, paquet 02 sur 15.
 
 [Programmes du cycle 4, rentrée 2026](https://eduscol.education.gouv.fr/4362/enseigner-au-cycle-4) · [Catalogue v19](../../../docs/illustrations/index.json) de 194 schémas · [Format](../../../outils/visuels/lot-reprise-illustrations.json) · [Règles de dépôt](../../README.md)
 
@@ -8,10 +8,10 @@ Phase 1 terminée, validation de Yan attendue. 60 à faire, 0 fait, 0 raté, 0 r
 
 |n°|id|titre|matiere|classes|mots|zones|pourquoi c’est utile en image|statut|Réserves|
 |---|---|---|---|---|---|---|---|---|---|
-|01|modeles-moleculaires|Reconnaître trois molécules|sciences|["4e"]|atome, molécule, liaison|eau, dioxygene, dioxyde-carbone|Comparer les assemblages de sphères|à faire|Code couleur donné en question|
-|02|combustion-methane|Que deviennent les atomes lors de la combustion du méthane ?|sciences|["4e"]|combustion, réactif, produit, conservation|methane, dioxygene, eau, dioxyde-carbone|Retrouver chaque atome avant et après|à faire|Combustion complète, une molécule de méthane et deux de dioxygène|
-|03|fer-et-soufre|Du mélange au sulfure de fer|sciences|["4e"]|mélange, transformation chimique, réactif, produit|fer, soufre, melange, produit|Distinguer les corps initiaux du solide obtenu|à faire|Vues séparées, aucune manipulation|
-|04|masse-volumique-cubes|Même volume, masses différentes|sciences|["4e"]|masse volumique, masse, volume|cube-bois, cube-metal, fleau|Lire l’inclinaison d’une balance à bras égaux|à faire|Cubes pleins de même taille|
+|01|modeles-moleculaires|Reconnaître trois molécules|sciences|["4e"]|atome, molécule, liaison|eau, dioxygene, dioxyde-carbone|Comparer les assemblages de sphères|fait|Oxygène rouge, hydrogène blanc, carbone noir. Préciser ce code en question.|
+|02|combustion-methane|Que deviennent les atomes lors de la combustion du méthane ?|sciences|["4e"]|combustion, réactif, produit, conservation|methane, dioxygene, eau, dioxyde-carbone|Retrouver chaque atome avant et après|fait|Combustion complète, une molécule de méthane et deux de dioxygène|
+|03|fer-et-soufre|Du mélange au sulfure de fer|sciences|["4e"]|mélange, transformation chimique, réactif, produit|fer, soufre, melange, produit|Distinguer les corps initiaux du solide obtenu|fait|Vues séparées, aucune manipulation|
+|04|masse-volumique-cubes|Même volume, masses différentes|sciences|["4e"]|masse volumique, masse, volume|cube-bois, cube-metal, fleau|Lire l’inclinaison d’une balance à bras égaux|fait|Cubes pleins de même taille|
 |05|multimetres-lampe|Mesurer aux bornes et dans la boucle|sciences|["4e"]|multimètre, intensité, tension|amperemetre, voltmetre, lampe, generateur|Distinguer les branchements en série et en dérivation|à faire|Afficheurs masqués, très basse tension|
 |06|noeuds-intensites|Comment le courant se partage-t-il ?|sciences|["4e"]|intensité, nœud, dérivation|branche-principale, branche-haute, branche-basse, noeud|Retrouver les courants à additionner|à faire|Valeurs en question, branches séparées|
 |07|tensions-en-serie|Quelles tensions additionner ?|sciences|["4e"]|tension, série, additivité|paire-generateur, paire-lampe, paire-moteur|Associer chaque mesure aux deux bornes concernées|à faire|Trois paires de sondes distinctes|

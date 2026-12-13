@@ -1,0 +1,236 @@
+[
+  {
+    "id": "modeles-moleculaires",
+    "titre": "Reconnaître trois molécules",
+    "matiere": "sciences",
+    "classes": [
+      "4e"
+    ],
+    "mots": [
+      "atome",
+      "molécule",
+      "liaison"
+    ],
+    "source": "modeles-moleculaires.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "eau",
+        "eau",
+        "Molécule coudée formée de deux atomes d’hydrogène et d’un atome d’oxygène.",
+        25,
+        24.46,
+        6.8
+      ],
+      [
+        "dioxygene",
+        "dioxygène",
+        "Molécule composée de deux atomes d’oxygène liés entre eux.",
+        74.5,
+        27.14,
+        6.9
+      ],
+      [
+        "dioxyde-carbone",
+        "dioxyde de carbone",
+        "Molécule linéaire où un atome de carbone se trouve entre deux atomes d’oxygène.",
+        50,
+        75.54,
+        7.2
+      ]
+    ]
+  },
+  {
+    "id": "combustion-methane",
+    "titre": "Que deviennent les atomes lors de la combustion du méthane ?",
+    "matiere": "sciences",
+    "classes": [
+      "4e"
+    ],
+    "mots": [
+      "combustion",
+      "réactif",
+      "produit",
+      "conservation"
+    ],
+    "source": "combustion-methane.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "methane",
+        "méthane",
+        "Combustible dont chaque molécule contient un atome de carbone et quatre atomes d’hydrogène.",
+        22,
+        26.77,
+        4.5
+      ],
+      [
+        "dioxygene",
+        "dioxygène",
+        "Réactif formé de molécules à deux atomes d’oxygène qui permet la combustion.",
+        12.5,
+        72.58,
+        4.2,
+        [
+          [
+            31.5,
+            72.58,
+            4.2
+          ]
+        ]
+      ],
+      [
+        "eau",
+        "eau",
+        "Produit de la combustion dont chaque molécule associe deux atomes d’hydrogène et un atome d’oxygène.",
+        68.5,
+        69.52,
+        4.2,
+        [
+          [
+            87.5,
+            69.52,
+            4.2
+          ]
+        ]
+      ],
+      [
+        "dioxyde-carbone",
+        "dioxyde de carbone",
+        "Produit de la combustion dont chaque molécule contient un atome de carbone et deux atomes d’oxygène.",
+        78,
+        26.77,
+        4.3
+      ]
+    ]
+  },
+  {
+    "id": "fer-et-soufre",
+    "titre": "Du mélange au sulfure de fer",
+    "matiere": "sciences",
+    "classes": [
+      "4e"
+    ],
+    "mots": [
+      "mélange",
+      "transformation chimique",
+      "réactif",
+      "produit"
+    ],
+    "source": "fer-et-soufre.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "fer",
+        "fer",
+        "Métal gris présenté ici sous forme de limaille.",
+        24.4,
+        24.89,
+        7.9
+      ],
+      [
+        "soufre",
+        "soufre",
+        "Corps simple jaune présenté ici en poudre.",
+        75.1,
+        24.59,
+        8
+      ],
+      [
+        "melange",
+        "mélange",
+        "Échantillon où les particules métalliques et la poudre jaune restent visibles séparément.",
+        24.3,
+        73.91,
+        8
+      ],
+      [
+        "produit",
+        "sulfure de fer",
+        "Solide noir obtenu par transformation chimique des deux corps simples présentés en haut.",
+        70.6,
+        69.72,
+        4.3,
+        [
+          [
+            84.2,
+            75.11,
+            4.3
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "masse-volumique-cubes",
+    "titre": "Même volume, masses différentes",
+    "matiere": "sciences",
+    "classes": [
+      "4e"
+    ],
+    "mots": [
+      "masse volumique",
+      "masse",
+      "volume"
+    ],
+    "source": "masse-volumique-cubes.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "cube-bois",
+        "cube de bois",
+        "Échantillon le moins lourd à volume égal. Sa masse volumique est la plus faible.",
+        19.2,
+        47.1,
+        5.5
+      ],
+      [
+        "cube-metal",
+        "cube de métal",
+        "Échantillon qui fait descendre son plateau. À volume égal, sa masse volumique est la plus élevée.",
+        78.2,
+        70.29,
+        5.5
+      ],
+      [
+        "fleau",
+        "fléau",
+        "Barre rigide qui pivote autour de son centre et porte les deux plateaux.",
+        35.7,
+        20.58,
+        3.1,
+        [
+          [
+            64.6,
+            32.03,
+            3.1
+          ]
+        ]
+      ]
+    ]
+  }
+]
