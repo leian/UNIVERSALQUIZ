@@ -203,7 +203,7 @@
   // texte seul d'un fragment HTML, sans rien exécuter ni charger
   const texteDe = h => { try { return new DOMParser().parseFromString(String(h ?? ''), 'text/html').body.textContent || ''; } catch (e) { return String(h ?? '').replace(/<[^>]*>/g, ''); } };
   const typeDe = q => { const t = q.type || q.t || 'qcm'; return t === 'saisie' ? 'input' : t; };
-  const custom = q => (C.types && C.types[typeDe(q)]) || INTEGRES[typeDe(q)];
+  const custom = q => (C.types && C.types[typeDe(q)]) || INTEGRES[typeDe(q) === 'legende' && q.mode === 'muet' ? 'muet' : typeDe(q)];
   // une question de rattrapage (ratée puis reposée) est un entraînement : elle ne compte ni dans le score ni dans les résultats
   const compte = i => !(shuffled && shuffled[i] && shuffled[i]._rattrapage);
   const score = () => answers.filter((x, i) => x && x.ok && compte(i)).length;
@@ -1500,6 +1500,67 @@
     g.appendChild(ci); g.appendChild(t); svg.appendChild(g);
   }
 
+  // schéma muet : numéro de chaque zone légendée (ordre des zones du schéma), état de la partie, réponse juste
+  const muetNumeros = q => { const ids = zonesDe(q).filter(z => q.legendes.some(l => l[0] === z)), r = {}; ids.forEach((z, i) => { r[z] = i + 1; }); return r; };
+  const muetJuste = (nom, rep) => { if (nom == null || !String(rep || '').trim()) return false; const r = bonneSaisie({ type: 'input', a: nom, cat: 'Schéma' }, String(rep)); return r === 1 || r === 3; };
+  function etatMuet(q) {
+    return etat(q, () => {
+      const niv = niveauPartie(), L = q.legendes;
+      const n = Math.max(1, Math.min({ facile: 1, moyen: 2, costaud: 3 }[niv] || 2, L.length - 1));
+      const caches = shuffle(L.map(l => l[0])).slice(0, n), noms = caches.map(z => L.find(l => l[0] === z)[1]);
+      // étiquettes : les noms cachés, plus deux noms déjà écrits (il faut savoir lequel va où)
+      const leurres = shuffle(L.filter(l => caches.indexOf(l[0]) < 0).map(l => l[1])).slice(0, 2);
+      return { caches, banque: niv !== 'costaud', etiquettes: shuffle(noms.concat(leurres)), rep: {}, sel: null };
+    });
+  }
+  // glisser-déposer (souris et doigt) d'une étiquette vers une zone du schéma, ou vers un trou de la liste ;
+  // le double toucher (étiquette, puis place) reste possible : un glissé de moins de 8 px est un toucher
+  function glisserVersSchema(selEtiquettes, actionChoisir, actionPoser, selTrous) {
+    const svg = document.querySelector('.ex-schema svg'); if (!svg) return;
+    document.querySelectorAll(selEtiquettes).forEach(el => {
+      const n = +String(el.getAttribute('data-f')).split(':')[1];
+      el.style.touchAction = 'none';
+      el.addEventListener('pointerdown', e => {
+        if (e.button > 0) return;
+        const x0 = e.clientX, y0 = e.clientY; let fantome = null;
+        const bouge = m => {
+          if (!fantome && Math.hypot(m.clientX - x0, m.clientY - y0) < 8) return;
+          if (!fantome) { fantome = el.cloneNode(true); fantome.classList.add('ex-fantome'); fantome.removeAttribute('onclick'); document.body.appendChild(fantome); }
+          fantome.style.left = m.clientX + 'px'; fantome.style.top = m.clientY + 'px';
+        };
+        const fin = f => {
+          document.removeEventListener('pointermove', bouge); document.removeEventListener('pointerup', fin); document.removeEventListener('pointercancel', fin);
+          if (!fantome) return;
+          fantome.remove();
+          if (f.type === 'pointercancel') return;
+          const cible = document.elementFromPoint(f.clientX, f.clientY), trou = selTrous && cible && cible.closest(selTrous);
+          if (trou) { actionExercice(actionChoisir, n); return actionExercice(trou.getAttribute('data-f').split(':')[0], +trou.getAttribute('data-f').split(':')[1]); }
+          const i = zoneSous(svg, f.clientX, f.clientY); if (i == null) return;
+          if (!(E && E.sel === n)) actionExercice(actionChoisir, n);
+          actionExercice(actionPoser, i);
+        };
+        document.addEventListener('pointermove', bouge); document.addEventListener('pointerup', fin); document.addEventListener('pointercancel', fin);
+      });
+    });
+  }
+  // zone du schéma sous le doigt : celle touchée, sinon la pastille la plus proche (à 6 % de la largeur au plus)
+  function zoneSous(svg, x, y) {
+    const ids = zonesDe(E && E.q || {}), r = svg.getBoundingClientRect();
+    if (x < r.left || x > r.right || y < r.top || y > r.bottom) return null;
+    const el = document.elementFromPoint(x, y), z = el && el.closest && el.closest('.sq-zone');
+    if (z && ids.indexOf(z.id) >= 0 && !z.classList.contains('neutre')) return ids.indexOf(z.id);
+    const m = svg.getScreenCTM(); if (!m || !svg.createSVGPoint) return null;
+    const pt = svg.createSVGPoint(); pt.x = x; pt.y = y; const u = pt.matrixTransform(m.inverse());
+    let meilleur = null;
+    ids.forEach((id, i) => {
+      const e = svg.querySelector('[id="' + id + '"]'); if (!e || e.classList.contains('neutre') || !e.getBBox) return;
+      let b; try { b = e.getBBox(); } catch (er) { return; }
+      const d = Math.hypot(u.x - (b.x + b.width / 2), u.y - (b.y + b.height / 2));
+      if (!meilleur || d < meilleur.d) meilleur = { d, i };
+    });
+    return meilleur && meilleur.d <= 0.06 * (svg.viewBox.baseVal.width || 300) + 20 ? meilleur.i : null;
+  }
+
   const INTEGRES = {
     // Z : toucher la bonne zone d'un schéma — F|corps|<svg …>…</svg> puis Z|Touche le cœur.|coeur|explication|sch=corps
     zone: {
@@ -1527,8 +1588,9 @@
           const pose = numDe[i] != null, cls = c.repondu ? (pose && q.legendes.some(l => l[0] === numDe[i] && l[1] === q.legendes[i][1]) ? 'ok' : 'ko') : s.sel === i ? 'choisi' : pose ? 'pose' : '';
           return puce((pose ? `<span class="ex-num">${s.ordre.indexOf(i) + 1}</span>` : '') + esc(q.legendes[i][1]), cls, 'legende-choisir', i, c.repondu);
         }).join('');
-        return `${c.repondu ? '' : '<div class="ex-legende">Touche une étiquette, puis sa place sur le schéma. Touche une zone déjà légendée pour la libérer.</div>'}<div class="ex-schema">${svgSur(q.svg)}</div><div class="ex-ligne">${etiquettes}</div>` +
-          valider(!c.repondu && Object.keys(s.place).length === q.legendes.length, 'legende-valider', !c.repondu && aPlacer(q.legendes.length - Object.keys(s.place).length, 'étiquette'));
+        const def = q.mode === 'definir';
+        return `${c.repondu ? '' : `<div class="ex-legende">${def ? 'Glisse chaque définition sur sa pastille (ou touche-la, puis touche la pastille).' : 'Glisse chaque étiquette sur sa place (ou touche-la, puis touche la place).'} Touche une zone déjà légendée pour la libérer.</div>`}<div class="ex-schema">${svgSur(q.svg)}</div><div class="ex-ligne${def ? ' ex-defs' : ''}">${etiquettes}</div>` +
+          valider(!c.repondu && Object.keys(s.place).length === q.legendes.length, 'legende-valider', !c.repondu && aPlacer(q.legendes.length - Object.keys(s.place).length, def ? 'définition' : 'étiquette'));
       },
       monter(q, c) {
         const s = E && E.q === q ? E : { ordre: [], place: {} };
@@ -1537,8 +1599,43 @@
         monterSchema(q, c, 'legende-poser', id => zones.indexOf(id) < 0 ? 'neutre' : c.repondu ? (juste(id) ? 'ok' : 'ko') : place[id] != null ? 'pose' : '');
         const svg = document.querySelector('.ex-schema svg'); if (!svg) return;
         Object.keys(place).forEach(z => pastilleZone(svg, z, String(s.ordre.indexOf(place[z]) + 1), c.repondu ? (juste(z) ? 'ok' : 'ko') : ''));   // même numéro que l'étiquette
+        if (!c.repondu && !s.flash) glisserVersSchema('.ex-ligne [data-f^="legende-choisir:"]', 'legende-choisir', 'legende-poser');
       },
       attendu: q => q.legendes.map(l => 'Zone ' + (zonesDe(q).indexOf(l[0]) + 1) + ' : <b>' + esc(l[1]) + '</b>').join(' ; ')
+    },
+    // E…|mode=muet : schéma muet — toutes les pastilles numérotées, les noms connus en liste, 1 (facile), 2 (moyen)
+    // ou 3 (costaud) noms cachés à retrouver : étiquettes à toucher ou à glisser, à écrire en Costaud
+    muet: {
+      corps(q, c) {
+        const s = etatMuet(q), L = q.legendes, nums = muetNumeros(q);
+        const donne = c.repondu ? (c.donne && typeof c.donne === 'object' ? c.donne : {}) : s.rep;
+        const caches = c.repondu ? Object.keys(donne).filter(z => L.some(l => l[0] === z)) : s.caches;
+        const juste = z => { const l = L.find(x => x[0] === z); return !!l && muetJuste(l[1], donne[z]); };
+        const lignes = L.map(([z, nom]) => {
+          const n = `<span class="ex-num">${nums[z]}</span>`;
+          if (caches.indexOf(z) < 0) return `<li class="ex-muet-ligne">${n}<span>${esc(nom)}</span></li>`;
+          if (c.repondu) return `<li class="ex-muet-ligne">${n}<span class="ex-puce ${juste(z) ? 'ok' : 'ko'}">${esc(donne[z] || '…')}${SR(juste(z) ? 'ok' : 'ko')}</span>${juste(z) ? '' : ` <small>→ ${esc(nom)}</small>`}</li>`;
+          if (!s.banque) return `<li class="ex-muet-ligne">${n}<input class="ex-trou ex-muet-champ" data-zone="${esc(z)}" aria-label="Nom de la zone ${nums[z]}" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(s.rep[z] || '')}" oninput="MoteurQuiz._muetSaisie(this)" onkeydown="if(event.key==='Enter'){event.preventDefault();${ex('muet-valider')}}"></li>`;
+          const k = s.caches.indexOf(z);
+          return `<li class="ex-muet-ligne">${n}<button type="button" class="ex-trou ex-case-mot" data-f="muet-trou:${k}" onclick="${ex('muet-trou', k)}">${s.rep[z] ? esc(s.rep[z]) : '?'}</button></li>`;
+        }).join('');
+        const pris = Object.values(s.rep);
+        const etiquettes = !c.repondu && s.banque ? s.etiquettes.map((t, i) => pris.indexOf(t) >= 0 ? '' : puce(esc(t), s.sel === i ? 'choisi' : '', 'muet-choisir', i)).join('') : '';
+        const reste = s.caches.filter(z => !String(s.rep[z] || '').trim()).length;
+        return `${c.repondu ? '' : `<div class="ex-legende">🤫 Schéma muet : retrouve ${s.caches.length > 1 ? 'les noms cachés' : 'le nom caché'} (?)${s.banque ? ' : glisse une étiquette sur sa place, ou touche-la puis touche la place.' : ' : écris-le.'}</div>`}` +
+          `<div class="ex-schema">${svgSur(q.svg)}</div><ol class="ex-muet">${lignes}</ol>${etiquettes ? `<div class="ex-ligne ex-banque">${etiquettes}</div>` : ''}` +
+          valider(!c.repondu && (!s.banque || !reste), 'muet-valider', !c.repondu && aPlacer(reste, 'étiquette'));
+      },
+      monter(q, c) {
+        const s = E && E.q === q ? E : null, L = q.legendes, nums = muetNumeros(q);
+        const donne = c.repondu ? (c.donne && typeof c.donne === 'object' ? c.donne : {}) : s ? s.rep : {};
+        const caches = c.repondu ? Object.keys(donne) : s ? s.caches : [];
+        monterSchema(q, c, 'muet-zone', id => caches.indexOf(id) < 0 ? 'neutre' : c.repondu ? (muetJuste((L.find(l => l[0] === id) || [])[1], donne[id]) ? 'ok' : 'ko') : '');
+        const svg = document.querySelector('.ex-schema svg'); if (!svg) return;
+        L.forEach(([z, nom]) => pastilleZone(svg, z, caches.indexOf(z) < 0 ? String(nums[z]) : c.repondu ? String(nums[z]) : '?', c.repondu && caches.indexOf(z) >= 0 ? (muetJuste(nom, donne[z]) ? 'ok' : 'ko') : caches.indexOf(z) < 0 ? 'connu' : 'muet'));
+        if (!c.repondu && s && s.banque) glisserVersSchema('.ex-banque [data-f^="muet-choisir:"]', 'muet-choisir', 'muet-zone', '[data-f^="muet-trou:"]');
+      },
+      attendu: q => q.legendes.map(l => esc(muetNumeros(q)[l[0]]) + ' : <b>' + esc(l[1]) + '</b>').join(' ; ')
     },
 
     lettres: {
@@ -1829,6 +1926,19 @@
       case 'legende-valider': {
         const juste = q.legendes.every(l => s.place[l[0]] != null && q.legendes[s.place[l[0]]][1] === l[1]);
         return enregistrer(Object.assign({}, s.place), juste, q.legendes.map(l => esc(l[1]) + ' → ' + (s.place[l[0]] != null && q.legendes[s.place[l[0]]][1] === l[1] ? 'bien placé' : 'mal placé')).join(' ; '));
+      }
+      case 'muet-choisir': s.sel = s.sel === n ? null : n; break;
+      case 'muet-trou': case 'muet-zone': {
+        const z = action === 'muet-trou' ? s.caches[n] : zonesDe(q)[n]; if (!z || s.caches.indexOf(z) < 0) return;
+        if (s.sel == null) { if (s.rep[z]) { s.sel = s.etiquettes.indexOf(s.rep[z]); delete s.rep[z]; break; } return clignoter('.ex-legende'); }
+        Object.keys(s.rep).forEach(k => { if (s.rep[k] === s.etiquettes[s.sel]) delete s.rep[k]; });
+        s.rep[z] = s.etiquettes[s.sel]; s.sel = null; break;
+      }
+      case 'muet-valider': {
+        if (!s.banque) document.querySelectorAll('.ex-muet-champ').forEach(i => { s.rep[i.getAttribute('data-zone')] = i.value.trim(); });
+        const rep = {}; s.caches.forEach(z => { rep[z] = String(s.rep[z] || ''); });
+        const L = q.legendes, nom = z => L.find(l => l[0] === z)[1];
+        return enregistrer(rep, s.caches.every(z => muetJuste(nom(z), rep[z])), s.caches.map(z => esc(rep[z] || '…') + (muetJuste(nom(z), rep[z]) ? ' ✓' : ' → ' + esc(nom(z)))).join(' ; '));
       }
       case 'classer-choisir': s.sel = s.sel === n ? null : n; break;
       case 'classer-poser': if (s.sel == null) return clignoter('.ex-legende'); s.place[s.sel] = n; s.sel = null; break;
@@ -2337,6 +2447,7 @@
     famille: renderFamille, duel: () => { debloquerVoix(); lancerDuel(); }, revanche: () => lancerDuel(true), propositions: voirPropositions,
     rafraichir: () => renderQuestion(), quitterQuiz, fermerQuitter, signaler, symbole: insererSymbole, _symboles: symbolesDe,
     _ex: (action, n) => actionExercice(action, n),
+    _muetSaisie: el => { if (E && E.rep && el) E.rep[el.getAttribute('data-zone')] = el.value; },
     memory, _carte: carte, _memo: () => M,          // _memo : pour les tests
     angle: s => `<span class="ang">${s}</span>`,           // notation d'angle avec chapeau
     shuffle, norm, esc, forme, comparer: (attendus, v, q) => comparer([].concat(attendus), v, regles(q || {})),

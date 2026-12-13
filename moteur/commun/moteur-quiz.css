@@ -376,6 +376,13 @@ button, .ex-case, .opt-btn { touch-action: manipulation; -webkit-tap-highlight-c
 .ex-schema .sq-zone.ko { fill: #f6c3c9; stroke: #C8102E; stroke-width: 3; }
 .ex-schema .sq-pastille circle { fill: #1D6FB8; stroke: #fff; stroke-width: 2; }
 .ex-schema .sq-pastille.ok circle { fill: #1b7a3a; } .ex-schema .sq-pastille.ko circle { fill: #C8102E; }
+.ex-schema .sq-pastille.connu circle { fill: #64748b; } .ex-schema .sq-pastille.muet circle { fill: #e8a83a; }
+.ex-muet { list-style: none; margin: 8px 0; padding: 0; display: grid; gap: 6px; }
+.ex-muet-ligne { display: flex; align-items: center; gap: 8px; font-size: 16px; min-height: 36px; }
+.ex-muet-ligne .ex-trou { margin: 0; min-width: 8em; text-align: left; }
+.ex-muet-ligne small { color: #15803d; font-weight: 700; }
+.ex-defs .ex-puce { width: 100%; font-size: 15px; line-height: 1.3; }
+.ex-fantome { position: fixed; z-index: 9999; pointer-events: none; transform: translate(-50%, -120%); opacity: .92; box-shadow: 0 6px 18px rgba(0,0,0,.25); max-width: 70vw; }
 .ex-schema .sq-pastille text { fill: #fff; font-weight: 700; pointer-events: none; }
 .ex-schema .sq-pastille { pointer-events: none; }
 

@@ -428,6 +428,20 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     }
   };
   // Un schéma peut fournir ses propres questions à partir de ses libellés, même sans modèle rédigé.
+  // schéma muet et définitions à placer (option mode= de la ligne E), tirés des zones du catalogue sans IA ;
+  // seulement les zones étudiées dans la leçon (ids), jamais tout le schéma
+  function exercicesDuSchema(item, nom, ids) {
+    const net = v => String(v || '').replace(/[|\r\n]+/g, ' ').replace(/=/g, '-').trim();
+    const etudiees = (item.zones || []).filter(z => z[0] && ids.includes(z[0]));
+    const zones = etudiees.filter(z => net(z[1]) && net(z[1]).length <= 60).slice(0, 8);
+    const lignes = [];
+    if (zones.length >= 3) lignes.push('E|Complète le schéma muet.|' + zones.map(z => z[0] + '=' + net(z[1])).join('|') +
+      '|Les noms à retenir : ' + zones.map(z => net(z[1])).join(', ') + '.|sch=' + nom + '|mode=muet');
+    const defs = etudiees.filter(z => net(z[2]).length >= 15 && net(z[2]).length <= 160).slice(0, 4);
+    if (defs.length >= 3) lignes.push('E|Place chaque définition sur sa pastille.|' + defs.map(z => z[0] + '=' + net(z[2])).join('|') +
+      '|' + defs.map(z => net(z[1]) + ' : ' + net(z[2])).join(' ').slice(0, 480) + '|sch=' + nom + '|mode=definir');
+    return lignes;
+  }
   function questionsDuCatalogue(catalogue, { lignes, groupes, titre, termes, niveau, matieres, normaliser, diagnostic }) {
     if (!niveau || !matieres[0]) return [];
     const canonique = valeur => normaliser(valeur).replace(/^(?:le |la |les |l |un |une |des )/, '');
@@ -489,6 +503,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
       contenu.push('E|Place les étiquettes sur le schéma.|' + aLegender.map(([id, libelle]) => id + '=' + propres(libelle)).join('|') +
         '|' + aLegender.map(([, , explication]) => propres(explication)).filter(Boolean).join(' ') + '|sch=' + nom);
     }
+    contenu.push(...exercicesDuSchema(choix.item, nom, choix.zones.map(([id]) => id)));
     return contenu;
   }
   function ajouterQuestionsIllustrees(texte, catalogue, classe, diagnostic) {
@@ -541,7 +556,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
       if (id === 'eau-changements-etat') questions = questions.filter(([, zone]) => !zonesCycle.has(transitionDansCycle[zone]));
       if (!questions.length) continue;
       if (diagnostic) diagnostic.candidats.push(id + ' (' + questions.map(([, zone]) => zone).join(', ') + ')');
-      const nom = 'sq-' + id;
+      const nom = 'sq-' + id, etudiees = questions.map(([, zone]) => zone);
       const aLegender = questions.length >= 3 ? questions.splice(-2) : [];
       groupes.push('## ' + item.titre + '|🖼️', 'F|' + nom + '|bibli:' + id,
         ...questions.map(([, zone, consigne, explication]) => 'Z|' + consigne + '|' + zone + '|' + explication + '|sch=' + nom));
@@ -549,6 +564,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
         const etiquettes = aLegender.map(([notion, zone]) => zone + '=' + notion);
         groupes.push('E|Place les étiquettes sur le schéma.|' + etiquettes.join('|') + '|Repère les deux éléments de la leçon.|sch=' + nom);
       }
+      groupes.push(...exercicesDuSchema(item, nom, etudiees));
     }
     groupes.push(...questionsDuCatalogue(catalogue, {
       lignes, groupes, titre: lignes[titre].split('|')[1] || '', termes: termes.concat(notionsBrutes), niveau, matieres, normaliser, diagnostic

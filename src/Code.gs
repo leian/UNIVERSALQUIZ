@@ -1440,6 +1440,7 @@ function lignesDeQuiz_(c) {
     if (q.img) l.push('img=' + f(q.img));
     if (q.fig) l.push('fig=' + f(q.fig));
     if (sch) l.push('sch=' + sch);
+    if (q.type === 'legende' && q.mode) l.push('mode=' + q.mode);
     if (q.hint) l.push('indice=' + f(q.hint));
     if (q.notes && q.type !== 'clavier' && q.type !== 'placer') l.push('notes=' + q.notes.map(n => Array.isArray(n) ? n.map(f).join('+') : f(n)).join(' '));
     if (q.portee) l.push(q.portee === 'seule' ? 'portee=seule' : 'portee=oui');
@@ -1852,10 +1853,11 @@ function normaliserQuestion_(q, i, avert, d, souple) {   // souple : question ra
   }
   if (type === 'legende') {                  // E : placer les étiquettes sur les zones du schéma
     const vues = {};
-    const legendes = (Array.isArray(q.legendes) ? q.legendes : []).filter(p => Array.isArray(p) && p.length === 2).map(p => [txt(p[0], 30), txt(p[1], 60)])
+    const mode = q.mode === 'muet' || q.mode === 'definir' ? q.mode : '';   // muet : noms cachés à retrouver ; definir : définitions à placer
+    const legendes = (Array.isArray(q.legendes) ? q.legendes : []).filter(p => Array.isArray(p) && p.length === 2).map(p => [txt(p[0], 30), txt(p[1], mode === 'definir' ? 160 : 60)])
       .filter(p => p[1] && svg && svg.zones.indexOf(p[0]) >= 0 && !vues[p[0]] && (vues[p[0]] = 1)).slice(0, 8);
-    if (!svg || legendes.length < 2) { avert.push('Question ' + (i + 1) + ' ignorée (schéma ou étiquettes introuvables).'); return null; }
-    return Object.assign(base, { type: 'legende', legendes });
+    if (!svg || legendes.length < (mode === 'muet' ? 3 : 2)) { avert.push('Question ' + (i + 1) + ' ignorée (schéma ou étiquettes introuvables).'); return null; }
+    return Object.assign(base, { type: 'legende', legendes }, mode ? { mode } : {});
   }
   if (type === 'qcm') {
     const opts = (Array.isArray(q.opts || q.choix) ? (q.opts || q.choix) : []).map(o => txt(o, 160)).filter(Boolean);
@@ -2328,7 +2330,7 @@ function lireFormatLignes_(texte) {
     // seul « portee » peut être écrit seul, et seulement après la question et sa réponse
     champs.forEach(c => {
       // g= et r= seulement avec leurs seules valeurs possibles : « r = 5 cm » ou « g = 9,81 N/kg » restent des réponses
-      const k = c.match(/^(exp)\s*=\s*(.*)$/i) || c.match(/^(dire|notes|portee|portée|indice|langue|img|fig|sch|rg)\s*=\s*(.+)$/i) || c.match(/^(g)\s*=\s*(f\d{1,3})$/i) || c.match(/^(r)\s*=\s*(1)$/i);
+      const k = c.match(/^(exp)\s*=\s*(.*)$/i) || c.match(/^(dire|notes|portee|portée|indice|langue|img|fig|sch|rg)\s*=\s*(.+)$/i) || c.match(/^(g)\s*=\s*(f\d{1,3})$/i) || c.match(/^(mode)\s*=\s*(muet|definir|définir)$/i) || c.match(/^(r)\s*=\s*(1)$/i);
       if (k) extra[k[1].toLowerCase().replace('é', 'e')] = k[2].trim();
       else if (/^port[eé]e$/i.test(c) && pos.length >= 3) extra.portee = true;
       else pos.push(c);
@@ -2370,6 +2372,7 @@ function lireFormatLignes_(texte) {
     } else if (sorte === 'E') {                // E|consigne|zone=étiquette|zone=étiquette|…|explication|sch=schéma : légender
       const paires = pos.slice(1).filter(x => /^[\w-]{1,30}\s*=/.test(x)), autres = pos.slice(1).filter(x => !/^[\w-]{1,30}\s*=/.test(x));
       Object.assign(q, { type: 'legende', legendes: paires.map(x => { const k = x.indexOf('='); return [x.slice(0, k).trim(), x.slice(k + 1).trim()]; }), exp: autres[autres.length - 1] || '' });
+      if (extra.mode) q.mode = extra.mode.toLowerCase().replace('é', 'e');   // schéma muet ou définitions à placer
     } else if (sorte === 'Q') {
       // « faux~pourquoi » : explication propre à ce mauvais choix, montrée à l'enfant qui l'a choisi
       const brut = pos.slice(1), pourquoi = [];
