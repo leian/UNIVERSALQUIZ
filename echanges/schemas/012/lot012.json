@@ -996,5 +996,246 @@
         6.4
       ]
     ]
+  },
+  {
+    "id": "arc-reflexe",
+    "titre": "Le réflexe du genou",
+    "matiere": "sciences",
+    "classes": [
+      "4e"
+    ],
+    "mots": [
+      "réflexe",
+      "moelle épinière",
+      "nerf",
+      "muscle"
+    ],
+    "source": "arc-reflexe.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "recepteur",
+        "récepteur musculaire",
+        "Structure sensible à l’étirement du quadriceps qui déclenche un message nerveux sensitif.",
+        19,
+        22.88,
+        2.7
+      ],
+      [
+        "voie-sensitive",
+        "voie sensitive",
+        "Trajet du message nerveux depuis le muscle étiré vers la moelle épinière.",
+        39.1,
+        9.39,
+        3.2
+      ],
+      [
+        "moelle",
+        "moelle épinière",
+        "Centre nerveux où le neurone sensitif transmet son message au neurone moteur lors de ce réflexe.",
+        87.6,
+        34.55,
+        6.5
+      ],
+      [
+        "voie-motrice",
+        "voie motrice",
+        "Trajet du message nerveux depuis la moelle épinière vers le quadriceps.",
+        53.3,
+        42.12,
+        3.1
+      ],
+      [
+        "muscle",
+        "muscle effecteur",
+        "Quadriceps qui se contracte en réponse au message nerveux et provoque l’extension de la jambe.",
+        7.6,
+        27.58,
+        4.5
+      ]
+    ]
+  },
+  {
+    "id": "centres-cerebraux",
+    "titre": "Voir puis saisir un objet",
+    "matiere": "sciences",
+    "classes": [
+      "4e"
+    ],
+    "mots": [
+      "cerveau",
+      "vision",
+      "motricité"
+    ],
+    "source": "centres-cerebraux.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "aire-visuelle",
+        "aire visuelle",
+        "Région située à l’arrière du cerveau qui participe au traitement des informations reçues des yeux.",
+        86.13,
+        51.56,
+        2.61
+      ],
+      [
+        "aire-motrice",
+        "aire motrice",
+        "Région du cortex qui participe à la commande des mouvements volontaires, comme saisir un objet.",
+        43.13,
+        21.29,
+        2.61
+      ],
+      [
+        "cervelet",
+        "cervelet",
+        "Partie de l’encéphale qui contribue à la coordination et à la précision des mouvements.",
+        68.96,
+        68.75,
+        6.46
+      ]
+    ]
+  },
+  {
+    "id": "structure-neurone",
+    "titre": "Comment un neurone est-il organisé ?",
+    "matiere": "sciences",
+    "classes": [
+      "4e"
+    ],
+    "mots": [
+      "neurone",
+      "message nerveux",
+      "axone"
+    ],
+    "source": "structure-neurone.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "dendrites",
+        "dendrites",
+        "Prolongements ramifiés qui reçoivent des messages provenant notamment d’autres neurones.",
+        17.79,
+        26.95,
+        4.85,
+        [
+          [
+            16.17,
+            71.29,
+            5.35
+          ]
+        ]
+      ],
+      [
+        "corps-cellulaire",
+        "corps cellulaire",
+        "Partie du neurone qui contient le noyau.",
+        23.38,
+        47.66,
+        5.35
+      ],
+      [
+        "axone",
+        "axone",
+        "Long prolongement qui conduit le message nerveux vers les ramifications terminales.",
+        35.7,
+        48.63,
+        3.48,
+        [
+          [
+            57.21,
+            48.83,
+            2.99
+          ]
+        ]
+      ],
+      [
+        "terminaisons",
+        "terminaisons axonales",
+        "Extrémités ramifiées qui transmettent le message à d’autres cellules.",
+        88.81,
+        48.24,
+        6.59
+      ]
+    ]
+  },
+  {
+    "id": "villosite-intestinale",
+    "titre": "Le passage des nutriments dans le sang",
+    "matiere": "sciences",
+    "classes": [
+      "4e"
+    ],
+    "mots": [
+      "digestion",
+      "absorption",
+      "nutriment"
+    ],
+    "source": "villosite-intestinale.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "lumiere",
+        "lumière intestinale",
+        "Espace intérieur de l’intestin où se trouvent les nutriments issus de la digestion.",
+        20.33,
+        23.44,
+        7.69,
+        [
+          [
+            78.02,
+            23.44,
+            7.55
+          ]
+        ]
+      ],
+      [
+        "villosite",
+        "villosité intestinale",
+        "Petit repli en forme de doigt qui augmente la surface disponible pour absorber les nutriments.",
+        48.63,
+        7.23,
+        3.02
+      ],
+      [
+        "capillaires",
+        "capillaires sanguins",
+        "Très fins vaisseaux qui recueillent notamment le glucose après son passage à travers la paroi intestinale.",
+        42.17,
+        53.52,
+        2.61,
+        [
+          [
+            55.22,
+            57.62,
+            2.61
+          ]
+        ]
+      ]
+    ]
   }
 ]

@@ -1,6 +1,6 @@
 # SUIVI.md — Lot 012 · 4e
 
-Phase 2 en cours. 16 faits, 44 à faire, 0 raté, 0 retiré. Prochain — 17, arc-reflexe, paquet 05 sur 15.
+Phase 2 en cours. 20 faits, 40 à faire, 0 raté, 0 retiré. Prochain — 21, microbiote-colon, paquet 06 sur 15.
 
 [Programmes du cycle 4, rentrée 2026](https://eduscol.education.gouv.fr/4362/enseigner-au-cycle-4) · [Catalogue v19](../../../docs/illustrations/index.json) de 194 schémas · [Format](../../../outils/visuels/lot-reprise-illustrations.json) · [Règles de dépôt](../../README.md)
 
@@ -24,10 +24,10 @@ Phase 2 en cours. 16 faits, 44 à faire, 0 raté, 0 retiré. Prochain — 17, ar
 |14|appareil-reproducteur-masculin|Le trajet des spermatozoïdes|sciences|["4e"]|puberté, reproduction, spermatozoïde|testicule, epididyme, canal-deferent, prostate, uretre|Suivre les conduits sur une coupe de profil|fait|Profil simplifié des conduits internes, un seul testicule représenté, urètre tronqué.|
 |15|cycle-ovarien|De la puberté aux cycles ovariens|sciences|["4e"]|puberté, follicule, ovulation|follicule, ovulation, corps-jaune|Comparer les étapes dans un ovaire|fait|Étapes successives regroupées sur une seule coupe, sans durée fixe|
 |16|fecondation-nidation|De la fécondation à la nidation|sciences|["4e"]|gamètes, cellule-œuf, embryon, nidation|rencontre, cellule-oeuf, divisions, implantation|Ordonner les changements de la première semaine|fait|Vignettes agrandies, aucune échelle commune|
-|17|arc-reflexe|Le réflexe du genou|sciences|["4e"]|réflexe, moelle épinière, nerf, muscle|recepteur, voie-sensitive, moelle, voie-motrice, muscle|Suivre le message nerveux aller et retour|à faire|Récepteur musculaire agrandi|
-|18|centres-cerebraux|Voir puis saisir un objet|sciences|["4e"]|cerveau, vision, motricité|aire-visuelle, aire-motrice, cervelet|Situer des régions participant au geste|à faire|Vue latérale simplifiée, fonctions partagées|
-|19|structure-neurone|Comment un neurone est-il organisé ?|sciences|["4e"]|neurone, message nerveux, axone|dendrites, corps-cellulaire, axone, terminaisons|Distinguer les prolongements d’une cellule entière|à faire|Sans détail de synapse|
-|20|villosite-intestinale|Le passage des nutriments dans le sang|sciences|["4e"]|digestion, absorption, nutriment|lumiere, villosite, capillaires|Relier un repli intestinal aux petits vaisseaux|à faire|Exemple du glucose|
+|17|arc-reflexe|Le réflexe du genou|sciences|["4e"]|réflexe, moelle épinière, nerf, muscle|recepteur, voie-sensitive, moelle, voie-motrice, muscle|Suivre le message nerveux aller et retour|fait|Récepteur agrandi, circuit du quadriceps simplifié.|
+|18|centres-cerebraux|Voir puis saisir un objet|sciences|["4e"]|cerveau, vision, motricité|aire-visuelle, aire-motrice, cervelet|Situer des régions participant au geste|fait|Vue latérale simplifiée, fonctions partagées|
+|19|structure-neurone|Comment un neurone est-il organisé ?|sciences|["4e"]|neurone, message nerveux, axone|dendrites, corps-cellulaire, axone, terminaisons|Distinguer les prolongements d’une cellule entière|fait|Sans détail de synapse|
+|20|villosite-intestinale|Le passage des nutriments dans le sang|sciences|["4e"]|digestion, absorption, nutriment|lumiere, villosite, capillaires|Relier un repli intestinal aux petits vaisseaux|fait|Exemple du glucose. Le conduit lymphatique central vert est hors cible.|
 |21|microbiote-colon|Les habitants microscopiques du côlon|sciences|["4e"]|microbiote, bactérie, intestin|bacteries, mucus, epithelium|Distinguer microbes et cellules de la paroi|à faire|Grossissement local, diversité simplifiée|
 |22|foyer-sismique|Où commence un séisme ?|sciences|["4e"]|faille, foyer, épicentre, onde|faille, foyer, epicentre, ondes|Relier la rupture profonde à sa verticale en surface|à faire|Coupe sans dégâts urbains|
 |23|plaques-coulissantes|Deux plaques qui coulissent|sciences|["4e"]|tectonique, faille, séisme|bloc-ouest, bloc-est, trace-faille, cours-decale|Reconnaître le décalage d’un cours d’eau|à faire|Vue verticale avec sens de déplacement|
