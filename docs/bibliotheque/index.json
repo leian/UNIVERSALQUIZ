@@ -2,6 +2,16 @@
   "version": 1,
   "quiz": [
     {
+      "id": "sciences-les-constituants-d-un-melange",
+      "titre": "Les constituants d’un mélange",
+      "matiere": "sciences",
+      "classes": [
+        "6e"
+      ],
+      "nb": 10,
+      "ajoute": "2026-12-13"
+    },
+    {
       "id": "autre-test-schemas-muets",
       "titre": "Test schémas muets",
       "matiere": "autre",
