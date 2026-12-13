@@ -2531,10 +2531,12 @@ function preparerEntrainement_(texte, questions, avert) {
   const m = lignes.pop().match(/^# Entrainement (maths-[a-z-]{1,48}) (\d{1,3}) (CE1|CE2|CM1|CM2|6e) (\d{1,10})$/);
   if (!m || !/^T\|/.test(lignes.shift()) || lignes.length !== questions.length ||
       questions.length > 20 || questions.some(q => q.type !== 'nombre')) return;
-  const demande = {modele:m[1], version:Number(m[2]), classe:m[3], format:'N', graine:Number(m[4]), nombre:lignes.length};
+  // Série créée avec le catalogue 0.7 : rejouée en version 9 (mêmes calculs ; seule l'espace des milliers des conversions a changé).
+  const ancienne = Number(m[2]) === 7, sansMilliers = s => ancienne ? s.replace(/(\d) (?=\d{3}(?!\d))/g, '$1') : s;
+  const demande = {modele:m[1], version:ancienne ? 9 : Number(m[2]), classe:m[3], format:'N', graine:Number(m[4]), nombre:lignes.length};
   const generer = d => sqgeGenerer_(d);
   const initial = generer(demande);
-  if (initial.statut !== 'candidat' || initial.exercices.some((e,i) => e.ligne !== lignes[i])) return;
+  if (initial.statut !== 'candidat' || initial.exercices.some((e,i) => sansMilliers(e.ligne) !== sansMilliers(lignes[i]))) return;
   const deja = new Set(questions.map(q => q.q));
   const ref = sqkRef12_();
   let choix;
