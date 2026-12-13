@@ -655,6 +655,17 @@ try {
     ok(/x1="10" y1="20" x2="90" y2="80"/.test(traits.r || ''), 'illustré : les traits d\'un schéma gardent leurs coordonnées x1 y1 x2 y2 (droites visibles et touchables) — ' + traits.r);
     const cree = await ev(`(() => { const d = lireFormatLignes_(${JSON.stringify(il.t)}); return [d.questions.filter(q => q.svg).length, Object.keys(d.schemas).length]; })()`);
     ok(cree.r && cree.r[0] === 2 && cree.r[1] === 1, 'illustré : le serveur lit le schéma de la bibliothèque (Z + E) — ' + JSON.stringify(cree.r));
+    // schéma muet et définitions : option mode= de la ligne E, gardée par le serveur et réécrite à l'export
+    const muetSrv = await ev(`(() => {
+      const svg = '<svg viewBox="0 0 100 100"><circle id="a" cx="10" cy="10" r="8"/><circle id="b" cx="50" cy="50" r="8"/><circle id="c" cx="90" cy="90" r="8"/></svg>';
+      const def = 'Partie qui protège la cellule et laisse passer certaines substances, longue définition '.repeat(2).trim();
+      const d = lireFormatLignes_(['T|Cellule|x|sciences|🔬|🧫', 'F|s|' + svg, 'E|Complète le schéma muet.|a=Noyau|b=Membrane|c=Cytoplasme|Retiens.|sch=s|mode=muet', 'E|Place chaque définition.|a=' + def + '|b=Centre de commande de la cellule.|exp|sch=s|mode=définir', 'E|Muet trop court.|a=Noyau|b=Membrane|x|sch=s|mode=muet', 'E|Légende.|a=Noyau|b=Membrane|x|sch=s|mode=autre'].join('\\n'));
+      const av = [], qs = d.questions.map((q, i) => normaliserQuestion_(q, i, av, d)).filter(Boolean);
+      const lignes = String(lignesDeQuiz_({ titre: 'Cellule', sousTitre: 'x', matiere: 'sciences', questions: qs })).split('\\n');
+      return { modes: qs.map(q => q.mode || ''), def: qs[1] && qs[1].legendes[0][1].length, av: av.length, export: lignes.filter(l => /mode=/.test(l)).length, relu: lireFormatLignes_(lignes.join('\\n')).questions.map(q => q.mode || '') };
+    })()`);
+    ok(muetSrv.r && muetSrv.r.modes.join() === 'muet,definir,' && muetSrv.r.def > 60 && muetSrv.r.av === 1 && muetSrv.r.export === 2 && muetSrv.r.relu.join() === 'muet,definir,',
+      'schéma muet / définitions : mode=muet (3 noms au moins) et mode=définir (textes jusqu\'à 160) gardés, relus après export, autre mode ignoré — ' + JSON.stringify(muetSrv.r));
   }
   const phrase = await ev(`(() => { const d = lireFormatLignes_('✅ Quiz prêt ! Touche Copier sur le bloc, puis reviens sur SoccaQuiz.\\n\\u0060\\u0060\\u0060\\nT|Titre|Accroche|maths|🔢|🧮\\nQ|2+2 ?|4|3|5|exp=Deux plus deux.\\n\\u0060\\u0060\\u0060'); return d && d.titre + '/' + d.questions.length; })()`);
   const apres = await ev(`(() => { const d = lireFormatLignes_('⏳ Je prépare ton quiz… Attends « ✅ Quiz prêt ! » sous le bloc avant de copier.\\n\\u0060\\u0060\\u0060\\nT|Titre|Accroche|maths|🔢|🧮\\nQ|2+2 ?|4|3|5|exp=Deux plus deux.\\n\\u0060\\u0060\\u0060\\n✅ Quiz prêt ! Clique sur Copier en haut du bloc, puis sur « Coller et créer le quiz » dans SoccaQuiz.'); return d.titre + '/' + d.questions.length; })()`);
@@ -1273,6 +1284,50 @@ try {
   ok(meca.clignote && meca.repris, 'classer : toucher une case sans mot choisi fait clignoter la consigne ; un mot rangé se reprend en main d\'un toucher');
   ok(meca.largeurs, 'texte à trous : même largeur pour tous les trous (pas d\'indice sur la longueur)');
   ok(meca.moins, 'nombre négatif : clavier texte (le pavé décimal de l\'iPhone n\'a pas de signe moins)');
+  // schéma muet, définitions à placer, glisser-déposer
+  const SVG_T = '<svg viewBox="0 0 300 120"><rect id="a" x="10" y="10" width="60" height="60" fill="#ddd"/><rect id="b" x="120" y="10" width="60" height="60" fill="#ddd"/><rect id="c" x="230" y="10" width="60" height="60" fill="#ddd"/></svg>';
+  const QM = { type: 'legende', mode: 'muet', q: 'Complète.', svg: SVG_T, legendes: [['a', 'Noyau'], ['b', 'Membrane'], ['c', 'Cytoplasme']] };
+  const muet = await page.evaluate(([QM]) => {
+    const r = {}, poser = (q, niv) => { MoteurQuiz.home(); if (niv) MoteurQuiz.niveau(niv); MoteurQuiz.start(); const e = MoteurQuiz._etat(); e.shuffled[0] = Object.assign({ cat: 'Test' }, q); MoteurQuiz.rafraichir(); };
+    const btn = (sel, txt) => [...document.querySelectorAll(sel)].find(b => b.textContent.trim() === txt);
+    poser(QM, 'moyen');
+    r.trous = document.querySelectorAll('.ex-muet [data-f^="muet-trou:"]').length;
+    r.points = [...document.querySelectorAll('.ex-schema .sq-pastille text')].filter(t => t.textContent === '?').length;
+    r.attente = !!document.querySelector('.ex-valider.attente');
+    const noms = { a: 'Noyau', b: 'Membrane', c: 'Cytoplasme' };
+    const trous = [...document.querySelectorAll('.ex-muet [data-f^="muet-trou:"]')].map(b => b.getAttribute('data-f'));
+    // place la bonne étiquette dans chaque trou (zone d'après la ligne : son numéro = rang de la zone)
+    trous.forEach(f => {
+      const k = +f.split(':')[1], li = document.querySelector('[data-f="' + f + '"]').closest('li'), num = +li.querySelector('.ex-num').textContent;
+      btn('.ex-banque .ex-puce', noms['abc'[num - 1]]).click();
+      document.querySelector('[data-f="muet-trou:' + k + '"]').click();
+    });
+    r.pret = !!document.querySelector('.ex-valider:not(.attente)');
+    document.querySelector('.ex-valider').click();
+    const e = MoteurQuiz._etat(); r.juste = !!(e.answers[e.cur] && e.answers[e.cur].ok);
+    poser(QM, 'costaud');
+    r.champs = document.querySelectorAll('.ex-muet-champ').length;
+    document.querySelectorAll('.ex-muet-champ').forEach(i => { const num = +i.closest('li').querySelector('.ex-num').textContent; i.value = noms['abc'[num - 1]].toLowerCase(); MoteurQuiz._muetSaisie(i); });
+    document.querySelector('.ex-valider').click();
+    const e2 = MoteurQuiz._etat(); r.ecrit = !!(e2.answers[e2.cur] && e2.answers[e2.cur].ok);
+    r.corrige = document.querySelectorAll('.ex-muet .ex-puce.ok').length;
+    poser(Object.assign({}, QM, { mode: 'definir', legendes: [['a', 'Centre de commande de la cellule.'], ['b', 'Enveloppe qui entoure la cellule.']] }), 'moyen');
+    r.defs = document.querySelectorAll('.ex-defs .ex-puce').length;
+    return r;
+  }, [QM]);
+  ok(muet.trous === 2 && muet.points === 2 && muet.attente && muet.pret && muet.juste, 'schéma muet (Moyen) : 2 noms cachés « ? », étiquettes posées dans les trous, réponse juste — ' + JSON.stringify(muet));
+  ok(muet.champs === 2 && muet.ecrit && muet.corrige === 2, 'schéma muet (Costaud) : noms à écrire, minuscules acceptées, correction affichée — ' + JSON.stringify(muet));
+  ok(muet.defs === 2, 'définitions à placer : étiquettes larges (définitions entières)');
+  // glisser une étiquette sur sa zone (souris) : posée comme au double toucher
+  await page.evaluate(([QM]) => { MoteurQuiz.home(); MoteurQuiz.niveau('moyen'); MoteurQuiz.start(); const e = MoteurQuiz._etat(); e.shuffled[0] = Object.assign({ cat: 'Test' }, QM, { mode: '' }); MoteurQuiz.rafraichir(); }, [QM]);
+  const glisse = async (txt, zone) => {
+    const src = page.locator('.ex-ligne .ex-puce', { hasText: new RegExp('^\\d*' + txt + '$') }).first(), b1 = await src.boundingBox(), b2 = await page.locator('.ex-schema [id="' + zone + '"]').boundingBox();
+    await page.mouse.move(b1.x + b1.width / 2, b1.y + b1.height / 2); await page.mouse.down();
+    await page.mouse.move(b1.x + 30, b1.y + 30, { steps: 3 }); await page.mouse.move(b2.x + b2.width / 2, b2.y + b2.height / 2, { steps: 5 }); await page.mouse.up();
+  };
+  await glisse('Noyau', 'a'); await glisse('Membrane', 'b'); await glisse('Cytoplasme', 'c');
+  const placeG = await page.evaluate(() => { const v = document.querySelector('.ex-valider:not(.attente)'); if (v) v.click(); const e = MoteurQuiz._etat(); return { ok: !!(e.answers[e.cur] && e.answers[e.cur].ok), fantome: document.querySelectorAll('.ex-fantome').length }; });
+  ok(placeG.ok && placeG.fantome === 0, 'légender : les étiquettes se glissent sur le schéma (souris ou doigt), le double toucher reste possible — ' + JSON.stringify(placeG));
   await page.evaluate(() => MoteurQuiz.home());
 
 
