@@ -1,0 +1,997 @@
+[
+  {
+    "id": "sqk-013-001",
+    "question": {
+      "type": "Q",
+      "question": "Convertis 1 m en cm ?",
+      "answer": "100",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "100",
+        "97",
+        "98"
+      ],
+      "numeric": true,
+      "form": "value"
+    },
+    "expected": [
+      "sqk-001"
+    ]
+  },
+  {
+    "id": "sqk-013-002",
+    "question": {
+      "type": "S",
+      "question": "Convertis 1 m en cm ?",
+      "answer": "100",
+      "explanation": "Le résultat est 10.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "100"
+      ]
+    },
+    "expected": [
+      "sqk-002"
+    ]
+  },
+  {
+    "id": "sqk-013-003",
+    "question": {
+      "type": "S",
+      "question": "Convertis 1 m en cm ?",
+      "answer": "10",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "10"
+      ]
+    },
+    "expected": [
+      "sqk-003"
+    ]
+  },
+  {
+    "id": "sqk-013-004",
+    "question": {
+      "type": "S",
+      "question": "Convertis 1 m en cm ?",
+      "answer": "100",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "100"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "sqk-013-005",
+    "question": {
+      "type": "S",
+      "question": "Convertis 1 m en cm ?",
+      "answer": "777",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "777"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "sqk-013-006",
+    "question": {
+      "type": "S",
+      "question": "Convertis 1 m en cm ?",
+      "answer": "100",
+      "explanation": "Le résultat n’est pas 10.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "100"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "sqk-013-007",
+    "question": {
+      "type": "S",
+      "question": "Ne calcule pas Convertis 1 m en cm ?",
+      "answer": "10",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "10"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "sqk-013-008",
+    "question": {
+      "type": "S",
+      "question": "Convertis 1 cm en m ?",
+      "answer": "10",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "10"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "sqk-013-009",
+    "question": {
+      "type": "S",
+      "question": "Convertis 1 m en cm environ ?",
+      "answer": "10",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "10"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "sqk-013-010",
+    "question": {
+      "type": "Q",
+      "question": "Calcule 1/4 de 100 ?",
+      "answer": "25",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "25",
+        "97",
+        "98"
+      ],
+      "numeric": true,
+      "form": "value"
+    },
+    "expected": [
+      "sqk-001"
+    ]
+  },
+  {
+    "id": "sqk-013-011",
+    "question": {
+      "type": "S",
+      "question": "Calcule 1/4 de 100 ?",
+      "answer": "25",
+      "explanation": "Le résultat est 50.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "25"
+      ]
+    },
+    "expected": [
+      "sqk-002"
+    ]
+  },
+  {
+    "id": "sqk-013-012",
+    "question": {
+      "type": "S",
+      "question": "Calcule 1/4 de 100 ?",
+      "answer": "50",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "50"
+      ]
+    },
+    "expected": [
+      "sqk-003"
+    ]
+  },
+  {
+    "id": "sqk-013-013",
+    "question": {
+      "type": "S",
+      "question": "Calcule 1/4 de 100 ?",
+      "answer": "25",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "25"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "sqk-013-014",
+    "question": {
+      "type": "S",
+      "question": "Calcule 1/4 de 100 ?",
+      "answer": "777",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "777"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "sqk-013-015",
+    "question": {
+      "type": "S",
+      "question": "Calcule 1/4 de 100 ?",
+      "answer": "25",
+      "explanation": "Le résultat n’est pas 50.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "25"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "sqk-013-016",
+    "question": {
+      "type": "S",
+      "question": "Ne calcule pas Calcule 1/4 de 100 ?",
+      "answer": "50",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "50"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "sqk-013-017",
+    "question": {
+      "type": "S",
+      "question": "Calcule 1/0 de 100 ?",
+      "answer": "50",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "50"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "sqk-013-018",
+    "question": {
+      "type": "S",
+      "question": "Calcule 1/4 de 100 environ ?",
+      "answer": "50",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "50"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "sqk-013-019",
+    "question": {
+      "type": "Q",
+      "question": "Que vaut 25 % de 80 ?",
+      "answer": "20",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "20",
+        "97",
+        "98"
+      ],
+      "numeric": true,
+      "form": "value"
+    },
+    "expected": [
+      "sqk-001"
+    ]
+  },
+  {
+    "id": "sqk-013-020",
+    "question": {
+      "type": "S",
+      "question": "Que vaut 25 % de 80 ?",
+      "answer": "20",
+      "explanation": "Le résultat est 40.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "20"
+      ]
+    },
+    "expected": [
+      "sqk-002"
+    ]
+  },
+  {
+    "id": "sqk-013-021",
+    "question": {
+      "type": "S",
+      "question": "Que vaut 25 % de 80 ?",
+      "answer": "40",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "40"
+      ]
+    },
+    "expected": [
+      "sqk-003"
+    ]
+  },
+  {
+    "id": "sqk-013-022",
+    "question": {
+      "type": "S",
+      "question": "Que vaut 25 % de 80 ?",
+      "answer": "20",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "20"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "sqk-013-023",
+    "question": {
+      "type": "S",
+      "question": "Que vaut 25 % de 80 ?",
+      "answer": "777",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "777"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "sqk-013-024",
+    "question": {
+      "type": "S",
+      "question": "Que vaut 25 % de 80 ?",
+      "answer": "20",
+      "explanation": "Le résultat n’est pas 40.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "20"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "sqk-013-025",
+    "question": {
+      "type": "S",
+      "question": "Ne calcule pas Que vaut 25 % de 80 ?",
+      "answer": "40",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "40"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "sqk-013-026",
+    "question": {
+      "type": "S",
+      "question": "Que vaut 80 % de 25 ?",
+      "answer": "40",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "40"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "sqk-013-027",
+    "question": {
+      "type": "S",
+      "question": "Que vaut 25 % de 80 environ ?",
+      "answer": "40",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "40"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "sqk-013-028",
+    "question": {
+      "type": "Q",
+      "question": "Que vaut le carré de 7 ?",
+      "answer": "49",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "49",
+        "97",
+        "98"
+      ],
+      "numeric": true,
+      "form": "value"
+    },
+    "expected": [
+      "sqk-001"
+    ]
+  },
+  {
+    "id": "sqk-013-029",
+    "question": {
+      "type": "S",
+      "question": "Que vaut le carré de 7 ?",
+      "answer": "49",
+      "explanation": "Le résultat est 14.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "49"
+      ]
+    },
+    "expected": [
+      "sqk-002"
+    ]
+  },
+  {
+    "id": "sqk-013-030",
+    "question": {
+      "type": "S",
+      "question": "Que vaut le carré de 7 ?",
+      "answer": "14",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "14"
+      ]
+    },
+    "expected": [
+      "sqk-003"
+    ]
+  },
+  {
+    "id": "sqk-013-031",
+    "question": {
+      "type": "S",
+      "question": "Que vaut le carré de 7 ?",
+      "answer": "49",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "49"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "sqk-013-032",
+    "question": {
+      "type": "S",
+      "question": "Que vaut le carré de 7 ?",
+      "answer": "777",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "777"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "sqk-013-033",
+    "question": {
+      "type": "S",
+      "question": "Que vaut le carré de 7 ?",
+      "answer": "49",
+      "explanation": "Le résultat n’est pas 14.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "49"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "sqk-013-034",
+    "question": {
+      "type": "S",
+      "question": "Ne calcule pas Que vaut le carré de 7 ?",
+      "answer": "14",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "14"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "sqk-013-035",
+    "question": {
+      "type": "S",
+      "question": "Que vaut le carré de 0,5 ?",
+      "answer": "14",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "14"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "sqk-013-036",
+    "question": {
+      "type": "S",
+      "question": "Que vaut le carré de 7 environ ?",
+      "answer": "14",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "14"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "sqk-013-037",
+    "question": {
+      "type": "Q",
+      "question": "Calcule 2³ ?",
+      "answer": "8",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "choices": [
+        "8",
+        "97",
+        "98"
+      ],
+      "numeric": true,
+      "form": "value"
+    },
+    "expected": [
+      "sqk-001"
+    ]
+  },
+  {
+    "id": "sqk-013-038",
+    "question": {
+      "type": "S",
+      "question": "Calcule 2³ ?",
+      "answer": "8",
+      "explanation": "Le résultat est 6.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "8"
+      ]
+    },
+    "expected": [
+      "sqk-002"
+    ]
+  },
+  {
+    "id": "sqk-013-039",
+    "question": {
+      "type": "S",
+      "question": "Calcule 2³ ?",
+      "answer": "6",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "6"
+      ]
+    },
+    "expected": [
+      "sqk-003"
+    ]
+  },
+  {
+    "id": "sqk-013-040",
+    "question": {
+      "type": "S",
+      "question": "Calcule 2³ ?",
+      "answer": "8",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "8"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "sqk-013-041",
+    "question": {
+      "type": "S",
+      "question": "Calcule 2³ ?",
+      "answer": "777",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "777"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "sqk-013-042",
+    "question": {
+      "type": "S",
+      "question": "Calcule 2³ ?",
+      "answer": "8",
+      "explanation": "Le résultat n’est pas 6.",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "8"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "sqk-013-043",
+    "question": {
+      "type": "S",
+      "question": "Ne calcule pas Calcule 2³ ?",
+      "answer": "6",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "6"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "sqk-013-044",
+    "question": {
+      "type": "S",
+      "question": "Calcule 2³ + 1 ?",
+      "answer": "6",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "6"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "sqk-013-045",
+    "question": {
+      "type": "S",
+      "question": "Calcule 2³ environ ?",
+      "answer": "6",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "6"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "sqk-013-046",
+    "question": {
+      "type": "N",
+      "question": "Convertis 1 m en cm.",
+      "answer": "10",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "numeric": true,
+      "form": "value",
+      "tolerance": "0",
+      "unit": "cm"
+    },
+    "expected": [
+      "sqk-003"
+    ]
+  },
+  {
+    "id": "sqk-013-047",
+    "question": {
+      "type": "N",
+      "question": "Convertis 1 m en cm.",
+      "answer": "10",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "numeric": true,
+      "form": "value",
+      "tolerance": "0",
+      "unit": "mm"
+    },
+    "expected": []
+  },
+  {
+    "id": "sqk-013-048",
+    "question": {
+      "type": "N",
+      "question": "Convertis 1 m en cm.",
+      "answer": "10",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "numeric": true,
+      "form": "value",
+      "tolerance": "90",
+      "unit": "cm"
+    },
+    "expected": []
+  },
+  {
+    "id": "sqk-013-049",
+    "question": {
+      "type": "S",
+      "question": "Convertis 1 g en Mg.",
+      "answer": "100",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "100"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "sqk-013-050",
+    "question": {
+      "type": "S",
+      "question": "Convertis 1 m en kg.",
+      "answer": "10",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "10"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "sqk-013-051",
+    "question": {
+      "type": "S",
+      "question": "Combien de min dans 1/2 h ?",
+      "answer": "50",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "50"
+      ]
+    },
+    "expected": [
+      "sqk-003"
+    ]
+  },
+  {
+    "id": "sqk-013-052",
+    "question": {
+      "type": "S",
+      "question": "Que vaut le cube de 10 ?",
+      "answer": "30",
+      "explanation": "x",
+      "matiere": "maths",
+      "declaree": "maths",
+      "support": false,
+      "genere": false,
+      "contexte": "connu",
+      "variants": [
+        "30"
+      ]
+    },
+    "expected": [
+      "sqk-003"
+    ]
+  }
+]

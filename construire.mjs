@@ -42,7 +42,8 @@ const COMMUN = {
   'themes.css':      ['themes-css', t => t],
   'suivi.js':        ['suivi-js', t => remplacer(t, /location\.pathname/g, CHEMIN, 'suivi.js')],
   'recompenses.js':  ['recompenses-js', t => t],
-  'moteur-quiz.js':  ['moteur-quiz-js', t => t],
+  'moteur-quiz.js':  ['moteur-quiz-js', t => remplacer(t, '/*__SQPE__*/', () =>
+    lire(join(SRC,'sqpe-001.mjs')).replace('export function diagnostic(', 'function diagnostic('), 'moteur-quiz.js')],
   'animations.js':   ['animations-js', t => t],
   'dessins.js':      ['dessins-js', t => t],
   'badges.js':       ['badges-js', t => remplacer(t, /location\.pathname/g, CHEMIN, 'badges.js')],
@@ -87,7 +88,7 @@ if (!moteurSqlq.includes('/*__SQLQ_REF12__*/null')) erreur('sqlq.js : marqueur /
 code = remplacer(code, '/*__SQLQ__*/', () => moteurSqlq.replace('/*__SQLQ_REGLES__*/[]', () => jsonSqlq).replace('/*__SQLQ_REF12__*/null', () => jsonRef12)
   .replace("var SQLQ_REF_EMPREINTE12_ = null;", () => `var SQLQ_REF_EMPREINTE12_ = '${empreinteRef12}';`), 'Code.gs');
 console.log(`🔗 SQLQ-012 : référentiel SQKE embarqué (${ref12.faits.length} faits, ${Buffer.byteLength(jsonRef12)} octets, sha256 ${empreinteRef12.slice(0, 12)}…)`);
-// SQGE (génération d'exercices sans IA) : INTÉGRATION INACTIVE, rien ne l'appelle (activation = validation distincte de Yan).
+// SQGE (génération d'exercices sans IA) : activation locale dans la page Ajouter, à la demande du parent.
 // Moteur src/sqge.js + catalogue et schéma de connaissances/sqge/ (seule source), validés ici ; empreinte du référentiel sur ses octets
 const DSQGE = join(ICI, 'connaissances', 'sqge'), moteurSqge = lire(join(SRC, 'sqge.js'));
 const catSqge = JSON.parse(lire(join(DSQGE, 'modeles-007.json'))), schSqge = JSON.parse(lire(join(DSQGE, 'schema-modeles-007.json')));
@@ -104,6 +105,10 @@ writeFileSync(join(BUILD, 'lib', 'pont.html'), entourer(verifierInline(lire(join
 writeFileSync(join(BUILD, 'lib', 'exemple-quiz.html'), lire(join(SRC, 'exemple-quiz.html')));
 // Publier les consignes par contenu pour que chaque version puisse garder sa référence.
 let ajouter = lire(join(SRC, 'page-ajouter.html'));
+// Même source de calcul et même catalogue que la recette serveur.
+const local = blocR[1] + '\n' + codeSqge;
+if (/<\/script/i.test(local)) erreur('SQGE : fermeture de script interdite');
+ajouter = remplacer(ajouter, '/*__MATHS_LOCAL__*/', () => local, 'page-ajouter.html');
 // Le parent ne voit qu'une phrase et le lien ; l'IA (et Gemini, en instruction système) lit les consignes complètes
 // (consignes.txt), suivies des compléments propres à la création actuelle (consignes-illustrees.txt).
 const FICHIERS_CONSIGNES = ['consignes.txt', 'consignes-illustrees.txt'];

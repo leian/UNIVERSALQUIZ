@@ -97,12 +97,32 @@ a.btn.brille::after{content:"";position:absolute;top:0;left:-60%;width:40%;heigh
 @keyframes cr-point{0%,80%,100%{opacity:.25;transform:scale(.8)}40%{opacity:1;transform:scale(1)}}
 @keyframes cr-saut{0%{transform:scale(.6)}60%{transform:scale(1.1)}}
 @media (prefers-reduced-motion:reduce){.creation .cr-masc,.cr-points i,.ok .cr-bravo{animation:none}.roue{animation-duration:2s}}
+#maths-local summary{cursor:pointer;font-weight:700;color:var(--accent)}
+#maths-local fieldset{margin:12px 0;border:0;padding:0;min-width:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px}
+#maths-local select{width:100%;max-width:100%;font-size:1rem}
+#maths-local ol{padding-left:1.6em}
 </style>
 </head>
 <body>
 <main>
   <a class="lien-aide" href="https://soccaquiz.fr/aide.html#creer" target="_blank" rel="noopener" title="Aide" aria-label="Aide">?</a>
   <h1>➕ Créer un quiz</h1>
+  <details class="etape" id="maths-local">
+    <summary>🧮 Maths sans IA · du CE1 à la 6e</summary>
+    <p>Choisis un entraînement sans photo. Les questions sont préparées sur cet appareil.</p>
+    <fieldset id="maths-options">
+      <label>Niveau de la série<select id="maths-classe"></select></label>
+      <label>Notion<select id="maths-notion"></select></label>
+      <label>Réponses<select id="maths-format"><option value="Q">Choix multiple</option><option value="N">Nombre à écrire</option></select></label>
+      <label>Nombre de questions<select id="maths-nb"><option>5</option><option selected>10</option><option>20</option></select></label>
+      <label id="maths-aide" hidden><input type="checkbox" id="maths-aide-active"> Proposer un exercice sans note après deux erreurs consécutives du même type, si une question reste disponible</label>
+    </fieldset>
+    <button class="btn" type="button" id="maths-preparer">Préparer la série</button>
+    <p id="maths-info" role="status"></p>
+    <ol id="maths-apercu"></ol>
+    <button class="btn" type="button" id="maths-creer" hidden>Enregistrer ce quiz</button>
+    <div id="maths-resultat" aria-live="polite"></div>
+  </details>
   <p class="intro">Une leçon en photo, une IA : le quiz est prêt en 2 minutes. Une simple photo marche aussi (un plat, des animaux…).</p>
 
   <section class="etape">
@@ -220,6 +240,83 @@ V|La lave est de la roche fondue.|V|…</pre></div>
   const RESEAU = 'Pas de connexion Internet ? Vérifie le réseau, puis réessaie.';
   // message d'échec de google.script.run (souvent en anglais) : une phrase simple, le détail entre parenthèses
   const echecGoogle = e => { const m = String((e && e.message) || e || ''); return /network|HTTP 0|connection|failed to fetch|timed? ?out/i.test(m) ? RESEAU : 'Le site n\'a pas répondu. Recharge la page, puis réessaie.' + (m ? ' (' + m.slice(0, 120) + ')' : ''); };
+
+  // Génération explicite uniquement. Le brouillon reste en mémoire jusqu'à confirmation.
+  (function mathsLocales() {
+    /*__MATHS_LOCAL__*/
+    const noms = {
+      multiplication:'Multiplications', 'perimetre-rectangle':'Périmètre du rectangle',
+      'aire-rectangle':'Aire du rectangle', 'fraction-moitie':'Moitiés',
+      addition:'Additions', soustraction:'Soustractions', division:'Divisions',
+      chiffre:'Position des chiffres', double:'Doubles', 'conversion-longueur':'Conversions de longueurs'
+    };
+    const catalogue = SQGE_CATALOGUE_.modeles, classe = $('maths-classe'), notion = $('maths-notion');
+    const options = $('maths-options'), preparer = $('maths-preparer'), sauver = $('maths-creer');
+    const info = $('maths-info'), liste = $('maths-apercu'), resultat = $('maths-resultat');
+    let brouillon = '', graine = 0;
+    for (const c of ['CE1','CE2','CM1','CM2','6e']) classe.add(new Option(c,c));
+    if ([...classe.options].some(o => o.value === U.classe)) classe.value = U.classe;
+    function notions() {
+      const avant = notion.value;
+      notion.replaceChildren();
+      for (const m of catalogue) if (m.classes.some(c => c.classe === classe.value))
+        notion.add(new Option(noms[m.id.slice(6)],m.id,false,m.id === avant));
+    }
+    function vider() {
+      brouillon = '';
+      liste.replaceChildren();
+      info.textContent = resultat.textContent = '';
+      sauver.hidden = true;
+      preparer.textContent = 'Préparer la série';
+    }
+    notions();
+    classe.addEventListener('change', notions);
+    options.addEventListener('change', () => {
+      $('maths-aide').hidden = $('maths-format').value !== 'N';
+      vider();
+    });
+    // Le contrat SQGE 007 livre une explication positionnelle. L'import Q exige exp=.
+    function ligneMaths(e) {
+      return e.ligne.startsWith('Q|') ? e.ligne.replace(/\|([^|]*)$/, '|exp=$1') : e.ligne;
+    }
+    preparer.onclick = () => {
+      vider();
+      const modele = catalogue.find(m => m.id === notion.value);
+      const format = $('maths-format').value, demande = Number($('maths-nb').value);
+      const serie = ++graine;
+      let r;
+      for (let nombre = demande; nombre >= 3; nombre--) {
+        r = sqgeGenerer_({modele:modele.id, version:modele.version, classe:classe.value, format, nombre, graine:serie});
+        if (r.raison !== 'capacite') break;
+      }
+      if (r.statut !== 'candidat') {
+        info.textContent = 'Série indisponible. Essaie une autre notion.';
+        return;
+      }
+      const titre = notion.selectedOptions[0].text + ' · ' + classe.value + ' · série ' + serie;
+      const lignes = r.exercices.map(ligneMaths);
+      const aide = format === 'N' && $('maths-aide-active').checked
+        ? ['# Entrainement ' + [modele.id, modele.version, classe.value, serie].join(' ')] : [];
+      brouillon = ['T|' + titre + '|Entraînement de maths|maths|🧮|⭐', ...lignes, ...aide].join('\n');
+      info.textContent = titre + ' — ' + lignes.length + ' questions' +
+        (lignes.length < demande ? ' (série raccourcie pour éviter les répétitions)' : '');
+      for (const ligne of lignes) {
+        const li = document.createElement('li');
+        li.textContent = ligne.split('|')[1];
+        liste.append(li);
+      }
+      preparer.textContent = 'Autre série';
+      sauver.hidden = false;
+    };
+    sauver.onclick = async () => {
+      if (!brouillon || options.disabled) return;
+      options.disabled = preparer.disabled = true;
+      try {
+        const r = await creerDirect(brouillon, resultat, sauver, false, null, true);
+        if (r && !r.erreur) { sauver.hidden = true; brouillon = ''; }
+      } finally { options.disabled = preparer.disabled = sauver.disabled = false; }
+    };
+  })();
 
   // retour : l'espace parent ramène à la liste des quiz de l'espace parent
   if (U.espace === 'parent') {
@@ -559,7 +656,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     }
     return creerDirect(await illustrations(texte), res, bouton, cible, diagnostic);
   }
-  function creerDirect(texte, res, bouton, cible, diagnostic) {
+  function creerDirect(texte, res, bouton, cible, diagnostic, local = false) {
     const arret = () => { if (res.__p) res.__p.fin(); };
     if (!String(texte || '').trim()) { arret(); res.innerHTML = '<div class="ko">Rien à coller : clique d\'abord sur « Copier » sous la réponse de l\'IA.</div>'; return Promise.resolve(); }
     // le presse-papiers contient encore notre demande (mise là au clic sur Claude, ChatGPT, Mistral ou Grok), pas la réponse de l'IA
@@ -571,7 +668,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     if (!(window.google && google.script && google.script.run)) { arret(); res.innerHTML = '<div class="ko">Connexion à Google indisponible : recharge la page.</div>'; return Promise.resolve(); }
     const p = res.__p || suivre(res, 3, bouton);
     p.etape(3, '');
-    const args = [texte, aussiCoches(), '', '', cible];
+    const args = [texte, local ? [] : aussiCoches(), '', '', cible];
     return new Promise(fini => google.script.run
       .withSuccessHandler(r => {
         p.fin(); if (bouton) bouton.disabled = false;
@@ -579,17 +676,58 @@ V|La lave est de la roche fondue.|V|…</pre></div>
         const url = (U.url || '') + '?page=' + encodeURIComponent(r.page);
         res.innerHTML = '<div class="ok"><span class="mascotte m-bravo cr-bravo"></span><p>🎉 Le quiz <b>' + h(r.titre) + '</b> est prêt' + (r.nb ? ' (' + r.nb + ' questions' + (r.jouables && r.jouables < r.nb ? ', dont ' + r.jouables + ' vraiment différentes : les autres reposent une même définition sous une autre forme' : '') + ')' : '') + '.</p>' +
           (r.avertissements && r.avertissements.length ? '<p class="petit">' + r.avertissements.map(h).join('<br>') + '</p>' : '') +
-          '<p>' + h(r.illustrees) + ' questions illustrées sur ' + h(r.nb) + '.</p>' + aVerifier(texte) + modeTest(r.sqlqTest, diagnostic) +
+          '<p>' + h(r.illustrees) + ' questions illustrées sur ' + h(r.nb) + '.</p>' + aVerifier(texte) + (r.sqlqTest ? modeTest(r.sqlqTest, diagnostic) : conseilsLangue(r.sqlqAvis)) +
           (r.aussi && r.aussi.length ? '<p>Ajouté aussi pour ' + r.aussi.map(h).join(', ') + '.</p>' : '') +
           '<p><a class="btn brille" href="' + h(url) + '" target="_top">▶ Jouer au quiz</a></p>' +
-          '<p class="petit">Joue deux ou trois questions pour vérifier : l\'IA peut se tromper si une photo est floue.</p></div>';
-        $('reponse').value = '';
+          (local ? '' : '<p class="petit">Joue deux ou trois questions pour vérifier : l\'IA peut se tromper si une photo est floue.</p>') + '</div>';
+        if (!local) $('reponse').value = '';
         montrerJouer(res);
         fini(r);
       })
       .withFailureHandler(e => { p.fin(); if (bouton) bouton.disabled = false; res.innerHTML = '<div class="ko">😕 ' + h(echecGoogle(e)) + '</div>'; fini(null); })
       .apiAjouterQuiz(...args));
   }
+  /* SQLQ pour tous (13 déc. 2026) : conseils de relecture sous le quiz créé, pour chaque parent. Observation seulement : le quiz est
+     déjà créé, rien n'est modifié ni bloqué. Bruit limité : replié par défaut, rien si aucun conseil important, les plus graves
+     d'abord, 10 visibles puis « Voir les autres », remarques mineures (typographie) seulement comptées, « 50 sur N » si tronqué. */
+  const FAMILLES_SQLQ = {
+    typ: ['Écriture', 'un détail d\'écriture (espace, ponctuation, majuscule) peut gêner la lecture.'],
+    lang: ['Écriture', 'un champ est vide ou mal écrit : l\'enfant risque de ne pas comprendre.'],
+    rep: ['Réponse', 'la réponse attendue semble mal formée : l\'enfant pourrait être compté faux en ayant juste.'],
+    coh: ['Cohérence', 'la question, la réponse ou l\'explication ne vont pas bien ensemble.'],
+    nat: ['Question et réponse', 'la question ne demande pas le même genre de chose que la réponse (un lieu, une date, un nombre…).'],
+    qst: ['Formulation', 'la question est floue ou plusieurs réponses pourraient être justes.'],
+    agr: ['Accord', 'un accord (masculin, féminin, pluriel) semble faux et peut trahir la réponse.'],
+    neg: ['Négation', 'la question contient une négation qui peut piéger l\'enfant.'],
+    amb: ['Formulation', 'la consigne peut se comprendre de deux façons.'],
+    sem: ['Question et réponse', 'la réponse n\'est pas du genre demandé (une ville au lieu d\'un pays, une autre unité…).'],
+    dis: ['Mauvais choix', 'un des mauvais choix est trop facile à écarter, ou pourrait lui aussi être juste.'],
+    exp: ['Explication', 'l\'explication n\'aide pas vraiment ou ne correspond pas à la réponse.'],
+    var: ['Réponse écrite', 'les réponses acceptées sont peut-être trop strictes ou trop larges.'],
+    num: ['Nombre', 'la valeur ou la marge acceptée semble douteuse.'],
+    trou: ['Texte à trous', 'un trou semble mal choisi.'], pair: ['Relie', 'une paire semble douteuse.'],
+    tri: ['Classement', 'un élément semble mal rangé.'], ord: ['Remettre dans l\'ordre', 'l\'ordre semble douteux.'],
+    clic: ['Mots à toucher', 'les mots à toucher semblent mal choisis.'], leg: ['Schéma', 'une légende semble douteuse.'],
+    zon: ['Schéma', 'la zone demandée semble douteuse.'], ora: ['Phrase à dire', 'la phrase à répéter semble mal adaptée.'],
+    sqk: ['Connaissance', 'la réponse ne correspond pas à ce que SoccaQuiz connaît de cette notion.']
+  };
+  const MOTS_SQLQ = [[/\bdistracteurs?\b/gi, 'mauvais choix'], [/\bQCM\b/g, 'Question à choix'], [/\bSaisie libre\b/gi, 'Réponse écrite'], [/\boptions?\b/gi, 'choix']];
+  function conseilsLangue(a) {
+    if (!a || !a.constats || !a.constats.length) return '';
+    const G = { block: '🔴 Important', review: '🟠 À vérifier' };
+    const li = c => { const f = FAMILLES_SQLQ[String(c.id).split('-')[0]] || ['Conseil', 'cette question mérite un coup d\'œil.'];
+      const d = MOTS_SQLQ.reduce((t, m) => t.replace(m[0], m[1]), c.description || '');
+      return '<li><b>Question ' + h(c.n) + '</b> · ' + h(G[c.gravite] || '') + ' · ' + h(f[0]) + ' : ' + h(f[1]) +
+        (c.question ? '<br><i>« ' + h(c.question) + ' »</i>' : '') + (d ? '<br><span class="petit">Détail : ' + h(d) + '</span>' : '') + '</li>'; };
+    const n = a.totalConstats || a.constats.length, vus = a.constats.slice(0, 10), autres = a.constats.slice(10);
+    return '<details class="petit conseils-langue"><summary>💡 ' + n + (n > 1 ? ' conseils' : ' conseil') + ' de relecture (facultatif)</summary>' +
+      '<p>Le quiz est créé et jouable tel quel. Ces conseils repèrent des questions qui peuvent gêner ton enfant. Tu peux les ignorer, ou jouer la question : si elle est fausse, signale-la avec le drapeau puis corrige-la depuis ton espace parent.</p>' +
+      '<ul>' + vus.map(li).join('') + '</ul>' +
+      (autres.length ? '<details><summary>Voir les ' + autres.length + ' autres</summary><ul>' + autres.map(li).join('') + '</ul></details>' : '') +
+      (a.tronque ? '<p>' + a.constats.length + ' conseils affichés sur ' + n + '.</p>' : '') +
+      (a.mineures ? '<p>Et ' + a.mineures + (a.mineures > 1 ? ' remarques mineures' : ' remarque mineure') + ' (typographie, style), non détaillées.</p>' : '') + '</details>';
+  }
+  window.__conseilsLangue = conseilsLangue;                    // pour les tests
   /* mode test (compte de test seulement : le serveur n'envoie sqlqTest qu'à lui) : constats SQLQ, observation seulement */
   function modeTest(t, diagnostic) {
     if (!t) return '';

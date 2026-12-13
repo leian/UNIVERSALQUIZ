@@ -1,0 +1,353 @@
+{
+  "description": "SQLQ-013 v1.0 — SoccaQuiz (leian), CC BY-NC 4.0. Attendus limités à sqk-001 à 003.",
+  "cas": [
+    {
+      "id": "sqk-013-001",
+      "matiere": "maths",
+      "ligne": "Q|Convertis 1 m en cm ?|100|97|98|exp=x",
+      "attendu": [
+        "sqk-001"
+      ]
+    },
+    {
+      "id": "sqk-013-002",
+      "matiere": "maths",
+      "ligne": "S|Convertis 1 m en cm ?|100|Le résultat est 10.",
+      "attendu": [
+        "sqk-002"
+      ]
+    },
+    {
+      "id": "sqk-013-003",
+      "matiere": "maths",
+      "ligne": "S|Convertis 1 m en cm ?|10|x",
+      "attendu": [
+        "sqk-003"
+      ]
+    },
+    {
+      "id": "sqk-013-004",
+      "matiere": "maths",
+      "ligne": "S|Convertis 1 m en cm ?|100|x",
+      "attendu": []
+    },
+    {
+      "id": "sqk-013-005",
+      "matiere": "maths",
+      "ligne": "S|Convertis 1 m en cm ?|777|x",
+      "attendu": []
+    },
+    {
+      "id": "sqk-013-006",
+      "matiere": "maths",
+      "ligne": "S|Convertis 1 m en cm ?|100|Le résultat n’est pas 10.",
+      "attendu": []
+    },
+    {
+      "id": "sqk-013-007",
+      "matiere": "maths",
+      "ligne": "S|Ne calcule pas Convertis 1 m en cm ?|10|x",
+      "attendu": []
+    },
+    {
+      "id": "sqk-013-008",
+      "matiere": "maths",
+      "ligne": "S|Convertis 1 cm en m ?|10|x",
+      "attendu": []
+    },
+    {
+      "id": "sqk-013-009",
+      "matiere": "maths",
+      "ligne": "S|Convertis 1 m en cm environ ?|10|x",
+      "attendu": []
+    },
+    {
+      "id": "sqk-013-010",
+      "matiere": "maths",
+      "ligne": "Q|Calcule 1/4 de 100 ?|25|97|98|exp=x",
+      "attendu": [
+        "sqk-001"
+      ]
+    },
+    {
+      "id": "sqk-013-011",
+      "matiere": "maths",
+      "ligne": "S|Calcule 1/4 de 100 ?|25|Le résultat est 50.",
+      "attendu": [
+        "sqk-002"
+      ]
+    },
+    {
+      "id": "sqk-013-012",
+      "matiere": "maths",
+      "ligne": "S|Calcule 1/4 de 100 ?|50|x",
+      "attendu": [
+        "sqk-003"
+      ]
+    },
+    {
+      "id": "sqk-013-013",
+      "matiere": "maths",
+      "ligne": "S|Calcule 1/4 de 100 ?|25|x",
+      "attendu": []
+    },
+    {
+      "id": "sqk-013-014",
+      "matiere": "maths",
+      "ligne": "S|Calcule 1/4 de 100 ?|777|x",
+      "attendu": []
+    },
+    {
+      "id": "sqk-013-015",
+      "matiere": "maths",
+      "ligne": "S|Calcule 1/4 de 100 ?|25|Le résultat n’est pas 50.",
+      "attendu": []
+    },
+    {
+      "id": "sqk-013-016",
+      "matiere": "maths",
+      "ligne": "S|Ne calcule pas Calcule 1/4 de 100 ?|50|x",
+      "attendu": []
+    },
+    {
+      "id": "sqk-013-017",
+      "matiere": "maths",
+      "ligne": "S|Calcule 1/0 de 100 ?|50|x",
+      "attendu": []
+    },
+    {
+      "id": "sqk-013-018",
+      "matiere": "maths",
+      "ligne": "S|Calcule 1/4 de 100 environ ?|50|x",
+      "attendu": []
+    },
+    {
+      "id": "sqk-013-019",
+      "matiere": "maths",
+      "ligne": "Q|Que vaut 25 % de 80 ?|20|97|98|exp=x",
+      "attendu": [
+        "sqk-001"
+      ]
+    },
+    {
+      "id": "sqk-013-020",
+      "matiere": "maths",
+      "ligne": "S|Que vaut 25 % de 80 ?|20|Le résultat est 40.",
+      "attendu": [
+        "sqk-002"
+      ]
+    },
+    {
+      "id": "sqk-013-021",
+      "matiere": "maths",
+      "ligne": "S|Que vaut 25 % de 80 ?|40|x",
+      "attendu": [
+        "sqk-003"
+      ]
+    },
+    {
+      "id": "sqk-013-022",
+      "matiere": "maths",
+      "ligne": "S|Que vaut 25 % de 80 ?|20|x",
+      "attendu": []
+    },
+    {
+      "id": "sqk-013-023",
+      "matiere": "maths",
+      "ligne": "S|Que vaut 25 % de 80 ?|777|x",
+      "attendu": []
+    },
+    {
+      "id": "sqk-013-024",
+      "matiere": "maths",
+      "ligne": "S|Que vaut 25 % de 80 ?|20|Le résultat n’est pas 40.",
+      "attendu": []
+    },
+    {
+      "id": "sqk-013-025",
+      "matiere": "maths",
+      "ligne": "S|Ne calcule pas Que vaut 25 % de 80 ?|40|x",
+      "attendu": []
+    },
+    {
+      "id": "sqk-013-026",
+      "matiere": "maths",
+      "ligne": "S|Que vaut 80 % de 25 ?|40|x",
+      "attendu": []
+    },
+    {
+      "id": "sqk-013-027",
+      "matiere": "maths",
+      "ligne": "S|Que vaut 25 % de 80 environ ?|40|x",
+      "attendu": []
+    },
+    {
+      "id": "sqk-013-028",
+      "matiere": "maths",
+      "ligne": "Q|Que vaut le carré de 7 ?|49|97|98|exp=x",
+      "attendu": [
+        "sqk-001"
+      ]
+    },
+    {
+      "id": "sqk-013-029",
+      "matiere": "maths",
+      "ligne": "S|Que vaut le carré de 7 ?|49|Le résultat est 14.",
+      "attendu": [
+        "sqk-002"
+      ]
+    },
+    {
+      "id": "sqk-013-030",
+      "matiere": "maths",
+      "ligne": "S|Que vaut le carré de 7 ?|14|x",
+      "attendu": [
+        "sqk-003"
+      ]
+    },
+    {
+      "id": "sqk-013-031",
+      "matiere": "maths",
+      "ligne": "S|Que vaut le carré de 7 ?|49|x",
+      "attendu": []
+    },
+    {
+      "id": "sqk-013-032",
+      "matiere": "maths",
+      "ligne": "S|Que vaut le carré de 7 ?|777|x",
+      "attendu": []
+    },
+    {
+      "id": "sqk-013-033",
+      "matiere": "maths",
+      "ligne": "S|Que vaut le carré de 7 ?|49|Le résultat n’est pas 14.",
+      "attendu": []
+    },
+    {
+      "id": "sqk-013-034",
+      "matiere": "maths",
+      "ligne": "S|Ne calcule pas Que vaut le carré de 7 ?|14|x",
+      "attendu": []
+    },
+    {
+      "id": "sqk-013-035",
+      "matiere": "maths",
+      "ligne": "S|Que vaut le carré de 0,5 ?|14|x",
+      "attendu": []
+    },
+    {
+      "id": "sqk-013-036",
+      "matiere": "maths",
+      "ligne": "S|Que vaut le carré de 7 environ ?|14|x",
+      "attendu": []
+    },
+    {
+      "id": "sqk-013-037",
+      "matiere": "maths",
+      "ligne": "Q|Calcule 2³ ?|8|97|98|exp=x",
+      "attendu": [
+        "sqk-001"
+      ]
+    },
+    {
+      "id": "sqk-013-038",
+      "matiere": "maths",
+      "ligne": "S|Calcule 2³ ?|8|Le résultat est 6.",
+      "attendu": [
+        "sqk-002"
+      ]
+    },
+    {
+      "id": "sqk-013-039",
+      "matiere": "maths",
+      "ligne": "S|Calcule 2³ ?|6|x",
+      "attendu": [
+        "sqk-003"
+      ]
+    },
+    {
+      "id": "sqk-013-040",
+      "matiere": "maths",
+      "ligne": "S|Calcule 2³ ?|8|x",
+      "attendu": []
+    },
+    {
+      "id": "sqk-013-041",
+      "matiere": "maths",
+      "ligne": "S|Calcule 2³ ?|777|x",
+      "attendu": []
+    },
+    {
+      "id": "sqk-013-042",
+      "matiere": "maths",
+      "ligne": "S|Calcule 2³ ?|8|Le résultat n’est pas 6.",
+      "attendu": []
+    },
+    {
+      "id": "sqk-013-043",
+      "matiere": "maths",
+      "ligne": "S|Ne calcule pas Calcule 2³ ?|6|x",
+      "attendu": []
+    },
+    {
+      "id": "sqk-013-044",
+      "matiere": "maths",
+      "ligne": "S|Calcule 2³ + 1 ?|6|x",
+      "attendu": []
+    },
+    {
+      "id": "sqk-013-045",
+      "matiere": "maths",
+      "ligne": "S|Calcule 2³ environ ?|6|x",
+      "attendu": []
+    },
+    {
+      "id": "sqk-013-046",
+      "matiere": "maths",
+      "ligne": "N|Convertis 1 m en cm.|10 cm|0|x",
+      "attendu": [
+        "sqk-003"
+      ]
+    },
+    {
+      "id": "sqk-013-047",
+      "matiere": "maths",
+      "ligne": "N|Convertis 1 m en cm.|10 mm|0|x",
+      "attendu": []
+    },
+    {
+      "id": "sqk-013-048",
+      "matiere": "maths",
+      "ligne": "N|Convertis 1 m en cm.|10 cm|90|x",
+      "attendu": []
+    },
+    {
+      "id": "sqk-013-049",
+      "matiere": "maths",
+      "ligne": "S|Convertis 1 g en Mg.|100|x",
+      "attendu": []
+    },
+    {
+      "id": "sqk-013-050",
+      "matiere": "maths",
+      "ligne": "S|Convertis 1 m en kg.|10|x",
+      "attendu": []
+    },
+    {
+      "id": "sqk-013-051",
+      "matiere": "maths",
+      "ligne": "S|Combien de min dans 1/2 h ?|50|x",
+      "attendu": [
+        "sqk-003"
+      ]
+    },
+    {
+      "id": "sqk-013-052",
+      "matiere": "maths",
+      "ligne": "S|Que vaut le cube de 10 ?|30|x",
+      "attendu": [
+        "sqk-003"
+      ]
+    }
+  ]
+}

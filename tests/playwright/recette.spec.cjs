@@ -1598,3 +1598,69 @@ for (const idSchema of ['coeur-et-circulation', 'oeil', 'oreille', 'squelette', 
     console.log('CIBLES', test.info().project.name, idSchema, JSON.stringify(Object.values(plusPetites).map(m => m.ecran + ':' + m.px + 'px(' + m.id + ')')));
   });
 }
+
+test('SQGE · aperçu local, choix de classe, enregistrement et jeu sans IA', async ({page, famille}) => {
+  const ia = [];
+  page.on('request', r => { if (r.url().includes('generativelanguage.googleapis.com')) ia.push(r.url()); });
+  await ouvrirImport(page, famille);
+  const c = cadre(page);
+  await c.locator('#reponse').fill('Brouillon à conserver');
+  await c.locator('#maths-local summary').click();
+  await c.locator('#maths-classe').selectOption('CE1');
+  await expect(c.locator('#maths-notion option')).toHaveCount(6);
+  await c.locator('#maths-preparer').click();
+  await expect(c.locator('#maths-apercu li').first()).toBeVisible();
+  await c.locator('#maths-classe').selectOption('6e');
+  await expect(c.locator('#maths-creer')).toBeHidden();
+  await expect(c.locator('#maths-notion option')).toHaveCount(10);
+  await c.locator('#maths-notion').selectOption('maths-conversion-longueur');
+  if (test.info().project.use.isMobile) await c.locator('#maths-format').selectOption('N');
+  await c.locator('#maths-preparer').click();
+  await expect(c.locator('#maths-apercu li')).toHaveCount(10);
+  await c.locator('#maths-creer').click();
+  await expect(c.locator('#maths-resultat .ok')).toContainText('10 questions');
+  await expect(c.locator('#reponse')).toHaveValue('Brouillon à conserver');
+  await page.goto(famille.enfant);
+  const quiz = await lancerQuiz(page, 'Conversions de longueurs · 6e · série 2');
+  await quiz.getByRole('button', {name:/Commencer le quiz/}).click();
+  await expect(quiz.locator('.question-text')).toContainText('Convertis');
+  expect(ia).toEqual([]);
+});
+
+test('Maths sans IA · entraînement facultatif sans modifier le score', async ({page, famille}) => {
+  await ouvrirImport(page, famille);
+  const c = cadre(page);
+  await c.locator('#maths-local summary').click();
+  await expect(c.locator('#maths-aide-active')).toBeHidden();
+  await c.locator('#maths-classe').selectOption('6e');
+  await c.locator('#maths-format').selectOption('N');
+  await c.locator('#maths-nb').selectOption('5');
+  await expect(c.locator('#maths-aide-active')).not.toBeChecked();
+  await c.locator('#maths-aide-active').check();
+  await c.locator('#maths-preparer').click();
+  const enonces = await c.locator('#maths-apercu li').allTextContents();
+  await c.locator('#maths-creer').click();
+  await expect(c.locator('#maths-resultat .ok')).toContainText('5 questions');
+  await page.goto(famille.enfant);
+  const quiz = await lancerQuiz(page, 'Multiplications · 6e · série 1');
+  await quiz.getByRole('button',{name:/Commencer le quiz/}).click();
+  for (let i=0;i<5;i++) {
+    await quiz.locator('#ans-input').fill('99999');
+    await quiz.locator('#ans-input').press('Enter');
+    await quiz.locator('.next-btn').click();
+  }
+  await expect(quiz.locator('.result-score')).toHaveText('0/5');
+  const aide = quiz.locator('.entrainement');
+  await aide.locator('summary').click();
+  const question = (await aide.locator('label').innerText()).trim();
+  expect(enonces).not.toContain(question);
+  const [a,b] = question.match(/\d+/g).map(Number);
+  await aide.locator('input').fill('99999');
+  await aide.locator('button').click();
+  await expect(aide.locator('[role=status]')).toContainText('Voici la correction');
+  await aide.locator('input').fill(String(a*b));
+  await aide.locator('button').click();
+  await expect(aide.locator('[role=status]')).toContainText('Bravo');
+  await expect(quiz.locator('.result-score')).toHaveText('0/5');
+  await expect(quiz.locator('.review-section .review-item')).toHaveCount(5);
+});
