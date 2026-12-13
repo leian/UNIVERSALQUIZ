@@ -1,6 +1,6 @@
 # Lot 013 · Proposition de 3e
 
-Phase 2 en cours. 24 faits, 16 à faire, 0 raté, 0 retiré. Prochain — 25, trigonometrie-echelle, paquet 7 sur 10.
+Phase 2 en cours. 28 faits, 12 à faire, 0 raté, 0 retiré. Prochain — 29, front-1916, paquet 8 sur 10.
 
 [Cycle 4](https://eduscol.education.gouv.fr/4362/enseigner-au-cycle-4) · [Catalogue v21, 254 entrées](../../../docs/illustrations/index.json) · [Règles](../../README.md). Sélection pour réviser en fin de cycle, incluant des acquis des années précédentes.
 
@@ -38,10 +38,10 @@ Aucun texte dans les images. Contrôler les pastilles à 360 px de haut. Conserv
 |22|thales-papillon|Deux triangles de part et d’autre du sommet|maths|["3e"]|Thalès, parallèles, triangles|sommet-commun, base-proche, base-lointaine|Identifier les côtés parallèles sur une configuration croisée|fait|Code SVG avec IA, aucune référence importée. Les bases verticales mesurent 250 et 400 unités graphiques. Rapport de 1,6.|
 |23|rotation-motif|Un quart de tour autour d’un point|maths|["3e"]|rotation, centre, angle|centre, depart, image, leurre|Distinguer le sens donné avec un motif asymétrique|fait|Code SVG avec IA, aucune référence importée. Préciser un quart de tour dans le sens horaire depuis le motif bleu. Le leurre correspond au sens antihoraire.|
 |24|homothetie-centre|Agrandir depuis un centre|maths|["3e"]|homothétie, rapport, agrandissement|centre, figure, image|Reconnaître les alignements pour un rapport positif|fait|Code SVG avec IA, aucune référence importée. Rapport positif de 2,5 à partir du petit quadrilatère bleu.|
-|25|trigonometrie-echelle|Une échelle contre un mur|maths|["3e"]|sinus, tangente, angle|oppose, adjacent, hypotenuse|Nommer les côtés selon l’angle marqué au sol|à faire|En attente de création|
-|26|lecture-fonction|Une image et deux antécédents|maths|["3e"]|fonction, image, antécédent|antecedent-gauche, antecedent-droit, image|Suivre les projections sur des axes muets avec points marqués|à faire|En attente de création|
-|27|identite-remarquable|Découper le carré d’une somme|maths|["3e"]|développement, identité, aire|grand-carre, petit-carre, rectangles|Retrouver les deux produits croisés du découpage|à faire|En attente de création|
-|28|boule-section|Couper une boule à différentes hauteurs|maths|["3e"]|boule, section, rayon|centre, grand-disque, petit-disque|Comparer deux coupes distinctes d’une même boule|à faire|En attente de création|
+|25|trigonometrie-echelle|Une échelle contre un mur|maths|["3e"]|sinus, tangente, angle|oppose, adjacent, hypotenuse|Nommer les côtés selon l’angle marqué au sol|fait|Code SVG avec IA, aucune référence importée. Angle de référence au pied de l’échelle. Triangle de proportions 3, 4 et 5.|
+|26|lecture-fonction|Une image et deux antécédents|maths|["3e"]|fonction, image, antécédent|antecedent-gauche, antecedent-droit, image|Suivre les projections sur des axes muets avec points marqués|fait|Code SVG avec IA, aucune référence importée. Demander de toucher les repères sur les axes. Les deux points bleus sur la courbe ont la même ordonnée.|
+|27|identite-remarquable|Découper le carré d’une somme|maths|["3e"]|développement, identité, aire|grand-carre, petit-carre, rectangles|Retrouver les deux produits croisés du découpage|fait|Code SVG avec IA, aucune référence importée. Dans la question, nommer a la longueur marquée une fois et b celle marquée deux fois. Les deux rectangles sont acceptés.|
+|28|boule-section|Couper une boule à différentes hauteurs|maths|["3e"]|boule, section, rayon|centre, grand-disque, petit-disque|Comparer deux coupes distinctes d’une même boule|fait|Code SVG avec IA, aucune référence importée. Projection orthogonale. Rayon de la boule 250, distance du centre au plan supérieur 200, rayon de la section 150 en unités graphiques.|
 |29|front-1916|La vie quotidienne au front en 1916|histoire|["3e"]|guerre, tranchée, combattants|abri, caillebotis, brancard|Repérer les conditions de vie et le secours aux blessés|à faire|En attente de création|
 |30|mobilisation-arriere|La population civile mobilisée pendant la Grande Guerre|histoire|["3e"]|mobilisation, industrie, arrière|atelier, champs, hopital|Comparer trois activités civiles en vignettes|à faire|En attente de création|
 |31|exode-1940|Sur les routes de l’exode en juin 1940|histoire|["3e"]|exode, civils, invasion|famille, bagages, charrette|Identifier les indices matériels du départ précipité|à faire|En attente de création|

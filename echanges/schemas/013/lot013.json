@@ -1670,5 +1670,255 @@
         ]
       ]
     ]
+  },
+  {
+    "id": "trigonometrie-echelle",
+    "titre": "Une échelle contre un mur",
+    "matiere": "maths",
+    "classes": [
+      "3e"
+    ],
+    "mots": [
+      "sinus",
+      "tangente",
+      "angle"
+    ],
+    "source": "trigonometrie-echelle.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "oppose",
+        "côté opposé",
+        "Segment vertical le long du mur, situé en face de l’angle marqué au sol.",
+        19,
+        30.5,
+        4.3,
+        [
+          [
+            19,
+            47,
+            4.3
+          ],
+          [
+            19,
+            63.5,
+            4.3
+          ]
+        ]
+      ],
+      [
+        "adjacent",
+        "côté adjacent",
+        "Segment horizontal qui relie le pied de l’échelle au bas du mur et borde l’angle marqué.",
+        30.9,
+        85,
+        4.4,
+        [
+          [
+            43,
+            85,
+            4.4
+          ],
+          [
+            55.1,
+            85,
+            4.4
+          ]
+        ]
+      ],
+      [
+        "hypotenuse",
+        "hypoténuse",
+        "Plus long côté du triangle rectangle, situé en face de l’angle droit.",
+        35,
+        30,
+        4.5,
+        [
+          [
+            48,
+            46.25,
+            4.5
+          ],
+          [
+            61,
+            62.5,
+            4.5
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "lecture-fonction",
+    "titre": "Une image et deux antécédents",
+    "matiere": "maths",
+    "classes": [
+      "3e"
+    ],
+    "mots": [
+      "fonction",
+      "image",
+      "antécédent"
+    ],
+    "source": "lecture-fonction.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "antecedent-gauche",
+        "antécédent de gauche",
+        "La plus petite des deux abscisses qui donnent la même ordonnée sur la courbe.",
+        28,
+        86.67,
+        4.5
+      ],
+      [
+        "antecedent-droit",
+        "antécédent de droite",
+        "La plus grande des deux abscisses qui donnent la même ordonnée sur la courbe.",
+        76,
+        86.67,
+        4.5
+      ],
+      [
+        "image",
+        "image commune",
+        "Valeur de la fonction lue sur l’axe vertical pour les deux abscisses repérées.",
+        10,
+        41.67,
+        4.5
+      ]
+    ]
+  },
+  {
+    "id": "identite-remarquable",
+    "titre": "Découper le carré d’une somme",
+    "matiere": "maths",
+    "classes": [
+      "3e"
+    ],
+    "mots": [
+      "développement",
+      "identité",
+      "aire"
+    ],
+    "source": "identite-remarquable.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "grand-carre",
+        "grand carré bleu",
+        "Partie dont l’aire vaut a² si le côté le plus long du découpage mesure a.",
+        41,
+        35,
+        9
+      ],
+      [
+        "petit-carre",
+        "petit carré jaune",
+        "Partie dont l’aire vaut b² si le côté le plus court du découpage mesure b.",
+        66.5,
+        77.5,
+        7.8
+      ],
+      [
+        "rectangles",
+        "rectangles verts",
+        "Deux parties de dimensions a et b dont les aires réunies valent 2ab.",
+        66.5,
+        35,
+        7.8,
+        [
+          [
+            41,
+            77.5,
+            7.8
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "boule-section",
+    "titre": "Couper une boule à différentes hauteurs",
+    "matiere": "maths",
+    "classes": [
+      "3e"
+    ],
+    "mots": [
+      "boule",
+      "section",
+      "rayon"
+    ],
+    "source": "boule-section.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "centre",
+        "centre de la boule",
+        "Point situé à égale distance de tous les points de la surface sphérique.",
+        50,
+        50,
+        3.7
+      ],
+      [
+        "grand-disque",
+        "grand disque",
+        "Section obtenue par un plan passant par le centre de la boule. Son rayon est maximal.",
+        37.3,
+        50,
+        5.2,
+        [
+          [
+            62.7,
+            50,
+            5.2
+          ]
+        ]
+      ],
+      [
+        "petit-disque",
+        "petit disque",
+        "Section obtenue par un plan décalé par rapport au centre de la boule. Son rayon est inférieur à celui de la boule.",
+        50,
+        18,
+        3.8,
+        [
+          [
+            40.6,
+            18,
+            2.8
+          ],
+          [
+            59.4,
+            18,
+            2.8
+          ]
+        ]
+      ]
+    ]
   }
 ]
