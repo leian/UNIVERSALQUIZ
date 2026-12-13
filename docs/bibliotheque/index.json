@@ -2,6 +2,16 @@
   "version": 1,
   "quiz": [
     {
+      "id": "francais-le-schema-narratif-et-ses-5-etapes",
+      "titre": "le schéma narratif et ses 5 étapes",
+      "matiere": "francais",
+      "classes": [
+        "6e"
+      ],
+      "nb": 25,
+      "ajoute": "2026-12-13"
+    },
+    {
       "id": "francais-l-imparfait-de-l-indicatif",
       "titre": "l’imparfait de l’indicatif",
       "matiere": "francais",
