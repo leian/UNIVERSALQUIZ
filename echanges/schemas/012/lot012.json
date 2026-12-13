@@ -753,5 +753,248 @@
         ]
       ]
     ]
+  },
+  {
+    "id": "appareil-reproducteur-feminin",
+    "titre": "Le trajet de l’ovule",
+    "matiere": "sciences",
+    "classes": [
+      "4e"
+    ],
+    "mots": [
+      "puberté",
+      "reproduction",
+      "ovulation"
+    ],
+    "source": "appareil-reproducteur-feminin.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "ovaire",
+        "ovaire",
+        "Organe où mûrissent les ovocytes et qui produit des hormones sexuelles.",
+        18.8,
+        41.21,
+        4.6,
+        [
+          [
+            81.2,
+            41.21,
+            4.6
+          ]
+        ]
+      ],
+      [
+        "trompe",
+        "trompe utérine",
+        "Conduit qui recueille l’ovocyte après l’ovulation et où se produit généralement la fécondation.",
+        18.1,
+        13.33,
+        2.6,
+        [
+          [
+            81.9,
+            13.33,
+            2.6
+          ]
+        ]
+      ],
+      [
+        "uterus",
+        "utérus",
+        "Organe musculaire creux où l’embryon s’implante et se développe.",
+        50,
+        31.36,
+        7.6
+      ],
+      [
+        "col",
+        "col de l’utérus",
+        "Partie étroite située au bas de la cavité utérine et qui s’ouvre dans le vagin.",
+        50,
+        59.39,
+        4.2
+      ],
+      [
+        "vagin",
+        "vagin",
+        "Canal musculaire qui relie le col de l’utérus à l’extérieur du corps.",
+        50,
+        79.55,
+        5.4
+      ]
+    ]
+  },
+  {
+    "id": "appareil-reproducteur-masculin",
+    "titre": "Le trajet des spermatozoïdes",
+    "matiere": "sciences",
+    "classes": [
+      "4e"
+    ],
+    "mots": [
+      "puberté",
+      "reproduction",
+      "spermatozoïde"
+    ],
+    "source": "appareil-reproducteur-masculin.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "testicule",
+        "testicule",
+        "Organe qui produit les spermatozoïdes à partir de la puberté et sécrète la testostérone.",
+        73.7,
+        76.52,
+        7
+      ],
+      [
+        "epididyme",
+        "épididyme",
+        "Conduit très enroulé où les spermatozoïdes mûrissent et sont stockés.",
+        85.5,
+        73.18,
+        2.5
+      ],
+      [
+        "canal-deferent",
+        "canal déférent",
+        "Conduit qui transporte les spermatozoïdes depuis l’épididyme vers le canal éjaculateur.",
+        87.5,
+        26.97,
+        2.8
+      ],
+      [
+        "prostate",
+        "prostate",
+        "Glande située sous la vessie qui produit une partie du liquide composant le sperme.",
+        43.3,
+        49.85,
+        2.9
+      ],
+      [
+        "uretre",
+        "urètre",
+        "Conduit qui permet à l’urine ou au sperme de sortir du corps à des moments différents.",
+        27.4,
+        67.73,
+        3.2
+      ]
+    ]
+  },
+  {
+    "id": "cycle-ovarien",
+    "titre": "De la puberté aux cycles ovariens",
+    "matiere": "sciences",
+    "classes": [
+      "4e"
+    ],
+    "mots": [
+      "puberté",
+      "follicule",
+      "ovulation"
+    ],
+    "source": "cycle-ovarien.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "follicule",
+        "follicule ovarien",
+        "Structure de l’ovaire dans laquelle un ovocyte mûrit.",
+        27.4,
+        63.79,
+        8.5
+      ],
+      [
+        "ovulation",
+        "ovulation",
+        "Libération d’un ovocyte à la surface de l’ovaire.",
+        50.4,
+        18.33,
+        5.9
+      ],
+      [
+        "corps-jaune",
+        "corps jaune",
+        "Structure qui se forme à partir du follicule après la libération de l’ovocyte et qui sécrète notamment de la progestérone.",
+        76.3,
+        58.03,
+        7.9
+      ]
+    ]
+  },
+  {
+    "id": "fecondation-nidation",
+    "titre": "De la fécondation à la nidation",
+    "matiere": "sciences",
+    "classes": [
+      "4e"
+    ],
+    "mots": [
+      "gamètes",
+      "cellule-œuf",
+      "embryon",
+      "nidation"
+    ],
+    "source": "fecondation-nidation.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "rencontre",
+        "rencontre des gamètes",
+        "Étape pendant laquelle un spermatozoïde entre en contact avec l’ovocyte dans une trompe.",
+        12,
+        24.7,
+        4.2
+      ],
+      [
+        "cellule-oeuf",
+        "cellule-œuf",
+        "Première cellule issue de la fécondation, représentée ici avec les deux noyaux parentaux encore distincts.",
+        74.7,
+        24.85,
+        8.5
+      ],
+      [
+        "divisions",
+        "premières divisions",
+        "Étapes où le nombre de cellules augmente sans que la taille totale de l’embryon augmente.",
+        24.7,
+        73.94,
+        8.5
+      ],
+      [
+        "implantation",
+        "nidation",
+        "Fixation de l’embryon dans la muqueuse de l’utérus, qui commence vers la fin de la première semaine après la fécondation.",
+        74.7,
+        81.06,
+        6.4
+      ]
+    ]
   }
 ]

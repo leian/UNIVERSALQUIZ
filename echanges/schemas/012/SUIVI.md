@@ -1,6 +1,6 @@
 # SUIVI.md — Lot 012 · 4e
 
-Phase 2 en cours. 12 faits, 48 à faire, 0 raté, 0 retiré. Prochain — 13, appareil-reproducteur-feminin, paquet 04 sur 15.
+Phase 2 en cours. 16 faits, 44 à faire, 0 raté, 0 retiré. Prochain — 17, arc-reflexe, paquet 05 sur 15.
 
 [Programmes du cycle 4, rentrée 2026](https://eduscol.education.gouv.fr/4362/enseigner-au-cycle-4) · [Catalogue v19](../../../docs/illustrations/index.json) de 194 schémas · [Format](../../../outils/visuels/lot-reprise-illustrations.json) · [Règles de dépôt](../../README.md)
 
@@ -20,10 +20,10 @@ Phase 2 en cours. 12 faits, 48 à faire, 0 raté, 0 retiré. Prochain — 13, ap
 |10|lentille-divergente|Un faisceau qui s’élargit|sciences|["4e"]|lentille divergente, rayon, optique|faisceau-parallele, lentille, faisceau-divergent|Suivre les rayons de part et d’autre du verre|fait|Coupe à bords épais|
 |11|hauteur-et-audition|Du grave à l’aigu sur un clavier|sciences|["4e"]|fréquence, audition, hauteur|grave, medium, aigu|Situer les registres d’un piano|fait|Clavier vu du pianiste, sons précisés en question|
 |12|mouvement-train|Immobile pour qui ?|sciences|["4e"]|mouvement, référentiel, vitesse|voyageur, siege, quai|Comparer les positions dans le train et depuis la gare|fait|Deux instants, même cadrage|
-|13|appareil-reproducteur-feminin|Le trajet de l’ovule|sciences|["4e"]|puberté, reproduction, ovulation|ovaire, trompe, uterus, col, vagin|Situer les organes sur une coupe frontale|à faire|Anatomie clinique schématique|
-|14|appareil-reproducteur-masculin|Le trajet des spermatozoïdes|sciences|["4e"]|puberté, reproduction, spermatozoïde|testicule, epididyme, canal-deferent, prostate, uretre|Suivre les conduits sur une coupe de profil|à faire|Anatomie clinique schématique|
-|15|cycle-ovarien|De la puberté aux cycles ovariens|sciences|["4e"]|puberté, follicule, ovulation|follicule, ovulation, corps-jaune|Comparer les étapes dans un ovaire|à faire|Sans durée fixe|
-|16|fecondation-nidation|De la fécondation à la nidation|sciences|["4e"]|gamètes, cellule-œuf, embryon, nidation|rencontre, cellule-oeuf, divisions, implantation|Ordonner les changements de la première semaine|à faire|Vignettes agrandies, aucune échelle commune|
+|13|appareil-reproducteur-feminin|Le trajet de l’ovule|sciences|["4e"]|puberté, reproduction, ovulation|ovaire, trompe, uterus, col, vagin|Situer les organes sur une coupe frontale|fait|Anatomie clinique schématique|
+|14|appareil-reproducteur-masculin|Le trajet des spermatozoïdes|sciences|["4e"]|puberté, reproduction, spermatozoïde|testicule, epididyme, canal-deferent, prostate, uretre|Suivre les conduits sur une coupe de profil|fait|Profil simplifié des conduits internes, un seul testicule représenté, urètre tronqué.|
+|15|cycle-ovarien|De la puberté aux cycles ovariens|sciences|["4e"]|puberté, follicule, ovulation|follicule, ovulation, corps-jaune|Comparer les étapes dans un ovaire|fait|Étapes successives regroupées sur une seule coupe, sans durée fixe|
+|16|fecondation-nidation|De la fécondation à la nidation|sciences|["4e"]|gamètes, cellule-œuf, embryon, nidation|rencontre, cellule-oeuf, divisions, implantation|Ordonner les changements de la première semaine|fait|Vignettes agrandies, aucune échelle commune|
 |17|arc-reflexe|Le réflexe du genou|sciences|["4e"]|réflexe, moelle épinière, nerf, muscle|recepteur, voie-sensitive, moelle, voie-motrice, muscle|Suivre le message nerveux aller et retour|à faire|Récepteur musculaire agrandi|
 |18|centres-cerebraux|Voir puis saisir un objet|sciences|["4e"]|cerveau, vision, motricité|aire-visuelle, aire-motrice, cervelet|Situer des régions participant au geste|à faire|Vue latérale simplifiée, fonctions partagées|
 |19|structure-neurone|Comment un neurone est-il organisé ?|sciences|["4e"]|neurone, message nerveux, axone|dendrites, corps-cellulaire, axone, terminaisons|Distinguer les prolongements d’une cellule entière|à faire|Sans détail de synapse|
