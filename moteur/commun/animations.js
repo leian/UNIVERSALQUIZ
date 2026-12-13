@@ -125,9 +125,7 @@
   function etatPoses() {
     const U = window.__UQ || {}, P = U.poses;
     if (!P) return null;
-    // aperçu pour les parents (Réglages → Mascotte, ou &poses=1) : tout débloqué sur cet appareil, pour un enfant au collège
-    let apercu = false; try { apercu = localStorage.getItem('uq-apercu-poses') === '1'; } catch (e) {}
-    if (P.college === false) return null;          // seulement de la 6e à la 3e, aperçu compris
+    if (P.college === false) return null;          // seulement de la 6e à la 3e
     const allure = P.allure === 'f' || P.allure === 'm' ? P.allure : '';
     const liste = POSES.map(([id, nom]) => {
       const dossier = allure && (P[allure] || []).indexOf(id) >= 0 ? 'poses-' + allure : (P.n || []).indexOf(id) >= 0 ? 'poses' : '';
@@ -136,8 +134,8 @@
     if (!liste.length) return null;
     // bonnes réponses des parties enregistrées (le duel se joue à deux : il ne compte pas)
     const bonnes = (U.resultats || []).reduce((n, r) => n + (r && r.mode !== 'duel' ? Math.max(0, Math.min(+r.score || 0, +r.bonnesAutonomes || 0)) : 0), 0);
-    liste.forEach((p, k) => { p.seuil = PREMIERE + k * PAS; p.ok = apercu || bonnes >= p.seuil; });
-    return { liste, bonnes, apercu, gagnees: liste.filter(p => p.ok) };
+    liste.forEach((p, k) => { p.seuil = PREMIERE + k * PAS; p.ok = bonnes >= p.seuil; });
+    return { liste, bonnes, gagnees: liste.filter(p => p.ok) };
   }
   /* les 6 images d'une bande montrées une à une (jamais de glissement) : la position de fond saute d'image en image */
   const IMG_MS = 150, LENT = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
@@ -192,7 +190,7 @@
     const pl = k => k + ' bonne' + (k > 1 ? 's' : '') + ' réponse' + (k > 1 ? 's' : '') + ' sans aide';
     const msg = !n ? 'Encore ' + pl(reste) + ' pour gagner ta première posture !'
       : (neufs ? (neufs > 1 ? neufs + ' nouvelles postures' : 'Nouvelle posture') + ' ! ' : '') + 'Touche une posture pour la voir.' + (prochaine ? ' Prochaine dans ' + pl(reste) + '.' : ' Tu les as toutes !');
-    el.innerHTML = '<div class="panneau fx-poses"><h3>🕺 Mes postures <span>' + n + '/' + E.liste.length + '</span></h3><p>' + esc(E.apercu ? 'Aperçu : toutes les postures sont débloquées sur cet appareil. Touche une posture pour la voir.' : msg) + '</p>' +
+    el.innerHTML = '<div class="panneau fx-poses"><h3>🕺 Mes postures <span>' + n + '/' + E.liste.length + '</span></h3><p>' + esc(msg) + '</p>' +
       (n ? '<div class="fx-scene"><span class="fx-pose-nom" aria-hidden="true"></span><span class="fx-pose" role="img"></span></div>' : '') +
       '<div class="fx-grille">' + E.liste.map((p, k) => '<button type="button" data-k="' + k + '" class="' + (p.ok ? (k >= n - neufs ? 'neuf' : '') : 'verrou') + '"' +
         ' aria-label="' + esc(p.ok ? p.nom : 'Posture à gagner') + '" title="' + esc(p.ok ? p.nom : 'À gagner : ' + pl(p.seuil - E.bonnes) + ' de plus') + '">' +
