@@ -1,6 +1,6 @@
 # Lot 013 · Proposition de 3e
 
-Phase 2 en cours. 20 faits, 20 à faire, 0 raté, 0 retiré. Prochain — 21, thales-ombres, paquet 6 sur 10.
+Phase 2 en cours. 24 faits, 16 à faire, 0 raté, 0 retiré. Prochain — 25, trigonometrie-echelle, paquet 7 sur 10.
 
 [Cycle 4](https://eduscol.education.gouv.fr/4362/enseigner-au-cycle-4) · [Catalogue v21, 254 entrées](../../../docs/illustrations/index.json) · [Règles](../../README.md). Sélection pour réviser en fin de cycle, incluant des acquis des années précédentes.
 
@@ -34,10 +34,10 @@ Aucun texte dans les images. Contrôler les pastilles à 360 px de haut. Conserv
 |18|impression-additive|Comment une imprimante 3D dépose la matière|sciences|["3e"]|fabrication, prototype, impression|bobine, buse, plateau, objet|Suivre le filament jusqu’aux couches déposées|fait|Code SVG avec IA, aucune référence importée. Vue de principe avec buse agrandie.|
 |19|reparabilite-telephone|Remplacer une pièce de téléphone|sciences|["3e"]|réparation, durabilité, démontage|batterie, ecran, connecteur|Identifier les modules sur une vue éclatée|fait|Code SVG avec IA, aucune référence importée. Vue éclatée fictive, traits gris pour les emplacements.|
 |20|serre-regulee|Réguler la température d’une serre|sciences|["3e"]|capteur, commande, régulation|sonde, carte, ventilateur|Distinguer mesure, décision et action|fait|Code SVG avec IA, aucune référence importée. Schéma fonctionnel, liaisons de commande simplifiées.|
-|21|thales-ombres|Mesurer un arbre grâce aux ombres|maths|["3e"]|Thalès, proportionnalité, parallélisme|baton, ombre-baton, ombre-arbre|Associer les longueurs homologues sur un terrain plan|à faire|En attente de création|
-|22|thales-papillon|Deux triangles de part et d’autre du sommet|maths|["3e"]|Thalès, parallèles, triangles|sommet-commun, base-proche, base-lointaine|Identifier les côtés parallèles sur une configuration croisée|à faire|En attente de création|
-|23|rotation-motif|Un quart de tour autour d’un point|maths|["3e"]|rotation, centre, angle|centre, depart, image, leurre|Distinguer le sens donné avec un motif asymétrique|à faire|En attente de création|
-|24|homothetie-centre|Agrandir depuis un centre|maths|["3e"]|homothétie, rapport, agrandissement|centre, figure, image|Reconnaître les alignements pour un rapport positif|à faire|En attente de création|
+|21|thales-ombres|Mesurer un arbre grâce aux ombres|maths|["3e"]|Thalès, proportionnalité, parallélisme|baton, ombre-baton, ombre-arbre|Associer les longueurs homologues sur un terrain plan|fait|Code SVG avec IA, aucune référence importée. Sol horizontal et rayons parallèles. Hauteurs et longueurs des ombres dans le rapport 3.|
+|22|thales-papillon|Deux triangles de part et d’autre du sommet|maths|["3e"]|Thalès, parallèles, triangles|sommet-commun, base-proche, base-lointaine|Identifier les côtés parallèles sur une configuration croisée|fait|Code SVG avec IA, aucune référence importée. Les bases verticales mesurent 250 et 400 unités graphiques. Rapport de 1,6.|
+|23|rotation-motif|Un quart de tour autour d’un point|maths|["3e"]|rotation, centre, angle|centre, depart, image, leurre|Distinguer le sens donné avec un motif asymétrique|fait|Code SVG avec IA, aucune référence importée. Préciser un quart de tour dans le sens horaire depuis le motif bleu. Le leurre correspond au sens antihoraire.|
+|24|homothetie-centre|Agrandir depuis un centre|maths|["3e"]|homothétie, rapport, agrandissement|centre, figure, image|Reconnaître les alignements pour un rapport positif|fait|Code SVG avec IA, aucune référence importée. Rapport positif de 2,5 à partir du petit quadrilatère bleu.|
 |25|trigonometrie-echelle|Une échelle contre un mur|maths|["3e"]|sinus, tangente, angle|oppose, adjacent, hypotenuse|Nommer les côtés selon l’angle marqué au sol|à faire|En attente de création|
 |26|lecture-fonction|Une image et deux antécédents|maths|["3e"]|fonction, image, antécédent|antecedent-gauche, antecedent-droit, image|Suivre les projections sur des axes muets avec points marqués|à faire|En attente de création|
 |27|identite-remarquable|Découper le carré d’une somme|maths|["3e"]|développement, identité, aire|grand-carre, petit-carre, rectangles|Retrouver les deux produits croisés du découpage|à faire|En attente de création|

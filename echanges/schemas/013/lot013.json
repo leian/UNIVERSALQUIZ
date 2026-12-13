@@ -1426,5 +1426,249 @@
         8.1
       ]
     ]
+  },
+  {
+    "id": "thales-ombres",
+    "titre": "Mesurer un arbre grâce aux ombres",
+    "matiere": "maths",
+    "classes": [
+      "3e"
+    ],
+    "mots": [
+      "Thalès",
+      "proportionnalité",
+      "parallélisme"
+    ],
+    "source": "thales-ombres.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "baton",
+        "bâton",
+        "Tige verticale de hauteur connue qui sert de référence pour calculer celle de l’arbre.",
+        73,
+        66.17,
+        3.2
+      ],
+      [
+        "ombre-baton",
+        "ombre du bâton",
+        "Courte bande sombre qui va du pied de la tige au point où le rayon solaire atteint le sol.",
+        80,
+        79.83,
+        3.2
+      ],
+      [
+        "ombre-arbre",
+        "ombre de l’arbre",
+        "Longue bande sombre dont la longueur est proportionnelle à la hauteur du sapin.",
+        39,
+        79.83,
+        4.1,
+        [
+          [
+            27.2,
+            79.83,
+            3.7
+          ],
+          [
+            53.2,
+            79.83,
+            3.7
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "thales-papillon",
+    "titre": "Deux triangles de part et d’autre du sommet",
+    "matiere": "maths",
+    "classes": [
+      "3e"
+    ],
+    "mots": [
+      "Thalès",
+      "parallèles",
+      "triangles"
+    ],
+    "source": "thales-papillon.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "sommet-commun",
+        "sommet commun",
+        "Point où les deux droites sécantes se croisent.",
+        44,
+        50,
+        4.9
+      ],
+      [
+        "base-proche",
+        "base proche",
+        "Côté bleu du petit triangle, parallèle au côté rouge du grand triangle.",
+        19,
+        50,
+        4.7,
+        [
+          [
+            19,
+            36,
+            3.1
+          ],
+          [
+            19,
+            64,
+            3.1
+          ]
+        ]
+      ],
+      [
+        "base-lointaine",
+        "base lointaine",
+        "Côté rouge du grand triangle, parallèle au côté bleu du petit triangle.",
+        84,
+        50,
+        5,
+        [
+          [
+            84,
+            30.67,
+            4.5
+          ],
+          [
+            84,
+            69.33,
+            4.5
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "rotation-motif",
+    "titre": "Un quart de tour autour d’un point",
+    "matiere": "maths",
+    "classes": [
+      "3e"
+    ],
+    "mots": [
+      "rotation",
+      "centre",
+      "angle"
+    ],
+    "source": "rotation-motif.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "centre",
+        "centre de rotation",
+        "Point fixe autour duquel le motif tourne.",
+        50,
+        57.5,
+        4.4
+      ],
+      [
+        "depart",
+        "motif de départ",
+        "Figure bleue située au-dessus du point fixe, avant le quart de tour.",
+        50,
+        17.5,
+        6.6
+      ],
+      [
+        "image",
+        "image dans le sens horaire",
+        "Figure obtenue après un quart de tour dans le sens des aiguilles d’une montre.",
+        74,
+        57.5,
+        6.7
+      ],
+      [
+        "leurre",
+        "rotation en sens inverse",
+        "Figure obtenue en tournant de 90° dans le sens contraire des aiguilles d’une montre.",
+        26,
+        57.5,
+        6.7
+      ]
+    ]
+  },
+  {
+    "id": "homothetie-centre",
+    "titre": "Agrandir depuis un centre",
+    "matiere": "maths",
+    "classes": [
+      "3e"
+    ],
+    "mots": [
+      "homothétie",
+      "rapport",
+      "agrandissement"
+    ],
+    "source": "homothetie-centre.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "centre",
+        "centre d’homothétie",
+        "Point fixe où se rejoignent les droites passant par les sommets correspondants.",
+        10,
+        50,
+        4.8
+      ],
+      [
+        "figure",
+        "figure initiale",
+        "Petit quadrilatère bleu auquel on applique un agrandissement.",
+        36.3,
+        51,
+        4.2
+      ],
+      [
+        "image",
+        "image agrandie",
+        "Quadrilatère vert dont les côtés sont 2,5 fois plus longs que les côtés correspondants du quadrilatère bleu.",
+        75.1,
+        54.67,
+        9,
+        [
+          [
+            71.4,
+            32.83,
+            3.8
+          ],
+          [
+            80,
+            73.33,
+            2.8
+          ]
+        ]
+      ]
+    ]
   }
 ]
