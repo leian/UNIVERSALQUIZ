@@ -309,7 +309,8 @@ V|La lave est de la roche fondue.|V|…</pre></div>
       const ch = t[2].split('|').map(s => s.trim()), sch = (ch.find(c => /^sch\s*=/i.test(c)) || '').replace(/^sch\s*=\s*/i, '');
       if (!(sch in zones)) return true;                          // schéma F écrit par l'IA elle-même : contrôlé par le serveur
       if (!zones[sch]) return false;
-      const ids = t[1].toUpperCase() === 'Z' ? [ch[1]] : ch.slice(1).filter(c => !/^sch\s*=/i.test(c)).map(c => (c.match(/^([\w-]+)=/) || [])[1]).filter(Boolean);
+      const ids = t[1].toUpperCase() === 'Z' ? [ch[1]] : ch.slice(1).filter(c => !/^(?:sch|mode)\s*=/i.test(c))   // mode=muet / mode=definir : option, pas une zone
+       .map(c => (c.match(/^([\w-]+)=/) || [])[1]).filter(Boolean);
       return ids.length > 0 && ids.every(i => zones[sch].includes(i));
     }).join('\n');
   }
