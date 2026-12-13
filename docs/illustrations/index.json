@@ -1,5 +1,5 @@
 {
- "v": 22,
+ "v": 23,
  "items": [
   {
    "id": "cellule-animale",
@@ -7,7 +7,9 @@
    "matiere": "sciences",
    "classes": [
     "6e",
-    "5e"
+    "5e",
+    "4e",
+    "3e"
    ],
    "zones": [
     [
@@ -26,6 +28,10 @@
      "mitochondrie",
      "mitochondrie"
     ]
+   ],
+   "classesCibles": [
+    "6e",
+    "5e"
    ]
   },
   {
@@ -34,7 +40,9 @@
    "matiere": "sciences",
    "classes": [
     "6e",
-    "5e"
+    "5e",
+    "4e",
+    "3e"
    ],
    "zones": [
     [
@@ -57,6 +65,10 @@
      "chloroplaste",
      "chloroplaste"
     ]
+   ],
+   "classesCibles": [
+    "6e",
+    "5e"
    ]
   },
   {
@@ -66,7 +78,8 @@
    "classes": [
     "5e",
     "4e",
-    "3e"
+    "3e",
+    "6e"
    ],
    "zones": [
     [
@@ -89,6 +102,11 @@
      "panache",
      "panache de cendres"
     ]
+   ],
+   "classesCibles": [
+    "5e",
+    "4e",
+    "3e"
    ]
   },
   {
@@ -99,7 +117,12 @@
     "CE2",
     "CM1",
     "CM2",
-    "6e"
+    "6e",
+    "CP",
+    "CE1",
+    "5e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "plante",
@@ -131,6 +154,12 @@
      "Racines",
      "Les racines fixent la plante dans le sol et y absorbent de l’eau et des sels minéraux."
     ]
+   ],
+   "classesCibles": [
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e"
    ]
   },
   {
@@ -140,7 +169,13 @@
    "classes": [
     "CM2",
     "6e",
-    "5e"
+    "5e",
+    "CP",
+    "CE1",
+    "CE2",
+    "CM1",
+    "4e",
+    "3e"
    ],
    "mots": [
     "fleur",
@@ -175,6 +210,11 @@
      "Pistil",
      "Le pistil reçoit le pollen à son sommet et contient les ovules dans sa base renflée."
     ]
+   ],
+   "classesCibles": [
+    "CM2",
+    "6e",
+    "5e"
    ]
   },
   {
@@ -185,7 +225,12 @@
     "CE2",
     "CM1",
     "CM2",
-    "6e"
+    "6e",
+    "CP",
+    "CE1",
+    "5e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "graine",
@@ -213,6 +258,12 @@
      "Jeune plantule",
      "La jeune plante poursuit sa croissance et déploie ses premières feuilles."
     ]
+   ],
+   "classesCibles": [
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e"
    ]
   },
   {
@@ -223,7 +274,12 @@
     "CM1",
     "CM2",
     "6e",
-    "5e"
+    "5e",
+    "CP",
+    "CE1",
+    "CE2",
+    "4e",
+    "3e"
    ],
    "mots": [
     "digestion",
@@ -262,6 +318,12 @@
      "Gros intestin",
      "Il récupère de l’eau et participe à la formation des selles."
     ]
+   ],
+   "classesCibles": [
+    "CM1",
+    "CM2",
+    "6e",
+    "5e"
    ]
   },
   {
@@ -272,7 +334,12 @@
     "CM1",
     "CM2",
     "6e",
-    "5e"
+    "5e",
+    "CP",
+    "CE1",
+    "CE2",
+    "4e",
+    "3e"
    ],
    "mots": [
     "respiration",
@@ -306,6 +373,12 @@
      "Diaphragme",
      "Ce muscle situé sous les poumons s’abaisse quand il se contracte pour faire entrer l’air."
     ]
+   ],
+   "classesCibles": [
+    "CM1",
+    "CM2",
+    "6e",
+    "5e"
    ]
   },
   {
@@ -316,7 +389,12 @@
     "CM2",
     "6e",
     "5e",
-    "4e"
+    "4e",
+    "CP",
+    "CE1",
+    "CE2",
+    "CM1",
+    "3e"
    ],
    "mots": [
     "cœur",
@@ -355,6 +433,12 @@
      "Circulation générale",
      "Le sang part du cœur gauche vers les organes, puis revient au cœur droit."
     ]
+   ],
+   "classesCibles": [
+    "CM2",
+    "6e",
+    "5e",
+    "4e"
    ]
   },
   {
@@ -415,7 +499,11 @@
     "6e",
     "5e",
     "4e",
-    "3e"
+    "3e",
+    "CP",
+    "CE1",
+    "CE2",
+    "CM1"
    ],
    "mots": [
     "oreille",
@@ -454,6 +542,13 @@
      "Cochlée",
      "Dans cet organe en spirale, des cellules transforment les vibrations en messages nerveux."
     ]
+   ],
+   "classesCibles": [
+    "CM2",
+    "6e",
+    "5e",
+    "4e",
+    "3e"
    ]
   },
   {
@@ -464,7 +559,12 @@
     "CE2",
     "CM1",
     "CM2",
-    "6e"
+    "6e",
+    "CP",
+    "CE1",
+    "5e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "squelette",
@@ -503,6 +603,12 @@
      "Fémur",
      "Le fémur est l’os de la cuisse, entre la hanche et le genou."
     ]
+   ],
+   "classesCibles": [
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e"
    ]
   },
   {
@@ -513,7 +619,12 @@
     "CE2",
     "CM1",
     "CM2",
-    "6e"
+    "6e",
+    "CP",
+    "CE1",
+    "5e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "dent",
@@ -552,6 +663,12 @@
      "Racine",
      "La racine est la partie de la dent ancrée dans l’os de la mâchoire."
     ]
+   ],
+   "classesCibles": [
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e"
    ]
   },
   {
@@ -561,7 +678,13 @@
    "classes": [
     "CM1",
     "CM2",
-    "6e"
+    "6e",
+    "CP",
+    "CE1",
+    "CE2",
+    "5e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "continent",
@@ -665,7 +788,12 @@
     "licence": "CC0",
     "auteur": "פרוגנתודון, d’après la NASA",
     "fichier": "https://commons.wikimedia.org/wiki/File:Blankmap.svg"
-   }
+   },
+   "classesCibles": [
+    "CM1",
+    "CM2",
+    "6e"
+   ]
   },
   {
    "id": "europe-pays",
@@ -673,7 +801,14 @@
    "matiere": "geographie",
    "classes": [
     "CM2",
-    "6e"
+    "6e",
+    "CP",
+    "CE1",
+    "CE2",
+    "CM1",
+    "5e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "Europe",
@@ -760,7 +895,11 @@
     "licence": "PD",
     "auteur": "Radosław Botev, d’après Demis",
     "fichier": "https://commons.wikimedia.org/wiki/File:Europe_blank_map.svg"
-   }
+   },
+   "classesCibles": [
+    "CM2",
+    "6e"
+   ]
   },
   {
    "id": "france-regions",
@@ -769,7 +908,13 @@
    "classes": [
     "CM1",
     "CM2",
-    "6e"
+    "6e",
+    "CP",
+    "CE1",
+    "CE2",
+    "5e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "région",
@@ -894,14 +1039,22 @@
     "licence": "CC0",
     "auteur": "AlexGarel et bayo",
     "fichier": "https://commons.wikimedia.org/wiki/File:D%C3%A9partements_et_r%C3%A9gions_de_France_2016.svg"
-   }
+   },
+   "classesCibles": [
+    "CM1",
+    "CM2",
+    "6e"
+   ]
   },
   {
    "id": "parthenon",
    "titre": "Parthénon : plan du temple",
    "matiere": "histoire",
    "classes": [
-    "6e"
+    "6e",
+    "5e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "Parthénon",
@@ -969,14 +1122,20 @@
     "licence": "PD",
     "auteur": "Argento",
     "fichier": "https://commons.wikimedia.org/wiki/File:Parthenon-top-view.svg"
-   }
+   },
+   "classesCibles": [
+    "6e"
+   ]
   },
   {
    "id": "amphitheatre-romain",
    "titre": "Colisée : coupe de l’amphithéâtre",
    "matiere": "histoire",
    "classes": [
-    "6e"
+    "6e",
+    "5e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "Colisée",
@@ -1059,7 +1218,10 @@
     "licence": "PD",
     "auteur": "Ningyou",
     "fichier": "https://commons.wikimedia.org/wiki/File:Colosseum-profile-plain.png"
-   }
+   },
+   "classesCibles": [
+    "6e"
+   ]
   },
   {
    "id": "adn",
@@ -1067,7 +1229,9 @@
    "matiere": "sciences",
    "classes": [
     "2nde",
-    "1re"
+    "1re",
+    "2de",
+    "Tle"
    ],
    "mots": [
     "ADN",
@@ -1254,14 +1418,21 @@
     "licence": "PD",
     "auteur": "Sten André",
     "fichier": "https://commons.wikimedia.org/wiki/File:DNA_sketch.png"
-   }
+   },
+   "classesCibles": [
+    "2nde",
+    "1re"
+   ]
   },
   {
    "id": "synapse-chimique",
    "titre": "La synapse chimique",
    "matiere": "sciences",
    "classes": [
-    "Tle"
+    "Tle",
+    "2de",
+    "2nde",
+    "1re"
    ],
    "mots": [
     "synapse",
@@ -1317,7 +1488,10 @@
     "licence": "PD",
     "auteur": "Jak",
     "fichier": "https://commons.wikimedia.org/wiki/File:Synapse_blank.png"
-   }
+   },
+   "classesCibles": [
+    "Tle"
+   ]
   },
   {
    "id": "lentille-convergente",
@@ -1325,7 +1499,9 @@
    "matiere": "sciences",
    "classes": [
     "2nde",
-    "1re"
+    "1re",
+    "2de",
+    "Tle"
    ],
    "mots": [
     "lentille",
@@ -1374,7 +1550,11 @@
     "licence": "PD",
     "auteur": "Fffred",
     "fichier": "https://commons.wikimedia.org/wiki/File:Lentille_convergente_image.svg"
-   }
+   },
+   "classesCibles": [
+    "2nde",
+    "1re"
+   ]
   },
   {
    "id": "onde-electromagnetique",
@@ -1382,7 +1562,9 @@
    "matiere": "sciences",
    "classes": [
     "1re",
-    "Tle"
+    "Tle",
+    "2de",
+    "2nde"
    ],
    "mots": [
     "onde",
@@ -1431,14 +1613,21 @@
     "licence": "CC0",
     "auteur": "Piotr Fita",
     "fichier": "https://commons.wikimedia.org/wiki/File:Electromagnetic_wave_EN.svg"
-   }
+   },
+   "classesCibles": [
+    "1re",
+    "Tle"
+   ]
   },
   {
    "id": "subduction",
    "titre": "La subduction océan-continent",
    "matiere": "sciences",
    "classes": [
-    "1re"
+    "1re",
+    "2de",
+    "2nde",
+    "Tle"
    ],
    "mots": [
     "subduction",
@@ -1487,7 +1676,10 @@
     "licence": "CC BY 4.0",
     "auteur": "domdomegg",
     "fichier": "https://commons.wikimedia.org/wiki/File:Oceanic-continental_destructive_plate_boundary.svg"
-   }
+   },
+   "classesCibles": [
+    "1re"
+   ]
   },
   {
    "id": "pictogrammes-clp",
@@ -1576,7 +1768,10 @@
    "titre": "L’Empire romain sous Trajan",
    "matiere": "histoire",
    "classes": [
-    "2nde"
+    "2nde",
+    "2de",
+    "1re",
+    "Tle"
    ],
    "mots": [
     "Rome",
@@ -1634,7 +1829,10 @@
     "licence": "CC0",
     "auteur": "Joyfulmapper",
     "fichier": "https://commons.wikimedia.org/wiki/File:Map_of_the_Roman_Empire_during_Trajan.png"
-   }
+   },
+   "classesCibles": [
+    "2nde"
+   ]
   },
   {
    "id": "eclairage-public-composants",
@@ -1772,7 +1970,12 @@
     "CM1",
     "CM2",
     "6e",
-    "5e"
+    "5e",
+    "CP",
+    "CE1",
+    "CE2",
+    "4e",
+    "3e"
    ],
    "mots": [
     "changement d’état",
@@ -1822,7 +2025,13 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz (dessin original)",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "CM1",
+    "CM2",
+    "6e",
+    "5e"
+   ]
   },
   {
    "id": "erp-cheminement-acces",
@@ -1958,7 +2167,13 @@
    "matiere": "sciences",
    "classes": [
     "3e",
-    "1re"
+    "1re",
+    "6e",
+    "5e",
+    "4e",
+    "2de",
+    "2nde",
+    "Tle"
    ],
    "mots": [
     "mitose",
@@ -2015,7 +2230,11 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz (dessin original)",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "3e",
+    "1re"
+   ]
   },
   {
    "id": "rue-profil-usages",
@@ -2270,7 +2489,13 @@
    "classes": [
     "CM1",
     "CM2",
-    "6e"
+    "6e",
+    "CP",
+    "CE1",
+    "CE2",
+    "5e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "fraction",
@@ -2320,7 +2545,12 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz (dessin original)",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "CM1",
+    "CM2",
+    "6e"
+   ]
   },
   {
    "id": "diagramme-barres-effectifs",
@@ -2330,7 +2560,12 @@
     "CM1",
     "CM2",
     "6e",
-    "5e"
+    "5e",
+    "CP",
+    "CE1",
+    "CE2",
+    "4e",
+    "3e"
    ],
    "mots": [
     "diagramme en barres",
@@ -2380,14 +2615,23 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz (dessin original)",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "CM1",
+    "CM2",
+    "6e",
+    "5e"
+   ]
   },
   {
    "id": "diffraction-laser-fente",
    "titre": "Diffraction de la lumière par une fente",
    "matiere": "sciences",
    "classes": [
-    "Tle"
+    "Tle",
+    "2de",
+    "2nde",
+    "1re"
    ],
    "mots": [
     "diffraction",
@@ -2437,7 +2681,10 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz (dessin original)",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "Tle"
+   ]
   },
   {
    "id": "reflexion-miroir-plan",
@@ -2446,7 +2693,12 @@
    "classes": [
     "4e",
     "3e",
-    "2nde"
+    "2nde",
+    "6e",
+    "5e",
+    "2de",
+    "1re",
+    "Tle"
    ],
    "mots": [
     "réflexion",
@@ -2496,7 +2748,12 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz (dessin original)",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "4e",
+    "3e",
+    "2nde"
+   ]
   },
   {
    "id": "bassin-pluvial-retention",
@@ -2742,7 +2999,9 @@
    "matiere": "maths",
    "classes": [
     "1re",
-    "Tle"
+    "Tle",
+    "2de",
+    "2nde"
    ],
    "mots": [
     "arbre pondéré",
@@ -2847,7 +3106,11 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "1re",
+    "Tle"
+   ]
   },
   {
    "id": "chaine-energie",
@@ -2855,7 +3118,9 @@
    "matiere": "technique",
    "classes": [
     "1re",
-    "Tle"
+    "Tle",
+    "2de",
+    "2nde"
    ],
    "mots": [
     "STI2D",
@@ -2912,7 +3177,11 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "1re",
+    "Tle"
+   ]
   },
   {
    "id": "organisation-territoriale",
@@ -3452,7 +3721,13 @@
    "matiere": "maths",
    "classes": [
     "3e",
-    "2nde"
+    "2nde",
+    "6e",
+    "5e",
+    "4e",
+    "2de",
+    "1re",
+    "Tle"
    ],
    "mots": [
     "fonction affine",
@@ -3509,7 +3784,11 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "3e",
+    "2nde"
+   ]
   },
   {
    "id": "triangle-rect-angle",
@@ -3518,7 +3797,12 @@
    "classes": [
     "4e",
     "3e",
-    "2nde"
+    "2nde",
+    "6e",
+    "5e",
+    "2de",
+    "1re",
+    "Tle"
    ],
    "mots": [
     "triangle rectangle",
@@ -3576,14 +3860,22 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "4e",
+    "3e",
+    "2nde"
+   ]
   },
   {
    "id": "refraction-interface",
    "titre": "La réfraction à une interface plane",
    "matiere": "sciences",
    "classes": [
-    "2nde"
+    "2nde",
+    "2de",
+    "1re",
+    "Tle"
    ],
    "mots": [
     "réfraction",
@@ -3641,7 +3933,10 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "2nde"
+   ]
   },
   {
    "id": "titrage-colorimetrique",
@@ -3649,7 +3944,9 @@
    "matiere": "sciences",
    "classes": [
     "1re",
-    "Tle"
+    "Tle",
+    "2de",
+    "2nde"
    ],
    "mots": [
     "titrage",
@@ -3715,7 +4012,11 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "1re",
+    "Tle"
+   ]
   },
   {
    "id": "circuit-pile-resistance",
@@ -3724,7 +4025,12 @@
    "classes": [
     "4e",
     "3e",
-    "2nde"
+    "2nde",
+    "6e",
+    "5e",
+    "2de",
+    "1re",
+    "Tle"
    ],
    "mots": [
     "circuit électrique",
@@ -3774,7 +4080,12 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "4e",
+    "3e",
+    "2nde"
+   ]
   },
   {
    "id": "institutions-union-europeenne",
@@ -4122,7 +4433,13 @@
    "classes": [
     "CM1",
     "CM2",
-    "6e"
+    "6e",
+    "CP",
+    "CE1",
+    "CE2",
+    "5e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "cercle",
@@ -4180,7 +4497,12 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "CM1",
+    "CM2",
+    "6e"
+   ]
   },
   {
    "id": "cycle-naturel-eau",
@@ -4190,7 +4512,12 @@
     "CM1",
     "CM2",
     "6e",
-    "5e"
+    "5e",
+    "CP",
+    "CE1",
+    "CE2",
+    "4e",
+    "3e"
    ],
    "mots": [
     "cycle de l’eau",
@@ -4248,7 +4575,13 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "CM1",
+    "CM2",
+    "6e",
+    "5e"
+   ]
   },
   {
    "id": "dorsale-oceanique-divergence",
@@ -4257,7 +4590,12 @@
    "classes": [
     "4e",
     "3e",
-    "1re"
+    "1re",
+    "6e",
+    "5e",
+    "2de",
+    "2nde",
+    "Tle"
    ],
    "mots": [
     "dorsale océanique",
@@ -4336,7 +4674,12 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "4e",
+    "3e",
+    "1re"
+   ]
   },
   {
    "id": "tarif-par-paliers",
@@ -4344,7 +4687,9 @@
    "matiere": "maths",
    "classes": [
     "2nde",
-    "1re"
+    "1re",
+    "2de",
+    "Tle"
    ],
    "mots": [
     "tarif par paliers",
@@ -4412,7 +4757,11 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "2nde",
+    "1re"
+   ]
   },
   {
    "id": "bain-marie-laboratoire",
@@ -4421,7 +4770,8 @@
    "classes": [
     "2nde",
     "1re",
-    "Tle"
+    "Tle",
+    "2de"
    ],
    "mots": [
     "bain-marie",
@@ -4479,7 +4829,12 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "2nde",
+    "1re",
+    "Tle"
+   ]
   },
   {
    "id": "chaussee-coupe-structure",
@@ -4819,7 +5174,9 @@
    "matiere": "sciences",
    "classes": [
     "1re",
-    "Tle"
+    "Tle",
+    "2de",
+    "2nde"
    ],
    "mots": [
     "chloroplaste",
@@ -4884,14 +5241,21 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "1re",
+    "Tle"
+   ]
   },
   {
    "id": "prisme-spectre-visible",
    "titre": "La dispersion de la lumière par un prisme",
    "matiere": "sciences",
    "classes": [
-    "2nde"
+    "2nde",
+    "2de",
+    "1re",
+    "Tle"
    ],
    "mots": [
     "spectre visible",
@@ -4941,7 +5305,10 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "2nde"
+   ]
   },
   {
    "id": "translation-vecteurs",
@@ -4950,7 +5317,12 @@
    "classes": [
     "4e",
     "3e",
-    "2nde"
+    "2nde",
+    "6e",
+    "5e",
+    "2de",
+    "1re",
+    "Tle"
    ],
    "mots": [
     "translation",
@@ -5020,7 +5392,12 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "4e",
+    "3e",
+    "2nde"
+   ]
   },
   {
    "id": "forces-caisse-horizontale",
@@ -5028,7 +5405,9 @@
    "matiere": "sciences",
    "classes": [
     "2nde",
-    "1re"
+    "1re",
+    "2de",
+    "Tle"
    ],
    "mots": [
     "forces",
@@ -5078,7 +5457,11 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "2nde",
+    "1re"
+   ]
   },
   {
    "id": "chromatographie-depots",
@@ -5086,7 +5469,9 @@
    "matiere": "sciences",
    "classes": [
     "2nde",
-    "1re"
+    "1re",
+    "2de",
+    "Tle"
    ],
    "mots": [
     "chromatographie",
@@ -5158,7 +5543,11 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "2nde",
+    "1re"
+   ]
   },
   {
    "id": "controle-legalite-actes",
@@ -5426,7 +5815,9 @@
    "matiere": "maths",
    "classes": [
     "2nde",
-    "1re"
+    "1re",
+    "2de",
+    "Tle"
    ],
    "mots": [
     "diagramme en boîte",
@@ -5484,7 +5875,11 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "2nde",
+    "1re"
+   ]
   },
   {
    "id": "pave-faces-aretes-sommets",
@@ -5494,7 +5889,12 @@
     "CE2",
     "CM1",
     "CM2",
-    "6e"
+    "6e",
+    "CP",
+    "CE1",
+    "5e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "pavé droit",
@@ -5552,7 +5952,13 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e"
+   ]
   },
   {
    "id": "lune-quatre-phases",
@@ -5562,7 +5968,12 @@
     "CM1",
     "CM2",
     "6e",
-    "5e"
+    "5e",
+    "CP",
+    "CE1",
+    "CE2",
+    "4e",
+    "3e"
    ],
    "mots": [
     "Lune",
@@ -5612,7 +6023,13 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "CM1",
+    "CM2",
+    "6e",
+    "5e"
+   ]
   },
   {
    "id": "levier-point-appui",
@@ -5622,7 +6039,12 @@
     "CM1",
     "CM2",
     "6e",
-    "5e"
+    "5e",
+    "CP",
+    "CE1",
+    "CE2",
+    "4e",
+    "3e"
    ],
    "mots": [
     "levier",
@@ -5672,7 +6094,13 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "CM1",
+    "CM2",
+    "6e",
+    "5e"
+   ]
   },
   {
    "id": "triangle-du-feu",
@@ -5870,7 +6298,13 @@
    "classes": [
     "CM2",
     "6e",
-    "5e"
+    "5e",
+    "CP",
+    "CE1",
+    "CE2",
+    "CM1",
+    "4e",
+    "3e"
    ],
    "mots": [
     "symétrie axiale",
@@ -5928,7 +6362,12 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "CM2",
+    "6e",
+    "5e"
+   ]
   },
   {
    "id": "angles-quatre-familles",
@@ -5937,7 +6376,13 @@
    "classes": [
     "CM1",
     "CM2",
-    "6e"
+    "6e",
+    "CP",
+    "CE1",
+    "CE2",
+    "5e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "angle aigu",
@@ -5987,7 +6432,12 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "CM1",
+    "CM2",
+    "6e"
+   ]
   },
   {
    "id": "microscope-optique-elements",
@@ -5997,7 +6447,11 @@
     "6e",
     "5e",
     "4e",
-    "2nde"
+    "2nde",
+    "3e",
+    "2de",
+    "1re",
+    "Tle"
    ],
    "mots": [
     "microscope",
@@ -6056,7 +6510,13 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "6e",
+    "5e",
+    "4e",
+    "2nde"
+   ]
   },
   {
    "id": "signal-sonore-periodique",
@@ -6064,7 +6524,9 @@
    "matiere": "sciences",
    "classes": [
     "2nde",
-    "1re"
+    "1re",
+    "2de",
+    "Tle"
    ],
    "mots": [
     "son",
@@ -6114,7 +6576,11 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "2nde",
+    "1re"
+   ]
   },
   {
    "id": "service-public-gestion-locale",
@@ -6180,7 +6646,10 @@
    "titre": "Trois états de la matière",
    "matiere": "sciences",
    "classes": [
-    "6e"
+    "6e",
+    "5e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "état",
@@ -6220,14 +6689,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "6e"
+   ]
   },
   {
    "id": "melanges-au-repos",
    "titre": "Trois mélanges au repos",
    "matiere": "sciences",
    "classes": [
-    "6e"
+    "6e",
+    "5e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "mélange",
@@ -6267,14 +6742,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "6e"
+   ]
   },
   {
    "id": "filtration-du-sable",
    "titre": "Filtrer une eau sableuse",
    "matiere": "sciences",
    "classes": [
-    "6e"
+    "6e",
+    "5e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "filtration",
@@ -6322,14 +6803,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "6e"
+   ]
   },
   {
    "id": "sources-energie",
    "titre": "Les ressources d’une île",
    "matiere": "sciences",
    "classes": [
-    "6e"
+    "6e",
+    "5e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "énergie",
@@ -6370,14 +6857,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "6e"
+   ]
   },
   {
    "id": "trajectoires-parc",
    "titre": "Les mouvements au parc",
    "matiere": "sciences",
    "classes": [
-    "6e"
+    "6e",
+    "5e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "trajectoire",
@@ -6417,14 +6910,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "6e"
+   ]
   },
   {
    "id": "vitesse-billes",
    "titre": "Trois billes en mouvement",
    "matiere": "sciences",
    "classes": [
-    "6e"
+    "6e",
+    "5e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "vitesse",
@@ -6545,14 +7044,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "6e"
+   ]
   },
   {
    "id": "attributs-animaux",
    "titre": "Des caractères pour classer",
    "matiere": "sciences",
    "classes": [
-    "6e"
+    "6e",
+    "5e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "classification",
@@ -6600,14 +7105,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "6e"
+   ]
   },
   {
    "id": "prairie-alimentaire",
    "titre": "Qui mange qui dans la prairie ?",
    "matiere": "sciences",
    "classes": [
-    "6e"
+    "6e",
+    "5e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "producteur",
@@ -6655,14 +7166,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "6e"
+   ]
   },
   {
    "id": "cycle-grenouille",
    "titre": "Du têtard à la grenouille",
    "matiere": "sciences",
    "classes": [
-    "6e"
+    "6e",
+    "5e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "ponte",
@@ -6710,14 +7227,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "6e"
+   ]
   },
   {
    "id": "sol-litiere",
    "titre": "La vie sous les feuilles",
    "matiere": "sciences",
    "classes": [
-    "6e"
+    "6e",
+    "5e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "sol",
@@ -6765,14 +7288,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "6e"
+   ]
   },
   {
    "id": "terre-jour-nuit",
    "titre": "La Terre éclairée",
    "matiere": "sciences",
    "classes": [
-    "6e"
+    "6e",
+    "5e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "rotation",
@@ -6820,14 +7349,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "6e"
+   ]
   },
   {
    "id": "seisme-en-ville",
    "titre": "Les effets d’un séisme",
    "matiere": "sciences",
    "classes": [
-    "6e"
+    "6e",
+    "5e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "séisme",
@@ -6867,14 +7402,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "6e"
+   ]
   },
   {
    "id": "relief-volcanique",
    "titre": "Après une éruption",
    "matiere": "sciences",
    "classes": [
-    "6e"
+    "6e",
+    "5e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "volcanisme",
@@ -6914,14 +7455,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "6e"
+   ]
   },
   {
    "id": "vallee-fluviale",
    "titre": "Une rivière modèle la vallée",
    "matiere": "sciences",
    "classes": [
-    "6e"
+    "6e",
+    "5e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "érosion",
@@ -6961,14 +7508,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "6e"
+   ]
   },
   {
    "id": "transmission-velo",
    "titre": "Du pédalier à la roue",
    "matiere": "sciences",
    "classes": [
-    "6e"
+    "6e",
+    "5e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "rotation",
@@ -7016,14 +7569,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "6e"
+   ]
   },
   {
    "id": "materiaux-cartable",
    "titre": "Les matériaux des fournitures",
    "matiere": "sciences",
    "classes": [
-    "6e"
+    "6e",
+    "5e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "matière",
@@ -7071,14 +7630,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "6e"
+   ]
   },
   {
    "id": "decimaux-plaques",
    "titre": "L’unité découpée",
    "matiere": "maths",
    "classes": [
-    "6e"
+    "6e",
+    "5e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "unité",
@@ -7118,14 +7683,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "6e"
+   ]
   },
   {
    "id": "droite-en-dix",
    "titre": "Entre zéro et un",
    "matiere": "maths",
    "classes": [
-    "6e"
+    "6e",
+    "5e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "abscisse",
@@ -7165,14 +7736,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "6e"
+   ]
   },
   {
    "id": "fractions-collections",
    "titre": "Des jetons en deux couleurs",
    "matiere": "maths",
    "classes": [
-    "6e"
+    "6e",
+    "5e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "fraction",
@@ -7293,14 +7870,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "6e"
+   ]
   },
   {
    "id": "droites-du-plan",
    "titre": "Trois couples de droites",
    "matiere": "maths",
    "classes": [
-    "6e"
+    "6e",
+    "5e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "parallèles",
@@ -7340,14 +7923,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "6e"
+   ]
   },
   {
    "id": "triangles-cotes",
    "titre": "Classer par les côtés",
    "matiere": "maths",
    "classes": [
-    "6e"
+    "6e",
+    "5e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "triangle",
@@ -7387,14 +7976,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "6e"
+   ]
   },
   {
    "id": "solides-ronds",
    "titre": "Les solides qui roulent",
    "matiere": "maths",
    "classes": [
-    "6e"
+    "6e",
+    "5e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "boule",
@@ -7434,14 +8029,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "6e"
+   ]
   },
   {
    "id": "patrons-cube",
    "titre": "Quels patrons donnent un cube ?",
    "matiere": "maths",
    "classes": [
-    "6e"
+    "6e",
+    "5e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "cube",
@@ -7562,14 +8163,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "6e"
+   ]
   },
   {
    "id": "aire-contour",
    "titre": "Même aire, contours différents",
    "matiere": "maths",
    "classes": [
-    "6e"
+    "6e",
+    "5e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "aire",
@@ -7840,14 +8447,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "6e"
+   ]
   },
   {
    "id": "durees-cadrans",
    "titre": "Le temps écoulé depuis midi",
    "matiere": "maths",
    "classes": [
-    "6e"
+    "6e",
+    "5e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "durée",
@@ -7887,14 +8500,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "6e"
+   ]
   },
   {
    "id": "angles-eventails",
    "titre": "Comparer des ouvertures",
    "matiere": "maths",
    "classes": [
-    "6e"
+    "6e",
+    "5e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "angle",
@@ -7934,14 +8553,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "6e"
+   ]
   },
   {
    "id": "donnees-pictogrammes",
    "titre": "Une enquête sur les trajets",
    "matiere": "maths",
    "classes": [
-    "6e"
+    "6e",
+    "5e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "données",
@@ -8047,14 +8672,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "6e"
+   ]
   },
   {
    "id": "hasard-sacs",
    "titre": "Les chances de tirer du bleu",
    "matiere": "maths",
    "classes": [
-    "6e"
+    "6e",
+    "5e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "hasard",
@@ -8094,14 +8725,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "6e"
+   ]
   },
   {
    "id": "campement-paleolithique",
    "titre": "Un campement paléolithique",
    "matiere": "histoire",
    "classes": [
-    "6e"
+    "6e",
+    "5e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "nomadisme",
@@ -8149,14 +8786,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "6e"
+   ]
   },
   {
    "id": "village-neolithique",
    "titre": "Un village néolithique",
    "matiere": "histoire",
    "classes": [
-    "6e"
+    "6e",
+    "5e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "agriculture",
@@ -8204,14 +8847,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "6e"
+   ]
   },
   {
    "id": "cite-mesopotamie",
    "titre": "Une cité de Mésopotamie",
    "matiere": "histoire",
    "classes": [
-    "6e"
+    "6e",
+    "5e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "cité",
@@ -8259,14 +8908,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "6e"
+   ]
   },
   {
    "id": "atelier-scribe",
    "titre": "Écrire sur l’argile",
    "matiere": "histoire",
    "classes": [
-    "6e"
+    "6e",
+    "5e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "écriture",
@@ -8306,14 +8961,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "6e"
+   ]
   },
   {
    "id": "cite-grecque",
    "titre": "Une cité grecque côtière",
    "matiere": "histoire",
    "classes": [
-    "6e"
+    "6e",
+    "5e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "acropole",
@@ -8361,14 +9022,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "6e"
+   ]
   },
   {
    "id": "theatre-grec",
    "titre": "Le théâtre grec",
    "matiere": "histoire",
    "classes": [
-    "6e"
+    "6e",
+    "5e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "théâtre",
@@ -8408,14 +9075,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "6e"
+   ]
   },
   {
    "id": "forum-romain",
    "titre": "La vie au forum",
    "matiere": "histoire",
    "classes": [
-    "6e"
+    "6e",
+    "5e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "forum",
@@ -8463,14 +9136,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "6e"
+   ]
   },
   {
    "id": "jerusalem-temple",
    "titre": "Le second Temple de Jérusalem",
    "matiere": "histoire",
    "classes": [
-    "6e"
+    "6e",
+    "5e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "judaïsme",
@@ -8510,14 +9189,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "6e"
+   ]
   },
   {
    "id": "basilique-chretienne",
    "titre": "Une basilique chrétienne antique",
    "matiere": "histoire",
    "classes": [
-    "6e"
+    "6e",
+    "5e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "christianisme",
@@ -8572,14 +9257,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "6e"
+   ]
   },
   {
    "id": "metropole-quartiers",
    "titre": "Les quartiers d’une métropole",
    "matiere": "geographie",
    "classes": [
-    "6e"
+    "6e",
+    "5e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "métropole",
@@ -8627,14 +9318,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "6e"
+   ]
   },
   {
    "id": "oasis-desert",
    "titre": "Habiter une oasis",
    "matiere": "geographie",
    "classes": [
-    "6e"
+    "6e",
+    "5e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "aridité",
@@ -8682,14 +9379,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "6e"
+   ]
   },
   {
    "id": "montagne-habitee",
    "titre": "Habiter une haute vallée",
    "matiere": "geographie",
    "classes": [
-    "6e"
+    "6e",
+    "5e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "altitude",
@@ -8737,14 +9440,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "6e"
+   ]
   },
   {
    "id": "littoral-portuaire",
    "titre": "Un port de commerce",
    "matiere": "geographie",
    "classes": [
-    "6e"
+    "6e",
+    "5e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "littoral",
@@ -8792,14 +9501,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "6e"
+   ]
   },
   {
    "id": "littoral-touristique",
    "titre": "Une station balnéaire",
    "matiere": "geographie",
    "classes": [
-    "6e"
+    "6e",
+    "5e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "tourisme",
@@ -8847,14 +9562,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "6e"
+   ]
   },
   {
    "id": "densites-comparees",
    "titre": "Trois densités de population",
    "matiere": "geographie",
    "classes": [
-    "6e"
+    "6e",
+    "5e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "population",
@@ -8894,14 +9615,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "6e"
+   ]
   },
   {
    "id": "foyers-mondiaux",
    "titre": "Les grands foyers de peuplement",
    "matiere": "geographie",
    "classes": [
-    "6e"
+    "6e",
+    "5e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "population",
@@ -8941,14 +9668,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "6e"
+   ]
   },
   {
    "id": "particules-et-melanges",
    "titre": "Corps pur ou mélange ?",
    "matiere": "sciences",
    "classes": [
-    "5e"
+    "5e",
+    "6e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "particule",
@@ -8988,14 +9721,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "5e"
+   ]
   },
   {
    "id": "balances-et-volumes",
    "titre": "Même volume, masses différentes",
    "matiere": "sciences",
    "classes": [
-    "5e"
+    "5e",
+    "6e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "masse",
@@ -9035,14 +9774,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "5e"
+   ]
   },
   {
    "id": "volume-par-immersion",
    "titre": "Le volume d’un galet",
    "matiere": "sciences",
    "classes": [
-    "5e"
+    "5e",
+    "6e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "immersion",
@@ -9082,14 +9827,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "5e"
+   ]
   },
   {
    "id": "solution-saturee",
    "titre": "Quand le sel ne se dissout plus",
    "matiere": "sciences",
    "classes": [
-    "5e"
+    "5e",
+    "6e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "soluté",
@@ -9137,14 +9888,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "5e"
+   ]
   },
   {
    "id": "palier-de-fusion",
    "titre": "La fusion d’un corps pur",
    "matiere": "sciences",
    "classes": [
-    "5e"
+    "5e",
+    "6e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "température",
@@ -9184,14 +9941,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "5e"
+   ]
   },
   {
    "id": "montages-deux-lampes",
    "titre": "Deux lampes et leurs branches",
    "matiere": "sciences",
    "classes": [
-    "5e"
+    "5e",
+    "6e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "série",
@@ -9231,14 +9994,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "5e"
+   ]
   },
   {
    "id": "dipoles-en-symboles",
    "titre": "Des objets aux symboles électriques",
    "matiere": "sciences",
    "classes": [
-    "5e"
+    "5e",
+    "6e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "dipôle",
@@ -9299,14 +10068,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "5e"
+   ]
   },
   {
    "id": "lumiere-et-ombre",
    "titre": "Comment se forme une ombre ?",
    "matiere": "sciences",
    "classes": [
-    "5e"
+    "5e",
+    "6e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "propagation rectiligne",
@@ -9354,14 +10129,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "5e"
+   ]
   },
   {
    "id": "sources-et-diffusion",
    "titre": "Voir un livre sous une lampe",
    "matiere": "sciences",
    "classes": [
-    "5e"
+    "5e",
+    "6e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "source primaire",
@@ -9401,14 +10182,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "5e"
+   ]
   },
   {
    "id": "corde-vibrante",
    "titre": "Comment une guitare produit-elle un son ?",
    "matiere": "sciences",
    "classes": [
-    "5e"
+    "5e",
+    "6e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "vibration",
@@ -9448,14 +10235,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "5e"
+   ]
   },
   {
    "id": "branchies-poisson",
    "titre": "Le trajet de l’eau chez le poisson",
    "matiere": "sciences",
    "classes": [
-    "5e"
+    "5e",
+    "6e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "respiration",
@@ -9495,14 +10288,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "5e"
+   ]
   },
   {
    "id": "respiration-insecte",
    "titre": "L’air dans le corps du criquet",
    "matiere": "sciences",
    "classes": [
-    "5e"
+    "5e",
+    "6e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "respiration",
@@ -9550,14 +10349,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "5e"
+   ]
   },
   {
    "id": "racine-absorption",
    "titre": "La zone absorbante d’une racine",
    "matiere": "sciences",
    "classes": [
-    "5e"
+    "5e",
+    "6e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "absorption",
@@ -9605,14 +10410,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "5e"
+   ]
   },
   {
    "id": "nutrition-feuille",
    "titre": "Les échanges à la surface d’une feuille",
    "matiere": "sciences",
    "classes": [
-    "5e"
+    "5e",
+    "6e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "stomate",
@@ -9660,14 +10471,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "5e"
+   ]
   },
   {
    "id": "interactions-du-verger",
    "titre": "Trois relations dans un verger",
    "matiere": "sciences",
    "classes": [
-    "5e"
+    "5e",
+    "6e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "pollinisation",
@@ -9707,14 +10524,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "5e"
+   ]
   },
   {
    "id": "falaise-marine",
    "titre": "Le recul d’une falaise",
    "matiere": "sciences",
    "classes": [
-    "5e"
+    "5e",
+    "6e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "érosion",
@@ -9754,14 +10577,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "5e"
+   ]
   },
   {
    "id": "depots-sedimentaires",
    "titre": "Du dépôt à la roche",
    "matiere": "sciences",
    "classes": [
-    "5e"
+    "5e",
+    "6e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "sédimentation",
@@ -9801,14 +10630,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "5e"
+   ]
   },
   {
    "id": "station-meteo",
    "titre": "Que mesure une station météo ?",
    "matiere": "sciences",
    "classes": [
-    "5e"
+    "5e",
+    "6e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "précipitations",
@@ -9856,14 +10691,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "5e"
+   ]
   },
   {
    "id": "climat-et-altitude",
    "titre": "La végétation selon l’altitude",
    "matiere": "sciences",
    "classes": [
-    "5e"
+    "5e",
+    "6e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "climat",
@@ -9911,14 +10752,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "5e"
+   ]
   },
   {
    "id": "muscle-en-effort",
    "titre": "Le muscle et son approvisionnement",
    "matiere": "sciences",
    "classes": [
-    "5e"
+    "5e",
+    "6e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "effort",
@@ -9966,14 +10813,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "5e"
+   ]
   },
   {
    "id": "arrosage-automatique",
    "titre": "Un pot qui s’arrose seul",
    "matiere": "sciences",
    "classes": [
-    "5e"
+    "5e",
+    "6e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "capteur",
@@ -10021,14 +10874,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "5e"
+   ]
   },
   {
    "id": "robot-suiveur",
    "titre": "Comment un robot suit-il une ligne ?",
    "matiere": "sciences",
    "classes": [
-    "5e"
+    "5e",
+    "6e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "capteur",
@@ -10095,14 +10954,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "5e"
+   ]
   },
   {
    "id": "altitudes-relatives",
    "titre": "Au-dessus et au-dessous de la mer",
    "matiere": "maths",
    "classes": [
-    "5e"
+    "5e",
+    "6e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "nombre relatif",
@@ -10142,14 +11007,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "5e"
+   ]
   },
   {
    "id": "repere-du-plan",
    "titre": "Se déplacer dans un repère",
    "matiere": "maths",
    "classes": [
-    "5e"
+    "5e",
+    "6e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "abscisse",
@@ -10197,14 +11068,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "5e"
+   ]
   },
   {
    "id": "fractions-equivalentes",
    "titre": "Des bandes de même longueur",
    "matiere": "maths",
    "classes": [
-    "5e"
+    "5e",
+    "6e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "fraction",
@@ -10244,14 +11121,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "5e"
+   ]
   },
   {
    "id": "recette-proportionnelle",
    "titre": "Retrouver le bon dosage",
    "matiere": "maths",
    "classes": [
-    "5e"
+    "5e",
+    "6e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "rapport",
@@ -10291,14 +11174,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "5e"
+   ]
   },
   {
    "id": "demi-tour-figure",
    "titre": "Un demi-tour autour d’un point",
    "matiere": "maths",
    "classes": [
-    "5e"
+    "5e",
+    "6e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "symétrie centrale",
@@ -10346,14 +11235,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "5e"
+   ]
   },
   {
    "id": "angles-du-triangle",
    "titre": "Les trois angles réunis",
    "matiere": "maths",
    "classes": [
-    "5e"
+    "5e",
+    "6e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "triangle",
@@ -10401,14 +11296,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "5e"
+   ]
   },
   {
    "id": "triangle-au-compas",
    "titre": "Construire un triangle avec trois longueurs",
    "matiere": "maths",
    "classes": [
-    "5e"
+    "5e",
+    "6e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "compas",
@@ -10456,14 +11357,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "5e"
+   ]
   },
   {
    "id": "diagonales-parallelogramme",
    "titre": "Les diagonales du parallélogramme",
    "matiere": "maths",
    "classes": [
-    "5e"
+    "5e",
+    "6e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "parallélogramme",
@@ -10517,14 +11424,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "5e"
+   ]
   },
   {
    "id": "patron-prisme",
    "titre": "Déplier un prisme droit",
    "matiere": "maths",
    "classes": [
-    "5e"
+    "5e",
+    "6e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "prisme droit",
@@ -10576,14 +11489,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "5e"
+   ]
   },
   {
    "id": "patron-cylindre",
    "titre": "Déplier un cylindre",
    "matiere": "maths",
    "classes": [
-    "5e"
+    "5e",
+    "6e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "cylindre",
@@ -10623,14 +11542,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "5e"
+   ]
   },
   {
    "id": "aire-triangle",
    "titre": "Quelle hauteur pour quelle base ?",
    "matiere": "maths",
    "classes": [
-    "5e"
+    "5e",
+    "6e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "aire",
@@ -10677,14 +11602,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "5e"
+   ]
   },
   {
    "id": "volume-par-couches",
    "titre": "Compter des cubes par couches",
    "matiere": "maths",
    "classes": [
-    "5e"
+    "5e",
+    "6e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "volume",
@@ -10775,14 +11706,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "5e"
+   ]
   },
   {
    "id": "secteurs-statistiques",
    "titre": "Lire une répartition circulaire",
    "matiere": "maths",
    "classes": [
-    "5e"
+    "5e",
+    "6e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "effectif",
@@ -10822,14 +11759,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "5e"
+   ]
   },
   {
    "id": "roue-aleatoire",
    "titre": "Des chances inégales sur une roue",
    "matiere": "maths",
    "classes": [
-    "5e"
+    "5e",
+    "6e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "probabilité",
@@ -10898,14 +11841,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "5e"
+   ]
   },
   {
    "id": "byzance-constantinople",
    "titre": "Constantinople entre deux mers",
    "matiere": "histoire",
    "classes": [
-    "5e"
+    "5e",
+    "6e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "Byzance",
@@ -10953,14 +11902,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "5e"
+   ]
   },
   {
    "id": "mosquee-medievale",
    "titre": "Une grande mosquée médiévale",
    "matiere": "histoire",
    "classes": [
-    "5e"
+    "5e",
+    "6e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "islam",
@@ -11008,14 +11963,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "5e"
+   ]
   },
   {
    "id": "chateau-medieval",
    "titre": "Les défenses du château fort",
    "matiere": "histoire",
    "classes": [
-    "5e"
+    "5e",
+    "6e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "féodalité",
@@ -11063,14 +12024,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "5e"
+   ]
   },
   {
    "id": "seigneurie-rurale",
    "titre": "Le travail dans la seigneurie",
    "matiere": "histoire",
    "classes": [
-    "5e"
+    "5e",
+    "6e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "seigneurie",
@@ -11118,14 +12085,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "5e"
+   ]
   },
   {
    "id": "ville-marchande",
    "titre": "La ville des marchands",
    "matiere": "histoire",
    "classes": [
-    "5e"
+    "5e",
+    "6e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "bourg",
@@ -11173,14 +12146,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "5e"
+   ]
   },
   {
    "id": "cathedrale-gothique",
    "titre": "Comment s’élève une cathédrale ?",
    "matiere": "histoire",
    "classes": [
-    "5e"
+    "5e",
+    "6e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "chrétienté",
@@ -11228,14 +12207,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "5e"
+   ]
   },
   {
    "id": "abbaye-medievale",
    "titre": "Une journée à l’abbaye",
    "matiere": "histoire",
    "classes": [
-    "5e"
+    "5e",
+    "6e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "monachisme",
@@ -11283,14 +12268,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "5e"
+   ]
   },
   {
    "id": "sacre-du-roi",
    "titre": "Les insignes du sacre royal",
    "matiere": "histoire",
    "classes": [
-    "5e"
+    "5e",
+    "6e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "monarchie",
@@ -11338,14 +12329,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "5e"
+   ]
   },
   {
    "id": "traversees-oceaniques",
    "titre": "Naviguer au temps des explorations",
    "matiere": "histoire",
    "classes": [
-    "5e"
+    "5e",
+    "6e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "exploration",
@@ -11392,14 +12389,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "5e"
+   ]
   },
   {
    "id": "perspective-renaissance",
    "titre": "La perspective à la Renaissance",
    "matiere": "histoire",
    "classes": [
-    "5e"
+    "5e",
+    "6e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "perspective",
@@ -11446,14 +12449,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "5e"
+   ]
   },
   {
    "id": "imprimerie-reforme",
    "titre": "Imprimer et diffuser les idées de la Réforme",
    "matiere": "histoire",
    "classes": [
-    "5e"
+    "5e",
+    "6e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "imprimerie",
@@ -11508,14 +12517,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "5e"
+   ]
   },
   {
    "id": "croissance-urbaine",
    "titre": "Une ville qui grandit",
    "matiere": "geographie",
    "classes": [
-    "5e"
+    "5e",
+    "6e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "population",
@@ -11581,14 +12596,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "5e"
+   ]
   },
   {
    "id": "acces-aux-services",
    "titre": "Les équipements du développement",
    "matiere": "geographie",
    "classes": [
-    "5e"
+    "5e",
+    "6e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "développement",
@@ -11635,14 +12656,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "5e"
+   ]
   },
   {
    "id": "partage-de-leau",
    "titre": "Qui utilise l’eau du réservoir ?",
    "matiere": "geographie",
    "classes": [
-    "5e"
+    "5e",
+    "6e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "ressource",
@@ -11690,14 +12717,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "5e"
+   ]
   },
   {
    "id": "parc-eolien-marin",
    "titre": "Transporter l’électricité depuis la mer",
    "matiere": "geographie",
    "classes": [
-    "5e"
+    "5e",
+    "6e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "énergie",
@@ -11764,14 +12797,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "5e"
+   ]
   },
   {
    "id": "agriculture-vivriere",
    "titre": "Du champ au marché local",
    "matiere": "geographie",
    "classes": [
-    "5e"
+    "5e",
+    "6e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "alimentation",
@@ -11818,14 +12857,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "5e"
+   ]
   },
   {
    "id": "recul-glaciaire",
    "titre": "Un glacier à deux dates",
    "matiere": "geographie",
    "classes": [
-    "5e"
+    "5e",
+    "6e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "climat",
@@ -11865,14 +12910,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "5e"
+   ]
   },
   {
    "id": "crue-et-adaptation",
    "titre": "Habiter une plaine inondable",
    "matiere": "geographie",
    "classes": [
-    "5e"
+    "5e",
+    "6e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "aléa",
@@ -11920,14 +12971,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "5e"
+   ]
   },
   {
    "id": "chaleur-en-ville",
    "titre": "Adapter la ville aux fortes chaleurs",
    "matiere": "geographie",
    "classes": [
-    "5e"
+    "5e",
+    "6e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "climat",
@@ -11967,14 +13024,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "5e"
+   ]
   },
   {
    "id": "protection-du-littoral",
    "titre": "Face au recul du trait de côte",
    "matiere": "geographie",
    "classes": [
-    "5e"
+    "5e",
+    "6e",
+    "4e",
+    "3e"
    ],
    "mots": [
     "érosion",
@@ -12029,14 +13092,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "5e"
+   ]
   },
   {
    "id": "modeles-moleculaires",
    "titre": "Reconnaître trois molécules",
    "matiere": "sciences",
    "classes": [
-    "4e"
+    "4e",
+    "6e",
+    "5e",
+    "3e"
    ],
    "mots": [
     "atome",
@@ -12076,14 +13145,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "4e"
+   ]
   },
   {
    "id": "combustion-methane",
    "titre": "Que deviennent les atomes lors de la combustion du méthane ?",
    "matiere": "sciences",
    "classes": [
-    "4e"
+    "4e",
+    "6e",
+    "5e",
+    "3e"
    ],
    "mots": [
     "combustion",
@@ -12146,14 +13221,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "4e"
+   ]
   },
   {
    "id": "fer-et-soufre",
    "titre": "Du mélange au sulfure de fer",
    "matiere": "sciences",
    "classes": [
-    "4e"
+    "4e",
+    "6e",
+    "5e",
+    "3e"
    ],
    "mots": [
     "mélange",
@@ -12209,14 +13290,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "4e"
+   ]
   },
   {
    "id": "masse-volumique-cubes",
    "titre": "Masse volumique : bois ou métal ?",
    "matiere": "sciences",
    "classes": [
-    "4e"
+    "4e",
+    "6e",
+    "5e",
+    "3e"
    ],
    "mots": [
     "masse volumique",
@@ -12263,14 +13350,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "4e"
+   ]
   },
   {
    "id": "multimetres-lampe",
    "titre": "Mesurer aux bornes et dans la boucle",
    "matiere": "sciences",
    "classes": [
-    "4e"
+    "4e",
+    "6e",
+    "5e",
+    "3e"
    ],
    "mots": [
     "multimètre",
@@ -12318,14 +13411,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "4e"
+   ]
   },
   {
    "id": "noeuds-intensites",
    "titre": "Comment le courant se partage-t-il ?",
    "matiere": "sciences",
    "classes": [
-    "4e"
+    "4e",
+    "6e",
+    "5e",
+    "3e"
    ],
    "mots": [
     "intensité",
@@ -12401,14 +13500,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "4e"
+   ]
   },
   {
    "id": "tensions-en-serie",
    "titre": "Quelles tensions additionner ?",
    "matiere": "sciences",
    "classes": [
-    "4e"
+    "4e",
+    "6e",
+    "5e",
+    "3e"
    ],
    "mots": [
     "tension",
@@ -12484,14 +13589,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "4e"
+   ]
   },
   {
    "id": "eclair-tonnerre",
    "titre": "Pourquoi voit-on l’éclair avant le tonnerre ?",
    "matiere": "sciences",
    "classes": [
-    "4e"
+    "4e",
+    "6e",
+    "5e",
+    "3e"
    ],
    "mots": [
     "lumière",
@@ -12546,14 +13657,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "4e"
+   ]
   },
   {
    "id": "synthese-additive",
    "titre": "Superposer trois faisceaux colorés",
    "matiere": "sciences",
    "classes": [
-    "4e"
+    "4e",
+    "6e",
+    "5e",
+    "3e"
    ],
    "mots": [
     "couleur",
@@ -12601,14 +13718,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "4e"
+   ]
   },
   {
    "id": "lentille-divergente",
    "titre": "Un faisceau qui s’élargit",
    "matiere": "sciences",
    "classes": [
-    "4e"
+    "4e",
+    "6e",
+    "5e",
+    "3e"
    ],
    "mots": [
     "lentille divergente",
@@ -12669,14 +13792,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "4e"
+   ]
   },
   {
    "id": "hauteur-et-audition",
    "titre": "Du grave à l’aigu sur un clavier",
    "matiere": "sciences",
    "classes": [
-    "4e"
+    "4e",
+    "6e",
+    "5e",
+    "3e"
    ],
    "mots": [
     "fréquence",
@@ -12716,14 +13845,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "4e"
+   ]
   },
   {
    "id": "mouvement-train",
    "titre": "Immobile pour qui ?",
    "matiere": "sciences",
    "classes": [
-    "4e"
+    "4e",
+    "6e",
+    "5e",
+    "3e"
    ],
    "mots": [
     "mouvement",
@@ -12784,14 +13919,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "4e"
+   ]
   },
   {
    "id": "appareil-reproducteur-feminin",
    "titre": "Le trajet de l’ovule",
    "matiere": "sciences",
    "classes": [
-    "4e"
+    "4e",
+    "6e",
+    "5e",
+    "3e"
    ],
    "mots": [
     "puberté",
@@ -12861,14 +14002,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "4e"
+   ]
   },
   {
    "id": "appareil-reproducteur-masculin",
    "titre": "Le trajet des spermatozoïdes",
    "matiere": "sciences",
    "classes": [
-    "4e"
+    "4e",
+    "6e",
+    "5e",
+    "3e"
    ],
    "mots": [
     "puberté",
@@ -12924,14 +14071,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "4e"
+   ]
   },
   {
    "id": "cycle-ovarien",
    "titre": "De la puberté aux cycles ovariens",
    "matiere": "sciences",
    "classes": [
-    "4e"
+    "4e",
+    "6e",
+    "5e",
+    "3e"
    ],
    "mots": [
     "puberté",
@@ -12971,14 +14124,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "4e"
+   ]
   },
   {
    "id": "fecondation-nidation",
    "titre": "De la fécondation à la nidation",
    "matiere": "sciences",
    "classes": [
-    "4e"
+    "4e",
+    "6e",
+    "5e",
+    "3e"
    ],
    "mots": [
     "gamètes",
@@ -13027,14 +14186,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "4e"
+   ]
   },
   {
    "id": "arc-reflexe",
    "titre": "Le réflexe du genou",
    "matiere": "sciences",
    "classes": [
-    "4e"
+    "4e",
+    "6e",
+    "5e",
+    "3e"
    ],
    "mots": [
     "réflexe",
@@ -13091,14 +14256,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "4e"
+   ]
   },
   {
    "id": "centres-cerebraux",
    "titre": "Voir puis saisir un objet",
    "matiere": "sciences",
    "classes": [
-    "4e"
+    "4e",
+    "6e",
+    "5e",
+    "3e"
    ],
    "mots": [
     "cerveau",
@@ -13138,14 +14309,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "4e"
+   ]
   },
   {
    "id": "structure-neurone",
    "titre": "Comment un neurone est-il organisé ?",
    "matiere": "sciences",
    "classes": [
-    "4e"
+    "4e",
+    "6e",
+    "5e",
+    "3e"
    ],
    "mots": [
     "neurone",
@@ -13207,14 +14384,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "4e"
+   ]
   },
   {
    "id": "villosite-intestinale",
    "titre": "Le passage des nutriments dans le sang",
    "matiere": "sciences",
    "classes": [
-    "4e"
+    "4e",
+    "6e",
+    "5e",
+    "3e"
    ],
    "mots": [
     "digestion",
@@ -13268,14 +14451,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "4e"
+   ]
   },
   {
    "id": "microbiote-colon",
    "titre": "Les habitants microscopiques du côlon",
    "matiere": "sciences",
    "classes": [
-    "4e"
+    "4e",
+    "6e",
+    "5e",
+    "3e"
    ],
    "mots": [
     "microbiote",
@@ -13327,14 +14516,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "4e"
+   ]
   },
   {
    "id": "foyer-sismique",
    "titre": "Où commence un séisme ?",
    "matiere": "sciences",
    "classes": [
-    "4e"
+    "4e",
+    "6e",
+    "5e",
+    "3e"
    ],
    "mots": [
     "faille",
@@ -13390,14 +14585,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "4e"
+   ]
   },
   {
    "id": "plaques-coulissantes",
    "titre": "Deux plaques qui coulissent",
    "matiere": "sciences",
    "classes": [
-    "4e"
+    "4e",
+    "6e",
+    "5e",
+    "3e"
    ],
    "mots": [
     "tectonique",
@@ -13464,7 +14665,10 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "4e"
+   ]
   },
   {
    "id": "caryotype-humain",
@@ -13472,7 +14676,9 @@
    "matiere": "sciences",
    "classes": [
     "4e",
-    "3e"
+    "3e",
+    "6e",
+    "5e"
    ],
    "mots": [
     "génétique",
@@ -13552,14 +14758,21 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "4e",
+    "3e"
+   ]
   },
   {
    "id": "corridor-faune",
    "titre": "Rétablir un passage entre deux forêts",
    "matiere": "sciences",
    "classes": [
-    "4e"
+    "4e",
+    "6e",
+    "5e",
+    "3e"
    ],
    "mots": [
     "écosystème",
@@ -13620,14 +14833,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "4e"
+   ]
   },
   {
    "id": "porte-automatique",
    "titre": "Comment la porte détecte-t-elle une arrivée ?",
    "matiere": "sciences",
    "classes": [
-    "4e"
+    "4e",
+    "6e",
+    "5e",
+    "3e"
    ],
    "mots": [
     "capteur",
@@ -13682,14 +14901,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "4e"
+   ]
   },
   {
    "id": "engrenages-reducteur",
    "titre": "Faire tourner une roue plus lentement",
    "matiere": "sciences",
    "classes": [
-    "4e"
+    "4e",
+    "6e",
+    "5e",
+    "3e"
    ],
    "mots": [
     "engrenage",
@@ -13743,14 +14968,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "4e"
+   ]
   },
   {
    "id": "bielle-manivelle",
    "titre": "Transformer une rotation en va-et-vient",
    "matiere": "sciences",
    "classes": [
-    "4e"
+    "4e",
+    "6e",
+    "5e",
+    "3e"
    ],
    "mots": [
     "mouvement",
@@ -13805,14 +15036,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "4e"
+   ]
   },
   {
    "id": "doublements-successifs",
    "titre": "Les puissances de deux par pliage",
    "matiere": "maths",
    "classes": [
-    "4e"
+    "4e",
+    "6e",
+    "5e",
+    "3e"
    ],
    "mots": [
     "puissance",
@@ -13852,14 +15089,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "4e"
+   ]
   },
   {
    "id": "carres-pythagore",
    "titre": "Les trois carrés de Pythagore",
    "matiere": "maths",
    "classes": [
-    "4e"
+    "4e",
+    "6e",
+    "5e",
+    "3e"
    ],
    "mots": [
     "Pythagore",
@@ -13899,14 +15142,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "4e"
+   ]
   },
   {
    "id": "triangles-semblables",
    "titre": "Quelle figure a la même forme ?",
    "matiere": "maths",
    "classes": [
-    "4e"
+    "4e",
+    "6e",
+    "5e",
+    "3e"
    ],
    "mots": [
     "similitude",
@@ -13946,7 +15195,10 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "4e"
+   ]
   },
   {
    "id": "cosinus-sur-cercle",
@@ -13954,7 +15206,9 @@
    "matiere": "maths",
    "classes": [
     "4e",
-    "3e"
+    "3e",
+    "6e",
+    "5e"
    ],
    "mots": [
     "cosinus",
@@ -13994,14 +15248,21 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "4e",
+    "3e"
+   ]
   },
   {
    "id": "graphes-proportionnels",
    "titre": "Quel graphique traduit une proportionnalité ?",
    "matiere": "maths",
    "classes": [
-    "4e"
+    "4e",
+    "6e",
+    "5e",
+    "3e"
    ],
    "mots": [
     "proportionnalité",
@@ -14041,14 +15302,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "4e"
+   ]
   },
   {
    "id": "distributivite-aires",
    "titre": "Découper pour développer un produit",
    "matiere": "maths",
    "classes": [
-    "4e"
+    "4e",
+    "6e",
+    "5e",
+    "3e"
    ],
    "mots": [
     "distributivité",
@@ -14088,14 +15355,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "4e"
+   ]
   },
   {
    "id": "hauteur-pyramide",
    "titre": "La hauteur d’une pyramide",
    "matiere": "maths",
    "classes": [
-    "4e"
+    "4e",
+    "6e",
+    "5e",
+    "3e"
    ],
    "mots": [
     "pyramide",
@@ -14160,14 +15433,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "4e"
+   ]
   },
   {
    "id": "cone-revolution",
    "titre": "Du triangle au cône par rotation",
    "matiere": "maths",
    "classes": [
-    "4e"
+    "4e",
+    "6e",
+    "5e",
+    "3e"
    ],
    "mots": [
     "rotation",
@@ -14228,7 +15507,10 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "4e"
+   ]
   },
   {
    "id": "coupes-du-cube",
@@ -14236,7 +15518,9 @@
    "matiere": "maths",
    "classes": [
     "4e",
-    "3e"
+    "3e",
+    "6e",
+    "5e"
    ],
    "mots": [
     "section",
@@ -14276,14 +15560,21 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "4e",
+    "3e"
+   ]
   },
   {
    "id": "mediane-impair",
    "titre": "La valeur du milieu",
    "matiere": "maths",
    "classes": [
-    "4e"
+    "4e",
+    "6e",
+    "5e",
+    "3e"
    ],
    "mots": [
     "médiane",
@@ -14323,14 +15614,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "4e"
+   ]
   },
   {
    "id": "deux-lancers-piece",
    "titre": "Deux lancers de pièce",
    "matiere": "maths",
    "classes": [
-    "4e"
+    "4e",
+    "6e",
+    "5e",
+    "3e"
    ],
    "mots": [
     "probabilité",
@@ -14406,14 +15703,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "4e"
+   ]
   },
   {
    "id": "salon-lumieres",
    "titre": "Où circulent les idées des Lumières ?",
    "matiere": "histoire",
    "classes": [
-    "4e"
+    "4e",
+    "6e",
+    "5e",
+    "3e"
    ],
    "mots": [
     "Lumières",
@@ -14497,14 +15800,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "4e"
+   ]
   },
   {
    "id": "comptoir-commercial",
    "titre": "Un comptoir européen en Asie au XVIIIe siècle",
    "matiere": "histoire",
    "classes": [
-    "4e"
+    "4e",
+    "6e",
+    "5e",
+    "3e"
    ],
    "mots": [
     "expansion",
@@ -14566,14 +15875,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "4e"
+   ]
   },
   {
    "id": "traite-atlantique",
    "titre": "Les routes de la traite atlantique",
    "matiere": "histoire",
    "classes": [
-    "4e"
+    "4e",
+    "6e",
+    "5e",
+    "3e"
    ],
    "mots": [
     "traite",
@@ -14613,14 +15928,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "4e"
+   ]
   },
   {
    "id": "plantation-sucriere",
    "titre": "Produire du sucre dans les Antilles esclavagistes",
    "matiere": "histoire",
    "classes": [
-    "4e"
+    "4e",
+    "6e",
+    "5e",
+    "3e"
    ],
    "mots": [
     "plantation",
@@ -14675,14 +15996,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "4e"
+   ]
   },
   {
    "id": "etats-generaux",
    "titre": "Les trois ordres réunis en 1789",
    "matiere": "histoire",
    "classes": [
-    "4e"
+    "4e",
+    "6e",
+    "5e",
+    "3e"
    ],
    "mots": [
     "Révolution",
@@ -14723,14 +16050,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "4e"
+   ]
   },
   {
    "id": "symboles-revolution",
    "titre": "Reconnaître les symboles révolutionnaires",
    "matiere": "histoire",
    "classes": [
-    "4e"
+    "4e",
+    "6e",
+    "5e",
+    "3e"
    ],
    "mots": [
     "Révolution",
@@ -14777,14 +16110,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "4e"
+   ]
   },
   {
    "id": "lycee-imperial",
    "titre": "Un lycée sous le Premier Empire",
    "matiere": "histoire",
    "classes": [
-    "4e"
+    "4e",
+    "6e",
+    "5e",
+    "3e"
    ],
    "mots": [
     "Empire",
@@ -14838,14 +16177,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "4e"
+   ]
   },
   {
    "id": "filature-industrielle",
    "titre": "Dans une filature du XIXe siècle",
    "matiere": "histoire",
    "classes": [
-    "4e"
+    "4e",
+    "6e",
+    "5e",
+    "3e"
    ],
    "mots": [
     "industrialisation",
@@ -14926,14 +16271,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "4e"
+   ]
   },
   {
    "id": "gare-industrielle",
    "titre": "Le chemin de fer transforme les villes",
    "matiere": "histoire",
    "classes": [
-    "4e"
+    "4e",
+    "6e",
+    "5e",
+    "3e"
    ],
    "mots": [
     "chemin de fer",
@@ -14995,14 +16346,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "4e"
+   ]
   },
   {
    "id": "conquete-algerie",
    "titre": "La colonisation transforme les campagnes algériennes",
    "matiere": "histoire",
    "classes": [
-    "4e"
+    "4e",
+    "6e",
+    "5e",
+    "3e"
    ],
    "mots": [
     "conquête",
@@ -15071,14 +16428,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "4e"
+   ]
   },
   {
    "id": "ecole-republique",
    "titre": "Une classe sous la Troisième République",
    "matiere": "histoire",
    "classes": [
-    "4e"
+    "4e",
+    "6e",
+    "5e",
+    "3e"
    ],
    "mots": [
     "République",
@@ -15138,14 +16501,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "4e"
+   ]
   },
   {
    "id": "suffrage-masculin",
    "titre": "Qui peut voter en France en 1848 ?",
    "matiere": "histoire",
    "classes": [
-    "4e"
+    "4e",
+    "6e",
+    "5e",
+    "3e"
    ],
    "mots": [
     "suffrage",
@@ -15206,14 +16575,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "4e"
+   ]
   },
   {
    "id": "conurbation",
    "titre": "Quand plusieurs villes se rejoignent",
    "matiere": "geographie",
    "classes": [
-    "4e"
+    "4e",
+    "6e",
+    "5e",
+    "3e"
    ],
    "mots": [
     "mégapole",
@@ -15265,14 +16640,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "4e"
+   ]
   },
   {
    "id": "metropole-contrastes",
    "titre": "Des quartiers inégalement desservis",
    "matiere": "geographie",
    "classes": [
-    "4e"
+    "4e",
+    "6e",
+    "5e",
+    "3e"
    ],
    "mots": [
     "métropole",
@@ -15338,14 +16719,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "4e"
+   ]
   },
   {
    "id": "reconversion-urbaine",
    "titre": "Une friche devient un quartier habité",
    "matiere": "geographie",
    "classes": [
-    "4e"
+    "4e",
+    "6e",
+    "5e",
+    "3e"
    ],
    "mots": [
     "urbanisation",
@@ -15404,14 +16791,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "4e"
+   ]
   },
   {
    "id": "migration-frontiere",
    "titre": "Une migration entre deux pays",
    "matiere": "geographie",
    "classes": [
-    "4e"
+    "4e",
+    "6e",
+    "5e",
+    "3e"
    ],
    "mots": [
     "migration",
@@ -15459,14 +16852,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "4e"
+   ]
   },
   {
    "id": "tourisme-international",
    "titre": "Un séjour touristique à l’étranger",
    "matiere": "geographie",
    "classes": [
-    "4e"
+    "4e",
+    "6e",
+    "5e",
+    "3e"
    ],
    "mots": [
     "mobilité",
@@ -15520,14 +16919,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "4e"
+   ]
   },
   {
    "id": "canal-panama",
    "titre": "Franchir un isthme par un canal",
    "matiere": "geographie",
    "classes": [
-    "4e"
+    "4e",
+    "6e",
+    "5e",
+    "3e"
    ],
    "mots": [
     "mondialisation",
@@ -15602,14 +17007,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "4e"
+   ]
   },
   {
    "id": "hinterland-portuaire",
    "titre": "Du terminal à l’intérieur des terres",
    "matiere": "geographie",
    "classes": [
-    "4e"
+    "4e",
+    "6e",
+    "5e",
+    "3e"
    ],
    "mots": [
     "port",
@@ -15678,14 +17089,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "4e"
+   ]
   },
   {
    "id": "chaine-mondiale-textile",
    "titre": "Le voyage mondial d’un vêtement",
    "matiere": "geographie",
    "classes": [
-    "4e"
+    "4e",
+    "6e",
+    "5e",
+    "3e"
    ],
    "mots": [
     "production",
@@ -15752,14 +17169,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "4e"
+   ]
   },
   {
    "id": "reseau-numerique-mondial",
    "titre": "Comment les données traversent-elles les océans ?",
    "matiere": "geographie",
    "classes": [
-    "4e"
+    "4e",
+    "6e",
+    "5e",
+    "3e"
    ],
    "mots": [
     "réseau",
@@ -15816,14 +17239,20 @@
     "licence": "CC0",
     "auteur": "SoccaQuiz",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "4e"
+   ]
   },
   {
    "id": "structure-atome",
    "titre": "À l’intérieur d’un atome",
    "matiere": "sciences",
    "classes": [
-    "3e"
+    "3e",
+    "6e",
+    "5e",
+    "4e"
    ],
    "mots": [
     "atome",
@@ -15884,14 +17313,20 @@
     "licence": "CC BY-NC 4.0",
     "auteur": "SoccaQuiz (leian)",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "3e"
+   ]
   },
   {
    "id": "ions-comparaison",
    "titre": "Un même élément sous trois formes",
    "matiere": "sciences",
    "classes": [
-    "3e"
+    "3e",
+    "6e",
+    "5e",
+    "4e"
    ],
    "mots": [
     "ion",
@@ -15950,14 +17385,20 @@
     "licence": "CC BY-NC 4.0",
     "auteur": "SoccaQuiz (leian)",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "3e"
+   ]
   },
   {
    "id": "ph-indicateur",
    "titre": "Trois solutions et un indicateur universel",
    "matiere": "sciences",
    "classes": [
-    "3e"
+    "3e",
+    "6e",
+    "5e",
+    "4e"
    ],
    "mots": [
     "pH",
@@ -16018,14 +17459,20 @@
     "licence": "CC BY-NC 4.0",
     "auteur": "SoccaQuiz (leian)",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "3e"
+   ]
   },
   {
    "id": "dilution-acide",
    "titre": "Diluer une solution acide",
    "matiere": "sciences",
    "classes": [
-    "3e"
+    "3e",
+    "6e",
+    "5e",
+    "4e"
    ],
    "mots": [
     "dilution",
@@ -16086,14 +17533,20 @@
     "licence": "CC BY-NC 4.0",
     "auteur": "SoccaQuiz (leian)",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "3e"
+   ]
   },
   {
    "id": "univers-emboite",
    "titre": "De la Terre à la Voie lactée",
    "matiere": "sciences",
    "classes": [
-    "3e"
+    "3e",
+    "6e",
+    "5e",
+    "4e"
    ],
    "mots": [
     "Univers",
@@ -16133,14 +17586,20 @@
     "licence": "CC BY-NC 4.0",
     "auteur": "SoccaQuiz (leian)",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "3e"
+   ]
   },
   {
    "id": "poids-lune",
    "titre": "Le même objet sur Terre et sur la Lune",
    "matiere": "sciences",
    "classes": [
-    "3e"
+    "3e",
+    "6e",
+    "5e",
+    "4e"
    ],
    "mots": [
     "masse",
@@ -16201,14 +17660,20 @@
     "licence": "CC BY-NC 4.0",
     "auteur": "SoccaQuiz (leian)",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "3e"
+   ]
   },
   {
    "id": "energie-skateur",
    "titre": "Énergie sur une rampe en U",
    "matiere": "sciences",
    "classes": [
-    "3e"
+    "3e",
+    "6e",
+    "5e",
+    "4e"
    ],
    "mots": [
     "énergie",
@@ -16248,14 +17713,20 @@
     "licence": "CC BY-NC 4.0",
     "auteur": "SoccaQuiz (leian)",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "3e"
+   ]
   },
   {
    "id": "centrale-hydraulique",
    "titre": "De la retenue au réseau électrique",
    "matiere": "sciences",
    "classes": [
-    "3e"
+    "3e",
+    "6e",
+    "5e",
+    "4e"
    ],
    "mots": [
     "hydraulique",
@@ -16322,14 +17793,20 @@
     "licence": "CC BY-NC 4.0",
     "auteur": "SoccaQuiz (leian)",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "3e"
+   ]
   },
   {
    "id": "barrieres-organisme",
    "titre": "Les premières défenses du corps",
    "matiere": "sciences",
    "classes": [
-    "3e"
+    "3e",
+    "6e",
+    "5e",
+    "4e"
    ],
    "mots": [
     "immunité",
@@ -16405,14 +17882,20 @@
     "licence": "CC BY-NC 4.0",
     "auteur": "SoccaQuiz (leian)",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "3e"
+   ]
   },
   {
    "id": "phagocytose",
    "titre": "Une cellule capture une bactérie",
    "matiere": "sciences",
    "classes": [
-    "3e"
+    "3e",
+    "6e",
+    "5e",
+    "4e"
    ],
    "mots": [
     "immunité",
@@ -16473,14 +17956,20 @@
     "licence": "CC BY-NC 4.0",
     "auteur": "SoccaQuiz (leian)",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "3e"
+   ]
   },
   {
    "id": "anticorps-specifiques",
    "titre": "Quel anticorps se fixe à cet antigène ?",
    "matiere": "sciences",
    "classes": [
-    "3e"
+    "3e",
+    "6e",
+    "5e",
+    "4e"
    ],
    "mots": [
     "anticorps",
@@ -16551,14 +18040,20 @@
     "licence": "CC BY-NC 4.0",
     "auteur": "SoccaQuiz (leian)",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "3e"
+   ]
   },
   {
    "id": "memoire-immunitaire",
    "titre": "Deux rencontres avec le même antigène",
    "matiere": "sciences",
    "classes": [
-    "3e"
+    "3e",
+    "6e",
+    "5e",
+    "4e"
    ],
    "mots": [
     "immunité",
@@ -16598,14 +18093,20 @@
     "licence": "CC BY-NC 4.0",
     "auteur": "SoccaQuiz (leian)",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "3e"
+   ]
   },
   {
    "id": "alleles-paire",
    "titre": "Deux versions d’un même gène",
    "matiere": "sciences",
    "classes": [
-    "3e"
+    "3e",
+    "6e",
+    "5e",
+    "4e"
    ],
    "mots": [
     "chromosome",
@@ -16681,14 +18182,20 @@
     "licence": "CC BY-NC 4.0",
     "auteur": "SoccaQuiz (leian)",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "3e"
+   ]
   },
   {
    "id": "gametes-diversite",
    "titre": "Répartition de deux paires de chromosomes",
    "matiere": "sciences",
    "classes": [
-    "3e"
+    "3e",
+    "6e",
+    "5e",
+    "4e"
    ],
    "mots": [
     "méiose",
@@ -16740,14 +18247,20 @@
     "licence": "CC BY-NC 4.0",
     "auteur": "SoccaQuiz (leian)",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "3e"
+   ]
   },
   {
    "id": "selection-milieu",
    "titre": "Camouflage et sélection naturelle",
    "matiere": "sciences",
    "classes": [
-    "3e"
+    "3e",
+    "6e",
+    "5e",
+    "4e"
    ],
    "mots": [
     "variation",
@@ -16861,14 +18374,20 @@
     "licence": "CC BY-NC 4.0",
     "auteur": "SoccaQuiz (leian)",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "3e"
+   ]
   },
   {
    "id": "crise-biologique",
    "titre": "Une rupture dans les archives fossiles",
    "matiere": "sciences",
    "classes": [
-    "3e"
+    "3e",
+    "6e",
+    "5e",
+    "4e"
    ],
    "mots": [
     "fossile",
@@ -17004,14 +18523,20 @@
     "licence": "CC BY-NC 4.0",
     "auteur": "SoccaQuiz (leian)",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "3e"
+   ]
   },
   {
    "id": "reseau-local",
    "titre": "Un collège connecté à Internet",
    "matiere": "sciences",
    "classes": [
-    "3e"
+    "3e",
+    "6e",
+    "5e",
+    "4e"
    ],
    "mots": [
     "réseau",
@@ -17071,14 +18596,20 @@
     "licence": "CC BY-NC 4.0",
     "auteur": "SoccaQuiz (leian)",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "3e"
+   ]
   },
   {
    "id": "impression-additive",
    "titre": "Comment une imprimante 3D dépose la matière",
    "matiere": "sciences",
    "classes": [
-    "3e"
+    "3e",
+    "6e",
+    "5e",
+    "4e"
    ],
    "mots": [
     "fabrication",
@@ -17138,14 +18669,20 @@
     "licence": "CC BY-NC 4.0",
     "auteur": "SoccaQuiz (leian)",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "3e"
+   ]
   },
   {
    "id": "reparabilite-telephone",
    "titre": "Remplacer une pièce de téléphone",
    "matiere": "sciences",
    "classes": [
-    "3e"
+    "3e",
+    "6e",
+    "5e",
+    "4e"
    ],
    "mots": [
     "réparation",
@@ -17197,14 +18734,20 @@
     "licence": "CC BY-NC 4.0",
     "auteur": "SoccaQuiz (leian)",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "3e"
+   ]
   },
   {
    "id": "serre-regulee",
    "titre": "Réguler la température d’une serre",
    "matiere": "sciences",
    "classes": [
-    "3e"
+    "3e",
+    "6e",
+    "5e",
+    "4e"
    ],
    "mots": [
     "capteur",
@@ -17244,14 +18787,20 @@
     "licence": "CC BY-NC 4.0",
     "auteur": "SoccaQuiz (leian)",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "3e"
+   ]
   },
   {
    "id": "thales-ombres",
    "titre": "Mesurer un arbre grâce aux ombres",
    "matiere": "maths",
    "classes": [
-    "3e"
+    "3e",
+    "6e",
+    "5e",
+    "4e"
    ],
    "mots": [
     "Thalès",
@@ -17303,14 +18852,20 @@
     "licence": "CC BY-NC 4.0",
     "auteur": "SoccaQuiz (leian)",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "3e"
+   ]
   },
   {
    "id": "thales-papillon",
    "titre": "Deux triangles de part et d’autre du sommet",
    "matiere": "maths",
    "classes": [
-    "3e"
+    "3e",
+    "6e",
+    "5e",
+    "4e"
    ],
    "mots": [
     "Thalès",
@@ -17374,14 +18929,20 @@
     "licence": "CC BY-NC 4.0",
     "auteur": "SoccaQuiz (leian)",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "3e"
+   ]
   },
   {
    "id": "rotation-motif",
    "titre": "Un quart de tour autour d’un point",
    "matiere": "maths",
    "classes": [
-    "3e"
+    "3e",
+    "6e",
+    "5e",
+    "4e"
    ],
    "mots": [
     "rotation",
@@ -17429,14 +18990,20 @@
     "licence": "CC BY-NC 4.0",
     "auteur": "SoccaQuiz (leian)",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "3e"
+   ]
   },
   {
    "id": "homothetie-centre",
    "titre": "Agrandir depuis un centre",
    "matiere": "maths",
    "classes": [
-    "3e"
+    "3e",
+    "6e",
+    "5e",
+    "4e"
    ],
    "mots": [
     "homothétie",
@@ -17488,14 +19055,20 @@
     "licence": "CC BY-NC 4.0",
     "auteur": "SoccaQuiz (leian)",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "3e"
+   ]
   },
   {
    "id": "trigonometrie-echelle",
    "titre": "Une échelle contre un mur",
    "matiere": "maths",
    "classes": [
-    "3e"
+    "3e",
+    "6e",
+    "5e",
+    "4e"
    ],
    "mots": [
     "sinus",
@@ -17571,14 +19144,20 @@
     "licence": "CC BY-NC 4.0",
     "auteur": "SoccaQuiz (leian)",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "3e"
+   ]
   },
   {
    "id": "lecture-fonction",
    "titre": "Une image et deux antécédents",
    "matiere": "maths",
    "classes": [
-    "3e"
+    "3e",
+    "6e",
+    "5e",
+    "4e"
    ],
    "mots": [
     "fonction",
@@ -17618,14 +19197,20 @@
     "licence": "CC BY-NC 4.0",
     "auteur": "SoccaQuiz (leian)",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "3e"
+   ]
   },
   {
    "id": "identite-remarquable",
    "titre": "Découper le carré d’une somme",
    "matiere": "maths",
    "classes": [
-    "3e"
+    "3e",
+    "6e",
+    "5e",
+    "4e"
    ],
    "mots": [
     "développement",
@@ -17672,14 +19257,20 @@
     "licence": "CC BY-NC 4.0",
     "auteur": "SoccaQuiz (leian)",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "3e"
+   ]
   },
   {
    "id": "boule-section",
    "titre": "Couper une boule à différentes hauteurs",
    "matiere": "maths",
    "classes": [
-    "3e"
+    "3e",
+    "6e",
+    "5e",
+    "4e"
    ],
    "mots": [
     "boule",
@@ -17738,14 +19329,20 @@
     "licence": "CC BY-NC 4.0",
     "auteur": "SoccaQuiz (leian)",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "3e"
+   ]
   },
   {
    "id": "front-1916",
    "titre": "La vie quotidienne au front en 1916",
    "matiere": "histoire",
    "classes": [
-    "3e"
+    "3e",
+    "6e",
+    "5e",
+    "4e"
    ],
    "mots": [
     "guerre",
@@ -17785,14 +19382,20 @@
     "licence": "CC BY-NC 4.0",
     "auteur": "SoccaQuiz (leian)",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "3e"
+   ]
   },
   {
    "id": "mobilisation-arriere",
    "titre": "La population civile mobilisée pendant la Grande Guerre",
    "matiere": "histoire",
    "classes": [
-    "3e"
+    "3e",
+    "6e",
+    "5e",
+    "4e"
    ],
    "mots": [
     "mobilisation",
@@ -17832,14 +19435,20 @@
     "licence": "CC BY-NC 4.0",
     "auteur": "SoccaQuiz (leian)",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "3e"
+   ]
   },
   {
    "id": "exode-1940",
    "titre": "Sur les routes de l’exode en juin 1940",
    "matiere": "histoire",
    "classes": [
-    "3e"
+    "3e",
+    "6e",
+    "5e",
+    "4e"
    ],
    "mots": [
     "exode",
@@ -17879,14 +19488,20 @@
     "licence": "CC BY-NC 4.0",
     "auteur": "SoccaQuiz (leian)",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "3e"
+   ]
   },
   {
    "id": "presse-clandestine",
    "titre": "Diffuser un journal clandestin sous l’Occupation",
    "matiere": "histoire",
    "classes": [
-    "3e"
+    "3e",
+    "6e",
+    "5e",
+    "4e"
    ],
    "mots": [
     "Résistance",
@@ -17926,14 +19541,20 @@
     "licence": "CC BY-NC 4.0",
     "auteur": "SoccaQuiz (leian)",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "3e"
+   ]
   },
   {
    "id": "berlin-divisee",
    "titre": "Une rue coupée par le mur de Berlin",
    "matiere": "histoire",
    "classes": [
-    "3e"
+    "3e",
+    "6e",
+    "5e",
+    "4e"
    ],
    "mots": [
     "Berlin",
@@ -17985,14 +19606,20 @@
     "licence": "CC BY-NC 4.0",
     "auteur": "SoccaQuiz (leian)",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "3e"
+   ]
   },
   {
    "id": "societe-consommation",
    "titre": "Le foyer français des années 1960",
    "matiere": "histoire",
    "classes": [
-    "3e"
+    "3e",
+    "6e",
+    "5e",
+    "4e"
    ],
    "mots": [
     "consommation",
@@ -18032,14 +19659,20 @@
     "licence": "CC BY-NC 4.0",
     "auteur": "SoccaQuiz (leian)",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "3e"
+   ]
   },
   {
    "id": "aire-attraction",
    "titre": "Habiter et travailler autour d’un pôle urbain",
    "matiere": "geographie",
    "classes": [
-    "3e"
+    "3e",
+    "6e",
+    "5e",
+    "4e"
    ],
    "mots": [
     "pôle",
@@ -18086,14 +19719,20 @@
     "licence": "CC BY-NC 4.0",
     "auteur": "SoccaQuiz (leian)",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "3e"
+   ]
   },
   {
    "id": "faible-densite",
    "titre": "L’accès aux services dans un espace peu dense",
    "matiere": "geographie",
    "classes": [
-    "3e"
+    "3e",
+    "6e",
+    "5e",
+    "4e"
    ],
    "mots": [
     "ruralité",
@@ -18140,14 +19779,20 @@
     "licence": "CC BY-NC 4.0",
     "auteur": "SoccaQuiz (leian)",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "3e"
+   ]
   },
   {
    "id": "espace-productif",
    "titre": "Un pôle aéronautique français",
    "matiere": "geographie",
    "classes": [
-    "3e"
+    "3e",
+    "6e",
+    "5e",
+    "4e"
    ],
    "mots": [
     "industrie",
@@ -18187,14 +19832,20 @@
     "licence": "CC BY-NC 4.0",
     "auteur": "SoccaQuiz (leian)",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "3e"
+   ]
   },
   {
    "id": "amenagement-lgv",
    "titre": "Une ligne à grande vitesse et ses effets locaux",
    "matiere": "geographie",
    "classes": [
-    "3e"
+    "3e",
+    "6e",
+    "5e",
+    "4e"
    ],
    "mots": [
     "aménagement",
@@ -18263,14 +19914,20 @@
     "licence": "CC BY-NC 4.0",
     "auteur": "SoccaQuiz (leian)",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "3e"
+   ]
   },
   {
    "id": "outremer-insularite",
    "titre": "Les liaisons d’une île française d’outre-mer",
    "matiere": "geographie",
    "classes": [
-    "3e"
+    "3e",
+    "6e",
+    "5e",
+    "4e"
    ],
    "mots": [
     "insularité",
@@ -18327,14 +19984,20 @@
     "licence": "CC BY-NC 4.0",
     "auteur": "SoccaQuiz (leian)",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "3e"
+   ]
   },
   {
    "id": "frontiere-europeenne",
    "titre": "Travailler de part et d’autre du Rhin",
    "matiere": "geographie",
    "classes": [
-    "3e"
+    "3e",
+    "6e",
+    "5e",
+    "4e"
    ],
    "mots": [
     "frontière",
@@ -18374,7 +20037,10 @@
     "licence": "CC BY-NC 4.0",
     "auteur": "SoccaQuiz (leian)",
     "fichier": ""
-   }
+   },
+   "classesCibles": [
+    "3e"
+   ]
   }
  ]
 }
