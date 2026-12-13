@@ -1605,6 +1605,9 @@ test('SQGE · aperçu local, choix de classe, enregistrement et jeu sans IA', as
   await ouvrirImport(page, famille);
   const c = cadre(page);
   await c.locator('#reponse').fill('Brouillon à conserver');
+  // carte cachée depuis le 13 déc. 2026 : rien de visible pour le parent, le système reste testé
+  await expect(c.locator('#maths-local')).toBeHidden();
+  await c.locator('#maths-local').evaluate(e => { e.hidden = false; });
   await c.locator('#maths-local summary').click();
   await c.locator('#maths-classe').selectOption('CE1');
   await expect(c.locator('#maths-notion option')).toHaveCount(6);
@@ -1630,6 +1633,9 @@ test('SQGE · aperçu local, choix de classe, enregistrement et jeu sans IA', as
 test('Maths sans IA · entraînement facultatif sans modifier le score', async ({page, famille}) => {
   await ouvrirImport(page, famille);
   const c = cadre(page);
+  // carte cachée depuis le 13 déc. 2026 : rien de visible pour le parent, le système reste testé
+  await expect(c.locator('#maths-local')).toBeHidden();
+  await c.locator('#maths-local').evaluate(e => { e.hidden = false; });
   await c.locator('#maths-local summary').click();
   await expect(c.locator('#maths-aide-active')).toBeHidden();
   await c.locator('#maths-classe').selectOption('6e');

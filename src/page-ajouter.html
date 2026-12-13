@@ -107,7 +107,7 @@ a.btn.brille::after{content:"";position:absolute;top:0;left:-60%;width:40%;heigh
 <main>
   <a class="lien-aide" href="https://soccaquiz.fr/aide.html#creer" target="_blank" rel="noopener" title="Aide" aria-label="Aide">?</a>
   <h1>➕ Créer un quiz</h1>
-  <details class="etape" id="maths-local">
+  <details class="etape" id="maths-local" hidden>
     <summary>🧮 Maths sans IA · du CE1 à la 6e</summary>
     <p>Choisis un entraînement sans photo. Les questions sont préparées sur cet appareil.</p>
     <fieldset id="maths-options">
@@ -242,8 +242,12 @@ V|La lave est de la roche fondue.|V|…</pre></div>
   const echecGoogle = e => { const m = String((e && e.message) || e || ''); return /network|HTTP 0|connection|failed to fetch|timed? ?out/i.test(m) ? RESEAU : 'Le site n\'a pas répondu. Recharge la page, puis réessaie.' + (m ? ' (' + m.slice(0, 120) + ')' : ''); };
 
   // Génération explicite uniquement. Le brouillon reste en mémoire jusqu'à confirmation.
+  // Carte « Maths sans IA » retirée de l'interface (Yan, 13 déc. 2026) : système gardé tel quel, carte cachée.
+  // Pour la remettre : MATHS_SANS_IA = true.
+  const MATHS_SANS_IA = false;
   (function mathsLocales() {
     /*__MATHS_LOCAL__*/
+    $('maths-local').hidden = !MATHS_SANS_IA;
     const noms = {
       multiplication:'Multiplications', 'perimetre-rectangle':'Périmètre du rectangle',
       'aire-rectangle':'Aire du rectangle', 'fraction-moitie':'Moitiés',
