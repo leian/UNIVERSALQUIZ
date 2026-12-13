@@ -2,6 +2,16 @@
   "version": 1,
   "quiz": [
     {
+      "id": "sciences-melange-homogene-ou-heterogene",
+      "titre": "Mélange homogène ou hétérogène",
+      "matiere": "sciences",
+      "classes": [
+        "6e"
+      ],
+      "nb": 5,
+      "ajoute": "2026-12-13"
+    },
+    {
       "id": "sciences-les-constituants-d-un-melange",
       "titre": "Les constituants d’un mélange",
       "matiere": "sciences",
