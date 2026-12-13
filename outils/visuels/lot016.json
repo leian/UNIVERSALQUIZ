@@ -1,0 +1,1628 @@
+[
+  {
+    "id": "en-body",
+    "titre": "Parts of the body",
+    "matiere": "anglais",
+    "classes": [
+      "6e",
+      "5e"
+    ],
+    "mots": [
+      "Parts of the body",
+      "head",
+      "shoulder",
+      "hand",
+      "knee",
+      "foot"
+    ],
+    "source": "en-body.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "head",
+        "head",
+        "En français, on dit « la tête ».",
+        49.6,
+        21.57,
+        6
+      ],
+      [
+        "shoulder",
+        "shoulder",
+        "En français, on dit « l’épaule ».",
+        43.3,
+        35.0,
+        4,
+        [
+          [
+            56.7,
+            35.0,
+            4
+          ]
+        ]
+      ],
+      [
+        "hand",
+        "hand",
+        "En français, on dit « la main ».",
+        62.2,
+        57.71,
+        4,
+        [
+          [
+            37.8,
+            57.71,
+            4
+          ]
+        ]
+      ],
+      [
+        "knee",
+        "knee",
+        "En français, on dit « le genou ».",
+        55.6,
+        78.57,
+        3,
+        [
+          [
+            44.4,
+            78.57,
+            3
+          ]
+        ]
+      ],
+      [
+        "foot",
+        "foot",
+        "En français, on dit « le pied ».",
+        43.7,
+        89.29,
+        4,
+        [
+          [
+            56.3,
+            89.29,
+            4
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "en-face",
+    "titre": "My face",
+    "matiere": "anglais",
+    "classes": [
+      "6e",
+      "5e"
+    ],
+    "mots": [
+      "My face",
+      "hair",
+      "eye",
+      "ear",
+      "nose",
+      "mouth"
+    ],
+    "source": "en-face.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "hair",
+        "hair",
+        "En français, on dit « les cheveux ».",
+        49.0,
+        20.86,
+        6
+      ],
+      [
+        "eye",
+        "eye",
+        "En français, on dit « un œil ».",
+        41.1,
+        44.29,
+        4,
+        [
+          [
+            58.9,
+            44,
+            4
+          ]
+        ]
+      ],
+      [
+        "ear",
+        "ear",
+        "En français, on dit « une oreille ».",
+        74.7,
+        48.57,
+        4,
+        [
+          [
+            25.3,
+            48.6,
+            4
+          ]
+        ]
+      ],
+      [
+        "nose",
+        "nose",
+        "En français, on dit « le nez ».",
+        50.2,
+        55.29,
+        4
+      ],
+      [
+        "mouth",
+        "mouth",
+        "En français, on dit « la bouche ».",
+        49.7,
+        69.43,
+        5
+      ]
+    ]
+  },
+  {
+    "id": "en-home",
+    "titre": "Rooms in the house",
+    "matiere": "anglais",
+    "classes": [
+      "6e",
+      "5e"
+    ],
+    "mots": [
+      "Rooms in the house",
+      "bedroom",
+      "kitchen",
+      "bathroom",
+      "living room"
+    ],
+    "source": "en-home.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "bedroom",
+        "bedroom",
+        "En français, on dit « la chambre ».",
+        29.1,
+        40.14,
+        9
+      ],
+      [
+        "kitchen",
+        "kitchen",
+        "En français, on dit « la cuisine ».",
+        29.0,
+        71.86,
+        9
+      ],
+      [
+        "bathroom",
+        "bathroom",
+        "En français, on dit « la salle de bains ».",
+        69.5,
+        40.0,
+        9
+      ],
+      [
+        "living-room",
+        "living room",
+        "En français, on dit « le salon ».",
+        71.2,
+        73.43,
+        9
+      ]
+    ]
+  },
+  {
+    "id": "en-bedroom",
+    "titre": "In my bedroom",
+    "matiere": "anglais",
+    "classes": [
+      "6e",
+      "5e"
+    ],
+    "mots": [
+      "In my bedroom",
+      "bed",
+      "desk",
+      "wardrobe",
+      "lamp",
+      "chair"
+    ],
+    "source": "en-bedroom.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "bed",
+        "bed",
+        "En français, on dit « un lit ».",
+        19.8,
+        69.14,
+        6
+      ],
+      [
+        "desk",
+        "desk",
+        "En français, on dit « un bureau ».",
+        52.5,
+        51.29,
+        4
+      ],
+      [
+        "wardrobe",
+        "wardrobe",
+        "En français, on dit « une armoire ».",
+        78.1,
+        33.29,
+        10
+      ],
+      [
+        "lamp",
+        "lamp",
+        "En français, on dit « une lampe ».",
+        41.9,
+        33.29,
+        5
+      ],
+      [
+        "chair",
+        "chair",
+        "En français, on dit « une chaise ».",
+        49.7,
+        66.0,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "en-classroom",
+    "titre": "In the classroom",
+    "matiere": "anglais",
+    "classes": [
+      "6e",
+      "5e"
+    ],
+    "mots": [
+      "In the classroom",
+      "board",
+      "window",
+      "desk",
+      "chair"
+    ],
+    "source": "en-classroom.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "board",
+        "board",
+        "En français, on dit « le tableau ».",
+        32.2,
+        30.29,
+        11
+      ],
+      [
+        "window",
+        "window",
+        "En français, on dit « la fenêtre ».",
+        79.4,
+        30.14,
+        10
+      ],
+      [
+        "desk",
+        "desk",
+        "En français, on dit « le pupitre ».",
+        11.7,
+        67.29,
+        4,
+        [
+          [
+            45.9,
+            67.3,
+            4
+          ],
+          [
+            78.7,
+            67.3,
+            4
+          ]
+        ]
+      ],
+      [
+        "chair",
+        "chair",
+        "En français, on dit « la chaise ».",
+        51.4,
+        78.57,
+        4,
+        [
+          [
+            17.2,
+            78.6,
+            4
+          ],
+          [
+            84.2,
+            78.6,
+            4
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "en-pencil-case",
+    "titre": "In my pencil case",
+    "matiere": "anglais",
+    "classes": [
+      "6e",
+      "5e"
+    ],
+    "mots": [
+      "In my pencil case",
+      "pencil",
+      "ruler",
+      "rubber"
+    ],
+    "source": "en-pencil-case.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "pencil",
+        "pencil",
+        "En français, on dit « un crayon ».",
+        41.4,
+        22.43,
+        6
+      ],
+      [
+        "ruler",
+        "ruler",
+        "En français, on dit « une règle ».",
+        48.6,
+        52.14,
+        6
+      ],
+      [
+        "rubber",
+        "rubber",
+        "En français, on dit « une gomme ».",
+        48.1,
+        80.71,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "en-family",
+    "titre": "Family tree — parents and children",
+    "matiere": "anglais",
+    "classes": [
+      "6e",
+      "5e"
+    ],
+    "mots": [
+      "Family tree — parents and children",
+      "mother",
+      "father",
+      "daughter",
+      "son"
+    ],
+    "source": "en-family.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "mother",
+        "mother",
+        "En français, on dit « la mère ».",
+        29.6,
+        19.57,
+        6
+      ],
+      [
+        "father",
+        "father",
+        "En français, on dit « le père ».",
+        70.3,
+        19.29,
+        6
+      ],
+      [
+        "daughter",
+        "daughter",
+        "En français, on dit « la fille ».",
+        76.1,
+        73.57,
+        6
+      ],
+      [
+        "son",
+        "son",
+        "En français, on dit « le fils ».",
+        24.6,
+        74.0,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "en-clothes",
+    "titre": "Getting dressed",
+    "matiere": "anglais",
+    "classes": [
+      "6e",
+      "5e"
+    ],
+    "mots": [
+      "Getting dressed",
+      "T-shirt",
+      "trousers",
+      "shoes"
+    ],
+    "source": "en-clothes.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "t-shirt",
+        "T-shirt",
+        "En français, on dit « un tee-shirt ».",
+        17.0,
+        49.29,
+        10
+      ],
+      [
+        "trousers",
+        "trousers",
+        "En français, on dit « un pantalon ».",
+        50.0,
+        49.29,
+        10
+      ],
+      [
+        "shoes",
+        "shoes",
+        "En français, on dit « des chaussures ».",
+        83.0,
+        49.29,
+        10
+      ]
+    ]
+  },
+  {
+    "id": "en-food",
+    "titre": "At the grocery shop",
+    "matiere": "anglais",
+    "classes": [
+      "6e",
+      "5e"
+    ],
+    "mots": [
+      "At the grocery shop",
+      "apple",
+      "bread",
+      "cheese"
+    ],
+    "source": "en-food.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "apple",
+        "apple",
+        "En français, on dit « une pomme ».",
+        17.0,
+        49.29,
+        10
+      ],
+      [
+        "bread",
+        "bread",
+        "En français, on dit « du pain ».",
+        50.0,
+        49.29,
+        10
+      ],
+      [
+        "cheese",
+        "cheese",
+        "En français, on dit « du fromage ».",
+        83.0,
+        49.29,
+        10
+      ]
+    ]
+  },
+  {
+    "id": "en-breakfast",
+    "titre": "Breakfast time",
+    "matiere": "anglais",
+    "classes": [
+      "6e",
+      "5e"
+    ],
+    "mots": [
+      "Breakfast time",
+      "milk",
+      "egg",
+      "toast"
+    ],
+    "source": "en-breakfast.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "milk",
+        "milk",
+        "En français, on dit « du lait ».",
+        17.0,
+        49.29,
+        10
+      ],
+      [
+        "egg",
+        "egg",
+        "En français, on dit « un œuf ».",
+        50.0,
+        49.29,
+        10
+      ],
+      [
+        "toast",
+        "toast",
+        "En français, on dit « du pain grillé ».",
+        83.0,
+        49.29,
+        10
+      ]
+    ]
+  },
+  {
+    "id": "en-pets",
+    "titre": "My pets",
+    "matiere": "anglais",
+    "classes": [
+      "6e",
+      "5e"
+    ],
+    "mots": [
+      "My pets",
+      "dog",
+      "cat",
+      "rabbit"
+    ],
+    "source": "en-pets.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "dog",
+        "dog",
+        "En français, on dit « un chien ».",
+        17.0,
+        49.29,
+        10
+      ],
+      [
+        "cat",
+        "cat",
+        "En français, on dit « un chat ».",
+        50.0,
+        49.29,
+        10
+      ],
+      [
+        "rabbit",
+        "rabbit",
+        "En français, on dit « un lapin ».",
+        83.0,
+        49.29,
+        10
+      ]
+    ]
+  },
+  {
+    "id": "en-town",
+    "titre": "Places in town",
+    "matiere": "anglais",
+    "classes": [
+      "6e",
+      "5e"
+    ],
+    "mots": [
+      "Places in town",
+      "school",
+      "hospital",
+      "train station"
+    ],
+    "source": "en-town.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "school",
+        "school",
+        "En français, on dit « une école ».",
+        17.0,
+        49.29,
+        10
+      ],
+      [
+        "hospital",
+        "hospital",
+        "En français, on dit « un hôpital ».",
+        50.0,
+        49.29,
+        10
+      ],
+      [
+        "train-station",
+        "train station",
+        "En français, on dit « une gare ».",
+        83.0,
+        49.29,
+        10
+      ]
+    ]
+  },
+  {
+    "id": "en-transport",
+    "titre": "Ways to travel",
+    "matiere": "anglais",
+    "classes": [
+      "6e",
+      "5e"
+    ],
+    "mots": [
+      "Ways to travel",
+      "bus",
+      "train",
+      "bike"
+    ],
+    "source": "en-transport.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "bus",
+        "bus",
+        "En français, on dit « un bus ».",
+        17.0,
+        49.29,
+        10
+      ],
+      [
+        "train",
+        "train",
+        "En français, on dit « un train ».",
+        50.0,
+        49.29,
+        10
+      ],
+      [
+        "bike",
+        "bike",
+        "En français, on dit « un vélo ».",
+        83.0,
+        49.29,
+        10
+      ]
+    ]
+  },
+  {
+    "id": "en-weather",
+    "titre": "What is the weather like?",
+    "matiere": "anglais",
+    "classes": [
+      "6e",
+      "5e"
+    ],
+    "mots": [
+      "What is the weather like?",
+      "sunny",
+      "cloudy",
+      "rainy"
+    ],
+    "source": "en-weather.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "sunny",
+        "sunny",
+        "En français, on dit « ensoleillé ».",
+        17.0,
+        49.29,
+        10
+      ],
+      [
+        "cloudy",
+        "cloudy",
+        "En français, on dit « nuageux ».",
+        50.0,
+        49.29,
+        10
+      ],
+      [
+        "rainy",
+        "rainy",
+        "En français, on dit « pluvieux ».",
+        83.0,
+        49.29,
+        10
+      ]
+    ]
+  },
+  {
+    "id": "en-prepositions",
+    "titre": "Where is the red ball?",
+    "matiere": "anglais",
+    "classes": [
+      "6e",
+      "5e"
+    ],
+    "mots": [
+      "Where is the red ball?",
+      "under",
+      "behind",
+      "on"
+    ],
+    "source": "en-prepositions.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "under",
+        "under",
+        "En français, on dit « sous ».",
+        16.8,
+        64.43,
+        6
+      ],
+      [
+        "behind",
+        "behind",
+        "En français, on dit « derrière ».",
+        50.0,
+        39.43,
+        6
+      ],
+      [
+        "on",
+        "on",
+        "En français, on dit « sur ».",
+        82.9,
+        34.86,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "en-routines",
+    "titre": "My daily routine",
+    "matiere": "anglais",
+    "classes": [
+      "6e",
+      "5e"
+    ],
+    "mots": [
+      "My daily routine",
+      "wake up",
+      "eat",
+      "sleep"
+    ],
+    "source": "en-routines.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "wake-up",
+        "wake up",
+        "En français, on dit « se réveiller ».",
+        12.0,
+        54.43,
+        6
+      ],
+      [
+        "eat",
+        "eat",
+        "En français, on dit « manger ».",
+        50.2,
+        48.0,
+        6
+      ],
+      [
+        "sleep",
+        "sleep",
+        "En français, on dit « dormir ».",
+        79.4,
+        56.29,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "en-feelings",
+    "titre": "How do you feel?",
+    "matiere": "anglais",
+    "classes": [
+      "6e",
+      "5e"
+    ],
+    "mots": [
+      "How do you feel?",
+      "happy",
+      "sad",
+      "angry"
+    ],
+    "source": "en-feelings.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "happy",
+        "happy",
+        "En français, on dit « heureux ».",
+        17.0,
+        49.29,
+        10
+      ],
+      [
+        "sad",
+        "sad",
+        "En français, on dit « triste ».",
+        50.0,
+        49.29,
+        10
+      ],
+      [
+        "angry",
+        "angry",
+        "En français, on dit « en colère ».",
+        83.0,
+        49.29,
+        10
+      ]
+    ]
+  },
+  {
+    "id": "en-sports",
+    "titre": "Sports and activities",
+    "matiere": "anglais",
+    "classes": [
+      "6e",
+      "5e"
+    ],
+    "mots": [
+      "Sports and activities",
+      "swimming",
+      "running",
+      "cycling"
+    ],
+    "source": "en-sports.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "swimming",
+        "swimming",
+        "En français, on dit « la natation ».",
+        17.0,
+        49.29,
+        10
+      ],
+      [
+        "running",
+        "running",
+        "En français, on dit « la course à pied ».",
+        50.0,
+        49.29,
+        10
+      ],
+      [
+        "cycling",
+        "cycling",
+        "En français, on dit « le cyclisme ».",
+        83.0,
+        49.29,
+        10
+      ]
+    ]
+  },
+  {
+    "id": "en-london",
+    "titre": "London landmarks",
+    "matiere": "anglais",
+    "classes": [
+      "6e",
+      "5e"
+    ],
+    "mots": [
+      "London landmarks",
+      "Elizabeth Tower",
+      "Tower Bridge",
+      "Thames"
+    ],
+    "source": "en-london.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "elizabeth-tower",
+        "Elizabeth Tower",
+        "En français, on dit « la tour qui abrite Big Ben ».",
+        17.2,
+        35.43,
+        6
+      ],
+      [
+        "tower-bridge",
+        "Tower Bridge",
+        "En français, on dit « le célèbre pont à deux tours ».",
+        67.3,
+        43.57,
+        11
+      ],
+      [
+        "thames",
+        "Thames",
+        "En français, on dit « la Tamise ».",
+        48.3,
+        84.57,
+        9
+      ]
+    ]
+  },
+  {
+    "id": "en-uk",
+    "titre": "The four countries of the UK",
+    "matiere": "anglais",
+    "classes": [
+      "6e",
+      "5e"
+    ],
+    "mots": [
+      "The four countries of the UK",
+      "Scotland",
+      "England",
+      "Wales",
+      "Northern Ireland"
+    ],
+    "source": "en-uk.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "scotland",
+        "Scotland",
+        "En français, on dit « l’Écosse ».",
+        50.3,
+        21.57,
+        6
+      ],
+      [
+        "england",
+        "England",
+        "En français, on dit « l’Angleterre ».",
+        63.6,
+        66.57,
+        6
+      ],
+      [
+        "wales",
+        "Wales",
+        "En français, on dit « le pays de Galles ».",
+        51.7,
+        69.0,
+        3
+      ],
+      [
+        "northern-ireland",
+        "Northern Ireland",
+        "En français, on dit « l’Irlande du Nord ».",
+        31.3,
+        45.57,
+        3.8
+      ]
+    ]
+  },
+  {
+    "id": "en-wildlife",
+    "titre": "Small animals",
+    "matiere": "anglais",
+    "classes": [
+      "6e",
+      "5e"
+    ],
+    "mots": [
+      "Small animals",
+      "fish",
+      "bird",
+      "butterfly"
+    ],
+    "source": "en-wildlife.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "fish",
+        "fish",
+        "En français, on dit « un poisson ».",
+        17.0,
+        49.29,
+        10
+      ],
+      [
+        "bird",
+        "bird",
+        "En français, on dit « un oiseau ».",
+        50.0,
+        49.29,
+        10
+      ],
+      [
+        "butterfly",
+        "butterfly",
+        "En français, on dit « un papillon ».",
+        83.0,
+        49.29,
+        10
+      ]
+    ]
+  },
+  {
+    "id": "en-fruit",
+    "titre": "Fruit at the market",
+    "matiere": "anglais",
+    "classes": [
+      "6e",
+      "5e"
+    ],
+    "mots": [
+      "Fruit at the market",
+      "orange",
+      "banana",
+      "watermelon"
+    ],
+    "source": "en-fruit.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "orange",
+        "orange",
+        "En français, on dit « une orange ».",
+        17.0,
+        49.29,
+        10
+      ],
+      [
+        "banana",
+        "banana",
+        "En français, on dit « une banane ».",
+        50.0,
+        49.29,
+        10
+      ],
+      [
+        "watermelon",
+        "watermelon",
+        "En français, on dit « une pastèque ».",
+        83.0,
+        49.29,
+        10
+      ]
+    ]
+  },
+  {
+    "id": "en-vegetables",
+    "titre": "Vegetables",
+    "matiere": "anglais",
+    "classes": [
+      "6e",
+      "5e"
+    ],
+    "mots": [
+      "Vegetables",
+      "carrot",
+      "tomato",
+      "cucumber"
+    ],
+    "source": "en-vegetables.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "carrot",
+        "carrot",
+        "En français, on dit « une carotte ».",
+        17.0,
+        49.29,
+        10
+      ],
+      [
+        "tomato",
+        "tomato",
+        "En français, on dit « une tomate ».",
+        50.0,
+        49.29,
+        10
+      ],
+      [
+        "cucumber",
+        "cucumber",
+        "En français, on dit « un concombre ».",
+        83.0,
+        49.29,
+        10
+      ]
+    ]
+  },
+  {
+    "id": "en-colours",
+    "titre": "Primary colours in painting",
+    "matiere": "anglais",
+    "classes": [
+      "6e",
+      "5e"
+    ],
+    "mots": [
+      "Primary colours in painting",
+      "red",
+      "blue",
+      "yellow"
+    ],
+    "source": "en-colours.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "red",
+        "red",
+        "En français, on dit « rouge ».",
+        17.0,
+        49.29,
+        10
+      ],
+      [
+        "blue",
+        "blue",
+        "En français, on dit « bleu ».",
+        50.0,
+        49.29,
+        10
+      ],
+      [
+        "yellow",
+        "yellow",
+        "En français, on dit « jaune ».",
+        83.0,
+        49.29,
+        10
+      ]
+    ]
+  },
+  {
+    "id": "en-shapes",
+    "titre": "Basic shapes",
+    "matiere": "anglais",
+    "classes": [
+      "6e",
+      "5e"
+    ],
+    "mots": [
+      "Basic shapes",
+      "circle",
+      "square",
+      "triangle"
+    ],
+    "source": "en-shapes.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "circle",
+        "circle",
+        "En français, on dit « un cercle ».",
+        17.0,
+        49.29,
+        10
+      ],
+      [
+        "square",
+        "square",
+        "En français, on dit « un carré ».",
+        50.0,
+        49.29,
+        10
+      ],
+      [
+        "triangle",
+        "triangle",
+        "En français, on dit « un triangle ».",
+        83.0,
+        49.29,
+        10
+      ]
+    ]
+  },
+  {
+    "id": "en-table",
+    "titre": "At the table",
+    "matiere": "anglais",
+    "classes": [
+      "6e",
+      "5e"
+    ],
+    "mots": [
+      "At the table",
+      "fork",
+      "plate",
+      "spoon"
+    ],
+    "source": "en-table.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "fork",
+        "fork",
+        "En français, on dit « une fourchette ».",
+        14.9,
+        36.71,
+        6
+      ],
+      [
+        "plate",
+        "plate",
+        "En français, on dit « une assiette ».",
+        51.2,
+        49.0,
+        13
+      ],
+      [
+        "spoon",
+        "spoon",
+        "En français, on dit « une cuillère ».",
+        85.8,
+        31.86,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "en-nature",
+    "titre": "In the countryside",
+    "matiere": "anglais",
+    "classes": [
+      "6e",
+      "5e"
+    ],
+    "mots": [
+      "In the countryside",
+      "mountain",
+      "tree",
+      "river"
+    ],
+    "source": "en-nature.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "mountain",
+        "mountain",
+        "En français, on dit « une montagne ».",
+        17.0,
+        49.29,
+        10
+      ],
+      [
+        "tree",
+        "tree",
+        "En français, on dit « un arbre ».",
+        50.0,
+        49.29,
+        10
+      ],
+      [
+        "river",
+        "river",
+        "En français, on dit « une rivière ».",
+        83.0,
+        49.29,
+        10
+      ]
+    ]
+  },
+  {
+    "id": "en-day",
+    "titre": "Times of day",
+    "matiere": "anglais",
+    "classes": [
+      "6e",
+      "5e"
+    ],
+    "mots": [
+      "Times of day",
+      "sunrise",
+      "noon",
+      "night"
+    ],
+    "source": "en-day.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "sunrise",
+        "sunrise",
+        "En français, on dit « le lever du soleil ».",
+        16.4,
+        43.14,
+        6
+      ],
+      [
+        "noon",
+        "noon",
+        "En français, on dit « midi ».",
+        49.9,
+        30.29,
+        6
+      ],
+      [
+        "night",
+        "night",
+        "En français, on dit « la nuit ».",
+        83.5,
+        46.86,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "en-time",
+    "titre": "Telling the time",
+    "matiere": "anglais",
+    "classes": [
+      "6e",
+      "5e"
+    ],
+    "mots": [
+      "Telling the time",
+      "three o’clock",
+      "six o’clock",
+      "nine o’clock"
+    ],
+    "source": "en-time.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "three-oclock",
+        "three o’clock",
+        "En français, on dit « trois heures ».",
+        17.0,
+        49.29,
+        10
+      ],
+      [
+        "six-oclock",
+        "six o’clock",
+        "En français, on dit « six heures ».",
+        50.0,
+        49.29,
+        10
+      ],
+      [
+        "nine-oclock",
+        "nine o’clock",
+        "En français, on dit « neuf heures ».",
+        83.0,
+        49.29,
+        10
+      ]
+    ]
+  },
+  {
+    "id": "en-directions",
+    "titre": "Giving directions",
+    "matiere": "anglais",
+    "classes": [
+      "6e",
+      "5e"
+    ],
+    "mots": [
+      "Giving directions",
+      "left",
+      "straight ahead",
+      "right"
+    ],
+    "source": "en-directions.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "left",
+        "left",
+        "En français, on dit « à gauche ».",
+        17.0,
+        49.29,
+        10
+      ],
+      [
+        "straight-ahead",
+        "straight ahead",
+        "En français, on dit « tout droit ».",
+        50.0,
+        49.29,
+        10
+      ],
+      [
+        "right",
+        "right",
+        "En français, on dit « à droite ».",
+        83.0,
+        49.29,
+        10
+      ]
+    ]
+  }
+]

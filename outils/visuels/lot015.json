@@ -1,0 +1,2849 @@
+[
+  {
+    "id": "alveoles-grappe",
+    "titre": "Les alvéoles pulmonaires",
+    "matiere": "sciences",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "Les alvéoles pulmonaires",
+      "bronchiole",
+      "alvéole",
+      "capillaire pulmonaire"
+    ],
+    "source": "alveoles-grappe.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "bronchiole",
+        "bronchiole",
+        "Cette ramification conduit l’air vers les alvéoles.",
+        49.8,
+        22.14,
+        6
+      ],
+      [
+        "alveole",
+        "alvéole",
+        "Ce petit sac contient de l’air.",
+        21.3,
+        60.57,
+        6
+      ],
+      [
+        "capillaire-pulmonaire",
+        "capillaire pulmonaire",
+        "Ce très fin vaisseau longe la paroi des alvéoles.",
+        69.0,
+        89.43,
+        4
+      ]
+    ]
+  },
+  {
+    "id": "gaz-alveolaires",
+    "titre": "Les échanges entre l’air et le sang",
+    "matiere": "sciences",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "Les échanges entre l’air et le sang",
+      "air alvéolaire",
+      "dioxygène",
+      "dioxyde de carbone",
+      "sang"
+    ],
+    "source": "gaz-alveolaires.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "air-alveolaire",
+        "air alvéolaire",
+        "Il est renouvelé par la ventilation.",
+        48.9,
+        17.29,
+        6
+      ],
+      [
+        "dioxygene",
+        "dioxygène",
+        "Il passe de l’air alvéolaire vers le sang.",
+        37.1,
+        46.57,
+        6
+      ],
+      [
+        "dioxyde-de-carbone",
+        "dioxyde de carbone",
+        "Il passe du sang vers l’air alvéolaire.",
+        60.2,
+        47.0,
+        6
+      ],
+      [
+        "sang",
+        "sang",
+        "Il circule dans le capillaire.",
+        74.4,
+        68.57,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "echanges-muscle",
+    "titre": "Les besoins du muscle",
+    "matiere": "sciences",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "Les besoins du muscle",
+      "apport de dioxygène",
+      "apport de glucose",
+      "rejet de dioxyde de carbone",
+      "muscle"
+    ],
+    "source": "echanges-muscle.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "apport-de-dioxygene",
+        "apport de dioxygène",
+        "La flèche bleue relie le sang au muscle.",
+        25.9,
+        47.43,
+        6
+      ],
+      [
+        "apport-de-glucose",
+        "apport de glucose",
+        "La flèche jaune représente un nutriment fourni par le sang.",
+        49.9,
+        47.43,
+        6
+      ],
+      [
+        "rejet-de-dioxyde-de-carbone",
+        "rejet de dioxyde de carbone",
+        "La flèche brune repart du muscle vers le sang.",
+        72.2,
+        47.57,
+        6
+      ],
+      [
+        "muscle",
+        "muscle",
+        "Il utilise du glucose et du dioxygène pour fournir de l’énergie.",
+        46.9,
+        75.14,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "appareil-urinaire",
+    "titre": "Le trajet de l’urine",
+    "matiere": "sciences",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "Le trajet de l’urine",
+      "rein",
+      "uretère",
+      "vessie",
+      "urètre"
+    ],
+    "source": "appareil-urinaire.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "rein",
+        "rein",
+        "Il filtre le sang et produit de l’urine.",
+        26.9,
+        25.14,
+        6,
+        [
+          [
+            73.1,
+            25.1,
+            6
+          ]
+        ]
+      ],
+      [
+        "uretere",
+        "uretère",
+        "Ce conduit transporte l’urine du rein à la vessie.",
+        41.5,
+        50.14,
+        4,
+        [
+          [
+            58.5,
+            50.1,
+            4
+          ]
+        ]
+      ],
+      [
+        "vessie",
+        "vessie",
+        "Elle stocke l’urine.",
+        50.0,
+        72.43,
+        6
+      ],
+      [
+        "uretre",
+        "urètre",
+        "Ce conduit permet l’évacuation de l’urine.",
+        50.0,
+        89.57,
+        3
+      ]
+    ]
+  },
+  {
+    "id": "deux-seves",
+    "titre": "Le transport des sèves",
+    "matiere": "sciences",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "Le transport des sèves",
+      "sève brute",
+      "sève élaborée",
+      "racines",
+      "feuille"
+    ],
+    "source": "deux-seves.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "seve-brute",
+        "sève brute",
+        "En bleu, l’eau et les sels minéraux montent vers les feuilles.",
+        47.5,
+        40.86,
+        4
+      ],
+      [
+        "seve-elaboree",
+        "sève élaborée",
+        "En orange, les sucres quittent les feuilles pour alimenter ici les racines.",
+        53.0,
+        64.71,
+        4
+      ],
+      [
+        "racines",
+        "racines",
+        "Ces organes prélèvent de l’eau dans le sol.",
+        39.4,
+        85.57,
+        5
+      ],
+      [
+        "feuille",
+        "feuille",
+        "Elle produit de la matière organique à la lumière.",
+        70.2,
+        44.43,
+        7
+      ]
+    ]
+  },
+  {
+    "id": "stomate-feuille",
+    "titre": "Un stomate vu de dessus",
+    "matiere": "sciences",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "Un stomate vu de dessus",
+      "ostiole",
+      "cellule de garde",
+      "épiderme"
+    ],
+    "source": "stomate-feuille.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "ostiole",
+        "ostiole",
+        "Ce petit orifice permet les échanges gazeux.",
+        50.0,
+        49.29,
+        4
+      ],
+      [
+        "cellule-de-garde",
+        "cellule de garde",
+        "Les deux cellules de garde règlent l’ouverture.",
+        39.2,
+        48.0,
+        5,
+        [
+          [
+            60.8,
+            48,
+            5
+          ]
+        ]
+      ],
+      [
+        "epiderme",
+        "épiderme",
+        "Les cellules de surface protègent la feuille.",
+        19.3,
+        38.71,
+        8
+      ]
+    ]
+  },
+  {
+    "id": "photosynthese-bilan",
+    "titre": "Les échanges de la photosynthèse",
+    "matiere": "sciences",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "Les échanges de la photosynthèse",
+      "lumière",
+      "dioxyde de carbone",
+      "dioxygène",
+      "eau"
+    ],
+    "source": "photosynthese-bilan.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "lumiere",
+        "lumière",
+        "Elle fournit l’énergie nécessaire à la photosynthèse.",
+        15.6,
+        19.43,
+        6
+      ],
+      [
+        "dioxyde-de-carbone",
+        "dioxyde de carbone",
+        "La flèche grise montre son entrée depuis l’air.",
+        20.4,
+        51.29,
+        6
+      ],
+      [
+        "dioxygene",
+        "dioxygène",
+        "La flèche bleu clair indique le gaz libéré.",
+        79.4,
+        38.71,
+        6
+      ],
+      [
+        "eau",
+        "eau",
+        "La flèche bleu foncé représente l’eau apportée par les racines.",
+        49.8,
+        76.57,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "reserves-plantes",
+    "titre": "Les organes de réserve",
+    "matiere": "sciences",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "Les organes de réserve",
+      "racine charnue",
+      "tubercule",
+      "bulbe"
+    ],
+    "source": "reserves-plantes.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "racine-charnue",
+        "racine charnue",
+        "La carotte accumule des réserves dans sa racine.",
+        16.7,
+        57.29,
+        6
+      ],
+      [
+        "tubercule",
+        "tubercule",
+        "Chez la pomme de terre une tige souterraine se renfle.",
+        56.0,
+        69.71,
+        6
+      ],
+      [
+        "bulbe",
+        "bulbe",
+        "Les feuilles charnues de l’oignon stockent des réserves.",
+        83.0,
+        58.71,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "reproduction-gametes",
+    "titre": "De la rencontre des gamètes aux premières divisions",
+    "matiere": "sciences",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "De la rencontre des gamètes aux premières divisions",
+      "gamètes",
+      "cellule-œuf",
+      "embryon"
+    ],
+    "source": "reproduction-gametes.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "gametes",
+        "gamètes",
+        "Un spermatozoïde rejoint un ovule.",
+        17.0,
+        49.29,
+        10
+      ],
+      [
+        "cellule-oeuf",
+        "cellule-œuf",
+        "Elle résulte de la fécondation.",
+        50.0,
+        49.29,
+        10
+      ],
+      [
+        "embryon",
+        "embryon",
+        "Les divisions successives produisent plusieurs cellules.",
+        83.0,
+        49.29,
+        10
+      ]
+    ]
+  },
+  {
+    "id": "fraisier-stolon",
+    "titre": "La multiplication du fraisier",
+    "matiere": "sciences",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "La multiplication du fraisier",
+      "pied mère",
+      "stolon",
+      "jeune pied"
+    ],
+    "source": "fraisier-stolon.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "pied-mere",
+        "pied mère",
+        "Il produit une tige rampante.",
+        18.7,
+        39.57,
+        6
+      ],
+      [
+        "stolon",
+        "stolon",
+        "Cette tige relie le pied mère au nouveau plant.",
+        50.0,
+        51.43,
+        5
+      ],
+      [
+        "jeune-pied",
+        "jeune pied",
+        "Il s’enracine sans formation de graine.",
+        80.1,
+        49.71,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "eruptions-comparer",
+    "titre": "Comparer les manifestations volcaniques",
+    "matiere": "sciences",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "Comparer les manifestations volcaniques",
+      "coulée de lave",
+      "panache de cendres",
+      "projections"
+    ],
+    "source": "eruptions-comparer.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "coulee-de-lave",
+        "coulée de lave",
+        "Elle caractérise souvent une activité effusive.",
+        24.1,
+        56.14,
+        6
+      ],
+      [
+        "panache-de-cendres",
+        "panache de cendres",
+        "Des fragments fins sont entraînés dans l’atmosphère.",
+        50.9,
+        26.29,
+        6
+      ],
+      [
+        "projections",
+        "projections",
+        "Des fragments de roche sont expulsés lors de l’éruption.",
+        82.8,
+        30.29,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "circulation-ocean",
+    "titre": "Une boucle de circulation océanique",
+    "matiere": "sciences",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "Une boucle de circulation océanique",
+      "courant de surface",
+      "plongée",
+      "courant profond",
+      "remontée"
+    ],
+    "source": "circulation-ocean.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "courant-de-surface",
+        "courant de surface",
+        "Dans ce modèle l’eau chaude se déplace en surface.",
+        46.6,
+        29.0,
+        6
+      ],
+      [
+        "plongee",
+        "plongée",
+        "Une eau devenue plus dense peut s’enfoncer.",
+        77.4,
+        49.14,
+        6
+      ],
+      [
+        "courant-profond",
+        "courant profond",
+        "De l’eau circule lentement en profondeur.",
+        47.6,
+        70.71,
+        6
+      ],
+      [
+        "remontee",
+        "remontée",
+        "Des eaux profondes rejoignent les couches supérieures.",
+        25.6,
+        50.86,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "particules-etats",
+    "titre": "Une même substance dans trois états",
+    "matiere": "sciences",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "Une même substance dans trois états",
+      "état solide",
+      "état liquide",
+      "état gazeux"
+    ],
+    "source": "particules-etats.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "etat-solide",
+        "état solide",
+        "Les particules sont proches et ordonnées dans ce cristal.",
+        17.0,
+        49.29,
+        10
+      ],
+      [
+        "etat-liquide",
+        "état liquide",
+        "Les particules sont proches et mobiles.",
+        50.0,
+        49.29,
+        10
+      ],
+      [
+        "etat-gazeux",
+        "état gazeux",
+        "Les particules sont très espacées.",
+        83.0,
+        49.29,
+        10
+      ]
+    ]
+  },
+  {
+    "id": "dissolution-sel",
+    "titre": "La dissolution du sel à l’échelle microscopique",
+    "matiere": "sciences",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "La dissolution du sel à l’échelle microscopique",
+      "cristal de sel",
+      "dissolution en cours",
+      "solution homogène"
+    ],
+    "source": "dissolution-sel.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "cristal-de-sel",
+        "cristal de sel",
+        "Les ions sont organisés dans un réseau solide.",
+        17.0,
+        49.29,
+        10
+      ],
+      [
+        "dissolution-en-cours",
+        "dissolution en cours",
+        "Des ions se détachent du cristal au contact de l’eau.",
+        50.0,
+        49.29,
+        10
+      ],
+      [
+        "solution-homogene",
+        "solution homogène",
+        "Les ions sont répartis dans l’eau sans dépôt visible.",
+        83.0,
+        49.29,
+        10
+      ]
+    ]
+  },
+  {
+    "id": "masse-dissolution",
+    "titre": "La masse se conserve lors de la dissolution",
+    "matiere": "sciences",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "La masse se conserve lors de la dissolution",
+      "avant dissolution",
+      "après dissolution",
+      "indication de masse"
+    ],
+    "source": "masse-dissolution.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "avant-dissolution",
+        "avant dissolution",
+        "Le solide se trouve au fond du récipient fermé.",
+        24.3,
+        59.57,
+        6
+      ],
+      [
+        "apres-dissolution",
+        "après dissolution",
+        "Le solide est dissous dans le liquide.",
+        75.1,
+        45.14,
+        6
+      ],
+      [
+        "indication-de-masse",
+        "indication de masse",
+        "L’aiguille reste dans la même position car rien n’est entré ni sorti.",
+        74.8,
+        78.43,
+        5
+      ]
+    ]
+  },
+  {
+    "id": "distillation-simple",
+    "titre": "Le principe de la distillation",
+    "matiere": "sciences",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "Le principe de la distillation",
+      "ballon",
+      "réfrigérant",
+      "distillat"
+    ],
+    "source": "distillation-simple.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "ballon",
+        "ballon",
+        "Le mélange liquide se trouve dans ce récipient.",
+        18.7,
+        62.71,
+        6
+      ],
+      [
+        "refrigerant",
+        "réfrigérant",
+        "La vapeur s’y refroidit et redevient liquide.",
+        51.6,
+        41.29,
+        6
+      ],
+      [
+        "distillat",
+        "distillat",
+        "Le liquide recueilli provient de la condensation de la vapeur.",
+        77.7,
+        84.57,
+        3
+      ]
+    ]
+  },
+  {
+    "id": "air-composition",
+    "titre": "Composition approximative de l’air sec",
+    "matiere": "sciences",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "Composition approximative de l’air sec",
+      "diazote",
+      "dioxygène",
+      "autres gaz"
+    ],
+    "source": "air-composition.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "diazote",
+        "diazote",
+        "Il représente environ 78 % du volume.",
+        28.7,
+        58.29,
+        12
+      ],
+      [
+        "dioxygene",
+        "dioxygène",
+        "Il représente environ 21 % du volume.",
+        44.5,
+        29.43,
+        7
+      ],
+      [
+        "autres-gaz",
+        "autres gaz",
+        "La petite tranche agrandie en rouge représente environ 1 %, surtout de l’argon.",
+        82.5,
+        22.29,
+        5
+      ]
+    ]
+  },
+  {
+    "id": "masse-volume-liquide",
+    "titre": "Deux grandeurs pour un liquide",
+    "matiere": "sciences",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "Deux grandeurs pour un liquide",
+      "balance",
+      "bécher",
+      "éprouvette"
+    ],
+    "source": "masse-volume-liquide.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "balance",
+        "balance",
+        "Elle mesure une masse après tarage du récipient.",
+        29.4,
+        75.86,
+        6
+      ],
+      [
+        "becher",
+        "bécher",
+        "Il contient le liquide posé sur la balance.",
+        29.9,
+        46.86,
+        6
+      ],
+      [
+        "eprouvette",
+        "éprouvette",
+        "Ses graduations permettent de lire le volume.",
+        74.7,
+        47.29,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "conducteur-isolants",
+    "titre": "Des matériaux dans un circuit",
+    "matiere": "sciences",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "Des matériaux dans un circuit",
+      "métal",
+      "bois sec",
+      "verre"
+    ],
+    "source": "conducteur-isolants.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "metal",
+        "métal",
+        "Un métal comme l’aluminium conduit le courant.",
+        17.0,
+        49.29,
+        10
+      ],
+      [
+        "bois-sec",
+        "bois sec",
+        "Le bois sec est isolant dans un circuit de classe.",
+        50.0,
+        49.29,
+        10
+      ],
+      [
+        "verre",
+        "verre",
+        "Le verre ordinaire est isolant à température ambiante.",
+        83.0,
+        49.29,
+        10
+      ]
+    ]
+  },
+  {
+    "id": "contact-interrupteur",
+    "titre": "Ouvrir ou fermer un circuit",
+    "matiere": "sciences",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "Ouvrir ou fermer un circuit",
+      "contact ouvert",
+      "contact fermé",
+      "lampe allumée"
+    ],
+    "source": "contact-interrupteur.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "contact-ouvert",
+        "contact ouvert",
+        "La coupure empêche le passage du courant.",
+        26.0,
+        68.0,
+        6
+      ],
+      [
+        "contact-ferme",
+        "contact fermé",
+        "Les deux bornes sont reliées.",
+        74.2,
+        74.71,
+        6
+      ],
+      [
+        "lampe-allumee",
+        "lampe allumée",
+        "La boucle de droite est fermée.",
+        90.4,
+        50.0,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "courant-convention",
+    "titre": "Le sens conventionnel du courant",
+    "matiere": "sciences",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "Le sens conventionnel du courant",
+      "borne positive",
+      "courant aller",
+      "courant retour"
+    ],
+    "source": "courant-convention.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "borne-positive",
+        "borne positive",
+        "Le courant conventionnel sort du générateur par cette borne dans le circuit extérieur.",
+        16.6,
+        28.29,
+        4
+      ],
+      [
+        "courant-aller",
+        "courant aller",
+        "Le courant se dirige vers la lampe.",
+        48.7,
+        14.57,
+        6
+      ],
+      [
+        "courant-retour",
+        "courant retour",
+        "Le courant revient à la borne négative.",
+        47.7,
+        81.57,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "ombre-penombre",
+    "titre": "Ombre et pénombre",
+    "matiere": "sciences",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "Ombre et pénombre",
+      "source étendue",
+      "objet opaque",
+      "ombre totale",
+      "pénombre"
+    ],
+    "source": "ombre-penombre.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "source-etendue",
+        "source étendue",
+        "Les rayons sont émis par plusieurs points.",
+        13.4,
+        49.57,
+        6
+      ],
+      [
+        "objet-opaque",
+        "objet opaque",
+        "Il intercepte une partie de la lumière.",
+        40.3,
+        49.57,
+        4
+      ],
+      [
+        "ombre-totale",
+        "ombre totale",
+        "Aucun point de la source n’est visible depuis cette région.",
+        51.8,
+        50.0,
+        2.7
+      ],
+      [
+        "penombre",
+        "pénombre",
+        "Seule une partie de la source est visible.",
+        74.6,
+        37.0,
+        4
+      ]
+    ]
+  },
+  {
+    "id": "chaine-information",
+    "titre": "La chaîne d’information d’un objet connecté",
+    "matiere": "sciences",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "La chaîne d’information d’un objet connecté",
+      "acquérir",
+      "traiter",
+      "communiquer"
+    ],
+    "source": "chaine-information.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "acquerir",
+        "acquérir",
+        "Le capteur recueille une information.",
+        17.0,
+        49.29,
+        10
+      ],
+      [
+        "traiter",
+        "traiter",
+        "Le microcontrôleur applique le programme.",
+        50.0,
+        49.29,
+        10
+      ],
+      [
+        "communiquer",
+        "communiquer",
+        "Le haut-parleur transmet un message sonore.",
+        83.0,
+        49.29,
+        10
+      ]
+    ]
+  },
+  {
+    "id": "addition-relatifs",
+    "titre": "Ajouter cinq à moins trois",
+    "matiere": "maths",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "Ajouter cinq à moins trois",
+      "origine",
+      "position initiale",
+      "déplacement rouge",
+      "résultat"
+    ],
+    "source": "addition-relatifs.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "origine",
+        "origine",
+        "Le trait noir le plus long indique zéro.",
+        50.0,
+        59.71,
+        4
+      ],
+      [
+        "position-initiale",
+        "position initiale",
+        "Le point bleu indique le nombre de départ.",
+        26.0,
+        59.0,
+        4
+      ],
+      [
+        "deplacement-rouge",
+        "déplacement rouge",
+        "Ajouter cinq revient à avancer de cinq unités vers la droite.",
+        46.0,
+        22.86,
+        6
+      ],
+      [
+        "resultat",
+        "résultat",
+        "Le point rouge indique plus deux.",
+        66.0,
+        59.43,
+        4
+      ]
+    ]
+  },
+  {
+    "id": "soustraire-positif",
+    "titre": "Soustraire six à deux",
+    "matiere": "maths",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "Soustraire six à deux",
+      "origine",
+      "position initiale",
+      "déplacement rouge",
+      "résultat"
+    ],
+    "source": "soustraire-positif.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "origine",
+        "origine",
+        "Le trait noir le plus long indique zéro.",
+        50.0,
+        59.71,
+        4
+      ],
+      [
+        "position-initiale",
+        "position initiale",
+        "Le point bleu indique le nombre de départ.",
+        66.0,
+        59.0,
+        4
+      ],
+      [
+        "deplacement-rouge",
+        "déplacement rouge",
+        "Soustraire six revient à reculer de six unités vers la gauche.",
+        42.0,
+        22.86,
+        6
+      ],
+      [
+        "resultat",
+        "résultat",
+        "Le point rouge indique moins quatre.",
+        18.0,
+        59.43,
+        4
+      ]
+    ]
+  },
+  {
+    "id": "distance-zero",
+    "titre": "Les opposés et la distance à zéro",
+    "matiere": "maths",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "Les opposés et la distance à zéro",
+      "opposé négatif",
+      "zéro",
+      "opposé positif"
+    ],
+    "source": "distance-zero.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "oppose-negatif",
+        "opposé négatif",
+        "Le point se situe quatre unités avant zéro.",
+        18.0,
+        59.14,
+        6
+      ],
+      [
+        "zero",
+        "zéro",
+        "Ce repère est à égale distance des deux points.",
+        50.0,
+        59.14,
+        6
+      ],
+      [
+        "oppose-positif",
+        "opposé positif",
+        "Le point se situe quatre unités après zéro.",
+        82.0,
+        59.14,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "comparer-parts",
+    "titre": "Comparer des fractions de la même unité",
+    "matiere": "maths",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "Comparer des fractions de la même unité",
+      "deux tiers",
+      "trois quarts",
+      "une moitié"
+    ],
+    "source": "comparer-parts.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "deux-tiers",
+        "deux tiers",
+        "Cette fraction est comprise entre la moitié et trois quarts.",
+        42.2,
+        24.0,
+        6
+      ],
+      [
+        "trois-quarts",
+        "trois quarts",
+        "Cette part est la plus grande.",
+        44.5,
+        49.14,
+        6
+      ],
+      [
+        "une-moitie",
+        "une moitié",
+        "Cette part est la plus petite.",
+        38.4,
+        73.86,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "addition-sixiemes",
+    "titre": "Additionner deux fractions de même dénominateur",
+    "matiere": "maths",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "Additionner deux fractions de même dénominateur",
+      "deux sixièmes",
+      "trois sixièmes",
+      "somme"
+    ],
+    "source": "addition-sixiemes.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "deux-sixiemes",
+        "deux sixièmes",
+        "Deux parts bleues sur six.",
+        16.4,
+        25.57,
+        6
+      ],
+      [
+        "trois-sixiemes",
+        "trois sixièmes",
+        "Trois parts jaunes sur six.",
+        65.1,
+        25.14,
+        6
+      ],
+      [
+        "somme",
+        "somme",
+        "Cinq sixièmes sont coloriés après addition.",
+        48.5,
+        71.86,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "triple-quart",
+    "titre": "Multiplier un quart par trois",
+    "matiere": "maths",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "Multiplier un quart par trois",
+      "premier quart",
+      "troisième quart",
+      "produit"
+    ],
+    "source": "triple-quart.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "premier-quart",
+        "premier quart",
+        "Le bleu marque un quart d’unité.",
+        7.5,
+        26.57,
+        3
+      ],
+      [
+        "troisieme-quart",
+        "troisième quart",
+        "Le vert est le dernier des trois quarts ajoutés.",
+        73.2,
+        26.57,
+        3
+      ],
+      [
+        "produit",
+        "produit",
+        "Trois fois un quart donne trois quarts.",
+        41.9,
+        74.57,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "arbre-calcul",
+    "titre": "Lire un arbre de calcul",
+    "matiere": "maths",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "Lire un arbre de calcul",
+      "multiplication",
+      "troisième valeur",
+      "addition finale"
+    ],
+    "source": "arbre-calcul.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "multiplication",
+        "multiplication",
+        "Le produit des deux premières valeurs est calculé en premier.",
+        32.2,
+        45.0,
+        6
+      ],
+      [
+        "troisieme-valeur",
+        "troisième valeur",
+        "Elle est ajoutée au produit.",
+        73.2,
+        16.43,
+        6
+      ],
+      [
+        "addition-finale",
+        "addition finale",
+        "Elle combine le produit et la troisième valeur.",
+        50.1,
+        78.14,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "balance-equation",
+    "titre": "Une balance en équilibre",
+    "matiere": "maths",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "Une balance en équilibre",
+      "inconnue",
+      "équilibre",
+      "masses connues"
+    ],
+    "source": "balance-equation.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "inconnue",
+        "inconnue",
+        "La boîte bleue a une masse égale à deux boules.",
+        13.9,
+        38.43,
+        5
+      ],
+      [
+        "equilibre",
+        "équilibre",
+        "Le fléau horizontal indique que les deux plateaux portent la même masse.",
+        50.0,
+        50.57,
+        6
+      ],
+      [
+        "masses-connues",
+        "masses connues",
+        "Les boules jaunes sont supposées identiques sur les deux plateaux.",
+        77.6,
+        40.29,
+        8
+      ]
+    ]
+  },
+  {
+    "id": "echelle-graphique",
+    "titre": "Mesurer une distance sur un plan",
+    "matiere": "maths",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "Mesurer une distance sur un plan",
+      "extrémité de départ",
+      "distance sur le plan",
+      "échelle graphique"
+    ],
+    "source": "echelle-graphique.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "extremite-de-depart",
+        "extrémité de départ",
+        "Le premier point rouge sert de départ à la mesure.",
+        20.1,
+        22.14,
+        6
+      ],
+      [
+        "distance-sur-le-plan",
+        "distance sur le plan",
+        "Le segment pointillé correspond à une distance à vol d’oiseau.",
+        50.4,
+        22.29,
+        6
+      ],
+      [
+        "echelle-graphique",
+        "échelle graphique",
+        "Cette barre sert à convertir une longueur du plan en distance réelle si la valeur d’une division est connue.",
+        49.9,
+        79.14,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "alternes-internes",
+    "titre": "Deux angles alternes-internes",
+    "matiere": "maths",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "Deux angles alternes-internes",
+      "angle bleu",
+      "angle orange",
+      "sécante"
+    ],
+    "source": "alternes-internes.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "angle-bleu",
+        "angle bleu",
+        "Il est situé sous la parallèle supérieure.",
+        46.7,
+        35.57,
+        3.4
+      ],
+      [
+        "angle-orange",
+        "angle orange",
+        "Il est intérieur et de l’autre côté de la sécante.",
+        53.1,
+        63.29,
+        3.4
+      ],
+      [
+        "secante",
+        "sécante",
+        "Cette droite oblique coupe les deux parallèles.",
+        50.0,
+        50.0,
+        4
+      ]
+    ]
+  },
+  {
+    "id": "angles-correspondants",
+    "titre": "Deux angles correspondants",
+    "matiere": "maths",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "Deux angles correspondants",
+      "angle bleu",
+      "angle orange",
+      "sécante"
+    ],
+    "source": "angles-correspondants.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "angle-bleu",
+        "angle bleu",
+        "Il est situé sous la parallèle supérieure.",
+        46.7,
+        35.57,
+        3.4
+      ],
+      [
+        "angle-orange",
+        "angle orange",
+        "Il occupe la même position au second croisement.",
+        69.5,
+        73.86,
+        3.4
+      ],
+      [
+        "secante",
+        "sécante",
+        "Cette droite oblique coupe les deux parallèles.",
+        50.0,
+        50.0,
+        4
+      ]
+    ]
+  },
+  {
+    "id": "parallelogramme-construction",
+    "titre": "Construire le quatrième sommet",
+    "matiere": "maths",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "Construire le quatrième sommet",
+      "première parallèle",
+      "seconde parallèle",
+      "quatrième sommet"
+    ],
+    "source": "parallelogramme-construction.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "premiere-parallele",
+        "première parallèle",
+        "Les pointillés bleus sont parallèles au côté horizontal.",
+        41.6,
+        74.43,
+        6
+      ],
+      [
+        "seconde-parallele",
+        "seconde parallèle",
+        "Les pointillés rouges sont parallèles au côté oblique.",
+        76.5,
+        50.14,
+        6
+      ],
+      [
+        "quatrieme-sommet",
+        "quatrième sommet",
+        "Il est à l’intersection des parallèles.",
+        68.4,
+        74.43,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "parallelogramme-surface",
+    "titre": "L’aire du parallélogramme",
+    "matiere": "maths",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "L’aire du parallélogramme",
+      "base",
+      "hauteur associée",
+      "triangle à déplacer"
+    ],
+    "source": "parallelogramme-surface.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "base",
+        "base",
+        "Ce côté bleu peut servir de base.",
+        49.9,
+        75.57,
+        6
+      ],
+      [
+        "hauteur-associee",
+        "hauteur associée",
+        "Cette longueur perpendiculaire à la base sert au calcul de l’aire.",
+        30.8,
+        45.57,
+        4
+      ],
+      [
+        "triangle-a-deplacer",
+        "triangle à déplacer",
+        "On peut le reporter à droite pour obtenir un rectangle de même aire.",
+        23.4,
+        64.29,
+        4
+      ]
+    ]
+  },
+  {
+    "id": "construction-diametre",
+    "titre": "Tracer le cercle de diamètre donné",
+    "matiere": "maths",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "Tracer le cercle de diamètre donné",
+      "segment initial",
+      "milieu construit",
+      "cercle final"
+    ],
+    "source": "construction-diametre.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "segment-initial",
+        "segment initial",
+        "Les extrémités du diamètre sont données.",
+        17.2,
+        56.14,
+        6
+      ],
+      [
+        "milieu-construit",
+        "milieu construit",
+        "Le milieu sera le centre du cercle.",
+        50.1,
+        56.57,
+        6
+      ],
+      [
+        "cercle-final",
+        "cercle final",
+        "Le rayon est la moitié du diamètre.",
+        83.0,
+        42.57,
+        4
+      ]
+    ]
+  },
+  {
+    "id": "aix-palais",
+    "titre": "Le palais de Charlemagne à Aix-la-Chapelle",
+    "matiere": "histoire",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "Le palais de Charlemagne à Aix-la-Chapelle",
+      "salle d’audience",
+      "chapelle palatine",
+      "cour"
+    ],
+    "source": "aix-palais.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "salle-daudience",
+        "salle d’audience",
+        "Le souverain reçoit ses visiteurs dans une grande salle.",
+        47.6,
+        46.57,
+        6
+      ],
+      [
+        "chapelle-palatine",
+        "chapelle palatine",
+        "Le lieu de culte est intégré au palais.",
+        82.7,
+        40.43,
+        6
+      ],
+      [
+        "cour",
+        "cour",
+        "Elle relie les bâtiments dans cette évocation simplifiée.",
+        52.9,
+        72.57,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "ville-islam-medieval",
+    "titre": "Une ville du monde musulman médiéval",
+    "matiere": "histoire",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "Une ville du monde musulman médiéval",
+      "mosquée",
+      "souk",
+      "habitations"
+    ],
+    "source": "ville-islam-medieval.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "mosquee",
+        "mosquée",
+        "Les fidèles s’y réunissent pour la prière.",
+        21.2,
+        45.86,
+        6
+      ],
+      [
+        "souk",
+        "souk",
+        "Des marchands proposent leurs produits au marché.",
+        62.7,
+        75.86,
+        6
+      ],
+      [
+        "habitations",
+        "habitations",
+        "Les maisons forment des quartiers serrés.",
+        75.2,
+        51.86,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "mediterranee-echanges",
+    "titre": "Le commerce en Méditerranée médiévale",
+    "matiere": "histoire",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "Le commerce en Méditerranée médiévale",
+      "port de départ",
+      "navire marchand",
+      "port d’arrivée"
+    ],
+    "source": "mediterranee-echanges.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "port-de-depart",
+        "port de départ",
+        "Des marchandises sont chargées sur les quais.",
+        14.6,
+        58.14,
+        6
+      ],
+      [
+        "navire-marchand",
+        "navire marchand",
+        "Il transporte des produits entre les ports.",
+        51.9,
+        66.0,
+        6
+      ],
+      [
+        "port-darrivee",
+        "port d’arrivée",
+        "Les marchandises peuvent ensuite gagner l’intérieur des terres.",
+        82.8,
+        61.14,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "hommage-medieval",
+    "titre": "Le geste de l’hommage",
+    "matiere": "histoire",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "Le geste de l’hommage",
+      "seigneur",
+      "mains réunies",
+      "vassal"
+    ],
+    "source": "hommage-medieval.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "seigneur",
+        "seigneur",
+        "Il reçoit l’hommage du vassal.",
+        30.4,
+        45.14,
+        6
+      ],
+      [
+        "mains-reunies",
+        "mains réunies",
+        "Ce geste symbolise l’engagement personnel.",
+        49.0,
+        46.14,
+        4
+      ],
+      [
+        "vassal",
+        "vassal",
+        "Il s’engage à servir son seigneur.",
+        65.0,
+        56.71,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "ordres-medievaux",
+    "titre": "La représentation médiévale des trois ordres",
+    "matiere": "histoire",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "La représentation médiévale des trois ordres",
+      "clergé",
+      "noblesse",
+      "travailleurs"
+    ],
+    "source": "ordres-medievaux.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "clerge",
+        "clergé",
+        "Dans cette représentation il regroupe ceux qui prient.",
+        17.0,
+        49.29,
+        10
+      ],
+      [
+        "noblesse",
+        "noblesse",
+        "Dans cette représentation elle correspond à ceux qui combattent.",
+        50.0,
+        49.29,
+        10
+      ],
+      [
+        "travailleurs",
+        "travailleurs",
+        "Ce groupe comprend notamment les paysans et les artisans.",
+        83.0,
+        49.29,
+        10
+      ]
+    ]
+  },
+  {
+    "id": "assolement-triennal",
+    "titre": "Trois soles au Moyen Âge",
+    "matiere": "histoire",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "Trois soles au Moyen Âge",
+      "céréales",
+      "terre semée",
+      "jachère"
+    ],
+    "source": "assolement-triennal.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "cereales",
+        "céréales",
+        "Cette sole porte des céréales visibles à maturité.",
+        20.6,
+        68.43,
+        6
+      ],
+      [
+        "terre-semee",
+        "terre semée",
+        "Une deuxième sole porte une autre culture selon la saison.",
+        50.5,
+        68.43,
+        6
+      ],
+      [
+        "jachere",
+        "jachère",
+        "Cette terre reste temporairement sans culture et peut être pâturée.",
+        78.5,
+        68.43,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "atelier-renaissance",
+    "titre": "Dans un atelier de la Renaissance",
+    "matiere": "histoire",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "Dans un atelier de la Renaissance",
+      "chevalet",
+      "peintre",
+      "palette"
+    ],
+    "source": "atelier-renaissance.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "chevalet",
+        "chevalet",
+        "Il soutient le tableau pendant le travail.",
+        29.3,
+        76.43,
+        4
+      ],
+      [
+        "peintre",
+        "peintre",
+        "Il utilise un pinceau pour appliquer la couleur.",
+        69.1,
+        48.43,
+        6
+      ],
+      [
+        "palette",
+        "palette",
+        "Elle permet de préparer et mélanger les couleurs.",
+        75.4,
+        74.71,
+        5
+      ]
+    ]
+  },
+  {
+    "id": "versailles-jardins",
+    "titre": "Versailles et ses jardins à la française",
+    "matiere": "histoire",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "Versailles et ses jardins à la française",
+      "château",
+      "parterres",
+      "bassin"
+    ],
+    "source": "versailles-jardins.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "chateau",
+        "château",
+        "Il accueille la cour de Louis XIV.",
+        50.1,
+        18.86,
+        6
+      ],
+      [
+        "parterres",
+        "parterres",
+        "Ces espaces dessinent des motifs réguliers et symétriques.",
+        34.9,
+        53.71,
+        6
+      ],
+      [
+        "bassin",
+        "bassin",
+        "Il souligne le grand axe des jardins.",
+        50.6,
+        62.43,
+        4
+      ]
+    ]
+  },
+  {
+    "id": "transition-demographique",
+    "titre": "Une transition démographique simplifiée",
+    "matiere": "geographie",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "Une transition démographique simplifiée",
+      "baisse de la mortalité",
+      "baisse de la natalité",
+      "fort accroissement naturel"
+    ],
+    "source": "transition-demographique.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "baisse-de-la-mortalite",
+        "baisse de la mortalité",
+        "La courbe bleue diminue en premier.",
+        34.7,
+        46.86,
+        6
+      ],
+      [
+        "baisse-de-la-natalite",
+        "baisse de la natalité",
+        "La courbe rouge diminue plus tard.",
+        63.4,
+        41.0,
+        6
+      ],
+      [
+        "fort-accroissement-naturel",
+        "fort accroissement naturel",
+        "Le grand écart entre les deux taux traduit une croissance rapide.",
+        46.1,
+        40.29,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "pyramide-ages",
+    "titre": "Lire une pyramide des âges",
+    "matiere": "geographie",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "Lire une pyramide des âges",
+      "jeunes",
+      "personnes âgées",
+      "classe d’âge intermédiaire"
+    ],
+    "source": "pyramide-ages.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "jeunes",
+        "jeunes",
+        "Les classes les plus jeunes sont à la base.",
+        34.8,
+        79.0,
+        6
+      ],
+      [
+        "personnes-agees",
+        "personnes âgées",
+        "Les classes les plus âgées sont au sommet.",
+        49.8,
+        16.86,
+        6
+      ],
+      [
+        "classe-dage-intermediaire",
+        "classe d’âge intermédiaire",
+        "La longueur de chaque barre représente un effectif dans un des deux groupes.",
+        61.4,
+        48.71,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "inegalites-soins",
+    "titre": "Des distances inégales pour accéder aux soins",
+    "matiere": "geographie",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "Des distances inégales pour accéder aux soins",
+      "centre de soins",
+      "village",
+      "maison éloignée"
+    ],
+    "source": "inegalites-soins.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "centre-de-soins",
+        "centre de soins",
+        "Le bâtiment à la croix offre des services de santé.",
+        19.7,
+        33.86,
+        6
+      ],
+      [
+        "village",
+        "village",
+        "Ce groupe de maisons rassemble plusieurs familles.",
+        30.2,
+        74.57,
+        6
+      ],
+      [
+        "maison-eloignee",
+        "maison éloignée",
+        "La distance complique les déplacements vers le centre.",
+        75.5,
+        33.14,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "ressources-energie",
+    "titre": "Ressources renouvelables et fossiles",
+    "matiere": "geographie",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "Ressources renouvelables et fossiles",
+      "rayonnement solaire",
+      "charbon",
+      "vent"
+    ],
+    "source": "ressources-energie.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "rayonnement-solaire",
+        "rayonnement solaire",
+        "Cette ressource est renouvelable à l’échelle humaine.",
+        17.0,
+        49.29,
+        10
+      ],
+      [
+        "charbon",
+        "charbon",
+        "Ce combustible fossile se forme sur des millions d’années.",
+        50.0,
+        49.29,
+        10
+      ],
+      [
+        "vent",
+        "vent",
+        "Cette ressource renouvelable fait tourner les pales.",
+        83.0,
+        49.29,
+        10
+      ]
+    ]
+  },
+  {
+    "id": "systemes-agricoles",
+    "titre": "Deux modes de mise en valeur agricole",
+    "matiere": "geographie",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "Deux modes de mise en valeur agricole",
+      "culture intensive",
+      "élevage extensif",
+      "ferme"
+    ],
+    "source": "systemes-agricoles.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "culture-intensive",
+        "culture intensive",
+        "Dans cet exemple les intrants et le travail sont importants par hectare.",
+        23.0,
+        69.57,
+        6
+      ],
+      [
+        "elevage-extensif",
+        "élevage extensif",
+        "Dans cet exemple peu d’animaux occupent une vaste prairie.",
+        74.6,
+        68.0,
+        6
+      ],
+      [
+        "ferme",
+        "ferme",
+        "Les bâtiments servent à organiser la production.",
+        52.9,
+        39.14,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "effet-serre",
+    "titre": "Le principe de l’effet de serre",
+    "matiere": "geographie",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "Le principe de l’effet de serre",
+      "rayonnement solaire",
+      "infrarouge terrestre",
+      "rayonnement vers le sol",
+      "rayonnement vers l’espace"
+    ],
+    "source": "effet-serre.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "rayonnement-solaire",
+        "rayonnement solaire",
+        "Une partie de l’énergie solaire atteint la surface.",
+        29.6,
+        48.14,
+        6
+      ],
+      [
+        "infrarouge-terrestre",
+        "infrarouge terrestre",
+        "La surface réchauffée émet un rayonnement infrarouge.",
+        54.2,
+        57.57,
+        6
+      ],
+      [
+        "rayonnement-vers-le-sol",
+        "rayonnement vers le sol",
+        "Les gaz à effet de serre émettent aussi vers la surface.",
+        74.3,
+        55.86,
+        6
+      ],
+      [
+        "rayonnement-vers-lespace",
+        "rayonnement vers l’espace",
+        "Une partie de l’énergie quitte le système terrestre.",
+        70.8,
+        16.43,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "risque-glissement",
+    "titre": "Un glissement de terrain près d’un village",
+    "matiere": "geographie",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "Un glissement de terrain près d’un village",
+      "aléa",
+      "enjeux",
+      "protection"
+    ],
+    "source": "risque-glissement.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "alea",
+        "aléa",
+        "Une masse de terre peut se déplacer sur la pente.",
+        30.4,
+        64.57,
+        6
+      ],
+      [
+        "enjeux",
+        "enjeux",
+        "Habitants et bâtiments peuvent subir des dommages.",
+        73.2,
+        71.71,
+        6
+      ],
+      [
+        "protection",
+        "protection",
+        "Un ouvrage cherche à limiter les dommages.",
+        53.6,
+        66.57,
+        4
+      ]
+    ]
+  },
+  {
+    "id": "lampe-court-circuitee",
+    "titre": "Reconnaître une lampe court-circuitée",
+    "matiere": "sciences",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "Reconnaître une lampe court-circuitée",
+      "lampe contournée",
+      "branche de dérivation",
+      "résistance en série"
+    ],
+    "source": "lampe-court-circuitee.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "lampe-contournee",
+        "lampe contournée",
+        "Ses deux bornes sont au même potentiel. Elle reste éteinte.",
+        82.6,
+        48.0,
+        6
+      ],
+      [
+        "branche-de-derivation",
+        "branche de dérivation",
+        "Le trajet rouge contourne la lampe.",
+        57.8,
+        49.14,
+        6
+      ],
+      [
+        "resistance-en-serie",
+        "résistance en série",
+        "Elle limite le courant dans ce modèle théorique.",
+        37.6,
+        20.43,
+        5
+      ]
+    ]
+  },
+  {
+    "id": "rayon-ouvertures",
+    "titre": "La propagation rectiligne de la lumière",
+    "matiere": "sciences",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "La propagation rectiligne de la lumière",
+      "source lumineuse",
+      "ouverture centrale",
+      "écran"
+    ],
+    "source": "rayon-ouvertures.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "source-lumineuse",
+        "source lumineuse",
+        "Elle émet de la lumière.",
+        9.2,
+        49.14,
+        4
+      ],
+      [
+        "ouverture-centrale",
+        "ouverture centrale",
+        "La lumière passe si les ouvertures sont alignées dans un milieu homogène.",
+        50.7,
+        49.0,
+        4
+      ],
+      [
+        "ecran",
+        "écran",
+        "Une tache lumineuse apparaît sur celui-ci.",
+        89.4,
+        49.0,
+        4
+      ]
+    ]
+  },
+  {
+    "id": "empire-carolingien",
+    "titre": "Gouverner l’Empire carolingien",
+    "matiere": "histoire",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "Gouverner l’Empire carolingien",
+      "couronne impériale",
+      "acte écrit",
+      "église"
+    ],
+    "source": "empire-carolingien.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "couronne-imperiale",
+        "couronne impériale",
+        "Charlemagne est couronné empereur à Rome en 800.",
+        17.0,
+        49.29,
+        10
+      ],
+      [
+        "acte-ecrit",
+        "acte écrit",
+        "Les décisions impériales sont notamment diffusées par écrit.",
+        50.0,
+        49.29,
+        10
+      ],
+      [
+        "eglise",
+        "église",
+        "Le pouvoir de Charlemagne s’appuie sur l’Église.",
+        83.0,
+        49.29,
+        10
+      ]
+    ]
+  },
+  {
+    "id": "extension-domaine-royal",
+    "titre": "Le principe de l’agrandissement du domaine royal",
+    "matiere": "histoire",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "Le principe de l’agrandissement du domaine royal",
+      "domaine initial",
+      "territoire acquis",
+      "domaine agrandi"
+    ],
+    "source": "extension-domaine-royal.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "domaine-initial",
+        "domaine initial",
+        "Le bleu montre les terres contrôlées directement par le roi.",
+        30.6,
+        50.71,
+        6
+      ],
+      [
+        "territoire-acquis",
+        "territoire acquis",
+        "Le fief jaune passe sous contrôle royal dans la seconde vue.",
+        16.6,
+        36.29,
+        6
+      ],
+      [
+        "domaine-agrandi",
+        "domaine agrandi",
+        "La surface bleue augmente. Ce modèle est fictif et ne reproduit pas de frontières historiques.",
+        73.9,
+        40.86,
+        9
+      ]
+    ]
+  },
+  {
+    "id": "acces-eau-potable",
+    "titre": "Accéder à l’eau potable",
+    "matiere": "geographie",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "Accéder à l’eau potable",
+      "eau stockée",
+      "puits",
+      "robinet"
+    ],
+    "source": "acces-eau-potable.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "eau-stockee",
+        "eau stockée",
+        "L’eau doit être conservée dans un récipient propre et couvert.",
+        16.8,
+        52.71,
+        6
+      ],
+      [
+        "puits",
+        "puits",
+        "Une source souterraine peut nécessiter un traitement et un contrôle.",
+        49.4,
+        52.14,
+        6
+      ],
+      [
+        "robinet",
+        "robinet",
+        "Une distribution à domicile évite les trajets de collecte.",
+        80.7,
+        29.71,
+        6
+      ]
+    ]
+  }
+]

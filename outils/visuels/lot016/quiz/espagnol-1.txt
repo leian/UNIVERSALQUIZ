@@ -1,0 +1,32 @@
+T|Espagnol · À la maison et à l’école|Retrouve les mots sur les images.|autre|🌍|⭐
+## Le corps|🌍
+F|img0|bibli:en-body
+E|Place les mots en espagnol sur le dessin.|head=cabeza|shoulder=hombro|hand=mano|knee=rodilla|foot=pie|cabeza — la tête · hombro — l’épaule · mano — la main · rodilla — le genou · pie — le pied|sch=img0
+## Le visage|🌍
+F|img1|bibli:en-face
+E|Place les mots en espagnol sur le dessin.|hair=pelo|eye=ojo|ear=oreja|nose=nariz|mouth=boca|pelo — les cheveux · ojo — un œil · oreja — une oreille · nariz — le nez · boca — la bouche|sch=img1
+## Les pièces de la maison|🌍
+F|img2|bibli:en-home
+E|Place les mots en espagnol sur le dessin.|bedroom=dormitorio|kitchen=cocina|bathroom=cuarto de baño|living-room=salón|dormitorio — la chambre · cocina — la cuisine · cuarto de baño — la salle de bains · salón — le salon|sch=img2
+## La chambre|🌍
+F|img3|bibli:en-bedroom
+E|Place les mots en espagnol sur le dessin.|bed=cama|desk=escritorio|wardrobe=armario|lamp=lámpara|chair=silla|cama — un lit · escritorio — un bureau · armario — une armoire · lámpara — une lampe · silla — une chaise|sch=img3
+## La classe|🌍
+F|img4|bibli:en-classroom
+E|Place les mots en espagnol sur le dessin.|board=pizarra|window=ventana|desk=pupitre|chair=silla|pizarra — le tableau · ventana — la fenêtre · pupitre — le pupitre · silla — la chaise|sch=img4
+## La trousse|🌍
+F|img5|bibli:en-pencil-case
+E|Place les mots en espagnol sur le dessin.|pencil=lápiz|ruler=regla|rubber=goma de borrar|lápiz — un crayon · regla — une règle · goma de borrar — une gomme|sch=img5
+## La famille|🌍
+F|img6|bibli:en-family
+E|Place les mots en espagnol sur le dessin.|mother=madre|father=padre|daughter=hija|son=hijo|madre — la mère · padre — le père · hija — la fille · hijo — le fils|sch=img6
+## Les vêtements|🌍
+F|img7|bibli:en-clothes
+E|Place les mots en espagnol sur le dessin.|t-shirt=camiseta|trousers=pantalones|shoes=zapatos|camiseta — un tee-shirt · pantalones — un pantalon · zapatos — des chaussures|sch=img7
+## Au marché|🌍
+F|img8|bibli:en-food
+E|Place les mots en espagnol sur le dessin.|apple=manzana|bread=pan|cheese=queso|manzana — une pomme · pan — du pain · queso — du fromage|sch=img8
+## Le petit-déjeuner|🌍
+F|img9|bibli:en-breakfast
+E|Place les mots en espagnol sur le dessin.|milk=leche|egg=huevo|toast=tostada|leche — du lait · huevo — un œuf · tostada — du pain grillé|sch=img9
+FIN

@@ -1,0 +1,32 @@
+T|Espagnol · Le monde autour de nous|Retrouve les mots sur les images.|autre|🌍|⭐
+## Les animaux|🌍
+F|img0|bibli:en-wildlife
+E|Place les mots en espagnol sur le dessin.|fish=pez|bird=pájaro|butterfly=mariposa|pez — un poisson · pájaro — un oiseau · mariposa — un papillon|sch=img0
+## Les fruits|🌍
+F|img1|bibli:en-fruit
+E|Place les mots en espagnol sur le dessin.|orange=naranja|banana=plátano|watermelon=sandía|naranja — une orange · plátano — une banane · sandía — une pastèque|sch=img1
+## Les légumes|🌍
+F|img2|bibli:en-vegetables
+E|Place les mots en espagnol sur le dessin.|carrot=zanahoria|tomato=tomate|cucumber=pepino|zanahoria — une carotte · tomate — une tomate · pepino — un concombre|sch=img2
+## Les couleurs|🌍
+F|img3|bibli:en-colours
+E|Place les mots en espagnol sur le dessin.|red=rojo|blue=azul|yellow=amarillo|rojo — rouge · azul — bleu · amarillo — jaune|sch=img3
+## Les formes|🌍
+F|img4|bibli:en-shapes
+E|Place les mots en espagnol sur le dessin.|circle=círculo|square=cuadrado|triangle=triángulo|círculo — un cercle · cuadrado — un carré · triángulo — un triangle|sch=img4
+## À table|🌍
+F|img5|bibli:en-table
+E|Place les mots en espagnol sur le dessin.|fork=tenedor|plate=plato|spoon=cuchara|tenedor — une fourchette · plato — une assiette · cuchara — une cuillère|sch=img5
+## La nature|🌍
+F|img6|bibli:en-nature
+E|Place les mots en espagnol sur le dessin.|mountain=montaña|tree=árbol|river=río|montaña — une montagne · árbol — un arbre · río — une rivière|sch=img6
+## Les moments de la journée|🌍
+F|img7|bibli:en-day
+E|Place les mots en espagnol sur le dessin.|sunrise=amanecer|noon=mediodía|night=noche|amanecer — le lever du soleil · mediodía — midi · noche — la nuit|sch=img7
+## L’heure|🌍
+F|img8|bibli:en-time
+E|Place les mots en espagnol sur le dessin.|three-oclock=las tres|six-oclock=las seis|nine-oclock=las nueve|las tres — trois heures · las seis — six heures · las nueve — neuf heures|sch=img8
+## Les directions|🌍
+F|img9|bibli:en-directions
+E|Place les mots en espagnol sur le dessin.|left=a la izquierda|straight-ahead=todo recto|right=a la derecha|a la izquierda — à gauche · todo recto — tout droit · a la derecha — à droite|sch=img9
+FIN

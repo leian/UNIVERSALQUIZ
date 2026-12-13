@@ -50,7 +50,8 @@ const eauEnrichie = pilote.ajouterQuestionsIllustrees(eau, catalogue, '6e');
 assert.match(eauEnrichie, /bibli:cycle-naturel-eau/);
 assert.match(eauEnrichie, /^E\|/m);
 assert.doesNotMatch(eauEnrichie, /ruissellement|\|fleuve=/);
-assert.equal(pilote.ajouterQuestionsIllustrees(eau, catalogue, 'CP'), eau);
+assert.match(pilote.ajouterQuestionsIllustrees(eau, catalogue, 'CP'), /bibli:cycle-naturel-eau/);
+assert.equal(pilote.ajouterQuestionsIllustrees(eau, catalogue, 'PS'), eau);
 const notionsGrok = "vaporisation (évaporation) ; élévation de la vapeur d’eau ; liquéfaction et formation des nuages ; précipitation (pluie, neige, grêle) ; solidification ; fusion ; infiltration et nappes souterraines ; ruissellement et cours d’eau ; cycle fermé de l’eau ; quantité d’eau constante sur Terre";
 const eauGrok = pilote.ajouterQuestionsIllustrees(lecon(notionsGrok, question), catalogue, '6e');
 assert.match(eauGrok, /bibli:cycle-naturel-eau/);
@@ -236,6 +237,26 @@ for (const item of catalogue.items) {
   assert.ok(enrichi.includes('|bibli:' + item.id + '\n'), item.id);
   const resultat = compiler(await pilote.illustrations(enrichi), '', '', 20);
   assert.ok(resultat.illustrees > 0, item.id + ' ' + JSON.stringify(resultat.avert));
+}
+
+// Le vocabulaire seul suffit, sans titre de planche ni identifiants de zones.
+for (const item of catalogue.items.filter(i => i.id.startsWith('en-'))) {
+  const mots = item.zones.map(z => z[1]).join(' ; ');
+  const texte = 'T|English|Vocabulary|anglais|🌍|⭐\n# Notions : ' + mots + '\nV|Test|V|Explication.';
+  for (const classe of ['6e', '5e', '4e', '3e']) {
+    assert.ok(pilote.ajouterQuestionsIllustrees(texte, catalogue, classe).includes('|bibli:' + item.id + '\n'), item.id + ' ' + classe);
+  }
+}
+
+// Les traductions reprennent exactement les mêmes identifiants de zone.
+for (const langue of ['anglais', 'espagnol', 'italien', 'allemand']) {
+  for (let serie = 1; serie <= 3; serie++) {
+    const fichier = 'outils/visuels/lot016/quiz/' + langue + '-' + serie + '.txt';
+    const rendu = await SQIllustrations.resoudre(lire(fichier));
+    const q = compiler(rendu, '', '', 0);
+    assert.equal(q.illustrees, 10, fichier);
+    assert.equal(q.avert.length, 0, fichier);
+  }
 }
 
 // Vérifier l’enregistrement automatique des quiz courts et sans schéma.

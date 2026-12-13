@@ -1,0 +1,32 @@
+T|Anglais · Le monde autour de nous|Retrouve les mots sur les images.|anglais|🌍|⭐
+## Les animaux|🌍
+F|img0|bibli:en-wildlife
+E|Place les mots en anglais sur le dessin.|fish=fish|bird=bird|butterfly=butterfly|fish — un poisson · bird — un oiseau · butterfly — un papillon|sch=img0
+## Les fruits|🌍
+F|img1|bibli:en-fruit
+E|Place les mots en anglais sur le dessin.|orange=orange|banana=banana|watermelon=watermelon|orange — une orange · banana — une banane · watermelon — une pastèque|sch=img1
+## Les légumes|🌍
+F|img2|bibli:en-vegetables
+E|Place les mots en anglais sur le dessin.|carrot=carrot|tomato=tomato|cucumber=cucumber|carrot — une carotte · tomato — une tomate · cucumber — un concombre|sch=img2
+## Les couleurs|🌍
+F|img3|bibli:en-colours
+E|Place les mots en anglais sur le dessin.|red=red|blue=blue|yellow=yellow|red — rouge · blue — bleu · yellow — jaune|sch=img3
+## Les formes|🌍
+F|img4|bibli:en-shapes
+E|Place les mots en anglais sur le dessin.|circle=circle|square=square|triangle=triangle|circle — un cercle · square — un carré · triangle — un triangle|sch=img4
+## À table|🌍
+F|img5|bibli:en-table
+E|Place les mots en anglais sur le dessin.|fork=fork|plate=plate|spoon=spoon|fork — une fourchette · plate — une assiette · spoon — une cuillère|sch=img5
+## La nature|🌍
+F|img6|bibli:en-nature
+E|Place les mots en anglais sur le dessin.|mountain=mountain|tree=tree|river=river|mountain — une montagne · tree — un arbre · river — une rivière|sch=img6
+## Les moments de la journée|🌍
+F|img7|bibli:en-day
+E|Place les mots en anglais sur le dessin.|sunrise=sunrise|noon=noon|night=night|sunrise — le lever du soleil · noon — midi · night — la nuit|sch=img7
+## L’heure|🌍
+F|img8|bibli:en-time
+E|Place les mots en anglais sur le dessin.|three-oclock=three o’clock|six-oclock=six o’clock|nine-oclock=nine o’clock|three o’clock — trois heures · six o’clock — six heures · nine o’clock — neuf heures|sch=img8
+## Les directions|🌍
+F|img9|bibli:en-directions
+E|Place les mots en anglais sur le dessin.|left=left|straight-ahead=straight ahead|right=right|left — à gauche · straight ahead — tout droit · right — à droite|sch=img9
+FIN
