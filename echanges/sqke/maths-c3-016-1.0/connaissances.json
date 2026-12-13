@@ -1,0 +1,446 @@
+[
+  {
+    "id": "maths-c3-016-produit-1",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "6e"
+    ],
+    "notion_id": "multiplication-decimaux",
+    "notion": "Multiplication de deux nombres décimaux",
+    "fait": "2,4 × 1,5 = 3,6.",
+    "contexte": "Calcule 24 × 15 = 360, puis divise par 100 pour retrouver le produit des deux décimaux.",
+    "exceptions": [],
+    "reponse": "3,6",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "36",
+        "raison": "Le résultat est dix fois trop grand. Décale la virgule d’un rang vers la gauche."
+      },
+      {
+        "texte": "0,36",
+        "raison": "Le résultat est dix fois trop petit. Décale la virgule d’un rang vers la droite."
+      },
+      {
+        "texte": "3,9",
+        "raison": "Cette valeur est la somme des deux nombres. La consigne demande leur produit."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-016-produit-2",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "6e"
+    ],
+    "notion_id": "multiplication-decimaux",
+    "notion": "Multiplication de deux nombres décimaux",
+    "fait": "3,6 × 0,5 = 1,8.",
+    "contexte": "Calcule 36 × 5 = 180, puis divise par 100 pour retrouver le produit des deux décimaux.",
+    "exceptions": [],
+    "reponse": "1,8",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "18",
+        "raison": "Le résultat est dix fois trop grand. Décale la virgule d’un rang vers la gauche."
+      },
+      {
+        "texte": "0,18",
+        "raison": "Le résultat est dix fois trop petit. Décale la virgule d’un rang vers la droite."
+      },
+      {
+        "texte": "4,1",
+        "raison": "Cette valeur est la somme des deux nombres. La consigne demande leur produit."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-016-produit-3",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "6e"
+    ],
+    "notion_id": "multiplication-decimaux",
+    "notion": "Multiplication de deux nombres décimaux",
+    "fait": "1,25 × 0,4 = 0,5.",
+    "contexte": "Calcule 125 × 4 = 500, puis divise par 1000 pour retrouver le produit des deux décimaux.",
+    "exceptions": [],
+    "reponse": "0,5",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "5",
+        "raison": "Le résultat est dix fois trop grand. Décale la virgule d’un rang vers la gauche."
+      },
+      {
+        "texte": "0,05",
+        "raison": "Le résultat est dix fois trop petit. Décale la virgule d’un rang vers la droite."
+      },
+      {
+        "texte": "1,65",
+        "raison": "Cette valeur est la somme des deux nombres. La consigne demande leur produit."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-016-produit-4",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "6e"
+    ],
+    "notion_id": "multiplication-decimaux",
+    "notion": "Multiplication de deux nombres décimaux",
+    "fait": "4,2 × 0,3 = 1,26.",
+    "contexte": "Calcule 42 × 3 = 126, puis divise par 100 pour retrouver le produit des deux décimaux.",
+    "exceptions": [],
+    "reponse": "1,26",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "12,6",
+        "raison": "Le résultat est dix fois trop grand. Décale la virgule d’un rang vers la gauche."
+      },
+      {
+        "texte": "0,126",
+        "raison": "Le résultat est dix fois trop petit. Décale la virgule d’un rang vers la droite."
+      },
+      {
+        "texte": "4,5",
+        "raison": "Cette valeur est la somme des deux nombres. La consigne demande leur produit."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-016-produit-5",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "6e"
+    ],
+    "notion_id": "multiplication-decimaux",
+    "notion": "Multiplication de deux nombres décimaux",
+    "fait": "0,12 × 0,7 = 0,084.",
+    "contexte": "Calcule 12 × 7 = 84, puis divise par 1000 pour retrouver le produit des deux décimaux.",
+    "exceptions": [],
+    "reponse": "0,084",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "0,84",
+        "raison": "Le résultat est dix fois trop grand. Décale la virgule d’un rang vers la gauche."
+      },
+      {
+        "texte": "0,0084",
+        "raison": "Le résultat est dix fois trop petit. Décale la virgule d’un rang vers la droite."
+      },
+      {
+        "texte": "0,82",
+        "raison": "Cette valeur est la somme des deux nombres. La consigne demande leur produit."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-016-produit-6",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "6e"
+    ],
+    "notion_id": "multiplication-decimaux",
+    "notion": "Multiplication de deux nombres décimaux",
+    "fait": "0,08 × 0,6 = 0,048.",
+    "contexte": "Calcule 8 × 6 = 48, puis divise par 1000 pour retrouver le produit des deux décimaux.",
+    "exceptions": [],
+    "reponse": "0,048",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "0,48",
+        "raison": "Le résultat est dix fois trop grand. Décale la virgule d’un rang vers la gauche."
+      },
+      {
+        "texte": "0,0048",
+        "raison": "Le résultat est dix fois trop petit. Décale la virgule d’un rang vers la droite."
+      },
+      {
+        "texte": "0,68",
+        "raison": "Cette valeur est la somme des deux nombres. La consigne demande leur produit."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-016-produit-7",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "6e"
+    ],
+    "notion_id": "multiplication-decimaux",
+    "notion": "Multiplication de deux nombres décimaux",
+    "fait": "2,05 × 1,2 = 2,46.",
+    "contexte": "Calcule 205 × 12 = 2460, puis divise par 1000 pour retrouver le produit des deux décimaux.",
+    "exceptions": [],
+    "reponse": "2,46",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "24,6",
+        "raison": "Le résultat est dix fois trop grand. Décale la virgule d’un rang vers la gauche."
+      },
+      {
+        "texte": "0,246",
+        "raison": "Le résultat est dix fois trop petit. Décale la virgule d’un rang vers la droite."
+      },
+      {
+        "texte": "3,25",
+        "raison": "Cette valeur est la somme des deux nombres. La consigne demande leur produit."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-016-produit-8",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "6e"
+    ],
+    "notion_id": "multiplication-decimaux",
+    "notion": "Multiplication de deux nombres décimaux",
+    "fait": "0,25 × 0,04 = 0,01.",
+    "contexte": "Calcule 25 × 4 = 100, puis divise par 10000 pour retrouver le produit des deux décimaux.",
+    "exceptions": [],
+    "reponse": "0,01",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "0,1",
+        "raison": "Le résultat est dix fois trop grand. Décale la virgule d’un rang vers la gauche."
+      },
+      {
+        "texte": "0,001",
+        "raison": "Le résultat est dix fois trop petit. Décale la virgule d’un rang vers la droite."
+      },
+      {
+        "texte": "0,29",
+        "raison": "Cette valeur est la somme des deux nombres. La consigne demande leur produit."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-016-produit-9",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "6e"
+    ],
+    "notion_id": "multiplication-decimaux",
+    "notion": "Multiplication de deux nombres décimaux",
+    "fait": "3,75 × 0,2 = 0,75.",
+    "contexte": "Calcule 375 × 2 = 750, puis divise par 1000 pour retrouver le produit des deux décimaux.",
+    "exceptions": [],
+    "reponse": "0,75",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "7,5",
+        "raison": "Le résultat est dix fois trop grand. Décale la virgule d’un rang vers la gauche."
+      },
+      {
+        "texte": "0,075",
+        "raison": "Le résultat est dix fois trop petit. Décale la virgule d’un rang vers la droite."
+      },
+      {
+        "texte": "3,95",
+        "raison": "Cette valeur est la somme des deux nombres. La consigne demande leur produit."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-016-produit-10",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "6e"
+    ],
+    "notion_id": "multiplication-decimaux",
+    "notion": "Multiplication de deux nombres décimaux",
+    "fait": "0,15 × 0,15 = 0,0225.",
+    "contexte": "Calcule 15 × 15 = 225, puis divise par 10000 pour retrouver le produit des deux décimaux.",
+    "exceptions": [],
+    "reponse": "0,0225",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "0,225",
+        "raison": "Le résultat est dix fois trop grand. Décale la virgule d’un rang vers la gauche."
+      },
+      {
+        "texte": "0,00225",
+        "raison": "Le résultat est dix fois trop petit. Décale la virgule d’un rang vers la droite."
+      },
+      {
+        "texte": "0,3",
+        "raison": "Cette valeur est la somme des deux nombres. La consigne demande leur produit."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-016-produit-11",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "6e"
+    ],
+    "notion_id": "multiplication-decimaux",
+    "notion": "Multiplication de deux nombres décimaux",
+    "fait": "10,5 × 2,3 = 24,15.",
+    "contexte": "Calcule 105 × 23 = 2415, puis divise par 100 pour retrouver le produit des deux décimaux.",
+    "exceptions": [],
+    "reponse": "24,15",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "241,5",
+        "raison": "Le résultat est dix fois trop grand. Décale la virgule d’un rang vers la gauche."
+      },
+      {
+        "texte": "2,415",
+        "raison": "Le résultat est dix fois trop petit. Décale la virgule d’un rang vers la droite."
+      },
+      {
+        "texte": "12,8",
+        "raison": "Cette valeur est la somme des deux nombres. La consigne demande leur produit."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  },
+  {
+    "id": "maths-c3-016-produit-12",
+    "version": 1,
+    "status": "candidate",
+    "matiere": "maths",
+    "classes": [
+      "6e"
+    ],
+    "notion_id": "multiplication-decimaux",
+    "notion": "Multiplication de deux nombres décimaux",
+    "fait": "12,04 × 0,5 = 6,02.",
+    "contexte": "Calcule 1204 × 5 = 6020, puis divise par 1000 pour retrouver le produit des deux décimaux.",
+    "exceptions": [],
+    "reponse": "6,02",
+    "variantes": [],
+    "confusions": [
+      {
+        "texte": "60,2",
+        "raison": "Le résultat est dix fois trop grand. Décale la virgule d’un rang vers la gauche."
+      },
+      {
+        "texte": "0,602",
+        "raison": "Le résultat est dix fois trop petit. Décale la virgule d’un rang vers la droite."
+      },
+      {
+        "texte": "12,54",
+        "raison": "Cette valeur est la somme des deux nombres. La consigne demande leur produit."
+      }
+    ],
+    "objectifs": [
+      "appliquer"
+    ],
+    "source_ids": [
+      "bo-maths-c3-2025"
+    ],
+    "correction": "numerique"
+  }
+]
