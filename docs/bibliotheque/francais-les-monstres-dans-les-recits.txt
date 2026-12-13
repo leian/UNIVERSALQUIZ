@@ -1,0 +1,46 @@
+# Sujet : les monstres dans les récits (ce qu’est un monstre, ce qu’ils nous apprennent) et le conte merveilleux
+# Notions : monstre = personnage ou créature qui nous paraît très différent de ce que nous connaissons ; apparence étrange, pouvoirs extraordinaires ou comportement inquiétant ; émotions : peur, dégoût, surprise, curiosité, parfois pitié ; la monstruosité ne se limite pas à l’apparence ; apparence qui fait peur (l’ogre du Petit Poucet) ; actes monstrueux (Barbe-Bleue) ; apparence qui cache la bonté (la Bête) ; un être qui semble monstrueux n’est pas forcément méchant ; un être humain peut aussi être cruel ; les histoires de monstres nous confrontent à nos propres peurs et à notre rapport à la différence ; pourquoi certains êtres nous effraient, pouvons-nous leur faire confiance, dépasser nos premières impressions ; Flow : pas de monstre au sens traditionnel, un chat solitaire apprend à vivre avec des animaux très différents, surmonte sa méfiance et ses craintes pour survivre, combat surtout lui-même (timidité) ; conte merveilleux = récit destiné à être raconté à l’oral, personnages extraordinaires, êtres magiques, univers imaginaire, aussi appelé conte de fées, dénouement souvent heureux
+# Supports : aucun
+T|Monstres et contes merveilleux|Qui est vraiment le monstre ?|francais|👹|🧌
+## Qu’est-ce qu’un monstre ?|👹
+Q|Qu’est-ce qu’un monstre ?|Un être très différent de ce qu’on connaît|Un personnage toujours laid et méchant|Un animal sauvage et dangereux|exp=Un monstre est un personnage ou une créature qui nous paraît très différent de ce que nous connaissons.
+V|Un monstre est forcément une créature, jamais un personnage humain.|F|Un monstre peut être un personnage ou une créature.
+G|Un monstre peut avoir une [apparence] étrange, des [pouvoirs] extraordinaires ou un [comportement] inquiétant.|Ce sont les trois choses qui peuvent rendre un être monstrueux.|indice=Pense à son allure, à ce qu’il sait faire et à sa façon d’agir.
+C|Classe ce qui rend ces monstres effrayants.|Apparence étrange: il a trois têtes;il est couvert d’écailles|Pouvoirs extraordinaires: il crache du feu;il devient invisible|Comportement inquiétant: il rôde la nuit;il menace tout le monde
+G|Un monstre peut provoquer la peur, le [dégoût], la surprise ou la [curiosité].|Un monstre ne provoque pas seulement la peur.|indice=Une émotion quand quelque chose nous écœure, une autre quand on a envie de savoir.
+V|Un monstre peut parfois nous faire pitié.|V|Parmi les émotions qu’il provoque, il y a parfois la pitié.
+## Les monstres sont-ils ceux que l’on croit ?|🎭
+Q|Que nous montrent l’ogre, Barbe-Bleue et la Bête ?|La monstruosité ne se limite pas à l’apparence|Les monstres ont toujours une apparence étrange|Les monstres ont tous des pouvoirs magiques|exp=On peut être monstrueux par ses actes, ou effrayant mais bon.
+S|Quel nom donne-t-on au fait d’être monstrueux ?|monstruosité;la monstruosité|La monstruosité, c’est ce qui rend un être monstrueux.
+A|Relie chaque personnage à ce qui le rend monstrueux.|L’ogre du Petit Poucet=une apparence qui fait peur|Barbe-Bleue=des actes monstrueux|La Bête=une apparence qui cache la bonté
+V|Un être qui semble monstrueux est forcément méchant.|F|La Bête fait peur, mais elle est bonne.
+V|Un être humain peut, lui aussi, être cruel.|V|Barbe-Bleue est un homme, et pourtant ses actes sont monstrueux.
+Q|Un roi très beau fait enfermer des innocents. Qu’est-ce qui le rend monstrueux ?|Ses actes|Son apparence|Ses pouvoirs|exp=Comme Barbe-Bleue, il est monstrueux par ce qu’il fait, pas par son allure.
+Q|Une géante effrayante soigne en secret les animaux blessés. Que cache son apparence ?|Sa bonté|Sa cruauté|Sa méchanceté|exp=Comme la Bête, son apparence fait peur mais cache sa bonté.|indice=Regarde ce qu’elle fait, pas son allure.
+## Ce que nous apprennent les monstres|🪞
+G|Les histoires de monstres nous confrontent à nos propres [peurs] et à notre rapport à la [différence].|Elles nous font réfléchir à ce qui nous effraie et à ceux qui ne nous ressemblent pas.
+Q|Quelle question les histoires de monstres nous amènent-elles à nous poser ?|Pouvons-nous leur faire confiance ?|Combien de monstres existent vraiment ?|Où vivent les monstres aujourd’hui ?|exp=Elles nous demandent aussi pourquoi certains êtres nous effraient.
+G|Sommes-nous capables de dépasser nos premières [impressions] ?|C’est l’une des questions que nous posent les rencontres avec les monstres.|indice=C’est ce que l’on pense de quelqu’un au tout premier regard.
+Q|Dépasser ses premières impressions, c’est…|ne pas juger sur l’apparence|croire ce que l’on voit d’abord|fuir ce qui nous fait peur|exp=On prend le temps de connaître l’autre avant de le juger.
+V|Les histoires de monstres nous apprennent à fuir tout ce qui est différent.|F|Elles nous invitent plutôt à réfléchir à notre rapport à la différence.
+## Le film Flow|🐈
+V|Dans le film Flow, il y a des monstres au sens traditionnel.|F|Il n’y en a pas : ce sont des animaux très différents les uns des autres.
+S|Quel animal est le héros du film Flow ?|chat;un chat|Un chat solitaire doit apprendre à vivre avec d’autres animaux.
+Q|Au début du film, comment est le chat ?|Solitaire|Bagarreur|Confiant|exp=Il vit seul et se méfie des autres.
+X|Touche les animaux avec qui le chat de Flow apprend à vivre.|Le *chien*, la souris, l’*oiseau*, le *capybara*, le renard et le *lémurien*.|Ces animaux sont très différents du chat.
+Q|Que doit surmonter le chat pour survivre ?|Sa méfiance et ses craintes|Sa faim et sa fatigue|Sa colère et sa jalousie|exp=Il doit apprendre à faire confiance aux autres.
+G|Le chat fait d’importants efforts pour surmonter sa [timidité].|Il doit aller vers les autres animaux.|indice=C’est quand on n’ose pas aller vers les autres.
+Q|Au fil du film, qui le chat combat-il surtout ?|Lui-même|Le chien|Un monstre géant|exp=Son vrai combat, c’est contre sa propre peur et sa timidité.
+## Le conte merveilleux|✨
+Q|Un conte merveilleux est un récit généralement destiné à être…|raconté à l’oral|lu en silence|joué au théâtre|exp=On le racontait à voix haute, avant de l’écrire.
+S|Quel autre nom donne-t-on au conte merveilleux ?|conte de fées;conte de fée;un conte de fées|On dit aussi « conte de fées ».
+G|Le conte merveilleux met en scène des personnages [extraordinaires] et des êtres [magiques].|Fées, ogres, bêtes enchantées… peuplent ces contes.
+Q|Où se passe un conte merveilleux ?|Dans un univers imaginaire|Dans notre monde d’aujourd’hui|Dans une ville qui existe vraiment|exp=Le conte merveilleux se déroule dans un univers imaginaire.
+Q|Qu’est-ce que le dénouement d’une histoire ?|Sa fin|Son début|Son titre|exp=Le dénouement, c’est la fin, quand tout se règle.
+V|Les contes merveilleux ont souvent un dénouement heureux.|V|Le plus souvent, l’histoire finit bien.
+V|La Belle et la Bête est un conte merveilleux.|V|On y trouve un être magique, un univers imaginaire et une fin heureuse.
+M|Un monstre est un personnage ou une créature très différent de ce que nous connaissons.
+M|On peut être monstrueux par son apparence, par ses actes… ou paraître effrayant et cacher sa bonté.
+M|Les monstres nous confrontent à nos peurs et à notre rapport à la différence.
+M|Dans Flow, le chat combat surtout sa méfiance et sa timidité.
+M|Le conte merveilleux (ou conte de fées) se raconte à l’oral, a des êtres magiques et finit souvent bien.
