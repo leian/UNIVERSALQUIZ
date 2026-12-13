@@ -1,6 +1,6 @@
 # SUIVI.md — Lot 012 · 4e
 
-Phase 2 en cours. 24 faits, 36 à faire, 0 raté, 0 retiré. Prochain — 25, corridor-faune, paquet 07 sur 15.
+Phase 2 en cours. 28 faits, 32 à faire, 0 raté, 0 retiré. Prochain — 29, doublements-successifs, paquet 08 sur 15.
 
 [Programmes du cycle 4, rentrée 2026](https://eduscol.education.gouv.fr/4362/enseigner-au-cycle-4) · [Catalogue v19](../../../docs/illustrations/index.json) de 194 schémas · [Format](../../../outils/visuels/lot-reprise-illustrations.json) · [Règles de dépôt](../../README.md)
 
@@ -32,10 +32,10 @@ Phase 2 en cours. 24 faits, 36 à faire, 0 raté, 0 retiré. Prochain — 25, co
 |22|foyer-sismique|Où commence un séisme ?|sciences|["4e"]|faille, foyer, épicentre, onde|faille, foyer, epicentre, ondes|Relier la rupture profonde à sa verticale en surface|fait|Coupe sans dégâts urbains|
 |23|plaques-coulissantes|Deux plaques qui coulissent|sciences|["4e"]|tectonique, faille, séisme|bloc-ouest, bloc-est, trace-faille, cours-decale|Reconnaître le décalage d’un cours d’eau|fait|Vue de dessus, nord en haut. Flèches de déplacement relatif.|
 |24|caryotype-humain|Classer les chromosomes par paires|sciences|["4e","3e"]|génétique, chromosome, noyau, caryotype|cellule, chromosomes-disperses, paire-classee|Passer d’une cellule en division à un classement|fait|Extrait de trois paires, couleurs conventionnelles, sans diagnostic|
-|25|corridor-faune|Rétablir un passage entre deux forêts|sciences|["4e"]|écosystème, fragmentation, biodiversité|foret, route, ecopont|Repérer la coupure et le passage végétalisé|à faire|Deux massifs sélectionnables|
-|26|porte-automatique|Comment la porte détecte-t-elle une arrivée ?|sciences|["4e"]|capteur, traitement, actionneur|detecteur, carte, moteur, vantail|Relier la détection à l’ouverture|à faire|Capot ouvert, composants agrandis|
-|27|engrenages-reducteur|Faire tourner une roue plus lentement|sciences|["4e"]|engrenage, rotation, transmission|pignon, roue-dentee, axe-sortie|Comparer les nombres de dents et les sens de rotation|à faire|Denture cohérente|
-|28|bielle-manivelle|Transformer une rotation en va-et-vient|sciences|["4e"]|mouvement, transmission, transformation|manivelle, bielle, coulisseau, glissiere|Distinguer les pièces mobiles de leur guide|à faire|Maquette mécanique|
+|25|corridor-faune|Rétablir un passage entre deux forêts|sciences|["4e"]|écosystème, fragmentation, biodiversité|foret, route, ecopont|Repérer la coupure et le passage végétalisé|fait|Deux massifs sélectionnables|
+|26|porte-automatique|Comment la porte détecte-t-elle une arrivée ?|sciences|["4e"]|capteur, traitement, actionneur|detecteur, carte, moteur, vantail|Relier la détection à l’ouverture|fait|Capot ouvert, composants agrandis|
+|27|engrenages-reducteur|Faire tourner une roue plus lentement|sciences|["4e"]|engrenage, rotation, transmission|pignon, roue-dentee, axe-sortie|Comparer les nombres de dents et les sens de rotation|fait|18 et 36 dents, rapport de réduction de 2.|
+|28|bielle-manivelle|Transformer une rotation en va-et-vient|sciences|["4e"]|mouvement, transmission, transformation|manivelle, bielle, coulisseau, glissiere|Distinguer les pièces mobiles de leur guide|fait|Maquette mécanique|
 |29|doublements-successifs|Les puissances de deux par pliage|maths|["4e"]|puissance, exposant, doublement|deux-parts, quatre-parts, huit-parts|Compter les régions après chaque dépliage|à faire|Trois feuilles identiques|
 |30|carres-pythagore|Les trois carrés de Pythagore|maths|["4e"]|Pythagore, aire, hypoténuse|petit-carre, moyen-carre, grand-carre|Comparer les surfaces sur les trois côtés|à faire|Triangle de côtés 3, 4 et 5, quadrillage|
 |31|triangles-semblables|Quelle figure a la même forme ?|maths|["4e"]|similitude, angle, agrandissement|modele, semblable, intrus|Comparer des triangles tournés et agrandis|à faire|Angles homologues codés|

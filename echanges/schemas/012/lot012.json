@@ -1521,5 +1521,258 @@
         ]
       ]
     ]
+  },
+  {
+    "id": "corridor-faune",
+    "titre": "Rétablir un passage entre deux forêts",
+    "matiere": "sciences",
+    "classes": [
+      "4e"
+    ],
+    "mots": [
+      "écosystème",
+      "fragmentation",
+      "biodiversité"
+    ],
+    "source": "corridor-faune.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "foret",
+        "forêt",
+        "Milieu boisé où vivent de nombreux animaux, ici séparé en deux massifs.",
+        12.6,
+        14.6,
+        5.5,
+        [
+          [
+            86.3,
+            78.6,
+            7
+          ]
+        ]
+      ],
+      [
+        "route",
+        "route",
+        "Voie de circulation qui fragmente le milieu naturel et rend la traversée dangereuse pour la faune.",
+        50,
+        78.6,
+        6.3,
+        [
+          [
+            50,
+            19.4,
+            3
+          ]
+        ]
+      ],
+      [
+        "ecopont",
+        "écopont",
+        "Passage végétalisé qui permet aux animaux de rejoindre l’autre massif au-dessus de la circulation.",
+        44,
+        36.6,
+        3.2,
+        [
+          [
+            60.1,
+            35.8,
+            3.4
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "porte-automatique",
+    "titre": "Comment la porte détecte-t-elle une arrivée ?",
+    "matiere": "sciences",
+    "classes": [
+      "4e"
+    ],
+    "mots": [
+      "capteur",
+      "traitement",
+      "actionneur"
+    ],
+    "source": "porte-automatique.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "detecteur",
+        "détecteur",
+        "Capteur qui repère une personne à proximité de la porte et transmet un signal.",
+        49.9,
+        7.6,
+        2.5
+      ],
+      [
+        "carte",
+        "carte électronique",
+        "Composant qui traite les informations du capteur et commande le moteur.",
+        87.3,
+        17.2,
+        3.7
+      ],
+      [
+        "moteur",
+        "moteur",
+        "Actionneur qui transforme l’énergie électrique en mouvement de rotation pour entraîner la courroie.",
+        13.6,
+        18.6,
+        3.3
+      ],
+      [
+        "vantail",
+        "vantail",
+        "Panneau vitré mobile qui coulisse pour ouvrir ou fermer le passage.",
+        27.2,
+        63,
+        7.7,
+        [
+          [
+            72.5,
+            63,
+            7.7
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "engrenages-reducteur",
+    "titre": "Faire tourner une roue plus lentement",
+    "matiere": "sciences",
+    "classes": [
+      "4e"
+    ],
+    "mots": [
+      "engrenage",
+      "rotation",
+      "transmission"
+    ],
+    "source": "engrenages-reducteur.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "pignon",
+        "pignon",
+        "Petite roue de 18 dents qui entraîne la grande dans le sens opposé.",
+        27,
+        38.79,
+        2.5,
+        [
+          [
+            27,
+            61.21,
+            2.5
+          ]
+        ]
+      ],
+      [
+        "roue-dentee",
+        "roue dentée",
+        "Pièce de 36 dents qui effectue un tour pendant que le pignon en effectue deux.",
+        62.1,
+        27.42,
+        3.1,
+        [
+          [
+            62.1,
+            72.58,
+            3.1
+          ]
+        ]
+      ],
+      [
+        "axe-sortie",
+        "axe de sortie",
+        "Arbre central solidaire de la grande roue qui transmet la rotation ralentie.",
+        62.1,
+        50,
+        3.8
+      ]
+    ]
+  },
+  {
+    "id": "bielle-manivelle",
+    "titre": "Transformer une rotation en va-et-vient",
+    "matiere": "sciences",
+    "classes": [
+      "4e"
+    ],
+    "mots": [
+      "mouvement",
+      "transmission",
+      "transformation"
+    ],
+    "source": "bielle-manivelle.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "manivelle",
+        "manivelle",
+        "Bras qui tourne autour du pivot fixe de gauche et entraîne la tige articulée.",
+        28.4,
+        40,
+        3.6
+      ],
+      [
+        "bielle",
+        "bielle",
+        "Tige articulée à ses deux extrémités qui relie le bras tournant au bloc mobile.",
+        47.8,
+        36.36,
+        2.7
+      ],
+      [
+        "coulisseau",
+        "coulisseau",
+        "Bloc mobile qui effectue un va-et-vient rectiligne entre les rails.",
+        74.9,
+        52.12,
+        5.3
+      ],
+      [
+        "glissiere",
+        "glissière",
+        "Guide fixe qui impose au bloc mobile un déplacement en ligne droite.",
+        60.6,
+        67.27,
+        2.5,
+        [
+          [
+            84.7,
+            36.82,
+            2.5
+          ]
+        ]
+      ]
+    ]
   }
 ]
