@@ -1598,3 +1598,31 @@ for (const idSchema of ['coeur-et-circulation', 'oeil', 'oreille', 'squelette', 
     console.log('CIBLES', test.info().project.name, idSchema, JSON.stringify(Object.values(plusPetites).map(m => m.ecran + ':' + m.px + 'px(' + m.id + ')')));
   });
 }
+
+test('SQGE · aperçu local, choix de classe, enregistrement et jeu sans IA', async ({page, famille}) => {
+  const ia = [];
+  page.on('request', r => { if (r.url().includes('generativelanguage.googleapis.com')) ia.push(r.url()); });
+  await ouvrirImport(page, famille);
+  const c = cadre(page);
+  await c.locator('#reponse').fill('Brouillon à conserver');
+  await c.locator('#maths-local summary').click();
+  await c.locator('#maths-classe').selectOption('CE1');
+  await expect(c.locator('#maths-notion option')).toHaveCount(6);
+  await c.locator('#maths-preparer').click();
+  await expect(c.locator('#maths-apercu li').first()).toBeVisible();
+  await c.locator('#maths-classe').selectOption('6e');
+  await expect(c.locator('#maths-creer')).toBeHidden();
+  await expect(c.locator('#maths-notion option')).toHaveCount(10);
+  await c.locator('#maths-notion').selectOption('maths-conversion-longueur');
+  if (test.info().project.use.isMobile) await c.locator('#maths-format').selectOption('N');
+  await c.locator('#maths-preparer').click();
+  await expect(c.locator('#maths-apercu li')).toHaveCount(10);
+  await c.locator('#maths-creer').click();
+  await expect(c.locator('#maths-resultat .ok')).toContainText('10 questions');
+  await expect(c.locator('#reponse')).toHaveValue('Brouillon à conserver');
+  await page.goto(famille.enfant);
+  const quiz = await lancerQuiz(page, 'Conversions de longueurs · 6e · série 2');
+  await quiz.getByRole('button', {name:/Commencer le quiz/}).click();
+  await expect(quiz.locator('.question-text')).toContainText('Convertis');
+  expect(ia).toEqual([]);
+});
