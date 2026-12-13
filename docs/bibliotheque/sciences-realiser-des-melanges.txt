@@ -6,7 +6,7 @@ Z|Touche le verre où un solide s’est dissous.|eau-sel|Le sel s’est dissous 
 Z|Touche le verre où deux liquides restent séparés.|eau-huile|L’huile ne se mélange pas à l’eau : il n’y a ni dissolution ni transformation chimique.|sch=repos
 ## Dissolution ou transformation chimique|🥄
 A|Associe chaque mot à sa définition.|Dissolution=Mélange qui devient homogène sans nouvelle substance|Transformation chimique=Mélange qui fait apparaître de nouvelles substances
-V|Réaliser un mélange provoque toujours une transformation de la matière.|F|Pas toujours : l’eau et le sable restent tels quels, alors que le sucre se dissout.
+V|Réaliser un mélange provoque toujours une transformation de la matière.|F|Pas toujours : avec l’eau et le sable, ou l’eau et le sucre qui se dissout, aucune nouvelle substance n’apparaît.
 Q|Rachid remue un morceau de sucre dans de l’eau. Il obtient une eau sucrée homogène. Que s’est-il produit ?|Une dissolution|Une transformation chimique|Une filtration|Une décantation|exp=Le sucre n’est plus visible et aucune substance nouvelle n’apparaît : c’est une dissolution.
 Q|Quel indice montre qu’une transformation chimique a eu lieu ?|Une nouvelle substance apparaît|Le mélange devient homogène|Un solide se dépose au fond|Le liquide traverse un filtre|exp=Une transformation chimique fait apparaître de nouvelles substances.
 Q|Du lait chaud et du vinaigre donnent un solide qu’on peut modeler. Que s’est-il produit ?|Une transformation chimique|Une dissolution|Une évaporation|Une décantation|exp=Le solide obtenu n’a l’aspect ni du lait ni du vinaigre : une nouvelle substance, un plastique, s’est formée.

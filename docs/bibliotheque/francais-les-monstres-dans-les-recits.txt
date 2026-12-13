@@ -36,7 +36,7 @@ Q|Un conte merveilleux est un récit généralement destiné à être…|racont�
 S|Quel autre nom donne-t-on au conte merveilleux ?|conte de fées;conte de fée;un conte de fées|On dit aussi « conte de fées ».
 G|Le conte merveilleux met en scène des personnages [extraordinaires] et des êtres [magiques].|Fées, ogres, bêtes enchantées… peuplent ces contes.
 Q|Où se passe un conte merveilleux ?|Dans un univers imaginaire|Dans notre monde d’aujourd’hui|Dans une ville qui existe vraiment|exp=Le conte merveilleux se déroule dans un univers imaginaire.
-Q|Qu’est-ce que le dénouement d’une histoire ?|Sa fin|Son début|Son titre|exp=Le dénouement, c’est la fin, quand tout se règle.
+Q|Qu’est-ce que le dénouement d’une histoire ?|Le moment où le problème est résolu|Le début de l’histoire|La situation finale|exp=Le dénouement est le moment où le problème est résolu ; la situation finale vient juste après.
 V|Les contes merveilleux ont souvent un dénouement heureux.|V|Le plus souvent, l’histoire finit bien.
 V|La Belle et la Bête est un conte merveilleux.|V|On y trouve un être magique, un univers imaginaire et une fin heureuse.
 M|Un monstre est un personnage ou une créature très différent de ce que nous connaissons.

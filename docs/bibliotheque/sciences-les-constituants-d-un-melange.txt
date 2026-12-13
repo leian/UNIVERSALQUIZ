@@ -3,7 +3,7 @@ T|Les constituants d’un mélange|Corps pur, mélange ou alliage ?|sciences|�
 ## Corps pur ou mélange|🧪
 A|Associe chaque mot à sa définition.|Corps pur=Matière qui contient un seul constituant|Mélange=Matière qui contient plusieurs constituants|Alliage=Mélange d’un métal et d’autres constituants
 C|Classe ces matières.|Corps pur: fer; aluminium|Mélange: acier; air; eau minérale; jus de fruits
-Q|L’acier est formé de fer et d’environ 2 % de carbone. Comment appelle-t-on ce type de mélange ?|Un alliage|Un corps pur|Un filtrat|Un résidu|exp=L’acier mélange un métal, le fer, avec un autre constituant, le carbone : c’est un alliage.
+Q|L’acier est formé de fer et d’un peu de carbone (moins de 2 %). Comment appelle-t-on ce type de mélange ?|Un alliage|Un corps pur|Un filtrat|Un résidu|exp=L’acier mélange un métal, le fer, avec un autre constituant, le carbone : c’est un alliage.
 V|Le fer seul est un corps pur.|V|Le métal fer ne contient qu’un seul constituant : c’est un corps pur.
 ## L’air, un mélange de gaz|🌬️
 Q|Quel gaz est le plus abondant dans l’air sec ?|Le diazote|Le dioxygène|Le dioxyde de carbone|La vapeur d’eau|exp=L’air sec contient environ 78 % de diazote, 21 % de dioxygène et 1 % d’autres gaz.
