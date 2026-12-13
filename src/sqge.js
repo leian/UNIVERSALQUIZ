@@ -1,12 +1,13 @@
-/* ===================== SQGE — génération d'exercices sans IA (INTÉGRATION INACTIVE) =====================
+/* ===================== SQGE — génération d'exercices sans IA (activée : page Ajouter et entraînement facultatif) =====================
    Source unique : src/sqge.js, recopié par construire.mjs dans build/Code.gs (à la place de SQGE_ICI), avec le catalogue
-   connaissances/sqge/modeles-007.json et le schéma schema-modeles-007.json validés à la construction (une seule source
+   connaissances/sqge/modeles-009.json et le schéma schema-modeles-009.json validés à la construction (une seule source
    des données) et l'empreinte SHA-256 du référentiel SQKE (octets de docs/connaissances/referentiel.json).
-   Repris du prototype du lot SQGE-007 v0.7 (ChatGPT), recette de Claude tests/sqge/recette-007.mjs.
+   Repris de sqge-009.js du lot SQGE-009 v0.9 (ChatGPT), recette de Claude tests/sqge/recette-009.mjs.
+   v0.9 : espace des milliers dans la consigne et l'explication des conversions (comme R) ; réponses inchangées.
    Déterministe (graine explicite, ni Math.random ni Date), local, sans IA ni réseau, sans rien écrire.
    Les calculs « R:… » viennent d'exerciceR_ (bloc R du moteur, seule source) ; rien n'est recalculé ici.
-   INACTIF : aucune page, aucune action api… ni aucun chemin de production n’appelle sqgeGenerer_ : tests/test-sqge.mjs le vérifie.
-   Activation = validation distincte de Yan. Licence CC BY-NC 4.0, attribution SoccaQuiz (leian). */
+   Appelé seulement par la page Ajouter et preparerEntrainement_ (Code.gs) : tests/test-sqge.mjs le vérifie.
+   Licence CC BY-NC 4.0, attribution SoccaQuiz (leian). */
 var SQGE_CATALOGUE_ = /*__SQGE_CATALOGUE__*/null;
 var SQGE_SCHEMA_ = /*__SQGE_SCHEMA__*/null;
 var SQGE_INSTANTANE_ = { catalogue: SQGE_CATALOGUE_ && SQGE_CATALOGUE_.version, referentiel: /*__SQGE_REFERENTIEL__*/null };
@@ -51,6 +52,7 @@ function sqgeConversionDepart_(a, b) {
   return b === 1 ? a * 100 : a;
 }
 // gabarits des modèles « sqge » (pas de calcul R équivalent) : formulation et explication validées dans le catalogue
+function sqgeMilliers_(k) { return String(k).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
 function sqgeGabarit_(id, a, b) {
   if (id === 'maths-perimetre-rectangle') { const v = 2 * (a + b); return { type: 'nombre', q: 'Quel est le périmètre, en cm, d’un rectangle de longueur ' + b + ' cm et de largeur ' + a + ' cm ?', a: v, tol: 0, exp: 'P = 2 × (' + b + ' + ' + a + ') = ' + v + ' cm.' }; }
   if (id === 'maths-aire-rectangle') { const v = a * b; return { type: 'nombre', q: 'Quelle est l’aire, en cm², d’un rectangle de longueur ' + b + ' cm et de largeur ' + a + ' cm ?', a: v, tol: 0, exp: 'A = ' + b + ' × ' + a + ' = ' + v + ' cm².' }; }
@@ -62,7 +64,7 @@ function sqgeGabarit_(id, a, b) {
   if (id === 'maths-conversion-longueur') {
     const u = ['m', 'cm', 'cm', 'mm'][b], c = ['cm', 'm', 'mm', 'cm'][b], k = [100, 100, 10, 10][b];
     const x = sqgeConversionDepart_(a, b), v = b % 2 ? x / k : x * k;
-    return { type: 'nombre', q: 'Convertis ' + x + ' ' + u + ' en ' + c + '.', a: v, tol: 0, unit: c, exp: x + ' ' + u + ' = ' + v + ' ' + c + '.' };
+    return { type: 'nombre', q: 'Convertis ' + sqgeMilliers_(x) + ' ' + u + ' en ' + c + '.', a: v, tol: 0, unit: c, exp: sqgeMilliers_(x) + ' ' + u + ' = ' + sqgeMilliers_(v) + ' ' + c + '.' };
   }
   return null;
 }
@@ -178,7 +180,6 @@ function sqgeGenerer_(d, exerciceR, catalogue) {
   // permutation fixe du domaine (indépendante de la graine), première position = graine modulo capacité, puis tirage sans remise
   const hasard = sqgeRng_(d.graine), perm = sqgeRng_(0x53514745);
   for (let i = pool.length - 1; i > 0; i--) { const j = perm(i + 1); const x = pool[i]; pool[i] = pool[j]; pool[j] = x; }
-  const fr = k => String(k).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
   // Pour le domaine virtuel, permutation affine bijective : multiplicateur premier avec la capacité.
   const pgcd = (a, b) => { while (b) { const r = a % b; a = b; b = r; } return a; };
   let pas = 7919;
@@ -210,9 +211,9 @@ function sqgeGenerer_(d, exerciceR, catalogue) {
       const op = { addition: '+', soustraction: '−', multiplication: '×', division: '÷' }[t];
       // consigne attendue de R (contrôle, pas recalcul) : le dividende a × b n'est que l'énoncé de la division
       const rangs = ['unités', 'dizaines', 'centaines', 'unités de mille'];
-      const stem = t === 'chiffre' ? 'Dans ' + fr(a) + ', quel est le chiffre des ' + rangs[b] + ' ?' : 'Calcule : ' + fr(t === 'division' ? a * b : a) + ' ' + op + ' ' + fr(t === 'division' ? a : b);
+      const stem = t === 'chiffre' ? 'Dans ' + sqgeMilliers_(a) + ', quel est le chiffre des ' + rangs[b] + ' ?' : 'Calcule : ' + sqgeMilliers_(t === 'division' ? a * b : a) + ' ' + op + ' ' + sqgeMilliers_(t === 'division' ? a : b);
       if (!q) return fail('source_R');
-      const exp = t === 'chiffre' ? 'Dans ' + fr(a) + ', le chiffre des ' + rangs[b] + ' est ' + q.a + '.' : stem.slice(10) + ' = ' + fr(q.a) + '.';
+      const exp = t === 'chiffre' ? 'Dans ' + sqgeMilliers_(a) + ', le chiffre des ' + rangs[b] + ' est ' + q.a + '.' : stem.slice(10) + ' = ' + sqgeMilliers_(q.a) + '.';
       if (j !== 2 || q.type !== 'nombre' || q.tol !== 0 || q.q !== stem || q.exp !== exp) return fail('source_R');
     } else q = sqgeGabarit_(m.id, a, b);
     if (!q || !Number.isInteger(q.a) || q.a < 0) return fail('source_R');

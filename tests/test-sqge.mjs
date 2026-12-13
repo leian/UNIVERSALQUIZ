@@ -1,6 +1,6 @@
 // SQGE (génération d'exercices sans IA) : activation locale de src/sqge.js dans build/Code.gs (lancé par tests/test.mjs,
 // après la construction). Vérifie : 1) appel limité à Ajouter et à la préparation facultative ;
-// 2) même sortie que tests-007.json (lot SQGE-007 recetté), avec le vrai exerciceR_ de Code.gs ;
+// 2) même sortie que tests-009.json (lot SQGE-009 recetté), avec le vrai exerciceR_ de Code.gs ;
 // 3) catalogue et schéma = fichiers de connaissances/sqge/, empreinte du référentiel sur ses octets, jamais « // ».
 import { readFileSync, readdirSync, statSync } from 'fs'; import vm from 'vm'; import { createHash } from 'crypto';
 import { join, dirname } from 'path'; import { fileURLToPath} from 'url';
@@ -18,7 +18,7 @@ ok(appelants.length === 2 && ['page-ajouter.html','Code.gs'].every(f => appelant
 const page = lire(join(R,'build','lib','page-ajouter.html'));
 ok((page.match(/sqgeGenerer_\s*\(/g) || []).length === 2 && !page.includes('/*__MATHS_LOCAL__*/'), 'moteur et appel présents dans la page construite');
 ok((code.match(/sqgeGenerer_\s*\(/g) || []).length === 2 && /function sqgeGenerer_\s*\(/.test(code), 'build/Code.gs : sqgeGenerer_ défini et appelé uniquement dans la préparation facultative');
-// Interface entre les lignes du catalogue 007 et le contrat actuel de l'importateur.
+// Interface entre les lignes du catalogue 009 et le contrat actuel de l'importateur.
 const adapter = new Function(page.slice(page.indexOf('function ligneMaths('), page.indexOf('    preparer.onclick')) + ';return ligneMaths')();
 const construire = vm.runInContext('construireQuiz_', ctx);
 const ecarts = [];
@@ -29,17 +29,17 @@ for (const m of cat.modeles) for (const {classe} of m.classes) for (const format
   if (!quiz.html || quiz.nb !== d.nombre || quiz.avert.length) ecarts.push(d);
 }
 ok(!ecarts.length, 'import Q et N par classe et modèle, écarts : ' + JSON.stringify(ecarts));
-// 2. sorties attendues du lot recetté (tests-007.json : lignes, statut, raison, instantané ; catalogues mutés)
-const tests = JSON.parse(lire(join(S, 'tests-007.json'))); const diff = [];
+// 2. sorties attendues du lot recetté (tests-009.json : lignes, statut, raison, instantané ; catalogues mutés)
+const tests = JSON.parse(lire(join(S, 'tests-009.json'))); const diff = [];
 for (const t of tests.filter(t => t.demande)) { const r = gen(t.demande), a = t.attendu;
   if (r.statut !== a.statut || r.raison !== a.raison || JSON.stringify(r.instantane) !== JSON.stringify(a.instantane) || JSON.stringify(r.exercices.map(e => e.ligne)) !== JSON.stringify(a.lignes)) diff.push(t.id); }
 for (const t of tests.filter(t => t.type === 'catalogue')) { const c = JSON.parse(JSON.stringify(cat)); c.modeles[t.mutation.index][t.mutation.champ] = t.mutation.valeur;
-  const r = gen({ modele: 'maths-multiplication', version: 7, format: 'Q', nombre: 1, graine: 1 }, undefined, c);
+  const r = gen({ modele: 'maths-multiplication', version: 9, format: 'Q', nombre: 1, graine: 1 }, undefined, c);
   if ((r.statut === 'candidat') !== t.attendu) diff.push(t.id); }
-ok(!diff.length, `même sortie que tests-007.json (${tests.length} cas) ${diff.slice(0, 5)}`);
-ok(gen({ modele: 'maths-addition', version: 7, format: 'N', nombre: 1, graine: 1 }, null).raison === 'source_R', 'sans exerciceR_ : refus source_R, jamais de calcul de secours');
+ok(!diff.length, `même sortie que tests-009.json (${tests.length} cas) ${diff.slice(0, 5)}`);
+ok(gen({ modele: 'maths-addition', version: 9, format: 'N', nombre: 1, graine: 1 }, null).raison === 'source_R', 'sans exerciceR_ : refus source_R, jamais de calcul de secours');
 // 3. une seule source, empreinte, Apps Script
-ok(JSON.stringify(cat) === JSON.stringify(JSON.parse(lire(join(S, 'modeles-007.json')))) && JSON.stringify(vm.runInContext('SQGE_SCHEMA_', ctx)) === lire(join(S, 'schema-modeles-007.json')).replace(/\s+(?=(?:[^"]*"[^"]*")*[^"]*$)/g, ''),
+ok(JSON.stringify(cat) === JSON.stringify(JSON.parse(lire(join(S, 'modeles-009.json')))) && JSON.stringify(vm.runInContext('SQGE_SCHEMA_', ctx)) === lire(join(S, 'schema-modeles-009.json')).replace(/\s+(?=(?:[^"]*"[^"]*")*[^"]*$)/g, ''),
   'catalogue et schéma embarqués = fichiers de connaissances/sqge/');
 const sha = createHash('sha256').update(readFileSync(join(R, 'docs', 'connaissances', 'referentiel.json'))).digest('hex');
 ok(vm.runInContext('SQGE_INSTANTANE_.referentiel', ctx) === sha && vm.runInContext('SQGE_INSTANTANE_.catalogue', ctx) === cat.version, 'instantané : version du catalogue et SHA-256 du référentiel (octets)');
@@ -89,4 +89,15 @@ const repli = ouvrir(serie).entrainement.exercice;
 ctx.sqkRef12_=reference;
 ok(prefere.q==='Calcule : 8 × 3' && prefere.a===24 && repli.q==='Calcule : 8 × 12' && repli.a===96,
   'SQKE privilégie un fait connu, le calcul SQGE reste utilisable hors référentiel');
+// Séries enregistrées avec le catalogue 0.7 (marqueur « 7 », conversions sans espace des milliers) : entraînement conservé.
+const conv = cat.modeles.find(m => m.id === 'maths-conversion-longueur');
+let graineV7 = 0, serieV7;
+for (let g = 1; g < 200 && !serieV7; g++) { const r = gen({modele:conv.id,version:conv.version,classe:'6e',graine:g,format:'N',nombre:5});
+  if (r.exercices.some(e => /\d \d{3}/.test(e.ligne))) { graineV7 = g; serieV7 = r; } }
+const v7 = l => l.replace(/(\d) (?=\d{3}(?!\d))/g, '$1');
+const texteV7 = ['T|Essai|x|maths|🧮|⭐', ...serieV7.exercices.map(e => v7(e.ligne)), '# Entrainement ' + [conv.id, 7, '6e', graineV7].join(' ')].join('\n');
+const lignesV7 = texteV7.split('\n').slice(1, -1);
+ok(conv.version === 9 && ouvrir(texteV7).entrainement?.notion === conv.id &&
+  !ouvrir(texteV7.replace(lignesV7[0], lignesV7[0].replace(/(\d+) /, (x, n) => (Number(n) + 1) + ' '))).entrainement &&
+  !ouvrir(texteV7.replace(' 7 6e ', ' 8 6e ')).entrainement, 'série du catalogue 0.7 (graine ' + graineV7 + ') : entraînement conservé, ligne altérée ou version inconnue refusées');
 process.exit(echecs ? 1 : 0);
