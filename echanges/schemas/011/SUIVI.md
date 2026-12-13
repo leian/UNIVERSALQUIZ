@@ -1,6 +1,6 @@
 # SUIVI.md — Lot 011 · 5e
 
-Phase 2 en cours. 48 faits, 8 à faire, 0 raté, 0 retiré. Prochain — 49, acces-aux-services, paquet 13 sur 14.
+Phase 2 en cours. 52 faits, 4 à faire, 0 raté, 0 retiré. Prochain — 53, recul-glaciaire, paquet 14 sur 14.
 
 [Programme du cycle 4, rentrée 2026](https://eduscol.education.gouv.fr/4362/enseigner-au-cycle-4) · [Mathématiques](https://eduscol.education.gouv.fr/5736/ressources-d-accompagnement-du-programme-de-mathematiques-au-cycle-4) · Catalogue v18, 138 entrées consultées, lot 010 inclus.
 
@@ -56,10 +56,10 @@ Phase 2 en cours. 48 faits, 8 à faire, 0 raté, 0 retiré. Prochain — 49, acc
 |46|perspective-renaissance|La perspective à la Renaissance|histoire|["5e"]|perspective, profondeur, point de fuite|premier-plan, horizon, fuite|Suivre les lignes d’une place italienne|fait|Horizon ciblé loin du point de fuite|
 |47|imprimerie-reforme|Imprimer et diffuser les idées de la Réforme|histoire|["5e"]|imprimerie, Réforme, diffusion|presse, caracteres, tampons, feuilles|Reconnaître les étapes matérielles de reproduction|fait|Caractères vus de dos, feuilles retournées|
 |48|croissance-urbaine|Une ville qui grandit|geographie|["5e"]|population, croissance, urbanisation|noyau, extension, terres-agricoles|Comparer deux vues du même lieu|fait|Donner les effectifs en question|
-|49|acces-aux-services|Les équipements du développement|geographie|["5e"]|développement, santé, éducation|ecole, dispensaire, point-eau|Identifier des services de proximité|à faire|Pas de classement de richesse|
-|50|partage-de-leau|Qui utilise l’eau du réservoir ?|geographie|["5e"]|ressource, irrigation, usages|retenue, ferme, usine, habitations|Suivre les différentes destinations de l’eau|à faire|Aucun débit implicite|
-|51|parc-eolien-marin|Transporter l’électricité depuis la mer|geographie|["5e"]|énergie, ressource, réseau|eoliennes, cable, poste, littoral|Suivre le raccordement jusqu’à terre|à faire|Coupe simplifiée|
-|52|agriculture-vivriere|Du champ au marché local|geographie|["5e"]|alimentation, agriculture, stockage|recolte, grenier, marche|Repérer les étapes de l’approvisionnement|à faire|Exemple de culture céréalière|
+|49|acces-aux-services|Les équipements du développement|geographie|["5e"]|développement, santé, éducation|ecole, dispensaire, point-eau|Identifier des services de proximité|fait|Pas de classement de richesse|
+|50|partage-de-leau|Qui utilise l’eau du réservoir ?|geographie|["5e"]|ressource, irrigation, usages|retenue, ferme, usine, habitations|Suivre les différentes destinations de l’eau|fait|Aucun débit implicite|
+|51|parc-eolien-marin|Transporter l’électricité depuis la mer|geographie|["5e"]|énergie, ressource, réseau|eoliennes, cable, poste, littoral|Suivre le raccordement jusqu’à terre|fait|Coupe simplifiée|
+|52|agriculture-vivriere|Du champ au marché local|geographie|["5e"]|alimentation, agriculture, stockage|recolte, grenier, marche|Repérer les étapes de l’approvisionnement|fait|Exemple de culture céréalière|
 |53|recul-glaciaire|Un glacier à deux dates|geographie|["5e"]|climat, glacier, recul|ancien-front, front-recent, moraine|Comparer deux positions sur des reliefs fixes|à faire|Dates et durée données en question|
 |54|crue-et-adaptation|Habiter une plaine inondable|geographie|["5e"]|aléa, vulnérabilité, prévention|lit-mineur, lit-majeur, maison-surelevee, zone-expansion|Repérer les espaces exposés et les adaptations|à faire|Secteurs distincts|
 |55|chaleur-en-ville|Adapter la ville aux fortes chaleurs|geographie|["5e"]|climat, adaptation, végétalisation|ombrage, toit-vegetal, sol-permeable|Identifier les aménagements d’une cour|à faire|Pas de température déduite|
