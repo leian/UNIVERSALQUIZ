@@ -957,8 +957,129 @@ function sqkDoublons12_(constats){
   if(d)c.doublon=d;
 }
 
+/* lot 014 (relecture de quiz réels, 11 règles, observation seulement) : bloc de ChatGPT repris tel quel
+   (connaissances/sqlq/A-REPRENDRE-014.md). Troisième argument facultatif ctx14 = { dire, isole } :
+   dire = la question source a un son (aud-001), isole = vouvoiement isolé dans un quiz tutoyé (agr-010, calculé une fois par quiz). */
+var SQLQ_IDS14_ = ['cut-001','def-001','ans-001','ans-002','dis-023','num-005','num-006','aud-001','clq-001','qst-008','agr-010'];
+function sqlqTon14_(questions) {
+  var tu=0, vous=0;
+  (questions||[]).forEach(function(q){
+    if (!q || q.g || q.r || !/^[QVSN]$/.test(SQLQ_FORMATS_[q.type]) || /[«“"]/.test(q.q)) return;
+    if (/^(?:donne|cite|choisis|trouve|indique|écris|calcule)\b|\b(?:tu|toi|ton|tes)\b/i.test(q.q)) tu++;
+    if (/^(?:donnez|citez|choisissez|trouvez|indiquez|écrivez|calculez)\b|\bvous\b/i.test(q.q)) vous++;
+  });
+  return tu>=2 && vous===1;
+}
+function sqlqLot14_(id,p,ctx) {
+  var q=String(p.question||'').trim(), a=String(p.answer||'').trim(), e=String(p.explanation||'').trim();
+  var norm=function(s){return String(s).toLowerCase().replace(/’/g,"'").trim().replace(/\s+/g,' ');};
+  var article=function(s){return norm(s).replace(/^(?:(?:les?|la|une?|des|du) |l')/,'');};
+  if (!p.matiere || (p.contexte==='inconnu' && p.type!=='X')) return false;
+  var fields=[q,a,e], d;
+  if (p.genere) {
+    if (id!=='def-001' && id!=='cut-001') return false;
+    d=p.type==='Q' && q.match(/^Que (?:désigne|veut dire) « (.+) » \?$/);
+    if (!d && p.type==='V' && a==='Vrai') {
+      d=q.match(/^(.+?), c'est (.+)\.$/) || q.match(/^« (.+?) » (?:désigne : (.+)|veut dire « (.+) »)\.$/);
+      if (d) a=d[2]||d[3];
+    }
+    if (!d) return false;
+    fields=[a,e];
+  }
+  if (id==='def-001') {
+    if (!d || !article(d[1])) return false;
+    var term=article(d[1]), def=article(a);
+    return def===term || (def.startsWith(term) && /^[\s,.:;!?]/.test(def.slice(term.length)));
+  }
+  if (id==='cut-001') return fields.some(function(s){
+    var m=s.length<SQLQ_MAX_ && s.match(/^(?=.*\p{L}\s).*\s(\p{Ll}+)[.!?…]*$/u);
+    if (!m) return false;
+    var w=m[1];
+    if (/^(?:ç|a|à|y|ou|où|et|en|le|la|un|de|du|il|on|au|eu|ai|as|es|tu|je|me|te|se|ne|ce|ça|vu|va|sa|ma|ta|si|ni|or|là|lui|lu|pu|dû|su|us|os|an|in|of|to|is|it|be|he|we|do|by|at|am|my|no|up|go|so|if|été|né|bu|ri|lié|mi|ré|fa|ut|ah|oh|eh|ci|she|hi|ok|ex|etc|cf|vs|dr|st|kg|mg|g|m|km|cm|mm|dm|l|ml|cl|dl|h|ms|hz|kmh|x|z|π|sos|dvd|svp|sms|jr|av|jc|[ivxlcdm]+)$/.test(w)) return false;
+    if (/(?:\d|variable|lettre|point|durée|temps|secondes?)\s+\p{Ll}+[.!?]*$/iu.test(s)) return false;
+    return w.length<=2 || !/[aeiouyàâäéèêëîïôöùûüÿœæ]/.test(w);
+  });
+  if (id==='ans-002') return [a].concat(p.variants||[]).every(function(s){
+    return s.trim().length>30 || norm(s).split(' ').length>4;
+  });
+  if (id==='ans-001') {
+    if (!a || (p.type==='S' && (!Array.isArray(p.variants) || !p.variants.length)) || /(?:erreur|évite|incorrect|confondre|faux|ne .*pas|au lieu|contraire)/i.test(e)) return false;
+    var m=e.match(/^(?:(?:réponse(?: attendue)?|on (?:écrit|dit|accepte)|la date|la réponse est|on peut aussi écrire)\s*:?\s*)?[«“"]([^»”"]{1,80})[»”"](?:[.!]?|\s+(?:signifie|s['’]écrit)\s+.+)$/i)
+      || e.match(/^([\p{L}\d'-]+(?: [\p{L}\d'-]+){0,3}) (?:signifie|s['’]écrit) .+$/iu);
+    if (!m || /[?!,;:]/.test(m[1].replace(/(\d),(\d)/g,'$1$2')) || m[1].split(' ').length>6) return false;
+    var v=norm(m[1]);
+    if (p.type==='N') {
+      if (!/^-?\d+(?:[.,]\d+)?$/.test(v) || !/^-?\d+(?:[.,]\d+)?$/.test(a) || p.unit || p.tolerance==null) return false;
+      var n=function(s){return Number(String(s).replace(',','.'));};
+      return Math.abs(n(v)-n(a))>Math.abs(n(p.tolerance))+1e-10;
+    }
+    return !p.variants.concat(a).some(function(s){return norm(s)===v;}) && !norm(q).includes(v);
+  }
+  if (id==='dis-023') {
+    var seen=new Set();
+    return Array.isArray(p.choices) && p.choices.some(function(s){
+      if (/[^\p{L}\p{N}\s’'.,!?;:«»“-]/u.test(s) || /[+−=×÷%/]|[-.,:]\s*\d/.test(s.replace(/,\s+(?=\d)/g,' '))) return false;
+      var words=norm(s).match(/[\p{L}\p{N}]+/gu);
+      if (!words || !/\p{L}/u.test(s)) return false;
+      var k=words.sort().join(' ');
+      if (seen.has(k)) return true;
+      seen.add(k); return false;
+    });
+  }
+  if (id==='num-005') return fields.concat(p.choices||[]).some(function(s){
+    return /(?:^|[\s(«:])[-−]\s*[1-9]\d{0,5}\s+av\.?\s*J\.?\s*[-‑]?\s*C\.?(?!\p{L})/iu.test(s);
+  });
+  if (id==='num-006') return fields.some(function(s){
+    return /\d(?:[.,]\d+)?(?:\s*(?:km²?|m²?|cm|ha|kg|%|habitants?|fois))?\s*,?\s*(?:soit\s+)?(?:la moitié de|le double de|autant que)\s+\p{Lu}\p{Ll}+/u.test(s);
+  });
+  if (id==='aud-001') return !(ctx && ctx.dire!=null ? ctx.dire : p.support) &&
+    /^(?:écoute|qu['’]entends|entends-tu)|\b(?:tu entends|entends-tu|mot entendu|son entendu|phrase entendue|que tu as entendu|entendu dans l['’]extrait)\b/i.test(q);
+  if (id==='clq-001') {
+    if (!p.mots || !Array.isArray(p.mots.cibles)) return false;
+    var list=norm(e).replace(/^(?:au sol|réponses|les réponses sont|à toucher)\s*:\s*/,'').replace(/\.$/,'');
+    if (!/^[\p{L} '-]+(?:, [\p{L} '-]+)* et [\p{L} '-]+$/u.test(list) || list.split(' et ').length!==2) return false;
+    var items=list.split(/, | et /), pool=norm(p.mots.texte).match(/\*[^*]+\*|[^*\s,;]+/g)||[];
+    pool=pool.map(function(s){return s.replace(/^\*|\*$/g,'');});
+    return new Set(items).size===items.length && items.every(function(s){return pool.includes(s);}) && items.length!==p.mots.cibles.length;
+  }
+  if (id==='qst-008') {
+    if (p.type==='Q' && sqlqDis_(p)['dis-013']) return false;
+    if (sqlqLangue_(p) || /(?:traduis|traduire|recopie|répète|transcris|cite le mot|orthographe)/i.test(q)) return false;
+    var words=norm(q).split(/[^\p{L}]+/u);
+    return norm(a).split(/[^\p{L}]+/u).some(function(w){
+      var k=sqlqN5_(w);
+      return w.length>=4 && !SQLQ_STOP6_[k] && !SQLQ_STOP7_.has(k) &&
+        !/^(?:elle|elles|celui|celle|point|droite|autre|entre|sans|sous|vers|chez|tout|tous|toute|toutes|plus|moins|aussi|dont|leur|leurs|nous|vous|elles|fait|faire|peut|doit|etre|avoir|avant|apres|toujours|deux|trois|quatre)$/.test(k) && words.includes(w) &&
+        !(p.type==='Q' && (p.choices||[]).some(function(s){return s!==a && norm(s).split(/[^\p{L}]+/u).includes(w);})) &&
+        !(norm(q).includes('autre nom') && norm(a).split(' ').length>1);
+    });
+  }
+  if (id==='agr-010') return !(p.type==='V' && /fran[cç]ais/i.test(p.matiere+' '+(p.declaree||''))) &&
+    (/^Que désigne [«“"]\s*(?:les|des) .+?[»”"]\s*\?$/i.test(q) ||
+     /^Que [aeiouyàâéèêëîïôùûü]/i.test(q) ||
+     (ctx && ctx.isole && /^(?:donnez|citez|choisissez|trouvez|indiquez|écrivez|calculez)\b/i.test(q)));
+  return false;
+}
+SQLQ_IDS14_.forEach(function(id){
+  SQLQ_STRUCT_[id]=function(p,deja,ctx){return sqlqLot14_(id,p,ctx);};
+});
+/* Ajouts de Claude au lot 014 (qst-008, mesurés sur les corpus 001 à 013) : la réponse reprise d'une citation
+   (« Dans la phrase « Le chat dort », quel est le sujet ? »), d'une alternative de la question (« un cube ou un pavé »,
+   « vrai ou faux »), du nom qui suit « quel » (« Quelle planète… ? La planète Mars ») ou une réponse en oui / non / si
+   n'est pas un indice : ces mots ne comptent pas. Le bloc de ChatGPT est inchangé. */
+(function () {
+  var qst8 = SQLQ_STRUCT_['qst-008'];
+  SQLQ_STRUCT_['qst-008'] = function (p, deja, ctx) {
+    if (/^\s*(?:oui|non|si)\b/i.test(String(p.answer || ''))) return false;
+    var q = String(p.question || '').replace(/[«“"][^»”"]*[»”"]/g, ' ')
+      .replace(/[\p{L}'’-]+(?:\s+[\p{L}'’-]+)?\s+ou\s+(?:(?:un|une|le|la|les|des|du)\s+|l['’])?[\p{L}'’-]+/giu, ' ')
+      .replace(/\b(quel(?:le)?s?|lequel|laquelle|lesquel(?:le)?s)\s+(?!autres?\b)[\p{L}-]+/giu, '$1');
+    return qst8(Object.assign({}, p, { question: q }), deja, ctx);
+  };
+})();
+
 /* une question (objet de l'adaptateur) → constats ; aucune modification du texte */
-function sqlqInspecter_(p, regles) {
+function sqlqInspecter_(p, regles, ctx14) {
   var out = [], deja = {};
   if (!p) return out;
   var masque = sqlqMasque_(p.question || ''), fr = sqlqFrancais_(masque.m, p.matiere);
@@ -982,7 +1103,7 @@ function sqlqInspecter_(p, regles) {
   });
   regles.forEach(function (r) {                              // structurées ensuite (coh-005 dépend des renvois trouvés)
     if (r.champ !== 'structured' || r.formats.indexOf(p.type) < 0 || (SQLQ_EXCEPTIONS_[r.id] && SQLQ_EXCEPTIONS_[r.id](p, masque))) return;
-    if (SQLQ_STRUCT_[r.id](p, deja)) ajout(r, 'structured', p.question);
+    if (SQLQ_STRUCT_[r.id](p, deja, ctx14)) ajout(r, 'structured', p.question);
   });
   // agr-008 et agr-009 sur le même « quel » : même accord. Les deux constats restent (recettes des deux lots),
   // agr-009 est marqué doublon et n'est pas compté : un seul accord à afficher.
@@ -1001,7 +1122,8 @@ function sqlqInspecter_(p, regles) {
 function sqlqObserver_(questions, d) {
   var t0 = Date.now(), R = sqlqRegles_(SQLQ_REGLES_, SQLQ_STRUCT_), constats = [], hors = 0, partielles = 0;
   var champ9 = { G: 'trous', A: 'paires', C: 'categories', O: 'ordre', X: 'mots', E: 'legendes', Z: 'zone', P: 'phrase' };
-  var R9 = R.regles.filter(function (r) { return SQLQ_IDS9_.indexOf(r.id) >= 0; });
+  var isole14 = sqlqTon14_(questions);   // lot 014 : ton du quiz (agr-010)
+  var R9 = R.regles.filter(function (r) { return r.id === 'clq-001' || SQLQ_IDS9_.indexOf(r.id) >= 0; });
   var R10 = R.regles.filter(function (r) { return SQLQ_IDS10_.indexOf(r.id) >= 0 || SQLQ_IDS11_.indexOf(r.id) >= 0; });   // E, Z, P : lots 010 et 011
   (questions || []).forEach(function (q, i) {
     var p = sqlqAdapter_(q, d); if (!p) { hors++; return; }
@@ -1010,7 +1132,7 @@ function sqlqObserver_(questions, d) {
       hors++; if (!champ9[p.type] || !p[champ9[p.type]]) return;
       partielles++; sqlqInspecter_(p, 'EZP'.indexOf(p.type) >= 0 ? R10 : R9).forEach(function (c) { c.i = i; constats.push(c); }); return;
     }
-    sqlqInspecter_(p, R.regles).forEach(function (c) { c.i = i; constats.push(c); });
+    sqlqInspecter_(p, R.regles, { dire: !!(q.dire || (Array.isArray(q.notes) && q.notes.length)), isole: isole14 }).forEach(function (c) { c.i = i; constats.push(c); });
   });
   var compte = { info: 0, review: 0, block: 0 }; constats.forEach(function (c) { if (!c.doublon) compte[c.gravite]++; });
   return { v: SQLQ_V_, regles: R.regles.length, refusees: R.erreurs, examinees: (questions || []).length - hors, horsPerimetre: hors, partielles: partielles, compte: compte, totalConstats: constats.length, tronque: constats.length > 200, constats: constats.slice(0, 200), ms: Date.now() - t0 };

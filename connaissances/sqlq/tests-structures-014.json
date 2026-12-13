@@ -1,0 +1,1495 @@
+[
+  {
+    "id": "cut-001-1",
+    "question": {
+      "type": "S",
+      "question": "Quel indice observes-tu ?",
+      "answer": "pierre",
+      "explanation": "Ils y tr",
+      "matiere": "histoire",
+      "declaree": "histoire",
+      "genere": false,
+      "support": false,
+      "contexte": "connu",
+      "variants": [
+        "pierre"
+      ]
+    },
+    "expected": [
+      "cut-001"
+    ]
+  },
+  {
+    "id": "cut-001-2",
+    "question": {
+      "type": "S",
+      "question": "Que font les élèves ou s",
+      "answer": "pierre",
+      "explanation": "x",
+      "matiere": "histoire",
+      "declaree": "histoire",
+      "genere": false,
+      "support": false,
+      "contexte": "connu",
+      "variants": [
+        "pierre"
+      ]
+    },
+    "expected": [
+      "cut-001"
+    ]
+  },
+  {
+    "id": "cut-001-3",
+    "question": {
+      "type": "S",
+      "question": "Quel indice observes-tu ?",
+      "answer": "un grand brrr",
+      "explanation": "x",
+      "matiere": "histoire",
+      "declaree": "histoire",
+      "genere": false,
+      "support": false,
+      "contexte": "connu",
+      "variants": [
+        "un grand brrr"
+      ]
+    },
+    "expected": [
+      "cut-001"
+    ]
+  },
+  {
+    "id": "cut-001-4",
+    "question": {
+      "type": "S",
+      "question": "Quel indice observes-tu ?",
+      "answer": "pierre",
+      "explanation": "Il y en a",
+      "matiere": "histoire",
+      "declaree": "histoire",
+      "genere": false,
+      "support": false,
+      "contexte": "connu",
+      "variants": [
+        "pierre"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "cut-001-5",
+    "question": {
+      "type": "S",
+      "question": "Quel indice observes-tu ?",
+      "answer": "pierre",
+      "explanation": "Distance de 5 km",
+      "matiere": "histoire",
+      "declaree": "histoire",
+      "genere": false,
+      "support": false,
+      "contexte": "connu",
+      "variants": [
+        "pierre"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "cut-001-6",
+    "question": {
+      "type": "S",
+      "question": "Quel indice observes-tu ?",
+      "answer": "pierre",
+      "explanation": "Le nom du CNRS",
+      "matiere": "histoire",
+      "declaree": "histoire",
+      "genere": false,
+      "support": false,
+      "contexte": "connu",
+      "variants": [
+        "pierre"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "cut-001-7",
+    "question": {
+      "type": "S",
+      "question": "Quel indice observes-tu ?",
+      "answer": "pierre",
+      "explanation": "Prends le bus",
+      "matiere": "histoire",
+      "declaree": "histoire",
+      "genere": false,
+      "support": false,
+      "contexte": "connu",
+      "variants": [
+        "pierre"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "cut-001-8",
+    "question": {
+      "type": "S",
+      "question": "Quel indice observes-tu ?",
+      "answer": "pierre",
+      "explanation": "Durée de 4 s",
+      "matiere": "histoire",
+      "declaree": "histoire",
+      "genere": false,
+      "support": false,
+      "contexte": "connu",
+      "variants": [
+        "pierre"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "cut-001-9",
+    "question": {
+      "type": "S",
+      "question": "Quel indice observes-tu ?",
+      "answer": "pierre",
+      "explanation": "Le point B",
+      "matiere": "histoire",
+      "declaree": "histoire",
+      "genere": false,
+      "support": false,
+      "contexte": "connu",
+      "variants": [
+        "pierre"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "cut-001-10",
+    "question": {
+      "type": "V",
+      "question": "On écrit ce mot avec un ç.",
+      "answer": "pierre",
+      "explanation": "x",
+      "matiere": "francais",
+      "declaree": "francais",
+      "genere": false,
+      "support": false,
+      "contexte": "connu"
+    },
+    "expected": []
+  },
+  {
+    "id": "def-001-11",
+    "question": {
+      "type": "Q",
+      "question": "Que désigne « l’élevage » ?",
+      "answer": "Élevage de chèvres",
+      "explanation": "x",
+      "matiere": "histoire",
+      "declaree": "histoire",
+      "genere": true,
+      "support": false,
+      "contexte": "connu"
+    },
+    "expected": [
+      "def-001"
+    ]
+  },
+  {
+    "id": "def-001-12",
+    "question": {
+      "type": "Q",
+      "question": "Que désigne « l’élevage » ?",
+      "answer": "Un élevage de chèvres",
+      "explanation": "x",
+      "matiere": "histoire",
+      "declaree": "histoire",
+      "genere": true,
+      "support": false,
+      "contexte": "connu"
+    },
+    "expected": [
+      "def-001"
+    ]
+  },
+  {
+    "id": "def-001-13",
+    "question": {
+      "type": "Q",
+      "question": "Que désigne « l’élevage » ?",
+      "answer": "La domestication",
+      "explanation": "x",
+      "matiere": "histoire",
+      "declaree": "histoire",
+      "genere": true,
+      "support": false,
+      "contexte": "connu"
+    },
+    "expected": []
+  },
+  {
+    "id": "def-001-14",
+    "question": {
+      "type": "Q",
+      "question": "Que désigne « l’élevage » ?",
+      "answer": "élevages voisins",
+      "explanation": "x",
+      "matiere": "histoire",
+      "declaree": "histoire",
+      "genere": true,
+      "support": false,
+      "contexte": "connu"
+    },
+    "expected": []
+  },
+  {
+    "id": "def-001-15",
+    "question": {
+      "type": "Q",
+      "question": "Que désigne « le pain » ?",
+      "answer": "Pain blanc",
+      "explanation": "x",
+      "matiere": "anglais",
+      "declaree": "anglais",
+      "genere": false,
+      "support": false,
+      "contexte": "connu"
+    },
+    "expected": []
+  },
+  {
+    "id": "def-001-16",
+    "question": {
+      "type": "V",
+      "question": "Le bois, c'est le bois sec.",
+      "answer": "Faux",
+      "explanation": "x",
+      "matiere": "histoire",
+      "declaree": "histoire",
+      "genere": true,
+      "support": false,
+      "contexte": "connu"
+    },
+    "expected": []
+  },
+  {
+    "id": "ans-001-17",
+    "question": {
+      "type": "S",
+      "question": "Quel indice observes-tu ?",
+      "answer": "4th September",
+      "explanation": "« September 4th ».",
+      "matiere": "anglais",
+      "declaree": "anglais",
+      "genere": false,
+      "support": false,
+      "contexte": "connu",
+      "variants": [
+        "4th September"
+      ]
+    },
+    "expected": [
+      "ans-001"
+    ]
+  },
+  {
+    "id": "ans-001-18",
+    "question": {
+      "type": "S",
+      "question": "Quel indice observes-tu ?",
+      "answer": "4th September",
+      "explanation": "September 4th signifie le 4 septembre.",
+      "matiere": "anglais",
+      "declaree": "anglais",
+      "genere": false,
+      "support": false,
+      "contexte": "connu",
+      "variants": [
+        "4th September"
+      ]
+    },
+    "expected": [
+      "ans-001"
+    ]
+  },
+  {
+    "id": "ans-001-19",
+    "question": {
+      "type": "S",
+      "question": "Quel indice observes-tu ?",
+      "answer": "4th September",
+      "explanation": "September s’écrit avec une majuscule.",
+      "matiere": "anglais",
+      "declaree": "anglais",
+      "genere": false,
+      "support": false,
+      "contexte": "connu",
+      "variants": [
+        "4th September"
+      ]
+    },
+    "expected": [
+      "ans-001"
+    ]
+  },
+  {
+    "id": "ans-001-20",
+    "question": {
+      "type": "S",
+      "question": "Quel indice observes-tu ?",
+      "answer": "4th September",
+      "explanation": "« 4th September »",
+      "matiere": "anglais",
+      "declaree": "anglais",
+      "genere": false,
+      "support": false,
+      "contexte": "connu",
+      "variants": [
+        "4th September"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "ans-001-21",
+    "question": {
+      "type": "S",
+      "question": "Quel indice observes-tu ?",
+      "answer": "4th September",
+      "explanation": "Évite « September ».",
+      "matiere": "anglais",
+      "declaree": "anglais",
+      "genere": false,
+      "support": false,
+      "contexte": "connu",
+      "variants": [
+        "4th September"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "ans-001-22",
+    "question": {
+      "type": "S",
+      "question": "Quel indice observes-tu ?",
+      "answer": "pierre",
+      "explanation": "« roche »",
+      "matiere": "histoire",
+      "declaree": "histoire",
+      "genere": false,
+      "support": false,
+      "contexte": "connu",
+      "variants": [
+        "pierre",
+        "roche"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "ans-001-23",
+    "question": {
+      "type": "N",
+      "question": "Quel indice observes-tu ?",
+      "answer": "3",
+      "explanation": "« 3 »",
+      "matiere": "histoire",
+      "declaree": "histoire",
+      "genere": false,
+      "support": false,
+      "contexte": "connu",
+      "tolerance": "0"
+    },
+    "expected": []
+  },
+  {
+    "id": "ans-001-24",
+    "question": {
+      "type": "N",
+      "question": "Quel indice observes-tu ?",
+      "answer": "3",
+      "explanation": "« 4 »",
+      "matiere": "histoire",
+      "declaree": "histoire",
+      "genere": false,
+      "support": false,
+      "contexte": "connu",
+      "tolerance": "0"
+    },
+    "expected": [
+      "ans-001"
+    ]
+  },
+  {
+    "id": "ans-001-25",
+    "question": {
+      "type": "S",
+      "question": "Quel indice observes-tu ?",
+      "answer": "Anne",
+      "explanation": "« Anne, ma sœur Anne, ne vois-tu rien venir ? »",
+      "matiere": "histoire",
+      "declaree": "histoire",
+      "genere": false,
+      "support": false,
+      "contexte": "connu",
+      "variants": [
+        "Anne"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "ans-002-26",
+    "question": {
+      "type": "S",
+      "question": "Quel indice observes-tu ?",
+      "answer": "un deux trois quatre cinq",
+      "explanation": "x",
+      "matiere": "histoire",
+      "declaree": "histoire",
+      "genere": false,
+      "support": false,
+      "contexte": "connu",
+      "variants": [
+        "un deux trois quatre cinq"
+      ]
+    },
+    "expected": [
+      "ans-002"
+    ]
+  },
+  {
+    "id": "ans-002-27",
+    "question": {
+      "type": "S",
+      "question": "Quel indice observes-tu ?",
+      "answer": "abcdefghijklmnopqrstuvwxyzabcde",
+      "explanation": "x",
+      "matiere": "histoire",
+      "declaree": "histoire",
+      "genere": false,
+      "support": false,
+      "contexte": "connu",
+      "variants": [
+        "abcdefghijklmnopqrstuvwxyzabcde"
+      ]
+    },
+    "expected": [
+      "ans-002"
+    ]
+  },
+  {
+    "id": "ans-002-28",
+    "question": {
+      "type": "S",
+      "question": "Quel indice observes-tu ?",
+      "answer": "un deux trois quatre",
+      "explanation": "x",
+      "matiere": "histoire",
+      "declaree": "histoire",
+      "genere": false,
+      "support": false,
+      "contexte": "connu",
+      "variants": [
+        "un deux trois quatre"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "ans-002-29",
+    "question": {
+      "type": "S",
+      "question": "Quel indice observes-tu ?",
+      "answer": "abcdefghijklmnopqrstuvwxyzabcd",
+      "explanation": "x",
+      "matiere": "histoire",
+      "declaree": "histoire",
+      "genere": false,
+      "support": false,
+      "contexte": "connu",
+      "variants": [
+        "abcdefghijklmnopqrstuvwxyzabcd"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "ans-002-30",
+    "question": {
+      "type": "S",
+      "question": "Quel indice observes-tu ?",
+      "answer": "très long",
+      "explanation": "x",
+      "matiere": "histoire",
+      "declaree": "histoire",
+      "genere": false,
+      "support": false,
+      "contexte": "connu",
+      "variants": [
+        "très long"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "ans-002-31",
+    "question": {
+      "type": "S",
+      "question": "Quel indice observes-tu ?",
+      "answer": "une grande maison de campagne",
+      "explanation": "x",
+      "matiere": "histoire",
+      "declaree": "histoire",
+      "genere": false,
+      "support": false,
+      "contexte": "connu",
+      "variants": [
+        "maison"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-023-32",
+    "question": {
+      "type": "Q",
+      "question": "Quel indice observes-tu ?",
+      "answer": "12 December 2025",
+      "explanation": "x",
+      "matiere": "histoire",
+      "declaree": "histoire",
+      "genere": false,
+      "support": false,
+      "contexte": "connu",
+      "choices": [
+        "12 December 2025",
+        "December 12, 2025"
+      ]
+    },
+    "expected": [
+      "dis-023"
+    ]
+  },
+  {
+    "id": "dis-023-33",
+    "question": {
+      "type": "Q",
+      "question": "Quel indice observes-tu ?",
+      "answer": "Lune bleue",
+      "explanation": "x",
+      "matiere": "histoire",
+      "declaree": "histoire",
+      "genere": false,
+      "support": false,
+      "contexte": "connu",
+      "choices": [
+        "Lune bleue",
+        "bleue, lune !"
+      ]
+    },
+    "expected": [
+      "dis-023"
+    ]
+  },
+  {
+    "id": "dis-023-34",
+    "question": {
+      "type": "Q",
+      "question": "Quel indice observes-tu ?",
+      "answer": "A A B",
+      "explanation": "x",
+      "matiere": "histoire",
+      "declaree": "histoire",
+      "genere": false,
+      "support": false,
+      "contexte": "connu",
+      "choices": [
+        "A A B",
+        "A B B"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-023-35",
+    "question": {
+      "type": "Q",
+      "question": "Quel indice observes-tu ?",
+      "answer": "-4 degrés",
+      "explanation": "x",
+      "matiere": "histoire",
+      "declaree": "histoire",
+      "genere": false,
+      "support": false,
+      "contexte": "connu",
+      "choices": [
+        "-4 degrés",
+        "4 degrés"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-023-36",
+    "question": {
+      "type": "Q",
+      "question": "Quel indice observes-tu ?",
+      "answer": "12",
+      "explanation": "x",
+      "matiere": "histoire",
+      "declaree": "histoire",
+      "genere": false,
+      "support": false,
+      "contexte": "connu",
+      "choices": [
+        "12",
+        "21"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-023-37",
+    "question": {
+      "type": "Q",
+      "question": "Quel indice observes-tu ?",
+      "answer": "sucré",
+      "explanation": "x",
+      "matiere": "histoire",
+      "declaree": "histoire",
+      "genere": false,
+      "support": false,
+      "contexte": "connu",
+      "choices": [
+        "sucré",
+        "sucre"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-023-38",
+    "question": {
+      "type": "Q",
+      "question": "Quel indice observes-tu ?",
+      "answer": "(AB)",
+      "explanation": "x",
+      "matiere": "histoire",
+      "declaree": "histoire",
+      "genere": false,
+      "support": false,
+      "contexte": "connu",
+      "choices": [
+        "(AB)",
+        "[AB]"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "dis-023-39",
+    "question": {
+      "type": "Q",
+      "question": "Quel indice observes-tu ?",
+      "answer": "H ∈ (AB)",
+      "explanation": "x",
+      "matiere": "histoire",
+      "declaree": "histoire",
+      "genere": false,
+      "support": false,
+      "contexte": "connu",
+      "choices": [
+        "H ∈ (AB)",
+        "H ∉ (AB)"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "num-005-40",
+    "question": {
+      "type": "S",
+      "question": "Quel indice observes-tu ?",
+      "answer": "pierre",
+      "explanation": "-4000 av. J.-C.",
+      "matiere": "histoire",
+      "declaree": "histoire",
+      "genere": false,
+      "support": false,
+      "contexte": "connu",
+      "variants": [
+        "pierre"
+      ]
+    },
+    "expected": [
+      "num-005"
+    ]
+  },
+  {
+    "id": "num-005-41",
+    "question": {
+      "type": "S",
+      "question": "Quel indice observes-tu ?",
+      "answer": "pierre",
+      "explanation": "−5500 av JC",
+      "matiere": "histoire",
+      "declaree": "histoire",
+      "genere": false,
+      "support": false,
+      "contexte": "connu",
+      "variants": [
+        "pierre"
+      ]
+    },
+    "expected": [
+      "num-005"
+    ]
+  },
+  {
+    "id": "num-005-42",
+    "question": {
+      "type": "S",
+      "question": "Quel indice observes-tu ?",
+      "answer": "pierre",
+      "explanation": "4000 av. J.-C.",
+      "matiere": "histoire",
+      "declaree": "histoire",
+      "genere": false,
+      "support": false,
+      "contexte": "connu",
+      "variants": [
+        "pierre"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "num-005-43",
+    "question": {
+      "type": "S",
+      "question": "Quel indice observes-tu ?",
+      "answer": "pierre",
+      "explanation": "-4000",
+      "matiere": "histoire",
+      "declaree": "histoire",
+      "genere": false,
+      "support": false,
+      "contexte": "connu",
+      "variants": [
+        "pierre"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "num-005-44",
+    "question": {
+      "type": "S",
+      "question": "Quel indice observes-tu ?",
+      "answer": "pierre",
+      "explanation": "-45 apr. J.-C.",
+      "matiere": "histoire",
+      "declaree": "histoire",
+      "genere": false,
+      "support": false,
+      "contexte": "connu",
+      "variants": [
+        "pierre"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "num-005-45",
+    "question": {
+      "type": "S",
+      "question": "Quel indice observes-tu ?",
+      "answer": "pierre",
+      "explanation": "3000-2000 av. J.-C.",
+      "matiere": "histoire",
+      "declaree": "histoire",
+      "genere": false,
+      "support": false,
+      "contexte": "connu",
+      "variants": [
+        "pierre"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "num-006-46",
+    "question": {
+      "type": "S",
+      "question": "Quel indice observes-tu ?",
+      "answer": "pierre",
+      "explanation": "3 km², soit la moitié de Nice",
+      "matiere": "histoire",
+      "declaree": "histoire",
+      "genere": false,
+      "support": false,
+      "contexte": "connu",
+      "variants": [
+        "pierre"
+      ]
+    },
+    "expected": [
+      "num-006"
+    ]
+  },
+  {
+    "id": "num-006-47",
+    "question": {
+      "type": "S",
+      "question": "Quel indice observes-tu ?",
+      "answer": "pierre",
+      "explanation": "4 ha, le double de Paris",
+      "matiere": "histoire",
+      "declaree": "histoire",
+      "genere": false,
+      "support": false,
+      "contexte": "connu",
+      "variants": [
+        "pierre"
+      ]
+    },
+    "expected": [
+      "num-006"
+    ]
+  },
+  {
+    "id": "num-006-48",
+    "question": {
+      "type": "S",
+      "question": "Quel indice observes-tu ?",
+      "answer": "pierre",
+      "explanation": "2 habitants, autant que Rome",
+      "matiere": "histoire",
+      "declaree": "histoire",
+      "genere": false,
+      "support": false,
+      "contexte": "connu",
+      "variants": [
+        "pierre"
+      ]
+    },
+    "expected": [
+      "num-006"
+    ]
+  },
+  {
+    "id": "num-006-49",
+    "question": {
+      "type": "S",
+      "question": "Quel indice observes-tu ?",
+      "answer": "pierre",
+      "explanation": "la moitié de Nice",
+      "matiere": "histoire",
+      "declaree": "histoire",
+      "genere": false,
+      "support": false,
+      "contexte": "connu",
+      "variants": [
+        "pierre"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "num-006-50",
+    "question": {
+      "type": "S",
+      "question": "Quel indice observes-tu ?",
+      "answer": "pierre",
+      "explanation": "4 km, le double de la route",
+      "matiere": "histoire",
+      "declaree": "histoire",
+      "genere": false,
+      "support": false,
+      "contexte": "connu",
+      "variants": [
+        "pierre"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "num-006-51",
+    "question": {
+      "type": "S",
+      "question": "Quel indice observes-tu ?",
+      "answer": "pierre",
+      "explanation": "2 km à Nice",
+      "matiere": "histoire",
+      "declaree": "histoire",
+      "genere": false,
+      "support": false,
+      "contexte": "connu",
+      "variants": [
+        "pierre"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "aud-001-52",
+    "question": {
+      "type": "S",
+      "question": "Écoute le mot.",
+      "answer": "pierre",
+      "explanation": "x",
+      "matiere": "histoire",
+      "declaree": "histoire",
+      "genere": false,
+      "support": false,
+      "contexte": "connu",
+      "variants": [
+        "pierre"
+      ]
+    },
+    "expected": [
+      "aud-001"
+    ]
+  },
+  {
+    "id": "aud-001-53",
+    "question": {
+      "type": "S",
+      "question": "Quel mot entends-tu ?",
+      "answer": "pierre",
+      "explanation": "x",
+      "matiere": "histoire",
+      "declaree": "histoire",
+      "genere": false,
+      "support": false,
+      "contexte": "connu",
+      "variants": [
+        "pierre"
+      ]
+    },
+    "expected": [
+      "aud-001"
+    ]
+  },
+  {
+    "id": "aud-001-54",
+    "question": {
+      "type": "S",
+      "question": "Traduis le mot entendu.",
+      "answer": "pierre",
+      "explanation": "x",
+      "matiere": "histoire",
+      "declaree": "histoire",
+      "genere": false,
+      "support": false,
+      "contexte": "connu",
+      "variants": [
+        "pierre"
+      ]
+    },
+    "expected": [
+      "aud-001"
+    ]
+  },
+  {
+    "id": "aud-001-55",
+    "question": {
+      "type": "S",
+      "question": "Il écoute la radio.",
+      "answer": "pierre",
+      "explanation": "x",
+      "matiere": "histoire",
+      "declaree": "histoire",
+      "genere": false,
+      "support": false,
+      "contexte": "connu",
+      "variants": [
+        "pierre"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "aud-001-56",
+    "question": {
+      "type": "S",
+      "question": "Bien entendu, qui vient ?",
+      "answer": "pierre",
+      "explanation": "x",
+      "matiere": "histoire",
+      "declaree": "histoire",
+      "genere": false,
+      "support": false,
+      "contexte": "connu",
+      "variants": [
+        "pierre"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "aud-001-57",
+    "question": {
+      "type": "S",
+      "question": "Écoute le mot.",
+      "answer": "pierre",
+      "explanation": "x",
+      "matiere": "histoire",
+      "declaree": "histoire",
+      "genere": false,
+      "support": true,
+      "contexte": "connu",
+      "variants": [
+        "pierre"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "clq-001-58",
+    "question": {
+      "type": "X",
+      "question": "Quel indice observes-tu ?",
+      "answer": "pierre",
+      "explanation": "Bleu et Vert",
+      "matiere": "histoire",
+      "declaree": "histoire",
+      "genere": false,
+      "support": false,
+      "contexte": "inconnu",
+      "mots": {
+        "texte": "*Bleu* *Vert* *Rouge* Gris",
+        "cibles": [
+          "Bleu",
+          "Vert",
+          "Rouge"
+        ]
+      }
+    },
+    "expected": [
+      "clq-001"
+    ]
+  },
+  {
+    "id": "clq-001-59",
+    "question": {
+      "type": "X",
+      "question": "Quel indice observes-tu ?",
+      "answer": "pierre",
+      "explanation": "Réponses : Bleu et Rouge.",
+      "matiere": "histoire",
+      "declaree": "histoire",
+      "genere": false,
+      "support": false,
+      "contexte": "inconnu",
+      "mots": {
+        "texte": "*Bleu* *Vert* *Rouge* Gris",
+        "cibles": [
+          "Bleu",
+          "Vert",
+          "Rouge"
+        ]
+      }
+    },
+    "expected": [
+      "clq-001"
+    ]
+  },
+  {
+    "id": "clq-001-60",
+    "question": {
+      "type": "X",
+      "question": "Quel indice observes-tu ?",
+      "answer": "pierre",
+      "explanation": "Bleu, Vert et Rouge",
+      "matiere": "histoire",
+      "declaree": "histoire",
+      "genere": false,
+      "support": false,
+      "contexte": "inconnu",
+      "mots": {
+        "texte": "*Bleu* *Vert* *Rouge* Gris",
+        "cibles": [
+          "Bleu",
+          "Vert",
+          "Rouge"
+        ]
+      }
+    },
+    "expected": []
+  },
+  {
+    "id": "clq-001-61",
+    "question": {
+      "type": "X",
+      "question": "Quel indice observes-tu ?",
+      "answer": "pierre",
+      "explanation": "Bleu et Noir",
+      "matiere": "histoire",
+      "declaree": "histoire",
+      "genere": false,
+      "support": false,
+      "contexte": "inconnu",
+      "mots": {
+        "texte": "*Bleu* *Vert* *Rouge* Gris",
+        "cibles": [
+          "Bleu",
+          "Vert",
+          "Rouge"
+        ]
+      }
+    },
+    "expected": []
+  },
+  {
+    "id": "clq-001-62",
+    "question": {
+      "type": "X",
+      "question": "Quel indice observes-tu ?",
+      "answer": "pierre",
+      "explanation": "Bleu et Bleu",
+      "matiere": "histoire",
+      "declaree": "histoire",
+      "genere": false,
+      "support": false,
+      "contexte": "inconnu",
+      "mots": {
+        "texte": "*Bleu* *Vert* *Rouge* Gris",
+        "cibles": [
+          "Bleu",
+          "Vert",
+          "Rouge"
+        ]
+      }
+    },
+    "expected": []
+  },
+  {
+    "id": "clq-001-63",
+    "question": {
+      "type": "X",
+      "question": "Quel indice observes-tu ?",
+      "answer": "pierre",
+      "explanation": "Par exemple Bleu et Vert",
+      "matiere": "histoire",
+      "declaree": "histoire",
+      "genere": false,
+      "support": false,
+      "contexte": "inconnu",
+      "mots": {
+        "texte": "*Bleu* *Vert* *Rouge* Gris",
+        "cibles": [
+          "Bleu",
+          "Vert",
+          "Rouge"
+        ]
+      }
+    },
+    "expected": []
+  },
+  {
+    "id": "qst-008-64",
+    "question": {
+      "type": "S",
+      "question": "Quel plat au sucre ?",
+      "answer": "sucre",
+      "explanation": "x",
+      "matiere": "histoire",
+      "declaree": "histoire",
+      "genere": false,
+      "support": false,
+      "contexte": "connu",
+      "variants": [
+        "sucre"
+      ]
+    },
+    "expected": [
+      "qst-008"
+    ]
+  },
+  {
+    "id": "qst-008-65",
+    "question": {
+      "type": "S",
+      "question": "Où est Nice ?",
+      "answer": "Nice",
+      "explanation": "x",
+      "matiere": "histoire",
+      "declaree": "histoire",
+      "genere": false,
+      "support": false,
+      "contexte": "connu",
+      "variants": [
+        "Nice"
+      ]
+    },
+    "expected": [
+      "qst-008"
+    ]
+  },
+  {
+    "id": "qst-008-66",
+    "question": {
+      "type": "S",
+      "question": "Quel plat sucré ?",
+      "answer": "sucre",
+      "explanation": "x",
+      "matiere": "histoire",
+      "declaree": "histoire",
+      "genere": false,
+      "support": false,
+      "contexte": "connu",
+      "variants": [
+        "sucre"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "qst-008-67",
+    "question": {
+      "type": "S",
+      "question": "Quel animal ?",
+      "answer": "chat",
+      "explanation": "x",
+      "matiere": "histoire",
+      "declaree": "histoire",
+      "genere": false,
+      "support": false,
+      "contexte": "connu",
+      "variants": [
+        "chat"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "qst-008-68",
+    "question": {
+      "type": "S",
+      "question": "Que faire avec ça ?",
+      "answer": "avec",
+      "explanation": "x",
+      "matiere": "histoire",
+      "declaree": "histoire",
+      "genere": false,
+      "support": false,
+      "contexte": "connu",
+      "variants": [
+        "avec"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "qst-008-69",
+    "question": {
+      "type": "S",
+      "question": "Où est Nice ?",
+      "answer": "Nice",
+      "explanation": "x",
+      "matiere": "anglais",
+      "declaree": "anglais",
+      "genere": false,
+      "support": false,
+      "contexte": "connu",
+      "variants": [
+        "Nice"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "qst-008-70",
+    "question": {
+      "type": "S",
+      "question": "Traduis Lou mesclun en français.",
+      "answer": "Mesclun",
+      "explanation": "x",
+      "matiere": "autre",
+      "declaree": "autre",
+      "genere": false,
+      "support": false,
+      "contexte": "connu",
+      "variants": [
+        "Mesclun"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "qst-008-71",
+    "question": {
+      "type": "Q",
+      "question": "Quel mélange observes-tu ?",
+      "answer": "Un mélange homogène",
+      "explanation": "x",
+      "matiere": "sciences",
+      "declaree": "sciences",
+      "genere": false,
+      "support": false,
+      "contexte": "connu",
+      "choices": [
+        "Un mélange homogène",
+        "Un mélange hétérogène"
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "agr-010-72",
+    "question": {
+      "type": "S",
+      "question": "Que désigne « les péripéties » ?",
+      "answer": "pierre",
+      "explanation": "x",
+      "matiere": "francais",
+      "declaree": "francais",
+      "genere": false,
+      "support": false,
+      "contexte": "connu",
+      "variants": [
+        "pierre"
+      ]
+    },
+    "expected": [
+      "agr-010"
+    ],
+    "ctx": {
+      "isole": false
+    }
+  },
+  {
+    "id": "agr-010-73",
+    "question": {
+      "type": "S",
+      "question": "Que inventent les artisans ?",
+      "answer": "pierre",
+      "explanation": "x",
+      "matiere": "francais",
+      "declaree": "francais",
+      "genere": false,
+      "support": false,
+      "contexte": "connu",
+      "variants": [
+        "pierre"
+      ]
+    },
+    "expected": [
+      "agr-010"
+    ],
+    "ctx": {
+      "isole": false
+    }
+  },
+  {
+    "id": "agr-010-74",
+    "question": {
+      "type": "S",
+      "question": "Donnez un indice.",
+      "answer": "pierre",
+      "explanation": "x",
+      "matiere": "francais",
+      "declaree": "francais",
+      "genere": false,
+      "support": false,
+      "contexte": "connu",
+      "variants": [
+        "pierre"
+      ]
+    },
+    "expected": [
+      "agr-010"
+    ],
+    "ctx": {
+      "isole": true
+    }
+  },
+  {
+    "id": "agr-010-75",
+    "question": {
+      "type": "S",
+      "question": "Que désignent « les villes » ?",
+      "answer": "pierre",
+      "explanation": "x",
+      "matiere": "francais",
+      "declaree": "francais",
+      "genere": false,
+      "support": false,
+      "contexte": "connu",
+      "variants": [
+        "pierre"
+      ]
+    },
+    "expected": [],
+    "ctx": {
+      "isole": false
+    }
+  },
+  {
+    "id": "agr-010-76",
+    "question": {
+      "type": "S",
+      "question": "Que construit Paul ?",
+      "answer": "pierre",
+      "explanation": "x",
+      "matiere": "francais",
+      "declaree": "francais",
+      "genere": false,
+      "support": false,
+      "contexte": "connu",
+      "variants": [
+        "pierre"
+      ]
+    },
+    "expected": [],
+    "ctx": {
+      "isole": false
+    }
+  },
+  {
+    "id": "agr-010-77",
+    "question": {
+      "type": "S",
+      "question": "Donnez un indice.",
+      "answer": "pierre",
+      "explanation": "x",
+      "matiere": "francais",
+      "declaree": "francais",
+      "genere": false,
+      "support": false,
+      "contexte": "connu",
+      "variants": [
+        "pierre"
+      ]
+    },
+    "expected": [],
+    "ctx": {
+      "isole": false
+    }
+  },
+  {
+    "id": "agr-010-78",
+    "question": {
+      "type": "V",
+      "question": "Que inventent les artisans ?",
+      "answer": "pierre",
+      "explanation": "x",
+      "matiere": "francais",
+      "declaree": "francais",
+      "genere": false,
+      "support": false,
+      "contexte": "connu"
+    },
+    "expected": [],
+    "ctx": {
+      "isole": false
+    }
+  }
+]

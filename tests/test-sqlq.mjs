@@ -17,7 +17,7 @@ const S = moteurAvec(REF12);
 const brutes = readdirSync(DS).filter(f => /^regles-\d{3}\.json$/.test(f)).sort().flatMap(lire);
 const R0 = S.sqlqRegles_(brutes, S.SQLQ_STRUCT_);
 const R = S.sqlqRegles_(S.sqlqDernieres_(brutes), S.SQLQ_STRUCT_);
-ok(R.erreurs.length === 0 && R.regles.length === 156, 'règles SQLQ-001 à 013 : 156 acceptées par le schéma strict — ' + R.erreurs.join(' ; '));
+ok(R.erreurs.length === 0 && R.regles.length === 167, 'règles SQLQ-001 à 014 : 167 acceptées par le schéma strict — ' + R.erreurs.join(' ; '));
 const versions2 = ['exp-010','ora-001','sqk-001','sqk-002','sqk-003'];
 ok(R0.erreurs.length === versions2.length && versions2.every(id =>
   R0.erreurs.includes(id + ' : id en double') && R.regles.filter(r => r.id === id && r.v === 2).length === 1),
@@ -31,7 +31,7 @@ const ko = tests.filter(t => { const r = R.regles.find(x => x.id === t.rule_id),
 ok(ko.length === 0, `lot 001 : ${tests.length} cas regex conformes — ` + ko.join(' '));
 const ko2 = struct.filter(t => JSON.stringify(ids(t.question).sort()) !== JSON.stringify(t.expected.slice().sort())).map(t => t.id + ':' + ids(t.question).join(','));
 ok(ko2.length === 0, `lot 001 : ${struct.length} cas structurés conformes — ` + ko2.join(' '));
-const R2 = R.regles.filter(r => /^(nat|qst)-/.test(r.id)), struct2 = lire('tests-structures-002.json');
+const IDS2 = lire('regles-002.json').map(r => r.id), R2 = R.regles.filter(r => IDS2.includes(r.id)), struct2 = lire('tests-structures-002.json');
 ok(R2.length === 16 && lire('tests-002.json').length === 0, 'lot 002 : 16 règles structurées, aucune regex');
 const ko3 = struct2.filter(t => JSON.stringify(ids(Object.assign({}, t.question), R2).sort()) !== JSON.stringify(t.expected.slice().sort())).map(t => t.id + ':' + ids(Object.assign({}, t.question), R2).join(','));
 ok(ko3.length === 0, `lot 002 : ${struct2.length} cas structurés conformes — ` + ko3.join(' '));
@@ -202,7 +202,7 @@ function rejouer(fichier, lot, est) {
   ok(fp.length === 0 && fn.length === 0, `corpus ${lot} (${cas.length} cas, vrai parseur) : ${vp} alertes attendues trouvées, ${fp.length} faux positif(s), ${fn.length} oubli(s) — ` + fp.concat(fn).join(' '));
   console.log(`   ${lot} : questions refusées à la création : ` + (refusees.join(' ') || 'aucune') + ' ; alertes des autres lots (review/block) : ' + (autres.length > 15 ? Object.entries(autres.reduce((n, x) => (n[x.split(':')[1]] = (n[x.split(':')[1]] || 0) + 1, n), {})).map(([k, v]) => k + ' × ' + v).join(', ') : autres.join(' ') || 'aucune'));
 }
-rejouer('corpus-002.json', 'SQLQ-002', id => /^(nat|qst)-/.test(id));
+rejouer('corpus-002.json', 'SQLQ-002', id => IDS2.includes(id));
 rejouer('corpus-003.json', 'SQLQ-003', id => /^agr-00[1-8]$/.test(id));
 rejouer('corpus-006.json', 'SQLQ-006', id => /^dis-/.test(id));
 rejouer('corpus-005.json', 'SQLQ-005', id => /^sem-/.test(id));
@@ -383,12 +383,39 @@ ok(sans.nb === 3 && /MoteurQuiz/.test(sans.html) && sans.sqlq.constats.length ==
     'SQLQ-013 : 146 sondes positives et 126 contre-exemples — '+ecarts13.join(' '));
  }
 
+// SQLQ-014 (relecture de quiz réels, 11 règles, observation seulement) : recette du lot reprise telle quelle
+// (78 tests structurés avec leur contexte, 19 paires fautif/corrigé rejouées par le vrai parseur, en souple puis en création standard)
+{ const IDS14 = lire('regles-014.json').map(r => r.id), R14 = R.regles.filter(r => IDS14.includes(r.id)), st14 = lire('tests-structures-014.json'), trace14 = JSON.stringify(st14);
+  ok(R14.length === 11 && R14.every(r => r.v === 1) && lire('regles-014.json').every(r => r.action === 'none'), 'SQLQ-014 : 11 règles structurées v1, aucune action');
+  const avec6 = (id, w) => /^(raw )?1-/.test(id) ? w.concat('typ-006') : w, meme = (v, w) => JSON.stringify([...new Set(v)].sort()) === JSON.stringify(w.slice().sort());
+  const ko14 = st14.filter(t => !meme(S.sqlqInspecter_(Object.assign({}, t.question), R14, t.ctx).map(c => c.id), avec6(t.id, t.expected))).map(t => t.id);
+  ok(st14.length === 78 && ko14.length === 0 && JSON.stringify(st14) === trace14, `SQLQ-014 : ${st14.length} tests structurés conformes, sans mutation — ` + ko14.join(' '));
+  const cas14 = lire('corpus-014.json').cas, ko = [], lot = [];
+  for (const t of cas14) {
+    const lignes = [t.ligne, ...(t.suite || []), 'V|Paris est en France.|V|x', 'V|La Lune est une planète.|F|x', 'Q|Combien de côtés a un carré ?|4|3|5|exp=x'];
+    const texte = ['T|Essai|x|' + t.matiere + '|🧪|🔬', ...lignes, 'FIN'].join('\n'), premier = x => t.ligne.startsWith('D|') ? x.i >= lignes.length - 1 : x.i === 0;
+    const brut = g('lireFormatLignes_')(texte), obs = g('sqlqObserver_')(brut.questions.map((q, i) => g('normaliserQuestion_')(q, i, [], brut, true)), brut);
+    const vus = obs.constats.filter(premier).map(x => x.id);
+    if (!meme(vus, avec6('raw ' + t.id, t.attendu))) ko.push('souple ' + t.id + ':' + vus.join(','));
+    const z = g('construireQuiz_')(texte);
+    if (!(z.nb >= lignes.length && z.sqlq && z.sqlq.constats)) { ko.push(t.id + ' (refusé)'); continue; }
+    const vus2 = z.sqlq.constats.filter(premier).map(x => x.id);
+    if (!meme(vus2, avec6(t.id, t.attendu.filter(id => id !== 'aud-001')))) ko.push(t.id + ':' + vus2.join(','));
+    if (/apres$/.test(t.id)) vus2.filter(id => IDS14.includes(id)).forEach(id => lot.push(t.id + ':' + id));
+  }
+  ok(cas14.length === 38 && ko.length === 0, `SQLQ-014 : ${cas14.length} cas (19 paires) par le vrai parseur, souple puis création standard — ` + ko.join(' '));
+  ok(lot.length === 0, 'SQLQ-014 : versions corrigées sans constat du lot — ' + lot.join(' '));
+}
+
 // 5. quiz réels de la bibliothèque : ce que SQLQ y signale (observation)
 const BIB = join(RACINE, 'docs', 'bibliotheque');
 const bib = readdirSync(BIB).filter(f => f.endsWith('.txt')).map(f => { const q = g('construireQuiz_')(readFileSync(join(BIB, f), 'utf8')); return { f, nb: q.nb, s: q.sqlq }; });
 const alertesBib = bib.flatMap(b => (b.s ? b.s.constats : []).filter(c => c.gravite !== 'info' && !c.deja).map(c => b.f + '#' + c.i + ':' + c.id));
 console.log('   bibliothèque : ' + bib.map(b => `${b.f} ${b.nb} q, ${b.s ? b.s.compte.info + ' info / ' + b.s.compte.review + ' review / ' + b.s.compte.block + ' block' : 'erreur'}`).join(' ; '));
-ok(bib.every(b => b.s && !b.s.erreur) && alertesBib.length === 0, `bibliothèque (${bib.length} quiz, ${bib.reduce((a, b) => a + b.nb, 0)} questions) : aucune alerte review/block nouvelle — ` + alertesBib.join(' '));
+// SQLQ-014 : trois réponses lues dans la question (qst-008, vrais positifs) attendues dans les spécialités niçoises
+const BIB_CONNUES = ['autre-les-specialites-nicoises.txt#0:qst-008', 'autre-les-specialites-nicoises.txt#16:qst-008', 'autre-les-specialites-nicoises.txt#19:qst-008'];
+const nouvellesBib = alertesBib.filter(a => !BIB_CONNUES.includes(a));
+ok(bib.every(b => b.s && !b.s.erreur) && nouvellesBib.length === 0 && BIB_CONNUES.every(a => alertesBib.includes(a)), `bibliothèque (${bib.length} quiz, ${bib.reduce((a, b) => a + b.nb, 0)} questions) : seulement les ${BIB_CONNUES.length} alertes connues (qst-008) — ` + nouvellesBib.join(' '));
 
 // 6. durée : quiz de 20, 50, 100 questions (examen seul, après le parseur)
 const lignes = n => Array.from({ length: n }, (_, k) => k % 4 === 0 ? `Q|D'après le texte, combien  de pattes a l'insecte n°${k} ?|6|4|8|exp=x` : k % 4 === 1 ? `V|L'eau bout à ${k} °C !!|F|x` : k % 4 === 2 ? `S|Écris « ${k} » en lettres.|mot${k}|x` : `N|Combien font ${k} + 1 ?|${k + 1}|0|x`);
