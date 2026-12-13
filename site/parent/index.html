@@ -290,7 +290,7 @@
   function afficher(page) {
     pageCourante = page;
     barre.classList.add('actif');
-    return parent({ action: 'page', page: page }).then(function (d) {
+    return parent({ action: 'page', page: page, libs: Object.keys(COMMUN) }).then(function (d) {
       if (!cle || pageCourante !== page) return;
       if (!d || !d.html) throw new Error((d && d.erreur) || 'Page indisponible');
       var onglet = ongletVoulu, cible = cibleVoulue; ongletVoulu = ''; cibleVoulue = '';

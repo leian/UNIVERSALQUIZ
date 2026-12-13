@@ -2068,8 +2068,13 @@ function construireQuiz_(texte, source, biblioV, cibleIllustree) {
   // badge : un emoji propre au thème ; l'étoile générique (souvent recopiée de l'exemple) laisse la place à l'icône du quiz
   let badge = emoji_(d.badge);
   if (!badge || /^(⭐|🌟|✨)$/u.test(badge)) badge = icone;
+  let entrainement;
+  if (matiere === 'maths' && String(texte).includes('\n# Entrainement ')) {
+    try { entrainement = preparerEntrainement_(texte, questions, avert); } catch (_) {}
+    if (!entrainement) avert.push('Aucun exercice supplémentaire disponible pour cette série.');
+  }
   const html = fabriquerQuizHtml_({
-    titre, matiere,
+    titre, matiere, entrainement,
     sousTitre: txt(d.sousTitre || d.sous_titre || d.niveau, 150),
     icone, badge, icones,
     langueAudio: /^[a-z]{2}(-[A-Za-z]{2})?$/.test(txt(d.langueAudio || d.langue, 10)) ? txt(d.langueAudio || d.langue, 10) : '',
@@ -2311,6 +2316,30 @@ function erreurCliquerImport_(q, texte) {
   return '';
 }
 /*T07C-FIN*/
+/* Fin de la réponse de l'IA : les consignes lui demandent une dernière ligne « FIN ». Sans elle, une dernière ligne de
+   question qui s'arrête au milieu d'un mot vient d'une réponse coupée (limite de longueur de l'IA) : « … pour se nourrir
+   ou s », « … y tr ». Elle est retirée, avec un avertissement, au lieu de devenir des questions au texte tronqué. */
+const UNITES_COURTES_ = /^(?:km|cm|mm|dm|hm|kg|mg|hg|ml|cl|dl|hl|km²|cm²|mm²|m²|m³|cm³|pH|St|Mr|Dr|Mrs|Ms|Ltd|th|nd|rd|st)$/;
+function ligneCoupee_(champ) {
+  const s = String(champ || '').trim().replace(/^exp\s*=\s*/i, '');
+  if (!s || /[.!?…»"”')\]:;]$/.test(s) || /^[A-Z0-9]{1,3}$/.test(s) || /^\w+\s*=/.test(s)) return false;
+  const mots = s.split(/\s+/), mot = mots[mots.length - 1], avant = mots[mots.length - 2] || '';
+  if (mots.length < 3 || /\d/.test(avant) || /\d/.test(mot) || UNITES_COURTES_.test(mot)) return false;
+  return /^[b-df-hj-np-tv-xzç]{1,3}$/i.test(mot);
+}
+function finDeReponse_(texte, avert) {
+  const lignes = String(texte).split(/\r?\n/), fin = l => /^\s*\**\s*FIN\s*\**\s*$/.test(l);
+  if (lignes.some(fin)) return lignes.filter(l => !fin(l)).join('\n');
+  let k = lignes.length - 1;
+  while (k >= 0 && !lignes[k].trim()) k--;
+  if (k < 0 || !/^\s*[TQVSMGOACXNPKLZEDR]\s*\|/i.test(lignes[k])) return texte;
+  const champs = lignes[k].split('|');
+  if (!ligneCoupee_(champs[champs.length - 1])) return texte;
+  avert.push('Dernière ligne retirée : elle semble coupée (réponse de l\'IA incomplète, « ' + lignes[k].trim().slice(-40) + ' »). Si une question manque, relance l\'IA.');
+  lignes.splice(k, 1);
+  return lignes.join('\n');
+}
+
 function lireFormatLignes_(texte) {
   const d = { questions: [], memo: [], icones: {}, schemas: {}, faits: [], gens: [], avert: [] };
   let cat = '', vu = false;
@@ -2318,6 +2347,7 @@ function lireFormatLignes_(texte) {
   // « Q : … », ne devient pas une question)
   const bloc = blocsQuizImport_(texte)[0];
   if (bloc) texte = bloc;
+  texte = finDeReponse_(String(texte), d.avert);   // ligne FIN retirée ; dernière ligne coupée par l'IA retirée
   // un schéma SVG écrit sur plusieurs lignes par l'IA est remis sur une seule
   String(texte).replace(/<svg[\s\S]*?<\/svg>/gi, m => m.replace(/\s*\r?\n\s*/g, ' ')).split(/\r?\n/).forEach(brute => {
     const l = brute.replace(/^\s*(?:[-*•]\s+|\d+[.)]\s+)?/, '').trim();
@@ -2495,6 +2525,49 @@ function exercicesGeneres_(gens) {
   return qs;
 }
 
+// Option Maths sans IA. La consigne et le corrigé supplémentaires ne viennent jamais du marqueur.
+function preparerEntrainement_(texte, questions, avert) {
+  const lignes = String(texte).split('\n');
+  const m = lignes.pop().match(/^# Entrainement (maths-[a-z-]{1,48}) (\d{1,3}) (CE1|CE2|CM1|CM2|6e) (\d{1,10})$/);
+  if (!m || !/^T\|/.test(lignes.shift()) || lignes.length !== questions.length ||
+      questions.length > 20 || questions.some(q => q.type !== 'nombre')) return;
+  const demande = {modele:m[1], version:Number(m[2]), classe:m[3], format:'N', graine:Number(m[4]), nombre:lignes.length};
+  const generer = d => sqgeGenerer_(d);
+  const initial = generer(demande);
+  if (initial.statut !== 'candidat' || initial.exercices.some((e,i) => e.ligne !== lignes[i])) return;
+  const deja = new Set(questions.map(q => q.q));
+  const ref = sqkRef12_();
+  let choix;
+  // Deux tirages bornés. Une table entièrement parcourue peut ne plus offrir de nouveauté.
+  for (let i=1; i<=2 && !choix; i++) {
+    const serie = generer({...demande, graine:(demande.graine + i * 31) >>> 0});
+    for (const e of serie.exercices) {
+      const [,q,reponse,,exp] = e.ligne.split('|');
+      if (deja.has(q)) continue;
+      const [valeur,unit=''] = reponse.split(' ');
+      const candidat = {type:'nombre',q,a:Number(valeur),tol:0,unit,exp};
+      if (!Number.isSafeInteger(candidat.a)) continue;
+      // SQKE : priorité à une réponse documentée. Une notion non couverte reste admissible.
+      const canon = q.replace(/^Calcule : /,'Calcule ').replace(/^Calcule le double de /,'Quel est le double de ')
+        .replace(/^Calcule la moitié de /,'Quelle est la moitié de ');
+      const fait = ref[sqkQuestionCle12_(canon)];
+      if (fait) {
+        if (fait.u !== unit || !sqkDans12_(sqkVal12_(valeur,unit),fait.bons)) continue;
+        choix = candidat;
+        break;
+      }
+      if (!choix) choix = candidat;
+    }
+  }
+  if (!choix) return;
+  // SQLQ observe séparément pour conserver les indices des questions notées.
+  try {
+    const bilan = sqlqObserver_([choix], {matiere:'maths',declaree:'maths'});
+    if (bilan.compte.review || bilan.compte.block) avert.push('Exercice sans note à vérifier : ' + choix.q);
+  } catch (_) {}
+  return {notion:demande.modele, exercice:choix};
+}
+
 function fabriquerQuizHtml_(c) {
   const h = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   const memoHtml = c.memo.length
@@ -2504,6 +2577,7 @@ function fabriquerQuizHtml_(c) {
     titre: c.titre, sousTitre: h(c.sousTitre), icone: c.icone, matiere: c.matiere, couleur: c.couleur,
     nbQuestions: Math.min(20, c.questions.length), questions: c.questions, memo: memoHtml
   };
+  if (c.entrainement) cfg.entrainement = c.entrainement;
   if (c.texte) cfg.texte = true;          // texte pur (quiz créé depuis le site) : le moteur n'y retire aucune balise
   if (c.badge) cfg.badge = c.badge;
   if (c.biblio) cfg.biblio = c.biblio;
@@ -2784,6 +2858,17 @@ function reconnaitre_(cle) {
   PARENT_ = { h, role: x.role === 'proprio' ? 'proprio' : 'parent', nom: x.nom };
   return true;
 }
+/* L'espace parent servi hors de Google (site/parent, publié à part sur Cloudflare) remplace lui-même les balises
+   « commun/… » par ses propres fichiers lib/, et retire celles qu'il ne connaît pas. Un fichier commun ajouté
+   après sa dernière publication manquait donc à la page (13 déc. 2026 : « SQIllustrations is not defined » sur
+   « Mettre à jour » de la bibliothèque). Ici, tout fichier commun que la coquille ne déclare pas connaître (o.libs ;
+   coquilles plus anciennes : la liste d'avant illustrations.js) est inséré dans la page avant l'envoi. */
+const COMMUN_COQUILLE_ANCIENNE_ = ['moteur-quiz.css', 'themes.css', 'suivi.js', 'recompenses.js', 'moteur-quiz.js', 'animations.js', 'dessins.js', 'badges.js'];
+function communInconnus_(html, libs) {
+  const connus = Array.isArray(libs) ? libs.map(String) : COMMUN_COQUILLE_ANCIENNE_;
+  return html.replace(/<script\b[^>]*src=["']commun\/([\w.-]+\.js)["'][^>]*>\s*<\/script>/gi, (m, f) =>
+    COMMUN[f] && connus.indexOf(f) < 0 ? lib_(COMMUN[f], true) : m);
+}
 /* action d'un parent, depuis un appareil reconnu : les mêmes fonctions api… que les pages servies par Google */
 function actionParent_(o) {
   if (!reconnaitre_(o.cle)) return { __status: 401, erreur: 'Cet appareil n\'est plus reconnu. Demande un nouveau lien au parent qui a installé SoccaQuiz.' };
@@ -2796,7 +2881,7 @@ function actionParent_(o) {
       const page = nettoyerNom_(o.page || 'tableau-de-bord');
       if (PAGES_PARENT.indexOf(page) < 0) return { erreur: 'Page inconnue.' };
       const inst = installer_(), cat = catalogue_(inst.dossier);
-      return { page, html: lib_(PAGES[page], true), reglages: reglagesPage_(page, inst, cat), quiz: cat.QUIZ, matieres: MATIERES, polices: POLICES, prenom: CONFIG.prenom || '', enfant: enfantId_() };
+      return { page, html: communInconnus_(lib_(PAGES[page], true), o.libs), reglages: reglagesPage_(page, inst, cat), quiz: cat.QUIZ, matieres: MATIERES, polices: POLICES, prenom: CONFIG.prenom || '', enfant: enfantId_() };
     }
     const nom = String(o.action || '');
     if (!/^api[A-Z]\w{1,40}$/.test(nom) || nom === 'apiPourEnfant' || typeof globalThis[nom] !== 'function') return { __status: 400, erreur: 'Action inconnue.' };

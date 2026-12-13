@@ -9,7 +9,8 @@
         "6e"
       ],
       "nb": 32,
-      "ajoute": "2026-12-13"
+      "ajoute": "2026-12-13",
+      "v": 2
     },
     {
       "id": "francais-le-schema-narratif-et-ses-5-etapes",
@@ -19,7 +20,8 @@
         "6e"
       ],
       "nb": 25,
-      "ajoute": "2026-12-13"
+      "ajoute": "2026-12-13",
+      "v": 2
     },
     {
       "id": "francais-l-imparfait-de-l-indicatif",
@@ -29,7 +31,8 @@
         "6e"
       ],
       "nb": 40,
-      "ajoute": "2026-12-13"
+      "ajoute": "2026-12-13",
+      "v": 2
     },
     {
       "id": "francais-quatre-contes",
@@ -39,7 +42,8 @@
         "6e"
       ],
       "nb": 40,
-      "ajoute": "2026-12-13"
+      "ajoute": "2026-12-13",
+      "v": 2
     },
     {
       "id": "sciences-realiser-des-melanges",
@@ -50,7 +54,7 @@
       ],
       "nb": 7,
       "ajoute": "2026-12-13",
-      "v": 2
+      "v": 3
     },
     {
       "id": "sciences-separer-les-constituants-d-un-melange",
@@ -61,7 +65,7 @@
       ],
       "nb": 8,
       "ajoute": "2026-12-13",
-      "v": 2
+      "v": 3
     },
     {
       "id": "sciences-melange-homogene-ou-heterogene",
@@ -82,7 +86,8 @@
         "6e"
       ],
       "nb": 10,
-      "ajoute": "2026-12-13"
+      "ajoute": "2026-12-13",
+      "v": 2
     },
     {
       "id": "autre-test-schemas-muets",

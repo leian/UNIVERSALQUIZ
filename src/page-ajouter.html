@@ -115,6 +115,7 @@ a.btn.brille::after{content:"";position:absolute;top:0;left:-60%;width:40%;heigh
       <label>Notion<select id="maths-notion"></select></label>
       <label>Réponses<select id="maths-format"><option value="Q">Choix multiple</option><option value="N">Nombre à écrire</option></select></label>
       <label>Nombre de questions<select id="maths-nb"><option>5</option><option selected>10</option><option>20</option></select></label>
+      <label id="maths-aide" hidden><input type="checkbox" id="maths-aide-active"> Proposer un exercice sans note après deux erreurs consécutives du même type, si une question reste disponible</label>
     </fieldset>
     <button class="btn" type="button" id="maths-preparer">Préparer la série</button>
     <p id="maths-info" role="status"></p>
@@ -270,7 +271,10 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     }
     notions();
     classe.addEventListener('change', notions);
-    options.addEventListener('change', vider);
+    options.addEventListener('change', () => {
+      $('maths-aide').hidden = $('maths-format').value !== 'N';
+      vider();
+    });
     // Le contrat SQGE 007 livre une explication positionnelle. L'import Q exige exp=.
     function ligneMaths(e) {
       return e.ligne.startsWith('Q|') ? e.ligne.replace(/\|([^|]*)$/, '|exp=$1') : e.ligne;
@@ -291,7 +295,9 @@ V|La lave est de la roche fondue.|V|…</pre></div>
       }
       const titre = notion.selectedOptions[0].text + ' · ' + classe.value + ' · série ' + serie;
       const lignes = r.exercices.map(ligneMaths);
-      brouillon = ['T|' + titre + '|Entraînement de maths|maths|🧮|⭐', ...lignes].join('\n');
+      const aide = format === 'N' && $('maths-aide-active').checked
+        ? ['# Entrainement ' + [modele.id, modele.version, classe.value, serie].join(' ')] : [];
+      brouillon = ['T|' + titre + '|Entraînement de maths|maths|🧮|⭐', ...lignes, ...aide].join('\n');
       info.textContent = titre + ' — ' + lignes.length + ' questions' +
         (lignes.length < demande ? ' (série raccourcie pour éviter les répétitions)' : '');
       for (const ligne of lignes) {

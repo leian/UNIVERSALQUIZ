@@ -14,7 +14,7 @@ O|Remets les étapes du schéma narratif dans l’ordre.|La situation initiale|L
 V|« Il était une fois… » annonce souvent la situation initiale.|V|C’est la formule qui ouvre beaucoup de contes, quand tout est encore calme.
 V|La situation finale est toujours la même que la situation initiale.|F|Elle est différente : les personnages ont vécu l’histoire et leur vie a changé.
 ## Barbe-Bleue : les étapes|🔑
-A|Relie chaque moment de Barbe-Bleue à son étape.|Barbe-Bleue a une épouse, ils sont heureux=situation initiale|Il part en lui confiant ses clés=élément perturbateur|Les frères arrivent et le tuent=dénouement|Elle hérite et épouse un gentil homme=situation finale
+A|Relie chaque moment de Barbe-Bleue à son étape.|Barbe-Bleue a une épouse, ils sont heureux=situation initiale|Il part en lui confiant ses clés=élément perturbateur|Les frères arrivent et le tuent=dénouement|Elle hérite et épouse un honnête homme=situation finale
 Q|Pourquoi le départ de Barbe-Bleue est-il l’élément perturbateur ?|Il interdit une pièce et casse le calme|Il termine l’histoire de façon heureuse|Il présente les personnages au début|exp=En confiant ses clés et en interdisant une pièce secrète, il lance l’action.
 G|Quand les frères tuent Barbe-Bleue, le problème est résolu : c’est le [dénouement].|Le dénouement est le moment où le problème est résolu.|indice=Cette étape vient juste avant la situation finale.
 ## Barbe-Bleue : les péripéties|🩸
@@ -25,7 +25,7 @@ S|L’épouse découvre les épouses précédentes de Barbe-Bleue. Les actions q
 ## Dans d’autres contes|🏰
 Q|Cendrillon : le fils du roi donne un bal. Quelle étape est-ce ?|L’élément perturbateur|La situation initiale|Le dénouement|exp=Le bal casse la vie habituelle de Cendrillon et lance l’action.
 Q|Cendrillon va au bal grâce à sa marraine, puis perd sa pantoufle. Quelle étape est-ce ?|Les péripéties|La situation finale|La situation initiale|exp=Ce sont des actions et des aventures qui s’enchaînent.
-S|La pantoufle de verre va à Cendrillon : le prince l’a retrouvée. Quelle étape est-ce ?|dénouement;le dénouement|Le problème est résolu : c’est le dénouement.
+S|Le prince retrouve Cendrillon grâce à la pantoufle de verre. Quelle étape est-ce ?|dénouement;le dénouement|Le problème est résolu : c’est le dénouement.
 Q|Le Petit Poucet : ses parents décident de perdre leurs enfants dans la forêt. Quelle étape est-ce ?|L’élément perturbateur|Les péripéties|La situation finale|exp=Cette décision casse le calme et lance l’action.
 V|La Belle et la Bête : quand le père cueille une rose chez la Bête, l’action commence.|V|C’est l’élément perturbateur : la Bête se fâche et tout change.
 Q|La Belle accepte d’épouser la Bête, qui redevient un prince. Quelle étape est-ce ?|Le dénouement|L’élément perturbateur|La situation initiale|exp=Le mauvais sort est rompu : le problème est résolu.

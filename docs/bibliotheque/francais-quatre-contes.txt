@@ -9,7 +9,7 @@ Q|Que découvre-t-elle dans le petit cabinet ?|Ses anciennes femmes, mortes|Un t
 V|La tache de sang sur la clé disparaît quand on la lave.|F|La clé était magique : la tache revenait toujours, et Barbe-Bleue a tout compris.
 S|Quel est le prénom de la sœur qui guette du haut de la tour ?|Anne|« Anne, ma sœur Anne, ne vois-tu rien venir ? »
 G|« Je ne vois rien que le [soleil] qui poudroie, et l’herbe qui verdoie. »|C’est la réponse de sœur Anne, du haut de la tour.|indice=Il brille dans le ciel.
-Q|Qui sauve la femme de Barbe-Bleue ?|Ses deux frères|Son père|Le roi|exp=Un dragon et un mousquetaire arrivent à temps et tuent Barbe-Bleue.
+Q|Qui sauve la femme de Barbe-Bleue ?|Ses deux frères|Son père|Le roi|exp=Ses deux frères, un dragon (un soldat à cheval) et un mousquetaire, arrivent à temps et tuent Barbe-Bleue.
 S|Quel défaut la morale de Barbe-Bleue critique-t-elle ?|curiosité;la curiosité|Pour Perrault, la curiosité coûte souvent bien des regrets.|indice=C’est l’envie de savoir ce qui est caché.
 O|Remets l’histoire de Barbe-Bleue dans l’ordre.|Barbe-Bleue part en voyage|Sa femme ouvre le petit cabinet|La clé reste tachée de sang|Ses frères arrivent et le tuent|exp=
 ## Le Petit Poucet|👢

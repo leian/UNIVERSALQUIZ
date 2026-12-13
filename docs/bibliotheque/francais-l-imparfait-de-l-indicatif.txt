@@ -36,7 +36,7 @@ Q|Imparfait de « employer » avec « nous » : nous …|employions|employons|em
 G|Vous [gagniez] la course. (gagner, imparfait)|Verbe en -gner : n’oublie pas le -i- de l’imparfait, vous gagniez.
 G|Nous [travaillions] ensemble. (travailler, imparfait)|Verbe en -iller : n’oublie pas le -i- de l’imparfait, nous travaillions.|indice=Le -i- de l’imparfait ne s’entend pas ici.
 ## Série 2 · Imparfait ou passé simple|⚖️
-C|Range ces formes : imparfait ou passé simple ?|Imparfait: tu finissais;ils louaient;vous faisiez;je savais|Passé simple: tu finis;ils louèrent;vous fîtes;je sus
+C|Range ces formes : imparfait ou passé simple ?|Imparfait: tu finissais;ils louaient;vous faisiez;je savais|Passé simple: nous finîmes;ils louèrent;vous fîtes;je sus
 Q|Quelle forme est à l’imparfait ?|je mangeais|je mangeai|je mange|exp=-ais marque l’imparfait ; « je mangeai » est au passé simple, « je mange » au présent.
 Q|« Vous fîtes » est au passé simple. À l’imparfait de « faire » : vous …|faisiez|faites|fesiez|exp=Nous faisons → vous faisiez.
 S|Imparfait de « aller » avec « nous » : nous …|allions|Radical all- (nous allons) + -ions : nous allions.

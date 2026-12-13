@@ -17,9 +17,11 @@ const S = moteurAvec(REF12);
 const brutes = readdirSync(DS).filter(f => /^regles-\d{3}\.json$/.test(f)).sort().flatMap(lire);
 const R0 = S.sqlqRegles_(brutes, S.SQLQ_STRUCT_);
 const R = S.sqlqRegles_(S.sqlqDernieres_(brutes), S.SQLQ_STRUCT_);
-ok(R.erreurs.length === 0 && R.regles.length === 156, 'règles SQLQ-001 à 012 : 156 acceptées par le schéma strict — ' + R.erreurs.join(' ; '));
-ok(R0.erreurs.length === 2 && R0.erreurs.every(e => /^(exp-010|ora-001) : id en double/.test(e)) && R.regles.filter(r => r.id === 'exp-010').length === 1 && R.regles.find(r => r.id === 'exp-010').v === 2 && R.regles.find(r => r.id === 'ora-001').v === 2,
-  'exp-010 v2 (lot 008) et ora-001 v2 (lot 011) remplacent leur v1 ; même id redonné sans version plus haute : refusé');
+ok(R.erreurs.length === 0 && R.regles.length === 156, 'règles SQLQ-001 à 013 : 156 acceptées par le schéma strict — ' + R.erreurs.join(' ; '));
+const versions2 = ['exp-010','ora-001','sqk-001','sqk-002','sqk-003'];
+ok(R0.erreurs.length === versions2.length && versions2.every(id =>
+  R0.erreurs.includes(id + ' : id en double') && R.regles.filter(r => r.id === id && r.v === 2).length === 1),
+  'Les cinq règles révisées remplacent leur v1 sans doublon actif');
 
 // 1. recette du lot (règle par règle) : regex sur le champ visé, structurées sur l'objet de l'adaptateur
 const ids = (p, regles = R.regles) => S.sqlqInspecter_(p, regles).map(c => c.id);
@@ -315,9 +317,18 @@ ok(sans.nb === 3 && /MoteurQuiz/.test(sans.html) && sans.sqlq.constats.length ==
   const f0 = REF12.faits.find(f => S.sqkFactCle12_(f) && S.sqkRef12_()[S.sqkFactCle12_(f).k]);
   const doubleCle = moteurAvec(Object.assign({}, REF12, { faits: REF12.faits.concat([Object.assign({}, f0, { id: f0.id + '-bis' })]) }));
   ok(f0 && doubleCle.sqkRef12_()[S.sqkFactCle12_(f0).k] === null && S.sqkRef12_()[S.sqkFactCle12_(f0).k].id === f0.id, 'SQLQ-012 : deux faits de même clé → clé bloquée (' + (f0 && f0.id) + ')');
-  const avant = JSON.stringify(struct12), cle = Object.keys(S.sqkRef12_()).filter(k => S.sqkRef12_()[k]).length;
+  const avant = JSON.stringify(struct12), audit = lire('audit-013.json');
+  const idx = S.sqkRef12_(), anciens = new Map(audit.cles012), nouveaux = new Map(audit.cles);
+  const construit = g('sqkRef12_')();
+  const attendues = new Map([...anciens,...nouveaux]);
+  const conforme = index => Object.keys(index).filter(k=>index[k]).length === attendues.size &&
+    [...attendues].every(([k,id])=>index[k]?.id === id);
+  ok(anciens.size===62 && nouveaux.size===42 && attendues.size===104 && conforme(idx) && conforme(construit),
+    'SQLQ-013 : 62 clés historiques conservées et 42 nouvelles dans la source et le build');
+  ok(g('SQLQ_REGLES_').filter(r=>IDS12.includes(r.id) && r.version===2).length===3,
+    'SQLQ-013 : trois règles SQKE v2 embarquées');
   struct12.forEach(t => S.sqlqInspecter_(t.question, R12));
-  ok(JSON.stringify(struct12) === avant && cle === 62, `SQLQ-012 : ${cle} clés exploitables sur ${REF12.faits.length} faits ; objets de l'adaptateur jamais modifiés`);
+  ok(JSON.stringify(struct12) === avant, `SQLQ-012 : objets de l'adaptateur jamais modifiés`);
   rejouer('corpus-012.json', 'SQLQ-012', id => IDS12.includes(id));
   const q12 = g('construireQuiz_')('T|Essai|x|maths|🧪|🔬\nS|Que vaut 100 ÷ 4 ?|50|x\nQ|Combien font 10 × 10 ?|100|30|40|exp=x\nV|Paris est en France.|V|x');
   ok(q12.nb === 3 && q12.sqlq.constats.some(c => c.id === 'sqk-003' && c.deja === 'ecartsReferentiel') && /MoteurQuiz/.test(q12.html), 'SQLQ-012 : build réel (référentiel embarqué) : sqk-003 marqué deja=ecartsReferentiel, quiz inchangé (3 questions, page produite)');
@@ -325,9 +336,9 @@ ok(sans.nb === 3 && /MoteurQuiz/.test(sans.html) && sans.sqlq.constats.length ==
   const html = readFileSync(join(RACINE, 'src', 'page-ajouter.html'), 'utf8'); let src = html.slice(html.indexOf('function ecartsReferentiel(quiz, ref) {')); src = src.slice(0, src.indexOf('\n  }\n') + 4);
   const ancre = '      cand.filter(c => c.manque === mini && c.lus === maxi).forEach(({ x }) => {';
   const ecarts = src.includes(ancre) ? new Function(src.replace(ancre, '      ecartsReferentiel.vus.push(cand.filter(c => c.manque === mini && c.lus === maxi).map(c => c.x.f.id));\n' + ancre) + '\nreturn ecartsReferentiel;')() : null;
-  const idx = S.sqkRef12_(), sondes = [];
+  const sondes = [];
   for (const f of REF12.faits) {
-    const c = S.sqkFactCle12_(f); if (!c || !idx[c.k] || idx[c.k].id !== f.id) continue;
+    const c = S.sqkFactCle12_(f); if (!c || anciens.get(c.k) !== f.id) continue;
     const m = f.fait.match(/^(.+?)\s*=\s*(.+)\.$/), d = f.fait.match(/^(Le double|La moitié) de (\S+) est/i), a = f.fait.match(/^Un (angle plein|demi-tour) mesure/i);
     const formes = e => ['Combien font ' + e + ' ?', 'Que vaut ' + e + ' ?', 'Calcule ' + e + '.'];
     if (m) { const e = m[1].trim(), o = e.match(/^(\S+)\s*([×÷+−-])\s*(\S+)$/), neg = o && (/^[−-]/.test(o[1]) || /^[−-]/.test(o[3]));
@@ -343,7 +354,34 @@ ok(sans.nb === 3 && /MoteurQuiz/.test(sans.html) && sans.sqlq.constats.length ==
     if (s.contre) { sq === null ? contres++ : kc.push(s.q); continue; }
     sq === s.f.id && nav.length === 1 && nav[0] === s.f.id ? bons++ : ko12.push(s.q + ' (sqlq ' + sq + ', navigateur ' + nav.join(',') + ')');
   }
-  ok(ecarts && bons > 150 && !ko12.length && contres === 3 && !kc.length, `SQLQ-012 : ${bons}/${bons + ko12.length} sondes d'identification (même fait unique côté SQLQ et ecartsReferentiel), ${contres}/3 formes à opérande négatif inversé ignorées — ` + ko12.concat(kc).join(' ')); }
+  ok(ecarts && bons > 150 && !ko12.length && contres === 3 && !kc.length, `SQLQ-012 : ${bons}/${bons + ko12.length} sondes d'identification (même fait unique côté SQLQ et ecartsReferentiel), ${contres}/3 formes à opérande négatif inversé ignorées — ` + ko12.concat(kc).join(' '));
+  const cas13 = lire('tests-structures-013.json'), trace13 = JSON.stringify(cas13);
+  const ko13 = cas13.filter(t => JSON.stringify(de(S,t.question,R12)) !== JSON.stringify(t.expected.slice().sort()));
+  ok(cas13.length===52 && !ko13.length && trace13===JSON.stringify(cas13),
+    'SQLQ-013 : 52 tests structurés, sans mutation — '+ko13.map(t=>t.id).join(' '));
+  ok(cas13.every(t=>!de(sansRef,t.question,Rn).length), 'SQLQ-013 : sans référentiel, abstention');
+  rejouer('corpus-013.json','SQLQ-013',id=>IDS12.includes(id));
+  const indexer = g('sqkIndex12_'), question = g('sqkQuestionCle12_');
+  const faits = new Map(REF12.faits.map(f=>[f.id,f]));
+  const proteges = [...nouveaux].every(([k,id])=>{
+    const f = faits.get(id);
+    return indexer({...REF12,faits:[f,{...f,id:'collision'}]})[k]===null &&
+      indexer({...REF12,faits:[{...f,exceptions:['restriction']} ]})[k]===null;
+  });
+  ok(proteges,'SQLQ-013 : 42 collisions et 42 exceptions bloquées');
+  const essais = lire('sondes-013.json'), ecarts13 = [];
+  for (const t of essais) {
+    const id = construit[question(t.q)]?.id || null;
+    ecarts.vus = [];
+    ecarts(`T|x|x|maths|x|x\nS|${t.q}|${faits.get(t.id).confusions[0]}|x`, REF12);
+    const nav = ecarts.vus[0] || [];
+    if (id!==t.serveur || JSON.stringify(nav)!==JSON.stringify(t.navigateur) ||
+        (t.positive ? id!==t.id : id===t.id) || (id && (nav.length!==1 || nav[0]!==id))) ecarts13.push(t.q);
+  }
+  ok(essais.length===272 && essais.filter(t=>t.positive).length===146 &&
+     new Set(essais.filter(t=>t.positive).map(t=>t.id)).size===42 && !ecarts13.length,
+    'SQLQ-013 : 146 sondes positives et 126 contre-exemples — '+ecarts13.join(' '));
+ }
 
 // 5. quiz réels de la bibliothèque : ce que SQLQ y signale (observation)
 const BIB = join(RACINE, 'docs', 'bibliotheque');
