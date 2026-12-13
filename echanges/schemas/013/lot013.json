@@ -1,0 +1,2560 @@
+[
+  {
+    "id": "structure-atome",
+    "titre": "À l’intérieur d’un atome",
+    "matiere": "sciences",
+    "classes": [
+      "3e"
+    ],
+    "mots": [
+      "atome",
+      "noyau",
+      "électron"
+    ],
+    "source": "structure-atome.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "proton",
+        "proton",
+        "Particule du noyau portant une charge électrique positive.",
+        43.9,
+        39.83,
+        5.2,
+        [
+          [
+            56.1,
+            60.17,
+            5.2
+          ]
+        ]
+      ],
+      [
+        "neutron",
+        "neutron",
+        "Particule du noyau sans charge électrique.",
+        56.1,
+        39.83,
+        5.2,
+        [
+          [
+            43.9,
+            60.17,
+            5.2
+          ]
+        ]
+      ],
+      [
+        "electron",
+        "électron",
+        "Particule de charge électrique négative située autour du noyau.",
+        25.6,
+        50,
+        3.4,
+        [
+          [
+            74.4,
+            50,
+            3.4
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "ions-comparaison",
+    "titre": "Un même élément sous trois formes",
+    "matiere": "sciences",
+    "classes": [
+      "3e"
+    ],
+    "mots": [
+      "ion",
+      "charge",
+      "électron"
+    ],
+    "source": "ions-comparaison.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "atome",
+        "atome neutre",
+        "Le seul proton est compensé par un seul électron.",
+        18,
+        50,
+        9,
+        [
+          [
+            18,
+            28.83,
+            2.9
+          ]
+        ]
+      ],
+      [
+        "cation",
+        "cation",
+        "Ion positif obtenu ici par perte du seul électron de l’hydrogène.",
+        50,
+        50,
+        9
+      ],
+      [
+        "anion",
+        "anion",
+        "Ion négatif possédant ici deux électrons pour un seul proton.",
+        82,
+        50,
+        9,
+        [
+          [
+            82,
+            28.83,
+            2.9
+          ],
+          [
+            82,
+            71.17,
+            2.9
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "ph-indicateur",
+    "titre": "Trois solutions et un indicateur universel",
+    "matiere": "sciences",
+    "classes": [
+      "3e"
+    ],
+    "mots": [
+      "pH",
+      "acidité",
+      "basicité"
+    ],
+    "source": "ph-indicateur.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "acide",
+        "solution acide",
+        "Le rouge de cet indicateur correspond à un pH inférieur à 7.",
+        18,
+        47,
+        7.4,
+        [
+          [
+            18,
+            73,
+            7.1
+          ]
+        ]
+      ],
+      [
+        "neutre",
+        "solution neutre",
+        "Le vert de cet indicateur correspond à un pH de 7 à 25 °C.",
+        50,
+        47,
+        7.4,
+        [
+          [
+            50,
+            73,
+            7.1
+          ]
+        ]
+      ],
+      [
+        "basique",
+        "solution basique",
+        "Le bleu de cet indicateur correspond à un pH supérieur à 7 à 25 °C.",
+        82,
+        47,
+        7.4,
+        [
+          [
+            82,
+            73,
+            7.1
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "dilution-acide",
+    "titre": "Diluer une solution acide",
+    "matiere": "sciences",
+    "classes": [
+      "3e"
+    ],
+    "mots": [
+      "dilution",
+      "concentration",
+      "acidité"
+    ],
+    "source": "dilution-acide.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "initiale",
+        "solution initiale",
+        "Avant tout ajout d’eau, le prélèvement contient le plus de particules représentées.",
+        18,
+        47,
+        7.4,
+        [
+          [
+            18,
+            73,
+            7.1
+          ]
+        ]
+      ],
+      [
+        "intermediaire",
+        "dilution intermédiaire",
+        "Après un premier ajout d’eau, un même volume contient deux fois moins de particules représentées.",
+        50,
+        47,
+        7.4,
+        [
+          [
+            50,
+            73,
+            7.1
+          ]
+        ]
+      ],
+      [
+        "diluee",
+        "solution la plus diluée",
+        "Après deux ajouts d’eau, la concentration représentée vaut un quart de celle du départ.",
+        82,
+        47,
+        7.4,
+        [
+          [
+            82,
+            73,
+            7.1
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "univers-emboite",
+    "titre": "De la Terre à la Voie lactée",
+    "matiere": "sciences",
+    "classes": [
+      "3e"
+    ],
+    "mots": [
+      "Univers",
+      "étoile",
+      "galaxie"
+    ],
+    "source": "univers-emboite.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "terre",
+        "Terre",
+        "Planète rocheuse où nous vivons, représentée ici avec ses océans et ses continents.",
+        14.4,
+        50,
+        8.9
+      ],
+      [
+        "systeme-planetaire",
+        "Système solaire",
+        "Ensemble formé par le Soleil et les objets qui gravitent autour de lui, dont huit planètes.",
+        45.3,
+        50,
+        9
+      ],
+      [
+        "galaxie",
+        "Voie lactée",
+        "Galaxie spirale qui contient le Soleil et des milliards d’autres étoiles.",
+        81.1,
+        50,
+        8.8
+      ]
+    ]
+  },
+  {
+    "id": "poids-lune",
+    "titre": "Le même objet sur Terre et sur la Lune",
+    "matiere": "sciences",
+    "classes": [
+      "3e"
+    ],
+    "mots": [
+      "masse",
+      "poids",
+      "gravité"
+    ],
+    "source": "poids-lune.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "objet",
+        "objet suspendu",
+        "Bloc rouge dont la masse reste la même quel que soit le lieu de la mesure.",
+        25.6,
+        79.67,
+        4.4,
+        [
+          [
+            73.6,
+            60.67,
+            4.4
+          ]
+        ]
+      ],
+      [
+        "dynamometre-terre",
+        "dynamomètre sur Terre",
+        "Appareil dont le ressort s’allonge le plus car la pesanteur y est plus forte.",
+        26,
+        37.33,
+        5.3,
+        [
+          [
+            26,
+            58,
+            3.4
+          ]
+        ]
+      ],
+      [
+        "dynamometre-lune",
+        "dynamomètre sur la Lune",
+        "Appareil dont le ressort s’allonge environ six fois moins pour le même bloc.",
+        74,
+        25.5,
+        5.1,
+        [
+          [
+            74,
+            40.33,
+            3.1
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "energie-skateur",
+    "titre": "Énergie sur une rampe en U",
+    "matiere": "sciences",
+    "classes": [
+      "3e"
+    ],
+    "mots": [
+      "énergie",
+      "altitude",
+      "vitesse"
+    ],
+    "source": "energie-skateur.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "sommet",
+        "sommet",
+        "Position de départ où la vitesse est nulle et l’énergie potentielle de pesanteur maximale.",
+        8.8,
+        17.5,
+        6
+      ],
+      [
+        "pente",
+        "pente",
+        "Partie de la descente où l’altitude diminue tandis que la vitesse augmente.",
+        31.7,
+        60.17,
+        6.1
+      ],
+      [
+        "fond",
+        "fond",
+        "Point le plus bas de la rampe, où l’énergie cinétique est maximale.",
+        50,
+        73,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "centrale-hydraulique",
+    "titre": "De la retenue au réseau électrique",
+    "matiere": "sciences",
+    "classes": [
+      "3e"
+    ],
+    "mots": [
+      "hydraulique",
+      "conversion",
+      "électricité"
+    ],
+    "source": "centrale-hydraulique.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "retenue",
+        "retenue",
+        "Réserve d’eau située en hauteur, en amont du barrage.",
+        13.1,
+        57.5,
+        8.2,
+        [
+          [
+            11.3,
+            35.17,
+            3.8
+          ]
+        ]
+      ],
+      [
+        "conduite",
+        "conduite forcée",
+        "Tube qui achemine l’eau sous pression vers la roue à pales.",
+        42.6,
+        57.83,
+        3.2,
+        [
+          [
+            33.3,
+            44,
+            3.1
+          ],
+          [
+            54.4,
+            73.83,
+            2.9
+          ]
+        ]
+      ],
+      [
+        "turbine",
+        "turbine",
+        "Roue à pales que l’eau met en rotation et qui entraîne un axe.",
+        65,
+        73.83,
+        7
+      ],
+      [
+        "alternateur",
+        "alternateur",
+        "Machine qui transforme une partie de l’énergie mécanique de rotation en énergie électrique.",
+        65,
+        36.83,
+        6.4
+      ]
+    ]
+  },
+  {
+    "id": "barrieres-organisme",
+    "titre": "Les premières défenses du corps",
+    "matiere": "sciences",
+    "classes": [
+      "3e"
+    ],
+    "mots": [
+      "immunité",
+      "peau",
+      "muqueuse"
+    ],
+    "source": "barrieres-organisme.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "epiderme",
+        "épiderme",
+        "Couche superficielle de la peau qui limite l’entrée des microbes.",
+        24.8,
+        33,
+        7.8,
+        [
+          [
+            10.7,
+            32.33,
+            5.8
+          ],
+          [
+            38.8,
+            32.67,
+            5.2
+          ]
+        ]
+      ],
+      [
+        "mucus",
+        "mucus",
+        "Substance visqueuse qui piège des particules et des microbes dans les voies respiratoires.",
+        74.5,
+        24,
+        5.3,
+        [
+          [
+            60.5,
+            24.33,
+            5
+          ],
+          [
+            88.7,
+            24.5,
+            5
+          ]
+        ]
+      ],
+      [
+        "cils",
+        "cils vibratiles",
+        "Prolongements mobiles qui déplacent la couche visqueuse vers la gorge.",
+        74.6,
+        42.33,
+        3.9,
+        [
+          [
+            60.2,
+            42.83,
+            3.9
+          ],
+          [
+            89.2,
+            43.33,
+            3.9
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "phagocytose",
+    "titre": "Une cellule capture une bactérie",
+    "matiere": "sciences",
+    "classes": [
+      "3e"
+    ],
+    "mots": [
+      "immunité",
+      "phagocyte",
+      "bactérie"
+    ],
+    "source": "phagocytose.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "contact",
+        "contact",
+        "La bactérie adhère à la surface du phagocyte qui commence à l’entourer.",
+        17,
+        38.33,
+        6.5,
+        [
+          [
+            17,
+            60.83,
+            6.1
+          ]
+        ]
+      ],
+      [
+        "ingestion",
+        "ingestion",
+        "Le phagocyte enferme la bactérie encore entière dans une poche à l’intérieur de la cellule.",
+        50,
+        38.33,
+        6.5,
+        [
+          [
+            50,
+            60.83,
+            6.1
+          ]
+        ]
+      ],
+      [
+        "digestion",
+        "digestion",
+        "Des enzymes dégradent la bactérie en fragments dans la poche.",
+        83,
+        38.33,
+        6.5,
+        [
+          [
+            83,
+            60.83,
+            6.1
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "anticorps-specifiques",
+    "titre": "Quel anticorps se fixe à cet antigène ?",
+    "matiere": "sciences",
+    "classes": [
+      "3e"
+    ],
+    "mots": [
+      "anticorps",
+      "antigène",
+      "spécificité"
+    ],
+    "source": "anticorps-specifiques.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "antigene",
+        "antigène",
+        "Molécule portant un motif que certains anticorps reconnaissent.",
+        18.5,
+        57.83,
+        7.4,
+        [
+          [
+            18.5,
+            38.17,
+            3.7
+          ]
+        ]
+      ],
+      [
+        "compatible",
+        "anticorps compatible",
+        "Ses sites de fixation ont une forme complémentaire du motif triangulaire.",
+        51.4,
+        60.5,
+        6.4,
+        [
+          [
+            42.2,
+            31.17,
+            4.5
+          ],
+          [
+            60.6,
+            31.17,
+            4.5
+          ]
+        ]
+      ],
+      [
+        "incompatible",
+        "anticorps incompatible",
+        "Ses sites de fixation rectangulaires ne correspondent pas au motif triangulaire.",
+        82.7,
+        60.5,
+        6.4,
+        [
+          [
+            73.5,
+            31.17,
+            4.5
+          ],
+          [
+            91.9,
+            31.17,
+            4.5
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "memoire-immunitaire",
+    "titre": "Deux rencontres avec le même antigène",
+    "matiere": "sciences",
+    "classes": [
+      "3e"
+    ],
+    "mots": [
+      "immunité",
+      "mémoire",
+      "vaccination"
+    ],
+    "source": "memoire-immunitaire.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "premier-contact",
+        "premier contact",
+        "Moment où le système immunitaire rencontre cet antigène pour la première fois.",
+        16.2,
+        88.67,
+        4.1
+      ],
+      [
+        "premiere-reponse",
+        "première réponse",
+        "La quantité d’anticorps augmente après un délai et atteint un pic modéré.",
+        32.5,
+        52.33,
+        6.3
+      ],
+      [
+        "seconde-reponse",
+        "seconde réponse",
+        "Lors d’une nouvelle exposition au même antigène, les cellules mémoire permettent une production plus rapide et plus forte.",
+        68.6,
+        16.5,
+        6.9
+      ]
+    ]
+  },
+  {
+    "id": "alleles-paire",
+    "titre": "Deux versions d’un même gène",
+    "matiere": "sciences",
+    "classes": [
+      "3e"
+    ],
+    "mots": [
+      "chromosome",
+      "gène",
+      "allèle"
+    ],
+    "source": "alleles-paire.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "paire-uniforme",
+        "deux allèles à motif rond",
+        "Les deux chromosomes portent la même version du gène, représentée par un disque blanc.",
+        17.5,
+        57.83,
+        8.7,
+        [
+          [
+            12.3,
+            35.5,
+            3.8
+          ],
+          [
+            22.7,
+            35.5,
+            3.8
+          ]
+        ]
+      ],
+      [
+        "paire-mixte",
+        "deux allèles différents",
+        "Un chromosome porte la version au disque blanc et son homologue celle au carré noir.",
+        50,
+        57.83,
+        8.7,
+        [
+          [
+            44.8,
+            35.5,
+            3.8
+          ],
+          [
+            55.2,
+            35.5,
+            3.8
+          ]
+        ]
+      ],
+      [
+        "autre-paire",
+        "deux allèles à motif carré",
+        "Les deux chromosomes portent la même version du gène, représentée par un carré noir.",
+        82.5,
+        57.83,
+        8.7,
+        [
+          [
+            77.3,
+            35.5,
+            3.8
+          ],
+          [
+            87.7,
+            35.5,
+            3.8
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "gametes-diversite",
+    "titre": "Répartition de deux paires de chromosomes",
+    "matiere": "sciences",
+    "classes": [
+      "3e"
+    ],
+    "mots": [
+      "méiose",
+      "gamète",
+      "diversité"
+    ],
+    "source": "gametes-diversite.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "cellule-initiale",
+        "cellule initiale",
+        "Elle possède deux paires de chromosomes homologues, une longue et une courte.",
+        20.9,
+        50,
+        7.5,
+        [
+          [
+            9.6,
+            50,
+            3.1
+          ],
+          [
+            32.1,
+            50,
+            3.1
+          ]
+        ]
+      ],
+      [
+        "gamete-un",
+        "gamète au chromosome long rouge",
+        "Cette cellule reproductrice a reçu le grand élément rouge et le petit bleu.",
+        57.3,
+        50,
+        9
+      ],
+      [
+        "gamete-deux",
+        "gamète au chromosome long bleu",
+        "Cette cellule reproductrice a reçu le grand élément bleu et le petit rouge.",
+        85,
+        50,
+        9
+      ]
+    ]
+  },
+  {
+    "id": "selection-milieu",
+    "titre": "Camouflage et sélection naturelle",
+    "matiere": "sciences",
+    "classes": [
+      "3e"
+    ],
+    "mots": [
+      "variation",
+      "sélection",
+      "population"
+    ],
+    "source": "selection-milieu.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "population-initiale",
+        "population initiale",
+        "Avant la sélection, quatre papillons sur huit sont sombres.",
+        10.5,
+        21,
+        5.1,
+        [
+          [
+            10.5,
+            40.33,
+            5.1
+          ],
+          [
+            10.5,
+            59.67,
+            5.1
+          ],
+          [
+            10.5,
+            79,
+            5.1
+          ],
+          [
+            24.5,
+            21,
+            5.1
+          ],
+          [
+            24.5,
+            40.33,
+            5.1
+          ],
+          [
+            24.5,
+            59.67,
+            5.1
+          ],
+          [
+            24.5,
+            79,
+            5.1
+          ]
+        ]
+      ],
+      [
+        "individus-visibles",
+        "papillon le plus visible du médaillon central",
+        "Ses ailes claires contrastent avec le fond sombre, ce qui facilite son repérage par les prédateurs.",
+        50,
+        32.67,
+        8.5
+      ],
+      [
+        "population-finale",
+        "population finale",
+        "Après plusieurs générations, sept papillons sur huit sont sombres.",
+        75.5,
+        21,
+        5.1,
+        [
+          [
+            75.5,
+            40.33,
+            5.1
+          ],
+          [
+            75.5,
+            59.67,
+            5.1
+          ],
+          [
+            75.5,
+            79,
+            5.1
+          ],
+          [
+            89.5,
+            21,
+            5.1
+          ],
+          [
+            89.5,
+            40.33,
+            5.1
+          ],
+          [
+            89.5,
+            59.67,
+            5.1
+          ],
+          [
+            89.5,
+            79,
+            5.1
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "crise-biologique",
+    "titre": "Une rupture dans les archives fossiles",
+    "matiere": "sciences",
+    "classes": [
+      "3e"
+    ],
+    "mots": [
+      "fossile",
+      "extinction",
+      "biodiversité"
+    ],
+    "source": "crise-biologique.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "couche-ancienne",
+        "couche ancienne",
+        "Le dépôt inférieur contient trois formes de fossiles différentes.",
+        14.1,
+        73.33,
+        7.9,
+        [
+          [
+            32,
+            73.33,
+            7.9
+          ],
+          [
+            50,
+            73.33,
+            7.9
+          ],
+          [
+            68,
+            73.33,
+            7.9
+          ],
+          [
+            85.9,
+            73.33,
+            7.9
+          ]
+        ]
+      ],
+      [
+        "limite",
+        "limite entre les dépôts",
+        "La bande sombre sépare deux assemblages fossiles de diversité différente.",
+        10,
+        50,
+        3.6,
+        [
+          [
+            18,
+            50,
+            3.6
+          ],
+          [
+            26,
+            50,
+            3.6
+          ],
+          [
+            34,
+            50,
+            3.6
+          ],
+          [
+            42,
+            50,
+            3.6
+          ],
+          [
+            50,
+            50,
+            3.6
+          ],
+          [
+            58,
+            50,
+            3.6
+          ],
+          [
+            66,
+            50,
+            3.6
+          ],
+          [
+            74,
+            50,
+            3.6
+          ],
+          [
+            82,
+            50,
+            3.6
+          ],
+          [
+            90,
+            50,
+            3.6
+          ]
+        ]
+      ],
+      [
+        "couche-recente",
+        "couche récente",
+        "Le dépôt supérieur ne présente plus que des coquilles en éventail.",
+        14.1,
+        26.67,
+        7.9,
+        [
+          [
+            32,
+            26.67,
+            7.9
+          ],
+          [
+            50,
+            26.67,
+            7.9
+          ],
+          [
+            68,
+            26.67,
+            7.9
+          ],
+          [
+            85.9,
+            26.67,
+            7.9
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "reseau-local",
+    "titre": "Un collège connecté à Internet",
+    "matiere": "sciences",
+    "classes": [
+      "3e"
+    ],
+    "mots": [
+      "réseau",
+      "routeur",
+      "commutateur"
+    ],
+    "source": "reseau-local.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "commutateur",
+        "commutateur",
+        "Relie les appareils du réseau local par câble et transmet les données vers le port approprié.",
+        50,
+        47.83,
+        5.5,
+        [
+          [
+            41,
+            47.83,
+            3.3
+          ],
+          [
+            59,
+            47.83,
+            3.3
+          ]
+        ]
+      ],
+      [
+        "routeur",
+        "routeur",
+        "Achemine les données entre le réseau du collège et Internet.",
+        15.4,
+        47.67,
+        4.8
+      ],
+      [
+        "borne-wifi",
+        "borne Wi-Fi",
+        "Permet à la tablette de rejoindre le réseau local par ondes radio.",
+        50,
+        80.17,
+        4.8
+      ],
+      [
+        "serveur",
+        "serveur",
+        "Ordinateur qui fournit des services ou des fichiers aux autres appareils du collège.",
+        83.5,
+        47.83,
+        7.9
+      ]
+    ]
+  },
+  {
+    "id": "impression-additive",
+    "titre": "Comment une imprimante 3D dépose la matière",
+    "matiere": "sciences",
+    "classes": [
+      "3e"
+    ],
+    "mots": [
+      "fabrication",
+      "prototype",
+      "impression"
+    ],
+    "source": "impression-additive.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "bobine",
+        "bobine",
+        "Support sur lequel est enroulé le filament de plastique.",
+        12.1,
+        42.67,
+        8.9
+      ],
+      [
+        "buse",
+        "buse",
+        "Embout par lequel sort le plastique chauffé pour former chaque couche.",
+        54,
+        47.17,
+        2.5
+      ],
+      [
+        "plateau",
+        "plateau",
+        "Surface sur laquelle repose la pièce pendant sa fabrication.",
+        36.5,
+        73.83,
+        2.8,
+        [
+          [
+            70.4,
+            73.83,
+            2.8
+          ],
+          [
+            53.5,
+            74.67,
+            2.5
+          ]
+        ]
+      ],
+      [
+        "objet",
+        "objet imprimé",
+        "Pièce rouge qui prend forme par superposition de couches de matière.",
+        54,
+        60.17,
+        4.7
+      ]
+    ]
+  },
+  {
+    "id": "reparabilite-telephone",
+    "titre": "Remplacer une pièce de téléphone",
+    "matiere": "sciences",
+    "classes": [
+      "3e"
+    ],
+    "mots": [
+      "réparation",
+      "durabilité",
+      "démontage"
+    ],
+    "source": "reparabilite-telephone.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "batterie",
+        "batterie",
+        "Module rechargeable qui stocke de l’énergie et alimente le téléphone.",
+        82.7,
+        32.33,
+        8.8
+      ],
+      [
+        "ecran",
+        "écran",
+        "Surface qui affiche les images et les informations du téléphone.",
+        17,
+        49.33,
+        9,
+        [
+          [
+            17,
+            24.33,
+            5.2
+          ],
+          [
+            17,
+            74.33,
+            5.2
+          ]
+        ]
+      ],
+      [
+        "connecteur",
+        "connecteur de charge",
+        "Prise dans laquelle se branche le câble pour recharger le téléphone.",
+        83,
+        83.83,
+        4.5
+      ]
+    ]
+  },
+  {
+    "id": "serre-regulee",
+    "titre": "Réguler la température d’une serre",
+    "matiere": "sciences",
+    "classes": [
+      "3e"
+    ],
+    "mots": [
+      "capteur",
+      "commande",
+      "régulation"
+    ],
+    "source": "serre-regulee.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "sonde",
+        "sonde de température",
+        "Capteur qui mesure la température de l’air dans la serre.",
+        20.1,
+        49.33,
+        4
+      ],
+      [
+        "carte",
+        "carte de commande",
+        "Circuit qui compare la mesure à une consigne et décide de démarrer ou non la ventilation.",
+        50,
+        30.83,
+        5.9
+      ],
+      [
+        "ventilateur",
+        "ventilateur",
+        "Actionneur dont les pales mettent l’air en mouvement pour renouveler celui de la serre.",
+        79.2,
+        52.83,
+        8.1
+      ]
+    ]
+  },
+  {
+    "id": "thales-ombres",
+    "titre": "Mesurer un arbre grâce aux ombres",
+    "matiere": "maths",
+    "classes": [
+      "3e"
+    ],
+    "mots": [
+      "Thalès",
+      "proportionnalité",
+      "parallélisme"
+    ],
+    "source": "thales-ombres.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "baton",
+        "bâton",
+        "Tige verticale de hauteur connue qui sert de référence pour calculer celle de l’arbre.",
+        73,
+        66.17,
+        3.2
+      ],
+      [
+        "ombre-baton",
+        "ombre du bâton",
+        "Courte bande sombre qui va du pied de la tige au point où le rayon solaire atteint le sol.",
+        80,
+        79.83,
+        3.2
+      ],
+      [
+        "ombre-arbre",
+        "ombre de l’arbre",
+        "Longue bande sombre dont la longueur est proportionnelle à la hauteur du sapin.",
+        39,
+        79.83,
+        4.1,
+        [
+          [
+            27.2,
+            79.83,
+            3.7
+          ],
+          [
+            53.2,
+            79.83,
+            3.7
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "thales-papillon",
+    "titre": "Deux triangles de part et d’autre du sommet",
+    "matiere": "maths",
+    "classes": [
+      "3e"
+    ],
+    "mots": [
+      "Thalès",
+      "parallèles",
+      "triangles"
+    ],
+    "source": "thales-papillon.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "sommet-commun",
+        "sommet commun",
+        "Point où les deux droites sécantes se croisent.",
+        44,
+        50,
+        4.9
+      ],
+      [
+        "base-proche",
+        "base proche",
+        "Côté bleu du petit triangle, parallèle au côté rouge du grand triangle.",
+        19,
+        50,
+        4.7,
+        [
+          [
+            19,
+            36,
+            3.1
+          ],
+          [
+            19,
+            64,
+            3.1
+          ]
+        ]
+      ],
+      [
+        "base-lointaine",
+        "base lointaine",
+        "Côté rouge du grand triangle, parallèle au côté bleu du petit triangle.",
+        84,
+        50,
+        5,
+        [
+          [
+            84,
+            30.67,
+            4.5
+          ],
+          [
+            84,
+            69.33,
+            4.5
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "rotation-motif",
+    "titre": "Un quart de tour autour d’un point",
+    "matiere": "maths",
+    "classes": [
+      "3e"
+    ],
+    "mots": [
+      "rotation",
+      "centre",
+      "angle"
+    ],
+    "source": "rotation-motif.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "centre",
+        "centre de rotation",
+        "Point fixe autour duquel le motif tourne.",
+        50,
+        57.5,
+        4.4
+      ],
+      [
+        "depart",
+        "motif de départ",
+        "Figure bleue située au-dessus du point fixe, avant le quart de tour.",
+        50,
+        17.5,
+        6.6
+      ],
+      [
+        "image",
+        "image dans le sens horaire",
+        "Figure obtenue après un quart de tour dans le sens des aiguilles d’une montre.",
+        74,
+        57.5,
+        6.7
+      ],
+      [
+        "leurre",
+        "rotation en sens inverse",
+        "Figure obtenue en tournant de 90° dans le sens contraire des aiguilles d’une montre.",
+        26,
+        57.5,
+        6.7
+      ]
+    ]
+  },
+  {
+    "id": "homothetie-centre",
+    "titre": "Agrandir depuis un centre",
+    "matiere": "maths",
+    "classes": [
+      "3e"
+    ],
+    "mots": [
+      "homothétie",
+      "rapport",
+      "agrandissement"
+    ],
+    "source": "homothetie-centre.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "centre",
+        "centre d’homothétie",
+        "Point fixe où se rejoignent les droites passant par les sommets correspondants.",
+        10,
+        50,
+        4.8
+      ],
+      [
+        "figure",
+        "figure initiale",
+        "Petit quadrilatère bleu auquel on applique un agrandissement.",
+        36.3,
+        51,
+        4.2
+      ],
+      [
+        "image",
+        "image agrandie",
+        "Quadrilatère vert dont les côtés sont 2,5 fois plus longs que les côtés correspondants du quadrilatère bleu.",
+        75.1,
+        54.67,
+        9,
+        [
+          [
+            71.4,
+            32.83,
+            3.8
+          ],
+          [
+            80,
+            73.33,
+            2.8
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "trigonometrie-echelle",
+    "titre": "Une échelle contre un mur",
+    "matiere": "maths",
+    "classes": [
+      "3e"
+    ],
+    "mots": [
+      "sinus",
+      "tangente",
+      "angle"
+    ],
+    "source": "trigonometrie-echelle.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "oppose",
+        "côté opposé",
+        "Segment vertical le long du mur, situé en face de l’angle marqué au sol.",
+        19,
+        30.5,
+        4.3,
+        [
+          [
+            19,
+            47,
+            4.3
+          ],
+          [
+            19,
+            63.5,
+            4.3
+          ]
+        ]
+      ],
+      [
+        "adjacent",
+        "côté adjacent",
+        "Segment horizontal qui relie le pied de l’échelle au bas du mur et borde l’angle marqué.",
+        30.9,
+        85,
+        4.4,
+        [
+          [
+            43,
+            85,
+            4.4
+          ],
+          [
+            55.1,
+            85,
+            4.4
+          ]
+        ]
+      ],
+      [
+        "hypotenuse",
+        "hypoténuse",
+        "Plus long côté du triangle rectangle, situé en face de l’angle droit.",
+        35,
+        30,
+        4.5,
+        [
+          [
+            48,
+            46.25,
+            4.5
+          ],
+          [
+            61,
+            62.5,
+            4.5
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "lecture-fonction",
+    "titre": "Une image et deux antécédents",
+    "matiere": "maths",
+    "classes": [
+      "3e"
+    ],
+    "mots": [
+      "fonction",
+      "image",
+      "antécédent"
+    ],
+    "source": "lecture-fonction.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "antecedent-gauche",
+        "antécédent de gauche",
+        "La plus petite des deux abscisses qui donnent la même ordonnée sur la courbe.",
+        28,
+        86.67,
+        4.5
+      ],
+      [
+        "antecedent-droit",
+        "antécédent de droite",
+        "La plus grande des deux abscisses qui donnent la même ordonnée sur la courbe.",
+        76,
+        86.67,
+        4.5
+      ],
+      [
+        "image",
+        "image commune",
+        "Valeur de la fonction lue sur l’axe vertical pour les deux abscisses repérées.",
+        10,
+        41.67,
+        4.5
+      ]
+    ]
+  },
+  {
+    "id": "identite-remarquable",
+    "titre": "Découper le carré d’une somme",
+    "matiere": "maths",
+    "classes": [
+      "3e"
+    ],
+    "mots": [
+      "développement",
+      "identité",
+      "aire"
+    ],
+    "source": "identite-remarquable.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "grand-carre",
+        "grand carré bleu",
+        "Partie dont l’aire vaut a² si le côté le plus long du découpage mesure a.",
+        41,
+        35,
+        9
+      ],
+      [
+        "petit-carre",
+        "petit carré jaune",
+        "Partie dont l’aire vaut b² si le côté le plus court du découpage mesure b.",
+        66.5,
+        77.5,
+        7.8
+      ],
+      [
+        "rectangles",
+        "rectangles verts",
+        "Deux parties de dimensions a et b dont les aires réunies valent 2ab.",
+        66.5,
+        35,
+        7.8,
+        [
+          [
+            41,
+            77.5,
+            7.8
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "boule-section",
+    "titre": "Couper une boule à différentes hauteurs",
+    "matiere": "maths",
+    "classes": [
+      "3e"
+    ],
+    "mots": [
+      "boule",
+      "section",
+      "rayon"
+    ],
+    "source": "boule-section.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "centre",
+        "centre de la boule",
+        "Point situé à égale distance de tous les points de la surface sphérique.",
+        50,
+        50,
+        3.7
+      ],
+      [
+        "grand-disque",
+        "grand disque",
+        "Section obtenue par un plan passant par le centre de la boule. Son rayon est maximal.",
+        37.3,
+        50,
+        5.2,
+        [
+          [
+            62.7,
+            50,
+            5.2
+          ]
+        ]
+      ],
+      [
+        "petit-disque",
+        "petit disque",
+        "Section obtenue par un plan décalé par rapport au centre de la boule. Son rayon est inférieur à celui de la boule.",
+        50,
+        18,
+        3.8,
+        [
+          [
+            40.6,
+            18,
+            2.8
+          ],
+          [
+            59.4,
+            18,
+            2.8
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "front-1916",
+    "titre": "La vie quotidienne au front en 1916",
+    "matiere": "histoire",
+    "classes": [
+      "3e"
+    ],
+    "mots": [
+      "guerre",
+      "tranchée",
+      "combattants"
+    ],
+    "source": "front-1916.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "abri",
+        "abri",
+        "Cet espace creusé dans la paroi permet aux soldats de se reposer à couvert.",
+        18.2,
+        55.71,
+        5
+      ],
+      [
+        "caillebotis",
+        "caillebotis",
+        "Ces planches permettent de marcher au-dessus de la boue.",
+        47.7,
+        78.86,
+        5
+      ],
+      [
+        "brancard",
+        "brancard",
+        "Cette toile tendue entre deux barres sert à transporter les blessés.",
+        80.2,
+        70.71,
+        5
+      ]
+    ]
+  },
+  {
+    "id": "mobilisation-arriere",
+    "titre": "La population civile mobilisée pendant la Grande Guerre",
+    "matiere": "histoire",
+    "classes": [
+      "3e"
+    ],
+    "mots": [
+      "mobilisation",
+      "industrie",
+      "arrière"
+    ],
+    "source": "mobilisation-arriere.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "atelier",
+        "atelier",
+        "Les usines mobilisent la main-d’œuvre civile pour la production de guerre.",
+        8.7,
+        49.0,
+        5
+      ],
+      [
+        "champs",
+        "champs",
+        "Les travaux agricoles continuent pour nourrir les civils et les soldats.",
+        40.9,
+        84.14,
+        5
+      ],
+      [
+        "hopital",
+        "hôpital",
+        "Le personnel soignant accueille les blessés évacués du front.",
+        86.1,
+        64.29,
+        5
+      ]
+    ]
+  },
+  {
+    "id": "exode-1940",
+    "titre": "Sur les routes de l’exode en juin 1940",
+    "matiere": "histoire",
+    "classes": [
+      "3e"
+    ],
+    "mots": [
+      "exode",
+      "civils",
+      "invasion"
+    ],
+    "source": "exode-1940.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "famille",
+        "famille en fuite",
+        "Des adultes et des enfants quittent leur domicile face à l’avancée allemande.",
+        13.7,
+        59.86,
+        5
+      ],
+      [
+        "bagages",
+        "bagages",
+        "Les valises contiennent les affaires que les civils peuvent emporter.",
+        73.2,
+        38.29,
+        5
+      ],
+      [
+        "charrette",
+        "charrette",
+        "Ce véhicule permet de transporter les affaires sur la route de l’exode.",
+        76.1,
+        76.29,
+        5
+      ]
+    ]
+  },
+  {
+    "id": "presse-clandestine",
+    "titre": "Diffuser un journal clandestin sous l’Occupation",
+    "matiere": "histoire",
+    "classes": [
+      "3e"
+    ],
+    "mots": [
+      "Résistance",
+      "presse",
+      "clandestinité"
+    ],
+    "source": "presse-clandestine.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "duplicateur",
+        "duplicateur",
+        "Cette machine reproduit le même texte en de nombreux exemplaires.",
+        14.9,
+        44.29,
+        5
+      ],
+      [
+        "feuilles",
+        "feuilles imprimées",
+        "Les exemplaires du journal sont préparés avant leur diffusion.",
+        48.6,
+        53.71,
+        5
+      ],
+      [
+        "distribution",
+        "distribution clandestine",
+        "Le journal passe discrètement de main en main pour échapper à la censure.",
+        84.7,
+        61.0,
+        5
+      ]
+    ]
+  },
+  {
+    "id": "berlin-divisee",
+    "titre": "Une rue coupée par le mur de Berlin",
+    "matiere": "histoire",
+    "classes": [
+      "3e"
+    ],
+    "mots": [
+      "Berlin",
+      "division",
+      "guerre-froide"
+    ],
+    "source": "berlin-divisee.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "mur",
+        "mur de Berlin",
+        "À partir de 1961, cette barrière sépare Berlin-Est de Berlin-Ouest.",
+        49.0,
+        56.86,
+        5,
+        [
+          [
+            26.6,
+            56.57,
+            4
+          ],
+          [
+            71.9,
+            56.57,
+            4
+          ]
+        ]
+      ],
+      [
+        "rue-interrompue",
+        "rue interrompue",
+        "La chaussée bute sur le mur et les déplacements habituels sont interrompus.",
+        49.1,
+        82.29,
+        5
+      ],
+      [
+        "immeubles",
+        "immeubles",
+        "De part et d’autre de la séparation, les habitants de quartiers voisins sont coupés les uns des autres.",
+        24.1,
+        28.0,
+        5
+      ]
+    ]
+  },
+  {
+    "id": "societe-consommation",
+    "titre": "Le foyer français des années 1960",
+    "matiere": "histoire",
+    "classes": [
+      "3e"
+    ],
+    "mots": [
+      "consommation",
+      "équipement",
+      "croissance"
+    ],
+    "source": "societe-consommation.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "televiseur",
+        "téléviseur",
+        "La télévision se diffuse dans les foyers et transforme les loisirs.",
+        16.0,
+        50.57,
+        5
+      ],
+      [
+        "refrigerateur",
+        "réfrigérateur",
+        "Le froid permet de conserver plus longtemps les aliments à la maison.",
+        52.4,
+        48.43,
+        5
+      ],
+      [
+        "lave-linge",
+        "lave-linge",
+        "Cet appareil automatise une partie du travail domestique.",
+        82.6,
+        62.14,
+        5
+      ]
+    ]
+  },
+  {
+    "id": "aire-attraction",
+    "titre": "Habiter et travailler autour d’un pôle urbain",
+    "matiere": "geographie",
+    "classes": [
+      "3e"
+    ],
+    "mots": [
+      "pôle",
+      "couronne",
+      "mobilités"
+    ],
+    "source": "aire-attraction.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "pole",
+        "pôle urbain",
+        "Sur ce territoire fictif, le centre concentre de nombreux emplois.",
+        49.5,
+        50.14,
+        5
+      ],
+      [
+        "couronne",
+        "couronne",
+        "Les communes autour du pôle lui sont liées par les déplacements des actifs.",
+        76.8,
+        20.57,
+        5
+      ],
+      [
+        "navettes",
+        "navettes domicile-travail",
+        "Les flèches représentent les trajets des résidents de la couronne vers leur lieu de travail dans le pôle.",
+        26.8,
+        51.29,
+        5,
+        [
+          [
+            73.1,
+            51.29,
+            4
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "faible-densite",
+    "titre": "L’accès aux services dans un espace peu dense",
+    "matiere": "geographie",
+    "classes": [
+      "3e"
+    ],
+    "mots": [
+      "ruralité",
+      "services",
+      "distance"
+    ],
+    "source": "faible-densite.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "hameau",
+        "hameau",
+        "Un petit groupe de maisons est isolé des principaux services.",
+        15.7,
+        25.29,
+        5
+      ],
+      [
+        "bourg",
+        "bourg",
+        "Le bourg regroupe davantage de logements et des services comme la pharmacie.",
+        81.6,
+        60.43,
+        5
+      ],
+      [
+        "trajet",
+        "trajet vers les services",
+        "La route impose un détour aux habitants du hameau pour rejoindre le bourg.",
+        45.2,
+        47.57,
+        5,
+        [
+          [
+            58.2,
+            58.71,
+            4
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "espace-productif",
+    "titre": "Un pôle aéronautique français",
+    "matiere": "geographie",
+    "classes": [
+      "3e"
+    ],
+    "mots": [
+      "industrie",
+      "innovation",
+      "production"
+    ],
+    "source": "espace-productif.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "assemblage",
+        "hall d’assemblage",
+        "Les équipes réunissent les éléments de l’avion dans ce grand atelier.",
+        30.7,
+        42.71,
+        5
+      ],
+      [
+        "recherche",
+        "bureau de recherche",
+        "Les ingénieurs étudient la forme des avions à l’aide de modèles numériques.",
+        77.9,
+        27.71,
+        5
+      ],
+      [
+        "piste",
+        "piste",
+        "Cette longue bande dégagée sert aux décollages et aux atterrissages des avions.",
+        42.1,
+        84.29,
+        5
+      ]
+    ]
+  },
+  {
+    "id": "amenagement-lgv",
+    "titre": "Une ligne à grande vitesse et ses effets locaux",
+    "matiere": "geographie",
+    "classes": [
+      "3e"
+    ],
+    "mots": [
+      "aménagement",
+      "accessibilité",
+      "transports"
+    ],
+    "source": "amenagement-lgv.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "gare-nouvelle",
+        "gare nouvelle",
+        "La commune de droite dispose ici d’une gare sur la ligne à grande vitesse.",
+        65.1,
+        39.71,
+        5
+      ],
+      [
+        "ligne-rapide",
+        "ligne à grande vitesse",
+        "Sur ce schéma fictif, le tracé rouge dessert directement la nouvelle gare.",
+        85.4,
+        53.71,
+        5,
+        [
+          [
+            45.9,
+            53.71,
+            4
+          ],
+          [
+            31.6,
+            53.71,
+            4
+          ]
+        ]
+      ],
+      [
+        "ligne-locale",
+        "ligne locale",
+        "Le tracé bleu relie les deux communes, y compris celle que le train rapide traverse sans arrêt.",
+        55.4,
+        78.57,
+        5,
+        [
+          [
+            15.9,
+            36.57,
+            4
+          ],
+          [
+            42.4,
+            67.14,
+            4
+          ],
+          [
+            78.7,
+            78.57,
+            4
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "outremer-insularite",
+    "titre": "Les liaisons d’une île française d’outre-mer",
+    "matiere": "geographie",
+    "classes": [
+      "3e"
+    ],
+    "mots": [
+      "insularité",
+      "outre-mer",
+      "éloignement"
+    ],
+    "source": "outremer-insularite.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "port",
+        "port",
+        "Les quais permettent aux bateaux de débarquer des passagers et des marchandises.",
+        12.6,
+        56.86,
+        5
+      ],
+      [
+        "aeroport",
+        "aéroport",
+        "La piste permet des liaisons aériennes avec des territoires éloignés.",
+        72.7,
+        49.14,
+        5
+      ],
+      [
+        "route-cotiere",
+        "route côtière",
+        "Sur cette île fictive, la route contourne le relief central et relie les localités du littoral.",
+        50.7,
+        78.86,
+        5,
+        [
+          [
+            47.8,
+            17.71,
+            4
+          ],
+          [
+            82.9,
+            63.14,
+            4
+          ],
+          [
+            25.7,
+            25.29,
+            4
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "frontiere-europeenne",
+    "titre": "Travailler de part et d’autre du Rhin",
+    "matiere": "geographie",
+    "classes": [
+      "3e"
+    ],
+    "mots": [
+      "frontière",
+      "Europe",
+      "coopération"
+    ],
+    "source": "frontiere-europeenne.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "rive-francaise",
+        "rive française",
+        "Strasbourg se trouve à l’ouest du Rhin, à gauche sur cette vue orientée au nord.",
+        28.7,
+        75.71,
+        5
+      ],
+      [
+        "rive-allemande",
+        "rive allemande",
+        "Kehl se situe à l’est du Rhin, à droite sur cette vue.",
+        68.4,
+        76.29,
+        5
+      ],
+      [
+        "tramway",
+        "tramway transfrontalier",
+        "La ligne D traverse le Rhin et relie Strasbourg à Kehl.",
+        49.9,
+        47.71,
+        5
+      ]
+    ]
+  }
+]
