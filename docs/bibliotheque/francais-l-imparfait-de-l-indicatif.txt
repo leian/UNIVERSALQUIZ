@@ -1,0 +1,52 @@
+# Sujet : l’imparfait de l’indicatif (emploi, formation, verbes à particularités)
+# Notions : temps simple de l’indicatif ; description, répétition, action inachevée ; radical de « nous » au présent ; marque du temps -ai- / -i- ; marques de personne -s, -s, -t, -ons, -ez, -nt ; analyser un verbe (radical, temps, personne, infinitif) ; -cer → ç devant a ; -ger → ge devant a ; -ier, -yer, -gner, -iller : ne pas oublier le -i- qui ne s’entend pas ; imparfait et passé simple
+# Supports : verbes des exemples et de l’exercice (pouvoir, lancer, nager, écrire, finir, prendre, aller, vouloir)
+T|L’imparfait|Deux séries de 20 questions pour maîtriser l’imparfait|francais|⏳|🕰️
+## Série 1 · Emploi et formation|🧩
+Q|À quoi sert l’imparfait ?|À décrire, à dire une habitude ou une action en cours|À dire une action brève et terminée du passé|À dire une action qui se passera plus tard|exp=L’imparfait sert à la description, aux actions répétées et aux actions inachevées.
+V|L’imparfait est un temps composé.|F|C’est un temps simple de l’indicatif : le verbe tient en un seul mot, sans auxiliaire.
+Q|« Chaque soir, il lisait une histoire. » Pourquoi l’imparfait ?|Pour une action répétée|Pour une description|Pour une action brève|exp=« Chaque soir » montre que l’action se répète.
+Q|« Le jardin paraissait immense et calme. » Pourquoi l’imparfait ?|Pour une description|Pour une action répétée|Pour une action brève|exp=La phrase décrit le jardin.
+X|Touche les verbes conjugués à l’imparfait.|Le vent *soufflait* et les arbres *pliaient* quand le bus arriva.|« soufflait » et « pliaient » se terminent par -ait et -aient ; « arriva » est au passé simple.
+V|L’imparfait se forme sur le radical de « nous » au présent.|V|Nous finissons → je finissais ; nous prenons → je prenais.
+A|Relie le présent avec « nous » à l’imparfait avec « je ».|nous lisons=je lisais|nous disons=je disais|nous buvons=je buvais|nous dormons=je dormais
+O|Range les terminaisons de l’imparfait dans l’ordre : je, il, nous, vous, ils.|-ais|-ait|-ions|-iez|-aient|exp=je chantais, il chantait, nous chantions, vous chantiez, ils chantaient.
+V|À l’imparfait, « je » et « tu » ont la même terminaison.|V|Les deux se terminent par -ais : je jouais, tu jouais.
+S|Quel est l’infinitif de « elles disaient » ?|dire|Nous disons → elles disaient : c’est le verbe dire.
+## Série 1 · Conjuguer et analyser|🔍
+G|Tu [chantais] une chanson. (chanter, imparfait)|Tu → -ais : tu chantais.
+G|Nous [jouions] dans la cour. (jouer, imparfait)|Nous → -ions : nous jouions.
+G|Vous [grandissiez] très vite. (grandir, imparfait)|Nous grandissons → vous grandissiez.|indice=Pense à « nous … » au présent.
+G|Ils [comprenaient] la règle. (comprendre, imparfait)|Nous comprenons → ils comprenaient.
+S|Imparfait de « écrire » avec « il » : il …|écrivait|Nous écrivons → il écrivait.|indice=Pense à « nous … » au présent.
+Q|Imparfait de « venir » avec « nous » : nous …|venions|venons|veniions|exp=Radical ven- (nous venons) + -ions : nous venions. « Nous venons » est le présent.
+S|Pour l’imparfait de « finir », quel radical prend-on dans « nous finissons » ?|finiss|On garde « nous finiss-ons » sans -ons : finiss- → je finissais.|indice=Enlève la terminaison -ons.
+Q|Dans « vous parliez », quelle est la marque de personne ?|-ez|-i-|parl-|exp=parl- est le radical, -i- la marque du temps, -ez la marque de personne.
+Q|Dans « ils dormaient », quelle est la marque du temps ?|-ai-|-nt|dorm-|exp=dorm- est le radical, -ai- la marque du temps, -nt la marque de personne.
+Q|Quel pronom va avec « … regardiez » ?|vous|nous|ils|exp=La terminaison -iez va avec vous : vous regardiez.
+## Série 2 · Verbes à particularités|⚠️
+G|Je [plaçais] les assiettes. (placer, imparfait)|Devant a, le c prend une cédille pour garder le son « s ».|indice=Quelle lettre fait le son « s » devant a ?
+G|Tu [rangeais] ta chambre. (ranger, imparfait)|Devant a, on ajoute un e après le g pour garder le son « j ».
+Q|Imparfait de « commencer » avec « ils » : ils …|commençaient|commencaient|commenceaient|exp=Devant a, le c devient ç : ils commençaient.
+Q|Imparfait de « manger » avec « nous » : nous …|mangions|mangeions|mangons|exp=Devant i, le g garde le son « j » sans e : nous mangions.
+V|On écrit « nous lancions » avec un ç.|F|Devant i, le c fait déjà le son « s » : nous lancions, sans cédille.
+Q|Imparfait de « crier » avec « nous » : nous …|criions|crions|criyons|exp=Radical cri- + -ions : nous criions. Le -i- du temps ne s’entend pas, mais il s’écrit.|indice=Le radical finit déjà par un i.
+S|Imparfait de « étudier » avec « vous » : vous …|étudiiez|Radical étudi- + -iez : deux i, même si on n’en entend qu’un.
+Q|Imparfait de « employer » avec « nous » : nous …|employions|employons|emploiions|exp=Radical employ- + -ions : nous employions. « Nous employons » est le présent.
+G|Vous [gagniez] la course. (gagner, imparfait)|Verbe en -gner : n’oublie pas le -i- de l’imparfait, vous gagniez.
+G|Nous [travaillions] ensemble. (travailler, imparfait)|Verbe en -iller : n’oublie pas le -i- de l’imparfait, nous travaillions.|indice=Le -i- de l’imparfait ne s’entend pas ici.
+## Série 2 · Imparfait ou passé simple|⚖️
+C|Range ces formes : imparfait ou passé simple ?|Imparfait: tu finissais;ils louaient;vous faisiez;je savais|Passé simple: tu finis;ils louèrent;vous fîtes;je sus
+Q|Quelle forme est à l’imparfait ?|je mangeais|je mangeai|je mange|exp=-ais marque l’imparfait ; « je mangeai » est au passé simple, « je mange » au présent.
+Q|« Vous fîtes » est au passé simple. À l’imparfait de « faire » : vous …|faisiez|faites|fesiez|exp=Nous faisons → vous faisiez.
+S|Imparfait de « aller » avec « nous » : nous …|allions|Radical all- (nous allons) + -ions : nous allions.
+Q|Imparfait de « rire » avec « vous » : vous …|riiez|riez|rîtes|exp=Radical ri- (nous rions) + -iez : vous riiez. « Vous riez » est le présent, « vous rîtes » le passé simple.|indice=Le radical finit par un i.
+V|« Ils louèrent » est à l’imparfait.|F|C’est le passé simple ; à l’imparfait : ils louaient.
+Q|Imparfait de « essuyer » avec « nous » : nous …|essuyions|essuyâmes|essuyons|exp=Radical essuy- + -ions : nous essuyions. « Nous essuyâmes » est le passé simple.
+S|Imparfait de « envoyer » avec « vous » : vous …|envoyiez|Radical envoy- + -iez : vous envoyiez (passé simple : vous envoyâtes).
+G|Je [croyais] ton histoire. (croire, imparfait)|Nous croyons → je croyais.
+Q|Imparfait de « gémir » avec « je » : je …|gémissais|gémis|gémais|exp=Nous gémissons → je gémissais. « Je gémis » est le présent ou le passé simple.
+M|L’imparfait sert à décrire, à dire une habitude ou une action en cours.
+M|Radical de « nous » au présent + -ais, -ais, -ait, -ions, -iez, -aient.
+M|-cer : ç devant a (je lançais) ; -ger : ge devant a (je mangeais).
+M|-ier, -yer, -gner, -iller : n’oublie pas le -i- (nous criions, nous essuyions).
