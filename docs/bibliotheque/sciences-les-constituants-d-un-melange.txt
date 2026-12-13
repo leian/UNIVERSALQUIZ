@@ -1,0 +1,15 @@
+T|Les constituants d’un mélange|Corps pur, mélange ou alliage ?|sciences|🧪|🔍
+# Notions : corps pur ; mélange ; alliage ; constituant ; air ; eau de chaux ; sulfate de cuivre anhydre
+## Corps pur ou mélange|🧪
+A|Associe chaque mot à sa définition.|Corps pur=Matière qui contient un seul constituant|Mélange=Matière qui contient plusieurs constituants|Alliage=Mélange d’un métal et d’autres constituants
+C|Classe ces matières.|Corps pur: fer; aluminium|Mélange: acier; air; eau minérale; jus de fruits
+Q|L’acier est formé de fer et d’environ 2 % de carbone. Comment appelle-t-on ce type de mélange ?|Un alliage|Un corps pur|Un filtrat|Un résidu|exp=L’acier mélange un métal, le fer, avec un autre constituant, le carbone : c’est un alliage.
+V|Le fer seul est un corps pur.|V|Le métal fer ne contient qu’un seul constituant : c’est un corps pur.
+## L’air, un mélange de gaz|🌬️
+Q|Quel gaz est le plus abondant dans l’air sec ?|Le diazote|Le dioxygène|Le dioxyde de carbone|La vapeur d’eau|exp=L’air sec contient environ 78 % de diazote, 21 % de dioxygène et 1 % d’autres gaz.
+N|Quel pourcentage de dioxygène l’air sec contient-il environ (en %) ?|21|1|L’air sec contient environ 21 % de dioxygène.
+## Des tests pour identifier un constituant|🔬
+Q|Quel liquide limpide se trouble en présence de dioxyde de carbone ?|L’eau de chaux|L’eau minérale|L’huile|Le vinaigre|exp=L’eau de chaux limpide se trouble en présence de dioxyde de carbone.
+V|L’air expiré trouble l’eau de chaux, mais pas l’air inspiré.|V|L’air expiré contient plus de dioxyde de carbone : l’air inspiré et l’air expiré n’ont pas la même composition.
+Q|Le sulfate de cuivre anhydre, blanc, devient bleu. Quel constituant a-t-il détecté ?|L’eau|L’huile|Le dioxygène|Le sucre|exp=Le sulfate de cuivre anhydre bleuit au contact de l’eau ; il reste blanc avec l’huile, qui ne contient pas d’eau.
+V|On peut toucher le sulfate de cuivre anhydre à mains nues.|F|Il ne faut ni le toucher, ni l’avaler, ni l’inhaler : on porte des gants et des lunettes de protection.
