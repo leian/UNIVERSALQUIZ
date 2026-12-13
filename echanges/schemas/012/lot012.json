@@ -3234,5 +3234,260 @@
         ]
       ]
     ]
+  },
+  {
+    "id": "metropole-contrastes",
+    "titre": "Des quartiers inégalement desservis",
+    "matiere": "geographie",
+    "classes": [
+      "4e"
+    ],
+    "mots": [
+      "métropole",
+      "inégalités",
+      "habitat"
+    ],
+    "source": "metropole-contrastes.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "habitat-informel",
+        "habitat informel",
+        "Maisons construites en dehors du cadre officiel de l’urbanisme, ici serrées le long de ruelles.",
+        17.19,
+        32.23,
+        8.46,
+        [
+          [
+            12.37,
+            72.85,
+            7.94
+          ]
+        ]
+      ],
+      [
+        "residence-fermee",
+        "résidence fermée",
+        "Ensemble de maisons entouré d’un mur avec un portail qui limite les entrées.",
+        70.31,
+        28.32,
+        7.03,
+        [
+          [
+            86.98,
+            43.36,
+            8.07
+          ],
+          [
+            87.89,
+            74.22,
+            5.08
+          ]
+        ]
+      ],
+      [
+        "voie-rapide",
+        "voie rapide",
+        "Grand axe routier à plusieurs files qui sépare ici deux quartiers.",
+        38.93,
+        77.73,
+        7.16,
+        [
+          [
+            60.42,
+            75.39,
+            6.12
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "reconversion-urbaine",
+    "titre": "Une friche devient un quartier habité",
+    "matiere": "geographie",
+    "classes": [
+      "4e"
+    ],
+    "mots": [
+      "urbanisation",
+      "reconversion",
+      "friche"
+    ],
+    "source": "reconversion-urbaine.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "halle-desaffectee",
+        "halle désaffectée",
+        "Ancien bâtiment industriel abandonné dont la toiture est endommagée et les vitres brisées.",
+        31.9,
+        48.83,
+        8.59,
+        [
+          [
+            13.28,
+            50,
+            7.42
+          ]
+        ]
+      ],
+      [
+        "parc",
+        "parc",
+        "Espace vert aménagé avec des arbres, des allées et des bancs sur une ancienne friche.",
+        75.39,
+        72.46,
+        8.59
+      ],
+      [
+        "logements",
+        "logements",
+        "Appartements construits sur le site autrefois occupé par une usine.",
+        78.65,
+        34.77,
+        5.47,
+        [
+          [
+            58.98,
+            33.01,
+            4.69
+          ],
+          [
+            93.49,
+            28.52,
+            5.21
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "migration-frontiere",
+    "titre": "Une migration entre deux pays",
+    "matiere": "geographie",
+    "classes": [
+      "4e"
+    ],
+    "mots": [
+      "migration",
+      "frontière",
+      "transit"
+    ],
+    "source": "migration-frontiere.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "depart",
+        "départ",
+        "Village où la personne habitait avant de quitter son pays.",
+        12.63,
+        58.79,
+        5.34
+      ],
+      [
+        "passage-frontalier",
+        "passage frontalier",
+        "Point où le trajet traverse la limite entre les deux pays, près de la barrière.",
+        43.49,
+        42.97,
+        3.91
+      ],
+      [
+        "etape",
+        "étape",
+        "Village où la personne fait une halte avant de revenir au carrefour pour rejoindre la ville.",
+        72.27,
+        18.36,
+        4.56
+      ],
+      [
+        "destination",
+        "destination",
+        "Ville où la personne s’installe à la fin de son trajet.",
+        89.32,
+        68.75,
+        7.16
+      ]
+    ]
+  },
+  {
+    "id": "tourisme-international",
+    "titre": "Un séjour touristique à l’étranger",
+    "matiere": "geographie",
+    "classes": [
+      "4e"
+    ],
+    "mots": [
+      "mobilité",
+      "tourisme",
+      "transport"
+    ],
+    "source": "tourisme-international.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "aeroport",
+        "aéroport",
+        "Ensemble de pistes et de bâtiments où les voyageurs arrivent en avion.",
+        14.19,
+        65.63,
+        8.07,
+        [
+          [
+            12.76,
+            33.79,
+            4.95
+          ]
+        ]
+      ],
+      [
+        "hotel",
+        "hôtel",
+        "Établissement où les touristes louent une chambre pendant leur séjour.",
+        47.14,
+        40.63,
+        7.16,
+        [
+          [
+            59.11,
+            60.16,
+            4.43
+          ]
+        ]
+      ],
+      [
+        "site-visite",
+        "site visité",
+        "Temple antique que les voyageurs viennent découvrir pendant leurs vacances.",
+        85.55,
+        13.67,
+        5.47
+      ]
+    ]
   }
 ]

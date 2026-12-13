@@ -1,6 +1,6 @@
 # SUIVI.md — Lot 012 · 4e
 
-Phase 2 en cours. 52 faits, 8 à faire, 0 raté, 0 retiré. Prochain — 53, metropole-contrastes, paquet 14 sur 15.
+Phase 2 en cours. 56 faits, 4 à faire, 0 raté, 0 retiré. Prochain — 57, canal-panama, paquet 15 sur 15.
 
 [Programmes du cycle 4, rentrée 2026](https://eduscol.education.gouv.fr/4362/enseigner-au-cycle-4) · [Catalogue v19](../../../docs/illustrations/index.json) de 194 schémas · [Format](../../../outils/visuels/lot-reprise-illustrations.json) · [Règles de dépôt](../../README.md)
 
@@ -60,10 +60,10 @@ Phase 2 en cours. 52 faits, 8 à faire, 0 raté, 0 retiré. Prochain — 53, met
 |50|ecole-republique|Une classe sous la Troisième République|histoire|["4e"]|République, école, instruction|pupitres, encrier, tableau, carte-murale|Identifier les supports d’apprentissage|fait|Vers 1900, carte muette|
 |51|suffrage-masculin|Qui peut voter en France en 1848 ?|histoire|["4e"]|suffrage, citoyenneté, République|electeur, femme-adulte, mineur|Comparer trois profils face au droit de vote|fait|Avril 1848. Préciser dans la question que ces trois Français de 38, 35 et 10 ans résident dans la commune depuis un an et que l’homme conserve ses droits civiques.|
 |52|conurbation|Quand plusieurs villes se rejoignent|geographie|["4e"]|mégapole, agglomération, conurbation|centre-ouest, centre-est, continuite-batie|Repérer la jonction de deux tissus urbains|fait|Nord en haut et population à préciser dans la question|
-|53|metropole-contrastes|Des quartiers inégalement desservis|geographie|["4e"]|métropole, inégalités, habitat|habitat-informel, residence-fermee, voie-rapide|Observer une séparation dans une même ville|à faire|Aucun revenu déduit des bâtiments|
-|54|reconversion-urbaine|Une friche devient un quartier habité|geographie|["4e"]|urbanisation, reconversion, friche|halle-desaffectee, parc, logements|Comparer un ancien site industriel avant et après|à faire|Même point de vue|
-|55|migration-frontiere|Une migration entre deux pays|geographie|["4e"]|migration, frontière, transit|depart, passage-frontalier, etape, destination|Reconstituer un itinéraire transnational|à faire|Carte fictive, motif et durée en question|
-|56|tourisme-international|Un séjour touristique à l’étranger|geographie|["4e"]|mobilité, tourisme, transport|aeroport, hotel, site-visite|Repérer les étapes d’un déplacement temporaire|à faire|Deux pays précisés en question|
+|53|metropole-contrastes|Des quartiers inégalement desservis|geographie|["4e"]|métropole, inégalités, habitat|habitat-informel, residence-fermee, voie-rapide|Observer une séparation dans une même ville|fait|Aucun revenu déduit des bâtiments|
+|54|reconversion-urbaine|Une friche devient un quartier habité|geographie|["4e"]|urbanisation, reconversion, friche|halle-desaffectee, parc, logements|Comparer un ancien site industriel avant et après|fait|Même point de vue|
+|55|migration-frontiere|Une migration entre deux pays|geographie|["4e"]|migration, frontière, transit|depart, passage-frontalier, etape, destination|Reconstituer un itinéraire transnational|fait|Carte fictive. Préciser le motif, la durée et l’aller-retour du carrefour au village étape.|
+|56|tourisme-international|Un séjour touristique à l’étranger|geographie|["4e"]|mobilité, tourisme, transport|aeroport, hotel, site-visite|Repérer les étapes d’un déplacement temporaire|fait|Deux pays précisés en question|
 |57|canal-panama|Franchir un isthme par un canal|geographie|["4e"]|mondialisation, canal, écluse|entree-pacifique, ecluses, lac, sortie-atlantique|Suivre le passage entre les océans|à faire|Profil simplifié orienté du Pacifique vers les Caraïbes|
 |58|hinterland-portuaire|Du terminal à l’intérieur des terres|geographie|["4e"]|port, arrière-pays, intermodalité|train, barge, camion, plateforme|Comparer les modes de redistribution des conteneurs|à faire|Vue terrestre du réseau logistique|
 |59|chaine-mondiale-textile|Le voyage mondial d’un vêtement|geographie|["4e"]|production, flux, mondialisation|coton, confection, transport, magasin|Relier les étapes dispersées de fabrication et de vente|à faire|Itinéraire illustratif, lieux en question|
