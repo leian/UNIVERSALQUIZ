@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { createContext, runInContext } from 'node:vm';
 
 const lire = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
@@ -292,3 +292,23 @@ console.log('Quiz illustrés : sélection locale, leçons partielles et publicat
   console.log('✅ bibliothèque de quiz : les questions avec schéma sont gardées à l\'ajout et à la mise à jour');
 }
 
+
+// Réponse de l'IA coupée (limite de longueur) : sans ligne FIN, une dernière ligne qui s'arrête au milieu d'un mot est
+// retirée avec un avertissement (relecture des quiz de Lana, 13 déc. 2026 : « … pour se nourrir ou s », « … y tr »).
+{
+  const base = 'T|Test|x|histoire|🌾|🏘️\nQ|Que fait-on ?|a|b|c|exp=x.\nQ|Que fait-on encore ?|a|b|c|exp=x.\nV|Vrai ?|V|Oui.\n';
+  const coupe = t => compiler(base + t, '', '', 0).avert.some(a => /Dernière ligne retirée/.test(a));
+  assert.ok(coupe('D|la poterie|la fabrication de vases\nD|la cuisson|le fait de chauffer\nD|l’élevage|l’élevage d’animaux pour se nourrir ou s'));
+  assert.ok(coupe('V|L’artisanat se développait.|V|Oui, potiers, vanniers et commerçants y tr'));
+  assert.equal(compiler(base + 'V|L’artisanat se développait.|V|Oui, potiers, vanniers et commerçants y tr', '', '', 0).nb, 3);
+  // ligne FIN : la réponse est complète, rien n'est retiré, et FIN ne devient pas une question
+  assert.ok(!coupe('V|L’artisanat se développait.|V|Oui, potiers, vanniers et commerçants y tr\nFIN'));
+  assert.equal(compiler(base + 'V|Encore ?|V|Oui.\nFIN', '', '', 0).nb, 4);
+  // fins légitimes : unité après un nombre, réponse V/F, sigle, phrase ponctuée
+  for (const t of ['S|Quelle longueur ?|9|La muraille mesure 9 km', 'S|Durée ?|10|Elle dure 10 s', 'V|Vrai encore ?|V', 'S|Le roi ?|Louis XIV|C’est Louis XIV', 'M|On retient la règle.'])
+    assert.ok(!coupe(t), t);
+  // aucune fausse alerte sur les quiz de la bibliothèque
+  for (const f of readdirSync(new URL('../docs/bibliotheque/', import.meta.url)).filter(f => f.endsWith('.txt')))
+    assert.ok(!compiler(lire('docs/bibliotheque/' + f), '', '', 0).avert.some(a => /Dernière ligne retirée/.test(a)), f);
+  console.log('✅ réponse de l\'IA coupée : dernière ligne inachevée retirée, ligne FIN reconnue');
+}

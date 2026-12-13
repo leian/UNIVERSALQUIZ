@@ -2316,6 +2316,30 @@ function erreurCliquerImport_(q, texte) {
   return '';
 }
 /*T07C-FIN*/
+/* Fin de la réponse de l'IA : les consignes lui demandent une dernière ligne « FIN ». Sans elle, une dernière ligne de
+   question qui s'arrête au milieu d'un mot vient d'une réponse coupée (limite de longueur de l'IA) : « … pour se nourrir
+   ou s », « … y tr ». Elle est retirée, avec un avertissement, au lieu de devenir des questions au texte tronqué. */
+const UNITES_COURTES_ = /^(?:km|cm|mm|dm|hm|kg|mg|hg|ml|cl|dl|hl|km²|cm²|mm²|m²|m³|cm³|pH|St|Mr|Dr|Mrs|Ms|Ltd|th|nd|rd|st)$/;
+function ligneCoupee_(champ) {
+  const s = String(champ || '').trim().replace(/^exp\s*=\s*/i, '');
+  if (!s || /[.!?…»"”')\]:;]$/.test(s) || /^[A-Z0-9]{1,3}$/.test(s) || /^\w+\s*=/.test(s)) return false;
+  const mots = s.split(/\s+/), mot = mots[mots.length - 1], avant = mots[mots.length - 2] || '';
+  if (mots.length < 3 || /\d/.test(avant) || /\d/.test(mot) || UNITES_COURTES_.test(mot)) return false;
+  return /^[b-df-hj-np-tv-xzç]{1,3}$/i.test(mot);
+}
+function finDeReponse_(texte, avert) {
+  const lignes = String(texte).split(/\r?\n/), fin = l => /^\s*\**\s*FIN\s*\**\s*$/.test(l);
+  if (lignes.some(fin)) return lignes.filter(l => !fin(l)).join('\n');
+  let k = lignes.length - 1;
+  while (k >= 0 && !lignes[k].trim()) k--;
+  if (k < 0 || !/^\s*[TQVSMGOACXNPKLZEDR]\s*\|/i.test(lignes[k])) return texte;
+  const champs = lignes[k].split('|');
+  if (!ligneCoupee_(champs[champs.length - 1])) return texte;
+  avert.push('Dernière ligne retirée : elle semble coupée (réponse de l\'IA incomplète, « ' + lignes[k].trim().slice(-40) + ' »). Si une question manque, relance l\'IA.');
+  lignes.splice(k, 1);
+  return lignes.join('\n');
+}
+
 function lireFormatLignes_(texte) {
   const d = { questions: [], memo: [], icones: {}, schemas: {}, faits: [], gens: [], avert: [] };
   let cat = '', vu = false;
@@ -2323,6 +2347,7 @@ function lireFormatLignes_(texte) {
   // « Q : … », ne devient pas une question)
   const bloc = blocsQuizImport_(texte)[0];
   if (bloc) texte = bloc;
+  texte = finDeReponse_(String(texte), d.avert);   // ligne FIN retirée ; dernière ligne coupée par l'IA retirée
   // un schéma SVG écrit sur plusieurs lignes par l'IA est remis sur une seule
   String(texte).replace(/<svg[\s\S]*?<\/svg>/gi, m => m.replace(/\s*\r?\n\s*/g, ' ')).split(/\r?\n/).forEach(brute => {
     const l = brute.replace(/^\s*(?:[-*•]\s+|\d+[.)]\s+)?/, '').trim();
