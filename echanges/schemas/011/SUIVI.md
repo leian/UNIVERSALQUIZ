@@ -1,6 +1,6 @@
 # SUIVI.md — Lot 011 · 5e
 
-Phase 2 en cours. 44 faits, 12 à faire, 0 raté, 0 retiré. Prochain — 45, traversees-oceaniques, paquet 12 sur 14.
+Phase 2 en cours. 48 faits, 8 à faire, 0 raté, 0 retiré. Prochain — 49, acces-aux-services, paquet 13 sur 14.
 
 [Programme du cycle 4, rentrée 2026](https://eduscol.education.gouv.fr/4362/enseigner-au-cycle-4) · [Mathématiques](https://eduscol.education.gouv.fr/5736/ressources-d-accompagnement-du-programme-de-mathematiques-au-cycle-4) · Catalogue v18, 138 entrées consultées, lot 010 inclus.
 
@@ -52,10 +52,10 @@ Phase 2 en cours. 44 faits, 12 à faire, 0 raté, 0 retiré. Prochain — 45, tr
 |42|cathedrale-gothique|Comment s’élève une cathédrale ?|histoire|["5e"]|chrétienté, gothique, voûte|ogives, arc-boutant, contrefort, vitrail|Suivre les appuis de la voûte|fait|Coupe transversale|
 |43|abbaye-medievale|Une journée à l’abbaye|histoire|["5e"]|monachisme, prière, communauté|abbatiale, cloitre, refectoire, potager|Associer les lieux aux activités|fait|Réfectoire ouvert sur les tables|
 |44|sacre-du-roi|Les insignes du sacre royal|histoire|["5e"]|monarchie, sacre, pouvoir|couronne, sceptre, main-justice, manteau|Distinguer les symboles de l’autorité|fait|Royaume de France, objets isolés|
-|45|traversees-oceaniques|Naviguer au temps des explorations|histoire|["5e"]|exploration, navigation, caravelle|caravelle, boussole, astrolabe|Associer navire et instruments aux traversées|à faire|Rose sans lettres, échelles distinctes|
-|46|perspective-renaissance|La perspective à la Renaissance|histoire|["5e"]|perspective, profondeur, point de fuite|premier-plan, horizon, fuite|Suivre les lignes d’une place italienne|à faire|Horizon ciblé loin du point de fuite|
-|47|imprimerie-reforme|Imprimer et diffuser les idées de la Réforme|histoire|["5e"]|imprimerie, Réforme, diffusion|presse, caracteres, tampons, feuilles|Reconnaître les étapes matérielles de reproduction|à faire|Caractères vus de dos, feuilles retournées|
-|48|croissance-urbaine|Une ville qui grandit|geographie|["5e"]|population, croissance, urbanisation|noyau, extension, terres-agricoles|Comparer deux vues du même lieu|à faire|Donner les effectifs en question|
+|45|traversees-oceaniques|Naviguer au temps des explorations|histoire|["5e"]|exploration, navigation, caravelle|caravelle, boussole, astrolabe|Associer navire et instruments aux traversées|fait|Rose sans lettres, échelles distinctes|
+|46|perspective-renaissance|La perspective à la Renaissance|histoire|["5e"]|perspective, profondeur, point de fuite|premier-plan, horizon, fuite|Suivre les lignes d’une place italienne|fait|Horizon ciblé loin du point de fuite|
+|47|imprimerie-reforme|Imprimer et diffuser les idées de la Réforme|histoire|["5e"]|imprimerie, Réforme, diffusion|presse, caracteres, tampons, feuilles|Reconnaître les étapes matérielles de reproduction|fait|Caractères vus de dos, feuilles retournées|
+|48|croissance-urbaine|Une ville qui grandit|geographie|["5e"]|population, croissance, urbanisation|noyau, extension, terres-agricoles|Comparer deux vues du même lieu|fait|Donner les effectifs en question|
 |49|acces-aux-services|Les équipements du développement|geographie|["5e"]|développement, santé, éducation|ecole, dispensaire, point-eau|Identifier des services de proximité|à faire|Pas de classement de richesse|
 |50|partage-de-leau|Qui utilise l’eau du réservoir ?|geographie|["5e"]|ressource, irrigation, usages|retenue, ferme, usine, habitations|Suivre les différentes destinations de l’eau|à faire|Aucun débit implicite|
 |51|parc-eolien-marin|Transporter l’électricité depuis la mer|geographie|["5e"]|énergie, ressource, réseau|eoliennes, cable, poste, littoral|Suivre le raccordement jusqu’à terre|à faire|Coupe simplifiée|

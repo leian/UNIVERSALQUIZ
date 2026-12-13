@@ -2395,5 +2395,248 @@
         8.66
       ]
     ]
+  },
+  {
+    "id": "traversees-oceaniques",
+    "titre": "Naviguer au temps des explorations",
+    "matiere": "histoire",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "exploration",
+      "navigation",
+      "caravelle"
+    ],
+    "source": "traversees-oceaniques.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "caravelle",
+        "caravelle",
+        "Navire à voiles maniable utilisé par les navigateurs portugais au XVe siècle pour explorer les côtes et traverser les océans.",
+        30.08,
+        76.17,
+        5.47,
+        [
+          [
+            35.16,
+            43.36,
+            7.81
+          ]
+        ]
+      ],
+      [
+        "boussole",
+        "boussole",
+        "Instrument dont l’aiguille aimantée indique la direction du nord magnétique.",
+        73.44,
+        28.52,
+        6.51
+      ],
+      [
+        "astrolabe",
+        "astrolabe nautique",
+        "Instrument qui mesure la hauteur du Soleil ou d’une étoile au-dessus de l’horizon pour aider à déterminer la latitude.",
+        79.69,
+        75.98,
+        7.81
+      ]
+    ]
+  },
+  {
+    "id": "perspective-renaissance",
+    "titre": "La perspective à la Renaissance",
+    "matiere": "histoire",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "perspective",
+      "profondeur",
+      "point de fuite"
+    ],
+    "source": "perspective-renaissance.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "premier-plan",
+        "premier plan",
+        "Partie de la scène qui semble la plus proche de la personne qui regarde le tableau.",
+        50,
+        85.74,
+        7.62
+      ],
+      [
+        "horizon",
+        "ligne d’horizon",
+        "Ligne située à la hauteur des yeux de l’observateur, ici à la limite entre la mer et le ciel.",
+        27.54,
+        56.64,
+        3.91,
+        [
+          [
+            72.46,
+            56.64,
+            3.91
+          ]
+        ]
+      ],
+      [
+        "fuite",
+        "point de fuite",
+        "Endroit où les lignes parallèles du dallage qui partent vers le fond semblent se rejoindre.",
+        50,
+        56.64,
+        2.99
+      ]
+    ]
+  },
+  {
+    "id": "imprimerie-reforme",
+    "titre": "Imprimer et diffuser les idées de la Réforme",
+    "matiere": "histoire",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "imprimerie",
+      "Réforme",
+      "diffusion"
+    ],
+    "source": "imprimerie-reforme.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "presse",
+        "presse à imprimer",
+        "Machine à vis qui applique le papier contre une composition encrée pour en reproduire le texte.",
+        23.31,
+        30.27,
+        5.73
+      ],
+      [
+        "caracteres",
+        "caractères mobiles",
+        "Petites pièces de métal portant chacune un signe en relief, à assembler pour composer un texte.",
+        50.65,
+        72.85,
+        8.2
+      ],
+      [
+        "tampons",
+        "tampons encreurs",
+        "Boules recouvertes de cuir qui servent à répartir l’encre sur les signes en relief.",
+        69.14,
+        34.18,
+        4.95,
+        [
+          [
+            85.42,
+            34.18,
+            4.95
+          ]
+        ]
+      ],
+      [
+        "feuilles",
+        "feuilles de papier",
+        "Supports sur lesquels on reproduit le même texte en plusieurs exemplaires.",
+        83.59,
+        66.02,
+        6.9
+      ]
+    ]
+  },
+  {
+    "id": "croissance-urbaine",
+    "titre": "Une ville qui grandit",
+    "matiere": "geographie",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "population",
+      "croissance",
+      "urbanisation"
+    ],
+    "source": "croissance-urbaine.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "noyau",
+        "noyau ancien",
+        "Partie de la ville déjà présente sur la première vue, autour du clocher.",
+        27.99,
+        34.18,
+        7.29,
+        [
+          [
+            77.99,
+            34.18,
+            7.29
+          ]
+        ]
+      ],
+      [
+        "extension",
+        "extension urbaine",
+        "Nouveau quartier construit sur une partie des champs visibles dans la première vue.",
+        69.53,
+        59.18,
+        4.43,
+        [
+          [
+            80.21,
+            66.02,
+            3.65
+          ]
+        ]
+      ],
+      [
+        "terres-agricoles",
+        "terres agricoles",
+        "Parcelles cultivées autour des habitations, dont certaines disparaissent quand la ville s’agrandit.",
+        15.63,
+        64.26,
+        4.43,
+        [
+          [
+            38.15,
+            82.23,
+            4.04
+          ],
+          [
+            88.02,
+            84.38,
+            4.3
+          ]
+        ]
+      ]
+    ]
   }
 ]
