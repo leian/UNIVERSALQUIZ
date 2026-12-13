@@ -1,5 +1,7 @@
 # SoccaQuiz (ex-Universal Quiz) — notes pour Claude
 
+**Organisation commune des agents : [AGENTS.md](AGENTS.md).** Les conventions et protocoles spécifiques de ce document restent applicables.
+
 Ce dépôt (leian/UNIVERSALQUIZ, nom gardé pour ne pas changer l'adresse GitHub Pages pendant la validation Google) contient le **code** de SoccaQuiz, dans sa version Google Apps Script. Les quiz eux-mêmes ne sont pas ici : chaque famille les dépose dans son propre dossier Google Drive (voir `README.md`).
 
 **État, décisions et tâches en attente : `CONTEXTE_PROJET.md`** (à lire en premier, à tenir à jour).

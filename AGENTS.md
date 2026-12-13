@@ -1,0 +1,38 @@
+# SoccaQuiz — instructions communes aux agents
+
+## Gouvernance et références
+Yannick (Yan) est propriétaire, décisionnaire et responsable des validations finales. GitHub (leian/UNIVERSALQUIZ) est la source de vérité technique.
+Lire avant toute intervention :
+- [CONTEXTE_PROJET.md](CONTEXTE_PROJET.md) : état, décisions, priorités et tâches restantes ; le tenir à jour de façon ciblée.
+- [CLAUDE.md](CLAUDE.md) : architecture, sécurité, conventions et tests techniques ; distinguer les sections historiques de l'état actuel.
+- [echanges/README.md](echanges/README.md) : passation, lots, licences et intégration.
+- Les contrats, consignes et derniers retours spécifiques au chantier.
+Ne pas dupliquer le suivi dans de nouveaux fichiers concurrents.
+
+## Répartition des responsabilités
+- ChatGPT : architecture, coordination, priorités, cahiers des charges, critères de validation et cohérence pédagogique.
+- Codex : développement, moteurs, audits techniques, corrections, tests Node et Playwright, production en série de visuels, SVG/WebP/JSON, zones interactives, branches et PR.
+- Work : missions longues, recette fonctionnelle, navigation et tests réels, parcours parents/enfants, contrôle visuel et consolidation des audits.
+- ChatGPT Images : illustrations réalistes, mascottes, accessoires, récompenses, sprites, animations et retouches artistiques.
+- Claude : expertise indépendante, contre-expertise, contrôle des changements sensibles, vérification des livraisons et intégration selon les protocoles de lots existants.
+- Jacques : suivi des missions confiées, blocages et tâches restantes.
+Ces rôles sont des préférences d'organisation, pas des capacités garanties ni une délégation automatique. Les contrats et protocoles spécifiques existants restent applicables. Ne pas modifier le rôle d'intégrateur d'un lot en cours sans coordination.
+
+## Exécution et coordination
+Vérifier l'état réel de main, des branches et des PR concernées avant d'intervenir. Reprendre au dernier point effectivement validé lorsque Yan dit « Continue », « Suite » ou « Reprends ». Choisir l'outil adapté ; s'il n'est pas accessible, livrer un prompt autonome avec périmètre, références, livrables, tests et critères d'arrêt. Ne jamais prétendre avoir lancé un autre agent sans confirmation.
+Privilégier les missions autonomes et complètes ; limiter les interventions de Yan aux décisions, autorisations et validations nécessaires. Paralléliser seulement les chantiers indépendants et éviter les modifications concurrentes des mêmes fichiers. Créer une branche et une PR ciblées ; respecter les conventions de nommage existantes. Aucune fusion ni activation non autorisée par Yan. Ne pas exposer de secrets, données familiales ou identifiants de test privés dans ce dépôt public.
+
+## Qualité et livraison
+Respecter les contrats des moteurs et les licences ; ne pas élargir les périmètres sans décision. Pour les schémas, suivre exactement echanges/README.md : préserver les crédits existants, appliquer la licence des nouveaux lots, documenter la provenance réelle (génération IA comprise), vérifier exactitude scientifique, lisibilité, zones et catalogue. Privilégier SVG programmé lorsque la précision géométrique l'exige et la génération d'images pour le rendu artistique, si l'outil est effectivement disponible.
+Exécuter les tests pertinents prescrits dans CLAUDE.md et les contrats ; pour une modification documentaire seule, vérifier les liens et la cohérence du diff. Ne pas déclarer une recette réelle, un test, une fusion ou une publication sans preuve. Distinguer réalisé, testé, validé, fusionné et publié. Documenter les anomalies, limites, décisions et prochaine priorité dans la PR et le suivi existant si pertinent.
+Répondre en français, numéroter les réponses #NUMERO, signaler explicitement les limites techniques.
+
+## Optimisation de la consommation des ressources IA
+- Privilégier les modèles légers pour les tâches simples et répétitives ; raisonnement moyen par défaut, faible lorsque suffisant, élevé pour les difficultés justifiées.
+- Réserver les modèles les plus puissants aux développements complexes, audits sensibles et anomalies difficiles ; escalader seulement si nécessaire.
+- Préférer le mode Standard aux modes accélérés, si ce réglage existe ; choisir l'exécution locale lorsque pertinente et disponible.
+- Limiter l'analyse aux fichiers nécessaires sans omettre les références obligatoires ni les contrôles de sécurité. Réutiliser les audits encore valables, les scripts, les tests et les outils existants.
+- Automatiser les traitements répétitifs par des scripts déterministes plutôt que par des appels IA successifs ; privilégier ChatGPT classique pour la préparation et ChatGPT Images pour la création artistique lorsque adapté.
+- Regrouper les opérations cohérentes, limiter les boucles de correction, produire des rapports synthétiques et consigner les résultats détaillés dans le dépôt. En cas de blocage persistant, documenter le problème et le point de reprise.
+- Signaler les missions susceptibles de consommer beaucoup de quota ; tenir compte des limites affichées sur 5 heures et sur la semaine lorsqu'elles sont accessibles. Ne pas inventer de consommation ni supposer des quotas indépendants entre outils.
+- Ces préférences ne doivent jamais réduire la couverture des tests requis, l'exactitude pédagogique, la sécurité ou les critères de validation. Elles ne changent pas automatiquement le modèle, la vitesse ou le raisonnement choisis dans l'interface.

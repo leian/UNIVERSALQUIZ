@@ -1,5 +1,7 @@
 # Échanges ChatGPT ↔ Claude (SQLQ, SQKE, SQGE, schémas)
 
+**Organisation commune des agents : [AGENTS.md](../AGENTS.md).** Les conventions et protocoles spécifiques de ce document restent applicables.
+
 Dossier de dépôt des lots, **validé par Yan par pull request**. Rien ici n'est lu par l'application ni publié pour les familles (hors `docs/` et hors des chemins qui republient le relais).
 
 ## Qui dépose quoi
