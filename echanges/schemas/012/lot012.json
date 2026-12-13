@@ -3489,5 +3489,301 @@
         5.47
       ]
     ]
+  },
+  {
+    "id": "canal-panama",
+    "titre": "Franchir un isthme par un canal",
+    "matiere": "geographie",
+    "classes": [
+      "4e"
+    ],
+    "mots": [
+      "mondialisation",
+      "canal",
+      "écluse"
+    ],
+    "source": "canal-panama.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "entree-pacifique",
+        "entrée côté Pacifique",
+        "Début du trajet à gauche, au niveau de la mer, avant la montée vers le lac Gatún.",
+        6.38,
+        60.74,
+        4.17
+      ],
+      [
+        "ecluses",
+        "écluses",
+        "Bassins munis de portes où le niveau de l’eau varie pour faire monter ou descendre les navires.",
+        16.28,
+        54.49,
+        3.13,
+        [
+          [
+            25.65,
+            46.29,
+            2.99
+          ],
+          [
+            34.11,
+            41.02,
+            2.73
+          ],
+          [
+            68.1,
+            41.02,
+            2.73
+          ],
+          [
+            76.95,
+            46.68,
+            2.99
+          ],
+          [
+            85.55,
+            54.3,
+            3.13
+          ]
+        ]
+      ],
+      [
+        "lac",
+        "lac Gatún",
+        "Grande étendue d’eau artificielle que les navires traversent en altitude entre les deux séries de bassins.",
+        51.17,
+        39.45,
+        6.25
+      ],
+      [
+        "sortie-atlantique",
+        "sortie côté Atlantique",
+        "Fin du trajet à droite, où les navires rejoignent la mer des Caraïbes.",
+        94.53,
+        60.94,
+        4.17
+      ]
+    ]
+  },
+  {
+    "id": "hinterland-portuaire",
+    "titre": "Du terminal à l’intérieur des terres",
+    "matiere": "geographie",
+    "classes": [
+      "4e"
+    ],
+    "mots": [
+      "port",
+      "arrière-pays",
+      "intermodalité"
+    ],
+    "source": "hinterland-portuaire.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "train",
+        "train",
+        "Ensemble de wagons tirés par une locomotive pour acheminer des conteneurs sur les rails.",
+        14.19,
+        54.1,
+        7.68,
+        [
+          [
+            29.95,
+            48.05,
+            3.91
+          ]
+        ]
+      ],
+      [
+        "barge",
+        "barge",
+        "Bateau à fond plat qui transporte des marchandises sur un fleuve ou un canal.",
+        85.94,
+        45.12,
+        4.95
+      ],
+      [
+        "camion",
+        "camion",
+        "Véhicule routier qui livre ici un conteneur sur une remorque.",
+        58.33,
+        69.73,
+        8.33,
+        [
+          [
+            46.61,
+            59.38,
+            4.3
+          ]
+        ]
+      ],
+      [
+        "plateforme",
+        "plateforme logistique",
+        "Espace où les marchandises sont regroupées, stockées et réparties entre plusieurs modes de transport.",
+        29.69,
+        30.66,
+        6.38,
+        [
+          [
+            10.03,
+            33.79,
+            3.78
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "chaine-mondiale-textile",
+    "titre": "Le voyage mondial d’un vêtement",
+    "matiere": "geographie",
+    "classes": [
+      "4e"
+    ],
+    "mots": [
+      "production",
+      "flux",
+      "mondialisation"
+    ],
+    "source": "chaine-mondiale-textile.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "coton",
+        "coton",
+        "Fibre végétale blanche que l’on transforme en fil pour fabriquer du tissu.",
+        15.89,
+        31.05,
+        7.94,
+        [
+          [
+            30.21,
+            12.11,
+            5.21
+          ]
+        ]
+      ],
+      [
+        "confection",
+        "confection",
+        "Étape où les pièces de tissu sont assemblées et cousues pour former un vêtement.",
+        60.55,
+        30.47,
+        7.55,
+        [
+          [
+            77.73,
+            20.7,
+            8.46
+          ],
+          [
+            73.7,
+            42.58,
+            4.04
+          ]
+        ]
+      ],
+      [
+        "transport",
+        "transport maritime",
+        "Acheminement des vêtements entre les pays dans des conteneurs chargés sur un navire.",
+        25.65,
+        75.78,
+        8.46
+      ],
+      [
+        "magasin",
+        "magasin",
+        "Lieu où les vêtements sont présentés et vendus aux clients.",
+        73.05,
+        78.71,
+        8.72
+      ]
+    ]
+  },
+  {
+    "id": "reseau-numerique-mondial",
+    "titre": "Comment les données traversent-elles les océans ?",
+    "matiere": "geographie",
+    "classes": [
+      "4e"
+    ],
+    "mots": [
+      "réseau",
+      "mondialisation",
+      "télécommunications"
+    ],
+    "source": "reseau-numerique-mondial.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "centre-donnees",
+        "centre de données",
+        "Bâtiment abritant des serveurs qui stockent et traitent des informations numériques.",
+        10.68,
+        23.05,
+        8.2
+      ],
+      [
+        "station-cotiere",
+        "station côtière",
+        "Installation du littoral qui relie le réseau terrestre au câble océanique.",
+        33.07,
+        28.91,
+        4.43
+      ],
+      [
+        "fibre-sous-marine",
+        "fibre optique sous-marine",
+        "Fil de verre protégé par un câble posé au fond de la mer, qui transmet les informations par impulsions lumineuses.",
+        38.67,
+        56.84,
+        3.39,
+        [
+          [
+            58.07,
+            87.11,
+            3.39
+          ],
+          [
+            82.55,
+            86.91,
+            3.39
+          ],
+          [
+            43.88,
+            79.69,
+            2.99
+          ]
+        ]
+      ]
+    ]
   }
 ]

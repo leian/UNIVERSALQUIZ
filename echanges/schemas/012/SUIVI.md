@@ -1,6 +1,6 @@
 # SUIVI.md — Lot 012 · 4e
 
-Phase 2 en cours. 56 faits, 4 à faire, 0 raté, 0 retiré. Prochain — 57, canal-panama, paquet 15 sur 15.
+Phase 2 terminée. 60 faits, 0 à faire, 0 raté, 0 retiré. Paquet 15 sur 15. Prochaine étape — validation des images par Yan avant la phase 3.
 
 [Programmes du cycle 4, rentrée 2026](https://eduscol.education.gouv.fr/4362/enseigner-au-cycle-4) · [Catalogue v19](../../../docs/illustrations/index.json) de 194 schémas · [Format](../../../outils/visuels/lot-reprise-illustrations.json) · [Règles de dépôt](../../README.md)
 
@@ -64,10 +64,10 @@ Phase 2 en cours. 56 faits, 4 à faire, 0 raté, 0 retiré. Prochain — 57, can
 |54|reconversion-urbaine|Une friche devient un quartier habité|geographie|["4e"]|urbanisation, reconversion, friche|halle-desaffectee, parc, logements|Comparer un ancien site industriel avant et après|fait|Même point de vue|
 |55|migration-frontiere|Une migration entre deux pays|geographie|["4e"]|migration, frontière, transit|depart, passage-frontalier, etape, destination|Reconstituer un itinéraire transnational|fait|Carte fictive. Préciser le motif, la durée et l’aller-retour du carrefour au village étape.|
 |56|tourisme-international|Un séjour touristique à l’étranger|geographie|["4e"]|mobilité, tourisme, transport|aeroport, hotel, site-visite|Repérer les étapes d’un déplacement temporaire|fait|Deux pays précisés en question|
-|57|canal-panama|Franchir un isthme par un canal|geographie|["4e"]|mondialisation, canal, écluse|entree-pacifique, ecluses, lac, sortie-atlantique|Suivre le passage entre les océans|à faire|Profil simplifié orienté du Pacifique vers les Caraïbes|
-|58|hinterland-portuaire|Du terminal à l’intérieur des terres|geographie|["4e"]|port, arrière-pays, intermodalité|train, barge, camion, plateforme|Comparer les modes de redistribution des conteneurs|à faire|Vue terrestre du réseau logistique|
-|59|chaine-mondiale-textile|Le voyage mondial d’un vêtement|geographie|["4e"]|production, flux, mondialisation|coton, confection, transport, magasin|Relier les étapes dispersées de fabrication et de vente|à faire|Itinéraire illustratif, lieux en question|
-|60|reseau-numerique-mondial|Comment les données traversent-elles les océans ?|geographie|["4e"]|réseau, mondialisation, télécommunications|centre-donnees, station-cotiere, fibre-sous-marine|Suivre une liaison numérique entre continents|à faire|Coupe schématique, équipements agrandis|
+|57|canal-panama|Franchir un isthme par un canal|geographie|["4e"]|mondialisation, canal, écluse|entree-pacifique, ecluses, lac, sortie-atlantique|Suivre le passage entre les océans|fait|Profil simplifié orienté du Pacifique vers les Caraïbes|
+|58|hinterland-portuaire|Du terminal à l’intérieur des terres|geographie|["4e"]|port, arrière-pays, intermodalité|train, barge, camion, plateforme|Comparer les modes de redistribution des conteneurs|fait|Vue terrestre du réseau logistique|
+|59|chaine-mondiale-textile|Le voyage mondial d’un vêtement|geographie|["4e"]|production, flux, mondialisation|coton, confection, transport, magasin|Relier les étapes dispersées de fabrication et de vente|fait|Itinéraire illustratif, lieux en question|
+|60|reseau-numerique-mondial|Comment les données traversent-elles les océans ?|geographie|["4e"]|réseau, mondialisation, télécommunications|centre-donnees, station-cotiere, fibre-sous-marine|Suivre une liaison numérique entre continents|fait|Coupe schématique, équipements agrandis|
 
 **Écartés** — Les calculs de vitesse ou de fréquence sans échelle, les équations chimiques écrites, les lois algébriques seules, les dates, les doctrines politiques et les motivations migratoires exigent du texte ou des données absentes de l’image.
 
