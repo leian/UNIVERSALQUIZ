@@ -2466,5 +2466,231 @@
         ]
       ]
     ]
+  },
+  {
+    "id": "comptoir-commercial",
+    "titre": "Un comptoir européen en Asie au XVIIIe siècle",
+    "matiere": "histoire",
+    "classes": [
+      "4e"
+    ],
+    "mots": [
+      "expansion",
+      "comptoir",
+      "commerce"
+    ],
+    "source": "comptoir-commercial.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "fort",
+        "fort",
+        "Ensemble de bâtiments entouré de remparts qui protège le comptoir et abrite son administration.",
+        26.2,
+        30.18,
+        5.4
+      ],
+      [
+        "entrepots",
+        "entrepôts",
+        "Grands bâtiments proches du rivage où sont stockées les marchandises avant leur expédition.",
+        11.4,
+        60.36,
+        6.2,
+        [
+          [
+            27,
+            55.36,
+            3.8
+          ]
+        ]
+      ],
+      [
+        "barques",
+        "barques",
+        "Petites embarcations qui transportent les ballots entre la plage et le grand voilier.",
+        58.4,
+        71.61,
+        2.8,
+        [
+          [
+            70.3,
+            60.36,
+            2.5
+          ]
+        ]
+      ],
+      [
+        "navire",
+        "navire marchand",
+        "Grand voilier qui reste au large et transporte des cargaisons sur de longues distances.",
+        89.3,
+        37.86,
+        5.9
+      ]
+    ]
+  },
+  {
+    "id": "traite-atlantique",
+    "titre": "Les routes de la traite atlantique",
+    "matiere": "histoire",
+    "classes": [
+      "4e"
+    ],
+    "mots": [
+      "traite",
+      "déportation",
+      "esclavage"
+    ],
+    "source": "traite-atlantique.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "europe-afrique",
+        "trajet de l’Europe vers l’Afrique",
+        "Des négociants européens envoient des marchandises sur la côte africaine pour y acheter des personnes captives.",
+        77.7,
+        30.76,
+        3.2
+      ],
+      [
+        "passage-atlantique",
+        "traversée forcée de l’Atlantique",
+        "Des hommes, des femmes et des enfants capturés en Afrique sont déportés vers les Amériques et réduits en esclavage.",
+        59.8,
+        77.12,
+        4
+      ],
+      [
+        "retour-europe",
+        "retour vers l’Europe",
+        "Les bateaux repartent des Antilles avec des produits issus du travail forcé, comme le sucre.",
+        66.6,
+        20.91,
+        3.9
+      ]
+    ]
+  },
+  {
+    "id": "plantation-sucriere",
+    "titre": "Produire du sucre dans les Antilles esclavagistes",
+    "matiere": "histoire",
+    "classes": [
+      "4e"
+    ],
+    "mots": [
+      "plantation",
+      "esclavage",
+      "sucre"
+    ],
+    "source": "plantation-sucriere.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "cannes",
+        "champ de canne à sucre",
+        "Parcelle où des personnes réduites en esclavage cultivent et coupent les tiges sucrées.",
+        16.5,
+        63.75,
+        5.6
+      ],
+      [
+        "moulin",
+        "moulin",
+        "Installation qui utilise ici le vent pour actionner les rouleaux qui écrasent les tiges et en extraient le jus.",
+        20.8,
+        33.93,
+        4.6
+      ],
+      [
+        "sucrerie",
+        "sucrerie",
+        "Bâtiment où des travailleurs réduits en esclavage chauffent le jus dans des chaudières pour le concentrer.",
+        65.9,
+        43.57,
+        5.6
+      ],
+      [
+        "logements",
+        "logements",
+        "Cases où vivent les personnes réduites en esclavage sur la plantation.",
+        81.3,
+        68.93,
+        4.5,
+        [
+          [
+            92.5,
+            73.75,
+            4.4
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "etats-generaux",
+    "titre": "Les trois ordres réunis en 1789",
+    "matiere": "histoire",
+    "classes": [
+      "4e"
+    ],
+    "mots": [
+      "Révolution",
+      "clergé",
+      "noblesse",
+      "tiers état"
+    ],
+    "source": "etats-generaux.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "clerge",
+        "clergé",
+        "Ordre représenté ici par un évêque en habit violet, portant une croix sur la poitrine.",
+        17.2,
+        37.32,
+        7.1
+      ],
+      [
+        "noblesse",
+        "noblesse",
+        "Ordre dont le député porte ici un vêtement orné de broderies dorées et un chapeau à plumes.",
+        50,
+        40.54,
+        7.5
+      ],
+      [
+        "tiers-etat",
+        "tiers état",
+        "Ordre représenté ici par un député en habit noir sobre, avec une cravate blanche et un chapeau sans plumes.",
+        82.7,
+        39.46,
+        7.2
+      ]
+    ]
   }
 ]

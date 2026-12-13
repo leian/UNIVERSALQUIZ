@@ -1,6 +1,6 @@
 # SUIVI.md — Lot 012 · 4e
 
-Phase 2 en cours. 40 faits, 20 à faire, 0 raté, 0 retiré. Prochain — 41, comptoir-commercial, paquet 11 sur 15.
+Phase 2 en cours. 44 faits, 16 à faire, 0 raté, 0 retiré. Prochain — 45, symboles-revolution, paquet 12 sur 15.
 
 [Programmes du cycle 4, rentrée 2026](https://eduscol.education.gouv.fr/4362/enseigner-au-cycle-4) · [Catalogue v19](../../../docs/illustrations/index.json) de 194 schémas · [Format](../../../outils/visuels/lot-reprise-illustrations.json) · [Règles de dépôt](../../README.md)
 
@@ -48,10 +48,10 @@ Phase 2 en cours. 40 faits, 20 à faire, 0 raté, 0 retiré. Prochain — 41, co
 |38|mediane-impair|La valeur du milieu|maths|["4e"]|médiane, série, ordre|minimum, mediane, maximum|Repérer le rang central de sept tiges ordonnées|fait|Valeurs distinctes|
 |39|deux-lancers-piece|Deux lancers de pièce|maths|["4e"]|probabilité, issue, équiprobabilité|deux-faces, deux-piles, face-pile, pile-face|Distinguer les quatre suites possibles et l’ordre des résultats|fait|Préciser dans la question que face = soleil, pile = lune. Lecture de gauche à droite, pièce équilibrée, lancers indépendants.|
 |40|salon-lumieres|Où circulent les idées des Lumières ?|histoire|["4e"]|Lumières, salon, diffusion|lecteur, auditoire, ouvrage, instruments|Relier lecture collective et démonstration scientifique|fait|Scène reconstituée, personnages fictifs|
-|41|comptoir-commercial|Un comptoir européen en Asie au XVIIIe siècle|histoire|["4e"]|expansion, comptoir, commerce|fort, entrepots, barques, navire|Comprendre le transfert des cargaisons entre rade et rive|à faire|Vue inspirée de Pondichéry, sans revendication de plan exact|
-|42|traite-atlantique|Les routes de la traite atlantique|histoire|["4e"]|traite, déportation, esclavage|europe-afrique, passage-atlantique, retour-europe|Distinguer les trajets et la traversée forcée|à faire|Un circuit parmi plusieurs, carte orientée au nord|
-|43|plantation-sucriere|Produire du sucre dans les Antilles esclavagistes|histoire|["4e"]|plantation, esclavage, sucre|cannes, moulin, sucrerie, logements|Relier lieux de travail forcé et habitat des personnes réduites en esclavage|à faire|Contexte explicite dans les questions|
-|44|etats-generaux|Les trois ordres réunis en 1789|histoire|["4e"]|Révolution, clergé, noblesse, tiers état|clerge, noblesse, tiers-etat|Lire les costumes de cérémonie des députés|à faire|Exemples masculins de mai 1789|
+|41|comptoir-commercial|Un comptoir européen en Asie au XVIIIe siècle|histoire|["4e"]|expansion, comptoir, commerce|fort, entrepots, barques, navire|Comprendre le transfert des cargaisons entre rade et rive|fait|Vue inspirée de Pondichéry, sans revendication de plan exact|
+|42|traite-atlantique|Les routes de la traite atlantique|histoire|["4e"]|traite, déportation, esclavage|europe-afrique, passage-atlantique, retour-europe|Distinguer les trajets et la traversée forcée|fait|Carte schématique orientée au nord. Exemple France, Afrique de l’Ouest, Antilles. Les routes ont varié.|
+|43|plantation-sucriere|Produire du sucre dans les Antilles esclavagistes|histoire|["4e"]|plantation, esclavage, sucre|cannes, moulin, sucrerie, logements|Relier lieux de travail forcé et habitat des personnes réduites en esclavage|fait|Contexte explicite dans les questions|
+|44|etats-generaux|Les trois ordres réunis en 1789|histoire|["4e"]|Révolution, clergé, noblesse, tiers état|clerge, noblesse, tiers-etat|Lire les costumes de cérémonie des députés|fait|Exemples masculins de mai 1789|
 |45|symboles-revolution|Reconnaître les symboles révolutionnaires|histoire|["4e"]|Révolution, liberté, citoyenneté|cocarde, bonnet-phrygien, arbre-liberte|Identifier les attributs des fêtes civiques|à faire|Objets isolés, sans inscription|
 |46|lycee-imperial|Un lycée sous le Premier Empire|histoire|["4e"]|Empire, lycée, enseignement|uniforme, pensionnat, salle-etude|Repérer l’organisation de la vie des internes|à faire|Contexte impérial donné en question|
 |47|filature-industrielle|Dans une filature du XIXe siècle|histoire|["4e"]|industrialisation, usine, mécanisation|machine-vapeur, courroies, metiers, ouvriers|Suivre la force motrice jusqu’aux machines|à faire|Coupe d’un atelier textile|
