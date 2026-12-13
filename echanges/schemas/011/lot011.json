@@ -1955,5 +1955,225 @@
         6.1
       ]
     ]
+  },
+  {
+    "id": "byzance-constantinople",
+    "titre": "Constantinople entre deux mers",
+    "matiere": "histoire",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "Byzance",
+      "Bosphore",
+      "commerce"
+    ],
+    "source": "byzance-constantinople.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "bosphore",
+        "Bosphore",
+        "Détroit entre l’Europe et l’Asie qui relie la mer Noire à la mer de Marmara.",
+        86.07,
+        25.39,
+        4.95
+      ],
+      [
+        "corne-or",
+        "Corne d’Or",
+        "Bras de mer qui borde le nord de la ville et offre un abri aux navires.",
+        51.17,
+        25,
+        2.6
+      ],
+      [
+        "murailles",
+        "murailles terrestres",
+        "Lignes de fortifications qui barrent l’accès à la ville par la terre, à l’ouest.",
+        20.7,
+        59.18,
+        2.6
+      ],
+      [
+        "sainte-sophie",
+        "Sainte-Sophie",
+        "Grande église à coupole reconstruite au VIᵉ siècle sous l’empereur Justinien.",
+        74.22,
+        40.23,
+        6.12
+      ]
+    ]
+  },
+  {
+    "id": "mosquee-medievale",
+    "titre": "Une grande mosquée médiévale",
+    "matiere": "histoire",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "islam",
+      "prière",
+      "architecture"
+    ],
+    "source": "mosquee-medievale.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "minaret",
+        "minaret",
+        "Tour depuis laquelle le muezzin lance traditionnellement l’appel à la prière.",
+        8.98,
+        37.3,
+        4.56
+      ],
+      [
+        "cour",
+        "cour",
+        "Espace à ciel ouvert bordé de galeries où les fidèles peuvent se rassembler.",
+        33.07,
+        58.98,
+        6.51
+      ],
+      [
+        "salle",
+        "salle de prière",
+        "Espace couvert où les fidèles se réunissent, représenté ici sans son toit pour montrer les rangées de colonnes.",
+        77.86,
+        62.3,
+        6.51
+      ],
+      [
+        "mihrab",
+        "mihrab",
+        "Niche dans le mur qui indique aux fidèles la direction de La Mecque.",
+        71.35,
+        41.99,
+        3.52
+      ]
+    ]
+  },
+  {
+    "id": "chateau-medieval",
+    "titre": "Les défenses du château fort",
+    "matiere": "histoire",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "féodalité",
+      "fortification",
+      "seigneur"
+    ],
+    "source": "chateau-medieval.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "donjon",
+        "donjon",
+        "Tour principale du château, qui peut servir de résidence au seigneur et de refuge.",
+        54.43,
+        22.27,
+        7.94
+      ],
+      [
+        "enceinte",
+        "enceinte",
+        "Ensemble de murs et de tours qui entoure la cour et les bâtiments du château.",
+        29.43,
+        58.79,
+        4.82
+      ],
+      [
+        "fosse",
+        "fossé",
+        "Creux aménagé autour du château pour en gêner l’accès, ici rempli d’eau.",
+        22.53,
+        75.78,
+        5.21
+      ],
+      [
+        "pont-levis",
+        "pont-levis",
+        "Passage mobile que l’on peut relever pour couper l’accès à la porte du château.",
+        74.22,
+        78.52,
+        2.86
+      ]
+    ]
+  },
+  {
+    "id": "seigneurie-rurale",
+    "titre": "Le travail dans la seigneurie",
+    "matiere": "histoire",
+    "classes": [
+      "5e"
+    ],
+    "mots": [
+      "seigneurie",
+      "paysans",
+      "redevances"
+    ],
+    "source": "seigneurie-rurale.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "moulin",
+        "moulin à eau",
+        "Bâtiment où le courant entraîne une roue qui actionne les meules pour moudre le grain.",
+        32.81,
+        31.84,
+        6.64
+      ],
+      [
+        "four",
+        "four à pain",
+        "Construction chauffée au bois dans laquelle on cuit la pâte.",
+        78.65,
+        23.83,
+        8.59
+      ],
+      [
+        "labours",
+        "labours",
+        "Sillons formés en retournant la terre avec une charrue pour préparer les semis.",
+        28.91,
+        88.48,
+        5.73
+      ],
+      [
+        "vignes",
+        "vignes",
+        "Rangées de ceps cultivés pour produire du raisin.",
+        77.86,
+        74.8,
+        7.94
+      ]
+    ]
   }
 ]

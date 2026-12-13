@@ -1,6 +1,6 @@
 # SUIVI.md — Lot 011 · 5e
 
-Phase 2 en cours. 36 faits, 20 à faire, 0 raté, 0 retiré. Prochain — 37, byzance-constantinople, paquet 10 sur 14.
+Phase 2 en cours. 40 faits, 16 à faire, 0 raté, 0 retiré. Prochain — 41, ville-marchande, paquet 11 sur 14.
 
 [Programme du cycle 4, rentrée 2026](https://eduscol.education.gouv.fr/4362/enseigner-au-cycle-4) · [Mathématiques](https://eduscol.education.gouv.fr/5736/ressources-d-accompagnement-du-programme-de-mathematiques-au-cycle-4) · Catalogue v18, 138 entrées consultées, lot 010 inclus.
 
@@ -44,10 +44,10 @@ Phase 2 en cours. 36 faits, 20 à faire, 0 raté, 0 retiré. Prochain — 37, by
 |34|volume-par-couches|Compter des cubes par couches|maths|["5e"]|volume, unité, couche|couche-basse, couche-mediane, couche-haute|Décomposer un assemblage en étages|fait|Vue éclatée, cubes identiques|
 |35|secteurs-statistiques|Lire une répartition circulaire|maths|["5e"]|effectif, fréquence, secteur|majoritaire, intermediaire, minoritaire|Comparer trois parts d’un même total|fait|Angles de 210°, 100° et 50°|
 |36|roue-aleatoire|Des chances inégales sur une roue|maths|["5e"]|probabilité, issue, événement|rouge, bleu, jaune|Regrouper des secteurs de même motif|fait|Huit secteurs égaux répartis 4, 3 et 1|
-|37|byzance-constantinople|Constantinople entre deux mers|histoire|["5e"]|Byzance, Bosphore, commerce|bosphore, corne-or, murailles, sainte-sophie|Relier site défensif et routes maritimes|à faire|Avant 1453, sans minarets|
-|38|mosquee-medievale|Une grande mosquée médiévale|histoire|["5e"]|islam, prière, architecture|minaret, cour, salle, mihrab|Situer les espaces autour de la cour|à faire|Plan hypostyle en coupe|
-|39|chateau-medieval|Les défenses du château fort|histoire|["5e"]|féodalité, fortification, seigneur|donjon, enceinte, fosse, pont-levis|Lire les obstacles successifs|à faire|Exemple de la fin du Moyen Âge|
-|40|seigneurie-rurale|Le travail dans la seigneurie|histoire|["5e"]|seigneurie, paysans, redevances|moulin, four, labours, vignes|Relier activités agricoles et équipements collectifs|à faire|Droits précisés dans la question|
+|37|byzance-constantinople|Constantinople entre deux mers|histoire|["5e"]|Byzance, Bosphore, commerce|bosphore, corne-or, murailles, sainte-sophie|Relier site défensif et routes maritimes|fait|Vue schématique avant 1453, sans minarets, échelle non uniforme|
+|38|mosquee-medievale|Une grande mosquée médiévale|histoire|["5e"]|islam, prière, architecture|minaret, cour, salle, mihrab|Situer les espaces autour de la cour|fait|Plan hypostyle en coupe|
+|39|chateau-medieval|Les défenses du château fort|histoire|["5e"]|féodalité, fortification, seigneur|donjon, enceinte, fosse, pont-levis|Lire les obstacles successifs|fait|Exemple de la fin du Moyen Âge|
+|40|seigneurie-rurale|Le travail dans la seigneurie|histoire|["5e"]|seigneurie, paysans, redevances|moulin, four, labours, vignes|Relier activités agricoles et équipements collectifs|fait|Droits précisés dans la question|
 |41|ville-marchande|La ville des marchands|histoire|["5e"]|bourg, artisanat, commerce|halle, echoppe, beffroi, porte|Identifier les lieux de la vie urbaine|à faire|Ville du nord de l’Europe|
 |42|cathedrale-gothique|Comment s’élève une cathédrale ?|histoire|["5e"]|chrétienté, gothique, voûte|ogives, arc-boutant, contrefort, vitrail|Suivre les appuis de la voûte|à faire|Coupe transversale|
 |43|abbaye-medievale|Une journée à l’abbaye|histoire|["5e"]|monachisme, prière, communauté|abbatiale, cloitre, refectoire, potager|Associer les lieux aux activités|à faire|Réfectoire ouvert sur les tables|
