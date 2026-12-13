@@ -268,5 +268,241 @@
         ]
       ]
     ]
+  },
+  {
+    "id": "univers-emboite",
+    "titre": "De la Terre à la Voie lactée",
+    "matiere": "sciences",
+    "classes": [
+      "3e"
+    ],
+    "mots": [
+      "Univers",
+      "étoile",
+      "galaxie"
+    ],
+    "source": "univers-emboite.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "terre",
+        "Terre",
+        "Planète rocheuse où nous vivons, représentée ici avec ses océans et ses continents.",
+        14.4,
+        50,
+        8.9
+      ],
+      [
+        "systeme-planetaire",
+        "Système solaire",
+        "Ensemble formé par le Soleil et les objets qui gravitent autour de lui, dont huit planètes.",
+        45.3,
+        50,
+        9
+      ],
+      [
+        "galaxie",
+        "Voie lactée",
+        "Galaxie spirale qui contient le Soleil et des milliards d’autres étoiles.",
+        81.1,
+        50,
+        8.8
+      ]
+    ]
+  },
+  {
+    "id": "poids-lune",
+    "titre": "Le même objet sur Terre et sur la Lune",
+    "matiere": "sciences",
+    "classes": [
+      "3e"
+    ],
+    "mots": [
+      "masse",
+      "poids",
+      "gravité"
+    ],
+    "source": "poids-lune.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "objet",
+        "objet suspendu",
+        "Bloc rouge dont la masse reste la même quel que soit le lieu de la mesure.",
+        25.6,
+        79.67,
+        4.4,
+        [
+          [
+            73.6,
+            60.67,
+            4.4
+          ]
+        ]
+      ],
+      [
+        "dynamometre-terre",
+        "dynamomètre sur Terre",
+        "Appareil dont le ressort s’allonge le plus car la pesanteur y est plus forte.",
+        26,
+        37.33,
+        5.3,
+        [
+          [
+            26,
+            58,
+            3.4
+          ]
+        ]
+      ],
+      [
+        "dynamometre-lune",
+        "dynamomètre sur la Lune",
+        "Appareil dont le ressort s’allonge environ six fois moins pour le même bloc.",
+        74,
+        25.5,
+        5.1,
+        [
+          [
+            74,
+            40.33,
+            3.1
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "energie-skateur",
+    "titre": "Énergie sur une rampe en U",
+    "matiere": "sciences",
+    "classes": [
+      "3e"
+    ],
+    "mots": [
+      "énergie",
+      "altitude",
+      "vitesse"
+    ],
+    "source": "energie-skateur.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "sommet",
+        "sommet",
+        "Position de départ où la vitesse est nulle et l’énergie potentielle de pesanteur maximale.",
+        8.8,
+        17.5,
+        6
+      ],
+      [
+        "pente",
+        "pente",
+        "Partie de la descente où l’altitude diminue tandis que la vitesse augmente.",
+        31.7,
+        60.17,
+        6.1
+      ],
+      [
+        "fond",
+        "fond",
+        "Point le plus bas de la rampe, où l’énergie cinétique est maximale.",
+        50,
+        73,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "centrale-hydraulique",
+    "titre": "De la retenue au réseau électrique",
+    "matiere": "sciences",
+    "classes": [
+      "3e"
+    ],
+    "mots": [
+      "hydraulique",
+      "conversion",
+      "électricité"
+    ],
+    "source": "centrale-hydraulique.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "retenue",
+        "retenue",
+        "Réserve d’eau située en hauteur, en amont du barrage.",
+        13.1,
+        57.5,
+        8.2,
+        [
+          [
+            11.3,
+            35.17,
+            3.8
+          ]
+        ]
+      ],
+      [
+        "conduite",
+        "conduite forcée",
+        "Tube qui achemine l’eau sous pression vers la roue à pales.",
+        42.6,
+        57.83,
+        3.2,
+        [
+          [
+            33.3,
+            44,
+            3.1
+          ],
+          [
+            54.4,
+            73.83,
+            2.9
+          ]
+        ]
+      ],
+      [
+        "turbine",
+        "turbine",
+        "Roue à pales que l’eau met en rotation et qui entraîne un axe.",
+        65,
+        73.83,
+        7
+      ],
+      [
+        "alternateur",
+        "alternateur",
+        "Machine qui transforme une partie de l’énergie mécanique de rotation en énergie électrique.",
+        65,
+        36.83,
+        6.4
+      ]
+    ]
   }
 ]

@@ -1,6 +1,6 @@
 # Lot 013 · Proposition de 3e
 
-Phase 2 en cours. 4 faits, 36 à faire, 0 raté, 0 retiré. Prochain — 05, univers-emboite, paquet 2 sur 10.
+Phase 2 en cours. 8 faits, 32 à faire, 0 raté, 0 retiré. Prochain — 09, barrieres-organisme, paquet 3 sur 10.
 
 [Cycle 4](https://eduscol.education.gouv.fr/4362/enseigner-au-cycle-4) · [Catalogue v21, 254 entrées](../../../docs/illustrations/index.json) · [Règles](../../README.md). Sélection pour réviser en fin de cycle, incluant des acquis des années précédentes.
 
@@ -18,10 +18,10 @@ Aucun texte dans les images. Contrôler les pastilles à 360 px de haut. Conserv
 |02|ions-comparaison|Un même élément sous trois formes|sciences|["3e"]|ion, charge, électron|atome, cation, anion|Comparer les effectifs avec un code couleur donné|fait|Code SVG avec IA, aucune référence importée. Hydrogène isolé. Rouge positif, bleu négatif. Cercles de comparaison sans valeur physique.|
 |03|ph-indicateur|Trois solutions et un indicateur universel|sciences|["3e"]|pH, acidité, basicité|acide, neutre, basique|Associer les tubes à une échelle donnée en question|fait|Code SVG avec IA, aucune référence importée. À 25 °C. Donner le nuancier de l’indicateur dans la question.|
 |04|dilution-acide|Diluer une solution acide|sciences|["3e"]|dilution, concentration, acidité|initiale, intermediaire, diluee|Comparer des volumes égaux avec un modèle particulaire|fait|Code SVG avec IA, aucune référence importée. Même volume prélevé après chaque doublement du volume total. Seuls les ions oxonium sont figurés en rouge, eau et autres ions omis.|
-|05|univers-emboite|De la Terre à la Voie lactée|sciences|["3e"]|Univers, étoile, galaxie|terre, systeme-planetaire, galaxie|Relier trois échelles en médaillons|à faire|En attente de création|
-|06|poids-lune|Le même objet sur Terre et sur la Lune|sciences|["3e"]|masse, poids, gravité|objet, dynamometre-terre, dynamometre-lune|Comparer les allongements de ressorts identiques|à faire|En attente de création|
-|07|energie-skateur|Énergie sur une rampe en U|sciences|["3e"]|énergie, altitude, vitesse|sommet, pente, fond|Repérer les conversions sans frottements depuis le repos|à faire|En attente de création|
-|08|centrale-hydraulique|De la retenue au réseau électrique|sciences|["3e"]|hydraulique, conversion, électricité|retenue, conduite, turbine, alternateur|Suivre le trajet de l’eau puis le transfert mécanique|à faire|En attente de création|
+|05|univers-emboite|De la Terre à la Voie lactée|sciences|["3e"]|Univers, étoile, galaxie|terre, systeme-planetaire, galaxie|Relier trois échelles en médaillons|fait|Code SVG avec IA, aucune référence importée. Trois échelles distinctes, tailles et distances non proportionnelles.|
+|06|poids-lune|Le même objet sur Terre et sur la Lune|sciences|["3e"]|masse, poids, gravité|objet, dynamometre-terre, dynamometre-lune|Comparer les allongements de ressorts identiques|fait|Code SVG avec IA, aucune référence importée. Ressorts identiques. Longueur à vide de 129 unités graphiques, allongements de 138 et 23. Comparer les allongements, hors lecture chiffrée.|
+|07|energie-skateur|Énergie sur une rampe en U|sciences|["3e"]|énergie, altitude, vitesse|sommet, pente, fond|Repérer les conversions sans frottements depuis le repos|fait|Code SVG avec IA, aucune référence importée. Trois instants du même trajet. Départ au repos au bord de la descente, frottements négligés.|
+|08|centrale-hydraulique|De la retenue au réseau électrique|sciences|["3e"]|hydraulique, conversion, électricité|retenue, conduite, turbine, alternateur|Suivre le trajet de l’eau puis le transfert mécanique|fait|Code SVG avec IA, aucune référence importée. Coupe fonctionnelle simplifiée, axe vertical et sortie aval.|
 |09|barrieres-organisme|Les premières défenses du corps|sciences|["3e"]|immunité, peau, muqueuse|epiderme, mucus, cils|Comparer une coupe cutanée et une voie respiratoire|à faire|En attente de création|
 |10|phagocytose|Une cellule capture une bactérie|sciences|["3e"]|immunité, phagocyte, bactérie|contact, ingestion, digestion|Ordonner trois vues microscopiques|à faire|En attente de création|
 |11|anticorps-specifiques|Quel anticorps se fixe à cet antigène ?|sciences|["3e"]|anticorps, antigène, spécificité|antigene, compatible, incompatible|Comparer les formes complémentaires dans un modèle simplifié|à faire|En attente de création|
