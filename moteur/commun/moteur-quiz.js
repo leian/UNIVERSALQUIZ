@@ -148,13 +148,20 @@
     const n = Number(z[1] + z[2].replace(/ /g,'').replace(',','.'));
     return Number.isFinite(n) && unites.test(u) ? {v:n,u:canon[u] || u} : null;
   }
-  function bonneNombreN(q, v) {
+  function sqceNombre(q, v) {
     const x = nombreStrictN(v), a = nombreStrictN(q.a), tol = nombreStrictN(q.tol ?? 0);
     const unite = q.unit ? nombreStrictN('0 ' + q.unit) : null;
-    if (!x || !a || !tol || tol.u || tol.v < 0 || (q.unit && !unite)) return false;
-    if (a.u && unite && a.u !== unite.u) return false;
+    if (!a || !tol || tol.u || tol.v < 0 || (q.unit && !unite)) return {ok:false, motif:'reference'};
+    if (a.u && unite && a.u !== unite.u) return {ok:false, motif:'reference'};
+    if (!x) return {ok:false, motif:String(v ?? '').trim() ? 'format' : 'vide'};
+
     const attendue = unite ? unite.u : a.u;
-    return (!x.u || x.u === attendue) && Math.abs(x.v - a.v) <= tol.v + 1e-9;
+    if (x.u && x.u !== attendue) return {ok:false, motif:'unite'};
+    const ok = Math.abs(x.v - a.v) <= tol.v + 1e-9;
+    return {ok, motif:ok ? 'correct' : 'valeur'};
+  }
+  function bonneNombreN(q, v) {
+    return sqceNombre(q, v).ok;
   }
   /*NOMBRE-STRICT-FIN*/
   // articles tolérés des deux côtés (a, an, the : quiz d'anglais seulement, « a » est aussi un verbe en français)
