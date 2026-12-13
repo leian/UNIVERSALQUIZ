@@ -1,49 +1,49 @@
 Schémas prêts SoccaQuiz : nom [classes] : zones. Seulement pour un « Quiz illustré ».
-cellule-animale [6e, 5e] : membrane, cytoplasme, noyau, mitochondrie
-cellule-vegetale [6e, 5e] : paroi, cytoplasme, noyau, vacuole, chloroplaste
-volcan [5e, 4e, 3e] : chambre, cheminee, cratere, coulee, panache
-organes-plante [CE2, CM1, CM2, 6e] : fleur, feuille, tige, racines
-fleur-en-coupe [CM2, 6e, 5e] : petale, sepale, etamine, pistil
-graine-et-germination [CE2, CM1, CM2, 6e] : graine, sortie-radicule, jeune-plantule
-appareil-digestif [CM1, CM2, 6e, 5e] : bouche, oesophage, estomac, intestin-grele, gros-intestin
-appareil-respiratoire [CM1, CM2, 6e, 5e] : trachee, bronches, poumons, diaphragme
-coeur-et-circulation [CM2, 6e, 5e, 4e] : poumons, coeur, organes, circulation-pulmonaire, circulation-generale
+cellule-animale [6e, 5e, 4e, 3e] : membrane, cytoplasme, noyau, mitochondrie
+cellule-vegetale [6e, 5e, 4e, 3e] : paroi, cytoplasme, noyau, vacuole, chloroplaste
+volcan [5e, 4e, 3e, 6e] : chambre, cheminee, cratere, coulee, panache
+organes-plante [CE2, CM1, CM2, 6e, CP, CE1, 5e, 4e, 3e] : fleur, feuille, tige, racines
+fleur-en-coupe [CM2, 6e, 5e, CP, CE1, CE2, CM1, 4e, 3e] : petale, sepale, etamine, pistil
+graine-et-germination [CE2, CM1, CM2, 6e, CP, CE1, 5e, 4e, 3e] : graine, sortie-radicule, jeune-plantule
+appareil-digestif [CM1, CM2, 6e, 5e, CP, CE1, CE2, 4e, 3e] : bouche, oesophage, estomac, intestin-grele, gros-intestin
+appareil-respiratoire [CM1, CM2, 6e, 5e, CP, CE1, CE2, 4e, 3e] : trachee, bronches, poumons, diaphragme
+coeur-et-circulation [CM2, 6e, 5e, 4e, CP, CE1, CE2, CM1, 3e] : poumons, coeur, organes, circulation-pulmonaire, circulation-generale
 oeil [6e, 5e, 4e, 3e] : cornee, iris, cristallin, retine, nerf-optique
-oreille [CM2, 6e, 5e, 4e, 3e] : pavillon, conduit-auditif, tympan, osselets, cochlee
-squelette [CE2, CM1, CM2, 6e] : crane, cage-thoracique, colonne-vertebrale, humerus, femur
-dent [CE2, CM1, CM2, 6e] : email, dentine, pulpe, gencive, racine
-continents-oceans [CM1, CM2, 6e] : amerique-nord, amerique-sud, europe, afrique, asie, oceanie, antarctique, pacifique, atlantique, indien
-europe-pays [CM2, 6e] : france, espagne, italie, allemagne, pologne, norvege, suede, royaume-uni
-france-regions [CM1, CM2, 6e] : bretagne, normandie, hauts-de-france, ile-de-france, grand-est, pays-de-la-loire, centre-val-de-loire, bourgogne-franche-comte, nouvelle-aquitaine, auvergne-rhone-alpes, occitanie, paca, corse
-parthenon [6e] : colonnade, portique-est, naos, statue, salle-ouest, portique-ouest
-amphitheatre-romain [6e] : arcades, gradins, galerie, partie-haute, arene
-adn [2nde, 1re] : desoxyribose, phosphate, adenine, thymine, guanine, cytosine
-synapse-chimique [Tle] : terminaison-presynaptique, vesicule-synaptique, fente-synaptique, cellule-postsynaptique
-lentille-convergente [2nde, 1re] : objet, lentille, axe-optique, image-reelle
-onde-electromagnetique [1re, Tle] : champ-electrique, champ-magnetique, longueur-onde, direction-propagation
-subduction [1re] : plaque-oceanique, plaque-continentale, fosse, volcan
+oreille [CM2, 6e, 5e, 4e, 3e, CP, CE1, CE2, CM1] : pavillon, conduit-auditif, tympan, osselets, cochlee
+squelette [CE2, CM1, CM2, 6e, CP, CE1, 5e, 4e, 3e] : crane, cage-thoracique, colonne-vertebrale, humerus, femur
+dent [CE2, CM1, CM2, 6e, CP, CE1, 5e, 4e, 3e] : email, dentine, pulpe, gencive, racine
+continents-oceans [CM1, CM2, 6e, CP, CE1, CE2, 5e, 4e, 3e] : amerique-nord, amerique-sud, europe, afrique, asie, oceanie, antarctique, pacifique, atlantique, indien
+europe-pays [CM2, 6e, CP, CE1, CE2, CM1, 5e, 4e, 3e] : france, espagne, italie, allemagne, pologne, norvege, suede, royaume-uni
+france-regions [CM1, CM2, 6e, CP, CE1, CE2, 5e, 4e, 3e] : bretagne, normandie, hauts-de-france, ile-de-france, grand-est, pays-de-la-loire, centre-val-de-loire, bourgogne-franche-comte, nouvelle-aquitaine, auvergne-rhone-alpes, occitanie, paca, corse
+parthenon [6e, 5e, 4e, 3e] : colonnade, portique-est, naos, statue, salle-ouest, portique-ouest
+amphitheatre-romain [6e, 5e, 4e, 3e] : arcades, gradins, galerie, partie-haute, arene
+adn [2nde, 1re, 2de, Tle] : desoxyribose, phosphate, adenine, thymine, guanine, cytosine
+synapse-chimique [Tle, 2de, 2nde, 1re] : terminaison-presynaptique, vesicule-synaptique, fente-synaptique, cellule-postsynaptique
+lentille-convergente [2nde, 1re, 2de, Tle] : objet, lentille, axe-optique, image-reelle
+onde-electromagnetique [1re, Tle, 2de, 2nde] : champ-electrique, champ-magnetique, longueur-onde, direction-propagation
+subduction [1re, 2de, 2nde, Tle] : plaque-oceanique, plaque-continentale, fosse, volcan
 pictogrammes-clp [adulte, cat-C, cat-B, cat-A] : inflammable, corrosif, toxicite-aigue, irritant, environnement, gaz-pression
-empire-romain-trajan [2nde] : italie, hispanie, bretagne, egypte, mediterranee
+empire-romain-trajan [2nde, 2de, 1re, Tle] : italie, hispanie, bretagne, egypte, mediterranee
 eclairage-public-composants [adulte, cat-C, cat-B, cat-A] : armoire, cable, massif, mat, luminaire
 epci-fiscalite-propre-formes [adulte, cat-B, cat-A] : cc, ca, cu, metropole
-eau-changements-etat [CM1, CM2, 6e, 5e] : fusion, solidification, vaporisation, liquefaction
+eau-changements-etat [CM1, CM2, 6e, 5e, CP, CE1, CE2, 4e, 3e] : fusion, solidification, vaporisation, liquefaction
 erp-cheminement-acces [adulte, cat-C, cat-B, cat-A] : cheminement, rampe, main-courante, palier, porte
 loi-etapes-ordinaires [adulte, cat-B, cat-A] : initiative, parlement, promulgation, publication
-mitose-quatre-temps [3e, 1re] : prophase, metaphase, anaphase, telophase
+mitose-quatre-temps [3e, 1re, 6e, 5e, 4e, 2de, 2nde, Tle] : prophase, metaphase, anaphase, telophase
 rue-profil-usages [adulte, cat-C, cat-B, cat-A] : trottoir, piste, chausse, plantation
 bruit-travail-source-protection [adulte, cat-C, cat-B, cat-A] : source-bruit, collective, exposition, individuelle
 etat-territorial-et-collectivites [adulte, cat-B, cat-A] : etat, prefet, collectivite, competences
 reseau-unitaire-deversoir-principe [adulte, cat-C, cat-B, cat-A] : amont, seuil, station, derivation
-fraction-surface-quarts [CM1, CM2, 6e] : un-quart, deux-quarts, trois-quarts, quatre-quarts
-diagramme-barres-effectifs [CM1, CM2, 6e, 5e] : categories, effectifs, plus-grand, plus-petit
-diffraction-laser-fente [Tle] : faisceau, fente, ecran, tache
-reflexion-miroir-plan [4e, 3e, 2nde] : incident, normale, reflechi, miroir
+fraction-surface-quarts [CM1, CM2, 6e, CP, CE1, CE2, 5e, 4e, 3e] : un-quart, deux-quarts, trois-quarts, quatre-quarts
+diagramme-barres-effectifs [CM1, CM2, 6e, 5e, CP, CE1, CE2, 4e, 3e] : categories, effectifs, plus-grand, plus-petit
+diffraction-laser-fente [Tle, 2de, 2nde, 1re] : faisceau, fente, ecran, tache
+reflexion-miroir-plan [4e, 3e, 2nde, 6e, 5e, 2de, 1re, Tle] : incident, normale, reflechi, miroir
 bassin-pluvial-retention [adulte, cat-C, cat-B, cat-A] : arrivee, stockage, regulation, surverse
 compostage-matiere-organique [adulte, cat-C, cat-B, cat-A] : apports, melange, decomposition, compost
 duerp-evaluer-risques [adulte, cat-C, cat-B, cat-A] : unite, reperage, evaluation, prevention
 etat-civil-acte-naissance [adulte, cat-B, cat-A] : declarant, officier, acte, delivrance
-arbre-probabilites [1re, Tle] : racine, branche, noeud, branche-conditionnelle, feuille
-chaine-energie [1re, Tle] : alimentation, distribution, conversion, transmission, action
+arbre-probabilites [1re, Tle, 2de, 2nde] : racine, branche, noeud, branche-conditionnelle, feuille
+chaine-energie [1re, Tle, 2de, 2nde] : alimentation, distribution, conversion, transmission, action
 organisation-territoriale [adulte, cat-C, cat-B, cat-A] : commune, epci, departement, region, prefecture
 hierarchie-normes [adulte, cat-B, cat-A] : constitution, traites, lois, reglements
 institutions-cinquieme-republique [adulte, cat-C, cat-B, cat-A] : president, gouvernement, assemblee, senat, conseil-constitutionnel
@@ -52,244 +52,244 @@ cycle-budgetaire [adulte, cat-B, cat-A] : preparation, budget-primitif, executio
 commande-publique [adulte, cat-B, cat-A] : besoin, consultation, analyse, attribution, notification, execution
 urbanisme-planification [adulte, cat-B, cat-A] : scot, plu, zonage, permis
 hierarchie-prevention [adulte, cat-C, cat-B, cat-A] : suppression, substitution, collective, individuelle
-droite-affine [3e, 2nde] : abscisses, ordonnees, origine, ordonne-origine, droite
-triangle-rect-angle [4e, 3e, 2nde] : angle-droit, angle-reference, hypotenuse, oppose, adjacent
-refraction-interface [2nde] : interface, normale, rayon-incident, incidence, rayon-refracte
-titrage-colorimetrique [1re, Tle] : support, burette, titrant, robinet, erlenmeyer, solution-titree
-circuit-pile-resistance [4e, 3e, 2nde] : pile, interrupteur, conducteur, resistance
+droite-affine [3e, 2nde, 6e, 5e, 4e, 2de, 1re, Tle] : abscisses, ordonnees, origine, ordonne-origine, droite
+triangle-rect-angle [4e, 3e, 2nde, 6e, 5e, 2de, 1re, Tle] : angle-droit, angle-reference, hypotenuse, oppose, adjacent
+refraction-interface [2nde, 2de, 1re, Tle] : interface, normale, rayon-incident, incidence, rayon-refracte
+titrage-colorimetrique [1re, Tle, 2de, 2nde] : support, burette, titrant, robinet, erlenmeyer, solution-titree
+circuit-pile-resistance [4e, 3e, 2nde, 6e, 5e, 2de, 1re, Tle] : pile, interrupteur, conducteur, resistance
 institutions-union-europeenne [adulte, cat-B, cat-A] : parlement, conseil-ue, commission, conseil-europeen, cour-justice
 mairie-organigramme-type [adulte, cat-C, cat-B, cat-A] : conseil, maire, adjoints, direction, techniques, administratifs
 station-boues-activees [adulte, cat-C, cat-B, cat-A] : degrillage, aeration, clarification, rejet, boues
 sauvegarde-communale-crise [adulte, cat-C, cat-B, cat-A] : plan, alerte, mobilisation, protection, soutien
 emballages-filiere-tri [adulte, cat-C, cat-B, cat-A] : tri-source, collecte, centre, recyclage
-cercle-rayon-corde [CM1, CM2, 6e] : centre, rayon, diametre, corde, cercle
-cycle-naturel-eau [CM1, CM2, 6e, 5e] : evaporation, condensation, precipitations, ruissellement, fleuve
-dorsale-oceanique-divergence [4e, 3e, 1re] : dorsale, croute, manteau, magma, divergence
-tarif-par-paliers [2nde, 1re] : quantite, prix, palier, seuil
-bain-marie-laboratoire [2nde, 1re, Tle] : support, tube, echantillon, eau, chauffage
+cercle-rayon-corde [CM1, CM2, 6e, CP, CE1, CE2, 5e, 4e, 3e] : centre, rayon, diametre, corde, cercle
+cycle-naturel-eau [CM1, CM2, 6e, 5e, CP, CE1, CE2, 4e, 3e] : evaporation, condensation, precipitations, ruissellement, fleuve
+dorsale-oceanique-divergence [4e, 3e, 1re, 6e, 5e, 2de, 2nde, Tle] : dorsale, croute, manteau, magma, divergence
+tarif-par-paliers [2nde, 1re, 2de, Tle] : quantite, prix, palier, seuil
+bain-marie-laboratoire [2nde, 1re, Tle, 2de] : support, tube, echantillon, eau, chauffage
 chaussee-coupe-structure [adulte, cat-C, cat-B, cat-A] : roulement, base, fondation, forme, sol
 eau-potable-captage-distribution [adulte, cat-C, cat-B, cat-A] : captage, traitement, stockage, distribution
 departement-assemblee-competences [adulte, cat-C, cat-B, cat-A] : conseil, president, solidarites, colleges, routes
 region-assemblee-competences [adulte, cat-C, cat-B, cat-A] : conseil, president, lycees, transport, developpement
 prevention-territoriale-reperes [adulte, cat-C, cat-B, cat-A] : autorite, assistant, acfi, registre, agents
-chloroplaste-structure [1re, Tle] : enveloppe, stroma, granum, lamelles, amidon
-prisme-spectre-visible [2nde] : incident, prisme, rouge, violet
-translation-vecteurs [4e, 3e, 2nde] : figure, image, vecteur, sommet, sommet-image
-forces-caisse-horizontale [2nde, 1re] : poids, normale, traction, frottement
-chromatographie-depots [2nde, 1re] : support, depot, front, tache-orange, tache-violette
+chloroplaste-structure [1re, Tle, 2de, 2nde] : enveloppe, stroma, granum, lamelles, amidon
+prisme-spectre-visible [2nde, 2de, 1re, Tle] : incident, prisme, rouge, violet
+translation-vecteurs [4e, 3e, 2nde, 6e, 5e, 2de, 1re, Tle] : figure, image, vecteur, sommet, sommet-image
+forces-caisse-horizontale [2nde, 1re, 2de, Tle] : poids, normale, traction, frottement
+chromatographie-depots [2nde, 1re, 2de, Tle] : support, depot, front, tache-orange, tache-violette
 controle-legalite-actes [adulte, cat-B, cat-A] : acte, transmission, controle, tribunal
 dt-dict-roles-documents [adulte, cat-C, cat-B, cat-A] : dt, dict, reponses, marquage
 bureau-de-vote-operations [adulte, cat-C, cat-B, cat-A] : isoloir, urne, emargement, depouillement
 noue-vegetalisee-infiltration [adulte, cat-C, cat-B, cat-A] : surface, arrivee, noue, vegetation, infiltration
-diagramme-boite-quartiles [2nde, 1re] : minimum, premier-quartile, mediane, troisieme-quartile, maximum
-pave-faces-aretes-sommets [CE2, CM1, CM2, 6e] : sommet, face-dessus, face-avant, face-droite, arete
-lune-quatre-phases [CM1, CM2, 6e, 5e] : nouvelle, premier, pleine, dernier
-levier-point-appui [CM1, CM2, 6e, 5e] : effort, barre, appui, charge
+diagramme-boite-quartiles [2nde, 1re, 2de, Tle] : minimum, premier-quartile, mediane, troisieme-quartile, maximum
+pave-faces-aretes-sommets [CE2, CM1, CM2, 6e, CP, CE1, 5e, 4e, 3e] : sommet, face-dessus, face-avant, face-droite, arete
+lune-quatre-phases [CM1, CM2, 6e, 5e, CP, CE1, CE2, 4e, 3e] : nouvelle, premier, pleine, dernier
+levier-point-appui [CM1, CM2, 6e, 5e, CP, CE1, CE2, 4e, 3e] : effort, barre, appui, charge
 triangle-du-feu [adulte, cat-C, cat-B, cat-A] : energie, combustible, comburant, combustion
 giratoire-amenagement [adulte, cat-C, cat-B, cat-A] : ilot, anneau, entree, sortie, passage
 archives-collectivite-cycle [adulte, cat-C, cat-B, cat-A] : production, conservation, archives, consultation
-symetrie-axiale-triangle [CM2, 6e, 5e] : axe, initial, image, point, point-image
-angles-quatre-familles [CM1, CM2, 6e] : aigu, droit, obtus, plat
-microscope-optique-elements [6e, 5e, 4e, 2nde] : oculaire, objectif, platine, lampe, reglage
-signal-sonore-periodique [2nde, 1re] : temps, signal, periode, amplitude
+symetrie-axiale-triangle [CM2, 6e, 5e, CP, CE1, CE2, CM1, 4e, 3e] : axe, initial, image, point, point-image
+angles-quatre-familles [CM1, CM2, 6e, CP, CE1, CE2, 5e, 4e, 3e] : aigu, droit, obtus, plat
+microscope-optique-elements [6e, 5e, 4e, 2nde, 3e, 2de, 1re, Tle] : oculaire, objectif, platine, lampe, reglage
+signal-sonore-periodique [2nde, 1re, 2de, Tle] : temps, signal, periode, amplitude
 service-public-gestion-locale [adulte, cat-B, cat-A] : autorite, regie, delegation, usagers
-etats-dans-un-flacon [6e] : glacon, eau, bulle
-melanges-au-repos [6e] : eau-huile, eau-sable, eau-sel
-filtration-du-sable [6e] : filtre, residu, filtrat, entonnoir
-sources-energie [6e] : soleil, manche-a-air, cascade
-trajectoires-parc [6e] : roue, train-droit, toboggan-courbe
-vitesse-billes [6e] : uniforme, accelere, ralenti
-attributs-animaux [6e] : plumes, poils, antennes, coquille
-prairie-alimentaire [6e] : herbe, criquet, grenouille, couleuvre
-cycle-grenouille [6e] : oeufs, tetard, tetard-a-pattes, adulte
-sol-litiere [6e] : feuilles, cloporte, lombric, filaments
-terre-jour-nuit [6e] : soleil, jour, nuit, limite
-seisme-en-ville [6e] : sol-fissure, mur-effondre, route-decalee
-relief-volcanique [6e] : cone, coulee-solidifiee, lac-de-cratere
-vallee-fluviale [6e] : berge-creusee, banc-galets, meandre
-transmission-velo [6e] : pedale, plateau, chaine, pignon
-materiaux-cartable [6e] : bois, metal, caoutchouc, papier
-decimaux-plaques [6e] : plaque, bande, carreau
-droite-en-dix [6e] : deux-dixiemes, cinq-dixiemes, huit-dixiemes
-fractions-collections [6e] : tiers, moitie, deux-tiers
-droites-du-plan [6e] : paralleles, obliques, perpendiculaires
-triangles-cotes [6e] : equilateral, deux-egaux, tous-differents
-solides-ronds [6e] : boule, cone, cylindre
-patrons-cube [6e] : croix, escalier, rectangle
-aire-contour [6e] : carre, rectangle, bande
-durees-cadrans [6e] : quart, demie, trois-quarts
-angles-eventails [6e] : trente, soixante, cent-vingt
-donnees-pictogrammes [6e] : marche, velo, bus
-hasard-sacs [6e] : impossible, equiprobable, certain
-campement-paleolithique [6e] : abri, foyer, silex, peaux
-village-neolithique [6e] : maison, enclos, champ, meule
-cite-mesopotamie [6e] : rempart, canal, temple, champs
-atelier-scribe [6e] : calame, tablette, paton
-cite-grecque [6e] : acropole, agora, port, remparts
-theatre-grec [6e] : gradins, orchestra, batiment-scene
-forum-romain [6e] : place, basilique, temple, tribune
-jerusalem-temple [6e] : esplanade, portiques, sanctuaire
-basilique-chretienne [6e] : nef, bas-cotes, abside, autel
-metropole-quartiers [6e] : affaires, habitat-collectif, pavillons, gare
-oasis-desert [6e] : palmeraie, canal, village, desert
-montagne-habitee [6e] : terrasses, hameau, route, alpage
-littoral-portuaire [6e] : quai, portique, navire, entrepot
-littoral-touristique [6e] : plage, hotels, marina, digue
-densites-comparees [6e] : faible, moyenne, forte
-foyers-mondiaux [6e] : asie-est, asie-sud, europe
-particules-et-melanges [5e] : pur, melange-uniforme, deux-phases
-balances-et-volumes [5e] : gauche-lourde, equilibre, droite-lourde
-volume-par-immersion [5e] : niveau-initial, galet, niveau-final
-solution-saturee [5e] : sel, eau, solution-saturee, exces
-palier-de-fusion [5e] : solide, palier, liquide
-montages-deux-lampes [5e] : serie, derivation, branche-ouverte
-dipoles-en-symboles [5e] : lampe, interrupteur, pile
-lumiere-et-ombre [5e] : source, objet, ombre-propre, ombre-portee
-sources-et-diffusion [5e] : lampe, page, observateur
-corde-vibrante [5e] : corde, table, air
-branchies-poisson [5e] : bouche, branchies, opercule
-respiration-insecte [5e] : stigmate, trachee, tracheoles, muscle
-racine-absorption [5e] : poils, sol, eau, vaisseau
-nutrition-feuille [5e] : stomate, cellules, air, nervure
-interactions-du-verger [5e] : abeille-fleur, coccinelle-puceron, tique-chevreuil
-falaise-marine [5e] : fissure, encoche, eboulis
-depots-sedimentaires [5e] : grains-libres, grains-tasses, roche
-station-meteo [5e] : pluviometre, anemometre, girouette, abri
-climat-et-altitude [5e] : feuillus, coniferes, pelouse, roche
-muscle-en-effort [5e] : muscle, artere, capillaires, veine
-arrosage-automatique [5e] : sonde, carte, pompe, tuyau
-robot-suiveur [5e] : piste, capteurs, carte, roues
-altitudes-relatives [5e] : sommet, surface, plongeur
-repere-du-plan [5e] : origine, point-a, point-b, point-c
-fractions-equivalentes [5e] : deux-tiers, quatre-sixiemes, trois-quarts
-recette-proportionnelle [5e] : modele, double, erreur
-demi-tour-figure [5e] : original, centre, image, intrus
-angles-du-triangle [5e] : sommet-a, sommet-b, sommet-c, angle-plat
-triangle-au-compas [5e] : base, arc-a, arc-b, sommet
-diagonales-parallelogramme [5e] : diagonale-ac, diagonale-bd, milieu
-patron-prisme [5e] : base-a, base-b, rectangles
-patron-cylindre [5e] : disque-haut, disque-bas, rectangle
-aire-triangle [5e] : base, hauteur, cote-oblique
-volume-par-couches [5e] : couche-basse, couche-mediane, couche-haute
-secteurs-statistiques [5e] : majoritaire, intermediaire, minoritaire
-roue-aleatoire [5e] : rouge, bleu, jaune
-byzance-constantinople [5e] : bosphore, corne-or, murailles, sainte-sophie
-mosquee-medievale [5e] : minaret, cour, salle, mihrab
-chateau-medieval [5e] : donjon, enceinte, fosse, pont-levis
-seigneurie-rurale [5e] : moulin, four, labours, vignes
-ville-marchande [5e] : halle, echoppe, beffroi, porte
-cathedrale-gothique [5e] : ogives, arc-boutant, contrefort, vitrail
-abbaye-medievale [5e] : abbatiale, cloitre, refectoire, potager
-sacre-du-roi [5e] : couronne, sceptre, main-justice, manteau
-traversees-oceaniques [5e] : caravelle, boussole, astrolabe
-perspective-renaissance [5e] : premier-plan, horizon, fuite
-imprimerie-reforme [5e] : presse, caracteres, tampons, feuilles
-croissance-urbaine [5e] : noyau, extension, terres-agricoles
-acces-aux-services [5e] : ecole, dispensaire, point-eau
-partage-de-leau [5e] : retenue, ferme, usine, habitations
-parc-eolien-marin [5e] : eoliennes, cable, poste, littoral
-agriculture-vivriere [5e] : recolte, grenier, marche
-recul-glaciaire [5e] : ancien-front, front-recent, moraine
-crue-et-adaptation [5e] : lit-mineur, lit-majeur, maison-surelevee, zone-expansion
-chaleur-en-ville [5e] : ombrage, toit-vegetal, sol-permeable
-protection-du-littoral [5e] : dune, ganivelles, passerelle, recul-bati
-modeles-moleculaires [4e] : eau, dioxygene, dioxyde-carbone
-combustion-methane [4e] : methane, dioxygene, eau, dioxyde-carbone
-fer-et-soufre [4e] : fer, soufre, melange, produit
-masse-volumique-cubes [4e] : cube-bois, cube-metal, fleau
-multimetres-lampe [4e] : amperemetre, voltmetre, lampe, generateur
-noeuds-intensites [4e] : branche-principale, branche-haute, branche-basse, noeud
-tensions-en-serie [4e] : paire-generateur, paire-lampe, paire-moteur
-eclair-tonnerre [4e] : source, observateur, front-sonore
-synthese-additive [4e] : cyan, magenta, jaune, blanc
-lentille-divergente [4e] : faisceau-parallele, lentille, faisceau-divergent
-hauteur-et-audition [4e] : grave, medium, aigu
-mouvement-train [4e] : voyageur, siege, quai
-appareil-reproducteur-feminin [4e] : ovaire, trompe, uterus, col, vagin
-appareil-reproducteur-masculin [4e] : testicule, epididyme, canal-deferent, prostate, uretre
-cycle-ovarien [4e] : follicule, ovulation, corps-jaune
-fecondation-nidation [4e] : rencontre, cellule-oeuf, divisions, implantation
-arc-reflexe [4e] : recepteur, voie-sensitive, moelle, voie-motrice, muscle
-centres-cerebraux [4e] : aire-visuelle, aire-motrice, cervelet
-structure-neurone [4e] : dendrites, corps-cellulaire, axone, terminaisons
-villosite-intestinale [4e] : lumiere, villosite, capillaires
-microbiote-colon [4e] : bacteries, mucus, epithelium
-foyer-sismique [4e] : faille, foyer, epicentre, ondes
-plaques-coulissantes [4e] : bloc-ouest, bloc-est, trace-faille, cours-decale
-caryotype-humain [4e, 3e] : cellule, chromosomes-disperses, paire-classee
-corridor-faune [4e] : foret, route, ecopont
-porte-automatique [4e] : detecteur, carte, moteur, vantail
-engrenages-reducteur [4e] : pignon, roue-dentee, axe-sortie
-bielle-manivelle [4e] : manivelle, bielle, coulisseau, glissiere
-doublements-successifs [4e] : deux-parts, quatre-parts, huit-parts
-carres-pythagore [4e] : petit-carre, moyen-carre, grand-carre
-triangles-semblables [4e] : modele, semblable, intrus
-cosinus-sur-cercle [4e, 3e] : projection-longue, projection-moyenne, projection-courte
-graphes-proportionnels [4e] : droite-origine, droite-decalee, courbe
-distributivite-aires [4e] : rectangle-entier, partie-gauche, partie-droite
-hauteur-pyramide [4e] : sommet, base, hauteur, arete-laterale
-cone-revolution [4e] : axe, rayon, generatrice
-coupes-du-cube [4e, 3e] : section-triangle, section-carree, section-hexagone
-mediane-impair [4e] : minimum, mediane, maximum
-deux-lancers-piece [4e] : deux-faces, deux-piles, face-pile, pile-face
-salon-lumieres [4e] : lecteur, auditoire, ouvrage, instruments
-comptoir-commercial [4e] : fort, entrepots, barques, navire
-traite-atlantique [4e] : europe-afrique, passage-atlantique, retour-europe
-plantation-sucriere [4e] : cannes, moulin, sucrerie, logements
-etats-generaux [4e] : clerge, noblesse, tiers-etat
-symboles-revolution [4e] : cocarde, bonnet-phrygien, arbre-liberte
-lycee-imperial [4e] : uniforme, pensionnat, salle-etude
-filature-industrielle [4e] : machine-vapeur, courroies, metiers, ouvriers
-gare-industrielle [4e] : locomotive, quai-voyageurs, wagons-marchandises, faubourg
-conquete-algerie [4e] : village-ancien, lotissement-colonial, route, vignoble
-ecole-republique [4e] : pupitres, encrier, tableau, carte-murale
-suffrage-masculin [4e] : electeur, femme-adulte, mineur
-conurbation [4e] : centre-ouest, centre-est, continuite-batie
-metropole-contrastes [4e] : habitat-informel, residence-fermee, voie-rapide
-reconversion-urbaine [4e] : halle-desaffectee, parc, logements
-migration-frontiere [4e] : depart, passage-frontalier, etape, destination
-tourisme-international [4e] : aeroport, hotel, site-visite
-canal-panama [4e] : entree-pacifique, ecluses, lac, sortie-atlantique
-hinterland-portuaire [4e] : train, barge, camion, plateforme
-chaine-mondiale-textile [4e] : coton, confection, transport, magasin
-reseau-numerique-mondial [4e] : centre-donnees, station-cotiere, fibre-sous-marine
-structure-atome [3e] : proton, neutron, electron
-ions-comparaison [3e] : atome, cation, anion
-ph-indicateur [3e] : acide, neutre, basique
-dilution-acide [3e] : initiale, intermediaire, diluee
-univers-emboite [3e] : terre, systeme-planetaire, galaxie
-poids-lune [3e] : objet, dynamometre-terre, dynamometre-lune
-energie-skateur [3e] : sommet, pente, fond
-centrale-hydraulique [3e] : retenue, conduite, turbine, alternateur
-barrieres-organisme [3e] : epiderme, mucus, cils
-phagocytose [3e] : contact, ingestion, digestion
-anticorps-specifiques [3e] : antigene, compatible, incompatible
-memoire-immunitaire [3e] : premier-contact, premiere-reponse, seconde-reponse
-alleles-paire [3e] : paire-uniforme, paire-mixte, autre-paire
-gametes-diversite [3e] : cellule-initiale, gamete-un, gamete-deux
-selection-milieu [3e] : population-initiale, individus-visibles, population-finale
-crise-biologique [3e] : couche-ancienne, limite, couche-recente
-reseau-local [3e] : commutateur, routeur, borne-wifi, serveur
-impression-additive [3e] : bobine, buse, plateau, objet
-reparabilite-telephone [3e] : batterie, ecran, connecteur
-serre-regulee [3e] : sonde, carte, ventilateur
-thales-ombres [3e] : baton, ombre-baton, ombre-arbre
-thales-papillon [3e] : sommet-commun, base-proche, base-lointaine
-rotation-motif [3e] : centre, depart, image, leurre
-homothetie-centre [3e] : centre, figure, image
-trigonometrie-echelle [3e] : oppose, adjacent, hypotenuse
-lecture-fonction [3e] : antecedent-gauche, antecedent-droit, image
-identite-remarquable [3e] : grand-carre, petit-carre, rectangles
-boule-section [3e] : centre, grand-disque, petit-disque
-front-1916 [3e] : abri, caillebotis, brancard
-mobilisation-arriere [3e] : atelier, champs, hopital
-exode-1940 [3e] : famille, bagages, charrette
-presse-clandestine [3e] : duplicateur, feuilles, distribution
-berlin-divisee [3e] : mur, rue-interrompue, immeubles
-societe-consommation [3e] : televiseur, refrigerateur, lave-linge
-aire-attraction [3e] : pole, couronne, navettes
-faible-densite [3e] : hameau, bourg, trajet
-espace-productif [3e] : assemblage, recherche, piste
-amenagement-lgv [3e] : gare-nouvelle, ligne-rapide, ligne-locale
-outremer-insularite [3e] : port, aeroport, route-cotiere
-frontiere-europeenne [3e] : rive-francaise, rive-allemande, tramway
+etats-dans-un-flacon [6e, 5e, 4e, 3e] : glacon, eau, bulle
+melanges-au-repos [6e, 5e, 4e, 3e] : eau-huile, eau-sable, eau-sel
+filtration-du-sable [6e, 5e, 4e, 3e] : filtre, residu, filtrat, entonnoir
+sources-energie [6e, 5e, 4e, 3e] : soleil, manche-a-air, cascade
+trajectoires-parc [6e, 5e, 4e, 3e] : roue, train-droit, toboggan-courbe
+vitesse-billes [6e, 5e, 4e, 3e] : uniforme, accelere, ralenti
+attributs-animaux [6e, 5e, 4e, 3e] : plumes, poils, antennes, coquille
+prairie-alimentaire [6e, 5e, 4e, 3e] : herbe, criquet, grenouille, couleuvre
+cycle-grenouille [6e, 5e, 4e, 3e] : oeufs, tetard, tetard-a-pattes, adulte
+sol-litiere [6e, 5e, 4e, 3e] : feuilles, cloporte, lombric, filaments
+terre-jour-nuit [6e, 5e, 4e, 3e] : soleil, jour, nuit, limite
+seisme-en-ville [6e, 5e, 4e, 3e] : sol-fissure, mur-effondre, route-decalee
+relief-volcanique [6e, 5e, 4e, 3e] : cone, coulee-solidifiee, lac-de-cratere
+vallee-fluviale [6e, 5e, 4e, 3e] : berge-creusee, banc-galets, meandre
+transmission-velo [6e, 5e, 4e, 3e] : pedale, plateau, chaine, pignon
+materiaux-cartable [6e, 5e, 4e, 3e] : bois, metal, caoutchouc, papier
+decimaux-plaques [6e, 5e, 4e, 3e] : plaque, bande, carreau
+droite-en-dix [6e, 5e, 4e, 3e] : deux-dixiemes, cinq-dixiemes, huit-dixiemes
+fractions-collections [6e, 5e, 4e, 3e] : tiers, moitie, deux-tiers
+droites-du-plan [6e, 5e, 4e, 3e] : paralleles, obliques, perpendiculaires
+triangles-cotes [6e, 5e, 4e, 3e] : equilateral, deux-egaux, tous-differents
+solides-ronds [6e, 5e, 4e, 3e] : boule, cone, cylindre
+patrons-cube [6e, 5e, 4e, 3e] : croix, escalier, rectangle
+aire-contour [6e, 5e, 4e, 3e] : carre, rectangle, bande
+durees-cadrans [6e, 5e, 4e, 3e] : quart, demie, trois-quarts
+angles-eventails [6e, 5e, 4e, 3e] : trente, soixante, cent-vingt
+donnees-pictogrammes [6e, 5e, 4e, 3e] : marche, velo, bus
+hasard-sacs [6e, 5e, 4e, 3e] : impossible, equiprobable, certain
+campement-paleolithique [6e, 5e, 4e, 3e] : abri, foyer, silex, peaux
+village-neolithique [6e, 5e, 4e, 3e] : maison, enclos, champ, meule
+cite-mesopotamie [6e, 5e, 4e, 3e] : rempart, canal, temple, champs
+atelier-scribe [6e, 5e, 4e, 3e] : calame, tablette, paton
+cite-grecque [6e, 5e, 4e, 3e] : acropole, agora, port, remparts
+theatre-grec [6e, 5e, 4e, 3e] : gradins, orchestra, batiment-scene
+forum-romain [6e, 5e, 4e, 3e] : place, basilique, temple, tribune
+jerusalem-temple [6e, 5e, 4e, 3e] : esplanade, portiques, sanctuaire
+basilique-chretienne [6e, 5e, 4e, 3e] : nef, bas-cotes, abside, autel
+metropole-quartiers [6e, 5e, 4e, 3e] : affaires, habitat-collectif, pavillons, gare
+oasis-desert [6e, 5e, 4e, 3e] : palmeraie, canal, village, desert
+montagne-habitee [6e, 5e, 4e, 3e] : terrasses, hameau, route, alpage
+littoral-portuaire [6e, 5e, 4e, 3e] : quai, portique, navire, entrepot
+littoral-touristique [6e, 5e, 4e, 3e] : plage, hotels, marina, digue
+densites-comparees [6e, 5e, 4e, 3e] : faible, moyenne, forte
+foyers-mondiaux [6e, 5e, 4e, 3e] : asie-est, asie-sud, europe
+particules-et-melanges [5e, 6e, 4e, 3e] : pur, melange-uniforme, deux-phases
+balances-et-volumes [5e, 6e, 4e, 3e] : gauche-lourde, equilibre, droite-lourde
+volume-par-immersion [5e, 6e, 4e, 3e] : niveau-initial, galet, niveau-final
+solution-saturee [5e, 6e, 4e, 3e] : sel, eau, solution-saturee, exces
+palier-de-fusion [5e, 6e, 4e, 3e] : solide, palier, liquide
+montages-deux-lampes [5e, 6e, 4e, 3e] : serie, derivation, branche-ouverte
+dipoles-en-symboles [5e, 6e, 4e, 3e] : lampe, interrupteur, pile
+lumiere-et-ombre [5e, 6e, 4e, 3e] : source, objet, ombre-propre, ombre-portee
+sources-et-diffusion [5e, 6e, 4e, 3e] : lampe, page, observateur
+corde-vibrante [5e, 6e, 4e, 3e] : corde, table, air
+branchies-poisson [5e, 6e, 4e, 3e] : bouche, branchies, opercule
+respiration-insecte [5e, 6e, 4e, 3e] : stigmate, trachee, tracheoles, muscle
+racine-absorption [5e, 6e, 4e, 3e] : poils, sol, eau, vaisseau
+nutrition-feuille [5e, 6e, 4e, 3e] : stomate, cellules, air, nervure
+interactions-du-verger [5e, 6e, 4e, 3e] : abeille-fleur, coccinelle-puceron, tique-chevreuil
+falaise-marine [5e, 6e, 4e, 3e] : fissure, encoche, eboulis
+depots-sedimentaires [5e, 6e, 4e, 3e] : grains-libres, grains-tasses, roche
+station-meteo [5e, 6e, 4e, 3e] : pluviometre, anemometre, girouette, abri
+climat-et-altitude [5e, 6e, 4e, 3e] : feuillus, coniferes, pelouse, roche
+muscle-en-effort [5e, 6e, 4e, 3e] : muscle, artere, capillaires, veine
+arrosage-automatique [5e, 6e, 4e, 3e] : sonde, carte, pompe, tuyau
+robot-suiveur [5e, 6e, 4e, 3e] : piste, capteurs, carte, roues
+altitudes-relatives [5e, 6e, 4e, 3e] : sommet, surface, plongeur
+repere-du-plan [5e, 6e, 4e, 3e] : origine, point-a, point-b, point-c
+fractions-equivalentes [5e, 6e, 4e, 3e] : deux-tiers, quatre-sixiemes, trois-quarts
+recette-proportionnelle [5e, 6e, 4e, 3e] : modele, double, erreur
+demi-tour-figure [5e, 6e, 4e, 3e] : original, centre, image, intrus
+angles-du-triangle [5e, 6e, 4e, 3e] : sommet-a, sommet-b, sommet-c, angle-plat
+triangle-au-compas [5e, 6e, 4e, 3e] : base, arc-a, arc-b, sommet
+diagonales-parallelogramme [5e, 6e, 4e, 3e] : diagonale-ac, diagonale-bd, milieu
+patron-prisme [5e, 6e, 4e, 3e] : base-a, base-b, rectangles
+patron-cylindre [5e, 6e, 4e, 3e] : disque-haut, disque-bas, rectangle
+aire-triangle [5e, 6e, 4e, 3e] : base, hauteur, cote-oblique
+volume-par-couches [5e, 6e, 4e, 3e] : couche-basse, couche-mediane, couche-haute
+secteurs-statistiques [5e, 6e, 4e, 3e] : majoritaire, intermediaire, minoritaire
+roue-aleatoire [5e, 6e, 4e, 3e] : rouge, bleu, jaune
+byzance-constantinople [5e, 6e, 4e, 3e] : bosphore, corne-or, murailles, sainte-sophie
+mosquee-medievale [5e, 6e, 4e, 3e] : minaret, cour, salle, mihrab
+chateau-medieval [5e, 6e, 4e, 3e] : donjon, enceinte, fosse, pont-levis
+seigneurie-rurale [5e, 6e, 4e, 3e] : moulin, four, labours, vignes
+ville-marchande [5e, 6e, 4e, 3e] : halle, echoppe, beffroi, porte
+cathedrale-gothique [5e, 6e, 4e, 3e] : ogives, arc-boutant, contrefort, vitrail
+abbaye-medievale [5e, 6e, 4e, 3e] : abbatiale, cloitre, refectoire, potager
+sacre-du-roi [5e, 6e, 4e, 3e] : couronne, sceptre, main-justice, manteau
+traversees-oceaniques [5e, 6e, 4e, 3e] : caravelle, boussole, astrolabe
+perspective-renaissance [5e, 6e, 4e, 3e] : premier-plan, horizon, fuite
+imprimerie-reforme [5e, 6e, 4e, 3e] : presse, caracteres, tampons, feuilles
+croissance-urbaine [5e, 6e, 4e, 3e] : noyau, extension, terres-agricoles
+acces-aux-services [5e, 6e, 4e, 3e] : ecole, dispensaire, point-eau
+partage-de-leau [5e, 6e, 4e, 3e] : retenue, ferme, usine, habitations
+parc-eolien-marin [5e, 6e, 4e, 3e] : eoliennes, cable, poste, littoral
+agriculture-vivriere [5e, 6e, 4e, 3e] : recolte, grenier, marche
+recul-glaciaire [5e, 6e, 4e, 3e] : ancien-front, front-recent, moraine
+crue-et-adaptation [5e, 6e, 4e, 3e] : lit-mineur, lit-majeur, maison-surelevee, zone-expansion
+chaleur-en-ville [5e, 6e, 4e, 3e] : ombrage, toit-vegetal, sol-permeable
+protection-du-littoral [5e, 6e, 4e, 3e] : dune, ganivelles, passerelle, recul-bati
+modeles-moleculaires [4e, 6e, 5e, 3e] : eau, dioxygene, dioxyde-carbone
+combustion-methane [4e, 6e, 5e, 3e] : methane, dioxygene, eau, dioxyde-carbone
+fer-et-soufre [4e, 6e, 5e, 3e] : fer, soufre, melange, produit
+masse-volumique-cubes [4e, 6e, 5e, 3e] : cube-bois, cube-metal, fleau
+multimetres-lampe [4e, 6e, 5e, 3e] : amperemetre, voltmetre, lampe, generateur
+noeuds-intensites [4e, 6e, 5e, 3e] : branche-principale, branche-haute, branche-basse, noeud
+tensions-en-serie [4e, 6e, 5e, 3e] : paire-generateur, paire-lampe, paire-moteur
+eclair-tonnerre [4e, 6e, 5e, 3e] : source, observateur, front-sonore
+synthese-additive [4e, 6e, 5e, 3e] : cyan, magenta, jaune, blanc
+lentille-divergente [4e, 6e, 5e, 3e] : faisceau-parallele, lentille, faisceau-divergent
+hauteur-et-audition [4e, 6e, 5e, 3e] : grave, medium, aigu
+mouvement-train [4e, 6e, 5e, 3e] : voyageur, siege, quai
+appareil-reproducteur-feminin [4e, 6e, 5e, 3e] : ovaire, trompe, uterus, col, vagin
+appareil-reproducteur-masculin [4e, 6e, 5e, 3e] : testicule, epididyme, canal-deferent, prostate, uretre
+cycle-ovarien [4e, 6e, 5e, 3e] : follicule, ovulation, corps-jaune
+fecondation-nidation [4e, 6e, 5e, 3e] : rencontre, cellule-oeuf, divisions, implantation
+arc-reflexe [4e, 6e, 5e, 3e] : recepteur, voie-sensitive, moelle, voie-motrice, muscle
+centres-cerebraux [4e, 6e, 5e, 3e] : aire-visuelle, aire-motrice, cervelet
+structure-neurone [4e, 6e, 5e, 3e] : dendrites, corps-cellulaire, axone, terminaisons
+villosite-intestinale [4e, 6e, 5e, 3e] : lumiere, villosite, capillaires
+microbiote-colon [4e, 6e, 5e, 3e] : bacteries, mucus, epithelium
+foyer-sismique [4e, 6e, 5e, 3e] : faille, foyer, epicentre, ondes
+plaques-coulissantes [4e, 6e, 5e, 3e] : bloc-ouest, bloc-est, trace-faille, cours-decale
+caryotype-humain [4e, 3e, 6e, 5e] : cellule, chromosomes-disperses, paire-classee
+corridor-faune [4e, 6e, 5e, 3e] : foret, route, ecopont
+porte-automatique [4e, 6e, 5e, 3e] : detecteur, carte, moteur, vantail
+engrenages-reducteur [4e, 6e, 5e, 3e] : pignon, roue-dentee, axe-sortie
+bielle-manivelle [4e, 6e, 5e, 3e] : manivelle, bielle, coulisseau, glissiere
+doublements-successifs [4e, 6e, 5e, 3e] : deux-parts, quatre-parts, huit-parts
+carres-pythagore [4e, 6e, 5e, 3e] : petit-carre, moyen-carre, grand-carre
+triangles-semblables [4e, 6e, 5e, 3e] : modele, semblable, intrus
+cosinus-sur-cercle [4e, 3e, 6e, 5e] : projection-longue, projection-moyenne, projection-courte
+graphes-proportionnels [4e, 6e, 5e, 3e] : droite-origine, droite-decalee, courbe
+distributivite-aires [4e, 6e, 5e, 3e] : rectangle-entier, partie-gauche, partie-droite
+hauteur-pyramide [4e, 6e, 5e, 3e] : sommet, base, hauteur, arete-laterale
+cone-revolution [4e, 6e, 5e, 3e] : axe, rayon, generatrice
+coupes-du-cube [4e, 3e, 6e, 5e] : section-triangle, section-carree, section-hexagone
+mediane-impair [4e, 6e, 5e, 3e] : minimum, mediane, maximum
+deux-lancers-piece [4e, 6e, 5e, 3e] : deux-faces, deux-piles, face-pile, pile-face
+salon-lumieres [4e, 6e, 5e, 3e] : lecteur, auditoire, ouvrage, instruments
+comptoir-commercial [4e, 6e, 5e, 3e] : fort, entrepots, barques, navire
+traite-atlantique [4e, 6e, 5e, 3e] : europe-afrique, passage-atlantique, retour-europe
+plantation-sucriere [4e, 6e, 5e, 3e] : cannes, moulin, sucrerie, logements
+etats-generaux [4e, 6e, 5e, 3e] : clerge, noblesse, tiers-etat
+symboles-revolution [4e, 6e, 5e, 3e] : cocarde, bonnet-phrygien, arbre-liberte
+lycee-imperial [4e, 6e, 5e, 3e] : uniforme, pensionnat, salle-etude
+filature-industrielle [4e, 6e, 5e, 3e] : machine-vapeur, courroies, metiers, ouvriers
+gare-industrielle [4e, 6e, 5e, 3e] : locomotive, quai-voyageurs, wagons-marchandises, faubourg
+conquete-algerie [4e, 6e, 5e, 3e] : village-ancien, lotissement-colonial, route, vignoble
+ecole-republique [4e, 6e, 5e, 3e] : pupitres, encrier, tableau, carte-murale
+suffrage-masculin [4e, 6e, 5e, 3e] : electeur, femme-adulte, mineur
+conurbation [4e, 6e, 5e, 3e] : centre-ouest, centre-est, continuite-batie
+metropole-contrastes [4e, 6e, 5e, 3e] : habitat-informel, residence-fermee, voie-rapide
+reconversion-urbaine [4e, 6e, 5e, 3e] : halle-desaffectee, parc, logements
+migration-frontiere [4e, 6e, 5e, 3e] : depart, passage-frontalier, etape, destination
+tourisme-international [4e, 6e, 5e, 3e] : aeroport, hotel, site-visite
+canal-panama [4e, 6e, 5e, 3e] : entree-pacifique, ecluses, lac, sortie-atlantique
+hinterland-portuaire [4e, 6e, 5e, 3e] : train, barge, camion, plateforme
+chaine-mondiale-textile [4e, 6e, 5e, 3e] : coton, confection, transport, magasin
+reseau-numerique-mondial [4e, 6e, 5e, 3e] : centre-donnees, station-cotiere, fibre-sous-marine
+structure-atome [3e, 6e, 5e, 4e] : proton, neutron, electron
+ions-comparaison [3e, 6e, 5e, 4e] : atome, cation, anion
+ph-indicateur [3e, 6e, 5e, 4e] : acide, neutre, basique
+dilution-acide [3e, 6e, 5e, 4e] : initiale, intermediaire, diluee
+univers-emboite [3e, 6e, 5e, 4e] : terre, systeme-planetaire, galaxie
+poids-lune [3e, 6e, 5e, 4e] : objet, dynamometre-terre, dynamometre-lune
+energie-skateur [3e, 6e, 5e, 4e] : sommet, pente, fond
+centrale-hydraulique [3e, 6e, 5e, 4e] : retenue, conduite, turbine, alternateur
+barrieres-organisme [3e, 6e, 5e, 4e] : epiderme, mucus, cils
+phagocytose [3e, 6e, 5e, 4e] : contact, ingestion, digestion
+anticorps-specifiques [3e, 6e, 5e, 4e] : antigene, compatible, incompatible
+memoire-immunitaire [3e, 6e, 5e, 4e] : premier-contact, premiere-reponse, seconde-reponse
+alleles-paire [3e, 6e, 5e, 4e] : paire-uniforme, paire-mixte, autre-paire
+gametes-diversite [3e, 6e, 5e, 4e] : cellule-initiale, gamete-un, gamete-deux
+selection-milieu [3e, 6e, 5e, 4e] : population-initiale, individus-visibles, population-finale
+crise-biologique [3e, 6e, 5e, 4e] : couche-ancienne, limite, couche-recente
+reseau-local [3e, 6e, 5e, 4e] : commutateur, routeur, borne-wifi, serveur
+impression-additive [3e, 6e, 5e, 4e] : bobine, buse, plateau, objet
+reparabilite-telephone [3e, 6e, 5e, 4e] : batterie, ecran, connecteur
+serre-regulee [3e, 6e, 5e, 4e] : sonde, carte, ventilateur
+thales-ombres [3e, 6e, 5e, 4e] : baton, ombre-baton, ombre-arbre
+thales-papillon [3e, 6e, 5e, 4e] : sommet-commun, base-proche, base-lointaine
+rotation-motif [3e, 6e, 5e, 4e] : centre, depart, image, leurre
+homothetie-centre [3e, 6e, 5e, 4e] : centre, figure, image
+trigonometrie-echelle [3e, 6e, 5e, 4e] : oppose, adjacent, hypotenuse
+lecture-fonction [3e, 6e, 5e, 4e] : antecedent-gauche, antecedent-droit, image
+identite-remarquable [3e, 6e, 5e, 4e] : grand-carre, petit-carre, rectangles
+boule-section [3e, 6e, 5e, 4e] : centre, grand-disque, petit-disque
+front-1916 [3e, 6e, 5e, 4e] : abri, caillebotis, brancard
+mobilisation-arriere [3e, 6e, 5e, 4e] : atelier, champs, hopital
+exode-1940 [3e, 6e, 5e, 4e] : famille, bagages, charrette
+presse-clandestine [3e, 6e, 5e, 4e] : duplicateur, feuilles, distribution
+berlin-divisee [3e, 6e, 5e, 4e] : mur, rue-interrompue, immeubles
+societe-consommation [3e, 6e, 5e, 4e] : televiseur, refrigerateur, lave-linge
+aire-attraction [3e, 6e, 5e, 4e] : pole, couronne, navettes
+faible-densite [3e, 6e, 5e, 4e] : hameau, bourg, trajet
+espace-productif [3e, 6e, 5e, 4e] : assemblage, recherche, piste
+amenagement-lgv [3e, 6e, 5e, 4e] : gare-nouvelle, ligne-rapide, ligne-locale
+outremer-insularite [3e, 6e, 5e, 4e] : port, aeroport, route-cotiere
+frontiere-europeenne [3e, 6e, 5e, 4e] : rive-francaise, rive-allemande, tramway

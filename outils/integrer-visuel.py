@@ -5,11 +5,35 @@ spec.json : liste de { id, titre, matiere, classes, mots, source (nom du fichier
   credit: { licence, auteur, fichier (page Commons ; liste pour un montage ; '' pour un dessin original) }, zones: [[id, nom, définition, x%, y%, r%]] }
   x, y en % de l'image d'origine (avant rotation), r en % de sa largeur.
 Écrit docs/illustrations/<id>.webp, met à jour index.json (v + 1), schemas.txt (liste lue par les IA) et credits.html.
-       python3 outils/integrer-visuel.py --liste : refait seulement schemas.txt."""
+       python3 outils/integrer-visuel.py --liste : refait seulement schemas.txt.
+       python3 outils/integrer-visuel.py --groupes : recalcule les accès scolaires du catalogue."""
 import json, os, subprocess, sys, html, math
 from PIL import Image, ImageDraw
 RACINE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 DOC = os.path.join(RACINE, 'docs', 'illustrations')
+
+
+# Même découpage que les profils. Les deux graphies de seconde sont utilisées
+# par les profils (2de) et le catalogue historique (2nde).
+GROUPES = (
+    ('PS', 'MS', 'GS'),
+    ('CP', 'CE1', 'CE2', 'CM1', 'CM2'),
+    ('6e', '5e', '4e', '3e'),
+    ('2de', '2nde', '1re', 'Tle'),
+)
+
+
+def ouvrir_groupes(item):
+    cibles = item.get('classesCibles', item.get('classes', []))
+    acces = list(cibles)
+    for groupe in GROUPES:
+        if any(c in cibles for c in groupe):
+            acces.extend(c for c in groupe if c not in acces)
+    if acces != item.get('classes', []):
+        item['classesCibles'] = cibles
+        item['classes'] = acces
+        return True
+    return False
 
 
 def ecrire_liste(idx):
@@ -31,6 +55,16 @@ def charger(chemin, largeur):
 def main():
     if sys.argv[1:] == ['--liste']:      # refaire seulement schemas.txt d'après index.json
         return ecrire_liste(json.load(open(os.path.join(DOC, 'index.json'), encoding='utf-8')))
+    if sys.argv[1:] == ['--groupes']:
+        chemin = os.path.join(DOC, 'index.json')
+        with open(chemin, encoding='utf-8') as f:
+            idx = json.load(f)
+        changements = sum(ouvrir_groupes(it) for it in idx['items'])
+        if changements:
+            idx['v'] += 1
+            with open(chemin, 'w', encoding='utf-8') as f:
+                json.dump(idx, f, ensure_ascii=False, indent=1)
+        return ecrire_liste(idx)
     spec = json.load(open(sys.argv[1], encoding='utf-8')); src = sys.argv[2]
     apercu = sys.argv[sys.argv.index('--apercu') + 1] if '--apercu' in sys.argv else None
     idx = json.load(open(os.path.join(DOC, 'index.json'), encoding='utf-8'))
@@ -66,6 +100,7 @@ def main():
         im.save(os.path.join(DOC, s['id'] + '.webp'), 'WEBP', quality=84, method=6)
         item = {'id': s['id'], 'titre': s['titre'], 'matiere': s['matiere'], 'classes': s['classes'], 'mots': s['mots'],
                 'image': s['id'] + '.webp', 'w': w, 'h': h, 'zones': zones, 'credit': s['credit']}
+        ouvrir_groupes(item)
         idx['items'] = [i for i in idx['items'] if i['id'] != s['id']] + [item]
         if apercu:
             os.makedirs(apercu, exist_ok=True)
