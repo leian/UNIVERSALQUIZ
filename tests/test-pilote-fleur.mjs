@@ -59,11 +59,11 @@ assert.match(eauGrok, /bibli:eau-changements-etat/);
 assert.match(eauGrok, /\|fusion\|/);
 assert.match(eauGrok, /\|solidification\|/);
 assert.doesNotMatch(eauGrok, /\|(?:vaporisation|liquefaction)[|=]/);
-assert.equal(compiler(await pilote.illustrations(eauGrok), '', '', 20).illustrees, 5);
+assert.equal(compiler(await pilote.illustrations(eauGrok), '', '', 20).illustrees, 7);
 const etats = pilote.ajouterQuestionsIllustrees(lecon('fusion ; solidification ; vaporisation ; liquéfaction', question), catalogue, '6e');
 assert.match(etats, /bibli:eau-changements-etat/);
 assert.doesNotMatch(etats, /bibli:cycle-naturel-eau/);
-assert.equal(compiler(await pilote.illustrations(etats), '', '', 20).illustrees, 3);
+assert.equal(compiler(await pilote.illustrations(etats), '', '', 20).illustrees, 5);
 const glace = pilote.ajouterQuestionsIllustrees(lecon('fusion', question), catalogue, '6e');
 assert.match(glace, /\|fusion\|/);
 assert.doesNotMatch(glace, /\|(?:solidification|vaporisation|liquefaction)[|=]/);
@@ -78,7 +78,7 @@ const sansVisuel = lecon('orbites des planètes', question);
 assert.equal(pilote.ajouterQuestionsIllustrees(sansVisuel, catalogue, '6e'), sansVisuel);
 assert.equal(pilote.ajouterQuestionsIllustrees(eau, null, '6e'), eau);
 const eauCompile = compiler(await pilote.illustrations(eauEnrichie), '', '', 20);
-assert.deepEqual([eauCompile.nb, eauCompile.illustrees], [3, 2]);
+assert.deepEqual([eauCompile.nb, eauCompile.illustrees], [5, 4]);
 assert.deepEqual([compiler(sansVisuel, '', '', 20).nb, compiler(sansVisuel, '', '', 20).illustrees], [1, 0]);
 assert.ok(compiler(sansVisuel).erreur);
 const sansCatalogue = chargerQuiz(async () => { throw new Error("Catalogue indisponible"); }, ressources, "");
@@ -90,7 +90,7 @@ const cercle = lecon('centre du cercle ; rayon ; diamètre', question).replace('
 const cercleEnrichi = pilote.ajouterQuestionsIllustrees(cercle, catalogue, '6e');
 assert.match(cercleEnrichi, /bibli:cercle-rayon-corde/);
 assert.doesNotMatch(cercleEnrichi, /corde=/);
-assert.equal(compiler(await pilote.illustrations(cercleEnrichi), '', '', 20).illustrees, 2);
+assert.equal(compiler(await pilote.illustrations(cercleEnrichi), '', '', 20).illustrees, 4);
 const diagnosticCercle = {};
 const cercleObserve = pilote.ajouterQuestionsIllustrees(
   lecon('cercle ; centre ; rayon ; diamètre ; corde', question).replace('|sciences|', '|mathématiques|'),
@@ -99,7 +99,7 @@ assert.deepEqual(diagnosticCercle.candidats, ['cercle-rayon-corde (rayon, diamet
 assert.deepEqual(diagnosticCercle.planches, ['cercle-rayon-corde']);
 assert.match(cercleObserve, /\|rayon\|/);
 assert.match(cercleObserve, /\|diametre=diamètre\|corde=corde\|/);
-assert.equal(compiler(await pilote.illustrations(cercleObserve), '', '', 20).illustrees, 2);
+assert.equal(compiler(await pilote.illustrations(cercleObserve), '', '', 20).illustrees, 4);
 
 const cercleSciences = cercle.replace('|mathématiques|', '|sciences|');
 assert.equal(pilote.ajouterQuestionsIllustrees(cercleSciences, catalogue, '6e'), cercleSciences);
@@ -130,7 +130,7 @@ for (const notions of ['Le cercle ; le centre ; le rayon ; le diamètre ; la cor
   const enrichiIA = pilote.ajouterQuestionsIllustrees(cercleIA(notions), catalogue, '6e');
   assert.match(enrichiIA, /^Z\|Touche le rayon représenté\.\|rayon\|/m, notions);
   assert.match(enrichiIA, /^E\|[^\n]*\|diametre=diamètre\|corde=corde\|/m, notions);
-  assert.equal(compiler(await pilote.illustrations(enrichiIA), '', '', 20).illustrees, 2, notions);
+  assert.equal(compiler(await pilote.illustrations(enrichiIA), '', '', 20).illustrees, 4, notions);
 }
 assert.equal(planches(cercleIA('rayon ; diamètre ; corde').replace('|maths|', '|Géométrie|'), '6e'), 'cercle-rayon-corde');
 for (const m of ['Sciences et technologie', 'Sciences de la vie et de la Terre', 'Physique-chimie', 'SVT'])
@@ -157,7 +157,7 @@ const diagnosticGrok = {};
 const grokEauEnrichi = pilote.ajouterQuestionsIllustrees(grokEau, catalogue, '6e', diagnosticGrok);
 assert.deepEqual(diagnosticGrok.planches, ['cycle-naturel-eau', 'eau-changements-etat']);
 const grokEauCompile = compiler(await pilote.illustrations(grokEauEnrichi), '', '', 20);
-assert.deepEqual([grokEauCompile.nb, grokEauCompile.jouables, grokEauCompile.illustrees], [20, 20, 5], JSON.stringify(grokEauCompile.avert));
+assert.deepEqual([grokEauCompile.nb, grokEauCompile.jouables, grokEauCompile.illustrees], [20, 20, 7], JSON.stringify(grokEauCompile.avert));
 const classementEau = runInContext('lireFormatLignes_', contexte)(grokEau).questions.find(q => q.groupes);
 assert.deepEqual(JSON.parse(JSON.stringify(classementEau.groupes.map(g => g.items))), [['vaporisation'], ['solidification'], ['fusion', 'liquéfaction']]);
 const suspectsPage = new Function(fonction('  function suspects(', '  window.__suspects') + 'return suspects;')();
@@ -176,7 +176,7 @@ const clp = lecon('pictogrammes CLP ; inflammable ; corrosif ; gaz sous pression
 const clpEnrichi = pilote.ajouterQuestionsIllustrees(clp, catalogue, 'adulte');
 assert.match(clpEnrichi, /bibli:pictogrammes-clp/);
 assert.doesNotMatch(clpEnrichi, /\|environnement[|=]|\|irritant[|=]/);
-assert.equal(compiler(await pilote.illustrations(clpEnrichi), '', '', 20).illustrees, 3);
+assert.equal(compiler(await pilote.illustrations(clpEnrichi), '', '', 20).illustrees, 5);
 assert.equal(pilote.ajouterQuestionsIllustrees(clp, catalogue, '6e'), clp);
 const securite = lecon('toxique ; nocif irritant ; dangereux pour l’environnement ; gaz sous pression ; comburant', question)
   .replace('T|Révision|', 'T|Sécurité en laboratoire|');
@@ -191,7 +191,7 @@ assert.match(securiteEnrichie, /\|toxicite-aigue\|/);
 assert.match(securiteEnrichie, /\|irritant\|/);
 assert.match(securiteEnrichie, /\|environnement=/);
 assert.doesNotMatch(securiteEnrichie, /\|comburant[|=]/);
-assert.equal(compiler(await pilote.illustrations(securiteEnrichie), '', '', 20).illustrees, 3);
+assert.equal(compiler(await pilote.illustrations(securiteEnrichie), '', '', 20).illustrees, 5);
 const securiteSansDangers = securite.replace(/# Notions : [^\n]*/, '# Notions : lunettes de sécurité ; blouse ; gants');
 assert.equal(pilote.ajouterQuestionsIllustrees(securiteSansDangers, catalogue, 'adulte'), securiteSansDangers);
 const securiteSansNotions = securite.replace(/^# Notions.*\n/m, '');
@@ -210,7 +210,7 @@ assert.match(clpDepuisReponses, /bibli:pictogrammes-clp/);
 assert.match(clpDepuisReponses, /\|inflammable\|/);
 assert.match(clpDepuisReponses, /\|gaz-pression=/);
 assert.doesNotMatch(clpDepuisReponses, /\|corrosif[|=]/);
-assert.equal(compiler(await pilote.illustrations(clpDepuisReponses), '', '', 20).illustrees, 2);
+assert.equal(compiler(await pilote.illustrations(clpDepuisReponses), '', '', 20).illustrees, 3);
 const sansQuestionsVisuelles = retourGemini.replace(/pictogramme de la /g, 'danger de la ');
 assert.equal(pilote.ajouterQuestionsIllustrees(sansQuestionsVisuelles, catalogue, 'adulte'), sansQuestionsVisuelles);
 assert.match(pilote.ajouterQuestionsIllustrees(clp.replace('|technique|', '|sciences|'), catalogue, 'adulte'), /bibli:pictogrammes-clp/);
@@ -253,4 +253,12 @@ assert.ok(quizCourt.nb < 20);
 assert.equal(publier(sansVisuel, [], '', '', 20).ok, true);
 assert.ok(publier(sansVisuel, [], '', '', false).erreur);
 assert.equal(publications, 3);
+// schéma muet et définitions sur un schéma de la bibliothèque : « mode=… » n'est pas une zone (la ligne E reste)
+const muet = await pilote.illustrations(['T|Filtrer|x|sciences|⚗️|🫗', 'F|f|bibli:filtration-du-sable',
+  'E|Complète le schéma muet.|filtre=Papier filtre|residu=Résidu|filtrat=Filtrat|Retiens-les.|sch=f|mode=muet',
+  'E|Place chaque définition.|filtre=Feuille poreuse qui retient les grains.|residu=Matière solide retenue.|filtrat=Liquide recueilli après le filtre.|Retiens-les.|sch=f|mode=definir',
+  'E|Zone absente.|filtre=Papier filtre|bouchon=Bouchon|x|sch=f|mode=muet'].join('\n'));
+assert.equal(muet.split('\n').filter(l => /^E\|/.test(l)).length, 2);
+assert.doesNotMatch(muet, /bouchon/);
+assert.equal(runInContext('lireFormatLignes_', contexte)(muet).questions.map(q => q.mode).join(','), 'muet,definir');
 console.log('Quiz illustrés : sélection locale, leçons partielles et publication automatique vérifiées.');
