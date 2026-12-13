@@ -1,6 +1,6 @@
 # Lot 013 · Proposition de 3e
 
-Phase 2 en cours. 39 faits, 1 à faire, 0 raté, 0 retiré. Prochain — 40, frontiere-europeenne.
+Phase 2 terminée. 40 faits, 0 à faire, 0 raté, 0 retiré. Contrôle avant intégration dans A-REPRENDRE.md.
 
 [Cycle 4](https://eduscol.education.gouv.fr/4362/enseigner-au-cycle-4) · [Catalogue v21, 254 entrées](../../../docs/illustrations/index.json) · [Règles](../../README.md). Sélection pour réviser en fin de cycle, incluant des acquis des années précédentes.
 
@@ -53,6 +53,6 @@ Aucun texte dans les images. Contrôler les pastilles à 360 px de haut. Conserv
 |37|espace-productif|Un pôle aéronautique français|geographie|["3e"]|industrie, innovation, production|assemblage, recherche, piste|Distinguer les fonctions d’un complexe industriel|fait|Illustration par code avec IA, sans référence importée. Contrôle à 360 px de haut.|
 |38|amenagement-lgv|Une ligne à grande vitesse et ses effets locaux|geographie|["3e"]|aménagement, accessibilité, transports|gare-nouvelle, ligne-rapide, ligne-locale|Comparer la desserte de deux communes sur une vue simplifiée|fait|Illustration par code avec IA, sans référence importée. Contrôle à 360 px de haut.|
 |39|outremer-insularite|Les liaisons d’une île française d’outre-mer|geographie|["3e"]|insularité, outre-mer, éloignement|port, aeroport, route-cotiere|Identifier les accès extérieurs et la circulation locale|fait|Illustration par code avec IA, sans référence importée. Contrôle à 360 px de haut.|
-|40|frontiere-europeenne|Travailler de part et d’autre du Rhin|geographie|["3e"]|frontière, Europe, coopération|rive-francaise, rive-allemande, tramway|Repérer la liaison Strasbourg–Kehl sur une vue orientée avec nord en haut|à faire|En attente de création|
+|40|frontiere-europeenne|Travailler de part et d’autre du Rhin|geographie|["3e"]|frontière, Europe, coopération|rive-francaise, rive-allemande, tramway|Repérer la liaison Strasbourg–Kehl sur une vue orientée avec nord en haut|fait|Illustration par code avec IA, sans référence importée. Contrôle à 360 px de haut. Nord en haut, vue simplifiée. Vérification factuelle du trajet sur strasbourg.eu, aucune image utilisée.|
 
 Écartés pour éviter les doublons ou le recours au texte : structure de l’ADN, mitose, droite affine, institutions de la Ve République, dates isolées, calculs numériques sans support visuel et lecture de slogans.

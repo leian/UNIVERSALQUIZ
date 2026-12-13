@@ -2509,5 +2509,52 @@
         ]
       ]
     ]
+  },
+  {
+    "id": "frontiere-europeenne",
+    "titre": "Travailler de part et d’autre du Rhin",
+    "matiere": "geographie",
+    "classes": [
+      "3e"
+    ],
+    "mots": [
+      "frontière",
+      "Europe",
+      "coopération"
+    ],
+    "source": "frontiere-europeenne.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "rive-francaise",
+        "rive française",
+        "Strasbourg se trouve à l’ouest du Rhin, à gauche sur cette vue orientée au nord.",
+        28.7,
+        75.71,
+        5
+      ],
+      [
+        "rive-allemande",
+        "rive allemande",
+        "Kehl se situe à l’est du Rhin, à droite sur cette vue.",
+        68.4,
+        76.29,
+        5
+      ],
+      [
+        "tramway",
+        "tramway transfrontalier",
+        "La ligne D traverse le Rhin et relie Strasbourg à Kehl.",
+        49.9,
+        47.71,
+        5
+      ]
+    ]
   }
 ]
