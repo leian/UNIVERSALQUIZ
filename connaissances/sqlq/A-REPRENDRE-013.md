@@ -4,7 +4,7 @@ SoccaQuiz (leian), CC BY-NC 4.0. Base 260bac9. Observation seule, calcul local d
 
 ## Bloc de remplacement du lot 013
 
-Dans `src/sqlq.js`, remplacer les deux fonctions commençant à `function sqkFactCle12_` et s’arrêtant juste avant `function sqkIndex12_`. Ce bloc reprend intégralement `patrons-013.js`. Ne l’appliquer qu’une fois. La PR #134 le contient déjà.
+Dans `src/sqlq.js`, remplacer les deux fonctions commençant à `function sqkFactCle12_` et s’arrêtant juste avant `function sqkIndex12_`. Ce bloc reprenait intégralement `patrons-013.js`, retiré à l’intégration. Il est déjà appliqué (PR #134) : ne pas l’appliquer une seconde fois.
 
 ```js
 // SQLQ-013 — SoccaQuiz (leian), CC BY-NC 4.0.
