@@ -1,0 +1,590 @@
+[
+  {
+    "id": "maths-c3-016-produit-1-t1",
+    "connaissance_id": "maths-c3-016-produit-1",
+    "type": "reponse",
+    "entree": "3,6",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-016-produit-1-t2",
+    "connaissance_id": "maths-c3-016-produit-1",
+    "type": "reponse",
+    "entree": "3.6",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-016-produit-1-t3",
+    "connaissance_id": "maths-c3-016-produit-1",
+    "type": "reponse",
+    "entree": "3,60",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-016-produit-1-t4",
+    "connaissance_id": "maths-c3-016-produit-1",
+    "type": "reponse",
+    "entree": "36",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-016-produit-1-t5",
+    "connaissance_id": "maths-c3-016-produit-1",
+    "type": "reponse",
+    "entree": "0,36",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-016-produit-1-t6",
+    "connaissance_id": "maths-c3-016-produit-1",
+    "type": "reponse",
+    "entree": "3,9",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-016-produit-1-t7",
+    "connaissance_id": "maths-c3-016-produit-1",
+    "type": "reponse",
+    "entree": "3,6 cm",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-016-produit-2-t1",
+    "connaissance_id": "maths-c3-016-produit-2",
+    "type": "reponse",
+    "entree": "1,8",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-016-produit-2-t2",
+    "connaissance_id": "maths-c3-016-produit-2",
+    "type": "reponse",
+    "entree": "1.8",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-016-produit-2-t3",
+    "connaissance_id": "maths-c3-016-produit-2",
+    "type": "reponse",
+    "entree": "1,80",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-016-produit-2-t4",
+    "connaissance_id": "maths-c3-016-produit-2",
+    "type": "reponse",
+    "entree": "18",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-016-produit-2-t5",
+    "connaissance_id": "maths-c3-016-produit-2",
+    "type": "reponse",
+    "entree": "0,18",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-016-produit-2-t6",
+    "connaissance_id": "maths-c3-016-produit-2",
+    "type": "reponse",
+    "entree": "4,1",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-016-produit-2-t7",
+    "connaissance_id": "maths-c3-016-produit-2",
+    "type": "reponse",
+    "entree": "1,8 cm",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-016-produit-3-t1",
+    "connaissance_id": "maths-c3-016-produit-3",
+    "type": "reponse",
+    "entree": "0,5",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-016-produit-3-t2",
+    "connaissance_id": "maths-c3-016-produit-3",
+    "type": "reponse",
+    "entree": "0.5",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-016-produit-3-t3",
+    "connaissance_id": "maths-c3-016-produit-3",
+    "type": "reponse",
+    "entree": "0,50",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-016-produit-3-t4",
+    "connaissance_id": "maths-c3-016-produit-3",
+    "type": "reponse",
+    "entree": "5",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-016-produit-3-t5",
+    "connaissance_id": "maths-c3-016-produit-3",
+    "type": "reponse",
+    "entree": "0,05",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-016-produit-3-t6",
+    "connaissance_id": "maths-c3-016-produit-3",
+    "type": "reponse",
+    "entree": "1,65",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-016-produit-3-t7",
+    "connaissance_id": "maths-c3-016-produit-3",
+    "type": "reponse",
+    "entree": "0,5 cm",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-016-produit-4-t1",
+    "connaissance_id": "maths-c3-016-produit-4",
+    "type": "reponse",
+    "entree": "1,26",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-016-produit-4-t2",
+    "connaissance_id": "maths-c3-016-produit-4",
+    "type": "reponse",
+    "entree": "1.26",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-016-produit-4-t3",
+    "connaissance_id": "maths-c3-016-produit-4",
+    "type": "reponse",
+    "entree": "1,260",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-016-produit-4-t4",
+    "connaissance_id": "maths-c3-016-produit-4",
+    "type": "reponse",
+    "entree": "12,6",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-016-produit-4-t5",
+    "connaissance_id": "maths-c3-016-produit-4",
+    "type": "reponse",
+    "entree": "0,126",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-016-produit-4-t6",
+    "connaissance_id": "maths-c3-016-produit-4",
+    "type": "reponse",
+    "entree": "4,5",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-016-produit-4-t7",
+    "connaissance_id": "maths-c3-016-produit-4",
+    "type": "reponse",
+    "entree": "1,26 cm",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-016-produit-5-t1",
+    "connaissance_id": "maths-c3-016-produit-5",
+    "type": "reponse",
+    "entree": "0,084",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-016-produit-5-t2",
+    "connaissance_id": "maths-c3-016-produit-5",
+    "type": "reponse",
+    "entree": "0.084",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-016-produit-5-t3",
+    "connaissance_id": "maths-c3-016-produit-5",
+    "type": "reponse",
+    "entree": "0,0840",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-016-produit-5-t4",
+    "connaissance_id": "maths-c3-016-produit-5",
+    "type": "reponse",
+    "entree": "0,84",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-016-produit-5-t5",
+    "connaissance_id": "maths-c3-016-produit-5",
+    "type": "reponse",
+    "entree": "0,0084",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-016-produit-5-t6",
+    "connaissance_id": "maths-c3-016-produit-5",
+    "type": "reponse",
+    "entree": "0,82",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-016-produit-5-t7",
+    "connaissance_id": "maths-c3-016-produit-5",
+    "type": "reponse",
+    "entree": "0,084 cm",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-016-produit-6-t1",
+    "connaissance_id": "maths-c3-016-produit-6",
+    "type": "reponse",
+    "entree": "0,048",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-016-produit-6-t2",
+    "connaissance_id": "maths-c3-016-produit-6",
+    "type": "reponse",
+    "entree": "0.048",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-016-produit-6-t3",
+    "connaissance_id": "maths-c3-016-produit-6",
+    "type": "reponse",
+    "entree": "0,0480",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-016-produit-6-t4",
+    "connaissance_id": "maths-c3-016-produit-6",
+    "type": "reponse",
+    "entree": "0,48",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-016-produit-6-t5",
+    "connaissance_id": "maths-c3-016-produit-6",
+    "type": "reponse",
+    "entree": "0,0048",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-016-produit-6-t6",
+    "connaissance_id": "maths-c3-016-produit-6",
+    "type": "reponse",
+    "entree": "0,68",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-016-produit-6-t7",
+    "connaissance_id": "maths-c3-016-produit-6",
+    "type": "reponse",
+    "entree": "0,048 cm",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-016-produit-7-t1",
+    "connaissance_id": "maths-c3-016-produit-7",
+    "type": "reponse",
+    "entree": "2,46",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-016-produit-7-t2",
+    "connaissance_id": "maths-c3-016-produit-7",
+    "type": "reponse",
+    "entree": "2.46",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-016-produit-7-t3",
+    "connaissance_id": "maths-c3-016-produit-7",
+    "type": "reponse",
+    "entree": "2,460",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-016-produit-7-t4",
+    "connaissance_id": "maths-c3-016-produit-7",
+    "type": "reponse",
+    "entree": "24,6",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-016-produit-7-t5",
+    "connaissance_id": "maths-c3-016-produit-7",
+    "type": "reponse",
+    "entree": "0,246",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-016-produit-7-t6",
+    "connaissance_id": "maths-c3-016-produit-7",
+    "type": "reponse",
+    "entree": "3,25",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-016-produit-7-t7",
+    "connaissance_id": "maths-c3-016-produit-7",
+    "type": "reponse",
+    "entree": "2,46 cm",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-016-produit-8-t1",
+    "connaissance_id": "maths-c3-016-produit-8",
+    "type": "reponse",
+    "entree": "0,01",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-016-produit-8-t2",
+    "connaissance_id": "maths-c3-016-produit-8",
+    "type": "reponse",
+    "entree": "0.01",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-016-produit-8-t3",
+    "connaissance_id": "maths-c3-016-produit-8",
+    "type": "reponse",
+    "entree": "0,010",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-016-produit-8-t4",
+    "connaissance_id": "maths-c3-016-produit-8",
+    "type": "reponse",
+    "entree": "0,1",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-016-produit-8-t5",
+    "connaissance_id": "maths-c3-016-produit-8",
+    "type": "reponse",
+    "entree": "0,001",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-016-produit-8-t6",
+    "connaissance_id": "maths-c3-016-produit-8",
+    "type": "reponse",
+    "entree": "0,29",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-016-produit-8-t7",
+    "connaissance_id": "maths-c3-016-produit-8",
+    "type": "reponse",
+    "entree": "0,01 cm",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-016-produit-9-t1",
+    "connaissance_id": "maths-c3-016-produit-9",
+    "type": "reponse",
+    "entree": "0,75",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-016-produit-9-t2",
+    "connaissance_id": "maths-c3-016-produit-9",
+    "type": "reponse",
+    "entree": "0.75",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-016-produit-9-t3",
+    "connaissance_id": "maths-c3-016-produit-9",
+    "type": "reponse",
+    "entree": "0,750",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-016-produit-9-t4",
+    "connaissance_id": "maths-c3-016-produit-9",
+    "type": "reponse",
+    "entree": "7,5",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-016-produit-9-t5",
+    "connaissance_id": "maths-c3-016-produit-9",
+    "type": "reponse",
+    "entree": "0,075",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-016-produit-9-t6",
+    "connaissance_id": "maths-c3-016-produit-9",
+    "type": "reponse",
+    "entree": "3,95",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-016-produit-9-t7",
+    "connaissance_id": "maths-c3-016-produit-9",
+    "type": "reponse",
+    "entree": "0,75 cm",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-016-produit-10-t1",
+    "connaissance_id": "maths-c3-016-produit-10",
+    "type": "reponse",
+    "entree": "0,0225",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-016-produit-10-t2",
+    "connaissance_id": "maths-c3-016-produit-10",
+    "type": "reponse",
+    "entree": "0.0225",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-016-produit-10-t3",
+    "connaissance_id": "maths-c3-016-produit-10",
+    "type": "reponse",
+    "entree": "0,02250",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-016-produit-10-t4",
+    "connaissance_id": "maths-c3-016-produit-10",
+    "type": "reponse",
+    "entree": "0,225",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-016-produit-10-t5",
+    "connaissance_id": "maths-c3-016-produit-10",
+    "type": "reponse",
+    "entree": "0,00225",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-016-produit-10-t6",
+    "connaissance_id": "maths-c3-016-produit-10",
+    "type": "reponse",
+    "entree": "0,3",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-016-produit-10-t7",
+    "connaissance_id": "maths-c3-016-produit-10",
+    "type": "reponse",
+    "entree": "0,0225 cm",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-016-produit-11-t1",
+    "connaissance_id": "maths-c3-016-produit-11",
+    "type": "reponse",
+    "entree": "24,15",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-016-produit-11-t2",
+    "connaissance_id": "maths-c3-016-produit-11",
+    "type": "reponse",
+    "entree": "24.15",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-016-produit-11-t3",
+    "connaissance_id": "maths-c3-016-produit-11",
+    "type": "reponse",
+    "entree": "24,150",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-016-produit-11-t4",
+    "connaissance_id": "maths-c3-016-produit-11",
+    "type": "reponse",
+    "entree": "241,5",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-016-produit-11-t5",
+    "connaissance_id": "maths-c3-016-produit-11",
+    "type": "reponse",
+    "entree": "2,415",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-016-produit-11-t6",
+    "connaissance_id": "maths-c3-016-produit-11",
+    "type": "reponse",
+    "entree": "12,8",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-016-produit-11-t7",
+    "connaissance_id": "maths-c3-016-produit-11",
+    "type": "reponse",
+    "entree": "24,15 cm",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-016-produit-12-t1",
+    "connaissance_id": "maths-c3-016-produit-12",
+    "type": "reponse",
+    "entree": "6,02",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-016-produit-12-t2",
+    "connaissance_id": "maths-c3-016-produit-12",
+    "type": "reponse",
+    "entree": "6.02",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-016-produit-12-t3",
+    "connaissance_id": "maths-c3-016-produit-12",
+    "type": "reponse",
+    "entree": "6,020",
+    "attendu": "accepter"
+  },
+  {
+    "id": "maths-c3-016-produit-12-t4",
+    "connaissance_id": "maths-c3-016-produit-12",
+    "type": "reponse",
+    "entree": "60,2",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-016-produit-12-t5",
+    "connaissance_id": "maths-c3-016-produit-12",
+    "type": "reponse",
+    "entree": "0,602",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-016-produit-12-t6",
+    "connaissance_id": "maths-c3-016-produit-12",
+    "type": "reponse",
+    "entree": "12,54",
+    "attendu": "refuser"
+  },
+  {
+    "id": "maths-c3-016-produit-12-t7",
+    "connaissance_id": "maths-c3-016-produit-12",
+    "type": "reponse",
+    "entree": "6,02 cm",
+    "attendu": "refuser"
+  }
+]
