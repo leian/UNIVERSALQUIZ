@@ -1,0 +1,14 @@
+T|Mélange homogène ou hétérogène ?|Observer un mélange à l’œil nu|sciences|👀|🥤
+# Notions : mélange homogène ; mélange hétérogène ; eau et huile ; eau et sable ; eau et sel ; émulsion
+## Trois mélanges au repos|🖼️
+F|repos|bibli:melanges-au-repos
+Z|Touche le mélange homogène.|eau-sel|Le sel dissous n’est plus visible à l’œil nu : l’eau salée est un mélange homogène.|sch=repos
+Z|Touche le mélange où un solide se dépose au fond du verre.|eau-sable|On voit les grains de sable à l’œil nu : ce mélange est hétérogène.|sch=repos
+E|Complète le schéma muet.|eau-huile=Eau et huile|eau-sable=Eau et sable|eau-sel=Eau et sel|Les trois mélanges : eau et huile, eau et sable, eau et sel.|sch=repos|mode = muet
+E|Place chaque définition sur sa pastille.|eau-huile=Deux liquides non miscibles forment des couches distinctes.|eau-sable=Des grains solides se déposent au fond du verre.|eau-sel=Les cristaux dissous ne sont plus visibles à l’œil nu.|L’eau et l’huile forment deux couches, le sable se dépose, le sel dissous devient invisible.|sch=repos|mode = definir
+## Reconnaître un mélange|👀
+A|Associe chaque type de mélange à sa description.|Mélange homogène=On ne distingue pas ses constituants à l’œil nu|Mélange hétérogène=On distingue ses constituants à l’œil nu
+C|Classe ces mélanges.|Homogène: eau minérale; eau sucrée; air|Hétérogène: jus de fruits avec pulpe; eau et sable; vinaigrette agitée
+Q|L’eau minérale contient des sels minéraux invisibles. Quel type de mélange est-elle ?|Un mélange homogène|Un mélange hétérogène|Un alliage|Un corps pur|exp=On ne distingue pas les sels minéraux à l’œil nu : l’eau minérale est un mélange homogène.
+Q|Au repos, le lait de chaux forme un dépôt blanc au fond du bécher. Quel type de mélange est-il ?|Un mélange hétérogène|Un mélange homogène|Un alliage|Un corps pur|exp=On voit les particules de chaux se déposer : le lait de chaux est un mélange hétérogène.
+V|Une vinaigrette bien agitée devient un mélange homogène.|F|On voit encore des gouttelettes d’huile dans le vinaigre : c’est un mélange hétérogène appelé émulsion.
