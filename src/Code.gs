@@ -2833,6 +2833,17 @@ function reconnaitre_(cle) {
   PARENT_ = { h, role: x.role === 'proprio' ? 'proprio' : 'parent', nom: x.nom };
   return true;
 }
+/* L'espace parent servi hors de Google (site/parent, publié à part sur Cloudflare) remplace lui-même les balises
+   « commun/… » par ses propres fichiers lib/, et retire celles qu'il ne connaît pas. Un fichier commun ajouté
+   après sa dernière publication manquait donc à la page (13 déc. 2026 : « SQIllustrations is not defined » sur
+   « Mettre à jour » de la bibliothèque). Ici, tout fichier commun que la coquille ne déclare pas connaître (o.libs ;
+   coquilles plus anciennes : la liste d'avant illustrations.js) est inséré dans la page avant l'envoi. */
+const COMMUN_COQUILLE_ANCIENNE_ = ['moteur-quiz.css', 'themes.css', 'suivi.js', 'recompenses.js', 'moteur-quiz.js', 'animations.js', 'dessins.js', 'badges.js'];
+function communInconnus_(html, libs) {
+  const connus = Array.isArray(libs) ? libs.map(String) : COMMUN_COQUILLE_ANCIENNE_;
+  return html.replace(/<script\b[^>]*src=["']commun\/([\w.-]+\.js)["'][^>]*>\s*<\/script>/gi, (m, f) =>
+    COMMUN[f] && connus.indexOf(f) < 0 ? lib_(COMMUN[f], true) : m);
+}
 /* action d'un parent, depuis un appareil reconnu : les mêmes fonctions api… que les pages servies par Google */
 function actionParent_(o) {
   if (!reconnaitre_(o.cle)) return { __status: 401, erreur: 'Cet appareil n\'est plus reconnu. Demande un nouveau lien au parent qui a installé SoccaQuiz.' };
@@ -2845,7 +2856,7 @@ function actionParent_(o) {
       const page = nettoyerNom_(o.page || 'tableau-de-bord');
       if (PAGES_PARENT.indexOf(page) < 0) return { erreur: 'Page inconnue.' };
       const inst = installer_(), cat = catalogue_(inst.dossier);
-      return { page, html: lib_(PAGES[page], true), reglages: reglagesPage_(page, inst, cat), quiz: cat.QUIZ, matieres: MATIERES, polices: POLICES, prenom: CONFIG.prenom || '', enfant: enfantId_() };
+      return { page, html: communInconnus_(lib_(PAGES[page], true), o.libs), reglages: reglagesPage_(page, inst, cat), quiz: cat.QUIZ, matieres: MATIERES, polices: POLICES, prenom: CONFIG.prenom || '', enfant: enfantId_() };
     }
     const nom = String(o.action || '');
     if (!/^api[A-Z]\w{1,40}$/.test(nom) || nom === 'apiPourEnfant' || typeof globalThis[nom] !== 'function') return { __status: 400, erreur: 'Action inconnue.' };
