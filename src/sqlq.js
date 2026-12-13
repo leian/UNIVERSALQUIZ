@@ -776,8 +776,8 @@ function sqlqInter11_(p){
 }
 SQLQ_IDS11_.forEach(function(id){SQLQ_STRUCT_[id]=function(p){return !!sqlqInter11_(p)[id];};SQLQ_EXCEPTIONS_[id]=function(p){return !sqlqPret10_(p);};});
 
-/* SQLQ-012 — SoccaQuiz (leian), CC BY-NC 4.0. Candidat, observation seule.
-   Le marqueur reste null tant que Yan n'a pas validé la copie locale du référentiel au build. */
+/* SQLQ-012 — SoccaQuiz (leian), CC BY-NC 4.0. Observation seule.
+   Le build injecte le référentiel SQKE local. */
 var SQLQ_REF12_ = /*__SQLQ_REF12__*/null;
 var SQLQ_REF_SOURCE12_ = null, SQLQ_REF_INDEX12_ = null;
 var SQLQ_REF_EMPREINTE12_ = null;   /* SHA-256 du JSON canonique, renseigné au build avec le référentiel */
@@ -812,6 +812,52 @@ function sqkExpr12_(s){
   if((m[2]==='+'||m[2]==='×')&&a[0]>=BigInt(0)&&b[0]>=BigInt(0))k.sort();
   return 'op:'+m[2]+':'+k.join(':');
 }
+// SQLQ-013 — SoccaQuiz (leian), CC BY-NC 4.0.
+// Unités sensibles à la casse. Ne pas rabattre « Mg » sur « mg ».
+function sqkConversion13_(n, a, b) {
+  var u = SQLQ_U6_[a], v = SQLQ_U6_[b];
+  if (!Array.isArray(u) || !Array.isArray(v) || u[0] !== v[0] || a === b ||
+      !sqlqRationnel_(n)) return null;
+  return 'conv:' + n + ':' + a + '>' + b;
+}
+function sqkPart13_(t, n) {
+  // Conserver la graphie : 1/2, 2/4 et 50 % ont des confusions distinctes.
+  return sqlqRationnel_(t) && sqlqRationnel_(n) ? 'part:' + t + ':' + n : null;
+}
+function sqkPuissance13_(s) {
+  var m = s.match(/^(\d+)([²³])$/);
+  if (m) return 'puiss:' + m[1] + ':' + (m[2] === '²' ? 2 : 3);
+  m = s.match(/^le (carre|cube) de (\d+)$/);
+  return m ? 'puiss:' + m[2] + ':' + (m[1] === 'carre' ? 2 : 3) : null;
+}
+function sqkFait13_(texte) {
+  var m = texte.trim().replace(/\s+/g,' ').match(/^(\d+(?:\/\d+)?) (\S+) correspond à (\d+(?:,\d+)?) (\S+)\.$/);
+  if (m) {
+    var cle = sqkConversion13_(m[1],m[2],m[4]);
+    return cle ? {k:cle,u:m[4],r:m[3]} : null;
+  }
+  var s = sqkTexte12_(texte);
+  m = s.match(/^(\d+(?:\/\d+| %)) de (\d+) vaut (\d+)\.$/);
+  if (m) {
+    var part = sqkPart13_(m[1],m[2]);
+    return part ? {k:part,u:'',r:m[3]} : null;
+  }
+  m = s.match(/^(\d+[²³]|le (?:carre|cube) de \d+) (?:=|est) ([\d ]+)\.$/);
+  return m ? {k:sqkPuissance13_(m[1]),u:'',r:m[2]} : null;
+}
+function sqkQuestion13_(texte) {
+  var q = texte.trim().replace(/\s+/g,' ').replace(/[.?!]$/,'').trim();
+  var m = q.match(/^[Cc]onvertis (\d+(?:\/\d+)?) (\S+) en (\S+)$/);
+  if (m) return sqkConversion13_(m[1],m[2],m[3]);
+  m = q.match(/^(?:[Cc]ombien de (\S+) dans|[Àà] combien de (\S+) correspond) (\d+(?:\/\d+)?) (\S+)$/);
+  if (m) return sqkConversion13_(m[3],m[4],m[1] || m[2]);
+  m = sqkTexte12_(q).match(/^quel est (le (?:carre|cube) de \d+)$/);
+  if (m) return sqkPuissance13_(m[1]);
+  m = sqkTexte12_(q).match(/^(?:que vaut|calcule|combien font) (.+)$/);
+  if (!m) return null;
+  var p = m[1].match(/^(\d+(?:\/\d+| %)) de (\d+)$/);
+  return p ? sqkPart13_(p[1],p[2]) : sqkPuissance13_(m[1]);
+}
 function sqkFactCle12_(f){
   if(!f||f.matiere!=='maths'||typeof f.fait!=='string'||f.fait.length>200)return null;
   var s=sqkTexte12_(f.fait), m=s.match(/^(.+?)\s*=\s*(.+)\.$/), k;
@@ -820,7 +866,7 @@ function sqkFactCle12_(f){
   if(m){k=sqkRKey12_(sqkVal12_(m[2],''));if(k)return {k:(m[1]==='le double'?'double:':'moitie:')+k,u:'',r:m[3]};}
   m=s.match(/^un (angle plein|demi-tour) mesure (\d+)°\.$/);
   if(m)return {k:'angle:'+m[1],u:'°',r:m[2]};
-  return null;
+  return sqkFait13_(f.fait);
 }
 function sqkQuestionCle12_(q){
   if(typeof q!=='string'||q.length>200)return null;
@@ -830,7 +876,7 @@ function sqkQuestionCle12_(q){
   m=s.match(SQLQ_DBQ_RE12_);
   if(m){k=sqkRKey12_(sqkVal12_(m[2],''));if(k)return (m[1]==='quel est le double'?'double:':'moitie:')+k;}
   m=s.match(/^combien de degres mesure un (angle plein|demi-tour)$/);
-  return m?'angle:'+m[1]:null;
+  return m?'angle:'+m[1]:sqkQuestion13_(q);
 }
 function sqkIndex12_(ref){
   var idx=Object.create(null);
