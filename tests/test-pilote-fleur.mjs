@@ -6,12 +6,16 @@ const lire = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8'
 const page = lire('src/page-ajouter.html');
 const fonction = (nom, fin) => page.slice(page.indexOf(nom), page.indexOf(fin));
 const catalogue = JSON.parse(lire('docs/illustrations/index.json'));
-const chargerQuiz = new Function('chargerIllus', 'fetch', 'URL_ILLUS',
-  fonction('  async function illustrations(', '  window.__illustrations') +
+const chargerQuiz = new Function('chargerIllus', 'fetch', 'SQIllustrations',
+  fonction('  const illustrations = ', '  window.__illustrations') +
   fonction('  // Chaque question déclare', '  async function creer(') +
   'return { ajouterQuestionsIllustrees, illustrations };');
-const ressources = async url => ({ ok: true, text: async () => lire('docs/illustrations/' + url.split('/').pop()) });
-const pilote = chargerQuiz(async () => catalogue, ressources, 'https://leian.github.io/UNIVERSALQUIZ/illustrations/');
+const ressources = async url => { const t = lire('docs/illustrations/' + url.split('/').pop()); return { ok: true, text: async () => t, json: async () => JSON.parse(t) }; };
+// commun/illustrations.js : même code pour « Coller et créer » et la bibliothèque de quiz du tableau de bord
+const contexteIllus = createContext({ fetch: ressources });
+runInContext('var window = this;' + lire('moteur/commun/illustrations.js'), contexteIllus);
+const SQIllustrations = contexteIllus.SQIllustrations;
+const pilote = chargerQuiz(async () => catalogue, ressources, SQIllustrations);
 
 const question = 'S|Que transporte le pollen ?|Les cellules reproductrices mâles|Le pollen les contient.';
 const contexte = createContext({});
@@ -81,7 +85,9 @@ const eauCompile = compiler(await pilote.illustrations(eauEnrichie), '', '', 20)
 assert.deepEqual([eauCompile.nb, eauCompile.illustrees], [5, 4]);
 assert.deepEqual([compiler(sansVisuel, '', '', 20).nb, compiler(sansVisuel, '', '', 20).illustrees], [1, 0]);
 assert.ok(compiler(sansVisuel).erreur);
-const sansCatalogue = chargerQuiz(async () => { throw new Error("Catalogue indisponible"); }, ressources, "");
+const contexteSansCatalogue = createContext({ fetch: async url => { if (url.endsWith('index.json')) throw new Error("Catalogue indisponible"); return ressources(url); } });
+runInContext('var window = this;' + lire('moteur/commun/illustrations.js'), contexteSansCatalogue);
+const sansCatalogue = chargerQuiz(async () => { throw new Error("Catalogue indisponible"); }, ressources, contexteSansCatalogue.SQIllustrations);
 const sansDessins = compiler(await sansCatalogue.illustrations(eauEnrichie), '', '', 20);
 assert.deepEqual([sansDessins.nb, sansDessins.illustrees], [1, 0]);
 
@@ -262,3 +268,27 @@ assert.equal(muet.split('\n').filter(l => /^E\|/.test(l)).length, 2);
 assert.doesNotMatch(muet, /bouchon/);
 assert.equal(runInContext('lireFormatLignes_', contexte)(muet).questions.map(q => q.mode).join(','), 'muet,definir');
 console.log('Quiz illustrés : sélection locale, leçons partielles et publication automatique vérifiées.');
+
+// Bibliothèque de quiz (tableau de bord → « Ajouter à mon site » / « Mettre à jour ») : le texte publié garde F|nom|bibli:id ;
+// sans la résolution des dessins, le serveur ignorait toutes les questions avec schéma (quiz de sciences 6e, 13 déc. 2026).
+{
+  const tdb = lire('moteur/tableau-de-bord.html');
+  assert.match(tdb, /<script src="commun\/illustrations\.js"><\/script>/);
+  assert.match(tdb, /texte\(q\.id\)\.then\(t => SQIllustrations\.resoudre\(t\)\)\.then\(t => \{\s*google\.script\.run/);
+  assert.match(tdb, /\.then\(t => SQIllustrations\.resoudre\(t\)\)\s*\.then\(t => Sig\.appel\("apiRemplacerQuiz"/);
+  assert.match(page, /<script src="commun\/illustrations\.js"><\/script>/);
+  const attendus = {
+    'sciences-separer-les-constituants-d-un-melange': 5,
+    'sciences-melange-homogene-ou-heterogene': 4,
+    'sciences-realiser-des-melanges': 2
+  };
+  for (const [id, n] of Object.entries(attendus)) {
+    const brut = lire('docs/bibliotheque/' + id + '.txt');
+    assert.equal(compiler(brut, id, '1', 0).illustrees, 0, id + ' : sans résolution, aucune question avec schéma (le défaut corrigé)');
+    const q = compiler(await SQIllustrations.resoudre(brut), id, '1', 0);
+    assert.equal(q.illustrees, n, id + ' : questions avec schéma gardées');
+    assert.equal(q.avert.filter(a => /schéma|zone|étiquettes/.test(a)).join(' / '), '', id);
+  }
+  console.log('✅ bibliothèque de quiz : les questions avec schéma sont gardées à l\'ajout et à la mise à jour');
+}
+

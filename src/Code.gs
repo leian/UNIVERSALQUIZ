@@ -321,7 +321,8 @@ const COMMUN = {
   'moteur-quiz.js': 'lib/moteur-quiz-js',
   'animations.js': 'lib/animations-js',
   'dessins.js': 'lib/dessins-js',
-  'badges.js': 'lib/badges-js'
+  'badges.js': 'lib/badges-js',
+  'illustrations.js': 'lib/illustrations-js'
 };
 const MATIERES = {
   francais:   { nom: 'Français',   emo: '📖', c: 'var(--fr)' },
