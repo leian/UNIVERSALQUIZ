@@ -1705,6 +1705,37 @@ try {
     ok(/Ton parent va regarder/.test(await page.locator('.signaler-zone').first().innerText()), 'site de l\'enfant : signalement envoyé, « Merci ! Ton parent va regarder ça. »');
     const refusE = await ev(`[apiSignalements(), apiRemplacerQuiz(${JSON.stringify(fichierS)}, "T|x"), apiSignalementMaj("x", "ignore")]`);
     ok(refusE.r.every(x => x && x.__status === 403), 'site de l\'enfant : lire les signalements, corriger un quiz ou changer un statut sont refusés');
+    // quiz sans « À retenir » (lignes M absentes, comme les quiz de la bibliothèque) : bouton pour tout le quiz en bas du bilan
+    {
+      await ev('CONFIG.espace = ""');
+      const qn = await ev(`apiAjouterQuiz(${JSON.stringify("T|Les fleuves sans rappel|Essai|geographie|🗺️|🌊\n## Fleuves|🌊\nS|Quel fleuve traverse Paris ?|Seine|La Seine traverse Paris.\nS|Quel fleuve traverse Lyon ?|Rhône|Le Rhône traverse Lyon.\nS|Quel fleuve traverse Bordeaux ?|Garonne|La Garonne traverse Bordeaux.")})`);
+      await ev('CONFIG.espace = "enfant"');
+      await page.goto(BASE + '/exec?page=' + encodeURIComponent(qn.r.page));
+      await page.locator('.start-btn').waitFor(); await page.evaluate(() => MoteurQuiz.niveau('moyen'));
+      await page.locator('.start-btn').click();
+      for (let i = 0; i < 40 && !(await page.locator('.result-card').count()); i++) {
+        if (await page.locator('.next-btn').count()) { await page.locator('.next-btn').click(); continue; }
+        if (await page.locator('#ans-input').count()) { await page.fill('#ans-input', 'zzz'); await page.keyboard.press('Enter'); continue; }
+        if (await page.locator('.opt-btn:not([disabled])').count()) { await page.locator('.opt-btn:not([disabled])').first().click(); continue; }
+        await page.evaluate(() => MoteurQuiz.repondre('x', false)).catch(() => {});   // exercices à toucher (lettres, étiquettes…)
+        await page.waitForTimeout(80);
+      }
+      await page.waitForTimeout(400);
+      const fin = page.locator('.result-card > .signaler-zone[data-i="-2"] .signaler');
+      await fin.waitFor({ timeout: 5000 }).catch(() => {});
+      const finTxt = await page.evaluate(() => Array.from(document.querySelectorAll('.result-card > .signaler-zone[data-i="-2"] .signaler')).map(x => x.textContent).join('|'));
+      ok(!(await page.locator('.frise-section').count()) && /dans ce quiz/.test(finTxt) && !/\|/.test(finTxt),
+        'site de l\'enfant : quiz sans « À retenir » → « Signaler une erreur dans ce quiz » en bas du bilan — ' + finTxt);
+      await fin.click();
+      await page.locator('.signaler-form textarea').last().fill('La question sur Lyon est bizarre');
+      await page.locator('.signaler-form .signaler-oui').last().click();
+      await page.locator('.result-card > .signaler-zone .signaler-merci').waitFor({ timeout: 5000 }).catch(() => {});
+      await ev('CONFIG.espace = "parent"');
+      const sq = (await ev('apiSignalements()')).r.liste.find(x => x.page === qn.r.page);
+      await ev('CONFIG.espace = "enfant"');
+      ok(sq && sq.origine === 'enfant' && sq.motif === 'question' && /^Tout le quiz : La question sur Lyon/.test(sq.question),
+        'site de l\'enfant : signalement de tout le quiz enregistré pour le parent — ' + JSON.stringify(sq && [sq.motif, sq.question]));
+    }
     await ev('CONFIG.espace = "parent"');
     const l1 = (await ev('apiSignalements()')).r.liste;
     const s1 = l1.find(x => x.page === pageS);
