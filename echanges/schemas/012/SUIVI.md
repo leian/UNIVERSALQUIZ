@@ -1,6 +1,6 @@
 # SUIVI.md — Lot 012 · 4e
 
-Phase 2 en cours. 44 faits, 16 à faire, 0 raté, 0 retiré. Prochain — 45, symboles-revolution, paquet 12 sur 15.
+Phase 2 en cours. 48 faits, 12 à faire, 0 raté, 0 retiré. Prochain — 49, conquete-algerie, paquet 13 sur 15.
 
 [Programmes du cycle 4, rentrée 2026](https://eduscol.education.gouv.fr/4362/enseigner-au-cycle-4) · [Catalogue v19](../../../docs/illustrations/index.json) de 194 schémas · [Format](../../../outils/visuels/lot-reprise-illustrations.json) · [Règles de dépôt](../../README.md)
 
@@ -52,10 +52,10 @@ Phase 2 en cours. 44 faits, 16 à faire, 0 raté, 0 retiré. Prochain — 45, sy
 |42|traite-atlantique|Les routes de la traite atlantique|histoire|["4e"]|traite, déportation, esclavage|europe-afrique, passage-atlantique, retour-europe|Distinguer les trajets et la traversée forcée|fait|Carte schématique orientée au nord. Exemple France, Afrique de l’Ouest, Antilles. Les routes ont varié.|
 |43|plantation-sucriere|Produire du sucre dans les Antilles esclavagistes|histoire|["4e"]|plantation, esclavage, sucre|cannes, moulin, sucrerie, logements|Relier lieux de travail forcé et habitat des personnes réduites en esclavage|fait|Contexte explicite dans les questions|
 |44|etats-generaux|Les trois ordres réunis en 1789|histoire|["4e"]|Révolution, clergé, noblesse, tiers état|clerge, noblesse, tiers-etat|Lire les costumes de cérémonie des députés|fait|Exemples masculins de mai 1789|
-|45|symboles-revolution|Reconnaître les symboles révolutionnaires|histoire|["4e"]|Révolution, liberté, citoyenneté|cocarde, bonnet-phrygien, arbre-liberte|Identifier les attributs des fêtes civiques|à faire|Objets isolés, sans inscription|
-|46|lycee-imperial|Un lycée sous le Premier Empire|histoire|["4e"]|Empire, lycée, enseignement|uniforme, pensionnat, salle-etude|Repérer l’organisation de la vie des internes|à faire|Contexte impérial donné en question|
-|47|filature-industrielle|Dans une filature du XIXe siècle|histoire|["4e"]|industrialisation, usine, mécanisation|machine-vapeur, courroies, metiers, ouvriers|Suivre la force motrice jusqu’aux machines|à faire|Coupe d’un atelier textile|
-|48|gare-industrielle|Le chemin de fer transforme les villes|histoire|["4e"]|chemin de fer, urbanisation, industrie|locomotive, quai-voyageurs, wagons-marchandises, faubourg|Relier gare et faubourg industriel|à faire|Europe au XIXe siècle|
+|45|symboles-revolution|Reconnaître les symboles révolutionnaires|histoire|["4e"]|Révolution, liberté, citoyenneté|cocarde, bonnet-phrygien, arbre-liberte|Identifier les attributs des fêtes civiques|fait|Objets isolés, sans inscription|
+|46|lycee-imperial|Un lycée sous le Premier Empire|histoire|["4e"]|Empire, lycée, enseignement|uniforme, pensionnat, salle-etude|Repérer l’organisation de la vie des internes|fait|Vers 1805, tenue de pensionnaire. Contexte impérial donné en question.|
+|47|filature-industrielle|Dans une filature du XIXe siècle|histoire|["4e"]|industrialisation, usine, mécanisation|machine-vapeur, courroies, metiers, ouvriers|Suivre la force motrice jusqu’aux machines|fait|Coupe d’un atelier textile|
+|48|gare-industrielle|Le chemin de fer transforme les villes|histoire|["4e"]|chemin de fer, urbanisation, industrie|locomotive, quai-voyageurs, wagons-marchandises, faubourg|Relier gare et faubourg industriel|fait|Europe au XIXe siècle|
 |49|conquete-algerie|La colonisation transforme les campagnes algériennes|histoire|["4e"]|conquête, colonisation, terres|village-ancien, lotissement-colonial, route, vignoble|Comparer deux organisations du territoire après la conquête|à faire|Cas reconstitué, dépossession précisée dans la question|
 |50|ecole-republique|Une classe sous la Troisième République|histoire|["4e"]|République, école, instruction|pupitres, encrier, tableau, carte-murale|Identifier les supports d’apprentissage|à faire|Vers 1900, carte muette|
 |51|suffrage-masculin|Qui peut voter en France en 1848 ?|histoire|["4e"]|suffrage, citoyenneté, République|electeur, femme-adulte, mineur|Comparer trois profils face au droit de vote|à faire|Âge, nationalité et droits civils donnés en question, portraits séparés|

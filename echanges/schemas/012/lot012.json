@@ -2692,5 +2692,277 @@
         7.2
       ]
     ]
+  },
+  {
+    "id": "symboles-revolution",
+    "titre": "Reconnaître les symboles révolutionnaires",
+    "matiere": "histoire",
+    "classes": [
+      "4e"
+    ],
+    "mots": [
+      "Révolution",
+      "liberté",
+      "citoyenneté"
+    ],
+    "source": "symboles-revolution.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "cocarde",
+        "cocarde tricolore",
+        "Rosette bleue, blanche et rouge que les révolutionnaires portent notamment au chapeau.",
+        18.09,
+        47.19,
+        8.52
+      ],
+      [
+        "bonnet-phrygien",
+        "bonnet phrygien",
+        "Coiffe rouge à pointe retombante qui symbolise la liberté pendant la Révolution.",
+        48.89,
+        54.02,
+        8.39
+      ],
+      [
+        "arbre-liberte",
+        "arbre de la liberté",
+        "Végétal planté lors de fêtes civiques et décoré ici de rubans aux couleurs de la nation.",
+        81.39,
+        22.89,
+        8.26,
+        [
+          [
+            81.39,
+            49.2,
+            3.93
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "lycee-imperial",
+    "titre": "Un lycée sous le Premier Empire",
+    "matiere": "histoire",
+    "classes": [
+      "4e"
+    ],
+    "mots": [
+      "Empire",
+      "lycée",
+      "enseignement"
+    ],
+    "source": "lycee-imperial.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "uniforme",
+        "uniforme",
+        "Tenue commune imposée aux élèves, reconnaissable ici à la redingote verte à boutons dorés.",
+        16.38,
+        28.11,
+        4.98
+      ],
+      [
+        "pensionnat",
+        "dortoir du pensionnat",
+        "Pièce où les internes passent la nuit dans des lits alignés sur deux rangées.",
+        54,
+        40.96,
+        4.72,
+        [
+          [
+            84.93,
+            41.57,
+            4.72
+          ]
+        ]
+      ],
+      [
+        "salle-etude",
+        "salle d’étude",
+        "Pièce équipée de pupitres où les élèves travaillent sous surveillance.",
+        57.67,
+        84.94,
+        6.42,
+        [
+          [
+            76.93,
+            84.74,
+            6.16
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "filature-industrielle",
+    "titre": "Dans une filature du XIXe siècle",
+    "matiere": "histoire",
+    "classes": [
+      "4e"
+    ],
+    "mots": [
+      "industrialisation",
+      "usine",
+      "mécanisation"
+    ],
+    "source": "filature-industrielle.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "machine-vapeur",
+        "machine à vapeur",
+        "Moteur qui utilise la pression de l’eau chauffée devenue gazeuse pour entraîner la grande roue.",
+        24.51,
+        62.62,
+        7.47,
+        [
+          [
+            8.52,
+            53.95,
+            6.29
+          ]
+        ]
+      ],
+      [
+        "courroies",
+        "courroies",
+        "Bandes souples qui transmettent le mouvement entre les poulies de l’atelier.",
+        34.86,
+        22.16,
+        3.01,
+        [
+          [
+            48.49,
+            27.36,
+            3.15
+          ],
+          [
+            65.4,
+            30.83,
+            3.15
+          ]
+        ]
+      ],
+      [
+        "metiers",
+        "métiers à filer",
+        "Machines qui transforment les fibres textiles en fils et les enroulent sur des bobines.",
+        59.11,
+        62.43,
+        6.82,
+        [
+          [
+            62.65,
+            79.38,
+            5.11
+          ]
+        ]
+      ],
+      [
+        "ouvriers",
+        "ouvriers",
+        "Personnes salariées qui surveillent les machines et interviennent par exemple lorsqu’un fil casse.",
+        79.69,
+        63.01,
+        4.59,
+        [
+          [
+            94.89,
+            52.22,
+            3.15
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "gare-industrielle",
+    "titre": "Le chemin de fer transforme les villes",
+    "matiere": "histoire",
+    "classes": [
+      "4e"
+    ],
+    "mots": [
+      "chemin de fer",
+      "urbanisation",
+      "industrie"
+    ],
+    "source": "gare-industrielle.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "locomotive",
+        "locomotive",
+        "Engin à vapeur placé en tête du train pour tirer les voitures.",
+        40.37,
+        59.34,
+        7.99
+      ],
+      [
+        "quai-voyageurs",
+        "quai des voyageurs",
+        "Plateforme surélevée le long de la voie où les passagers attendent de monter dans le train.",
+        14.68,
+        63.97,
+        7.6
+      ],
+      [
+        "wagons-marchandises",
+        "wagons de marchandises",
+        "Véhicules sur rails destinés au transport de produits, ici chargés de charbon.",
+        91.09,
+        75.14,
+        6.55,
+        [
+          [
+            81.13,
+            65.9,
+            4.19
+          ]
+        ]
+      ],
+      [
+        "faubourg",
+        "faubourg industriel",
+        "Quartier développé en périphérie de la ville où les maisons côtoient les usines à hautes cheminées.",
+        77.72,
+        31.02,
+        7.86,
+        [
+          [
+            91.35,
+            42.2,
+            5.64
+          ]
+        ]
+      ]
+    ]
   }
 ]
