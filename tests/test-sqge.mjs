@@ -1,5 +1,5 @@
-// SQGE (génération d'exercices sans IA) : intégration INACTIVE de src/sqge.js dans build/Code.gs (lancé par tests/test.mjs,
-// après la construction). Vérifie : 1) aucun appel de sqgeGenerer_ hors de sa définition (pages, Code.gs, moteur, site) ;
+// SQGE (génération d'exercices sans IA) : activation locale de src/sqge.js dans build/Code.gs (lancé par tests/test.mjs,
+// après la construction). Vérifie : 1) appel limité à la page Ajouter ;
 // 2) même sortie que tests-007.json (lot SQGE-007 recetté), avec le vrai exerciceR_ de Code.gs ;
 // 3) catalogue et schéma = fichiers de connaissances/sqge/, empreinte du référentiel sur ses octets, jamais « // ».
 import { readFileSync, readdirSync, statSync } from 'fs'; import vm from 'vm'; import { createHash } from 'crypto';
@@ -10,12 +10,25 @@ let echecs = 0; const ok = (c, m) => { console.log((c ? '✅ ' : '❌ ') + 'SQGE
 const code = lire(join(R, 'build', 'Code.gs'));
 const ctx = { console }; vm.createContext(ctx); vm.runInContext(code, ctx);
 const gen = vm.runInContext('sqgeGenerer_', ctx), cat = vm.runInContext('SQGE_CATALOGUE_', ctx);
-// 1. inactif : sqgeGenerer_ / sqge… n'apparaît que dans src/sqge.js (et ses tests) ; Code.gs ne contient que la copie
+// 1. Génération réservée au parent sur la page Ajouter.
 const fichiers = []; (function f(d) { for (const n of readdirSync(d)) { const p = join(d, n); if (statSync(p).isDirectory()) f(p); else if (/\.(gs|js|mjs|html)$/.test(n)) fichiers.push(p); } })(R + '/src');
 for (const d of ['moteur', 'site', 'appli', 'relais']) (function f(x) { try { for (const n of readdirSync(x)) { const p = join(x, n); if (statSync(p).isDirectory()) { if (n !== 'dist' && n !== 'node_modules') f(p); } else if (/\.(gs|js|mjs|html)$/.test(n)) fichiers.push(p); } } catch (e) {} })(join(R, d));
 const appelants = fichiers.filter(p => !p.endsWith(join('src', 'sqge.js')) && /sqge[A-Z]\w*_|\bSQGE_[A-Z]/.test(lire(p)));
-ok(!appelants.length, 'aucune page, action ni chemin de production ne l’appelle (src/, moteur/, site/, appli/, relais/) ' + appelants.join(', '));
+ok(appelants.length === 1 && appelants[0] === join(R,'src','page-ajouter.html'), 'activation limitée à la page Ajouter');
+const page = lire(join(R,'build','lib','page-ajouter.html'));
+ok((page.match(/sqgeGenerer_\s*\(/g) || []).length === 2 && !page.includes('/*__MATHS_LOCAL__*/'), 'moteur et appel présents dans la page construite');
 ok((code.match(/sqgeGenerer_\s*\(/g) || []).length === 1 && /function sqgeGenerer_\s*\(/.test(code), 'build/Code.gs : sqgeGenerer_ défini, jamais appelé');
+// Interface entre les lignes du catalogue 007 et le contrat actuel de l'importateur.
+const adapter = new Function(page.slice(page.indexOf('function ligneMaths('), page.indexOf('    preparer.onclick')) + ';return ligneMaths')();
+const construire = vm.runInContext('construireQuiz_', ctx);
+const ecarts = [];
+for (const m of cat.modeles) for (const {classe} of m.classes) for (const format of m.formats) {
+  const d = {modele:m.id, version:m.version, classe, format, graine:1, nombre:5};
+  const r = gen(d);
+  const quiz = construire(['T|Test|Maths|maths|🧮|⭐', ...r.exercices.map(adapter)].join('\n'));
+  if (!quiz.html || quiz.nb !== d.nombre || quiz.avert.length) ecarts.push(d);
+}
+ok(!ecarts.length, 'import Q et N par classe et modèle, écarts : ' + JSON.stringify(ecarts));
 // 2. sorties attendues du lot recetté (tests-007.json : lignes, statut, raison, instantané ; catalogues mutés)
 const tests = JSON.parse(lire(join(S, 'tests-007.json'))); const diff = [];
 for (const t of tests.filter(t => t.demande)) { const r = gen(t.demande), a = t.attendu;
