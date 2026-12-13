@@ -127,6 +127,28 @@ for (const n of [50, 51, 200, 201]) {
     'AUD-071 aperçu : seuil de 50, ' + n + ' constats');
 }
 
+// SQLQ pour tous (13 déc. 2026) : conseils des familles = constats review/block seulement, plus graves d'abord, 50 au plus, info comptés
+{
+  const obs = { compte: { info: 3, review: 60, block: 1 }, constats: [
+    ...Array.from({ length: 60 }, (_, i) => ({ id: 'nat-002', gravite: 'review', i: i + 1, q: 'q' + i })),
+    { id: 'typ-006', gravite: 'info', i: 0 }, { id: 'coh-001', gravite: 'block', i: 61, q: 'grave' }, { id: 'agr-009', gravite: 'review', i: 2, doublon: 'agr-008' }] };
+  const a = g('sqlqPourParent_')(obs);
+  ok(a.totalConstats === 61 && a.tronque && a.constats.length === 50 && a.mineures === 3 && a.constats[0].id === 'coh-001' && a.constats[0].n === 62
+    && a.constats.every(c => c.gravite !== 'info' && c.id !== 'agr-009') && a.constats[1].n === 2, 'SQLQ pour tous : tri par gravité, info et doublons écartés, 50 sur 61');
+  ok(g('sqlqPourParent_')({ erreur: 'x' }) === null && g('sqlqPourParent_')(null) === null, 'SQLQ pour tous : panne = rien à afficher');
+  const page = readFileSync(join(RACINE, 'src', 'page-ajouter.html'), 'utf8');
+  const code = page.slice(page.indexOf('  const FAMILLES_SQLQ'), page.indexOf('  window.__conseilsLangue'));
+  const h = x => String(x).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+  const conseils = new Function('h', code + 'return conseilsLangue;')(h);
+  const html = conseils(a);
+  ok(conseils(null) === '' && conseils({ constats: [], mineures: 4, totalConstats: 0 }) === '', 'SQLQ pour tous : rien affiché sans conseil important (remarques mineures seules)');
+  ok(/<details class="petit conseils-langue">/.test(html) && !/ open/.test(html.slice(0, 60)) && /61 conseils de relecture \(facultatif\)/.test(html) && /jouable tel quel/.test(html) && /Tu peux les ignorer/.test(html)
+    && /Voir les 40 autres/.test(html) && /50 conseils affichés sur 61/.test(html) && /Et 3 remarques mineures/.test(html) && html.indexOf('Important') < html.indexOf('À vérifier')
+    && !/nat-002|typ-006/.test(html), 'SQLQ pour tous : affichage replié, facultatif, plus graves d\'abord, 10 puis « Voir les autres », « 50 sur N », sans identifiant de règle');
+  ok(/mauvais choix/.test(conseils({ totalConstats: 1, constats: [{ n: 1, id: 'dis-001', gravite: 'review', description: 'Ville attendue : distracteur classé comme pays', question: '<b>' }] }))
+    && /&#60;b&#62;/.test(conseils({ totalConstats: 1, constats: [{ n: 1, id: 'x-1', gravite: 'review', question: '<b>' }] })), 'SQLQ pour tous : vocabulaire simplifié (« distracteur » → « mauvais choix »), texte échappé');
+}
+
 // Migration de fixtures historiques uniquement : les Q des corpus ont tous une explication
 // positionnelle documentée (2 à 4 choix) ; les O du corpus 009 n'en ont aucune.
 // Les données et les attentes originales restent immuables. Aucun usage en production.

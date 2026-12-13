@@ -1678,8 +1678,11 @@ try {
       try { const r = apiAjouterQuiz(${src}); apiSupprimerQuiz(r.page + ".html"); return r; } finally { P.setProperty("PROPRIO", avant); } })()`);
     await ev('CONFIG.espace = ' + JSON.stringify(espaceAvant || ''));
     const c = tst.r && tst.r.sqlqTest && tst.r.sqlqTest.constats || [];
+    const av = fam.r && fam.r.sqlqAvis;
     ok(fam.r && fam.r.ok && fam.r.sqlqTest === undefined && fam.r.nb === 3 && fam.r.sqlq.constats.some(x => x.id === 'nat-002' && x.q === 'Où se trouve le tympan ?'),
-      'mode test : une famille ordinaire ne reçoit pas sqlqTest (constats toujours seulement dans sqlq, non affichés)');
+      'mode test : une famille ordinaire ne reçoit pas sqlqTest');
+    ok(av && av.totalConstats === 1 && !av.tronque && av.constats.length === 1 && av.constats[0].id === 'nat-002' && av.constats[0].n === 1 && av.constats[0].question === 'Où se trouve le tympan ?',
+      'SQLQ pour tous : une famille ordinaire reçoit les conseils de relecture (sqlqAvis), quiz créé à l\'identique — ' + JSON.stringify(av));
     ok(tst.r && tst.r.ok && tst.r.nb === 3 && c.length === 1 && c[0].id === 'nat-002' && c[0].n === 1 && c[0].gravite === 'review' && c[0].description && c[0].question === 'Où se trouve le tympan ?' && tst.r.sqlqTest.regles >= 151,
       'mode test : le compte soccaquiz.test reçoit les constats lisibles (n° de question, règle, description), quiz créé à l\'identique — ' + JSON.stringify(tst.r && tst.r.sqlqTest));
   }
