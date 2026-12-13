@@ -1,123 +1,6 @@
 {
   "version": 1,
-  "quiz": [
-    {
-      "id": "francais-les-monstres-dans-les-recits",
-      "titre": "les monstres dans les récits",
-      "matiere": "francais",
-      "classes": [
-        "6e"
-      ],
-      "nb": 32,
-      "ajoute": "2026-12-13",
-      "v": 2
-    },
-    {
-      "id": "francais-le-schema-narratif-et-ses-5-etapes",
-      "titre": "le schéma narratif et ses 5 étapes",
-      "matiere": "francais",
-      "classes": [
-        "6e"
-      ],
-      "nb": 25,
-      "ajoute": "2026-12-13",
-      "v": 2
-    },
-    {
-      "id": "francais-l-imparfait-de-l-indicatif",
-      "titre": "l’imparfait de l’indicatif",
-      "matiere": "francais",
-      "classes": [
-        "6e"
-      ],
-      "nb": 40,
-      "ajoute": "2026-12-13",
-      "v": 2
-    },
-    {
-      "id": "francais-quatre-contes",
-      "titre": "quatre contes",
-      "matiere": "francais",
-      "classes": [
-        "6e"
-      ],
-      "nb": 40,
-      "ajoute": "2026-12-13",
-      "v": 2
-    },
-    {
-      "id": "sciences-realiser-des-melanges",
-      "titre": "Réaliser des mélanges",
-      "matiere": "sciences",
-      "classes": [
-        "6e"
-      ],
-      "nb": 7,
-      "ajoute": "2026-12-13",
-      "v": 3
-    },
-    {
-      "id": "sciences-separer-les-constituants-d-un-melange",
-      "titre": "Séparer les constituants d’un mélange",
-      "matiere": "sciences",
-      "classes": [
-        "6e"
-      ],
-      "nb": 8,
-      "ajoute": "2026-12-13",
-      "v": 3
-    },
-    {
-      "id": "sciences-melange-homogene-ou-heterogene",
-      "titre": "Mélange homogène ou hétérogène",
-      "matiere": "sciences",
-      "classes": [
-        "6e"
-      ],
-      "nb": 5,
-      "ajoute": "2026-12-13",
-      "v": 2
-    },
-    {
-      "id": "sciences-les-constituants-d-un-melange",
-      "titre": "Les constituants d’un mélange",
-      "matiere": "sciences",
-      "classes": [
-        "6e"
-      ],
-      "nb": 10,
-      "ajoute": "2026-12-13",
-      "v": 2
-    },
-    {
-      "id": "autre-test-schemas-muets",
-      "titre": "Test schémas muets",
-      "matiere": "autre",
-      "classes": [
-        "6e",
-        "5e",
-        "4e",
-        "3e"
-      ],
-      "nb": 4,
-      "ajoute": "2026-12-13"
-    },
-    {
-      "id": "anglais-listen-and-repeat",
-      "titre": "Listen and repeat",
-      "matiere": "anglais",
-      "classes": [
-        "CE2",
-        "CM1",
-        "CM2",
-        "6e"
-      ],
-      "nb": 15,
-      "icone": "🎧",
-      "description": "Se présenter, poser une question, dire ce qu'on aime : écouter, puis répéter au micro.",
-      "ajoute": "2026-11-15"
-    }
-  ],
+  "quiz": [],
   "retires": [
     {
       "id": "maths-claude-premieres-notions-de-geometrie",
@@ -185,6 +68,182 @@
         "nb": 22,
         "ajoute": "2026-12-05",
         "v": 2
+      }
+    },
+    {
+      "id": "francais-les-monstres-dans-les-recits",
+      "titre": "les monstres dans les récits",
+      "date": "2026-12-13",
+      "raison": "",
+      "entree": {
+        "id": "francais-les-monstres-dans-les-recits",
+        "titre": "les monstres dans les récits",
+        "matiere": "francais",
+        "classes": [
+          "6e"
+        ],
+        "nb": 32,
+        "ajoute": "2026-12-13",
+        "v": 2
+      }
+    },
+    {
+      "id": "francais-le-schema-narratif-et-ses-5-etapes",
+      "titre": "le schéma narratif et ses 5 étapes",
+      "date": "2026-12-13",
+      "raison": "",
+      "entree": {
+        "id": "francais-le-schema-narratif-et-ses-5-etapes",
+        "titre": "le schéma narratif et ses 5 étapes",
+        "matiere": "francais",
+        "classes": [
+          "6e"
+        ],
+        "nb": 25,
+        "ajoute": "2026-12-13",
+        "v": 2
+      }
+    },
+    {
+      "id": "francais-l-imparfait-de-l-indicatif",
+      "titre": "l’imparfait de l’indicatif",
+      "date": "2026-12-13",
+      "raison": "",
+      "entree": {
+        "id": "francais-l-imparfait-de-l-indicatif",
+        "titre": "l’imparfait de l’indicatif",
+        "matiere": "francais",
+        "classes": [
+          "6e"
+        ],
+        "nb": 40,
+        "ajoute": "2026-12-13",
+        "v": 2
+      }
+    },
+    {
+      "id": "francais-quatre-contes",
+      "titre": "quatre contes",
+      "date": "2026-12-13",
+      "raison": "",
+      "entree": {
+        "id": "francais-quatre-contes",
+        "titre": "quatre contes",
+        "matiere": "francais",
+        "classes": [
+          "6e"
+        ],
+        "nb": 40,
+        "ajoute": "2026-12-13",
+        "v": 2
+      }
+    },
+    {
+      "id": "sciences-realiser-des-melanges",
+      "titre": "Réaliser des mélanges",
+      "date": "2026-12-13",
+      "raison": "",
+      "entree": {
+        "id": "sciences-realiser-des-melanges",
+        "titre": "Réaliser des mélanges",
+        "matiere": "sciences",
+        "classes": [
+          "6e"
+        ],
+        "nb": 7,
+        "ajoute": "2026-12-13",
+        "v": 3
+      }
+    },
+    {
+      "id": "sciences-separer-les-constituants-d-un-melange",
+      "titre": "Séparer les constituants d’un mélange",
+      "date": "2026-12-13",
+      "raison": "",
+      "entree": {
+        "id": "sciences-separer-les-constituants-d-un-melange",
+        "titre": "Séparer les constituants d’un mélange",
+        "matiere": "sciences",
+        "classes": [
+          "6e"
+        ],
+        "nb": 8,
+        "ajoute": "2026-12-13",
+        "v": 3
+      }
+    },
+    {
+      "id": "sciences-melange-homogene-ou-heterogene",
+      "titre": "Mélange homogène ou hétérogène",
+      "date": "2026-12-13",
+      "raison": "",
+      "entree": {
+        "id": "sciences-melange-homogene-ou-heterogene",
+        "titre": "Mélange homogène ou hétérogène",
+        "matiere": "sciences",
+        "classes": [
+          "6e"
+        ],
+        "nb": 5,
+        "ajoute": "2026-12-13",
+        "v": 2
+      }
+    },
+    {
+      "id": "sciences-les-constituants-d-un-melange",
+      "titre": "Les constituants d’un mélange",
+      "date": "2026-12-13",
+      "raison": "",
+      "entree": {
+        "id": "sciences-les-constituants-d-un-melange",
+        "titre": "Les constituants d’un mélange",
+        "matiere": "sciences",
+        "classes": [
+          "6e"
+        ],
+        "nb": 10,
+        "ajoute": "2026-12-13",
+        "v": 2
+      }
+    },
+    {
+      "id": "autre-test-schemas-muets",
+      "titre": "Test schémas muets",
+      "date": "2026-12-13",
+      "raison": "",
+      "entree": {
+        "id": "autre-test-schemas-muets",
+        "titre": "Test schémas muets",
+        "matiere": "autre",
+        "classes": [
+          "6e",
+          "5e",
+          "4e",
+          "3e"
+        ],
+        "nb": 4,
+        "ajoute": "2026-12-13"
+      }
+    },
+    {
+      "id": "anglais-listen-and-repeat",
+      "titre": "Listen and repeat",
+      "date": "2026-12-13",
+      "raison": "",
+      "entree": {
+        "id": "anglais-listen-and-repeat",
+        "titre": "Listen and repeat",
+        "matiere": "anglais",
+        "classes": [
+          "CE2",
+          "CM1",
+          "CM2",
+          "6e"
+        ],
+        "nb": 15,
+        "icone": "🎧",
+        "description": "Se présenter, poser une question, dire ce qu'on aime : écouter, puis répéter au micro.",
+        "ajoute": "2026-11-15"
       }
     }
   ]
