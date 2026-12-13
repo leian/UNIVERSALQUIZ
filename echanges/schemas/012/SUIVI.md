@@ -1,6 +1,6 @@
 # SUIVI.md — Lot 012 · 4e
 
-Phase 2 en cours. 8 faits, 52 à faire, 0 raté, 0 retiré. Prochain — 09, synthese-additive, paquet 03 sur 15.
+Phase 2 en cours. 12 faits, 48 à faire, 0 raté, 0 retiré. Prochain — 13, appareil-reproducteur-feminin, paquet 04 sur 15.
 
 [Programmes du cycle 4, rentrée 2026](https://eduscol.education.gouv.fr/4362/enseigner-au-cycle-4) · [Catalogue v19](../../../docs/illustrations/index.json) de 194 schémas · [Format](../../../outils/visuels/lot-reprise-illustrations.json) · [Règles de dépôt](../../README.md)
 
@@ -16,10 +16,10 @@ Phase 2 en cours. 8 faits, 52 à faire, 0 raté, 0 retiré. Prochain — 09, syn
 |06|noeuds-intensites|Comment le courant se partage-t-il ?|sciences|["4e"]|intensité, nœud, dérivation|branche-principale, branche-haute, branche-basse, noeud|Retrouver les courants à additionner|fait|Valeurs en question. La branche dérivée inférieure est celle du milieu, la pile est en bas.|
 |07|tensions-en-serie|Quelles tensions additionner ?|sciences|["4e"]|tension, série, additivité|paire-generateur, paire-lampe, paire-moteur|Associer chaque mesure aux deux bornes concernées|fait|Trois paires de sondes distinctes|
 |08|eclair-tonnerre|Pourquoi voit-on l’éclair avant le tonnerre ?|sciences|["4e"]|lumière, son, vitesse, propagation|source, observateur, front-sonore|Comparer les arrivées des deux signaux|fait|Instants successifs, distances schématiques|
-|09|synthese-additive|Superposer trois faisceaux colorés|sciences|["4e"]|couleur, lumière, synthèse additive|cyan, magenta, jaune, blanc|Repérer les recouvrements sur un écran|à faire|Fond clair autour de l’écran sombre|
-|10|lentille-divergente|Un faisceau qui s’élargit|sciences|["4e"]|lentille divergente, rayon, optique|faisceau-parallele, lentille, faisceau-divergent|Suivre les rayons de part et d’autre du verre|à faire|Coupe à bords épais|
-|11|hauteur-et-audition|Du grave à l’aigu sur un clavier|sciences|["4e"]|fréquence, audition, hauteur|grave, medium, aigu|Situer les registres d’un piano|à faire|Clavier vu du pianiste, sons précisés en question|
-|12|mouvement-train|Immobile pour qui ?|sciences|["4e"]|mouvement, référentiel, vitesse|voyageur, siege, quai|Comparer les positions dans le train et depuis la gare|à faire|Deux instants, même cadrage|
+|09|synthese-additive|Superposer trois faisceaux colorés|sciences|["4e"]|couleur, lumière, synthèse additive|cyan, magenta, jaune, blanc|Repérer les recouvrements sur un écran|fait|Fond clair autour de l’écran sombre|
+|10|lentille-divergente|Un faisceau qui s’élargit|sciences|["4e"]|lentille divergente, rayon, optique|faisceau-parallele, lentille, faisceau-divergent|Suivre les rayons de part et d’autre du verre|fait|Coupe à bords épais|
+|11|hauteur-et-audition|Du grave à l’aigu sur un clavier|sciences|["4e"]|fréquence, audition, hauteur|grave, medium, aigu|Situer les registres d’un piano|fait|Clavier vu du pianiste, sons précisés en question|
+|12|mouvement-train|Immobile pour qui ?|sciences|["4e"]|mouvement, référentiel, vitesse|voyageur, siege, quai|Comparer les positions dans le train et depuis la gare|fait|Deux instants, même cadrage|
 |13|appareil-reproducteur-feminin|Le trajet de l’ovule|sciences|["4e"]|puberté, reproduction, ovulation|ovaire, trompe, uterus, col, vagin|Situer les organes sur une coupe frontale|à faire|Anatomie clinique schématique|
 |14|appareil-reproducteur-masculin|Le trajet des spermatozoïdes|sciences|["4e"]|puberté, reproduction, spermatozoïde|testicule, epididyme, canal-deferent, prostate, uretre|Suivre les conduits sur une coupe de profil|à faire|Anatomie clinique schématique|
 |15|cycle-ovarien|De la puberté aux cycles ovariens|sciences|["4e"]|puberté, follicule, ovulation|follicule, ovulation, corps-jaune|Comparer les étapes dans un ovaire|à faire|Sans durée fixe|

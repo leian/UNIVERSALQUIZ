@@ -515,5 +515,243 @@
         ]
       ]
     ]
+  },
+  {
+    "id": "synthese-additive",
+    "titre": "Superposer trois faisceaux colorés",
+    "matiere": "sciences",
+    "classes": [
+      "4e"
+    ],
+    "mots": [
+      "couleur",
+      "lumière",
+      "synthèse additive"
+    ],
+    "source": "synthese-additive.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "cyan",
+        "cyan",
+        "Couleur obtenue en superposant les lumières verte et bleue.",
+        50,
+        70.95,
+        4.6
+      ],
+      [
+        "magenta",
+        "magenta",
+        "Couleur obtenue en superposant les lumières rouge et bleue.",
+        62,
+        42.57,
+        4.4
+      ],
+      [
+        "jaune",
+        "jaune",
+        "Couleur obtenue en superposant les lumières rouge et verte.",
+        38,
+        42.57,
+        4.4
+      ],
+      [
+        "blanc",
+        "blanc",
+        "Résultat de la superposition des trois lumières rouge, verte et bleue avec des intensités équilibrées.",
+        50,
+        52.3,
+        5.1
+      ]
+    ]
+  },
+  {
+    "id": "lentille-divergente",
+    "titre": "Un faisceau qui s’élargit",
+    "matiere": "sciences",
+    "classes": [
+      "4e"
+    ],
+    "mots": [
+      "lentille divergente",
+      "rayon",
+      "optique"
+    ],
+    "source": "lentille-divergente.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "faisceau-parallele",
+        "faisceau parallèle",
+        "Avant de traverser le verre, les rayons lumineux gardent le même écart.",
+        30,
+        29.17,
+        3.3,
+        [
+          [
+            30,
+            70.83,
+            3.3
+          ]
+        ]
+      ],
+      [
+        "lentille",
+        "lentille divergente",
+        "Pièce transparente plus mince au centre que sur les bords, qui écarte les rayons initialement parallèles.",
+        50,
+        39.5,
+        3,
+        [
+          [
+            50,
+            60.5,
+            3
+          ]
+        ]
+      ],
+      [
+        "faisceau-divergent",
+        "faisceau divergent",
+        "Après la traversée du verre, les rayons lumineux s’éloignent les uns des autres.",
+        75.8,
+        20.17,
+        3.3,
+        [
+          [
+            75.8,
+            79.83,
+            3.3
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "hauteur-et-audition",
+    "titre": "Du grave à l’aigu sur un clavier",
+    "matiere": "sciences",
+    "classes": [
+      "4e"
+    ],
+    "mots": [
+      "fréquence",
+      "audition",
+      "hauteur"
+    ],
+    "source": "hauteur-et-audition.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "grave",
+        "registre grave",
+        "Partie gauche du clavier où les notes ont les fréquences les plus basses.",
+        19.2,
+        69,
+        5.7
+      ],
+      [
+        "medium",
+        "registre médium",
+        "Partie centrale du clavier où les notes ont des fréquences intermédiaires.",
+        50,
+        69,
+        5.7
+      ],
+      [
+        "aigu",
+        "registre aigu",
+        "Partie droite du clavier où les notes ont les fréquences les plus élevées.",
+        80.8,
+        69,
+        5.7
+      ]
+    ]
+  },
+  {
+    "id": "mouvement-train",
+    "titre": "Immobile pour qui ?",
+    "matiere": "sciences",
+    "classes": [
+      "4e"
+    ],
+    "mots": [
+      "mouvement",
+      "référentiel",
+      "vitesse"
+    ],
+    "source": "mouvement-train.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "voyageur",
+        "voyageur",
+        "Personne en orange qui reste immobile par rapport au train et se déplace par rapport à la gare.",
+        22,
+        23.39,
+        2.5,
+        [
+          [
+            79,
+            73.31,
+            2.5
+          ]
+        ]
+      ],
+      [
+        "siege",
+        "siège",
+        "Fauteuil bleu qui garde la même position par rapport à la fenêtre jaune du train.",
+        16.5,
+        21.59,
+        2.5,
+        [
+          [
+            73.5,
+            71.81,
+            2.5
+          ]
+        ]
+      ],
+      [
+        "quai",
+        "quai",
+        "Surface de la gare où se trouve le banc fixe, utilisée comme repère pour observer le déplacement du train.",
+        36.7,
+        45.73,
+        2.5,
+        [
+          [
+            36.7,
+            95.8,
+            2.5
+          ]
+        ]
+      ]
+    ]
   }
 ]
