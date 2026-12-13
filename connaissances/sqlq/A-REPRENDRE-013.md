@@ -24,16 +24,8 @@ Les 146 formulations positives identifient le même fait unique dans les deux mo
 
 Les 259 exclusions sont énumérées par identifiant dans audit-013.json, avec une catégorie indicative par priorité de motif. Exceptions 34, arrondis 5, autres correspondances 32, géométrie 57, numération et divisibilité 24, données et probabilités 6, autres expressions 38, autres formulations 63. Les arrondis, les V/F, les calculs à plusieurs opérateurs et la prose ouverte restent hors extension.
 
-## Reproduction et intégration
+## Intégration du 13 décembre 2026
 
-Depuis la racine du dépôt, avec Node 22 ou supérieur, exécuter les commandes suivantes sur la base de départ.
+Le bloc du lot #131 est intégré dans src/sqlq.js. Les trois règles sont sélectionnées en version 2 à la construction. Le fichier audit-013.json conserve aussi les 62 associations clé et identifiant extraites du build b2dd886 avant intégration.
 
-~~~
-node construire.mjs
-node tests/test-sqlq.mjs
-node echanges/sqlq/SQLQ-013-v1.0/recette-013.mjs
-~~~
-
-La recette applique en mémoire le bloc fourni à Code.gs, sélectionne les versions les plus récentes et compare les deux fichiers de mesure aux résultats recalculés. Elle rejoue 66 cas structurés du lot 012, les 52 nouveaux cas et 52 lignes de corpus avec le parseur réel. L’option --actualiser réécrit les deux fichiers de mesure pour une révision manuelle.
-
-Pour intégrer, remplacer dans src/sqlq.js le bloc commençant par function sqkFactCle12_ et finissant juste avant function sqkIndex12_ par le contenu intégral de patrons-013.js. Garder sqkIndex12_ et ses protections. Copier les quatre fichiers JSON de règles, tests et corpus dans connaissances/sqlq/. Dans tests/test-sqlq.mjs, adapter les assertions de doublons aux trois v2, distinguer les 62 anciennes clés des 42 nouvelles et limiter les sondes historiques aux anciennes clés. Ajouter les contrôles du lot 013 sur le moteur intégré, sans appliquer deux fois le bloc. Ne pas modifier page-ajouter.html.
+Depuis la racine, exécuter `node construire.mjs`, puis `node tests/test-sqlq.mjs`. La recette teste le code construit, le vrai parseur et les sondes du navigateur. Les fichiers de référence restent fixes pour détecter les régressions. Lors d’une extension du référentiel, vérifier tout écart avant de les actualiser.
