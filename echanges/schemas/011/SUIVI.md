@@ -1,6 +1,6 @@
 # SUIVI.md — Lot 011 · 5e
 
-Phase 2 terminée. 56 faits, 0 à faire, 0 raté, 0 retiré. Prochaine étape — validation des images par Yan avant la phase 3.
+Phase 3 terminée. 56 faits, 0 à faire, 0 raté, 0 retiré. Aucun refus signalé. Prochaine étape — contrôle des zones dans l’application et intégration par Claude, puis validation de la PR par Yan.
 
 [Programme du cycle 4, rentrée 2026](https://eduscol.education.gouv.fr/4362/enseigner-au-cycle-4) · [Mathématiques](https://eduscol.education.gouv.fr/5736/ressources-d-accompagnement-du-programme-de-mathematiques-au-cycle-4) · Catalogue v18, 138 entrées consultées, lot 010 inclus.
 
