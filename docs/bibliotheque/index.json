@@ -2,6 +2,16 @@
   "version": 1,
   "quiz": [
     {
+      "id": "sciences-realiser-des-melanges",
+      "titre": "Réaliser des mélanges",
+      "matiere": "sciences",
+      "classes": [
+        "6e"
+      ],
+      "nb": 7,
+      "ajoute": "2026-12-13"
+    },
+    {
       "id": "sciences-separer-les-constituants-d-un-melange",
       "titre": "Séparer les constituants d’un mélange",
       "matiere": "sciences",
