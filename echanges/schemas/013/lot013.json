@@ -504,5 +504,281 @@
         6.4
       ]
     ]
+  },
+  {
+    "id": "barrieres-organisme",
+    "titre": "Les premières défenses du corps",
+    "matiere": "sciences",
+    "classes": [
+      "3e"
+    ],
+    "mots": [
+      "immunité",
+      "peau",
+      "muqueuse"
+    ],
+    "source": "barrieres-organisme.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "epiderme",
+        "épiderme",
+        "Couche superficielle de la peau qui limite l’entrée des microbes.",
+        24.8,
+        33,
+        7.8,
+        [
+          [
+            10.7,
+            32.33,
+            5.8
+          ],
+          [
+            38.8,
+            32.67,
+            5.2
+          ]
+        ]
+      ],
+      [
+        "mucus",
+        "mucus",
+        "Substance visqueuse qui piège des particules et des microbes dans les voies respiratoires.",
+        74.5,
+        24,
+        5.3,
+        [
+          [
+            60.5,
+            24.33,
+            5
+          ],
+          [
+            88.7,
+            24.5,
+            5
+          ]
+        ]
+      ],
+      [
+        "cils",
+        "cils vibratiles",
+        "Prolongements mobiles qui déplacent la couche visqueuse vers la gorge.",
+        74.6,
+        42.33,
+        3.9,
+        [
+          [
+            60.2,
+            42.83,
+            3.9
+          ],
+          [
+            89.2,
+            43.33,
+            3.9
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "phagocytose",
+    "titre": "Une cellule capture une bactérie",
+    "matiere": "sciences",
+    "classes": [
+      "3e"
+    ],
+    "mots": [
+      "immunité",
+      "phagocyte",
+      "bactérie"
+    ],
+    "source": "phagocytose.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "contact",
+        "contact",
+        "La bactérie adhère à la surface du phagocyte qui commence à l’entourer.",
+        17,
+        38.33,
+        6.5,
+        [
+          [
+            17,
+            60.83,
+            6.1
+          ]
+        ]
+      ],
+      [
+        "ingestion",
+        "ingestion",
+        "Le phagocyte enferme la bactérie encore entière dans une poche à l’intérieur de la cellule.",
+        50,
+        38.33,
+        6.5,
+        [
+          [
+            50,
+            60.83,
+            6.1
+          ]
+        ]
+      ],
+      [
+        "digestion",
+        "digestion",
+        "Des enzymes dégradent la bactérie en fragments dans la poche.",
+        83,
+        38.33,
+        6.5,
+        [
+          [
+            83,
+            60.83,
+            6.1
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "anticorps-specifiques",
+    "titre": "Quel anticorps se fixe à cet antigène ?",
+    "matiere": "sciences",
+    "classes": [
+      "3e"
+    ],
+    "mots": [
+      "anticorps",
+      "antigène",
+      "spécificité"
+    ],
+    "source": "anticorps-specifiques.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "antigene",
+        "antigène",
+        "Molécule portant un motif que certains anticorps reconnaissent.",
+        18.5,
+        57.83,
+        7.4,
+        [
+          [
+            18.5,
+            38.17,
+            3.7
+          ]
+        ]
+      ],
+      [
+        "compatible",
+        "anticorps compatible",
+        "Ses sites de fixation ont une forme complémentaire du motif triangulaire.",
+        51.4,
+        60.5,
+        6.4,
+        [
+          [
+            42.2,
+            31.17,
+            4.5
+          ],
+          [
+            60.6,
+            31.17,
+            4.5
+          ]
+        ]
+      ],
+      [
+        "incompatible",
+        "anticorps incompatible",
+        "Ses sites de fixation rectangulaires ne correspondent pas au motif triangulaire.",
+        82.7,
+        60.5,
+        6.4,
+        [
+          [
+            73.5,
+            31.17,
+            4.5
+          ],
+          [
+            91.9,
+            31.17,
+            4.5
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "memoire-immunitaire",
+    "titre": "Deux rencontres avec le même antigène",
+    "matiere": "sciences",
+    "classes": [
+      "3e"
+    ],
+    "mots": [
+      "immunité",
+      "mémoire",
+      "vaccination"
+    ],
+    "source": "memoire-immunitaire.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "premier-contact",
+        "premier contact",
+        "Moment où le système immunitaire rencontre cet antigène pour la première fois.",
+        16.2,
+        88.67,
+        4.1
+      ],
+      [
+        "premiere-reponse",
+        "première réponse",
+        "La quantité d’anticorps augmente après un délai et atteint un pic modéré.",
+        32.5,
+        52.33,
+        6.3
+      ],
+      [
+        "seconde-reponse",
+        "seconde réponse",
+        "Lors d’une nouvelle exposition au même antigène, les cellules mémoire permettent une production plus rapide et plus forte.",
+        68.6,
+        16.5,
+        6.9
+      ]
+    ]
   }
 ]
