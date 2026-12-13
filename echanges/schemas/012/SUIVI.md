@@ -1,6 +1,6 @@
 # SUIVI.md — Lot 012 · 4e
 
-Phase 2 terminée. 60 faits, 0 à faire, 0 raté, 0 retiré. Paquet 15 sur 15. Prochaine étape — validation des images par Yan avant la phase 3.
+Phase 3 terminée. 60 faits, 0 à faire, 0 raté, 0 retiré. Aucun schéma à reprendre. Prochaine étape — intégration et contrôle de l’aperçu par Claude.
 
 [Programmes du cycle 4, rentrée 2026](https://eduscol.education.gouv.fr/4362/enseigner-au-cycle-4) · [Catalogue v19](../../../docs/illustrations/index.json) de 194 schémas · [Format](../../../outils/visuels/lot-reprise-illustrations.json) · [Règles de dépôt](../../README.md)
 
