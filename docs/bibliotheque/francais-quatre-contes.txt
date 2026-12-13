@@ -1,0 +1,53 @@
+# Sujet : quatre contes : La Barbe bleue, Le Petit Poucet, La Belle et la Bête, La Sorcière de la rue Mouffetard
+# Notions : personnages, objets magiques, événements clés et morale de chaque conte ; auteurs (Perrault, Mme Leprince de Beaumont, Gripari)
+# Supports : aucun
+T|Contes de fées|Barbe-Bleue, Poucet, la Belle et la Sorcière|francais|📖|🏰
+## Barbe-Bleue|🔑
+G|Avant de partir en voyage, Barbe-Bleue confie à sa femme toutes les [clés;clefs] de la maison.|Il lui laisse tout ouvrir, sauf une pièce.
+Q|Qu’est-il interdit à la femme de Barbe-Bleue ?|D’ouvrir le petit cabinet|De sortir du château|D’inviter ses amies|exp=Elle peut tout ouvrir, sauf le petit cabinet au bout de la grande galerie.
+Q|Que découvre-t-elle dans le petit cabinet ?|Ses anciennes femmes, mortes|Un trésor volé au roi|Une princesse prisonnière|exp=Barbe-Bleue avait tué ses femmes précédentes.
+V|La tache de sang sur la clé disparaît quand on la lave.|F|La clé était magique : la tache revenait toujours, et Barbe-Bleue a tout compris.
+S|Quel est le prénom de la sœur qui guette du haut de la tour ?|Anne|« Anne, ma sœur Anne, ne vois-tu rien venir ? »
+G|« Je ne vois rien que le [soleil] qui poudroie, et l’herbe qui verdoie. »|C’est la réponse de sœur Anne, du haut de la tour.|indice=Il brille dans le ciel.
+Q|Qui sauve la femme de Barbe-Bleue ?|Ses deux frères|Son père|Le roi|exp=Un dragon et un mousquetaire arrivent à temps et tuent Barbe-Bleue.
+S|Quel défaut la morale de Barbe-Bleue critique-t-elle ?|curiosité;la curiosité|Pour Perrault, la curiosité coûte souvent bien des regrets.|indice=C’est l’envie de savoir ce qui est caché.
+O|Remets l’histoire de Barbe-Bleue dans l’ordre.|Barbe-Bleue part en voyage|Sa femme ouvre le petit cabinet|La clé reste tachée de sang|Ses frères arrivent et le tuent|exp=
+## Le Petit Poucet|👢
+Q|Pourquoi l’appelle-t-on le Petit Poucet ?|Il n’était pas plus gros qu’un pouce|Il suçait toujours son pouce|Il avait un très gros pouce|exp=À sa naissance, il n’était guère plus gros que le pouce.
+S|Combien d’enfants ont le bûcheron et sa femme ?|7;sept|Ils ont sept garçons, et le Petit Poucet est le plus jeune.
+Q|Pourquoi les parents perdent-ils leurs enfants dans la forêt ?|Ils ne peuvent plus les nourrir|Les enfants sont désobéissants|Un ogre le leur ordonne|exp=Pendant une grande famine, ils n’ont plus de quoi les nourrir.
+G|La première fois, le Petit Poucet sème des petits [cailloux] blancs pour retrouver le chemin.|Il les avait ramassés au bord d’un ruisseau.
+V|La deuxième fois, les miettes de pain ramènent les enfants à la maison.|F|Les oiseaux ont mangé les miettes : les enfants se perdent.
+S|Chez quel personnage les enfants trouvent-ils refuge dans la forêt ?|ogre;un ogre|C’est la maison d’un ogre, qui mange les enfants.
+V|L’ogre a sept filles qui portent une couronne d’or.|V|Les sept petites ogresses dorment avec une couronne d’or sur la tête.
+Q|Quelle ruse le Petit Poucet invente-t-il la nuit ?|Il échange les bonnets et les couronnes|Il cache les couteaux de l’ogre|Il ferme la porte de la chambre|exp=Dans le noir, l’ogre prend ses propres filles pour les garçons.|indice=L’ogre reconnaît les enfants à ce qu’ils portent sur la tête.
+G|Le Petit Poucet prend à l’ogre endormi ses [bottes] de sept lieues.|Avec elles, on fait sept lieues à chaque pas.
+O|Remets l’histoire du Petit Poucet dans l’ordre.|Les cailloux blancs|Les miettes de pain|La maison de l’ogre|Les bottes de sept lieues|exp=
+## La Belle et la Bête|🌹
+Q|Que demande la Belle à son père qui part en voyage ?|Une rose|Une robe|Un collier|exp=Ses sœurs veulent des robes et des bijoux ; la Belle demande seulement une rose.
+Q|Pourquoi la Bête se met-elle en colère contre le père ?|Il a cueilli une de ses roses|Il a cassé son miroir|Il a réveillé ses serviteurs|exp=Pour une rose, la Bête le condamne à mourir.
+Q|Pourquoi la Belle va-t-elle vivre chez la Bête ?|Pour sauver son père|Pour trouver un mari|Pour devenir riche|exp=Elle accepte de prendre la place de son père.
+V|Les sœurs de la Belle sont gentilles avec elle.|F|Elles sont jalouses et orgueilleuses.
+Q|Quelle question la Bête pose-t-elle chaque soir à la Belle ?|Voulez-vous être ma femme ?|Avez-vous peur de moi ?|Voulez-vous rentrer chez vous ?|exp=Chaque soir, la Belle répond non, gentiment.
+S|Quel objet magique montre à la Belle son père malade ?|miroir;un miroir|Dans le miroir, elle voit son père tombé malade de chagrin.
+G|Pour revenir au château, la Belle pose sa [bague] sur la table.|Elle se réveille alors dans le palais de la Bête.|indice=C’est un bijou que l’on porte au doigt.
+V|La Belle revient au château après huit jours, comme promis.|F|Ses sœurs la retiennent : elle revient en retard et trouve la Bête mourante.
+Q|Que devient la Bête quand la Belle accepte de l’épouser ?|Un prince|Un oiseau|Une statue|exp=Le mauvais sort est rompu.
+V|La Bête avait été transformée par une méchante fée.|V|Le sort devait durer jusqu’à ce qu’une jeune fille accepte de l’épouser.
+## La Sorcière de la rue Mouffetard|🧙
+Q|Pourquoi la sorcière veut-elle manger une petite fille ?|Pour devenir jeune et belle|Pour vivre cent ans|Pour voler sans balai|exp=Elle lit cette recette dans le Journal des Sorcières.
+S|Avec quelle sauce la sorcière veut-elle manger la petite fille ?|tomate;sauce tomate|La recette dit : une petite fille à la sauce tomate.
+G|Le prénom de la petite fille doit commencer par la lettre [N].|Nadia convient parfaitement à la sorcière.
+A|Relie chaque personnage à son rôle.|Nadia=la petite fille|Papa Saïd=l’épicier|Bachir=le petit frère
+Q|Comment la sorcière piège-t-elle Nadia ?|Elle devient toutes les marchandes de la rue|Elle se cache dans l’épicerie de Papa Saïd|Elle envoie un chat noir la chercher|exp=Toutes les marchandes de la rue Mouffetard sont la sorcière !|indice=Nadia ne peut faire ses courses nulle part sans tomber sur elle.
+Q|Où la sorcière enferme-t-elle Nadia ?|Dans le tiroir-caisse|Dans une cage|Dans un sac de légumes|exp=La marchande de légumes l’enferme dans le tiroir de sa caisse.
+Q|Comment Bachir retrouve-t-il sa sœur ?|Il chante « Nadia, où es-tu ? »|Il suit ses traces de pas|Il lit le journal de la sorcière|exp=Avec sa guitare, il chante, et une petite voix lui répond.
+V|La sorcière meurt quand le tiroir-caisse lui tombe sur la tête.|V|Toutes les marchandes disparaissent, et Nadia est sauvée.
+S|Dans quelle ville se trouve la rue Mouffetard ?|Paris|La rue Mouffetard et la rue Broca sont à Paris.
+O|Remets l’histoire de la sorcière dans l’ordre.|La sorcière lit sa recette dans le journal|Elle devient toutes les marchandes de la rue|Elle enferme Nadia dans le tiroir-caisse|Bachir chante pour retrouver sa sœur|exp=
+## Les auteurs|✍️
+A|Relie chaque conte à son auteur.|La Barbe bleue=Charles Perrault|La Belle et la Bête=Mme Leprince de Beaumont|La Sorcière de la rue Mouffetard=Pierre Gripari
+M|Barbe-Bleue : la curiosité punie, sauvée par ses frères.
+M|Le Petit Poucet : cailloux, miettes, ogre et bottes de sept lieues.
+M|La Belle et la Bête : une rose, un miroir, une bague, et la Bête devient prince.
+M|La Sorcière de la rue Mouffetard : Nadia, la sauce tomate et le tiroir-caisse.
