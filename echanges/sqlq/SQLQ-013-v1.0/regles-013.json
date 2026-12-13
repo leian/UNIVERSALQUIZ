@@ -1,0 +1,50 @@
+[
+  {
+    "id": "sqk-001",
+    "version": 2,
+    "description": "QCM associé à un fait unique : aucun distracteur ne reprend une confusion documentée",
+    "field": "structured",
+    "severity": "info",
+    "action": "none",
+    "formats": [
+      "Q"
+    ],
+    "exceptions": [
+      "Fait unique dans un patron fermé ; bonne réponse connue ; deux distracteurs numériques distincts au moins ; absence de confusion connue = suggestion, jamais erreur.",
+      "Lot 013 : conversions à sens imposé, fractions, pourcentages, carrés et cubes. Hors patron, unité incompatible, exception ou collision : abstention."
+    ]
+  },
+  {
+    "id": "sqk-002",
+    "version": 2,
+    "description": "Explication affirmative finale donnant une confusion documentée du fait unique",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "Q",
+      "S",
+      "N"
+    ],
+    "exceptions": [
+      "Réponse enregistrée conforme au fait ; assertion entière ; unité explicite cohérente ; respecter variantes et tolérance ; marquer doublon des exp-* si effectivement émis.",
+      "Lot 013 : conversions à sens imposé, fractions, pourcentages, carrés et cubes. Hors patron, unité incompatible, exception ou collision : abstention."
+    ]
+  },
+  {
+    "id": "sqk-003",
+    "version": 2,
+    "description": "Réponse écrite ou numérique égale à une confusion documentée du fait unique",
+    "field": "structured",
+    "severity": "review",
+    "action": "none",
+    "formats": [
+      "S",
+      "N"
+    ],
+    "exceptions": [
+      "Toutes les variantes S représentent la même valeur ; N : aucune bonne valeur admise par la tolérance ; recouvrement ecartsReferentiel marqué deja.",
+      "Lot 013 : conversions à sens imposé, fractions, pourcentages, carrés et cubes. Hors patron, unité incompatible, exception ou collision : abstention."
+    ]
+  }
+]

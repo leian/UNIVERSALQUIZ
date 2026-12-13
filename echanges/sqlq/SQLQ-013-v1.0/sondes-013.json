@@ -1,0 +1,2236 @@
+[
+  {
+    "id": "maths-c3-006-demi-de-10",
+    "q": "Calcule 1/2 de 10.",
+    "positive": true,
+    "serveur": "maths-c3-006-demi-de-10",
+    "navigateur": [
+      "maths-c3-006-demi-de-10"
+    ]
+  },
+  {
+    "id": "maths-c3-006-demi-de-10",
+    "q": "Que vaut 1/2 de 10 ?",
+    "positive": true,
+    "serveur": "maths-c3-006-demi-de-10",
+    "navigateur": [
+      "maths-c3-006-demi-de-10"
+    ]
+  },
+  {
+    "id": "maths-c3-006-demi-de-10",
+    "q": "Combien font 1/2 de 10 ?",
+    "positive": true,
+    "serveur": "maths-c3-006-demi-de-10",
+    "navigateur": [
+      "maths-c3-006-demi-de-10"
+    ]
+  },
+  {
+    "id": "maths-c3-006-demi-de-10",
+    "q": "Ne calcule pas 1/2 de 10.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-006-demi-de-10",
+    "q": "Calcule 1/2 de 10 cm.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": [
+      "maths-c3-006-demi-de-10"
+    ]
+  },
+  {
+    "id": "maths-c3-006-demi-de-10",
+    "q": "Calcule 1/2 de 10 + 1.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-006-g-mg",
+    "q": "Convertis 1 g en mg.",
+    "positive": true,
+    "serveur": "maths-c3-006-g-mg",
+    "navigateur": [
+      "maths-c3-006-g-mg"
+    ]
+  },
+  {
+    "id": "maths-c3-006-g-mg",
+    "q": "Combien de mg dans 1 g ?",
+    "positive": true,
+    "serveur": "maths-c3-006-g-mg",
+    "navigateur": [
+      "maths-c3-006-g-mg"
+    ]
+  },
+  {
+    "id": "maths-c3-006-g-mg",
+    "q": "À combien de mg correspond 1 g ?",
+    "positive": true,
+    "serveur": "maths-c3-006-g-mg",
+    "navigateur": [
+      "maths-c3-006-g-mg"
+    ]
+  },
+  {
+    "id": "maths-c3-006-g-mg",
+    "q": "Convertis 1 mg en g.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-006-g-mg",
+    "q": "Convertis 1 g en kg.",
+    "positive": false,
+    "serveur": "maths-c3-g-kg",
+    "navigateur": [
+      "maths-c3-g-kg"
+    ]
+  },
+  {
+    "id": "maths-c3-006-g-mg",
+    "q": "Ne convertis pas 1 g en mg.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-006-quart-de-100",
+    "q": "Calcule 1/4 de 100.",
+    "positive": true,
+    "serveur": "maths-c3-006-quart-de-100",
+    "navigateur": [
+      "maths-c3-006-quart-de-100"
+    ]
+  },
+  {
+    "id": "maths-c3-006-quart-de-100",
+    "q": "Que vaut 1/4 de 100 ?",
+    "positive": true,
+    "serveur": "maths-c3-006-quart-de-100",
+    "navigateur": [
+      "maths-c3-006-quart-de-100"
+    ]
+  },
+  {
+    "id": "maths-c3-006-quart-de-100",
+    "q": "Combien font 1/4 de 100 ?",
+    "positive": true,
+    "serveur": "maths-c3-006-quart-de-100",
+    "navigateur": [
+      "maths-c3-006-quart-de-100"
+    ]
+  },
+  {
+    "id": "maths-c3-006-quart-de-100",
+    "q": "Ne calcule pas 1/4 de 100.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-006-quart-de-100",
+    "q": "Calcule 1/4 de 100 cm.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": [
+      "maths-c3-006-quart-de-100"
+    ]
+  },
+  {
+    "id": "maths-c3-006-quart-de-100",
+    "q": "Calcule 1/4 de 100 + 1.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-009-pct-10-50",
+    "q": "Calcule 10 % de 50.",
+    "positive": true,
+    "serveur": "maths-c3-009-pct-10-50",
+    "navigateur": [
+      "maths-c3-009-pct-10-50"
+    ]
+  },
+  {
+    "id": "maths-c3-009-pct-10-50",
+    "q": "Que vaut 10 % de 50 ?",
+    "positive": true,
+    "serveur": "maths-c3-009-pct-10-50",
+    "navigateur": [
+      "maths-c3-009-pct-10-50"
+    ]
+  },
+  {
+    "id": "maths-c3-009-pct-10-50",
+    "q": "Combien font 10 % de 50 ?",
+    "positive": true,
+    "serveur": "maths-c3-009-pct-10-50",
+    "navigateur": [
+      "maths-c3-009-pct-10-50"
+    ]
+  },
+  {
+    "id": "maths-c3-009-pct-10-50",
+    "q": "Ne calcule pas 10 % de 50.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-009-pct-10-50",
+    "q": "Calcule 10 % de 50 cm.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": [
+      "maths-c3-009-pct-10-50"
+    ]
+  },
+  {
+    "id": "maths-c3-009-pct-10-50",
+    "q": "Calcule 10 % de 50 + 1.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-009-pct-100-30",
+    "q": "Calcule 100 % de 30.",
+    "positive": true,
+    "serveur": "maths-c3-009-pct-100-30",
+    "navigateur": [
+      "maths-c3-009-pct-100-30"
+    ]
+  },
+  {
+    "id": "maths-c3-009-pct-100-30",
+    "q": "Que vaut 100 % de 30 ?",
+    "positive": true,
+    "serveur": "maths-c3-009-pct-100-30",
+    "navigateur": [
+      "maths-c3-009-pct-100-30"
+    ]
+  },
+  {
+    "id": "maths-c3-009-pct-100-30",
+    "q": "Combien font 100 % de 30 ?",
+    "positive": true,
+    "serveur": "maths-c3-009-pct-100-30",
+    "navigateur": [
+      "maths-c3-009-pct-100-30"
+    ]
+  },
+  {
+    "id": "maths-c3-009-pct-100-30",
+    "q": "Ne calcule pas 100 % de 30.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-009-pct-100-30",
+    "q": "Calcule 100 % de 30 cm.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": [
+      "maths-c3-009-pct-100-30"
+    ]
+  },
+  {
+    "id": "maths-c3-009-pct-100-30",
+    "q": "Calcule 100 % de 30 + 1.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-009-pct-20-50",
+    "q": "Calcule 20 % de 50.",
+    "positive": true,
+    "serveur": "maths-c3-009-pct-20-50",
+    "navigateur": [
+      "maths-c3-009-pct-20-50"
+    ]
+  },
+  {
+    "id": "maths-c3-009-pct-20-50",
+    "q": "Que vaut 20 % de 50 ?",
+    "positive": true,
+    "serveur": "maths-c3-009-pct-20-50",
+    "navigateur": [
+      "maths-c3-009-pct-20-50"
+    ]
+  },
+  {
+    "id": "maths-c3-009-pct-20-50",
+    "q": "Combien font 20 % de 50 ?",
+    "positive": true,
+    "serveur": "maths-c3-009-pct-20-50",
+    "navigateur": [
+      "maths-c3-009-pct-20-50"
+    ]
+  },
+  {
+    "id": "maths-c3-009-pct-20-50",
+    "q": "Ne calcule pas 20 % de 50.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-009-pct-20-50",
+    "q": "Calcule 20 % de 50 cm.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": [
+      "maths-c3-009-pct-20-50"
+    ]
+  },
+  {
+    "id": "maths-c3-009-pct-20-50",
+    "q": "Calcule 20 % de 50 + 1.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-009-pct-25-40",
+    "q": "Calcule 25 % de 40.",
+    "positive": true,
+    "serveur": "maths-c3-009-pct-25-40",
+    "navigateur": [
+      "maths-c3-009-pct-25-40"
+    ]
+  },
+  {
+    "id": "maths-c3-009-pct-25-40",
+    "q": "Que vaut 25 % de 40 ?",
+    "positive": true,
+    "serveur": "maths-c3-009-pct-25-40",
+    "navigateur": [
+      "maths-c3-009-pct-25-40"
+    ]
+  },
+  {
+    "id": "maths-c3-009-pct-25-40",
+    "q": "Combien font 25 % de 40 ?",
+    "positive": true,
+    "serveur": "maths-c3-009-pct-25-40",
+    "navigateur": [
+      "maths-c3-009-pct-25-40"
+    ]
+  },
+  {
+    "id": "maths-c3-009-pct-25-40",
+    "q": "Ne calcule pas 25 % de 40.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-009-pct-25-40",
+    "q": "Calcule 25 % de 40 cm.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": [
+      "maths-c3-009-pct-25-40"
+    ]
+  },
+  {
+    "id": "maths-c3-009-pct-25-40",
+    "q": "Calcule 25 % de 40 + 1.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-009-pct-50-40",
+    "q": "Calcule 50 % de 40.",
+    "positive": true,
+    "serveur": "maths-c3-009-pct-50-40",
+    "navigateur": [
+      "maths-c3-009-pct-50-40"
+    ]
+  },
+  {
+    "id": "maths-c3-009-pct-50-40",
+    "q": "Que vaut 50 % de 40 ?",
+    "positive": true,
+    "serveur": "maths-c3-009-pct-50-40",
+    "navigateur": [
+      "maths-c3-009-pct-50-40"
+    ]
+  },
+  {
+    "id": "maths-c3-009-pct-50-40",
+    "q": "Combien font 50 % de 40 ?",
+    "positive": true,
+    "serveur": "maths-c3-009-pct-50-40",
+    "navigateur": [
+      "maths-c3-009-pct-50-40"
+    ]
+  },
+  {
+    "id": "maths-c3-009-pct-50-40",
+    "q": "Ne calcule pas 50 % de 40.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-009-pct-50-40",
+    "q": "Calcule 50 % de 40 cm.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": [
+      "maths-c3-009-pct-50-40"
+    ]
+  },
+  {
+    "id": "maths-c3-009-pct-50-40",
+    "q": "Calcule 50 % de 40 + 1.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-009-pct-75-80",
+    "q": "Calcule 75 % de 80.",
+    "positive": true,
+    "serveur": "maths-c3-009-pct-75-80",
+    "navigateur": [
+      "maths-c3-009-pct-75-80"
+    ]
+  },
+  {
+    "id": "maths-c3-009-pct-75-80",
+    "q": "Que vaut 75 % de 80 ?",
+    "positive": true,
+    "serveur": "maths-c3-009-pct-75-80",
+    "navigateur": [
+      "maths-c3-009-pct-75-80"
+    ]
+  },
+  {
+    "id": "maths-c3-009-pct-75-80",
+    "q": "Combien font 75 % de 80 ?",
+    "positive": true,
+    "serveur": "maths-c3-009-pct-75-80",
+    "navigateur": [
+      "maths-c3-009-pct-75-80"
+    ]
+  },
+  {
+    "id": "maths-c3-009-pct-75-80",
+    "q": "Ne calcule pas 75 % de 80.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-009-pct-75-80",
+    "q": "Calcule 75 % de 80 cm.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": [
+      "maths-c3-009-pct-75-80"
+    ]
+  },
+  {
+    "id": "maths-c3-009-pct-75-80",
+    "q": "Calcule 75 % de 80 + 1.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-010-dm3-cm3",
+    "q": "Convertis 1 dm³ en cm³.",
+    "positive": true,
+    "serveur": "maths-c3-010-dm3-cm3",
+    "navigateur": [
+      "maths-c3-010-dm3-cm3"
+    ]
+  },
+  {
+    "id": "maths-c3-010-dm3-cm3",
+    "q": "Combien de cm³ dans 1 dm³ ?",
+    "positive": true,
+    "serveur": "maths-c3-010-dm3-cm3",
+    "navigateur": [
+      "maths-c3-010-dm3-cm3"
+    ]
+  },
+  {
+    "id": "maths-c3-010-dm3-cm3",
+    "q": "À combien de cm³ correspond 1 dm³ ?",
+    "positive": true,
+    "serveur": "maths-c3-010-dm3-cm3",
+    "navigateur": [
+      "maths-c3-010-dm3-cm3"
+    ]
+  },
+  {
+    "id": "maths-c3-010-dm3-cm3",
+    "q": "Convertis 1 cm³ en dm³.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-010-dm3-cm3",
+    "q": "Convertis 1 dm³ en kg.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-010-dm3-cm3",
+    "q": "Ne convertis pas 1 dm³ en cm³.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-010-l-dm3",
+    "q": "Convertis 1 L en dm³.",
+    "positive": true,
+    "serveur": "maths-c3-010-l-dm3",
+    "navigateur": [
+      "maths-c3-010-l-dm3"
+    ]
+  },
+  {
+    "id": "maths-c3-010-l-dm3",
+    "q": "Combien de dm³ dans 1 L ?",
+    "positive": true,
+    "serveur": "maths-c3-010-l-dm3",
+    "navigateur": [
+      "maths-c3-010-l-dm3"
+    ]
+  },
+  {
+    "id": "maths-c3-010-l-dm3",
+    "q": "À combien de dm³ correspond 1 L ?",
+    "positive": true,
+    "serveur": "maths-c3-010-l-dm3",
+    "navigateur": [
+      "maths-c3-010-l-dm3"
+    ]
+  },
+  {
+    "id": "maths-c3-010-l-dm3",
+    "q": "Convertis 1 dm³ en L.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-010-l-dm3",
+    "q": "Convertis 1 L en kg.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-010-l-dm3",
+    "q": "Ne convertis pas 1 L en dm³.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-010-m3-l",
+    "q": "Convertis 1 m³ en L.",
+    "positive": true,
+    "serveur": "maths-c3-010-m3-l",
+    "navigateur": [
+      "maths-c3-010-m3-l"
+    ]
+  },
+  {
+    "id": "maths-c3-010-m3-l",
+    "q": "Combien de L dans 1 m³ ?",
+    "positive": true,
+    "serveur": "maths-c3-010-m3-l",
+    "navigateur": [
+      "maths-c3-010-m3-l"
+    ]
+  },
+  {
+    "id": "maths-c3-010-m3-l",
+    "q": "À combien de L correspond 1 m³ ?",
+    "positive": true,
+    "serveur": "maths-c3-010-m3-l",
+    "navigateur": [
+      "maths-c3-010-m3-l"
+    ]
+  },
+  {
+    "id": "maths-c3-010-m3-l",
+    "q": "Convertis 1 L en m³.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-010-m3-l",
+    "q": "Convertis 1 m³ en kg.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-010-m3-l",
+    "q": "Ne convertis pas 1 m³ en L.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-010-ml-cm3",
+    "q": "Convertis 1 mL en cm³.",
+    "positive": true,
+    "serveur": "maths-c3-010-ml-cm3",
+    "navigateur": [
+      "maths-c3-010-ml-cm3"
+    ]
+  },
+  {
+    "id": "maths-c3-010-ml-cm3",
+    "q": "Combien de cm³ dans 1 mL ?",
+    "positive": true,
+    "serveur": "maths-c3-010-ml-cm3",
+    "navigateur": [
+      "maths-c3-010-ml-cm3"
+    ]
+  },
+  {
+    "id": "maths-c3-010-ml-cm3",
+    "q": "À combien de cm³ correspond 1 mL ?",
+    "positive": true,
+    "serveur": "maths-c3-010-ml-cm3",
+    "navigateur": [
+      "maths-c3-010-ml-cm3"
+    ]
+  },
+  {
+    "id": "maths-c3-010-ml-cm3",
+    "q": "Convertis 1 cm³ en mL.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-010-ml-cm3",
+    "q": "Convertis 1 mL en kg.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-010-ml-cm3",
+    "q": "Ne convertis pas 1 mL en cm³.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-012-carre-7",
+    "q": "Calcule 7².",
+    "positive": true,
+    "serveur": "maths-c3-012-carre-7",
+    "navigateur": [
+      "maths-c3-012-carre-7"
+    ]
+  },
+  {
+    "id": "maths-c3-012-carre-7",
+    "q": "Que vaut 7² ?",
+    "positive": true,
+    "serveur": "maths-c3-012-carre-7",
+    "navigateur": [
+      "maths-c3-012-carre-7"
+    ]
+  },
+  {
+    "id": "maths-c3-012-carre-7",
+    "q": "Combien font 7² ?",
+    "positive": true,
+    "serveur": "maths-c3-012-carre-7",
+    "navigateur": [
+      "maths-c3-012-carre-7"
+    ]
+  },
+  {
+    "id": "maths-c3-012-carre-7",
+    "q": "Calcule le carré de 7.",
+    "positive": true,
+    "serveur": "maths-c3-012-carre-7",
+    "navigateur": [
+      "maths-c3-012-carre-7"
+    ]
+  },
+  {
+    "id": "maths-c3-012-carre-7",
+    "q": "Que vaut le carré de 7 ?",
+    "positive": true,
+    "serveur": "maths-c3-012-carre-7",
+    "navigateur": [
+      "maths-c3-012-carre-7"
+    ]
+  },
+  {
+    "id": "maths-c3-012-carre-7",
+    "q": "Combien font le carré de 7 ?",
+    "positive": true,
+    "serveur": "maths-c3-012-carre-7",
+    "navigateur": [
+      "maths-c3-012-carre-7"
+    ]
+  },
+  {
+    "id": "maths-c3-012-carre-7",
+    "q": "Quel est le carré de 7 ?",
+    "positive": true,
+    "serveur": "maths-c3-012-carre-7",
+    "navigateur": [
+      "maths-c3-012-carre-7"
+    ]
+  },
+  {
+    "id": "maths-c3-012-carre-7",
+    "q": "Ne calcule pas 7².",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-012-carre-7",
+    "q": "Calcule 7² cm.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-012-carre-7",
+    "q": "Calcule 7² + 1.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-012-puissance-10-2",
+    "q": "Calcule 10².",
+    "positive": true,
+    "serveur": "maths-c3-012-puissance-10-2",
+    "navigateur": [
+      "maths-c3-012-puissance-10-2"
+    ]
+  },
+  {
+    "id": "maths-c3-012-puissance-10-2",
+    "q": "Que vaut 10² ?",
+    "positive": true,
+    "serveur": "maths-c3-012-puissance-10-2",
+    "navigateur": [
+      "maths-c3-012-puissance-10-2"
+    ]
+  },
+  {
+    "id": "maths-c3-012-puissance-10-2",
+    "q": "Combien font 10² ?",
+    "positive": true,
+    "serveur": "maths-c3-012-puissance-10-2",
+    "navigateur": [
+      "maths-c3-012-puissance-10-2"
+    ]
+  },
+  {
+    "id": "maths-c3-012-puissance-10-2",
+    "q": "Calcule le carré de 10.",
+    "positive": true,
+    "serveur": "maths-c3-012-puissance-10-2",
+    "navigateur": [
+      "maths-c3-012-puissance-10-2"
+    ]
+  },
+  {
+    "id": "maths-c3-012-puissance-10-2",
+    "q": "Que vaut le carré de 10 ?",
+    "positive": true,
+    "serveur": "maths-c3-012-puissance-10-2",
+    "navigateur": [
+      "maths-c3-012-puissance-10-2"
+    ]
+  },
+  {
+    "id": "maths-c3-012-puissance-10-2",
+    "q": "Combien font le carré de 10 ?",
+    "positive": true,
+    "serveur": "maths-c3-012-puissance-10-2",
+    "navigateur": [
+      "maths-c3-012-puissance-10-2"
+    ]
+  },
+  {
+    "id": "maths-c3-012-puissance-10-2",
+    "q": "Quel est le carré de 10 ?",
+    "positive": true,
+    "serveur": "maths-c3-012-puissance-10-2",
+    "navigateur": [
+      "maths-c3-012-puissance-10-2"
+    ]
+  },
+  {
+    "id": "maths-c3-012-puissance-10-2",
+    "q": "Ne calcule pas 10².",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-012-puissance-10-2",
+    "q": "Calcule 10² cm.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-012-puissance-10-2",
+    "q": "Calcule 10² + 1.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-012-puissance-10-3",
+    "q": "Calcule 10³.",
+    "positive": true,
+    "serveur": "maths-c3-012-puissance-10-3",
+    "navigateur": [
+      "maths-c3-012-puissance-10-3"
+    ]
+  },
+  {
+    "id": "maths-c3-012-puissance-10-3",
+    "q": "Que vaut 10³ ?",
+    "positive": true,
+    "serveur": "maths-c3-012-puissance-10-3",
+    "navigateur": [
+      "maths-c3-012-puissance-10-3"
+    ]
+  },
+  {
+    "id": "maths-c3-012-puissance-10-3",
+    "q": "Combien font 10³ ?",
+    "positive": true,
+    "serveur": "maths-c3-012-puissance-10-3",
+    "navigateur": [
+      "maths-c3-012-puissance-10-3"
+    ]
+  },
+  {
+    "id": "maths-c3-012-puissance-10-3",
+    "q": "Calcule le cube de 10.",
+    "positive": true,
+    "serveur": "maths-c3-012-puissance-10-3",
+    "navigateur": [
+      "maths-c3-012-puissance-10-3"
+    ]
+  },
+  {
+    "id": "maths-c3-012-puissance-10-3",
+    "q": "Que vaut le cube de 10 ?",
+    "positive": true,
+    "serveur": "maths-c3-012-puissance-10-3",
+    "navigateur": [
+      "maths-c3-012-puissance-10-3"
+    ]
+  },
+  {
+    "id": "maths-c3-012-puissance-10-3",
+    "q": "Combien font le cube de 10 ?",
+    "positive": true,
+    "serveur": "maths-c3-012-puissance-10-3",
+    "navigateur": [
+      "maths-c3-012-puissance-10-3"
+    ]
+  },
+  {
+    "id": "maths-c3-012-puissance-10-3",
+    "q": "Quel est le cube de 10 ?",
+    "positive": true,
+    "serveur": "maths-c3-012-puissance-10-3",
+    "navigateur": [
+      "maths-c3-012-puissance-10-3"
+    ]
+  },
+  {
+    "id": "maths-c3-012-puissance-10-3",
+    "q": "Ne calcule pas 10³.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-012-puissance-10-3",
+    "q": "Calcule 10³ cm.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-012-puissance-10-3",
+    "q": "Calcule 10³ + 1.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-012-puissance-2-3",
+    "q": "Calcule 2³.",
+    "positive": true,
+    "serveur": "maths-c3-012-puissance-2-3",
+    "navigateur": [
+      "maths-c3-012-puissance-2-3"
+    ]
+  },
+  {
+    "id": "maths-c3-012-puissance-2-3",
+    "q": "Que vaut 2³ ?",
+    "positive": true,
+    "serveur": "maths-c3-012-puissance-2-3",
+    "navigateur": [
+      "maths-c3-012-puissance-2-3"
+    ]
+  },
+  {
+    "id": "maths-c3-012-puissance-2-3",
+    "q": "Combien font 2³ ?",
+    "positive": true,
+    "serveur": "maths-c3-012-puissance-2-3",
+    "navigateur": [
+      "maths-c3-012-puissance-2-3"
+    ]
+  },
+  {
+    "id": "maths-c3-012-puissance-2-3",
+    "q": "Calcule le cube de 2.",
+    "positive": true,
+    "serveur": "maths-c3-012-puissance-2-3",
+    "navigateur": [
+      "maths-c3-012-puissance-2-3"
+    ]
+  },
+  {
+    "id": "maths-c3-012-puissance-2-3",
+    "q": "Que vaut le cube de 2 ?",
+    "positive": true,
+    "serveur": "maths-c3-012-puissance-2-3",
+    "navigateur": [
+      "maths-c3-012-puissance-2-3"
+    ]
+  },
+  {
+    "id": "maths-c3-012-puissance-2-3",
+    "q": "Combien font le cube de 2 ?",
+    "positive": true,
+    "serveur": "maths-c3-012-puissance-2-3",
+    "navigateur": [
+      "maths-c3-012-puissance-2-3"
+    ]
+  },
+  {
+    "id": "maths-c3-012-puissance-2-3",
+    "q": "Quel est le cube de 2 ?",
+    "positive": true,
+    "serveur": "maths-c3-012-puissance-2-3",
+    "navigateur": [
+      "maths-c3-012-puissance-2-3"
+    ]
+  },
+  {
+    "id": "maths-c3-012-puissance-2-3",
+    "q": "Ne calcule pas 2³.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-012-puissance-2-3",
+    "q": "Calcule 2³ cm.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-012-puissance-2-3",
+    "q": "Calcule 2³ + 1.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-012-puissance-3-2",
+    "q": "Calcule 3².",
+    "positive": true,
+    "serveur": "maths-c3-012-puissance-3-2",
+    "navigateur": [
+      "maths-c3-012-puissance-3-2"
+    ]
+  },
+  {
+    "id": "maths-c3-012-puissance-3-2",
+    "q": "Que vaut 3² ?",
+    "positive": true,
+    "serveur": "maths-c3-012-puissance-3-2",
+    "navigateur": [
+      "maths-c3-012-puissance-3-2"
+    ]
+  },
+  {
+    "id": "maths-c3-012-puissance-3-2",
+    "q": "Combien font 3² ?",
+    "positive": true,
+    "serveur": "maths-c3-012-puissance-3-2",
+    "navigateur": [
+      "maths-c3-012-puissance-3-2"
+    ]
+  },
+  {
+    "id": "maths-c3-012-puissance-3-2",
+    "q": "Calcule le carré de 3.",
+    "positive": true,
+    "serveur": "maths-c3-012-puissance-3-2",
+    "navigateur": [
+      "maths-c3-012-puissance-3-2"
+    ]
+  },
+  {
+    "id": "maths-c3-012-puissance-3-2",
+    "q": "Que vaut le carré de 3 ?",
+    "positive": true,
+    "serveur": "maths-c3-012-puissance-3-2",
+    "navigateur": [
+      "maths-c3-012-puissance-3-2"
+    ]
+  },
+  {
+    "id": "maths-c3-012-puissance-3-2",
+    "q": "Combien font le carré de 3 ?",
+    "positive": true,
+    "serveur": "maths-c3-012-puissance-3-2",
+    "navigateur": [
+      "maths-c3-012-puissance-3-2"
+    ]
+  },
+  {
+    "id": "maths-c3-012-puissance-3-2",
+    "q": "Quel est le carré de 3 ?",
+    "positive": true,
+    "serveur": "maths-c3-012-puissance-3-2",
+    "navigateur": [
+      "maths-c3-012-puissance-3-2"
+    ]
+  },
+  {
+    "id": "maths-c3-012-puissance-3-2",
+    "q": "Ne calcule pas 3².",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-012-puissance-3-2",
+    "q": "Calcule 3² cm.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-012-puissance-3-2",
+    "q": "Calcule 3² + 1.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-013-frac-quantite",
+    "q": "Calcule 2/3 de 12.",
+    "positive": true,
+    "serveur": "maths-c3-013-frac-quantite",
+    "navigateur": [
+      "maths-c3-013-frac-quantite"
+    ]
+  },
+  {
+    "id": "maths-c3-013-frac-quantite",
+    "q": "Que vaut 2/3 de 12 ?",
+    "positive": true,
+    "serveur": "maths-c3-013-frac-quantite",
+    "navigateur": [
+      "maths-c3-013-frac-quantite"
+    ]
+  },
+  {
+    "id": "maths-c3-013-frac-quantite",
+    "q": "Combien font 2/3 de 12 ?",
+    "positive": true,
+    "serveur": "maths-c3-013-frac-quantite",
+    "navigateur": [
+      "maths-c3-013-frac-quantite"
+    ]
+  },
+  {
+    "id": "maths-c3-013-frac-quantite",
+    "q": "Ne calcule pas 2/3 de 12.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-013-frac-quantite",
+    "q": "Calcule 2/3 de 12 cm.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": [
+      "maths-c3-013-frac-quantite"
+    ]
+  },
+  {
+    "id": "maths-c3-013-frac-quantite",
+    "q": "Calcule 2/3 de 12 + 1.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-2h-min",
+    "q": "Convertis 2 h en min.",
+    "positive": true,
+    "serveur": "maths-c3-2h-min",
+    "navigateur": [
+      "maths-c3-2h-min"
+    ]
+  },
+  {
+    "id": "maths-c3-2h-min",
+    "q": "Combien de min dans 2 h ?",
+    "positive": true,
+    "serveur": "maths-c3-2h-min",
+    "navigateur": [
+      "maths-c3-2h-min"
+    ]
+  },
+  {
+    "id": "maths-c3-2h-min",
+    "q": "À combien de min correspond 2 h ?",
+    "positive": true,
+    "serveur": "maths-c3-2h-min",
+    "navigateur": [
+      "maths-c3-2h-min"
+    ]
+  },
+  {
+    "id": "maths-c3-2h-min",
+    "q": "Convertis 2 min en h.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-2h-min",
+    "q": "Convertis 2 h en kg.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-2h-min",
+    "q": "Ne convertis pas 2 h en min.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-cl-ml",
+    "q": "Convertis 1 cL en mL.",
+    "positive": true,
+    "serveur": "maths-c3-cl-ml",
+    "navigateur": [
+      "maths-c3-cl-ml"
+    ]
+  },
+  {
+    "id": "maths-c3-cl-ml",
+    "q": "Combien de mL dans 1 cL ?",
+    "positive": true,
+    "serveur": "maths-c3-cl-ml",
+    "navigateur": [
+      "maths-c3-cl-ml"
+    ]
+  },
+  {
+    "id": "maths-c3-cl-ml",
+    "q": "À combien de mL correspond 1 cL ?",
+    "positive": true,
+    "serveur": "maths-c3-cl-ml",
+    "navigateur": [
+      "maths-c3-cl-ml"
+    ]
+  },
+  {
+    "id": "maths-c3-cl-ml",
+    "q": "Convertis 1 mL en cL.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-cl-ml",
+    "q": "Convertis 1 cL en kg.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-cl-ml",
+    "q": "Ne convertis pas 1 cL en mL.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-cm-m",
+    "q": "Convertis 1 cm en m.",
+    "positive": true,
+    "serveur": "maths-c3-cm-m",
+    "navigateur": [
+      "maths-c3-cm-m"
+    ]
+  },
+  {
+    "id": "maths-c3-cm-m",
+    "q": "Combien de m dans 1 cm ?",
+    "positive": true,
+    "serveur": "maths-c3-cm-m",
+    "navigateur": [
+      "maths-c3-cm-m"
+    ]
+  },
+  {
+    "id": "maths-c3-cm-m",
+    "q": "À combien de m correspond 1 cm ?",
+    "positive": true,
+    "serveur": "maths-c3-cm-m",
+    "navigateur": [
+      "maths-c3-cm-m"
+    ]
+  },
+  {
+    "id": "maths-c3-cm-m",
+    "q": "Convertis 1 m en cm.",
+    "positive": false,
+    "serveur": "maths-c3-m-cm",
+    "navigateur": [
+      "maths-c3-m-cm"
+    ]
+  },
+  {
+    "id": "maths-c3-cm-m",
+    "q": "Convertis 1 cm en kg.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-cm-m",
+    "q": "Ne convertis pas 1 cm en m.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-cm-mm",
+    "q": "Convertis 1 cm en mm.",
+    "positive": true,
+    "serveur": "maths-c3-cm-mm",
+    "navigateur": [
+      "maths-c3-cm-mm"
+    ]
+  },
+  {
+    "id": "maths-c3-cm-mm",
+    "q": "Combien de mm dans 1 cm ?",
+    "positive": true,
+    "serveur": "maths-c3-cm-mm",
+    "navigateur": [
+      "maths-c3-cm-mm"
+    ]
+  },
+  {
+    "id": "maths-c3-cm-mm",
+    "q": "À combien de mm correspond 1 cm ?",
+    "positive": true,
+    "serveur": "maths-c3-cm-mm",
+    "navigateur": [
+      "maths-c3-cm-mm"
+    ]
+  },
+  {
+    "id": "maths-c3-cm-mm",
+    "q": "Convertis 1 mm en cm.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-cm-mm",
+    "q": "Convertis 1 cm en kg.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-cm-mm",
+    "q": "Ne convertis pas 1 cm en mm.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-demi-h-min",
+    "q": "Convertis 1/2 h en min.",
+    "positive": true,
+    "serveur": "maths-c3-demi-h-min",
+    "navigateur": [
+      "maths-c3-demi-h-min"
+    ]
+  },
+  {
+    "id": "maths-c3-demi-h-min",
+    "q": "Combien de min dans 1/2 h ?",
+    "positive": true,
+    "serveur": "maths-c3-demi-h-min",
+    "navigateur": [
+      "maths-c3-demi-h-min"
+    ]
+  },
+  {
+    "id": "maths-c3-demi-h-min",
+    "q": "À combien de min correspond 1/2 h ?",
+    "positive": true,
+    "serveur": "maths-c3-demi-h-min",
+    "navigateur": [
+      "maths-c3-demi-h-min"
+    ]
+  },
+  {
+    "id": "maths-c3-demi-h-min",
+    "q": "Convertis 1/2 min en h.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-demi-h-min",
+    "q": "Convertis 1/2 h en kg.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-demi-h-min",
+    "q": "Ne convertis pas 1/2 h en min.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-dm-cm",
+    "q": "Convertis 1 dm en cm.",
+    "positive": true,
+    "serveur": "maths-c3-dm-cm",
+    "navigateur": [
+      "maths-c3-dm-cm"
+    ]
+  },
+  {
+    "id": "maths-c3-dm-cm",
+    "q": "Combien de cm dans 1 dm ?",
+    "positive": true,
+    "serveur": "maths-c3-dm-cm",
+    "navigateur": [
+      "maths-c3-dm-cm"
+    ]
+  },
+  {
+    "id": "maths-c3-dm-cm",
+    "q": "À combien de cm correspond 1 dm ?",
+    "positive": true,
+    "serveur": "maths-c3-dm-cm",
+    "navigateur": [
+      "maths-c3-dm-cm"
+    ]
+  },
+  {
+    "id": "maths-c3-dm-cm",
+    "q": "Convertis 1 cm en dm.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-dm-cm",
+    "q": "Convertis 1 dm en kg.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-dm-cm",
+    "q": "Ne convertis pas 1 dm en cm.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-g-kg",
+    "q": "Convertis 1 g en kg.",
+    "positive": true,
+    "serveur": "maths-c3-g-kg",
+    "navigateur": [
+      "maths-c3-g-kg"
+    ]
+  },
+  {
+    "id": "maths-c3-g-kg",
+    "q": "Combien de kg dans 1 g ?",
+    "positive": true,
+    "serveur": "maths-c3-g-kg",
+    "navigateur": [
+      "maths-c3-g-kg"
+    ]
+  },
+  {
+    "id": "maths-c3-g-kg",
+    "q": "À combien de kg correspond 1 g ?",
+    "positive": true,
+    "serveur": "maths-c3-g-kg",
+    "navigateur": [
+      "maths-c3-g-kg"
+    ]
+  },
+  {
+    "id": "maths-c3-g-kg",
+    "q": "Convertis 1 kg en g.",
+    "positive": false,
+    "serveur": "maths-c3-kg-g",
+    "navigateur": [
+      "maths-c3-kg-g"
+    ]
+  },
+  {
+    "id": "maths-c3-g-kg",
+    "q": "Convertis 1 g en s.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-g-kg",
+    "q": "Ne convertis pas 1 g en kg.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-heure-minute",
+    "q": "Convertis 1 h en min.",
+    "positive": true,
+    "serveur": "maths-c3-heure-minute",
+    "navigateur": [
+      "maths-c3-heure-minute"
+    ]
+  },
+  {
+    "id": "maths-c3-heure-minute",
+    "q": "Combien de min dans 1 h ?",
+    "positive": true,
+    "serveur": "maths-c3-heure-minute",
+    "navigateur": [
+      "maths-c3-heure-minute"
+    ]
+  },
+  {
+    "id": "maths-c3-heure-minute",
+    "q": "À combien de min correspond 1 h ?",
+    "positive": true,
+    "serveur": "maths-c3-heure-minute",
+    "navigateur": [
+      "maths-c3-heure-minute"
+    ]
+  },
+  {
+    "id": "maths-c3-heure-minute",
+    "q": "Convertis 1 min en h.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-heure-minute",
+    "q": "Convertis 1 h en kg.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-heure-minute",
+    "q": "Ne convertis pas 1 h en min.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-kg-g",
+    "q": "Convertis 1 kg en g.",
+    "positive": true,
+    "serveur": "maths-c3-kg-g",
+    "navigateur": [
+      "maths-c3-kg-g"
+    ]
+  },
+  {
+    "id": "maths-c3-kg-g",
+    "q": "Combien de g dans 1 kg ?",
+    "positive": true,
+    "serveur": "maths-c3-kg-g",
+    "navigateur": [
+      "maths-c3-kg-g"
+    ]
+  },
+  {
+    "id": "maths-c3-kg-g",
+    "q": "À combien de g correspond 1 kg ?",
+    "positive": true,
+    "serveur": "maths-c3-kg-g",
+    "navigateur": [
+      "maths-c3-kg-g"
+    ]
+  },
+  {
+    "id": "maths-c3-kg-g",
+    "q": "Convertis 1 g en kg.",
+    "positive": false,
+    "serveur": "maths-c3-g-kg",
+    "navigateur": [
+      "maths-c3-g-kg"
+    ]
+  },
+  {
+    "id": "maths-c3-kg-g",
+    "q": "Convertis 1 kg en kg.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-kg-g",
+    "q": "Ne convertis pas 1 kg en g.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-km-m",
+    "q": "Convertis 1 km en m.",
+    "positive": true,
+    "serveur": "maths-c3-km-m",
+    "navigateur": [
+      "maths-c3-km-m"
+    ]
+  },
+  {
+    "id": "maths-c3-km-m",
+    "q": "Combien de m dans 1 km ?",
+    "positive": true,
+    "serveur": "maths-c3-km-m",
+    "navigateur": [
+      "maths-c3-km-m"
+    ]
+  },
+  {
+    "id": "maths-c3-km-m",
+    "q": "À combien de m correspond 1 km ?",
+    "positive": true,
+    "serveur": "maths-c3-km-m",
+    "navigateur": [
+      "maths-c3-km-m"
+    ]
+  },
+  {
+    "id": "maths-c3-km-m",
+    "q": "Convertis 1 m en km.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-km-m",
+    "q": "Convertis 1 km en kg.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-km-m",
+    "q": "Ne convertis pas 1 km en m.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-l-cl",
+    "q": "Convertis 1 L en cL.",
+    "positive": true,
+    "serveur": "maths-c3-l-cl",
+    "navigateur": [
+      "maths-c3-l-cl"
+    ]
+  },
+  {
+    "id": "maths-c3-l-cl",
+    "q": "Combien de cL dans 1 L ?",
+    "positive": true,
+    "serveur": "maths-c3-l-cl",
+    "navigateur": [
+      "maths-c3-l-cl"
+    ]
+  },
+  {
+    "id": "maths-c3-l-cl",
+    "q": "À combien de cL correspond 1 L ?",
+    "positive": true,
+    "serveur": "maths-c3-l-cl",
+    "navigateur": [
+      "maths-c3-l-cl"
+    ]
+  },
+  {
+    "id": "maths-c3-l-cl",
+    "q": "Convertis 1 cL en L.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-l-cl",
+    "q": "Convertis 1 L en kg.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-l-cl",
+    "q": "Ne convertis pas 1 L en cL.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-l-ml",
+    "q": "Convertis 1 L en mL.",
+    "positive": true,
+    "serveur": "maths-c3-l-ml",
+    "navigateur": [
+      "maths-c3-l-ml"
+    ]
+  },
+  {
+    "id": "maths-c3-l-ml",
+    "q": "Combien de mL dans 1 L ?",
+    "positive": true,
+    "serveur": "maths-c3-l-ml",
+    "navigateur": [
+      "maths-c3-l-ml"
+    ]
+  },
+  {
+    "id": "maths-c3-l-ml",
+    "q": "À combien de mL correspond 1 L ?",
+    "positive": true,
+    "serveur": "maths-c3-l-ml",
+    "navigateur": [
+      "maths-c3-l-ml"
+    ]
+  },
+  {
+    "id": "maths-c3-l-ml",
+    "q": "Convertis 1 mL en L.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-l-ml",
+    "q": "Convertis 1 L en kg.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-l-ml",
+    "q": "Ne convertis pas 1 L en mL.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-m-cm",
+    "q": "Convertis 1 m en cm.",
+    "positive": true,
+    "serveur": "maths-c3-m-cm",
+    "navigateur": [
+      "maths-c3-m-cm"
+    ]
+  },
+  {
+    "id": "maths-c3-m-cm",
+    "q": "Combien de cm dans 1 m ?",
+    "positive": true,
+    "serveur": "maths-c3-m-cm",
+    "navigateur": [
+      "maths-c3-m-cm"
+    ]
+  },
+  {
+    "id": "maths-c3-m-cm",
+    "q": "À combien de cm correspond 1 m ?",
+    "positive": true,
+    "serveur": "maths-c3-m-cm",
+    "navigateur": [
+      "maths-c3-m-cm"
+    ]
+  },
+  {
+    "id": "maths-c3-m-cm",
+    "q": "Convertis 1 cm en m.",
+    "positive": false,
+    "serveur": "maths-c3-cm-m",
+    "navigateur": [
+      "maths-c3-cm-m"
+    ]
+  },
+  {
+    "id": "maths-c3-m-cm",
+    "q": "Convertis 1 m en kg.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-m-cm",
+    "q": "Ne convertis pas 1 m en cm.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-m-dm",
+    "q": "Convertis 1 m en dm.",
+    "positive": true,
+    "serveur": "maths-c3-m-dm",
+    "navigateur": [
+      "maths-c3-m-dm"
+    ]
+  },
+  {
+    "id": "maths-c3-m-dm",
+    "q": "Combien de dm dans 1 m ?",
+    "positive": true,
+    "serveur": "maths-c3-m-dm",
+    "navigateur": [
+      "maths-c3-m-dm"
+    ]
+  },
+  {
+    "id": "maths-c3-m-dm",
+    "q": "À combien de dm correspond 1 m ?",
+    "positive": true,
+    "serveur": "maths-c3-m-dm",
+    "navigateur": [
+      "maths-c3-m-dm"
+    ]
+  },
+  {
+    "id": "maths-c3-m-dm",
+    "q": "Convertis 1 dm en m.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-m-dm",
+    "q": "Convertis 1 m en kg.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-m-dm",
+    "q": "Ne convertis pas 1 m en dm.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-m-mm",
+    "q": "Convertis 1 m en mm.",
+    "positive": true,
+    "serveur": "maths-c3-m-mm",
+    "navigateur": [
+      "maths-c3-m-mm"
+    ]
+  },
+  {
+    "id": "maths-c3-m-mm",
+    "q": "Combien de mm dans 1 m ?",
+    "positive": true,
+    "serveur": "maths-c3-m-mm",
+    "navigateur": [
+      "maths-c3-m-mm"
+    ]
+  },
+  {
+    "id": "maths-c3-m-mm",
+    "q": "À combien de mm correspond 1 m ?",
+    "positive": true,
+    "serveur": "maths-c3-m-mm",
+    "navigateur": [
+      "maths-c3-m-mm"
+    ]
+  },
+  {
+    "id": "maths-c3-m-mm",
+    "q": "Convertis 1 mm en m.",
+    "positive": false,
+    "serveur": "maths-c3-mm-m",
+    "navigateur": [
+      "maths-c3-mm-m"
+    ]
+  },
+  {
+    "id": "maths-c3-m-mm",
+    "q": "Convertis 1 m en kg.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-m-mm",
+    "q": "Ne convertis pas 1 m en mm.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-minute-seconde",
+    "q": "Convertis 1 min en s.",
+    "positive": true,
+    "serveur": "maths-c3-minute-seconde",
+    "navigateur": [
+      "maths-c3-minute-seconde"
+    ]
+  },
+  {
+    "id": "maths-c3-minute-seconde",
+    "q": "Combien de s dans 1 min ?",
+    "positive": true,
+    "serveur": "maths-c3-minute-seconde",
+    "navigateur": [
+      "maths-c3-minute-seconde"
+    ]
+  },
+  {
+    "id": "maths-c3-minute-seconde",
+    "q": "À combien de s correspond 1 min ?",
+    "positive": true,
+    "serveur": "maths-c3-minute-seconde",
+    "navigateur": [
+      "maths-c3-minute-seconde"
+    ]
+  },
+  {
+    "id": "maths-c3-minute-seconde",
+    "q": "Convertis 1 s en min.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-minute-seconde",
+    "q": "Convertis 1 min en kg.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-minute-seconde",
+    "q": "Ne convertis pas 1 min en s.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-mm-m",
+    "q": "Convertis 1 mm en m.",
+    "positive": true,
+    "serveur": "maths-c3-mm-m",
+    "navigateur": [
+      "maths-c3-mm-m"
+    ]
+  },
+  {
+    "id": "maths-c3-mm-m",
+    "q": "Combien de m dans 1 mm ?",
+    "positive": true,
+    "serveur": "maths-c3-mm-m",
+    "navigateur": [
+      "maths-c3-mm-m"
+    ]
+  },
+  {
+    "id": "maths-c3-mm-m",
+    "q": "À combien de m correspond 1 mm ?",
+    "positive": true,
+    "serveur": "maths-c3-mm-m",
+    "navigateur": [
+      "maths-c3-mm-m"
+    ]
+  },
+  {
+    "id": "maths-c3-mm-m",
+    "q": "Convertis 1 m en mm.",
+    "positive": false,
+    "serveur": "maths-c3-m-mm",
+    "navigateur": [
+      "maths-c3-m-mm"
+    ]
+  },
+  {
+    "id": "maths-c3-mm-m",
+    "q": "Convertis 1 mm en kg.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-mm-m",
+    "q": "Ne convertis pas 1 mm en m.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-pourcent-10",
+    "q": "Calcule 10 % de 80.",
+    "positive": true,
+    "serveur": "maths-c3-pourcent-10",
+    "navigateur": [
+      "maths-c3-pourcent-10"
+    ]
+  },
+  {
+    "id": "maths-c3-pourcent-10",
+    "q": "Que vaut 10 % de 80 ?",
+    "positive": true,
+    "serveur": "maths-c3-pourcent-10",
+    "navigateur": [
+      "maths-c3-pourcent-10"
+    ]
+  },
+  {
+    "id": "maths-c3-pourcent-10",
+    "q": "Combien font 10 % de 80 ?",
+    "positive": true,
+    "serveur": "maths-c3-pourcent-10",
+    "navigateur": [
+      "maths-c3-pourcent-10"
+    ]
+  },
+  {
+    "id": "maths-c3-pourcent-10",
+    "q": "Ne calcule pas 10 % de 80.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-pourcent-10",
+    "q": "Calcule 10 % de 80 cm.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": [
+      "maths-c3-pourcent-10"
+    ]
+  },
+  {
+    "id": "maths-c3-pourcent-10",
+    "q": "Calcule 10 % de 80 + 1.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-pourcent-25",
+    "q": "Calcule 25 % de 80.",
+    "positive": true,
+    "serveur": "maths-c3-pourcent-25",
+    "navigateur": [
+      "maths-c3-pourcent-25"
+    ]
+  },
+  {
+    "id": "maths-c3-pourcent-25",
+    "q": "Que vaut 25 % de 80 ?",
+    "positive": true,
+    "serveur": "maths-c3-pourcent-25",
+    "navigateur": [
+      "maths-c3-pourcent-25"
+    ]
+  },
+  {
+    "id": "maths-c3-pourcent-25",
+    "q": "Combien font 25 % de 80 ?",
+    "positive": true,
+    "serveur": "maths-c3-pourcent-25",
+    "navigateur": [
+      "maths-c3-pourcent-25"
+    ]
+  },
+  {
+    "id": "maths-c3-pourcent-25",
+    "q": "Ne calcule pas 25 % de 80.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-pourcent-25",
+    "q": "Calcule 25 % de 80 cm.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": [
+      "maths-c3-pourcent-25"
+    ]
+  },
+  {
+    "id": "maths-c3-pourcent-25",
+    "q": "Calcule 25 % de 80 + 1.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-pourcent-50",
+    "q": "Calcule 50 % de 80.",
+    "positive": true,
+    "serveur": "maths-c3-pourcent-50",
+    "navigateur": [
+      "maths-c3-pourcent-50"
+    ]
+  },
+  {
+    "id": "maths-c3-pourcent-50",
+    "q": "Que vaut 50 % de 80 ?",
+    "positive": true,
+    "serveur": "maths-c3-pourcent-50",
+    "navigateur": [
+      "maths-c3-pourcent-50"
+    ]
+  },
+  {
+    "id": "maths-c3-pourcent-50",
+    "q": "Combien font 50 % de 80 ?",
+    "positive": true,
+    "serveur": "maths-c3-pourcent-50",
+    "navigateur": [
+      "maths-c3-pourcent-50"
+    ]
+  },
+  {
+    "id": "maths-c3-pourcent-50",
+    "q": "Ne calcule pas 50 % de 80.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-pourcent-50",
+    "q": "Calcule 50 % de 80 cm.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": [
+      "maths-c3-pourcent-50"
+    ]
+  },
+  {
+    "id": "maths-c3-pourcent-50",
+    "q": "Calcule 50 % de 80 + 1.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-quart-h-min",
+    "q": "Convertis 1/4 h en min.",
+    "positive": true,
+    "serveur": "maths-c3-quart-h-min",
+    "navigateur": [
+      "maths-c3-quart-h-min"
+    ]
+  },
+  {
+    "id": "maths-c3-quart-h-min",
+    "q": "Combien de min dans 1/4 h ?",
+    "positive": true,
+    "serveur": "maths-c3-quart-h-min",
+    "navigateur": [
+      "maths-c3-quart-h-min"
+    ]
+  },
+  {
+    "id": "maths-c3-quart-h-min",
+    "q": "À combien de min correspond 1/4 h ?",
+    "positive": true,
+    "serveur": "maths-c3-quart-h-min",
+    "navigateur": [
+      "maths-c3-quart-h-min"
+    ]
+  },
+  {
+    "id": "maths-c3-quart-h-min",
+    "q": "Convertis 1/4 min en h.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-quart-h-min",
+    "q": "Convertis 1/4 h en kg.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-quart-h-min",
+    "q": "Ne convertis pas 1/4 h en min.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-t-kg",
+    "q": "Convertis 1 t en kg.",
+    "positive": true,
+    "serveur": "maths-c3-t-kg",
+    "navigateur": [
+      "maths-c3-t-kg"
+    ]
+  },
+  {
+    "id": "maths-c3-t-kg",
+    "q": "Combien de kg dans 1 t ?",
+    "positive": true,
+    "serveur": "maths-c3-t-kg",
+    "navigateur": [
+      "maths-c3-t-kg"
+    ]
+  },
+  {
+    "id": "maths-c3-t-kg",
+    "q": "À combien de kg correspond 1 t ?",
+    "positive": true,
+    "serveur": "maths-c3-t-kg",
+    "navigateur": [
+      "maths-c3-t-kg"
+    ]
+  },
+  {
+    "id": "maths-c3-t-kg",
+    "q": "Convertis 1 kg en t.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-t-kg",
+    "q": "Convertis 1 t en s.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-t-kg",
+    "q": "Ne convertis pas 1 t en kg.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-trois-quarts-h-min",
+    "q": "Convertis 3/4 h en min.",
+    "positive": true,
+    "serveur": "maths-c3-trois-quarts-h-min",
+    "navigateur": [
+      "maths-c3-trois-quarts-h-min"
+    ]
+  },
+  {
+    "id": "maths-c3-trois-quarts-h-min",
+    "q": "Combien de min dans 3/4 h ?",
+    "positive": true,
+    "serveur": "maths-c3-trois-quarts-h-min",
+    "navigateur": [
+      "maths-c3-trois-quarts-h-min"
+    ]
+  },
+  {
+    "id": "maths-c3-trois-quarts-h-min",
+    "q": "À combien de min correspond 3/4 h ?",
+    "positive": true,
+    "serveur": "maths-c3-trois-quarts-h-min",
+    "navigateur": [
+      "maths-c3-trois-quarts-h-min"
+    ]
+  },
+  {
+    "id": "maths-c3-trois-quarts-h-min",
+    "q": "Convertis 3/4 min en h.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-trois-quarts-h-min",
+    "q": "Convertis 3/4 h en kg.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  },
+  {
+    "id": "maths-c3-trois-quarts-h-min",
+    "q": "Ne convertis pas 3/4 h en min.",
+    "positive": false,
+    "serveur": null,
+    "navigateur": []
+  }
+]
