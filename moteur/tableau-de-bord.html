@@ -6,6 +6,7 @@
 <title>Espace parent – SoccaQuiz</title>
 <script src="commun/catalogue.js"></script>
 <script src="commun/suivi.js"></script>
+<script src="commun/illustrations.js"></script>
 <style>
 :root{
   --bg:#fff8ef; --card:#ffffff; --ink:#2a1f1a; --soft:#7a6658; --line:#efe2cf;
@@ -1049,7 +1050,8 @@ const Bib = (function () {
     if (!(window.google && google.script && google.script.run)) return;
     bt.disabled = true; bt.innerHTML = "Ajout…";
     const echec = msg => { bt.disabled = false; bt.innerHTML = I('plus') + " Ajouter à mon site"; boite(`<h3>😕 Oups</h3><p>${esc(msg)}</p><div class="bts"><button class="btn" type="button">OK</button></div>`); };
-    texte(q.id).then(t => {
+    // F|nom|bibli:id → le dessin, comme « Coller et créer » : sinon le serveur ignore toutes les questions avec schéma
+    texte(q.id).then(t => SQIllustrations.resoudre(t)).then(t => {
       google.script.run
         .withSuccessHandler(r => {
           if (!r || r.erreur) return echec((r && r.erreur) || "Ajout impossible.");
@@ -1380,6 +1382,7 @@ document.getElementById("liste-quiz").addEventListener("click", e => {
   const v = String((window.BIB_V || {})[q.biblio] || 1);
   fetch("https:\/\/leian.github.io/UNIVERSALQUIZ/bibliotheque/" + encodeURIComponent(q.biblio) + ".txt", { cache: "no-cache" })
     .then(r => { if (!r.ok) throw new Error(); return r.text(); })
+    .then(t => SQIllustrations.resoudre(t))
     .then(t => Sig.appel("apiRemplacerQuiz", q.fichier, t, { biblio: q.biblio, biblioV: v }))
     .then(() => { q.biblioV = v; afficherQuiz(); })
     .catch(err => { b.disabled = false; b.textContent = "Mettre à jour"; boite(`<h3>😕 Oups</h3><p>${esc((err && err.message) || "Mise à jour impossible. Vérifie la connexion, puis réessaie.")}</p><div class="bts"><button class="btn" type="button">OK</button></div>`); });
