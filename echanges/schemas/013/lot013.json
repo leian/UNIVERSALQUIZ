@@ -780,5 +780,411 @@
         6.9
       ]
     ]
+  },
+  {
+    "id": "alleles-paire",
+    "titre": "Deux versions d’un même gène",
+    "matiere": "sciences",
+    "classes": [
+      "3e"
+    ],
+    "mots": [
+      "chromosome",
+      "gène",
+      "allèle"
+    ],
+    "source": "alleles-paire.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "paire-uniforme",
+        "deux allèles à motif rond",
+        "Les deux chromosomes portent la même version du gène, représentée par un disque blanc.",
+        17.5,
+        57.83,
+        8.7,
+        [
+          [
+            12.3,
+            35.5,
+            3.8
+          ],
+          [
+            22.7,
+            35.5,
+            3.8
+          ]
+        ]
+      ],
+      [
+        "paire-mixte",
+        "deux allèles différents",
+        "Un chromosome porte la version au disque blanc et son homologue celle au carré noir.",
+        50,
+        57.83,
+        8.7,
+        [
+          [
+            44.8,
+            35.5,
+            3.8
+          ],
+          [
+            55.2,
+            35.5,
+            3.8
+          ]
+        ]
+      ],
+      [
+        "autre-paire",
+        "deux allèles à motif carré",
+        "Les deux chromosomes portent la même version du gène, représentée par un carré noir.",
+        82.5,
+        57.83,
+        8.7,
+        [
+          [
+            77.3,
+            35.5,
+            3.8
+          ],
+          [
+            87.7,
+            35.5,
+            3.8
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "gametes-diversite",
+    "titre": "Répartition de deux paires de chromosomes",
+    "matiere": "sciences",
+    "classes": [
+      "3e"
+    ],
+    "mots": [
+      "méiose",
+      "gamète",
+      "diversité"
+    ],
+    "source": "gametes-diversite.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "cellule-initiale",
+        "cellule initiale",
+        "Elle possède deux paires de chromosomes homologues, une longue et une courte.",
+        20.9,
+        50,
+        7.5,
+        [
+          [
+            9.6,
+            50,
+            3.1
+          ],
+          [
+            32.1,
+            50,
+            3.1
+          ]
+        ]
+      ],
+      [
+        "gamete-un",
+        "gamète au chromosome long rouge",
+        "Cette cellule reproductrice a reçu le grand élément rouge et le petit bleu.",
+        57.3,
+        50,
+        9
+      ],
+      [
+        "gamete-deux",
+        "gamète au chromosome long bleu",
+        "Cette cellule reproductrice a reçu le grand élément bleu et le petit rouge.",
+        85,
+        50,
+        9
+      ]
+    ]
+  },
+  {
+    "id": "selection-milieu",
+    "titre": "Camouflage et sélection naturelle",
+    "matiere": "sciences",
+    "classes": [
+      "3e"
+    ],
+    "mots": [
+      "variation",
+      "sélection",
+      "population"
+    ],
+    "source": "selection-milieu.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "population-initiale",
+        "population initiale",
+        "Avant la sélection, quatre papillons sur huit sont sombres.",
+        10.5,
+        21,
+        5.1,
+        [
+          [
+            10.5,
+            40.33,
+            5.1
+          ],
+          [
+            10.5,
+            59.67,
+            5.1
+          ],
+          [
+            10.5,
+            79,
+            5.1
+          ],
+          [
+            24.5,
+            21,
+            5.1
+          ],
+          [
+            24.5,
+            40.33,
+            5.1
+          ],
+          [
+            24.5,
+            59.67,
+            5.1
+          ],
+          [
+            24.5,
+            79,
+            5.1
+          ]
+        ]
+      ],
+      [
+        "individus-visibles",
+        "papillon le plus visible du médaillon central",
+        "Ses ailes claires contrastent avec le fond sombre, ce qui facilite son repérage par les prédateurs.",
+        50,
+        32.67,
+        8.5
+      ],
+      [
+        "population-finale",
+        "population finale",
+        "Après plusieurs générations, sept papillons sur huit sont sombres.",
+        75.5,
+        21,
+        5.1,
+        [
+          [
+            75.5,
+            40.33,
+            5.1
+          ],
+          [
+            75.5,
+            59.67,
+            5.1
+          ],
+          [
+            75.5,
+            79,
+            5.1
+          ],
+          [
+            89.5,
+            21,
+            5.1
+          ],
+          [
+            89.5,
+            40.33,
+            5.1
+          ],
+          [
+            89.5,
+            59.67,
+            5.1
+          ],
+          [
+            89.5,
+            79,
+            5.1
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "crise-biologique",
+    "titre": "Une rupture dans les archives fossiles",
+    "matiere": "sciences",
+    "classes": [
+      "3e"
+    ],
+    "mots": [
+      "fossile",
+      "extinction",
+      "biodiversité"
+    ],
+    "source": "crise-biologique.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC BY-NC 4.0",
+      "auteur": "SoccaQuiz (leian)",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "couche-ancienne",
+        "couche ancienne",
+        "Le dépôt inférieur contient trois formes de fossiles différentes.",
+        14.1,
+        73.33,
+        7.9,
+        [
+          [
+            32,
+            73.33,
+            7.9
+          ],
+          [
+            50,
+            73.33,
+            7.9
+          ],
+          [
+            68,
+            73.33,
+            7.9
+          ],
+          [
+            85.9,
+            73.33,
+            7.9
+          ]
+        ]
+      ],
+      [
+        "limite",
+        "limite entre les dépôts",
+        "La bande sombre sépare deux assemblages fossiles de diversité différente.",
+        10,
+        50,
+        3.6,
+        [
+          [
+            18,
+            50,
+            3.6
+          ],
+          [
+            26,
+            50,
+            3.6
+          ],
+          [
+            34,
+            50,
+            3.6
+          ],
+          [
+            42,
+            50,
+            3.6
+          ],
+          [
+            50,
+            50,
+            3.6
+          ],
+          [
+            58,
+            50,
+            3.6
+          ],
+          [
+            66,
+            50,
+            3.6
+          ],
+          [
+            74,
+            50,
+            3.6
+          ],
+          [
+            82,
+            50,
+            3.6
+          ],
+          [
+            90,
+            50,
+            3.6
+          ]
+        ]
+      ],
+      [
+        "couche-recente",
+        "couche récente",
+        "Le dépôt supérieur ne présente plus que des coquilles en éventail.",
+        14.1,
+        26.67,
+        7.9,
+        [
+          [
+            32,
+            26.67,
+            7.9
+          ],
+          [
+            50,
+            26.67,
+            7.9
+          ],
+          [
+            68,
+            26.67,
+            7.9
+          ],
+          [
+            85.9,
+            26.67,
+            7.9
+          ]
+        ]
+      ]
+    ]
   }
 ]
