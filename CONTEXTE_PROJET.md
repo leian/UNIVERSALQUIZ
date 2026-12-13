@@ -1,5 +1,7 @@
 # SoccaQuiz — suivi synthétique
 
+**Organisation commune des agents : [AGENTS.md](AGENTS.md).** Les conventions et protocoles spécifiques de ce document restent applicables.
+
 Complète `CLAUDE.md` (architecture et conventions détaillées). Ici : l'état, les décisions, ce qui reste à faire. Mettre à jour de façon ciblée, pas d'historique exhaustif.
 
 ## État au 13 déc. 2026
