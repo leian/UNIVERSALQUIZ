@@ -1,6 +1,6 @@
 # SUIVI.md — Lot 012 · 4e
 
-Phase 2 en cours. 32 faits, 28 à faire, 0 raté, 0 retiré. Prochain — 33, graphes-proportionnels, paquet 09 sur 15.
+Phase 2 en cours. 36 faits, 24 à faire, 0 raté, 0 retiré. Prochain — 37, coupes-du-cube, paquet 10 sur 15.
 
 [Programmes du cycle 4, rentrée 2026](https://eduscol.education.gouv.fr/4362/enseigner-au-cycle-4) · [Catalogue v19](../../../docs/illustrations/index.json) de 194 schémas · [Format](../../../outils/visuels/lot-reprise-illustrations.json) · [Règles de dépôt](../../README.md)
 
@@ -40,10 +40,10 @@ Phase 2 en cours. 32 faits, 28 à faire, 0 raté, 0 retiré. Prochain — 33, gr
 |30|carres-pythagore|Les trois carrés de Pythagore|maths|["4e"]|Pythagore, aire, hypoténuse|petit-carre, moyen-carre, grand-carre|Comparer les surfaces sur les trois côtés|fait|Triangle de côtés 3, 4 et 5, quadrillage|
 |31|triangles-semblables|Quelle figure a la même forme ?|maths|["4e"]|similitude, angle, agrandissement|modele, semblable, intrus|Comparer des triangles tournés et agrandis|fait|Angles homologues codés. Rotation de 90° et agrandissement de rapport 1,35.|
 |32|cosinus-sur-cercle|Comment varie le cosinus ?|maths|["4e","3e"]|cosinus, projection, angle aigu|projection-longue, projection-moyenne, projection-courte|Comparer les longueurs projetées pour trois angles|fait|Rayons identiques. Angles de 24°, 48° et 70° de gauche à droite.|
-|33|graphes-proportionnels|Quel graphique traduit une proportionnalité ?|maths|["4e"]|proportionnalité, origine, alignement|droite-origine, droite-decalee, courbe|Tester deux critères sur trois tracés|à faire|Origines visibles, axes sans nombres|
-|34|distributivite-aires|Découper pour développer un produit|maths|["4e"]|distributivité, expression littérale, aire|rectangle-entier, partie-gauche, partie-droite|Retrouver les deux produits dans une surface|à faire|Avant et après, longueurs en question|
-|35|hauteur-pyramide|La hauteur d’une pyramide|maths|["4e"]|pyramide, hauteur, base|sommet, base, hauteur, arete-laterale|Distinguer perpendiculaire intérieure et bord incliné|à faire|Base carrée transparente|
-|36|cone-revolution|Du triangle au cône par rotation|maths|["4e"]|rotation, cône, génératrice|axe, rayon, generatrice|Suivre les trois côtés pendant la rotation|à faire|Triangle et solide côte à côte|
+|33|graphes-proportionnels|Quel graphique traduit une proportionnalité ?|maths|["4e"]|proportionnalité, origine, alignement|droite-origine, droite-decalee, courbe|Tester deux critères sur trois tracés|fait|Origines visibles, axes sans nombres|
+|34|distributivite-aires|Découper pour développer un produit|maths|["4e"]|distributivité, expression littérale, aire|rectangle-entier, partie-gauche, partie-droite|Retrouver les deux produits dans une surface|fait|Largeurs dans le rapport 3 à 2. Longueurs données en question.|
+|35|hauteur-pyramide|La hauteur d’une pyramide|maths|["4e"]|pyramide, hauteur, base|sommet, base, hauteur, arete-laterale|Distinguer perpendiculaire intérieure et bord incliné|fait|Les quatre arêtes latérales sont sélectionnables.|
+|36|cone-revolution|Du triangle au cône par rotation|maths|["4e"]|rotation, cône, génératrice|axe, rayon, generatrice|Suivre les trois côtés pendant la rotation|fait|Triangle et solide côte à côte|
 |37|coupes-du-cube|Quels polygones obtient-on en coupant un cube ?|maths|["4e","3e"]|section, plan, solide|section-triangle, section-carree, section-hexagone|Comparer les traces de trois plans|à faire|Coupes exactes, approfondissement|
 |38|mediane-impair|La valeur du milieu|maths|["4e"]|médiane, série, ordre|minimum, mediane, maximum|Repérer le rang central de sept tiges ordonnées|à faire|Valeurs distinctes|
 |39|deux-lancers-piece|Deux lancers de pièce|maths|["4e"]|probabilité, issue, équiprobabilité|deux-faces, deux-piles, face-pile, pile-face|Distinguer les quatre suites possibles et l’ordre des résultats|à faire|Pièces fictives à motifs soleil et lune, lancers indépendants|

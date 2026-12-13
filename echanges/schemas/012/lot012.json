@@ -1963,5 +1963,239 @@
         2.5
       ]
     ]
+  },
+  {
+    "id": "graphes-proportionnels",
+    "titre": "Quel graphique traduit une proportionnalité ?",
+    "matiere": "maths",
+    "classes": [
+      "4e"
+    ],
+    "mots": [
+      "proportionnalité",
+      "origine",
+      "alignement"
+    ],
+    "source": "graphes-proportionnels.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "droite-origine",
+        "droite passant par l’origine",
+        "Les points sont alignés avec le point de coordonnées (0, 0). Ce tracé représente une situation de proportionnalité.",
+        18.58,
+        49.71,
+        5.8
+      ],
+      [
+        "droite-decalee",
+        "droite décalée",
+        "Les points sont alignés, mais le tracé coupe l’axe vertical au-dessus de l’origine.",
+        51.38,
+        38.51,
+        5.8
+      ],
+      [
+        "courbe",
+        "courbe",
+        "Le tracé passe par l’origine, mais ses points ne sont pas alignés.",
+        84.18,
+        56.47,
+        5.8
+      ]
+    ]
+  },
+  {
+    "id": "distributivite-aires",
+    "titre": "Découper pour développer un produit",
+    "matiere": "maths",
+    "classes": [
+      "4e"
+    ],
+    "mots": [
+      "distributivité",
+      "expression littérale",
+      "aire"
+    ],
+    "source": "distributivite-aires.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "rectangle-entier",
+        "rectangle entier",
+        "Figure avant découpage. Son aire est le produit de la hauteur par la somme des deux largeurs.",
+        23.2,
+        50,
+        8.6
+      ],
+      [
+        "partie-gauche",
+        "partie gauche",
+        "La surface verte a pour aire la hauteur commune multipliée par la plus grande des deux largeurs.",
+        68.8,
+        50,
+        7.6
+      ],
+      [
+        "partie-droite",
+        "partie droite",
+        "La surface jaune a pour aire la hauteur commune multipliée par la plus petite des deux largeurs.",
+        88.8,
+        50,
+        6.1
+      ]
+    ]
+  },
+  {
+    "id": "hauteur-pyramide",
+    "titre": "La hauteur d’une pyramide",
+    "matiere": "maths",
+    "classes": [
+      "4e"
+    ],
+    "mots": [
+      "pyramide",
+      "hauteur",
+      "base"
+    ],
+    "source": "hauteur-pyramide.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "sommet",
+        "sommet principal",
+        "Point commun aux quatre faces triangulaires de la pyramide.",
+        50,
+        8.14,
+        3.5
+      ],
+      [
+        "base",
+        "base",
+        "Face carrée représentée en perspective par un parallélogramme vert.",
+        39.2,
+        78.57,
+        4.8
+      ],
+      [
+        "hauteur",
+        "hauteur",
+        "Segment issu du sommet principal et perpendiculaire au plan de la face carrée.",
+        50,
+        40.14,
+        4.1
+      ],
+      [
+        "arete-laterale",
+        "arête latérale",
+        "Segment qui relie le sommet principal à un sommet du carré.",
+        30.5,
+        48.07,
+        3.8,
+        [
+          [
+            69.5,
+            32.36,
+            3.8
+          ],
+          [
+            57.5,
+            48.07,
+            3.1
+          ],
+          [
+            42.5,
+            32.36,
+            2.8
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "cone-revolution",
+    "titre": "Du triangle au cône par rotation",
+    "matiere": "maths",
+    "classes": [
+      "4e"
+    ],
+    "mots": [
+      "rotation",
+      "cône",
+      "génératrice"
+    ],
+    "source": "cone-revolution.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "axe",
+        "axe de rotation",
+        "Côté du triangle rectangle qui reste fixe pendant que la figure tourne. Il porte la hauteur du cône.",
+        13.9,
+        48.94,
+        3.4,
+        [
+          [
+            73.1,
+            48.94,
+            3.4
+          ]
+        ]
+      ],
+      [
+        "rayon",
+        "rayon de la base",
+        "Segment qui relie le centre du disque à un point de son bord.",
+        25.4,
+        76.67,
+        3.1,
+        [
+          [
+            84.6,
+            76.67,
+            3.1
+          ]
+        ]
+      ],
+      [
+        "generatrice",
+        "génératrice",
+        "Hypoténuse du triangle rectangle qui, en tournant, engendre la surface latérale du cône.",
+        23.9,
+        45.91,
+        3.2,
+        [
+          [
+            83.1,
+            45.91,
+            3.2
+          ]
+        ]
+      ]
+    ]
   }
 ]
