@@ -2289,6 +2289,37 @@
     const premier = f.querySelector('input'); if (premier) premier.focus();
   }
 
+  /*__SQPE__*/
+  function entrainementFacultatif() {
+    if (!C.entrainement || typeof diagnostic !== 'function') return;
+    const {notion, exercice} = C.entrainement;
+    const essais = [];
+    shuffled.forEach((q,i) => {
+      const r = answers[i];
+      if (!compte(i) || !r || q.type !== 'nombre' || typeof r.given !== 'string') return;
+      const decision = sqceNombre(q,r.given);
+      if (decision.ok === r.ok) essais.push({notion,...decision});
+    });
+    const aide = diagnostic(notion,essais);
+    const conseil = {
+      distinguer_unites: exercice.unit ? 'Repère l’unité demandée avant de calculer.' : 'Écris le nombre seul, sans unité.',
+      illustrer_saisie: 'Écris seulement le résultat en chiffres, sans recopier le calcul.',
+      revoir_calcul: 'Prends le temps de vérifier ton calcul.'
+    }[aide.action];
+    if (!conseil) return;
+    const zone = appli().querySelector('.entrainement');
+    zone.innerHTML = `<details class="review-item"><summary>Un exercice pour t’entraîner · sans note</summary>
+      <p>${esc(conseil)}</p><form><label>${esc(exercice.q)}
+      <input class="ans-input" aria-label="Réponse de l’exercice sans note" autocomplete="off" maxlength="80" required></label>
+      <button class="btn-home" type="submit">Vérifier</button></form>
+      <p role="status"></p></details>`;
+    zone.querySelector('form').onsubmit = event => {
+      event.preventDefault();
+      const resultat = sqceNombre(exercice,zone.querySelector('input').value);
+      zone.querySelector('[role=status]').textContent = (resultat.ok ? 'Bravo ! ' : 'Voici la correction. ') + exercice.exp;
+    };
+  }
+
   function renderResult() {
     enQuestion(false);
     state = 'result';
@@ -2356,10 +2387,14 @@
           <button class="btn-home" onclick="MoteurQuiz.home()">${ic('debut')} Début du quiz</button>
           ${MES_QUIZ}
         </div>
+        ${normale && C.entrainement ? '<div class="entrainement"></div>' : ''}
         ${reviewSection}
         ${memo}${boutonSignaler(memo ? -1 : -2)}
       </div>`;
     envelopperLarges(appli());
+    if (normale && C.entrainement) {
+      try { entrainementFacultatif(); } catch (_) { /* aide facultative, sans effet sur le score */ }
+    }
     defiler('result');
 
     if (normale) { parties.push({ titre: C.titre, matiere: C.matiere, score: sc, total: n }); niveauChoisi = null; }   // niveau reproposé à la prochaine partie

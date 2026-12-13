@@ -1,4 +1,4 @@
-// SoccaQuiz (leian), CC BY-NC 4.0. Prototype hors application.
+// SoccaQuiz (leian), CC BY-NC 4.0. Diagnostic local et facultatif de fin de partie.
 // Un seul profil par appel, essais du plus ancien au plus récent.
 // Chaque essai contient {notion, ok, motif} (décision numérique SQCE).
 export function diagnostic(notion, essais) {
