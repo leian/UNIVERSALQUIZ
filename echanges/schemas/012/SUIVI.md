@@ -1,6 +1,6 @@
 # SUIVI.md — Lot 012 · 4e
 
-Phase 2 en cours. 36 faits, 24 à faire, 0 raté, 0 retiré. Prochain — 37, coupes-du-cube, paquet 10 sur 15.
+Phase 2 en cours. 40 faits, 20 à faire, 0 raté, 0 retiré. Prochain — 41, comptoir-commercial, paquet 11 sur 15.
 
 [Programmes du cycle 4, rentrée 2026](https://eduscol.education.gouv.fr/4362/enseigner-au-cycle-4) · [Catalogue v19](../../../docs/illustrations/index.json) de 194 schémas · [Format](../../../outils/visuels/lot-reprise-illustrations.json) · [Règles de dépôt](../../README.md)
 
@@ -44,10 +44,10 @@ Phase 2 en cours. 36 faits, 24 à faire, 0 raté, 0 retiré. Prochain — 37, co
 |34|distributivite-aires|Découper pour développer un produit|maths|["4e"]|distributivité, expression littérale, aire|rectangle-entier, partie-gauche, partie-droite|Retrouver les deux produits dans une surface|fait|Largeurs dans le rapport 3 à 2. Longueurs données en question.|
 |35|hauteur-pyramide|La hauteur d’une pyramide|maths|["4e"]|pyramide, hauteur, base|sommet, base, hauteur, arete-laterale|Distinguer perpendiculaire intérieure et bord incliné|fait|Les quatre arêtes latérales sont sélectionnables.|
 |36|cone-revolution|Du triangle au cône par rotation|maths|["4e"]|rotation, cône, génératrice|axe, rayon, generatrice|Suivre les trois côtés pendant la rotation|fait|Triangle et solide côte à côte|
-|37|coupes-du-cube|Quels polygones obtient-on en coupant un cube ?|maths|["4e","3e"]|section, plan, solide|section-triangle, section-carree, section-hexagone|Comparer les traces de trois plans|à faire|Coupes exactes, approfondissement|
-|38|mediane-impair|La valeur du milieu|maths|["4e"]|médiane, série, ordre|minimum, mediane, maximum|Repérer le rang central de sept tiges ordonnées|à faire|Valeurs distinctes|
-|39|deux-lancers-piece|Deux lancers de pièce|maths|["4e"]|probabilité, issue, équiprobabilité|deux-faces, deux-piles, face-pile, pile-face|Distinguer les quatre suites possibles et l’ordre des résultats|à faire|Pièces fictives à motifs soleil et lune, lancers indépendants|
-|40|salon-lumieres|Où circulent les idées des Lumières ?|histoire|["4e"]|Lumières, salon, diffusion|lecteur, auditoire, ouvrage, instruments|Relier lecture collective et démonstration scientifique|à faire|Scène reconstituée, personnages fictifs|
+|37|coupes-du-cube|Quels polygones obtient-on en coupant un cube ?|maths|["4e","3e"]|section, plan, solide|section-triangle, section-carree, section-hexagone|Comparer les traces de trois plans|fait|Coupes exactes, approfondissement|
+|38|mediane-impair|La valeur du milieu|maths|["4e"]|médiane, série, ordre|minimum, mediane, maximum|Repérer le rang central de sept tiges ordonnées|fait|Valeurs distinctes|
+|39|deux-lancers-piece|Deux lancers de pièce|maths|["4e"]|probabilité, issue, équiprobabilité|deux-faces, deux-piles, face-pile, pile-face|Distinguer les quatre suites possibles et l’ordre des résultats|fait|Préciser dans la question que face = soleil, pile = lune. Lecture de gauche à droite, pièce équilibrée, lancers indépendants.|
+|40|salon-lumieres|Où circulent les idées des Lumières ?|histoire|["4e"]|Lumières, salon, diffusion|lecteur, auditoire, ouvrage, instruments|Relier lecture collective et démonstration scientifique|fait|Scène reconstituée, personnages fictifs|
 |41|comptoir-commercial|Un comptoir européen en Asie au XVIIIe siècle|histoire|["4e"]|expansion, comptoir, commerce|fort, entrepots, barques, navire|Comprendre le transfert des cargaisons entre rade et rive|à faire|Vue inspirée de Pondichéry, sans revendication de plan exact|
 |42|traite-atlantique|Les routes de la traite atlantique|histoire|["4e"]|traite, déportation, esclavage|europe-afrique, passage-atlantique, retour-europe|Distinguer les trajets et la traversée forcée|à faire|Un circuit parmi plusieurs, carte orientée au nord|
 |43|plantation-sucriere|Produire du sucre dans les Antilles esclavagistes|histoire|["4e"]|plantation, esclavage, sucre|cannes, moulin, sucrerie, logements|Relier lieux de travail forcé et habitat des personnes réduites en esclavage|à faire|Contexte explicite dans les questions|
