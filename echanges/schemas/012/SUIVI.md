@@ -1,6 +1,6 @@
 # SUIVI.md — Lot 012 · 4e
 
-Phase 2 en cours. 48 faits, 12 à faire, 0 raté, 0 retiré. Prochain — 49, conquete-algerie, paquet 13 sur 15.
+Phase 2 en cours. 52 faits, 8 à faire, 0 raté, 0 retiré. Prochain — 53, metropole-contrastes, paquet 14 sur 15.
 
 [Programmes du cycle 4, rentrée 2026](https://eduscol.education.gouv.fr/4362/enseigner-au-cycle-4) · [Catalogue v19](../../../docs/illustrations/index.json) de 194 schémas · [Format](../../../outils/visuels/lot-reprise-illustrations.json) · [Règles de dépôt](../../README.md)
 
@@ -56,10 +56,10 @@ Phase 2 en cours. 48 faits, 12 à faire, 0 raté, 0 retiré. Prochain — 49, co
 |46|lycee-imperial|Un lycée sous le Premier Empire|histoire|["4e"]|Empire, lycée, enseignement|uniforme, pensionnat, salle-etude|Repérer l’organisation de la vie des internes|fait|Vers 1805, tenue de pensionnaire. Contexte impérial donné en question.|
 |47|filature-industrielle|Dans une filature du XIXe siècle|histoire|["4e"]|industrialisation, usine, mécanisation|machine-vapeur, courroies, metiers, ouvriers|Suivre la force motrice jusqu’aux machines|fait|Coupe d’un atelier textile|
 |48|gare-industrielle|Le chemin de fer transforme les villes|histoire|["4e"]|chemin de fer, urbanisation, industrie|locomotive, quai-voyageurs, wagons-marchandises, faubourg|Relier gare et faubourg industriel|fait|Europe au XIXe siècle|
-|49|conquete-algerie|La colonisation transforme les campagnes algériennes|histoire|["4e"]|conquête, colonisation, terres|village-ancien, lotissement-colonial, route, vignoble|Comparer deux organisations du territoire après la conquête|à faire|Cas reconstitué, dépossession précisée dans la question|
-|50|ecole-republique|Une classe sous la Troisième République|histoire|["4e"]|République, école, instruction|pupitres, encrier, tableau, carte-murale|Identifier les supports d’apprentissage|à faire|Vers 1900, carte muette|
-|51|suffrage-masculin|Qui peut voter en France en 1848 ?|histoire|["4e"]|suffrage, citoyenneté, République|electeur, femme-adulte, mineur|Comparer trois profils face au droit de vote|à faire|Âge, nationalité et droits civils donnés en question, portraits séparés|
-|52|conurbation|Quand plusieurs villes se rejoignent|geographie|["4e"]|mégapole, agglomération, conurbation|centre-ouest, centre-est, continuite-batie|Repérer la jonction de deux tissus urbains|à faire|Population donnée dans la question|
+|49|conquete-algerie|La colonisation transforme les campagnes algériennes|histoire|["4e"]|conquête, colonisation, terres|village-ancien, lotissement-colonial, route, vignoble|Comparer deux organisations du territoire après la conquête|fait|Cas reconstitué, dépossession précisée dans la question|
+|50|ecole-republique|Une classe sous la Troisième République|histoire|["4e"]|République, école, instruction|pupitres, encrier, tableau, carte-murale|Identifier les supports d’apprentissage|fait|Vers 1900, carte muette|
+|51|suffrage-masculin|Qui peut voter en France en 1848 ?|histoire|["4e"]|suffrage, citoyenneté, République|electeur, femme-adulte, mineur|Comparer trois profils face au droit de vote|fait|Avril 1848. Préciser dans la question que ces trois Français de 38, 35 et 10 ans résident dans la commune depuis un an et que l’homme conserve ses droits civiques.|
+|52|conurbation|Quand plusieurs villes se rejoignent|geographie|["4e"]|mégapole, agglomération, conurbation|centre-ouest, centre-est, continuite-batie|Repérer la jonction de deux tissus urbains|fait|Nord en haut et population à préciser dans la question|
 |53|metropole-contrastes|Des quartiers inégalement desservis|geographie|["4e"]|métropole, inégalités, habitat|habitat-informel, residence-fermee, voie-rapide|Observer une séparation dans une même ville|à faire|Aucun revenu déduit des bâtiments|
 |54|reconversion-urbaine|Une friche devient un quartier habité|geographie|["4e"]|urbanisation, reconversion, friche|halle-desaffectee, parc, logements|Comparer un ancien site industriel avant et après|à faire|Même point de vue|
 |55|migration-frontiere|Une migration entre deux pays|geographie|["4e"]|migration, frontière, transit|depart, passage-frontalier, etape, destination|Reconstituer un itinéraire transnational|à faire|Carte fictive, motif et durée en question|

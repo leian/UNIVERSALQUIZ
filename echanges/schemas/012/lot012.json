@@ -2964,5 +2964,275 @@
         ]
       ]
     ]
+  },
+  {
+    "id": "conquete-algerie",
+    "titre": "La colonisation transforme les campagnes algériennes",
+    "matiere": "histoire",
+    "classes": [
+      "4e"
+    ],
+    "mots": [
+      "conquête",
+      "colonisation",
+      "terres"
+    ],
+    "source": "conquete-algerie.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "village-ancien",
+        "village ancien",
+        "Habitat groupé, déjà présent avant la conquête, où les maisons suivent des ruelles sinueuses.",
+        19.92,
+        35.74,
+        7.1,
+        [
+          [
+            33.2,
+            39.84,
+            5.73
+          ]
+        ]
+      ],
+      [
+        "lotissement-colonial",
+        "lotissement colonial",
+        "Ensemble de parcelles régulières destinées aux colons, ici sur des terres dont les habitants ont été dépossédés.",
+        74.87,
+        31.45,
+        6.4,
+        [
+          [
+            88.28,
+            37.5,
+            6.51
+          ]
+        ]
+      ],
+      [
+        "route",
+        "route",
+        "Large voie rectiligne qui relie les lieux habités et facilite le transport des récoltes.",
+        48.83,
+        80.08,
+        5.6,
+        [
+          [
+            49.61,
+            55.86,
+            3.26
+          ]
+        ]
+      ],
+      [
+        "vignoble",
+        "vignoble",
+        "Terrain planté de rangées de ceps qui produisent du raisin.",
+        77.99,
+        71.68,
+        8.72
+      ]
+    ]
+  },
+  {
+    "id": "ecole-republique",
+    "titre": "Une classe sous la Troisième République",
+    "matiere": "histoire",
+    "classes": [
+      "4e"
+    ],
+    "mots": [
+      "République",
+      "école",
+      "instruction"
+    ],
+    "source": "ecole-republique.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "pupitres",
+        "pupitres",
+        "Tables en bois à plateau incliné où les élèves écrivent.",
+        15.63,
+        60.55,
+        5.47,
+        [
+          [
+            85.42,
+            60.55,
+            5.47
+          ],
+          [
+            22.27,
+            89.26,
+            6.25
+          ]
+        ]
+      ],
+      [
+        "encrier",
+        "encrier",
+        "Petit récipient inséré dans la table où les élèves trempent leur plume.",
+        80.86,
+        88.28,
+        4.95
+      ],
+      [
+        "tableau",
+        "tableau",
+        "Grande surface sombre sur laquelle le maître ou la maîtresse écrit à la craie.",
+        40.36,
+        27.15,
+        8.85
+      ],
+      [
+        "carte-murale",
+        "carte murale",
+        "Représentation de la France accrochée devant la classe pour les leçons de géographie.",
+        82.03,
+        25.2,
+        8.59
+      ]
+    ]
+  },
+  {
+    "id": "suffrage-masculin",
+    "titre": "Qui peut voter en France en 1848 ?",
+    "matiere": "histoire",
+    "classes": [
+      "4e"
+    ],
+    "mots": [
+      "suffrage",
+      "citoyenneté",
+      "République"
+    ],
+    "source": "suffrage-masculin.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "electeur",
+        "électeur",
+        "Français de 38 ans qui remplit les conditions pour voter aux élections d’avril 1848.",
+        18.23,
+        30.86,
+        8.59,
+        [
+          [
+            17.58,
+            68.36,
+            8.85
+          ]
+        ]
+      ],
+      [
+        "femme-adulte",
+        "femme adulte",
+        "Française de 35 ans exclue du vote en 1848 en raison de son sexe.",
+        53.52,
+        31.64,
+        8.46,
+        [
+          [
+            53.26,
+            69.34,
+            8.59
+          ]
+        ]
+      ],
+      [
+        "mineur",
+        "mineur",
+        "Garçon de 10 ans qui n’a pas atteint les 21 ans requis pour voter en 1848.",
+        85.29,
+        39.26,
+        7.81,
+        [
+          [
+            84.64,
+            72.07,
+            8.07
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "conurbation",
+    "titre": "Quand plusieurs villes se rejoignent",
+    "matiere": "geographie",
+    "classes": [
+      "4e"
+    ],
+    "mots": [
+      "mégapole",
+      "agglomération",
+      "conurbation"
+    ],
+    "source": "conurbation.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "centre-ouest",
+        "centre ouest",
+        "Noyau urbain situé à gauche, repérable au groupe de tours si le nord est en haut.",
+        9.11,
+        34.96,
+        7.81
+      ],
+      [
+        "centre-est",
+        "centre est",
+        "Noyau urbain situé à droite, repérable au groupe de tours si le nord est en haut.",
+        90.76,
+        34.77,
+        7.55
+      ],
+      [
+        "continuite-batie",
+        "continuité bâtie",
+        "Succession de quartiers qui relie les deux villes sans interruption par des champs ou des espaces naturels.",
+        49.87,
+        49.02,
+        8.85,
+        [
+          [
+            31.25,
+            48.63,
+            7.94
+          ],
+          [
+            68.62,
+            48.24,
+            7.81
+          ]
+        ]
+      ]
+    ]
   }
 ]
