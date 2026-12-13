@@ -232,5 +232,288 @@
         ]
       ]
     ]
+  },
+  {
+    "id": "multimetres-lampe",
+    "titre": "Mesurer aux bornes et dans la boucle",
+    "matiere": "sciences",
+    "classes": [
+      "4e"
+    ],
+    "mots": [
+      "multimètre",
+      "intensité",
+      "tension"
+    ],
+    "source": "multimetres-lampe.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "amperemetre",
+        "ampèremètre",
+        "Multimètre inséré en série dans la branche principale pour mesurer l’intensité du courant.",
+        22.5,
+        47.5,
+        6.6
+      ],
+      [
+        "voltmetre",
+        "voltmètre",
+        "Multimètre branché en dérivation pour mesurer la tension aux bornes de la lampe.",
+        67.5,
+        21.09,
+        6.6
+      ],
+      [
+        "lampe",
+        "lampe",
+        "Récepteur qui transforme une partie de l’énergie électrique en lumière.",
+        67.5,
+        52.19,
+        4.7
+      ],
+      [
+        "generateur",
+        "générateur",
+        "Pile qui fournit de l’énergie électrique au circuit.",
+        50,
+        83.59,
+        4
+      ]
+    ]
+  },
+  {
+    "id": "noeuds-intensites",
+    "titre": "Comment le courant se partage-t-il ?",
+    "matiere": "sciences",
+    "classes": [
+      "4e"
+    ],
+    "mots": [
+      "intensité",
+      "nœud",
+      "dérivation"
+    ],
+    "source": "noeuds-intensites.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "branche-principale",
+        "branche principale",
+        "Chemin qui contient la pile. L’intensité y est égale à la somme des intensités dans les deux autres chemins.",
+        50,
+        83.59,
+        4.1,
+        [
+          [
+            31,
+            83.59,
+            3.4
+          ]
+        ]
+      ],
+      [
+        "branche-haute",
+        "branche dérivée supérieure",
+        "Chemin bleu qui relie les deux nœuds en passant par la lampe du haut.",
+        50,
+        17.03,
+        4.8,
+        [
+          [
+            31,
+            17.03,
+            3.4
+          ]
+        ]
+      ],
+      [
+        "branche-basse",
+        "branche dérivée inférieure",
+        "Chemin vert qui relie les deux nœuds en passant par la lampe du milieu.",
+        50,
+        50.47,
+        4.8,
+        [
+          [
+            31,
+            50.47,
+            3.4
+          ]
+        ]
+      ],
+      [
+        "noeud",
+        "nœud",
+        "Point où se rejoignent au moins trois conducteurs et où le courant se partage ou se rassemble.",
+        16,
+        50.47,
+        3.2,
+        [
+          [
+            84,
+            50.47,
+            3.2
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "tensions-en-serie",
+    "titre": "Quelles tensions additionner ?",
+    "matiere": "sciences",
+    "classes": [
+      "4e"
+    ],
+    "mots": [
+      "tension",
+      "série",
+      "additivité"
+    ],
+    "source": "tensions-en-serie.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "paire-generateur",
+        "mesure aux bornes du générateur",
+        "Les deux sondes touchent la pile. La tension mesurée est la somme des tensions des deux récepteurs en série.",
+        13.5,
+        26.56,
+        2.8,
+        [
+          [
+            26.5,
+            26.56,
+            2.8
+          ],
+          [
+            20,
+            9.06,
+            3.6
+          ]
+        ]
+      ],
+      [
+        "paire-lampe",
+        "mesure aux bornes de la lampe",
+        "Les sondes encadrent le récepteur qui émet de la lumière.",
+        43.5,
+        26.56,
+        2.8,
+        [
+          [
+            56.5,
+            26.56,
+            2.8
+          ],
+          [
+            50,
+            9.06,
+            3.6
+          ]
+        ]
+      ],
+      [
+        "paire-moteur",
+        "mesure aux bornes du moteur",
+        "Les sondes encadrent le récepteur qui fait tourner l’hélice.",
+        73.5,
+        26.56,
+        2.8,
+        [
+          [
+            86.5,
+            26.56,
+            2.8
+          ],
+          [
+            80,
+            9.06,
+            3.6
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "eclair-tonnerre",
+    "titre": "Pourquoi voit-on l’éclair avant le tonnerre ?",
+    "matiere": "sciences",
+    "classes": [
+      "4e"
+    ],
+    "mots": [
+      "lumière",
+      "son",
+      "vitesse",
+      "propagation"
+    ],
+    "source": "eclair-tonnerre.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "source",
+        "source de l’éclair et du tonnerre",
+        "Décharge électrique qui produit un flash lumineux et chauffe brutalement l’air, provoquant un bruit.",
+        12.6,
+        24.89,
+        4.3
+      ],
+      [
+        "observateur",
+        "observateur",
+        "Personne qui voit la lumière avant d’entendre le bruit, car le son se propage moins vite dans l’air.",
+        90,
+        21.59,
+        6.3,
+        [
+          [
+            90,
+            71.66,
+            6.3
+          ]
+        ]
+      ],
+      [
+        "front-sonore",
+        "front sonore",
+        "Les arcs orange représentent la progression du bruit de l’orage vers la fenêtre.",
+        29.5,
+        26.24,
+        4.8,
+        [
+          [
+            69,
+            75.26,
+            5
+          ]
+        ]
+      ]
+    ]
   }
 ]
