@@ -143,3 +143,11 @@ const conv = CAT.modeles.find(m => m.id === 'maths-conversion-longueur');
 out.mmcmRondes = Object.fromEntries(conv.classes.map(c => { let n = 0, r = 0; for (let g = 0; g < 300; g++) for (const e of gen({ modele: conv.id, version: V, format: 'Q', nombre: 5, graine: g, classe: c.classe }).exercices) {
   const x = e.ligne.match(/^Q\|Convertis (\d+) mm en cm\.\|(\d+)\|/); if (x) { n++; if (+x[2] % 10 === 0) r++; } } return [c.classe, r + '/' + n + ' (' + (100 * r / n).toFixed(1) + ' %)']; }));
 console.log(JSON.stringify(out, null, 1));
+
+// Dossier 008 figé : un écart doit être détectable par le code de sortie.
+const mesures = out.mesuresParClasse;
+if (!Object.values(out.empreintes).every(Boolean) ||
+    mesures.associations !== 44 || mesures.lignesLot !== 44 || mesures.sensLot !== 16 ||
+    mesures.ecarts.length || mesures.seuilsNonTenus.length ||
+    ech.blocs !== 44 || ech.attendus !== 44 || ech.lignes !== 220 ||
+    ech.differents.length || ech.oracleClaude.length) process.exitCode = 1;
