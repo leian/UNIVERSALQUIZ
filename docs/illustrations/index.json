@@ -1,5 +1,5 @@
 {
- "v": 18,
+ "v": 19,
  "items": [
   {
    "id": "cellule-animale",
@@ -8935,6 +8935,3094 @@
      52.8,
      22.2,
      2.9
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "particules-et-melanges",
+   "titre": "Corps pur ou mélange ?",
+   "matiere": "sciences",
+   "classes": [
+    "5e"
+   ],
+   "mots": [
+    "particule",
+    "corps pur",
+    "mélange"
+   ],
+   "image": "particules-et-melanges.webp",
+   "w": 1000,
+   "h": 500,
+   "zones": [
+    [
+     "pur",
+     "corps pur",
+     "Toutes les particules représentées sont de la même espèce.",
+     17.4,
+     49.0,
+     6.0
+    ],
+    [
+     "melange-uniforme",
+     "mélange homogène",
+     "Les deux espèces de particules sont réparties uniformément dans une seule phase.",
+     50.0,
+     49.0,
+     6.0
+    ],
+    [
+     "deux-phases",
+     "mélange à deux phases",
+     "Les particules de chaque espèce se regroupent dans une couche distincte.",
+     82.6,
+     49.0,
+     6.0
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "balances-et-volumes",
+   "titre": "Même volume, masses différentes",
+   "matiere": "sciences",
+   "classes": [
+    "5e"
+   ],
+   "mots": [
+    "masse",
+    "volume",
+    "équilibre"
+   ],
+   "image": "balances-et-volumes.webp",
+   "w": 1000,
+   "h": 500,
+   "zones": [
+    [
+     "gauche-lourde",
+     "cube de gauche plus lourd",
+     "Le cube de gauche a une masse supérieure à celle du cube de droite.",
+     17.4,
+     30.0,
+     4.0
+    ],
+    [
+     "equilibre",
+     "équilibre",
+     "Les deux cubes ont la même masse et le fléau reste horizontal.",
+     50.0,
+     30.0,
+     4.0
+    ],
+    [
+     "droite-lourde",
+     "cube de droite plus lourd",
+     "Le cube de droite a une masse supérieure à celle du cube de gauche.",
+     82.6,
+     30.0,
+     4.0
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "volume-par-immersion",
+   "titre": "Le volume d’un galet",
+   "matiere": "sciences",
+   "classes": [
+    "5e"
+   ],
+   "mots": [
+    "immersion",
+    "déplacement",
+    "volume"
+   ],
+   "image": "volume-par-immersion.webp",
+   "w": 1000,
+   "h": 680,
+   "zones": [
+    [
+     "niveau-initial",
+     "niveau initial",
+     "Position de la surface de l’eau avant immersion de la pierre.",
+     27.5,
+     48.5,
+     4.0
+    ],
+    [
+     "galet",
+     "galet",
+     "Solide entièrement immergé qui déplace un volume d’eau égal au sien.",
+     72.5,
+     77.8,
+     5.0
+    ],
+    [
+     "niveau-final",
+     "niveau final",
+     "Position de la surface de l’eau après immersion de la pierre.",
+     72.5,
+     42.6,
+     4.0
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "solution-saturee",
+   "titre": "Quand le sel ne se dissout plus",
+   "matiere": "sciences",
+   "classes": [
+    "5e"
+   ],
+   "mots": [
+    "soluté",
+    "solvant",
+    "saturation"
+   ],
+   "image": "solution-saturee.webp",
+   "w": 1000,
+   "h": 667,
+   "zones": [
+    [
+     "sel",
+     "sel solide",
+     "Cristaux que l’on ajoute au liquide pour les dissoudre.",
+     19.0,
+     56.0,
+     8.0
+    ],
+    [
+     "eau",
+     "eau",
+     "Liquide qui joue le rôle de solvant avant tout ajout de cristaux.",
+     52.0,
+     55.0,
+     7.0
+    ],
+    [
+     "solution-saturee",
+     "solution saturée",
+     "À cette température, le liquide a dissous le maximum de sel possible.",
+     85.0,
+     48.0,
+     4.7
+    ],
+    [
+     "exces",
+     "sel en excès",
+     "Cristaux restés au fond après agitation et repos, à température constante.",
+     85.0,
+     65.0,
+     4.0
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "palier-de-fusion",
+   "titre": "La fusion d’un corps pur",
+   "matiere": "sciences",
+   "classes": [
+    "5e"
+   ],
+   "mots": [
+    "température",
+    "fusion",
+    "palier"
+   ],
+   "image": "palier-de-fusion.webp",
+   "w": 1000,
+   "h": 550,
+   "zones": [
+    [
+     "solide",
+     "état solide",
+     "Avant la fusion, la température augmente et la matière conserve sa forme.",
+     23.7,
+     62.3,
+     4.0
+    ],
+    [
+     "palier",
+     "palier de fusion",
+     "Les deux états coexistent et la température reste constante pendant le changement d’état.",
+     50.7,
+     46.4,
+     4.0
+    ],
+    [
+     "liquide",
+     "état liquide",
+     "Après la fusion complète, la température augmente de nouveau et la matière peut couler.",
+     79.3,
+     29.4,
+     4.0
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "montages-deux-lampes",
+   "titre": "Deux lampes et leurs branches",
+   "matiere": "sciences",
+   "classes": [
+    "5e"
+   ],
+   "mots": [
+    "série",
+    "dérivation",
+    "boucle"
+   ],
+   "image": "montages-deux-lampes.webp",
+   "w": 1000,
+   "h": 500,
+   "zones": [
+    [
+     "serie",
+     "lampes en série",
+     "Le courant traverse successivement les deux récepteurs dans une seule boucle.",
+     17.4,
+     49.0,
+     6.0
+    ],
+    [
+     "derivation",
+     "dérivation à deux branches fermées",
+     "Chaque lampe dispose de son propre trajet complet entre les bornes du générateur.",
+     43.5,
+     36.0,
+     4.0
+    ],
+    [
+     "branche-ouverte",
+     "dérivation avec une branche ouverte",
+     "L’interrupteur coupe le trajet du bas. Seule la lampe du haut reste alimentée.",
+     76.1,
+     36.0,
+     4.0
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "dipoles-en-symboles",
+   "titre": "Des objets aux symboles électriques",
+   "matiere": "sciences",
+   "classes": [
+    "5e"
+   ],
+   "mots": [
+    "dipôle",
+    "symbole",
+    "circuit"
+   ],
+   "image": "dipoles-en-symboles.webp",
+   "w": 1000,
+   "h": 500,
+   "zones": [
+    [
+     "lampe",
+     "lampe",
+     "Récepteur qui transforme une partie de l’énergie électrique en lumière.",
+     17.4,
+     70.8,
+     4.0,
+     [
+      [
+       17.4,
+       25.4,
+       5.0
+      ]
+     ]
+    ],
+    [
+     "interrupteur",
+     "interrupteur ouvert",
+     "Dispositif dont les contacts sont séparés, ce qui empêche le courant de passer.",
+     50.0,
+     69.0,
+     3.8,
+     [
+      [
+       50.0,
+       38.0,
+       3.0
+      ]
+     ]
+    ],
+    [
+     "pile",
+     "pile",
+     "Générateur dont la borne positive est représentée par le trait le plus long.",
+     82.6,
+     70.8,
+     4.0,
+     [
+      [
+       82.6,
+       30.0,
+       4.0
+      ]
+     ]
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "lumiere-et-ombre",
+   "titre": "Comment se forme une ombre ?",
+   "matiere": "sciences",
+   "classes": [
+    "5e"
+   ],
+   "mots": [
+    "propagation rectiligne",
+    "ombre propre",
+    "ombre portée"
+   ],
+   "image": "lumiere-et-ombre.webp",
+   "w": 1000,
+   "h": 500,
+   "zones": [
+    [
+     "source",
+     "source lumineuse",
+     "Point qui émet la lumière dans ce modèle.",
+     10.0,
+     50.0,
+     3.5
+    ],
+    [
+     "objet",
+     "objet opaque éclairé",
+     "Face de la boule qui reçoit directement les rayons lumineux.",
+     44.5,
+     50.0,
+     2.9
+    ],
+    [
+     "ombre-propre",
+     "ombre propre",
+     "Partie de la boule qui ne reçoit pas directement la lumière.",
+     53.5,
+     50.0,
+     4.0
+    ],
+    [
+     "ombre-portee",
+     "ombre portée",
+     "Zone sombre de l’écran où la boule empêche la lumière de parvenir.",
+     90.0,
+     50.0,
+     2.9
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "sources-et-diffusion",
+   "titre": "Voir un livre sous une lampe",
+   "matiere": "sciences",
+   "classes": [
+    "5e"
+   ],
+   "mots": [
+    "source primaire",
+    "diffusion",
+    "vision"
+   ],
+   "image": "sources-et-diffusion.webp",
+   "w": 1000,
+   "h": 662,
+   "zones": [
+    [
+     "lampe",
+     "lampe",
+     "Source primaire qui produit la lumière reçue par le livre.",
+     22.0,
+     25.0,
+     5.0
+    ],
+    [
+     "page",
+     "page",
+     "Surface éclairée qui diffuse une partie de la lumière vers les yeux du lecteur.",
+     64.0,
+     88.0,
+     3.0
+    ],
+    [
+     "observateur",
+     "observateur",
+     "Personne dont l’œil reçoit la lumière diffusée par le livre.",
+     87.0,
+     36.0,
+     5.0
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "corde-vibrante",
+   "titre": "Comment une guitare produit-elle un son ?",
+   "matiere": "sciences",
+   "classes": [
+    "5e"
+   ],
+   "mots": [
+    "vibration",
+    "source sonore",
+    "propagation"
+   ],
+   "image": "corde-vibrante.webp",
+   "w": 1000,
+   "h": 662,
+   "zones": [
+    [
+     "corde",
+     "corde vibrante",
+     "Fil tendu qui oscille après avoir été pincé et transmet ses vibrations au chevalet.",
+     15.0,
+     22.0,
+     2.9
+    ],
+    [
+     "table",
+     "table d’harmonie",
+     "Plaque de bois qui vibre sous l’action du chevalet et met le milieu environnant en mouvement.",
+     46.0,
+     35.0,
+     5.0
+    ],
+    [
+     "air",
+     "air",
+     "Milieu gazeux dans lequel se propage le son, représenté ici par des arcs bleus.",
+     89.0,
+     61.0,
+     6.0
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "branchies-poisson",
+   "titre": "Le trajet de l’eau chez le poisson",
+   "matiere": "sciences",
+   "classes": [
+    "5e"
+   ],
+   "mots": [
+    "respiration",
+    "branchies",
+    "échanges"
+   ],
+   "image": "branchies-poisson.webp",
+   "w": 1000,
+   "h": 662,
+   "zones": [
+    [
+     "bouche",
+     "bouche",
+     "Ouverture par laquelle l’eau entre avant de passer sur les organes respiratoires.",
+     21.0,
+     51.0,
+     4.0
+    ],
+    [
+     "branchies",
+     "branchies",
+     "Organes rouges où le sang capte du dioxygène et rejette du dioxyde de carbone dans l’eau.",
+     61.0,
+     50.0,
+     7.0
+    ],
+    [
+     "opercule",
+     "opercule",
+     "Plaque mobile qui protège les organes respiratoires et sous laquelle l’eau ressort.",
+     82.0,
+     40.0,
+     5.0
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "respiration-insecte",
+   "titre": "L’air dans le corps du criquet",
+   "matiere": "sciences",
+   "classes": [
+    "5e"
+   ],
+   "mots": [
+    "respiration",
+    "stigmate",
+    "trachée"
+   ],
+   "image": "respiration-insecte.webp",
+   "w": 1000,
+   "h": 662,
+   "zones": [
+    [
+     "stigmate",
+     "stigmate",
+     "Orifice situé à la surface du corps par lequel l’air entre et sort.",
+     11.7,
+     60.0,
+     2.9
+    ],
+    [
+     "trachee",
+     "trachée",
+     "Tube renforcé par des épaississements en spirale qui conduit l’air dans le corps.",
+     34.0,
+     58.0,
+     5.5
+    ],
+    [
+     "tracheoles",
+     "trachéoles",
+     "Fines ramifications terminales qui acheminent le dioxygène au voisinage des cellules.",
+     83.0,
+     35.0,
+     4.0
+    ],
+    [
+     "muscle",
+     "muscle",
+     "Ensemble de fibres qui consomment du dioxygène pour fournir un effort.",
+     94.0,
+     82.0,
+     4.0
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "racine-absorption",
+   "titre": "La zone absorbante d’une racine",
+   "matiere": "sciences",
+   "classes": [
+    "5e"
+   ],
+   "mots": [
+    "absorption",
+    "poil absorbant",
+    "eau"
+   ],
+   "image": "racine-absorption.webp",
+   "w": 1000,
+   "h": 661,
+   "zones": [
+    [
+     "poils",
+     "poils absorbants",
+     "Prolongements de cellules de la racine qui augmentent la surface de contact avec le sol.",
+     14.3,
+     76.4,
+     2.9
+    ],
+    [
+     "sol",
+     "sol",
+     "Milieu composé notamment de grains minéraux et de matière organique dans lequel la racine se développe.",
+     7.0,
+     23.0,
+     6.0
+    ],
+    [
+     "eau",
+     "eau du sol",
+     "Liquide présent entre les grains et contenant des sels minéraux dissous.",
+     79.5,
+     79.0,
+     3.8
+    ],
+    [
+     "vaisseau",
+     "vaisseau du xylème",
+     "Conduit qui transporte la sève brute vers les parties aériennes de la plante.",
+     51.3,
+     31.0,
+     3.5
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "nutrition-feuille",
+   "titre": "Les échanges à la surface d’une feuille",
+   "matiere": "sciences",
+   "classes": [
+    "5e"
+   ],
+   "mots": [
+    "stomate",
+    "échanges gazeux",
+    "photosynthèse"
+   ],
+   "image": "nutrition-feuille.webp",
+   "w": 1000,
+   "h": 661,
+   "zones": [
+    [
+     "stomate",
+     "stomate",
+     "Ouverture bordée de deux cellules de garde qui régulent les échanges gazeux avec l’extérieur.",
+     17.0,
+     73.0,
+     6.0
+    ],
+    [
+     "cellules",
+     "cellules chlorophylliennes",
+     "Éléments allongés riches en chloroplastes où se déroule la photosynthèse.",
+     37.0,
+     27.0,
+     5.0
+    ],
+    [
+     "air",
+     "air",
+     "Mélange de gaz qui occupe les espaces entre les cellules de la feuille.",
+     56.0,
+     54.5,
+     2.9
+    ],
+    [
+     "nervure",
+     "nervure",
+     "Faisceau de vaisseaux qui assure le transport des sèves dans la feuille.",
+     79.0,
+     46.0,
+     8.0
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "interactions-du-verger",
+   "titre": "Trois relations dans un verger",
+   "matiere": "sciences",
+   "classes": [
+    "5e"
+   ],
+   "mots": [
+    "pollinisation",
+    "prédation",
+    "parasitisme"
+   ],
+   "image": "interactions-du-verger.webp",
+   "w": 1000,
+   "h": 663,
+   "zones": [
+    [
+     "abeille-fleur",
+     "pollinisation",
+     "En visitant les fleurs, une abeille peut transporter du pollen des étamines au pistil.",
+     21.0,
+     43.0,
+     7.0
+    ],
+    [
+     "coccinelle-puceron",
+     "prédation",
+     "Une coccinelle capture un puceron pour le manger.",
+     55.0,
+     60.0,
+     6.0
+    ],
+    [
+     "tique-chevreuil",
+     "parasitisme",
+     "Une tique se nourrit du sang du chevreuil au détriment de celui-ci.",
+     82.0,
+     64.0,
+     7.0
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "falaise-marine",
+   "titre": "Le recul d’une falaise",
+   "matiere": "sciences",
+   "classes": [
+    "5e"
+   ],
+   "mots": [
+    "érosion",
+    "altération",
+    "éboulement"
+   ],
+   "image": "falaise-marine.webp",
+   "w": 1000,
+   "h": 663,
+   "zones": [
+    [
+     "fissure",
+     "fissure",
+     "Fente dans la roche qui fragilise un bloc au sommet de la falaise.",
+     84.7,
+     21.9,
+     2.9
+    ],
+    [
+     "encoche",
+     "encoche",
+     "Creux formé par l’action des vagues au pied de la paroi rocheuse.",
+     33.0,
+     65.0,
+     4.5
+    ],
+    [
+     "eboulis",
+     "éboulis",
+     "Accumulation de blocs tombés de la paroi et déposés au bord de la mer.",
+     79.0,
+     82.0,
+     7.0
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "depots-sedimentaires",
+   "titre": "Du dépôt à la roche",
+   "matiere": "sciences",
+   "classes": [
+    "5e"
+   ],
+   "mots": [
+    "sédimentation",
+    "compaction",
+    "cimentation"
+   ],
+   "image": "depots-sedimentaires.webp",
+   "w": 1000,
+   "h": 663,
+   "zones": [
+    [
+     "grains-libres",
+     "grains libres",
+     "Après le dépôt, de nombreux espaces remplis d’eau séparent les particules.",
+     17.0,
+     47.0,
+     8.0
+    ],
+    [
+     "grains-tasses",
+     "grains tassés",
+     "Sous le poids des couches supérieures, les particules se rapprochent et une partie de l’eau est expulsée.",
+     50.0,
+     47.0,
+     8.0
+    ],
+    [
+     "roche",
+     "roche cimentée",
+     "Un ciment minéral relie les particules et donne sa cohésion au grès.",
+     83.0,
+     47.0,
+     8.0
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "station-meteo",
+   "titre": "Que mesure une station météo ?",
+   "matiere": "sciences",
+   "classes": [
+    "5e"
+   ],
+   "mots": [
+    "précipitations",
+    "vent",
+    "température"
+   ],
+   "image": "station-meteo.webp",
+   "w": 1000,
+   "h": 663,
+   "zones": [
+    [
+     "pluviometre",
+     "pluviomètre",
+     "Son entonnoir recueille la pluie pour mesurer la hauteur des précipitations.",
+     12.7,
+     57.0,
+     4.0
+    ],
+    [
+     "anemometre",
+     "anémomètre",
+     "Ses coupelles tournent sous l’effet du vent et permettent de mesurer sa vitesse.",
+     25.8,
+     25.0,
+     2.9
+    ],
+    [
+     "girouette",
+     "girouette",
+     "Sa flèche pivote et indique la direction d’où vient le vent.",
+     52.5,
+     26.0,
+     2.9
+    ],
+    [
+     "abri",
+     "abri météorologique",
+     "Cette boîte ventilée protège les instruments du soleil direct et des précipitations.",
+     85.0,
+     46.0,
+     7.0
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "climat-et-altitude",
+   "titre": "La végétation selon l’altitude",
+   "matiere": "sciences",
+   "classes": [
+    "5e"
+   ],
+   "mots": [
+    "climat",
+    "altitude",
+    "étagement"
+   ],
+   "image": "climat-et-altitude.webp",
+   "w": 1000,
+   "h": 663,
+   "zones": [
+    [
+     "feuillus",
+     "feuillus",
+     "Ces arbres à feuilles larges forment ici la forêt au pied du versant.",
+     26.0,
+     78.0,
+     8.0
+    ],
+    [
+     "coniferes",
+     "conifères",
+     "Ces arbres à aiguilles et à cônes dominent ici la forêt au-dessus des arbres à feuilles larges.",
+     61.0,
+     59.0,
+     7.0
+    ],
+    [
+     "pelouse",
+     "pelouse alpine",
+     "Au-dessus de la limite des arbres, une végétation basse couvre encore le versant.",
+     92.0,
+     38.5,
+     3.8
+    ],
+    [
+     "roche",
+     "roche nue",
+     "Près du sommet, le terrain minéral affleure là où la végétation devient rare.",
+     86.0,
+     12.0,
+     4.0
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "muscle-en-effort",
+   "titre": "Le muscle et son approvisionnement",
+   "matiere": "sciences",
+   "classes": [
+    "5e"
+   ],
+   "mots": [
+    "effort",
+    "muscle",
+    "circulation"
+   ],
+   "image": "muscle-en-effort.webp",
+   "w": 1000,
+   "h": 663,
+   "zones": [
+    [
+     "muscle",
+     "muscle",
+     "Ses fibres se contractent et consomment davantage de dioxygène et de nutriments pendant un effort.",
+     52.0,
+     81.0,
+     3.2
+    ],
+    [
+     "artere",
+     "artère",
+     "Ce vaisseau apporte aux organes le sang qui vient du cœur.",
+     7.0,
+     43.0,
+     3.0
+    ],
+    [
+     "capillaires",
+     "capillaires",
+     "Réseau de très fins vaisseaux où se font les échanges entre le sang et les tissus.",
+     51.0,
+     48.0,
+     7.0
+    ],
+    [
+     "veine",
+     "veine",
+     "Ce vaisseau ramène le sang des organes vers le cœur.",
+     94.0,
+     44.0,
+     3.0
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "arrosage-automatique",
+   "titre": "Un pot qui s’arrose seul",
+   "matiere": "sciences",
+   "classes": [
+    "5e"
+   ],
+   "mots": [
+    "capteur",
+    "traitement",
+    "actionneur"
+   ],
+   "image": "arrosage-automatique.webp",
+   "w": 1000,
+   "h": 665,
+   "zones": [
+    [
+     "sonde",
+     "sonde d’humidité",
+     "Ses deux tiges plongées dans la terre permettent de savoir si le substrat est sec.",
+     19.6,
+     68.6,
+     2.9
+    ],
+    [
+     "carte",
+     "carte de commande",
+     "Elle traite la mesure reçue et décide de déclencher ou de couper l’arrosage.",
+     46.0,
+     84.0,
+     5.0
+    ],
+    [
+     "pompe",
+     "pompe",
+     "Elle met l’eau en mouvement depuis le réservoir vers le pot.",
+     81.0,
+     83.0,
+     4.5
+    ],
+    [
+     "tuyau",
+     "tuyau",
+     "Conduit souple qui transporte l’eau jusqu’au pied de la plante.",
+     49.5,
+     45.4,
+     3.0
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "robot-suiveur",
+   "titre": "Comment un robot suit-il une ligne ?",
+   "matiere": "sciences",
+   "classes": [
+    "5e"
+   ],
+   "mots": [
+    "capteur",
+    "information",
+    "commande"
+   ],
+   "image": "robot-suiveur.webp",
+   "w": 1000,
+   "h": 663,
+   "zones": [
+    [
+     "piste",
+     "piste",
+     "Bande sombre tracée sur un fond clair que le robot doit suivre.",
+     92.2,
+     66.0,
+     2.9
+    ],
+    [
+     "capteurs",
+     "capteurs optiques",
+     "Ils détectent le contraste entre la bande sombre et le fond clair.",
+     32.4,
+     86.0,
+     2.9,
+     [
+      [
+       23.4,
+       86.0,
+       2.9
+      ],
+      [
+       41.4,
+       86.0,
+       2.9
+      ]
+     ]
+    ],
+    [
+     "carte",
+     "carte de commande",
+     "Elle compare les signaux reçus pour ajuster la vitesse des moteurs.",
+     32.5,
+     47.0,
+     7.0
+    ],
+    [
+     "roues",
+     "roues motrices",
+     "Elles entraînent le robot et le font tourner lorsque leurs vitesses diffèrent.",
+     7.6,
+     46.0,
+     3.8,
+     [
+      [
+       56.8,
+       46.0,
+       3.8
+      ]
+     ]
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "altitudes-relatives",
+   "titre": "Au-dessus et au-dessous de la mer",
+   "matiere": "maths",
+   "classes": [
+    "5e"
+   ],
+   "mots": [
+    "nombre relatif",
+    "zéro",
+    "opposé"
+   ],
+   "image": "altitudes-relatives.webp",
+   "w": 1000,
+   "h": 700,
+   "zones": [
+    [
+     "sommet",
+     "sommet",
+     "Le point le plus haut du relief est situé cinq graduations au-dessus du niveau de référence.",
+     31.3,
+     14.3,
+     2.9
+    ],
+    [
+     "surface",
+     "surface de la mer",
+     "Cette ligne sépare les altitudes positives des altitudes négatives et correspond à zéro.",
+     71.0,
+     50.0,
+     3.0
+    ],
+    [
+     "plongeur",
+     "plongeur",
+     "Son repère en pointillés se trouve cinq graduations sous le niveau de référence.",
+     76.0,
+     85.7,
+     2.9
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "repere-du-plan",
+   "titre": "Se déplacer dans un repère",
+   "matiere": "maths",
+   "classes": [
+    "5e"
+   ],
+   "mots": [
+    "abscisse",
+    "ordonnée",
+    "origine"
+   ],
+   "image": "repere-du-plan.webp",
+   "w": 1000,
+   "h": 700,
+   "zones": [
+    [
+     "origine",
+     "origine O",
+     "Intersection des deux axes, de coordonnées (0 ; 0).",
+     50.0,
+     50.0,
+     2.9
+    ],
+    [
+     "point-a",
+     "point A",
+     "Quatre unités à gauche de l’origine et deux vers le haut.",
+     22.0,
+     30.0,
+     2.9
+    ],
+    [
+     "point-b",
+     "point B",
+     "Trois unités à droite de l’origine et trois vers le haut.",
+     71.0,
+     20.0,
+     2.9
+    ],
+    [
+     "point-c",
+     "point C",
+     "Deux unités à gauche de l’origine et trois vers le bas.",
+     36.0,
+     80.0,
+     2.9
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "fractions-equivalentes",
+   "titre": "Des bandes de même longueur",
+   "matiere": "maths",
+   "classes": [
+    "5e"
+   ],
+   "mots": [
+    "fraction",
+    "égalité",
+    "partage"
+   ],
+   "image": "fractions-equivalentes.webp",
+   "w": 1000,
+   "h": 500,
+   "zones": [
+    [
+     "deux-tiers",
+     "deux tiers",
+     "Deux des trois parts égales sont colorées.",
+     22.0,
+     20.0,
+     4.5
+    ],
+    [
+     "quatre-sixiemes",
+     "quatre sixièmes",
+     "Quatre des six parts égales sont colorées, soit la même longueur que sur la première bande.",
+     29.0,
+     50.0,
+     4.5
+    ],
+    [
+     "trois-quarts",
+     "trois quarts",
+     "Trois des quatre parts égales sont colorées. Cette longueur dépasse les deux tiers de la bande.",
+     39.5,
+     80.0,
+     4.5
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "recette-proportionnelle",
+   "titre": "Retrouver le bon dosage",
+   "matiere": "maths",
+   "classes": [
+    "5e"
+   ],
+   "mots": [
+    "rapport",
+    "proportionnalité",
+    "double"
+   ],
+   "image": "recette-proportionnelle.webp",
+   "w": 1000,
+   "h": 500,
+   "zones": [
+    [
+     "modele",
+     "recette modèle",
+     "Le groupe de départ contient deux fraises et un citron.",
+     17.4,
+     48.0,
+     3.0
+    ],
+    [
+     "double",
+     "quantités doublées",
+     "Quatre fraises et deux citrons conservent le rapport de la recette de départ.",
+     50.0,
+     38.0,
+     3.0
+    ],
+    [
+     "erreur",
+     "dosage incorrect",
+     "Le nombre de fraises a été multiplié par deux mais celui des citrons est resté inchangé.",
+     82.6,
+     38.0,
+     3.0
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "demi-tour-figure",
+   "titre": "Un demi-tour autour d’un point",
+   "matiere": "maths",
+   "classes": [
+    "5e"
+   ],
+   "mots": [
+    "symétrie centrale",
+    "centre",
+    "image"
+   ],
+   "image": "demi-tour-figure.webp",
+   "w": 1000,
+   "h": 500,
+   "zones": [
+    [
+     "original",
+     "figure originale",
+     "La forme bleue sert de point de départ à la transformation.",
+     21.0,
+     30.0,
+     4.0
+    ],
+    [
+     "centre",
+     "centre de symétrie",
+     "Ce point est le milieu de chaque segment reliant un point de départ à son image.",
+     50.0,
+     50.0,
+     2.9
+    ],
+    [
+     "image",
+     "image par symétrie centrale",
+     "La forme obtenue après un demi-tour autour de O a son disque blanc en bas à droite.",
+     79.0,
+     70.0,
+     4.0
+    ],
+    [
+     "intrus",
+     "intrus",
+     "Cette forme a été déplacée sans tourner. Son disque blanc est resté en haut à gauche.",
+     76.0,
+     30.0,
+     4.0
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "angles-du-triangle",
+   "titre": "Les trois angles réunis",
+   "matiere": "maths",
+   "classes": [
+    "5e"
+   ],
+   "mots": [
+    "triangle",
+    "angle plat",
+    "somme"
+   ],
+   "image": "angles-du-triangle.webp",
+   "w": 1000,
+   "h": 500,
+   "zones": [
+    [
+     "sommet-a",
+     "angle en A",
+     "Le secteur bleu à un arc correspond au coin inférieur gauche du triangle.",
+     12.5,
+     72.0,
+     2.9
+    ],
+    [
+     "sommet-b",
+     "angle en B",
+     "Le secteur orange à deux arcs correspond au coin inférieur droit du triangle.",
+     45.6,
+     73.6,
+     2.9
+    ],
+    [
+     "sommet-c",
+     "angle en C",
+     "Le secteur vert à trois arcs correspond au coin supérieur du triangle.",
+     24.0,
+     27.0,
+     2.9
+    ],
+    [
+     "angle-plat",
+     "angle plat",
+     "Les trois secteurs juxtaposés recouvrent un demi-disque et totalisent 180 degrés.",
+     78.0,
+     63.0,
+     3.0
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "triangle-au-compas",
+   "titre": "Construire un triangle avec trois longueurs",
+   "matiere": "maths",
+   "classes": [
+    "5e"
+   ],
+   "mots": [
+    "compas",
+    "distance",
+    "intersection"
+   ],
+   "image": "triangle-au-compas.webp",
+   "w": 1000,
+   "h": 560,
+   "zones": [
+    [
+     "base",
+     "base AB",
+     "Segment de longueur connue tracé en premier entre les deux centres du compas.",
+     50.0,
+     85.7,
+     4.0
+    ],
+    [
+     "arc-a",
+     "arc de centre A",
+     "La pointe du compas reste en A et son ouverture est égale à la longueur AC.",
+     52.3,
+     44.4,
+     3.3
+    ],
+    [
+     "arc-b",
+     "arc de centre B",
+     "La pointe du compas reste en B et son ouverture est égale à la longueur BC.",
+     38.1,
+     49.0,
+     3.3
+    ],
+    [
+     "sommet",
+     "sommet C",
+     "Point où les deux arcs se croisent au-dessus du segment de départ.",
+     45.0,
+     28.6,
+     3.0
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "diagonales-parallelogramme",
+   "titre": "Les diagonales du parallélogramme",
+   "matiere": "maths",
+   "classes": [
+    "5e"
+   ],
+   "mots": [
+    "parallélogramme",
+    "diagonale",
+    "milieu"
+   ],
+   "image": "diagonales-parallelogramme.webp",
+   "w": 1000,
+   "h": 560,
+   "zones": [
+    [
+     "diagonale-ac",
+     "diagonale AC",
+     "Segment bleu reliant deux sommets opposés, avec un trait sur chacune de ses moitiés.",
+     38.5,
+     59.0,
+     3.4,
+     [
+      [
+       61.5,
+       41.0,
+       3.4
+      ]
+     ]
+    ],
+    [
+     "diagonale-bd",
+     "diagonale BD",
+     "Segment orange reliant deux sommets opposés, avec deux traits sur chacune de ses moitiés.",
+     65.8,
+     74.1,
+     3.0,
+     [
+      [
+       34.2,
+       25.9,
+       3.0
+      ]
+     ]
+    ],
+    [
+     "milieu",
+     "milieu commun",
+     "Point où les deux diagonales se coupent, chacune en deux parties de même longueur.",
+     50.0,
+     50.0,
+     3.0
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "patron-prisme",
+   "titre": "Déplier un prisme droit",
+   "matiere": "maths",
+   "classes": [
+    "5e"
+   ],
+   "mots": [
+    "prisme droit",
+    "base",
+    "face latérale"
+   ],
+   "image": "patron-prisme.webp",
+   "w": 1000,
+   "h": 640,
+   "zones": [
+    [
+     "base-a",
+     "base triangulaire du haut",
+     "Face à trois côtés située au-dessus de la bande de rectangles.",
+     43.5,
+     22.0,
+     4.4
+    ],
+    [
+     "base-b",
+     "base triangulaire du bas",
+     "Face à trois côtés située sous la bande et superposable à celle du haut.",
+     43.5,
+     78.0,
+     4.4
+    ],
+    [
+     "rectangles",
+     "faces latérales",
+     "Trois rectangles qui entourent le solide après pliage.",
+     46.5,
+     50.0,
+     7.0,
+     [
+      [
+       18.5,
+       50.0,
+       7.0
+      ],
+      [
+       78.0,
+       50.0,
+       7.0
+      ]
+     ]
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "patron-cylindre",
+   "titre": "Déplier un cylindre",
+   "matiere": "maths",
+   "classes": [
+    "5e"
+   ],
+   "mots": [
+    "cylindre",
+    "disque",
+    "périmètre"
+   ],
+   "image": "patron-cylindre.webp",
+   "w": 1000,
+   "h": 700,
+   "zones": [
+    [
+     "disque-haut",
+     "disque supérieur",
+     "Base ronde qui touche le bord du haut de la surface déroulée.",
+     35.5,
+     19.3,
+     7.0
+    ],
+    [
+     "disque-bas",
+     "disque inférieur",
+     "Base ronde de même rayon qui touche le bord du bas de la surface déroulée.",
+     64.5,
+     80.7,
+     7.0
+    ],
+    [
+     "rectangle",
+     "rectangle",
+     "Surface latérale déroulée dont la longueur égale le périmètre de chaque base.",
+     50.0,
+     50.0,
+     7.0
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "aire-triangle",
+   "titre": "Quelle hauteur pour quelle base ?",
+   "matiere": "maths",
+   "classes": [
+    "5e"
+   ],
+   "mots": [
+    "aire",
+    "hauteur",
+    "perpendicularité"
+   ],
+   "image": "aire-triangle.webp",
+   "w": 1000,
+   "h": 600,
+   "zones": [
+    [
+     "base",
+     "base",
+     "Côté horizontal choisi pour calculer l’aire du triangle.",
+     55.0,
+     85.0,
+     4.8
+    ],
+    [
+     "hauteur",
+     "hauteur",
+     "Segment qui part du sommet opposé et rejoint le côté choisi à angle droit.",
+     34.0,
+     50.0,
+     4.2
+    ],
+    [
+     "cote-oblique",
+     "côté oblique",
+     "Un des deux segments inclinés qui relient le sommet du haut aux extrémités du côté horizontal.",
+     62.5,
+     48.3,
+     4.3,
+     [
+      [
+       21.5,
+       48.3,
+       3.8
+      ]
+     ]
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "volume-par-couches",
+   "titre": "Compter des cubes par couches",
+   "matiere": "maths",
+   "classes": [
+    "5e"
+   ],
+   "mots": [
+    "volume",
+    "unité",
+    "couche"
+   ],
+   "image": "volume-par-couches.webp",
+   "w": 1000,
+   "h": 800,
+   "zones": [
+    [
+     "couche-basse",
+     "couche basse",
+     "Étage de huit cubes qui soutient les deux autres une fois le solide assemblé.",
+     23.5,
+     87.5,
+     5.3,
+     [
+      [
+       37.5,
+       87.5,
+       5.3
+      ],
+      [
+       51.5,
+       87.5,
+       5.3
+      ],
+      [
+       65.5,
+       87.5,
+       5.3
+      ]
+     ]
+    ],
+    [
+     "couche-mediane",
+     "couche médiane",
+     "Étage de huit cubes placé entre les deux autres.",
+     23.5,
+     55.0,
+     5.3,
+     [
+      [
+       37.5,
+       55.0,
+       5.3
+      ],
+      [
+       51.5,
+       55.0,
+       5.3
+      ],
+      [
+       65.5,
+       55.0,
+       5.3
+      ]
+     ]
+    ],
+    [
+     "couche-haute",
+     "couche haute",
+     "Étage de huit cubes qui forme le dessus du solide assemblé.",
+     23.5,
+     22.5,
+     5.3,
+     [
+      [
+       37.5,
+       22.5,
+       5.3
+      ],
+      [
+       51.5,
+       22.5,
+       5.3
+      ],
+      [
+       65.5,
+       22.5,
+       5.3
+      ]
+     ]
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "secteurs-statistiques",
+   "titre": "Lire une répartition circulaire",
+   "matiere": "maths",
+   "classes": [
+    "5e"
+   ],
+   "mots": [
+    "effectif",
+    "fréquence",
+    "secteur"
+   ],
+   "image": "secteurs-statistiques.webp",
+   "w": 1000,
+   "h": 800,
+   "zones": [
+    [
+     "majoritaire",
+     "secteur majoritaire",
+     "Cette part représente plus de la moitié de l’effectif total.",
+     70.3,
+     56.8,
+     8.5
+    ],
+    [
+     "intermediaire",
+     "secteur intermédiaire",
+     "Cette part est plus grande que la plus petite et représente moins de la moitié du total.",
+     29.3,
+     54.6,
+     8.5
+    ],
+    [
+     "minoritaire",
+     "secteur minoritaire",
+     "La plus petite des trois parts correspond à l’effectif le plus faible.",
+     41.1,
+     26.2,
+     6.5
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "roue-aleatoire",
+   "titre": "Des chances inégales sur une roue",
+   "matiere": "maths",
+   "classes": [
+    "5e"
+   ],
+   "mots": [
+    "probabilité",
+    "issue",
+    "événement"
+   ],
+   "image": "roue-aleatoire.webp",
+   "w": 1000,
+   "h": 800,
+   "zones": [
+    [
+     "rouge",
+     "rouge",
+     "Les quatre cases à pois donnent une chance sur deux de gagner si on choisit ce motif sur une roue équilibrée.",
+     58.5,
+     24.4,
+     6.1,
+     [
+      [
+       70.5,
+       60.6,
+       6.1
+      ],
+      [
+       41.5,
+       75.6,
+       6.1
+      ],
+      [
+       29.5,
+       39.4,
+       6.1
+      ]
+     ]
+    ],
+    [
+     "bleu",
+     "bleu",
+     "Les trois cases à carré donnent trois chances sur huit d’obtenir ce motif sur une roue équilibrée.",
+     70.5,
+     39.4,
+     6.1,
+     [
+      [
+       58.5,
+       75.6,
+       6.1
+      ],
+      [
+       41.5,
+       24.4,
+       6.1
+      ]
+     ]
+    ],
+    [
+     "jaune",
+     "jaune",
+     "Une seule case porte un triangle. Sur une roue équilibrée, ce motif a une chance sur huit de sortir.",
+     29.5,
+     60.6,
+     6.1
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "byzance-constantinople",
+   "titre": "Constantinople entre deux mers",
+   "matiere": "histoire",
+   "classes": [
+    "5e"
+   ],
+   "mots": [
+    "Byzance",
+    "Bosphore",
+    "commerce"
+   ],
+   "image": "byzance-constantinople.webp",
+   "w": 1000,
+   "h": 667,
+   "zones": [
+    [
+     "bosphore",
+     "Bosphore",
+     "Détroit entre l’Europe et l’Asie qui relie la mer Noire à la mer de Marmara.",
+     86.1,
+     25.4,
+     4.95
+    ],
+    [
+     "corne-or",
+     "Corne d’Or",
+     "Bras de mer qui borde le nord de la ville et offre un abri aux navires.",
+     51.2,
+     25.0,
+     2.9
+    ],
+    [
+     "murailles",
+     "murailles terrestres",
+     "Lignes de fortifications qui barrent l’accès à la ville par la terre, à l’ouest.",
+     20.7,
+     59.2,
+     2.9
+    ],
+    [
+     "sainte-sophie",
+     "Sainte-Sophie",
+     "Grande église à coupole reconstruite au VIᵉ siècle sous l’empereur Justinien.",
+     74.2,
+     40.2,
+     6.12
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "mosquee-medievale",
+   "titre": "Une grande mosquée médiévale",
+   "matiere": "histoire",
+   "classes": [
+    "5e"
+   ],
+   "mots": [
+    "islam",
+    "prière",
+    "architecture"
+   ],
+   "image": "mosquee-medievale.webp",
+   "w": 1000,
+   "h": 667,
+   "zones": [
+    [
+     "minaret",
+     "minaret",
+     "Tour depuis laquelle le muezzin lance traditionnellement l’appel à la prière.",
+     9.0,
+     37.3,
+     4.56
+    ],
+    [
+     "cour",
+     "cour",
+     "Espace à ciel ouvert bordé de galeries où les fidèles peuvent se rassembler.",
+     33.1,
+     59.0,
+     6.51
+    ],
+    [
+     "salle",
+     "salle de prière",
+     "Espace couvert où les fidèles se réunissent, représenté ici sans son toit pour montrer les rangées de colonnes.",
+     77.9,
+     62.3,
+     6.51
+    ],
+    [
+     "mihrab",
+     "mihrab",
+     "Niche dans le mur qui indique aux fidèles la direction de La Mecque.",
+     71.3,
+     42.0,
+     3.52
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "chateau-medieval",
+   "titre": "Les défenses du château fort",
+   "matiere": "histoire",
+   "classes": [
+    "5e"
+   ],
+   "mots": [
+    "féodalité",
+    "fortification",
+    "seigneur"
+   ],
+   "image": "chateau-medieval.webp",
+   "w": 1000,
+   "h": 667,
+   "zones": [
+    [
+     "donjon",
+     "donjon",
+     "Tour principale du château, qui peut servir de résidence au seigneur et de refuge.",
+     54.4,
+     22.3,
+     7.94
+    ],
+    [
+     "enceinte",
+     "enceinte",
+     "Ensemble de murs et de tours qui entoure la cour et les bâtiments du château.",
+     29.4,
+     58.8,
+     4.82
+    ],
+    [
+     "fosse",
+     "fossé",
+     "Creux aménagé autour du château pour en gêner l’accès, ici rempli d’eau.",
+     22.5,
+     75.8,
+     5.21
+    ],
+    [
+     "pont-levis",
+     "pont-levis",
+     "Passage mobile que l’on peut relever pour couper l’accès à la porte du château.",
+     74.2,
+     78.5,
+     2.9
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "seigneurie-rurale",
+   "titre": "Le travail dans la seigneurie",
+   "matiere": "histoire",
+   "classes": [
+    "5e"
+   ],
+   "mots": [
+    "seigneurie",
+    "paysans",
+    "redevances"
+   ],
+   "image": "seigneurie-rurale.webp",
+   "w": 1000,
+   "h": 667,
+   "zones": [
+    [
+     "moulin",
+     "moulin à eau",
+     "Bâtiment où le courant entraîne une roue qui actionne les meules pour moudre le grain.",
+     32.8,
+     31.8,
+     6.64
+    ],
+    [
+     "four",
+     "four à pain",
+     "Construction chauffée au bois dans laquelle on cuit la pâte.",
+     78.7,
+     23.8,
+     8.59
+    ],
+    [
+     "labours",
+     "labours",
+     "Sillons formés en retournant la terre avec une charrue pour préparer les semis.",
+     28.9,
+     88.5,
+     5.73
+    ],
+    [
+     "vignes",
+     "vignes",
+     "Rangées de ceps cultivés pour produire du raisin.",
+     77.9,
+     74.8,
+     7.94
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "ville-marchande",
+   "titre": "La ville des marchands",
+   "matiere": "histoire",
+   "classes": [
+    "5e"
+   ],
+   "mots": [
+    "bourg",
+    "artisanat",
+    "commerce"
+   ],
+   "image": "ville-marchande.webp",
+   "w": 1000,
+   "h": 667,
+   "zones": [
+    [
+     "halle",
+     "halle",
+     "Grand abri ouvert où les marchands installent leurs étals les jours de marché.",
+     24.9,
+     62.5,
+     8.2
+    ],
+    [
+     "echoppe",
+     "échoppe",
+     "Petite boutique ouverte sur la rue où un marchand présente ici ses tissus.",
+     87.8,
+     81.5,
+     6.77
+    ],
+    [
+     "beffroi",
+     "beffroi",
+     "Tour de la ville dont la cloche rythme la journée et peut donner l’alerte.",
+     21.7,
+     21.1,
+     4.95
+    ],
+    [
+     "porte",
+     "porte fortifiée",
+     "Passage entre deux tours qui permet de contrôler les entrées et les sorties de la ville.",
+     76.3,
+     34.6,
+     4.95
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "cathedrale-gothique",
+   "titre": "Comment s’élève une cathédrale ?",
+   "matiere": "histoire",
+   "classes": [
+    "5e"
+   ],
+   "mots": [
+    "chrétienté",
+    "gothique",
+    "voûte"
+   ],
+   "image": "cathedrale-gothique.webp",
+   "w": 1000,
+   "h": 667,
+   "zones": [
+    [
+     "ogives",
+     "ogives",
+     "Nervures de pierre qui se croisent en diagonale sous la voûte.",
+     31.6,
+     14.1,
+     4.82
+    ],
+    [
+     "arc-boutant",
+     "arc-boutant",
+     "Construction courbe qui transmet la poussée de la voûte à un appui extérieur.",
+     74.0,
+     35.4,
+     2.9
+    ],
+    [
+     "contrefort",
+     "contrefort",
+     "Épais pilier extérieur qui reçoit la poussée transmise par la construction courbe.",
+     92.7,
+     60.7,
+     3.78
+    ],
+    [
+     "vitrail",
+     "vitrail",
+     "Assemblage de morceaux de verre coloré qui laisse entrer la lumière dans l’église.",
+     28.8,
+     56.6,
+     6.9
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "abbaye-medievale",
+   "titre": "Une journée à l’abbaye",
+   "matiere": "histoire",
+   "classes": [
+    "5e"
+   ],
+   "mots": [
+    "monachisme",
+    "prière",
+    "communauté"
+   ],
+   "image": "abbaye-medievale.webp",
+   "w": 1000,
+   "h": 667,
+   "zones": [
+    [
+     "abbatiale",
+     "église abbatiale",
+     "Lieu où les moines se rassemblent plusieurs fois par jour pour prier et chanter.",
+     21.6,
+     19.7,
+     5.47
+    ],
+    [
+     "cloitre",
+     "cloître",
+     "Cour entourée de galeries couvertes qui relient les bâtiments de la communauté.",
+     60.7,
+     44.7,
+     6.51
+    ],
+    [
+     "refectoire",
+     "réfectoire",
+     "Grande salle où les moines prennent leurs repas ensemble.",
+     27.5,
+     72.8,
+     8.2
+    ],
+    [
+     "potager",
+     "potager",
+     "Jardin où les moines cultivent des légumes pour nourrir la communauté.",
+     71.6,
+     81.0,
+     5.6
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "sacre-du-roi",
+   "titre": "Les insignes du sacre royal",
+   "matiere": "histoire",
+   "classes": [
+    "5e"
+   ],
+   "mots": [
+    "monarchie",
+    "sacre",
+    "pouvoir"
+   ],
+   "image": "sacre-du-roi.webp",
+   "w": 1000,
+   "h": 667,
+   "zones": [
+    [
+     "couronne",
+     "couronne",
+     "Insigne précieux posé sur la tête du roi lors du sacre.",
+     18.1,
+     48.3,
+     4.62
+    ],
+    [
+     "sceptre",
+     "sceptre",
+     "Bâton orné ici d’une fleur de lys qui symbolise le pouvoir de commander.",
+     37.7,
+     11.7,
+     3.32
+    ],
+    [
+     "main-justice",
+     "main de justice",
+     "Bâton surmonté de trois doigts levés qui rappelle le devoir du roi de rendre des jugements équitables.",
+     54.4,
+     20.2,
+     3.52
+    ],
+    [
+     "manteau",
+     "manteau royal",
+     "Vêtement de cérémonie bleu semé de fleurs de lys et bordé d’hermine.",
+     79.8,
+     53.1,
+     8.66
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "traversees-oceaniques",
+   "titre": "Naviguer au temps des explorations",
+   "matiere": "histoire",
+   "classes": [
+    "5e"
+   ],
+   "mots": [
+    "exploration",
+    "navigation",
+    "caravelle"
+   ],
+   "image": "traversees-oceaniques.webp",
+   "w": 1000,
+   "h": 667,
+   "zones": [
+    [
+     "caravelle",
+     "caravelle",
+     "Navire à voiles maniable utilisé par les navigateurs portugais au XVe siècle pour explorer les côtes et traverser les océans.",
+     30.1,
+     76.2,
+     5.47,
+     [
+      [
+       35.2,
+       43.4,
+       7.81
+      ]
+     ]
+    ],
+    [
+     "boussole",
+     "boussole",
+     "Instrument dont l’aiguille aimantée indique la direction du nord magnétique.",
+     73.4,
+     28.5,
+     6.51
+    ],
+    [
+     "astrolabe",
+     "astrolabe nautique",
+     "Instrument qui mesure la hauteur du Soleil ou d’une étoile au-dessus de l’horizon pour aider à déterminer la latitude.",
+     79.7,
+     76.0,
+     7.81
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "perspective-renaissance",
+   "titre": "La perspective à la Renaissance",
+   "matiere": "histoire",
+   "classes": [
+    "5e"
+   ],
+   "mots": [
+    "perspective",
+    "profondeur",
+    "point de fuite"
+   ],
+   "image": "perspective-renaissance.webp",
+   "w": 1000,
+   "h": 667,
+   "zones": [
+    [
+     "premier-plan",
+     "premier plan",
+     "Partie de la scène qui semble la plus proche de la personne qui regarde le tableau.",
+     50.0,
+     85.7,
+     7.62
+    ],
+    [
+     "horizon",
+     "ligne d’horizon",
+     "Ligne située à la hauteur des yeux de l’observateur, ici à la limite entre la mer et le ciel.",
+     27.5,
+     56.6,
+     3.91,
+     [
+      [
+       72.5,
+       56.6,
+       3.91
+      ]
+     ]
+    ],
+    [
+     "fuite",
+     "point de fuite",
+     "Endroit où les lignes parallèles du dallage qui partent vers le fond semblent se rejoindre.",
+     50.0,
+     56.6,
+     2.99
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "imprimerie-reforme",
+   "titre": "Imprimer et diffuser les idées de la Réforme",
+   "matiere": "histoire",
+   "classes": [
+    "5e"
+   ],
+   "mots": [
+    "imprimerie",
+    "Réforme",
+    "diffusion"
+   ],
+   "image": "imprimerie-reforme.webp",
+   "w": 1000,
+   "h": 667,
+   "zones": [
+    [
+     "presse",
+     "presse à imprimer",
+     "Machine à vis qui applique le papier contre une composition encrée pour en reproduire le texte.",
+     23.3,
+     30.3,
+     5.73
+    ],
+    [
+     "caracteres",
+     "caractères mobiles",
+     "Petites pièces de métal portant chacune un signe en relief, à assembler pour composer un texte.",
+     50.6,
+     72.8,
+     8.2
+    ],
+    [
+     "tampons",
+     "tampons encreurs",
+     "Boules recouvertes de cuir qui servent à répartir l’encre sur les signes en relief.",
+     69.1,
+     34.2,
+     4.95,
+     [
+      [
+       85.4,
+       34.2,
+       4.95
+      ]
+     ]
+    ],
+    [
+     "feuilles",
+     "feuilles de papier",
+     "Supports sur lesquels on reproduit le même texte en plusieurs exemplaires.",
+     83.6,
+     66.0,
+     6.9
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "croissance-urbaine",
+   "titre": "Une ville qui grandit",
+   "matiere": "geographie",
+   "classes": [
+    "5e"
+   ],
+   "mots": [
+    "population",
+    "croissance",
+    "urbanisation"
+   ],
+   "image": "croissance-urbaine.webp",
+   "w": 1000,
+   "h": 667,
+   "zones": [
+    [
+     "noyau",
+     "noyau ancien",
+     "Partie de la ville déjà présente sur la première vue, autour du clocher.",
+     28.0,
+     34.2,
+     7.29,
+     [
+      [
+       78.0,
+       34.2,
+       7.29
+      ]
+     ]
+    ],
+    [
+     "extension",
+     "extension urbaine",
+     "Nouveau quartier construit sur une partie des champs visibles dans la première vue.",
+     69.5,
+     59.2,
+     4.43,
+     [
+      [
+       80.2,
+       66.0,
+       3.65
+      ]
+     ]
+    ],
+    [
+     "terres-agricoles",
+     "terres agricoles",
+     "Parcelles cultivées autour des habitations, dont certaines disparaissent quand la ville s’agrandit.",
+     15.6,
+     64.3,
+     4.43,
+     [
+      [
+       38.1,
+       82.2,
+       4.04
+      ],
+      [
+       88.0,
+       84.4,
+       4.3
+      ]
+     ]
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "acces-aux-services",
+   "titre": "Les équipements du développement",
+   "matiere": "geographie",
+   "classes": [
+    "5e"
+   ],
+   "mots": [
+    "développement",
+    "santé",
+    "éducation"
+   ],
+   "image": "acces-aux-services.webp",
+   "w": 1000,
+   "h": 667,
+   "zones": [
+    [
+     "ecole",
+     "école",
+     "Lieu où les élèves apprennent avec un enseignant.",
+     26.0,
+     55.5,
+     8.33
+    ],
+    [
+     "dispensaire",
+     "dispensaire",
+     "Centre de proximité où les habitants consultent un soignant et reçoivent des soins.",
+     84.1,
+     31.2,
+     6.77
+    ],
+    [
+     "point-eau",
+     "point d’eau",
+     "Endroit où les habitants viennent remplir leurs récipients grâce à une pompe.",
+     71.1,
+     62.3,
+     4.56,
+     [
+      [
+       61.2,
+       81.5,
+       3.91
+      ]
+     ]
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "partage-de-leau",
+   "titre": "Qui utilise l’eau du réservoir ?",
+   "matiere": "geographie",
+   "classes": [
+    "5e"
+   ],
+   "mots": [
+    "ressource",
+    "irrigation",
+    "usages"
+   ],
+   "image": "partage-de-leau.webp",
+   "w": 1000,
+   "h": 667,
+   "zones": [
+    [
+     "retenue",
+     "retenue d’eau",
+     "Réserve formée en amont du barrage pour alimenter plusieurs activités.",
+     49.6,
+     19.3,
+     5.73
+    ],
+    [
+     "ferme",
+     "ferme",
+     "Exploitation agricole qui utilise ici une partie de la ressource pour irriguer les cultures.",
+     16.0,
+     79.3,
+     7.68
+    ],
+    [
+     "usine",
+     "usine",
+     "Site industriel où la ressource peut servir à fabriquer des produits ou à refroidir des machines.",
+     50.4,
+     83.6,
+     5.86
+    ],
+    [
+     "habitations",
+     "habitations",
+     "Logements dont les occupants ont besoin d’eau pour boire, cuisiner et se laver.",
+     87.5,
+     75.0,
+     6.64
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "parc-eolien-marin",
+   "titre": "Transporter l’électricité depuis la mer",
+   "matiere": "geographie",
+   "classes": [
+    "5e"
+   ],
+   "mots": [
+    "énergie",
+    "ressource",
+    "réseau"
+   ],
+   "image": "parc-eolien-marin.webp",
+   "w": 1000,
+   "h": 667,
+   "zones": [
+    [
+     "eoliennes",
+     "éoliennes en mer",
+     "Machines dont les pales tournent sous l’action du vent pour produire de l’électricité.",
+     16.7,
+     15.3,
+     4.69,
+     [
+      [
+       38.2,
+       15.4,
+       4.69
+      ]
+     ]
+    ],
+    [
+     "cable",
+     "câble électrique",
+     "Liaison qui transporte le courant produit en mer jusqu’à terre, ici sous le fond marin.",
+     57.8,
+     79.0,
+     3.65,
+     [
+      [
+       87.2,
+       59.6,
+       2.9
+      ],
+      [
+       27.5,
+       78.9,
+       2.99
+      ]
+     ]
+    ],
+    [
+     "poste",
+     "poste électrique",
+     "Installation qui adapte la tension pour acheminer le courant sur le réseau.",
+     85.1,
+     29.6,
+     5.53
+    ],
+    [
+     "littoral",
+     "littoral",
+     "Zone de contact entre la terre et la mer, ici bordée par une plage.",
+     63.9,
+     42.4,
+     3.39
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "agriculture-vivriere",
+   "titre": "Du champ au marché local",
+   "matiere": "geographie",
+   "classes": [
+    "5e"
+   ],
+   "mots": [
+    "alimentation",
+    "agriculture",
+    "stockage"
+   ],
+   "image": "agriculture-vivriere.webp",
+   "w": 1000,
+   "h": 667,
+   "zones": [
+    [
+     "recolte",
+     "récolte",
+     "Étape où les cultivateurs coupent et rassemblent les épis mûrs.",
+     18.9,
+     66.2,
+     7.29,
+     [
+      [
+       39.1,
+       90.2,
+       5.21
+      ]
+     ]
+    ],
+    [
+     "grenier",
+     "grenier",
+     "Bâtiment surélevé où les céréales sont conservées à l’abri de l’humidité du sol.",
+     50.0,
+     26.6,
+     7.68
+    ],
+    [
+     "marche",
+     "marché local",
+     "Lieu de rencontre où les producteurs peuvent vendre une partie de leurs céréales aux habitants.",
+     82.9,
+     60.5,
+     8.33
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "recul-glaciaire",
+   "titre": "Un glacier à deux dates",
+   "matiere": "geographie",
+   "classes": [
+    "5e"
+   ],
+   "mots": [
+    "climat",
+    "glacier",
+    "recul"
+   ],
+   "image": "recul-glaciaire.webp",
+   "w": 1000,
+   "h": 667,
+   "zones": [
+    [
+     "ancien-front",
+     "ancien front glaciaire",
+     "Sur la vue de gauche, extrémité de la langue de glace qui descendait loin dans la vallée.",
+     26.2,
+     73.6,
+     4.95
+    ],
+    [
+     "front-recent",
+     "front glaciaire récent",
+     "Sur la vue de droite, limite de la glace située plus haut dans la même vallée.",
+     79.6,
+     29.5,
+     2.9
+    ],
+    [
+     "moraine",
+     "moraine frontale",
+     "Bourrelet de débris rocheux laissé dans la vallée par le glacier à une ancienne position de son extrémité.",
+     73.3,
+     80.7,
+     2.99
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "crue-et-adaptation",
+   "titre": "Habiter une plaine inondable",
+   "matiere": "geographie",
+   "classes": [
+    "5e"
+   ],
+   "mots": [
+    "aléa",
+    "vulnérabilité",
+    "prévention"
+   ],
+   "image": "crue-et-adaptation.webp",
+   "w": 1000,
+   "h": 667,
+   "zones": [
+    [
+     "lit-mineur",
+     "lit mineur",
+     "Chenal où la rivière coule habituellement entre ses berges.",
+     60.9,
+     69.0,
+     7.55
+    ],
+    [
+     "lit-majeur",
+     "lit majeur",
+     "Ensemble des terrains que la rivière peut recouvrir en crue, dont la portion inondée à gauche.",
+     16.9,
+     75.8,
+     8.46
+    ],
+    [
+     "maison-surelevee",
+     "maison surélevée",
+     "Habitation dont le plancher repose sur des piliers pour limiter les dégâts en cas de montée des eaux.",
+     14.8,
+     30.5,
+     7.29
+    ],
+    [
+     "zone-expansion",
+     "zone d’expansion des crues",
+     "Partie du lit majeur laissée libre de constructions, ici la prairie de droite, où l’eau peut s’étaler temporairement.",
+     85.9,
+     46.7,
+     7.42
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "chaleur-en-ville",
+   "titre": "Adapter la ville aux fortes chaleurs",
+   "matiere": "geographie",
+   "classes": [
+    "5e"
+   ],
+   "mots": [
+    "climat",
+    "adaptation",
+    "végétalisation"
+   ],
+   "image": "chaleur-en-ville.webp",
+   "w": 1000,
+   "h": 667,
+   "zones": [
+    [
+     "ombrage",
+     "ombrage",
+     "Espace sous les branches où le feuillage protège du rayonnement direct du soleil.",
+     35.9,
+     66.8,
+     6.64
+    ],
+    [
+     "toit-vegetal",
+     "toiture végétalisée",
+     "Couverture du bâtiment plantée de végétaux qui retiennent une partie de la pluie.",
+     72.4,
+     16.0,
+     5.08
+    ],
+    [
+     "sol-permeable",
+     "sol perméable",
+     "Revêtement dont les ouvertures permettent à la pluie de s’infiltrer dans la terre.",
+     77.1,
+     80.5,
+     8.46
+    ]
+   ],
+   "credit": {
+    "licence": "CC0",
+    "auteur": "SoccaQuiz",
+    "fichier": ""
+   }
+  },
+  {
+   "id": "protection-du-littoral",
+   "titre": "Face au recul du trait de côte",
+   "matiere": "geographie",
+   "classes": [
+    "5e"
+   ],
+   "mots": [
+    "érosion",
+    "risque",
+    "adaptation"
+   ],
+   "image": "protection-du-littoral.webp",
+   "w": 1000,
+   "h": 667,
+   "zones": [
+    [
+     "dune",
+     "dune",
+     "Relief de sable formé par le vent et en partie stabilisé par les racines des plantes.",
+     48.7,
+     37.3,
+     6.77
+    ],
+    [
+     "ganivelles",
+     "ganivelles",
+     "Clôtures de lattes espacées qui ralentissent le vent et favorisent le dépôt de sable.",
+     20.1,
+     74.2,
+     3.78
+    ],
+    [
+     "passerelle",
+     "passerelle",
+     "Chemin en bois surélevé qui permet de traverser le relief sableux sans piétiner la végétation.",
+     60.5,
+     76.4,
+     8.07
+    ],
+    [
+     "recul-bati",
+     "habitations en retrait",
+     "Maisons situées derrière le cordon de sable, à distance du rivage pour limiter leur exposition à l’érosion.",
+     90.2,
+     17.8,
+     2.9,
+     [
+      [
+       77.7,
+       17.8,
+       2.9
+      ]
+     ]
     ]
    ],
    "credit": {

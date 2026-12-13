@@ -137,3 +137,59 @@ littoral-portuaire [6e] : quai, portique, navire, entrepot
 littoral-touristique [6e] : plage, hotels, marina, digue
 densites-comparees [6e] : faible, moyenne, forte
 foyers-mondiaux [6e] : asie-est, asie-sud, europe
+particules-et-melanges [5e] : pur, melange-uniforme, deux-phases
+balances-et-volumes [5e] : gauche-lourde, equilibre, droite-lourde
+volume-par-immersion [5e] : niveau-initial, galet, niveau-final
+solution-saturee [5e] : sel, eau, solution-saturee, exces
+palier-de-fusion [5e] : solide, palier, liquide
+montages-deux-lampes [5e] : serie, derivation, branche-ouverte
+dipoles-en-symboles [5e] : lampe, interrupteur, pile
+lumiere-et-ombre [5e] : source, objet, ombre-propre, ombre-portee
+sources-et-diffusion [5e] : lampe, page, observateur
+corde-vibrante [5e] : corde, table, air
+branchies-poisson [5e] : bouche, branchies, opercule
+respiration-insecte [5e] : stigmate, trachee, tracheoles, muscle
+racine-absorption [5e] : poils, sol, eau, vaisseau
+nutrition-feuille [5e] : stomate, cellules, air, nervure
+interactions-du-verger [5e] : abeille-fleur, coccinelle-puceron, tique-chevreuil
+falaise-marine [5e] : fissure, encoche, eboulis
+depots-sedimentaires [5e] : grains-libres, grains-tasses, roche
+station-meteo [5e] : pluviometre, anemometre, girouette, abri
+climat-et-altitude [5e] : feuillus, coniferes, pelouse, roche
+muscle-en-effort [5e] : muscle, artere, capillaires, veine
+arrosage-automatique [5e] : sonde, carte, pompe, tuyau
+robot-suiveur [5e] : piste, capteurs, carte, roues
+altitudes-relatives [5e] : sommet, surface, plongeur
+repere-du-plan [5e] : origine, point-a, point-b, point-c
+fractions-equivalentes [5e] : deux-tiers, quatre-sixiemes, trois-quarts
+recette-proportionnelle [5e] : modele, double, erreur
+demi-tour-figure [5e] : original, centre, image, intrus
+angles-du-triangle [5e] : sommet-a, sommet-b, sommet-c, angle-plat
+triangle-au-compas [5e] : base, arc-a, arc-b, sommet
+diagonales-parallelogramme [5e] : diagonale-ac, diagonale-bd, milieu
+patron-prisme [5e] : base-a, base-b, rectangles
+patron-cylindre [5e] : disque-haut, disque-bas, rectangle
+aire-triangle [5e] : base, hauteur, cote-oblique
+volume-par-couches [5e] : couche-basse, couche-mediane, couche-haute
+secteurs-statistiques [5e] : majoritaire, intermediaire, minoritaire
+roue-aleatoire [5e] : rouge, bleu, jaune
+byzance-constantinople [5e] : bosphore, corne-or, murailles, sainte-sophie
+mosquee-medievale [5e] : minaret, cour, salle, mihrab
+chateau-medieval [5e] : donjon, enceinte, fosse, pont-levis
+seigneurie-rurale [5e] : moulin, four, labours, vignes
+ville-marchande [5e] : halle, echoppe, beffroi, porte
+cathedrale-gothique [5e] : ogives, arc-boutant, contrefort, vitrail
+abbaye-medievale [5e] : abbatiale, cloitre, refectoire, potager
+sacre-du-roi [5e] : couronne, sceptre, main-justice, manteau
+traversees-oceaniques [5e] : caravelle, boussole, astrolabe
+perspective-renaissance [5e] : premier-plan, horizon, fuite
+imprimerie-reforme [5e] : presse, caracteres, tampons, feuilles
+croissance-urbaine [5e] : noyau, extension, terres-agricoles
+acces-aux-services [5e] : ecole, dispensaire, point-eau
+partage-de-leau [5e] : retenue, ferme, usine, habitations
+parc-eolien-marin [5e] : eoliennes, cable, poste, littoral
+agriculture-vivriere [5e] : recolte, grenier, marche
+recul-glaciaire [5e] : ancien-front, front-recent, moraine
+crue-et-adaptation [5e] : lit-mineur, lit-majeur, maison-surelevee, zone-expansion
+chaleur-en-ville [5e] : ombrage, toit-vegetal, sol-permeable
+protection-du-littoral [5e] : dune, ganivelles, passerelle, recul-bati
