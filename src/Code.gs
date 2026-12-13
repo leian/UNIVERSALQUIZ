@@ -1301,7 +1301,7 @@ function apiRemplacerQuiz(nom, texte, o) {
   if (q.erreur) return q;
   try { f.setContent(q.html); } catch (e) { return { erreur: 'Modification refusée par Google Drive : seul le parent qui a créé ce quiz peut le corriger.' }; }
   viderCatalogue_();
-  const r = { ok: true, titre: q.titre, nb: q.nb, jouables: q.jouables, avertissements: q.avert, sqlq: q.sqlq };
+  const r = { ok: true, titre: q.titre, nb: q.nb, jouables: q.jouables, avertissements: q.avert, sqlq: q.sqlq, sqlqAvis: sqlqPourParent_(q.sqlq) };
   if (compteTest_()) r.sqlqTest = sqlqPourTest_(q.sqlq);
   return r;
 }
@@ -1985,18 +1985,30 @@ function apiAjouterQuiz(texte, aussi, source, biblioV, cibleIllustree) {
   const nom = nomLibre_(inst.dossier, titre);
   inst.dossier.createFile(nom + '.html', html, MimeType.HTML);
   viderCatalogue_();
-  const r = { ok: true, page: nom, titre, nb, jouables, illustrees, avertissements: avert, sqlq, aussi: copierAussi_(aussi, titre, html) };
+  const r = { ok: true, page: nom, titre, nb, jouables, illustrees, avertissements: avert, sqlq, sqlqAvis: sqlqPourParent_(sqlq), aussi: copierAussi_(aussi, titre, html) };
   if (compteTest_()) r.sqlqTest = sqlqPourTest_(sqlq);
   return r;
 }
-/* mode test (Yan, 6 déc. 2026) : les constats SQLQ sont montrés sous le quiz créé, seulement pour le compte de test
-   (adresse du parent qui a installé, proprio_()). Observation seulement : rien n'est refusé, réécrit ni enregistré,
-   et les autres familles ne reçoivent pas ce champ. */
+/* mode test (Yan, 6 déc. 2026) : le compte de test voit en plus TOUS les constats SQLQ (info compris, identifiants des règles)
+   sous le quiz créé, à la place des conseils de relecture des familles (sqlqAvis). Observation seulement. */
 const COMPTES_TEST_ = ['soccaquiz.test@gmail.com'];
 function compteTest_() { try { return COMPTES_TEST_.indexOf(String(proprio_()).toLowerCase()) >= 0; } catch (e) { return false; } }
+function sqlqDescriptions_() { const desc = {}; try { sqlqRegles_(SQLQ_REGLES_, SQLQ_STRUCT_).regles.forEach(r => { desc[r.id] = r.description; }); } catch (e) {} return desc; }
+/* SQLQ pour tous (Yan, 13 déc. 2026) : conseils de relecture montrés à chaque parent sous le quiz créé. Observation seulement
+   (rien n'est refusé, réécrit ni enregistré). Moins de bruit : constats « info » seulement comptés (mineures), les plus graves
+   d'abord (block, puis review, dans l'ordre des questions), 50 au plus (« 50 sur N » si tronque). Panne : null, rien d'affiché. */
+function sqlqPourParent_(sqlq) {
+  if (!sqlq || sqlq.erreur || !sqlq.compte) return null;
+  const desc = sqlqDescriptions_(), rang = { block: 0, review: 1 };
+  const constats = (sqlq.constats || []).filter(c => !c.doublon && c.gravite in rang)
+    .sort((a, b) => rang[a.gravite] - rang[b.gravite] || a.i - b.i).slice(0, 50)
+    .map(c => ({ n: c.i + 1, id: c.id, gravite: c.gravite, description: desc[c.id] || '', question: c.q || '', extrait: c.extrait || '' }));
+  const totalConstats = sqlq.compte.review + sqlq.compte.block;
+  return { totalConstats: totalConstats, tronque: totalConstats > constats.length, mineures: sqlq.compte.info, constats: constats };
+}
 function sqlqPourTest_(sqlq) {
   if (!sqlq || sqlq.erreur) return { erreur: sqlq ? sqlq.erreur : 'pas de résultat' };
-  let desc = {}; try { sqlqRegles_(SQLQ_REGLES_, SQLQ_STRUCT_).regles.forEach(r => { desc[r.id] = r.description; }); } catch (e) {}
+  const desc = sqlqDescriptions_();
   const constats = (sqlq.constats || []).filter(c => !c.doublon).slice(0, 50)
     .map(c => ({ n: c.i + 1, id: c.id, gravite: c.gravite, description: desc[c.id] || '', question: c.q || '', extrait: c.extrait || '' }));
   const totalConstats = sqlq.compte.info + sqlq.compte.review + sqlq.compte.block;
