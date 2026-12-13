@@ -230,6 +230,10 @@ V|La lave est de la roche fondue.|V|…</pre></div>
   // bibliothèque d'illustrations (docs/illustrations, GitHub Pages) : l'IA n'écrit que le nom et les zones, le site met le dessin
   const URL_ILLUS = 'https:\/\/leian.github.io/UNIVERSALQUIZ/illustrations/';
   let illusIndex = null;
+  // mention sous le schéma quand la licence exige une attribution (CC BY, CC BY-NC…) ; rien pour CC0 et domaine public
+  const creditVisible = it => { const c = it && it.credit; if (!c || !/^CC BY/i.test(c.licence || '')) return '';
+    const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    return 'Schéma : ' + esc(c.auteur) + ', ' + esc(c.licence) + (c.fichier && (Array.isArray(c.fichier) ? c.fichier.length : true) ? ', modifié' : ''); };
   const chargerIllus = () => illusIndex ? Promise.resolve(illusIndex) : fetch(URL_ILLUS + 'index.json').then(r => r.json()).then(j => (illusIndex = j));
   chargerIllus().then(() => { try { majLiens(); } catch (e) {} }).catch(() => {});
   const CONSIGNES_ILLUSTREES = '__CONSIGNES_ILLUSTREES__';
@@ -297,11 +301,12 @@ V|La lave est de la roche fondue.|V|…</pre></div>
       if (!m) { sortie.push(l); continue; }
       const it = idx && idx.items.find(x => x.id === m[2]); let svg = '';
       if (it && !it.image) try { const r = await fetch(URL_ILLUS + it.id + '.svg'); if (r.ok) svg = (await r.text()).replace(/<\?xml[^>]*>|<!--[\s\S]*?-->/g, '').replace(/\s*[\r\n]+\s*/g, ' ').trim(); } catch (e) {}
-      if (it && it.image) svg = '<svg viewBox="0 0 ' + it.w + ' ' + it.h + '"><image href="' + URL_ILLUS + it.image + '" x="0" y="0" width="' + it.w + '" height="' + it.h + '"/>' +
+      const legende = it && it.image ? creditVisible(it) : '', bande = legende ? Math.round(it.w * 0.04) : 0;
+      if (it && it.image) svg = '<svg viewBox="0 0 ' + it.w + ' ' + (it.h + bande) + '"><image href="' + URL_ILLUS + it.image + '" x="0" y="0" width="' + it.w + '" height="' + it.h + '"/>' +
         it.zones.map(z => {
           const c = (x, y, r, id) => '<circle' + (id ? ' id="' + id + '"' : '') + ' cx="' + (x * it.w / 100).toFixed(1) + '" cy="' + (y * it.h / 100).toFixed(1) + '" r="' + (r * it.w / 100).toFixed(1) + '"' + (id ? ' fill="#ffffff" fill-opacity="0.01"' : '') + '/>';
           return z[6] ? '<g id="' + z[0] + '" fill="#ffffff" fill-opacity="0.01">' + c(z[3], z[4], z[5]) + z[6].map(e => c(e[0], e[1], e[2])).join('') + '</g>' : c(z[3], z[4], z[5], z[0]);
-        }).join('') + '</svg>';
+        }).join('') + (legende ? '<rect x="0" y="' + it.h + '" width="' + it.w + '" height="' + bande + '" fill="#ffffff"/><text x="' + (it.w - 8) + '" y="' + (it.h + bande * 0.72).toFixed(1) + '" font-size="' + Math.round(it.w * 0.024) + '" text-anchor="end" fill="#555555">' + legende + '</text>' : '') + '</svg>';
       if (/^<svg[\s>]/.test(svg) && svg.length < 14000) { zones[m[1]] = it.zones.map(z => z[0]); sortie.push('F|' + m[1] + '|' + svg); } else zones[m[1]] = null;
     }
     return sortie.filter(l => {
