@@ -1237,5 +1237,289 @@
         ]
       ]
     ]
+  },
+  {
+    "id": "microbiote-colon",
+    "titre": "Les habitants microscopiques du côlon",
+    "matiere": "sciences",
+    "classes": [
+      "4e"
+    ],
+    "mots": [
+      "microbiote",
+      "bactérie",
+      "intestin"
+    ],
+    "source": "microbiote-colon.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "bacteries",
+        "bactéries",
+        "Micro-organismes de formes variées qui constituent une grande partie du microbiote intestinal.",
+        21.2,
+        10,
+        4.2,
+        [
+          [
+            64.1,
+            13.64,
+            4.4
+          ],
+          [
+            8.3,
+            9.39,
+            3.8
+          ]
+        ]
+      ],
+      [
+        "mucus",
+        "mucus",
+        "Couche protectrice sécrétée par certaines cellules de la paroi du côlon.",
+        48.4,
+        46.97,
+        7.1
+      ],
+      [
+        "epithelium",
+        "épithélium",
+        "Ensemble de cellules jointives qui tapisse la face interne du côlon.",
+        35.4,
+        78.64,
+        6.9
+      ]
+    ]
+  },
+  {
+    "id": "foyer-sismique",
+    "titre": "Où commence un séisme ?",
+    "matiere": "sciences",
+    "classes": [
+      "4e"
+    ],
+    "mots": [
+      "faille",
+      "foyer",
+      "épicentre",
+      "onde"
+    ],
+    "source": "foyer-sismique.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "faille",
+        "faille",
+        "Fracture le long de laquelle deux blocs de roche se déplacent l’un par rapport à l’autre.",
+        57.2,
+        74.24,
+        2.7
+      ],
+      [
+        "foyer",
+        "foyer",
+        "Point en profondeur où commence la rupture à l’origine du séisme.",
+        50,
+        60.61,
+        3.4
+      ],
+      [
+        "epicentre",
+        "épicentre",
+        "Point de la surface situé à la verticale du lieu où débute la rupture.",
+        50,
+        19.7,
+        3.4
+      ],
+      [
+        "ondes",
+        "ondes sismiques",
+        "Vibrations qui se propagent dans les roches à partir de la rupture.",
+        79.6,
+        60.61,
+        3.5,
+        [
+          [
+            20.4,
+            60.61,
+            3.5
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "plaques-coulissantes",
+    "titre": "Deux plaques qui coulissent",
+    "matiere": "sciences",
+    "classes": [
+      "4e"
+    ],
+    "mots": [
+      "tectonique",
+      "faille",
+      "séisme"
+    ],
+    "source": "plaques-coulissantes.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "bloc-ouest",
+        "bloc ouest",
+        "Partie du terrain située à gauche de la fracture, qui se déplace ici vers le nord.",
+        22.6,
+        65.45,
+        6
+      ],
+      [
+        "bloc-est",
+        "bloc est",
+        "Partie du terrain située à droite de la fracture, qui se déplace ici vers le sud.",
+        77.4,
+        34.55,
+        6
+      ],
+      [
+        "trace-faille",
+        "trace de la faille",
+        "Ligne à la surface du sol qui sépare les deux terrains en mouvement relatif.",
+        50,
+        7.88,
+        2.6,
+        [
+          [
+            50,
+            85.45,
+            3.3
+          ]
+        ]
+      ],
+      [
+        "cours-decale",
+        "cours d’eau décalé",
+        "Rivière dont le tracé forme un coude à cause du glissement horizontal des deux terrains.",
+        50,
+        50.3,
+        4.5,
+        [
+          [
+            36.9,
+            31.52,
+            3.2
+          ],
+          [
+            62.5,
+            67.42,
+            3.3
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "caryotype-humain",
+    "titre": "Classer les chromosomes par paires",
+    "matiere": "sciences",
+    "classes": [
+      "4e",
+      "3e"
+    ],
+    "mots": [
+      "génétique",
+      "chromosome",
+      "noyau",
+      "caryotype"
+    ],
+    "source": "caryotype-humain.webp",
+    "rotation": 0,
+    "largeur": 1000,
+    "credit": {
+      "licence": "CC0",
+      "auteur": "SoccaQuiz",
+      "fichier": ""
+    },
+    "zones": [
+      [
+        "cellule",
+        "cellule en division",
+        "Structure représentée à gauche, dans laquelle les chromosomes condensés sont visibles.",
+        17.8,
+        50,
+        8.7
+      ],
+      [
+        "chromosomes-disperses",
+        "chromosomes dispersés",
+        "Six éléments agrandis, encore en désordre, que l’on peut comparer par leur taille, leur forme et leurs bandes.",
+        45.4,
+        24.55,
+        3.6,
+        [
+          [
+            57.9,
+            23.03,
+            3.6
+          ],
+          [
+            47.7,
+            51.21,
+            4.2
+          ],
+          [
+            58.8,
+            49.24,
+            3.1
+          ],
+          [
+            45.7,
+            75.76,
+            3.1
+          ],
+          [
+            57,
+            74.24,
+            4
+          ]
+        ]
+      ],
+      [
+        "paire-classee",
+        "paire classée",
+        "Deux chromosomes homologues placés côte à côte dans cet extrait de caryotype.",
+        84.8,
+        21.97,
+        7.3,
+        [
+          [
+            84.8,
+            48.48,
+            7.3
+          ],
+          [
+            84.8,
+            76.36,
+            7.3
+          ]
+        ]
+      ]
+    ]
   }
 ]

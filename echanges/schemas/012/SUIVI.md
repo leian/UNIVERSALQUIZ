@@ -1,6 +1,6 @@
 # SUIVI.md — Lot 012 · 4e
 
-Phase 2 en cours. 20 faits, 40 à faire, 0 raté, 0 retiré. Prochain — 21, microbiote-colon, paquet 06 sur 15.
+Phase 2 en cours. 24 faits, 36 à faire, 0 raté, 0 retiré. Prochain — 25, corridor-faune, paquet 07 sur 15.
 
 [Programmes du cycle 4, rentrée 2026](https://eduscol.education.gouv.fr/4362/enseigner-au-cycle-4) · [Catalogue v19](../../../docs/illustrations/index.json) de 194 schémas · [Format](../../../outils/visuels/lot-reprise-illustrations.json) · [Règles de dépôt](../../README.md)
 
@@ -28,10 +28,10 @@ Phase 2 en cours. 20 faits, 40 à faire, 0 raté, 0 retiré. Prochain — 21, mi
 |18|centres-cerebraux|Voir puis saisir un objet|sciences|["4e"]|cerveau, vision, motricité|aire-visuelle, aire-motrice, cervelet|Situer des régions participant au geste|fait|Vue latérale simplifiée, fonctions partagées|
 |19|structure-neurone|Comment un neurone est-il organisé ?|sciences|["4e"]|neurone, message nerveux, axone|dendrites, corps-cellulaire, axone, terminaisons|Distinguer les prolongements d’une cellule entière|fait|Sans détail de synapse|
 |20|villosite-intestinale|Le passage des nutriments dans le sang|sciences|["4e"]|digestion, absorption, nutriment|lumiere, villosite, capillaires|Relier un repli intestinal aux petits vaisseaux|fait|Exemple du glucose. Le conduit lymphatique central vert est hors cible.|
-|21|microbiote-colon|Les habitants microscopiques du côlon|sciences|["4e"]|microbiote, bactérie, intestin|bacteries, mucus, epithelium|Distinguer microbes et cellules de la paroi|à faire|Grossissement local, diversité simplifiée|
-|22|foyer-sismique|Où commence un séisme ?|sciences|["4e"]|faille, foyer, épicentre, onde|faille, foyer, epicentre, ondes|Relier la rupture profonde à sa verticale en surface|à faire|Coupe sans dégâts urbains|
-|23|plaques-coulissantes|Deux plaques qui coulissent|sciences|["4e"]|tectonique, faille, séisme|bloc-ouest, bloc-est, trace-faille, cours-decale|Reconnaître le décalage d’un cours d’eau|à faire|Vue verticale avec sens de déplacement|
-|24|caryotype-humain|Classer les chromosomes par paires|sciences|["4e","3e"]|génétique, chromosome, noyau, caryotype|cellule, chromosomes-disperses, paire-classee|Passer d’une cellule en division à un classement|à faire|Extrait de trois paires, sans diagnostic|
+|21|microbiote-colon|Les habitants microscopiques du côlon|sciences|["4e"]|microbiote, bactérie, intestin|bacteries, mucus, epithelium|Distinguer microbes et cellules de la paroi|fait|Grossissement local, diversité simplifiée|
+|22|foyer-sismique|Où commence un séisme ?|sciences|["4e"]|faille, foyer, épicentre, onde|faille, foyer, epicentre, ondes|Relier la rupture profonde à sa verticale en surface|fait|Coupe sans dégâts urbains|
+|23|plaques-coulissantes|Deux plaques qui coulissent|sciences|["4e"]|tectonique, faille, séisme|bloc-ouest, bloc-est, trace-faille, cours-decale|Reconnaître le décalage d’un cours d’eau|fait|Vue de dessus, nord en haut. Flèches de déplacement relatif.|
+|24|caryotype-humain|Classer les chromosomes par paires|sciences|["4e","3e"]|génétique, chromosome, noyau, caryotype|cellule, chromosomes-disperses, paire-classee|Passer d’une cellule en division à un classement|fait|Extrait de trois paires, couleurs conventionnelles, sans diagnostic|
 |25|corridor-faune|Rétablir un passage entre deux forêts|sciences|["4e"]|écosystème, fragmentation, biodiversité|foret, route, ecopont|Repérer la coupure et le passage végétalisé|à faire|Deux massifs sélectionnables|
 |26|porte-automatique|Comment la porte détecte-t-elle une arrivée ?|sciences|["4e"]|capteur, traitement, actionneur|detecteur, carte, moteur, vantail|Relier la détection à l’ouverture|à faire|Capot ouvert, composants agrandis|
 |27|engrenages-reducteur|Faire tourner une roue plus lentement|sciences|["4e"]|engrenage, rotation, transmission|pignon, roue-dentee, axe-sortie|Comparer les nombres de dents et les sens de rotation|à faire|Denture cohérente|
