@@ -1,0 +1,280 @@
+{
+  "description": "Reconstitutions par rang de relecture, suite éventuelle dans le même quiz. CC BY-NC 4.0 — SoccaQuiz (leian).",
+  "cas": [
+    {
+      "id": "1-avant",
+      "matiere": "histoire",
+      "ligne": "D|l’élevage|l’élevage d’animaux pour se nourrir ou s|x",
+      "attendu": [
+        "cut-001",
+        "def-001"
+      ]
+    },
+    {
+      "id": "1-apres",
+      "matiere": "histoire",
+      "ligne": "D|l’élevage|le fait de nourrir et de faire se reproduire des animaux domestiqués pour se nourrir ou s’en servir|x",
+      "attendu": []
+    },
+    {
+      "id": "2-avant",
+      "matiere": "histoire",
+      "ligne": "S|Quelle superficie occupe Uruk ?|3 km²|3 km², soit la moitié de Nice.",
+      "attendu": [
+        "num-006"
+      ]
+    },
+    {
+      "id": "2-apres",
+      "matiere": "histoire",
+      "ligne": "S|Quelle superficie occupe Uruk ?|3 km²|x",
+      "attendu": []
+    },
+    {
+      "id": "4-avant",
+      "matiere": "anglais",
+      "ligne": "Q|Comment écrire la date en anglais ?|Friday, 12 December 2025|Friday, December 12, 2025|Friday December twelve|exp=x",
+      "attendu": [
+        "dis-023"
+      ]
+    },
+    {
+      "id": "4-apres",
+      "matiere": "anglais",
+      "ligne": "Q|Comment écrire la date en anglais ?|Friday, 12 December 2025|Friday, 12th of december 2025|friday December twelve|exp=x",
+      "attendu": []
+    },
+    {
+      "id": "5-avant",
+      "matiere": "anglais",
+      "ligne": "S|Comment écrire le 4 septembre en anglais ?|4th September|« September 4th »",
+      "attendu": [
+        "ans-001"
+      ]
+    },
+    {
+      "id": "5-apres",
+      "matiere": "anglais",
+      "ligne": "S|Comment écrire le 4 septembre en anglais ?|4th September;September 4th;the 4th of September;September 4|« September 4th »",
+      "attendu": []
+    },
+    {
+      "id": "6-avant",
+      "matiere": "anglais",
+      "ligne": "S|Traduis le mot que tu entends : « une brioche ».|cake|x",
+      "attendu": [
+        "aud-001"
+      ]
+    },
+    {
+      "id": "6-apres",
+      "matiere": "anglais",
+      "ligne": "S|Comment dit-on « un gâteau » en anglais ?|cake|x",
+      "attendu": []
+    },
+    {
+      "id": "38-avant",
+      "matiere": "anglais",
+      "ligne": "S|Traduis le mot entendu : « un messager céleste ».|angel|x",
+      "attendu": [
+        "aud-001"
+      ]
+    },
+    {
+      "id": "38-apres",
+      "matiere": "anglais",
+      "ligne": "S|Comment dit-on « un ange » en anglais ?|angel|x",
+      "attendu": []
+    },
+    {
+      "id": "7-avant",
+      "matiere": "anglais",
+      "ligne": "X|Touche les exercices au sol.|*Plank* *Push ups* *Mountain climber* *Jumping Jack* Sprint Running|Plank, Push ups et Mountain climber.",
+      "attendu": [
+        "clq-001"
+      ]
+    },
+    {
+      "id": "7-apres",
+      "matiere": "anglais",
+      "ligne": "X|Touche les exercices au sol.|*Plank* *Push ups* *Mountain climber* Jumping Jack Sprint Running|Plank, Push ups et Mountain climber.",
+      "attendu": []
+    },
+    {
+      "id": "12-4000-avant",
+      "matiere": "histoire",
+      "ligne": "S|Quelle date indique la frise ?|-4000 av. J.-C.|x",
+      "attendu": [
+        "num-005"
+      ]
+    },
+    {
+      "id": "12-4000-apres",
+      "matiere": "histoire",
+      "ligne": "S|Quelle date indique la frise ?|4000 av. J.-C.|x",
+      "attendu": []
+    },
+    {
+      "id": "12-5500-avant",
+      "matiere": "histoire",
+      "ligne": "S|Quelle date indique la frise ?|-5500 av. J.-C.|x",
+      "attendu": [
+        "num-005"
+      ]
+    },
+    {
+      "id": "12-5500-apres",
+      "matiere": "histoire",
+      "ligne": "S|Quelle date indique la frise ?|5500 av. J.-C.|x",
+      "attendu": []
+    },
+    {
+      "id": "13-avant",
+      "matiere": "histoire",
+      "ligne": "S|Dans quel lieu travaillent les artisans ?|Uruk|Potiers, vanniers et commerçants y tr",
+      "attendu": [
+        "cut-001"
+      ]
+    },
+    {
+      "id": "13-apres",
+      "matiere": "histoire",
+      "ligne": "S|Dans quel lieu travaillent les artisans ?|Uruk|Potiers, vanniers et commerçants y travaillent.",
+      "attendu": []
+    },
+    {
+      "id": "26-avant",
+      "matiere": "anglais",
+      "ligne": "S|Comment dire « touche tes orteils » ?|Bend down and touch the toes of the legs now|x",
+      "attendu": [
+        "ans-002"
+      ]
+    },
+    {
+      "id": "26-apres",
+      "matiere": "anglais",
+      "ligne": "Q|Comment dire « touche tes orteils » ?|Touch your toes|Lift your arms|Bend your knees|exp=x",
+      "attendu": []
+    },
+    {
+      "id": "27-14-avant",
+      "matiere": "histoire",
+      "ligne": "S|Quel indice révèle une blessure ancienne ?|squelette blessé par une flèche|x",
+      "attendu": [
+        "ans-002"
+      ]
+    },
+    {
+      "id": "27-14-apres",
+      "matiere": "histoire",
+      "ligne": "Q|Quel indice révèle une blessure ancienne ?|squelette blessé par une flèche|outil en silex retrouvé intact|foyer en pierre bien conservé|exp=x",
+      "attendu": []
+    },
+    {
+      "id": "27-19-avant",
+      "matiere": "histoire",
+      "ligne": "S|Que révèlent les fouilles des maisons ?|espaces dédiés aux activités quotidiennes|x",
+      "attendu": [
+        "ans-002"
+      ]
+    },
+    {
+      "id": "27-19-apres",
+      "matiere": "histoire",
+      "ligne": "Q|Que révèlent les fouilles des maisons ?|espaces dédiés aux activités quotidiennes|routes réservées aux chars de guerre|temples dédiés aux dieux romains|exp=x",
+      "attendu": []
+    },
+    {
+      "id": "33-avant",
+      "matiere": "francais",
+      "ligne": "S|Que désigne « les péripéties » ?|les aventures|x",
+      "attendu": [
+        "agr-010"
+      ]
+    },
+    {
+      "id": "33-apres",
+      "matiere": "francais",
+      "ligne": "S|Que désignent « les péripéties » ?|les aventures|x",
+      "attendu": []
+    },
+    {
+      "id": "35-avant",
+      "matiere": "histoire",
+      "ligne": "S|Que inventent les agriculteurs ?|la charrue|x",
+      "attendu": [
+        "agr-010"
+      ]
+    },
+    {
+      "id": "35-apres",
+      "matiere": "histoire",
+      "ligne": "S|Qu’inventent les agriculteurs ?|la charrue|x",
+      "attendu": []
+    },
+    {
+      "id": "48-avant",
+      "matiere": "histoire",
+      "ligne": "S|Donnez le nom du site étudié.|Jericho|x",
+      "attendu": [
+        "agr-010"
+      ],
+      "suite": [
+        "S|Cite la période étudiée.|Néolithique|x",
+        "S|Indique le fleuve étudié.|Nil|x"
+      ]
+    },
+    {
+      "id": "48-apres",
+      "matiere": "histoire",
+      "ligne": "S|Donne le nom du site étudié.|Jericho|x",
+      "attendu": [],
+      "suite": [
+        "S|Cite la période étudiée.|Néolithique|x",
+        "S|Indique le fleuve étudié.|Nil|x"
+      ]
+    },
+    {
+      "id": "49-avant",
+      "matiere": "divers",
+      "ligne": "S|Quel ingrédient sucré dans les panisses frites au sucre ?|sucre|x",
+      "attendu": [
+        "qst-008"
+      ]
+    },
+    {
+      "id": "49-apres",
+      "matiere": "divers",
+      "ligne": "S|La socca est faite avec quelle farine ?|pois chiches|x",
+      "attendu": []
+    },
+    {
+      "id": "49-salade-avant",
+      "matiere": "autre",
+      "ligne": "S|Comment s’appelle la spécialité niçoise portant le nom d’une salade ?|Salade niçoise|x",
+      "attendu": [
+        "qst-008"
+      ]
+    },
+    {
+      "id": "49-salade-apres",
+      "matiere": "autre",
+      "ligne": "S|Le pan bagnat est un… ?|sandwich|x",
+      "attendu": []
+    },
+    {
+      "id": "49-courge-avant",
+      "matiere": "autre",
+      "ligne": "S|Quel légume donne son nom au gratin de courge ?|Courge|x",
+      "attendu": [
+        "qst-008"
+      ]
+    },
+    {
+      "id": "49-courge-apres",
+      "matiere": "autre",
+      "ligne": "S|Quel légume orange utilise-t-on dans ce gratin niçois ?|courge|x",
+      "attendu": []
+    }
+  ]
+}

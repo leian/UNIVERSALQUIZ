@@ -1,0 +1,176 @@
+[
+  {
+    "id": "cut-001",
+    "version": 1,
+    "field": "structured",
+    "formats": [
+      "Q",
+      "V",
+      "S",
+      "N"
+    ],
+    "severity": "review",
+    "action": "none",
+    "description": "Fin de champ possiblement tronquée",
+    "exceptions": [
+      "Ignorer mots courts usuels, unités, sigles, nombres et champs au plafond."
+    ]
+  },
+  {
+    "id": "def-001",
+    "version": 1,
+    "field": "structured",
+    "formats": [
+      "Q",
+      "V"
+    ],
+    "severity": "review",
+    "action": "none",
+    "description": "Définition commençant par son terme",
+    "exceptions": [
+      "Uniquement une définition issue de D, sens direct ou affirmation vraie."
+    ]
+  },
+  {
+    "id": "ans-001",
+    "version": 1,
+    "field": "structured",
+    "formats": [
+      "S",
+      "N"
+    ],
+    "severity": "review",
+    "action": "none",
+    "description": "Forme citée à vérifier parmi les réponses acceptées",
+    "exceptions": [
+      "Ni exemple négatif, ni variantes inconnues, ni quantité avec unité ou tolérance inconnue."
+    ]
+  },
+  {
+    "id": "ans-002",
+    "version": 1,
+    "field": "structured",
+    "formats": [
+      "S",
+      "N"
+    ],
+    "severity": "info",
+    "action": "none",
+    "description": "Réponse longue à saisir, envisager un QCM",
+    "exceptions": [
+      "Abstention si une variante courte est disponible."
+    ]
+  },
+  {
+    "id": "dis-023",
+    "version": 1,
+    "field": "structured",
+    "formats": [
+      "Q"
+    ],
+    "severity": "review",
+    "action": "none",
+    "description": "Choix composés des mêmes mots dans un ordre ou une ponctuation différents",
+    "exceptions": [
+      "Exclure les expressions de calcul et les nombres seuls."
+    ]
+  },
+  {
+    "id": "num-005",
+    "version": 1,
+    "field": "structured",
+    "formats": [
+      "Q",
+      "V",
+      "S",
+      "N"
+    ],
+    "severity": "block",
+    "action": "none",
+    "description": "Signe moins et mention avant Jésus-Christ cumulés",
+    "exceptions": [
+      "Ni date positive ni signe seul ni intervalle accolé."
+    ]
+  },
+  {
+    "id": "num-006",
+    "version": 1,
+    "field": "structured",
+    "formats": [
+      "Q",
+      "V",
+      "S",
+      "N"
+    ],
+    "severity": "review",
+    "action": "none",
+    "description": "Vérifier la comparaison chiffrée avec un nom propre",
+    "exceptions": [
+      "Ni comparaison sans chiffre ni référence commune."
+    ]
+  },
+  {
+    "id": "aud-001",
+    "version": 1,
+    "field": "structured",
+    "formats": [
+      "Q",
+      "V",
+      "S",
+      "N"
+    ],
+    "severity": "review",
+    "action": "none",
+    "description": "Consigne d’écoute sans texte à dire",
+    "exceptions": [
+      "S’abstenir avec dire ou si le support est indéterminé."
+    ]
+  },
+  {
+    "id": "clq-001",
+    "version": 1,
+    "field": "structured",
+    "formats": [
+      "X"
+    ],
+    "severity": "review",
+    "action": "none",
+    "description": "Nombre de cibles différent de celui de la liste explicative",
+    "exceptions": [
+      "Liste fermée uniquement, éléments distincts présents dans le texte."
+    ]
+  },
+  {
+    "id": "qst-008",
+    "version": 1,
+    "field": "structured",
+    "formats": [
+      "Q",
+      "S",
+      "N"
+    ],
+    "severity": "review",
+    "action": "none",
+    "description": "Mot significatif de la réponse déjà présent dans la question",
+    "exceptions": [
+      "Hors langues, D/R, copie et mots outils."
+    ]
+  },
+  {
+    "id": "agr-010",
+    "version": 1,
+    "field": "structured",
+    "formats": [
+      "Q",
+      "V",
+      "S",
+      "N"
+    ],
+    "severity": "info",
+    "action": "none",
+    "description": "Vérifier le pluriel cité, l’élision de que ou le vouvoiement isolé",
+    "exceptions": [
+      "Aucun accord sur V/F en français. Ton établi dans le même quiz uniquement."
+    ]
+  }
+]
