@@ -1336,7 +1336,10 @@ setTimeout(() => {
       dessiner();
       if (typeof afficherQuiz === "function") try { afficherQuiz(); } catch (e) {}      // « Partager » apparaît dans l'onglet Quiz
       const suite = res.classe === "adulte" ? "Ouvre ce profil pour créer tes quiz." : (res.classe ? "" : "Choisis sa classe dans ses Réglages, puis ") + "envoie-lui son lien.";
-      document.getElementById("enfant-msg").innerHTML = `<p class="ok" style="margin:8px 0 0">✅ C'est fait : ${esc(res.prenom)} apparaît dans le sélecteur de profils en haut de page.</p><p style="margin:6px 0 0"><a class="btn principal" href="${esc(res.parent)}" target="_top">Ouvrir l'espace parent de ${esc(res.prenom)}</a></p><p class="small" style="margin:6px 0 0">${suite}</p>`;
+      const confirmation = res.classe === "adulte"
+        ? "apparaît dans le sélecteur de profils en haut de page."
+        : "a sa place dans SoccaQuiz et dans le menu des enfants en haut de page.";
+      document.getElementById("enfant-msg").innerHTML = `<p class="ok" style="margin:8px 0 0">✅ C'est fait : ${esc(res.prenom)} ${confirmation}</p><p style="margin:6px 0 0"><a class="btn principal" href="${esc(res.parent)}" target="_top">Ouvrir l'espace parent de ${esc(res.prenom)}</a></p><p class="small" style="margin:6px 0 0">${suite}</p>`;
     }).withFailureHandler(e => { bt.disabled = false; msg.innerHTML = `<p class="ko" style="margin:8px 0 0">${esc(e && e.message || e)}</p>`; })
       .apiAjouterEnfant({ prenom: champ.value, classe: (document.getElementById("nouvel-classe") || {}).value || "" });
   });
