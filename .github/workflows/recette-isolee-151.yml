@@ -1,0 +1,52 @@
+name: Déployer la recette isolée PR 151
+on:
+  push:
+    branches: [codex/recette-isolee-151]
+permissions:
+  contents: read
+jobs:
+  recette:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22
+      - name: Construire les fichiers de recette
+        run: |
+          node construire.mjs
+          node relais/construire.mjs
+          site=https://soccaquiz-recette-151.pages.dev
+          sed -i "s/soccaquiz-relais.soccaquiz.workers.dev/soccaquiz-recette-151.soccaquiz.workers.dev/g" build-site/{index.html,parent/index.html,connexion/index.html}
+          sed -i "s|https://app.soccaquiz.fr/connexion/|$site/connexion/|g;s|807028385743-iaqmp4ns39q250ceh6nrqfjjlukmvt02.apps.googleusercontent.com|807028385743-dccjnrjb5t1tplrtp724duu62ptlfmih.apps.googleusercontent.com|g" build-site/connexion/index.html
+          sed -i "s|https://app.soccaquiz.fr|$site|g;s|, 'https://essai.soccaquiz.pages.dev'||g;s|let ADR_STATS_ = null;|let ADR_STATS_ = '';|" relais/dist/worker.js
+          node --check relais/dist/worker.js
+          cat > relais/dist/wrangler.toml <<'TOML'
+          name = "soccaquiz-recette-151"
+          main = "worker.js"
+          compatibility_date = "2026-11-01"
+          workers_dev = true
+          keep_vars = true
+
+          [vars]
+          GOOGLE_CLIENT_ID = "807028385743-dccjnrjb5t1tplrtp724duu62ptlfmih.apps.googleusercontent.com"
+
+          [[d1_databases]]
+          binding = "DB"
+          database_name = "soccaquiz-recette-151"
+          database_id = "e6f6d38f-b106-44c2-ad2b-0fa038a4af35"
+          TOML
+      - name: Déployer uniquement les ressources de recette
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          test "$CLOUDFLARE_ACCOUNT_ID" = 29ed89d5948359ef9b9260be019954e2
+          npx --yes wrangler@4 deploy --config relais/dist/wrangler.toml
+          if ! npx --yes wrangler@4 secret list --config relais/dist/wrangler.toml | grep -q '"CLE_CHIFFREMENT"'; then
+            openssl rand -base64 32 | tr -d '\n' | npx --yes wrangler@4 secret put CLE_CHIFFREMENT --config relais/dist/wrangler.toml
+          fi
+          npx --yes wrangler@4 pages project create soccaquiz-recette-151 --production-branch=recette || true
+          npx --yes wrangler@4 pages deploy build-site --project-name=soccaquiz-recette-151 --branch=recette --commit-dirty=true
