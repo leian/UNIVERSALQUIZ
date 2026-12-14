@@ -299,8 +299,10 @@
       var cfg = Object.assign({}, r, { page: page, chemin: '/' + page + '.html', direct: true, espaceDirect: 'parent', site: id, url: '', onglet: onglet, cible: cible }, p.get('supprimer') === '1' && page === 'tableau-de-bord' ? { demandeSuppression: true } : {});   // ?supprimer=1 : venu de l'installateur (« Supprimer SoccaQuiz »)
       document.title = 'SoccaQuiz – Espace parent' + (d.prenom ? ' – ' + d.prenom : '');
       try { if (d.prenom) localStorage.setItem('sq-prenom:' + id + ':' + (enfant || ''), d.prenom); } catch (e) {}
+      // Mémoriser uniquement un contexte confirmé par le relais, jamais la clé dans l'adresse.
+      if (!local) try { localStorage.setItem('sq-parent-actif', JSON.stringify([id, enfant])); } catch (e) {}
       montrer(assembler(d, cfg));
-      if (vientDAppairer) { vientDAppairer = false; conseillerEcranAccueil(); }
+      if (vientDAppairer) { vientDAppairer = false; if (d.prenom) conseillerEcranAccueil(); }
     }).catch(function (e) {
       if (e && e.nonReconnu) return;
       barre.classList.remove('actif');
@@ -326,6 +328,38 @@
     if (ev.persisted && cle && lireCle() !== cle) { masquerSession(); location.replace('/connexion/'); }
   });
   window.SQ = {
+    // Même lien que « Site de … », jamais une invitation parent ou une URL de test.
+    partageProfil: function (zone, lien, adulte) {
+      if (!lien || lien !== appli) return;
+      var doc = zone.ownerDocument, info = doc.createElement('p');
+      info.setAttribute('role', 'status');
+      info.style.overflowWrap = 'anywhere';
+      function bouton(libelle, action) {
+        var b = doc.createElement('button');
+        b.type = 'button'; b.className = 'btn'; b.textContent = libelle;
+        b.style.cssText = 'min-height:44px;max-width:100%;margin:4px 4px 0 0;white-space:normal';
+        b.onclick = action; zone.appendChild(b);
+        return b;
+      }
+      async function copier() {
+        try {
+          await navigator.clipboard.writeText(lien);
+          info.textContent = adulte ? 'Lien copié.' : 'Lien copié. Colle-le dans un message et envoie-le à ton enfant.';
+        } catch (e) { info.textContent = 'Copie ce lien dans ton message : ' + lien; }
+      }
+      if (!adulte) bouton('Envoyer le lien à mon enfant', async function () {
+        if (!navigator.share) return copier();
+        try {
+          await navigator.share({ title: 'Tes révisions SoccaQuiz', url: lien });
+          info.textContent = 'Vérifie dans ta messagerie que le lien est bien parti.';
+        } catch (e) {
+          if (e.name === 'AbortError') info.textContent = 'Partage annulé. Tu peux réessayer.';
+          else await copier();
+        }
+      }).classList.add('principal');
+      bouton('Copier le lien', copier);
+      zone.appendChild(info);
+    },
     deconnexion: function (changer) {
       return parent({ action: 'deconnexion' }).then(function (d) {
         if (!d || !d.ok) throw new Error('Déconnexion non confirmée. Réessaie.');

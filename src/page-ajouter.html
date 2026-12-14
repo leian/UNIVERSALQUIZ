@@ -101,6 +101,10 @@ a.btn.brille::after{content:"";position:absolute;top:0;left:-60%;width:40%;heigh
 #maths-local fieldset{margin:12px 0;border:0;padding:0;min-width:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px}
 #maths-local select{width:100%;max-width:100%;font-size:1rem}
 #maths-local ol{padding-left:1.6em}
+#guide,.ok {overflow-wrap:anywhere}
+#guide .btn,.ok .btn {min-height:44px;max-width:100%;margin:4px 0;white-space:normal}
+#guide img {object-fit:contain;vertical-align:middle}
+.ok .btn:not(.principal):not(.brille) {background:var(--card);color:var(--ink);border:2px solid var(--line)}
 </style>
 </head>
 <body>
@@ -123,9 +127,13 @@ a.btn.brille::after{content:"";position:absolute;top:0;left:-60%;width:40%;heigh
     <button class="btn" type="button" id="maths-creer" hidden>Enregistrer ce quiz</button>
     <div id="maths-resultat" aria-live="polite"></div>
   </details>
-  <p class="intro">Une leçon en photo, une IA : le quiz est prêt en 2 minutes. Une simple photo marche aussi (un plat, des animaux…).</p>
+  <section id="guide" class="etape" aria-label="Destinataire">
+    <strong id="destinataire">Ton profil</strong>
+    <details id="changer-profil" hidden><summary>Changer de profil</summary></details>
+    <p class="petit">1. Leçon et réglages · 2. Création · 3. Quiz prêt</p>
+  </section>
 
-  <section class="etape">
+  <section class="etape" id="lecon">
     <h2><span class="num">1</span> Prends la leçon en photo</h2>
     <p>Une photo par page, bien droite et bien nette.</p>
     <p class="petit">Pas de leçon sous la main ? Une simple photo suffit : une part de socca donne un quiz sur la cuisine niçoise, un chat et un chien un quiz sur les animaux de compagnie.</p>
@@ -141,8 +149,17 @@ a.btn.brille::after{content:"";position:absolute;top:0;left:-60%;width:40%;heigh
     <p class="petit">20 questions suffisent pour une partie. 30 ou 40 font varier les questions d'une partie à l'autre, mais l'IA met plus longtemps.</p>
   </section>
 
+  <nav class="etape" aria-label="Méthode de création">
+    <h2>Comment créer ton quiz ?</h2>
+    <p>Choisis ta méthode pour photographier la leçon ou ajouter tes photos.</p>
+    <button class="btn" type="button" data-vers="gemini">Création automatique avec Gemini</button>
+    <p class="petit">Une clé Gemini est nécessaire la première fois.</p>
+    <button class="btn leger" type="button" data-vers="autre-ia">Utiliser une autre IA</button>
+    <p class="petit">Envoie les consignes et les photos à ton assistant, puis reviens ici pour coller sa réponse.</p>
+  </nav>
   <section class="etape" id="gemini">
-    <h2><span class="num">2</span> ✨ Avec Gemini, sans copier-coller</h2>
+    <button class="btn leger" type="button" data-vers="guide">← Profil et réglages</button>
+    <h2><span class="num">2A</span> ✨ Avec Gemini, sans copier-coller</h2>
     <div id="g-sans-cle" class="cache">
       <p>Gemini, l'IA de Google, crée le quiz directement ici, gratuitement. Il faut d'abord une <b>clé Gemini</b>, à créer <b>une seule fois</b> :</p>
       <ol class="pas">
@@ -173,7 +190,8 @@ a.btn.brille::after{content:"";position:absolute;top:0;left:-60%;width:40%;heigh
   </section>
 
   <section class="etape" id="autre-ia">
-    <h2><span class="num">3</span> Ou avec une autre IA</h2>
+    <button class="btn leger" type="button" data-vers="guide">← Profil et réglages</button>
+    <h2><span class="num">2B</span> Ou avec une autre IA</h2>
     <ol class="ia-pas">
       <li id="partage" hidden><b>Choisis les photos, puis envoie-les à une IA</b>
         <div>
@@ -237,6 +255,38 @@ V|La lave est de la roche fondue.|V|…</pre></div>
   setTimeout(() => { const c = { gemini: 'gemini', 'autre-ia': 'autre-ia', ia: 'autre-ia' }[(window.__UQ || {}).cible || ''], el = c && $(c); if (el) try { el.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (e) { el.scrollIntoView(); } }, 400);
   const U = window.__UQ || {};
   const h = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  const profil = (U.famille || []).find(x => x.ici);
+  const adulte = U.classe === 'adulte';
+  let dejaCree = (window.QUIZ || []).some(q => q.fichier && q.fichier !== 'quiz_exemple_capitales.html');
+  $('destinataire').textContent = adulte ? 'Mes révisions' : 'Quiz pour ' + (profil && profil.prenom || 'mon enfant');
+  function portrait(cible, theme) {
+    const photo = document.createElement('img');
+    photo.width = photo.height = 44; photo.alt = '';
+    photo.onerror = () => photo.remove();
+    photo.src = 'https:\/\/leian.github.io/UNIVERSALQUIZ/themes/' + theme + '/accueil.webp';
+    cible.prepend(photo);
+  }
+  if (profil) portrait($('destinataire'), U.theme === 'lycee' ? 'lycee-' + (U.mascotte || 'gothique') : U.theme || 'explorateurs');
+  if (U.famille && U.famille.length > 1) {
+    const menu = $('changer-profil');
+    menu.hidden = false; menu.open = true;
+    for (const x of U.famille) {
+      if (x.ici || !x.parent) continue;
+      const lien = document.createElement('a');
+      lien.href = x.parent.split('#')[0] + '#ajouter'; lien.target = '_top';
+      lien.className = 'btn leger';
+      lien.textContent = x.prenom + (x.classe ? ' · ' + x.classe : '');
+      const i = (U.classes || []).indexOf(x.classe);
+      portrait(lien, x.classe === 'adulte' ? 'parent' : i < 0 ? 'explorateurs' : i <= 2 ? 'petits' : i <= 4 ? 'lecteurs' : i <= 7 ? 'explorateurs' : i <= 11 ? 'college' : 'lycee');
+      menu.appendChild(lien);
+    }
+  }
+  function allerEtape(id) {
+    const cible = $(id);
+    cible.tabIndex = -1; cible.focus({ preventScroll: true });
+    cible.scrollIntoView({ block: 'start' });
+  }
+  document.querySelectorAll('[data-vers]').forEach(b => b.onclick = () => allerEtape(b.dataset.vers));
   const RESEAU = 'Pas de connexion Internet ? Vérifie le réseau, puis réessaie.';
   // message d'échec de google.script.run (souvent en anglais) : une phrase simple, le détail entre parenthèses
   const echecGoogle = e => { const m = String((e && e.message) || e || ''); return /network|HTTP 0|connection|failed to fetch|timed? ?out/i.test(m) ? RESEAU : 'Le site n\'a pas répondu. Recharge la page, puis réessaie.' + (m ? ' (' + m.slice(0, 120) + ')' : ''); };
@@ -393,13 +443,13 @@ V|La lave est de la roche fondue.|V|…</pre></div>
   window.__illustrations = illustrations;                      // pour les tests
   window.__illusNb = () => illusIndex ? illusIndex.items.length : 0;   // pour les tests
   /* ---------- création en cours : carte avec la mascotte qui réfléchit, étapes, barre et temps écoulé ----------
-     La barre avance d'elle-même dans l'étape en cours (sans jamais l'atteindre), les vraies étapes la font sauter :
+     La barre avance uniquement lors d'un changement d'étape :
      relecture → Vérification, appel au serveur → Enregistrement. Écran gardé allumé, départ de la page signalé. */
-  const ETAPES = [['📷', 'Lecture des photos'], ['✏️', 'Écriture des questions'], ['🔎', 'Vérification'], ['💾', 'Enregistrement']];
+  const ETAPES = [['📷', 'Photos sélectionnées'], ['✏️', 'Génération avec Gemini'], ['🔎', 'Vérification'], ['💾', 'Enregistrement']];
   function suivre(res, premiere, bouton) {
     if (res.__p) res.__p.fin();
     const t0 = Date.now(), lib = bouton ? bouton.innerHTML : '';
-    let etape = premiere, debutEtape = t0, verrou = null, actif = true;
+    let etape = premiere, verrou = null, actif = true;
     const n = ETAPES.length - premiere, part = i => (i - premiere) / n * 100;
     res.innerHTML = '<div class="creation" role="status" aria-live="polite"><span class="mascotte m-reflexion cr-masc"></span><div class="cr-corps">' +
       '<p class="cr-titre">Création du quiz en cours…</p><ol class="cr-etapes">' +
@@ -408,16 +458,14 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     const q = s => res.querySelector(s);
     const peindre = () => {
       if (!actif) return;
-      const s = (Date.now() - debutEtape) / 1000, a = part(etape), b = part(etape + 1);
-      q('.cr-barre i').style.width = (a + (b - a) * 0.9 * (1 - Math.exp(-s / 12))).toFixed(1) + '%';
+      q('.cr-barre i').style.width = part(etape) + '%';
       q('.cr-temps').textContent = Math.round((Date.now() - t0) / 1000) + ' s';
       res.querySelectorAll('.cr-etapes li').forEach(li => { const i = +li.dataset.i; li.className = i < etape ? 'fait' : i === etape ? 'en-cours' : ''; });
-      if (etape === 0 && s > 8) p.etape(1);           // Gemini lit les photos puis écrit, sans le dire : bascule à 8 s
     };
     const garder = async () => { try { if (actif && navigator.wakeLock && document.visibilityState === 'visible') verrou = await navigator.wakeLock.request('screen'); } catch (e) {} };
     const retenir = e => { e.preventDefault(); e.returnValue = ''; };
     const p = {
-      etape(i, detail) { if (!actif) return; if (i > etape) { etape = i; debutEtape = Date.now(); } if (detail != null) q('.cr-detail').textContent = detail; peindre(); },
+      etape(i, detail) { if (!actif) return; if (i > etape) { etape = i; } if (detail != null) q('.cr-detail').textContent = detail; peindre(); },
       fin() {
         if (!actif) return; actif = false; clearInterval(minuteur);
         document.removeEventListener('visibilitychange', garder); window.removeEventListener('beforeunload', retenir);
@@ -685,6 +733,31 @@ V|La lave est de la roche fondue.|V|…</pre></div>
           '<p><a class="btn brille" href="' + h(url) + '" target="_top">▶ Jouer au quiz</a></p>' +
           (local ? '' : '<p class="petit">Joue deux ou trois questions pour vérifier : l\'IA peut se tromper si une photo est floue.</p>') + '</div>';
         if (!local) $('reponse').value = '';
+        const bloc = res.querySelector('.ok');
+        const titre = String(texte).match(/^T\|[^|]*\|[^|]*\|([^|\r\n]+)/m);
+        const resume = document.createElement('p');
+        resume.textContent = [$('destinataire').textContent, titre && titre[1]].filter(Boolean).join(' · ');
+        bloc.prepend(resume);
+        const sq = U.direct && window.parent.SQ;
+        if (sq && sq.partageProfil && U.appli && !adulte) {
+          const partage = document.createElement('div');
+          const premier = !dejaCree;
+          dejaCree = true;
+          partage.innerHTML = (premier ? '<p><b>Le quiz est prêt ! Il ne reste plus qu’à envoyer son lien à ton enfant.</b></p>' : '<p><b>Le nouveau quiz est disponible dans son espace de révision.</b></p>') +
+            '<p>Un seul lien, tous ses quiz. Si ton enfant a déjà son lien, inutile de le renvoyer. Les nouveaux quiz apparaissent dès qu’il rouvre son espace en ligne sur téléphone, tablette ou ordinateur.</p>';
+          sq.partageProfil(partage, U.appli, false);
+          bloc.querySelector('a.brille').parentNode.before(partage);
+        }
+        if (sq && adulte && U.appli && sq.partageProfil) {
+          const lien = document.createElement('div');
+          sq.partageProfil(lien, U.appli, true);
+          bloc.appendChild(lien);
+        }
+        const encore = document.createElement('button');
+        encore.type = 'button'; encore.className = 'btn'; encore.textContent = 'Créer un autre quiz';
+        encore.onclick = () => allerEtape('guide');
+        bloc.appendChild(encore);
+        if (sq) bloc.insertAdjacentHTML('beforeend', '<p><a href="tableau-de-bord.html">Revenir à l’espace parent</a></p>');
         montrerJouer(res);
         fini(r);
       })
@@ -902,7 +975,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
   function montrerJouer(res) {
     const a = document.activeElement; if (a && /^(TEXTAREA|INPUT)$/.test(a.tagName)) a.blur();
     setTimeout(() => {
-      const b = res.querySelector('a.brille'); if (!b) return;
+      const b = res.querySelector('button.principal') || res.querySelector('a.brille'); if (!b) return;
       try { b.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } catch (e) { b.scrollIntoView(); }
       try { b.focus({ preventScroll: true }); } catch (e) {}
     }, 450);
@@ -1412,9 +1485,11 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     const cible = Number($('nb').value);
     creation = true; choixPhotos(false);
     const p = suivre(res, 0, b);
-    p.etape(0, 'Gemini lit les photos (de 20 secondes à 1 minute).');
+    p.etape(0, 'Envoi de la leçon à Gemini…');
     try {
+      p.etape(1, 'En attente de la réponse de Gemini…');
       let texte = await appelGemini(lot, MODELES, CONSIGNES_ILLUSTREES, demandeIA());
+      p.etape(2, 'Vérification des questions…');
       // 2. contre-vérification à l'aveugle et relecture ciblée par Flash-Lite (sans photos ni consignes) ; en cas d'échec, le premier quiz reste
       try { texte = await relire(texte, n => p.etape(2, 'Gemini revoit ' + n + (n > 1 ? ' questions douteuses' : ' question douteuse') + '…')); } catch (e) {}
       const r = await creer(texte, res, null, cible);

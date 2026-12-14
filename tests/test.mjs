@@ -616,6 +616,9 @@ try {
   await page.evaluate(() => localStorage.removeItem('uq.maj'));
   ok(await page.locator('.niv-barre span').count() >= 2 && /Notions encore fragiles/.test(await page.locator('body').innerText()), 'tableau de bord : maîtrise des notions et notions fragiles');
 
+  // Variante sans partage de fichiers, même si Chrome Windows le propose.
+  // La variante avec partage est testée dans le contexte séparé c2.
+  await page.addInitScript(() => Object.defineProperty(navigator, 'canShare', { configurable: true, value: undefined }));
   // ajout d'un quiz depuis le site : réponse d'IA collée (JSON dans un bloc de code, avec du texte autour)
   await page.goto(BASE + '/exec');
   await page.locator('a', { hasText: 'Créer un quiz' }).click();

@@ -87,12 +87,31 @@
   // site de la famille : ?s=… (gardé sur l'appareil si l'adresse le perd) ; essais sur l'ordinateur : ?exec=<adresse locale>
   var id = p.get('s'), BASE = '';
   var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  // Un lien explicite reste toujours dans le parcours enfant.
+  var iconeEnfant = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  if (!iconeEnfant && !location.search && !location.hash && window === window.top) {
+    try {
+      var actif = JSON.parse(localStorage.getItem('sq-parent-actif') || 'null');
+      var dernier = actif ? actif[0] : localStorage.getItem('sq-site');
+      if (MOTIF.test(dernier) && localStorage.getItem('sq-cle:' + dernier)) {
+        var profil = actif && /^[a-z0-9]{1,12}$/.test(actif[1] || '') ? '&e=' + actif[1] : '';
+        location.replace('/parent/?s=' + dernier + profil);
+        return;
+      }
+      location.replace('/connexion/'); return;
+    } catch (e) {}
+  }
+  if (p.has('s') && !MOTIF.test(id) && !local) {
+    arreter('Ce lien est incomplet. Demande à ton parent de te renvoyer ton lien personnel.');
+    return;
+  }
   if (local && p.get('exec')) { BASE = p.get('exec'); id = id || 'local'; }
   else {
     try {
       if (id && MOTIF.test(id)) localStorage.setItem('sq-site', id);
       else id = localStorage.getItem('sq-site');
     } catch (e) {}
+    if (!id && !location.search && !location.hash) { location.replace('/connexion/'); return; }
     if (!id || !MOTIF.test(id)) { arreter('Ouvre le lien SoccaQuiz reçu par mail.'); return; }
     BASE = RELAIS + '/f/' + id;
   }
