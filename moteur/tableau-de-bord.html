@@ -1315,6 +1315,10 @@ setTimeout(() => {
   };
   const brancher = () => {
   const bt = document.getElementById("ajouter-enfant");
+  const niveau = document.getElementById("nouvel-classe");
+  if (bt && niveau) niveau.addEventListener("change", () => {
+    bt.innerHTML = I("plus") + (niveau.value === "adulte" ? " Ajouter un profil adulte" : " Ajouter un enfant");
+  });
   if (bt) bt.addEventListener("click", () => {
     const champ = document.getElementById("nouvel-enfant"), msg = document.getElementById("enfant-msg");
     if (!champ.value.trim()) { champ.focus(); return; }
@@ -1331,7 +1335,8 @@ setTimeout(() => {
       }
       dessiner();
       if (typeof afficherQuiz === "function") try { afficherQuiz(); } catch (e) {}      // « Partager » apparaît dans l'onglet Quiz
-      document.getElementById("enfant-msg").innerHTML = `<p class="ok" style="margin:8px 0 0">✅ C'est fait : ${esc(res.prenom)} a sa place dans SoccaQuiz et dans le menu des enfants en haut de page.</p><p style="margin:6px 0 0"><a class="btn principal" href="${esc(res.parent)}" target="_top">Ouvrir l'espace parent de ${esc(res.prenom)}</a></p><p class="small" style="margin:6px 0 0">${res.classe ? "" : "Choisis sa classe dans ses Réglages, puis "}envoie-lui son lien.</p>`;
+      const suite = res.classe === "adulte" ? "Ouvre ce profil pour créer tes quiz." : (res.classe ? "" : "Choisis sa classe dans ses Réglages, puis ") + "envoie-lui son lien.";
+      document.getElementById("enfant-msg").innerHTML = `<p class="ok" style="margin:8px 0 0">✅ C'est fait : ${esc(res.prenom)} apparaît dans le sélecteur de profils en haut de page.</p><p style="margin:6px 0 0"><a class="btn principal" href="${esc(res.parent)}" target="_top">Ouvrir l'espace parent de ${esc(res.prenom)}</a></p><p class="small" style="margin:6px 0 0">${suite}</p>`;
     }).withFailureHandler(e => { bt.disabled = false; msg.innerHTML = `<p class="ko" style="margin:8px 0 0">${esc(e && e.message || e)}</p>`; })
       .apiAjouterEnfant({ prenom: champ.value, classe: (document.getElementById("nouvel-classe") || {}).value || "" });
   });

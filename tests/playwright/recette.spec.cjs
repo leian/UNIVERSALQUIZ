@@ -337,6 +337,8 @@ test('SQ-PRO-001 · créer, basculer et renommer sans mélanger les quiz', async
   const reglages = parent.getByRole('tab', { name: /Réglages/ });
   await reglages.click();
   await parent.getByPlaceholder('Prénom', { exact: true }).fill('Robin');
+  await parent.locator('#nouvel-classe').selectOption('adulte');
+  await expect(parent.getByRole('button', { name: 'Ajouter un profil adulte' })).toBeVisible();
   await parent.locator('#nouvel-classe').selectOption('CE2');
   await parent.getByRole('button', { name: 'Ajouter un enfant' }).click();
   await parent.getByRole('link', { name: /Ouvrir l'espace parent de Robin/ }).click();
