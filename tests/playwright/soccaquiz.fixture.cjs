@@ -85,6 +85,11 @@ const test = base.extend({
           }
         }
         if (url.origin === 'https://leian.github.io' && request.method() === 'GET') {
+          const visuel = url.pathname.match(/^\/UNIVERSALQUIZ\/(icone-96\.png|themes\/(?:saisons\/)?[\w-]+\/[\w-]+\.webp|polices\/[\w.-]+\.woff2)$/);
+          if (visuel && process.env.SQ_UX) {
+            const path = join(repo, 'docs', visuel[1]);
+            if (require('node:fs').existsSync(path)) return route.fulfill({ path, headers: { 'Access-Control-Allow-Origin': '*' } });
+          }
           const ressource = url.pathname.match(/^\/UNIVERSALQUIZ\/(illustrations|bibliotheque)\/([a-z0-9-]+\.(?:json|svg|webp|txt))$/);
           if (ressource) {
             return route.fulfill({
@@ -130,12 +135,25 @@ const test = base.extend({
           0
         `),
         parties: () => evalServeur('LIGNES_ = null; lireLignes_().length'),
+        sansProfil: () => evalServeur(`
+          CONFIG.espace = "enfant";
+          CONFIG.prenom = "";
+          PREMIER_CFG_ = null;
+          ecrireEnfants_([{ id: "a", prenom: "" }]);
+          choisirEnfant_("");
+          0
+        `),
         perdreProchaineConfirmation: () => { perdreReponseEnregistrement = true; },
       });
     } finally {
-      google.kill();
-      await closed;
-      await rm(drive, { recursive: true, force: true });
+      // Laisser finir les requêtes en vol avant de fermer le serveur local.
+      try {
+        await context.unrouteAll({ behavior: 'wait' });
+      } finally {
+        google.kill();
+        await closed;
+        await rm(drive, { recursive: true, force: true });
+      }
     }
   },
 });

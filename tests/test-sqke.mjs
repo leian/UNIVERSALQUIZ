@@ -54,7 +54,12 @@ ok(/balise HTML/.test(a(essai(l => { l.c[0].fait = 'Un angle <img src=x onerror=
 ok(/champ inconnu « prenom_eleve »/.test(a(essai(l => { l.c[0].prenom_eleve = 'X'; }))), 'champ non prévu refusé (aucune donnée en plus)');
 const photo = essai(l => { writeFileSync(join(l.d, 'lecon.jpg'), 'x'); mkdirSync(join(l.d, 'images')); });
 ok(/lecon\.jpg : fichier non prévu/.test(a(photo)) && /images\/ : dossier non pris en charge/.test(a(photo)), 'Q030 / Q024 : photo ou dossier d\'images refusés en v1');
-const lien = essai(l => { symlinkSync('/etc/passwd', join(l.d, 'lien')); });
+// Sous Windows, une jonction de répertoire permet de tester le même rejet
+// par lstat().isSymbolicLink() sans privilège de création de liens de fichiers.
+const lien = essai(l => {
+  if (process.platform === 'win32') symlinkSync(EX, join(l.d, 'lien'), 'junction');
+  else symlinkSync('/etc/passwd', join(l.d, 'lien'));
+});
 ok(/lien interdit/.test(a(lien)), 'lien symbolique refusé');
 ok(/licence NC, ND ou SA/.test(a(essai(l => { l.s.push(Object.assign({}, SRC, { usage: 'redistributed', licence: 'CC-BY-4.0', licence_url: 'https://creativecommons.org/licenses/by-sa/4.0/', attribution: 'x' })); l.c[0].source_ids = ['eduscol-angles']; }))),
   'licence SA refusée');

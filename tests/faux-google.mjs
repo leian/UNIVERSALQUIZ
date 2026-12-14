@@ -1,6 +1,6 @@
 // Simulation minimale des services Google Apps Script pour tester Code.gs en local.
 import { readFileSync, writeFileSync, readdirSync, statSync, mkdirSync, existsSync, renameSync, rmSync } from 'node:fs';
-import { join } from 'node:path';
+import { basename, dirname, join } from 'node:path';
 import vm from 'node:vm';
 import { createHash } from 'node:crypto';
 import http from 'node:http';
@@ -38,12 +38,12 @@ const dossiers = (racine = DRIVE) => {
   if (existsSync(racine)) marche(racine);
   return l;
 };
-const metaDossier = c => ({ id: 'd:' + c, name: c.split('/').pop(), mimeType: 'application/vnd.google-apps.folder', trashed: false,
+const metaDossier = c => ({ id: 'd:' + c, name: basename(c), mimeType: 'application/vnd.google-apps.folder', trashed: false,
   createdTime: new Date(statSync(c).birthtimeMs || statSync(c).mtimeMs).toISOString(), modifiedTime: new Date(statSync(c).mtimeMs).toISOString(),
-  parents: [c.split('/').slice(0, -1).join('/') === DRIVE ? 'root' : 'd:' + c.split('/').slice(0, -1).join('/')] });
-const metaFichier = c => ({ id: 'f:' + c, name: c.split('/').pop(), mimeType: 'text/html', trashed: corbeille.has('f:' + c),
+  parents: [dirname(c) === DRIVE ? 'root' : 'd:' + dirname(c)] });
+const metaFichier = c => ({ id: 'f:' + c, name: basename(c), mimeType: 'text/html', trashed: corbeille.has('f:' + c),
   createdTime: new Date(statSync(c).birthtimeMs || statSync(c).mtimeMs).toISOString(), modifiedTime: new Date(statSync(c).mtimeMs).toISOString(),
-  parents: [c.split('/').slice(0, -1).join('/') === DRIVE ? 'root' : 'd:' + c.split('/').slice(0, -1).join('/')] });
+  parents: [dirname(c) === DRIVE ? 'root' : 'd:' + dirname(c)] });
 const metaTableur = id => ({ id, name: sheets[id].name, mimeType: 'application/vnd.google-apps.spreadsheet', trashed: corbeille.has(id),
   createdTime: sheets[id].cree, modifiedTime: sheets[id].cree, parents: [sheets[id].dossier === DRIVE ? 'root' : 'd:' + sheets[id].dossier] });
 const meta = id => {
@@ -95,8 +95,8 @@ const Drive = {
           // dossier à la corbeille : ses tableaux le suivent
           Object.values(sheets).forEach(s => { if (s.dossier === c || s.dossier.startsWith(c + '/')) s.corbeille = true; });
           Object.keys(sheets).forEach(k => { if (sheets[k].corbeille) corbeille.add(k); });
-          renameSync(c, join(DRIVE, '..', 'corbeille', c.split('/').pop() + '-' + Date.now()));
-        } else renameSync(c, join(DRIVE, '..', 'corbeille', c.split('/').pop()));
+          renameSync(c, join(DRIVE, '..', 'corbeille', basename(c) + '-' + Date.now()));
+        } else renameSync(c, join(DRIVE, '..', 'corbeille', basename(c)));
       }
       return m;
     }

@@ -212,6 +212,12 @@ dialog.boite.large{max-width:720px}
   .onglet-plus:active{transform:scale(.94)}
   .onglet-plus:focus-visible{outline:3px solid var(--dore);outline-offset:2px}
 }
+ .premier-profil .panneau,.premier-profil #onglets,.premier-profil #famille,.premier-profil #lien-enfant,.premier-profil .creer-tete,.premier-profil .titre-page {display:none!important}
+.premier-profil #parcours {max-width:480px;margin:20px auto}
+#parcours {overflow-wrap:anywhere;margin:12px 0}
+#parcours p {margin:6px 0}
+#parcours input,#parcours select {display:block;width:100%;margin:4px 0 12px;font:inherit;font-size:1rem;padding:10px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+#parcours .btn {white-space:normal;max-width:100%}
 </style>
 </head>
 <body>
@@ -227,6 +233,29 @@ dialog.boite.large{max-width:720px}
     </div>
   </header>
   <h1 class="titre-page">Suivi de {{PRENOM}}</h1>
+  <section class="box" id="parcours" aria-label="Ton espace" hidden>
+    <p id="identite" class="small"></p>
+    <form id="bienvenue" hidden>
+      <img alt="" width="76" height="76" style="float:right;object-fit:contain" src="https://leian.github.io/UNIVERSALQUIZ/themes/explorateurs/accueil.webp">
+      <h2>Bienvenue dans SoccaQuiz !</h2>
+      <p>Ton compte est prêt. Crée un profil pour regrouper les quiz et les progrès de ton enfant ou les tiens.</p>
+      <label for="premier-nom">Prénom</label>
+      <input id="premier-nom" maxlength="30" required autocomplete="off">
+      <label for="premier-niveau">Classe ou niveau</label>
+      <select id="premier-niveau" required><option value="">Choisir…</option></select>
+      <button class="btn principal">Créer mon premier profil</button>
+      <p id="etat-profil" role="status"></p>
+      <button type="button" class="btn" id="voir-compte">Accéder à mon compte</button>
+    </form>
+    <div id="suite-profil" hidden>
+      <p id="etapes-profil"></p>
+      <a class="btn principal" href="ajouter.html">Créer mon premier quiz</a>
+    </div>
+    <details id="partage-profil" hidden>
+      <summary style="cursor:pointer;padding:12px 0">Partager l’espace de révision</summary>
+      <p>Un seul lien, tous ses quiz. Les nouveaux quiz apparaissent à la prochaine ouverture en ligne.</p>
+    </details>
+  </section>
   <div id="maj" class="msg maj" hidden></div>
   <nav class="onglets" id="onglets" role="tablist">
     <button type="button" class="onglet on" data-o="resultats" role="tab" id="o-resultats" aria-controls="p-resultats" aria-selected="true"><i data-ic="chart"></i> Résultats</button>
@@ -802,6 +831,49 @@ const peutSupprimer = !!(window.google && google.script && google.script.run);
   const $ = id => document.getElementById(id), changer = $("compte-parent-changer"), quitter = $("compte-parent-quitter"), statut = $("compte-parent-statut");
   $("compte-parent-identite").textContent = U.compteParent.emailFamille ? "Compte Google de la famille : " + U.compteParent.emailFamille : "Appareil parent autorisé par invitation (sans connexion Google personnelle).";
   $("box-compte-parent").hidden = false;
+  $("parcours").hidden = false;
+  $("identite").textContent = $("compte-parent-identite").textContent;
+  const famille = U.famille || [], courant = famille.find(x => x.ici);
+  const premier = !(window.QUIZ || []).some(q => q.fichier && q.fichier !== "quiz_exemple_capitales.html");
+  if (U.proprio && courant && !courant.prenom && famille.length === 1 && premier) {
+    const form = $("bienvenue"), niveau = $("premier-niveau"), info = $("etat-profil");
+    form.hidden = false;
+    document.body.classList.add("premier-profil");
+    $("voir-compte").onclick = () => {
+      document.body.classList.remove("premier-profil");
+      ouvrirOnglet("reglages");
+      $("compte-parent-changer").focus();
+    };
+    for (const c of U.classes || []) niveau.add(new Option(c, c));
+    niveau.add(new Option("Pour moi (adulte)", "adulte"));
+    niveau.value = U.classe || "";
+    form.onsubmit = async ev => {
+      ev.preventDefault();
+      const prenom = $("premier-nom").value.trim();
+      if (!prenom) { info.textContent = "Écris un prénom."; $("premier-nom").focus(); return; }
+      const bouton = form.querySelector(".principal");
+      bouton.disabled = true;
+      info.textContent = "Enregistrement du profil…";
+      try {
+        const classe = await sq.appel("apiClasse", { classe: niveau.value });
+        if (!classe.ok) { info.textContent = classe.erreur || "Vérifie le niveau."; return; }
+        const profil = await sq.appel("apiRenommerEnfant", { prenom });
+        if (!profil.ok) { info.textContent = profil.erreur || "Vérifie le prénom."; return; }
+        info.textContent = "Profil créé !";
+        sq.recharger("resultats");
+      } catch (e) { info.textContent = "Vérifie ta connexion puis réessaie."; }
+      finally { bouton.disabled = false; }
+    };
+  } else {
+    const adulte = U.classe === "adulte";
+    $("suite-profil").hidden = !premier;
+    $("etapes-profil").textContent = "Compte et profil prêts. Crée ton premier quiz" +
+      (adulte ? " puis lance ta première révision." : ", envoie le lien puis retrouve les premières révisions dans Résultats.");
+    if (!adulte && U.appli && sq.partageProfil) {
+      $("partage-profil").hidden = false;
+      sq.partageProfil($("partage-profil"), U.appli, false);
+    }
+  }
   function agir(changement) {
     changer.disabled = quitter.disabled = true; statut.textContent = "Déconnexion…";
     sq.deconnexion(changement).catch(function () { statut.textContent = "Déconnexion non confirmée. Réessaie."; changer.disabled = quitter.disabled = false; });
@@ -1243,6 +1315,10 @@ setTimeout(() => {
   };
   const brancher = () => {
   const bt = document.getElementById("ajouter-enfant");
+  const niveau = document.getElementById("nouvel-classe");
+  if (bt && niveau) niveau.addEventListener("change", () => {
+    bt.innerHTML = I("plus") + (niveau.value === "adulte" ? " Ajouter un profil adulte" : " Ajouter un enfant");
+  });
   if (bt) bt.addEventListener("click", () => {
     const champ = document.getElementById("nouvel-enfant"), msg = document.getElementById("enfant-msg");
     if (!champ.value.trim()) { champ.focus(); return; }
@@ -1259,7 +1335,11 @@ setTimeout(() => {
       }
       dessiner();
       if (typeof afficherQuiz === "function") try { afficherQuiz(); } catch (e) {}      // « Partager » apparaît dans l'onglet Quiz
-      document.getElementById("enfant-msg").innerHTML = `<p class="ok" style="margin:8px 0 0">✅ C'est fait : ${esc(res.prenom)} a sa place dans SoccaQuiz et dans le menu des enfants en haut de page.</p><p style="margin:6px 0 0"><a class="btn principal" href="${esc(res.parent)}" target="_top">Ouvrir l'espace parent de ${esc(res.prenom)}</a></p><p class="small" style="margin:6px 0 0">${res.classe ? "" : "Choisis sa classe dans ses Réglages, puis "}envoie-lui son lien.</p>`;
+      const suite = res.classe === "adulte" ? "Ouvre ce profil pour créer tes quiz." : (res.classe ? "" : "Choisis sa classe dans ses Réglages, puis ") + "envoie-lui son lien.";
+      const confirmation = res.classe === "adulte"
+        ? "apparaît dans le sélecteur de profils en haut de page."
+        : "a sa place dans SoccaQuiz et dans le menu des enfants en haut de page.";
+      document.getElementById("enfant-msg").innerHTML = `<p class="ok" style="margin:8px 0 0">✅ C'est fait : ${esc(res.prenom)} ${confirmation}</p><p style="margin:6px 0 0"><a class="btn principal" href="${esc(res.parent)}" target="_top">Ouvrir l'espace parent de ${esc(res.prenom)}</a></p><p class="small" style="margin:6px 0 0">${suite}</p>`;
     }).withFailureHandler(e => { bt.disabled = false; msg.innerHTML = `<p class="ko" style="margin:8px 0 0">${esc(e && e.message || e)}</p>`; })
       .apiAjouterEnfant({ prenom: champ.value, classe: (document.getElementById("nouvel-classe") || {}).value || "" });
   });

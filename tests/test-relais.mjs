@@ -156,6 +156,9 @@ const reuse = await appel('/f/' + S, { api: 'appairer', code: ins.d.code, nom: '
 ok(!reuse.d.cle, 'appairer : le code ne sert qu\'une fois');
 const tb = await appel('/f/' + S, { api: 'parent', cle: app.d.cle, action: 'page', page: 'tableau-de-bord' });
 ok(tb.d.html && tb.d.html.length > 1000 && tb.d.prenom === 'Lana', 'espace parent : page tableau de bord — ' + (tb.d.erreur || (tb.d.html || '').length));
+ok(tb.d.reglages?.dossierUrl === 'https://drive.google.com/drive/folders/' + encodeURIComponent(ligne.dossier),
+  'lien Drive parent : dossier Google réel plutôt que dossier virtuel du profil');
+ok(!etat.d.reglages?.dossierUrl, 'le lien Drive est absent du site enfant');
 const sans = await appel('/f/' + S, { api: 'parent', cle: 'fausse', action: 'page', page: 'tableau-de-bord' });
 ok(sans.statut === 401 && !sans.d.html, 'espace parent : refusé sans clé reconnue');
 const enfants = await appel('/f/' + S, { api: 'parent', cle: app.d.cle, action: 'apiAjouterEnfant', args: [{ prenom: 'Hugo', classe: 'CP' }] });
@@ -281,10 +284,28 @@ ok(STATS.length >= 2 && STATS.every(x => x.type === 'stat' && x.evts.length === 
 {
   revoque = false;
   const a = await appel('/connexion', {code:'bon-code',prenom:'Alpha',classe:'CM1'});
-  const b = await appel('/connexion', {code:'code-b',prenom:'Beta',classe:'CP'});
+  const b = await appel('/connexion', {code:'code-b',prenom:'',classe:''});
   const ka = await appel('/f/'+a.d.s,{api:'appairer',code:a.d.code});
   const kb = await appel('/f/'+b.d.s,{api:'appairer',code:b.d.code});
   const lire = (s,cle) => appel('/f/'+s,{api:'parent',cle,action:'page',page:'tableau-de-bord'});
+  const initial = await lire(b.d.s,kb.d.cle);
+  const compte = (action, arg) => appel('/f/'+b.d.s,{api:'parent',cle:kb.d.cle,action,args:[arg]});
+  ok(b.d.nouvelle && initial.d.reglages.proprio && initial.d.reglages.famille.length === 1 &&
+    initial.d.reglages.famille[0].ici && !initial.d.reglages.famille[0].prenom, 'première connexion sans prénom, une place disponible');
+  const niveau = await compte('apiClasse',{classe:'adulte'});
+  const nom = await compte('apiRenommerEnfant',{prenom:'Beta'});
+  const lien = initial.d.reglages.appli;
+  const catalogue = () => appel('/f/'+b.d.s+'?api=etat');
+  const avant = (await catalogue()).d.quiz.length;
+  for (const titre of ['Première série','Deuxième série']) {
+    const texte = texteSch.replace(/^T\|[^|]+/, 'T|' + titre);
+    const ajout = await compte('apiAjouterQuiz',texte);
+    ok(ajout.d.r.ok, 'création pour le même profil · ' + titre);
+  }
+  const apres = await catalogue();
+  ok(niveau.d.r.ok && nom.d.r.ok && apres.d.reglages.classe === 'adulte' && apres.d.quiz.length === avant + 2 &&
+    lien === 'https://app.soccaquiz.fr/?s=' + b.d.s && (await lire(b.d.s,kb.d.cle)).d.reglages.appli === lien,
+    'profil adulte complété et deux quiz disponibles via le lien initial');
   const pa = await lire(a.d.s,ka.d.cle), pb = await lire(b.d.s,kb.d.cle);
   ok(a.d.s !== b.d.s && pa.d.prenom === 'Alpha' && pb.d.prenom === 'Beta' && pa.d.reglages?.compteParent?.emailFamille === COMPTE && pb.d.reglages?.compteParent?.emailFamille === COMPTE_B, 'deux comptes : familles et identités distinctes');
   const ab = await lire(a.d.s,kb.d.cle), ba = await lire(b.d.s,ka.d.cle);

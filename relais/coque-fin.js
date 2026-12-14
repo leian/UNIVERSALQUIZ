@@ -346,6 +346,11 @@ async function demande_(env, id, parametres, corps, url) {
       ? doGet({ parameter: parametres })
       : doPost({ parameter: parametres, postData: { contents: corps, type: 'text/plain' } }));
     let objet; try { objet = JSON.parse(ctx.sortie); } catch (e) { objet = { v: API_V, erreur: 'Réponse illisible.' }; }
+    if (objet?.reglages?.compteParent && objet.reglages.dossierUrl) {
+      // Les sous-dossiers de profil sont virtuels. Les fichiers JSON sont
+      // enregistrés dans le dossier Google Drive de la famille.
+      objet.reglages.dossierUrl = 'https://drive.google.com/drive/folders/' + encodeURIComponent(fam.dossier);
+    }
     const statut = objet && objet.__status ? objet.__status : 200;
     if (!ctx.sale.size && !ctx.propsSales && !ctx.revoquer) {
       actualiserCacheMemoire_(id, mem, fam.rev, ctx.cache);
