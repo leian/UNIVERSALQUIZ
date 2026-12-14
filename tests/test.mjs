@@ -24,6 +24,7 @@ try { playwright = require('playwright'); } catch (e) {
 }
 
 // T01 : correction numérique N, sans navigateur.
+if (spawnSync(process.execPath, ['--test', join(ICI, 'gemini-delai.test.mjs')], { stdio: 'inherit' }).status !== 0) process.exit(1);
 if (spawnSync(process.execPath, ['--test', join(ICI, 'nombres-stricts.test.mjs')], { stdio: 'inherit' }).status !== 0) process.exit(1);
 
 // T02 : isolation des profils.
