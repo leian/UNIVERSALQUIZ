@@ -4,6 +4,26 @@
 
 Complète `CLAUDE.md` (architecture et conventions détaillées). Ici : l'état, les décisions, ce qui reste à faire. Mettre à jour de façon ciblée, pas d'historique exhaustif.
 
+## Passation ChatGPT → Codex / Work — 14 déc. 2026
+
+Audit documentaire GitHub, référence main observée `7ef561cfec5f55ce5aab684dc5f95f6f481eb42e` (#149). Workflow push « Publier le relais (Cloudflare) » terminé avec succès (run 49182452349) ; ne prouve pas la recette authentifiée ni la mise à jour des coquilles/pages publiées séparément. Aucun test applicatif rejoué pendant cet audit.
+
+| Moteur | État vérifié / documenté | Suite proposée |
+|---|---|---|
+| SQLQ | #144 fusionnée : lot 014, 167 règles actives annoncées, observation uniquement ; 104 faits SQKE reconnus sur 363 ; 3 conseils sur 536 questions réelles selon la recette. | Codex : rejouer la suite, préparer lot 015 selon contrat, mesurer faux positifs et abstentions. |
+| SQKE | Index main : 15 lots validés, 363 faits maths ; lot 016 candidat, 12 produits décimaux, non publié. | Codex : vérifier sources, tests, doublons et impact empreintes SQLQ/SQGE ; soumettre publication des 375 faits à Yan. |
+| SQGE | #143 fusionnée : v0.9 confirmée dans src/sqge.js ; 10 modèles, 44 couples modèle/classe documentés. #148 masque la carte Maths sans IA ; séries existantes conservées. | Pas de réactivation ni lot 010 sans décision. Codex : tests de non-régression et diagnostic des limites pédagogiques uniquement. |
+| SQCE | #124 fusionnée : N, six motifs, booléen conservé ; #147 ouverte : étude S, 28 décisions, 4 signaux, 6 contrôles. | Codex : tracer variantes explicites/déduites, corpus par matière ; soumettre politique de notation avant changement. |
+| SQPE | #125 fusionnée : prototype ; #132 interconnexion limitée aux nouvelles séries SQGE numériques, option parent par défaut désactivée, sans score. | Codex : vérifier interconnexion et préparer extension QCM en étude seulement, sans stockage ni activation non validés. |
+
+PR ouvertes observées : #147 (audit SQCE-002) et #151 (parcours UX, branche codex/parcours-soccaquiz). #151 annonce 86/86 Playwright, 64/64 relais, Node vert ; Google, Drive, Gemini et partage simulés. #146 fusionnée : catalogue v27, 438 supports dont 386 accessibles par classe du collège (chiffres du rapport PR). #150 gouvernance et #149 réglages parent fusionnées.
+
+**Priorité Work** : recette #151 sur environnement de test autorisé, Google (session existante, plusieurs comptes, aucun compte, première visite), un seul enfant = sauter le choix, plusieurs enfants = choisir, Gemini avec vraie photo non sensible, IA externe, import, partage et reprise sur deux appareils, résultats, déconnexion, affichage SQLQ, schémas sur mobile. Vérifier version réellement servie et coquille parent ; ne pas fusionner, déployer ou exposer de données personnelles. Rapporter scénario, attendu, observé, preuve anonymisée, gravité et blocage. Ne pas considérer les tests simulés comme recette réelle.
+
+**Priorité Codex** : relire AGENTS.md, CLAUDE.md, contrats et main actualisée ; rejouer construction, Node, relais, SQLQ/SQKE/SQGE/SQCE/SQPE et Playwright selon les scripts existants. Isoler les changements de #151 et de #147 ; traiter SQCE en premier (poisson/poison, électron/élection, articles évalués) sans modifier le score avant accord. Ensuite SQKE-016, SQLQ-015, puis étude SQPE QCM. PR distinctes, aucune fusion automatique. SQGE gel fonctionnel. Respecter les licences et contrats déterministes ; aucune dépendance IA/réseau ajoutée.
+
+Le suivi historique ci-dessous contient des indications devenues obsolètes (notamment lots 014/009 en attente) : cette passation et les PR fusionnées prévalent pour l'état au 14 décembre. Les chiffres de tests cités proviennent des PR, pas d'un nouveau rejeu.
+
 ## État au 13 déc. 2026
 
 ### Fiabilité des quiz créés par IA (PR #2, #4, #5, fusionnées)
