@@ -1225,17 +1225,23 @@ V|La lave est de la roche fondue.|V|…</pre></div>
   $('g-camera').addEventListener('change', ajouterPhotos);
   $('g-vider').addEventListener('click', e => { e.preventDefault(); if (creation) return; photos = []; $('g-vignettes').innerHTML = ''; $('g-creer').disabled = true; $('g-resultat').innerHTML = ''; choixPhotos(true); });
 
-  // appel à Google avec une limite de temps (90 s pour Gemini) : sans réponse, on abandonne et on le dit
+  const BUDGET_GEMINI = 90000;
+  const DELAI_MODELE_GEMINI = 45000;
   const TROP_LONG = 'Gemini met trop de temps à répondre. Réessaie, ou utilise une autre IA ci-dessous.';
   async function appelJson(url, opts, delai) {
-    const ctrl = window.AbortController ? new AbortController() : null;
-    const minuteur = ctrl ? setTimeout(() => ctrl.abort(), delai) : 0;
+    const ctrl = new AbortController();
+    const minuteur = setTimeout(() => ctrl.abort(), delai);
     try {
-      const r = await fetch(url, ctrl ? Object.assign({}, opts, { signal: ctrl.signal }) : opts);
+      const r = await fetch(url, Object.assign({}, opts, { signal: ctrl.signal }));
       let d = null; try { d = await r.json(); } catch (e) { if (e && e.name === 'AbortError') throw e; }
       return { ok: r.ok, status: r.status, d: d };
     } catch (e) {
-      throw new Error(e && e.name === 'AbortError' ? TROP_LONG : RESEAU);
+      if (e && e.name === 'AbortError') {
+        const erreur = new Error(TROP_LONG);
+        erreur.name = 'GeminiTimeout';
+        throw erreur;
+      }
+      throw new Error(RESEAU);
     } finally { clearTimeout(minuteur); }
   }
   function messageErreur(r) {
@@ -1248,15 +1254,23 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     return 'Gemini a répondu une erreur (code ' + r.status + '). Réessaie dans un instant, ou utilise une autre IA ci-dessous.';
   }
   // un appel à Gemini : consignes en instruction système, demande + photos (copie figée du lot) dans le message
-  async function appelGemini(lot, modeles, systeme, texte) {
+  async function appelGemini(lot, modeles, systeme, texte, echeance = Date.now() + BUDGET_GEMINI) {
     const corps = JSON.stringify({
       system_instruction: { parts: [{ text: systeme }] },
       contents: [{ role: 'user', parts: [{ text: texte }].concat(lot.map(p => ({ inline_data: { mime_type: 'image/jpeg', data: p.split(',')[1] } }))) }]
     });
     let derniere = '';
     for (const m of modeles) {
-      // délai dépassé ou réseau coupé : appelJson lève une erreur claire, on ne tente pas l'autre modèle
-      const r = await appelJson(API_GEMINI + m + ':generateContent', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': cle }, body: corps }, 90000);
+      const restant = echeance - Date.now();
+      if (restant <= 0) break;
+      let r;
+      try {
+        r = await appelJson(API_GEMINI + m + ':generateContent', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': cle }, body: corps }, Math.min(restant, DELAI_MODELE_GEMINI));
+      } catch (e) {
+        if (e.name !== 'GeminiTimeout') throw e;
+        derniere = TROP_LONG;
+        continue;
+      }
       if (r.ok) {
         const d = r.d || {};
         const c = d.candidates && d.candidates[0];
@@ -1268,7 +1282,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
       derniere = messageErreur(r);
       if (r.status !== 404 && r.status !== 429 && r.status < 500) break;   // 404 : modèle retiré, 429 : quota du modèle atteint, 5xx : surchargé → on essaie le suivant
     }
-    throw new Error(derniere || 'Gemini ne répond pas. Réessaie dans un instant.');
+    throw new Error(derniere || TROP_LONG);
   }
 
   const nbQuestions = t => (String(t).match(/^\s*[QVSGOACXNPKLZEDR]\s*\|/gim) || []).length;
@@ -1433,21 +1447,21 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     }).filter(Boolean);
   }
   window.__aveugle = { questions: questionsAveugles, ecarts: ecartsAveugles };   // pour les tests
-  async function verifierAveugle(quiz) {
+  async function verifierAveugle(quiz, echeance) {
     const { titre, qs } = questionsAveugles(quiz);
     if (!qs.length) return [];
     try {
-      const r = await appelGemini([], MODELES.slice().reverse(), AVEUGLE, (titre ? 'Thème : ' + titre + '\n\n' : '') + qs.map(q => q.texte).join('\n'));
+      const r = await appelGemini([], MODELES.slice().reverse(), AVEUGLE, (titre ? 'Thème : ' + titre + '\n\n' : '') + qs.map(q => q.texte).join('\n'), echeance);
       return ecartsAveugles(qs, r);
     } catch (e) { return []; }
   }
 
   // relecture seule : sert aussi aux quiz collés depuis Claude, ChatGPT, Mistral ou Grok quand la famille a une clé Gemini
-  async function relire(quiz, etape) {
+  async function relire(quiz, etape, echeance = Date.now() + BUDGET_GEMINI) {
     if (nbQuestions(quiz) < 3) return quiz;
     // les écarts de la contre-vérification passent en premier (bonne réponse peut-être fausse), puis les autres suspects
     const s = [], lignesQ = String(quiz).split(/\r?\n/);
-    (await verifierAveugle(quiz)).concat(ecartsReferentiel(quiz, REF), suspects(quiz)).forEach(x => {
+    (await verifierAveugle(quiz, echeance)).concat(ecartsReferentiel(quiz, REF), suspects(quiz)).forEach(x => {
       const deja = s.find(y => y.i === x.i);
       if (deja) deja.motifs = deja.motifs.concat(x.motifs); else s.push({ i: x.i, ligne: x.ligne || lignesQ[x.i].trim(), motifs: x.motifs.slice() });
     });
@@ -1458,7 +1472,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     try {
       const relu = await appelGemini([], MODELES.slice().reverse(), RELECTURE,
         'Quiz complet :\n' + quiz + '\n\nLignes à revoir :\n' + (s.length ? s.map(x => '[' + x.i + '] ' + x.ligne + '\n    défaut repéré : ' + x.motifs.join(' ; ')).join('\n') : '(aucune)') +
-        (manque.length ? '\n\nNotions sans question :\n' + manque.map(n => '- ' + n).join('\n') : ''));
+        (manque.length ? '\n\nNotions sans question :\n' + manque.map(n => '- ' + n).join('\n') : ''), echeance);
       const lignes = quiz.split(/\r?\n/), permises = new Set(s.map(x => x.i)), ajouts = [];
       String(relu).split(/\r?\n/).forEach(l => {
         // [+] nouvelle ligne pour une notion sans question (au plus une par notion signalée)
@@ -1488,10 +1502,11 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     p.etape(0, 'Envoi de la leçon à Gemini…');
     try {
       p.etape(1, 'En attente de la réponse de Gemini…');
-      let texte = await appelGemini(lot, MODELES, CONSIGNES_ILLUSTREES, demandeIA());
+      const echeance = Date.now() + BUDGET_GEMINI;
+      let texte = await appelGemini(lot, MODELES, CONSIGNES_ILLUSTREES, demandeIA(), echeance);
       p.etape(2, 'Vérification des questions…');
       // 2. contre-vérification à l'aveugle et relecture ciblée par Flash-Lite (sans photos ni consignes) ; en cas d'échec, le premier quiz reste
-      try { texte = await relire(texte, n => p.etape(2, 'Gemini revoit ' + n + (n > 1 ? ' questions douteuses' : ' question douteuse') + '…')); } catch (e) {}
+      try { texte = await relire(texte, n => p.etape(2, 'Gemini revoit ' + n + (n > 1 ? ' questions douteuses' : ' question douteuse') + '…'), echeance); } catch (e) {}
       const r = await creer(texte, res, null, cible);
       if (r && r.erreur) res.innerHTML += '<p class="petit">Réponse de Gemini : « ' + h(texte.slice(0, 300)) + (texte.length > 300 ? '…' : '') + ' »</p>';
       else if (r && !r.erreur) {                            // quiz créé : on vide les photos, pour ne pas créer deux fois le même quiz
