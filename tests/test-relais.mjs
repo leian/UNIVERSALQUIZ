@@ -156,6 +156,9 @@ const reuse = await appel('/f/' + S, { api: 'appairer', code: ins.d.code, nom: '
 ok(!reuse.d.cle, 'appairer : le code ne sert qu\'une fois');
 const tb = await appel('/f/' + S, { api: 'parent', cle: app.d.cle, action: 'page', page: 'tableau-de-bord' });
 ok(tb.d.html && tb.d.html.length > 1000 && tb.d.prenom === 'Lana', 'espace parent : page tableau de bord — ' + (tb.d.erreur || (tb.d.html || '').length));
+ok(tb.d.reglages?.dossierUrl === 'https://drive.google.com/drive/folders/' + encodeURIComponent(ligne.dossier),
+  'lien Drive parent : dossier Google réel plutôt que dossier virtuel du profil');
+ok(!etat.d.reglages?.dossierUrl, 'le lien Drive est absent du site enfant');
 const sans = await appel('/f/' + S, { api: 'parent', cle: 'fausse', action: 'page', page: 'tableau-de-bord' });
 ok(sans.statut === 401 && !sans.d.html, 'espace parent : refusé sans clé reconnue');
 const enfants = await appel('/f/' + S, { api: 'parent', cle: app.d.cle, action: 'apiAjouterEnfant', args: [{ prenom: 'Hugo', classe: 'CP' }] });
