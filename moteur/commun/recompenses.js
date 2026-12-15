@@ -157,7 +157,8 @@ if (document.body) installer(); else document.addEventListener('DOMContentLoaded
 /* ===== Module à intégrer : illustrations SVG, effets et trois fonctions publiques ===== */
 // prénom vide (le serveur met alors « mon enfant ») : encouragements neutres, sans « mon enfant »
 const PRENOM = (p => p && p !== 'mon enfant' ? p : '')('{{PRENOM}}'.trim());
-const PRAISE = ['Bien joué !', 'Bravo !', PRENOM ? 'Super, ' + PRENOM + ' !' : 'Super !', 'Génial !', 'Quel talent !', 'Impeccable !', 'Chapeau !', 'Tu gères !'];
+const registreRecompense = (enfant, adulte) => ((window.__UQ || {}).classe === 'adulte' || document.documentElement.getAttribute('data-theme') === 'parent') ? adulte : enfant;
+  const PRAISE = ['Bien joué !', 'Bravo !', PRENOM ? 'Super, ' + PRENOM + ' !' : 'Super !', 'Génial !', 'Quel talent !', 'Impeccable !', 'Chapeau !', registreRecompense('Tu gères !', 'Excellent travail !')];
 
 /* Les tracés sont dans un repère de 160 × 112. Chaque articulation a son propre pivot. */
 const quizArt = (() => {
@@ -736,7 +737,7 @@ const CAPY_SCENES = (() => {
       e(294,183,39,17,'#929a88')+e(266,184,16,8,'#bdb8a3')+leaves(32,184,'#658f72')),
 
     // Danse : deux appuis alternés et des notes dessinées en SVG.
-    scene('dance','Danse','Le capybara danse pour fêter ta victoire !',(fur,muzzle) =>
+    scene('dance','Danse',registreRecompense('Le capybara danse pour fêter ta victoire !', 'Le capybara danse pour fêter votre victoire !'),(fur,muzzle) =>
       backdrop('#f5dfcc','#e5bcae','#dbc2ad')+e(163,154,107,26,'#efd4ae')+
       ground(166,153,81)+leaves(32,163,'#8c9c74')+leaves(285,153,'#9ca17a')+
       joint(capy(fur,muzzle,{dance:true}),165,151,'capy-dance .88s ease-in-out','','capy')+
@@ -757,7 +758,7 @@ const CAPY_SCENES = (() => {
       leaves(35,177,'#679a81')),
 
     // Sieste : posture couchée, paupières closes, respiration au flanc.
-    scene('nap','Sieste','Le capybara fait une sieste bien méritée… comme toi après ce quiz !',(fur,muzzle) =>
+    scene('nap','Sieste',registreRecompense('Le capybara fait une sieste bien méritée… comme toi après ce quiz !', 'Le capybara fait une sieste bien méritée… comme vous après ce quiz !'),(fur,muzzle) =>
       backdrop('#d9dae6','#b6bed4','#a9b6b0',true)+
       e(165,152,108,28,'#c7c9ad')+ground(169,151,82)+
       leaves(47,166,'#819b8a')+leaves(276,159,'#819b8a')+
@@ -817,7 +818,7 @@ const CAPY_SCENES = (() => {
       leaves(42,161,'#789a73')+leaves(285,164,'#7b9b74')),
 
     // Peinture : une patte manipule le pinceau devant un petit chevalet.
-    scene('paint','Atelier peinture','Le capybara peint une petite fleur pour toi !',(fur,muzzle)=>
+    scene('paint','Atelier peinture',registreRecompense('Le capybara peint une petite fleur pour toi !', 'Le capybara peint une petite fleur pour vous !'),(fur,muzzle)=>
       backdrop('#efdfd6','#dec3b5','#c8b3a0')+
       e(158,154,116,25,'#e6c6a8')+ground(126,153,71)+
       move(capy(fur,muzzle),-38,2)+
