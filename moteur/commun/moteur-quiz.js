@@ -469,11 +469,11 @@
       const tables = type === 'multiplication' || type === 'division';
       const lo = bornes ? min : (tables ? 2 : 10), hi = bornes ? Math.min(max, 999999) : (tables ? 9 : 99);
       let a = hasard(lo, hi), b = hasard(lo, hi);
-      if (type === 'addition') q = { q: registreQuiz('Calcule : ', 'Calculez : ') + fr(a) + ' + ' + fr(b), a: a + b };
-      else if (type === 'soustraction') { if (a < b) [a, b] = [b, a]; q = { q: registreQuiz('Calcule : ', 'Calculez : ') + fr(a) + ' − ' + fr(b), a: a - b }; }
-      else if (type === 'multiplication') q = { q: registreQuiz('Calcule : ', 'Calculez : ') + fr(a) + ' × ' + fr(b), a: a * b };
-      else { if (!a) a = 1; q = { q: registreQuiz('Calcule : ', 'Calculez : ') + fr(a * b) + ' ÷ ' + fr(a), a: b }; }
-      return Object.assign(q, { type: 'nombre', tol: 0, exp: q.q.replace(/^Calculez? : /, '') + ' = ' + fr(q.a) + '.' });
+      if (type === 'addition') q = { q: 'Calcule : ' + fr(a) + ' + ' + fr(b), a: a + b };
+      else if (type === 'soustraction') { if (a < b) [a, b] = [b, a]; q = { q: 'Calcule : ' + fr(a) + ' − ' + fr(b), a: a - b }; }
+      else if (type === 'multiplication') q = { q: 'Calcule : ' + fr(a) + ' × ' + fr(b), a: a * b };
+      else { if (!a) a = 1; q = { q: 'Calcule : ' + fr(a * b) + ' ÷ ' + fr(a), a: b }; }
+      return Object.assign(q, { type: 'nombre', tol: 0, exp: q.q.replace('Calcule : ', '') + ' = ' + fr(q.a) + '.' });
     }
     if (type === 'heure') {
       const pas = [5, 15, 30, 60].indexOf(min || max) >= 0 ? (min || max) : 15;
