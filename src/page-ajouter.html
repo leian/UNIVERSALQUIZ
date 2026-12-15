@@ -157,7 +157,7 @@ body:has(#essai-quiz[open]){overflow:hidden}
   <h1>➕ Créer un quiz</h1>
   <details class="etape" id="maths-local" hidden>
     <summary>🧮 Maths sans IA · du CE1 à la 6e</summary>
-    <p>Choisis un entraînement sans photo. Les questions sont préparées sur cet appareil.</p>
+    <p>Choisissez un entraînement sans photo. Les questions sont préparées sur cet appareil.</p>
     <fieldset id="maths-options">
       <label>Niveau de la série<select id="maths-classe"></select></label>
       <label>Notion<select id="maths-notion"></select></label>
@@ -171,17 +171,17 @@ body:has(#essai-quiz[open]){overflow:hidden}
     <button class="btn" type="button" id="maths-creer" hidden>Enregistrer ce quiz</button>
     <div id="maths-resultat" aria-live="polite"></div>
   </details>
-  <p id="erreur-chargement" class="ko" hidden>Impossible de charger les profils. Reviens à l’espace parent et réessaie.</p>
+  <p id="erreur-chargement" class="ko" hidden>Impossible de charger les profils. Revenez à l’espace parent et réessayez.</p>
   <div id="progression" role="group" tabindex="-1"></div>
   <section id="guide" class="etape" hidden>
-    <h2>Pour qui crées-tu ce quiz ?</h2>
+    <h2>Pour qui créez-vous ce quiz ?</h2>
     <div id="changer-profil"></div>
     <button class="btn suite" id="confirmer">Suivant</button>
     <p role="alert" id="erreur-profil"></p>
   </section>
   <strong id="destinataire" hidden></strong>
   <section class="etape" id="lecon" hidden>
-    <h2>Ajoute les leçons</h2>
+    <h2>Ajoutez les leçons</h2>
     <p>Une photo nette par page, sans nom ni visage.</p>
       <div class="choix-photos">
         <input type="file" id="g-camera" accept="image/*" capture="environment">
@@ -193,20 +193,20 @@ body:has(#essai-quiz[open]){overflow:hidden}
     <div id="g-vignettes" class="vignettes"></div>
     <a href="#" id="g-vider" hidden>Retirer les photos</a>
     <div id="info-photos" aria-live="polite"></div>
-    <p class="petit" id="sans-source">Ajoute au moins une photo pour continuer.</p>
+    <p class="petit" id="sans-source">Ajoutez au moins une photo pour continuer.</p>
     <button id="suivant" class="btn suite" disabled>Suivant</button>
     <button id="importer-quiz" class="lien" type="button">J’ai déjà un quiz à importer</button>
     <button id="profils" class="btn leger" hidden>← Destinataire</button>
   </section>
   <div id="methodes" hidden>
   <nav id="choix-methodes" aria-label="Méthode de création">
-    <h2>Comment veux-tu créer ton quiz ?</h2>
+    <h2>Comment souhaitez-vous créer votre quiz ?</h2>
     <div class="petit" id="total-photos"></div>
     <section class="methode" id="gemini">
       <small>Recommandé</small>
       <h3>✨ Création automatique</h3>
-      <p>Gemini crée ton quiz à partir des photos. Rien à copier ni à coller.</p>
-      <p id="sans-photo">Ajoute d’abord une photo à l’étape des leçons.</p>
+      <p>Gemini crée votre quiz à partir des photos. Rien à copier ni à coller.</p>
+      <p id="sans-photo">Ajoutez d’abord une photo à l’étape des leçons.</p>
       <button id="g-configurer" class="btn suite" type="button" hidden>Configurer Gemini</button>
       <div id="g-avec-cle" class="cache">
         <button class="btn" id="g-creer" type="button" disabled>Créer mon quiz</button>
@@ -215,12 +215,12 @@ body:has(#essai-quiz[open]){overflow:hidden}
     </section>
     <section class="methode" id="partage" hidden>
       <h3>📱 Utiliser mon application IA</h3>
-      <p>Partage les photos et les consignes avec une application installée qui accepte les images.</p>
+      <p>Partagez les photos et les consignes avec une application installée qui accepte les images.</p>
       <button class="btn leger suite" id="partager" type="button">Choisir mon application</button>
     </section>
     <section class="methode" id="site-ia">
       <h3>🌐 Utiliser un site internet</h3>
-      <p>Les consignes sont préparées. Tu devras joindre les photos sur le site choisi.</p>
+      <p>Les consignes sont préparées. Vous devrez joindre les photos sur le site choisi.</p>
       <button class="btn leger suite" id="choisir-site" type="button">Choisir un site</button>
     </section>
   </nav>
@@ -230,9 +230,9 @@ body:has(#essai-quiz[open]){overflow:hidden}
     <p id="partage-info" role="status"></p>
     <ol class="ia-pas">
       <li id="ouvrir-ia">
-        <b>Enregistre les photos si nécessaire.</b>
+        <b>Enregistrez les photos si nécessaire.</b>
         <div id="fichiers-lecon"></div>
-        <p class="petit">Ouvre le site, joins tes photos avec 📎 ou +, puis envoie les consignes.</p>
+        <p class="petit">Ouvrez le site, joignez vos photos avec 📎 ou +, puis envoyez les consignes.</p>
         <div class="ias">
           <a class="btn leger ia" data-ia="https://claude.ai/new?q=" href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a>
           <a class="btn leger ia" data-ia="https://chatgpt.com/?q=" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>
@@ -240,24 +240,24 @@ body:has(#essai-quiz[open]){overflow:hidden}
           <a class="btn leger ia" data-ia="https://grok.com/?q=" href="https://grok.com/" target="_blank" rel="noopener">Grok</a>
         </div>
       </li>
-      <li><b>Copie sa réponse.</b><details><summary>Où trouver le bouton Copier ?</summary> L'IA répond par un bloc de texte : pas besoin de le lire, clique sur l'icône <span class="ico-copie" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span> en haut à droite du bloc.
+      <li><b>Copiez sa réponse.</b><details><summary>Où trouver le bouton Copier ?</summary> L'IA répond par un bloc de texte : pas besoin de le lire, cliquez sur l'icône <span class="ico-copie" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span> en haut à droite du bloc.
         <div class="bloc-ia" aria-hidden="true"><div class="bloc-tete"><span>texte</span><span class="bloc-copier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg> Copier</span></div><pre>T|Les volcans|Volcans et éruptions|sciences|🌋|🔥
 ## Les volcans|🌋
 Q|Comment s'appelle l'ouverture au sommet ?|le cratère|…
 V|La lave est de la roche fondue.|V|…</pre></div>
-        <p class="petit bloc-pret">✅ Quiz prêt ! Clique sur Copier…</p>
-        <p class="petit">Attends « ✅ Quiz prêt ! » sous le bloc : avant, l'IA écrit encore.</p></details></li>
-      <li><b>Reviens ici</b> et clique sur :<br>
+        <p class="petit bloc-pret">✅ Quiz prêt ! Cliquez sur Copier…</p>
+        <p class="petit">Attendez « ✅ Quiz prêt ! » sous le bloc : avant, l'IA écrit encore.</p></details></li>
+      <li><b>Revenez ici</b> et cliquez sur :<br>
         <button class="btn grand" id="coller-creer" type="button">📥 Coller et créer le quiz</button></li>
     </ol>
     <p class="petit" id="copie-ok" role="status"></p>
     <div id="resultat" aria-live="polite"></div>
     <details id="secours">
       <summary>Importer un quiz</summary>
-      <p class="petit">Colle la réponse de l'IA ici (appui long, puis « Coller »), puis clique sur « Créer le quiz ».</p>
-      <textarea id="reponse" rows="6" placeholder="Colle ici la réponse de l'IA…"></textarea>
+      <p class="petit">Collez la réponse de l'IA ici (appui long, puis « Coller »), puis cliquez sur « Créer le quiz ».</p>
+      <textarea id="reponse" rows="6" placeholder="Collez ici la réponse de l'IA…"></textarea>
       <button class="btn leger" id="creer" type="button">✨ Créer le quiz</button>
-      <p class="petit">L'IA te demande les consignes ? <button class="lien" id="copier" type="button">Copier les consignes</button>, puis colle-les dans l'IA.</p>
+      <p class="petit">L'IA vous demande les consignes ? <button class="lien" id="copier" type="button">Copier les consignes</button>, puis collez-les dans l'IA.</p>
     </details>
   </section>
   <div id="options-quiz">
@@ -276,34 +276,34 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     <button class="btn leger" id="precedent">← Retour aux leçons</button>
   </div>
   <div class="barre-retour" id="barre-retour" hidden>
-    <p class="ia-travaille" role="status"><span class="cr-points" aria-hidden="true"><i></i><i></i><i></i></span> <b id="ia-nom">L'IA</b> prépare ton quiz… Attends « ✅ Quiz prêt ! » sous son bloc, copie-le, puis touche :</p>
+    <p class="ia-travaille" role="status"><span class="cr-points" aria-hidden="true"><i></i><i></i><i></i></span> <b id="ia-nom">L'IA</b> prépare votre quiz… Attendez « ✅ Quiz prêt ! » sous son bloc, copiez-le, puis touchez :</p>
     <button class="btn" id="coller-retour" type="button">📥 Coller et créer le quiz</button>
     <p class="petit">L'IA n'a pas encore fini ? <a href="#" id="fermer-retour">Plus tard</a></p>
   </div>
 
   </div>
   <section class="etape" id="g-sans-cle" hidden>
-    <h2>🔑 Active la création automatique</h2>
-    <p>Tu as besoin d’une clé Gemini personnelle. Une seule configuration suffit pour tous tes profils.</p>
+    <h2>🔑 Activez la création automatique</h2>
+    <p>Vous avez besoin d’une clé Gemini personnelle. Une seule configuration suffit pour tous vos profils.</p>
     <div id="g-guide">
-      <h3>1. Crée ta clé chez Google</h3>
+      <h3>1. Créez votre clé chez Google</h3>
       <a class="btn" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">🔑 Obtenir ma clé Gemini</a>
       <details class="petit"><summary>Comment faire dans Google AI Studio ?</summary>
-        <p>Connecte-toi avec ton compte Google adulte. Garde cet onglet ouvert pour retrouver tes photos.</p>
+        <p>Connectez-vous avec votre compte Google adulte. Gardez cet onglet ouvert pour retrouver vos photos.</p>
         <ol class="pas">
-          <li>➕ Choisis <b>Create API key</b> (Créer une clé API).</li>
-          <li>📁 Si Google te le demande, donne un nom à la clé, choisis ou crée un projet, puis confirme.</li>
-          <li>📋 Touche <b>Copy</b> (Copier) à côté de la clé, puis reviens ici.</li>
+          <li>➕ Choisissez <b>Create API key</b> (Créer une clé API).</li>
+          <li>📁 Si Google vous le demande, donnez un nom à la clé, choisissez ou créez un projet, puis confirmez.</li>
+          <li>📋 Touchez <b>Copy</b> (Copier) à côté de la clé, puis revenez ici.</li>
         </ol>
       </details>
-      <h3>2. Colle ta clé</h3>
+      <h3>2. Collez votre clé</h3>
       <button class="btn leger" id="g-coller" type="button">📋 Coller ma clé</button>
-      <label for="g-cle" class="petit">Ou colle-la directement dans ce champ</label>
+      <label for="g-cle" class="petit">Ou collez-la directement dans ce champ</label>
       <input type="password" id="g-cle" autocomplete="off" spellcheck="false" placeholder="Clé Gemini">
       <div id="g-etat" role="status"></div>
-      <p class="petit">🔒 Ne partage jamais ta clé. Elle est enregistrée dans ton installation SoccaQuiz et reste inaccessible aux enfants.</p>
-      <h3>3. Lance la création</h3>
-      <p class="petit">Ta clé sera vérifiée avant enregistrement. Tes photos seront envoyées à Gemini pour créer le quiz. Selon ton pays et ton offre, Google peut les utiliser pour améliorer ses produits.</p>
+      <p class="petit">🔒 Ne partagez jamais votre clé. Elle est enregistrée dans votre installation SoccaQuiz et reste inaccessible aux enfants.</p>
+      <h3>3. Lancez la création</h3>
+      <p class="petit">Votre clé sera vérifiée avant enregistrement. Vos photos seront envoyées à Gemini pour créer le quiz. Selon votre pays et votre offre, Google peut les utiliser pour améliorer ses produits.</p>
       <button class="btn suite" id="g-enregistrer" type="button">Enregistrer et créer le quiz</button>
       <button class="lien" type="button" id="g-autre">Je préfère utiliser une autre IA</button>
       <button class="btn leger" type="button" id="g-retour">← Méthodes</button>
@@ -442,7 +442,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     $('confirmer').disabled = true;
     $('changer-profil').inert = true;
     sq.choisirDestinataire(choix.id, {photos, methode, nb:$('nb').value, texte:$('reponse').value, secours:$('secours').open}, () => {
-      $('erreur-profil').textContent = 'Profil indisponible. Réessaie ou choisis un autre profil.';
+      $('erreur-profil').textContent = 'Profil indisponible. Réessayez ou choisissez un autre profil.';
       $('changer-profil').inert = false;
       $('confirmer').disabled = false;
     });
@@ -463,9 +463,9 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     else afficher('lecon');
   };
   $('profils').onclick = () => afficher('guide');
-  const RESEAU = 'Pas de connexion Internet ? Vérifie le réseau, puis réessaie.';
+  const RESEAU = 'Pas de connexion Internet ? Vérifiez le réseau, puis réessayez.';
   // message d'échec de google.script.run (souvent en anglais) : une phrase simple, le détail entre parenthèses
-  const echecGoogle = e => { const m = String((e && e.message) || e || ''); return /network|HTTP 0|connection|failed to fetch|timed? ?out/i.test(m) ? RESEAU : 'Le site n\'a pas répondu. Recharge la page, puis réessaie.' + (m ? ' (' + m.slice(0, 120) + ')' : ''); };
+  const echecGoogle = e => { const m = String((e && e.message) || e || ''); return /network|HTTP 0|connection|failed to fetch|timed? ?out/i.test(m) ? RESEAU : 'Le site n\'a pas répondu. Rechargez la page, puis réessayez.' + (m ? ' (' + m.slice(0, 120) + ')' : ''); };
 
   // Génération explicite uniquement. Le brouillon reste en mémoire jusqu'à confirmation.
   // Carte « Maths sans IA » retirée de l'interface (Yan, 13 déc. 2026) : système gardé tel quel, carte cachée.
@@ -567,13 +567,14 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     const classe = $('classe').value.trim() || (U.classe === 'adulte' ? 'adulte' : '');
     const pour = /^adultes?$/i.test(classe) ? ' pour un adulte' : classe ? ' pour un élève de ' + classe : '';
     const nb = $('nb').value;
-    if (image) return `Crée un quiz (${nb} questions max${classe ? ', ' + classe : ''}) avec les photos.`;
-    return `Crée un quiz de révision de ${nb} questions${pour} à partir des photos jointes.`;
+    const registre = /^adultes?$/i.test(classe) ? 'Vouvoie l’apprenant adulte.' : classe ? 'Tutoie l’apprenant enfant ou adolescent.' : 'Utilise des consignes neutres pour l’apprenant non identifié.';
+    if (image) return `Crée un quiz (${nb} questions max${classe ? ', ' + classe : ''}) avec les photos. ${registre}`;
+    return `Crée un quiz de révision de ${nb} questions${pour} à partir des photos jointes. ${registre}`;
   };
   const messageCourt = () => demandeIA() + '\nSuis :\n' + URL_CONSIGNES_ILLUSTREES +
-    '\nLien inaccessible ? Réponds « 📋 Colle-moi les consignes. »';
+    '\nLien inaccessible ? Réponds « 📋 Collez les consignes. »';
   const messageImage = () => demandeIA(true) +
-    '\nSuis les consignes :\n' + URL_CONSIGNES_ILLUSTREES + '\nLien inaccessible ? Demande les consignes.';
+    '\nSuis les consignes :\n' + URL_CONSIGNES_ILLUSTREES + '\nLien inaccessible ? Demande les consignes au vouvoiement.';
   const messageComplet = () => demandeIA() + '\n\n' + CONSIGNES_ILLUSTREES;
   window.__consignes = { messageCourt, messageComplet };     // pour les tests
 
@@ -605,12 +606,12 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     t.remove(); return ok;
   }
   $('copier').addEventListener('click', async () => {
-    $('copie-ok').textContent = (await copier(messageComplet())) ? '✅ Consignes copiées : colle-les dans l\'IA.' : 'Copie impossible sur cet appareil.';
+    $('copie-ok').textContent = (await copier(messageComplet())) ? '✅ Consignes copiées : collez-les dans l\'IA.' : 'Copie impossible sur cet appareil.';
   });
   // si l'appli de l'IA ignore le message pré-écrit, il est aussi dans le presse-papiers
   liensIA.forEach(a => a.addEventListener('click', () => {
     majLiens();
-    copier(messageCourt()).then(ok => { if (ok) $('copie-ok').textContent = '✅ Message copié aussi : si la case de l\'IA est vide, colle-le.'; });
+    copier(messageCourt()).then(ok => { if (ok) $('copie-ok').textContent = '✅ Message copié aussi : si la case de l\'IA est vide, collez-le.'; });
   }));
 
   /* ---------- création du quiz à partir d'un texte (réponse d'une IA) ---------- */
@@ -890,7 +891,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     const info = document.createElement('p');
     info.setAttribute('role', 'status');
     async function copieLien() {
-      info.textContent = await copier(U.appli) ? 'Lien copié.' : 'Copie ce lien : ' + U.appli;
+      info.textContent = await copier(U.appli) ? 'Lien copié.' : 'Copiez ce lien : ' + U.appli;
     }
     if (!adulte) {
       const envoyer = document.createElement('button');
@@ -900,7 +901,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
         if (!navigator.share) return copieLien();
         try {
           await navigator.share({ title: 'Tes révisions SoccaQuiz', url: U.appli });
-          info.textContent = 'Vérifie dans ta messagerie que le lien est bien parti.';
+          info.textContent = 'Vérifiez dans votre messagerie que le lien est bien parti.';
         } catch (e) {
           if (e.name === 'AbortError') info.textContent = 'Partage annulé.';
           else await copieLien();
@@ -937,20 +938,20 @@ V|La lave est de la roche fondue.|V|…</pre></div>
         cadre.id = 'apercu-creation'; cadre.title = 'Essai du quiz sans enregistrement';
         cadre.setAttribute('sandbox', 'allow-scripts'); cadre.srcdoc = r.html;
         etat.replaceWith(cadre);
-      }).withFailureHandler(() => { if (etat.isConnected) etat.textContent = 'Aperçu indisponible. Réessaie.'; })
+      }).withFailureHandler(() => { if (etat.isConnected) etat.textContent = 'Aperçu indisponible. Réessayez.'; })
         .apiApercuQuiz(/\.html?$/i.test(page) ? page : page + '.html');
     };
   }
   function creerDirect(texte, res, bouton, cible, diagnostic, local = false) {
     const arret = () => { if (res.__p) res.__p.fin(); };
-    if (!String(texte || '').trim()) { arret(); res.innerHTML = '<div class="ko">Rien à coller : clique d\'abord sur « Copier » sous la réponse de l\'IA.</div>'; return Promise.resolve(); }
+    if (!String(texte || '').trim()) { arret(); res.innerHTML = '<div class="ko">Rien à coller : cliquez d\'abord sur « Copier » sous la réponse de l\'IA.</div>'; return Promise.resolve(); }
     // le presse-papiers contient encore notre demande (mise là au clic sur Claude, ChatGPT, Mistral ou Grok), pas la réponse de l'IA
     const t = String(texte).trim();
     if (t === messageCourt().trim() || t === messageComplet().trim() || /^Crée un quiz de révision/.test(t)) {
-      arret(); res.innerHTML = '<div class="ko">C\'est encore la demande, pas la réponse de l\'IA : clique sur « Copier » sous sa réponse, puis reviens ici.</div>';
+      arret(); res.innerHTML = '<div class="ko">C\'est encore la demande, pas la réponse de l\'IA : cliquez sur « Copier » sous sa réponse, puis revenez ici.</div>';
       return Promise.resolve();
     }
-    if (!(window.google && google.script && google.script.run)) { arret(); res.innerHTML = '<div class="ko">Connexion à Google indisponible : recharge la page.</div>'; return Promise.resolve(); }
+    if (!(window.google && google.script && google.script.run)) { arret(); res.innerHTML = '<div class="ko">Connexion à Google indisponible : rechargez la page.</div>'; return Promise.resolve(); }
     const p = res.__p || suivre(res, 3, bouton);
     p.etape(3, '');
     const args = [texte, local ? [] : aussiCoches(), '', '', cible];
@@ -958,10 +959,10 @@ V|La lave est de la roche fondue.|V|…</pre></div>
       .withSuccessHandler(r => {
         p.fin(); if (bouton) bouton.disabled = false;
         if (!r || !r.ok || !r.page || r.erreur) {
-          res.innerHTML = '<div class="ko">😕 ' + h(r && r.erreur || 'Enregistrement non confirmé. Vérifie tes quiz avant de réessayer.') + '</div>';
+          res.innerHTML = '<div class="ko">😕 ' + h(r && r.erreur || 'Enregistrement non confirmé. Vérifiez vos quiz avant de réessayer.') + '</div>';
           fini(r && r.erreur ? r : null); return;
         }
-        const titre = adulte ? 'Ton quiz est prêt !' : prenom ? 'Le quiz de ' + prenom + ' est prêt !' : 'Le quiz est prêt !';
+        const titre = adulte ? 'Votre quiz est prêt !' : prenom ? 'Le quiz de ' + prenom + ' est prêt !' : 'Le quiz est prêt !';
         res.innerHTML = '<div class="ok"><span class="mascotte m-bravo cr-bravo"></span><h2>' + h(titre) + '</h2>' +
           '<div class="resume"><strong>' + h(r.icone || '') + ' ' + h(r.titre) + '</strong><br>' +
           h([r.matiere, $('classe').value].filter(Boolean).join(' · ')) +
@@ -974,12 +975,12 @@ V|La lave est de la roche fondue.|V|…</pre></div>
           (r.jouables && r.jouables < r.nb ? '<p>' + h(r.jouables) + ' questions vraiment différentes : les autres reposent une même définition sous une autre forme.</p>' : '') +
           (r.avertissements && r.avertissements.length ? '<p class="petit">' + r.avertissements.map(h).join('<br>') + '</p>' : '') +
           (r.aussi && r.aussi.length ? '<p>Ajouté aussi pour ' + r.aussi.map(h).join(', ') + '.</p>' : '') +
-          (local ? '' : '<p class="petit">Joue deux ou trois questions pour vérifier : l’IA peut se tromper si une photo est floue.</p>') +
+          (local ? '' : '<p class="petit">Jouez deux ou trois questions pour vérifier : l’IA peut se tromper si une photo est floue.</p>') +
           aVerifier(texte) + (r.sqlqTest ? modeTest(r.sqlqTest, diagnostic) : conseilsLangue(r.sqlqAvis)) + '</div>';
         const envoi = res.querySelector('.envoi');
         if (U.appli && (!sq || sq.partageProfil)) {
-          envoi.innerHTML = adulte ? '<p>Retrouve tes quiz sur tes appareils avec ton lien personnel.</p>' :
-            '<p><b>Un seul lien, tous ses quiz.</b> Envoie ce lien à ton enfant pour réviser sur téléphone, tablette ou ordinateur. S’il l’a déjà, il suffit de rouvrir son espace en ligne.</p>';
+          envoi.innerHTML = adulte ? '<p>Retrouvez vos quiz sur vos appareils avec votre lien personnel.</p>' :
+            '<p><b>Un seul lien, tous ses quiz.</b> Envoyez ce lien à ' + h(prenom || 'votre enfant') + ' pour réviser sur téléphone, tablette ou ordinateur. S’il l’a déjà, il suffit de rouvrir son espace en ligne.</p>';
           if (sq) sq.partageProfil(envoi, U.appli, adulte);
           else partageClassique(envoi);
         }
@@ -1035,7 +1036,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
         (c.question ? '<br><i>« ' + h(c.question) + ' »</i>' : '') + (d ? '<br><span class="petit">Détail : ' + h(d) + '</span>' : '') + '</li>'; };
     const n = a.totalConstats || a.constats.length, vus = a.constats.slice(0, 10), autres = a.constats.slice(10);
     return '<details class="petit conseils-langue"><summary>💡 ' + n + (n > 1 ? ' conseils' : ' conseil') + ' de relecture (facultatif)</summary>' +
-      '<p>Le quiz est créé et jouable tel quel. Ces conseils repèrent des questions qui peuvent gêner ton enfant. Tu peux les ignorer, ou jouer la question : si elle est fausse, signale-la avec le drapeau puis corrige-la depuis ton espace parent.</p>' +
+      '<p>Le quiz est créé et jouable tel quel. Ces conseils repèrent des questions qui peuvent gêner l’apprenant. Vous pouvez les ignorer ou essayer la question : si elle est fausse, signalez-la avec le drapeau puis corrigez-la depuis votre espace parent.</p>' +
       '<ul>' + vus.map(li).join('') + '</ul>' +
       (autres.length ? '<details><summary>Voir les ' + autres.length + ' autres</summary><ul>' + autres.map(li).join('') + '</ul></details>' : '') +
       (a.tronque ? '<p>' + a.constats.length + ' conseils affichés sur ' + n + '.</p>' : '') +
@@ -1205,7 +1206,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     const q = l => (l.split('|')[1] || l).replace(/\[[^\]]*\]/g, '___').trim();
     return notes + '<details class="petit a-verifier"><summary>⚠️ ' + s.length + (s.length > 1 ? ' questions à vérifier' : ' question à vérifier') + '</summary><ul>' +
       s.slice(0, 15).map(x => '<li>« ' + h(q(x.ligne)) + ' » : ' + h(x.motifs.join(' ; ')) + '</li>').join('') +
-      '</ul><p>Joue-les pour vérifier : une question fausse se signale avec le drapeau, puis se corrige depuis l\'espace parent.</p></details>';
+      '</ul><p>Jouez-les pour vérifier : une question fausse se signale avec le drapeau, puis se corrige depuis l\'espace parent.</p></details>';
   }
   // quiz créé : l'écran descend jusqu'au résultat et le bouton « Jouer » brille.
   // Clavier d'abord fermé, défilement ensuite (un défilement pendant la fermeture du clavier fige les touchers sur Android).
@@ -1244,7 +1245,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     verrouiller(false);
     if (!texte.trim()) {
       $('secours').open = true; $('reponse').focus();
-      $('resultat').innerHTML = '<p class="petit">Ce navigateur ne me laisse pas lire le presse-papiers : colle la réponse dans le cadre juste en dessous (appui long, puis « Coller »), puis clique sur « Créer le quiz ».</p>';
+      $('resultat').innerHTML = '<p class="petit">Ce navigateur ne me laisse pas lire le presse-papiers : collez la réponse dans le cadre juste en dessous (appui long, puis « Coller »), puis cliquez sur « Créer le quiz ».</p>';
       return;
     }
     creerColle(texte, $('resultat'), $('coller-creer'));
@@ -1307,7 +1308,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     const c = $('g-cle').value.trim(), res = $('g-etat');
     if ($('g-enregistrer').disabled || etape !== 'g-sans-cle') return;
     if (!/^(AIza|AQ\.)[\w.\-]{25,200}$/.test(c)) {
-      res.textContent = 'Copie la clé complète depuis Google AI Studio. Elle commence par AQ. ou AIza.';
+      res.textContent = 'Copiez la clé complète depuis Google AI Studio. Elle commence par AQ. ou AIza.';
       $('g-cle').focus();
       return;
     }
@@ -1321,7 +1322,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
         .withSuccessHandler(resolve)
         .withFailureHandler(e => reject(new Error(echecGoogle(e))))
         .apiGeminiCle({ cle: c }));
-      if (!sauvegarde?.ok) throw new Error(sauvegarde?.erreur || 'Enregistrement impossible. Réessaie.');
+      if (!sauvegarde?.ok) throw new Error(sauvegarde?.erreur || 'Enregistrement impossible. Réessayez.');
     } catch (e) {
       res.innerHTML = '<div class="ko">' + h(e.message) + '</div>';
       res.scrollIntoView({block:'nearest'});
@@ -1339,12 +1340,12 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     if (etape !== 'g-sans-cle' || $('g-enregistrer').disabled) return;
     const m = t.match(/(AIza|AQ\.)[\w.\-]{25,200}/);
     if (!m) {
-      $('g-etat').textContent = 'Colle la clé directement dans le champ « Clé Gemini ».';
+      $('g-etat').textContent = 'Collez la clé directement dans le champ « Clé Gemini ».';
       $('g-cle').focus();
       return;
     }
     $('g-cle').value = m[0];
-    $('g-etat').textContent = 'Clé collée. Vérifie et enregistre ta clé pour lancer le quiz.';
+    $('g-etat').textContent = 'Clé collée. Vérifiez et enregistrez votre clé pour lancer le quiz.';
     $('g-enregistrer').focus({preventScroll:true});
   });
   /* ---------- autres IA : photos + demande envoyées ensemble par le menu Partager du téléphone ----------
@@ -1357,7 +1358,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     if (!photos.length) return;
     changerMethode('application');
     const tentative = tentativePartage;
-    $('ia-nom').textContent = 'Ton application';
+    $('ia-nom').textContent = 'Votre application';
     info.textContent = 'Préparation des photos…';
     const fichiersPartage = photos.map((photo, i) => {
       const octets = Uint8Array.from(atob(photo.split(',')[1]), c => c.charCodeAt(0));
@@ -1373,13 +1374,13 @@ V|La lave est de la roche fondue.|V|…</pre></div>
       if (navigator.canShare && !navigator.canShare(data)) throw Object.assign(new Error('refus'), { name: 'NotAllowedError' });
       await navigator.share(data);
       if (tentative !== tentativePartage || etape !== 'methodes' || creation) return;
-      info.textContent = image ? 'Photos envoyées. Les consignes sont sur la première image. Confirme l’envoi dans ton application.' : 'Photos envoyées. Si les consignes manquent, colle-les dans ton application.';
+      info.textContent = image ? 'Photos envoyées. Les consignes sont sur la première image. Confirmez l’envoi dans votre application.' : 'Photos envoyées. Si les consignes manquent, collez-les dans votre application.';
     } catch (e) {
       if (tentative !== tentativePartage || etape !== 'methodes' || creation) return;
       partiIA = false;
       if (e?.name === 'AbortError') { changerMethode('choix'); return; }
       changerMethode('site');
-      info.textContent = 'Le partage avec l’application a échoué. Tu peux joindre tes photos sur un site.';
+      info.textContent = 'Le partage avec l’application a échoué. Vous pouvez joindre vos photos sur un site.';
     }
   });
 
@@ -1510,7 +1511,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     if (tous.length > fichiers.length) m.push('Au plus ' + MAX_PHOTOS + ' photos : les suivantes ne sont pas gardées.');
     if (ecartees.length) {
       m.push((ecartees.length > 1 ? 'Photos écartées, illisibles par ce navigateur : ' : 'Photo écartée, illisible par ce navigateur : ') + ecartees.map(f => f.name).join(', ') + '.');
-      if (ecartees.some(estHeic)) m.push('Format HEIC non lu par ce navigateur : choisis la photo depuis l\'iPhone, ou règle Réglages › Appareil photo › Formats › « Le plus compatible ».');
+      if (ecartees.some(estHeic)) m.push('Format HEIC non lu par ce navigateur : choisissez la photo depuis l\'iPhone, ou réglez Réglages › Appareil photo › Formats › « Le plus compatible ».');
     }
     res.innerHTML = !tous.length ? (photos.length ? '' : '<p class="petit">Aucune photo choisie.</p>')
       : m.length ? '<div class="' + (photos.length ? 'petit' : 'ko') + '">' + m.map(h).join('<br>') + '</div>' : '';
@@ -1522,7 +1523,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
 
   const BUDGET_GEMINI = 90000;
   const DELAI_MODELE_GEMINI = 45000;
-  const TROP_LONG = 'Gemini met trop de temps à répondre. Réessaie ou choisis une autre méthode.';
+  const TROP_LONG = 'Gemini met trop de temps à répondre. Réessayez ou choisissez une autre méthode.';
   async function appelJson(url, opts, delai) {
     const ctrl = new AbortController();
     const minuteur = setTimeout(() => ctrl.abort(), delai);
@@ -1541,12 +1542,12 @@ V|La lave est de la roche fondue.|V|…</pre></div>
   }
   function messageErreur(r) {
     const d = r.d || {}, m = (d.error && ((d.error.status || '') + ' ' + (d.error.message || ''))) || '';
-    if (r.status === 401 || /API_KEY_INVALID|API key not valid|API_KEY|UNAUTHENTICATED/i.test(m)) return 'Google refuse cette clé Gemini. Vérifie que tu l\'as copiée en entier, ou crée-en une nouvelle dans Google AI Studio.';
-    if (r.status === 429) return 'Le quota gratuit de Gemini est atteint pour le moment. Réessaie dans une minute (ou demain), ou choisis une autre méthode.';
+    if (r.status === 401 || /API_KEY_INVALID|API key not valid|API_KEY|UNAUTHENTICATED/i.test(m)) return 'Google refuse cette clé Gemini. Vérifiez que vous l\'avez copiée en entier, ou créez-en une nouvelle dans Google AI Studio.';
+    if (r.status === 429) return 'Le quota gratuit de Gemini est atteint pour le moment. Réessayez dans une minute (ou demain), ou choisissez une autre méthode.';
     if (/location is not supported/i.test(m)) return 'Gemini n\'est pas disponible depuis ce pays.';
-    if (r.status === 403 || /PERMISSION_DENIED|SERVICE_DISABLED/i.test(m)) return 'Cette clé est limitée ou l\'API Gemini n\'est pas activée : crée une nouvelle clé dans Google AI Studio.';
-    if (r.status >= 500) return 'Gemini est surchargé en ce moment. Réessaie dans un instant, ou choisis une autre méthode.';
-    return 'Gemini a répondu une erreur (code ' + r.status + '). Réessaie dans un instant, ou choisis une autre méthode.';
+    if (r.status === 403 || /PERMISSION_DENIED|SERVICE_DISABLED/i.test(m)) return 'Cette clé est limitée ou l\'API Gemini n\'est pas activée : créez une nouvelle clé dans Google AI Studio.';
+    if (r.status >= 500) return 'Gemini est surchargé en ce moment. Réessayez dans un instant, ou choisissez une autre méthode.';
+    return 'Gemini a répondu une erreur (code ' + r.status + '). Réessayez dans un instant, ou choisissez une autre méthode.';
   }
   // un appel à Gemini : consignes en instruction système, demande + photos (copie figée du lot) dans le message
   async function appelGemini(lot, modeles, systeme, texte, echeance = Date.now() + BUDGET_GEMINI) {
@@ -1571,7 +1572,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
         const c = d.candidates && d.candidates[0];
         const t = c && c.content && (c.content.parts || []).filter(p => !p.thought).map(p => p.text || '').join('');
         if (t) return t;
-        derniere = 'Gemini n\'a rien répondu' + (d.promptFeedback && d.promptFeedback.blockReason ? ' (contenu bloqué)' : '') + '. Réessaie avec d\'autres photos.';
+        derniere = 'Gemini n\'a rien répondu' + (d.promptFeedback && d.promptFeedback.blockReason ? ' (contenu bloqué)' : '') + '. Réessayez avec d\'autres photos.';
         continue;
       }
       derniere = messageErreur(r);
