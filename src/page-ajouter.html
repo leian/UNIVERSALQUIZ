@@ -326,13 +326,15 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     $('destinataire').hidden = id === 'guide' || id === 'fin';
     partiIA = false; barre(false);
     const progression = $('progression'), index = parcours.indexOf(id);
-    progression.setAttribute('aria-label', 'Étape ' + (index + 1) + ' sur ' + parcours.length);
+    const termine = id === 'fin';
+    progression.setAttribute('aria-label', termine ? 'Toutes les étapes sont terminées' : 'Étape ' + (index + 1) + ' sur ' + parcours.length);
     progression.replaceChildren();
     parcours.forEach((nom, i) => {
       const point = document.createElement('span');
-      point.textContent = i < index ? '✓' : i + 1;
-      if (i < index) point.className = 'fait';
-      if (i === index) point.setAttribute('aria-current', 'step');
+      const fait = termine || i < index;
+      point.textContent = fait ? '✓' : i + 1;
+      if (fait) point.className = 'fait';
+      else if (i === index) point.setAttribute('aria-current', 'step');
       progression.append(point);
     });
     if (id === 'methodes') choisirMethode(methode);

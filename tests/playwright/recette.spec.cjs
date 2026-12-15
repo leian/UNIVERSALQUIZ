@@ -186,6 +186,8 @@ test('UX-003 à 007 · profil, import, partage et révision', async ({ page, fam
   await expect(succes).toContainText('5 questions');
   await expect(succes).toContainText('Le quiz de Camille est prêt');
   await expect(succes.locator('.resume')).toContainText('Maths');
+  await expect(parent.locator('#progression .fait')).toHaveText(['✓', '✓', '✓']);
+  await expect(parent.locator('#progression [aria-current]')).toHaveCount(0);
   await capture('court-3');
   await succes.getByText('Envoyer le lien à mon enfant').click();
   await expect(succes).toContainText('Lien copié');
@@ -1959,6 +1961,8 @@ test('Création · changer de destinataire conserve le brouillon et publie sur l
   await expect(c.locator('#reponse')).toHaveValue(texte);
   await c.locator('#creer').click();
   await expect(c.locator('#fin')).toContainText('Ton quiz est prêt');
+  await expect(c.locator('#progression .fait')).toHaveText(['✓', '✓', '✓', '✓']);
+  await expect(c.locator('#progression [aria-current]')).toHaveCount(0);
   await page.goto(famille.enfant + '&e=' + id);
   await expect(c.locator('a.card').filter({hasText:titre})).toHaveCount(1);
   await page.goto(famille.enfant);
