@@ -232,7 +232,7 @@ test('UX-003 à 007 · profil, import, partage et révision', async ({ page, fam
     configurable: true, value: async data => { window.partage = data.url; }
   }));
   await succes.getByText('Envoyer le lien à mon enfant').click();
-  await expect(succes).toContainText('Vérifie dans ta messagerie');
+  await expect(succes).toContainText('Vérifiez dans votre messagerie');
   expect(await page.evaluate(() => window.partage)).toBe(lien);
   await page.goto(lien);
   const carte = cadre(page).locator('a.card').filter({ hasText: titre });
