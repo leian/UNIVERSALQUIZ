@@ -128,6 +128,9 @@ summary{padding:10px 0}
 #fin .ok:has(.principal) .brille{background:var(--card);color:var(--ink);border:2px solid var(--line);animation:none}
 #profils{margin-top:10px}
 #progression:focus{outline:none}
+#essai-quiz{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;padding:0;border:0;background:var(--bg)}
+#essai-quiz iframe{display:block;width:100%;height:100%;border:0}
+body:has(#essai-quiz[open]){overflow:hidden}
 #fin h2{font-size:1.25rem}
 #fin .resume{clear:both;padding:12px;background:var(--bg);border-radius:12px}
 #reponse{font-size:16px}
@@ -269,6 +272,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
 
   </div>
   <section id="fin" hidden></section>
+  <dialog id="essai-quiz" aria-label="Essai du quiz"></dialog>
   <div id="maj" class="maj" hidden></div>
   <a class="retour" id="retour" href="index.html">📚 Revenir à mes quiz</a>
 </main>
@@ -817,6 +821,31 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     copie.onclick = copieLien;
     zone.append(copie, info);
   }
+  // Garder le partage en place pendant l’essai. Seul le lien enfant entre dans le cadre.
+  function preparerEssai(res, page) {
+    const dialogue = $('essai-quiz');
+    if (!sq || !U.appli || !dialogue.showModal) return;
+    const url = new URL(U.appli, window.parent.location.href);
+    if (url.origin !== window.parent.location.origin) return;
+    url.searchParams.set('apercu', '1');
+    url.hash = encodeURIComponent(page);
+    const bouton = document.createElement('button');
+    bouton.type = 'button';
+    bouton.className = 'btn brille';
+    bouton.textContent = '▶ Essayer le quiz';
+    bouton.onclick = () => {
+      if (dialogue.open) return;
+      const cadre = document.createElement('iframe');
+      cadre.id = 'apercu-creation';
+      cadre.title = 'Essai du quiz sans enregistrement';
+      cadre.allow = 'microphone; autoplay';
+      cadre.src = url.href;
+      dialogue.onclose = () => { cadre.remove(); bouton.focus({preventScroll:true}); };
+      dialogue.replaceChildren(cadre);
+      dialogue.showModal();
+    };
+    res.querySelector('a.brille').replaceWith(bouton);
+  }
   function creerDirect(texte, res, bouton, cible, diagnostic, local = false) {
     const arret = () => { if (res.__p) res.__p.fin(); };
     if (!String(texte || '').trim()) { arret(); res.innerHTML = '<div class="ko">Rien à coller : clique d\'abord sur « Copier » sous la réponse de l\'IA.</div>'; return Promise.resolve(); }
@@ -866,6 +895,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
         };
         if (!local) {
           publie = true;
+          preparerEssai(res, r.page);
           $('reponse').value = '';
           photos = []; dessinerPages();
           $('fin').append(res);
@@ -1088,7 +1118,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
   function montrerJouer(res) {
     const a = document.activeElement; if (a && /^(TEXTAREA|INPUT)$/.test(a.tagName)) a.blur();
     setTimeout(() => {
-      const b = res.querySelector('button.principal') || res.querySelector('a.brille'); if (!b) return;
+      const b = res.querySelector('button.principal') || res.querySelector('.brille'); if (!b) return;
       try { b.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } catch (e) { b.scrollIntoView(); }
       try { b.focus({ preventScroll: true }); } catch (e) {}
     }, 450);

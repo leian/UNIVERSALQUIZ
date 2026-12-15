@@ -1905,6 +1905,7 @@ test('UX-005 · plusieurs profils et génération automatique après un échec s
 });
 
 test('Création adulte sans photo et double clic', async ({page, famille}) => {
+  await famille.essaiLocal();
   await famille.sansProfil();
   await page.goto(famille.invitation);
   const c = cadre(page);
@@ -1921,7 +1922,7 @@ test('Création adulte sans photo et double clic', async ({page, famille}) => {
   await expect(c.locator('#fin')).not.toContainText('mon enfant');
   await expect(c.locator('#fin')).not.toContainText(/QR code/i);
   await c.locator('#fin .brille').click();
-  await expect(c.locator('body')).toContainText('Commencer le quiz');
+  await expect(c.frameLocator('#apercu-creation').frameLocator('iframe.page').locator('body')).toContainText('Commencer le quiz');
   expect(publications).toBe(1);
 });
 
@@ -1963,4 +1964,46 @@ test('Création · changer de destinataire conserve le brouillon et publie sur l
   await page.goto(famille.enfant);
   await expect(c.locator('#salut')).toBeVisible();
   await expect(c.locator('a.card').filter({hasText:titre})).toHaveCount(0);
+});
+
+test('Essai après création · retour au partage avant, pendant et après une partie parfaite', async ({page, famille}) => {
+  test.setTimeout(90000);
+  await famille.essaiLocal();
+  await creerQuiz(page, famille);
+  const c = cadre(page);
+  const essai = c.frameLocator('#apercu-creation');
+  const quiz = cadre(essai);
+  const envois = [];
+  page.on('request', r => {
+    if (r.method() === 'POST' && /enregistrer|signaler|apiAjouterQuiz/i.test(r.postData() || '')) envois.push(r.url());
+  });
+  const ouvrir = async () => {
+    await c.locator('#fin .brille').click();
+    await expect(quiz.getByRole('button', {name:/Commencer le quiz/})).toBeVisible();
+    expect(await quiz.locator('body').evaluate(() => window.__UQ.apercu)).toBe(true);
+  };
+  const retour = async () => {
+    await expect(c.locator('#apercu-creation')).toHaveCount(0);
+    await expect(c.locator('#fin .principal')).toBeVisible();
+    await expect(c.locator('#fin')).toContainText(titre);
+    expect(await famille.parties()).toBe(0);
+    expect(envois).toHaveLength(0);
+  };
+  await ouvrir();
+  await quiz.locator('a.btn-myquiz').first().click();
+  await retour();
+  await ouvrir();
+  await quiz.getByRole('button', {name:/Commencer le quiz/}).click();
+  await quiz.locator('.barre-quiz a.btn-myquiz').click();
+  await quiz.getByRole('alertdialog').getByRole('button', {name:'Continuer'}).click();
+  await expect(quiz.locator('.counter')).toHaveText('Question 1 / 5');
+  await quiz.locator('.barre-quiz a.btn-myquiz').click();
+  await quiz.getByRole('alertdialog').getByRole('button', {name:'Quitter',exact:true}).click();
+  await retour();
+  await ouvrir();
+  await jouerFormes(essai);
+  await expect(quiz.locator('.bp-nouveau')).toHaveCount(0);
+  expect(await quiz.locator('body').evaluate(() => Suivi.enAttente())).toBe(0);
+  await quiz.locator('a.btn-myquiz').first().click();
+  await retour();
 });
