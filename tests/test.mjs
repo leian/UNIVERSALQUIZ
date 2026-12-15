@@ -675,13 +675,20 @@ try {
   const apres = await ev(`(() => { const d = lireFormatLignes_('⏳ Je prépare ton quiz… Attends « ✅ Quiz prêt ! » sous le bloc avant de copier.\\n\\u0060\\u0060\\u0060\\nT|Titre|Accroche|maths|🔢|🧮\\nQ|2+2 ?|4|3|5|exp=Deux plus deux.\\n\\u0060\\u0060\\u0060\\n✅ Quiz prêt ! Clique sur Copier en haut du bloc, puis sur « Coller et créer le quiz » dans SoccaQuiz.'); return d.titre + '/' + d.questions.length; })()`);
   ok(apres.r === 'Titre/1', 'réponse de l\'IA : « ⏳ Je prépare… » avant le bloc et « ✅ Quiz prêt ! » après sont ignorés — ' + JSON.stringify(apres.r));
   ok(phrase.r === 'Titre/1', 'réponse de l\'IA : la phrase « ✅ Quiz prêt ! » avant le bloc est ignorée — ' + JSON.stringify(phrase.r));
+  const PNG2 = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAFklEQVR4nGP4z8DAwMDAxMDAwMDAAAANHQEDasKb6QAAAABJRU5ErkJggg==', 'base64');
+  async function choisirSite(c) {
+    await c.setInputFiles('#g-photos', [{name:'page.png', mimeType:'image/png', buffer:PNG2}]);
+    await c.locator('#suivant').click();
+    await c.locator('#choisir-site').click();
+    await c.locator('#parametres summary').click();
+  }
   async function choisirImport(c) {
     if (await c.locator('#guide').isVisible()) await c.locator('#confirmer').click();
     await c.locator('#importer-quiz').click();
     await c.locator('#secours summary').click();
     await c.locator('#parametres summary').click();
   }
-  await choisirImport(page);
+  await choisirSite(page);
   ok(msgs.complet.includes('✅ Quiz prêt !') && await page.locator('.bloc-ia .bloc-copier svg').count() === 1 && await page.locator('ol.ia-pas > li:not([hidden])').count() === 3 && await page.locator('#partage[hidden]').count() === 1 && await page.locator('main #coller-creer:visible').count() === 1 && await page.locator('#secours:not([open])').count() === 1,
     'page « Ajouter » : étape 3 en trois temps, aperçu d\'un vrai bloc de réponse d\'IA (icône copier en haut à droite), un seul bouton principal, secours replié');
   await page.evaluate(() => { const a = document.querySelector('a.ia'); a.addEventListener('click', e => e.preventDefault(), { once: true }); a.click(); window.dispatchEvent(new Event('focus')); });
@@ -714,28 +721,32 @@ try {
       Object.defineProperty(navigator, 'share', { configurable: true, value: async d => { window.__partages.push({ n: d.files.length, types: d.files.map(f => f.type), tailles: d.files.map(f => f.size), text: d.text }); } });
     });
     await p2.goto(BASE + '/exec?page=ajouter');
-    const PNG2 = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAFklEQVR4nGP4z8DAwMDAxMDAwMDAAAANHQEDasKb6QAAAABJRU5ErkJggg==', 'base64');
-    await choisirImport(p2);
-    const avant = await p2.locator('#partage:visible').count() === 1 && await p2.locator('#ouvrir-ia[hidden]').count() === 1 && await p2.locator('#partage-sites a.ia').count() === 4 && await p2.locator('#partager:disabled').count() === 1;
-    const autre = p2.getByRole('button', { name: 'Ouvrir le site d’une IA' });
-    const liens = p2.locator('#partage-sites a.ia');
-    const masque = await liens.first().isHidden();
-    await autre.click();
-    const ouvert = await liens.first().isVisible() && await autre.getAttribute('aria-expanded') === 'true';
-    await autre.click();
-    const replie = await liens.first().isHidden() && await autre.getAttribute('aria-expanded') === 'false';
-    await p2.locator('#precedent').click();
     await p2.setInputFiles('#g-photos', [{ name: 'a.png', mimeType: 'image/png', buffer: PNG2 }, { name: 'b.png', mimeType: 'image/png', buffer: PNG2 }]);
     await p2.locator('#suivant').click();
-    await p2.waitForFunction(() => !document.getElementById('partager').disabled);
+    const avant = await p2.locator('.methode:visible').count() === 3 && await p2.locator('#autre-ia').isHidden();
+    await p2.locator('#choisir-site').click();
+    await p2.locator('#telecharger summary').click();
+    const ouvert = await p2.locator('a.ia:visible').count() === 4 && await p2.locator('#fichiers-lecon a:visible').count() === 2 && await p2.locator('#partager').isHidden();
+    await p2.locator('#retour-methodes').click();
+    const replie = await p2.locator('a.ia:visible').count() === 0;
+
     await p2.locator('#partager').click();
     await p2.waitForFunction(() => window.__partages.length === 1);
+    const masque = await p2.locator('#ouvrir-ia').isHidden() && await p2.locator('#coller-creer').isVisible();
     const pt = await p2.evaluate(() => ({ p: window.__partages[0], court: window.__consignes.messageCourt(), info: document.getElementById('partage-info').textContent }));
     await p2.evaluate(() => window.dispatchEvent(new Event('focus')));
     const barreP = await p2.locator('#barre-retour:not([hidden])').count() === 1;
+    await p2.locator('#retour-methodes').click();
+    await p2.evaluate(() => Object.defineProperty(navigator,'share',{configurable:true,value:async () => { throw new DOMException('Annulé','AbortError'); }}));
+    await p2.locator('#partager').click();
+    await p2.locator('#partager').waitFor({timeout:8000});
+    await p2.evaluate(() => Object.defineProperty(navigator,'canShare',{configurable:true,value:() => false}));
+    await p2.locator('#partager').click();
+    await p2.locator('#ouvrir-ia').waitFor({timeout:8000});
+    ok(await p2.locator('#fichiers-lecon a').count() === 2 && /échoué/.test(await p2.locator('#partage-info').innerText()), 'Partage annulé puis refusé : retour au choix puis accès aux deux photos sur le parcours web');
     await c2.close();
     ok(avant && masque && ouvert && replie && pt.p.n === 3 && pt.p.types.every(t => t === 'image/jpeg') && pt.p.tailles.every(t => t > 0) && pt.p.text === undefined && /Photos envoyées/.test(pt.info) && barreP,
-      'autres IA : photos choisies sur la page, puis envoyées par le menu Partager avec la demande écrite seulement sur une 1re image (pas de texte, même envoi pour toutes les IA) ; liens vers les sites des IA repliés dessous ; « Coller et créer » au retour');
+      'autres IA : photos choisies sur la page, puis envoyées par le menu Partager avec la demande écrite seulement sur une 1re image (pas de texte, même envoi pour toutes les IA) ; cartes application et site séparées ; « Coller et créer » au retour');
   }
   const reponseIA = 'Voici ton quiz :\n```json\n' + JSON.stringify({
     titre: 'Les fractions', sousTitre: 'CM1', matiere: 'Mathématiques', icone: '🍕',
@@ -822,7 +833,7 @@ try {
   // bouton unique « Coller et créer » : lit le presse-papiers
   await page.context().grantPermissions(['clipboard-read', 'clipboard-write'], { origin: BASE });
   await page.goto(BASE + '/exec?page=ajouter');
-  await choisirImport(page);
+  await choisirSite(page);
   await page.evaluate(t => navigator.clipboard.writeText(t), 'T|Les volcans|Révise|sciences|🌋|🔥\n## Volcans\nQ|Que crache un volcan ?|De la lave|De l\'eau|Du sable|exp=La lave.\nV|Un volcan peut dormir.|V|Oui.\nS|Comment appelle-t-on la roche fondue ?|la lave;magma|La lave.');
   await page.locator('#coller-creer').click();
   await page.locator('#resultat .ok').waitFor({ timeout: 5000 });

@@ -181,7 +181,8 @@ test('UX-003 à 007 · profil, import, partage et révision', async ({ page, fam
   await parent.locator('#suivant').click();
   await verifierLargeurs(page);
   await capture('court-2');
-  await parent.locator('[data-vers="gemini"]').click();
+  await expect(parent.locator('#autre-ia')).toBeHidden();
+  await parent.locator('#g-configurer').click();
   await expect(parent.locator('#g-sans-cle')).toBeVisible();
   await expect(parent.locator('#progression')).toHaveText('✓✓34');
   const obtenirCle = parent.getByRole('link', {name:'🔑 Obtenir ma clé Gemini', exact:true});
@@ -193,7 +194,17 @@ test('UX-003 à 007 · profil, import, partage et révision', async ({ page, fam
   await parent.locator('#g-autre').click();
   await expect(parent.locator('#progression')).toHaveText('✓23');
   await expect(parent.locator('#g-vignettes img')).toHaveCount(1);
-  await parent.locator('[data-vers="autre-ia"]').click();
+  await parent.locator('#choisir-site').click();
+  await expect(parent.locator('#choix-methodes')).toBeHidden();
+  await expect(parent.locator('#ouvrir-ia a.ia')).toHaveCount(4);
+  const telechargement = page.waitForEvent('download');
+  await parent.locator('#fichiers-lecon a').click();
+  const fichier = await telechargement;
+  expect(fichier.suggestedFilename()).toBe('lecon-1.jpg');
+  expect(await fichier.failure()).toBeNull();
+  await parent.locator('#retour-methodes').click();
+  await expect(parent.locator('#total-photos')).toHaveText('1 photo ajoutée');
+  await parent.locator('#choisir-site').click();
   await verifierLargeurs(page);
   await capture('08-autre-ia');
   await parent.locator('#secours summary').click();
