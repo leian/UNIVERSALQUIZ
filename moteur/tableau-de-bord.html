@@ -1667,7 +1667,7 @@ var Sig = (() => {
         // il n'y a plus de SoccaQuiz : l'espace parent laisse la place à un écran d'au revoir (et l'appareil oublie la famille)
         try { const site = new URL(parent.location.href).searchParams.get("s") || localStorage.getItem("sq-site") || ""; Object.keys(localStorage).forEach(k => { if (k === "sq-site" || (site && k.indexOf(site) >= 0)) localStorage.removeItem(k); }); } catch (e) {}
         document.body.innerHTML = `<main style="max-width:560px;margin:40px auto;padding:0 18px;font:400 1rem/1.55 system-ui,sans-serif;color:var(--ink)">
-          <div class="carte" style="padding:22px">
+          <div class="box" style="padding:22px">
           <h1 style="margin:0 0 8px;font:700 1.5rem Fredoka,sans-serif;color:var(--rouge)">Merci d'avoir utilisé SoccaQuiz 👋</h1>
           <p style="margin:0 0 12px"><b>SoccaQuiz est entièrement supprimé.</b> ${r.garde ? "Les quiz et les résultats sont gardés dans votre Drive (dossier « SoccaQuiz »)." : "Les quiz et les résultats sont dans la corbeille de votre Drive."} SoccaQuiz n'a plus aucun accès à votre compte Google, et ses réglages sont effacés.</p>
           <p style="margin:12px 0 4px"><b>Pour ne rien garder du tout (facultatif) :</b></p>

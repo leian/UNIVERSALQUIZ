@@ -8,6 +8,10 @@ Complète `CLAUDE.md` (architecture et conventions détaillées). Ici : l'état,
 
 PR #157 : charte obligatoire, vouvoiement connexion/parent/création, registre explicite des consignes IA, accueil et moteur apprenant, badges, récompenses, micro et schémas locaux adaptés. Assertions Node/Playwright actualisées (changement de profil adulte/enfant). Contrôle syntaxique de dix fichiers réussi ; recette fonctionnelle non confirmée. Reste à vérifier les messages serveur, les pages d'aide hors dépôt et les textes résiduels, puis les résultats CI. Ne pas fusionner avant validation de Yan.
 
+## Suppression du dernier enfant
+
+L’écran de fin utilise le style général du tableau de bord pour rester visible quand les réglages disparaissent. Recette Playwright avec réponse du relais simulée, quiz conservés ou mis à la corbeille. À vérifier sur appareil après déploiement.
+
 ## Réglages parent et suivi des profils · 15 déc. 2026
 
 Proposition sur branche dédiée, en attente de validation de Yan. Le choix du profil est placé dans « Suivi de… ». Le bouton du site enfant et le récapitulatif redondant des profils sont retirés. Le compte est regroupé dans « Famille et accès », le partage propose une copie du lien et les adresses restent repliées. Les essais de quiz utilisent un aperçu isolé sans enregistrement.
