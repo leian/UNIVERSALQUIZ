@@ -1887,8 +1887,12 @@ test('UX-005 · plusieurs profils et génération automatique après un échec s
   await capture('long-3');
   await p.locator('#g-creer').evaluate(b => b.scrollIntoView({block:'center'}));
   await capture('07-photos');
-  await p.locator('#g-creer').click();
+  expect(await p.locator('#g-creer').evaluate(b => {
+    b.click();
+    return b.ownerDocument.querySelector('#progression').textContent;
+  })).toBe('✓✓✓4');
   await expect(p.locator('#g-resultat .ko')).toBeVisible();
+  await expect(p.locator('#progression [aria-current]')).toHaveText('3');
   await capture('08-erreur');
   panne = false;
   await p.locator('#g-creer').evaluate(b => { b.click(); b.click(); });
@@ -1919,7 +1923,10 @@ test('Création adulte sans photo et double clic', async ({page, famille}) => {
   let publications = 0;
   page.on('request', r => { if (r.method() === 'POST' && r.postData()?.includes('apiAjouterQuiz')) publications++; });
   await c.locator('#reponse').fill([entete,...lignes].join('\n'));
-  await c.locator('#creer').evaluate(b => { b.click(); b.click(); });
+  expect(await c.locator('#creer').evaluate(b => {
+    b.click(); b.click();
+    return b.ownerDocument.querySelector('#progression').textContent;
+  })).toBe('✓✓3');
   await expect(c.locator('#fin')).toContainText('Ton quiz est prêt');
   await expect(c.locator('#fin')).not.toContainText('mon enfant');
   await expect(c.locator('#fin')).not.toContainText(/QR code/i);

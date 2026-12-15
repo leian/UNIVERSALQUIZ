@@ -319,15 +319,10 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     $('profils').hidden = false;
   }
   const parcours = multiple ? ['guide','lecon','methodes','fin'] : ['lecon','methodes','fin'];
-  function afficher(id) {
-    if ((creation || publie) && id !== 'fin') return;
-    etape = id;
-    for (const nom of parcours) $(nom).hidden = nom !== id;
-    $('destinataire').hidden = id === 'guide' || id === 'fin';
-    partiIA = false; barre(false);
-    const progression = $('progression'), index = parcours.indexOf(id);
+  function afficherProgression(id, enCours = false) {
+    const progression = $('progression'), index = parcours.indexOf(enCours ? 'fin' : id);
     const termine = id === 'fin';
-    progression.setAttribute('aria-label', termine ? 'Toutes les étapes sont terminées' : 'Étape ' + (index + 1) + ' sur ' + parcours.length);
+    progression.setAttribute('aria-label', enCours ? 'Création du quiz en cours' : termine ? 'Toutes les étapes sont terminées' : 'Étape ' + (index + 1) + ' sur ' + parcours.length);
     progression.replaceChildren();
     parcours.forEach((nom, i) => {
       const point = document.createElement('span');
@@ -337,8 +332,16 @@ V|La lave est de la roche fondue.|V|…</pre></div>
       else if (i === index) point.setAttribute('aria-current', 'step');
       progression.append(point);
     });
+  }
+  function afficher(id) {
+    if ((creation || publie) && id !== 'fin') return;
+    etape = id;
+    for (const nom of parcours) $(nom).hidden = nom !== id;
+    $('destinataire').hidden = id === 'guide' || id === 'fin';
+    partiIA = false; barre(false);
+    afficherProgression(id);
     if (id === 'methodes') choisirMethode(methode);
-    progression.focus({preventScroll:true});
+    $('progression').focus({preventScroll:true});
     $('retour').hidden = id === 'fin';
     window.scrollTo(0, 0);
   }
@@ -1172,6 +1175,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
   }
   function verrouiller(actif) {
     creation = actif;
+    if (etape === 'methodes') afficherProgression(etape, actif);
     $('methodes').querySelectorAll('nav, #secours, .ia-pas, #g-avec-cle, #g-sans-cle').forEach(el => el.inert = actif);
     if (actif) { partiIA = false; barre(false); }
   }
