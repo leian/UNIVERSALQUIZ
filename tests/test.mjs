@@ -2121,7 +2121,7 @@ try {
     await ev('FAUX.etranger = true');
     await page.goto(BASE + '/exec');
     const inconnu = await ev('[apiClasse({ classe: "CP" }).__status, apiGeminiCle({ cle: "" }).__status, apiInviterAppareil({}).__status, (() => { try { apiLister({}); return "lu"; } catch (e) { return "refusé"; } })(), classe_()]');
-    ok(/ne t'est pas partagé/.test(await page.locator('body').innerText()) && inconnu.r.slice(0, 3).every(x => x === 403) && inconnu.r[3] === 'refusé' && inconnu.r[4] === 'CM1',
+    ok(/ne vous est pas partagé/.test(await page.locator('body').innerText()) && inconnu.r.slice(0, 3).every(x => x === 403) && inconnu.r[3] === 'refusé' && inconnu.r[4] === 'CM1',
       'inconnu avec un compte Google : page « espace non partagé », aucune action, rien de lu ni modifié — ' + JSON.stringify(inconnu.r));
     await ev('FAUX.etranger = false; FAUX.proprio = true; PROPRIO_ = null; ACCES_ = null;');
     await page.goto(BASE + '/exec');
