@@ -30,6 +30,9 @@ if (spawnSync(process.execPath, ['--test', join(ICI, 'nombres-stricts.test.mjs')
 // T02 : isolation des profils.
 if (spawnSync(process.execPath, ['--test', join(ICI, 'isolation-profils.test.mjs')], { stdio: 'inherit' }).status !== 0) process.exit(1);
 
+// Réglages parent et aperçu sans enregistrement.
+if (spawnSync(process.execPath, ['--test', join(ICI, 'reglages-parent.test.mjs')], { stdio: 'inherit' }).status !== 0) process.exit(1);
+
 // T04 : déduplication sur tout historique.
 if (spawnSync(process.execPath, ['--test', join(ICI, 'deduplication-durable.test.mjs')], {stdio:'inherit'}).status !== 0) process.exit(1);
 
@@ -89,6 +92,25 @@ const options = { args: ['--no-sandbox'] };
 if (process.env.CHROME) options.executablePath = process.env.CHROME;
 const browser = await playwright.chromium.launch(options).catch(() => playwright.chromium.launch({ ...options, executablePath: '/usr/bin/google-chrome' }));
 const page = await browser.newPage({ viewport: { width: 400, height: 800 } });
+// Le navigateur parent ouvre un aperçu isolé. Le banc de test récupère aussi
+// l’identifiant renvoyé par le serveur pour vérifier séparément le quiz publié.
+let dernierQuizCree;
+page.on('response', reponse => {
+  if (!reponse.url().endsWith('/rpc')) return;
+  const demande = reponse.request().postDataJSON();
+  if (demande && demande.fn === 'apiAjouterQuiz') dernierQuizCree = reponse.json().then(d => d.r.page);
+});
+async function adresseQuizCree() {
+  const nom = await dernierQuizCree;
+  if (!nom) throw new Error('Identifiant du quiz créé absent');
+  return BASE + '/exec?page=' + encodeURIComponent(nom);
+}
+async function ouvrirQuizCree() {
+  await page.locator('#resultat button.brille').click();
+  await page.frameLocator('#apercu-creation').locator('.start-btn').waitFor();
+  await page.locator('#essai-quiz button').click();
+  await page.goto(await adresseQuizCree());
+}
 const erreursJs = [];
 page.on('pageerror', e => erreursJs.push(page.url() + ' : ' + e.message));
 await page.route(/fonts\.(googleapis|gstatic)\.com|drive\.google\.com/, r => r.fulfill({ status: 200, body: '' }));
@@ -781,7 +803,7 @@ try {
   });
   ok(JSON.stringify(prog) === JSON.stringify({ debut: [4, '0', true, true, true, true], milieu: [3, 'Envoi', true], fin: ['Go', true, true], colle: '2,3' }),
     'carte « Création en cours » : 4 étapes avec la mascotte qui réfléchit, bouton occupé, étapes réelles, arrêt propre (bouton rendu, barre figée), 2 dernières étapes pour un quiz collé — ' + JSON.stringify(prog));
-  await page.locator('#resultat a.btn').click();
+  await ouvrirQuizCree();
   await page.waitForURL(/page=quiz_les-fractions_/);
   ok(!!(await jouer()), 'le quiz créé se joue jusqu\'au résultat');
   // format en lignes (celui que demandent les consignes) : texte autour, bloc de code, catégories, champs nommés
@@ -801,7 +823,7 @@ try {
   await page.locator('#creer').click();
   await page.locator('#resultat .ok').waitFor({ timeout: 5000 });
   ok(/6 questions/.test(await page.locator('#resultat').innerText()) && /ignorée/.test(await page.locator('#resultat').innerText()), 'format en lignes : quiz créé (6 questions, 1 ignorée)');
-  await page.locator('#resultat a.btn').click();
+  await ouvrirQuizCree();
   await page.waitForURL(/page=quiz_le-verbe-be_/);
   const html = await page.content();
   ok(/"cat":"Formes contractées"/.test(html) && /"a":"He's"/.test(html) && /"dire":"Are you happy\?"/.test(html)
@@ -826,7 +848,7 @@ try {
   await page.locator('#creer').click();
   await page.locator('#resultat .ok').waitFor({ timeout: 5000 });
   const ctrl = await page.locator('#resultat').innerText();
-  await page.locator('#resultat a.btn').click();
+  await ouvrirQuizCree();
   await page.waitForURL(/page=quiz_le-futur_/);
   const htmlCtrl = await page.content();
   ok(/6 questions/.test(ctrl) && !/Son nom contient/.test(htmlCtrl) && /ambigu/.test(ctrl) && /double/.test(ctrl) && !/"cat":"Notions/.test(htmlCtrl) && !/Sujet/.test(htmlCtrl)
@@ -841,7 +863,7 @@ try {
   await page.locator('#resultat .ok').waitFor({ timeout: 5000 });
   ok(/3 questions/.test(await page.locator('#resultat').innerText()), 'bouton « Coller et créer » : quiz créé en un geste');
   await page.waitForTimeout(700);
-  const jouerBrille = await page.evaluate(() => { const b = document.querySelector('#resultat a.brille'), r = b && b.getBoundingClientRect(); return !!b && r.top >= 0 && r.bottom <= innerHeight && getComputedStyle(b).animationName === 'brille'; });
+  const jouerBrille = await page.evaluate(() => { const b = document.querySelector('#resultat button.brille'), r = b && b.getBoundingClientRect(); return !!b && r.top >= 0 && r.bottom <= innerHeight && getComputedStyle(b).animationName === 'brille'; });
   ok(jouerBrille, 'quiz créé : l\'écran descend jusqu\'au bouton « Jouer au quiz », qui brille');
 
   // lignes D (faits) et R (exercices fabriqués) : le site écrit lui-même les questions
@@ -854,7 +876,7 @@ try {
   await page.locator('#creer').click();
   await page.locator('#resultat .ok').waitFor({ timeout: 5000 });
   const nbDR = (await page.locator('#resultat').innerText()).match(/(\d+) questions/);
-  const htmlDR = await (await fetch(BASE + '/exec?page=' + (await page.locator('#resultat a.btn').getAttribute('href')).match(/page=([^&#]+)/)[1])).text();
+  const htmlDR = await (await fetch(await adresseQuizCree())).text();
   const iDR = htmlDR.lastIndexOf('MoteurQuiz.lancer('), cfgDR = JSON.parse(htmlDR.slice(iDR + 18, htmlDR.indexOf(');\n', iDR)));
   const qDR = cfgDR.questions, fait1 = qDR.filter(q => q.g === 'f1');
   ok(nbDR && +nbDR[1] === 4 * 3 + 1 + 5 + 3 + 2 && fait1.length === 3 && fait1.some(q => q.q === 'Que désigne « la trouchia » ?' && q.opts.length === 3 && q.a === 'une omelette aux blettes')
@@ -1214,7 +1236,7 @@ try {
   ok(/4 questions/.test(await page.locator('#g-resultat').innerText()) && gen.length === 4 && /flash-lite/.test(gen[1].u)
      && (gen[1].corps.match(/"inline_data"/g) || []).length === 2 && /"system_instruction".*Q\|question\|BONNE réponse/.test(gen[1].corps),
     'Gemini : 2 photos + consignes (instruction système) envoyées, repli sur le 2e modèle, quiz créé sans copier-coller');
-  const htmlBE = await (await fetch(BASE + '/exec?page=' + (await page.locator('#g-resultat a.btn').getAttribute('href')).match(/page=([^&#]+)/)[1])).text();
+  const htmlBE = await (await fetch(await adresseQuizCree())).text();
   ok(/flash-lite/.test(gen[2].u) && /parmi les lettres/.test(gen[2].corps) && /\[4\] He is = \?/.test(gen[2].corps) && !/"inline_data"/.test(gen[2].corps) && !gen[2].corps.includes('Avec I') && !/\[3\]/.test(gen[2].corps),
     'Gemini : contre-vérification à l\'aveugle (QCM et V/F, sans photos, sans explication ni saisie)');
   ok(/flash-lite/.test(gen[3].u) && gen[3].corps.includes('Lignes à revoir') && /\[5\] Q\|Quel verbe est mentionn/.test(gen[3].corps) && /\[4\] Q\|He is[^\n]*\\n +défaut repéré : une autre IA trouve deux bonnes/.test(gen[3].corps) && !/\[3\] S/.test(gen[3].corps)
@@ -1237,7 +1259,7 @@ try {
   }));
   await page.locator('#creer').click();
   await page.locator('#resultat .ok').waitFor({ timeout: 5000 });
-  await page.locator('#resultat a.btn').click();
+  await ouvrirQuizCree();
   await page.waitForURL(/page=quiz_listen-and-notes_/);
   await page.evaluate(() => {
     window.__dit = []; window.__notes = 0;
@@ -1280,7 +1302,7 @@ try {
   await page.locator('#creer').click();
   await page.locator('#resultat .ok').waitFor({ timeout: 5000 });
   ok(/8 questions/.test(await page.locator('#resultat').innerText()), 'format en lignes : les 8 nouveaux types sont reconnus');
-  await page.locator('#resultat a.btn').click();
+  await ouvrirQuizCree();
   await page.waitForURL(/page=quiz_huit-types_/);
   await page.locator('.start-btn').click();
   const exact = t => new RegExp('^\\s*(?:\\d+)?' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s*$');
@@ -1470,7 +1492,7 @@ try {
   await page.goto(BASE + '/exec');
   ok(await page.locator('#porte-parent').count() === 0, 'espace parent : pas de lien vers lui-même en bas de page');
   ok((await page.locator('.actions-tete a.principal').isVisible() && /Créer un quiz/.test(await page.locator('.actions-tete').innerText()) || await page.locator('.onglet-plus[aria-label="Créer un quiz"]').isVisible()) && await page.locator('#onglets').isVisible() && await page.locator('a.card').count() === 0, 'espace parent : l\'accueil est le tableau de bord des parents (« Créer un quiz » en haut, onglets, pas la page de l\'enfant)');
-  ok(await page.locator('#liste-quiz a.tester').count() > 0 && await page.locator('#liste-quiz button[data-f]').count() > 0, 'espace parent : chaque quiz peut être testé ou supprimé');
+  ok(await page.locator('#liste-quiz button[data-apercu]').count() > 0 && await page.locator('#liste-quiz button[data-f]').count() > 0, 'espace parent : chaque quiz peut être testé ou supprimé');
   ok(await page.locator('#info-gemini').count() === 0 && await page.locator('#g-appareil').count() === 0, 'espace parent : plus de sections « Cet appareil » ni « Mises à jour et clé Gemini » dans Réglages');
   // classe et thème : choix dans Réglages, thème posé sur <html>, montée automatique au 1er septembre
   ok(await page.locator('html').getAttribute('data-theme') === 'explorateurs' && await page.locator('#choix-classe').count() === 1, 'espace parent : thème par défaut « explorateurs » et choix de la classe dans Réglages');
@@ -1997,32 +2019,31 @@ try {
     ok(sep.hugo[0] === 'SoccaQuiz – Hugo' && sep.hugo[1] === 'CE1' && sep.hugo[2] === 'Hugo' && sep.lana[0] !== sep.hugo[0] && sep.lana[1] !== 'CE1' && sep.apres[0] === sep.lana[0] && sep.apres[1] === 'Lana',
       'famille : chaque enfant a son dossier, sa classe et son prénom ; on revient bien au premier — ' + JSON.stringify(sep));
     await page.goto(BASE + '/exec');
-    const fam = await page.locator('#famille').innerText().catch(() => '');
-    if (process.env.SQ_CAPTURE) { await page.setViewportSize({ width: 390, height: 800 }); await page.screenshot({ path: '/tmp/tb-mobile.png' }); await page.locator('#famille summary').click().catch(() => {}); await page.screenshot({ path: '/tmp/tb-menu.png' }); await page.locator('#famille summary').click().catch(() => {}); await page.setViewportSize({ width: 1100, height: 800 }); await page.screenshot({ path: '/tmp/tb-pc.png' }); }
-    // bouton du site de l'enfant : visible et nommé, même sur téléphone (plus un simple œil)
+    if (process.env.SQ_CAPTURE) { await page.setViewportSize({ width: 390, height: 800 }); await page.screenshot({ path: '/tmp/tb-mobile.png' }); await page.locator('.titre-page select').click(); await page.screenshot({ path: '/tmp/tb-menu.png' }); await page.setViewportSize({ width: 1100, height: 800 }); await page.screenshot({ path: '/tmp/tb-pc.png' }); }
+    // Le bouton vers le site enfant est absent, y compris sur téléphone.
     {
       const avantV = page.viewportSize(), avantU = (await ev('CONFIG.urlEnfant || ""')).r;
       await ev('CONFIG.urlEnfant = "https://script.google.com/macros/s/AKfycbENFANT/exec"');
       await page.setViewportSize({ width: 390, height: 800 });
       await page.goto(BASE + '/exec');
-      const b = await page.evaluate(() => { const a = document.getElementById('lien-enfant'), r = a.getBoundingClientRect(), t = [...a.querySelectorAll('.txt, .txt-court')].filter(x => getComputedStyle(x).display !== 'none').map(x => x.textContent.trim()); return { texte: t.join('|'), droite: Math.round(r.right), largeur: innerWidth, haut: Math.round(r.height), avatar: !!a.querySelector('.avatar-enfant') || !!a.querySelector('svg.ic') }; });   /* images bloquées dans le test : l'œil reste en repli */
+      const b = await page.evaluate(() => { const a = document.querySelector('.titre-page select'), r = a.getBoundingClientRect(); return { direct: !!document.getElementById('lien-enfant'), droite: Math.round(r.right), largeur: innerWidth, haut: Math.round(r.height) }; });
       await page.screenshot({ path: '/tmp/entete-tel.png', clip: { x: 0, y: 0, width: 390, height: 80 } }).catch(() => {});
       if (avantV) await page.setViewportSize(avantV);
       await ev('CONFIG.urlEnfant = ' + JSON.stringify(avantU));
       await page.goto(BASE + '/exec');
-      ok(b.texte === 'Son site' && b.droite <= b.largeur && b.haut >= 36 && b.avatar, 'espace parent sur téléphone : bouton « Son site » avec la mascotte (ou l\'œil en repli), dans l\'écran — ' + JSON.stringify(b));
+      ok(!b.direct && b.droite <= b.largeur && b.haut >= 36, 'espace parent sur téléphone : sélecteur accessible et aucun bouton vers le site enfant — ' + JSON.stringify(b));
     }
-    ok(await page.locator('#famille').isVisible() && /Lana/.test(await page.locator('#famille span.on').textContent()) && await page.locator(`#famille a[href="${P2}"]`).count() === 1,
-      'famille : sélecteur en haut de l\'espace parent (enfant affiché, lien vers l\'autre) — ' + fam.replace(/\s+/g, ' '));
-    // « Ajouter un enfant » (Réglages) : le nouvel enfant apparaît tout de suite dans le menu du haut, sans recharger la page ;
+    ok(await page.locator('.titre-page select').isVisible() && await page.locator('.titre-page select option:checked').textContent() === 'Lana' && await page.locator('.titre-page select option', { hasText: 'Hugo' }).count() === 1,
+      'famille : sélecteur du suivi avec les deux profils');
+    // « Ajouter un enfant » (Réglages) : le nouvel enfant apparaît tout de suite dans le sélecteur du suivi ;
     // le bouton « Partager » de l'onglet Quiz suit la même liste
     {
       const avantNav = await page.evaluate(() => performance.getEntriesByType('navigation').length + ':' + (window.__marqueSQ = Math.random()));
       await page.evaluate(() => { document.getElementById('nouvel-enfant').value = 'Mila'; document.getElementById('ajouter-enfant').click(); });
       await page.locator('#enfant-msg .ok').waitFor({ state: 'attached', timeout: 10000 }).catch(() => {});
-      const vu = await page.evaluate(() => ({ marque: window.__marqueSQ, menu: Array.from(document.querySelectorAll('#famille a, #famille span.on')).map(x => x.textContent.trim()), msg: (document.getElementById('enfant-msg') || {}).textContent || '', partager: document.querySelectorAll('#liste-quiz button[data-partager]').length }));
+      const vu = await page.evaluate(() => ({ marque: window.__marqueSQ, menu: Array.from(document.querySelectorAll('.titre-page select option')).map(x => x.textContent.trim()), msg: (document.getElementById('enfant-msg') || {}).textContent || '', partager: document.querySelectorAll('#liste-quiz button[data-partager]').length }));
       const idMila = (await ev('(enfants_().find(x => x.prenom === "Mila") || {}).id')).r;
-      ok(vu.marque === Number(avantNav.split(':')[1]) && vu.menu.some(t => /Mila/.test(t)) && /Mila/.test(vu.msg) && /menu des enfants/.test(vu.msg),
+      ok(vu.marque === Number(avantNav.split(':')[1]) && vu.menu.some(t => /Mila/.test(t)) && /Mila/.test(vu.msg) && /sélecteur du suivi/.test(vu.msg),
         'famille : enfant ajouté visible tout de suite dans le menu du haut, sans rechargement — ' + JSON.stringify(vu));
       const cartes = await page.evaluate(() => ({ seul: !!document.querySelector('#box-renommer #renommer-enfant') && !document.querySelector('#box-famille #renommer-enfant'), separees: document.getElementById('box-renommer').closest('.carte') !== document.getElementById('box-famille').closest('.carte') }));
       ok(cartes.seul && cartes.separees, 'Réglages : « Renommer » dans sa propre carte, séparée de « Enfants de la famille » — ' + JSON.stringify(cartes));
@@ -2050,7 +2071,7 @@ try {
     }
     // espace parent de Hugo (…?e=<id>) : ses réglages, ses quiz ; les appels des pages passent par apiPourEnfant() avec son id
     await page.goto(BASE + '/exec?e=' + H);
-    ok(/Hugo/.test(await page.locator('#famille span.on').textContent().catch(() => '')) && await page.locator(`#famille a[href="${P1}"]`).count() === 1, 'famille : espace parent de Hugo (…?e=<id>), lien de retour vers Lana');
+    ok(await page.locator('.titre-page select option:checked').textContent() === 'Hugo' && await page.locator('.titre-page select option', { hasText: 'Lana' }).count() === 1, 'famille : suivi de Hugo et sélection de Lana');
     const nLana = (await ev('quizDuDossier(' + JSON.stringify(join(DRIVE, 'SoccaQuiz')) + ').length')).r;
     await page.goto(BASE + '/exec?e=' + H + '&page=ajouter');
     await choisirImport(page);
@@ -2064,7 +2085,7 @@ try {
     ok(/Les fractions/.test(catHugo) && /Les volcans de Hugo/.test(catHugo), 'famille : liste des quiz de Hugo — ' + catHugo);
     await page.goto(BASE + '/exec');
     await page.locator('#o-reglages').click();
-    ok(await page.locator('#box-famille').isVisible() && await page.locator('#ajouter-enfant').isVisible() && /Hugo/.test(await page.locator('#famille-reglages').innerText()), 'famille : Réglages → enfants de la famille et « Ajouter un enfant »');
+    ok(await page.locator('#box-famille').isVisible() && await page.locator('#ajouter-enfant').isVisible() && await page.locator('.titre-page select option:checked').textContent() === 'Lana', 'famille : Réglages → ajout de profil et suivi sélectionné');
     const ret = await ev(`apiFamilleRetirer({ parent: "${P1}" }).erreur`);
     ok(!!ret.r, 'famille : le premier enfant ne peut pas être retiré de la liste d\'ici');
     const classeAvant = (await ev('classe_()')).r;
@@ -2139,7 +2160,7 @@ try {
     const retire2 = (await ev(`[apiFamilleRetirer({ parent: "${P2}" }).ok, enfants_().map(x => x.prenom).join(), PropertiesService.getScriptProperties().getKeys().filter(k => k.indexOf("${H}|") === 0).length]`)).r;
     await page.goto(BASE + '/exec');
     await page.locator('#o-reglages').click();
-    ok(retire2[0] === true && retire2[1] === 'Lana' && retire2[2] === 0 && (await page.locator('#famille details').count()) === 0 && /Un autre enfant/.test(await page.locator('#famille-reglages').innerText()),
+    ok(retire2[0] === true && retire2[1] === 'Lana' && retire2[2] === 0 && (await page.locator('.titre-page select option').count()) === 1 && await page.locator('#ajouter-enfant').isVisible(),
       'famille : enfant retiré (ses réglages effacés) → un seul enfant, pas de menu de choix, Réglages propose d\'en ajouter un — ' + JSON.stringify(retire2));
     const urls = await ev('[URL_SITE_.test("https://script.google.com/macros/s/AKfy-1_x/exec"), URL_SITE_.test("https://script.google.com/a/macros/ecole.fr/s/AKfy-1/exec"), URL_SITE_.test("https://script.google.com/macros/s/AKfy/exec?x=1")]');
     ok(urls.r.join() === 'true,true,false', 'famille : adresses des comptes Gmail et Google Workspace reconnues');

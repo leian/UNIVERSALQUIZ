@@ -169,7 +169,7 @@ try {
     await f.locator('a.card').first().click();
     await page.waitForFunction(() => /page=/.test(document.getElementById('cadre').src), null, { timeout: 5000 }).catch(() => {});
     await pret(page);
-    // lien « Espace parent » en bas de page : s'ouvre à part ; dans l'espace parent, « Site de l'enfant » ramène dans l'appli
+    // L’espace parent s’ouvre à part et propose le partage du lien enfant.
     f = sitePage(page);
     await f.locator('#porte-parent a').waitFor({ timeout: 8000 });
     const [fen] = await Promise.all([page.context().waitForEvent('page', { timeout: 8000 }).catch(() => null), f.locator('#porte-parent a').click()]);
@@ -178,11 +178,14 @@ try {
       await fen.waitForLoadState().catch(() => {});
       const fp = () => fen.frames().find(x => /^https:\/\/n-parent\./.test(x.url()));
       await fen.waitForFunction(() => true).catch(() => {});
-      for (let i = 0; i < 40 && !(fp() && await fp().locator('#lien-enfant').count().catch(() => 0)); i++) await fen.waitForTimeout(250);
-      const infos = fp() ? await fp().evaluate(() => ({ href: document.getElementById('lien-enfant').href, adresses: (document.getElementById('adresses') || {}).textContent || '' })) : {};
-      ok(infos.href === LIEN && infos.adresses.includes(LIEN) && !infos.adresses.includes(SITE), T('espace parent : lien « Site de l\'enfant » et adresse « à lui envoyer » = l\'appli — ' + JSON.stringify(infos).slice(0, 200)));
-      if (fp()) await fp().locator('#lien-enfant').click();
-      ok(await attendreApp(fen) && !(await bandeauEnfant(page.context())), T('espace parent → « Site de l\'enfant » : arrivée dans l\'appli, sans bandeau — ' + fen.url()));
+      for (let i = 0; i < 40 && !(fp() && await fp().locator('#o-reglages').count().catch(() => 0)); i++) await fen.waitForTimeout(250);
+      if (fp()) await fp().locator('#o-reglages').click();
+      const infos = fp() ? await fp().evaluate(() => ({
+        direct: !!document.getElementById('lien-enfant'),
+        copie: !!document.getElementById('copier-lien') && !document.getElementById('copier-lien').hidden,
+        adresses: (document.getElementById('adresses') || {}).textContent || ''
+      })) : {};
+      ok(!infos.direct && infos.copie && !infos.adresses.includes(SITE) && page.url() === LIEN, T('espace parent : partage du lien sans bouton vers le site enfant — ' + JSON.stringify(infos).slice(0, 200)));
       await fen.close();
     }
     await page.context().close();

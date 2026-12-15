@@ -1291,6 +1291,27 @@ function apiTexteQuiz(nom) {
   return { ok: true, titre: String(cfg.titre || ''), texte: lignesDeQuiz_(cfg), biblio: String(cfg.biblio || '') };
 }
 
+/* Aperçu isolé dans l'espace parent : aucun lien vers le site de l'enfant ni enregistrement de partie. */
+function apiApercuQuiz(nom) {
+  if (interdit_()) return refusEnfant_();
+  nom = String(nom || '').split('/').pop();
+  if (!/\.html?$/i.test(nom) || nom.length > 200) return { erreur: 'Quiz invalide.' };
+  const f = trouverFichier_(installer_().dossier, nom);
+  if (!f) return { erreur: 'Ce quiz n\'existe plus.' };
+  const cfg = configQuiz_(f.getBlob().getDataAsString('UTF-8'));
+  if (!cfg) return { erreur: 'Ce quiz ne peut pas être affiché en aperçu.' };
+  const theme = themeDe_(classe_());
+  const contexte = { apercu: true, espace: 'parent', page: 'apercu', chemin: '/apercu.html', classe: classe_(), theme };
+  const styles = ['moteur-quiz.css', 'themes.css'].map(n => lib_(COMMUN[n], false)).join('\n');
+  const scripts = ['suivi.js', 'recompenses.js', 'dessins.js', 'badges.js', 'animations.js', 'moteur-quiz.js']
+    .map(n => lib_(COMMUN[n], false)).join('\n');
+  const html = '<!doctype html><html lang="fr" data-theme="' + theme + '"><head><meta charset="utf-8">' +
+    '<meta name="viewport" content="width=device-width, initial-scale=1">' + styles +
+    '<script>window.__UQ=' + jsonScript_(contexte) + ';<\/script>' + scripts +
+    '</head><body><div class="container" id="app"></div><script>MoteurQuiz.lancer(' + jsonScript_(cfg) + ');<\/script></body></html>';
+  return { ok: true, html };
+}
+
 /* Corriger un quiz du site : son texte (format en lignes) remplace son contenu, sous le même nom de fichier
    (adresse, résultats et révisions gardés). Mêmes contrôles qu'à la création. o.biblio / o.biblioV : mise à jour
    depuis la bibliothèque ; sinon l'identifiant de la bibliothèque déjà dans le quiz est gardé. */

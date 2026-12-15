@@ -74,10 +74,10 @@ button.lien{background:none;border:none;padding:0;font:inherit;color:var(--accen
 @media (prefers-reduced-motion:reduce){.bloc-copier{animation:none;box-shadow:0 0 0 2px var(--accent)}}
 /* bouton « Jouer au quiz » qui brille après la création */
 @keyframes brille{0%,100%{box-shadow:0 0 0 0 rgba(212,160,23,.0),0 2px 6px rgba(0,0,0,.15)}50%{box-shadow:0 0 0 6px rgba(212,160,23,.45),0 0 22px 6px rgba(212,160,23,.55)}}
-a.btn.brille{animation:brille 1.6s ease-in-out infinite;position:relative;overflow:hidden}
-a.btn.brille::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);animation:reflet 2.4s ease-in-out infinite;pointer-events:none}
+.btn.brille{animation:brille 1.6s ease-in-out infinite;position:relative;overflow:hidden}
+.btn.brille::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);animation:reflet 2.4s ease-in-out infinite;pointer-events:none}
 @keyframes reflet{0%{left:-60%}60%,100%{left:130%}}
-@media (prefers-reduced-motion:reduce){a.btn.brille,a.btn.brille::after{animation:none}a.btn.brille{box-shadow:0 0 0 4px rgba(212,160,23,.6)}}
+@media (prefers-reduced-motion:reduce){.btn.brille,.btn.brille::after{animation:none}.btn.brille{box-shadow:0 0 0 4px rgba(212,160,23,.6)}}
 .barre-retour{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:2px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.12);padding:12px 16px calc(12px + env(safe-area-inset-bottom));text-align:center}
 .barre-retour .btn{font-size:1.1rem;padding:14px 22px}
 .barre-retour p{margin:6px 0 0}
@@ -143,7 +143,7 @@ summary{padding:10px 0}
 #profils{margin-top:10px}
 #progression:focus{outline:none}
 #essai-quiz{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;padding:0;border:0;background:var(--bg)}
-#essai-quiz iframe{display:block;width:100%;height:100%;border:0}
+#essai-quiz iframe{display:block;width:100%;height:calc(100% - 52px);border:0}
 body:has(#essai-quiz[open]){overflow:hidden}
 #fin h2{font-size:1.25rem}
 #fin .resume{clear:both;padding:12px;background:var(--bg);border-radius:12px}
@@ -914,30 +914,32 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     copie.onclick = copieLien;
     zone.append(copie, info);
   }
-  // Garder le partage en place pendant l’essai. Seul le lien enfant entre dans le cadre.
+  // L'essai reste dans l'espace parent et ne conserve aucune partie.
   function preparerEssai(res, page) {
-    const dialogue = $('essai-quiz');
-    if (!sq || !U.appli || !dialogue.showModal) return;
-    const url = new URL(U.appli, window.parent.location.href);
-    if (url.origin !== window.parent.location.origin) return;
-    url.searchParams.set('apercu', '1');
-    url.hash = encodeURIComponent(page);
-    const bouton = document.createElement('button');
-    bouton.type = 'button';
-    bouton.className = 'btn brille';
-    bouton.textContent = '▶ Essayer le quiz';
+    const dialogue = $('essai-quiz'), bouton = res.querySelector('button.brille');
+    if (!bouton) return;
+    if (!dialogue.showModal || !(window.google && google.script && google.script.run)) {
+      bouton.disabled = true; bouton.textContent = 'Aperçu indisponible'; return;
+    }
     bouton.onclick = () => {
       if (dialogue.open) return;
-      const cadre = document.createElement('iframe');
-      cadre.id = 'apercu-creation';
-      cadre.title = 'Essai du quiz sans enregistrement';
-      cadre.allow = 'microphone; autoplay';
-      cadre.src = url.href;
-      dialogue.onclose = () => { cadre.remove(); bouton.focus({preventScroll:true}); };
-      dialogue.replaceChildren(cadre);
+      const fermer = document.createElement('button'), etat = document.createElement('p');
+      fermer.type = 'button'; fermer.className = 'btn'; fermer.textContent = 'Fermer l’aperçu';
+      etat.setAttribute('role', 'status'); etat.textContent = 'Chargement de l’aperçu…';
+      dialogue.replaceChildren(fermer, etat);
+      fermer.onclick = () => dialogue.close();
+      dialogue.onclose = () => { dialogue.replaceChildren(); bouton.focus({preventScroll:true}); };
       dialogue.showModal();
+      google.script.run.withSuccessHandler(r => {
+        if (!dialogue.open || !etat.isConnected) return;
+        if (!r || !r.ok || !r.html) { etat.textContent = (r && r.erreur) || 'Aperçu indisponible.'; return; }
+        const cadre = document.createElement('iframe');
+        cadre.id = 'apercu-creation'; cadre.title = 'Essai du quiz sans enregistrement';
+        cadre.setAttribute('sandbox', 'allow-scripts'); cadre.srcdoc = r.html;
+        etat.replaceWith(cadre);
+      }).withFailureHandler(() => { if (etat.isConnected) etat.textContent = 'Aperçu indisponible. Réessaie.'; })
+        .apiApercuQuiz(/\.html?$/i.test(page) ? page : page + '.html');
     };
-    res.querySelector('a.brille').replaceWith(bouton);
   }
   function creerDirect(texte, res, bouton, cible, diagnostic, local = false) {
     const arret = () => { if (res.__p) res.__p.fin(); };
@@ -959,7 +961,6 @@ V|La lave est de la roche fondue.|V|…</pre></div>
           res.innerHTML = '<div class="ko">😕 ' + h(r && r.erreur || 'Enregistrement non confirmé. Vérifie tes quiz avant de réessayer.') + '</div>';
           fini(r && r.erreur ? r : null); return;
         }
-        const url = urlPage(r.page);
         const titre = adulte ? 'Ton quiz est prêt !' : prenom ? 'Le quiz de ' + prenom + ' est prêt !' : 'Le quiz est prêt !';
         res.innerHTML = '<div class="ok"><span class="mascotte m-bravo cr-bravo"></span><h2>' + h(titre) + '</h2>' +
           '<div class="resume"><strong>' + h(r.icone || '') + ' ' + h(r.titre) + '</strong><br>' +
@@ -967,7 +968,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
           '<br>' + h(r.nb) + (r.nb === 1 ? ' question' : ' questions') +
           (r.illustrees != null ? ', dont ' + h(r.illustrees) + (r.illustrees === 1 ? ' illustrée' : ' illustrées') : '') + '</div>' +
           '<div class="envoi"></div>' +
-          '<a class="btn brille" href="' + h(url) + '" target="_top">▶ Essayer le quiz</a> ' +
+          '<button type="button" class="btn brille">▶ Essayer le quiz</button> ' +
           '<button class="btn leger encore">Créer un autre quiz</button>' +
           '<p><a href="tableau-de-bord.html">Revenir à l’espace parent</a></p>' +
           (r.jouables && r.jouables < r.nb ? '<p>' + h(r.jouables) + ' questions vraiment différentes : les autres reposent une même définition sous une autre forme.</p>' : '') +
@@ -986,9 +987,9 @@ V|La lave est de la roche fondue.|V|…</pre></div>
           if (sq) sq.aller('ajouter');
           else window.top.location.href = urlPage('ajouter');
         };
+        preparerEssai(res, r.page);
         if (!local) {
           publie = true;
-          preparerEssai(res, r.page);
           $('reponse').value = '';
           photos = []; dessinerPages();
           $('fin').append(res);
