@@ -1968,6 +1968,8 @@ test('Création adulte sans photo et double clic', async ({page, famille}) => {
   await c.locator('#bienvenue button.principal').click();
   await c.locator('#suite-profil a').click();
   await ouvrirMethode(c);
+  await expect(c.locator('#reponse')).toHaveAttribute('placeholder', /Collez ici/);
+  expect(await c.locator('body').evaluate(() => window.__consignes.messageCourt())).toContain('Vouvoie l’apprenant adulte.');
   let publications = 0;
   page.on('request', r => { if (r.method() === 'POST' && r.postData()?.includes('apiAjouterQuiz')) publications++; });
   await c.locator('#reponse').fill([entete,...lignes].join('\n'));
@@ -1975,7 +1977,7 @@ test('Création adulte sans photo et double clic', async ({page, famille}) => {
     b.click(); b.click();
     return b.ownerDocument.querySelector('#progression').textContent;
   })).toBe('✓✓3');
-  await expect(c.locator('#fin')).toContainText('Ton quiz est prêt');
+  await expect(c.locator('#fin')).toContainText('Votre quiz est prêt');
   await expect(c.locator('#fin')).not.toContainText('mon enfant');
   await expect(c.locator('#fin')).not.toContainText(/QR code/i);
   await c.locator('#fin .brille').click();
@@ -2014,13 +2016,16 @@ test('Création · changer de destinataire conserve le brouillon et publie sur l
   await expect(c.locator('#reponse')).toBeVisible();
   await expect(c.locator('#reponse')).toHaveValue(texte);
   await c.locator('#creer').click();
-  await expect(c.locator('#fin')).toContainText('Ton quiz est prêt');
+  await expect(c.locator('#fin')).toContainText('Votre quiz est prêt');
   await expect(c.locator('#progression .fait')).toHaveText(['✓', '✓', '✓', '✓']);
   await expect(c.locator('#progression [aria-current]')).toHaveCount(0);
   await page.goto(famille.enfant + '&e=' + id);
   await expect(c.locator('a.card').filter({hasText:titre})).toHaveCount(1);
+  await expect(c.locator('#salut')).toHaveText('Bonjour Alex !');
+  await expect(c.locator('#accueil-consigne')).toContainText('Choisissez un quiz');
   await page.goto(famille.enfant);
-  await expect(c.locator('#salut')).toBeVisible();
+  await expect(c.locator('#salut')).toHaveText('Salut Camille !');
+  await expect(c.locator('#accueil-consigne')).toContainText('Choisis un quiz');
   await expect(c.locator('a.card').filter({hasText:titre})).toHaveCount(0);
 });
 
