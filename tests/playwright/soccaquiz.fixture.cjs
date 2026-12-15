@@ -135,6 +135,11 @@ const test = base.extend({
           0
         `),
         parties: () => evalServeur('LIGNES_ = null; lireLignes_().length'),
+        // Comme le relais en production, servir l’essai sur la même origine que le parent.
+        essaiLocal: () => evalServeur(`
+          urlAppli_ = function () { return "${enfant}" + (estPremier_() ? "" : "&e=" + enfantId_()); };
+          0
+        `),
         sansProfil: () => evalServeur(`
           CONFIG.espace = "enfant";
           CONFIG.prenom = "";

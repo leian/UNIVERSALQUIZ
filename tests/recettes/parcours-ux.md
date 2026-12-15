@@ -98,3 +98,30 @@ Arrêter et signaler toute confusion de compte, perte de données, demande de no
 - Sous Windows, tests/test.mjs a été lancé dans une copie à fins de ligne LF, car nombres-stricts recherche une séquence littérale. Le faux Drive utilise désormais les utilitaires de chemins natifs, SQKE vérifie le rejet d’une jonction sur Windows, et la variante sans partage fixe explicitement cette capacité du navigateur. Les assertions sont conservées. SQLQ a dépassé son seuil sous charge, puis a mesuré 33,60 ms seul et 39,20 ms dans la dernière suite pour 100 questions (seuil 50 ms).
 - La dernière exécution complète de node tests/test.mjs se termine avec le code 0. Un clic sur la carte du quiz en mode classique dans tests/test-appli.mjs avait dépassé le délai lors d’une exécution précédente. Le test seul puis la suite entière sans exécution concurrente passent, sans modification de ce test. Les 86 scénarios Playwright finaux passent sans nouvelle tentative.
 - Recette manuelle authentifiée et essai physique à deux appareils non effectués. Aucune validation de Yan, fusion ou publication à cette étape.
+
+## Création guidée et partage · base cd8f67b
+
+La PR #151 avait déjà ajouté le profil initial, deux raccourcis vers les méthodes et le partage du lien personnel. Dans la page de création, ces raccourcis faisaient défiler un seul document. Les deux méthodes avaient chacune leur sélection de photos. Après publication, « Créer un autre quiz » revenait en haut du même formulaire.
+
+| Écran | Fonctions reprises et décisions |
+| --- | --- |
+| Destinataire | Le serveur fournit la famille au chargement, avec le profil courant, la classe et le dossier graphique officiel selon l’âge, l’allure et la tenue. Un seul profil ouvre les leçons directement. Un adulte supplémentaire reste sélectionnable. Le tableau de bord existant gère le premier profil sans prénom. |
+| Leçons | Caméra arrière, galerie multiple, réduction JPEG, limite et messages de fichiers illisibles, miniatures, retrait global. Le retrait individuel et le déplacement vers la gauche agissent sur la même liste pour les deux méthodes. L’import de texte autorise zéro photo. |
+| Création | Classe, 20/30/40 questions et copies à d’autres profils sous Paramètres. Gemini conserve la clé, les modèles de secours, les délais, la relecture, les étapes réelles et les erreurs. Claude, ChatGPT, Mistral et Grok conservent les liens préremplis, la copie des consignes, le partage de fichiers si compatible, le bandeau de retour, le collage et la saisie de secours. Les sites externes demandent toujours de joindre les images à la main. |
+| Publication | Formats en lignes et JSON, illustrations automatiques, contrôles et raccourcissement inchangés. Le serveur renvoie aussi l’icône et la matière normalisées. La dernière étape exige une réponse positive et une page enregistrée. Elle présente les nombres réels, avertissements, conseils SQLQ et copies aux autres profils. Aucune durée inventée. |
+| Partage | Lien permanent du profil, partage système et copie de secours, essai du quiz, nouvelle création et retour parent. Le profil adulte propose son propre lien. Aucun envoi automatique ni QR code. |
+
+La sélection se fait dans le contexte du profil, par identifiant interne. Dans l’application, le changement de destinataire demande la page du profil choisi et vérifie l’identifiant retourné avant de mettre à jour l’adresse et le contexte parent. Les pages, la réponse, la méthode et le nombre de questions passent en mémoire au cadre suivant. La classe et les copies dépendent du destinataire. Une nouvelle création recharge un formulaire vierge. L’ancien accès Apps Script autonome change de profil par navigation complète. Le brouillon ne traverse pas cette navigation ni un rechargement du navigateur.
+
+Le verrou du formulaire empêche les doubles clics. Il ne garantit pas une opération unique si la connexion se coupe après l’écriture côté serveur et que le parent renvoie sa demande. Vérifier le catalogue en cas de réponse perdue. Aucun changement de stockage, de format de quiz, de consignes ni des cinq moteurs. La carte Maths sans IA reste masquée conformément à la décision du 13 décembre.
+
+### Captures à 390 × 844
+
+Chromium mobile, profils fictifs et ressources officielles locales. La photo de démonstration est l’icône existante. Seul le haut des écrans 6 et 7 était visible dans la référence jointe. Les autres dispositions suivent le brief écrit.
+
+| Parcours | Destinataire | Leçons | Méthode | Partage |
+| --- | --- | --- | --- | --- |
+| Plusieurs profils | [1](creation-quiz/long-1.png) | [2](creation-quiz/long-2.png) | [3](creation-quiz/long-3.png) | [4](creation-quiz/long-4.png) |
+| Un profil | Sauté | [1](creation-quiz/court-1.png) | [2](creation-quiz/court-2.png) | [3](creation-quiz/court-3.png) |
+
+Les tests utilisent un Drive temporaire et un serveur Google simulé. Les deux parcours vérifient les largeurs 320, 360, 375, 390, 430, 768 et 1280 px. La caméra reçoit un fichier de test, Gemini une réponse simulée, et le partage natif un substitut contrôlé. Sur appareil réel, reprendre la recette ci-dessus avec OAuth, Drive, photo de leçon anonyme, assistant externe, Gemini et ouverture du lien sur un deuxième appareil. Aucun compte réel ni destinataire externe utilisé.
