@@ -21,7 +21,7 @@ h1{font-size:1.8rem;margin:.2em 0 .1em;text-align:center}
 .pour-qui label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
 .pour-qui input{width:18px;height:18px;accent-color:var(--rouge,#c0392b)}
 label{font-weight:600}
-input[type=text],select{font:inherit;padding:8px 10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+input[type=text],input[type=password],select{font:inherit;padding:8px 10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
 textarea{width:100%;font:13px/1.4 ui-monospace,Consolas,monospace;padding:10px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);resize:vertical}
 .btn{display:inline-flex;align-items:center;gap:6px;font:600 1rem system-ui,sans-serif;border:none;border-radius:999px;padding:10px 18px;cursor:pointer;background:var(--accent);color:#fff;text-decoration:none}
 .btn.leger{background:var(--card);color:var(--ink);border:2px solid var(--line)}
@@ -65,7 +65,11 @@ ol.ia-pas .ias{margin-top:8px}
 .bloc-ia pre{margin:0;padding:10px 12px;color:#d8d8de;font:12.5px/1.55 ui-monospace,Menlo,Consolas,monospace;white-space:pre;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent)}
 .ico-copie{display:inline-block;width:1.05em;height:1.05em;vertical-align:-.15em}
 #suivant:disabled{cursor:not-allowed}
-#importer-quiz{display:block;margin:4px auto;min-height:44px}
+#g-guide h3{margin:18px 0 6px;font-size:1rem}
+#g-guide label,#g-guide summary{display:block;margin:10px 0 4px}
+#g-guide summary{display:list-item;cursor:pointer}
+#g-cle{width:100%;min-height:44px}
+#importer-quiz,#g-autre{display:block;margin:4px auto;min-height:44px}
 button.lien{background:none;border:none;padding:0;font:inherit;color:var(--accent);text-decoration:underline;cursor:pointer}
 @media (prefers-reduced-motion:reduce){.bloc-copier{animation:none;box-shadow:0 0 0 2px var(--accent)}}
 /* bouton « Jouer au quiz » qui brille après la création */
@@ -207,20 +211,7 @@ body:has(#essai-quiz[open]){overflow:hidden}
   <section class="etape" id="gemini" hidden>
     <h2>Avec Gemini</h2>
     <p id="sans-photo" class="petit">Ajoute une photo à l’étape précédente pour créer ton quiz avec Gemini.</p>
-    <div id="g-sans-cle" class="cache">
-      <p>Gemini, l'IA de Google, crée le quiz directement ici, gratuitement. Il faut d'abord une <b>clé Gemini</b>, à créer <b>une seule fois</b> :</p>
-      <ol class="pas">
-        <li><a class="btn" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">🔑 Obtenir ma clé Gemini</a><br>
-          <span class="petit">Google AI Studio s'ouvre avec ton compte Google : touche <b>« Create API key »</b> (Créer une clé), puis <b>« Copy »</b> (Copier). S'il demande un projet, choisis celui proposé.</span></li>
-        <li>Reviens ici, puis : <button class="btn" id="g-coller" type="button">📋 Coller ma clé</button><br>
-          <span class="petit">SoccaQuiz vérifie la clé et la garde pour toi : à faire une seule fois.</span></li>
-      </ol>
-      <details class="petit" id="g-manuel"><summary>Coller la clé à la main</summary>
-        <input type="text" id="g-cle" placeholder="AQ.…" autocomplete="off" spellcheck="false" style="width:100%;margin:6px 0"><br>
-        <button class="btn leger" id="g-enregistrer" type="button">Enregistrer la clé</button>
-      </details>
-      <p class="petit">La clé est gratuite et sans carte bancaire. En Europe, Google n'utilise pas les photos envoyées avec la clé gratuite pour améliorer ses produits ; ailleurs, il peut le faire. La clé Gemini est réservée à l'adulte qui la crée : l'enfant n'a jamais accès à Gemini.</p>
-    </div>
+    <button id="g-configurer" class="btn suite" type="button" hidden>🔑 Configurer Gemini</button>
     <div id="g-avec-cle" class="cache">
       <button class="btn" id="g-creer" type="button" disabled>✨ Créer le quiz</button>
       <p class="petit"><a href="#" id="g-changer">Changer de clé Gemini</a></p>
@@ -274,6 +265,33 @@ V|La lave est de la roche fondue.|V|…</pre></div>
   </div>
 
   </div>
+  <section class="etape" id="g-sans-cle" hidden>
+    <h2>🔑 Active la création automatique</h2>
+    <p>Tu as besoin d’une clé Gemini personnelle. Une seule configuration suffit pour tous tes profils.</p>
+    <div id="g-guide">
+      <h3>1. Crée ta clé chez Google</h3>
+      <a class="btn leger suite" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Créer ma clé Gemini ↗</a>
+      <details class="petit"><summary>Comment faire dans Google AI Studio ?</summary>
+        <p>Connecte-toi avec ton compte Google adulte. Garde cet onglet ouvert pour retrouver tes photos.</p>
+        <ol class="pas">
+          <li>➕ Choisis <b>Create API key</b> (Créer une clé API).</li>
+          <li>📁 Si Google te le demande, donne un nom à la clé, choisis ou crée un projet, puis confirme.</li>
+          <li>📋 Touche <b>Copy</b> (Copier) à côté de la clé, puis reviens ici.</li>
+        </ol>
+      </details>
+      <h3>2. Colle ta clé</h3>
+      <button class="btn leger" id="g-coller" type="button">📋 Coller ma clé</button>
+      <label for="g-cle" class="petit">Ou colle-la directement dans ce champ</label>
+      <input type="password" id="g-cle" autocomplete="off" spellcheck="false" placeholder="Clé Gemini">
+      <div id="g-etat" role="status"></div>
+      <p class="petit">🔒 Ne partage jamais ta clé. Elle est enregistrée dans ton installation SoccaQuiz et reste inaccessible aux enfants.</p>
+      <h3>3. Lance la création</h3>
+      <p class="petit">Ta clé sera vérifiée avant enregistrement. Tes photos seront envoyées à Gemini pour créer le quiz. Selon ton pays et ton offre, Google peut les utiliser pour améliorer ses produits.</p>
+      <button class="btn suite" id="g-enregistrer" type="button">Enregistrer et créer le quiz</button>
+      <button class="lien" type="button" id="g-autre">Je préfère utiliser une autre IA</button>
+      <button class="btn leger" type="button" id="g-retour">← Méthodes</button>
+    </div>
+  </section>
   <section id="fin" hidden></section>
   <dialog id="essai-quiz" aria-label="Essai du quiz"></dialog>
   <div id="maj" class="maj" hidden></div>
@@ -321,13 +339,15 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     $('confirmer').disabled = !choix;
     $('profils').hidden = false;
   }
+  let configuration = false;
   const parcours = multiple ? ['guide','lecon','methodes','fin'] : ['lecon','methodes','fin'];
   function afficherProgression(id, enCours = false) {
-    const progression = $('progression'), index = parcours.indexOf(enCours ? 'fin' : id);
+    const etapes = configuration ? [...parcours.slice(0,-1), 'g-sans-cle', 'fin'] : parcours;
+    const progression = $('progression'), index = etapes.indexOf(enCours ? 'fin' : id);
     const termine = id === 'fin';
-    progression.setAttribute('aria-label', enCours ? 'Création du quiz en cours' : termine ? 'Toutes les étapes sont terminées' : 'Étape ' + (index + 1) + ' sur ' + parcours.length);
+    progression.setAttribute('aria-label', enCours ? 'Création du quiz en cours' : termine ? 'Toutes les étapes sont terminées' : 'Étape ' + (index + 1) + ' sur ' + etapes.length);
     progression.replaceChildren();
-    parcours.forEach((nom, i) => {
+    etapes.forEach((nom, i) => {
       const point = document.createElement('span');
       const fait = termine || i < index;
       point.textContent = fait ? '✓' : i + 1;
@@ -339,6 +359,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
   function afficher(id) {
     if ((creation || publie) && id !== 'fin') return;
     etape = id;
+    $('g-sans-cle').hidden = id !== 'g-sans-cle';
     for (const nom of parcours) $(nom).hidden = nom !== id;
     $('destinataire').hidden = id === 'guide' || id === 'fin';
     partiIA = false; barre(false);
@@ -357,10 +378,14 @@ V|La lave est de la roche fondue.|V|…</pre></div>
       b.setAttribute('aria-pressed', String(b.dataset.vers === nom));
     });
     $('sans-photo').hidden = !!photos.length;
+    etatGemini();
     $('partager').hidden = !photos.length;
     $('partager').disabled = !photos.length;
   }
-  document.querySelectorAll('[data-vers]').forEach(b => b.onclick = () => choisirMethode(b.dataset.vers));
+  document.querySelectorAll('[data-vers]').forEach(b => b.onclick = () => {
+    choisirMethode(b.dataset.vers);
+    if (methode === 'gemini' && !cle && photos.length) configurerGemini();
+  });
   $('confirmer').onclick = () => {
     if (choix.ici) return afficher('lecon');
     if (!sq || !sq.choisirDestinataire || !choix.id) {
@@ -1186,7 +1211,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
   function verrouiller(actif) {
     creation = actif;
     if (etape === 'methodes') afficherProgression(etape, actif);
-    $('methodes').querySelectorAll('nav, #secours, .ia-pas, #g-avec-cle, #g-sans-cle').forEach(el => el.inert = actif);
+    $('methodes').querySelectorAll('nav, #secours, .ia-pas, #g-avec-cle, #g-configurer').forEach(el => el.inert = actif);
     if (actif) { partiIA = false; barre(false); }
   }
   async function importer(texte, res, bouton) {
@@ -1203,39 +1228,70 @@ V|La lave est de la roche fondue.|V|…</pre></div>
   const MODELES = ['gemini-flash-latest', 'gemini-flash-lite-latest'];
   let cle = U.gemini || '', photos = [];
   function etatGemini() {
-    $('g-sans-cle').classList.toggle('cache', !!cle);
+    $('g-configurer').hidden = !!cle || !photos.length;
+    $('g-changer').hidden = !photos.length;
     $('g-avec-cle').classList.toggle('cache', !cle);
   }
   etatGemini();
 
+  function configurerGemini() {
+    if (creation || publie || !photos.length) return;
+    configuration = true;
+    $('g-etat').textContent = '';
+    afficher('g-sans-cle');
+  }
+  function quitterConfiguration(nom) {
+    configuration = false;
+    $('g-cle').value = '';
+    methode = nom;
+    afficher('methodes');
+  }
+  $('g-configurer').onclick = configurerGemini;
+  $('g-retour').onclick = () => quitterConfiguration('gemini');
+  $('g-autre').onclick = () => quitterConfiguration('autre-ia');
   $('g-enregistrer').addEventListener('click', async () => {
-    const c = $('g-cle').value.trim(), res = $('g-resultat');
-    if (!/^(AIza|AQ\.)[\w.\-]{25,200}$/.test(c)) { res.innerHTML = '<div class="ko">Ce n\'est pas une clé Gemini : elle commence par AQ. ou AIza et fait plusieurs dizaines de caractères. Copie-la en entier.</div>'; return; }
-    $('g-enregistrer').disabled = true; res.innerHTML = '<p class="petit">Vérification de la clé…</p>';
+    const c = $('g-cle').value.trim(), res = $('g-etat');
+    if ($('g-enregistrer').disabled || etape !== 'g-sans-cle') return;
+    if (!/^(AIza|AQ\.)[\w.\-]{25,200}$/.test(c)) {
+      res.textContent = 'Copie la clé complète depuis Google AI Studio. Elle commence par AQ. ou AIza.';
+      $('g-cle').focus();
+      return;
+    }
+    $('g-guide').querySelectorAll('button,input').forEach(el => el.disabled = true);
+    res.textContent = 'Vérification de la clé…';
+    res.scrollIntoView({block:'nearest'});
     try {
       const r = await appelJson(API_GEMINI.slice(0, -1) + '?pageSize=1', { headers: { 'x-goog-api-key': c } }, 30000);
       if (!r.ok) throw new Error(messageErreur(r));
-      google.script.run
-        .withSuccessHandler(r => { $('g-enregistrer').disabled = false; if (r && r.erreur) { res.innerHTML = '<div class="ko">😕 ' + h(r.erreur) + '</div>'; return; } cle = c; $('g-cle').value = ''; etatGemini(); res.innerHTML = '<div class="ok">✅ Clé enregistrée.</div>'; })
-        .withFailureHandler(e => { $('g-enregistrer').disabled = false; res.innerHTML = '<div class="ko">😕 ' + h(echecGoogle(e)) + '</div>'; })
-        .apiGeminiCle({ cle: c });
+      const sauvegarde = await new Promise((resolve, reject) => google.script.run
+        .withSuccessHandler(resolve)
+        .withFailureHandler(e => reject(new Error(echecGoogle(e))))
+        .apiGeminiCle({ cle: c }));
+      if (!sauvegarde?.ok) throw new Error(sauvegarde?.erreur || 'Enregistrement impossible. Réessaie.');
     } catch (e) {
-      $('g-enregistrer').disabled = false;
-      res.innerHTML = '<div class="ko">😕 ' + h(e.message) + '</div>';
-    }
+      res.innerHTML = '<div class="ko">' + h(e.message) + '</div>';
+      res.scrollIntoView({block:'nearest'});
+      return;
+    } finally { $('g-guide').querySelectorAll('button,input').forEach(el => el.disabled = false); }
+    cle = c;
+    $('g-cle').value = '';
+    methode = 'gemini';
+    afficher('methodes');
+    $('g-creer').click();
   });
-  // « Coller ma clé » : lit le presse-papiers (le téléphone demande l'autorisation une fois), puis vérifie et enregistre
   $('g-coller').addEventListener('click', async () => {
     let t = '';
-    try { t = (await navigator.clipboard.readText() || '').trim(); } catch (e) {}
+    try { t = await navigator.clipboard.readText(); } catch (e) {}
+    if (etape !== 'g-sans-cle' || $('g-enregistrer').disabled) return;
     const m = t.match(/(AIza|AQ\.)[\w.\-]{25,200}/);
     if (!m) {
-      $('g-manuel').open = true; $('g-cle').focus();
-      $('g-resultat').innerHTML = '<div class="ko">' + (t ? 'Le presse-papiers ne contient pas de clé Gemini : dans AI Studio, touche « Copy » à côté de la clé, puis reviens.' : 'Ton navigateur n\'a pas laissé lire le presse-papiers : colle la clé dans le champ ci-dessous (appui long → Coller).') + '</div>';
+      $('g-etat').textContent = 'Colle la clé directement dans le champ « Clé Gemini ».';
+      $('g-cle').focus();
       return;
     }
     $('g-cle').value = m[0];
-    $('g-enregistrer').click();
+    $('g-etat').textContent = 'Clé collée. Vérifie et enregistre ta clé pour lancer le quiz.';
+    $('g-enregistrer').focus({preventScroll:true});
   });
   /* ---------- autres IA : photos + demande envoyées ensemble par le menu Partager du téléphone ----------
      Un lien vers l'IA ne transporte que du texte ; le partage (Web Share) envoie aussi les photos à l'appli choisie.
@@ -1316,7 +1372,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     lignes.forEach((l, i) => x.fillText(l, M, haut + i * H, L - 2 * M));
     return new Promise((ok, ko) => { try { c.toBlob(b => { c.width = c.height = 0; b ? ok(new File([b], 'demande.jpg', { type: 'image/jpeg' })) : ko(new Error('image')); }, 'image/jpeg', 0.9); } catch (e) { ko(e); } });
   }
-  $('g-changer').addEventListener('click', ev => { ev.preventDefault(); cle = ''; etatGemini(); $('g-resultat').innerHTML = ''; });
+  $('g-changer').addEventListener('click', ev => { ev.preventDefault(); configurerGemini(); });
 
   // photos réduites dans le navigateur (1600 px, JPEG) : envoi plus rapide, rien n'est gardé.
   // Une photo à la fois (8 photos de 12 Mpx décodées ensemble font planter Safari sur un vieil iPhone).
@@ -1435,10 +1491,10 @@ V|La lave est de la roche fondue.|V|…</pre></div>
   }
   function messageErreur(r) {
     const d = r.d || {}, m = (d.error && ((d.error.status || '') + ' ' + (d.error.message || ''))) || '';
-    if (r.status === 401 || /API_KEY_INVALID|API key not valid|API_KEY|UNAUTHENTICATED/i.test(m)) return 'Google refuse cette clé Gemini. Vérifie que tu l\'as copiée en entier, ou crée-en une nouvelle (« Changer de clé Gemini »).';
+    if (r.status === 401 || /API_KEY_INVALID|API key not valid|API_KEY|UNAUTHENTICATED/i.test(m)) return 'Google refuse cette clé Gemini. Vérifie que tu l\'as copiée en entier, ou crée-en une nouvelle dans Google AI Studio.';
     if (r.status === 429) return 'Le quota gratuit de Gemini est atteint pour le moment. Réessaie dans une minute (ou demain), ou choisis « Utiliser ton IA ».';
     if (/location is not supported/i.test(m)) return 'Gemini n\'est pas disponible depuis ce pays.';
-    if (r.status === 403 || /PERMISSION_DENIED|SERVICE_DISABLED/i.test(m)) return 'Cette clé est limitée ou l\'API Gemini n\'est pas activée : crée une nouvelle clé dans Google AI Studio (« Changer de clé Gemini »).';
+    if (r.status === 403 || /PERMISSION_DENIED|SERVICE_DISABLED/i.test(m)) return 'Cette clé est limitée ou l\'API Gemini n\'est pas activée : crée une nouvelle clé dans Google AI Studio.';
     if (r.status >= 500) return 'Gemini est surchargé en ce moment. Réessaie dans un instant, ou choisis « Utiliser ton IA ».';
     return 'Gemini a répondu une erreur (code ' + r.status + '). Réessaie dans un instant, ou choisis « Utiliser ton IA ».';
   }
@@ -1701,6 +1757,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     } catch (e) {
       p.fin(); res.innerHTML = '<div class="ko">😕 ' + h(e.message) + '</div>';
     }
+    if (!publie) configuration = false;
     p.fin(); verrouiller(false); choixPhotos(true);
     b.disabled = !photos.length;
   });

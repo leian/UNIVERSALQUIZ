@@ -1142,11 +1142,13 @@ try {
   // Gemini : clé vérifiée et gardée par le site, photos envoyées depuis le navigateur, repli sur le second modèle
   const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAFklEQVR4nGP4z8DAwMDAxMDAwMDAAAANHQEDasKb6QAAAABJRU5ErkJggg==', 'base64');
   const appels = [];
+  let premierEssai = true;
   await page.route(/generativelanguage\.googleapis\.com/, async r => {
     const u = r.request().url(), cleUtilisee = r.request().headers()['x-goog-api-key'] || new URL(u).searchParams.get('key');
     appels.push({ u, cle: cleUtilisee, corps: r.request().postData() || '' });
     if (cleUtilisee !== 'AQ.Ab8TEST-cle_de_test_0123456789abcdef') return r.fulfill({ status: 400, contentType: 'application/json', body: JSON.stringify({ error: { status: 'INVALID_ARGUMENT', message: 'API key not valid. API_KEY_INVALID' } }) });
     if (/\/models\?/.test(u)) return r.fulfill({ status: 200, contentType: 'application/json', body: '{"models":[]}' });
+    if (premierEssai) return r.fulfill({ status:403, json:{error:{message:'Refus simulé'}} });
     if (/gemini-flash-latest:/.test(u)) return r.fulfill({ status: 503, contentType: 'application/json', body: '{"error":{"status":"UNAVAILABLE","message":"overloaded"}}' });
     // contre-vérification à l'aveugle : Flash-Lite trouve la ligne 4 ambiguë
     if (/parmi les lettres propos/.test(r.request().postData() || '')) return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ candidates: [{ content: { parts: [{ text: '[4] ?\n[5] A\n[6] A' }] } }] }) });
@@ -1157,16 +1159,22 @@ try {
   await page.goto(BASE + '/exec?page=ajouter');
   await page.setInputFiles('#g-photos', [{ name:'lecon.png', mimeType:'image/png', buffer:PNG }]);
   await page.locator('#suivant').click();
+  await page.locator('#g-configurer').click();
   ok(await page.locator('#g-sans-cle').isVisible() && !(await page.locator('#g-avec-cle').isVisible()), 'Gemini : sans clé, la procédure de création de clé est affichée');
   // « Coller ma clé » : lit le presse-papiers (simulé) puis vérifie
   await page.evaluate(() => { Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { readText: async () => 'Ta clé : AIzaFAUSSE_cle_fausse_0123456789abcdef', writeText: async () => {} } }); });
   await page.locator('#g-coller').click();
-  await page.locator('#g-resultat .ko').waitFor({ timeout: 5000 });
-  ok(/refuse/.test(await page.locator('#g-resultat').innerText()), 'Gemini : une clé refusée par Google est signalée');
-  await page.evaluate(() => { document.getElementById('g-manuel').open = true; });   // secours : la clé collée à la main
+  await page.locator('#g-etat').getByText(/Clé collée/).waitFor();
+  ok(!appels.length, 'Gemini : coller la clé ne déclenche aucun envoi');
+  await page.locator('#g-enregistrer').click();
+  await page.locator('#g-etat .ko').waitFor({ timeout: 5000 });
+  ok(/refuse/.test(await page.locator('#g-etat').innerText()), 'Gemini : une clé refusée par Google est signalée');
   await page.fill('#g-cle', 'AQ.Ab8TEST-cle_de_test_0123456789abcdef');
   await page.locator('#g-enregistrer').click();
-  await page.locator('#g-resultat .ok').waitFor({ timeout: 5000 });
+  await page.locator('#g-resultat .ko').waitFor({ timeout: 5000 });
+  ok(appels.filter(a => a.corps.includes('inline_data')).length === 1 && await page.locator('#g-vignettes img').count() === 1, 'Gemini : génération automatique après validation et photo conservée si elle échoue');
+  appels.length = 0;
+  premierEssai = false;
   await page.goto(BASE + '/exec?page=ajouter');
   await page.setInputFiles('#g-photos', [{ name:'lecon.png', mimeType:'image/png', buffer:PNG }]);
   await page.locator('#suivant').click();
