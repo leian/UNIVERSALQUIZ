@@ -1405,12 +1405,12 @@
     s.entendu = meilleur; s.ecoute = false; s.attente = false;
     const ok = q.phrase === '*' ? !!meilleur.trim() : ressemblance(q.phrase, meilleur) >= 0.75;
     if (ok) return enregistrer(meilleur, true, esc(meilleur));
-    s.erreur = meilleur ? 'Presque ! Réécoute le modèle, puis réessaie.' : 'Je n\'ai rien entendu. Réessaie, ou utilise les boutons ci-dessous.'; renderQuestion();
+    s.erreur = meilleur ? registreQuiz('Presque ! Réécoute le modèle, puis réessaie.', 'Presque ! Réécoutez le modèle, puis réessayez.') : registreQuiz('Je n\'ai rien entendu. Réessaie, ou utilise les boutons ci-dessous.', 'Je n\'ai rien entendu. Réessayez, ou utilisez les boutons ci-dessous.'); renderQuestion();
   }
   function ouvrirPageParler(q, s) {
     const id = Math.random().toString(36).slice(2, 10);
-    const w = window.open(PAGE_PARLER + '#' + encodeURIComponent(JSON.stringify({ p: q.phrase, l: q.langue || C.langueAudio || 'en-GB', id })), '_blank');
-    if (!w) { s.erreur = 'La page d\'écoute n\'a pas pu s\'ouvrir. Utilise les boutons ci-dessous.'; return; }
+    const w = window.open(PAGE_PARLER + '#' + encodeURIComponent(JSON.stringify({ p: q.phrase, l: q.langue || C.langueAudio || 'en-GB', id, adulte: adulteQuiz() })), '_blank');
+    if (!w) { s.erreur = registreQuiz('La page d\'écoute n\'a pas pu s\'ouvrir. Utilise les boutons ci-dessous.', 'La page d\'écoute n\'a pas pu s\'ouvrir. Utilisez les boutons ci-dessous.'); return; }
     s.relaisId = id; s.attente = true; s.erreur = '';
     const ecoute = e => {
       if (e.origin !== ORIGINE_PARLER || !e.data || e.data.uq !== 'parler' || e.data.id !== s.relaisId) return;
@@ -1980,8 +1980,8 @@
           if ((e.error === 'not-allowed' || e.error === 'service-not-allowed') && window.top !== window) {
             // dans le cadre de Google : on passe à la page d'écoute (un nouveau toucher est nécessaire pour ouvrir un onglet)
             relaisMicro = true; try { localStorage.setItem('uq-relais-micro', '1'); } catch (x) {}
-            s.erreur = 'Touche encore « Parler » : une page va s\'ouvrir pour t\'écouter.';
-          } else s.erreur = e.error === 'not-allowed' || e.error === 'service-not-allowed' ? MESSAGE_MICRO : e.error === 'network' ? 'La reconnaissance vocale a besoin d\'internet et de Chrome. Utilise les boutons ci-dessous.' : 'Je n\'ai rien entendu. Réessaie, ou utilise les boutons ci-dessous.';
+            s.erreur = registreQuiz('Touche encore « Parler » : une page va s\'ouvrir pour t\'écouter.', 'Touchez encore « Parler » : une page va s\'ouvrir pour vous écouter.');
+          } else s.erreur = e.error === 'not-allowed' || e.error === 'service-not-allowed' ? MESSAGE_MICRO : e.error === 'network' ? registreQuiz('La reconnaissance vocale a besoin d\'internet et de Chrome. Utilise les boutons ci-dessous.', 'La reconnaissance vocale a besoin d\'internet et de Chrome. Utilisez les boutons ci-dessous.') : registreQuiz('Je n\'ai rien entendu. Réessaie, ou utilise les boutons ci-dessous.', 'Je n\'ai rien entendu. Réessayez, ou utilisez les boutons ci-dessous.');
           renderQuestion();
         };
         r.onend = () => { if (s.ecoute) { s.ecoute = false; renderQuestion(); } };
