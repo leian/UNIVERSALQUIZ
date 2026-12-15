@@ -52,9 +52,11 @@
   try { d = JSON.parse(decodeURIComponent(location.hash.slice(1))) || {}; } catch (e) {}
   var phrase = String(d.p || '').slice(0, 300), langue = /^[a-z]{2}(-[A-Za-z]{2})?$/.test(d.l || '') ? d.l : 'en-GB', id = String(d.id || '').slice(0, 20);
   var $ = function (i) { return document.getElementById(i); };
+  var registre = function (enfant, adulte) { return d.adulte === false ? enfant : adulte; };
+  $('consigne').textContent = registre('Écoute, puis touche « Parler » et répète :', 'Écoutez, puis touchez « Parler » et répétez :');
   var libre = phrase === '*';
   $('phrase').textContent = libre ? '' : phrase;
-  if (libre) $('consigne').textContent = 'Touche « Parler » et réponds à voix haute :';
+  if (libre) $('consigne').textContent = registre('Touche « Parler » et réponds à voix haute :', 'Touchez « Parler » et répondez à voix haute :');
   if (libre || !phrase) { $('ecouter').style.display = 'none'; $('lent').style.display = 'none'; }
   if (!phrase) { $('consigne').textContent = 'Cette page s\'ouvre depuis un quiz SoccaQuiz, avec le bouton « Parler ».'; $('parler').style.display = 'none'; return; }
 
@@ -76,7 +78,7 @@
   function ressemblance(a, b) { a = mots(a); b = mots(b); if (!a.length) return b.length ? 1 : 0; var j = 0, ok = 0; a.forEach(function (m) { var k = b.indexOf(m, j); if (k >= 0) { ok++; j = k + 1; } }); return ok / a.length; }
 
   var R = window.SpeechRecognition || window.webkitSpeechRecognition, reco = null, ecoute = false;
-  if (!R) { $('parler').style.display = 'none'; $('note').textContent = 'Ce navigateur ne sait pas écouter. Ouvre le quiz dans Chrome, ou utilise les boutons « Je l\'ai bien dit » / « À retravailler » du quiz.'; return; }
+  if (!R) { $('parler').style.display = 'none'; $('note').textContent = registre('Ce navigateur ne sait pas écouter. Ouvre le quiz dans Chrome, ou utilise les boutons « Je l\'ai bien dit » / « À retravailler » du quiz.', 'Ce navigateur ne sait pas écouter. Ouvrez le quiz dans Chrome, ou utilisez les boutons « Je l\'ai bien dit » / « À retravailler » du quiz.'); return; }
 
   function renvoyer(alts) {
     var ouvreur = null; try { ouvreur = window.opener; } catch (e) {}
@@ -98,23 +100,23 @@
       etat(false);
       $('entendu').innerHTML = '';
       var p = document.createElement('div'); p.textContent = 'J\'ai entendu : « ' + meilleur + ' »'; $('entendu').appendChild(p);
-      var v = document.createElement('div'); v.className = reussi ? 'ok' : 'ko'; v.textContent = reussi ? 'Bien dit !' : 'Presque ! Réécoute le modèle, puis réessaie.'; $('entendu').appendChild(v);
+      var v = document.createElement('div'); v.className = reussi ? 'ok' : 'ko'; v.textContent = reussi ? 'Bien dit !' : registre('Presque ! Réécoute le modèle, puis réessaie.', 'Presque ! Réécoutez le modèle, puis réessayez.'); $('entendu').appendChild(v);
       if (!reussi) { $('note').textContent = ''; return; }
       if (renvoyer(alts)) {
         $('note').textContent = 'Retour au quiz…';
-        setTimeout(function () { window.close(); $('note').textContent = 'Tu peux fermer cette page et revenir au quiz.'; }, 900);
+        setTimeout(function () { window.close(); $('note').textContent = registre('Tu peux fermer cette page et revenir au quiz.', 'Vous pouvez fermer cette page et revenir au quiz.'); }, 900);
       } else {
-        $('note').textContent = 'Reviens sur l\'onglet du quiz et touche « Je l\'ai bien dit ».';
+        $('note').textContent = registre('Reviens sur l\'onglet du quiz et touche « Je l\'ai bien dit ».', 'Revenez sur l\'onglet du quiz et touchez « Je l\'ai bien dit ».');
       }
     };
     reco.onerror = function (e) {
       etat(false);
       if (e.error === 'not-allowed' || e.error === 'service-not-allowed') {
         $('note').textContent = /Android/i.test(navigator.userAgent)
-          ? 'Le micro est bloqué. Dans Chrome : ⋮ → Commandes du site → Autorisations → Micro → Autoriser. Vérifie aussi Réglages du téléphone → Applications → Chrome → Autorisations → Micro.'
-          : 'Le micro est bloqué. Touche l\'icône à gauche de l\'adresse → Micro → Autoriser, puis réessaie.';
-      } else if (e.error === 'network') $('note').textContent = 'L\'écoute a besoin d\'internet. Vérifie la connexion, puis réessaie.';
-      else $('note').textContent = 'Je n\'ai rien entendu. Touche « Parler » et réessaie.';
+          ? registre('Le micro est bloqué. Dans Chrome : ⋮ → Commandes du site → Autorisations → Micro → Autoriser. Vérifie aussi Réglages du téléphone → Applications → Chrome → Autorisations → Micro.', 'Le micro est bloqué. Dans Chrome : ⋮ → Commandes du site → Autorisations → Micro → Autoriser. Vérifiez aussi Réglages du téléphone → Applications → Chrome → Autorisations → Micro.')
+          : registre('Le micro est bloqué. Touche l\'icône à gauche de l\'adresse → Micro → Autoriser, puis réessaie.', 'Le micro est bloqué. Touchez l\'icône à gauche de l\'adresse → Micro → Autoriser, puis réessayez.');
+      } else if (e.error === 'network') $('note').textContent = registre('L\'écoute a besoin d\'internet. Vérifie la connexion, puis réessaie.', 'L\'écoute a besoin d\'internet. Vérifiez la connexion, puis réessayez.');
+      else $('note').textContent = registre('Je n\'ai rien entendu. Touche « Parler » et réessaie.', 'Je n\'ai rien entendu. Touchez « Parler » et réessayez.');
     };
     reco.onend = function () { if (ecoute) etat(false); };
     $('note').textContent = '';
