@@ -469,11 +469,11 @@
       const tables = type === 'multiplication' || type === 'division';
       const lo = bornes ? min : (tables ? 2 : 10), hi = bornes ? Math.min(max, 999999) : (tables ? 9 : 99);
       let a = hasard(lo, hi), b = hasard(lo, hi);
-      if (type === 'addition') q = { q: 'Calcule : ' + fr(a) + ' + ' + fr(b), a: a + b };
-      else if (type === 'soustraction') { if (a < b) [a, b] = [b, a]; q = { q: 'Calcule : ' + fr(a) + ' − ' + fr(b), a: a - b }; }
-      else if (type === 'multiplication') q = { q: 'Calcule : ' + fr(a) + ' × ' + fr(b), a: a * b };
-      else { if (!a) a = 1; q = { q: 'Calcule : ' + fr(a * b) + ' ÷ ' + fr(a), a: b }; }
-      return Object.assign(q, { type: 'nombre', tol: 0, exp: q.q.replace('Calcule : ', '') + ' = ' + fr(q.a) + '.' });
+      if (type === 'addition') q = { q: registreQuiz('Calcule : ', 'Calculez : ') + fr(a) + ' + ' + fr(b), a: a + b };
+      else if (type === 'soustraction') { if (a < b) [a, b] = [b, a]; q = { q: registreQuiz('Calcule : ', 'Calculez : ') + fr(a) + ' − ' + fr(b), a: a - b }; }
+      else if (type === 'multiplication') q = { q: registreQuiz('Calcule : ', 'Calculez : ') + fr(a) + ' × ' + fr(b), a: a * b };
+      else { if (!a) a = 1; q = { q: registreQuiz('Calcule : ', 'Calculez : ') + fr(a * b) + ' ÷ ' + fr(a), a: b }; }
+      return Object.assign(q, { type: 'nombre', tol: 0, exp: q.q.replace(/^Calculez? : /, '') + ' = ' + fr(q.a) + '.' });
     }
     if (type === 'heure') {
       const pas = [5, 15, 30, 60].indexOf(min || max) >= 0 ? (min || max) : 15;
@@ -635,7 +635,7 @@
     if (max <= min || (max - min) % 10) return null;
     const k = 1 + Math.floor(Math.random() * 9), v = min + k * (max - min) / 10;
     const cat = C.questions.find(q => q && /^ranger:/.test(q.rg || '')).cat;
-    return { type: 'droite', q: 'Place ' + v + ' sur la droite graduée.', min, max, k, cat, exp: 'De ' + min + ' à ' + max + ', chaque graduation vaut ' + (max - min) / 10 + '.' };
+    return { type: 'droite', q: registreQuiz('Place ', 'Placez ') + v + ' sur la droite graduée.', min, max, k, cat, exp: 'De ' + min + ' à ' + max + ', chaque graduation vaut ' + (max - min) / 10 + '.' };
   }
 
   // compose la partie selon le niveau, en gardant plusieurs types d'exercices
@@ -1599,7 +1599,7 @@
           return puce((pose ? `<span class="ex-num">${s.ordre.indexOf(i) + 1}</span>` : '') + esc(q.legendes[i][1]), cls, 'legende-choisir', i, c.repondu);
         }).join('');
         const def = q.mode === 'definir';
-        return `${c.repondu ? '' : `<div class="ex-legende">${def ? 'Glisse chaque définition sur sa pastille (ou touche-la, puis touche la pastille).' : 'Glisse chaque étiquette sur sa place (ou touche-la, puis touche la place).'} Touche une zone déjà légendée pour la libérer.</div>`}<div class="ex-schema">${svgSur(q.svg)}</div><div class="ex-ligne${def ? ' ex-defs' : ''}">${etiquettes}</div>` +
+        return `${c.repondu ? '' : `<div class="ex-legende">${def ? registreQuiz('Glisse chaque définition sur sa pastille (ou touche-la, puis touche la pastille).', 'Glissez chaque définition sur sa pastille (ou touchez-la, puis touchez la pastille).') : registreQuiz('Glisse chaque étiquette sur sa place (ou touche-la, puis touche la place).', 'Glissez chaque étiquette sur sa place (ou touchez-la, puis touchez la place).')} ${registreQuiz('Touche une zone déjà légendée pour la libérer.', 'Touchez une zone déjà légendée pour la libérer.')}</div>`}<div class="ex-schema">${svgSur(q.svg)}</div><div class="ex-ligne${def ? ' ex-defs' : ''}">${etiquettes}</div>` +
           valider(!c.repondu && Object.keys(s.place).length === q.legendes.length, 'legende-valider', !c.repondu && aPlacer(q.legendes.length - Object.keys(s.place).length, def ? 'définition' : 'étiquette'));
       },
       monter(q, c) {
@@ -1632,7 +1632,7 @@
         const pris = Object.values(s.rep);
         const etiquettes = !c.repondu && s.banque ? s.etiquettes.map((t, i) => pris.indexOf(t) >= 0 ? '' : puce(esc(t), s.sel === i ? 'choisi' : '', 'muet-choisir', i)).join('') : '';
         const reste = s.caches.filter(z => !String(s.rep[z] || '').trim()).length;
-        return `${c.repondu ? '' : `<div class="ex-legende">🤫 Schéma muet : retrouve ${s.caches.length > 1 ? 'les noms cachés' : 'le nom caché'} (?)${s.banque ? ' : glisse une étiquette sur sa place, ou touche-la puis touche la place.' : ' : écris-le.'}</div>`}` +
+        return `${c.repondu ? '' : `<div class="ex-legende">🤫 Schéma muet : ${registreQuiz('retrouve', 'retrouvez')} ${s.caches.length > 1 ? 'les noms cachés' : 'le nom caché'} (?)${s.banque ? registreQuiz(' : glisse une étiquette sur sa place, ou touche-la puis touche la place.', ' : glissez une étiquette sur sa place, ou touchez-la puis touchez la place.') : registreQuiz(' : écris-le.', ' : écrivez-le.')}</div>`}` +
           `<div class="ex-schema">${svgSur(q.svg)}</div><ol class="ex-muet">${lignes}</ol>${etiquettes ? `<div class="ex-ligne ex-banque">${etiquettes}</div>` : ''}` +
           valider(!c.repondu && (!s.banque || !reste), 'muet-valider', !c.repondu && aPlacer(reste, 'étiquette'));
       },
@@ -1824,7 +1824,7 @@
           // auto-évaluation : d'emblée si ce navigateur ne reconnaît pas la voix ; sinon seulement après un essai raté au micro
           // (micro bloqué, rien entendu, phrase pas reconnue), pour ne jamais rester bloqué sur la question
           ((!Reco() || s.entendu || s.erreur) ?
-            `<div class="ex-legende">${Reco() ? 'Le micro ne t\'a pas compris ? ' : ''}Dis-le à voix haute, puis indique si tu as réussi :</div>` +
+            `<div class="ex-legende">${Reco() ? registreQuiz('Le micro ne t\'a pas compris ? ', 'Le micro ne vous a pas compris ? ') : ''}${registreQuiz('Dis-le à voix haute, puis indique si tu as réussi :', 'Dites-le à voix haute, puis indiquez si vous avez réussi :')}</div>` +
             `<div class="ecoute-row"><button type="button" class="ex-puce ex-auto ex-auto-oui" onclick="${ex('parler-auto', 1)}">👍 Je l'ai bien dit</button><button type="button" class="ex-puce ex-auto" onclick="${ex('parler-auto', 0)}">🔁 À retravailler</button></div>` : '') +
           aideMicro();
       },
@@ -2026,7 +2026,7 @@
       d = document.createElement('div'); d.id = 'mq-quitter';
       d.innerHTML = '<div class="mq-q-boite" role="alertdialog" aria-modal="true" aria-labelledby="mq-q-titre" aria-describedby="mq-q-texte">' +
         '<button type="button" class="mq-q-croix mq-q-non" aria-label="Fermer">×</button>' +
-        '<p id="mq-q-titre" class="mq-q-titre">Quitter le quiz ?</p><p id="mq-q-texte">Ta partie en cours ne sera pas enregistrée.</p>' +
+        '<p id="mq-q-titre" class="mq-q-titre">Quitter le quiz ?</p><p id="mq-q-texte">' + registreQuiz('Ta partie en cours ne sera pas enregistrée.', 'Votre partie en cours ne sera pas enregistrée.') + '</p>' +
         '<div class="mq-q-btns"><button type="button" class="mq-q-non">Continuer</button><button type="button" class="mq-q-oui">Quitter</button></div></div>';
       document.body.appendChild(d);
       d.addEventListener('click', ev => {
@@ -2305,13 +2305,13 @@
     });
     const aide = diagnostic(notion,essais);
     const conseil = {
-      distinguer_unites: exercice.unit ? 'Repère l’unité demandée avant de calculer.' : 'Écris le nombre seul, sans unité.',
-      illustrer_saisie: 'Écris seulement le résultat en chiffres, sans recopier le calcul.',
-      revoir_calcul: 'Prends le temps de vérifier ton calcul.'
+      distinguer_unites: exercice.unit ? registreQuiz('Repère l’unité demandée avant de calculer.', 'Repérez l’unité demandée avant de calculer.') : registreQuiz('Écris le nombre seul, sans unité.', 'Écrivez le nombre seul, sans unité.'),
+      illustrer_saisie: registreQuiz('Écris seulement le résultat en chiffres, sans recopier le calcul.', 'Écrivez seulement le résultat en chiffres, sans recopier le calcul.'),
+      revoir_calcul: registreQuiz('Prends le temps de vérifier ton calcul.', 'Prenez le temps de vérifier votre calcul.')
     }[aide.action];
     if (!conseil) return;
     const zone = appli().querySelector('.entrainement');
-    zone.innerHTML = `<details class="review-item"><summary>Un exercice pour t’entraîner · sans note</summary>
+    zone.innerHTML = `<details class="review-item"><summary>${registreQuiz('Un exercice pour t’entraîner', 'Un exercice pour vous entraîner')} · sans note</summary>
       <p>${esc(conseil)}</p><form><label>${esc(exercice.q)}
       <input class="ans-input" aria-label="Réponse de l’exercice sans note" autocomplete="off" maxlength="80" required></label>
       <button class="btn-home" type="submit">Vérifier</button></form>
