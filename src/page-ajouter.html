@@ -64,6 +64,8 @@ ol.ia-pas .ias{margin-top:8px}
 .bloc-pret{margin:4px 0 2px;font-weight:700}
 .bloc-ia pre{margin:0;padding:10px 12px;color:#d8d8de;font:12.5px/1.55 ui-monospace,Menlo,Consolas,monospace;white-space:pre;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent)}
 .ico-copie{display:inline-block;width:1.05em;height:1.05em;vertical-align:-.15em}
+#suivant:disabled{cursor:not-allowed}
+#importer-quiz{display:block;margin:4px auto;min-height:44px}
 button.lien{background:none;border:none;padding:0;font:inherit;color:var(--accent);text-decoration:underline;cursor:pointer}
 @media (prefers-reduced-motion:reduce){.bloc-copier{animation:none;box-shadow:0 0 0 2px var(--accent)}}
 /* bouton « Jouer au quiz » qui brille après la création */
@@ -179,8 +181,9 @@ body:has(#essai-quiz[open]){overflow:hidden}
     <div id="g-vignettes" class="vignettes"></div>
     <a href="#" id="g-vider" hidden>Retirer les photos</a>
     <div id="info-photos" aria-live="polite"></div>
-    <p class="petit" id="sans-source">Tu peux continuer sans photo pour importer la réponse de ton IA.</p>
-    <button id="suivant" class="btn suite">Suivant</button>
+    <p class="petit" id="sans-source">Ajoute au moins une photo pour continuer.</p>
+    <button id="suivant" class="btn suite" disabled>Suivant</button>
+    <button id="importer-quiz" class="lien" type="button">J’ai déjà un quiz à importer</button>
     <button id="profils" class="btn leger" hidden>← Destinataire</button>
   </section>
   <div id="methodes" hidden>
@@ -257,7 +260,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     </ol>
     <div id="resultat" aria-live="polite"></div>
     <details id="secours">
-      <summary>Ça ne marche pas ?</summary>
+      <summary>Importer un quiz</summary>
       <p class="petit">Colle la réponse de l'IA ici (appui long, puis « Coller »), puis clique sur « Créer le quiz ».</p>
       <textarea id="reponse" rows="6" placeholder="Colle ici la réponse de l'IA…"></textarea>
       <button class="btn leger" id="creer" type="button">✨ Créer le quiz</button>
@@ -372,7 +375,14 @@ V|La lave est de la roche fondue.|V|…</pre></div>
       $('confirmer').disabled = false;
     });
   };
-  $('suivant').onclick = () => afficher('methodes');
+  $('suivant').onclick = () => { if (photos.length) afficher('methodes'); };
+  $('importer-quiz').onclick = () => {
+    methode = 'autre-ia';
+    afficher('methodes');
+    $('secours').open = true;
+    $('reponse').focus();
+    $('secours').scrollIntoView({block:'center'});
+  };
   $('precedent').onclick = () => afficher('lecon');
   $('profils').onclick = () => afficher('guide');
   const RESEAU = 'Pas de connexion Internet ? Vérifie le réseau, puis réessaie.';
@@ -1342,6 +1352,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
   function dessinerPages() {
     const liste = $('g-vignettes');
     liste.replaceChildren();
+    $('suivant').disabled = !photos.length || $('g-photos').disabled;
     $('sans-source').hidden = !!photos.length;
     $('pages').textContent = photos.length + (photos.length > 1 ? ' pages ajoutées' : ' page ajoutée');
     $('g-vider').hidden = !photos.length;
@@ -1368,7 +1379,8 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     });
   }
   function choixPhotos(actif) {
-    $('suivant').disabled = $('profils').disabled = !actif;
+    $('suivant').disabled = !actif || !photos.length;
+    $('importer-quiz').disabled = $('profils').disabled = !actif;
     $('g-vignettes').inert = $('g-vider').inert = !actif;
     $('g-photos').disabled = $('g-camera').disabled = !actif;
   }

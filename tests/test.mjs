@@ -677,8 +677,8 @@ try {
   ok(phrase.r === 'Titre/1', 'réponse de l\'IA : la phrase « ✅ Quiz prêt ! » avant le bloc est ignorée — ' + JSON.stringify(phrase.r));
   async function choisirImport(c) {
     if (await c.locator('#guide').isVisible()) await c.locator('#confirmer').click();
-    await c.locator('#suivant').click();
-    await c.locator('[data-vers="autre-ia"]').click();
+    await c.locator('#importer-quiz').click();
+    await c.locator('#secours summary').click();
     await c.locator('#parametres summary').click();
   }
   await choisirImport(page);
@@ -1155,6 +1155,7 @@ try {
     return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ candidates: [{ content: { parts: [{ text: '```\nT|Le verbe BE|Conjugue to be|anglais|🇬🇧|⭐\n## Conjugaison\nS|They ___ happy.|are|Avec they : are.\nQ|He is = ?|He\'s|His|exp=He is → He\'s.\nQ|Quel verbe est mentionné dans la leçon ?|be|have|do|exp=Le verbe be.\nV|I am = I\'m|V|Oui.\n```' }] } }] }) });
   });
   await page.goto(BASE + '/exec?page=ajouter');
+  await page.setInputFiles('#g-photos', [{ name:'lecon.png', mimeType:'image/png', buffer:PNG }]);
   await page.locator('#suivant').click();
   ok(await page.locator('#g-sans-cle').isVisible() && !(await page.locator('#g-avec-cle').isVisible()), 'Gemini : sans clé, la procédure de création de clé est affichée');
   // « Coller ma clé » : lit le presse-papiers (simulé) puis vérifie
@@ -1167,6 +1168,7 @@ try {
   await page.locator('#g-enregistrer').click();
   await page.locator('#g-resultat .ok').waitFor({ timeout: 5000 });
   await page.goto(BASE + '/exec?page=ajouter');
+  await page.setInputFiles('#g-photos', [{ name:'lecon.png', mimeType:'image/png', buffer:PNG }]);
   await page.locator('#suivant').click();
   const htmlQuiz = await (await fetch(BASE + '/exec?page=quiz_exemple_capitales')).text();
   ok(await page.locator('#g-avec-cle').isVisible() && !htmlQuiz.includes('Ab8TEST'), 'Gemini : clé gardée par le site, absente des pages de quiz');
@@ -1174,10 +1176,11 @@ try {
   ok(await page.locator('#g-camera[capture="environment"]').count() === 1 && await page.locator('#g-photos[multiple]:not([capture])').count() === 1
      && await page.locator('input[type=file]').count() === 2, 'photos : « Prendre une photo » (appareil photo) et « Photos du téléphone » (galerie), sur Gemini et pour les autres IA');
   await page.locator('#precedent').click();
+  await page.locator('#g-vider').click();
   await page.setInputFiles('#g-camera', [{ name: 'c1.png', mimeType: 'image/png', buffer: PNG }]);
   await page.waitForFunction(() => document.querySelectorAll('#g-vignettes img').length === 1 && !document.getElementById('g-vider').hidden);
   await page.locator('#g-vider').click();
-  ok(await page.locator('#g-vignettes img').count() === 0 && await page.locator('#g-creer').isDisabled(), 'photos : « Retirer les photos » repart de zéro');
+  ok(await page.locator('#g-vignettes img').count() === 0 && await page.locator('#g-creer').isDisabled() && await page.locator('#suivant').isDisabled(), 'photos : « Retirer les photos » repart de zéro');
   await page.setInputFiles('#g-camera', [{ name: 'p1.png', mimeType: 'image/png', buffer: PNG }]);
   await page.waitForFunction(() => document.querySelectorAll('#g-vignettes img').length === 1);
   await page.setInputFiles('#g-photos', [{ name: 'p2.png', mimeType: 'image/png', buffer: PNG }]);

@@ -38,9 +38,8 @@ async function formulaireImport(page, profil) {
 }
 
 async function ouvrirMethode(c) {
-  await c.locator('#suivant').click();
-  await c.locator('[data-vers="autre-ia"]').click();
-  await c.getByText('Ça ne marche pas ?', { exact: true }).click();
+  await c.locator('#importer-quiz').click();
+  await expect(c.locator('#reponse')).toBeVisible();
 }
 
 async function importer(page, texte) {
@@ -172,6 +171,13 @@ test('UX-003 à 007 · profil, import, partage et révision', async ({ page, fam
   await expect(parent.locator('#guide')).toBeHidden();
   await expect(parent.locator('#progression span')).toHaveCount(3);
   await capture('court-1');
+  await expect(parent.locator('#suivant')).toBeDisabled();
+  const photo = require('node:path').join(__dirname, '../../docs/icone-96.png');
+  await parent.locator('#g-photos').setInputFiles(photo);
+  await expect(parent.locator('#suivant')).toBeEnabled();
+  await parent.getByRole('button',{name:'Retirer la page 1'}).click();
+  await expect(parent.locator('#suivant')).toBeDisabled();
+  await parent.locator('#g-photos').setInputFiles(photo);
   await parent.locator('#suivant').click();
   await verifierLargeurs(page);
   await capture('court-2');
@@ -180,7 +186,7 @@ test('UX-003 à 007 · profil, import, partage et révision', async ({ page, fam
   await parent.locator('[data-vers="autre-ia"]').click();
   await verifierLargeurs(page);
   await capture('08-autre-ia');
-  await parent.getByText('Ça ne marche pas ?', { exact: true }).click();
+  await parent.locator('#secours summary').click();
   await importer(page, [entete, ...lignes].join('\n'));
   const succes = parent.locator('#resultat .ok');
   await expect(succes).toContainText('5 questions');

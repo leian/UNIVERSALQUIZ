@@ -6,7 +6,7 @@ Complète `CLAUDE.md` (architecture et conventions détaillées). Ici : l'état,
 
 ## Création guidée · suite de la PR #151
 
-Branche `ux/creation-quiz-parcours-guide` basée sur cd8f67b. [Inventaire, décisions et captures](tests/recettes/parcours-ux.md#création-guidée-et-partage--base-cd8f67b). Trois étapes pour un profil, quatre si plusieurs destinataires. Le clic sur « Créer le quiz » valide immédiatement le choix de méthode, qui redevient actif en cas d’échec. Dès la publication, toutes les étapes sont cochées en vert. Depuis la création, « Essayer le quiz » ouvre un aperçu sans score ni récompense. Le logo referme l’essai sur le partage, après confirmation si une partie est en cours. À valider par Yan sur appareil réel avec le site et le relais de la même révision. Aucune fusion ni publication de cette refonte.
+Branche `ux/creation-quiz-parcours-guide` basée sur cd8f67b. [Inventaire, décisions et captures](tests/recettes/parcours-ux.md#création-guidée-et-partage--base-cd8f67b). Trois étapes pour un profil, quatre si plusieurs destinataires. « Suivant » nécessite une photo. « J’ai déjà un quiz à importer » ouvre directement la zone de collage. Le clic sur « Créer le quiz » valide immédiatement le choix de méthode, qui redevient actif en cas d’échec. Dès la publication, toutes les étapes sont cochées en vert. Depuis la création, « Essayer le quiz » ouvre un aperçu sans score ni récompense. Le logo referme l’essai sur le partage, après confirmation si une partie est en cours. À valider par Yan sur appareil réel avec le site et le relais de la même révision. Aucune fusion ni publication de cette refonte.
 
 ## Parcours parent et enfant · 14 déc. 2026
 
