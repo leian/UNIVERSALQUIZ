@@ -6,7 +6,7 @@ Complète `CLAUDE.md` (architecture et conventions détaillées). Ici : l'état,
 
 ## UX-TON-001 · décision éditoriale du 15 déc. 2026
 
-Charte obligatoire dans AGENTS.md : tutoiement enfant, vouvoiement parent et apprenant adulte, messages parent vers enfant au tutoiement. Consignes IA communes adaptées au registre du destinataire. Reste à inventorier et corriger les chaînes de toutes les interfaces et moteurs, transmettre explicitement le profil destinataire aux parcours de génération, puis exécuter les tests Node et Playwright (enfant, parent, adulte, inconnu, aperçu et changement de profil). Cette étape documentaire ne vaut pas recette globale.
+PR #157 : charte obligatoire, vouvoiement connexion/parent/création, registre explicite des consignes IA, accueil et moteur apprenant, badges, récompenses, micro et schémas locaux adaptés. Assertions Node/Playwright actualisées (changement de profil adulte/enfant). Contrôle syntaxique de dix fichiers réussi ; recette fonctionnelle non confirmée. Reste à vérifier les messages serveur, les pages d'aide hors dépôt et les textes résiduels, puis les résultats CI. Ne pas fusionner avant validation de Yan.
 
 ## Réglages parent et suivi des profils · 15 déc. 2026
 
