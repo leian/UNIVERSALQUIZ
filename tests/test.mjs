@@ -665,7 +665,7 @@ try {
     const lienIllustre = (il.court.match(/consignes\/(\w+)\.txt/) || [])[1];
     const consignesIllustrees = ['consignes.txt', 'consignes-illustrees.txt'].map(f => readFileSync(join(RACINE, 'src', f), 'utf8').replace(/\r\n/g, '\n').trim()).join('\n\nCompléments :\n') + '\n';
     ok(lienIllustre && il.court.length < 400 && !/Q\|question|# Notions/.test(il.court) &&
-      /Colle-moi les consignes/.test(il.court) && il.complet.endsWith(consignesIllustrees) &&
+      /Collez les consignes/.test(il.court) && il.complet.endsWith(consignesIllustrees) &&
       readFileSync(join(RACINE, 'docs', 'consignes', lienIllustre + '.txt'), 'utf8') === consignesIllustrees,
       'illustré : demande courte, consignes détaillées publiées et disponibles par copie');
     const idxI = JSON.parse(readFileSync(join(dossier, 'index.json'), 'utf8')), listeI = readFileSync(join(dossier, 'schemas.txt'), 'utf8');
@@ -2121,7 +2121,7 @@ try {
     await ev('FAUX.etranger = true');
     await page.goto(BASE + '/exec');
     const inconnu = await ev('[apiClasse({ classe: "CP" }).__status, apiGeminiCle({ cle: "" }).__status, apiInviterAppareil({}).__status, (() => { try { apiLister({}); return "lu"; } catch (e) { return "refusé"; } })(), classe_()]');
-    ok(/ne t'est pas partagé/.test(await page.locator('body').innerText()) && inconnu.r.slice(0, 3).every(x => x === 403) && inconnu.r[3] === 'refusé' && inconnu.r[4] === 'CM1',
+    ok(/ne vous est pas partagé/.test(await page.locator('body').innerText()) && inconnu.r.slice(0, 3).every(x => x === 403) && inconnu.r[3] === 'refusé' && inconnu.r[4] === 'CM1',
       'inconnu avec un compte Google : page « espace non partagé », aucune action, rien de lu ni modifié — ' + JSON.stringify(inconnu.r));
     await ev('FAUX.etranger = false; FAUX.proprio = true; PROPRIO_ = null; ACCES_ = null;');
     await page.goto(BASE + '/exec');

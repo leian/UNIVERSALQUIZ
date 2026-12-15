@@ -344,9 +344,12 @@
     college:  { ok: '✅ Bien joué !', ko: '❌ Raté, la réponse était :', fin: ['Chapitre maîtrisé, bien joué !', 'Bon score ! Encore quelques points à caler.', 'Pas mal, mais plusieurs notions sont à revoir.', 'À retravailler : lance « Refaire mes erreurs ».'] },
     lycee:    { ok: '✅ Correct.', ko: '❌ Réponse attendue :', fin: ['Excellent : chapitre maîtrisé.', 'Bon niveau : quelques points à consolider.', 'Bases présentes, plusieurs notions à revoir.', 'Chapitre à retravailler : commence par tes erreurs.'] }
   };
-  TONS.parent = TONS.lycee;
+  TONS.parent = { ...TONS.lycee, fin: [...TONS.lycee.fin.slice(0, 3), 'Chapitre à retravailler : commencez par vos erreurs.'] };
   const themeActuel = () => document.documentElement.getAttribute('data-theme') || 'explorateurs';
   const profil = () => PROFILS[themeActuel()] || {};
+  // Le registre dépend du destinataire du quiz, pas de la personne qui lance un aperçu.
+  const adulteQuiz = () => (window.__UQ || {}).classe === 'adulte' || themeActuel() === 'parent';
+  const registreQuiz = (enfant, adulte) => adulteQuiz() ? adulte : enfant;
   // mascotte compagne à côté de la question : maternelle, primaire, 6e et 5e
   const compagnon = () => { const t = themeActuel(); return t === 'petits' || t === 'lecteurs' || t === 'explorateurs' || (t === 'college' && /^(6e|5e)$/.test(String((window.__UQ && window.__UQ.classe) || ''))); };
   const BULLES = {
@@ -360,7 +363,7 @@
     const l = ok ? (serie >= 3 ? BULLES.serie : BULLES.ok) : note === 'accents' ? BULLES.accents : BULLES.ko;
     return l[(cur * 7 + serie) % l.length];
   }
-  const ton = () => TONS[themeActuel()] || TONS.defaut;
+  const ton = () => adulteQuiz() ? TONS.parent : (TONS[themeActuel()] || TONS.defaut);
   // questions par partie : choix du parent (Réglages, __UQ.parPartie : 10, 15, 20, 30) sinon automatique selon l'âge ;
   // jamais plus que les questions du quiz
   const nbParDefaut = () => { const f = +((window.__UQ || {}).parPartie) || 0; return Math.min(f || Math.min(C.nbQuestions, profil().nb || Infinity), C.questions.length || Infinity); };
@@ -567,7 +570,7 @@
   const niveau = () => niveauxPermis() ? niveauChoisi || niveauConseille() : 'moyen';
   const niveauPartie = () => mode === 'normal' ? niveau() : 'moyen';
   function choisirNiveau(n) { if (!NIVEAUX_JEU[n]) return; niveauChoisi = n; renderStart(); }
-  const choixNiveau = () => niveauxPermis() ? `<div class="start-choice"><b>Ton niveau</b>${niveauChoisi ? '' : '<small> — choisi d’après tes résultats, tu peux changer</small>'}<div>${Object.keys(NIVEAUX_JEU).map(k => { const [e, nom, aide] = NIVEAUX_JEU[k];
+  const choixNiveau = () => niveauxPermis() ? `<div class="start-choice"><b>${registreQuiz('Ton niveau', 'Votre niveau')}</b>${niveauChoisi ? '' : registreQuiz('<small> — choisi d’après tes résultats, tu peux changer</small>', '<small> — choisi d’après vos résultats, vous pouvez changer</small>')}<div>${Object.keys(NIVEAUX_JEU).map(k => { const [e, nom, aide] = NIVEAUX_JEU[k];
     return `<button type="button" class="choice-btn niveau ${k === niveau() ? 'on' : ''}" aria-pressed="${k === niveau()}" onclick="MoteurQuiz.niveau('${k}')">${e} ${nom}<small>${aide}</small></button>`; }).join('')}</div></div>` : '';
   const garderOrig = (v, o) => { Object.defineProperty(v, '_orig', { value: o, enumerable: false, configurable: true }); return v; };
 
@@ -632,7 +635,7 @@
     if (max <= min || (max - min) % 10) return null;
     const k = 1 + Math.floor(Math.random() * 9), v = min + k * (max - min) / 10;
     const cat = C.questions.find(q => q && /^ranger:/.test(q.rg || '')).cat;
-    return { type: 'droite', q: 'Place ' + v + ' sur la droite graduée.', min, max, k, cat, exp: 'De ' + min + ' à ' + max + ', chaque graduation vaut ' + (max - min) / 10 + '.' };
+    return { type: 'droite', q: registreQuiz('Place ', 'Placez ') + v + ' sur la droite graduée.', min, max, k, cat, exp: 'De ' + min + ' à ' + max + ', chaque graduation vaut ' + (max - min) / 10 + '.' };
   }
 
   // compose la partie selon le niveau, en gardant plusieurs types d'exercices
@@ -857,8 +860,8 @@
   function conseilMaitrise(etats) {
     const acquis = etats.filter(v => v && v[0] === 2);
     if (!acquis.length) return '';
-    if (acquis.some(v => v[1] >= 90 && (v[3] == null || v[3] < 2))) return '🔁 Rejoue un autre jour pour passer à « Maîtrisé » !';
-    return '🎯 Vise 9 bonnes réponses sur 10 pour passer à « Maîtrisé ».';
+    if (acquis.some(v => v[1] >= 90 && (v[3] == null || v[3] < 2))) return registreQuiz('🔁 Rejoue un autre jour pour passer à « Maîtrisé » !', '🔁 Rejouez un autre jour pour passer à « Maîtrisé » !');
+    return registreQuiz('🎯 Vise 9 bonnes réponses sur 10 pour passer à « Maîtrisé ».', '🎯 Visez 9 bonnes réponses sur 10 pour passer à « Maîtrisé ».');
   }
   function blocNotions() {
     const cats = [...new Set(C.questions.map(q => q && q.cat).filter(Boolean))];
@@ -866,7 +869,7 @@
     const nbM = cats.filter(c => (etatNotion(c) || [0])[0] === 3).length, nbA = cats.filter(c => (etatNotion(c) || [0])[0] >= 2).length;
     const conseil = conseilMaitrise(cats.map(c => etatNotion(c)));
     const aideBtn = window.Badges && Badges.aide ? `<button type="button" class="notions-aide" onclick="Badges.aide('notions')" aria-label="Que veulent dire ces niveaux ?" title="Que veulent dire ces niveaux ?">?</button>` : '';
-    return `<div class="notions"><div class="notions-t">${ic('cible')} Tes notions ${aideBtn}<small>${compteNotions(nbA, nbM, cats.length)}</small></div>${conseil ? `<div class="notions-conseil">${conseil}</div>` : ''}<div class="notions-l">${cats.map(c => {
+    return `<div class="notions"><div class="notions-t">${ic('cible')} ${registreQuiz('Tes notions', 'Vos notions')} ${aideBtn}<small>${compteNotions(nbA, nbM, cats.length)}</small></div>${conseil ? `<div class="notions-conseil">${conseil}</div>` : ''}<div class="notions-l">${cats.map(c => {
       const v = etatNotion(c) || [0];
       const emb = EMBLEMES_THEMES.indexOf(themeActuel()) >= 0 ? `<img class="embleme" src="https:\/\/leian.github.io/UNIVERSALQUIZ/themes/recompenses/niveau-${v[0]}.webp" alt="">` : '';
       return `<span class="notion n${v[0]}${emb ? ' avec-embleme' : ''}"${v[2] ? ` title="${v[1]} % sur les dernières réponses"` : ''}>${emb}${C.icones && C.icones[c] && !emb ? emojiImg(C.icones[c]) + ' ' : ''}${esc(c)}<b>${NIVEAUX[v[0]]}</b></span>`;
@@ -1384,9 +1387,28 @@
       '<li>Clique sur « Parler », puis « Autoriser ».</li>' +
       '<li>Tu as refusé ? <b>Safari</b> → <b>Réglages</b> → <b>Sites web</b> → <b>Micro</b> → Autoriser pour ce site.</li></ol>']
   };
+  // Liste fermée de formulations de l'aide système, jamais appliquée au contenu du quiz.
+  function aideMicroAdulte(texte) {
+    if (!adulteQuiz()) return texte;
+    const variantes = [
+      ['ouvre ce quiz', 'ouvrez ce quiz'], ['Copie le lien', 'Copiez le lien'],
+      ['ouvre-le', 'ouvrez-le'], ['dis la phrase', 'dites la phrase'],
+      ['touche', 'touchez'], ['Touche', 'Touchez'],
+      ['tu as refusé', 'vous avez refusé'], ['Tu as refusé', 'Vous avez refusé'],
+      ['cherche les', 'cherchez les'], ['débloque', 'débloquez'],
+      ['recharge la page', 'rechargez la page'], ['ouvre le lien', 'ouvrez le lien'],
+      ['Clique sur', 'Cliquez sur'], ['Vérifie que', 'Vérifiez que'],
+      ['Active la', 'Activez la'], ['utilise les boutons', 'utilisez les boutons']
+    ];
+    for (const [enfant, adulte] of variantes) {
+      // Ne pas modifier un mot déjà au pluriel ni les attributs ou les adresses.
+      texte = texte.replace(new RegExp(enfant + '(?![a-zà-ÿ])', 'g'), adulte);
+    }
+    return texte;
+  }
   function aideMicro() {
     const n = navigateurMicro(), a = AIDES_MICRO[n] || AIDES_MICRO.autre, impossible = !Reco();
-    return `<details class="aide-micro"${impossible ? ' open' : ''}><summary>🎤 ${impossible ? AIDES_MICRO[n] && /Pourquoi/.test(a[0]) ? a[0] : 'Pourquoi le micro ne marche pas ?' : a[0]}</summary>${impossible && !/Pourquoi/.test(a[0]) ? '<p>' + AILLEURS + '</p>' : a[1]}</details>`;
+    return `<details class="aide-micro"${impossible ? ' open' : ''}><summary>🎤 ${impossible ? AIDES_MICRO[n] && /Pourquoi/.test(a[0]) ? a[0] : 'Pourquoi le micro ne marche pas ?' : a[0]}</summary>${aideMicroAdulte(impossible && !/Pourquoi/.test(a[0]) ? '<p>' + AILLEURS + '</p>' : a[1])}</details>`;
   }
   // Sur Google Apps Script, la page est dans un cadre où Google ne délègue pas le micro : Chrome refuse sans rien demander.
   // On écoute alors dans une page à part (GitHub Pages, hors du cadre), qui renvoie ce qu'elle a entendu par postMessage.
@@ -1402,12 +1424,12 @@
     s.entendu = meilleur; s.ecoute = false; s.attente = false;
     const ok = q.phrase === '*' ? !!meilleur.trim() : ressemblance(q.phrase, meilleur) >= 0.75;
     if (ok) return enregistrer(meilleur, true, esc(meilleur));
-    s.erreur = meilleur ? 'Presque ! Réécoute le modèle, puis réessaie.' : 'Je n\'ai rien entendu. Réessaie, ou utilise les boutons ci-dessous.'; renderQuestion();
+    s.erreur = meilleur ? registreQuiz('Presque ! Réécoute le modèle, puis réessaie.', 'Presque ! Réécoutez le modèle, puis réessayez.') : registreQuiz('Je n\'ai rien entendu. Réessaie, ou utilise les boutons ci-dessous.', 'Je n\'ai rien entendu. Réessayez, ou utilisez les boutons ci-dessous.'); renderQuestion();
   }
   function ouvrirPageParler(q, s) {
     const id = Math.random().toString(36).slice(2, 10);
-    const w = window.open(PAGE_PARLER + '#' + encodeURIComponent(JSON.stringify({ p: q.phrase, l: q.langue || C.langueAudio || 'en-GB', id })), '_blank');
-    if (!w) { s.erreur = 'La page d\'écoute n\'a pas pu s\'ouvrir. Utilise les boutons ci-dessous.'; return; }
+    const w = window.open(PAGE_PARLER + '#' + encodeURIComponent(JSON.stringify({ p: q.phrase, l: q.langue || C.langueAudio || 'en-GB', id, adulte: adulteQuiz() })), '_blank');
+    if (!w) { s.erreur = registreQuiz('La page d\'écoute n\'a pas pu s\'ouvrir. Utilise les boutons ci-dessous.', 'La page d\'écoute n\'a pas pu s\'ouvrir. Utilisez les boutons ci-dessous.'); return; }
     s.relaisId = id; s.attente = true; s.erreur = '';
     const ecoute = e => {
       if (e.origin !== ORIGINE_PARLER || !e.data || e.data.uq !== 'parler' || e.data.id !== s.relaisId) return;
@@ -1572,7 +1594,7 @@
     // Z : toucher la bonne zone d'un schéma — F|corps|<svg …>…</svg> puis Z|Touche le cœur.|coeur|explication|sch=corps
     zone: {
       corps(q, c) {
-        return `${c.repondu ? '' : '<div class="ex-legende">Touche la bonne zone sur le schéma.</div>'}<div class="ex-schema">${svgSur(q.svg)}</div>`;
+        return `${c.repondu ? '' : registreQuiz('<div class="ex-legende">Touche la bonne zone sur le schéma.</div>', '<div class="ex-legende">Touchez la bonne zone sur le schéma.</div>')}<div class="ex-schema">${svgSur(q.svg)}</div>`;
       },
       monter(q, c) {
         monterSchema(q, c, 'zone', id => c.repondu ? (id === q.zone ? 'ok' : id === c.donne ? 'ko' : '') : '');
@@ -1588,7 +1610,7 @@
           if (niveauPartie() === 'facile' && q.legendes.length > 2) { shuffle([...q.legendes.keys()]).slice(2).forEach(i => { neuf.place[q.legendes[i][0]] = i; }); neuf.flash = true; }
           return neuf;
         });
-        if (s.flash && !c.repondu) return `<div class="ex-legende">📸 Regarde bien le schéma et ses noms.</div><div class="ex-schema">${svgSur(q.svg)}</div><div class="ex-ligne">${s.ordre.map((i, k) => `<span class="ex-puce pose"><span class="ex-num">${k + 1}</span>${esc(q.legendes[i][1])}</span>`).join('')}</div><button type="button" class="validate-btn ex-valider" onclick="${ex('flash-vu')}">J’ai vu 👀</button>`;
+        if (s.flash && !c.repondu) return `<div class="ex-legende">📸 ${registreQuiz('Regarde bien le schéma et ses noms.', 'Regardez bien le schéma et ses noms.')}</div><div class="ex-schema">${svgSur(q.svg)}</div><div class="ex-ligne">${s.ordre.map((i, k) => `<span class="ex-puce pose"><span class="ex-num">${k + 1}</span>${esc(q.legendes[i][1])}</span>`).join('')}</div><button type="button" class="validate-btn ex-valider" onclick="${ex('flash-vu')}">J’ai vu 👀</button>`;
         const place = c.repondu ? (c.donne && typeof c.donne === 'object' ? c.donne : {}) : s.place;
         const numDe = {}; Object.keys(place).forEach(z => { numDe[place[z]] = z; });
         const etiquettes = s.ordre.map(i => {
@@ -1596,7 +1618,7 @@
           return puce((pose ? `<span class="ex-num">${s.ordre.indexOf(i) + 1}</span>` : '') + esc(q.legendes[i][1]), cls, 'legende-choisir', i, c.repondu);
         }).join('');
         const def = q.mode === 'definir';
-        return `${c.repondu ? '' : `<div class="ex-legende">${def ? 'Glisse chaque définition sur sa pastille (ou touche-la, puis touche la pastille).' : 'Glisse chaque étiquette sur sa place (ou touche-la, puis touche la place).'} Touche une zone déjà légendée pour la libérer.</div>`}<div class="ex-schema">${svgSur(q.svg)}</div><div class="ex-ligne${def ? ' ex-defs' : ''}">${etiquettes}</div>` +
+        return `${c.repondu ? '' : `<div class="ex-legende">${def ? registreQuiz('Glisse chaque définition sur sa pastille (ou touche-la, puis touche la pastille).', 'Glissez chaque définition sur sa pastille (ou touchez-la, puis touchez la pastille).') : registreQuiz('Glisse chaque étiquette sur sa place (ou touche-la, puis touche la place).', 'Glissez chaque étiquette sur sa place (ou touchez-la, puis touchez la place).')} ${registreQuiz('Touche une zone déjà légendée pour la libérer.', 'Touchez une zone déjà légendée pour la libérer.')}</div>`}<div class="ex-schema">${svgSur(q.svg)}</div><div class="ex-ligne${def ? ' ex-defs' : ''}">${etiquettes}</div>` +
           valider(!c.repondu && Object.keys(s.place).length === q.legendes.length, 'legende-valider', !c.repondu && aPlacer(q.legendes.length - Object.keys(s.place).length, def ? 'définition' : 'étiquette'));
       },
       monter(q, c) {
@@ -1629,7 +1651,7 @@
         const pris = Object.values(s.rep);
         const etiquettes = !c.repondu && s.banque ? s.etiquettes.map((t, i) => pris.indexOf(t) >= 0 ? '' : puce(esc(t), s.sel === i ? 'choisi' : '', 'muet-choisir', i)).join('') : '';
         const reste = s.caches.filter(z => !String(s.rep[z] || '').trim()).length;
-        return `${c.repondu ? '' : `<div class="ex-legende">🤫 Schéma muet : retrouve ${s.caches.length > 1 ? 'les noms cachés' : 'le nom caché'} (?)${s.banque ? ' : glisse une étiquette sur sa place, ou touche-la puis touche la place.' : ' : écris-le.'}</div>`}` +
+        return `${c.repondu ? '' : `<div class="ex-legende">🤫 Schéma muet : ${registreQuiz('retrouve', 'retrouvez')} ${s.caches.length > 1 ? 'les noms cachés' : 'le nom caché'} (?)${s.banque ? registreQuiz(' : glisse une étiquette sur sa place, ou touche-la puis touche la place.', ' : glissez une étiquette sur sa place, ou touchez-la puis touchez la place.') : registreQuiz(' : écris-le.', ' : écrivez-le.')}</div>`}` +
           `<div class="ex-schema">${svgSur(q.svg)}</div><ol class="ex-muet">${lignes}</ol>${etiquettes ? `<div class="ex-ligne ex-banque">${etiquettes}</div>` : ''}` +
           valider(!c.repondu && (!s.banque || !reste), 'muet-valider', !c.repondu && aPlacer(reste, 'étiquette'));
       },
@@ -1650,7 +1672,7 @@
         const s = etat(q, () => ({ melange: melangeDifferent(q.mot.length, [...q.mot]), mis: [] }));
         if (c.repondu) return `<div class="ex-texte"><span class="ex-mot ${c.ok ? 'ok' : 'ko'}">${esc(c.donne || '…')}</span></div>`;
         const mot = s.mis.map((i, p) => puce(esc(q.mot[i]), 'pose', 'lettre-retirer', p)).join('');
-        return `<div class="ex-legende">Touche les lettres dans l’ordre (touche une lettre posée pour la retirer).</div><div class="ex-zone"><div class="ex-ligne">${mot || '<span class="ex-vide">Ton mot…</span>'}</div></div>` +
+        return `<div class="ex-legende">${registreQuiz('Touche les lettres dans l’ordre (touche une lettre posée pour la retirer).', 'Touchez les lettres dans l’ordre (touchez une lettre posée pour la retirer).')}</div><div class="ex-zone"><div class="ex-ligne">${mot || registreQuiz('<span class="ex-vide">Ton mot…</span>', '<span class="ex-vide">Votre mot…</span>')}</div></div>` +
           `<div class="ex-ligne">${s.melange.filter(i => !s.mis.includes(i)).map(i => puce(esc(q.mot[i]), '', 'lettre-mettre', i)).join('')}</div>` +
           valider(s.mis.length === q.mot.length, 'lettres-valider', aPlacer(q.mot.length - s.mis.length, 'lettre'));
       },
@@ -1665,7 +1687,7 @@
           const pris = c.repondu ? i < nb : s.pris.has(i);
           return `<path class="part${pris ? ' pris' : ''}" d="M100 100 L${pt(i)} A90 90 0 0 1 ${pt(i + 1)} Z" ${c.repondu ? '' : `role="button" tabindex="0" aria-label="Part ${i + 1}" aria-pressed="${pris}" data-f="socca:${i}" onclick="${ex('socca', i)}"`}/>`;
         }).join('');
-        return `<svg class="ex-socca" viewBox="0 0 200 200">${parts}</svg>` + (c.repondu ? '' : valider(s.pris.size > 0, 'socca-valider', 'Touche les parts à colorier'));
+        return `<svg class="ex-socca" viewBox="0 0 200 200">${parts}</svg>` + (c.repondu ? '' : valider(s.pris.size > 0, 'socca-valider', registreQuiz('Touche les parts à colorier', 'Touchez les parts à colorier')));
       },
       monter(q, c) {
         if (c.repondu) return;
@@ -1690,7 +1712,7 @@
           const cls = c.repondu ? (i === q.k ? 'ok' : i === c.donne ? 'ko' : '') : '';
           return `<button type="button" class="cran ${cls}" aria-label="Graduation ${i}, valeur ${q.min + i * (q.max - q.min) / 10}" ${c.repondu ? 'disabled' : `onclick="${ex('droite', i)}"`}></button>`;
         }).join('');
-        return `${c.repondu ? '' : '<div class="ex-legende">Touche la bonne graduation.</div>'}<div class="ex-droite">${crans}</div><div class="ex-bornes"><span>${q.min}</span><span>${q.max}</span></div>`;
+        return `${c.repondu ? '' : registreQuiz('<div class="ex-legende">Touche la bonne graduation.</div>', '<div class="ex-legende">Touchez la bonne graduation.</div>')}<div class="ex-droite">${crans}</div><div class="ex-bornes"><span>${q.min}</span><span>${q.max}</span></div>`;
       },
       attendu: q => String(q.min + q.k * (q.max - q.min) / 10) + ' (graduation ' + q.k + ' depuis la gauche)'
     },
@@ -1708,7 +1730,7 @@
             return `<button type="button" class="ex-trou ex-case-mot${mot ? ' plein' : ''}" data-i="${i}" data-f="banque-retirer:${i}" value="${esc(mot)}" aria-label="Trou ${i + 1}${mot ? ' : ' + esc(mot) : ''}" onclick="${ex('banque-retirer', i)}">${mot ? esc(mot) : '&nbsp;'}</button>`;
           }).join('');
           const tuiles = b.tuiles.map((t, j) => b.mis.includes(j) ? '' : puce(esc(t), '', 'banque-mettre', j)).join('');
-          return `<div class="ex-legende">Touche une étiquette pour remplir le trou ; touche un trou rempli pour le vider.</div><div class="ex-texte">${html}</div><div class="ex-ligne ex-banque">${tuiles}</div>` +
+          return `<div class="ex-legende">${registreQuiz('Touche une étiquette pour remplir le trou ; touche un trou rempli pour le vider.', 'Touchez une étiquette pour remplir le trou ; touchez un trou rempli pour le vider.')}</div><div class="ex-texte">${html}</div><div class="ex-ligne ex-banque">${tuiles}</div>` +
             valider(b.mis.every(x => x != null), 'trous', aPlacer(b.mis.filter(x => x == null).length, 'trou'));
         }
         // même largeur pour tous les trous : la taille de la case ne trahit pas la longueur de la réponse
@@ -1740,7 +1762,7 @@
         const choix = c.repondu ? (Array.isArray(c.donne) ? c.donne : []) : s.choisis;
         const rep = choix.map((i, p) => puce(esc(q.items[i]), c.repondu ? (q.items[i] === q.items[p] ? 'ok' : 'ko') : 'pose', 'ordre-retirer', p, c.repondu)).join('');
         const reste = c.repondu ? '' : s.melange.filter(i => !s.choisis.includes(i)).map(i => puce(esc(q.items[i]), '', 'ordre-ajouter', i)).join('');
-        return `<div class="ex-zone"><div class="ex-legende">Ta réponse (touche un élément pour le retirer)</div><div class="ex-ligne ordre">${rep || '<span class="ex-vide">Touche les éléments dans l\'ordre…</span>'}</div></div>` +
+        return `<div class="ex-zone"><div class="ex-legende">${registreQuiz('Ta réponse (touche un élément pour le retirer)', 'Votre réponse (touchez un élément pour le retirer)')}</div><div class="ex-ligne ordre">${rep || registreQuiz('<span class="ex-vide">Touche les éléments dans l\'ordre…</span>', '<span class="ex-vide">Touchez les éléments dans l\'ordre…</span>')}</div></div>` +
           (reste ? `<div class="ex-ligne">${reste}</div>` : '') + valider(!c.repondu && s.choisis.length === q.items.length, 'ordre-valider', !c.repondu && aPlacer(q.items.length - s.choisis.length, 'élément'));
       },
       attendu: q => q.items.map(esc).join(' → ')
@@ -1760,7 +1782,7 @@
           const g = numDroite[j], cls = c.repondu ? (g == null ? '' : juste(g, j) ? 'ok' : 'ko') : s.selD === j ? 'choisi' : g != null ? 'pose' : '';
           return puce((g != null ? `<span class="ex-num">${g + 1}</span>` : '') + esc(q.paires[j][1]), cls, 'paire-d', j, c.repondu);
         }).join('');
-        return `${c.repondu ? '' : '<div class="ex-legende">Touche un élément, puis celui qui va avec dans l\'autre colonne.</div>'}<div class="ex-paires"><div class="ex-col">${gauche}</div><div class="ex-col">${droite}</div></div>` +
+        return `${c.repondu ? '' : registreQuiz('<div class="ex-legende">Touche un élément, puis celui qui va avec dans l\'autre colonne.</div>', '<div class="ex-legende">Touchez un élément, puis celui qui va avec dans l\'autre colonne.</div>')}<div class="ex-paires"><div class="ex-col">${gauche}</div><div class="ex-col">${droite}</div></div>` +
           valider(!c.repondu && Object.keys(s.lien).length === q.paires.length, 'paire-valider', !c.repondu && `Encore ${q.paires.length - Object.keys(s.lien).length} paire${q.paires.length - Object.keys(s.lien).length > 1 ? 's' : ''} à former`);
       },
       attendu: q => q.paires.map(p => esc(p[0]) + ' = ' + esc(p[1])).join(' ; ')
@@ -1778,7 +1800,7 @@
           const ranger = !c.repondu && s.sel != null ? `<button type="button" class="ex-case-btn" data-f="classer-poser:${gi}" onclick="${ex('classer-poser', gi)}" aria-label="Ranger dans « ${esc(g.nom)} »">Ranger ici</button>` : '';
           return `<div class="ex-case" ${c.repondu ? '' : `onclick="if(!event.target.closest('.ex-puce, .ex-case-btn'))${ex('classer-poser', gi)}"`}><div class="ex-case-nom">${esc(g.nom)}</div><div class="ex-ligne">${dedans}</div>${ranger}</div>`;
         }).join('');
-        return `${c.repondu ? '' : '<div class="ex-legende">Touche un élément, puis la case où il va. Touche un élément rangé pour le déplacer.</div>'}${libres ? `<div class="ex-ligne">${libres}</div>` : ''}<div class="ex-cases${!c.repondu && s.sel != null ? ' pret' : ''}">${cases}</div>` +
+        return `${c.repondu ? '' : registreQuiz('<div class="ex-legende">Touche un élément, puis la case où il va. Touche un élément rangé pour le déplacer.</div>', '<div class="ex-legende">Touchez un élément, puis la case où il va. Touchez un élément rangé pour le déplacer.</div>')}${libres ? `<div class="ex-ligne">${libres}</div>` : ''}<div class="ex-cases${!c.repondu && s.sel != null ? ' pret' : ''}">${cases}</div>` +
           valider(!c.repondu && Object.keys(s.place).length === tous.length, 'classer-valider', !c.repondu && aPlacer(tous.length - Object.keys(s.place).length, 'élément'));
       },
       attendu: q => q.groupes.map(g => '<b>' + esc(g.nom) + '</b> : ' + g.items.map(esc).join(', ')).join(' ; ')
@@ -1793,14 +1815,14 @@
           const cls = c.repondu ? (m.bon && pris ? 'ok' : m.bon ? 'manque' : pris ? 'ko' : '') : pris ? 'choisi' : '';
           return `<button type="button" class="ex-motbtn ${cls}" data-f="cliquer:${i}"${!c.repondu && pris ? ' aria-pressed="true"' : ''} ${c.repondu ? 'disabled' : `onclick="${ex('cliquer', i)}"`}>${esc(m.mot)}${SR(cls)}</button>`;
         }).join(' ');
-        return `<div class="ex-texte">${mots}</div>` + valider(!c.repondu && s.sel.length > 0, 'cliquer-valider', !c.repondu && 'Touche au moins un mot');
+        return `<div class="ex-texte">${mots}</div>` + valider(!c.repondu && s.sel.length > 0, 'cliquer-valider', !c.repondu && registreQuiz('Touche au moins un mot', 'Touchez au moins un mot'));
       },
       attendu: q => motsDe(q).filter(m => m.bon).map(m => '<b>' + esc(m.mot) + '</b>').join(', ')
     },
     // N : nombre avec tolérance — N|√2 ≈ ?|1,414|0,01|explication
     nombre: {
       corps(q, c) {
-        return `<div class="input-row"><input id="ans-input" class="ans-input ${c.repondu ? (c.ok ? 'ok' : 'ko') : ''}" inputmode="${parseFloat(String(q.a).replace(',', '.')) < 0 ? 'text' : 'decimal'}" enterkeyhint="done" autocomplete="off" value="${c.repondu ? esc(c.donne) : ''}" ${c.repondu ? 'disabled' : ''} placeholder="Ta réponse…">` +
+        return `<div class="input-row"><input id="ans-input" class="ans-input ${c.repondu ? (c.ok ? 'ok' : 'ko') : ''}" inputmode="${parseFloat(String(q.a).replace(',', '.')) < 0 ? 'text' : 'decimal'}" enterkeyhint="done" autocomplete="off" value="${c.repondu ? esc(c.donne) : ''}" ${c.repondu ? 'disabled' : ''} placeholder="${registreQuiz('Ta réponse…', 'Votre réponse…')}">` +
           `${q.unit ? `<span class="unit">${esc(q.unit)}</span>` : ''}${c.repondu ? '' : `<button class="validate-btn" onclick="${ex('nombre')}">Valider ✓</button>`}</div>`;
       },
       monter(q, c) { if (!c.repondu && !q.dire) { const i = document.getElementById('ans-input'); if (i) setTimeout(() => i.focus(), 30); } },
@@ -1821,7 +1843,7 @@
           // auto-évaluation : d'emblée si ce navigateur ne reconnaît pas la voix ; sinon seulement après un essai raté au micro
           // (micro bloqué, rien entendu, phrase pas reconnue), pour ne jamais rester bloqué sur la question
           ((!Reco() || s.entendu || s.erreur) ?
-            `<div class="ex-legende">${Reco() ? 'Le micro ne t\'a pas compris ? ' : ''}Dis-le à voix haute, puis indique si tu as réussi :</div>` +
+            `<div class="ex-legende">${Reco() ? registreQuiz('Le micro ne t\'a pas compris ? ', 'Le micro ne vous a pas compris ? ') : ''}${registreQuiz('Dis-le à voix haute, puis indique si tu as réussi :', 'Dites-le à voix haute, puis indiquez si vous avez réussi :')}</div>` +
             `<div class="ecoute-row"><button type="button" class="ex-puce ex-auto ex-auto-oui" onclick="${ex('parler-auto', 1)}">👍 Je l'ai bien dit</button><button type="button" class="ex-puce ex-auto" onclick="${ex('parler-auto', 0)}">🔁 À retravailler</button></div>` : '') +
           aideMicro();
       },
@@ -1837,7 +1859,7 @@
         const bas = Math.floor(Math.min(...cible, 60) / 12) * 12, haut = Math.max(Math.ceil((Math.max(...cible, 71) + 1) / 12) * 12 - 1, bas + 11);
         const touches = []; for (let m = bas; m <= haut; m++) if (alt || ![1, 3, 6, 8, 10].includes(m % 12)) touches.push(m);
         const rendu = joue.map((m, i) => { const k = c.repondu ? (m === cible[i] ? 'ok' : 'ko') : ''; return `<span class="ex-mot ${k}">${nomNote(m)}${SR(k)}</span>`; }).join(' ');
-        return `<div class="ex-zone"><div class="ex-legende">Tes notes (${joue.length}/${cible.length})</div><div class="ex-texte">${rendu || '<span class="ex-vide">Touche les notes du clavier…</span>'}</div></div>` +
+        return `<div class="ex-zone"><div class="ex-legende">${registreQuiz('Tes notes', 'Vos notes')} (${joue.length}/${cible.length})</div><div class="ex-texte">${rendu || registreQuiz('<span class="ex-vide">Touche les notes du clavier…</span>', '<span class="ex-vide">Touchez les notes du clavier…</span>')}</div></div>` +
           (c.repondu ? '' : `<div class="ex-clavier" style="grid-template-columns:repeat(${Math.min(touches.length, 8)},1fr)">${touches.map(m => `<button type="button" class="ex-touche ${[1, 3, 6, 8, 10].includes(m % 12) ? 'noire' : ''}" data-f="touche:${m}" onclick="${ex('touche', m)}">${nomNote(m)}</button>`).join('')}</div>` +
             (s.joue.length ? `<button class="ex-puce" data-f="effacer:" onclick="${ex('effacer')}">↺ Effacer</button>` : ''));
       },
@@ -1868,7 +1890,7 @@
         const nomPos = pos == null ? '' : NOMS_PAS[pos % 7];
         return `<div class="ex-zone portee placer"><svg viewBox="0 0 420 ${bas + 60}" xmlns="http:\/\/www.w3.org/2000/svg" role="img" aria-label="Portée en clé de sol${nomPos ? ' : note placée sur ' + nomPos : ''}">${sv}</svg></div>` +
           (c.repondu ? '' : `<div class="ecoute-row"><button class="ex-puce" data-f="placer-haut:" onclick="${ex('placer-haut')}" aria-label="Monter la note">▲ Monter</button><button class="ex-puce" data-f="placer-bas:" onclick="${ex('placer-bas')}" aria-label="Descendre la note">▼ Descendre</button></div>` +
-            valider(pos != null, 'placer-ok', 'Touche la portée pour placer la note'));
+            valider(pos != null, 'placer-ok', registreQuiz('Touche la portée pour placer la note', 'Touchez la portée pour placer la note')));
       },
       attendu: q => { const n = (sequence(q)[0] || [])[0]; return n ? NOMS_PAS[n.pas % 7] : ''; }
     }
@@ -1977,8 +1999,8 @@
           if ((e.error === 'not-allowed' || e.error === 'service-not-allowed') && window.top !== window) {
             // dans le cadre de Google : on passe à la page d'écoute (un nouveau toucher est nécessaire pour ouvrir un onglet)
             relaisMicro = true; try { localStorage.setItem('uq-relais-micro', '1'); } catch (x) {}
-            s.erreur = 'Touche encore « Parler » : une page va s\'ouvrir pour t\'écouter.';
-          } else s.erreur = e.error === 'not-allowed' || e.error === 'service-not-allowed' ? MESSAGE_MICRO : e.error === 'network' ? 'La reconnaissance vocale a besoin d\'internet et de Chrome. Utilise les boutons ci-dessous.' : 'Je n\'ai rien entendu. Réessaie, ou utilise les boutons ci-dessous.';
+            s.erreur = registreQuiz('Touche encore « Parler » : une page va s\'ouvrir pour t\'écouter.', 'Touchez encore « Parler » : une page va s\'ouvrir pour vous écouter.');
+          } else s.erreur = e.error === 'not-allowed' || e.error === 'service-not-allowed' ? aideMicroAdulte(MESSAGE_MICRO) : e.error === 'network' ? registreQuiz('La reconnaissance vocale a besoin d\'internet et de Chrome. Utilise les boutons ci-dessous.', 'La reconnaissance vocale a besoin d\'internet et de Chrome. Utilisez les boutons ci-dessous.') : registreQuiz('Je n\'ai rien entendu. Réessaie, ou utilise les boutons ci-dessous.', 'Je n\'ai rien entendu. Réessayez, ou utilisez les boutons ci-dessous.');
           renderQuestion();
         };
         r.onend = () => { if (s.ecoute) { s.ecoute = false; renderQuestion(); } };
@@ -2023,7 +2045,7 @@
       d = document.createElement('div'); d.id = 'mq-quitter';
       d.innerHTML = '<div class="mq-q-boite" role="alertdialog" aria-modal="true" aria-labelledby="mq-q-titre" aria-describedby="mq-q-texte">' +
         '<button type="button" class="mq-q-croix mq-q-non" aria-label="Fermer">×</button>' +
-        '<p id="mq-q-titre" class="mq-q-titre">Quitter le quiz ?</p><p id="mq-q-texte">Ta partie en cours ne sera pas enregistrée.</p>' +
+        '<p id="mq-q-titre" class="mq-q-titre">Quitter le quiz ?</p><p id="mq-q-texte">' + registreQuiz('Ta partie en cours ne sera pas enregistrée.', 'Votre partie en cours ne sera pas enregistrée.') + '</p>' +
         '<div class="mq-q-btns"><button type="button" class="mq-q-non">Continuer</button><button type="button" class="mq-q-oui">Quitter</button></div></div>';
       document.body.appendChild(d);
       d.addEventListener('click', ev => {
@@ -2125,7 +2147,7 @@
     let body;
     if (T) body = T.corps(q, ctxDe(q));
     else if (q.type === 'qcm' && q._devine && !q._vu && !answered) {
-      body = `<div class="ex-legende">🤔 Cherche la réponse dans ta tête avant de regarder les choix.</div><button type="button" class="validate-btn ex-valider" onclick="MoteurQuiz.voirChoix()">J’ai une idée, voir les choix</button>`;
+      body = `<div class="ex-legende">🤔 ${registreQuiz('Cherche la réponse dans ta tête avant de regarder les choix.', 'Cherchez la réponse avant de regarder les choix.')}</div><button type="button" class="validate-btn ex-valider" onclick="MoteurQuiz.voirChoix()">J’ai une idée, voir les choix</button>`;
     } else if (q.type === 'qcm') {
       body = `<div class="options-grid ${C.classeOptions ? (C.classeOptions(q) || '') : optionsDessins(q) ? 'opts-dessins' : ''}">${q.opts.map((opt, i) => {
         let cls = 'opt-btn';
@@ -2135,7 +2157,7 @@
     } else {
       body = `${q._ecrit && !answered ? `<div class="ecrit-tag">${ic('crayon')} Niveau supérieur : écris la réponse !</div>` : ''}<div class="input-row">
           <input id="ans-input" class="ans-input ${answered ? (ok ? 'ok' : 'ko') : ''}" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
-            placeholder="${esc(C.placeholder || 'Ta réponse…')}" value="${answered ? esc(selected) : ''}" ${answered ? 'disabled' : ''}>
+            placeholder="${esc(C.placeholder || registreQuiz('Ta réponse…', 'Votre réponse…'))}" value="${answered ? esc(selected) : ''}" ${answered ? 'disabled' : ''}>
           ${q.unit ? `<span class="unit">${esc(q.unit)}</span>` : ''}
           ${answered ? '' : '<button class="validate-btn" onclick="MoteurQuiz.validate()">Valider ✓</button>'}
         </div>
@@ -2171,7 +2193,7 @@
       </div>
       <div class="streak-bar">${dots}</div>
       <div class="question-card">
-        ${duel ? `<div class="duel-tour j${joueur(cur)}">${ic('duo')} À toi, ${esc(duel.noms[joueur(cur)])} !</div>` : ''}
+        ${duel ? `<div class="duel-tour j${joueur(cur)}">${ic('duo')} ${registreQuiz('À toi', 'À vous')}, ${esc(duel.noms[joueur(cur)])} !</div>` : ''}
         ${q.cat && q.cat !== 'Questions' ? `<span class="cat-tag">${C.icones && C.icones[q.cat] ? emojiImg(C.icones[q.cat]) + ' ' : ''}${H(q.cat)}</span>` : ''}${q._rattrapage ? '<span class="cat-tag rattrapage">🔁 On réessaie</span>' : ''}
         ${!answered && q.svg && niveauPartie() === 'costaud' && (q.type === 'qcm' || q.type === 'input')
           ? (q._cache ? `<button type="button" class="hint-btn" onclick="MoteurQuiz.schema(true)">👀 Revoir le schéma</button>` : visuel(q) + `<button type="button" class="hint-btn" onclick="MoteurQuiz.schema(false)">🙈 J’ai bien regardé, cacher le schéma</button>`)
@@ -2260,7 +2282,7 @@
     zone.insertAdjacentHTML('beforeend', `<form class="signaler-form" onsubmit="return false">
         <fieldset><legend>Qu'est-ce qui ne va pas ?</legend>
           ${motifs.map((m, k) => `<label><input type="radio" name="motif-${i}" value="${m[0]}" ${k ? '' : 'checked'}> ${m[1]}</label>`).join('')}</fieldset>
-        <label class="signaler-rq">Tu peux expliquer (si tu veux)<textarea maxlength="300" rows="2"></textarea></label>
+        <label class="signaler-rq">${registreQuiz('Tu peux expliquer (si tu veux)', 'Vous pouvez expliquer (facultatif)')}<textarea maxlength="300" rows="2"></textarea></label>
         <div class="signaler-bts"><button type="button" class="signaler-non">Annuler</button><button type="button" class="signaler-oui">Envoyer</button></div>
         <p class="signaler-msg" role="status" aria-live="polite"></p></form>`);
     bouton.hidden = true;
@@ -2273,12 +2295,12 @@
       let memo = ''; if (!q && i !== -2) { try { memo = typeof C.memo === 'function' ? C.memo() : (C.memo || ''); } catch (e) {} }
       google.script.run
         .withSuccessHandler(r => {
-          if (!r || r.erreur) { ok.disabled = false; msg.textContent = (r && r.erreur) || 'Envoi impossible. Réessaie plus tard.'; return; }
-          f.innerHTML = `<p class="signaler-merci">${ic('check')} Merci ! Ton parent va regarder ça.</p>`;
+          if (!r || r.erreur) { ok.disabled = false; msg.textContent = (r && r.erreur) || registreQuiz('Envoi impossible. Réessaie plus tard.', 'Envoi impossible. Réessayez plus tard.'); return; }
+          f.innerHTML = `<p class="signaler-merci">${ic('check')} ${registreQuiz('Merci ! Ton parent va regarder ça.', 'Merci ! Votre signalement a été enregistré.')}</p>`;
           // la question n'est plus posée sur cet appareil non plus, sans attendre le serveur
           if (q && window.__UQ && motif !== 'rappel') { if (!Array.isArray(__UQ.quarantaine)) __UQ.quarantaine = []; __UQ.quarantaine.push(cleQuestion(q)); }
         })
-        .withFailureHandler(() => { ok.disabled = false; msg.textContent = 'Envoi impossible (connexion ?). Réessaie plus tard.'; })
+        .withFailureHandler(() => { ok.disabled = false; msg.textContent = registreQuiz('Envoi impossible (connexion ?). Réessaie plus tard.', 'Envoi impossible (connexion ?). Réessayez plus tard.'); })
         .apiSignaler({
           page: (window.__UQ && __UQ.page) || '', titre: (src && src.src) || C.titre,
           question: q ? sansBalises(texteQuestion(q)) : i === -2 ? 'Tout le quiz' + (rq.trim() ? ' : ' + rq.trim().slice(0, 300) : '') : 'À retenir : ' + sansBalises(memo).replace(/^📝\s*À retenir\s*/, '').slice(0, 300),
@@ -2302,13 +2324,13 @@
     });
     const aide = diagnostic(notion,essais);
     const conseil = {
-      distinguer_unites: exercice.unit ? 'Repère l’unité demandée avant de calculer.' : 'Écris le nombre seul, sans unité.',
-      illustrer_saisie: 'Écris seulement le résultat en chiffres, sans recopier le calcul.',
-      revoir_calcul: 'Prends le temps de vérifier ton calcul.'
+      distinguer_unites: exercice.unit ? registreQuiz('Repère l’unité demandée avant de calculer.', 'Repérez l’unité demandée avant de calculer.') : registreQuiz('Écris le nombre seul, sans unité.', 'Écrivez le nombre seul, sans unité.'),
+      illustrer_saisie: registreQuiz('Écris seulement le résultat en chiffres, sans recopier le calcul.', 'Écrivez seulement le résultat en chiffres, sans recopier le calcul.'),
+      revoir_calcul: registreQuiz('Prends le temps de vérifier ton calcul.', 'Prenez le temps de vérifier votre calcul.')
     }[aide.action];
     if (!conseil) return;
     const zone = appli().querySelector('.entrainement');
-    zone.innerHTML = `<details class="review-item"><summary>Un exercice pour t’entraîner · sans note</summary>
+    zone.innerHTML = `<details class="review-item"><summary>${registreQuiz('Un exercice pour t’entraîner', 'Un exercice pour vous entraîner')} · sans note</summary>
       <p>${esc(conseil)}</p><form><label>${esc(exercice.q)}
       <input class="ans-input" aria-label="Réponse de l’exercice sans note" autocomplete="off" maxlength="80" required></label>
       <button class="btn-home" type="submit">Vérifier</button></form>
@@ -2359,7 +2381,7 @@
           ${svg ? `<div class="review-fig">${svg}</div>` : ''}
           <div class="review-item-q">${texteQuestion(item.q)}</div>
           <div class="review-item-answers">
-            <div class="review-ans wrong-ans"><span class="review-ans-label">Ta réponse</span><span>${texteReponse(item.q, item.r)}</span></div>
+            <div class="review-ans wrong-ans"><span class="review-ans-label">${registreQuiz('Ta réponse', 'Votre réponse')}</span><span>${texteReponse(item.q, item.r)}</span></div>
             <div class="review-ans correct-ans"><span class="review-ans-label">Bonne réponse</span><span>${attendu(item.q)}</span></div>
           </div>
           ${exp ? `<div class="review-exp">💡 ${exp}</div>` : ''}
@@ -2405,7 +2427,7 @@
     }));
     if (sc === n && normale && window.Badges && Badges.gagner(undefined, sc, n, detailsPartie)) {
       const msgEl = appli().querySelector('.result-msg');
-      if (msgEl) msgEl.insertAdjacentHTML('afterend', `<div class="bp-nouveau">${Badges.badgeHTML()}<div><b>Nouveau badge gagné !</b>Sans aucune faute ni aide : le badge « ${esc(Badges.titre()) || H(C.titre)} » rejoint tes récompenses.</div></div>`);
+      if (msgEl) msgEl.insertAdjacentHTML('afterend', `<div class="bp-nouveau">${Badges.badgeHTML()}<div><b>Nouveau badge gagné !</b>Sans aucune faute ni aide : le badge « ${esc(Badges.titre()) || H(C.titre)} » rejoint ${registreQuiz('tes', 'vos')} récompenses.</div></div>`);
     }
     const P = profil();
     // primaire : la scène du capybara devient une surprise rare (une partie parfaite sur trois)
@@ -2421,9 +2443,9 @@
     Promise.resolve(envoi).then(() => {
       if (state !== 'result' || appli().querySelector('.attente-envoi')) return;
       const messages = [];
-      if (Suivi.enAttente()) messages.push('Des résultats restent à envoyer. Réessaie lorsque la connexion revient.');
-      if (Suivi.refuses && Suivi.refuses()) messages.push('Des résultats ont été refusés par le serveur. Demande à ton parent de vérifier la situation.');
-      if (Suivi.stockageDurable && !Suivi.stockageDurable() && (Suivi.enAttente() || (Suivi.refuses && Suivi.refuses()))) messages.push('Stockage local indisponible : ne ferme pas cette page, les résultats en mémoire peuvent être perdus.');
+      if (Suivi.enAttente()) messages.push(registreQuiz('Des résultats restent à envoyer. Réessaie lorsque la connexion revient.', 'Des résultats restent à envoyer. Réessayez lorsque la connexion revient.'));
+      if (Suivi.refuses && Suivi.refuses()) messages.push(registreQuiz('Des résultats ont été refusés par le serveur. Demande à ton parent de vérifier la situation.', 'Des résultats ont été refusés par le serveur. Vérifiez la situation.'));
+      if (Suivi.stockageDurable && !Suivi.stockageDurable() && (Suivi.enAttente() || (Suivi.refuses && Suivi.refuses()))) messages.push(registreQuiz('Stockage local indisponible : ne ferme pas cette page, les résultats en mémoire peuvent être perdus.', 'Stockage local indisponible : ne fermez pas cette page, les résultats en mémoire peuvent être perdus.'));
       const b = appli().querySelector('.result-btns');
       if (b && messages.length) b.insertAdjacentHTML('beforebegin', '<p class="attente-envoi" role="status">' + messages.join(' ') + '</p>');
     }).catch(() => {});

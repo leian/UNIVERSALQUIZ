@@ -49,7 +49,7 @@
   <h1 id="supprime-titre">Ce SoccaQuiz n'existe plus</h1>
   <p id="supprime-texte">Il a été supprimé par le parent qui l'avait installé.</p>
   <p class="etapes" id="supprime-icone"></p>
-  <p class="petit">Si tu as besoin d'aide, demande à un adulte.</p>
+  <p class="petit">Besoin d’aide ? Contactez la personne qui a créé ce profil.</p>
   <button id="supprime-reessayer" type="button" hidden>Réessayer</button>
 </div>
 <script>
@@ -102,7 +102,7 @@
     } catch (e) {}
   }
   if (p.has('s') && !MOTIF.test(id) && !local) {
-    arreter('Ce lien est incomplet. Demande à ton parent de te renvoyer ton lien personnel.');
+    arreter('Lien incomplet. Un nouveau lien personnel est nécessaire.');
     return;
   }
   if (local && p.get('exec')) { BASE = p.get('exec'); id = id || 'local'; }
@@ -112,7 +112,7 @@
       else id = localStorage.getItem('sq-site');
     } catch (e) {}
     if (!id && !location.search && !location.hash) { location.replace('/connexion/'); return; }
-    if (!id || !MOTIF.test(id)) { arreter('Ouvre le lien SoccaQuiz reçu par mail.'); return; }
+    if (!id || !MOTIF.test(id)) { arreter('Ouvrir le lien SoccaQuiz reçu par mail.'); return; }
     BASE = RELAIS + '/f/' + id;
   }
   // un autre enfant que le premier : ?e=<id> (le programme sert toute la famille)
@@ -231,7 +231,7 @@
     var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
     var texte = /Android/.test(ua) ? 'Pour retirer l\'icône SoccaQuiz de l\'écran d\'accueil : <b>appui long sur l\'icône</b>, puis <b>« Désinstaller »</b>.'
       : ios ? 'Pour retirer l\'icône SoccaQuiz de l\'écran d\'accueil : <b>appui long sur l\'icône</b>, puis <b>« Supprimer le signet »</b>.'
-      : 'Si SoccaQuiz est installé sur cet ordinateur : menu <b>⋮</b> en haut de sa fenêtre, puis <b>« Désinstaller SoccaQuiz »</b>. Sinon, tu peux simplement fermer cette page.';
+      : 'Si SoccaQuiz est installé sur cet ordinateur : menu <b>⋮</b> en haut de sa fenêtre, puis <b>« Désinstaller SoccaQuiz »</b>. Sinon, cette page peut être fermée.';
     var nom = prenom ? 'Le SoccaQuiz de ' + prenom : 'Ce SoccaQuiz';
     // pas tout à fait sûr (aucune réponse du tout) : on le dit avec prudence, et « Réessayer » reste proposé
     document.getElementById('supprime-titre').textContent = nom + (sur ? ' n\'existe plus' : ' ne répond plus');
@@ -471,7 +471,7 @@
       if (e && e.ancien) return versAncienneAppli();
       if (e && e.supprime) return siteSupprime(true);
       barre.classList.remove('actif');
-      if (!document.querySelector('iframe.page')) arreter(navigator.onLine === false ? 'Pas de connexion à Internet. Réessaie dans un instant.' : 'SoccaQuiz met du temps à répondre. Réessaie dans un instant.', true);
+      if (!document.querySelector('iframe.page')) arreter(navigator.onLine === false ? 'Pas de connexion à Internet. Nouvel essai possible dans un instant.' : 'SoccaQuiz met du temps à répondre. Nouvel essai possible dans un instant.', true);
     });
   }
 
@@ -518,7 +518,7 @@
     rafraichir().then(function () { return afficher(pageDeLAdresse()); }).catch(function (e) {
       if (e && e.ancien) return versAncienneAppli();
       siPasSupprime(e, function () {
-        arreter(navigator.onLine === false ? 'Pas de connexion à Internet. Réessaie dans un instant.' : 'SoccaQuiz ne répond pas pour l\'instant. Réessaie dans un instant.', true);
+        arreter(navigator.onLine === false ? 'Pas de connexion à Internet. Nouvel essai possible dans un instant.' : 'SoccaQuiz ne répond pas pour l\'instant. Nouvel essai possible dans un instant.', true);
       });
     });
   }

@@ -30,7 +30,7 @@ function autoriser() {
   if (ScriptApp.requireAllScopes) ScriptApp.requireAllScopes(ScriptApp.AuthMode.FULL);
   proprio_();
   installer_();
-  console.log("C'est fait : SoccaQuiz peut maintenant fonctionner. Tu peux fermer cet onglet et revenir à l'installateur.");
+  console.log("C'est fait : SoccaQuiz peut maintenant fonctionner. Vous pouvez fermer cet onglet et revenir à l'installateur.");
 }
 
 /* ---------------- RÉGLAGES (à adapter) ---------------- */
@@ -259,7 +259,7 @@ function versAppli_(p) {
     '<a id="ouvrir" href="' + h(cible) + '" target="_top">Ouvrir SoccaQuiz</a><span id="msg"></span>' +
     '<script>(function () { var c = ' + jsonScript_(cible) + ';' +
     ' try { window.top.location.replace(c); } catch (e) {}' +
-    ' setTimeout(function () { document.getElementById("msg").textContent = "Touche le bouton pour ouvrir tes quiz."; }, 1200); })();</script>')
+    ' setTimeout(function () { document.getElementById("msg").textContent = ' + jsonScript_(classe_() === 'adulte' ? 'Touchez le bouton pour ouvrir vos quiz.' : 'Touche le bouton pour ouvrir tes quiz.') + '; }, 1200); })();</script>')
     .setTitle('SoccaQuiz').setFaviconUrl(ICONE_SITE).addMetaTag('viewport', 'width=device-width, initial-scale=1');
 }
 /* autorise l'affichage dans le cadre de l'appli ; jamais pour l'espace parent (connexion Google, clickjacking) */
@@ -309,7 +309,7 @@ function accesParent_() {
   return ACCES_;
 }
 function interdit_() { return estEnfant_() || !accesParent_(); }
-const PAS_PARTAGE = 'Cet espace parent ne t\'est pas partagé. Demande au parent qui a installé SoccaQuiz de t\'inviter (Espace parent → Réglages → Autre parent), puis ouvre le lien avec le compte Google invité.';
+const PAS_PARTAGE = 'Cet espace parent ne vous est pas partagé. Demandez au parent qui a installé SoccaQuiz de vous inviter (Espace parent → Réglages → Autre parent), puis ouvrez le lien avec le compte Google invité.';
 function urlIci_() {
   return (estEnfant_() ? CONFIG.urlEnfant : CONFIG.espace === 'parent' ? CONFIG.urlParent : '') || (estPremier_() ? ScriptApp.getService().getUrl() : avecE_(ScriptApp.getService().getUrl(), enfantId_())) || '';
 }
@@ -373,7 +373,7 @@ function doGet(e) {
       html = lib_(PAGES[pageServie], true);
     } else if (page === 'revisions' || page === 'defi') {
       html = pageRevision_(page);
-      if (!html) return pageErreur_('Rien à revoir pour l\'instant', 'Bravo ! Aucune question n\'attend d\'être revue. Reviens après avoir joué quelques quiz.');
+      if (!html) return pageErreur_('Rien à revoir pour l\'instant', 'Bravo ! Aucune question n\'attend d\'être revue. ' + (classe_() === 'adulte' ? 'Revenez après avoir joué quelques quiz.' : 'Reviens après avoir joué quelques quiz.'));
     } else {
       html = quizEnCache_(inst, page);
       if (html == null) return pageErreur_('Quiz introuvable', 'Aucun fichier « ' + page + '.html » dans le dossier Drive « ' + inst.dossier.getName() + ' ».');
@@ -979,7 +979,7 @@ function apiEnregistrer(brut) {
   const cache = cache_();
   // pas plus de 40 parties par minute depuis le lien de l'enfant (le Sheets ne doit pas pouvoir être rempli sans fin)
   const minute = 'n' + Math.floor(Date.now() / 60000), nb = +(cache.get(minute) || 0);
-  if (nb >= 40) return { __status: 429, erreur: 'Trop de parties en même temps : réessaie dans une minute.' };
+  if (nb >= 40) return { __status: 429, erreur: classe_() === 'adulte' ? 'Trop de parties en même temps : réessayez dans une minute.' : 'Trop de parties en même temps : réessaie dans une minute.' };
   try { cache.put(minute, String(nb + 1), 120); } catch (e) {}
   let joueur = '';
   try { joueur = Session.getActiveUser().getEmail() || ''; } catch (e) {}
@@ -1169,7 +1169,7 @@ function pageRevision_(page) {
   const questions = liste.map(o => { const q = Object.assign({}, o); q.cat = o.src || o.cat || 'Révision'; if (o.ico) icones[q.cat] = o.ico; return q; });
   return fabriquerQuizHtml_({
     titre: defi ? 'Défi de ' + r.moisDefi : 'Mes révisions',
-    sousTitre: defi ? 'Les questions ratées en ' + r.moisDefi + ' : relève le défi !' : 'Les questions que tu avais ratées, à revoir aujourd\'hui',
+    sousTitre: defi ? 'Les questions ratées en ' + r.moisDefi + (classe_() === 'adulte' ? ' : relevez le défi !' : ' : relève le défi !') : (classe_() === 'adulte' ? 'Les questions que vous aviez ratées, à revoir aujourd\'hui' : 'Les questions que tu avais ratées, à revoir aujourd\'hui'),
     icone: defi ? '🏆' : '🎯', badge: defi ? '🏆' : '', matiere: 'autre', couleur: '#c8102e',
     questions, memo: [], icones
   });
@@ -1367,7 +1367,7 @@ function apiSignaler(d) {
   // lien de l'enfant (accès sans compte) : 10 signalements par tranche de 10 minutes, 100 en attente au plus
   const cache = cache_(), cle = 'signal-' + Math.floor(Date.now() / 6e5);
   const n = +(cache.get(cle) || 0);
-  if (enfant && n >= 10) return { erreur: 'Beaucoup de signalements en ce moment : réessaie plus tard.' };
+  if (enfant && n >= 10) return { erreur: classe_() === 'adulte' ? 'Beaucoup de signalements en ce moment : réessayez plus tard.' : 'Beaucoup de signalements en ce moment : réessaie plus tard.' };
   cache.put(cle, String(n + 1), 900);
   const verrou = LockService.getScriptLock();
   verrou.waitLock(15000);
@@ -2011,7 +2011,7 @@ function limitesImport_(q) {
 function apiAjouterQuiz(texte, aussi, source, biblioV, cibleIllustree) {
   if (interdit_()) return refusEnfant_();
   texte = String(texte || '').trim();
-  if (texte.length < 20) return { erreur: "Colle d'abord la réponse de l'IA dans le cadre." };
+  if (texte.length < 20) return { erreur: "Collez d'abord la réponse de l'IA dans le cadre." };
   if (texte.length > 900000) return { erreur: 'Texte trop long.' };
   // Ne plus enregistrer de code HTML fourni par un import. Les quiz existants restent inchangés.
   const q = construireQuiz_(texte, source, biblioV, cibleIllustree);
@@ -2056,16 +2056,16 @@ function sqlqPourTest_(sqlq) {
    source : identifiant de la bibliothèque, biblioV : sa version (pour proposer les mises à jour) */
 function construireQuiz_(texte, source, biblioV, cibleIllustree) {
   const cible = cibleIllustree === true ? 20 : [20, 30, 40].includes(cibleIllustree) ? cibleIllustree : 0;
-  if (htmlCompletImport_(texte)) return { erreur: 'Import HTML non autorisé. Demande à l’IA le quiz au format SoccaQuiz en lignes ou JSON.' };
-  if (blocsQuizImport_(texte).length > 1) return { erreur: 'Plusieurs blocs de quiz détectés. Colle un seul bloc complet pour ne perdre aucune question.' };
+  if (htmlCompletImport_(texte)) return { erreur: 'Import HTML non autorisé. Demandez à l’IA le quiz au format SoccaQuiz en lignes ou JSON.' };
+  if (blocsQuizImport_(texte).length > 1) return { erreur: 'Plusieurs blocs de quiz détectés. Collez un seul bloc complet pour ne perdre aucune question.' };
   // cas 2 : le format en lignes du message pour l'IA (Q|…, V|…, S|…) — le plus économe en tokens
   // cas 3 : l'ancien format JSON, toujours accepté
   let d = lireFormatLignes_(texte);
   if (!d) {
     const debut = texte.indexOf('{'), fin = texte.lastIndexOf('}');
-    if (debut < 0 || fin <= debut) return { erreur: "Je ne trouve pas le quiz dans ce texte. Copie toute la réponse de l'IA (bouton « Copier » sous sa réponse), puis colle-la ici." };
+    if (debut < 0 || fin <= debut) return { erreur: "Je ne trouve pas le quiz dans ce texte. Copiez toute la réponse de l'IA (bouton « Copier » sous sa réponse), puis collez-la ici." };
     try { d = jsonQuizSouple_(texte.slice(debut, fin + 1)); }
-    catch (e) { return { erreur: "La réponse de l'IA est incomplète ou abîmée. Demande-lui : « Redonne-moi le quiz complet », puis recopie sa réponse." }; }
+    catch (e) { return { erreur: "La réponse de l'IA est incomplète ou abîmée. Demandez-lui : « Redonne-moi le quiz complet », puis recopiez sa réponse." }; }
   }
 
   const avert = Array.isArray(d.avert) ? d.avert.slice(0, 10) : [];
@@ -2168,7 +2168,7 @@ function dossiersFamille_() {
 function apiInviterParent(d) {
   if (interdit_()) return refusEnfant_();
   if (!estProprietaire_()) return { erreur: 'Seul le parent qui a installé SoccaQuiz peut inviter quelqu\'un.' };
-  if (!siteInstalle_()) return { erreur: 'Mets d\'abord ton site à jour depuis l\'installateur.' };
+  if (!siteInstalle_()) return { erreur: 'Mettez d\'abord votre site à jour depuis l\'installateur.' };
   const email = String((d && d.email) || '').trim().toLowerCase();
   if (!EMAIL_.test(email)) return { erreur: 'Adresse e-mail invalide.' };
   dossiersFamille_().forEach(x => partager_(x, [email], true));
@@ -2301,7 +2301,7 @@ function apiPartagerQuiz(nom, aussi) {
   if (interdit_()) return refusEnfant_();
   nom = String(nom || '').split('/').pop();
   if (!/\.html?$/i.test(nom) || nom.length > 200) return { erreur: 'Quiz invalide.' };
-  if (!Array.isArray(aussi) || !aussi.length) return { erreur: 'Choisis au moins un enfant.' };
+  if (!Array.isArray(aussi) || !aussi.length) return { erreur: 'Choisissez au moins un profil.' };
   const f = trouverFichier_(installer_().dossier, nom);
   if (!f) return { erreur: 'Ce quiz n\'existe plus.' };
   const html = f.getBlob().getDataAsString('UTF-8');
@@ -2857,7 +2857,7 @@ function lienInvitation_(code) {
    par la clé qu'il a écrite dans ce programme à l'installation (seule son empreinte est ici, CONFIG.cleInstallateur) */
 function inviterParInstallateur_(cle) {
   const cache = CacheService.getScriptCache(), essais = Number(cache.get('inviter-inst') || 0);
-  if (essais >= 20) return { __status: 429, erreur: 'Trop d\'essais. Réessaie dans quelques minutes.' };
+  if (essais >= 20) return { __status: 429, erreur: 'Trop d\'essais. Réessayez dans quelques minutes.' };
   cache.put('inviter-inst', String(essais + 1), 600);
   const h = String(CONFIG.cleInstallateur || '');
   if (!/^[0-9a-f]{64}$/.test(h) || !/^[0-9a-f]{40,80}$/.test(String(cle || '')) || empreinte_(String(cle)) !== h) return { __status: 403, erreur: 'Refusé.' };
@@ -2866,7 +2866,7 @@ function inviterParInstallateur_(cle) {
 function appairer_(code, nom) {
   code = String(code || '').trim().toLowerCase();
   const cache = CacheService.getScriptCache(), essais = Number(cache.get('appairer') || 0);
-  if (essais >= 20) return { __status: 429, erreur: 'Trop d\'essais. Réessaie dans quelques minutes.' };
+  if (essais >= 20) return { __status: 429, erreur: 'Trop d\'essais. Réessayez dans quelques minutes.' };
   cache.put('appairer', String(essais + 1), 600);
   if (!/^[0-9a-f]{40,80}$/.test(code)) return { __status: 400, erreur: 'Lien d\'invitation incomplet.' };
   const verrou = LockService.getScriptLock(); verrou.waitLock(15000);
@@ -2879,7 +2879,7 @@ function appairer_(code, nom) {
       inv = { role: 'proprio', nom: nomAppareil_(nom) || 'Mon appareil' };
       props.setProperty('INVIT_INSTALL', h);
     }
-    if (!inv) return { __status: 403, erreur: 'Ce lien a déjà servi ou a expiré. Demande un nouveau lien.' };
+    if (!inv) return { __status: 403, erreur: 'Ce lien a déjà servi ou a expiré. Demandez un nouveau lien.' };
     ecrireListe_('INVITS', invits);
     const cle = aleatoire_(), l = lireListe_('CLES');
     l.push({ h: empreinte_(cle), role: inv.role, nom: nomAppareil_(nom || inv.nom), cree: Date.now(), vu: Date.now() });
@@ -2909,7 +2909,7 @@ function communInconnus_(html, libs) {
 }
 /* action d'un parent, depuis un appareil reconnu : les mêmes fonctions api… que les pages servies par Google */
 function actionParent_(o) {
-  if (!reconnaitre_(o.cle)) return { __status: 401, erreur: 'Cet appareil n\'est plus reconnu. Demande un nouveau lien au parent qui a installé SoccaQuiz.' };
+  if (!reconnaitre_(o.cle)) return { __status: 401, erreur: 'Cet appareil n\'est plus reconnu. Demandez un nouveau lien au parent qui a installé SoccaQuiz.' };
   try {
     if (o.action === 'deconnexion') {
       ecrireListe_('CLES', lireListe_('CLES').filter(x => x.h !== PARENT_.h));

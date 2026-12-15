@@ -105,6 +105,7 @@
     } catch (e) {}
   }
 
+  const registreBadge = (enfant, adulte) => ((window.__UQ || {}).classe === 'adulte' || document.documentElement.getAttribute('data-theme') === 'parent') ? adulte : enfant;
   function rendre() {
     if (!panneau) return;
     const L = liste();
@@ -116,10 +117,10 @@
       <div class="bp-count">${n} badge${n > 1 ? 's' : ''} sur ${L.length}</div>
       <div class="bp-grid">${tri.map((q, i) => {
         const k = cle(q.fichier), g = gagnes.has(k);
-        const titre = g ? `Badge « ${q.titre} » — gagné le ${fmt(gagnes.get(k))}` : `« ${q.titre} » : réussis ce quiz à 100 % sans aide pour gagner ce badge`;
+        const titre = g ? `Badge « ${q.titre} » — gagné le ${fmt(gagnes.get(k))}` : `« ${q.titre} » : ${registreBadge('réussis', 'réussissez')} ce quiz à 100 % sans aide pour gagner ce badge`;
         return `<a class="bp-badge ${g ? '' : 'verrou'} ${k === dernierNouveau ? 'pop' : ''}" href="${encodeURI(q.fichier)}" title="${titre.replace(/"/g, '&quot;')}" aria-label="${titre.replace(/"/g, '&quot;')}">${svgBadge(q, i)}</a>`;
       }).join('')}</div>
-      ${n === 0 ? '<div class="bp-vide">Réussis un quiz sans aucune faute ni aide pour gagner ton premier badge !</div>' : ''}
+      ${n === 0 ? registreBadge('<div class="bp-vide">Réussis un quiz sans aucune faute ni aide pour gagner ton premier badge !</div>', '<div class="bp-vide">Réussissez un quiz sans aucune faute ni aide pour gagner votre premier badge !</div>') : ''}
       <button type="button" class="bp-lien-aide" onclick="Badges.aide()">Comment gagner des récompenses ?</button>`;
   }
 
@@ -130,18 +131,18 @@
     const theme = document.documentElement.getAttribute('data-theme') || 'explorateurs';
     const age = theme === 'petits' ? '<h3>👗 La socca à habiller</h3><p>Chaque notion <b>acquise</b> donne un nouvel accessoire pour habiller la mascotte.</p>'
       : theme === 'college' ? '<h3>🕺 Mes postures</h3><p>Les bonnes réponses sans aide font gagner des postures de la mascotte : la première à 10, puis une toutes les 25.</p>'
-      : theme === 'lycee' || theme === 'parent' ? '<h3>🔭 Le cabinet de curiosités</h3><p>Chaque notion <b>maîtrisée</b> ajoute un objet du savoir à ta collection (24 en tout).</p>'
-      : '<h3>⭐ L\'album d\'autocollants</h3><p>Chaque notion <b>maîtrisée</b> colle un autocollant dans ton album.</p>';
+      : theme === 'lycee' || theme === 'parent' ? '<h3>🔭 Le cabinet de curiosités</h3><p>Chaque notion <b>maîtrisée</b> ajoute un objet du savoir à la collection (24 en tout).</p>'
+      : '<h3>⭐ L\'album d\'autocollants</h3><p>Chaque notion <b>maîtrisée</b> colle un autocollant dans l’album.</p>';
     const niv = (n, nom, txt) => `<div class="bpa-niv"><img src="${IMG_NIV(n)}" alt=""><div><b>${nom}</b> — ${txt}</div></div>`;
-    const notions = '<h3>🌱 Tes notions</h3><p>Chaque quiz est rangé en notions (les rubriques de ses questions). On regarde tes 10 dernières réponses de chaque notion. Une bonne réponse avec aide compte pour une demi-réussite :</p>' +
-      niv(0, 'Découverte', 'tu viens de commencer (moins de 3 réponses).') +
-      niv(1, 'En progrès', 'moins de 7 bonnes réponses sur 10 : continue !') +
+    const notions = '<h3>🌱 ' + registreBadge('Tes notions', 'Vos notions') + '</h3><p>Chaque quiz est rangé en notions (les rubriques de ses questions). On regarde ' + registreBadge('tes', 'vos') + ' 10 dernières réponses de chaque notion. Une bonne réponse avec aide compte pour une demi-réussite :</p>' +
+      niv(0, 'Découverte', registreBadge('tu viens de commencer (moins de 3 réponses).', 'vous venez de commencer (moins de 3 réponses).')) +
+      niv(1, 'En progrès', registreBadge('moins de 7 bonnes réponses sur 10 : continue !', 'moins de 7 bonnes réponses sur 10 : continuez !')) +
       niv(2, 'Acquis', 'au moins 7 bonnes réponses sur 10.') +
-      niv(3, 'Maîtrisé', 'au moins 9 sur 10, <b>et</b> réussi sur 2 jours différents. Rejoue un autre jour pour vérifier que tu t\'en souviens !');
-    const reste = '<h3>⭐ Les étoiles</h3><p>Ton meilleur score sur un quiz : 1 étoile à 50 %, 2 étoiles à 70 %, 3 étoiles à 90 %.</p>' +
-      '<h3>🏅 Les badges</h3><p>Un badge par quiz, gagné quand tu le réussis <b>sans aucune faute ni aide</b> (100 %).</p>' + age +
+      niv(3, 'Maîtrisé', registreBadge('au moins 9 sur 10, <b>et</b> réussi sur 2 jours différents. Rejoue un autre jour pour vérifier que tu t\'en souviens !', 'au moins 9 sur 10, <b>et</b> réussi sur 2 jours différents. Rejouez un autre jour pour vérifier vos acquis !'));
+    const reste = '<h3>⭐ Les étoiles</h3><p>' + registreBadge('Ton', 'Votre') + ' meilleur score sur un quiz : 1 étoile à 50 %, 2 étoiles à 70 %, 3 étoiles à 90 %.</p>' +
+      '<h3>🏅 Les badges</h3><p>Un badge par quiz, gagné quand le quiz est réussi <b>sans aucune faute ni aide</b> (100 %).</p>' + age +
       '<p>Les accessoires, autocollants et objets déjà gagnés restent acquis même si une notion demande de nouvelles révisions.</p>' +
-      '<h3>🔁 Les révisions</h3><p>Les questions ratées reviennent quelques jours plus tard dans « Pour toi » : les réussir sans aide permet d’espacer les prochaines révisions.</p>';
+      '<h3>🔁 Les révisions</h3><p>Les questions ratées reviennent quelques jours plus tard dans « ' + registreBadge('Pour toi', 'Pour vous') + ' » : les réussir sans aide permet d’espacer les prochaines révisions.</p>';
     return '<h2>Comment gagner des récompenses ?</h2>' + (partie === 'notions' ? notions + reste : reste.replace(/(<h3>🏅)/, notions + '$1'));
   }
   function aide(partie) {

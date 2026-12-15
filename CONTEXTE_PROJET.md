@@ -4,6 +4,10 @@
 
 Complète `CLAUDE.md` (architecture et conventions détaillées). Ici : l'état, les décisions, ce qui reste à faire. Mettre à jour de façon ciblée, pas d'historique exhaustif.
 
+## UX-TON-001 · décision éditoriale du 15 déc. 2026
+
+PR #157 : charte obligatoire, vouvoiement connexion/parent/création, registre explicite des consignes IA, accueil et moteur apprenant, badges, récompenses, micro et schémas locaux adaptés. Assertions Node/Playwright actualisées (changement de profil adulte/enfant). Contrôle syntaxique de dix fichiers réussi ; recette fonctionnelle non confirmée. Reste à vérifier les messages serveur, les pages d'aide hors dépôt et les textes résiduels, puis les résultats CI. Ne pas fusionner avant validation de Yan.
+
 ## Suppression du dernier enfant
 
 L’écran de fin utilise le style général du tableau de bord pour rester visible quand les réglages disparaissent. Recette Playwright avec réponse du relais simulée, quiz conservés ou mis à la corbeille. À vérifier sur appareil après déploiement.

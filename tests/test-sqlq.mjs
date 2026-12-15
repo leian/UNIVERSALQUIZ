@@ -144,7 +144,7 @@ for (const n of [50, 51, 200, 201]) {
   const conseils = new Function('h', code + 'return conseilsLangue;')(h);
   const html = conseils(a);
   ok(conseils(null) === '' && conseils({ constats: [], mineures: 4, totalConstats: 0 }) === '', 'SQLQ pour tous : rien affiché sans conseil important (remarques mineures seules)');
-  ok(/<details class="petit conseils-langue">/.test(html) && !/ open/.test(html.slice(0, 60)) && /61 conseils de relecture \(facultatif\)/.test(html) && /jouable tel quel/.test(html) && /Tu peux les ignorer/.test(html)
+  ok(/<details class="petit conseils-langue">/.test(html) && !/ open/.test(html.slice(0, 60)) && /61 conseils de relecture \(facultatif\)/.test(html) && /jouable tel quel/.test(html) && /Vous pouvez les ignorer/.test(html)
     && /Voir les 40 autres/.test(html) && /50 conseils affichés sur 61/.test(html) && /Et 3 remarques mineures/.test(html) && html.indexOf('Important') < html.indexOf('À vérifier')
     && !/nat-002|typ-006/.test(html), 'SQLQ pour tous : affichage replié, facultatif, plus graves d\'abord, 10 puis « Voir les autres », « 50 sur N », sans identifiant de règle');
   ok(/mauvais choix/.test(conseils({ totalConstats: 1, constats: [{ n: 1, id: 'dis-001', gravite: 'review', description: 'Ville attendue : distracteur classé comme pays', question: '<b>' }] }))
