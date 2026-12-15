@@ -217,13 +217,11 @@ try {
     const envois = [];
     pg.on('request', r => { if (r.method() === 'POST' && /\/exec/.test(r.url()) && /enregistrer|signaler/.test(r.postData() || '')) envois.push(r.postData()); });
     const n0 = await lignesServeur();
-    // espace parent : « Tester » ajoute apercu=1 à l'adresse du site de l'enfant (avant le #page)
+    // L’espace parent utilise l’API d’aperçu et refuse les pages hors de son périmètre.
     { const src = readFileSync(join(RACINE, 'build-site', 'parent', 'index.html'), 'utf8');
-      const m = src.match(/if \(PAGES\.indexOf\(page\) < 0\) \{[\s\S]{0,600}?return;\s*\}/);
-      const corps = m ? m[0].replace(/^if \(PAGES\.indexOf\(page\) < 0\) \{|return;\s*\}$/g, '') : '';
-      const essai = appliTest => { const location = {}; const page = 'quiz_exemple_capitales'; const appli = appliTest; eval(corps); return location.href; };
-      const a1 = m && essai('https://app.soccaquiz.fr/?s=rX&e=a'), a2 = m && essai('https://app.soccaquiz.fr/?s=rX#autre');
-      ok(a1 === 'https://app.soccaquiz.fr/?s=rX&e=a&apercu=1#quiz_exemple_capitales' && a2 === 'https://app.soccaquiz.fr/?s=rX&apercu=1#autre', 'espace parent : « Tester » ouvre le site de l\'enfant en aperçu — ' + JSON.stringify([a1, a2])); }
+      const tableau = readFileSync(join(RACINE, 'moteur', 'tableau-de-bord.html'), 'utf8');
+      ok(/if \(PAGES\.indexOf\(page\) < 0\) return;/.test(src) && tableau.includes('.apiApercuQuiz(') && tableau.includes('allow-scripts'),
+        'espace parent : aperçu isolé, sans redirection vers le site de l’enfant'); }
 
     await pg.goto(ADRESSE + '&apercu=1#quiz_exemple_capitales');
     let fr = await cadreDe(pg);
@@ -332,8 +330,7 @@ try {
     await fp.locator('a[href="ajouter.html"]').first().click();
     await pp.waitForFunction(() => location.hash === '#ajouter');
     fp = await cadreP();
-    await fp.locator('#secours').waitFor({ timeout: 10000 });
-    await fp.locator('#secours').evaluate(d => { d.open = true; });
+    await fp.locator('#importer-quiz').click();
     await fp.locator('#reponse').fill('T|Les planètes|Essai|sciences|🪐|🪐\nQ|La planète rouge ?|Mars|Vénus|Jupiter|exp=Mars.\nQ|La plus grosse ?|Jupiter|Mars|Terre|exp=Jupiter.\nQ|Notre planète ?|la Terre|Mars|la Lune|exp=La Terre.');
     await fp.locator('#creer').click();
     await fp.locator('#resultat .ok, #resultat .ko').waitFor({ timeout: 15000 }).catch(() => {});

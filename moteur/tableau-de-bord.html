@@ -27,7 +27,7 @@ h2{font-family:"Fredoka",sans-serif;font-weight:600;font-size:1.2rem;margin:0 0 
 .btn.danger{border-color:#fecaca;color:var(--ko)}
 .box{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px;margin-top:16px}
 /* Réglages : groupes, sommaire, blocs, zone sensible */
-.sommaire{display:flex;gap:8px;overflow-x:auto;padding:2px 0 6px;margin:0 0 4px;scrollbar-width:none}
+.sommaire{display:flex;flex-wrap:wrap;gap:8px;padding:2px 0 6px;margin:0 0 4px}
 .sommaire::-webkit-scrollbar{display:none}
 .sommaire a{flex:none;white-space:nowrap;text-decoration:none;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:999px;padding:6px 12px;font:600 .85rem "Fredoka",sans-serif}
 .sommaire a:hover{border-color:var(--soft)}
@@ -108,25 +108,9 @@ dialog.boite::backdrop{background:rgba(20,16,40,.45)}
 .onglet:hover{color:var(--ink)}
 @media (max-width:420px){.onglet{gap:5px;padding:12px 10px 10px;font-size:.95rem}}
 .onglet.on{color:var(--rouge);border-bottom-color:var(--rouge)}
-.famille{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0}
-.choix-enfant{position:relative}
-.choix-enfant summary,.famille .seul{--c:var(--rouge);list-style:none;display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:999px;background:var(--card);border:2px solid var(--c);color:var(--ink);font:600 1rem "Fredoka",sans-serif;cursor:pointer}
-.choix-enfant summary::-webkit-details-marker{display:none}
-.famille .seul{cursor:default}
-.on-puce{display:inline-block;width:.6em;height:.6em;border-radius:50%;background:var(--c, var(--rouge))}
-.choix-enfant .fleche{font-size:.8rem;color:var(--soft)}
-.menu-enfants{position:absolute;z-index:30;top:calc(100% + 6px);left:0;min-width:200px;display:flex;flex-direction:column;gap:6px;padding:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 28px rgba(0,0,0,.18)}
-.famille b{font-size:.85rem;color:var(--soft);font-weight:600;margin-right:2px}
-/* les deux en rouge SoccaQuiz (lisibles en thème clair comme sombre) ; l'enfant affiché en rouge foncé, cerclé */
-/* une couleur fixe par enfant (--c, posée par afficherFamille : COULEURS_ENFANTS[couleur]), texte blanc lisible sur chacune */
-.famille a,.famille span.on{--c:var(--rouge);display:inline-flex;align-items:baseline;gap:5px;padding:6px 13px;border-radius:999px;border:2px solid var(--c);background:color-mix(in srgb,var(--c) 14%,var(--card));color:var(--ink);text-decoration:none;font:600 .95rem "Fredoka",sans-serif;transition:transform .12s,filter .12s}
-.famille span.on::before,.pastille-enfant{content:"";display:inline-block;width:.6em;height:.6em;border-radius:50%;background:var(--c);align-self:center}
-.famille span.on::before{background:#fff}   /* la puce marque l'enfant affiché */
-.famille a:hover{background:color-mix(in srgb,var(--c) 26%,var(--card))}
-.famille a:active{transform:scale(.95)}
-.famille span.on{background:var(--c);color:#fff;border-color:#fff3;box-shadow:0 0 0 2px var(--c)}
-.pastille-enfant{margin-right:6px}
-.famille small{font-weight:500;opacity:.75;font-size:.78rem}
+.titre-page{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.titre-page select{font:inherit;font-weight:700;color:var(--ink);background:var(--card);border:2px solid var(--rouge);border-radius:12px;padding:5px 30px 5px 10px;min-height:44px;max-width:min(100%,24rem);cursor:pointer}
+.titre-page select:focus-visible{outline:3px solid var(--dore);outline-offset:2px}
 .onglet:focus-visible,.btn:focus-visible{outline:3px solid var(--dore);outline-offset:2px}
 .onglet .nb{font-size:.78rem;background:var(--line);color:var(--ink);border-radius:999px;padding:0 7px;font-weight:700}
 .onglet.on .nb{background:var(--rouge-c);color:var(--rouge)}
@@ -135,12 +119,6 @@ h2 .ic{color:var(--rouge);margin-right:6px}
 .barre{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
 .titre-page{margin:10px 0 0;font-size:clamp(1.4rem,4.5vw,1.9rem)}
 .actions-tete{display:flex;flex-wrap:wrap;gap:8px}
-/* site de l'enfant : bouton bien visible, avec sa mascotte (sur téléphone : « Son site ») */
-.lien-enfant{border:2px solid var(--rouge);color:var(--rouge);font-weight:700;background:color-mix(in srgb,var(--rouge) 8%,var(--card))}
-.lien-enfant:hover{background:color-mix(in srgb,var(--rouge) 16%,var(--card))}
-.lien-enfant .txt-court{display:none}
-.avatar-enfant{width:30px;height:30px;object-fit:contain;margin:-6px 0;flex:0 0 auto}
-.avatar-enfant:not([hidden]) + .ic{display:none}      /* la mascotte remplace l'œil dès qu'elle est chargée */
 .adr{word-break:break-all;background:var(--bg);border-radius:8px;padding:4px 8px;display:block;margin:2px 0 8px}
 .marque{display:flex;align-items:center;gap:8px;font:700 1.15rem "Fredoka",sans-serif;margin-bottom:4px}.marque img{border-radius:9px}.marque em{font-style:normal;color:#b3001b}
 @media (prefers-color-scheme: dark){.marque em{color:#ff5c72}}
@@ -196,12 +174,8 @@ dialog.boite.large{max-width:720px}
   .wrap{padding-bottom:110px}
   .barre{flex-wrap:nowrap;gap:8px}
   .marque{margin:0;flex:0 0 auto}.marque .nom-marque,.badge-parent{display:none}
-  .famille{flex:1 1 auto;min-width:0;justify-content:center}
-  .choix-enfant summary,.famille .seul{font-size:.95rem;padding:6px 12px;max-width:100%}
   .actions-tete{flex-wrap:nowrap;gap:6px}
   .actions-tete .creer-tete{display:none}
-  #lien-enfant{padding:4px 12px 4px 5px;height:42px;gap:5px;font-size:.9rem}#lien-enfant .txt{display:none}#lien-enfant .txt-court{display:inline}
-  .menu-enfants{left:50%;transform:translateX(-50%)}
   .onglets{position:fixed;top:auto;bottom:0;left:0;right:0;margin:0;z-index:20;gap:0;justify-content:space-around;align-items:center;background:var(--card);box-shadow:0 -1px 0 var(--line),0 -6px 18px rgba(0,0,0,.06);padding:4px 4px calc(6px + env(safe-area-inset-bottom));overflow:visible}
   .onglet{flex:1 1 0;flex-direction:column;gap:2px;padding:6px 2px 4px;font-size:.72rem;border-bottom:0;position:relative;min-width:0}
   .onglet .ic{width:22px;height:22px}
@@ -212,7 +186,7 @@ dialog.boite.large{max-width:720px}
   .onglet-plus:active{transform:scale(.94)}
   .onglet-plus:focus-visible{outline:3px solid var(--dore);outline-offset:2px}
 }
- .premier-profil .panneau,.premier-profil #onglets,.premier-profil #famille,.premier-profil #lien-enfant,.premier-profil .creer-tete,.premier-profil .titre-page {display:none!important}
+ .premier-profil .panneau,.premier-profil #onglets,.premier-profil .creer-tete,.premier-profil .titre-page {display:none!important}
 .premier-profil #parcours {max-width:480px;margin:20px auto}
 #parcours {overflow-wrap:anywhere;margin:12px 0}
 #parcours p {margin:6px 0}
@@ -224,17 +198,14 @@ dialog.boite.large{max-width:720px}
 <div class="wrap">
   <header class="barre">
     <div class="marque"><img src="https://leian.github.io/UNIVERSALQUIZ/icone-96.png" width="40" height="40" alt=""><span class="nom-marque">Socca<em>Quiz</em></span><span class="badge-parent"><i data-ic="lock"></i> Espace parent</span></div>
-    <nav class="famille" id="famille" aria-label="Choisir l'enfant" hidden></nav>
     <div class="actions-tete">
-      <a class="btn lien-enfant" id="lien-enfant" href="index.html" title="Ouvrir le site de {{PRENOM}}"><img class="avatar-enfant" alt="" width="30" height="30" hidden><i data-ic="eye"></i><span class="txt"> Site de {{PRENOM}}</span><span class="txt-court">Son site</span></a>
       <a class="btn principal creer-tete" href="ajouter.html"><i data-ic="plus"></i> Créer un quiz</a>
       <a class="pastille-maj" id="pastille-maj" href="#maj" hidden title="Nouvelle version disponible" aria-label="Nouvelle version disponible"><i data-ic="refresh"></i></a>
       <button type="button" class="pastille-aide" id="bouton-aide" title="Aide" aria-label="Aide" aria-haspopup="dialog"><i data-ic="aide"></i></button>
     </div>
   </header>
-  <h1 class="titre-page">Suivi de {{PRENOM}}</h1>
+  <h1 class="titre-page">Suivi de <span id="nom-suivi">{{PRENOM}}</span><span id="choix-suivi" hidden></span></h1>
   <section class="box" id="parcours" aria-label="Ton espace" hidden>
-    <p id="identite" class="small"></p>
     <form id="bienvenue" hidden>
       <img alt="" width="76" height="76" style="float:right;object-fit:contain" src="https://leian.github.io/UNIVERSALQUIZ/themes/explorateurs/accueil.webp">
       <h2>Bienvenue dans SoccaQuiz !</h2>
@@ -311,23 +282,17 @@ dialog.boite.large{max-width:720px}
     <!-- Réglages rangés par sujet (le plus utilisé d'abord, les actions définitives à la fin) ; chaque « bloc » garde son id :
          le script l'affiche ou le cache, et une carte ou un groupe dont tous les blocs sont cachés disparaît (règles .carte / .groupe) -->
     <nav class="sommaire" aria-label="Rubriques des réglages">
-      <a href="#g-enfant">{{PRENOM}}</a><a href="#g-famille">Famille et accès</a><a href="#g-soccaquiz">SoccaQuiz</a><a href="#g-danger" class="rouge">Zone sensible</a>
+      <a href="#g-enfant">{{PRENOM}}</a><a href="#g-famille">Famille et accès</a><a href="#g-soccaquiz">Liens et Drive</a><a href="#g-danger" class="rouge">Zone sensible</a>
     </nav>
 
     <section class="groupe" id="g-enfant">
-      <h2 class="groupe-titre">Le site de {{PRENOM}}</h2>
-      <div class="box carte"><div class="bloc" id="box-compte-parent" hidden>
-        <h3>Mon compte</h3>
-        <p id="compte-parent-identite" class="small" style="overflow-wrap:anywhere"></p>
-        <div class="filtres"><button class="btn" type="button" id="compte-parent-changer">Changer de compte Google</button><button class="btn danger" type="button" id="compte-parent-quitter">Se déconnecter</button></div>
-        <p id="compte-parent-statut" class="small" role="status"></p>
-      </div></div>
+      <h2 class="groupe-titre">Profil suivi</h2>
       <div class="box carte" id="actions">
         <div class="bloc">
           <h3><i data-ic="send"></i>Partager</h3>
           <p class="small" style="margin:0 0 8px">Le site de {{PRENOM}} s'ouvre sans compte, avec son lien : ne le donne qu'à {{PRENOM}}.</p>
-          <div class="filtres"><button class="btn" id="envoyer-lien" type="button" hidden><i data-ic="mail"></i> Envoyer le lien à {{PRENOM}}</button></div>
-          <p class="small" id="info-lien" hidden></p>
+          <div class="filtres"><button class="btn" id="envoyer-lien" type="button" hidden><i data-ic="mail"></i> Envoyer le lien à {{PRENOM}}</button><button class="btn" id="copier-lien" type="button" hidden>Copier le lien</button></div>
+          <p class="small" id="info-lien" role="status" hidden></p>
         </div>
       </div>
       <div class="box carte">
@@ -350,9 +315,15 @@ dialog.boite.large{max-width:720px}
 
     <section class="groupe" id="g-famille">
       <h2 class="groupe-titre">Famille et accès</h2>
+      <div class="box carte"><div class="bloc" id="box-compte-parent" hidden>
+        <h3>Mon compte</h3>
+        <p id="compte-parent-identite" class="small" style="overflow-wrap:anywhere"></p>
+        <div class="filtres"><button class="btn" type="button" id="compte-parent-changer">Changer de compte Google</button><button class="btn danger" type="button" id="compte-parent-quitter">Se déconnecter</button></div>
+        <p id="compte-parent-statut" class="small" role="status"></p>
+      </div></div>
       <div class="box carte">
         <div class="bloc" id="box-famille" hidden>
-          <h3><i data-ic="cap"></i>Enfants de la famille</h3>
+          <h3><i data-ic="cap"></i>Ajouter un profil</h3>
           <div id="famille-reglages" class="small"></div>
         </div>
       </div>
@@ -371,7 +342,7 @@ dialog.boite.large{max-width:720px}
     </section>
 
     <section class="groupe" id="g-soccaquiz">
-      <h2 class="groupe-titre">SoccaQuiz</h2>
+      <h2 class="groupe-titre">Liens et Drive</h2>
       <div class="box carte">
         <details class="bloc avance">
           <summary><i data-ic="link"></i>Adresses et dossier Drive</summary>
@@ -710,7 +681,7 @@ function afficherClasse() {
   if (!el || !U.classes) return;
   const groupes = [["Maternelle", U.classes.slice(0, 3)], ["Élémentaire", U.classes.slice(3, 8)], ["Collège", U.classes.slice(8, 12)], ["Lycée", U.classes.slice(12)]];
   const opt = c => `<option value="${esc(c)}" ${c === U.classe ? "selected" : ""}>${esc(c)}</option>`;
-  el.innerHTML = `<p><select id="choix-classe" style="font-size:1rem;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)">` +
+  el.innerHTML = `<p><label for="choix-classe"><b>Classe ou niveau</b></label><br><select id="choix-classe" style="font-size:1rem;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)">` +
     `<option value="" ${U.classe ? "" : "selected"}>— Choisir —</option>` +
     groupes.map(([n, cs]) => `<optgroup label="${n}">${cs.map(opt).join("")}</optgroup>`).join("") +
     `<optgroup label="Adulte"><option value="adulte" ${U.classe === "adulte" ? "selected" : ""}>Révisions d'un adulte</option></optgroup></select></p>` +
@@ -831,10 +802,9 @@ const peutSupprimer = !!(window.google && google.script && google.script.run);
   const $ = id => document.getElementById(id), changer = $("compte-parent-changer"), quitter = $("compte-parent-quitter"), statut = $("compte-parent-statut");
   $("compte-parent-identite").textContent = U.compteParent.emailFamille ? "Compte Google de la famille : " + U.compteParent.emailFamille : "Appareil parent autorisé par invitation (sans connexion Google personnelle).";
   $("box-compte-parent").hidden = false;
-  $("parcours").hidden = false;
-  $("identite").textContent = $("compte-parent-identite").textContent;
   const famille = U.famille || [], courant = famille.find(x => x.ici);
   const premier = !(window.QUIZ || []).some(q => q.fichier && q.fichier !== "quiz_exemple_capitales.html");
+  $("parcours").hidden = !premier;
   if (U.proprio && courant && !courant.prenom && famille.length === 1 && premier) {
     const form = $("bienvenue"), niveau = $("premier-niveau"), info = $("etat-profil");
     form.hidden = false;
@@ -869,7 +839,7 @@ const peutSupprimer = !!(window.google && google.script && google.script.run);
     $("suite-profil").hidden = !premier;
     $("etapes-profil").textContent = "Compte et profil prêts. Crée ton premier quiz" +
       (adulte ? " puis lance ta première révision." : ", envoie le lien puis retrouve les premières révisions dans Résultats.");
-    if (!adulte && U.appli && sq.partageProfil) {
+    if (premier && !adulte && U.appli && sq.partageProfil) {
       $("partage-profil").hidden = false;
       sq.partageProfil($("partage-profil"), U.appli, false);
     }
@@ -897,10 +867,37 @@ function afficherQuiz() {
     Q.map(q => `<tr><td>${esc(q.titre)}${nouvelleV(q) && peutSupprimer ? `<br><span class="small" style="color:#15803d">${I("check")} Version corrigée dans la bibliothèque</span> <button class="btn" type="button" data-majbib="${esc(q.fichier)}">Mettre à jour</button>` : ""}${retire(q) ? `<br><span class="small" style="color:var(--rouge)">⚠️ Retiré de la bibliothèque${typeof BIB_RETIRES[q.biblio] === "string" ? " : " + esc(BIB_RETIRES[q.biblio]) : ""}</span>` : ""}</td>
       <td class="hide-m">${esc((M[q.matiere] || M.autre || {}).emo || "")} ${esc((M[q.matiere] || M.autre || {}).nom || "")}</td>
       <td class="hide-m small">${q.date ? esc(new Date(q.date).toLocaleDateString("fr-FR")) : ""}</td>
-      <td style="text-align:right;white-space:nowrap"><a class="btn tester" href="${encodeURI(q.fichier)}">${I('play')} Tester</a> ${peutSupprimer && autresEnfants().length ? `<button class="btn" type="button" data-partager="${esc(q.fichier)}">${I('copy')} Partager</button> ` : ""}${peutSupprimer ? `<button class="btn" type="button" data-p="${esc(q.fichier)}">${I('send')} Proposer</button> ` : ""}${peutSupprimer ? `<button class="btn danger" type="button" data-f="${esc(q.fichier)}">${I('trash')} Supprimer</button>` : ""}</td></tr>`).join("") +
+      <td style="text-align:right;white-space:nowrap"><button class="btn tester" type="button" data-apercu="${esc(q.fichier)}">${I('play')} Tester</button> ${peutSupprimer && autresEnfants().length ? `<button class="btn" type="button" data-partager="${esc(q.fichier)}">${I('copy')} Partager</button> ` : ""}${peutSupprimer ? `<button class="btn" type="button" data-p="${esc(q.fichier)}">${I('send')} Proposer</button> ` : ""}${peutSupprimer ? `<button class="btn danger" type="button" data-f="${esc(q.fichier)}">${I('trash')} Supprimer</button>` : ""}</td></tr>`).join("") +
     `</table></div><p class="small">Un quiz supprimé part dans la corbeille de ton Google Drive : tu peux le récupérer pendant 30 jours. Ses résultats restent dans le suivi.${window.__UQ && __UQ.espace === "parent" ? " Les parties jouées depuis l'espace parent (« ▶ Tester ») ne sont pas comptées dans les résultats de l'enfant." : ""}</p>`;
 }
 // fenêtre de confirmation : <dialog> modal (focus gardé dedans, Échap ferme), le focus revient ensuite où il était
+document.getElementById("liste-quiz").addEventListener("click", e => {
+  const b = e.target.closest("button[data-apercu]");
+  if (!b) return;
+  const d = document.createElement("dialog");
+  d.className = "boite";
+  d.style.cssText = "width:min(960px,96vw);max-width:96vw;height:min(800px,90vh);padding:10px";
+  const fermer = document.createElement("button");
+  fermer.type = "button"; fermer.className = "btn"; fermer.textContent = "Fermer l’aperçu";
+  const etat = document.createElement("p");
+  etat.setAttribute("role", "status"); etat.textContent = "Chargement de l’aperçu…";
+  d.append(fermer, etat);
+  fermer.onclick = () => d.close();
+  d.addEventListener("close", () => { d.remove(); if (b.isConnected) b.focus(); }, { once: true });
+  document.body.appendChild(d); d.showModal();
+  google.script.run.withSuccessHandler(r => {
+    if (!d.isConnected || !d.open) return;
+    if (!r || !r.ok || !r.html) { etat.textContent = (r && r.erreur) || "Aperçu indisponible."; return; }
+    const cadre = document.createElement("iframe");
+    cadre.title = "Aperçu du quiz sans enregistrement";
+    cadre.setAttribute("sandbox", "allow-scripts");
+    cadre.style.cssText = "display:block;width:100%;height:calc(100% - 52px);border:0";
+    cadre.srcdoc = r.html;
+    etat.replaceWith(cadre);
+  }).withFailureHandler(() => {
+    if (d.isConnected) etat.textContent = "Aperçu indisponible. Réessaie.";
+  }).apiApercuQuiz(b.dataset.apercu);
+});
 function boite(html) {
   return new Promise(ok => {
     const avant = document.activeElement;
@@ -1195,38 +1192,23 @@ setTimeout(() => {
   setTimeout(() => zone.classList.remove("cible-aide"), 3000);
 }, 400);
 
-/* ---------- actions de l'espace parent : site de l'enfant, lien à envoyer, installateur, version, clé Gemini ---------- */
+/* ---------- partage du lien enfant et adresses parent ---------- */
 (function () {
   const U = window.__UQ || {}, $ = id => document.getElementById(id);
   if (U.installateur && $("lien-installateur")) { $("lien-installateur").href = U.installateur; $("lien-installateur").hidden = false; }
-  // « Site de l'enfant » : l'adresse de l'enfant (espace parent) ; sinon la page d'accueil du site
-  // lien de l'enfant : son appli (sans le bandeau Google) dès qu'elle existe, sinon l'adresse du site
+  // Le lien enfant reste disponible pour le partage.
   const lienEnfant = U.appli || U.urlEnfant;
-  // la mascotte que voit l'enfant (thème de sa classe, tenue du lycée, allure) sur le bouton de son site
-  (() => {
-    const im = document.querySelector("#lien-enfant .avatar-enfant"); if (!im) return;
-    const g = U.genre && U.genre !== "auto" ? U.genre : (U.genreDevine || "n");
-    const suffixe = (g === "f" || g === "m") && (U.genresDispo || []).indexOf(g) >= 0 ? "-" + g : "";
-    const dossier = (U.theme === "lycee" ? "lycee-" + (U.mascotte || "gothique") : (U.theme || "explorateurs")) + suffixe;
-    im.onload = () => { im.hidden = false; };
-    im.onerror = () => { im.remove(); };
-    im.src = "https:\/\/leian.github.io/UNIVERSALQUIZ/themes/" + dossier + "/accueil.webp";
-  })();
-  if (U.urlEnfant) { $("lien-enfant").href = lienEnfant; $("lien-enfant").target = "_top"; }
-  else if (U.espace !== "parent") $("lien-enfant").innerHTML = I("eye") + '<span class="txt"> Accueil</span>';
-  else $("lien-enfant").hidden = true;
-  // chronomètre (pont.html) : s'allume sur l'appareil qui ouvre le site de l'enfant avec chrono=1 et y reste
-  if (U.urlEnfant && $("box-chrono")) {          // « Mesurer la vitesse » : section retirée des Réglages (26 nov. 2026)
-    const avec = v => U.appli ? U.appli + "&q=chrono%3D" + v : U.urlEnfant + "?chrono=" + v;
-    $("box-chrono").hidden = false;
-    $("chrono").innerHTML = `<p style="margin:0 0 10px">Ouvre le site de {{PRENOM}} avec un petit chronomètre en bas de l'écran : temps de chaque page et de chaque échange avec Google. Il reste allumé sur ce téléphone, appli installée comprise, jusqu'à « Arrêter le chrono ».</p>` +
-      `<a class="btn" href="${esc(avec(1))}" target="_top">${I("eye")} Ouvrir avec le chrono</a> <a class="btn" href="${esc(avec(0))}" target="_top">Arrêter le chrono</a>`;
-  }
   const ligne = (t, u) => u ? `<b>${t}</b><a class="adr" href="${esc(u)}" target="_top">${esc(u)}</a>` : "";
-  $("adresses").innerHTML = (U.dossierUrl ? `<p style="margin:0 0 10px"><a class="btn" href="${esc(U.dossierUrl)}" target="_blank" rel="noopener">${I("folder")} Ouvrir le dossier Drive</a> <span class="small">quiz et tableau des résultats de {{PRENOM}}</span></p>` : "") + (ligne("Site de {{PRENOM}} (à lui envoyer)", lienEnfant) + ligne("Espace parent (pour toi : installe-le comme une appli)", U.urlParent) + ligne("Installateur (mises à jour)", U.installateur)
+  $("adresses").innerHTML = (U.dossierUrl ? `<p style="margin:0 0 10px"><a class="btn" href="${esc(U.dossierUrl)}" target="_blank" rel="noopener">${I("folder")} Ouvrir le dossier Drive</a> <span class="small">quiz et tableau des résultats de {{PRENOM}}</span></p>` : "") + (ligne("Espace parent", U.urlParent) + ligne("Installateur", U.installateur)
     || "Adresses inconnues : ce site a été installé à la main. Passe par l'installateur pour avoir un site de l'enfant et un espace parent séparés.");
-  if (U.urlEnfant) {
+  if (lienEnfant) {
     $("envoyer-lien").hidden = false;
+    $("copier-lien").hidden = false;
+    $("copier-lien").onclick = async () => {
+      const info = $("info-lien"); info.hidden = false;
+      try { await navigator.clipboard.writeText(lienEnfant); info.textContent = "Lien copié."; }
+      catch (e) { info.textContent = "Copie ce lien pour le partager : " + lienEnfant; }
+    };
     $("envoyer-lien").onclick = async () => {
       const objet = "Ton site de quiz pour réviser";
       const texte = "Coucou !\n\nVoici ton site de quiz pour réviser tes leçons :\n" + lienEnfant + "\n\nMets-le en favori pour le retrouver facilement.\n\nBonnes révisions !";
@@ -1279,31 +1261,27 @@ setTimeout(() => {
 
 /* famille : tous les enfants sont dans le même programme ; passer de l'un à l'autre, en ajouter un */
 (() => {
-  const U = window.__UQ || {}, el = document.getElementById("famille"), r = document.getElementById("famille-reglages");
+  const U = window.__UQ || {}, el = document.getElementById("choix-suivi"), r = document.getElementById("famille-reglages");
   if (!el || !r || !(U.famille || []).length) return;
-  const l = U.famille;                       // même tableau que __UQ.famille : un enfant ajouté y est poussé, puis tout est redessiné
-  let fermetureBranchee = false;
+  const l = U.famille;
   const dessiner = () => {
-  const nom = x => esc(x.prenom || "Sans prénom") + (x.classe ? ` <small>${esc(x.classe === "adulte" ? "adulte" : x.classe)}</small>` : "");
-  // une couleur fixe par enfant (x.couleur, donnée une fois par le serveur : couleursEnfants_) ; pas de violet (charte)
-  const COULEURS_ENFANTS = ["#C8102E", "#1D6FB8", "#1E7B4A", "#B85A0E", "#0B7A80", "#B03A6A", "#7A5C12", "#4A5A6A"];
-  const coul = i => { const c = l[i].couleur; return `style="--c:${COULEURS_ENFANTS[(Number.isInteger(c) ? c : i) % COULEURS_ENFANTS.length]}"`; };
-  const ici = Math.max(0, l.findIndex(x => x.ici));
-  if (l.length > 1) {
-    el.innerHTML = `<details class="choix-enfant"><summary ${coul(ici)}><span class="on-puce" aria-hidden="true"></span>${nom(l[ici])}<span class="fleche" aria-hidden="true">▾</span></summary><div class="menu-enfants">` +
-      l.map((x, i) => x.ici ? `<span class="on" aria-current="page" ${coul(i)}>${nom(x)}</span>` : `<a href="${esc(x.parent)}" target="_top" ${coul(i)}>${nom(x)}</a>`).join("") + `</div></details>`;
+  const ici = l.findIndex(x => x.ici);
+  if (ici >= 0) {
+    const select = document.createElement("select");
+    select.setAttribute("aria-label", "Choisir le profil suivi");
+    l.forEach((x, i) => select.add(new Option(x.prenom || "Sans prénom", String(i), false, i === ici)));
+    select.addEventListener("change", () => {
+      const choix = l[Number(select.value)];
+      if (choix && !choix.ici && choix.parent) window.top.location.href = choix.parent;
+    });
+    el.replaceChildren(select);
     el.hidden = false;
-    if (!fermetureBranchee) { fermetureBranchee = true; document.addEventListener("click", e => { const d = el.querySelector("details"); if (d && d.open && !d.contains(e.target)) d.open = false; }); }
-  } else {
-    el.innerHTML = `<span class="seul" ${coul(0)}><span class="on-puce" aria-hidden="true"></span>${nom(l[0])}</span>`;
-    el.hidden = false;
+    document.getElementById("nom-suivi").hidden = true;
   }
-  r.innerHTML = (l.length > 1
-      ? "<p style=\"margin:0 0 8px\">Le sélecteur « Enfant : » en haut de page passe de l'un à l'autre. Chaque enfant a ses quiz, ses résultats, sa classe et son lien.</p>"
-      : "<p style=\"margin:0 0 8px\">Un autre enfant ? Ajoute-le ici : il aura ses propres quiz, ses résultats, sa classe et son lien, sans rien réinstaller.</p>") +
-    l.map((x, i) => `<p style="margin:4px 0">${l.length > 1 ? `<span class="pastille-enfant" ${coul(i)} aria-hidden="true"></span>` : ""}${nom(x)}${x.ici ? " <small>(affiché)</small>" : ""}</p>`).join("") +
+  r.innerHTML = U.proprio === false ? "" : '<p style="margin:0 0 8px">Ajoute un profil pour lui donner ses propres quiz, résultats et lien.</p>';
+  r.innerHTML +=
     (U.proprio === false ? "" : `<p style="margin:12px 0 0;display:flex;gap:6px;flex-wrap:wrap"><input type="text" id="nouvel-enfant" maxlength="30" placeholder="Prénom" autocomplete="off" style="flex:1;min-width:140px;padding:8px;border:1px solid var(--line);border-radius:10px;font:inherit"> <select id="nouvel-classe" aria-label="Classe" style="padding:8px;border:1px solid var(--line);border-radius:10px;font:inherit;background:var(--card);color:var(--ink)"><option value="">Classe…</option>${(U.classes || []).map(c => `<option>${esc(c)}</option>`).join("")}<option value="adulte">Adulte</option></select> <button type="button" class="btn principal" id="ajouter-enfant">${I("plus")} Ajouter un enfant</button></p><div id="enfant-msg"></div>`);
-  document.getElementById("box-famille").hidden = false;
+  document.getElementById("box-famille").hidden = U.proprio === false;
   // « Renommer » : sa propre carte, pour l'enfant affiché (parent qui a installé seulement)
   const zr = document.getElementById("renommer-zone");
   if (zr && U.proprio !== false) {
@@ -1326,7 +1304,7 @@ setTimeout(() => {
     google.script.run.withSuccessHandler(res => {
       bt.disabled = false;
       if (!res || res.erreur) { msg.innerHTML = `<p class="ko" style="margin:8px 0 0">${esc((res && res.erreur) || "Erreur")}</p>`; return; }
-      // le nouvel enfant apparaît tout de suite dans le sélecteur du haut et dans la liste, sans recharger la page
+      // le nouvel enfant apparaît tout de suite dans le sélecteur du suivi, sans recharger la page
       if (res.parent && !l.some(x => x.parent === res.parent)) l.push({ prenom: res.prenom, classe: res.classe || "", parent: res.parent, ici: false, couleur: Number.isInteger(res.couleur) ? res.couleur : l.length });
       { // rangé à sa place : du plus petit au plus grand, comme la liste envoyée par le serveur (même classe : ordre d'ajout)
         const CL = (U.classes || []).concat(["adulte"]), rang = c => { const i = CL.indexOf(c || ""); return i >= 0 ? i : CL.length; };
@@ -1337,8 +1315,8 @@ setTimeout(() => {
       if (typeof afficherQuiz === "function") try { afficherQuiz(); } catch (e) {}      // « Partager » apparaît dans l'onglet Quiz
       const suite = res.classe === "adulte" ? "Ouvre ce profil pour créer tes quiz." : (res.classe ? "" : "Choisis sa classe dans ses Réglages, puis ") + "envoie-lui son lien.";
       const confirmation = res.classe === "adulte"
-        ? "apparaît dans le sélecteur de profils en haut de page."
-        : "a sa place dans SoccaQuiz et dans le menu des enfants en haut de page.";
+        ? "apparaît dans le sélecteur du suivi."
+        : "a sa place dans SoccaQuiz et dans le sélecteur du suivi.";
       document.getElementById("enfant-msg").innerHTML = `<p class="ok" style="margin:8px 0 0">✅ C'est fait : ${esc(res.prenom)} ${confirmation}</p><p style="margin:6px 0 0"><a class="btn principal" href="${esc(res.parent)}" target="_top">Ouvrir l'espace parent de ${esc(res.prenom)}</a></p><p class="small" style="margin:6px 0 0">${suite}</p>`;
     }).withFailureHandler(e => { bt.disabled = false; msg.innerHTML = `<p class="ko" style="margin:8px 0 0">${esc(e && e.message || e)}</p>`; })
       .apiAjouterEnfant({ prenom: champ.value, classe: (document.getElementById("nouvel-classe") || {}).value || "" });

@@ -30,6 +30,9 @@ if (spawnSync(process.execPath, ['--test', join(ICI, 'nombres-stricts.test.mjs')
 // T02 : isolation des profils.
 if (spawnSync(process.execPath, ['--test', join(ICI, 'isolation-profils.test.mjs')], { stdio: 'inherit' }).status !== 0) process.exit(1);
 
+// Réglages parent et aperçu sans enregistrement.
+if (spawnSync(process.execPath, ['--test', join(ICI, 'reglages-parent.test.mjs')], { stdio: 'inherit' }).status !== 0) process.exit(1);
+
 // T04 : déduplication sur tout historique.
 if (spawnSync(process.execPath, ['--test', join(ICI, 'deduplication-durable.test.mjs')], {stdio:'inherit'}).status !== 0) process.exit(1);
 
@@ -89,6 +92,25 @@ const options = { args: ['--no-sandbox'] };
 if (process.env.CHROME) options.executablePath = process.env.CHROME;
 const browser = await playwright.chromium.launch(options).catch(() => playwright.chromium.launch({ ...options, executablePath: '/usr/bin/google-chrome' }));
 const page = await browser.newPage({ viewport: { width: 400, height: 800 } });
+// Le navigateur parent ouvre un aperçu isolé. Le banc de test récupère aussi
+// l’identifiant renvoyé par le serveur pour vérifier séparément le quiz publié.
+let dernierQuizCree;
+page.on('response', reponse => {
+  if (!reponse.url().endsWith('/rpc')) return;
+  const demande = reponse.request().postDataJSON();
+  if (demande && demande.fn === 'apiAjouterQuiz') dernierQuizCree = reponse.json().then(d => d.r.page);
+});
+async function adresseQuizCree() {
+  const nom = await dernierQuizCree;
+  if (!nom) throw new Error('Identifiant du quiz créé absent');
+  return BASE + '/exec?page=' + encodeURIComponent(nom);
+}
+async function ouvrirQuizCree() {
+  await page.locator('#resultat button.brille').click();
+  await page.frameLocator('#apercu-creation').locator('.start-btn').waitFor();
+  await page.locator('#essai-quiz button').click();
+  await page.goto(await adresseQuizCree());
+}
 const erreursJs = [];
 page.on('pageerror', e => erreursJs.push(page.url() + ' : ' + e.message));
 await page.route(/fonts\.(googleapis|gstatic)\.com|drive\.google\.com/, r => r.fulfill({ status: 200, body: '' }));
@@ -675,6 +697,20 @@ try {
   const apres = await ev(`(() => { const d = lireFormatLignes_('⏳ Je prépare ton quiz… Attends « ✅ Quiz prêt ! » sous le bloc avant de copier.\\n\\u0060\\u0060\\u0060\\nT|Titre|Accroche|maths|🔢|🧮\\nQ|2+2 ?|4|3|5|exp=Deux plus deux.\\n\\u0060\\u0060\\u0060\\n✅ Quiz prêt ! Clique sur Copier en haut du bloc, puis sur « Coller et créer le quiz » dans SoccaQuiz.'); return d.titre + '/' + d.questions.length; })()`);
   ok(apres.r === 'Titre/1', 'réponse de l\'IA : « ⏳ Je prépare… » avant le bloc et « ✅ Quiz prêt ! » après sont ignorés — ' + JSON.stringify(apres.r));
   ok(phrase.r === 'Titre/1', 'réponse de l\'IA : la phrase « ✅ Quiz prêt ! » avant le bloc est ignorée — ' + JSON.stringify(phrase.r));
+  const PNG2 = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAFklEQVR4nGP4z8DAwMDAxMDAwMDAAAANHQEDasKb6QAAAABJRU5ErkJggg==', 'base64');
+  async function choisirSite(c) {
+    await c.setInputFiles('#g-photos', [{name:'page.png', mimeType:'image/png', buffer:PNG2}]);
+    await c.locator('#suivant').click();
+    await c.locator('#choisir-site').click();
+    await c.locator('#parametres summary').click();
+  }
+  async function choisirImport(c) {
+    if (await c.locator('#guide').isVisible()) await c.locator('#confirmer').click();
+    await c.locator('#importer-quiz').click();
+    await c.locator('#secours summary').click();
+    await c.locator('#parametres summary').click();
+  }
+  await choisirSite(page);
   ok(msgs.complet.includes('✅ Quiz prêt !') && await page.locator('.bloc-ia .bloc-copier svg').count() === 1 && await page.locator('ol.ia-pas > li:not([hidden])').count() === 3 && await page.locator('#partage[hidden]').count() === 1 && await page.locator('main #coller-creer:visible').count() === 1 && await page.locator('#secours:not([open])').count() === 1,
     'page « Ajouter » : étape 3 en trois temps, aperçu d\'un vrai bloc de réponse d\'IA (icône copier en haut à droite), un seul bouton principal, secours replié');
   await page.evaluate(() => { const a = document.querySelector('a.ia'); a.addEventListener('click', e => e.preventDefault(), { once: true }); a.click(); window.dispatchEvent(new Event('focus')); });
@@ -707,25 +743,34 @@ try {
       Object.defineProperty(navigator, 'share', { configurable: true, value: async d => { window.__partages.push({ n: d.files.length, types: d.files.map(f => f.type), tailles: d.files.map(f => f.size), text: d.text }); } });
     });
     await p2.goto(BASE + '/exec?page=ajouter');
-    const PNG2 = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAFklEQVR4nGP4z8DAwMDAxMDAwMDAAAANHQEDasKb6QAAAABJRU5ErkJggg==', 'base64');
-    const avant = await p2.locator('#partage:visible').count() === 1 && await p2.locator('#ouvrir-ia[hidden]').count() === 1 && await p2.locator('#partage-sites a.ia').count() === 4 && await p2.locator('#partager:disabled').count() === 1;
-    const autre = p2.getByRole('button', { name: 'Ouvrir le site d’une IA' });
-    const liens = p2.locator('#partage-sites a.ia');
-    const masque = await liens.first().isHidden();
-    await autre.click();
-    const ouvert = await liens.first().isVisible() && await autre.getAttribute('aria-expanded') === 'true';
-    await autre.click();
-    const replie = await liens.first().isHidden() && await autre.getAttribute('aria-expanded') === 'false';
-    await p2.setInputFiles('#p-photos', [{ name: 'a.png', mimeType: 'image/png', buffer: PNG2 }, { name: 'b.png', mimeType: 'image/png', buffer: PNG2 }]);
-    await p2.waitForFunction(() => !document.getElementById('partager').disabled);
+    await p2.setInputFiles('#g-photos', [{ name: 'a.png', mimeType: 'image/png', buffer: PNG2 }, { name: 'b.png', mimeType: 'image/png', buffer: PNG2 }]);
+    await p2.locator('#suivant').click();
+    const avant = await p2.locator('.methode:visible').count() === 3 && await p2.locator('#autre-ia').isHidden();
+    await p2.locator('#choisir-site').click();
+    await p2.locator('#telecharger summary').click();
+    const ouvert = await p2.locator('a.ia:visible').count() === 4 && await p2.locator('#fichiers-lecon a:visible').count() === 2 && await p2.locator('#partager').isHidden();
+    await p2.locator('#retour-methodes').click();
+    const replie = await p2.locator('a.ia:visible').count() === 0;
+
     await p2.locator('#partager').click();
     await p2.waitForFunction(() => window.__partages.length === 1);
+    const masque = await p2.locator('#ouvrir-ia').isHidden() && await p2.locator('#coller-creer').isVisible();
     const pt = await p2.evaluate(() => ({ p: window.__partages[0], court: window.__consignes.messageCourt(), info: document.getElementById('partage-info').textContent }));
     await p2.evaluate(() => window.dispatchEvent(new Event('focus')));
     const barreP = await p2.locator('#barre-retour:not([hidden])').count() === 1;
+    await p2.locator('#fermer-retour').click();
+    await p2.locator('#precedent').click();
+    ok(await p2.locator('#choix-methodes').isVisible() && await p2.locator('#total-photos').innerText() === '2 photos ajoutées', 'Retour depuis l’application au choix avec les deux photos');
+    await p2.evaluate(() => Object.defineProperty(navigator,'share',{configurable:true,value:async () => { throw new DOMException('Annulé','AbortError'); }}));
+    await p2.locator('#partager').click();
+    await p2.locator('#partager').waitFor({timeout:8000});
+    await p2.evaluate(() => Object.defineProperty(navigator,'canShare',{configurable:true,value:() => false}));
+    await p2.locator('#partager').click();
+    await p2.locator('#ouvrir-ia').waitFor({timeout:8000});
+    ok(await p2.locator('#fichiers-lecon a').count() === 2 && /échoué/.test(await p2.locator('#partage-info').innerText()), 'Partage annulé puis refusé : retour au choix puis accès aux deux photos sur le parcours web');
     await c2.close();
     ok(avant && masque && ouvert && replie && pt.p.n === 3 && pt.p.types.every(t => t === 'image/jpeg') && pt.p.tailles.every(t => t > 0) && pt.p.text === undefined && /Photos envoyées/.test(pt.info) && barreP,
-      'autres IA : photos choisies sur la page, puis envoyées par le menu Partager avec la demande écrite seulement sur une 1re image (pas de texte, même envoi pour toutes les IA) ; liens vers les sites des IA repliés dessous ; « Coller et créer » au retour');
+      'autres IA : photos choisies sur la page, puis envoyées par le menu Partager avec la demande écrite seulement sur une 1re image (pas de texte, même envoi pour toutes les IA) ; cartes application et site séparées ; « Coller et créer » au retour');
   }
   const reponseIA = 'Voici ton quiz :\n```json\n' + JSON.stringify({
     titre: 'Les fractions', sousTitre: 'CM1', matiere: 'Mathématiques', icone: '🍕',
@@ -758,11 +803,12 @@ try {
   });
   ok(JSON.stringify(prog) === JSON.stringify({ debut: [4, '0', true, true, true, true], milieu: [3, 'Envoi', true], fin: ['Go', true, true], colle: '2,3' }),
     'carte « Création en cours » : 4 étapes avec la mascotte qui réfléchit, bouton occupé, étapes réelles, arrêt propre (bouton rendu, barre figée), 2 dernières étapes pour un quiz collé — ' + JSON.stringify(prog));
-  await page.locator('#resultat a.btn').click();
+  await ouvrirQuizCree();
   await page.waitForURL(/page=quiz_les-fractions_/);
   ok(!!(await jouer()), 'le quiz créé se joue jusqu\'au résultat');
   // format en lignes (celui que demandent les consignes) : texte autour, bloc de code, catégories, champs nommés
   await page.goto(BASE + '/exec?page=ajouter');
+  await choisirImport(page);
   await page.evaluate(() => { document.getElementById('secours').open = true; });
   await page.fill('#reponse', [
     'Voici le quiz :', '```', 'T|Le verbe BE|Conjugue to be|anglais|🇬🇧|⭐',
@@ -777,7 +823,7 @@ try {
   await page.locator('#creer').click();
   await page.locator('#resultat .ok').waitFor({ timeout: 5000 });
   ok(/6 questions/.test(await page.locator('#resultat').innerText()) && /ignorée/.test(await page.locator('#resultat').innerText()), 'format en lignes : quiz créé (6 questions, 1 ignorée)');
-  await page.locator('#resultat a.btn').click();
+  await ouvrirQuizCree();
   await page.waitForURL(/page=quiz_le-verbe-be_/);
   const html = await page.content();
   ok(/"cat":"Formes contractées"/.test(html) && /"a":"He's"/.test(html) && /"dire":"Are you happy\?"/.test(html)
@@ -787,6 +833,7 @@ try {
   ok(!!(await jouer()), 'format en lignes : le quiz se joue jusqu\'au résultat');
   // analyse de la leçon (# Sujet…), contrôles automatiques : choix en double, « A ou B », question en double, X mal employé
   await page.goto(BASE + '/exec?page=ajouter');
+  await choisirImport(page);
   await page.evaluate(() => { document.getElementById('secours').open = true; });
   await page.fill('#reponse', [
     '```', '# Sujet : le futur simple', '## Notions : terminaisons ; verbes en -yer', '# Supports : Léa ; Hugo',
@@ -801,7 +848,7 @@ try {
   await page.locator('#creer').click();
   await page.locator('#resultat .ok').waitFor({ timeout: 5000 });
   const ctrl = await page.locator('#resultat').innerText();
-  await page.locator('#resultat a.btn').click();
+  await ouvrirQuizCree();
   await page.waitForURL(/page=quiz_le-futur_/);
   const htmlCtrl = await page.content();
   ok(/6 questions/.test(ctrl) && !/Son nom contient/.test(htmlCtrl) && /ambigu/.test(ctrl) && /double/.test(ctrl) && !/"cat":"Notions/.test(htmlCtrl) && !/Sujet/.test(htmlCtrl)
@@ -810,16 +857,18 @@ try {
   // bouton unique « Coller et créer » : lit le presse-papiers
   await page.context().grantPermissions(['clipboard-read', 'clipboard-write'], { origin: BASE });
   await page.goto(BASE + '/exec?page=ajouter');
+  await choisirSite(page);
   await page.evaluate(t => navigator.clipboard.writeText(t), 'T|Les volcans|Révise|sciences|🌋|🔥\n## Volcans\nQ|Que crache un volcan ?|De la lave|De l\'eau|Du sable|exp=La lave.\nV|Un volcan peut dormir.|V|Oui.\nS|Comment appelle-t-on la roche fondue ?|la lave;magma|La lave.');
   await page.locator('#coller-creer').click();
   await page.locator('#resultat .ok').waitFor({ timeout: 5000 });
   ok(/3 questions/.test(await page.locator('#resultat').innerText()), 'bouton « Coller et créer » : quiz créé en un geste');
   await page.waitForTimeout(700);
-  const jouerBrille = await page.evaluate(() => { const b = document.querySelector('#resultat a.brille'), r = b && b.getBoundingClientRect(); return !!b && r.top >= 0 && r.bottom <= innerHeight && getComputedStyle(b).animationName === 'brille'; });
+  const jouerBrille = await page.evaluate(() => { const b = document.querySelector('#resultat button.brille'), r = b && b.getBoundingClientRect(); return !!b && r.top >= 0 && r.bottom <= innerHeight && getComputedStyle(b).animationName === 'brille'; });
   ok(jouerBrille, 'quiz créé : l\'écran descend jusqu\'au bouton « Jouer au quiz », qui brille');
 
   // lignes D (faits) et R (exercices fabriqués) : le site écrit lui-même les questions
   await page.goto(BASE + '/exec?page=ajouter');
+  await choisirImport(page);
   await page.locator('#nb').selectOption('40');
   await page.evaluate(() => { document.getElementById('secours').open = true; });
   await page.fill('#reponse', ['T|Cuisine niçoise|Découvre|autre|🫓|🫒', '## Plats|🥘', 'D|la trouchia|une omelette aux blettes', 'D|la pissaladière|une tarte aux oignons', 'D|le pan bagnat|un pain rond garni', 'D|la socca|une galette de pois chiches',
@@ -827,7 +876,7 @@ try {
   await page.locator('#creer').click();
   await page.locator('#resultat .ok').waitFor({ timeout: 5000 });
   const nbDR = (await page.locator('#resultat').innerText()).match(/(\d+) questions/);
-  const htmlDR = await (await fetch(BASE + '/exec?page=' + (await page.locator('#resultat a.btn').getAttribute('href')).match(/page=([^&#]+)/)[1])).text();
+  const htmlDR = await (await fetch(await adresseQuizCree())).text();
   const iDR = htmlDR.lastIndexOf('MoteurQuiz.lancer('), cfgDR = JSON.parse(htmlDR.slice(iDR + 18, htmlDR.indexOf(');\n', iDR)));
   const qDR = cfgDR.questions, fait1 = qDR.filter(q => q.g === 'f1');
   ok(nbDR && +nbDR[1] === 4 * 3 + 1 + 5 + 3 + 2 && fait1.length === 3 && fait1.some(q => q.q === 'Que désigne « la trouchia » ?' && q.opts.length === 3 && q.a === 'une omelette aux blettes')
@@ -1128,11 +1177,13 @@ try {
   // Gemini : clé vérifiée et gardée par le site, photos envoyées depuis le navigateur, repli sur le second modèle
   const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAFklEQVR4nGP4z8DAwMDAxMDAwMDAAAANHQEDasKb6QAAAABJRU5ErkJggg==', 'base64');
   const appels = [];
+  let premierEssai = true;
   await page.route(/generativelanguage\.googleapis\.com/, async r => {
     const u = r.request().url(), cleUtilisee = r.request().headers()['x-goog-api-key'] || new URL(u).searchParams.get('key');
     appels.push({ u, cle: cleUtilisee, corps: r.request().postData() || '' });
     if (cleUtilisee !== 'AQ.Ab8TEST-cle_de_test_0123456789abcdef') return r.fulfill({ status: 400, contentType: 'application/json', body: JSON.stringify({ error: { status: 'INVALID_ARGUMENT', message: 'API key not valid. API_KEY_INVALID' } }) });
     if (/\/models\?/.test(u)) return r.fulfill({ status: 200, contentType: 'application/json', body: '{"models":[]}' });
+    if (premierEssai) return r.fulfill({ status:403, json:{error:{message:'Refus simulé'}} });
     if (/gemini-flash-latest:/.test(u)) return r.fulfill({ status: 503, contentType: 'application/json', body: '{"error":{"status":"UNAVAILABLE","message":"overloaded"}}' });
     // contre-vérification à l'aveugle : Flash-Lite trouve la ligne 4 ambiguë
     if (/parmi les lettres propos/.test(r.request().postData() || '')) return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ candidates: [{ content: { parts: [{ text: '[4] ?\n[5] A\n[6] A' }] } }] }) });
@@ -1141,38 +1192,51 @@ try {
     return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ candidates: [{ content: { parts: [{ text: '```\nT|Le verbe BE|Conjugue to be|anglais|🇬🇧|⭐\n## Conjugaison\nS|They ___ happy.|are|Avec they : are.\nQ|He is = ?|He\'s|His|exp=He is → He\'s.\nQ|Quel verbe est mentionné dans la leçon ?|be|have|do|exp=Le verbe be.\nV|I am = I\'m|V|Oui.\n```' }] } }] }) });
   });
   await page.goto(BASE + '/exec?page=ajouter');
+  await page.setInputFiles('#g-photos', [{ name:'lecon.png', mimeType:'image/png', buffer:PNG }]);
+  await page.locator('#suivant').click();
+  await page.locator('#g-configurer').click();
   ok(await page.locator('#g-sans-cle').isVisible() && !(await page.locator('#g-avec-cle').isVisible()), 'Gemini : sans clé, la procédure de création de clé est affichée');
   // « Coller ma clé » : lit le presse-papiers (simulé) puis vérifie
   await page.evaluate(() => { Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { readText: async () => 'Ta clé : AIzaFAUSSE_cle_fausse_0123456789abcdef', writeText: async () => {} } }); });
   await page.locator('#g-coller').click();
-  await page.locator('#g-resultat .ko').waitFor({ timeout: 5000 });
-  ok(/refuse/.test(await page.locator('#g-resultat').innerText()), 'Gemini : une clé refusée par Google est signalée');
-  await page.evaluate(() => { document.getElementById('g-manuel').open = true; });   // secours : la clé collée à la main
+  await page.locator('#g-etat').getByText(/Clé collée/).waitFor();
+  ok(!appels.length, 'Gemini : coller la clé ne déclenche aucun envoi');
+  await page.locator('#g-enregistrer').click();
+  await page.locator('#g-etat .ko').waitFor({ timeout: 5000 });
+  ok(/refuse/.test(await page.locator('#g-etat').innerText()), 'Gemini : une clé refusée par Google est signalée');
   await page.fill('#g-cle', 'AQ.Ab8TEST-cle_de_test_0123456789abcdef');
   await page.locator('#g-enregistrer').click();
-  await page.locator('#g-resultat .ok').waitFor({ timeout: 5000 });
+  await page.locator('#g-resultat .ko').waitFor({ timeout: 5000 });
+  ok(appels.filter(a => a.corps.includes('inline_data')).length === 1 && await page.locator('#g-vignettes img').count() === 1, 'Gemini : génération automatique après validation et photo conservée si elle échoue');
+  appels.length = 0;
+  premierEssai = false;
   await page.goto(BASE + '/exec?page=ajouter');
+  await page.setInputFiles('#g-photos', [{ name:'lecon.png', mimeType:'image/png', buffer:PNG }]);
+  await page.locator('#suivant').click();
   const htmlQuiz = await (await fetch(BASE + '/exec?page=quiz_exemple_capitales')).text();
   ok(await page.locator('#g-avec-cle').isVisible() && !htmlQuiz.includes('Ab8TEST'), 'Gemini : clé gardée par le site, absente des pages de quiz');
   // deux boutons : appareil photo (capture) et photos du téléphone ; les photos s'ajoutent, « Retirer les photos » vide
   ok(await page.locator('#g-camera[capture="environment"]').count() === 1 && await page.locator('#g-photos[multiple]:not([capture])').count() === 1
-     && await page.locator('#p-camera[capture="environment"]').count() === 1, 'photos : « Prendre une photo » (appareil photo) et « Photos du téléphone » (galerie), sur Gemini et pour les autres IA');
+     && await page.locator('input[type=file]').count() === 2, 'photos : « Prendre une photo » (appareil photo) et « Photos du téléphone » (galerie), sur Gemini et pour les autres IA');
+  await page.locator('#precedent').click();
+  await page.locator('#g-vider').click();
   await page.setInputFiles('#g-camera', [{ name: 'c1.png', mimeType: 'image/png', buffer: PNG }]);
   await page.waitForFunction(() => document.querySelectorAll('#g-vignettes img').length === 1 && !document.getElementById('g-vider').hidden);
   await page.locator('#g-vider').click();
-  ok(await page.locator('#g-vignettes img').count() === 0 && await page.locator('#g-creer').isDisabled(), 'photos : « Retirer les photos » repart de zéro');
+  ok(await page.locator('#g-vignettes img').count() === 0 && await page.locator('#g-creer').isDisabled() && await page.locator('#suivant').isDisabled(), 'photos : « Retirer les photos » repart de zéro');
   await page.setInputFiles('#g-camera', [{ name: 'p1.png', mimeType: 'image/png', buffer: PNG }]);
   await page.waitForFunction(() => document.querySelectorAll('#g-vignettes img').length === 1);
   await page.setInputFiles('#g-photos', [{ name: 'p2.png', mimeType: 'image/png', buffer: PNG }]);
   await page.waitForFunction(() => document.querySelectorAll('#g-vignettes img').length === 2 && !document.getElementById('g-creer').disabled);
   ok(true, 'photos : une photo prise puis une photo de la galerie s\'ajoutent (2 photos)');
+  await page.locator('#suivant').click();
   await page.locator('#g-creer').click();
   await page.locator('#g-resultat .ok').waitFor({ timeout: 8000 });
   const gen = appels.filter(a => /generateContent/.test(a.u));
   ok(/4 questions/.test(await page.locator('#g-resultat').innerText()) && gen.length === 4 && /flash-lite/.test(gen[1].u)
      && (gen[1].corps.match(/"inline_data"/g) || []).length === 2 && /"system_instruction".*Q\|question\|BONNE réponse/.test(gen[1].corps),
     'Gemini : 2 photos + consignes (instruction système) envoyées, repli sur le 2e modèle, quiz créé sans copier-coller');
-  const htmlBE = await (await fetch(BASE + '/exec?page=' + (await page.locator('#g-resultat a.btn').getAttribute('href')).match(/page=([^&#]+)/)[1])).text();
+  const htmlBE = await (await fetch(await adresseQuizCree())).text();
   ok(/flash-lite/.test(gen[2].u) && /parmi les lettres/.test(gen[2].corps) && /\[4\] He is = \?/.test(gen[2].corps) && !/"inline_data"/.test(gen[2].corps) && !gen[2].corps.includes('Avec I') && !/\[3\]/.test(gen[2].corps),
     'Gemini : contre-vérification à l\'aveugle (QCM et V/F, sans photos, sans explication ni saisie)');
   ok(/flash-lite/.test(gen[3].u) && gen[3].corps.includes('Lignes à revoir') && /\[5\] Q\|Quel verbe est mentionn/.test(gen[3].corps) && /\[4\] Q\|He is[^\n]*\\n +défaut repéré : une autre IA trouve deux bonnes/.test(gen[3].corps) && !/\[3\] S/.test(gen[3].corps)
@@ -1182,6 +1246,7 @@ try {
 
   // quiz d'anglais et de musique : phrases à écouter, notes jouées, portée, badge
   await page.goto(BASE + '/exec?page=ajouter');
+  await choisirImport(page);
   await page.evaluate(() => { document.getElementById('secours').open = true; });
   await page.fill('#reponse', JSON.stringify({
     titre: 'Listen and notes', matiere: 'anglais', icone: '🎧', badge: '🏅',
@@ -1194,7 +1259,7 @@ try {
   }));
   await page.locator('#creer').click();
   await page.locator('#resultat .ok').waitFor({ timeout: 5000 });
-  await page.locator('#resultat a.btn').click();
+  await ouvrirQuizCree();
   await page.waitForURL(/page=quiz_listen-and-notes_/);
   await page.evaluate(() => {
     window.__dit = []; window.__notes = 0;
@@ -1223,6 +1288,7 @@ try {
   ok(vu.portee && vu.seule, 'musique : portée dessinée, avec ou sans bouton d\'écoute');
   // nouveaux types d'exercices (G, O, A, C, X, N, P, K) : création au format en lignes, puis partie jouée en touchant l'écran
   await page.goto(BASE + '/exec?page=ajouter');
+  await choisirImport(page);
   await page.evaluate(() => { document.getElementById('secours').open = true; });
   await page.fill('#reponse', ['T|Huit types|Essai|autre|🧪|🏆', '## Tout',
     'G|Il [a] faim et [est;était] fatigué.|a / est.',
@@ -1236,7 +1302,7 @@ try {
   await page.locator('#creer').click();
   await page.locator('#resultat .ok').waitFor({ timeout: 5000 });
   ok(/8 questions/.test(await page.locator('#resultat').innerText()), 'format en lignes : les 8 nouveaux types sont reconnus');
-  await page.locator('#resultat a.btn').click();
+  await ouvrirQuizCree();
   await page.waitForURL(/page=quiz_huit-types_/);
   await page.locator('.start-btn').click();
   const exact = t => new RegExp('^\\s*(?:\\d+)?' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s*$');
@@ -1344,6 +1410,7 @@ try {
   await page.goto(BASE + '/exec');
   ok((await page.evaluate(() => (QUIZ.find(q => /listen-and-notes/.test(q.fichier)) || {}))).badge === '🏅' && (await page.evaluate(() => (QUIZ.find(q => /listen-and-notes/.test(q.fichier)) || {}).matiere)) === 'anglais', 'catalogue : badge et matière du quiz créé');
   await page.goto(BASE + '/exec?page=ajouter');
+  await choisirImport(page);
   await page.evaluate(() => { document.getElementById('secours').open = true; });
   await page.fill('#reponse', 'bonjour');
   await page.locator('#creer').click();
@@ -1425,7 +1492,7 @@ try {
   await page.goto(BASE + '/exec');
   ok(await page.locator('#porte-parent').count() === 0, 'espace parent : pas de lien vers lui-même en bas de page');
   ok((await page.locator('.actions-tete a.principal').isVisible() && /Créer un quiz/.test(await page.locator('.actions-tete').innerText()) || await page.locator('.onglet-plus[aria-label="Créer un quiz"]').isVisible()) && await page.locator('#onglets').isVisible() && await page.locator('a.card').count() === 0, 'espace parent : l\'accueil est le tableau de bord des parents (« Créer un quiz » en haut, onglets, pas la page de l\'enfant)');
-  ok(await page.locator('#liste-quiz a.tester').count() > 0 && await page.locator('#liste-quiz button[data-f]').count() > 0, 'espace parent : chaque quiz peut être testé ou supprimé');
+  ok(await page.locator('#liste-quiz button[data-apercu]').count() > 0 && await page.locator('#liste-quiz button[data-f]').count() > 0, 'espace parent : chaque quiz peut être testé ou supprimé');
   ok(await page.locator('#info-gemini').count() === 0 && await page.locator('#g-appareil').count() === 0, 'espace parent : plus de sections « Cet appareil » ni « Mises à jour et clé Gemini » dans Réglages');
   // classe et thème : choix dans Réglages, thème posé sur <html>, montée automatique au 1er septembre
   ok(await page.locator('html').getAttribute('data-theme') === 'explorateurs' && await page.locator('#choix-classe').count() === 1, 'espace parent : thème par défaut « explorateurs » et choix de la classe dans Réglages');
@@ -1952,32 +2019,31 @@ try {
     ok(sep.hugo[0] === 'SoccaQuiz – Hugo' && sep.hugo[1] === 'CE1' && sep.hugo[2] === 'Hugo' && sep.lana[0] !== sep.hugo[0] && sep.lana[1] !== 'CE1' && sep.apres[0] === sep.lana[0] && sep.apres[1] === 'Lana',
       'famille : chaque enfant a son dossier, sa classe et son prénom ; on revient bien au premier — ' + JSON.stringify(sep));
     await page.goto(BASE + '/exec');
-    const fam = await page.locator('#famille').innerText().catch(() => '');
-    if (process.env.SQ_CAPTURE) { await page.setViewportSize({ width: 390, height: 800 }); await page.screenshot({ path: '/tmp/tb-mobile.png' }); await page.locator('#famille summary').click().catch(() => {}); await page.screenshot({ path: '/tmp/tb-menu.png' }); await page.locator('#famille summary').click().catch(() => {}); await page.setViewportSize({ width: 1100, height: 800 }); await page.screenshot({ path: '/tmp/tb-pc.png' }); }
-    // bouton du site de l'enfant : visible et nommé, même sur téléphone (plus un simple œil)
+    if (process.env.SQ_CAPTURE) { await page.setViewportSize({ width: 390, height: 800 }); await page.screenshot({ path: '/tmp/tb-mobile.png' }); await page.locator('.titre-page select').click(); await page.screenshot({ path: '/tmp/tb-menu.png' }); await page.setViewportSize({ width: 1100, height: 800 }); await page.screenshot({ path: '/tmp/tb-pc.png' }); }
+    // Le bouton vers le site enfant est absent, y compris sur téléphone.
     {
       const avantV = page.viewportSize(), avantU = (await ev('CONFIG.urlEnfant || ""')).r;
       await ev('CONFIG.urlEnfant = "https://script.google.com/macros/s/AKfycbENFANT/exec"');
       await page.setViewportSize({ width: 390, height: 800 });
       await page.goto(BASE + '/exec');
-      const b = await page.evaluate(() => { const a = document.getElementById('lien-enfant'), r = a.getBoundingClientRect(), t = [...a.querySelectorAll('.txt, .txt-court')].filter(x => getComputedStyle(x).display !== 'none').map(x => x.textContent.trim()); return { texte: t.join('|'), droite: Math.round(r.right), largeur: innerWidth, haut: Math.round(r.height), avatar: !!a.querySelector('.avatar-enfant') || !!a.querySelector('svg.ic') }; });   /* images bloquées dans le test : l'œil reste en repli */
+      const b = await page.evaluate(() => { const a = document.querySelector('.titre-page select'), r = a.getBoundingClientRect(); return { direct: !!document.getElementById('lien-enfant'), droite: Math.round(r.right), largeur: innerWidth, haut: Math.round(r.height) }; });
       await page.screenshot({ path: '/tmp/entete-tel.png', clip: { x: 0, y: 0, width: 390, height: 80 } }).catch(() => {});
       if (avantV) await page.setViewportSize(avantV);
       await ev('CONFIG.urlEnfant = ' + JSON.stringify(avantU));
       await page.goto(BASE + '/exec');
-      ok(b.texte === 'Son site' && b.droite <= b.largeur && b.haut >= 36 && b.avatar, 'espace parent sur téléphone : bouton « Son site » avec la mascotte (ou l\'œil en repli), dans l\'écran — ' + JSON.stringify(b));
+      ok(!b.direct && b.droite <= b.largeur && b.haut >= 36, 'espace parent sur téléphone : sélecteur accessible et aucun bouton vers le site enfant — ' + JSON.stringify(b));
     }
-    ok(await page.locator('#famille').isVisible() && /Lana/.test(await page.locator('#famille span.on').textContent()) && await page.locator(`#famille a[href="${P2}"]`).count() === 1,
-      'famille : sélecteur en haut de l\'espace parent (enfant affiché, lien vers l\'autre) — ' + fam.replace(/\s+/g, ' '));
-    // « Ajouter un enfant » (Réglages) : le nouvel enfant apparaît tout de suite dans le menu du haut, sans recharger la page ;
+    ok(await page.locator('.titre-page select').isVisible() && await page.locator('.titre-page select option:checked').textContent() === 'Lana' && await page.locator('.titre-page select option', { hasText: 'Hugo' }).count() === 1,
+      'famille : sélecteur du suivi avec les deux profils');
+    // « Ajouter un enfant » (Réglages) : le nouvel enfant apparaît tout de suite dans le sélecteur du suivi ;
     // le bouton « Partager » de l'onglet Quiz suit la même liste
     {
       const avantNav = await page.evaluate(() => performance.getEntriesByType('navigation').length + ':' + (window.__marqueSQ = Math.random()));
       await page.evaluate(() => { document.getElementById('nouvel-enfant').value = 'Mila'; document.getElementById('ajouter-enfant').click(); });
       await page.locator('#enfant-msg .ok').waitFor({ state: 'attached', timeout: 10000 }).catch(() => {});
-      const vu = await page.evaluate(() => ({ marque: window.__marqueSQ, menu: Array.from(document.querySelectorAll('#famille a, #famille span.on')).map(x => x.textContent.trim()), msg: (document.getElementById('enfant-msg') || {}).textContent || '', partager: document.querySelectorAll('#liste-quiz button[data-partager]').length }));
+      const vu = await page.evaluate(() => ({ marque: window.__marqueSQ, menu: Array.from(document.querySelectorAll('.titre-page select option')).map(x => x.textContent.trim()), msg: (document.getElementById('enfant-msg') || {}).textContent || '', partager: document.querySelectorAll('#liste-quiz button[data-partager]').length }));
       const idMila = (await ev('(enfants_().find(x => x.prenom === "Mila") || {}).id')).r;
-      ok(vu.marque === Number(avantNav.split(':')[1]) && vu.menu.some(t => /Mila/.test(t)) && /Mila/.test(vu.msg) && /menu des enfants/.test(vu.msg),
+      ok(vu.marque === Number(avantNav.split(':')[1]) && vu.menu.some(t => /Mila/.test(t)) && /Mila/.test(vu.msg) && /sélecteur du suivi/.test(vu.msg),
         'famille : enfant ajouté visible tout de suite dans le menu du haut, sans rechargement — ' + JSON.stringify(vu));
       const cartes = await page.evaluate(() => ({ seul: !!document.querySelector('#box-renommer #renommer-enfant') && !document.querySelector('#box-famille #renommer-enfant'), separees: document.getElementById('box-renommer').closest('.carte') !== document.getElementById('box-famille').closest('.carte') }));
       ok(cartes.seul && cartes.separees, 'Réglages : « Renommer » dans sa propre carte, séparée de « Enfants de la famille » — ' + JSON.stringify(cartes));
@@ -1986,6 +2052,7 @@ try {
     const g = await ev(`(() => { const k = "AIza" + "x".repeat(35); apiGeminiCle({ cle: k }); return pourEnfant_("${H}", cleGemini_) === k; })()`);
     ok(g.r === true, 'famille : clé Gemini saisie une fois, la même pour tous les enfants');
     await page.goto(BASE + '/exec?page=ajouter');
+    await choisirImport(page);
     ok(await page.locator(`#pour-qui input[data-parent="${P2}"]`).count() === 1 && /Hugo/.test(await page.locator('#pour-qui').innerText()), 'famille : « Ajouter aussi pour Hugo » sur la page de création');
     await page.locator(`#pour-qui input[data-parent="${P2}"]`).check();
     await page.locator('#secours').evaluate(d => { d.open = true; });
@@ -2004,9 +2071,10 @@ try {
     }
     // espace parent de Hugo (…?e=<id>) : ses réglages, ses quiz ; les appels des pages passent par apiPourEnfant() avec son id
     await page.goto(BASE + '/exec?e=' + H);
-    ok(/Hugo/.test(await page.locator('#famille span.on').textContent().catch(() => '')) && await page.locator(`#famille a[href="${P1}"]`).count() === 1, 'famille : espace parent de Hugo (…?e=<id>), lien de retour vers Lana');
+    ok(await page.locator('.titre-page select option:checked').textContent() === 'Hugo' && await page.locator('.titre-page select option', { hasText: 'Lana' }).count() === 1, 'famille : suivi de Hugo et sélection de Lana');
     const nLana = (await ev('quizDuDossier(' + JSON.stringify(join(DRIVE, 'SoccaQuiz')) + ').length')).r;
     await page.goto(BASE + '/exec?e=' + H + '&page=ajouter');
+    await choisirImport(page);
     await page.locator('#secours').evaluate(d => { d.open = true; });
     await page.fill('#reponse', 'T|Les volcans de Hugo|Essai|sciences|🌋|🌋\nQ|Un volcan crache ?|de la lave|de l\'eau|du sable|exp=Lave.\nQ|Le cratère est ?|en haut|en bas|à côté|exp=En haut.\nQ|L\'Etna est en ?|Italie|France|Espagne|exp=Sicile.');
     await page.locator('#creer').click();
@@ -2017,7 +2085,7 @@ try {
     ok(/Les fractions/.test(catHugo) && /Les volcans de Hugo/.test(catHugo), 'famille : liste des quiz de Hugo — ' + catHugo);
     await page.goto(BASE + '/exec');
     await page.locator('#o-reglages').click();
-    ok(await page.locator('#box-famille').isVisible() && await page.locator('#ajouter-enfant').isVisible() && /Hugo/.test(await page.locator('#famille-reglages').innerText()), 'famille : Réglages → enfants de la famille et « Ajouter un enfant »');
+    ok(await page.locator('#box-famille').isVisible() && await page.locator('#ajouter-enfant').isVisible() && await page.locator('.titre-page select option:checked').textContent() === 'Lana', 'famille : Réglages → ajout de profil et suivi sélectionné');
     const ret = await ev(`apiFamilleRetirer({ parent: "${P1}" }).erreur`);
     ok(!!ret.r, 'famille : le premier enfant ne peut pas être retiré de la liste d\'ici');
     const classeAvant = (await ev('classe_()')).r;
@@ -2092,7 +2160,7 @@ try {
     const retire2 = (await ev(`[apiFamilleRetirer({ parent: "${P2}" }).ok, enfants_().map(x => x.prenom).join(), PropertiesService.getScriptProperties().getKeys().filter(k => k.indexOf("${H}|") === 0).length]`)).r;
     await page.goto(BASE + '/exec');
     await page.locator('#o-reglages').click();
-    ok(retire2[0] === true && retire2[1] === 'Lana' && retire2[2] === 0 && (await page.locator('#famille details').count()) === 0 && /Un autre enfant/.test(await page.locator('#famille-reglages').innerText()),
+    ok(retire2[0] === true && retire2[1] === 'Lana' && retire2[2] === 0 && (await page.locator('.titre-page select option').count()) === 1 && await page.locator('#ajouter-enfant').isVisible(),
       'famille : enfant retiré (ses réglages effacés) → un seul enfant, pas de menu de choix, Réglages propose d\'en ajouter un — ' + JSON.stringify(retire2));
     const urls = await ev('[URL_SITE_.test("https://script.google.com/macros/s/AKfy-1_x/exec"), URL_SITE_.test("https://script.google.com/a/macros/ecole.fr/s/AKfy-1/exec"), URL_SITE_.test("https://script.google.com/macros/s/AKfy/exec?x=1")]');
     ok(urls.r.join() === 'true,true,false', 'famille : adresses des comptes Gmail et Google Workspace reconnues');

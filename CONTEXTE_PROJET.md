@@ -8,9 +8,19 @@ Complète `CLAUDE.md` (architecture et conventions détaillées). Ici : l'état,
 
 L’écran de fin utilise le style général du tableau de bord pour rester visible quand les réglages disparaissent. Recette Playwright avec réponse du relais simulée, quiz conservés ou mis à la corbeille. À vérifier sur appareil après déploiement.
 
+## Réglages parent et suivi des profils · 15 déc. 2026
+
+Proposition sur branche dédiée, en attente de validation de Yan. Le choix du profil est placé dans « Suivi de… ». Le bouton du site enfant et le récapitulatif redondant des profils sont retirés. Le compte est regroupé dans « Famille et accès », le partage propose une copie du lien et les adresses restent repliées. Les essais de quiz utilisent un aperçu isolé sans enregistrement.
+
+Construction et recette générale réussies. Les 94 scénarios Playwright ordinateur et mobile sont passés sur le commit `5390c9555fa672e6fb92a269f44e7db537dda757` ([recette GitHub Actions](https://github.com/leian/UNIVERSALQUIZ/actions/runs/49605753800)). Le lien enfant reste partageable et accessible sans compte à quiconque le possède. Aucun changement de contrôle d’accès côté enfant.
+
+## Création guidée · suite de la PR #151
+
+Branche `ux/creation-quiz-parcours-guide` basée sur cd8f67b. [Inventaire, décisions et captures](tests/recettes/parcours-ux.md#création-guidée-et-partage--base-cd8f67b). La méthode se choisit par carte (Gemini, application si partage compatible, site avec téléchargement local des pages). Depuis un site ou une application, le retour repasse par les méthodes. Depuis l’import direct, il revient aux leçons. Trois étapes pour un profil, quatre si plusieurs destinataires. Le premier choix de Gemini sans clé ajoute une étape de configuration. Après vérification et enregistrement, la création démarre avec les photos conservées. Les imports et les autres IA ne passent pas par cette étape. « Suivant » nécessite une photo. « J’ai déjà un quiz à importer » ouvre directement la zone de collage. Le clic sur « Créer le quiz » valide immédiatement le choix de méthode, qui redevient actif en cas d’échec. Dès la publication, toutes les étapes sont cochées en vert. Depuis la création, « Essayer le quiz » ouvre un aperçu sans score ni récompense. Le logo referme l’essai sur le partage, après confirmation si une partie est en cours. À valider par Yan sur appareil réel avec le site et le relais de la même révision. Aucune fusion ni publication de cette refonte.
+
 ## Parcours parent et enfant · 14 déc. 2026
 
-Branche `codex/parcours-soccaquiz` en recette, sans fusion ni publication. [Audit, correspondance des écrans et recette à réaliser](tests/recettes/parcours-ux.md). Découverte avant connexion, profil renseigné après Google, création guidée et partage du lien du profil. Suite Node complète et 86 scénarios Playwright réussis avec des comptes fictifs. Priorité avant validation par Yan : recette OAuth et Drive, partage système et révision sur un second appareil. La fusion sur main peut déclencher le workflow du relais.
+Branche `codex/parcours-soccaquiz` intégrée à main par la PR #151. [Audit, correspondance des écrans et recette à réaliser](tests/recettes/parcours-ux.md). Découverte avant connexion, profil renseigné après Google, création guidée et partage du lien du profil. Suite Node complète et 86 scénarios Playwright réussis avec des comptes fictifs. Priorité avant validation par Yan : recette OAuth et Drive, partage système et révision sur un second appareil. La fusion sur main peut déclencher le workflow du relais.
 
 ## État au 13 déc. 2026
 

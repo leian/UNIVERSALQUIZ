@@ -248,7 +248,9 @@
     if (dansEnveloppe && !annonce) { annonce = true; try { window.parent.postMessage({ uq: 'pret' }, ENVELOPPE); } catch (e) {} }   // l'appli installée retire son écran d'attente
   }
   // affichée dans l'appli installée (leian.github.io/app) : on lui parle par messages, jamais de renvoi
-  var ENVELOPPE = 'https:\/\/leian.github.io', dansEnveloppe = window.parent !== window;
+  var essaiCreation = apercu && window.frameElement && window.frameElement.id === 'apercu-creation'
+    ? window.frameElement.closest('dialog') : null;
+  var ENVELOPPE = 'https:\/\/leian.github.io', dansEnveloppe = window.parent !== window && !essaiCreation;
   function versAncienneAppli() {
     if (dansEnveloppe) { try { window.parent.postMessage({ uq: 'ancien' }, ENVELOPPE); } catch (e) {} return; }
     if (local) { arreter('Ce site n\'a pas encore l\'API (version 2.87 ou plus).', true); return; }
@@ -480,6 +482,8 @@
     },
     aller: function (page) {
       page = String(page || 'index');
+      // Le moteur a déjà demandé confirmation si une question était en cours.
+      if (page === 'index' && essaiCreation) { essaiCreation.close(); return; }
       try { sessionStorage.setItem('uq-chrono-clic', String(Date.now())); } catch (e) {}
       if (page === 'index') { if (location.hash) location.hash = ''; else afficher('index'); }
       else if (location.hash.slice(1) === encodeURIComponent(page)) afficher(page);
