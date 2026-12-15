@@ -4,6 +4,10 @@
 
 Complète `CLAUDE.md` (architecture et conventions détaillées). Ici : l'état, les décisions, ce qui reste à faire. Mettre à jour de façon ciblée, pas d'historique exhaustif.
 
+## Suppression du dernier enfant
+
+L’écran de fin utilise le style général du tableau de bord pour rester visible quand les réglages disparaissent. Recette Playwright avec réponse du relais simulée, quiz conservés ou mis à la corbeille. À vérifier sur appareil après déploiement.
+
 ## Réglages parent et suivi des profils · 15 déc. 2026
 
 Proposition sur branche dédiée, en attente de validation de Yan. Le choix du profil est placé dans « Suivi de… ». Le bouton du site enfant et le récapitulatif redondant des profils sont retirés. Le compte est regroupé dans « Famille et accès », le partage propose une copie du lien et les adresses restent repliées. Les essais de quiz utilisent un aperçu isolé sans enregistrement.
