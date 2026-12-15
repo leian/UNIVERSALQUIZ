@@ -92,6 +92,25 @@ const options = { args: ['--no-sandbox'] };
 if (process.env.CHROME) options.executablePath = process.env.CHROME;
 const browser = await playwright.chromium.launch(options).catch(() => playwright.chromium.launch({ ...options, executablePath: '/usr/bin/google-chrome' }));
 const page = await browser.newPage({ viewport: { width: 400, height: 800 } });
+// Le navigateur parent ouvre un aperçu isolé. Le banc de test récupère aussi
+// l’identifiant renvoyé par le serveur pour vérifier séparément le quiz publié.
+let dernierQuizCree;
+page.on('response', reponse => {
+  if (!reponse.url().endsWith('/rpc')) return;
+  const demande = reponse.request().postDataJSON();
+  if (demande && demande.fn === 'apiAjouterQuiz') dernierQuizCree = reponse.json().then(d => d.r.page);
+});
+async function adresseQuizCree() {
+  const nom = await dernierQuizCree;
+  if (!nom) throw new Error('Identifiant du quiz créé absent');
+  return BASE + '/exec?page=' + encodeURIComponent(nom);
+}
+async function ouvrirQuizCree() {
+  await page.locator('#resultat button.brille').click();
+  await page.frameLocator('#apercu-creation').locator('.start-btn').waitFor();
+  await page.locator('#essai-quiz button').click();
+  await page.goto(await adresseQuizCree());
+}
 const erreursJs = [];
 page.on('pageerror', e => erreursJs.push(page.url() + ' : ' + e.message));
 await page.route(/fonts\.(googleapis|gstatic)\.com|drive\.google\.com/, r => r.fulfill({ status: 200, body: '' }));
@@ -784,7 +803,7 @@ try {
   });
   ok(JSON.stringify(prog) === JSON.stringify({ debut: [4, '0', true, true, true, true], milieu: [3, 'Envoi', true], fin: ['Go', true, true], colle: '2,3' }),
     'carte « Création en cours » : 4 étapes avec la mascotte qui réfléchit, bouton occupé, étapes réelles, arrêt propre (bouton rendu, barre figée), 2 dernières étapes pour un quiz collé — ' + JSON.stringify(prog));
-  await page.locator('#resultat a.btn').click();
+  await ouvrirQuizCree();
   await page.waitForURL(/page=quiz_les-fractions_/);
   ok(!!(await jouer()), 'le quiz créé se joue jusqu\'au résultat');
   // format en lignes (celui que demandent les consignes) : texte autour, bloc de code, catégories, champs nommés
@@ -804,7 +823,7 @@ try {
   await page.locator('#creer').click();
   await page.locator('#resultat .ok').waitFor({ timeout: 5000 });
   ok(/6 questions/.test(await page.locator('#resultat').innerText()) && /ignorée/.test(await page.locator('#resultat').innerText()), 'format en lignes : quiz créé (6 questions, 1 ignorée)');
-  await page.locator('#resultat a.btn').click();
+  await ouvrirQuizCree();
   await page.waitForURL(/page=quiz_le-verbe-be_/);
   const html = await page.content();
   ok(/"cat":"Formes contractées"/.test(html) && /"a":"He's"/.test(html) && /"dire":"Are you happy\?"/.test(html)
@@ -829,7 +848,7 @@ try {
   await page.locator('#creer').click();
   await page.locator('#resultat .ok').waitFor({ timeout: 5000 });
   const ctrl = await page.locator('#resultat').innerText();
-  await page.locator('#resultat a.btn').click();
+  await ouvrirQuizCree();
   await page.waitForURL(/page=quiz_le-futur_/);
   const htmlCtrl = await page.content();
   ok(/6 questions/.test(ctrl) && !/Son nom contient/.test(htmlCtrl) && /ambigu/.test(ctrl) && /double/.test(ctrl) && !/"cat":"Notions/.test(htmlCtrl) && !/Sujet/.test(htmlCtrl)
@@ -844,7 +863,7 @@ try {
   await page.locator('#resultat .ok').waitFor({ timeout: 5000 });
   ok(/3 questions/.test(await page.locator('#resultat').innerText()), 'bouton « Coller et créer » : quiz créé en un geste');
   await page.waitForTimeout(700);
-  const jouerBrille = await page.evaluate(() => { const b = document.querySelector('#resultat a.brille'), r = b && b.getBoundingClientRect(); return !!b && r.top >= 0 && r.bottom <= innerHeight && getComputedStyle(b).animationName === 'brille'; });
+  const jouerBrille = await page.evaluate(() => { const b = document.querySelector('#resultat button.brille'), r = b && b.getBoundingClientRect(); return !!b && r.top >= 0 && r.bottom <= innerHeight && getComputedStyle(b).animationName === 'brille'; });
   ok(jouerBrille, 'quiz créé : l\'écran descend jusqu\'au bouton « Jouer au quiz », qui brille');
 
   // lignes D (faits) et R (exercices fabriqués) : le site écrit lui-même les questions
@@ -857,7 +876,7 @@ try {
   await page.locator('#creer').click();
   await page.locator('#resultat .ok').waitFor({ timeout: 5000 });
   const nbDR = (await page.locator('#resultat').innerText()).match(/(\d+) questions/);
-  const htmlDR = await (await fetch(BASE + '/exec?page=' + (await page.locator('#resultat a.btn').getAttribute('href')).match(/page=([^&#]+)/)[1])).text();
+  const htmlDR = await (await fetch(await adresseQuizCree())).text();
   const iDR = htmlDR.lastIndexOf('MoteurQuiz.lancer('), cfgDR = JSON.parse(htmlDR.slice(iDR + 18, htmlDR.indexOf(');\n', iDR)));
   const qDR = cfgDR.questions, fait1 = qDR.filter(q => q.g === 'f1');
   ok(nbDR && +nbDR[1] === 4 * 3 + 1 + 5 + 3 + 2 && fait1.length === 3 && fait1.some(q => q.q === 'Que désigne « la trouchia » ?' && q.opts.length === 3 && q.a === 'une omelette aux blettes')
@@ -1217,7 +1236,7 @@ try {
   ok(/4 questions/.test(await page.locator('#g-resultat').innerText()) && gen.length === 4 && /flash-lite/.test(gen[1].u)
      && (gen[1].corps.match(/"inline_data"/g) || []).length === 2 && /"system_instruction".*Q\|question\|BONNE réponse/.test(gen[1].corps),
     'Gemini : 2 photos + consignes (instruction système) envoyées, repli sur le 2e modèle, quiz créé sans copier-coller');
-  const htmlBE = await (await fetch(BASE + '/exec?page=' + (await page.locator('#g-resultat a.btn').getAttribute('href')).match(/page=([^&#]+)/)[1])).text();
+  const htmlBE = await (await fetch(await adresseQuizCree())).text();
   ok(/flash-lite/.test(gen[2].u) && /parmi les lettres/.test(gen[2].corps) && /\[4\] He is = \?/.test(gen[2].corps) && !/"inline_data"/.test(gen[2].corps) && !gen[2].corps.includes('Avec I') && !/\[3\]/.test(gen[2].corps),
     'Gemini : contre-vérification à l\'aveugle (QCM et V/F, sans photos, sans explication ni saisie)');
   ok(/flash-lite/.test(gen[3].u) && gen[3].corps.includes('Lignes à revoir') && /\[5\] Q\|Quel verbe est mentionn/.test(gen[3].corps) && /\[4\] Q\|He is[^\n]*\\n +défaut repéré : une autre IA trouve deux bonnes/.test(gen[3].corps) && !/\[3\] S/.test(gen[3].corps)
@@ -1240,7 +1259,7 @@ try {
   }));
   await page.locator('#creer').click();
   await page.locator('#resultat .ok').waitFor({ timeout: 5000 });
-  await page.locator('#resultat a.btn').click();
+  await ouvrirQuizCree();
   await page.waitForURL(/page=quiz_listen-and-notes_/);
   await page.evaluate(() => {
     window.__dit = []; window.__notes = 0;
@@ -1283,7 +1302,7 @@ try {
   await page.locator('#creer').click();
   await page.locator('#resultat .ok').waitFor({ timeout: 5000 });
   ok(/8 questions/.test(await page.locator('#resultat').innerText()), 'format en lignes : les 8 nouveaux types sont reconnus');
-  await page.locator('#resultat a.btn').click();
+  await ouvrirQuizCree();
   await page.waitForURL(/page=quiz_huit-types_/);
   await page.locator('.start-btn').click();
   const exact = t => new RegExp('^\\s*(?:\\d+)?' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s*$');
