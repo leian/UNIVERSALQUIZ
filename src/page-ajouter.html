@@ -74,10 +74,10 @@ button.lien{background:none;border:none;padding:0;font:inherit;color:var(--accen
 @media (prefers-reduced-motion:reduce){.bloc-copier{animation:none;box-shadow:0 0 0 2px var(--accent)}}
 /* bouton « Jouer au quiz » qui brille après la création */
 @keyframes brille{0%,100%{box-shadow:0 0 0 0 rgba(212,160,23,.0),0 2px 6px rgba(0,0,0,.15)}50%{box-shadow:0 0 0 6px rgba(212,160,23,.45),0 0 22px 6px rgba(212,160,23,.55)}}
-a.btn.brille{animation:brille 1.6s ease-in-out infinite;position:relative;overflow:hidden}
-a.btn.brille::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);animation:reflet 2.4s ease-in-out infinite;pointer-events:none}
+.btn.brille{animation:brille 1.6s ease-in-out infinite;position:relative;overflow:hidden}
+.btn.brille::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);animation:reflet 2.4s ease-in-out infinite;pointer-events:none}
 @keyframes reflet{0%{left:-60%}60%,100%{left:130%}}
-@media (prefers-reduced-motion:reduce){a.btn.brille,a.btn.brille::after{animation:none}a.btn.brille{box-shadow:0 0 0 4px rgba(212,160,23,.6)}}
+@media (prefers-reduced-motion:reduce){.btn.brille,.btn.brille::after{animation:none}.btn.brille{box-shadow:0 0 0 4px rgba(212,160,23,.6)}}
 .barre-retour{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:2px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.12);padding:12px 16px calc(12px + env(safe-area-inset-bottom));text-align:center}
 .barre-retour .btn{font-size:1.1rem;padding:14px 22px}
 .barre-retour p{margin:6px 0 0}
