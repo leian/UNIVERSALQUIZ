@@ -119,12 +119,20 @@ summary{padding:10px 0}
 #progression span{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:2px solid var(--line);font-weight:700}
 #progression [aria-current]{background:var(--accent);border-color:var(--accent);color:white}
 #progression .fait{color:var(--ok);border-color:currentColor}
-#changer-profil label,.methode{display:flex;width:100%;align-items:center;gap:12px;padding:12px;margin:10px 0;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
-#changer-profil label:has(:checked),.methode[aria-pressed=true]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 5%,var(--card))}
+#changer-profil label{display:flex;width:100%;align-items:center;gap:12px;padding:12px;margin:10px 0;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+#changer-profil label:has(:checked){border-color:var(--accent);background:color-mix(in srgb,var(--accent) 5%,var(--card))}
 #changer-profil input{margin-left:auto;accent-color:var(--accent);width:20px;height:20px;flex:none}
-.methode{display:block}
-.methode small,.methode strong{display:block}
-.methode small{color:var(--accent);font-weight:700}
+#choix-methodes.generation > :not(#gemini){display:none}
+#choix-methodes h2{font-size:1.15rem;margin:14px 0 4px}
+.methode{padding:14px 16px;margin:12px 0;border-radius:16px;border:2px solid var(--line);background:var(--card)}
+.methode h3{margin:0;font-size:1.05rem}
+.methode p{margin:5px 0;font-size:.94rem;color:var(--soft)}
+#gemini{border-color:var(--ok)}
+#gemini small{display:inline-block;background:color-mix(in srgb,var(--ok) 10%,var(--card));border-radius:24px;padding:3px 10px;color:var(--ok);font-weight:700;margin-bottom:7px}
+#parametres{margin:16px 0}
+#parametres summary,#retour-methodes,#telecharger summary{min-height:44px;padding:10px 0}
+#fichiers-lecon a{display:block;padding:10px 0;color:var(--accent)}
+#autre-ia h2{margin-top:8px}
 .suite,.choix,.ok .principal,#g-creer{width:100%;justify-content:center;margin-top:8px}
 .vignettes figure{margin:0;text-align:center;border:1px solid var(--line);border-radius:12px;padding:4px}
 .vignettes img{display:block;margin:auto}
@@ -191,54 +199,47 @@ body:has(#essai-quiz[open]){overflow:hidden}
     <button id="profils" class="btn leger" hidden>← Destinataire</button>
   </section>
   <div id="methodes" hidden>
-  <nav class="etape" aria-label="Méthode de création">
-    <h2>Comment créer ton quiz ?</h2>
-    <button class="methode" data-vers="gemini"><small>Méthode recommandée</small><strong>✨ Création automatique</strong>SoccaQuiz génère ton quiz à partir des leçons.</button>
-    <button class="methode" data-vers="autre-ia"><strong>Utiliser ton IA</strong>Crée ton quiz avec ton assistant IA habituel.</button>
-    <details id="parametres"><summary>Paramètres du quiz</summary>
-    <div class="ligne">
-      <span id="classe-saisie"><label for="classe">Classe</label>
-      <input type="text" id="classe" placeholder="ex. CM1" size="10"></span>
-      <span id="classe-info" hidden></span>
-      <label for="nb">Questions</label>
-      <select id="nb"><option selected>20</option><option>30</option><option>40</option></select>
-    </div>
-    <div id="pour-qui" class="pour-qui" hidden></div>
-    <p class="petit">20 questions suffisent pour une partie. 30 ou 40 font varier les questions d'une partie à l'autre, mais l'IA met plus longtemps.</p>
-    </details>
-    <button class="btn leger" id="precedent">← Leçons</button>
+  <nav id="choix-methodes" aria-label="Méthode de création">
+    <h2>Comment veux-tu créer ton quiz ?</h2>
+    <div class="petit" id="total-photos"></div>
+    <section class="methode" id="gemini">
+      <small>Recommandé</small>
+      <h3>✨ Création automatique</h3>
+      <p>Gemini crée ton quiz à partir des photos. Rien à copier ni à coller.</p>
+      <p id="sans-photo">Ajoute d’abord une photo à l’étape des leçons.</p>
+      <button id="g-configurer" class="btn suite" type="button" hidden>Configurer Gemini</button>
+      <div id="g-avec-cle" class="cache">
+        <button class="btn" id="g-creer" type="button" disabled>Créer mon quiz</button>
+      </div>
+      <div id="g-resultat" aria-live="polite"></div>
+    </section>
+    <section class="methode" id="partage" hidden>
+      <h3>📱 Utiliser mon application IA</h3>
+      <p>Partage les photos et les consignes avec une application installée qui accepte les images.</p>
+      <button class="btn leger suite" id="partager" type="button">Choisir mon application</button>
+    </section>
+    <section class="methode" id="site-ia">
+      <h3>🌐 Utiliser un site internet</h3>
+      <p>Les consignes sont préparées. Tu devras joindre les photos sur le site choisi.</p>
+      <button class="btn leger suite" id="choisir-site" type="button">Choisir un site</button>
+    </section>
   </nav>
-  <section class="etape" id="gemini" hidden>
-    <h2>Avec Gemini</h2>
-    <p id="sans-photo" class="petit">Ajoute une photo à l’étape précédente pour créer ton quiz avec Gemini.</p>
-    <button id="g-configurer" class="btn suite" type="button" hidden>🔑 Configurer Gemini</button>
-    <div id="g-avec-cle" class="cache">
-      <button class="btn" id="g-creer" type="button" disabled>✨ Créer le quiz</button>
-      <p class="petit"><a href="#" id="g-changer">Changer de clé Gemini</a></p>
-    </div>
-    <div id="g-resultat" aria-live="polite"></div>
-  </section>
-
   <section class="etape" id="autre-ia" hidden>
-    <h2>Avec ton assistant</h2>
+    <button class="lien" id="retour-methodes" type="button">← Changer de méthode</button>
+    <h2 id="titre-ia"></h2>
+    <p id="partage-info" role="status"></p>
     <ol class="ia-pas">
-      <li id="partage" hidden><b>Choisis ton assistant IA</b>
-        <div>
-          <button class="btn" id="partager" type="button" disabled>📤 Envoyer à une IA</button>
-          <p class="petit" id="partage-info" aria-live="polite"></p>
-        </div>
-        <button class="btn leger btn-secondaire" id="partage-autre" type="button" aria-expanded="false" aria-controls="partage-sites">Ouvrir le site d’une IA</button>
-        <div id="partage-sites" hidden>
-          <p>Joins les photos sur le site de l’IA choisie.</p>
-        </div></li>
-      <li id="ouvrir-ia"><b>Ouvre une IA</b>, joins les photos (📎 ou +) et envoie : la demande est déjà écrite.
+      <li id="ouvrir-ia">
+        <b>Enregistre les photos si nécessaire.</b>
+        <div id="fichiers-lecon"></div>
+        <p class="petit">Ouvre le site, joins tes photos avec 📎 ou +, puis envoie les consignes.</p>
         <div class="ias">
           <a class="btn leger ia" data-ia="https://claude.ai/new?q=" href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a>
           <a class="btn leger ia" data-ia="https://chatgpt.com/?q=" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>
           <a class="btn leger ia" data-ia="https://chat.mistral.ai/chat?q=" href="https://chat.mistral.ai/chat" target="_blank" rel="noopener">Mistral</a>
           <a class="btn leger ia" data-ia="https://grok.com/?q=" href="https://grok.com/" target="_blank" rel="noopener">Grok</a>
         </div>
-        <p class="petit" id="copie-ok"></p></li>
+      </li>
       <li><b>Copie sa réponse.</b><details><summary>Où trouver le bouton Copier ?</summary> L'IA répond par un bloc de texte : pas besoin de le lire, clique sur l'icône <span class="ico-copie" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span> en haut à droite du bloc.
         <div class="bloc-ia" aria-hidden="true"><div class="bloc-tete"><span>texte</span><span class="bloc-copier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg> Copier</span></div><pre>T|Les volcans|Volcans et éruptions|sciences|🌋|🔥
 ## Les volcans|🌋
@@ -249,6 +250,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
       <li><b>Reviens ici</b> et clique sur :<br>
         <button class="btn grand" id="coller-creer" type="button">📥 Coller et créer le quiz</button></li>
     </ol>
+    <p class="petit" id="copie-ok" role="status"></p>
     <div id="resultat" aria-live="polite"></div>
     <details id="secours">
       <summary>Importer un quiz</summary>
@@ -258,6 +260,21 @@ V|La lave est de la roche fondue.|V|…</pre></div>
       <p class="petit">L'IA te demande les consignes ? <button class="lien" id="copier" type="button">Copier les consignes</button>, puis colle-les dans l'IA.</p>
     </details>
   </section>
+  <div id="options-quiz">
+    <details id="parametres"><summary>⚙️ Paramètres du quiz</summary>
+    <p><a href="#" id="g-changer" hidden>Changer de clé Gemini</a></p>
+    <div class="ligne">
+      <span id="classe-saisie"><label for="classe">Classe</label>
+      <input type="text" id="classe" placeholder="ex. CM1" size="10"></span>
+      <span id="classe-info" hidden></span>
+      <label for="nb">Questions</label>
+      <select id="nb"><option selected>20</option><option>30</option><option>40</option></select>
+    </div>
+    <div id="pour-qui" class="pour-qui" hidden></div>
+    <p class="petit">20 questions suffisent pour une partie. 30 ou 40 font varier les questions d'une partie à l'autre, mais l'IA met plus longtemps.</p>
+    </details>
+    <button class="btn leger" id="precedent">← Retour aux leçons</button>
+  </div>
   <div class="barre-retour" id="barre-retour" hidden>
     <p class="ia-travaille" role="status"><span class="cr-points" aria-hidden="true"><i></i><i></i><i></i></span> <b id="ia-nom">L'IA</b> prépare ton quiz… Attends « ✅ Quiz prêt ! » sous son bloc, copie-le, puis touche :</p>
     <button class="btn" id="coller-retour" type="button">📥 Coller et créer le quiz</button>
@@ -313,7 +330,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
   const prenom = profil && profil.prenom || '';
   const reprise = sq && window.frameElement && window.frameElement.brouillonQuiz;
   if (reprise) delete window.frameElement.brouillonQuiz;
-  let methode = reprise && reprise.methode || (['ia','autre-ia'].includes(U.cible) ? 'autre-ia' : 'gemini');
+  let methode = reprise?.methode || (['ia','autre-ia'].includes(U.cible) ? 'site' : 'choix');
   let etape, publie = false;
   function portrait(cible, x) {
     const photo = document.createElement('img');
@@ -369,23 +386,53 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     $('retour').hidden = id === 'fin';
     window.scrollTo(0, 0);
   }
+  let tentativePartage = 0;
   function choisirMethode(nom) {
+    tentativePartage++;
     if (creation) return;
     methode = nom;
     partiIA = false; barre(false);
-    document.querySelectorAll('[data-vers]').forEach(b => {
-      $(b.dataset.vers).hidden = b.dataset.vers !== nom;
-      b.setAttribute('aria-pressed', String(b.dataset.vers === nom));
-    });
+    const choix = nom === 'choix', site = nom === 'site', importe = nom === 'import';
+    $('choix-methodes').hidden = !choix;
+    $('autre-ia').hidden = choix;
+    $('retour-methodes').hidden = !photos.length;
+    $('precedent').textContent = retourAuChoix() ? '← Retour au choix de la méthode' : '← Retour aux leçons';
+    $('copie-ok').textContent = '';
+    $('titre-ia').textContent = importe ? 'Importer mon quiz' : site ? 'Choisir un site' : 'Mon application IA';
+    $('partage-info').textContent = '';
+    $('ouvrir-ia').hidden = !site;
+    $('autre-ia').querySelector('.ia-pas').hidden = importe;
+    $('total-photos').textContent = photos.length + (photos.length === 1 ? ' photo ajoutée' : ' photos ajoutées');
     $('sans-photo').hidden = !!photos.length;
+    $('partage').hidden = !photos.length || !peutPartager;
+    $('g-changer').hidden = !cle || !photos.length || !choix;
     etatGemini();
-    $('partager').hidden = !photos.length;
-    $('partager').disabled = !photos.length;
+    $('fichiers-lecon').replaceChildren();
+    if (site && photos.length) {
+      const fichiers = $('fichiers-lecon');
+      let conteneur = fichiers;
+      if (photos.length > 1) {
+        conteneur = document.createElement('details');
+        conteneur.id = 'telecharger';
+        conteneur.innerHTML = '<summary>💾 Enregistrer mes photos</summary>';
+        fichiers.append(conteneur);
+      }
+      photos.forEach((photo, i) => {
+        const lien = document.createElement('a');
+        lien.href = photo;
+        lien.download = 'lecon-' + (i + 1) + '.jpg';
+        lien.textContent = photos.length === 1 ? '💾 Enregistrer ma photo' : 'Enregistrer la page ' + (i + 1);
+        conteneur.append(lien);
+      });
+    }
   }
-  document.querySelectorAll('[data-vers]').forEach(b => b.onclick = () => {
-    choisirMethode(b.dataset.vers);
-    if (methode === 'gemini' && !cle && photos.length) configurerGemini();
-  });
+  function changerMethode(nom) {
+    if (creation) return;
+    methode = nom;
+    afficher('methodes');
+  }
+  $('choisir-site').onclick = () => changerMethode('site');
+  $('retour-methodes').onclick = () => changerMethode('choix');
   $('confirmer').onclick = () => {
     if (choix.ici) return afficher('lecon');
     if (!sq || !sq.choisirDestinataire || !choix.id) {
@@ -400,15 +447,21 @@ V|La lave est de la roche fondue.|V|…</pre></div>
       $('confirmer').disabled = false;
     });
   };
-  $('suivant').onclick = () => { if (photos.length) afficher('methodes'); };
+  $('suivant').onclick = () => { if (photos.length) changerMethode(methode === 'import' && $('reponse').value ? 'import' : 'choix'); };
   $('importer-quiz').onclick = () => {
-    methode = 'autre-ia';
+    methode = 'import';
     afficher('methodes');
     $('secours').open = true;
     $('reponse').focus();
     $('secours').scrollIntoView({block:'center'});
   };
-  $('precedent').onclick = () => afficher('lecon');
+  function retourAuChoix() {
+    return methode === 'site' || methode === 'application';
+  }
+  $('precedent').onclick = () => {
+    if (retourAuChoix()) changerMethode('choix');
+    else afficher('lecon');
+  };
   $('profils').onclick = () => afficher('guide');
   const RESEAU = 'Pas de connexion Internet ? Vérifie le réseau, puis réessaie.';
   // message d'échec de google.script.run (souvent en anglais) : une phrase simple, le détail entre parenthèses
@@ -1211,7 +1264,8 @@ V|La lave est de la roche fondue.|V|…</pre></div>
   function verrouiller(actif) {
     creation = actif;
     if (etape === 'methodes') afficherProgression(etape, actif);
-    $('methodes').querySelectorAll('nav, #secours, .ia-pas, #g-avec-cle, #g-configurer').forEach(el => el.inert = actif);
+    $('choix-methodes').classList.toggle('generation', actif && methode === 'choix');
+    $('methodes').querySelectorAll('.methode > button, #options-quiz, #retour-methodes, #secours, .ia-pas, #g-avec-cle').forEach(el => el.inert = actif);
     if (actif) { partiIA = false; barre(false); }
   }
   async function importer(texte, res, bouton) {
@@ -1229,8 +1283,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
   let cle = U.gemini || '', photos = [];
   function etatGemini() {
     $('g-configurer').hidden = !!cle || !photos.length;
-    $('g-changer').hidden = !photos.length;
-    $('g-avec-cle').classList.toggle('cache', !cle);
+    $('g-avec-cle').classList.toggle('cache', !cle || !photos.length);
   }
   etatGemini();
 
@@ -1247,8 +1300,8 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     afficher('methodes');
   }
   $('g-configurer').onclick = configurerGemini;
-  $('g-retour').onclick = () => quitterConfiguration('gemini');
-  $('g-autre').onclick = () => quitterConfiguration('autre-ia');
+  $('g-retour').onclick = () => quitterConfiguration('choix');
+  $('g-autre').onclick = () => quitterConfiguration('choix');
   $('g-enregistrer').addEventListener('click', async () => {
     const c = $('g-cle').value.trim(), res = $('g-etat');
     if ($('g-enregistrer').disabled || etape !== 'g-sans-cle') return;
@@ -1275,7 +1328,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     } finally { $('g-guide').querySelectorAll('button,input').forEach(el => el.disabled = false); }
     cle = c;
     $('g-cle').value = '';
-    methode = 'gemini';
+    methode = 'choix';
     afficher('methodes');
     $('g-creer').click();
   });
@@ -1298,25 +1351,19 @@ V|La lave est de la roche fondue.|V|…</pre></div>
      Sans partage de fichiers (ordinateur, navigateur intégré à une appli) : les liens vers les sites des IA, comme avant. */
 
   const peutPartager = (() => { try { return !!(navigator.share && navigator.canShare && navigator.canShare({ files: [new File(['x'], 'p.jpg', { type: 'image/jpeg' })] })); } catch (e) { return false; } })();
-  if (peutPartager) {
-    $('partage').hidden = false;
-    // les liens vers les sites des IA restent, repliés sous le partage
-    const li = $('ouvrir-ia'); li.hidden = true;
-    $('partage-sites').append(li.querySelector('.ias'), $('copie-ok'));
-    $('partage-autre').addEventListener('click', () => afficherSitesIA($('partage-sites').hidden));
-  }
-  function afficherSitesIA(ouvert) {
-    $('partage-sites').hidden = !ouvert;
-    $('partage-autre').setAttribute('aria-expanded', String(ouvert));
-  }
   $('partager').addEventListener('click', async () => {
     const info = $('partage-info'), texte = messageCourt();
     if (!photos.length) return;
+    changerMethode('application');
+    const tentative = tentativePartage;
+    $('ia-nom').textContent = 'Ton application';
+    info.textContent = 'Préparation des photos…';
     const fichiersPartage = photos.map((photo, i) => {
       const octets = Uint8Array.from(atob(photo.split(',')[1]), c => c.charCodeAt(0));
       return new File([octets], 'lecon-' + (i + 1) + '.jpg', { type:'image/jpeg' });
     });
     let image = null; try { image = await imageDemande(messageImage()); } catch (e) {}
+    if (tentative !== tentativePartage || etape !== 'methodes' || creation) return;
     // la demande ne part que sur l'image (même envoi pour toutes les IA) ; texte seulement si l'image n'a pas pu être faite
     const data = image ? { files: [image].concat(fichiersPartage) } : { files: fichiersPartage, text: texte };
     copier(texte);                             // au cas où l'appli de l'IA ne garde que les photos
@@ -1324,12 +1371,14 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     try {
       if (navigator.canShare && !navigator.canShare(data)) throw Object.assign(new Error('refus'), { name: 'NotAllowedError' });
       await navigator.share(data);
-      info.textContent = '✅ Photos envoyées. La case du message est vide : envoie quand même, la demande est écrite sur la 1re image (si l\'IA ne fait rien : appui long, « Coller »). Quand l\'IA a répondu, copie sa réponse et reviens ici.';
+      if (tentative !== tentativePartage || etape !== 'methodes' || creation) return;
+      info.textContent = image ? 'Photos envoyées. Les consignes sont sur la première image. Confirme l’envoi dans ton application.' : 'Photos envoyées. Si les consignes manquent, colle-les dans ton application.';
     } catch (e) {
-      if (e && e.name === 'AbortError') { partiIA = false; info.textContent = ''; return; }
+      if (tentative !== tentativePartage || etape !== 'methodes' || creation) return;
       partiIA = false;
-      info.textContent = 'Ce navigateur n\'a pas pu envoyer les photos. Ouvre plutôt le site d\'une IA ci-dessous et joins-y les photos.';
-      afficherSitesIA(true);
+      if (e?.name === 'AbortError') { changerMethode('choix'); return; }
+      changerMethode('site');
+      info.textContent = 'Le partage avec l’application a échoué. Tu peux joindre tes photos sur un site.';
     }
   });
 
@@ -1472,7 +1521,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
 
   const BUDGET_GEMINI = 90000;
   const DELAI_MODELE_GEMINI = 45000;
-  const TROP_LONG = 'Gemini met trop de temps à répondre. Réessaie ou choisis « Utiliser ton IA ».';
+  const TROP_LONG = 'Gemini met trop de temps à répondre. Réessaie ou choisis une autre méthode.';
   async function appelJson(url, opts, delai) {
     const ctrl = new AbortController();
     const minuteur = setTimeout(() => ctrl.abort(), delai);
@@ -1492,11 +1541,11 @@ V|La lave est de la roche fondue.|V|…</pre></div>
   function messageErreur(r) {
     const d = r.d || {}, m = (d.error && ((d.error.status || '') + ' ' + (d.error.message || ''))) || '';
     if (r.status === 401 || /API_KEY_INVALID|API key not valid|API_KEY|UNAUTHENTICATED/i.test(m)) return 'Google refuse cette clé Gemini. Vérifie que tu l\'as copiée en entier, ou crée-en une nouvelle dans Google AI Studio.';
-    if (r.status === 429) return 'Le quota gratuit de Gemini est atteint pour le moment. Réessaie dans une minute (ou demain), ou choisis « Utiliser ton IA ».';
+    if (r.status === 429) return 'Le quota gratuit de Gemini est atteint pour le moment. Réessaie dans une minute (ou demain), ou choisis une autre méthode.';
     if (/location is not supported/i.test(m)) return 'Gemini n\'est pas disponible depuis ce pays.';
     if (r.status === 403 || /PERMISSION_DENIED|SERVICE_DISABLED/i.test(m)) return 'Cette clé est limitée ou l\'API Gemini n\'est pas activée : crée une nouvelle clé dans Google AI Studio.';
-    if (r.status >= 500) return 'Gemini est surchargé en ce moment. Réessaie dans un instant, ou choisis « Utiliser ton IA ».';
-    return 'Gemini a répondu une erreur (code ' + r.status + '). Réessaie dans un instant, ou choisis « Utiliser ton IA ».';
+    if (r.status >= 500) return 'Gemini est surchargé en ce moment. Réessaie dans un instant, ou choisis une autre méthode.';
+    return 'Gemini a répondu une erreur (code ' + r.status + '). Réessaie dans un instant, ou choisis une autre méthode.';
   }
   // un appel à Gemini : consignes en instruction système, demande + photos (copie figée du lot) dans le message
   async function appelGemini(lot, modeles, systeme, texte, echeance = Date.now() + BUDGET_GEMINI) {
