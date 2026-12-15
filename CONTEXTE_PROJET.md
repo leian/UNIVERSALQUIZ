@@ -8,7 +8,7 @@ Complète `CLAUDE.md` (architecture et conventions détaillées). Ici : l'état,
 
 Proposition sur branche dédiée, en attente de validation de Yan. Le choix du profil est placé dans « Suivi de… ». Le bouton du site enfant et le récapitulatif redondant des profils sont retirés. Le compte est regroupé dans « Famille et accès », le partage propose une copie du lien et les adresses restent repliées. Les essais de quiz utilisent un aperçu isolé sans enregistrement.
 
-Construction et tests Node ciblés réussis. Les scénarios Playwright ont été adaptés, leur exécution reste à vérifier avec Chromium. Le lien enfant reste partageable et accessible sans compte à quiconque le possède. Aucun changement de contrôle d’accès côté enfant.
+Construction et recette générale réussies. Les 94 scénarios Playwright ordinateur et mobile sont passés sur le commit `5390c9555fa672e6fb92a269f44e7db537dda757` ([recette GitHub Actions](https://github.com/leian/UNIVERSALQUIZ/actions/runs/49605753800)). Le lien enfant reste partageable et accessible sans compte à quiconque le possède. Aucun changement de contrôle d’accès côté enfant.
 
 ## Création guidée · suite de la PR #151
 
