@@ -58,8 +58,7 @@ async function creerQuiz(page, famille) {
   await expect(cadre(page).locator('#resultat .ok')).toContainText('5 questions');
 }
 
-async function jouerFormes(page, faireUneErreur = false, capture = async () => {}) {
-  const quiz = cadre(page);
+async function jouerFormes(page, faireUneErreur = false, capture = async () => {}, quiz = cadre(page)) {
   await quiz.getByRole('button', { name: /Commencer le quiz/ }).click();
   const vues = new Set();
   let questionRatee;
@@ -312,10 +311,13 @@ test('SQ-RES-002 / A-001 · aperçu parent sans résultat ni badge, partie enfan
       envois.push(request.url());
     }
   });
-  await bilan.getByRole('link', { name: 'Tester' }).click();
-  await expect(page).toHaveURL(/apercu=1/);
-  await jouerFormes(page);
-  await expect(cadre(page).locator('.bp-nouveau')).toHaveCount(0);
+  const adresseParent = page.url();
+  await bilan.getByRole('button', { name: 'Tester' }).click();
+  const apercu = parent.frameLocator('dialog iframe');
+  await jouerFormes(page, false, undefined, apercu);
+  await expect(page).toHaveURL(adresseParent);
+  await expect(apercu.locator('.bp-nouveau')).toHaveCount(0);
+  await parent.getByRole('button', { name: 'Fermer l’aperçu' }).click();
   expect(envois).toHaveLength(0);
   expect(await famille.parties()).toBe(0);
 
@@ -374,6 +376,22 @@ test('SQ-JEU-001 / SQ-PED-001 · progression sur deux parties et révision de la
   await expect(session.locator('.det')).toHaveCount(0);
 });
 
+test('Réglages parent · suivi, compte et partage sans accès direct au site enfant', async ({ page, famille }) => {
+  await page.goto(famille.invitation);
+  await fermerConseilInstallation(page);
+  const parent = cadre(page);
+  await expect(parent.locator('.titre-page select')).toBeVisible();
+  await expect(parent.locator('.titre-page select option:checked')).toHaveText('Camille');
+  await expect(parent.locator('#lien-enfant')).toHaveCount(0);
+  await parent.getByRole('tab', { name: /Réglages/ }).click();
+  await expect(parent.locator('#box-compte-parent')).toBeVisible();
+  await expect(parent.locator('#copier-lien')).toBeVisible();
+  await expect(parent.getByLabel('Classe ou niveau')).toBeVisible();
+  await parent.locator('#p-reglages .sommaire a[href="#g-soccaquiz"]').click();
+  await parent.locator('#p-reglages details.avance summary').click();
+  await expect(parent.locator('#adresses a').filter({ hasText: /Site de Camille/ })).toHaveCount(0);
+});
+
 test('SQ-PRO-002 · la classe choisie persiste dans les réglages', async ({ page, famille }) => {
   await page.goto(famille.invitation);
   await fermerConseilInstallation(page);
@@ -392,7 +410,7 @@ test('SQ-PRO-001 · créer, basculer et renommer sans mélanger les quiz', async
   await creerQuiz(page, famille);
   await page.goto(famille.parent);
   const parent = cadre(page);
-  const nomAffiche = parent.locator('#famille summary');
+  const nomAffiche = parent.locator('#choix-suivi select option:checked');
   const reglages = parent.getByRole('tab', { name: /Réglages/ });
   await reglages.click();
   await parent.getByPlaceholder('Prénom', { exact: true }).fill('Robin');
@@ -400,20 +418,19 @@ test('SQ-PRO-001 · créer, basculer et renommer sans mélanger les quiz', async
   await expect(parent.getByRole('button', { name: 'Ajouter un profil adulte' })).toBeVisible();
   await parent.locator('#nouvel-classe').selectOption('CE2');
   await parent.getByRole('button', { name: 'Ajouter un enfant' }).click();
-  await parent.getByRole('link', { name: /Ouvrir l'espace parent de Robin/ }).click();
-  await expect(nomAffiche).toContainText('Robin CE2');
+  await parent.locator('#choix-suivi select').selectOption({ label: 'Robin' });
+  await expect(nomAffiche).toHaveText('Robin');
   await parent.getByRole('tab', { name: /^Quiz/ }).click();
   await expect(parent.locator('#liste-quiz')).not.toContainText(titre);
 
   await reglages.click();
   await parent.getByLabel('Nouveau prénom :').fill('Nino');
   await parent.locator('#renommer-go').click();
-  await expect(nomAffiche).toContainText('Nino CE2');
+  await expect(nomAffiche).toHaveText('Nino');
   await page.reload();
-  await expect(nomAffiche).toContainText('Nino CE2');
+  await expect(nomAffiche).toHaveText('Nino');
 
-  await nomAffiche.click();
-  await parent.locator('#famille').getByRole('link', { name: /Camille/ }).click();
+  await parent.locator('#choix-suivi select').selectOption({ label: 'Camille' });
   await expect(nomAffiche).toContainText('Camille');
   await parent.getByRole('tab', { name: /^Quiz/ }).click();
   await expect(parent.locator('#liste-quiz')).toContainText(titre);
@@ -794,7 +811,7 @@ test('Schéma de la bibliothèque : zone à toucher, légendes et rejet d’une 
   await expect(quiz.locator('.result-score')).toHaveText('2/3');
 });
 
-test('Partager un quiz puis supprimer uniquement la copie en gardant son résultat', async ({ page, famille }) => {
+test('Partager un quiz puis supprimer uniquement la copie en gardant son résultat', async ({ context, page, famille }) => {
   await creerQuiz(page, famille);
   await page.goto(famille.parent);
   const parent = cadre(page);
@@ -802,7 +819,7 @@ test('Partager un quiz puis supprimer uniquement la copie en gardant son résult
   await parent.getByPlaceholder('Prénom', { exact: true }).fill('Robin');
   await parent.locator('#nouvel-classe').selectOption('CE2');
   await parent.getByRole('button', { name: 'Ajouter un enfant' }).click();
-  await expect(parent.getByRole('link', { name: /Ouvrir l'espace parent de Robin/ })).toBeVisible();
+  await expect(parent.locator('#choix-suivi select option').filter({ hasText: /^Robin$/ })).toHaveCount(1);
 
   await parent.getByRole('tab', { name: /^Quiz/ }).click();
   const ligne = parent.getByRole('row').filter({ hasText: titre });
@@ -817,21 +834,18 @@ test('Partager un quiz puis supprimer uniquement la copie en gardant son résult
   }
   await expect(ligne).toHaveCount(1);
 
-  await parent.locator('#famille summary').click();
-  await parent.locator('#famille').getByRole('link', { name: /Robin/ }).click();
-  await expect(parent.locator('#famille summary')).toContainText('Robin');
+  await parent.locator('#choix-suivi select').selectOption({ label: 'Robin' });
+  await expect(parent.locator('#choix-suivi select option:checked')).toContainText('Robin');
   const adresseParentRobin = page.url();
   await expect(parent.getByText(/Aucune partie enregistrée/)).toBeVisible();
   await parent.getByRole('tab', { name: /^Quiz/ }).click();
   await expect(ligne).toHaveCount(1);
 
-  const [siteRobin] = await Promise.all([
-    page.waitForEvent('popup'),
-    parent.locator('#lien-enfant').click(),
-  ]);
+  await expect(parent.locator('#lien-enfant')).toHaveCount(0);
   const adresseEnfant = new URL(famille.enfant);
   adresseEnfant.searchParams.set('e', new URL(adresseParentRobin).searchParams.get('e'));
-  await expect(siteRobin).toHaveURL(adresseEnfant.href);
+  const siteRobin = await context.newPage();
+  await siteRobin.goto(adresseEnfant.href);
   const carte = cadre(siteRobin).locator('a.card').filter({ hasText: titre });
   await expect(carte).toHaveCount(1);
   await carte.click();
@@ -872,7 +886,7 @@ test('Partager un quiz puis supprimer uniquement la copie en gardant son résult
   await expect(cadre(page).locator('a.card').filter({ hasText: titre })).toHaveCount(0);
 
   await page.goto(famille.parent);
-  await expect(parent.locator('#famille summary')).toContainText('Camille');
+  await expect(parent.locator('#choix-suivi select option:checked')).toContainText('Camille');
   await expect(parent.getByText(/Aucune partie enregistrée/)).toBeVisible();
   await parent.getByRole('tab', { name: /^Quiz/ }).click();
   await expect(ligne).toHaveCount(1);
@@ -1130,8 +1144,8 @@ for (const [scenario, jouerRobin] of [
     await parent.getByPlaceholder('Prénom', { exact: true }).fill('Robin');
     await parent.locator('#nouvel-classe').selectOption('CE2');
     await parent.getByRole('button', { name: 'Ajouter un enfant' }).click();
-    await parent.getByRole('link', { name: /Ouvrir l'espace parent de Robin/ }).click();
-    await expect(parent.locator('#famille summary')).toContainText('Robin');
+    await parent.locator('#choix-suivi select').selectOption({ label: 'Robin' });
+    await expect(parent.locator('#choix-suivi select option:checked')).toContainText('Robin');
     const adresseParentRobin = page.url();
     const idRobin = new URL(adresseParentRobin).searchParams.get('e');
     expect(idRobin).toBeTruthy();
@@ -1234,7 +1248,7 @@ async function ajouterRobin(page, famille) {
   await parent.getByPlaceholder('Prénom', { exact: true }).fill('Robin');
   await parent.locator('#nouvel-classe').selectOption('CE2');
   await parent.getByRole('button', { name: 'Ajouter un enfant' }).click();
-  await parent.getByRole('link', { name: /Ouvrir l'espace parent de Robin/ }).click();
+  await parent.locator('#choix-suivi select').selectOption({ label: 'Robin' });
   await expect(parent.getByRole('heading', { name: 'Suivi de Robin' })).toBeVisible();
   const adresseParent = page.url();
   const adresseEnfant = new URL(famille.enfant);
@@ -1876,8 +1890,8 @@ test('UX-005 · plusieurs profils et génération automatique après un échec s
   await p.getByPlaceholder('Prénom', { exact: true }).fill('Robin');
   await p.locator('#nouvel-classe').selectOption('CE2');
   await p.getByRole('button', { name: 'Ajouter un enfant' }).click();
-  await p.getByRole('link', { name: /Ouvrir l'espace parent de Robin/ }).click();
-  await expect(p.locator('#famille summary')).toContainText('Robin');
+  await p.locator('#choix-suivi select').selectOption({ label: 'Robin' });
+  await expect(p.locator('#choix-suivi select option:checked')).toContainText('Robin');
   await p.locator('#suite-profil a').click();
   await page.setViewportSize({width:390,height:844});
   await expect(p.locator('#changer-profil label')).toHaveCount(2);
@@ -1965,7 +1979,7 @@ test('Création adulte sans photo et double clic', async ({page, famille}) => {
   await expect(c.locator('#fin')).not.toContainText('mon enfant');
   await expect(c.locator('#fin')).not.toContainText(/QR code/i);
   await c.locator('#fin .brille').click();
-  await expect(c.frameLocator('#apercu-creation').frameLocator('iframe.page').locator('body')).toContainText('Commencer le quiz');
+  await expect(c.frameLocator('#apercu-creation').locator('body')).toContainText('Commencer le quiz');
   expect(publications).toBe(1);
 });
 
@@ -1978,9 +1992,8 @@ test('Création · changer de destinataire conserve le brouillon et publie sur l
   await c.getByPlaceholder('Prénom', {exact:true}).fill('Alex');
   await c.locator('#nouvel-classe').selectOption('adulte');
   await c.getByRole('button', {name:'Ajouter un profil adulte'}).click();
-  const lien = c.getByRole('link', {name:/Ouvrir l'espace parent de Alex/});
-  await lien.click();
-  await expect(c.locator('#famille summary')).toContainText('Alex');
+  await c.locator('#choix-suivi select').selectOption({ label: 'Alex' });
+  await expect(c.locator('#choix-suivi select option:checked')).toContainText('Alex');
   const id = new URL(page.url()).searchParams.get('e');
   expect(id).toBeTruthy();
   await c.locator('#suite-profil a').click();
@@ -2015,8 +2028,7 @@ test('Essai après création · retour au partage avant, pendant et après une p
   await famille.essaiLocal();
   await creerQuiz(page, famille);
   const c = cadre(page);
-  const essai = c.frameLocator('#apercu-creation');
-  const quiz = cadre(essai);
+  const quiz = c.frameLocator('#apercu-creation');
   const envois = [];
   page.on('request', r => {
     if (r.method() === 'POST' && /enregistrer|signaler|apiAjouterQuiz/i.test(r.postData() || '')) envois.push(r.url());
@@ -2027,6 +2039,7 @@ test('Essai après création · retour au partage avant, pendant et après une p
     expect(await quiz.locator('body').evaluate(() => window.__UQ.apercu)).toBe(true);
   };
   const retour = async () => {
+    await c.getByRole('button', {name:'Fermer l’aperçu'}).click();
     await expect(c.locator('#apercu-creation')).toHaveCount(0);
     await expect(c.locator('#fin .principal')).toBeVisible();
     await expect(c.locator('#fin')).toContainText(titre);
@@ -2034,19 +2047,13 @@ test('Essai après création · retour au partage avant, pendant et après une p
     expect(envois).toHaveLength(0);
   };
   await ouvrir();
-  await quiz.locator('a.btn-myquiz').first().click();
   await retour();
   await ouvrir();
   await quiz.getByRole('button', {name:/Commencer le quiz/}).click();
-  await quiz.locator('.barre-quiz a.btn-myquiz').click();
-  await quiz.getByRole('alertdialog').getByRole('button', {name:'Continuer'}).click();
   await expect(quiz.locator('.counter')).toHaveText('Question 1 / 5');
-  await quiz.locator('.barre-quiz a.btn-myquiz').click();
-  await quiz.getByRole('alertdialog').getByRole('button', {name:'Quitter',exact:true}).click();
   await retour();
   await ouvrir();
-  await jouerFormes(essai);
-  // Une surprise peut recouvrir le bilan 500 ms après un sans-faute.
+  await jouerFormes(page, false, undefined, quiz);
   const merci = quiz.locator('#capy-overlay .capy-close');
   try {
     await merci.waitFor({state:'visible', timeout:2000});
@@ -2056,6 +2063,5 @@ test('Essai après création · retour au partage avant, pendant et après une p
   }
   await expect(quiz.locator('.bp-nouveau')).toHaveCount(0);
   expect(await quiz.locator('body').evaluate(() => Suivi.enAttente())).toBe(0);
-  await quiz.locator('a.btn-myquiz').first().click();
   await retour();
 });

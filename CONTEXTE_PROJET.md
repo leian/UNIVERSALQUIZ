@@ -4,6 +4,12 @@
 
 Complète `CLAUDE.md` (architecture et conventions détaillées). Ici : l'état, les décisions, ce qui reste à faire. Mettre à jour de façon ciblée, pas d'historique exhaustif.
 
+## Réglages parent et suivi des profils · 15 déc. 2026
+
+Proposition sur branche dédiée, en attente de validation de Yan. Le choix du profil est placé dans « Suivi de… ». Le bouton du site enfant et le récapitulatif redondant des profils sont retirés. Le compte est regroupé dans « Famille et accès », le partage propose une copie du lien et les adresses restent repliées. Les essais de quiz utilisent un aperçu isolé sans enregistrement.
+
+Construction et tests Node ciblés réussis. Les scénarios Playwright ont été adaptés, leur exécution reste à vérifier avec Chromium. Le lien enfant reste partageable et accessible sans compte à quiconque le possède. Aucun changement de contrôle d’accès côté enfant.
+
 ## Création guidée · suite de la PR #151
 
 Branche `ux/creation-quiz-parcours-guide` basée sur cd8f67b. [Inventaire, décisions et captures](tests/recettes/parcours-ux.md#création-guidée-et-partage--base-cd8f67b). La méthode se choisit par carte (Gemini, application si partage compatible, site avec téléchargement local des pages). Depuis un site ou une application, le retour repasse par les méthodes. Depuis l’import direct, il revient aux leçons. Trois étapes pour un profil, quatre si plusieurs destinataires. Le premier choix de Gemini sans clé ajoute une étape de configuration. Après vérification et enregistrement, la création démarre avec les photos conservées. Les imports et les autres IA ne passent pas par cette étape. « Suivant » nécessite une photo. « J’ai déjà un quiz à importer » ouvre directement la zone de collage. Le clic sur « Créer le quiz » valide immédiatement le choix de méthode, qui redevient actif en cas d’échec. Dès la publication, toutes les étapes sont cochées en vert. Depuis la création, « Essayer le quiz » ouvre un aperçu sans score ni récompense. Le logo referme l’essai sur le partage, après confirmation si une partie est en cours. À valider par Yan sur appareil réel avec le site et le relais de la même révision. Aucune fusion ni publication de cette refonte.

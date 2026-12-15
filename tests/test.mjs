@@ -30,6 +30,9 @@ if (spawnSync(process.execPath, ['--test', join(ICI, 'nombres-stricts.test.mjs')
 // T02 : isolation des profils.
 if (spawnSync(process.execPath, ['--test', join(ICI, 'isolation-profils.test.mjs')], { stdio: 'inherit' }).status !== 0) process.exit(1);
 
+// Réglages parent et aperçu sans enregistrement.
+if (spawnSync(process.execPath, ['--test', join(ICI, 'reglages-parent.test.mjs')], { stdio: 'inherit' }).status !== 0) process.exit(1);
+
 // T04 : déduplication sur tout historique.
 if (spawnSync(process.execPath, ['--test', join(ICI, 'deduplication-durable.test.mjs')], {stdio:'inherit'}).status !== 0) process.exit(1);
 
