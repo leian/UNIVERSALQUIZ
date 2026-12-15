@@ -1387,9 +1387,28 @@
       '<li>Clique sur « Parler », puis « Autoriser ».</li>' +
       '<li>Tu as refusé ? <b>Safari</b> → <b>Réglages</b> → <b>Sites web</b> → <b>Micro</b> → Autoriser pour ce site.</li></ol>']
   };
+  // Liste fermée de formulations de l'aide système, jamais appliquée au contenu du quiz.
+  function aideMicroAdulte(texte) {
+    if (!adulteQuiz()) return texte;
+    const variantes = [
+      ['ouvre ce quiz', 'ouvrez ce quiz'], ['Copie le lien', 'Copiez le lien'],
+      ['ouvre-le', 'ouvrez-le'], ['dis la phrase', 'dites la phrase'],
+      ['touche', 'touchez'], ['Touche', 'Touchez'],
+      ['tu as refusé', 'vous avez refusé'], ['Tu as refusé', 'Vous avez refusé'],
+      ['cherche les', 'cherchez les'], ['débloque', 'débloquez'],
+      ['recharge la page', 'rechargez la page'], ['ouvre le lien', 'ouvrez le lien'],
+      ['Clique sur', 'Cliquez sur'], ['Vérifie que', 'Vérifiez que'],
+      ['Active la', 'Activez la'], ['utilise les boutons', 'utilisez les boutons']
+    ];
+    for (const [enfant, adulte] of variantes) {
+      // Ne pas modifier un mot déjà au pluriel ni les attributs ou les adresses.
+      texte = texte.replace(new RegExp(enfant + '(?![a-zà-ÿ])', 'g'), adulte);
+    }
+    return texte;
+  }
   function aideMicro() {
     const n = navigateurMicro(), a = AIDES_MICRO[n] || AIDES_MICRO.autre, impossible = !Reco();
-    return `<details class="aide-micro"${impossible ? ' open' : ''}><summary>🎤 ${impossible ? AIDES_MICRO[n] && /Pourquoi/.test(a[0]) ? a[0] : 'Pourquoi le micro ne marche pas ?' : a[0]}</summary>${impossible && !/Pourquoi/.test(a[0]) ? '<p>' + AILLEURS + '</p>' : a[1]}</details>`;
+    return `<details class="aide-micro"${impossible ? ' open' : ''}><summary>🎤 ${impossible ? AIDES_MICRO[n] && /Pourquoi/.test(a[0]) ? a[0] : 'Pourquoi le micro ne marche pas ?' : a[0]}</summary>${aideMicroAdulte(impossible && !/Pourquoi/.test(a[0]) ? '<p>' + AILLEURS + '</p>' : a[1])}</details>`;
   }
   // Sur Google Apps Script, la page est dans un cadre où Google ne délègue pas le micro : Chrome refuse sans rien demander.
   // On écoute alors dans une page à part (GitHub Pages, hors du cadre), qui renvoie ce qu'elle a entendu par postMessage.
@@ -1981,7 +2000,7 @@
             // dans le cadre de Google : on passe à la page d'écoute (un nouveau toucher est nécessaire pour ouvrir un onglet)
             relaisMicro = true; try { localStorage.setItem('uq-relais-micro', '1'); } catch (x) {}
             s.erreur = registreQuiz('Touche encore « Parler » : une page va s\'ouvrir pour t\'écouter.', 'Touchez encore « Parler » : une page va s\'ouvrir pour vous écouter.');
-          } else s.erreur = e.error === 'not-allowed' || e.error === 'service-not-allowed' ? MESSAGE_MICRO : e.error === 'network' ? registreQuiz('La reconnaissance vocale a besoin d\'internet et de Chrome. Utilise les boutons ci-dessous.', 'La reconnaissance vocale a besoin d\'internet et de Chrome. Utilisez les boutons ci-dessous.') : registreQuiz('Je n\'ai rien entendu. Réessaie, ou utilise les boutons ci-dessous.', 'Je n\'ai rien entendu. Réessayez, ou utilisez les boutons ci-dessous.');
+          } else s.erreur = e.error === 'not-allowed' || e.error === 'service-not-allowed' ? aideMicroAdulte(MESSAGE_MICRO) : e.error === 'network' ? registreQuiz('La reconnaissance vocale a besoin d\'internet et de Chrome. Utilise les boutons ci-dessous.', 'La reconnaissance vocale a besoin d\'internet et de Chrome. Utilisez les boutons ci-dessous.') : registreQuiz('Je n\'ai rien entendu. Réessaie, ou utilise les boutons ci-dessous.', 'Je n\'ai rien entendu. Réessayez, ou utilisez les boutons ci-dessous.');
           renderQuestion();
         };
         r.onend = () => { if (s.ecoute) { s.ecoute = false; renderQuestion(); } };
