@@ -1967,7 +1967,6 @@ test('Création · changer de destinataire conserve le brouillon et publie sur l
 });
 
 test('Essai après création · retour au partage avant, pendant et après une partie parfaite', async ({page, famille}) => {
-  test.setTimeout(90000);
   await famille.essaiLocal();
   await creerQuiz(page, famille);
   const c = cadre(page);
@@ -2002,6 +2001,14 @@ test('Essai après création · retour au partage avant, pendant et après une p
   await retour();
   await ouvrir();
   await jouerFormes(essai);
+  // Une surprise peut recouvrir le bilan 500 ms après un sans-faute.
+  const merci = quiz.locator('#capy-overlay .capy-close');
+  try {
+    await merci.waitFor({state:'visible', timeout:2000});
+    await merci.click();
+  } catch (e) {
+    if (e.name !== 'TimeoutError' || await merci.isVisible()) throw e;
+  }
   await expect(quiz.locator('.bp-nouveau')).toHaveCount(0);
   expect(await quiz.locator('body').evaluate(() => Suivi.enAttente())).toBe(0);
   await quiz.locator('a.btn-myquiz').first().click();
