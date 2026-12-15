@@ -43,7 +43,7 @@
   <button id="reessayer" type="button" hidden>Réessayer</button>
   <form id="coller" hidden>
     <label for="code-invit" class="sr" style="position:absolute;left:-9999px">Lien ou code d'invitation</label>
-    <input id="code-invit" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Colle ici le lien ou le code">
+    <input id="code-invit" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Collez ici le lien ou le code">
     <button type="submit">Ouvrir</button>
   </form>
 </div>
@@ -79,7 +79,7 @@
       if (id && MOTIF.test(id)) localStorage.setItem('sq-site', id);
       else id = localStorage.getItem('sq-site');
     } catch (e) {}
-    if (!id || !MOTIF.test(id)) { arreter('Ouvre le lien de l\'espace parent reçu par mail.'); boutonGoogle(); return; }
+    if (!id || !MOTIF.test(id)) { arreter('Ouvrez le lien de l\'espace parent reçu par mail.'); boutonGoogle(); return; }
     BASE = RELAIS + '/f/' + id;
   }
   var enfant = (p.get('e') || '').replace(/[^a-z0-9]/g, '').slice(0, 12);
@@ -138,7 +138,7 @@
     arreter('Ce SoccaQuiz a été supprimé', !sur, 'Ses liens ne marchent plus. ' + (/Android/.test(ua)
       ? 'Pour retirer l\'icône de l\'écran d\'accueil : appui long sur l\'icône SoccaQuiz, puis « Désinstaller ».'
       : ios ? 'Pour retirer l\'icône de l\'écran d\'accueil : appui long sur l\'icône SoccaQuiz, puis « Supprimer le signet ».'
-      : 'Si l\'espace parent est installé sur cet ordinateur : menu ⋮ en haut de sa fenêtre, puis « Désinstaller ». Sinon, tu peux fermer cette page.') +
+      : 'Si l\'espace parent est installé sur cet ordinateur : menu ⋮ en haut de sa fenêtre, puis « Désinstaller ». Sinon, vous pouvez fermer cette page.') +
       ' Pour réinstaller SoccaQuiz plus tard : soccaquiz.fr.');
     document.title = 'SoccaQuiz – supprimé';
   }
@@ -157,7 +157,7 @@
     var ancienne = cle;
     try { if (ancienne && lireCle() === ancienne) localStorage.removeItem(K_CLE); } catch (e) {}
     masquerSession();
-    arreter("Cet appareil n'est plus reconnu.", false, "Demande un nouveau lien au parent qui a installé SoccaQuiz ou reconnecte-toi avec Google.", true);
+    arreter("Cet appareil n'est plus reconnu.", false, "Demandez un nouveau lien au parent qui a installé SoccaQuiz ou reconnectez-vous avec Google.", true);
     boutonGoogle();
     var e = new Error('non reconnu'); e.nonReconnu = true; return e;
   }
@@ -203,7 +203,7 @@
     var t = document.getElementById('code-invit').value.trim();
     var c = (t.match(/(?:#|&|^)i=([0-9a-fA-F]{40,80})/) || t.match(/^([0-9a-fA-F]{40,80})$/) || [])[1];
     var s = (t.match(/[?&]s=(r[A-Za-z0-9]{23})/) || [])[1];
-    if (!c) { arreter('Ce lien est incomplet.', false, 'Copie le lien d\'invitation en entier, jusqu\'à la fin du code, puis colle-le ici.', true); return; }
+    if (!c) { arreter('Ce lien est incomplet.', false, 'Copiez le lien d\'invitation en entier, jusqu\'à la fin du code, puis collez-le ici.', true); return; }
     if (s && s !== id && !local) { location.replace(location.pathname + '?s=' + s + '#i=' + c.toLowerCase()); return; }
     demarrer(appairer(c.toLowerCase()));
   });
@@ -218,8 +218,8 @@
     var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone;
     if (standalone) return;
     document.getElementById('astuce-texte').textContent = ios
-      ? 'Pour revenir facilement : touche Partager, puis « Sur l\'écran d\'accueil ». Sur iPhone, l\'icône a sa propre mémoire : ouvre-la, puis connecte-toi avec Google.'
-      : installation ? 'Installe l\'espace parent comme une appli, pour le retrouver sur ton écran d\'accueil.'
+      ? 'Pour revenir facilement : touchez Partager, puis « Sur l\'écran d\'accueil ». Sur iPhone, l\'icône a sa propre mémoire : ouvrez-la, puis connectez-vous avec Google.'
+      : installation ? 'Installez l\'espace parent comme une appli, pour le retrouver sur votre écran d\'accueil.'
       : 'Pour revenir facilement : menu ⋮, puis « Installer l\'application » (ou « Ajouter à l\'écran d\'accueil »). Cet appareil est reconnu dans ce navigateur seulement.';
     var a = document.getElementById('astuce'); a.hidden = false;
     var bi = document.getElementById('astuce-installer');
@@ -320,7 +320,7 @@
       if (choix) choix.echec();
       barre.classList.remove('actif');
       if (e && e.supprime) return siteSupprime(true);
-      if (!document.querySelector('iframe.page')) siPasSupprime(e, function () { arreter(navigator.onLine === false ? 'Pas de connexion à Internet. Réessaie dans un instant.' : 'SoccaQuiz ne répond pas pour l\'instant. Réessaie dans un instant.', true, String(e && e.message || '')); boutonGoogle(); });
+      if (!document.querySelector('iframe.page')) siPasSupprime(e, function () { arreter(navigator.onLine === false ? 'Pas de connexion à Internet. Réessayez dans un instant.' : 'SoccaQuiz ne répond pas pour l\'instant. Réessayez dans un instant.', true, String(e && e.message || '')); boutonGoogle(); });
     });
   }
 
@@ -360,16 +360,16 @@
       async function copier() {
         try {
           await navigator.clipboard.writeText(lien);
-          info.textContent = adulte ? 'Lien copié.' : 'Lien copié. Colle-le dans un message et envoie-le à ton enfant.';
-        } catch (e) { info.textContent = 'Copie ce lien dans ton message : ' + lien; }
+          info.textContent = adulte ? 'Lien copié.' : 'Lien copié. Collez-le dans un message pour le partager.';
+        } catch (e) { info.textContent = 'Copiez ce lien dans votre message : ' + lien; }
       }
       if (!adulte) bouton('Envoyer le lien à mon enfant', async function () {
         if (!navigator.share) return copier();
         try {
-          await navigator.share({ title: 'Tes révisions SoccaQuiz', url: lien });
-          info.textContent = 'Vérifie dans ta messagerie que le lien est bien parti.';
+          await navigator.share({ title: adulte ? 'Vos révisions SoccaQuiz' : 'Tes révisions SoccaQuiz', url: lien });
+          info.textContent = 'Vérifiez dans votre messagerie que le lien est bien parti.';
         } catch (e) {
-          if (e.name === 'AbortError') info.textContent = 'Partage annulé. Tu peux réessayer.';
+          if (e.name === 'AbortError') info.textContent = 'Partage annulé. Vous pouvez réessayer.';
           else await copier();
         }
       }).classList.add('principal');
@@ -378,7 +378,7 @@
     },
     deconnexion: function (changer) {
       return parent({ action: 'deconnexion' }).then(function (d) {
-        if (!d || !d.ok) throw new Error('Déconnexion non confirmée. Réessaie.');
+        if (!d || !d.ok) throw new Error('Déconnexion non confirmée. Réessayez.');
         quitterSession(changer);
       });
     },
@@ -412,19 +412,19 @@
   function demarrer(attente) {
    return attente.then(function () {
     if (!cle && /^r/.test(id)) {   // famille inscrite avec Google (relais) : on se reconnecte avec Google sur cet appareil
-      arreter('Ouvre ton espace parent', false, 'Sur cet appareil, SoccaQuiz te demande ton compte Google une seule fois. Tu peux aussi coller un lien d\'invitation reçu de l\'autre parent.', true);
+      arreter('Ouvrez votre espace parent', false, 'Sur cet appareil, SoccaQuiz vous demande votre compte Google une seule fois. Vous pouvez aussi coller un lien d\'invitation reçu de l\'autre parent.', true);
       boutonGoogle();
       return;
     }
-    if (!cle) { arreter('Colle ici ton lien d\'invitation', false, 'Pour l\'obtenir : connecte-toi avec Google (ou demande un lien à l\'autre parent : Réglages → Autre parent et appareils). Tu peux aussi coller le lien ci-dessous. L\'espace parent s\'ouvre ainsi une seule fois sur chaque appareil : ensuite, il suffit de revenir à cette adresse.', true); return; }
+    if (!cle) { arreter('Collez ici votre lien d\'invitation', false, 'Pour l\'obtenir : connectez-vous avec Google (ou demandez un lien à l\'autre parent : Réglages → Autre parent et appareils). Vous pouvez aussi coller le lien ci-dessous. L\'espace parent s\'ouvre ainsi une seule fois sur chaque appareil : ensuite, il suffit de revenir à cette adresse.', true); return; }
     return libs.then(function () { return afficher(pageDeLAdresse()); });
    }).catch(function (e) {
-    if (e && e.lien) return arreter(e.message, false, 'Demande un nouveau lien au parent qui a installé SoccaQuiz, puis colle-le ici.', true);
+    if (e && e.lien) return arreter(e.message, false, 'Demandez un nouveau lien au parent qui a installé SoccaQuiz, puis collez-le ici.', true);
     if (e && e.nonReconnu) return;
     if (e && e.supprime) return siteSupprime(true);
     var m = String(e && e.message || '');
-    if (/permission|drive\.files|autoris/i.test(m)) return arreter('Il manque une autorisation à ton site.', true, 'Reconnecte-toi avec Google.' + m + ')');
-    arreter('SoccaQuiz ne répond pas pour l\'instant. Réessaie dans un instant.', true, m);
+    if (/permission|drive\.files|autoris/i.test(m)) return arreter('Il manque une autorisation à votre site.', true, 'Reconnectez-vous avec Google.' + m + ')');
+    arreter('SoccaQuiz ne répond pas pour l\'instant. Réessayez dans un instant.', true, m);
     boutonGoogle();
    });
   }
