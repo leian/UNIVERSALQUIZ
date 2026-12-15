@@ -184,6 +184,11 @@ test('UX-003 à 007 · profil, import, partage et révision', async ({ page, fam
   await parent.locator('[data-vers="gemini"]').click();
   await expect(parent.locator('#g-sans-cle')).toBeVisible();
   await expect(parent.locator('#progression')).toHaveText('✓✓34');
+  const obtenirCle = parent.getByRole('link', {name:'🔑 Obtenir ma clé Gemini', exact:true});
+  await expect(obtenirCle).toBeVisible();
+  await expect(obtenirCle).toHaveAttribute('href','https://aistudio.google.com/apikey');
+  await expect(obtenirCle).toHaveAttribute('target','_blank');
+  await expect(obtenirCle).toHaveAttribute('rel','noopener');
   await capture('07-gemini');
   await parent.locator('#g-autre').click();
   await expect(parent.locator('#progression')).toHaveText('✓23');
