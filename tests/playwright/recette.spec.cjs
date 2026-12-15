@@ -386,7 +386,7 @@ test('Réglages parent · suivi, compte et partage sans accès direct au site en
   await parent.getByRole('tab', { name: /Réglages/ }).click();
   await expect(parent.locator('#box-compte-parent')).toBeVisible();
   await expect(parent.locator('#copier-lien')).toBeVisible();
-  await expect(parent.getByLabel('Classe ou niveau')).toBeVisible();
+  await expect(parent.locator('#p-reglages').getByLabel('Classe ou niveau')).toBeVisible();
   await parent.locator('#p-reglages .sommaire a[href="#g-soccaquiz"]').click();
   await parent.locator('#p-reglages details.avance summary').click();
   await expect(parent.locator('#adresses a').filter({ hasText: /Site de Camille/ })).toHaveCount(0);
