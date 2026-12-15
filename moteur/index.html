@@ -161,8 +161,8 @@ a.mis-en-avant .new{position:static;margin-left:auto}
     <div class="barre">
       <h1 class="marque"><img src="https://leian.github.io/UNIVERSALQUIZ/icone-96.png" width="44" height="44" alt=""><span>Socca<em>Quiz</em></span></h1>
     </div>
-    <div class="salut"><span class="mascotte m-accueil" aria-hidden="true"></span><div><b id="salut">Salut {{PRENOM}} !</b>Choisis un quiz pour réviser. Garde ce lien pour retrouver tes prochains quiz.<div id="serie"></div></div></div>
-    <p class="espace-parent" id="espace-parent" hidden><i data-ic="lock"></i> Espace parent · ton enfant utilise son propre lien, sans les pages parents</p>
+    <div class="salut"><span class="mascotte m-accueil" aria-hidden="true"></span><div><b id="salut">Salut {{PRENOM}} !</b><span id="accueil-consigne">Choisis un quiz pour réviser. Garde ce lien pour retrouver tes prochains quiz.</span><div id="serie"></div></div></div>
+    <p class="espace-parent" id="espace-parent" hidden><i data-ic="lock"></i> Espace parent · chaque profil dispose de son propre lien</p>
   </header>
   <div class="outils">
     <div class="search-box"><i data-ic="search"></i><input class="search" id="q" type="search" placeholder="Chercher un quiz…" aria-label="Chercher un quiz"></div>
@@ -215,7 +215,11 @@ const nivRecompense = v => niv(Array.isArray(v) && Number.isInteger(v[4]) ? [v[4
 const norm = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 // prénom vide (le serveur met alors « mon enfant ») : salut neutre, sans « mon enfant »
 const PRENOM = (p => p && p !== "mon enfant" ? p : "")("{{PRENOM}}".trim());
-document.getElementById("salut").textContent = PRENOM ? "Salut " + PRENOM + " !" : "Salut !";
+const registreAdulte = (window.__UQ || {}).classe === "adulte" || document.documentElement.getAttribute("data-theme") === "parent" || (window.__UQ || {}).espace === "parent";
+const registre = (enfant, adulte) => registreAdulte ? adulte : enfant;
+const salutation = registre("Salut", "Bonjour");
+document.getElementById("salut").textContent = PRENOM ? salutation + " " + PRENOM + " !" : salutation + " !";
+document.getElementById("accueil-consigne").textContent = registre("Choisis un quiz pour réviser. Garde ce lien pour retrouver tes prochains quiz.", "Choisissez un quiz pour réviser. Gardez ce lien pour retrouver vos prochains quiz.");
 let filtre = "tout";
 
 function afficherFiltres(){
@@ -239,7 +243,7 @@ function afficherListe(){
     return (filtre === "tout" || filtre === m) &&
            (!texte || norm(q.titre + " " + (q.description || "")).includes(texte));
   });
-  if (!visibles.length) { list.innerHTML = `<div class="empty"><span class="mascotte m-reflexion" aria-hidden="true"></span>Aucun quiz ne correspond à ta recherche.</div>`; return; }
+  if (!visibles.length) { list.innerHTML = `<div class="empty"><span class="mascotte m-reflexion" aria-hidden="true"></span>Aucun quiz ne correspond à ${registre("ta", "votre")} recherche.</div>`; return; }
   list.innerHTML = Object.keys(MATIERES).map(m => {
     const qs = visibles.filter(q => (q.matiere in MATIERES ? q.matiere : "autre") === m)
                        .sort((a, b) => (b.date || "").localeCompare(a.date || ""));
@@ -403,7 +407,7 @@ function curiosites() {
   let vu = 0; try { vu = +localStorage.getItem("sq.curiosites") || 0; localStorage.setItem("sq.curiosites", nb); } catch (e) {}
   const cases = CURIOSITES.map((nom, k) => `<span role="button" tabindex="0" data-k="${k}" class="${k < nb ? "" : "vide"}" title="${esc(k < nb ? nom : "Objet à découvrir")}" aria-label="${esc(k < nb ? nom : "Objet à découvrir")}" style="background-position:${(k % 6) * 20}% ${Math.floor(k / 6) * 100 / 3}%"></span>`).join("");
   el.innerHTML = `<div class="panneau"><h3>🏛️ Cabinet de curiosités <span class="alb-n">${nb}/24</span></h3>
-    <p>${nb ? (nb > vu ? (nb - vu > 1 ? (nb - vu) + " nouveaux objets" : "Un nouvel objet") + " ! " : "") + "Chaque notion maîtrisée ajoute un objet du savoir." : "Maîtrise une notion pour ouvrir ton cabinet de curiosités."}</p>
+    <p>${nb ? (nb > vu ? (nb - vu > 1 ? (nb - vu) + " nouveaux objets" : "Un nouvel objet") + " ! " : "") + "Chaque notion maîtrisée ajoute un objet du savoir." : registre("Maîtrise une notion pour ouvrir ton cabinet de curiosités.", "Maîtrisez une notion pour ouvrir votre cabinet de curiosités.")}</p>
     <div class="cab">${cases}</div><div class="cab-info" aria-live="polite"></div></div>`;
   const info = el.querySelector(".cab-info");
   const voir = e => {
@@ -461,10 +465,10 @@ function afficherSemaine(liste) {
   const max = Math.max(1, ...six.map(x => x.b));
   const barres = six.map(x => `<div${x.n === 0 ? ' class="cette"' : ""} title="${x.b} bonne${x.b > 1 ? "s" : ""} réponse${x.b > 1 ? "s" : ""}" style="height:${Math.round(x.b / max * 44)}px"></div>`).join("");
   const noms = six.map(x => `<span>${x.n === 0 ? "cette sem." : x.n === -1 ? "sem. passée" : ""}</span>`).join("");
-  const msg = !cette.quiz ? "Lance un quiz pour commencer ta semaine ! 🚀"
-    : cette.bonnes > avant.bonnes ? "Tu as déjà fait mieux que la semaine dernière, bravo ! 🎉"
+  const msg = !cette.quiz ? registre("Lance un quiz pour commencer ta semaine ! 🚀", "Lancez un quiz pour commencer votre semaine ! 🚀")
+    : cette.bonnes > avant.bonnes ? registre("Tu as déjà fait mieux que la semaine dernière, bravo ! 🎉", "Vous avez déjà fait mieux que la semaine dernière, bravo ! 🎉")
     : avant.bonnes ? `Encore ${avant.bonnes - cette.bonnes + 1} bonne${avant.bonnes - cette.bonnes + 1 > 1 ? "s" : ""} réponse${avant.bonnes - cette.bonnes + 1 > 1 ? "s" : ""} pour battre la semaine dernière ! 💪`
-    : "Belle semaine, continue comme ça ! 🌟";
+    : registre("Belle semaine, continue comme ça ! 🌟", "Belle semaine, continuez comme ça ! 🌟");
   el.innerHTML = `<section class="semaine" aria-label="Ma semaine">
     <h3><span>${I("calendar")}Ma semaine</span> <small>${cette.jours.size} jour${cette.jours.size > 1 ? "s" : ""} sur 7</small></h3>
     <div class="sem-jours">${jours}</div>
@@ -494,7 +498,7 @@ async function chargerScores() {
   R.n = nb(R.n); R.defi = nb(R.defi);
   if (!R.n && !R.defi) return;
   const pl = (n, m, mp) => n + " " + (n > 1 ? mp || m + "s" : m);   // pluriel : « question ratée » → « questions ratées » (mp), pas « question ratées »
-  el.innerHTML = `<section><h2 style="--c:#c8102e"><span class="tuile">${I("cible")}</span>Pour toi</h2><div class="pour-toi">` +
+  el.innerHTML = `<section><h2 style="--c:#c8102e"><span class="tuile">${I("cible")}</span>${registre("Pour toi", "Pour vous")}</h2><div class="pour-toi">` +
     (R.n ? `<a class="mis-en-avant" href="revisions.html"><span class="tuile">${I("cible")}</span><div><b>Mes révisions</b><span class="s">${pl(R.n, "question")} à revoir aujourd'hui</span></div></a>` : "") +
     (R.defi ? `<a class="mis-en-avant" href="defi.html"><span class="tuile">${I("trophee")}</span><div><b>Défi de ${esc(R.mois)}</b><span class="s">${pl(R.defi, "question ratée", "questions ratées")} le mois dernier</span></div>${R.nouveau ? '<span class="new">Nouveau !</span>' : ""}</a>` : "") +
     `</div></section>`;
