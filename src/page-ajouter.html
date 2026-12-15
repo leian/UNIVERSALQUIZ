@@ -396,6 +396,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     $('choix-methodes').hidden = !choix;
     $('autre-ia').hidden = choix;
     $('retour-methodes').hidden = !photos.length;
+    $('precedent').textContent = retourAuChoix() ? '← Retour au choix de la méthode' : '← Retour aux leçons';
     $('copie-ok').textContent = '';
     $('titre-ia').textContent = importe ? 'Importer mon quiz' : site ? 'Choisir un site' : 'Mon application IA';
     $('partage-info').textContent = '';
@@ -454,7 +455,13 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     $('reponse').focus();
     $('secours').scrollIntoView({block:'center'});
   };
-  $('precedent').onclick = () => afficher('lecon');
+  function retourAuChoix() {
+    return methode === 'site' || methode === 'application';
+  }
+  $('precedent').onclick = () => {
+    if (retourAuChoix()) changerMethode('choix');
+    else afficher('lecon');
+  };
   $('profils').onclick = () => afficher('guide');
   const RESEAU = 'Pas de connexion Internet ? Vérifie le réseau, puis réessaie.';
   // message d'échec de google.script.run (souvent en anglais) : une phrase simple, le détail entre parenthèses

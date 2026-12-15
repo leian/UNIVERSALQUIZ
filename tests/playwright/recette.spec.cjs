@@ -202,8 +202,14 @@ test('UX-003 à 007 · profil, import, partage et révision', async ({ page, fam
   const fichier = await telechargement;
   expect(fichier.suggestedFilename()).toBe('lecon-1.jpg');
   expect(await fichier.failure()).toBeNull();
-  await parent.locator('#retour-methodes').click();
+  await expect(parent.locator('#precedent')).toHaveText('← Retour au choix de la méthode');
+  await parent.locator('#precedent').click();
+  await expect(parent.locator('#choix-methodes')).toBeVisible();
   await expect(parent.locator('#total-photos')).toHaveText('1 photo ajoutée');
+  await expect(parent.locator('#precedent')).toHaveText('← Retour aux leçons');
+  await parent.locator('#precedent').click();
+  await expect(parent.locator('#g-vignettes img')).toBeVisible();
+  await parent.locator('#suivant').click();
   await parent.locator('#choisir-site').click();
   await verifierLargeurs(page);
   await capture('08-autre-ia');

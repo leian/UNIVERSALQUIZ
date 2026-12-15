@@ -736,7 +736,9 @@ try {
     const pt = await p2.evaluate(() => ({ p: window.__partages[0], court: window.__consignes.messageCourt(), info: document.getElementById('partage-info').textContent }));
     await p2.evaluate(() => window.dispatchEvent(new Event('focus')));
     const barreP = await p2.locator('#barre-retour:not([hidden])').count() === 1;
-    await p2.locator('#retour-methodes').click();
+    await p2.locator('#fermer-retour').click();
+    await p2.locator('#precedent').click();
+    ok(await p2.locator('#choix-methodes').isVisible() && await p2.locator('#total-photos').innerText() === '2 photos ajoutées', 'Retour depuis l’application au choix avec les deux photos');
     await p2.evaluate(() => Object.defineProperty(navigator,'share',{configurable:true,value:async () => { throw new DOMException('Annulé','AbortError'); }}));
     await p2.locator('#partager').click();
     await p2.locator('#partager').waitFor({timeout:8000});
