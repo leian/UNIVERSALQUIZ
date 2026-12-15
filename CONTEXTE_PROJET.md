@@ -4,6 +4,10 @@
 
 Complète `CLAUDE.md` (architecture et conventions détaillées). Ici : l'état, les décisions, ce qui reste à faire. Mettre à jour de façon ciblée, pas d'historique exhaustif.
 
+## UX-TON-001 · décision éditoriale du 15 déc. 2026
+
+Charte obligatoire dans AGENTS.md : tutoiement enfant, vouvoiement parent et apprenant adulte, messages parent vers enfant au tutoiement. Consignes IA communes adaptées au registre du destinataire. Reste à inventorier et corriger les chaînes de toutes les interfaces et moteurs, transmettre explicitement le profil destinataire aux parcours de génération, puis exécuter les tests Node et Playwright (enfant, parent, adulte, inconnu, aperçu et changement de profil). Cette étape documentaire ne vaut pas recette globale.
+
 ## Réglages parent et suivi des profils · 15 déc. 2026
 
 Proposition sur branche dédiée, en attente de validation de Yan. Le choix du profil est placé dans « Suivi de… ». Le bouton du site enfant et le récapitulatif redondant des profils sont retirés. Le compte est regroupé dans « Famille et accès », le partage propose une copie du lien et les adresses restent repliées. Les essais de quiz utilisent un aperçu isolé sans enregistrement.
