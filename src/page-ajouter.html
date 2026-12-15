@@ -520,7 +520,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
         if (r.raison !== 'capacite') break;
       }
       if (r.statut !== 'candidat') {
-        info.textContent = 'Série indisponible. Essaie une autre notion.';
+        info.textContent = 'Série indisponible. Essayez une autre notion.';
         return;
       }
       const titre = notion.selectedOptions[0].text + ' · ' + classe.value + ' · série ' + serie;
@@ -874,7 +874,20 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     }));
     if (diagnostic) diagnostic.planches = groupes.filter(ligne => ligne.startsWith('F|')).map(ligne => ligne.split('bibli:')[1]);
     if (!groupes.length) return texte;
-    lignes.splice(titre + 1, 0, ...groupes, '## La leçon|📘');
+    // Adapter uniquement les consignes créées ici, jamais le texte importé ni les réponses.
+    const consignesAdultes = { Touche: 'Touchez', Place: 'Placez', Complète: 'Complétez', Repère: 'Repérez' };
+    const groupesDestinataire = niveau === 'adulte' ? groupes.map(ligne => {
+      const champs = ligne.split('|');
+      if (champs[0] === 'Z' || champs[0] === 'E') {
+        champs[1] = champs[1].replace(/^(Touche|Place|Complète) /, v => consignesAdultes[v.trim()] + ' ');
+        // Cette explication est une constante locale, pas une citation ni une définition du catalogue.
+        if (champs[0] === 'E' && champs[1] === 'Placez les étiquettes sur le schéma.' && champs.includes('Repère les deux éléments de la leçon.')) {
+          champs[champs.indexOf('Repère les deux éléments de la leçon.')] = 'Repérez les deux éléments de la leçon.';
+        }
+      }
+      return champs.join('|');
+    }) : groupes;
+    lignes.splice(titre + 1, 0, ...groupesDestinataire, '## La leçon|📘');
     return lignes.join('\n');
   }
   async function creer(texte, res, bouton, cible) {
