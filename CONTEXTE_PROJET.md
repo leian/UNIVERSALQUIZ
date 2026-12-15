@@ -4,6 +4,10 @@
 
 Complète `CLAUDE.md` (architecture et conventions détaillées). Ici : l'état, les décisions, ce qui reste à faire. Mettre à jour de façon ciblée, pas d'historique exhaustif.
 
+## Suppression du dernier enfant
+
+L’écran de fin utilise le style général du tableau de bord pour rester visible quand les réglages disparaissent. Recette Playwright avec réponse du relais simulée, quiz conservés ou mis à la corbeille. À vérifier sur appareil après déploiement.
+
 ## Parcours parent et enfant · 14 déc. 2026
 
 Branche `codex/parcours-soccaquiz` en recette, sans fusion ni publication. [Audit, correspondance des écrans et recette à réaliser](tests/recettes/parcours-ux.md). Découverte avant connexion, profil renseigné après Google, création guidée et partage du lien du profil. Suite Node complète et 86 scénarios Playwright réussis avec des comptes fictifs. Priorité avant validation par Yan : recette OAuth et Drive, partage système et révision sur un second appareil. La fusion sur main peut déclencher le workflow du relais.

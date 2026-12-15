@@ -1845,3 +1845,31 @@ test('UX-005 · plusieurs profils et génération automatique après un échec s
   await expect(p.locator('#g-vignettes img')).toHaveCount(0);
   await expect(p.locator('#g-resultat .principal')).toBeVisible();
 });
+
+for (const garde of [true, false]) {
+  test(`Dernier enfant : écran de fin avec quiz ${garde ? 'conservés' : 'à la corbeille'}`, async ({ page, famille }) => {
+    await page.goto(famille.invitation);
+    await fermerConseilInstallation(page);
+    // Le faux Google ne passe pas par le relais qui confirme la suppression complète.
+    await page.route('**/exec**', async route => {
+      const req = route.request();
+      if (req.method() !== 'POST' || req.postDataJSON()?.action !== 'apiSupprimerSite') return route.fallback();
+      await route.fulfill({ json: { r: { complet: true, garde } } });
+    });
+    const parent = cadre(page);
+    await parent.getByRole('tab', { name: /Réglages/ }).click();
+    const danger = parent.locator('#suppr');
+    if (!garde) {
+      await danger.locator('[data-raz="resultats"]').check();
+      await danger.locator('[data-raz="quiz"]').check();
+    }
+    await danger.locator('#suppr-site').check();
+    await danger.getByRole('textbox').fill('Camille');
+    await danger.getByRole('button', { name: 'Supprimer le compte de Camille' }).click();
+    await expect(parent.getByRole('heading', { name: /Merci d'avoir utilisé SoccaQuiz/ })).toBeInViewport();
+    await expect(parent.getByText(garde ? /sont gardés dans ton Drive/ : /sont dans la corbeille de ton Drive/)).toBeVisible();
+    const retour = parent.getByRole('link', { name: 'Revenir sur soccaquiz.fr' });
+    await expect(retour).toBeVisible();
+    await expect(retour).toHaveAttribute('href', 'https://soccaquiz.fr/');
+  });
+}
