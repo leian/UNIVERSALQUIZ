@@ -675,6 +675,13 @@ try {
   const apres = await ev(`(() => { const d = lireFormatLignes_('⏳ Je prépare ton quiz… Attends « ✅ Quiz prêt ! » sous le bloc avant de copier.\\n\\u0060\\u0060\\u0060\\nT|Titre|Accroche|maths|🔢|🧮\\nQ|2+2 ?|4|3|5|exp=Deux plus deux.\\n\\u0060\\u0060\\u0060\\n✅ Quiz prêt ! Clique sur Copier en haut du bloc, puis sur « Coller et créer le quiz » dans SoccaQuiz.'); return d.titre + '/' + d.questions.length; })()`);
   ok(apres.r === 'Titre/1', 'réponse de l\'IA : « ⏳ Je prépare… » avant le bloc et « ✅ Quiz prêt ! » après sont ignorés — ' + JSON.stringify(apres.r));
   ok(phrase.r === 'Titre/1', 'réponse de l\'IA : la phrase « ✅ Quiz prêt ! » avant le bloc est ignorée — ' + JSON.stringify(phrase.r));
+  async function choisirImport(c) {
+    if (await c.locator('#guide').isVisible()) await c.locator('#confirmer').click();
+    await c.locator('#suivant').click();
+    await c.locator('[data-vers="autre-ia"]').click();
+    await c.locator('#parametres summary').click();
+  }
+  await choisirImport(page);
   ok(msgs.complet.includes('✅ Quiz prêt !') && await page.locator('.bloc-ia .bloc-copier svg').count() === 1 && await page.locator('ol.ia-pas > li:not([hidden])').count() === 3 && await page.locator('#partage[hidden]').count() === 1 && await page.locator('main #coller-creer:visible').count() === 1 && await page.locator('#secours:not([open])').count() === 1,
     'page « Ajouter » : étape 3 en trois temps, aperçu d\'un vrai bloc de réponse d\'IA (icône copier en haut à droite), un seul bouton principal, secours replié');
   await page.evaluate(() => { const a = document.querySelector('a.ia'); a.addEventListener('click', e => e.preventDefault(), { once: true }); a.click(); window.dispatchEvent(new Event('focus')); });
@@ -708,6 +715,7 @@ try {
     });
     await p2.goto(BASE + '/exec?page=ajouter');
     const PNG2 = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAFklEQVR4nGP4z8DAwMDAxMDAwMDAAAANHQEDasKb6QAAAABJRU5ErkJggg==', 'base64');
+    await choisirImport(p2);
     const avant = await p2.locator('#partage:visible').count() === 1 && await p2.locator('#ouvrir-ia[hidden]').count() === 1 && await p2.locator('#partage-sites a.ia').count() === 4 && await p2.locator('#partager:disabled').count() === 1;
     const autre = p2.getByRole('button', { name: 'Ouvrir le site d’une IA' });
     const liens = p2.locator('#partage-sites a.ia');
@@ -716,7 +724,9 @@ try {
     const ouvert = await liens.first().isVisible() && await autre.getAttribute('aria-expanded') === 'true';
     await autre.click();
     const replie = await liens.first().isHidden() && await autre.getAttribute('aria-expanded') === 'false';
-    await p2.setInputFiles('#p-photos', [{ name: 'a.png', mimeType: 'image/png', buffer: PNG2 }, { name: 'b.png', mimeType: 'image/png', buffer: PNG2 }]);
+    await p2.locator('#precedent').click();
+    await p2.setInputFiles('#g-photos', [{ name: 'a.png', mimeType: 'image/png', buffer: PNG2 }, { name: 'b.png', mimeType: 'image/png', buffer: PNG2 }]);
+    await p2.locator('#suivant').click();
     await p2.waitForFunction(() => !document.getElementById('partager').disabled);
     await p2.locator('#partager').click();
     await p2.waitForFunction(() => window.__partages.length === 1);
@@ -763,6 +773,7 @@ try {
   ok(!!(await jouer()), 'le quiz créé se joue jusqu\'au résultat');
   // format en lignes (celui que demandent les consignes) : texte autour, bloc de code, catégories, champs nommés
   await page.goto(BASE + '/exec?page=ajouter');
+  await choisirImport(page);
   await page.evaluate(() => { document.getElementById('secours').open = true; });
   await page.fill('#reponse', [
     'Voici le quiz :', '```', 'T|Le verbe BE|Conjugue to be|anglais|🇬🇧|⭐',
@@ -787,6 +798,7 @@ try {
   ok(!!(await jouer()), 'format en lignes : le quiz se joue jusqu\'au résultat');
   // analyse de la leçon (# Sujet…), contrôles automatiques : choix en double, « A ou B », question en double, X mal employé
   await page.goto(BASE + '/exec?page=ajouter');
+  await choisirImport(page);
   await page.evaluate(() => { document.getElementById('secours').open = true; });
   await page.fill('#reponse', [
     '```', '# Sujet : le futur simple', '## Notions : terminaisons ; verbes en -yer', '# Supports : Léa ; Hugo',
@@ -810,6 +822,7 @@ try {
   // bouton unique « Coller et créer » : lit le presse-papiers
   await page.context().grantPermissions(['clipboard-read', 'clipboard-write'], { origin: BASE });
   await page.goto(BASE + '/exec?page=ajouter');
+  await choisirImport(page);
   await page.evaluate(t => navigator.clipboard.writeText(t), 'T|Les volcans|Révise|sciences|🌋|🔥\n## Volcans\nQ|Que crache un volcan ?|De la lave|De l\'eau|Du sable|exp=La lave.\nV|Un volcan peut dormir.|V|Oui.\nS|Comment appelle-t-on la roche fondue ?|la lave;magma|La lave.');
   await page.locator('#coller-creer').click();
   await page.locator('#resultat .ok').waitFor({ timeout: 5000 });
@@ -820,6 +833,7 @@ try {
 
   // lignes D (faits) et R (exercices fabriqués) : le site écrit lui-même les questions
   await page.goto(BASE + '/exec?page=ajouter');
+  await choisirImport(page);
   await page.locator('#nb').selectOption('40');
   await page.evaluate(() => { document.getElementById('secours').open = true; });
   await page.fill('#reponse', ['T|Cuisine niçoise|Découvre|autre|🫓|🫒', '## Plats|🥘', 'D|la trouchia|une omelette aux blettes', 'D|la pissaladière|une tarte aux oignons', 'D|le pan bagnat|un pain rond garni', 'D|la socca|une galette de pois chiches',
@@ -1141,6 +1155,7 @@ try {
     return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ candidates: [{ content: { parts: [{ text: '```\nT|Le verbe BE|Conjugue to be|anglais|🇬🇧|⭐\n## Conjugaison\nS|They ___ happy.|are|Avec they : are.\nQ|He is = ?|He\'s|His|exp=He is → He\'s.\nQ|Quel verbe est mentionné dans la leçon ?|be|have|do|exp=Le verbe be.\nV|I am = I\'m|V|Oui.\n```' }] } }] }) });
   });
   await page.goto(BASE + '/exec?page=ajouter');
+  await page.locator('#suivant').click();
   ok(await page.locator('#g-sans-cle').isVisible() && !(await page.locator('#g-avec-cle').isVisible()), 'Gemini : sans clé, la procédure de création de clé est affichée');
   // « Coller ma clé » : lit le presse-papiers (simulé) puis vérifie
   await page.evaluate(() => { Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { readText: async () => 'Ta clé : AIzaFAUSSE_cle_fausse_0123456789abcdef', writeText: async () => {} } }); });
@@ -1152,11 +1167,13 @@ try {
   await page.locator('#g-enregistrer').click();
   await page.locator('#g-resultat .ok').waitFor({ timeout: 5000 });
   await page.goto(BASE + '/exec?page=ajouter');
+  await page.locator('#suivant').click();
   const htmlQuiz = await (await fetch(BASE + '/exec?page=quiz_exemple_capitales')).text();
   ok(await page.locator('#g-avec-cle').isVisible() && !htmlQuiz.includes('Ab8TEST'), 'Gemini : clé gardée par le site, absente des pages de quiz');
   // deux boutons : appareil photo (capture) et photos du téléphone ; les photos s'ajoutent, « Retirer les photos » vide
   ok(await page.locator('#g-camera[capture="environment"]').count() === 1 && await page.locator('#g-photos[multiple]:not([capture])').count() === 1
-     && await page.locator('#p-camera[capture="environment"]').count() === 1, 'photos : « Prendre une photo » (appareil photo) et « Photos du téléphone » (galerie), sur Gemini et pour les autres IA');
+     && await page.locator('input[type=file]').count() === 2, 'photos : « Prendre une photo » (appareil photo) et « Photos du téléphone » (galerie), sur Gemini et pour les autres IA');
+  await page.locator('#precedent').click();
   await page.setInputFiles('#g-camera', [{ name: 'c1.png', mimeType: 'image/png', buffer: PNG }]);
   await page.waitForFunction(() => document.querySelectorAll('#g-vignettes img').length === 1 && !document.getElementById('g-vider').hidden);
   await page.locator('#g-vider').click();
@@ -1166,6 +1183,7 @@ try {
   await page.setInputFiles('#g-photos', [{ name: 'p2.png', mimeType: 'image/png', buffer: PNG }]);
   await page.waitForFunction(() => document.querySelectorAll('#g-vignettes img').length === 2 && !document.getElementById('g-creer').disabled);
   ok(true, 'photos : une photo prise puis une photo de la galerie s\'ajoutent (2 photos)');
+  await page.locator('#suivant').click();
   await page.locator('#g-creer').click();
   await page.locator('#g-resultat .ok').waitFor({ timeout: 8000 });
   const gen = appels.filter(a => /generateContent/.test(a.u));
@@ -1182,6 +1200,7 @@ try {
 
   // quiz d'anglais et de musique : phrases à écouter, notes jouées, portée, badge
   await page.goto(BASE + '/exec?page=ajouter');
+  await choisirImport(page);
   await page.evaluate(() => { document.getElementById('secours').open = true; });
   await page.fill('#reponse', JSON.stringify({
     titre: 'Listen and notes', matiere: 'anglais', icone: '🎧', badge: '🏅',
@@ -1223,6 +1242,7 @@ try {
   ok(vu.portee && vu.seule, 'musique : portée dessinée, avec ou sans bouton d\'écoute');
   // nouveaux types d'exercices (G, O, A, C, X, N, P, K) : création au format en lignes, puis partie jouée en touchant l'écran
   await page.goto(BASE + '/exec?page=ajouter');
+  await choisirImport(page);
   await page.evaluate(() => { document.getElementById('secours').open = true; });
   await page.fill('#reponse', ['T|Huit types|Essai|autre|🧪|🏆', '## Tout',
     'G|Il [a] faim et [est;était] fatigué.|a / est.',
@@ -1344,6 +1364,7 @@ try {
   await page.goto(BASE + '/exec');
   ok((await page.evaluate(() => (QUIZ.find(q => /listen-and-notes/.test(q.fichier)) || {}))).badge === '🏅' && (await page.evaluate(() => (QUIZ.find(q => /listen-and-notes/.test(q.fichier)) || {}).matiere)) === 'anglais', 'catalogue : badge et matière du quiz créé');
   await page.goto(BASE + '/exec?page=ajouter');
+  await choisirImport(page);
   await page.evaluate(() => { document.getElementById('secours').open = true; });
   await page.fill('#reponse', 'bonjour');
   await page.locator('#creer').click();
@@ -1986,6 +2007,7 @@ try {
     const g = await ev(`(() => { const k = "AIza" + "x".repeat(35); apiGeminiCle({ cle: k }); return pourEnfant_("${H}", cleGemini_) === k; })()`);
     ok(g.r === true, 'famille : clé Gemini saisie une fois, la même pour tous les enfants');
     await page.goto(BASE + '/exec?page=ajouter');
+    await choisirImport(page);
     ok(await page.locator(`#pour-qui input[data-parent="${P2}"]`).count() === 1 && /Hugo/.test(await page.locator('#pour-qui').innerText()), 'famille : « Ajouter aussi pour Hugo » sur la page de création');
     await page.locator(`#pour-qui input[data-parent="${P2}"]`).check();
     await page.locator('#secours').evaluate(d => { d.open = true; });
@@ -2007,6 +2029,7 @@ try {
     ok(/Hugo/.test(await page.locator('#famille span.on').textContent().catch(() => '')) && await page.locator(`#famille a[href="${P1}"]`).count() === 1, 'famille : espace parent de Hugo (…?e=<id>), lien de retour vers Lana');
     const nLana = (await ev('quizDuDossier(' + JSON.stringify(join(DRIVE, 'SoccaQuiz')) + ').length')).r;
     await page.goto(BASE + '/exec?e=' + H + '&page=ajouter');
+    await choisirImport(page);
     await page.locator('#secours').evaluate(d => { d.open = true; });
     await page.fill('#reponse', 'T|Les volcans de Hugo|Essai|sciences|🌋|🌋\nQ|Un volcan crache ?|de la lave|de l\'eau|du sable|exp=Lave.\nQ|Le cratère est ?|en haut|en bas|à côté|exp=En haut.\nQ|L\'Etna est en ?|Italie|France|Espagne|exp=Sicile.');
     await page.locator('#creer').click();

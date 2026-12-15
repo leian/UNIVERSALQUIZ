@@ -105,6 +105,33 @@ a.btn.brille::after{content:"";position:absolute;top:0;left:-60%;width:40%;heigh
 #guide .btn,.ok .btn {min-height:44px;max-width:100%;margin:4px 0;white-space:normal}
 #guide img {object-fit:contain;vertical-align:middle}
 .ok .btn:not(.principal):not(.brille) {background:var(--card);color:var(--ink);border:2px solid var(--line)}
+[hidden]{display:none!important}
+main{overflow-wrap:anywhere}
+.btn,.choix,summary{min-height:44px;max-width:100%;white-space:normal}
+summary{padding:10px 0}
+#progression,#destinataire{display:flex;align-items:center;justify-content:center;gap:10px;margin:12px auto;color:var(--soft)}
+#progression span{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:2px solid var(--line);font-weight:700}
+#progression [aria-current]{background:var(--accent);border-color:var(--accent);color:white}
+#progression .fait{color:var(--ok);border-color:currentColor}
+#changer-profil label,.methode{display:flex;width:100%;align-items:center;gap:12px;padding:12px;margin:10px 0;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+#changer-profil label:has(:checked),.methode[aria-pressed=true]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 5%,var(--card))}
+#changer-profil input{margin-left:auto;accent-color:var(--accent);width:20px;height:20px;flex:none}
+.methode{display:block}
+.methode small,.methode strong{display:block}
+.methode small{color:var(--accent);font-weight:700}
+.suite,.choix,.ok .principal,#g-creer{width:100%;justify-content:center;margin-top:8px}
+.vignettes figure{margin:0;text-align:center;border:1px solid var(--line);border-radius:12px;padding:4px}
+.vignettes img{display:block;margin:auto}
+.vignettes button{width:44px;height:44px;padding:0;justify-content:center}
+#destinataire img,#changer-profil img{object-fit:contain}
+#fin .ok{background:var(--card);border:2px solid var(--line);border-radius:16px}
+#fin .ok:has(.principal) .brille{background:var(--card);color:var(--ink);border:2px solid var(--line);animation:none}
+#profils{margin-top:10px}
+#progression:focus{outline:none}
+#fin h2{font-size:1.25rem}
+#fin .resume{clear:both;padding:12px;background:var(--bg);border-radius:12px}
+#reponse{font-size:16px}
+@media(max-width:380px){main{padding:18px 10px 40px}.etape{padding:12px}h1{font-size:1.45rem}.btn.grand{padding:12px;font-size:1rem}}
 </style>
 </head>
 <body>
@@ -127,17 +154,38 @@ a.btn.brille::after{content:"";position:absolute;top:0;left:-60%;width:40%;heigh
     <button class="btn" type="button" id="maths-creer" hidden>Enregistrer ce quiz</button>
     <div id="maths-resultat" aria-live="polite"></div>
   </details>
-  <section id="guide" class="etape" aria-label="Destinataire">
-    <strong id="destinataire">Ton profil</strong>
-    <details id="changer-profil" hidden><summary>Changer de profil</summary></details>
-    <p class="petit">1. Leçon et réglages · 2. Création · 3. Quiz prêt</p>
+  <p id="erreur-chargement" class="ko" hidden>Impossible de charger les profils. Reviens à l’espace parent et réessaie.</p>
+  <div id="progression" role="group" tabindex="-1"></div>
+  <section id="guide" class="etape" hidden>
+    <h2>Pour qui crées-tu ce quiz ?</h2>
+    <div id="changer-profil"></div>
+    <button class="btn suite" id="confirmer">Suivant</button>
+    <p role="alert" id="erreur-profil"></p>
   </section>
-
-  <section class="etape" id="lecon">
-    <h2><span class="num">1</span> Prends la leçon en photo</h2>
-    <p>Une photo par page, bien droite et bien nette.</p>
-    <p class="petit">Pas de leçon sous la main ? Une simple photo suffit : une part de socca donne un quiz sur la cuisine niçoise, un chat et un chien un quiz sur les animaux de compagnie.</p>
-    <p class="petit">Ne photographie ni le nom ni le visage de l'enfant.</p>
+  <strong id="destinataire" hidden></strong>
+  <section class="etape" id="lecon" hidden>
+    <h2>Ajoute les leçons</h2>
+    <p>Une photo nette par page, sans nom ni visage.</p>
+      <div class="choix-photos">
+        <input type="file" id="g-camera" accept="image/*" capture="environment">
+        <label class="choix" for="g-camera">📷 Photographier</label>
+        <input type="file" id="g-photos" accept="image/*" multiple>
+        <label class="choix" for="g-photos">🖼️ Ajouter des photos</label>
+      </div>
+    <p class="petit" id="pages" role="status"></p>
+    <div id="g-vignettes" class="vignettes"></div>
+    <a href="#" id="g-vider" hidden>Retirer les photos</a>
+    <div id="info-photos" aria-live="polite"></div>
+    <p class="petit" id="sans-source">Tu peux continuer sans photo pour importer la réponse de ton IA.</p>
+    <button id="suivant" class="btn suite">Suivant</button>
+    <button id="profils" class="btn leger" hidden>← Destinataire</button>
+  </section>
+  <div id="methodes" hidden>
+  <nav class="etape" aria-label="Méthode de création">
+    <h2>Comment créer ton quiz ?</h2>
+    <button class="methode" data-vers="gemini"><small>Méthode recommandée</small><strong>✨ Création automatique</strong>SoccaQuiz génère ton quiz à partir des leçons.</button>
+    <button class="methode" data-vers="autre-ia"><strong>Utiliser ton IA</strong>Crée ton quiz avec ton assistant IA habituel.</button>
+    <details id="parametres"><summary>Paramètres du quiz</summary>
     <div class="ligne">
       <span id="classe-saisie"><label for="classe">Classe</label>
       <input type="text" id="classe" placeholder="ex. CM1" size="10"></span>
@@ -147,19 +195,12 @@ a.btn.brille::after{content:"";position:absolute;top:0;left:-60%;width:40%;heigh
     </div>
     <div id="pour-qui" class="pour-qui" hidden></div>
     <p class="petit">20 questions suffisent pour une partie. 30 ou 40 font varier les questions d'une partie à l'autre, mais l'IA met plus longtemps.</p>
-  </section>
-
-  <nav class="etape" aria-label="Méthode de création">
-    <h2>Comment créer ton quiz ?</h2>
-    <p>Choisis ta méthode pour photographier la leçon ou ajouter tes photos.</p>
-    <button class="btn" type="button" data-vers="gemini">Création automatique avec Gemini</button>
-    <p class="petit">Une clé Gemini est nécessaire la première fois.</p>
-    <button class="btn leger" type="button" data-vers="autre-ia">Utiliser une autre IA</button>
-    <p class="petit">Envoie les consignes et les photos à ton assistant, puis reviens ici pour coller sa réponse.</p>
+    </details>
+    <button class="btn leger" id="precedent">← Leçons</button>
   </nav>
-  <section class="etape" id="gemini">
-    <button class="btn leger" type="button" data-vers="guide">← Profil et réglages</button>
-    <h2><span class="num">2A</span> ✨ Avec Gemini, sans copier-coller</h2>
+  <section class="etape" id="gemini" hidden>
+    <h2>Avec Gemini</h2>
+    <p id="sans-photo" class="petit">Ajoute une photo à l’étape précédente pour créer ton quiz avec Gemini.</p>
     <div id="g-sans-cle" class="cache">
       <p>Gemini, l'IA de Google, crée le quiz directement ici, gratuitement. Il faut d'abord une <b>clé Gemini</b>, à créer <b>une seule fois</b> :</p>
       <ol class="pas">
@@ -175,34 +216,17 @@ a.btn.brille::after{content:"";position:absolute;top:0;left:-60%;width:40%;heigh
       <p class="petit">La clé est gratuite et sans carte bancaire. En Europe, Google n'utilise pas les photos envoyées avec la clé gratuite pour améliorer ses produits ; ailleurs, il peut le faire. La clé Gemini est réservée à l'adulte qui la crée : l'enfant n'a jamais accès à Gemini.</p>
     </div>
     <div id="g-avec-cle" class="cache">
-      <div class="choix-photos">
-        <input type="file" id="g-camera" accept="image/*" capture="environment">
-        <label class="choix" for="g-camera">📷 Prendre une photo</label>
-        <input type="file" id="g-photos" accept="image/*" multiple>
-        <label class="choix" for="g-photos">🖼️ Photos du téléphone</label>
-      </div>
-      <p class="petit">Une leçon, ou une simple photo (un plat, des animaux…). Cadre sans le nom de ton enfant ni celui de l'école. Plusieurs pages ? Prends-les une par une : elles s'ajoutent. <a href="#" id="g-vider" hidden>Retirer les photos</a></p>
-      <div id="g-vignettes" class="vignettes"></div>
-      <button class="btn" id="g-creer" type="button" disabled>✨ Créer le quiz avec Gemini</button>
+      <button class="btn" id="g-creer" type="button" disabled>✨ Créer le quiz</button>
       <p class="petit"><a href="#" id="g-changer">Changer de clé Gemini</a></p>
     </div>
     <div id="g-resultat" aria-live="polite"></div>
   </section>
 
-  <section class="etape" id="autre-ia">
-    <button class="btn leger" type="button" data-vers="guide">← Profil et réglages</button>
-    <h2><span class="num">2B</span> Ou avec une autre IA</h2>
+  <section class="etape" id="autre-ia" hidden>
+    <h2>Avec ton assistant</h2>
     <ol class="ia-pas">
-      <li id="partage" hidden><b>Choisis les photos, puis envoie-les à une IA</b>
+      <li id="partage" hidden><b>Choisis ton assistant IA</b>
         <div>
-          <div class="choix-photos">
-            <input type="file" id="p-camera" accept="image/*" capture="environment">
-            <label class="choix" for="p-camera">📷 Prendre une photo</label>
-            <input type="file" id="p-photos" accept="image/*" multiple>
-            <label class="choix" for="p-photos">🖼️ Photos du téléphone</label>
-          </div>
-          <p class="petit">Plusieurs pages ? Prends-les une par une : elles s'ajoutent. <a href="#" id="p-vider" hidden>Retirer les photos</a></p>
-          <div id="p-vignettes" class="vignettes"></div>
           <button class="btn" id="partager" type="button" disabled>📤 Envoyer à une IA</button>
           <p class="petit" id="partage-info" aria-live="polite"></p>
         </div>
@@ -218,13 +242,13 @@ a.btn.brille::after{content:"";position:absolute;top:0;left:-60%;width:40%;heigh
           <a class="btn leger ia" data-ia="https://grok.com/?q=" href="https://grok.com/" target="_blank" rel="noopener">Grok</a>
         </div>
         <p class="petit" id="copie-ok"></p></li>
-      <li><b>Copie sa réponse.</b> L'IA répond par un bloc de texte : pas besoin de le lire, clique sur l'icône <span class="ico-copie" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span> en haut à droite du bloc.
+      <li><b>Copie sa réponse.</b><details><summary>Où trouver le bouton Copier ?</summary> L'IA répond par un bloc de texte : pas besoin de le lire, clique sur l'icône <span class="ico-copie" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></span> en haut à droite du bloc.
         <div class="bloc-ia" aria-hidden="true"><div class="bloc-tete"><span>texte</span><span class="bloc-copier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg> Copier</span></div><pre>T|Les volcans|Volcans et éruptions|sciences|🌋|🔥
 ## Les volcans|🌋
 Q|Comment s'appelle l'ouverture au sommet ?|le cratère|…
 V|La lave est de la roche fondue.|V|…</pre></div>
         <p class="petit bloc-pret">✅ Quiz prêt ! Clique sur Copier…</p>
-        <p class="petit">Attends « ✅ Quiz prêt ! » sous le bloc : avant, l'IA écrit encore.</p></li>
+        <p class="petit">Attends « ✅ Quiz prêt ! » sous le bloc : avant, l'IA écrit encore.</p></details></li>
       <li><b>Reviens ici</b> et clique sur :<br>
         <button class="btn grand" id="coller-creer" type="button">📥 Coller et créer le quiz</button></li>
     </ol>
@@ -243,6 +267,8 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     <p class="petit">L'IA n'a pas encore fini ? <a href="#" id="fermer-retour">Plus tard</a></p>
   </div>
 
+  </div>
+  <section id="fin" hidden></section>
   <div id="maj" class="maj" hidden></div>
   <a class="retour" id="retour" href="index.html">📚 Revenir à mes quiz</a>
 </main>
@@ -251,42 +277,95 @@ V|La lave est de la roche fondue.|V|…</pre></div>
 <script>
 (function () {
   const $ = id => document.getElementById(id);
-  // lien direct depuis l'aide (…/parent/#ajouter/gemini ou #ajouter/autre-ia) : on amène l'écran à la bonne étape
-  setTimeout(() => { const c = { gemini: 'gemini', 'autre-ia': 'autre-ia', ia: 'autre-ia' }[(window.__UQ || {}).cible || ''], el = c && $(c); if (el) try { el.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (e) { el.scrollIntoView(); } }, 400);
   const U = window.__UQ || {};
   const h = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
   const profil = (U.famille || []).find(x => x.ici);
   const adulte = U.classe === 'adulte';
-  let dejaCree = (window.QUIZ || []).some(q => q.fichier && q.fichier !== 'quiz_exemple_capitales.html');
-  $('destinataire').textContent = adulte ? 'Mes révisions' : 'Quiz pour ' + (profil && profil.prenom || 'mon enfant');
-  function portrait(cible, theme) {
+  const sq = U.direct && window.parent.SQ;
+  const urlPage = nom => (U.url || '') + (U.url && U.url.includes('?') ? '&' : '?') + 'page=' + encodeURIComponent(nom);
+  const famille = U.famille || [];
+  const multiple = famille.length > 1;
+  const prenom = profil && profil.prenom || '';
+  const reprise = sq && window.frameElement && window.frameElement.brouillonQuiz;
+  if (reprise) delete window.frameElement.brouillonQuiz;
+  let methode = reprise && reprise.methode || (['ia','autre-ia'].includes(U.cible) ? 'autre-ia' : 'gemini');
+  let etape, publie = false;
+  function portrait(cible, x) {
     const photo = document.createElement('img');
     photo.width = photo.height = 44; photo.alt = '';
     photo.onerror = () => photo.remove();
-    photo.src = 'https:\/\/leian.github.io/UNIVERSALQUIZ/themes/' + theme + '/accueil.webp';
+    photo.src = 'https:\/\/leian.github.io/UNIVERSALQUIZ/themes/' + (x.portrait || (x.ici && U.theme) || 'explorateurs') + '/accueil.webp';
     cible.prepend(photo);
   }
-  if (profil) portrait($('destinataire'), U.theme === 'lycee' ? 'lycee-' + (U.mascotte || 'gothique') : U.theme || 'explorateurs');
-  if (U.famille && U.famille.length > 1) {
-    const menu = $('changer-profil');
-    menu.hidden = false; menu.open = true;
-    for (const x of U.famille) {
-      if (x.ici || !x.parent) continue;
-      const lien = document.createElement('a');
-      lien.href = x.parent.split('#')[0] + '#ajouter'; lien.target = '_top';
-      lien.className = 'btn leger';
-      lien.textContent = x.prenom + (x.classe ? ' · ' + x.classe : '');
-      const i = (U.classes || []).indexOf(x.classe);
-      portrait(lien, x.classe === 'adulte' ? 'parent' : i < 0 ? 'explorateurs' : i <= 2 ? 'petits' : i <= 4 ? 'lecteurs' : i <= 7 ? 'explorateurs' : i <= 11 ? 'college' : 'lycee');
-      menu.appendChild(lien);
+  $('destinataire').textContent = adulte ? 'Mes révisions' : 'Quiz pour ' + (prenom || 'mon enfant') + (U.classe ? ' — ' + U.classe : '');
+  if (profil) portrait($('destinataire'), profil);
+  let choix = profil;
+  if (multiple) {
+    for (const x of famille) {
+      const ligne = document.createElement('label');
+      const radio = document.createElement('input');
+      radio.type = 'radio'; radio.name = 'profil'; radio.checked = x.ici;
+      radio.onchange = () => { choix = x; $('confirmer').disabled = false; };
+      ligne.textContent = (x.prenom || 'Sans prénom') + (x.classe ? ' · ' + x.classe : '');
+      portrait(ligne, x);
+      ligne.append(radio);
+      $('changer-profil').append(ligne);
     }
+    $('confirmer').disabled = !choix;
+    $('profils').hidden = false;
   }
-  function allerEtape(id) {
-    const cible = $(id);
-    cible.tabIndex = -1; cible.focus({ preventScroll: true });
-    cible.scrollIntoView({ block: 'start' });
+  const parcours = multiple ? ['guide','lecon','methodes','fin'] : ['lecon','methodes','fin'];
+  function afficher(id) {
+    if ((creation || publie) && id !== 'fin') return;
+    etape = id;
+    for (const nom of parcours) $(nom).hidden = nom !== id;
+    $('destinataire').hidden = id === 'guide' || id === 'fin';
+    partiIA = false; barre(false);
+    const progression = $('progression'), index = parcours.indexOf(id);
+    progression.setAttribute('aria-label', 'Étape ' + (index + 1) + ' sur ' + parcours.length);
+    progression.replaceChildren();
+    parcours.forEach((nom, i) => {
+      const point = document.createElement('span');
+      point.textContent = i < index ? '✓' : i + 1;
+      if (i < index) point.className = 'fait';
+      if (i === index) point.setAttribute('aria-current', 'step');
+      progression.append(point);
+    });
+    if (id === 'methodes') choisirMethode(methode);
+    progression.focus({preventScroll:true});
+    $('retour').hidden = id === 'fin';
+    window.scrollTo(0, 0);
   }
-  document.querySelectorAll('[data-vers]').forEach(b => b.onclick = () => allerEtape(b.dataset.vers));
+  function choisirMethode(nom) {
+    if (creation) return;
+    methode = nom;
+    partiIA = false; barre(false);
+    document.querySelectorAll('[data-vers]').forEach(b => {
+      $(b.dataset.vers).hidden = b.dataset.vers !== nom;
+      b.setAttribute('aria-pressed', String(b.dataset.vers === nom));
+    });
+    $('sans-photo').hidden = !!photos.length;
+    $('partager').hidden = !photos.length;
+    $('partager').disabled = !photos.length;
+  }
+  document.querySelectorAll('[data-vers]').forEach(b => b.onclick = () => choisirMethode(b.dataset.vers));
+  $('confirmer').onclick = () => {
+    if (choix.ici) return afficher('lecon');
+    if (!sq || !sq.choisirDestinataire || !choix.id) {
+      window.top.location.href = choix.parent.split('#')[0] + (sq ? '#ajouter/lecons' : (choix.parent.includes('?') ? '&' : '?') + 'page=ajouter&lecons=1');
+      return;
+    }
+    $('confirmer').disabled = true;
+    $('changer-profil').inert = true;
+    sq.choisirDestinataire(choix.id, {photos, methode, nb:$('nb').value, texte:$('reponse').value, secours:$('secours').open}, () => {
+      $('erreur-profil').textContent = 'Profil indisponible. Réessaie ou choisis un autre profil.';
+      $('changer-profil').inert = false;
+      $('confirmer').disabled = false;
+    });
+  };
+  $('suivant').onclick = () => afficher('methodes');
+  $('precedent').onclick = () => afficher('lecon');
+  $('profils').onclick = () => afficher('guide');
   const RESEAU = 'Pas de connexion Internet ? Vérifie le réseau, puis réessaie.';
   // message d'échec de google.script.run (souvent en anglais) : une phrase simple, le détail entre parenthèses
   const echecGoogle = e => { const m = String((e && e.message) || e || ''); return /network|HTTP 0|connection|failed to fetch|timed? ?out/i.test(m) ? RESEAU : 'Le site n\'a pas répondu. Recharge la page, puis réessaie.' + (m ? ' (' + m.slice(0, 120) + ')' : ''); };
@@ -410,7 +489,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
   if (U.classe) {
     $('classe').value = U.classe === 'adulte' ? '' : U.classe;
     $('classe-saisie').hidden = true;
-    const reglages = U.url ? U.url + '?page=tableau-de-bord#reglages' : 'tableau-de-bord.html#reglages';
+    const reglages = U.url ? urlPage('tableau-de-bord') + '#reglages' : 'tableau-de-bord.html#reglages';
     $('classe-info').innerHTML = 'Classe : <b>' + h(U.classe === 'adulte' ? 'adulte' : U.classe) + '</b> <a class="petit" href="' + h(reglages) + '" target="_top">changer</a>';
     $('classe-info').hidden = false;
   } else {
@@ -478,6 +557,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     if (bouton) { bouton.disabled = true; bouton.classList.add('occupe'); bouton.innerHTML = '<span class="roue" aria-hidden="true"></span> Création en cours…'; }
     document.addEventListener('visibilitychange', garder); window.addEventListener('beforeunload', retenir);
     garder(); res.__p = p; peindre();
+    res.scrollIntoView({block:"nearest"});
     return p;
   }
   window.__suivre = suivre;                                    // pour les tests
@@ -708,6 +788,35 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     }
     return creerDirect(await illustrations(texte), res, bouton, cible, diagnostic);
   }
+  // Ancienne page Apps Script sans coquille SQ : seul le lien enfant fourni par le serveur est partageable.
+  function partageClassique(zone) {
+    const info = document.createElement('p');
+    info.setAttribute('role', 'status');
+    async function copieLien() {
+      info.textContent = await copier(U.appli) ? 'Lien copié.' : 'Copie ce lien : ' + U.appli;
+    }
+    if (!adulte) {
+      const envoyer = document.createElement('button');
+      envoyer.className = 'btn principal';
+      envoyer.textContent = 'Envoyer le lien à mon enfant';
+      envoyer.onclick = async () => {
+        if (!navigator.share) return copieLien();
+        try {
+          await navigator.share({ title: 'Tes révisions SoccaQuiz', url: U.appli });
+          info.textContent = 'Vérifie dans ta messagerie que le lien est bien parti.';
+        } catch (e) {
+          if (e.name === 'AbortError') info.textContent = 'Partage annulé.';
+          else await copieLien();
+        }
+      };
+      zone.append(envoyer);
+    }
+    const copie = document.createElement('button');
+    copie.className = 'btn leger';
+    copie.textContent = 'Copier le lien';
+    copie.onclick = copieLien;
+    zone.append(copie, info);
+  }
   function creerDirect(texte, res, bouton, cible, diagnostic, local = false) {
     const arret = () => { if (res.__p) res.__p.fin(); };
     if (!String(texte || '').trim()) { arret(); res.innerHTML = '<div class="ko">Rien à coller : clique d\'abord sur « Copier » sous la réponse de l\'IA.</div>'; return Promise.resolve(); }
@@ -724,41 +833,45 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     return new Promise(fini => google.script.run
       .withSuccessHandler(r => {
         p.fin(); if (bouton) bouton.disabled = false;
-        if (!r || r.erreur) { res.innerHTML = '<div class="ko">😕 ' + h(r ? r.erreur : 'Erreur inconnue') + '</div>'; fini(r); return; }
-        const url = (U.url || '') + '?page=' + encodeURIComponent(r.page);
-        res.innerHTML = '<div class="ok"><span class="mascotte m-bravo cr-bravo"></span><p>🎉 Le quiz <b>' + h(r.titre) + '</b> est prêt' + (r.nb ? ' (' + r.nb + ' questions' + (r.jouables && r.jouables < r.nb ? ', dont ' + r.jouables + ' vraiment différentes : les autres reposent une même définition sous une autre forme' : '') + ')' : '') + '.</p>' +
+        if (!r || !r.ok || !r.page || r.erreur) {
+          res.innerHTML = '<div class="ko">😕 ' + h(r && r.erreur || 'Enregistrement non confirmé. Vérifie tes quiz avant de réessayer.') + '</div>';
+          fini(r && r.erreur ? r : null); return;
+        }
+        const url = urlPage(r.page);
+        const titre = adulte ? 'Ton quiz est prêt !' : prenom ? 'Le quiz de ' + prenom + ' est prêt !' : 'Le quiz est prêt !';
+        res.innerHTML = '<div class="ok"><span class="mascotte m-bravo cr-bravo"></span><h2>' + h(titre) + '</h2>' +
+          '<div class="resume"><strong>' + h(r.icone || '') + ' ' + h(r.titre) + '</strong><br>' +
+          h([r.matiere, $('classe').value].filter(Boolean).join(' · ')) +
+          '<br>' + h(r.nb) + (r.nb === 1 ? ' question' : ' questions') +
+          (r.illustrees != null ? ', dont ' + h(r.illustrees) + (r.illustrees === 1 ? ' illustrée' : ' illustrées') : '') + '</div>' +
+          '<div class="envoi"></div>' +
+          '<a class="btn brille" href="' + h(url) + '" target="_top">▶ Essayer le quiz</a> ' +
+          '<button class="btn leger encore">Créer un autre quiz</button>' +
+          '<p><a href="tableau-de-bord.html">Revenir à l’espace parent</a></p>' +
+          (r.jouables && r.jouables < r.nb ? '<p>' + h(r.jouables) + ' questions vraiment différentes : les autres reposent une même définition sous une autre forme.</p>' : '') +
           (r.avertissements && r.avertissements.length ? '<p class="petit">' + r.avertissements.map(h).join('<br>') + '</p>' : '') +
-          '<p>' + h(r.illustrees) + ' questions illustrées sur ' + h(r.nb) + '.</p>' + aVerifier(texte) + (r.sqlqTest ? modeTest(r.sqlqTest, diagnostic) : conseilsLangue(r.sqlqAvis)) +
           (r.aussi && r.aussi.length ? '<p>Ajouté aussi pour ' + r.aussi.map(h).join(', ') + '.</p>' : '') +
-          '<p><a class="btn brille" href="' + h(url) + '" target="_top">▶ Jouer au quiz</a></p>' +
-          (local ? '' : '<p class="petit">Joue deux ou trois questions pour vérifier : l\'IA peut se tromper si une photo est floue.</p>') + '</div>';
-        if (!local) $('reponse').value = '';
-        const bloc = res.querySelector('.ok');
-        const titre = String(texte).match(/^T\|[^|]*\|[^|]*\|([^|\r\n]+)/m);
-        const resume = document.createElement('p');
-        resume.textContent = [$('destinataire').textContent, titre && titre[1]].filter(Boolean).join(' · ');
-        bloc.prepend(resume);
-        const sq = U.direct && window.parent.SQ;
-        if (sq && sq.partageProfil && U.appli && !adulte) {
-          const partage = document.createElement('div');
-          const premier = !dejaCree;
-          dejaCree = true;
-          partage.innerHTML = (premier ? '<p><b>Le quiz est prêt ! Il ne reste plus qu’à envoyer son lien à ton enfant.</b></p>' : '<p><b>Le nouveau quiz est disponible dans son espace de révision.</b></p>') +
-            '<p>Un seul lien, tous ses quiz. Si ton enfant a déjà son lien, inutile de le renvoyer. Les nouveaux quiz apparaissent dès qu’il rouvre son espace en ligne sur téléphone, tablette ou ordinateur.</p>';
-          sq.partageProfil(partage, U.appli, false);
-          bloc.querySelector('a.brille').parentNode.before(partage);
+          (local ? '' : '<p class="petit">Joue deux ou trois questions pour vérifier : l’IA peut se tromper si une photo est floue.</p>') +
+          aVerifier(texte) + (r.sqlqTest ? modeTest(r.sqlqTest, diagnostic) : conseilsLangue(r.sqlqAvis)) + '</div>';
+        const envoi = res.querySelector('.envoi');
+        if (U.appli && (!sq || sq.partageProfil)) {
+          envoi.innerHTML = adulte ? '<p>Retrouve tes quiz sur tes appareils avec ton lien personnel.</p>' :
+            '<p><b>Un seul lien, tous ses quiz.</b> Envoie ce lien à ton enfant pour réviser sur téléphone, tablette ou ordinateur. S’il l’a déjà, il suffit de rouvrir son espace en ligne.</p>';
+          if (sq) sq.partageProfil(envoi, U.appli, adulte);
+          else partageClassique(envoi);
         }
-        if (sq && adulte && U.appli && sq.partageProfil) {
-          const lien = document.createElement('div');
-          sq.partageProfil(lien, U.appli, true);
-          bloc.appendChild(lien);
+        res.querySelector('.encore').onclick = () => {
+          if (sq) sq.aller('ajouter');
+          else window.top.location.href = urlPage('ajouter');
+        };
+        if (!local) {
+          publie = true;
+          $('reponse').value = '';
+          photos = []; dessinerPages();
+          $('fin').append(res);
+          afficher('fin');
         }
-        const encore = document.createElement('button');
-        encore.type = 'button'; encore.className = 'btn'; encore.textContent = 'Créer un autre quiz';
-        encore.onclick = () => allerEtape('guide');
-        bloc.appendChild(encore);
-        if (sq) bloc.insertAdjacentHTML('beforeend', '<p><a href="tableau-de-bord.html">Revenir à l’espace parent</a></p>');
-        montrerJouer(res);
+        if (!res.querySelector('.principal')) montrerJouer(res);
         fini(r);
       })
       .withFailureHandler(e => { p.fin(); if (bouton) bouton.disabled = false; res.innerHTML = '<div class="ko">😕 ' + h(echecGoogle(e)) + '</div>'; fini(null); })
@@ -993,15 +1106,18 @@ V|La lave est de la roche fondue.|V|…</pre></div>
   liensIA.forEach(a => a.addEventListener('click', () => { partiIA = true; $('ia-nom').textContent = a.textContent.trim() || 'L\'IA'; }));
   // un seul bouton « Coller et créer » à l'écran : celui de la barre du bas au retour de l'IA, sinon celui de l'étape 3
   const barre = vu => { $('barre-retour').hidden = !vu; $('coller-creer').hidden = vu; };
-  const montrerRetour = () => { if (partiIA && document.visibilityState === 'visible') barre(true); };
+  const montrerRetour = () => { if (etape === 'methodes' && !creation && partiIA && document.visibilityState === 'visible') barre(true); };
   document.addEventListener('visibilitychange', montrerRetour);
   window.addEventListener('focus', montrerRetour);
   $('fermer-retour').addEventListener('click', e => { e.preventDefault(); partiIA = false; barre(false); });
   $('coller-retour').addEventListener('click', () => { partiIA = false; barre(false); $('coller-creer').scrollIntoView({ block: 'center' }); $('coller-creer').click(); });
 
   $('coller-creer').addEventListener('click', async () => {
+    if (creation || publie) return;
+    verrouiller(true);
     let texte = '';
     try { texte = await navigator.clipboard.readText(); } catch (e) {}
+    verrouiller(false);
     if (!texte.trim()) {
       $('secours').open = true; $('reponse').focus();
       $('resultat').innerHTML = '<p class="petit">Ce navigateur ne me laisse pas lire le presse-papiers : colle la réponse dans le cadre juste en dessous (appui long, puis « Coller »), puis clique sur « Créer le quiz ».</p>';
@@ -1013,6 +1129,21 @@ V|La lave est de la roche fondue.|V|…</pre></div>
   // quiz collé (Claude, ChatGPT, Mistral, Grok) : avec une clé Gemini, les seules lignes douteuses sont revues
   // (sans photos ni consignes, quota gratuit) ; sans clé, elles sont signalées au parent après la création
   async function creerColle(texte, res, bouton) {
+    if (creation || publie) return;
+    verrouiller(true);
+    try {
+      await importer(texte, res, bouton);
+    } catch (e) {
+      if (res.__p) res.__p.fin();
+      res.innerHTML = '<div class="ko">' + h(e.message) + '</div>';
+    } finally { verrouiller(false); }
+  }
+  function verrouiller(actif) {
+    creation = actif;
+    $('methodes').querySelectorAll('nav, #secours, .ia-pas, #g-avec-cle, #g-sans-cle').forEach(el => el.inert = actif);
+    if (actif) { partiIA = false; barre(false); }
+  }
+  async function importer(texte, res, bouton) {
     let t = String(texte || '');
     if (t.trim()) suivre(res, 2, bouton);
     if (cle && t.trim() && nbQuestions(t) >= 3 && (suspects(t).length || notionsSansQuestion(t).length)) {
@@ -1039,7 +1170,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
       const r = await appelJson(API_GEMINI.slice(0, -1) + '?pageSize=1', { headers: { 'x-goog-api-key': c } }, 30000);
       if (!r.ok) throw new Error(messageErreur(r));
       google.script.run
-        .withSuccessHandler(r => { $('g-enregistrer').disabled = false; if (r && r.erreur) { res.innerHTML = '<div class="ko">😕 ' + h(r.erreur) + '</div>'; return; } cle = c; $('g-cle').value = ''; etatGemini(); res.innerHTML = '<div class="ok">✅ Clé enregistrée. Choisis maintenant les photos.</div>'; })
+        .withSuccessHandler(r => { $('g-enregistrer').disabled = false; if (r && r.erreur) { res.innerHTML = '<div class="ko">😕 ' + h(r.erreur) + '</div>'; return; } cle = c; $('g-cle').value = ''; etatGemini(); res.innerHTML = '<div class="ok">✅ Clé enregistrée.</div>'; })
         .withFailureHandler(e => { $('g-enregistrer').disabled = false; res.innerHTML = '<div class="ko">😕 ' + h(echecGoogle(e)) + '</div>'; })
         .apiGeminiCle({ cle: c });
     } catch (e) {
@@ -1063,7 +1194,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
   /* ---------- autres IA : photos + demande envoyées ensemble par le menu Partager du téléphone ----------
      Un lien vers l'IA ne transporte que du texte ; le partage (Web Share) envoie aussi les photos à l'appli choisie.
      Sans partage de fichiers (ordinateur, navigateur intégré à une appli) : les liens vers les sites des IA, comme avant. */
-  let fichiersPartage = [];
+
   const peutPartager = (() => { try { return !!(navigator.share && navigator.canShare && navigator.canShare({ files: [new File(['x'], 'p.jpg', { type: 'image/jpeg' })] })); } catch (e) { return false; } })();
   if (peutPartager) {
     $('partage').hidden = false;
@@ -1076,34 +1207,13 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     $('partage-sites').hidden = !ouvert;
     $('partage-autre').setAttribute('aria-expanded', String(ouvert));
   }
-  // photo prise (appareil photo) ou choisie (galerie) : elle s'ajoute aux précédentes, jusqu'à MAX_PHOTOS
-  async function ajouterPartage(ev) {
-    const input = ev.target, tous = Array.from(input.files || []), fichiers = tous.slice(0, Math.max(0, MAX_PHOTOS - fichiersPartage.length)), info = $('partage-info');
-    $('partager').disabled = true; $('p-photos').disabled = $('p-camera').disabled = true;
-    const ecartees = [];
-    for (let i = 0; i < fichiers.length; i++) {
-      info.textContent = 'Préparation des photos ' + (i + 1) + '/' + fichiers.length + '…';
-      try {
-        const p = await reduire(fichiers[i]);
-        const blob = await (await fetch(p)).blob();
-        fichiersPartage.push(new File([blob], 'lecon-' + (fichiersPartage.length + 1) + '.jpg', { type: 'image/jpeg' }));
-        $('p-vignettes').insertAdjacentHTML('beforeend', '<img alt="Photo ' + fichiersPartage.length + '" src="' + p + '">');
-      } catch (e) { ecartees.push(fichiers[i]); }
-    }
-    input.value = ''; $('p-photos').disabled = $('p-camera').disabled = false;
-    const m = [];
-    if (tous.length > fichiers.length) m.push('Au plus ' + MAX_PHOTOS + ' photos : les suivantes ne sont pas gardées.');
-    if (ecartees.length) m.push((ecartees.length > 1 ? 'Photos écartées, illisibles par ce navigateur : ' : 'Photo écartée, illisible par ce navigateur : ') + ecartees.map(f => f.name).join(', ') + '.');
-    info.textContent = m.join(' ');
-    $('partager').disabled = !fichiersPartage.length;
-    $('p-vider').hidden = !fichiersPartage.length;
-  }
-  $('p-photos').addEventListener('change', ajouterPartage);
-  $('p-camera').addEventListener('change', ajouterPartage);
-  $('p-vider').addEventListener('click', e => { e.preventDefault(); fichiersPartage = []; $('p-vignettes').innerHTML = ''; $('partager').disabled = true; $('p-vider').hidden = true; $('partage-info').textContent = ''; });
   $('partager').addEventListener('click', async () => {
     const info = $('partage-info'), texte = messageCourt();
-    if (!fichiersPartage.length) return;
+    if (!photos.length) return;
+    const fichiersPartage = photos.map((photo, i) => {
+      const octets = Uint8Array.from(atob(photo.split(',')[1]), c => c.charCodeAt(0));
+      return new File([octets], 'lecon-' + (i + 1) + '.jpg', { type:'image/jpeg' });
+    });
     let image = null; try { image = await imageDemande(messageImage()); } catch (e) {}
     // la demande ne part que sur l'image (même envoi pour toutes les IA) ; texte seulement si l'image n'a pas pu être faite
     const data = image ? { files: [image].concat(fichiersPartage) } : { files: fichiersPartage, text: texte };
@@ -1165,7 +1275,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
   // photos réduites dans le navigateur (1600 px, JPEG) : envoi plus rapide, rien n'est gardé.
   // Une photo à la fois (8 photos de 12 Mpx décodées ensemble font planter Safari sur un vieil iPhone).
   const MAX_PHOTOS = 8;
-  let creation = false;                       // une création avec Gemini est en cours : photos figées
+  let creation = false; // verrou commun à Gemini et aux imports
   function versJpeg(source, l, ht) {
     const k = Math.min(1, 1600 / Math.max(l, ht));
     const c = document.createElement('canvas');
@@ -1193,11 +1303,43 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     return parImage(fichier);
   }
   const estHeic = f => /\.hei[cf]$/i.test(f.name || '') || /image\/hei[cf]/i.test(f.type || '');
-  function choixPhotos(actif) { $('g-photos').disabled = $('g-camera').disabled = !actif; $('g-vider').hidden = !photos.length; }
+  function dessinerPages() {
+    const liste = $('g-vignettes');
+    liste.replaceChildren();
+    $('sans-source').hidden = !!photos.length;
+    $('pages').textContent = photos.length + (photos.length > 1 ? ' pages ajoutées' : ' page ajoutée');
+    $('g-vider').hidden = !photos.length;
+    $('g-creer').disabled = !photos.length;
+    $('partage-info').textContent = '';
+    photos.forEach((src, i) => {
+      const cadre = document.createElement('figure'), image = document.createElement('img');
+      image.src = src; image.alt = 'Page ' + (i + 1);
+      cadre.append(image);
+      function action(symbole, nom, faire) {
+        const b = document.createElement('button');
+        b.className = 'btn leger'; b.textContent = symbole;
+        b.setAttribute('aria-label', nom + ' la page ' + (i + 1));
+        b.onclick = () => {
+          faire(); dessinerPages();
+          const suite = liste.children[Math.min(i, photos.length - 1)];
+          (suite ? suite.querySelector('button') : $('g-photos')).focus();
+        };
+        cadre.append(b);
+      }
+      if (i) action('←', 'Avancer', () => photos.splice(i - 1, 0, photos.splice(i, 1)[0]));
+      action('×', 'Retirer', () => photos.splice(i, 1));
+      liste.append(cadre);
+    });
+  }
+  function choixPhotos(actif) {
+    $('suivant').disabled = $('profils').disabled = !actif;
+    $('g-vignettes').inert = $('g-vider').inert = !actif;
+    $('g-photos').disabled = $('g-camera').disabled = !actif;
+  }
   // photo prise (appareil photo) ou choisie (galerie) : elle s'ajoute aux précédentes, jusqu'à MAX_PHOTOS
   async function ajouterPhotos(ev) {
     if (creation) return;
-    const res = $('g-resultat'), b = $('g-creer'), input = ev.target;
+    const res = $('info-photos'), b = $('g-creer'), input = ev.target;
     const tous = Array.from(input.files || []), fichiers = tous.slice(0, Math.max(0, MAX_PHOTOS - photos.length));
     b.disabled = true; choixPhotos(false);
     // chaque photo est traitée à part : une photo illisible n'empêche pas de garder les autres
@@ -1207,7 +1349,6 @@ V|La lave est de la roche fondue.|V|…</pre></div>
       try {
         const p = await reduire(fichiers[i]);
         photos.push(p);
-        $('g-vignettes').insertAdjacentHTML('beforeend', '<img alt="Photo ' + photos.length + '" src="' + p + '">');
       } catch (e) { ecartees.push(fichiers[i]); }
     }
     input.value = ''; choixPhotos(true);
@@ -1219,15 +1360,15 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     }
     res.innerHTML = !tous.length ? (photos.length ? '' : '<p class="petit">Aucune photo choisie.</p>')
       : m.length ? '<div class="' + (photos.length ? 'petit' : 'ko') + '">' + m.map(h).join('<br>') + '</div>' : '';
-    b.disabled = !photos.length;
+    dessinerPages();
   }
   $('g-photos').addEventListener('change', ajouterPhotos);
   $('g-camera').addEventListener('change', ajouterPhotos);
-  $('g-vider').addEventListener('click', e => { e.preventDefault(); if (creation) return; photos = []; $('g-vignettes').innerHTML = ''; $('g-creer').disabled = true; $('g-resultat').innerHTML = ''; choixPhotos(true); });
+  $('g-vider').addEventListener('click', e => { e.preventDefault(); if (creation) return; photos = []; dessinerPages(); $('info-photos').textContent = ''; });
 
   const BUDGET_GEMINI = 90000;
   const DELAI_MODELE_GEMINI = 45000;
-  const TROP_LONG = 'Gemini met trop de temps à répondre. Réessaie, ou utilise une autre IA ci-dessous.';
+  const TROP_LONG = 'Gemini met trop de temps à répondre. Réessaie ou choisis « Utiliser ton IA ».';
   async function appelJson(url, opts, delai) {
     const ctrl = new AbortController();
     const minuteur = setTimeout(() => ctrl.abort(), delai);
@@ -1247,11 +1388,11 @@ V|La lave est de la roche fondue.|V|…</pre></div>
   function messageErreur(r) {
     const d = r.d || {}, m = (d.error && ((d.error.status || '') + ' ' + (d.error.message || ''))) || '';
     if (r.status === 401 || /API_KEY_INVALID|API key not valid|API_KEY|UNAUTHENTICATED/i.test(m)) return 'Google refuse cette clé Gemini. Vérifie que tu l\'as copiée en entier, ou crée-en une nouvelle (« Changer de clé Gemini »).';
-    if (r.status === 429) return 'Le quota gratuit de Gemini est atteint pour le moment. Réessaie dans une minute (ou demain), ou utilise une autre IA ci-dessous.';
+    if (r.status === 429) return 'Le quota gratuit de Gemini est atteint pour le moment. Réessaie dans une minute (ou demain), ou choisis « Utiliser ton IA ».';
     if (/location is not supported/i.test(m)) return 'Gemini n\'est pas disponible depuis ce pays.';
     if (r.status === 403 || /PERMISSION_DENIED|SERVICE_DISABLED/i.test(m)) return 'Cette clé est limitée ou l\'API Gemini n\'est pas activée : crée une nouvelle clé dans Google AI Studio (« Changer de clé Gemini »).';
-    if (r.status >= 500) return 'Gemini est surchargé en ce moment. Réessaie dans un instant, ou utilise une autre IA ci-dessous.';
-    return 'Gemini a répondu une erreur (code ' + r.status + '). Réessaie dans un instant, ou utilise une autre IA ci-dessous.';
+    if (r.status >= 500) return 'Gemini est surchargé en ce moment. Réessaie dans un instant, ou choisis « Utiliser ton IA ».';
+    return 'Gemini a répondu une erreur (code ' + r.status + '). Réessaie dans un instant, ou choisis « Utiliser ton IA ».';
   }
   // un appel à Gemini : consignes en instruction système, demande + photos (copie figée du lot) dans le message
   async function appelGemini(lot, modeles, systeme, texte, echeance = Date.now() + BUDGET_GEMINI) {
@@ -1494,10 +1635,10 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     return quiz;
   }
   $('g-creer').addEventListener('click', async () => {
-    if (creation || !photos.length) return;
+    if (creation || publie || !photos.length || !cle) return;
     const res = $('g-resultat'), b = $('g-creer'), lot = photos.slice();
     const cible = Number($('nb').value);
-    creation = true; choixPhotos(false);
+    verrouiller(true); choixPhotos(false);
     const p = suivre(res, 0, b);
     p.etape(0, 'Envoi de la leçon à Gemini…');
     try {
@@ -1509,16 +1650,31 @@ V|La lave est de la roche fondue.|V|…</pre></div>
       try { texte = await relire(texte, n => p.etape(2, 'Gemini revoit ' + n + (n > 1 ? ' questions douteuses' : ' question douteuse') + '…'), echeance); } catch (e) {}
       const r = await creer(texte, res, null, cible);
       if (r && r.erreur) res.innerHTML += '<p class="petit">Réponse de Gemini : « ' + h(texte.slice(0, 300)) + (texte.length > 300 ? '…' : '') + ' »</p>';
-      else if (r && !r.erreur) {                            // quiz créé : on vide les photos, pour ne pas créer deux fois le même quiz
-        photos = []; $('g-vignettes').innerHTML = '';
-        res.insertAdjacentHTML('beforeend', '<p class="petit">Pour un autre quiz, choisis de nouvelles photos.</p>');
-      }
     } catch (e) {
       p.fin(); res.innerHTML = '<div class="ko">😕 ' + h(e.message) + '</div>';
     }
-    p.fin(); creation = false; choixPhotos(true);
+    p.fin(); verrouiller(false); choixPhotos(true);
     b.disabled = !photos.length;
   });
+
+  if (reprise) {
+    photos = reprise.photos;
+    $('nb').value = reprise.nb;
+    $('reponse').value = reprise.texte;
+    $('secours').open = reprise.secours;
+    majLiens();
+  }
+  dessinerPages();
+  if (sq && !profil) {
+    $('erreur-chargement').hidden = false;
+  } else if (sq && U.proprio && profil && !prenom && !multiple && !(window.QUIZ || []).some(q => q.fichier && q.fichier !== 'quiz_exemple_capitales.html')) {
+    sq.aller('tableau-de-bord');
+  } else {
+    const lienIA = ['ia','autre-ia','gemini'].includes(U.cible);
+    if (reprise || U.cible === 'lecons') afficher('lecon');
+    else if (multiple) afficher('guide');
+    else afficher(lienIA ? 'methodes' : 'lecon');
+  }
 
   // une nouvelle version du moteur est-elle publiée ? (dernière Release GitHub, même source que l'installateur)
   (async function () {

@@ -332,7 +332,8 @@ try {
     await fp.locator('a[href="ajouter.html"]').first().click();
     await pp.waitForFunction(() => location.hash === '#ajouter');
     fp = await cadreP();
-    await fp.locator('#secours').waitFor({ timeout: 10000 });
+    await fp.locator('#suivant').click();
+    await fp.locator('[data-vers="autre-ia"]').click();
     await fp.locator('#secours').evaluate(d => { d.open = true; });
     await fp.locator('#reponse').fill('T|Les planètes|Essai|sciences|🪐|🪐\nQ|La planète rouge ?|Mars|Vénus|Jupiter|exp=Mars.\nQ|La plus grosse ?|Jupiter|Mars|Terre|exp=Jupiter.\nQ|Notre planète ?|la Terre|Mars|la Lune|exp=La Terre.');
     await fp.locator('#creer').click();

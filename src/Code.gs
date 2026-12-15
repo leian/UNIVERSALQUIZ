@@ -379,7 +379,7 @@ function doGet(e) {
       if (html == null) return pageErreur_('Quiz introuvable', 'Aucun fichier « ' + page + '.html » dans le dossier Drive « ' + inst.dossier.getName() + ' ».');
     }
     chrono_('page');
-    return servir_(assembler_(html, page, inst));
+    return servir_(assembler_(html, page, inst, page === 'ajouter' && p.lecons === '1'));
   } catch (err) {
     console.error(err);
     return pageErreur_('Oups, une erreur', String(err && err.message || err));
@@ -649,13 +649,22 @@ function reglagesPage_(page, inst, cat) {
     cfg.razMot = CONFIG.prenom || 'zéro';         // mot à taper pour confirmer une remise à zéro
     try { cfg.dossierUrl = inst.dossier.getUrl(); } catch (e) {}   // Réglages → « Ouvrir le dossier Drive »
   }
-  if (!estEnfant_() && ['index', 'tableau-de-bord', 'ajouter'].indexOf(page) >= 0) try { cfg.famille = familleListe_().map(x => ({ prenom: x.prenom, classe: x.classe, parent: x.parent, ici: x.ici, couleur: x.couleur })); } catch (e) { cfg.famille = []; }
+  if (!estEnfant_() && ['index', 'tableau-de-bord', 'ajouter'].includes(page)) {
+    const creation = page === 'ajouter';
+    try {
+      cfg.famille = familleListe_(creation).map(x => ({
+        prenom: x.prenom, classe: x.classe, parent: x.parent, ici: x.ici, couleur: x.couleur,
+        ...(creation ? { id: x.id, portrait: x.portrait } : {})
+      }));
+      if (creation && cfg.famille.length === 1 && !cfg.famille[0].prenom) cfg.proprio = estProprietaire_();
+    } catch (e) { cfg.famille = []; }
+  }
   // la configuration est posée dans sa propre balise : Apps Script peut retirer les commentaires des fichiers,
   // on ne s'appuie donc sur aucun marqueur à remplacer dans pont.html
   return cfg;
 }
 
-function assembler_(html, page, inst) {
+function assembler_(html, page, inst, lecons = false) {
   const cat = catalogue_(inst.dossier);
   chrono_('catalogue');
   const aBadges = /src=["']commun\/badges\.js["']/i.test(html);
@@ -677,6 +686,7 @@ function assembler_(html, page, inst) {
 
   chrono_('moteur');
   const cfg = reglagesPage_(page, inst, cat);
+  if (lecons) cfg.cible = 'lecons';
   chrono_('reglages');
   if (CHRONO_) cfg.chrono = { etapes: CHRONO_.etapes, total: Date.now() - CHRONO_.t0, demande: CHRONO_DEMANDE_ };
   const pont = '<script>window.__UQ = ' + jsonScript_(cfg) + ';</script>\n' + lib_('lib/pont', false);
@@ -1700,12 +1710,17 @@ function inscrireFamille_() {}
 // enfants de la famille (ce programme) : prénom, classe, espace parent de chacun, dossier de ses quiz
 /* rang d'une classe pour trier les enfants : les plus petits d'abord (PS … Tle), puis les adultes ; classe inconnue à la fin */
 function rangClasse_(c) { const i = CLASSES.indexOf(String(c || '')); return i >= 0 ? i : c === 'adulte' ? CLASSES.length : CLASSES.length + 1; }
-function familleListe_() {
+function familleListe_(portraits = false) {
   const ici = enfantId_();
   const l = couleursEnfants_(enfants_()).map((x, ordre) => pourEnfant_(x.id, () => {
     let dossier = '';
     try { dossier = String(props_().getProperty('DOSSIER') || ''); } catch (e) {}
-    return { id: x.id, prenom: String(CONFIG.prenom || x.prenom || '').slice(0, 40), classe: classe_(), parent: urlParentIci_(x.id) || urlIci_(), dossier, ici: x.id === ici, couleur: x.c, ordre };
+    let portrait;
+    if (portraits) {
+      const theme = themeDe_(classe_()), genre = genre_();
+      portrait = (theme === 'lycee' ? 'lycee-' + mascotte_() : theme) + (genreDessine_(theme, genre) ? '-' + genre : '');
+    }
+    return { portrait, id: x.id, prenom: String(CONFIG.prenom || x.prenom || '').slice(0, 40), classe: classe_(), parent: urlParentIci_(x.id) || urlIci_(), dossier, ici: x.id === ici, couleur: x.c, ordre };
   }));
   // partout (menu des enfants, Réglages, « Ajouter aussi pour », « Partager ») : du plus petit au plus grand ;
   // même classe : ordre d'ajout. La couleur de chaque enfant ne change pas (elle est rangée avec lui).
@@ -1985,7 +2000,7 @@ function apiAjouterQuiz(texte, aussi, source, biblioV, cibleIllustree) {
   const nom = nomLibre_(inst.dossier, titre);
   inst.dossier.createFile(nom + '.html', html, MimeType.HTML);
   viderCatalogue_();
-  const r = { ok: true, page: nom, titre, nb, jouables, illustrees, avertissements: avert, sqlq, sqlqAvis: sqlqPourParent_(sqlq), aussi: copierAussi_(aussi, titre, html) };
+  const r = { ok: true, page: nom, titre, icone: q.icone, matiere: q.matiere, nb, jouables, illustrees, avertissements: avert, sqlq, sqlqAvis: sqlqPourParent_(sqlq), aussi: copierAussi_(aussi, titre, html) };
   if (compteTest_()) r.sqlqTest = sqlqPourTest_(sqlq);
   return r;
 }
@@ -2087,7 +2102,7 @@ function construireQuiz_(texte, source, biblioV, cibleIllustree) {
   let sqlq = null; try { sqlq = sqlqObserver_(questions, { matiere, declaree: String(d.matiere || '') }); } catch (e) { sqlq = { erreur: String(e && e.message || e).slice(0, 120) }; }
   if (sqlq && sqlq.constats) sqlq.constats.forEach(c => { c.q = String(questions[c.i] && questions[c.i].q || '').slice(0, 120); });
   const illustrees = questions.filter(estIllustree).length;
-  return { html, titre, nb: questions.length, jouables, illustrees, avert, sqlq };
+  return { html, titre, icone, matiere: MATIERES[matiere].nom, nb: questions.length, jouables, illustrees, avert, sqlq };
 }
 
 /* même énoncé, même support (image, notes, phrase à écouter, figure) et réponses incompatibles : anomalie certaine,

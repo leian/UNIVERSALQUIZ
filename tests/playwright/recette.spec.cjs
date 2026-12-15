@@ -25,16 +25,30 @@ async function ouvrirImport(page, famille) {
   await formulaireImport(page);
 }
 
-async function formulaireImport(page) {
+async function formulaireImport(page, profil) {
   const parent = cadre(page);
   await parent.getByRole('tab', { name: /^Quiz/ }).click();
   await parent.locator('#p-quiz').getByRole('link', { name: 'Créer un quiz', exact: true }).click();
   await expect(page).toHaveURL(/#ajouter$/);
-  await cadre(page).getByText('Ça ne marche pas ?', { exact: true }).click();
+  if (profil) {
+    await expect(cadre(page).getByRole('radio', { name: profil })).toBeChecked();
+    await cadre(page).locator('#confirmer').click();
+  }
+  await ouvrirMethode(cadre(page));
+}
+
+async function ouvrirMethode(c) {
+  await c.locator('#suivant').click();
+  await c.locator('[data-vers="autre-ia"]').click();
+  await c.getByText('Ça ne marche pas ?', { exact: true }).click();
 }
 
 async function importer(page, texte) {
   const contenu = cadre(page);
+  if (await contenu.locator('#fin .encore').isVisible()) {
+    await contenu.locator('#fin .encore').click();
+    await ouvrirMethode(contenu);
+  }
   await contenu.locator('#reponse').fill(texte);
   await contenu.getByRole('button', { name: /Créer le quiz/ }).click();
 }
@@ -123,17 +137,18 @@ test('UX-002 · la racine reprend le contexte parent, le lien enfant reste prior
   await expect(page).toHaveURL(origine + '/connexion/');
 });
 
+async function verifierLargeurs(page) {
+  const corps = cadre(page).locator('body');
+  for (const width of [320, 360, 375, 430, 768, 1280, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    await expect.poll(() => corps.evaluate(el => el.ownerDocument.documentElement.scrollWidth)).toBe(width);
+  }
+}
+
 test('UX-003 à 007 · profil, import, partage et révision', async ({ page, famille }) => {
   test.setTimeout(120000);
   const capture = async nom => {
     if (process.env.SQ_UX) await page.screenshot({scale:'css', path: process.env.SQ_UX + '/' + nom + '.png'});
-  };
-  const verifier = async () => {
-    const corps = cadre(page).locator('body');
-    for (const width of [320, 360, 375, 430, 768, 1280, 390]) {
-      await page.setViewportSize({ width, height: 844 });
-      await expect.poll(() => corps.evaluate(el => el.ownerDocument.documentElement.scrollWidth)).toBe(width);
-    }
   };
   await famille.sansProfil();
   await page.addInitScript(() => {
@@ -143,31 +158,40 @@ test('UX-003 à 007 · profil, import, partage et révision', async ({ page, fam
   await page.goto(famille.invitation);
   const parent = cadre(page);
   await expect(parent.locator('#bienvenue')).toBeVisible();
-  await verifier();
+  await verifierLargeurs(page);
   await capture('04-profil');
   await parent.locator('#premier-nom').fill('Camille');
   await parent.locator('#premier-niveau').selectOption('6e');
   await parent.getByRole('button', { name: 'Créer mon premier profil' }).click();
   await expect(parent.locator('#suite-profil')).toBeVisible();
-  await verifier();
+  await verifierLargeurs(page);
   await capture('05-parent');
   await parent.locator('#suite-profil a').click();
   await expect(parent.locator('#destinataire')).toContainText('Camille');
-  await verifier();
-  await capture('06-lecon');
+  await verifierLargeurs(page);
+  await expect(parent.locator('#guide')).toBeHidden();
+  await expect(parent.locator('#progression span')).toHaveCount(3);
+  await capture('court-1');
+  await parent.locator('#suivant').click();
+  await verifierLargeurs(page);
+  await capture('court-2');
   await parent.locator('[data-vers="gemini"]').click();
   await capture('07-gemini');
   await parent.locator('[data-vers="autre-ia"]').click();
+  await verifierLargeurs(page);
   await capture('08-autre-ia');
   await parent.getByText('Ça ne marche pas ?', { exact: true }).click();
   await importer(page, [entete, ...lignes].join('\n'));
   const succes = parent.locator('#resultat .ok');
   await expect(succes).toContainText('5 questions');
+  await expect(succes).toContainText('Le quiz de Camille est prêt');
+  await expect(succes.locator('.resume')).toContainText('Maths');
+  await capture('court-3');
   await succes.getByText('Envoyer le lien à mon enfant').click();
   await expect(succes).toContainText('Lien copié');
   const lien = await page.evaluate(() => window.lienCopie);
   expect(lien).not.toMatch(/parent|#i=|apercu/);
-  await verifier();
+  await verifierLargeurs(page);
   await succes.locator('.principal').evaluate(b => b.scrollIntoView({block:'center'}));
   await capture('09-partage');
   await page.evaluate(() => Object.defineProperty(navigator, 'share', {
@@ -179,7 +203,7 @@ test('UX-003 à 007 · profil, import, partage et révision', async ({ page, fam
   await page.goto(lien);
   const carte = cadre(page).locator('a.card').filter({ hasText: titre });
   await expect(carte).toBeVisible();
-  await verifier();
+  await verifierLargeurs(page);
   await expect(cadre(page).locator('#foot')).toHaveCount(0);
   if (process.env.SQ_UX) {
     await cadre(page).locator('.salut .mascotte').evaluate(async el => {
@@ -1082,7 +1106,7 @@ for (const [scenario, jouerRobin] of [
     let quizRobin;
     let adresseQuizRobin;
     if (jouerRobin) {
-      await formulaireImport(page);
+      await formulaireImport(page, /Robin/);
       await importer(page, [entete, ...lignes].join('\n'));
       await expect(cadre(page).locator('#resultat .ok')).toContainText('5 questions');
       quizRobin = await context.newPage();
@@ -1811,16 +1835,24 @@ test('UX-005 · plusieurs profils et génération automatique après un échec s
   await fermerConseilInstallation(page);
   const p = cadre(page);
   await p.getByRole('tab', { name: /Réglages/ }).click();
+  await p.locator('#choix-classe').selectOption('6e');
+  await expect(p.locator('#choix-classe option[selected]')).toHaveAttribute('value','6e');
+  await expect(p.locator('#choix-classe')).toBeEnabled();
   await p.getByPlaceholder('Prénom', { exact: true }).fill('Robin');
   await p.locator('#nouvel-classe').selectOption('CE2');
   await p.getByRole('button', { name: 'Ajouter un enfant' }).click();
   await p.getByRole('link', { name: /Ouvrir l'espace parent de Robin/ }).click();
   await expect(p.locator('#famille summary')).toContainText('Robin');
   await p.locator('#suite-profil a').click();
-  await expect(p.locator('#changer-profil a')).toContainText('Camille');
-  await capture('06-profils');
-  await p.locator('#changer-profil a').click();
+  await page.setViewportSize({width:390,height:844});
+  await expect(p.locator('#changer-profil label')).toHaveCount(2);
+  await expect(p.locator('#progression span')).toHaveCount(4);
+  await p.getByRole('radio',{name:/Camille/}).check();
+  await verifierLargeurs(page);
+  await capture('long-1');
+  await p.locator('#confirmer').click();
   await expect(p.locator('#destinataire')).toContainText('Camille');
+  await expect(p.locator('#destinataire')).toContainText('6e');
   let panne = true;
   await page.route('https://generativelanguage.googleapis.com/**', async route => {
     if (route.request().method() === 'GET') return route.fulfill({json:{models:[]}});
@@ -1828,20 +1860,107 @@ test('UX-005 · plusieurs profils et génération automatique après un échec s
     const text = route.request().postData().includes('inline_data') ? [entete, ...lignes].join('\n') : '[]';
     await route.fulfill({json:{candidates:[{content:{parts:[{text}]}}]}});
   });
+  await p.locator('#g-photos').setInputFiles(require('node:path').join(__dirname, '../../docs/icone-96.png'));
+  await expect(p.locator('#g-vignettes img')).toHaveCount(1);
+  await expect(p.locator('#g-camera')).toHaveAttribute('capture','environment');
+  await p.locator('#g-camera').setInputFiles(require('node:path').join(__dirname, '../../docs/icone-96.png'));
+  await p.getByRole('button',{name:'Avancer la page 2'}).click();
+  await p.getByRole('button',{name:'Retirer la page 1'}).click();
+  await verifierLargeurs(page);
+  await capture('long-2');
+  await p.locator('#suivant').click();
+  await p.locator('#parametres summary').click();
+  await p.locator('#nb').selectOption('30');
+  await p.locator('#precedent').click();
+  await expect(p.locator('#g-vignettes img')).toHaveCount(1);
+  await p.locator('#suivant').click();
+  await expect(p.locator('#nb')).toHaveValue('30');
+  await p.locator('#parametres summary').click();
   await p.locator('#g-manuel summary').click();
   await p.locator('#g-cle').fill('AQ.' + 'x'.repeat(35));
   await p.locator('#g-enregistrer').click();
   await expect(p.locator('#g-avec-cle')).toBeVisible();
-  await p.locator('#g-photos').setInputFiles(require('node:path').join(__dirname, '../../docs/icone-96.png'));
-  await expect(p.locator('#g-vignettes img')).toHaveCount(1);
+  await p.locator('h1').evaluate(el => el.ownerDocument.defaultView.scrollTo(0,0));
+  await verifierLargeurs(page);
+  await capture('long-3');
   await p.locator('#g-creer').evaluate(b => b.scrollIntoView({block:'center'}));
   await capture('07-photos');
   await p.locator('#g-creer').click();
   await expect(p.locator('#g-resultat .ko')).toBeVisible();
   await capture('08-erreur');
   panne = false;
-  await p.locator('#g-creer').click();
+  await p.locator('#g-creer').evaluate(b => { b.click(); b.click(); });
   await expect(p.locator('#g-resultat .ok')).toContainText(titre);
   await expect(p.locator('#g-vignettes img')).toHaveCount(0);
   await expect(p.locator('#g-resultat .principal')).toBeVisible();
+  await expect(p.locator('#fin')).toContainText('Le quiz de Camille est prêt');
+  await expect(p.locator('#fin .resume')).toContainText('5 questions');
+  await verifierLargeurs(page);
+  await capture('long-4');
+  await p.locator('.encore').click();
+  await expect(p.locator('#guide')).toBeVisible();
+  await p.locator('#confirmer').click();
+  await expect(p.locator('#pages')).toContainText('0 page');
+  await expect(p.locator('#nb')).toHaveValue('20');
+});
+
+test('Création adulte sans photo et double clic', async ({page, famille}) => {
+  await famille.sansProfil();
+  await page.goto(famille.invitation);
+  const c = cadre(page);
+  await c.locator('#premier-nom').fill('Alex');
+  await c.locator('#premier-niveau').selectOption('adulte');
+  await c.locator('#bienvenue button.principal').click();
+  await c.locator('#suite-profil a').click();
+  await ouvrirMethode(c);
+  let publications = 0;
+  page.on('request', r => { if (r.method() === 'POST' && r.postData()?.includes('apiAjouterQuiz')) publications++; });
+  await c.locator('#reponse').fill([entete,...lignes].join('\n'));
+  await c.locator('#creer').evaluate(b => { b.click(); b.click(); });
+  await expect(c.locator('#fin')).toContainText('Ton quiz est prêt');
+  await expect(c.locator('#fin')).not.toContainText('mon enfant');
+  await expect(c.locator('#fin')).not.toContainText(/QR code/i);
+  await c.locator('#fin .brille').click();
+  await expect(c.locator('body')).toContainText('Commencer le quiz');
+  expect(publications).toBe(1);
+});
+
+test('Création · changer de destinataire conserve le brouillon et publie sur le profil choisi', async ({page, famille}) => {
+  test.setTimeout(120000);
+  await page.goto(famille.invitation);
+  await fermerConseilInstallation(page);
+  const c = cadre(page);
+  await c.getByRole('tab', {name:/Réglages/}).click();
+  await c.getByPlaceholder('Prénom', {exact:true}).fill('Alex');
+  await c.locator('#nouvel-classe').selectOption('adulte');
+  await c.getByRole('button', {name:'Ajouter un profil adulte'}).click();
+  const lien = c.getByRole('link', {name:/Ouvrir l'espace parent de Alex/});
+  await lien.click();
+  await expect(c.locator('#famille summary')).toContainText('Alex');
+  const id = new URL(page.url()).searchParams.get('e');
+  expect(id).toBeTruthy();
+  await c.locator('#suite-profil a').click();
+  await c.getByRole('radio',{name:/Camille/}).check();
+  await c.locator('#confirmer').click();
+  await expect(c.locator('#destinataire')).toContainText('Camille');
+  await c.locator('#g-photos').setInputFiles(require('node:path').join(__dirname, '../../docs/icone-96.png'));
+  await ouvrirMethode(c);
+  const texte = [entete,...lignes].join('\n');
+  await c.locator('#reponse').fill(texte);
+  await c.locator('#precedent').click();
+  await c.locator('#profils').click();
+  await c.getByRole('radio',{name:/Alex/}).check();
+  await c.locator('#confirmer').click();
+  await expect(c.locator('#destinataire')).toContainText('Mes révisions');
+  await expect(c.locator('#g-vignettes img')).toHaveCount(1);
+  await c.locator('#suivant').click();
+  await expect(c.locator('#reponse')).toBeVisible();
+  await expect(c.locator('#reponse')).toHaveValue(texte);
+  await c.locator('#creer').click();
+  await expect(c.locator('#fin')).toContainText('Ton quiz est prêt');
+  await page.goto(famille.enfant + '&e=' + id);
+  await expect(c.locator('a.card').filter({hasText:titre})).toHaveCount(1);
+  await page.goto(famille.enfant);
+  await expect(c.locator('#salut')).toBeVisible();
+  await expect(c.locator('a.card').filter({hasText:titre})).toHaveCount(0);
 });

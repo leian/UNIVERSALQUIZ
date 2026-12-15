@@ -4,9 +4,13 @@
 
 Complète `CLAUDE.md` (architecture et conventions détaillées). Ici : l'état, les décisions, ce qui reste à faire. Mettre à jour de façon ciblée, pas d'historique exhaustif.
 
+## Création guidée · suite de la PR #151
+
+Branche `ux/creation-quiz-parcours-guide` basée sur cd8f67b. [Inventaire, décisions et captures](tests/recettes/parcours-ux.md#création-guidée-et-partage--base-cd8f67b). Trois étapes pour un profil, quatre si plusieurs destinataires. À valider par Yan sur appareil réel avec le site et le relais de la même révision. Aucune fusion ni publication de cette refonte.
+
 ## Parcours parent et enfant · 14 déc. 2026
 
-Branche `codex/parcours-soccaquiz` en recette, sans fusion ni publication. [Audit, correspondance des écrans et recette à réaliser](tests/recettes/parcours-ux.md). Découverte avant connexion, profil renseigné après Google, création guidée et partage du lien du profil. Suite Node complète et 86 scénarios Playwright réussis avec des comptes fictifs. Priorité avant validation par Yan : recette OAuth et Drive, partage système et révision sur un second appareil. La fusion sur main peut déclencher le workflow du relais.
+Branche `codex/parcours-soccaquiz` intégrée à main par la PR #151. [Audit, correspondance des écrans et recette à réaliser](tests/recettes/parcours-ux.md). Découverte avant connexion, profil renseigné après Google, création guidée et partage du lien du profil. Suite Node complète et 86 scénarios Playwright réussis avec des comptes fictifs. Priorité avant validation par Yan : recette OAuth et Drive, partage système et révision sur un second appareil. La fusion sur main peut déclencher le workflow du relais.
 
 ## État au 13 déc. 2026
 
