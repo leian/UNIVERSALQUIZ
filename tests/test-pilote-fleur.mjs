@@ -334,3 +334,14 @@ console.log('Quiz illustrés : sélection locale, leçons partielles et publicat
     assert.ok(!compiler(lire('docs/bibliotheque/' + f), '', '', 0).avert.some(a => /Dernière ligne retirée/.test(a)), f);
   console.log('✅ réponse de l\'IA coupée : dernière ligne inachevée retirée, ligne FIN reconnue');
 }
+
+{
+  // X : la phrase à *mots* écrite dans la consigne (Gemini, 16 déc. 2026) est reprise au lieu d'ignorer la question
+  const r = compiler('T|Le conte merveilleux|x|francais|🧚|✨\nX|Touche les mots qui décrivent le monde du conte merveilleux : un univers *imaginaire* peuplé d\'êtres *magiques*, pas du tout réel|Le monde est imaginaire.\nQ|Quelle couleur ?|rouge|bleu|vert|exp=x\nQ|Quel animal ?|chat|chien|loup|exp=x', '', '', 0);
+  assert.equal(r.nb, 3, JSON.stringify(r.avert));
+  assert.ok(r.html.includes('"q":"Touche les mots qui décrivent le monde du conte merveilleux.","exp":"Le monde est imaginaire.","type":"cliquer","texte":"un univers *imaginaire* peuplé d\'êtres *magiques*, pas du tout réel"'));
+  // relecture sans IA : la réponse n'est « lisible dans la question » que si tous ses mots porteurs y sont
+  const susp = suspectsPage('T|Le conte merveilleux|x|francais|🧚|✨\nQ|Un conte merveilleux s\'appelle aussi...|un conte de fées|un roman|une fable|exp=x\nQ|Quels êtres le conte merveilleux met-il en scène ?|des êtres magiques|des robots|des savants|exp=x\nX|Touche les mots qui décrivent le monde : un univers *imaginaire* peuplé d\'êtres *magiques*, pas réel|x');
+  assert.deepEqual(susp.map(x => x.i), [], JSON.stringify(susp));
+  console.log('✅ X à phrase dans la consigne repris ; « réponse dans la question » seulement si tous ses mots y sont');
+}
