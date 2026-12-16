@@ -443,14 +443,61 @@
   // tant que le parent n'a pas tranché ; jamais au point de laisser moins de 3 questions
   const enQuarantaine = q => { const l = window.__UQ && __UQ.quarantaine; return Array.isArray(l) && l.length > 0 && l.indexOf(cleQuestion(q)) >= 0; };
   const horsQuarantaine = pool => { const r = pool.filter(q => !enQuarantaine(q)); return r.length >= Math.min(3, pool.length) ? r : pool; };
+  // Questions proches (quiz marqués `ecart`, créés depuis le 16 déc. 2026) : les deux restent, mais on les répartit
+  // entre les tirages et on met au moins 4 questions entre elles. Proches : même fait (g), même réponse, ou énoncés
+  // qui partagent l'essentiel de leurs mots (les mots du sujet, présents partout dans le quiz, ne comptent pas).
+  /*PROCHES-DEBUT*/
+  const ECART = 4;
+  function repererProches(pool) {
+    const norm = t => String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+    const vides = /^(quel|quelle|quels|quelles|comment|appelle|nomme|dans|avec|pour|cette|aussi|autre|sont|est)$/;
+    const mots = t => [...new Set(norm(t).split(/[^a-z0-9]+/).filter(m => m.length >= 4 && !vides.test(m)))];
+    const freq = new Map();
+    pool.forEach(q => mots(q.q || q.texte).forEach(m => freq.set(m, (freq.get(m) || 0) + 1)));
+    const seuil = Math.max(3, pool.length * 0.3), infos = new Map();
+    const info = q => {
+      let i = infos.get(q);
+      if (i) return i;
+      const tous = mots(q.q || q.texte), a = q.a != null ? q.a : (q.ans || [])[0];
+      let rep = '';
+      if (typeof a === 'string' && !/\d/.test(a) && !/^(vrai|faux|oui|non)$/i.test(a.trim()) && !q.rg) {
+        const neufs = mots(a).filter(m => !tous.includes(m));
+        rep = (neufs.length ? neufs : mots(a)).join(' ');
+      }
+      infos.set(q, i = { g: q.g || '', rep, mots: q.rg ? [] : tous.filter(m => (freq.get(m) || 0) <= seuil) });
+      return i;
+    };
+    return (x, y) => {
+      const a = info(x._orig || x), b = info(y._orig || y);
+      if ((x._orig || x) === (y._orig || y) || (a.g && a.g === b.g) || (a.rep && a.rep === b.rep)) return true;
+      const communs = a.mots.filter(m => b.mots.includes(m)).length;
+      return communs >= 2 && communs >= 0.6 * Math.min(a.mots.length, b.mots.length);
+    };
+  }
+  // réordonne la partie : à chaque place, une question sans voisine proche dans les ECART précédentes,
+  // en commençant par celles qui ont le plus de voisines ; à défaut, la moins mal placée
+  function espacer(liste, proches) {
+    const reste = liste.slice(), res = [];
+    while (reste.length) {
+      const recul = q => { for (let i = 1; i <= ECART && i <= res.length; i++) if (proches(q, res[res.length - i])) return i; return ECART + 1; };
+      const gene = q => reste.filter(o => o !== q && proches(q, o)).length;
+      let k = 0, mr = -1, mg = -1;
+      reste.forEach((q, i) => { const r = recul(q), g = gene(q); if (r > mr || (r === mr && g > mg)) { k = i; mr = r; mg = g; } });
+      res.push(reste.splice(k, 1)[0]);
+    }
+    return res;
+  }
+  /*PROCHES-FIN*/
   const tirer = (pool, n) => {
+    const proches = C.ecart ? repererProches(pool) : null;
     const tri = pool.map(q => ({ q, c: Math.pow(Math.random(), 1 / poidsQuestion(q)) })).sort((a, b) => b.c - a.c).map(x => x.q);
     const vus = new Set(), faites = [], pris = [], apres = [];
     tri.forEach(q => {
       const e = empreinte(q);
       if (faites.some(f => memeQuestion(f, e))) return;
       if (e) faites.push(e);
-      if (q.g && vus.has(q.g)) apres.push(q); else { if (q.g) vus.add(q.g); pris.push(q); }
+      // une question proche d'une déjà prise attend un autre tirage (sauf s'il en manque)
+      if (proches ? pris.some(p => proches(p, q)) : q.g && vus.has(q.g)) apres.push(q); else { if (q.g) vus.add(q.g); pris.push(q); }
     });
     return pris.concat(apres).slice(0, n);
   };
@@ -1042,6 +1089,7 @@
     });
     if (!liste && mode === 'normal') shuffled = composer(shuffled, n);
     else if (niveauxPermis()) shuffled = shuffled.map(p => { const v = tropLongue(p) && versAutreForme(p); return v ? garderOrig(v, p._orig || p) : p; });   // révisions, erreurs, duel : pas de longue réponse à taper non plus
+    if (C.ecart && !liste && mode === 'normal') shuffled = espacer(shuffled, repererProches(C.questions));
     cur = 0; answers = []; selected = null; indicesVus = new Set(); rattrapages = 0;
     state = 'q';
     if (window.Suivi) Suivi.debut();
