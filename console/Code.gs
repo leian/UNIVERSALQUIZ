@@ -57,6 +57,7 @@ function recevoir_(d) {
   if (d && d.type === 'erreur') return recevoirErreur_(d);
   if (d && d.type === 'aide') return recevoirAide_(d);
   if (d && d.type === 'stat') return recevoirStat_(d);
+  if (d && d.type === 'illus') return recevoirIllus_(d);
   if (!d || d.type !== 'proposition') return { erreur: 'Requête inconnue.' };
   const texte = String(d.texte || '').replace(/\r/g, '').trim();
   if (texte.length < 40 || texte.length > 30000) return { erreur: 'Quiz vide ou trop long.' };
@@ -179,6 +180,57 @@ function recevoirStat_(d) {
   verrou.waitLock(10000);
   try { const sh = feuilleStats_(); lignes.forEach(l => sh.appendRow(l)); return { ok: true }; }
   finally { verrou.releaseLock(); }
+}
+/* ---------------- journal des ratés des questions illustrées (onglet Statistiques) ----------------
+   Corps : JSON { type: 'illus', titre, classe, matiere, notions: [..15], part, cible, version }, envoyé par la page « Créer un quiz »
+   quand la part de questions illustrées reste sous la cible : notions de la leçon qu'aucun schéma du catalogue n'illustre.
+   Ni prénom, ni adresse, ni texte du quiz. Sert à choisir les prochains schémas à faire dessiner. */
+const COL_ILLUS_ = ['date', 'titre', 'classe', 'matiere', 'notions', 'part', 'cible', 'version'];
+function recevoirIllus_(d) {
+  const court = (v, n) => String(v == null ? '' : v).replace(/[\r\n|]+/g, ' ').trim().slice(0, n);
+  const notions = (Array.isArray(d.notions) ? d.notions : []).slice(0, 15).map(x => court(x, 60)).filter(x => x.length >= 3);
+  if (!notions.length) return { erreur: 'Journal vide.' };
+  const nombre = v => Math.max(0, Math.min(100, Math.round(+v || 0)));
+  const ligne = [new Date(), cellule_(court(d.titre, 80)), cellule_(court(d.classe, 20)), cellule_(court(d.matiere, 40)), cellule_(notions.join(' ; ')), nombre(d.part), nombre(d.cible),
+    /^v?[\w.\-]{1,15}$/.test(String(d.version || '')) ? String(d.version) : ''];
+  const cache = CacheService.getScriptCache(), cle = 'illus-' + Math.floor(Date.now() / 6e5), n = +(cache.get(cle) || 0);
+  if (n >= 300) return { erreur: 'Trop d\'envois en ce moment.' };
+  // même leçon renvoyée (nouvel essai de création) : comptée une fois par 6 h
+  const empreinte = 'illus-' + Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, ligne.slice(1, 5).join('|'))).slice(0, 40);
+  if (cache.get(empreinte)) return { ok: true, doublon: true };
+  cache.put(cle, String(n + 1), 900);
+  cache.put(empreinte, '1', 21600);
+  const verrou = LockService.getScriptLock();
+  verrou.waitLock(10000);
+  try {
+    const ss = feuille_().getParent();
+    let sh = ss.getSheetByName('Illustrations');
+    if (!sh) { sh = ss.insertSheet('Illustrations'); sh.appendRow(COL_ILLUS_); }
+    sh.appendRow(ligne);
+    return { ok: true };
+  } finally { verrou.releaseLock(); }
+}
+/* notions sans schéma les plus fréquentes (90 derniers jours), avec classes et matières où elles reviennent */
+function illus_() {
+  const sh = feuille_().getParent().getSheetByName('Illustrations');
+  const res = { envois: 0, partMoyenne: 0, notions: [] };
+  if (!sh || sh.getLastRow() < 2) return res;
+  const depuis = Date.now() - 90 * 864e5, t = {};
+  let somme = 0;
+  sh.getRange(2, 1, sh.getLastRow() - 1, COL_ILLUS_.length).getValues().forEach(r => {
+    const d = r[0] instanceof Date ? r[0] : new Date(r[0]);
+    if (isNaN(d) || d.getTime() < depuis) return;
+    res.envois++; somme += +r[5] || 0;
+    nonCellule_(r[4]).split(' ; ').forEach(x => {
+      const k = x.trim().toLowerCase(); if (!k) return;
+      const e = t[k] || (t[k] = { notion: x.trim(), n: 0, classes: {}, matieres: {} });
+      e.n++; if (r[2]) e.classes[nonCellule_(r[2])] = 1; if (r[3]) e.matieres[nonCellule_(r[3])] = 1;
+    });
+  });
+  res.partMoyenne = res.envois ? Math.round(somme / res.envois) : 0;
+  res.notions = Object.keys(t).map(k => t[k]).sort((a, b) => b.n - a.n).slice(0, 60)
+    .map(e => ({ notion: e.notion, n: e.n, classes: Object.keys(e.classes).slice(0, 6), matieres: Object.keys(e.matieres).slice(0, 4) }));
+  return res;
 }
 /* remise à zéro des compteurs : la feuille est ARCHIVÉE (renommée), jamais effacée ; la suivante se crée au prochain compteur */
 function apiRemettreStatsAZero() {
@@ -353,9 +405,10 @@ function apiEtat() {
       o[c] = r[i] instanceof Date ? r[i].toISOString() : nonCellule_(r[i]); return o; }, {})).sort((a, b) => b.date.localeCompare(a.date));
   } catch (e) {}
   let stats = null; try { stats = stats_(); } catch (e) {}
+  let illus = null; try { illus = illus_(); } catch (e) {}
   let projetConsole = ''; try { projetConsole = lienProjetId_(ScriptApp.getScriptId()); } catch (e) {}
   return {
-    propositions: props, retires, erreurs, aide, stats,
+    propositions: props, retires, erreurs, aide, stats, illus,
     projetConsole,
     jeton: !!p.getProperty('GITHUB_JETON'), jetonRelais: !!p.getProperty('RELAIS_JETON'),
     urlPropositions: p.getProperty('URL_PROPOSITIONS') || '',
@@ -1241,6 +1294,16 @@ function client_() {
   }
 
   /* ---------- Statistiques : compteurs anonymes (relais, ancien installateur) ---------- */
+  /* journal des ratés des questions illustrées : notions de leçons restées sans schéma, à faire dessiner en priorité */
+  function vueIllus(J) {
+    var titre = '<div class="box"><h2>' + I('chart') + 'Notions sans schéma (questions illustrées)</h2>';
+    if (!J || !J.envois) return titre + '<p class="petit">Rien encore. Chaque quiz créé sous la part visée de questions illustrées (25 à 45 %) envoie ici les notions de sa leçon qu\'aucun schéma n\'illustre (sans prénom ni texte du quiz).</p></div>';
+    var liste = J.notions.map(function (e) { return e.notion + ' (' + e.n + ') : ' + e.classes.join(', ') + (e.matieres.length ? ' ; ' + e.matieres.join(', ') : ''); }).join('\n');
+    return titre + '<p class="petit">' + J.envois + ' quiz sous la part visée en 90 jours, ' + J.partMoyenne + ' % de questions illustrées en moyenne. Les notions les plus demandées sont à dessiner en premier (prochain lot de schémas).</p>' +
+      '<table class="stats"><tr><th>Notion</th><th>Fois</th><th>Classes</th><th>Matières</th></tr>' +
+      J.notions.slice(0, 25).map(function (e) { return '<tr><td>' + esc(e.notion) + '</td><td>' + e.n + '</td><td>' + esc(e.classes.join(', ')) + '</td><td>' + esc(e.matieres.join(', ')) + '</td></tr>'; }).join('') + '</table>' +
+      '<p class="petit">Liste à copier dans le prompt du prochain lot :</p><textarea readonly rows="6" style="width:100%">' + esc(liste) + '</textarea></div>';
+  }
   function vueStats(c) {
     var S = ETAT.stats;
     if (!S) { c.innerHTML = MSG + '<div class="box"><p class="petit">Statistiques indisponibles pour l\'instant.</p></div>'; return; }
@@ -1253,6 +1316,7 @@ function client_() {
       '<p class="petit">Compteurs anonymes envoyés par le relais' + (S.debut ? ' depuis le ' + esc(new Date(S.debut).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })) : '') + ' : un « +1 » par famille inscrite ou supprimée, sans rien sur les familles.</p>' +
       (S.semaines.length ? '<table class="stats"><tr><th>Semaine du</th><th>Inscriptions</th><th>Suppressions</th></tr>' +
         S.semaines.map(function (w) { return '<tr><td>' + esc(jour(w.semaine)) + '</td><td>' + w.installation + '</td><td>' + w.suppression + '</td></tr>'; }).join('') + '</table>' : '<p class="vide">Rien encore.</p>') + '</div>' +
+      vueIllus(ETAT.illus) +
       '<div class="box"><h2>' + I('trash') + 'Remettre les compteurs à zéro</h2>' +
       '<p class="petit">Pour repartir de zéro après les essais. Concerne le bloc « Inscriptions et suppressions » (compteurs reçus du relais). Rien n\'est effacé : la feuille « Statistiques » du Sheets « SoccaQuiz – Propositions » est renommée en archive, et une nouvelle se remplit dès le compteur suivant. Le bloc « Familles inscrites » ne change pas : il compte les familles réellement inscrites dans le relais.</p>' +
       '<div class="actions" id="raz-stats"><button class="btn danger" id="raz-demander">' + I('trash') + ' Remettre à zéro…</button></div></div>';

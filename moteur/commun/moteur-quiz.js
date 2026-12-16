@@ -499,8 +499,27 @@
       // une question proche d'une déjà prise attend un autre tirage (sauf s'il en manque)
       if (proches ? pris.some(p => proches(p, q)) : q.g && vus.has(q.g)) apres.push(q); else { if (q.g) vus.add(q.g); pris.push(q); }
     });
-    return pris.concat(apres).slice(0, n);
+    // chaque partie garde la part de questions illustrées du quiz (schéma, figure, dessin du site), au plus 45 %
+    const ordre = pris.concat(apres), partie = ordre.slice(0, n);
+    const voulues = Math.round(Math.min(0.45, pool.filter(illustree).length / (pool.length || 1)) * partie.length);
+    const enPlus = ordre.slice(n).filter(illustree);
+    for (let i = partie.length - 1; i >= 0 && enPlus.length && partie.filter(illustree).length < voulues; i--) {
+      if (!illustree(partie[i])) partie[i] = enPlus.shift();
+    }
+    return partie;
   };
+  const illustree = q => !!(q && (q.svg || q.fig || (typeof q.img === 'string' && q.img.indexOf(':') > 0)));
+  // effet de surprise : deux questions sur le même schéma sont séparées par 2 autres questions au moins, quand c'est possible
+  function espacerSchemas(liste) {
+    const cle = q => (q && q.svg) ? (q.sch || String(q.svg).length + ':' + String(q.svg).slice(0, 80)) : '';
+    const reste = liste.slice(), res = [];
+    while (reste.length) {
+      const recents = res.slice(-2).map(cle).filter(Boolean);
+      const i = reste.findIndex(q => !cle(q) || recents.indexOf(cle(q)) < 0);
+      res.push(reste.splice(i < 0 ? 0 : i, 1)[0]);
+    }
+    return res;
+  }
   // Exercice fabriqué par le site (ligne R) : UNE question tirée au hasard. Seule source de ce calcul :
   // construire.mjs recopie tout ce qui est entre R-DEBUT et R-FIN dans Code.gs (premier lot, à la création) ;
   // sansEcoute_ y est aussi (code partagé). Code autonome : ni dépendance au moteur, ni adresse, ni balise.
@@ -1072,7 +1091,7 @@
     tQuestion = Date.now(); lu = null;
     const n = Math.min(nbChoisi || nbParDefaut(), C.questions.length);
     tDebut = Date.now();
-    const base = liste || (C.preparer ? C.preparer(n) : shuffle(tirer(horsQuarantaine(C.questions), n)));
+    const base = liste || (C.preparer ? C.preparer(n) : espacerSchemas(shuffle(tirer(horsQuarantaine(C.questions), n))));
     // partie normale : jusqu'à un tiers des QCM déjà réussis 2 fois de suite passent à l'écrit
     // niveau choisi : aucune écriture en facile ; en costaud, sans attendre deux réussites
     const niv = niveauPartie(), force = niv === 'costaud' && themeActuel() !== 'petits';
@@ -2565,6 +2584,7 @@
     _ex: (action, n) => actionExercice(action, n),
     _muetSaisie: el => { if (E && E.rep && el) E.rep[el.getAttribute('data-zone')] = el.value; },
     memory, _carte: carte, _memo: () => M,          // _memo : pour les tests
+    _tirer: tirer, _espacerSchemas: espacerSchemas,  // pour les tests (part illustrée de chaque partie)
     angle: s => `<span class="ang">${s}</span>`,           // notation d'angle avec chapeau
     shuffle, norm, esc, forme, comparer: (attendus, v, q) => comparer([].concat(attendus), v, regles(q || {})),
     _etat: () => ({ state, shuffled, cur, answers, selected, duel, pool: C ? C.questions.length : 0, questions: C ? C.questions : [] }),

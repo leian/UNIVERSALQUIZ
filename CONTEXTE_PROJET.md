@@ -4,6 +4,12 @@
 
 Complète `CLAUDE.md` (architecture et conventions détaillées). Ici : l'état, les décisions, ce qui reste à faire. Mettre à jour de façon ciblée, pas d'historique exhaustif.
 
+## Questions illustrées · décision du 16 déc. 2026
+- Validé par Yan : part visée de questions illustrées de 25 % (10 questions ou moins) à 45 % (40 questions), comptée sur un quiz d'au moins 10 questions ; schéma, figure `fig=` ou dessin du site comptent, pas les emojis ; les questions illustrées s'ajoutent au nombre demandé.
+- Sélection (`questionsDuCatalogue` de `src/page-ajouter.html`) : score = 10 par zone citée + 15 titre / 5 mot-clé + classe (6 même, 3 voisine) ; la classe n'écarte plus rien ; égalité départagée ; classes équivalentes (`classeCanonique`) ; mots souples (`memeTerme`) ; jusqu'à 3 schémas (un par tranche de 10 questions), plus le schéma dont le titre est celui de la leçon.
+- Moteur : `tirer()` garde la part illustrée du quiz dans chaque partie, `espacerSchemas()` sépare deux questions d'un même schéma.
+- Journal des ratés : `journalRates()` envoie `{type:'illus'}` (notions sans schéma, classe, matière, titre) à la console → feuille « Illustrations », bloc « Notions sans schéma » de l'onglet Statistiques. **Console à recoller** (nouvelle version des deux déploiements) pour recevoir le journal.
+
 ## UX-TON-001 · décision éditoriale du 15 déc. 2026
 
 PR #157 : charte obligatoire, vouvoiement connexion/parent/création, registre explicite des consignes IA, accueil et moteur apprenant, badges, récompenses, micro et schémas locaux adaptés. Assertions Node/Playwright actualisées (changement de profil adulte/enfant). Contrôle syntaxique de dix fichiers réussi ; recette fonctionnelle non confirmée. Reste à vérifier les messages serveur, les pages d'aide hors dépôt et les textes résiduels, puis les résultats CI. Ne pas fusionner avant validation de Yan.
