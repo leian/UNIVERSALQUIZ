@@ -297,6 +297,15 @@ try {
     });
     ok(r.point && r.guillemets && !r.faux, 'quiz fait à la main : la vérification du quiz accepte la bonne réponse suivie d\'un point (double espace du clavier Android) ou entre guillemets — ' + JSON.stringify(r));
     ok(r.badge && r.cache && r.classe, 'téléphone : pas de badges (liens vers les autres quiz) sous « Question suivante » pendant les questions');
+    const partie = await page.evaluate(() => {
+      const pool = Array.from({ length: 30 }, (_, i) => i < 9 ? { q: 'Zone ' + i, type: 'zone', svg: '<svg id="s' + (i % 3) + '"></svg>', sch: 's' + (i % 3), a: 'x' + i } : { q: 'Question numéro ' + i + ' sur un sujet ' + 'abcdefghijklmnopqrstuvwxyz'[i - 9], a: 'r' + i });
+      let mini = 10;
+      for (let k = 0; k < 40; k++) mini = Math.min(mini, MoteurQuiz._tirer(pool, 10).filter(q => q.svg).length);
+      const esp = MoteurQuiz._espacerSchemas(pool.slice(0, 3).concat(pool.slice(3, 6), pool.slice(9, 15)));
+      const colles = esp.some((q, i) => q.sch && [esp[i + 1], esp[i + 2]].some(o => o && o.sch === q.sch));
+      return { mini, colles };
+    });
+    ok(partie.mini === 3 && !partie.colles, 'partie tirée : part illustrée du quiz gardée (3 sur 10 pour 30 %), deux questions d’un même schéma séparées — ' + JSON.stringify(partie));
     await page.evaluate(() => MoteurQuiz.home());
     ok(await page.evaluate(() => getComputedStyle(document.querySelector('.badges-panel')).display !== 'none'), 'téléphone : badges de nouveau visibles sur l\'accueil du quiz');
     await page.evaluate(() => { MoteurQuiz.start(); const q = MoteurQuiz._etat().shuffled[0]; if (q.opts) MoteurQuiz.answer(q.opts.indexOf(q.a)); else MoteurQuiz.repondre('x', true); });

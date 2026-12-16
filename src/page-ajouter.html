@@ -745,12 +745,59 @@ V|La lave est de la roche fondue.|V|…</pre></div>
       '|' + defs.map(z => net(z[1]) + ' : ' + net(z[2])).join(' ').slice(0, 480) + '|sch=' + nom + '|mode=definir');
     return lignes;
   }
-  function questionsDuCatalogue(catalogue, { lignes, groupes, titre, termes, niveau, matieres, normaliser, diagnostic }) {
-    if (!niveau || !matieres[0]) return [];
+  // Classes équivalentes (« 6ème », « 6è », « sixième » = 6e) et voisines : la classe départage les schémas, elle n'en écarte aucun
+  // (un professeur de 5e peut faire réviser une leçon de 6e).
+  const ORDRE_CLASSES = ['ps', 'ms', 'gs', 'cp', 'ce1', 'ce2', 'cm1', 'cm2', '6e', '5e', '4e', '3e', '2nde', '1re', 'tle', 'adulte'];
+  function classeCanonique(valeur) {
+    const v = String(valeur || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]/g, '');
+    const noms = { sixieme: '6e', cinquieme: '5e', quatrieme: '4e', troisieme: '3e', seconde: '2nde', '2de': '2nde', '2nd': '2nde',
+      premiere: '1re', '1ere': '1re', '1er': '1re', terminale: 'tle', term: 'tle', adultes: 'adulte', cata: 'adulte', catb: 'adulte', catc: 'adulte' };
+    if (noms[v]) return noms[v];
+    const college = v.match(/^([3-6])(?:e|eme|em|ieme)?$/);
+    return college ? college[1] + 'e' : v;
+  }
+  function bonusClasse(classes, niveau) {
+    const n = ORDRE_CLASSES.indexOf(classeCanonique(niveau));
+    if (n < 0) return 0;
+    const ecarts = (classes || []).map(c => ORDRE_CLASSES.indexOf(classeCanonique(c))).filter(i => i >= 0).map(i => Math.abs(i - n));
+    const ecart = ecarts.length ? Math.min(...ecarts) : 9;
+    return ecart === 0 ? 6 : ecart === 1 ? 3 : 0;
+  }
+  // Une notion de la leçon et une zone se reconnaissent en mots entiers, au singulier comme au pluriel :
+  // notion plus précise que la zone (« alvéoles pulmonaires » ↔ « alvéoles », si la zone est son premier mot de 4 lettres ou plus),
+  // ou notion de 2 mots ou plus contenue dans la zone (« triangle isocèle » ↔ « triangle isocèle non équilatéral ») ;
+  // jamais un mot seul plus général que la zone (« noyau » ≠ « noyau externe », « cellule » ≠ « cellule œuf »).
+  function memeTerme(notion, zone) {
+    const mots = s => String(s || '').split(' ').filter(Boolean).map(m => m.length > 3 ? m.replace(/[sx]$/, '') : m);
+    const N = mots(notion), Z = mots(zone);
+    if (!N.length || !Z.length) return false;
+    if (N.join(' ') === Z.join(' ')) return true;
+    if (N.length === Z.length) return false;
+    const dans = (court, long) => { for (let i = 0; i + court.length <= long.length; i++) if (court.every((m, j) => long[i + j] === m)) return true; return false; };
+    if (N.length < Z.length) return N.length >= 2 && dans(N, Z);
+    return Z.length === 1 ? Z[0].length >= 4 && N[0] === Z[0] : dans(Z, N);
+  }
+  const memesNotions = (a, b) => memeTerme(a, b) && memeTerme(b, a);   // même notion (au pluriel près) : jamais deux schémas dessus
+  // Nombre de questions d'un texte en lignes (une D compte pour 2, une R pour son nombre) et questions déjà illustrées
+  // (schéma, figure de géométrie fig=, dessin du site img=labo:… / heure:… ; pas les emojis).
+  function compterQuestions(lignes) {
+    let total = 0, illustrees = 0;
+    for (const ligne of lignes) {
+      const l = ligne.trim(), format = (l.match(/^([A-Z])\|/) || [])[1];
+      if (!format || !/^[QVSGOACXNPKLZEDR]$/.test(format)) continue;
+      const n = format === 'D' ? 2 : format === 'R' ? Math.max(1, Math.min(20, +(l.split('|')[3] || 1) || 1)) : 1;
+      total += n;
+      if (/^[ZE]$/.test(format) || /\|\s*fig=/.test(l) || /\|\s*img=(?:labo|danger|protection|etat|heure|nombre):/.test(l)) illustrees += n;
+    }
+    return { total, illustrees };
+  }
+  // Part illustrée visée : 25 % jusqu'à 10 questions, puis 2 points de plus par tranche de 3 questions, 45 % au plus (40 questions).
+  const partVisee = n => Math.min(0.45, Math.max(0.25, 0.25 + (n - 10) * 0.2 / 30));
+  function questionsDuCatalogue(catalogue, { lignes, groupes, titre, termes, niveau, matieres, normaliser, diagnostic, place }) {
+    if (!matieres[0]) return [];
     const canonique = valeur => normaliser(valeur).replace(/^(?:le |la |les |l |un |une |des )/, '');
-    const classeCatalogue = valeur => normaliser(valeur).replace(/^2de$/, '2nde');
     const propres = valeur => String(valeur || '').replace(/[|\r\n]+/g, ' ').trim();
-    const termesCanoniques = new Set(termes.map(canonique).filter(Boolean));
+    const termesCanoniques = [...new Set(termes.map(canonique).filter(Boolean))];
     const recherche = [titre, ...termes].map(canonique);
     const reponsesVisuelles = new Set(lignes.flatMap(ligne => {
       const [format, question, bonne] = ligne.trim().split('|');
@@ -759,13 +806,13 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     }));
     const contient = texte => texte && recherche.some(entree => (' ' + entree + ' ').includes(' ' + texte + ' '));
     const deja = new Set(lignes.concat(groupes).map(l => (l.match(/^\s*F\s*\|[^|]*\|\s*bibli:([a-z0-9-]+)\s*$/i) || [])[1]).filter(Boolean));
-    const zonesDeja = new Set(catalogue.items.filter(item => deja.has(item.id)).flatMap(item => [
+    const zonesDeja = catalogue.items.filter(item => deja.has(item.id)).flatMap(item => [
       ...item.zones.flatMap(([id, libelle]) => [id, libelle]),
       ...(QUESTIONS_ILLUSTREES[item.id] || []).flatMap(([notion, , , , variantes = []]) => [notion, ...variantes])
-    ]).map(canonique));
+    ]).map(canonique);
     const candidats = [];
-    for (const item of catalogue.items) {
-      if (deja.has(item.id) || !((item.classes || []).some(c => classeCatalogue(c) === classeCatalogue(niveau)))) continue;
+    catalogue.items.forEach((item, ordre) => {
+      if (deja.has(item.id)) return;
       const memeMatiere = matieres.includes(normaliser(item.matiere));
       const titreExact = contient(canonique(item.titre));
       const alias = ALIAS_ILLUSTRATIONS[item.id];
@@ -775,38 +822,54 @@ V|La lave est de la roche fondue.|V|…</pre></div>
         return (cle.includes(' ') || /^[A-Z]{3,}$/.test(mot)) && contient(cle);
       });
       const transversal = /^(technique|droit|economie)$/.test(item.matiere) && theme;
-      if (!memeMatiere && !transversal) continue;
+      if (!memeMatiere && !transversal) return;
       const etiquettes = item.zones.map(([, libelle]) => canonique(libelle));
       const zones = item.zones.filter(([id, libelle], index) => {
         const cles = [canonique(id), etiquettes[index], ...(alias?.zones[id] || []).map(canonique)];
         return libelle && etiquettes[index] && !libelle.includes('=') &&
           etiquettes.indexOf(etiquettes[index]) === etiquettes.lastIndexOf(etiquettes[index]) &&
-          !cles.some(cle => zonesDeja.has(cle)) &&
-          cles.some(cle => cle && (termesCanoniques.has(cle) || termesCanoniques.has(cle + 's') ||
-            alias && theme && reponsesVisuelles.has(cle)));
+          !cles.some(cle => zonesDeja.some(z => memesNotions(z, cle))) &&
+          cles.some(cle => cle && (termesCanoniques.some(t => memeTerme(t, cle)) || alias && theme && reponsesVisuelles.has(cle)));
       });
       if (diagnostic && zones.length) diagnostic.candidats.push(item.id + ' (' + zones.map(([id]) => id).join(', ') + ')');
-      if (zones.length < (titreExact && memeMatiere ? 1 : 2)) continue;
-      candidats.push({ item, zones, score: (titreExact ? 200 : theme ? 100 : 0) + zones.length });
-    }
-    candidats.sort((a, b) => b.score - a.score);
-    const choix = candidats[0];
-    if (!choix || choix.score === candidats[1]?.score) return [];
+      // les zones citées par la leçon comptent d'abord ; le titre ou un mot-clé du schéma, puis la classe, départagent
+      const bonus = bonusClasse(item.classes, niveau);
+      candidats.push({ item, zones, titreExact: titreExact && memeMatiere, bonus, ordre,
+        score: zones.length * 10 + (titreExact ? 15 : theme ? 5 : 0) + bonus });
+    });
+    candidats.sort((a, b) => b.score - a.score || b.zones.length - a.zones.length || b.bonus - a.bonus || a.ordre - b.ordre);
     const noms = lignes.concat(groupes).map(l => (l.match(/^\s*F\s*\|\s*([\w-]+)\s*\|/i) || [])[1]);
-    let suffixe = 1;
-    while (noms.includes('sq-catalogue-' + suffixe)) suffixe++;
-    const nom = 'sq-catalogue-' + suffixe;
-    const zones = choix.zones.slice(0, 4);
-    const aLegender = zones.length >= 3 ? zones.splice(-2) : [];
-    const contenu = ['## ' + propres(choix.item.titre) + '|🖼️', 'F|' + nom + '|bibli:' + choix.item.id];
-    for (const [id, libelle, explication] of zones) {
-      contenu.push('Z|Touche la zone « ' + propres(libelle) + ' ».|' + id + '|' + propres(explication) + '|sch=' + nom);
+    const pris = [], contenu = [];
+    for (const candidat of candidats) {
+      // le schéma dont le titre est celui de la leçon passe toujours (dans la limite de 3 schémas et de 45 %)
+      if ((place.schemas <= 0 || place.ajoutees >= place.voulu) && !(candidat.titreExact && place.total < 3)) continue;
+      // jamais deux schémas sur les mêmes notions
+      const zones = candidat.zones.filter(([, libelle]) => !pris.some(p => p.zones.some(([, l]) => memesNotions(canonique(l), canonique(libelle)))));
+      if (zones.length < (candidat.titreExact ? 1 : 2)) continue;
+      let suffixe = 1;
+      while (noms.includes('sq-catalogue-' + suffixe)) suffixe++;
+      const nom = 'sq-catalogue-' + suffixe;
+      noms.push(nom);
+      // quiz long : plus de zones à toucher sur le même schéma (8 au plus)
+      const choisies = zones.slice(0, Math.max(4, Math.min(8, place.voulu - place.ajoutees)));
+      const aLegender = choisies.length >= 3 ? choisies.splice(-2) : [];
+      const questions = choisies.map(([id, libelle, explication]) =>
+        'Z|Touche la zone « ' + propres(libelle) + ' ».|' + id + '|' + propres(explication) + '|sch=' + nom);
+      if (aLegender.length) {
+        questions.push('E|Place les étiquettes sur le schéma.|' + aLegender.map(([id, libelle]) => id + '=' + propres(libelle)).join('|') +
+          '|' + aLegender.map(([, , explication]) => propres(explication)).filter(Boolean).join(' ') + '|sch=' + nom);
+      }
+      questions.push(...exercicesDuSchema(candidat.item, nom, zones.map(([id]) => id)));
+      // au-delà de 45 %, les exercices facultatifs (schéma muet, définitions) tombent d'abord, jamais sous 2 questions
+      const reste = place.plafond - place.ajoutees;
+      while (questions.length > 2 && questions.length > reste) questions.pop();
+      if (questions.length > reste && place.ajoutees > 0) continue;
+      pris.push({ zones });
+      place.ajoutees += questions.length;
+      place.schemas--; place.total++;
+      contenu.push('## ' + propres(candidat.item.titre) + '|🖼️', 'F|' + nom + '|bibli:' + candidat.item.id, ...questions);
     }
-    if (aLegender.length) {
-      contenu.push('E|Place les étiquettes sur le schéma.|' + aLegender.map(([id, libelle]) => id + '=' + propres(libelle)).join('|') +
-        '|' + aLegender.map(([, , explication]) => propres(explication)).filter(Boolean).join(' ') + '|sch=' + nom);
-    }
-    contenu.push(...exercicesDuSchema(choix.item, nom, choix.zones.map(([id]) => id)));
+    if (diagnostic) diagnostic.zonesPrises = pris.flatMap(p => p.zones.map(([, libelle]) => canonique(libelle)));
     return contenu;
   }
   function ajouterQuestionsIllustrees(texte, catalogue, classe, diagnostic) {
@@ -829,7 +892,17 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     // Une notion suivie de sa définition (« rayon : segment… ») et les articles (« le rayon ») gardent le terme seul.
     const termes = notionsBrutes.flatMap(terme => terme.split(/[(),:]|\s+et\s+/i)).map(normaliser)
       .map(t => t.replace(/^(?:le|la|les|l|des|du) /, ''));
-    const niveau = normaliser(classe || '');
+    const niveau = classeCanonique(classe);
+    const compte = compterQuestions(lignes);
+    const cible = partVisee(compte.total), total = Math.max(10, compte.total);   // un quiz court compte comme 10 questions
+    // questions illustrées à ajouter pour la part visée, et au plus pour 45 % ; un schéma par tranche de 10 questions, 3 au plus
+    const place = {
+      voulu: Math.max(0, Math.ceil((cible * total - compte.illustrees) / (1 - cible) - 1e-9)),
+      plafond: Math.max(0, Math.floor((0.45 * total - compte.illustrees) / 0.55 + 1e-9)),
+      schemas: Math.min(3, Math.max(1, Math.ceil(compte.total / 10))),
+      ajoutees: 0,
+      total: 0
+    };
     const matiereDeclaree = normaliser(lignes[titre].split('|')[3] || '');
     // Les IA écrivent souvent la discipline du programme : « Sciences et technologie », « Histoire-géographie », « Géométrie ».
     const matieres = /^(?:math|maths|mathematiques|geometrie)\b/.test(matiereDeclaree) ? ['maths'] :
@@ -844,9 +917,11 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     const indiceEtats = termes.includes('fusion') || termes.includes('solidification');
     const transitionDansCycle = { vaporisation: 'evaporation', liquefaction: 'condensation' };
     const zonesCycle = new Set();
+    const zonesEtudiees = [];
+    let solides = 0;
     for (const [id, modeles] of Object.entries(QUESTIONS_ILLUSTREES)) {
       const item = catalogue.items.find(i => i.id === id);
-      if (!item || !matieres.includes(normaliser(item.matiere || '')) || niveau && !(item.classes || []).some(c => normaliser(c) === niveau)) continue;
+      if (!item || !matieres.includes(normaliser(item.matiere || ''))) continue;
       let questions = modeles.filter(([notion, zone, , , variantes = []]) =>
         item.zones.some(z => z[0] === zone) && [notion, ...variantes].some(valeur => {
           const mot = normaliser(valeur);
@@ -857,9 +932,11 @@ V|La lave est de la roche fondue.|V|…</pre></div>
       if (id === 'eau-changements-etat' && !indiceEtats) continue;
       if (id === 'cycle-naturel-eau') questions.forEach(([, zone]) => zonesCycle.add(zone));
       if (id === 'eau-changements-etat') questions = questions.filter(([, zone]) => !zonesCycle.has(transitionDansCycle[zone]));
-      if (!questions.length) continue;
+      // une seule notion reconnue ne suffit que dans la classe du schéma (ou sans classe connue)
+      if (!questions.length || questions.length < 2 && niveau && bonusClasse(item.classes, niveau) < 6) continue;
       if (diagnostic) diagnostic.candidats.push(id + ' (' + questions.map(([, zone]) => zone).join(', ') + ')');
       const nom = 'sq-' + id, etudiees = questions.map(([, zone]) => zone);
+      if (etudiees.length >= 2) solides++;
       const aLegender = questions.length >= 3 ? questions.splice(-2) : [];
       groupes.push('## ' + item.titre + '|🖼️', 'F|' + nom + '|bibli:' + id,
         ...questions.map(([, zone, consigne, explication]) => 'Z|' + consigne + '|' + zone + '|' + explication + '|sch=' + nom));
@@ -868,11 +945,27 @@ V|La lave est de la roche fondue.|V|…</pre></div>
         groupes.push('E|Place les étiquettes sur le schéma.|' + etiquettes.join('|') + '|Repère les deux éléments de la leçon.|sch=' + nom);
       }
       groupes.push(...exercicesDuSchema(item, nom, etudiees));
+      etudiees.forEach(zone => zonesEtudiees.push(normaliser(zone.replace(/-/g, ' '))));
+      questions.forEach(([notion]) => zonesEtudiees.push(normaliser(notion)));
     }
+    place.ajoutees = groupes.filter(ligne => /^[ZE]\|/.test(ligne)).length;
+    place.total = groupes.filter(ligne => ligne.startsWith('F|')).length;
+    place.schemas -= solides;   // un modèle rédigé qui ne reconnaît qu'une notion laisse la place à un schéma du catalogue
     groupes.push(...questionsDuCatalogue(catalogue, {
-      lignes, groupes, titre: lignes[titre].split('|')[1] || '', termes: termes.concat(notionsBrutes), niveau, matieres, normaliser, diagnostic
+      lignes, groupes, titre: lignes[titre].split('|')[1] || '', termes: termes.concat(notionsBrutes), niveau, matieres, normaliser, diagnostic, place
     }));
-    if (diagnostic) diagnostic.planches = groupes.filter(ligne => ligne.startsWith('F|')).map(ligne => ligne.split('bibli:')[1]);
+    if (diagnostic) {
+      diagnostic.planches = groupes.filter(ligne => ligne.startsWith('F|')).map(ligne => ligne.split('bibli:')[1]);
+      const ajoutees = groupes.filter(ligne => /^[ZE]\|/.test(ligne)).length;
+      diagnostic.cible = Math.round(cible * 100);
+      diagnostic.part = compte.total ? Math.round((compte.illustrees + ajoutees) / (compte.total + ajoutees) * 100) : 0;
+      // journal des ratés : notions de la leçon qu'aucun schéma choisi n'illustre (pour les prochains lots de dessins)
+      const prises = zonesEtudiees.concat(diagnostic.zonesPrises || []);
+      const illustree = n => n.split(/[(),:]|\s+et\s+/i).map(x => normaliser(x).replace(/^(?:le |la |les |l |un |une |des )/, ''))
+        .some(x => x && prises.some(z => memesNotions(x, z)));
+      diagnostic.sansSchema = diagnostic.part >= diagnostic.cible ? [] : [...new Set(notionsBrutes.map(n => n.replace(/[|\r\n]+/g, ' ').trim()).filter(n => n.length >= 3 && n.length <= 60))]
+        .filter(n => !illustree(n)).slice(0, 15);
+    }
     if (!groupes.length) return texte;
     // Adapter uniquement les consignes créées ici, jamais le texte importé ni les réponses.
     const consignesAdultes = { Touche: 'Touchez', Place: 'Placez', Complète: 'Complétez', Repère: 'Repérez' };
@@ -890,12 +983,26 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     lignes.splice(titre + 1, 0, ...groupesDestinataire, '## La leçon|📘');
     return lignes.join('\n');
   }
+  // Journal des ratés : part illustrée sous la cible → notions sans schéma envoyées à la console de l'éditeur (adresse
+  // « Propositions » de soccaquiz.json), pour choisir les prochains schémas à dessiner. Ni prénom, ni adresse, ni texte du quiz.
+  function journalRates(d, texte) {
+    if (!d || !d.catalogueCharge || !(d.sansSchema || []).length || U.apercu) return;
+    const titre = ((String(texte).split(/\r?\n/).find(l => /^\s*T\s*\|/i.test(l)) || '').split('|')[1] || '').trim().slice(0, 80);
+    fetch('https:\/\/leian.github.io/UNIVERSALQUIZ/soccaquiz.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : {}).then(cfg => {
+      const url = typeof cfg.propositions === 'string' && /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(cfg.propositions) ? cfg.propositions : '';
+      if (!url) return;
+      return fetch(url, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({
+        type: 'illus', titre, classe: d.classe || '', matiere: d.matiere || '', notions: d.sansSchema, part: d.part, cible: d.cible, version: U.version || ''
+      }) });
+    }).catch(() => {});
+  }
   async function creer(texte, res, bouton, cible) {
     let diagnostic = null;
     if (/\s*T\s*\|/im.test(texte)) {
       diagnostic = {};
       const catalogue = await chargerIllus().catch(() => null);
       texte = ajouterQuestionsIllustrees(texte, catalogue, $('classe').value || U.classe, diagnostic);
+      journalRates(diagnostic, texte);
     }
     return creerDirect(await illustrations(texte), res, bouton, cible, diagnostic);
   }
@@ -1068,7 +1175,9 @@ V|La lave est de la roche fondue.|V|…</pre></div>
       ' · Catalogue : ' + (diagnostic.catalogueCharge ? 'chargé' : 'indisponible') + '</p>' +
       '<p>Notions reçues : ' + h(diagnostic.notions || 'aucune') + '</p>' +
       '<p>Zones reconnues dans le catalogue : ' + h(diagnostic.candidats.join(' ; ') || 'aucune') + '</p>' +
-      '<p>Planches sélectionnées automatiquement : ' + h(diagnostic.planches.join(', ') || 'aucune') + '</p></details>' : '';
+      '<p>Planches sélectionnées automatiquement : ' + h(diagnostic.planches.join(', ') || 'aucune') + '</p>' +
+      (diagnostic.cible ? '<p>Questions illustrées : ' + diagnostic.part + ' % (visé : ' + diagnostic.cible + ' %)' +
+        ((diagnostic.sansSchema || []).length ? ' · Notions sans schéma : ' + h(diagnostic.sansSchema.join(' ; ')) : '') + '</p>' : '') + '</details>' : '';
     return '<details class="petit mode-test" open><summary>🧪 Mode test : contrôles de langue (' + (t.constats ? t.constats.length : 0) + ' constat' + (t.constats && t.constats.length > 1 ? 's' : '') + ')</summary>' +
       choix + corps + (t.erreur ? '' : '<p>' + t.regles + ' règles · ' + t.examinees + ' questions examinées, ' + t.partielles + ' en partie, ' + t.horsPerimetre + ' hors périmètre. Rien n\'a été modifié ni refusé.</p>') + '</details>';
   }

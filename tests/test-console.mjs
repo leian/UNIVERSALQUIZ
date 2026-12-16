@@ -4,6 +4,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
+import { createHash } from 'node:crypto';
 const RACINE = join(dirname(fileURLToPath(import.meta.url)), '..');
 let echecs = 0;
 const ok = (c, m) => { console.log((c ? '✅ ' : '❌ ') + '[console] ' + m); if (!c) echecs++; };
@@ -46,10 +47,15 @@ const feuilleS = {
   getRange: (l, c, nl, nc) => ({ getValues: () => lignesS.slice(l - 1, l - 1 + nl).map(r => r.slice(c - 1, c - 1 + nc)) })
 };
 let ongletS = false, archiveS = null;
+// onglet « Illustrations » (journal des ratés des questions illustrées)
+const lignesI = [];
+const feuilleI = { appendRow: r => lignesI.push(r.slice()), getLastRow: () => lignesI.length,
+  getRange: (l, c, nl, nc) => ({ getValues: () => lignesI.slice(l - 1, l - 1 + nl).map(r => r.slice(c - 1, c - 1 + nc)) }) };
+let ongletI = false;
 const MONITORING = []; let monitoringEtat = 'off';
 feuilleS.setName = n => { archiveS = { nom: n, lignes: lignesS.splice(0) }; ongletS = false; };
-ss.getSheetByName = n => n === 'Erreurs' && ongletE ? feuilleE : n === 'Aide' && ongletA ? feuilleA : n === 'Statistiques' && ongletS ? feuilleS : null;
-ss.insertSheet = n => { if (n === 'Aide') { ongletA = true; return feuilleA; } if (n === 'Statistiques') { ongletS = true; return feuilleS; } ongletE = true; return feuilleE; };
+ss.getSheetByName = n => n === 'Erreurs' && ongletE ? feuilleE : n === 'Aide' && ongletA ? feuilleA : n === 'Statistiques' && ongletS ? feuilleS : n === 'Illustrations' && ongletI ? feuilleI : null;
+ss.insertSheet = n => { if (n === 'Aide') { ongletA = true; return feuilleA; } if (n === 'Statistiques') { ongletS = true; return feuilleS; } if (n === 'Illustrations') { ongletI = true; return feuilleI; } ongletE = true; return feuilleE; };
 // faux GitHub (API contents)
 const depot = { 'docs/bibliotheque/index.json': JSON.stringify({ version: 1, quiz: [{ id: 'anglais-x', titre: 'X', matiere: 'anglais', classes: ['CM1'], nb: 5, ajoute: '2026-11-01' }] }), 'docs/bibliotheque/anglais-x.txt': 'T|X\nQ|a|b|c\n', 'docs/soccaquiz.json': '{}' };
 const commits = [];
@@ -71,6 +77,7 @@ const ctx = {
   LockService: { getScriptLock: () => ({ waitLock: () => {}, releaseLock: () => {} }) },
   Utilities: {
     getUuid: () => Math.random().toString(16).slice(2) + 'abcdef12',
+    DigestAlgorithm: { SHA_256: 'sha256' }, computeDigest: (a, s) => [...createHash('sha256').update(String(s)).digest()],
     base64Encode: s => b64(s), base64EncodeWebSafe: s => b64(s).replace(/\+/g, '-').replace(/\//g, '_'), base64Decode: s => Buffer.from(s, 'base64'),
     newBlob: bytes => ({ getDataAsString: () => Buffer.from(bytes).toString('utf8') }),
     Charset: { UTF_8: 'UTF-8' },
@@ -296,6 +303,15 @@ ok(invitation.includes('https://app.soccaquiz.fr/connexion/'), 'le mail d\'invit
     'remise à zéro des compteurs : feuille archivée (rien d\'effacé), statistiques reparties de zéro — ' + JSON.stringify(r));
   ok(ctx.apiRemettreStatsAZero().vide && post({ type: 'stat', evts: [{ e: 'installation', v: 'relais' }] }).ok && ctx.apiEtat().stats.totaux.installation === 1, 'remise à zéro : rien à faire quand c\'est vide ; le compteur suivant recrée la feuille');
   const pageS = ctx.doGet({ parameter: {} }).h;
+  // journal des ratés des questions illustrées
+  ok(!ctx.apiEtat().illus.envois && post({ type: 'illus', notions: [] }).erreur, 'journal des ratés : vide au départ, envoi sans notion refusé');
+  const envoiI = { type: 'illus', titre: '=Les mélanges', classe: '6e', matiere: 'Sciences', notions: ['décantation', 'filtration', '=SOMME(A1)', 'x'], part: 0, cible: 25, version: 'v9<' };
+  ok(post(envoiI).ok && post(envoiI).doublon && post(Object.assign({}, envoiI, { titre: 'Séparer', classe: '5e', notions: ['Filtration'] })).ok && lignesI.length === 3,
+    'journal des ratés : reçu, même leçon comptée une fois');
+  const J = ctx.apiEtat().illus, derniere = lignesI[1];
+  ok(J.envois === 2 && J.notions[0].notion.toLowerCase() === 'filtration' && J.notions[0].n === 2 && J.notions[0].classes.join() === '6e,5e' && derniere[7] === '' && derniere[1] === "'=Les mélanges" && !derniere[4].includes(' ; x'),
+    'journal des ratés : notions comptées par fréquence (classes), formule neutralisée, version douteuse effacée — ' + JSON.stringify(J.notions.slice(0, 2)));
+  ok(/Notions sans schéma/.test(ctx.doGet({ parameter: {} }).h), 'console : bloc « Notions sans schéma »');
   ok(/raz-demander/.test(pageS) && /Oui, remettre à zéro/.test(pageS) && /raz-annuler/.test(pageS), 'console : bouton « Remettre à zéro… » avec confirmation (Annuler / Oui)');
 }
 // bilan du relais → onglet Statistiques (jeton partagé avec le secret JETON_CONSOLE du Worker)

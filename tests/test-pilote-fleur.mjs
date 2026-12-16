@@ -51,8 +51,9 @@ assert.match(eauEnrichie, /bibli:cycle-naturel-eau/);
 assert.match(eauEnrichie, /^E\|/m);
 assert.doesNotMatch(eauEnrichie, /ruissellement|\|fleuve=/);
 assert.match(pilote.ajouterQuestionsIllustrees(eau, catalogue, 'CP'), /bibli:cycle-naturel-eau/);
-assert.equal(pilote.ajouterQuestionsIllustrees(eau, catalogue, 'PS'), eau);
-assert.equal(pilote.ajouterQuestionsIllustrees(eau, catalogue, '2de'), eau);
+// 16 déc. 2026 (Yan) : la classe départage les schémas, elle n'en écarte plus aucun (un professeur peut faire réviser une autre classe)
+assert.match(pilote.ajouterQuestionsIllustrees(eau, catalogue, 'PS'), /bibli:cycle-naturel-eau/);
+assert.match(pilote.ajouterQuestionsIllustrees(eau, catalogue, '2de'), /bibli:cycle-naturel-eau/);
 const notionsGrok = "vaporisation (évaporation) ; élévation de la vapeur d’eau ; liquéfaction et formation des nuages ; précipitation (pluie, neige, grêle) ; solidification ; fusion ; infiltration et nappes souterraines ; ruissellement et cours d’eau ; cycle fermé de l’eau ; quantité d’eau constante sur Terre";
 const eauGrok = pilote.ajouterQuestionsIllustrees(lecon(notionsGrok, question), catalogue, '6e');
 assert.match(eauGrok, /bibli:cycle-naturel-eau/);
@@ -185,7 +186,7 @@ const clpEnrichi = pilote.ajouterQuestionsIllustrees(clp, catalogue, 'adulte');
 assert.match(clpEnrichi, /bibli:pictogrammes-clp/);
 assert.doesNotMatch(clpEnrichi, /\|environnement[|=]|\|irritant[|=]/);
 assert.equal(compiler(await pilote.illustrations(clpEnrichi), '', '', 20).illustrees, 5);
-assert.equal(pilote.ajouterQuestionsIllustrees(clp, catalogue, '6e'), clp);
+assert.match(pilote.ajouterQuestionsIllustrees(clp, catalogue, '6e'), /bibli:pictogrammes-clp/);   // classe = bonus, plus un filtre
 const securite = lecon('toxique ; nocif irritant ; dangereux pour l’environnement ; gaz sous pression ; comburant', question)
   .replace('T|Révision|', 'T|Sécurité en laboratoire|');
 const diagnosticSecurite = {};
@@ -226,6 +227,23 @@ const ambigu = lecon('membrane', question);
 assert.equal(pilote.ajouterQuestionsIllustrees(ambigu, catalogue, '6e'), ambigu);
 const explicite = clp + '\nF|manuel|bibli:pictogrammes-clp';
 assert.equal(pilote.ajouterQuestionsIllustrees(explicite, catalogue, 'adulte'), explicite);
+
+// 16 déc. 2026 (Yan) : score par zones citées, classes équivalentes, mots souples, part illustrée visée de 25 à 45 %.
+const quizDe = (titre, matiere, notions, n = 10) => ['T|' + titre + '|Révision|' + matiere + '|📘|⭐', '# Notions : ' + notions,
+  ...Array.from({ length: n }, (_, i) => 'Q|Question ' + i + ' ?|bonne|faux|faux|faux|exp=x')].join('\n');
+const choixIllus = (texte, classe) => { const d = {}; pilote.ajouterQuestionsIllustrees(texte, catalogue, classe, d); return d; };
+const respiration = quizDe('La respiration', 'SVT', 'poumons ; trachée ; bronches ; alvéoles pulmonaires ; diaphragme ; dioxygène ; dioxyde de carbone');
+assert.equal(choixIllus(respiration, '5e').planches[0], 'appareil-respiratoire', 'zones citées avant les mots-clés, égalité jamais vide');
+for (const classe of ['6ème', '6è', 'sixième', '6EME']) assert.deepEqual(choixIllus(quizDe('Le cercle', 'Mathématiques', 'centre ; rayon ; diamètre ; corde'), classe).planches, ['cercle-rayon-corde'], classe);
+assert.ok(choixIllus(quizDe('Les triangles', 'Maths', 'triangle isocèle ; triangle équilatéral'), '5e').planches.includes('triangles-cotes'), 'triangle isocèle ↔ triangle isocèle non équilatéral');
+assert.ok(!choixIllus(quizDe('La cellule', 'SVT', 'noyau ; membrane ; cytoplasme'), '5e').planches.includes('terre-interieur'), 'noyau ≠ noyau externe');
+const long = choixIllus(quizDe('Les êtres vivants', 'SVT', 'noyau ; membrane ; cytoplasme ; poumons ; trachée ; bronches ; diaphragme ; artères ; veines ; capillaires', 40), '5e');
+assert.equal(long.planches.length, 3, '40 questions : jusqu’à 3 schémas');
+assert.ok(long.part > 0 && long.part <= 45 && long.cible === 45, 'part illustrée sous 45 % — ' + long.part);
+const court = choixIllus(quizDe('Le cercle', 'Maths', 'centre ; rayon ; diamètre ; corde'), '6e');
+assert.ok(court.part >= 25 && court.part <= 45 && court.cible === 25 && !court.sansSchema.length, '10 questions : 25 % au moins, rien au journal — ' + court.part);
+const rate = choixIllus(quizDe('Rome', 'Histoire', 'Romulus et Rémus ; forum ; Sénat'), '6e');
+assert.deepEqual(rate.sansSchema, ['Romulus et Rémus', 'forum', 'Sénat'], 'journal des ratés : notions sans schéma');
 
 // Chaque entrée du catalogue dispose d’un chemin de génération et de rendu.
 for (const item of catalogue.items) {
