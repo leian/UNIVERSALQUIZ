@@ -59,9 +59,11 @@
   }
   // code → { genre, nom } ou null
   function lire(code) {
-    const m = /^(labo|danger|protection|etat|heure|nombre):(.+)$/.exec(String(code || '').trim());
+    const m = /^(labo|danger|protection|etat|heure|nombre|illus):(.+)$/.exec(String(code || '').trim());
     if (!m) return null;
     const [, g, v] = m;
+    // illus:<id> : image d'illustration de la bibliothèque (docs/illustrations/<id>.webp), posée par le site sur une question
+    if (g === 'illus') return /^[a-z0-9][a-z0-9-]{1,59}$/.test(v) ? { g, v, nom: 'Illustration' } : null;
     if (g === 'labo' || g === 'danger' || g === 'protection') return D[g][v] ? { g, v, nom: D[g][v].n } : null;
     if (g === 'etat') return ETATS[v] ? { g, v, nom: 'État ' + ETATS[v].n.toLowerCase() } : null;
     if (g === 'heure') { const h = heures(v); return h.length && h.every(Boolean) ? { g, v: h, nom: h.map(([a, b]) => a + ' h ' + String(b).padStart(2, '0')).join(', ') } : null; }
@@ -72,6 +74,7 @@
   const verre = v => `<g fill="none" stroke="#111" stroke-width="3" stroke-linejoin="round">${D.labo[v].s}</g>`;
   function grand(code) {
     const x = lire(code); if (!x) return '';
+    if (x.g === 'illus') return `<img src="https:\/\/leian.github.io/UNIVERSALQUIZ/illustrations/${x.v}.webp" alt="" loading="lazy" decoding="async" style="display:block;max-width:100%;max-height:220px;margin:0 auto;border-radius:12px" onerror="this.parentNode.style.display='none'">`;
     if (x.g === 'labo') return svg('0 0 640 140', `<rect width="640" height="140" fill="#F0FDFA"/><g transform="translate(320 72)">${verre(x.v)}</g>`);
     if (x.g === 'danger' || x.g === 'protection') return svg('0 0 640 140', `<rect width="640" height="140" fill="#FFF7ED"/><g transform="translate(320 70)">${picto(x.g, x.v)}</g>`);
     if (x.g === 'etat') return svg('0 0 640 140', `<rect width="640" height="140" fill="#EFF6FF"/><g transform="translate(320 70) scale(1.15)">${etat(x.v)}</g>`);

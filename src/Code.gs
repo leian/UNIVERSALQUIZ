@@ -1679,7 +1679,7 @@ function apiGeminiCle(d) {
   return { ok: true };      // propriété commune du programme : la même clé sert à tous les enfants
 }
 // nom d'un dessin du catalogue du moteur (moteur/commun/dessins.js) : img=labo:becher, propositions « danger:corrosif »…
-const DESSIN_ = /^(?:(?:labo|danger|protection|etat):[a-z]{2,20}|heure:\d{1,2}h\d{2}(?:,\d{1,2}h\d{2}){0,3}|nombre:\d{1,12})$/;
+const DESSIN_ = /^(?:(?:labo|danger|protection|etat):[a-z]{2,20}|heure:\d{1,2}h\d{2}(?:,\d{1,2}h\d{2}){0,3}|nombre:\d{1,12}|illus:[a-z0-9][a-z0-9-]{1,59})$/;
 // note de musique : C4, F#4, do3… suivie de *2 / *0.5 (durée) et ^ (fort) ou _ (doux)
 const NOTE_ = /^([A-Ga-g]|do|ut|r[eé]|mi|fa|sol|la|si)[#b♯♭]?\d?(\*\d*\.?\d+)?[\^_]?$/i;
 const CLE_GEMINI_ = /^(AIza|AQ\.)[\w.\-]{25,200}$/;

@@ -10,6 +10,8 @@ Complète `CLAUDE.md` (architecture et conventions détaillées). Ici : l'état,
 - Moteur : `tirer()` garde la part illustrée du quiz dans chaque partie, `espacerSchemas()` sépare deux questions d'un même schéma.
 - Journal des ratés : `journalRates()` envoie `{type:'illus'}` (notions sans schéma, classe, matière, titre) à la console → feuille « Illustrations », bloc « Notions sans schéma » de l'onglet Statistiques. **Console à recoller** (nouvelle version des deux déploiements) pour recevoir le journal.
 
+- **Images d'illustration (16 déc. 2026, accord de Yan)** : entrées `type: "illustration"` d'`index.json` (sans zones, `mots` déclencheurs ≥ 2, ajoutées par `integrer-visuel.py`, absentes de `schemas.txt`). `poserImages()` de `page-ajouter.html` ajoute `img=illus:<id>` aux Q/V/S/N dont la question nomme un déclencheur absent des réponses (même matière, 3 par image ou 1 pour 10 q.), après les schémas, jusqu'à la part visée. `Dessins` (`illus:<id>` → `docs/illustrations/<id>.webp`, caché si absente), `DESSIN_` du serveur, `espacerSchemas`. Premier lot : contes et récits (lot 017, branche `lot/schemas-017`).
+
 ## UX-TON-001 · décision éditoriale du 15 déc. 2026
 
 PR #157 : charte obligatoire, vouvoiement connexion/parent/création, registre explicite des consignes IA, accueil et moteur apprenant, badges, récompenses, micro et schémas locaux adaptés. Assertions Node/Playwright actualisées (changement de profil adulte/enfant). Contrôle syntaxique de dix fichiers réussi ; recette fonctionnelle non confirmée. Reste à vérifier les messages serveur, les pages d'aide hors dépôt et les textes résiduels, puis les résultats CI. Ne pas fusionner avant validation de Yan.

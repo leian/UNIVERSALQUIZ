@@ -509,9 +509,9 @@
     return partie;
   };
   const illustree = q => !!(q && (q.svg || q.fig || (typeof q.img === 'string' && q.img.indexOf(':') > 0)));
-  // effet de surprise : deux questions sur le même schéma sont séparées par 2 autres questions au moins, quand c'est possible
+  // effet de surprise : deux questions sur le même schéma (ou la même image) sont séparées par 2 autres questions au moins, quand c'est possible
   function espacerSchemas(liste) {
-    const cle = q => (q && q.svg) ? (q.sch || String(q.svg).length + ':' + String(q.svg).slice(0, 80)) : '';
+    const cle = q => (q && q.svg) ? (q.sch || String(q.svg).length + ':' + String(q.svg).slice(0, 80)) : (q && /^illus:/.test(q.img || '') ? q.img : '');
     const reste = liste.slice(), res = [];
     while (reste.length) {
       const recents = res.slice(-2).map(cle).filter(Boolean);
