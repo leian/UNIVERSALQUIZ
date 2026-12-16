@@ -35,6 +35,8 @@ jobs:
       - name: Construire et tester le relais
         run: |
           node construire.mjs
+          # La page Ajouter pointe vers docs/consignes/<empreinte>.txt : sans ce fichier commité, l'IA reçoit un lien 404.
+          if [ -n "$(git status --porcelain docs/consignes)" ]; then git status --porcelain docs/consignes; echo "::error::Nouvelles consignes non commitées dans docs/consignes/ (lien 404 pour l'IA). Committer le fichier indiqué par construire.mjs."; exit 1; fi
           node relais/construire.mjs
           node tests/test-relais.mjs
       - name: Tests complets (faux Google + Chrome)
