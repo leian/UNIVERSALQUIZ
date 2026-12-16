@@ -2093,6 +2093,11 @@ function construireQuiz_(texte, source, biblioV, cibleIllustree, ecart) {
   const jouables = nombreJouablesImport_(questions);
   if (jouables < (cible ? 1 : 3)) return { erreur: "Je n'ai trouvé que " + jouables + " question(s) différente(s) jouable(s). Redemande le quiz à l'IA." };
 
+  // nouveaux quiz : apostrophe typographique aussi dans les phrases fabriquées par le site (« De quoi s’agit-il », lignes D)
+  if (ecart) {
+    const typo = v => typeof v === 'string' ? v.replace(/(\p{L})'(?=\p{L})/gu, '$1’') : Array.isArray(v) ? v.map(typo) : v;
+    questions.forEach(x => Object.keys(x).forEach(k => { x[k] = typo(x[k]); }));
+  }
   const titre = txt(d.titre || d.title, 100) || 'Quiz';
   let matiere = String(d.matiere || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z]/g, '');
   if (matiere === 'mathematiques') matiere = 'maths';
