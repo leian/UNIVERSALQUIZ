@@ -881,7 +881,7 @@ try {
   const iDR = htmlDR.lastIndexOf('MoteurQuiz.lancer('), cfgDR = JSON.parse(htmlDR.slice(iDR + 18, htmlDR.indexOf(');\n', iDR)));
   const qDR = cfgDR.questions, fait1 = qDR.filter(q => q.g === 'f1');
   ok(nbDR && +nbDR[1] === 4 * 3 + 1 + 5 + 3 + 2 && fait1.length === 3 && fait1.some(q => q.q === 'Que désigne « la trouchia » ?' && q.opts.length === 3 && q.a === 'une omelette aux blettes')
-     && fait1.some(q => /De quoi s'agit-il : une omelette aux blettes/.test(q.q) && q.a === 'la trouchia') && fait1.some(q => q.type === 'vf')
+     && fait1.some(q => /De quoi s’agit-il : une omelette aux blettes/.test(q.q) && q.a === 'la trouchia') && fait1.some(q => q.type === 'vf')
      && qDR.some(q => q.type === 'paires' && q.paires.length === 4) && qDR.filter(q => q.r === 1 && q.type === 'nombre' && /^Calcule : [6-9] × [6-9]$/.test(q.q)).length === 5
      && qDR.filter(q => q.r === 1 && /^heure:\d{1,2}h(00|15|30|45)$/.test(q.img || '') && q.opts.includes(q.a)).length === 3
      && qDR.filter(q => q.r === 1 && q.portee === 'seule' && q.notes.length === 1).length === 2,
