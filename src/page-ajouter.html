@@ -980,7 +980,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
           '<div class="resume"><strong>' + h(r.icone || '') + ' ' + h(r.titre) + '</strong><br>' +
           h([r.matiere, $('classe').value].filter(Boolean).join(' · ')) +
           '<br>' + h(r.nb) + (r.nb === 1 ? ' question' : ' questions') +
-          (r.illustrees != null ? ', dont ' + h(r.illustrees) + (r.illustrees === 1 ? ' illustrée' : ' illustrées') : '') + '</div>' +
+          (r.illustrees ? ', dont ' + h(r.illustrees) + (r.illustrees === 1 ? ' illustrée' : ' illustrées') : '') + '</div>' +
           '<div class="envoi"></div>' +
           '<button type="button" class="btn brille">▶ Essayer le quiz</button> ' +
           '<button class="btn leger encore">Créer un autre quiz</button>' +
@@ -993,7 +993,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
         const envoi = res.querySelector('.envoi');
         if (U.appli && (!sq || sq.partageProfil)) {
           envoi.innerHTML = adulte ? '<p>Retrouvez vos quiz sur vos appareils avec votre lien personnel.</p>' :
-            '<p><b>Un seul lien, tous ses quiz.</b> Envoyez ce lien à ' + h(prenom || 'votre enfant') + ' pour réviser sur téléphone, tablette ou ordinateur. S’il l’a déjà, il suffit de rouvrir son espace en ligne.</p>';
+            '<p><b>Un seul lien, tous ses quiz.</b> Envoyez ce lien à ' + h(prenom || 'votre enfant') + ' pour réviser sur téléphone, tablette ou ordinateur. Le lien est déjà enregistré ? Il suffit de rouvrir l’espace en ligne.</p>';
           if (sq) sq.partageProfil(envoi, U.appli, adulte);
           else partageClassique(envoi);
         }
@@ -1060,8 +1060,9 @@ V|La lave est de la roche fondue.|V|…</pre></div>
   function modeTest(t, diagnostic) {
     if (!t) return '';
     const G = { block: '🔴 bloquant', review: '🟠 à revoir', info: '🔵 info' };
-    const corps = t.erreur ? '<p>Contrôle indisponible : ' + h(t.erreur) + '</p>' : !t.constats.length ? '<p>Aucun constat.</p>' :
-      '<ul>' + t.constats.map(c => '<li><b>Question ' + c.n + '</b> · ' + h(G[c.gravite] || c.gravite) + ' · <code>' + h(c.id) + '</code> ' + h(c.description) +
+    const constats = (t.constats || []).filter(c => c.id !== 'typ-006');   // apostrophe droite : sans intérêt à l'écran
+    const corps = t.erreur ? '<p>Contrôle indisponible : ' + h(t.erreur) + '</p>' : !constats.length ? '<p>Aucun constat.</p>' :
+      '<ul>' + constats.map(c => '<li><b>Question ' + c.n + '</b> · ' + h(G[c.gravite] || c.gravite) + ' · <code>' + h(c.id) + '</code> ' + h(c.description) +
         (c.question ? '<br><i>' + h(c.question) + '</i>' : '') + (c.extrait && c.extrait !== c.question ? '<br>Extrait : « ' + h(c.extrait) + ' »' : '') + '</li>').join('') + '</ul>';
     const choix = diagnostic ? '<details><summary>Sélection des illustrations</summary>' +
       '<p>Niveau : ' + h(diagnostic.classe || 'non renseigné') + ' · Matière reçue : ' + h(diagnostic.matiere || 'absente') +
@@ -1656,7 +1657,9 @@ V|La lave est de la roche fondue.|V|…</pre></div>
         if (lisible(rep, q.replace(/\([^)]*\)|«[^»]*»|"[^"]*"/g, ' '))) motifs.push('la réponse se lit dans la question');
         else if (lisible(rep, titre)) motifs.push('la réponse se lit dans le titre');
         if (/signifi|veut dire|tradui|se dit|dit-on|correspond|en fran[cç]ais/i.test(q) && ressemble(rep, q)) motifs.push('traduction qui se devine à la ressemblance des mots');
-        const k = sans(rep).replace(/^(le|la|les|un|une|des|l')\s*/, '').trim();
+        // mots déjà donnés par la question ignorés : « fées » et « conte de fées » sont la même réponse sur le conte
+        const dits = mots4(q), neufs = mots4(rep).filter(m => !dits.includes(m));
+        const k = neufs.length ? neufs.join(' ') : sans(rep).replace(/^(le|la|les|un|une|des|l')\s*/, '').trim();
         if (k.length >= 3) { if (vues[k]) motifs.push('même réponse qu\'une autre question'); else vues[k] = 1; }
       }
       if (t === 'Q') {
