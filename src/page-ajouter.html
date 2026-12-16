@@ -1633,6 +1633,11 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     // même mot au pluriel ou au féminin près (niçoise / niçoises)
     const pareil = (a, b) => { let i = 0; while (i < a.length && a[i] === b[i]) i++; return i >= 5 && i >= Math.min(a.length, b.length) - 2; };
     const commun = (a, b) => { const B = mots(b); return mots(a).some(m => B.some(x => pareil(m, x))); };
+    // réponse entièrement lisible : chacun de ses mots porteurs (4 lettres et plus) est dans la question.
+    // « conte de fées » pour « Un conte merveilleux s'appelle aussi… » apporte « fées » : pas signalé
+    const mots4 = s => sans(s).split(/[^a-z0-9]+/).filter(m => m.length >= 4 && !VIDES.has(m));
+    const pareil4 = (a, b) => a === b || (Math.min(a.length, b.length) >= 5 && pareil(a, b));
+    const lisible = (a, b) => { const A = mots4(a), B = mots4(b); return A.length > 0 && A.every(m => B.some(x => pareil4(m, x))); };
     const dist = (a, b) => { const d = Array.from({ length: b.length + 1 }, (_, i) => i); for (let i = 1; i <= a.length; i++) { let p = d[0]; d[0] = i; for (let j = 1; j <= b.length; j++) { const t = d[j]; d[j] = Math.min(d[j] + 1, d[j - 1] + 1, p + (a[i - 1] === b[j - 1] ? 0 : 1)); p = t; } } return d[b.length]; };
     const ressemble = (a, b) => { const B = sans(b).split(/[^a-z]+/).filter(m => m.length >= 4); return sans(a).split(/[^a-z]+/).filter(m => m.length >= 4).some(m => B.some(x => dist(m, x) <= Math.max(1, Math.floor(Math.max(m.length, x.length) * 0.34)))); };
     const lignes = String(quiz).split(/\r?\n/);
@@ -1648,8 +1653,8 @@ V|La lave est de la roche fondue.|V|…</pre></div>
       if (t === 'V' && /^(il existe|il y a (une?|des) )/i.test(q)) motifs.push('demande seulement si une chose existe');
       if (rep) {
         // mots donnés entre parenthèses ou guillemets (infinitif, singulier…) : la base à transformer, pas la réponse
-        if (commun(rep, q.replace(/\([^)]*\)|«[^»]*»|"[^"]*"/g, ' '))) motifs.push('la réponse se lit dans la question');
-        else if (commun(rep, titre)) motifs.push('la réponse se lit dans le titre');
+        if (lisible(rep, q.replace(/\([^)]*\)|«[^»]*»|"[^"]*"/g, ' '))) motifs.push('la réponse se lit dans la question');
+        else if (lisible(rep, titre)) motifs.push('la réponse se lit dans le titre');
         if (/signifi|veut dire|tradui|se dit|dit-on|correspond|en fran[cç]ais/i.test(q) && ressemble(rep, q)) motifs.push('traduction qui se devine à la ressemblance des mots');
         const k = sans(rep).replace(/^(le|la|les|un|une|des|l')\s*/, '').trim();
         if (k.length >= 3) { if (vues[k]) motifs.push('même réponse qu\'une autre question'); else vues[k] = 1; }
@@ -1676,7 +1681,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
         if (deux) motifs.push('même élément dans deux catégories');
       }
       if (t === 'X') {
-        const tx = ch[1] || '', etoiles = (tx.match(/\*[^*]+\*/g) || []).length, mots = tx.replace(/\*/g, ' ').split(/\s+/).filter(Boolean).length;
+        const tx = /\*[^*]+\*/.test(ch[1] || '') ? ch[1] : /\*[^*]+\*/.test(ch[0] || '') ? ch[0] : ch[1] || '', etoiles = (tx.match(/\*[^*]+\*/g) || []).length, mots = tx.replace(/\*/g, ' ').split(/\s+/).filter(Boolean).length;
         if (!etoiles) motifs.push('aucun *mot* à toucher');
         else if ((tx.replace(/\*[^*]+\*/g, ' ').match(/[\p{L}\p{N}]+/gu) || []).length < 2) motifs.push('tous les mots sont à toucher : la consigne ne se joue pas');
       }

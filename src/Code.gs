@@ -2438,6 +2438,13 @@ function lireFormatLignes_(texte) {
       Object.assign(q, { type: 'classer', groupes: categories.map(x => { const i = x.indexOf(':'); return i < 0 ? null : { nom: x.slice(0, i).trim(), items: x.slice(i + 1).split(';').map(y => y.trim()).filter(Boolean) }; }).filter(Boolean) });
     } else if (sorte === 'X') {                // X|consigne|texte avec *mots à toucher*|explication
       Object.assign(q, { type: 'cliquer', texte: pos[1] || '', exp: pos[2] || '' });
+      // phrase à *mots* écrite dans la consigne (« Touche les mots… : un univers *imaginaire*… ») : on la reprend,
+      // le champ suivant devient l'explication
+      const c0 = String(pos[0] || '');
+      if (!/\*[^*]+\*/.test(q.texte) && /\*[^*]+\*/.test(c0)) {
+        const k = c0.slice(0, c0.indexOf('*')).lastIndexOf(':');
+        Object.assign(q, { q: k > 0 ? c0.slice(0, k).trim() + '.' : 'Touche les bons mots.', texte: (k > 0 ? c0.slice(k + 1) : c0).trim(), exp: pos[2] || pos[1] || '' });
+      }
     } else if (sorte === 'N') {                // N|question|valeur|tolérance|explication
       Object.assign(q, { type: 'nombre', a: pos[1], tol: pos[2] || '0', exp: pos[3] || '' });
     } else if (sorte === 'P') {                // P|consigne|phrase à dire (* = réponse libre)|explication
