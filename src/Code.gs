@@ -1328,7 +1328,7 @@ function apiRemplacerQuiz(nom, texte, o) {
   o = o || {};
   const biblio = /^[a-z0-9-]{1,80}$/.test(String(o.biblio || '')) ? String(o.biblio) : String(ancien.biblio || '');
   const biblioV = o.biblio ? String(o.biblioV || '') : String(ancien.biblioV || '');
-  const q = construireQuiz_(texte, biblio, biblioV);
+  const q = construireQuiz_(texte, biblio, biblioV, undefined, ancien.ecart === true);
   if (q.erreur) return q;
   try { f.setContent(q.html); } catch (e) { return { erreur: 'Modification refusée par Google Drive : seul le parent qui a créé ce quiz peut le corriger.' }; }
   viderCatalogue_();
@@ -2015,7 +2015,7 @@ function apiAjouterQuiz(texte, aussi, source, biblioV, cibleIllustree) {
   if (texte.length > 900000) return { erreur: 'Texte trop long.' };
   // Ne plus enregistrer de code HTML fourni par un import. Les quiz existants restent inchangés.
   // nouveaux quiz seulement : apostrophe typographique (apiRemplacerQuiz garde le texte, donc les clés des questions déjà jouées)
-  const q = construireQuiz_(texte.replace(/(\p{L})'(?=\p{L})/gu, '$1’'), source, biblioV, cibleIllustree);
+  const q = construireQuiz_(texte.replace(/(\p{L})'(?=\p{L})/gu, '$1’'), source, biblioV, cibleIllustree, true);
   if (q.erreur) return q;
   const { html, titre, nb, jouables, illustrees, avert, sqlq } = q;
   const inst = installer_();
@@ -2055,7 +2055,7 @@ function sqlqPourTest_(sqlq) {
 
 /* texte d'un quiz (format en lignes ou JSON) → page du quiz, avec tous les contrôles de la création ;
    source : identifiant de la bibliothèque, biblioV : sa version (pour proposer les mises à jour) */
-function construireQuiz_(texte, source, biblioV, cibleIllustree) {
+function construireQuiz_(texte, source, biblioV, cibleIllustree, ecart) {
   const cible = cibleIllustree === true ? 20 : [20, 30, 40].includes(cibleIllustree) ? cibleIllustree : 0;
   if (htmlCompletImport_(texte)) return { erreur: 'Import HTML non autorisé. Demandez à l’IA le quiz au format SoccaQuiz en lignes ou JSON.' };
   if (blocsQuizImport_(texte).length > 1) return { erreur: 'Plusieurs blocs de quiz détectés. Collez un seul bloc complet pour ne perdre aucune question.' };
@@ -2115,7 +2115,7 @@ function construireQuiz_(texte, source, biblioV, cibleIllustree) {
     sousTitre: txt(d.sousTitre || d.sous_titre || d.niveau, 150),
     icone, badge, icones,
     langueAudio: /^[a-z]{2}(-[A-Za-z]{2})?$/.test(txt(d.langueAudio || d.langue, 10)) ? txt(d.langueAudio || d.langue, 10) : '',
-    couleur: COULEURS_[matiere], questions, memo, texte: true,
+    couleur: COULEURS_[matiere], questions, memo, texte: true, ecart,
     biblio: /^[a-z0-9-]{1,80}$/.test(String(source || '')) ? String(source) : '',   // ajouté depuis la bibliothèque : on saura s'il en est retiré
     biblioV: /^[a-z0-9-]{1,80}$/.test(String(source || '')) && /^\d{1,6}$/.test(String(biblioV || '')) ? String(biblioV) : ''
   });
@@ -2624,6 +2624,7 @@ function fabriquerQuizHtml_(c) {
     nbQuestions: Math.min(20, c.questions.length), questions: c.questions, memo: memoHtml
   };
   if (c.entrainement) cfg.entrainement = c.entrainement;
+  if (c.ecart) cfg.ecart = true;        // questions proches réparties et espacées (moteur)
   if (c.texte) cfg.texte = true;          // texte pur (quiz créé depuis le site) : le moteur n'y retire aucune balise
   if (c.badge) cfg.badge = c.badge;
   if (c.biblio) cfg.biblio = c.biblio;

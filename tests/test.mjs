@@ -5,6 +5,7 @@
    Usage :   node tests/test.mjs
    Prérequis : npm i -D playwright && npx playwright install chromium
    ===================================================================== */
+import './test-ecart.mjs';
 import { spawn, spawnSync } from 'node:child_process';
 import { attendreDemarrage } from './demarrage.mjs';
 import { copyFileSync, writeFileSync, rmSync, existsSync, readFileSync, readdirSync } from 'node:fs';
