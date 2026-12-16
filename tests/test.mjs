@@ -826,7 +826,7 @@ try {
   await ouvrirQuizCree();
   await page.waitForURL(/page=quiz_le-verbe-be_/);
   const html = await page.content();
-  ok(/"cat":"Formes contractées"/.test(html) && /"a":"He's"/.test(html) && /"dire":"Are you happy\?"/.test(html)
+  ok(/"cat":"Formes contractées"/.test(html) && /"a":"He’s"/.test(html) && /"dire":"Are you happy\?"/.test(html)
      && /"notes":\["G4",\["C4","E4"\],"E4"\],"portee":true/.test(html) && /"ans":\["le cœur","cœur"\]/.test(html) && /"badge":"🇬🇧"/.test(html)
      && /"icones":\{"Formes contractées":"✂️"\}/.test(html) && /"img":"😄"/.test(html),
     'format en lignes : catégories, bonne réponse, écoute, notes, article facultatif, badge (⭐ remplacé par l\'icône), emoji de catégorie, image');

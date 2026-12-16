@@ -1060,9 +1060,8 @@ V|La lave est de la roche fondue.|V|…</pre></div>
   function modeTest(t, diagnostic) {
     if (!t) return '';
     const G = { block: '🔴 bloquant', review: '🟠 à revoir', info: '🔵 info' };
-    const constats = (t.constats || []).filter(c => c.id !== 'typ-006');   // apostrophe droite : sans intérêt à l'écran
-    const corps = t.erreur ? '<p>Contrôle indisponible : ' + h(t.erreur) + '</p>' : !constats.length ? '<p>Aucun constat.</p>' :
-      '<ul>' + constats.map(c => '<li><b>Question ' + c.n + '</b> · ' + h(G[c.gravite] || c.gravite) + ' · <code>' + h(c.id) + '</code> ' + h(c.description) +
+    const corps = t.erreur ? '<p>Contrôle indisponible : ' + h(t.erreur) + '</p>' : !t.constats.length ? '<p>Aucun constat.</p>' :
+      '<ul>' + t.constats.map(c => '<li><b>Question ' + c.n + '</b> · ' + h(G[c.gravite] || c.gravite) + ' · <code>' + h(c.id) + '</code> ' + h(c.description) +
         (c.question ? '<br><i>' + h(c.question) + '</i>' : '') + (c.extrait && c.extrait !== c.question ? '<br>Extrait : « ' + h(c.extrait) + ' »' : '') + '</li>').join('') + '</ul>';
     const choix = diagnostic ? '<details><summary>Sélection des illustrations</summary>' +
       '<p>Niveau : ' + h(diagnostic.classe || 'non renseigné') + ' · Matière reçue : ' + h(diagnostic.matiere || 'absente') +

@@ -2014,7 +2014,8 @@ function apiAjouterQuiz(texte, aussi, source, biblioV, cibleIllustree) {
   if (texte.length < 20) return { erreur: "Collez d'abord la réponse de l'IA dans le cadre." };
   if (texte.length > 900000) return { erreur: 'Texte trop long.' };
   // Ne plus enregistrer de code HTML fourni par un import. Les quiz existants restent inchangés.
-  const q = construireQuiz_(texte, source, biblioV, cibleIllustree);
+  // nouveaux quiz seulement : apostrophe typographique (apiRemplacerQuiz garde le texte, donc les clés des questions déjà jouées)
+  const q = construireQuiz_(texte.replace(/(\p{L})'(?=\p{L})/gu, '$1’'), source, biblioV, cibleIllustree);
   if (q.erreur) return q;
   const { html, titre, nb, jouables, illustrees, avert, sqlq } = q;
   const inst = installer_();
