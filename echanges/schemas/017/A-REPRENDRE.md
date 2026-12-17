@@ -1,3 +1,3 @@
 # A-REPRENDRE — lot 017
 
-Aucun visuel retiré après la phase 3. Récupérer le paquet 05 (chateau-conte, foret-sombre, chaumiere, tour-conte), absent du runtime de consolidation, avant livraison intégrale. Recette des mots déclencheurs, prévention des réponses dévoilées et contrôle des zones dans SoccaQuiz restent à faire. Ne pas intégrer les fichiers manquants par simple déclaration.
+Aucun visuel retiré ni fichier manquant dans l’archive locale complète. Le paquet 05 a été régénéré par IA. Dépôt des 48 WebP et de lot017.json sur la branche, recette des mots déclencheurs, prévention des réponses dévoilées et contrôle des zones en application restent nécessaires. Revoir les réserves pédagogiques documentées avant intégration.
