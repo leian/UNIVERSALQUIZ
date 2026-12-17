@@ -1,8 +1,8 @@
 # SUIVI — lot 017 — Français
 
-Phase 1 validée par Yan le 17 décembre 2026. Phase 2 en cours : paquet 01, quatre essais générés par IA, quatre ratés au contrôle visuel. Prochaine : 05 dragon. Reprises en phase 3.
+Phase 1 validée par Yan le 17 décembre 2026. Phase 2 en cours : paquet 02 traité. 2 faits (WebP et JSON livrés en ZIP local, dépôt binaire restant), 6 ratés, 40 à faire. Prochaine : 09 petit-poucet. Reprises en phase 3.
 
-Catalogue main contrôlé : 438 entrées, aucune en francais. Aucun id commun (0). 38 illustrations, 10 schémas. Classement proposé, sans revendication de conformité exhaustive aux programmes. Les mots sont candidats et devront être testés sur de vrais quiz. Quatre essais générés par IA, sans import de référence tierce. Aucun retenu pour intégration à ce stade. Licence prévue CC BY-NC 4.0, auteur SoccaQuiz (leian), fichier vide.
+Catalogue main contrôlé : 438 entrées, aucune en francais. Aucun id commun (0). 38 illustrations, 10 schémas. Classement proposé, sans revendication de conformité exhaustive aux programmes. Les mots sont candidats et devront être testés sur de vrais quiz. Images générées par IA, sans import de référence tierce. Dragon et géant retenus après recadrage et contrôle local, non intégrés. Licence prévue CC BY-NC 4.0, auteur SoccaQuiz (leian), fichier vide.
 
 | n° | id | titre | type | classes | mots | zones | utilité | statut | Réserves |
 |---|---|---|---|---|---|---|---|---|---|
@@ -10,10 +10,10 @@ Catalogue main contrôlé : 438 entrées, aucune en francais. Aucun id commun (0
 | 2 | sorciere | La sorcière | illustration | ["PS","MS","GS","CP","CE1","CE2","CM1","CM2","6e","5e"] | sorcière,sorcières | — | Identifier une figure inquiétante | raté | Cadrage tronqué, chat secondaire et accessoires trop nombreux. |
 | 3 | fee | La fée | illustration | ["PS","MS","GS","CP","CE1","CE2","CM1","CM2","6e","5e"] | bonne fée,les fées,marraine fée | — | Comprendre le rôle de l’aide merveilleuse | raté | Personnage tronqué en bas ; baguette susceptible de révéler une réponse. |
 | 4 | loup | Le loup | illustration | ["PS","MS","GS","CP","CE1","CE2","CM1","CM2","6e","5e"] | loup,loups | — | Identifier le prédateur des contes | raté | Décor forestier trop détaillé, fond non uni. |
-| 5 | dragon | Le dragon | illustration | ["PS","MS","GS","CP","CE1","CE2","CM1","CM2","6e","5e"] | dragon,dragons | — | Visualiser le monstre fantastique | à faire | — |
-| 6 | geant | Le géant | illustration | ["PS","MS","GS","CP","CE1","CE2","CM1","CM2","6e","5e"] | géant,géants | — | Comprendre la taille extraordinaire | à faire | — |
-| 7 | bete-conte | La Bête | illustration | ["CE1","CE2","CM1","CM2","6e","5e","4e","3e"] | la belle et la bête,la bête du conte | — | Comprendre l’apparence trompeuse | à faire | — |
-| 8 | barbe-bleue | Barbe-Bleue | illustration | ["CE1","CE2","CM1","CM2","6e","5e","4e","3e"] | barbe-bleue,barbe bleue | — | Situer le personnage de Perrault | à faire | — |
+| 5 | dragon | Le dragon | illustration | ["PS","MS","GS","CP","CE1","CE2","CM1","CM2","6e","5e"] | dragon,dragons | — | Visualiser le monstre fantastique | fait | IA, recadrage planche, 1000 × 600, 83306 octets ; ZIP local, dépôt binaire restant. |
+| 6 | geant | Le géant | illustration | ["PS","MS","GS","CP","CE1","CE2","CM1","CM2","6e","5e"] | géant,géants | — | Comprendre la taille extraordinaire | fait | IA, recadrage planche, 1000 × 600, 51174 octets ; taille sans repère comparatif ; ZIP local, dépôt binaire restant. |
+| 7 | bete-conte | La Bête | illustration | ["CE1","CE2","CM1","CM2","6e","5e","4e","3e"] | la belle et la bête,la bête du conte | — | Comprendre l’apparence trompeuse | raté | Ressemblance excessive avec une adaptation connue. |
+| 8 | barbe-bleue | Barbe-Bleue | illustration | ["CE1","CE2","CM1","CM2","6e","5e","4e","3e"] | barbe-bleue,barbe bleue | — | Situer le personnage de Perrault | raté | Clés visibles susceptibles de révéler la réponse. |
 | 9 | petit-poucet | Le Petit Poucet | illustration | ["PS","MS","GS","CP","CE1","CE2","CM1","CM2","6e","5e"] | petit poucet,le poucet | — | Identifier le jeune héros sans montrer ses objets-réponses | à faire | — |
 | 10 | prince | Le prince | illustration | ["PS","MS","GS","CP","CE1","CE2","CM1","CM2","6e","5e"] | prince,princes | — | Identifier un personnage royal | à faire | Déclencheur ambigu à tester |
 | 11 | princesse | La princesse | illustration | ["PS","MS","GS","CP","CE1","CE2","CM1","CM2","6e","5e"] | princesse,princesses | — | Identifier une héroïne de conte | à faire | — |
