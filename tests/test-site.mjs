@@ -336,6 +336,42 @@ try {
     await fp.locator('#resultat .ok, #resultat .ko').waitFor({ timeout: 15000 }).catch(() => {});
     const titres = (await ev('viderCatalogue_(); catalogue_(installer_().dossier).QUIZ.map(q => q.titre).join()')).r;
     ok(/prêt/.test(await fp.locator('#resultat').innerText()) && /Les planètes/.test(titres), 'espace parent hors de Google : quiz créé (actions par la clé de l\'appareil) — ' + titres);
+    // règle de Yan (17 déc. 2026) : fermer une fenêtre ou faire « retour » revient TOUJOURS à l'écran d'avant (ici : l'éditeur
+    // de questions ouvert depuis l'onglet Quiz ; avant, le retour du téléphone ramenait sur « Créer un quiz »)
+    {
+      await pp.evaluate(() => { location.hash = 'tableau-de-bord'; });
+      fp = await cadreP();
+      await fp.locator('#o-quiz').click({ timeout: 15000 });
+      const ouvrir = async () => { await fp.locator('#liste-quiz button[data-modifier]').first().click(); await fp.locator('dialog.eq .eq-fiche').first().waitFor({ timeout: 10000 }).catch(() => {}); };
+      await ouvrir();
+      const ouverte = await fp.locator('dialog.eq[open]').count();
+      await pp.goBack();
+      await pp.waitForTimeout(400);
+      const apresRetour = { hash: await pp.evaluate(() => location.hash), fenetre: await fp.locator('dialog.eq[open]').count(), quiz: await fp.locator('#p-quiz').isVisible().catch(() => false) };
+      await ouvrir();
+      await fp.locator('dialog.eq .eq-bas [data-fermer]').click();
+      await pp.waitForTimeout(400);
+      const apresCroix = { hash: await pp.evaluate(() => location.hash), quiz: await fp.locator('#p-quiz').isVisible().catch(() => false) };
+      // « Tester » → « Corriger cette question » : l'aperçu se ferme, l'éditeur s'ouvre ; « retour » le ferme, toujours sur l'onglet Quiz
+      await fp.locator('#liste-quiz tr', { hasText: 'Les planètes' }).locator('button[data-apercu]').click();
+      const ap = fp.frameLocator('dialog[open] iframe');
+      await ap.locator('.start-btn').click({ timeout: 10000 }).catch(() => {});
+      const fr = pp.frames().find(f => f.parentFrame() && f.parentFrame() !== pp.mainFrame() && f.url() !== pp.url() && /srcdoc|^$/.test(f.url()) && f !== pp.mainFrame());
+      for (let i = 0; i < 20 && !(await ap.locator('.next-btn').count()); i++) { await fr?.evaluate(() => MoteurQuiz.repondre('x', false)).catch(() => {}); await pp.waitForTimeout(100); }
+      await ap.locator('.signaler-zone .signaler').click({ timeout: 5000 }).catch(() => {});
+      await fp.locator('dialog.eq .eq-fiche').first().waitFor({ timeout: 10000 }).catch(() => {});
+      await pp.waitForTimeout(400);
+      const editeur = await fp.locator('dialog.eq[open]').count();
+      await pp.goBack();
+      await pp.waitForTimeout(400);
+      const apresCorriger = { editeur, hash: await pp.evaluate(() => location.hash), fenetre: await fp.locator('dialog[open]').count(), quiz: await fp.locator('#p-quiz').isVisible().catch(() => false) };
+      ok(editeur === 1 && apresCorriger.hash === '#tableau-de-bord' && !apresCorriger.fenetre && apresCorriger.quiz, 'espace parent hors de Google : « Tester » → « Corriger cette question » puis « retour » : éditeur fermé, onglet Quiz gardé — ' + JSON.stringify(apresCorriger));
+      await pp.goBack();
+      await pp.waitForFunction(() => location.hash === '#ajouter', null, { timeout: 5000 }).catch(() => {});
+      const ensuite = await pp.evaluate(() => location.hash);
+      ok(ouverte === 1 && apresRetour.hash === '#tableau-de-bord' && !apresRetour.fenetre && apresRetour.quiz && apresCroix.hash === '#tableau-de-bord' && apresCroix.quiz && ensuite === '#ajouter',
+        'espace parent hors de Google : « retour » ferme l\'éditeur de questions et reste sur l\'onglet Quiz ; après « Annuler », le retour suivant revient à l\'écran d\'avant — ' + JSON.stringify({ ouverte, apresRetour, apresCroix, ensuite }));
+    }
     await pp.goto(ADR_P);
     fp = await cadreP();
     await fp.locator('#onglets').waitFor({ timeout: 15000 }).catch(() => {});
