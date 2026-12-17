@@ -1,6 +1,6 @@
 # BILAN — lot 017 — phase 3
 
-Phase 2 validée par Yan. 38 visuels retenus, 10 reprises. Paquets 13 et 14 : 8 reprises retenues au contrôle local, 2 restantes ; dépôt binaire restant.
+Phase 2 validée par Yan. 38 visuels retenus, 10 reprises. Paquets 13 à 15 : 10 reprises retenues au contrôle local. Archive du paquet 05 absente du runtime actuel ; consolidation complète et dépôt binaire à faire.
 
 | id | statut | défaut constaté | correction prévue / réalisée |
 |---|---|---|---|
@@ -12,5 +12,5 @@ Phase 2 validée par Yan. 38 visuels retenus, 10 reprises. Paquets 13 et 14 : 8 
 | barbe-bleue | fait | Clés visibles susceptibles de révéler la réponse. | IA, noble entier sans clés, 37170 octets. |
 | labyrinthe-thesee | fait | Fil discontinu et franchissement apparent des murs ; à redessiner en phase 3. | Dessin programmé, fil continu sans traversée des murs, Minotaure symbolisé dans une cellule adjacente, 4 zones, 10872 octets. |
 | structure-livre | fait | Pages et tranche insuffisamment distinctes ; prévoir deux vues complémentaires en phase 3. | IA, deux vues complémentaires, 4 zones, 41450 octets. |
-| recit-dialogue | raté | Troisième vignette : deux prises de parole simultanées plutôt qu’une alternance clairement séquencée. Lisibilité de l’alternance à vérifier | Séparer clairement les prises de parole. |
-| point-vue-visuel | raté | Vues par-dessus les épaules, non vues subjectives exactes ; à reprendre. Ne pas confondre angle visuel et focalisation | Créer deux vues subjectives et une vue extérieure. |
+| recit-dialogue | fait | Troisième vignette : deux prises de parole simultanées plutôt qu’une alternance clairement séquencée. Lisibilité de l’alternance à vérifier | Montage programmé à partir des illustrations IA du lot : trois tours, une bulle par scène, flèche de transition ; 49720 octets, 3 zones. |
+| point-vue-visuel | fait | Vues par-dessus les épaules, non vues subjectives exactes ; à reprendre. Ne pas confondre angle visuel et focalisation | Montage programmé à partir des illustrations IA du lot : deux vues frontales sans observateur au premier plan, objets inversés, vue extérieure ; 32104 octets, 3 zones. Vue schématique et non perspective photographique. |
