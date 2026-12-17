@@ -4,6 +4,9 @@
 
 Complète `CLAUDE.md` (architecture et conventions détaillées). Ici : l'état, les décisions, ce qui reste à faire. Mettre à jour de façon ciblée, pas d'historique exhaustif.
 
+## Filtre parental · 17 déc. 2026
+- Demande de Yan : `filtreParental_` (bloc `FILTRE-DEBUT/FIN` de `src/Code.gs`, sans IA) dans `construireQuiz_` (création, bibliothèque, correction). Insultes, mots sexuels crus, injures racistes → quiz refusé ; drogue, violence, sexualité, gros mots, propos haineux, adresses web → quiz créé + encadré « ⚠️ À relire » (`filtreParental()` de `page-ajouter.html`). Anatomie jamais signalée ; svg/fig ignorés. Tests : `tests/filtre-parental.test.mjs` + bout en bout dans `tests/test.mjs`. Faux positif signalé : retirer le mot de la liste et ajouter le cas au test.
+
 ## Questions illustrées · décision du 16 déc. 2026
 - Validé par Yan : part visée de questions illustrées de 25 % (10 questions ou moins) à 45 % (40 questions), comptée sur un quiz d'au moins 10 questions ; schéma, figure `fig=` ou dessin du site comptent, pas les emojis ; les questions illustrées s'ajoutent au nombre demandé.
 - Sélection (`questionsDuCatalogue` de `src/page-ajouter.html`) : score = 10 par zone citée + 15 titre / 5 mot-clé + classe (6 même, 3 voisine) ; la classe n'écarte plus rien ; égalité départagée ; classes équivalentes (`classeCanonique`) ; mots souples (`memeTerme`) ; jusqu'à 3 schémas (un par tranche de 10 questions), plus le schéma dont le titre est celui de la leçon.

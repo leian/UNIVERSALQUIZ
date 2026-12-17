@@ -34,6 +34,7 @@ select{max-width:100%;min-width:0;text-overflow:ellipsis}
 details{margin-top:10px} summary{cursor:pointer;color:var(--soft);font-size:.9rem}
 #resultat{margin-top:12px}
 .ok{border-left:5px solid var(--ok);padding:10px 14px;background:color-mix(in srgb,var(--ok) 10%,var(--card));border-radius:10px}
+.filtre{margin:12px 0}
 .ko{border-left:5px solid var(--ko);padding:10px 14px;background:color-mix(in srgb,var(--ko) 10%,var(--card));border-radius:10px}
 .retour{display:block;text-align:center;margin-top:24px;color:var(--soft)}
 main{position:relative}.lien-aide{position:absolute;top:4px;right:0;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:#c8102e;font:700 1.2rem system-ui,sans-serif;text-decoration:none}
@@ -1062,6 +1063,15 @@ V|La lave est de la roche fondue.|V|…</pre></div>
         .apiApercuQuiz(/\.html?$/i.test(page) ? page : page + '.html');
     };
   }
+  /* filtre parental (serveur, filtreParental_ de Code.gs) : sujets sensibles à relire avant de donner le quiz */
+  function filtreParental(liste) {
+    if (!liste || !liste.length) return '';
+    const ou = c => c.n ? 'Question ' + c.n : 'Titre ou « À retenir »';
+    return '<div class="ko filtre"><b>⚠️ À relire avant de donner ce quiz</b><br>' +
+      liste.map(c => h(ou(c)) + ' (' + h(c.categorie) + ') : « ' + h(c.extrait) + ' »').join('<br>') +
+      '<br><span class="petit">Normal si la leçon en parle (prévention, histoire, sciences, lecture). Sinon, supprimez ce quiz de vos quiz et recréez-le.</span></div>';
+  }
+  window.__filtreParental = filtreParental;
   function creerDirect(texte, res, bouton, cible, diagnostic, local = false) {
     const arret = () => { if (res.__p) res.__p.fin(); };
     if (!String(texte || '').trim()) { arret(); res.innerHTML = '<div class="ko">Rien à coller : cliquez d\'abord sur « Copier » sous la réponse de l\'IA.</div>'; return Promise.resolve(); }
@@ -1093,6 +1103,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
           '<button class="btn leger encore">Créer un autre quiz</button>' +
           '<p><a href="tableau-de-bord.html">Revenir à l’espace parent</a></p>' +
           (r.jouables && r.jouables < r.nb ? '<p>' + h(r.jouables) + ' questions vraiment différentes : les autres reposent une même définition sous une autre forme.</p>' : '') +
+          filtreParental(r.filtreParental) +
           (r.avertissements && r.avertissements.length ? '<p class="petit">' + r.avertissements.map(h).join('<br>') + '</p>' : '') +
           (r.aussi && r.aussi.length ? '<p>Ajouté aussi pour ' + r.aussi.map(h).join(', ') + '.</p>' : '') +
           (local ? '' : '<p class="petit">Jouez deux ou trois questions pour vérifier : l’IA peut se tromper si une photo est floue.</p>') +
