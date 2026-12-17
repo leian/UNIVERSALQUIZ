@@ -1522,6 +1522,29 @@ try {
   ok(await page.locator('#porte-parent').count() === 0, 'espace parent : pas de lien vers lui-même en bas de page');
   ok((await page.locator('.actions-tete a.principal').isVisible() && /Créer un quiz/.test(await page.locator('.actions-tete').innerText()) || await page.locator('.onglet-plus[aria-label="Créer un quiz"]').isVisible()) && await page.locator('#onglets').isVisible() && await page.locator('a.card').count() === 0, 'espace parent : l\'accueil est le tableau de bord des parents (« Créer un quiz » en haut, onglets, pas la page de l\'enfant)');
   ok(await page.locator('#liste-quiz button[data-apercu]').count() > 0 && await page.locator('#liste-quiz button[data-f]').count() > 0, 'espace parent : chaque quiz peut être testé ou supprimé');
+  {
+    // aperçu « Tester » : après une réponse, « Corriger cette question » ferme l'aperçu et ouvre l'éditeur en fiches sur cette question
+    const qa = await ev(`apiAjouterQuiz(${JSON.stringify("T|Aperçu à corriger|Essai|geographie|🗺️|🏛️\n## Capitales|🏛️\nS|Quelle est la capitale de la France ?|Paris|Paris est la capitale.\nS|Quelle est la capitale de l'Italie ?|Rome|Rome est la capitale.\nS|Quelle est la capitale de l'Espagne ?|Madrid|Madrid est la capitale.")})`);
+    await page.goto(BASE + '/exec');
+    await page.locator('#o-quiz').click();
+    await page.locator(`#liste-quiz button[data-apercu="${qa.r.page}.html"]`).click();
+    const cadre = page.frameLocator('dialog[open] iframe');
+    await cadre.locator('.start-btn').click({ timeout: 10000 }).catch(async e => { throw new Error('aperçu : ' + (await page.locator('dialog[open]').innerText().catch(() => '?')) + ' — ' + e.message.split('\n')[0]); });
+    const fr = page.frames().find(f => f !== page.mainFrame() && /about:srcdoc|^$/.test(f.url()));
+    for (let i = 0; i < 20 && !(await cadre.locator('.next-btn').count()); i++) {
+      await fr.evaluate(() => MoteurQuiz.repondre('x', false)).catch(() => {});
+      await page.waitForTimeout(100);
+    }
+    const bouton = cadre.locator('.signaler-zone .signaler');
+    const libelle = (await bouton.innerText().catch(() => '')).trim();
+    await bouton.click().catch(() => {});
+    await page.locator('dialog.eq .eq-fiche').first().waitFor({ timeout: 8000 }).catch(() => {});
+    const cible = await page.locator('dialog.eq .eq-fiche.cible').count();
+    ok(/Corriger cette question/.test(libelle) && cible === 1, 'espace parent : dans l\'aperçu, « Corriger cette question » ouvre la question en fiche — ' + JSON.stringify({ libelle, cible }));
+    if (await page.locator('dialog.eq').count()) await page.locator('dialog.eq .eq-bas [data-fermer], dialog.eq .croix').first().click().catch(() => {});
+    await ev(`apiSupprimerQuiz(${JSON.stringify(qa.r.page + '.html')})`);
+    await page.goto(BASE + '/exec');
+  }
   ok(await page.locator('#info-gemini').count() === 0 && await page.locator('#g-appareil').count() === 0, 'espace parent : plus de sections « Cet appareil » ni « Mises à jour et clé Gemini » dans Réglages');
   // classe et thème : choix dans Réglages, thème posé sur <html>, montée automatique au 1er septembre
   ok(await page.locator('html').getAttribute('data-theme') === 'explorateurs' && await page.locator('#choix-classe').count() === 1, 'espace parent : thème par défaut « explorateurs » et choix de la classe dans Réglages');
@@ -1808,8 +1831,9 @@ try {
     await page.goto(BASE + '/exec?page=' + encodeURIComponent(pageS));
     await page.locator('.start-btn').waitFor(); await page.evaluate(() => MoteurQuiz.niveau('moyen'));   // niveau fixé : sinon il suit les résultats des essais précédents
     await page.locator('.start-btn').click();
+    let sigDansQuestion = 0;
     for (let i = 0; i < 40 && !(await page.locator('.result-card').count()); i++) {
-      if (await page.locator('.next-btn').count()) { await page.locator('.next-btn').click(); continue; }
+      if (await page.locator('.next-btn').count()) { sigDansQuestion = sigDansQuestion || await page.locator('.signaler-zone .signaler').count(); await page.locator('.next-btn').click(); continue; }
       if (await page.locator('#ans-input').count()) { await page.fill('#ans-input', 'zzz'); await page.keyboard.press('Enter'); continue; }
       if (await page.locator('.opt-btn:not([disabled])').count()) { await page.locator('.opt-btn:not([disabled])').first().click(); continue; }   // question ratée reposée en QCM (rattrapage)
       if (await page.locator('.ex-puce, .ex-droite, .ex-socca').count()) { await page.evaluate(() => MoteurQuiz.repondre('x', false)); continue; }   // exercices à toucher
@@ -1818,6 +1842,7 @@ try {
     await page.waitForTimeout(600);
     const nbSig = await page.locator('.review-item .signaler').count(), memoSig = await page.locator('.frise-section + .signaler-zone .signaler, .result-card > .signaler-zone .signaler').count();
     ok(nbSig === 3 && memoSig === 1, 'site de l\'enfant : « Signaler une erreur » sous chaque question à réviser et sous « À retenir » — ' + JSON.stringify({ nbSig, memoSig }));
+    ok(sigDansQuestion > 0, 'site de l\'enfant : « Signaler une erreur » aussi dans la question, juste après la réponse');
     await page.locator('.review-item .signaler').first().click();
     await page.locator('.signaler-form input[value="reponse"]').check();
     await page.locator('.signaler-form textarea').fill('Je crois que la réponse est fausse');

@@ -1051,7 +1051,15 @@ V|La lave est de la roche fondue.|V|…</pre></div>
       etat.setAttribute('role', 'status'); etat.textContent = 'Chargement de l’aperçu…';
       dialogue.replaceChildren(fermer, etat);
       fermer.onclick = () => dialogue.close();
-      dialogue.onclose = () => { dialogue.replaceChildren(); bouton.focus({preventScroll:true}); };
+      // « Corriger cette question » dans l'aperçu : l'aperçu se ferme, l'éditeur en fiches s'ouvre sur la question
+      const corriger = e => {
+        const c = $('apercu-creation');
+        if (!c || e.source !== c.contentWindow || !e.data || e.data.uq !== 'corriger-question') return;
+        dialogue.close();
+        ouvrirEdition(res, page, String(e.data.question || '').slice(0, 400));
+      };
+      window.addEventListener('message', corriger);
+      dialogue.onclose = () => { window.removeEventListener('message', corriger); dialogue.replaceChildren(); bouton.focus({preventScroll:true}); };
       dialogue.showModal();
       google.script.run.withSuccessHandler(r => {
         if (!dialogue.open || !etat.isConnected) return;
@@ -1080,9 +1088,13 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     const b = res.querySelector('button.modifier');
     if (!b) return;
     if (!window.EditeurQuestions || !(window.google && google.script && google.script.run)) { b.remove(); return; }
+    b.onclick = () => ouvrirEdition(res, page);
+  }
+  function ouvrirEdition(res, page, cible) {
+    if (!window.EditeurQuestions || !(window.google && google.script && google.script.run)) return;
     const appel = (fn, ...a) => new Promise((ok, ko) => google.script.run
       .withSuccessHandler(r => r && r.erreur ? ko(new Error(r.erreur)) : ok(r)).withFailureHandler(ko)[fn](...a));
-    b.onclick = () => EditeurQuestions.ouvrir({ fichier: /\.html?$/i.test(page) ? page : page + '.html', appel, controle: controleEdition }).then(r => {
+    return EditeurQuestions.ouvrir({ fichier: /\.html?$/i.test(page) ? page : page + '.html', appel, cible, controle: controleEdition }).then(r => {
       if (!r) return;
       const t = res.querySelector('.resume strong');
       if (t) t.textContent = t.textContent.split(' ')[0] + ' ' + r.titre;
