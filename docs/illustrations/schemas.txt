@@ -437,3 +437,13 @@ en-nature [6e, 5e, 4e, 3e] : mountain, tree, river
 en-day [6e, 5e, 4e, 3e] : sunrise, noon, night
 en-time [6e, 5e, 4e, 3e] : three-oclock, six-oclock, nine-oclock
 en-directions [6e, 5e, 4e, 3e] : left, straight-ahead, right
+schema-narratif-conte [CE1, CE2, CM1, CM2, 6e, 5e, 4e, 3e, CP] : situation-initiale, element-perturbateur, peripeties, resolution, situation-finale
+schema-actantiel-conte [CM1, CM2, 6e, 5e, 4e, 3e, CP, CE1, CE2] : heros, objet, opposant, adjuvant
+ligne-temps-recit [GS, CP, CE1, CE2, CM1, CM2, 6e, 5e, 4e, 3e, PS, MS] : passe, present, futur
+voyage-heros [CE1, CE2, CM1, CM2, 6e, 5e, 4e, 3e, CP] : depart, obstacle, epreuve, but, retour
+emotions-recit [GS, CP, CE1, CE2, CM1, CM2, 6e, 5e, 4e, 3e, PS, MS] : joie, tristesse, peur, colere
+chronologie-action [GS, CP, CE1, CE2, CM1, CM2, 6e, 5e, 4e, 3e, PS, MS] : avant, pendant, apres
+labyrinthe-thesee [CM1, CM2, 6e, 5e, 4e, 3e, CP, CE1, CE2] : entree, fil, minotaure, sortie
+structure-livre [GS, CP, CE1, CE2, CM1, CM2, 6e, 5e, 4e, 3e, PS, MS] : couverture, dos, tranche, pages
+recit-dialogue [CE1, CE2, CM1, CM2, 6e, 5e, 4e, 3e, CP] : locuteur, interlocuteur, alternance
+point-vue-visuel [CM1, CM2, 6e, 5e, 4e, 3e, CP, CE1, CE2] : vue-personnage-a, vue-personnage-b, vue-exterieure

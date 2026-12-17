@@ -245,8 +245,30 @@ assert.ok(court.part >= 25 && court.part <= 45 && court.cible === 25 && !court.s
 const rate = choixIllus(quizDe('Rome', 'Histoire', 'Romulus et Rémus ; forum ; Sénat'), '6e');
 assert.deepEqual(rate.sansSchema, ['Romulus et Rémus', 'forum', 'Sénat'], 'journal des ratés : notions sans schéma');
 
+// Images d'illustration (type « illustration », sans zone) posées par le site sur les questions qui les nomment.
+const avecImages = JSON.parse(JSON.stringify(catalogue));
+avecImages.items = avecImages.items.filter(i => i.type !== 'illustration');   // images d’essai seulement
+avecImages.items.push(...[['ogre-essai', 'L’ogre', ['ogre', 'ogres']], ['monstre-essai', 'Un monstre', ['monstre', 'monstres', 'créature']]]
+  .map(([id, titre, mots]) => ({ id, titre, type: 'illustration', matiere: 'francais', classes: ['6e'], mots, image: id + '.webp', w: 1000, h: 700, zones: [] })));
+const conte = ['T|Les monstres|Révision|francais|👹|🧌', '# Notions : monstre ; ogre ; apparence',
+  'Q|Qu’est-ce qu’un monstre ?|Un être très différent|Un animal|Une plante|exp=x',
+  'Q|Quel personnage veut manger le Petit Poucet ?|L’ogre|Le loup|La fée|exp=x',
+  'V|L’ogre du Petit Poucet fait peur.|V|x',
+  'S|Que veut manger l’ogre ?|les enfants|x',
+  'Q|Une créature effrayante peut-elle être bonne ?|Oui|Non|Jamais|exp=x',
+  ...Array.from({ length: 5 }, (_, i) => 'V|Affirmation ' + i + '.|V|x')].join('\n');
+const dImages = {};
+const conteIllustre = pilote.ajouterQuestionsIllustrees(conte, avecImages, '6e', dImages);
+assert.ok(dImages.images.length >= 3 && dImages.part >= 25, 'français : images posées jusqu’à la part visée — ' + JSON.stringify(dImages));
+assert.doesNotMatch(conteIllustre, /Petit Poucet \?\|L’ogre\|[^\n]*img=illus/, 'jamais d’image qui donne la bonne réponse');
+assert.match(conteIllustre, /^V\|L’ogre du Petit Poucet fait peur\.\|V\|x\|img=illus:ogre-essai$/m);
+assert.equal(pilote.ajouterQuestionsIllustrees(conte, { ...avecImages, items: avecImages.items.filter(i => i.type !== 'illustration') }, '6e'), conte, 'sans image au catalogue : rien ne change');
+const compileImages = compiler(conteIllustre, '', '', 0);
+assert.ok(/"img":"illus:ogre-essai"/.test(compileImages.html || ''), 'img=illus:<id> gardé par le serveur — ' + JSON.stringify(compileImages.erreur || compileImages.avert));
+assert.equal(pilote.ajouterQuestionsIllustrees(conte.replace('|francais|', '|maths|'), avecImages, '6e'), conte.replace('|francais|', '|maths|'), 'image d’une autre matière : non posée');
+
 // Chaque entrée du catalogue dispose d’un chemin de génération et de rendu.
-for (const item of catalogue.items) {
+for (const item of catalogue.items.filter(i => i.type !== 'illustration')) {
   const texte = [
     ['T', item.titre, 'Révision', item.matiere, '📘', '⭐'].join('|'),
     '# Notions : ' + item.zones.flatMap(([id, libelle]) => [id, libelle]).join(' ; '),

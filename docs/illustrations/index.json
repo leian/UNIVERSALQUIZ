@@ -1,5 +1,5 @@
 {
- "v": 27,
+ "v": 28,
  "items": [
   {
    "id": "cellule-animale",
@@ -28285,6 +28285,2394 @@
     "fichier": ""
    },
    "classesCibles": [
+    "6e",
+    "5e"
+   ]
+  },
+  {
+   "id": "dragon",
+   "titre": "Le dragon",
+   "matiere": "francais",
+   "classes": [
+    "PS",
+    "MS",
+    "GS",
+    "CP",
+    "CE1",
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e",
+    "5e",
+    "4e",
+    "3e"
+   ],
+   "mots": [
+    "dragon",
+    "dragons"
+   ],
+   "image": "dragon.webp",
+   "w": 1000,
+   "h": 600,
+   "zones": [],
+   "credit": {
+    "licence": "CC BY-NC 4.0",
+    "auteur": "SoccaQuiz (leian)",
+    "fichier": ""
+   },
+   "type": "illustration",
+   "classesCibles": [
+    "PS",
+    "MS",
+    "GS",
+    "CP",
+    "CE1",
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e",
+    "5e"
+   ]
+  },
+  {
+   "id": "geant",
+   "titre": "Le géant",
+   "matiere": "francais",
+   "classes": [
+    "PS",
+    "MS",
+    "GS",
+    "CP",
+    "CE1",
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e",
+    "5e",
+    "4e",
+    "3e"
+   ],
+   "mots": [
+    "géant",
+    "géants",
+    "géante",
+    "géantes"
+   ],
+   "image": "geant.webp",
+   "w": 1000,
+   "h": 600,
+   "zones": [],
+   "credit": {
+    "licence": "CC BY-NC 4.0",
+    "auteur": "SoccaQuiz (leian)",
+    "fichier": ""
+   },
+   "type": "illustration",
+   "classesCibles": [
+    "PS",
+    "MS",
+    "GS",
+    "CP",
+    "CE1",
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e",
+    "5e"
+   ]
+  },
+  {
+   "id": "petit-poucet",
+   "titre": "Le Petit Poucet",
+   "matiere": "francais",
+   "classes": [
+    "PS",
+    "MS",
+    "GS",
+    "CP",
+    "CE1",
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e",
+    "5e",
+    "4e",
+    "3e"
+   ],
+   "mots": [
+    "petit poucet",
+    "le poucet",
+    "poucet"
+   ],
+   "image": "petit-poucet.webp",
+   "w": 1000,
+   "h": 600,
+   "zones": [],
+   "credit": {
+    "licence": "CC BY-NC 4.0",
+    "auteur": "SoccaQuiz (leian)",
+    "fichier": ""
+   },
+   "type": "illustration",
+   "classesCibles": [
+    "PS",
+    "MS",
+    "GS",
+    "CP",
+    "CE1",
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e",
+    "5e"
+   ]
+  },
+  {
+   "id": "prince",
+   "titre": "Le prince",
+   "matiere": "francais",
+   "classes": [
+    "PS",
+    "MS",
+    "GS",
+    "CP",
+    "CE1",
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e",
+    "5e",
+    "4e",
+    "3e"
+   ],
+   "mots": [
+    "prince",
+    "princes"
+   ],
+   "image": "prince.webp",
+   "w": 1000,
+   "h": 600,
+   "zones": [],
+   "credit": {
+    "licence": "CC BY-NC 4.0",
+    "auteur": "SoccaQuiz (leian)",
+    "fichier": ""
+   },
+   "type": "illustration",
+   "classesCibles": [
+    "PS",
+    "MS",
+    "GS",
+    "CP",
+    "CE1",
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e",
+    "5e"
+   ]
+  },
+  {
+   "id": "princesse",
+   "titre": "La princesse",
+   "matiere": "francais",
+   "classes": [
+    "PS",
+    "MS",
+    "GS",
+    "CP",
+    "CE1",
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e",
+    "5e",
+    "4e",
+    "3e"
+   ],
+   "mots": [
+    "princesse",
+    "princesses"
+   ],
+   "image": "princesse.webp",
+   "w": 1000,
+   "h": 600,
+   "zones": [],
+   "credit": {
+    "licence": "CC BY-NC 4.0",
+    "auteur": "SoccaQuiz (leian)",
+    "fichier": ""
+   },
+   "type": "illustration",
+   "classesCibles": [
+    "PS",
+    "MS",
+    "GS",
+    "CP",
+    "CE1",
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e",
+    "5e"
+   ]
+  },
+  {
+   "id": "roi-conte",
+   "titre": "Le roi",
+   "matiere": "francais",
+   "classes": [
+    "PS",
+    "MS",
+    "GS",
+    "CP",
+    "CE1",
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e",
+    "5e",
+    "4e",
+    "3e"
+   ],
+   "mots": [
+    "le roi",
+    "les rois",
+    "roi"
+   ],
+   "image": "roi-conte.webp",
+   "w": 1000,
+   "h": 600,
+   "zones": [],
+   "credit": {
+    "licence": "CC BY-NC 4.0",
+    "auteur": "SoccaQuiz (leian)",
+    "fichier": ""
+   },
+   "type": "illustration",
+   "classesCibles": [
+    "PS",
+    "MS",
+    "GS",
+    "CP",
+    "CE1",
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e",
+    "5e"
+   ]
+  },
+  {
+   "id": "reine-conte",
+   "titre": "La reine",
+   "matiere": "francais",
+   "classes": [
+    "PS",
+    "MS",
+    "GS",
+    "CP",
+    "CE1",
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e",
+    "5e",
+    "4e",
+    "3e"
+   ],
+   "mots": [
+    "reine",
+    "reines"
+   ],
+   "image": "reine-conte.webp",
+   "w": 1000,
+   "h": 600,
+   "zones": [],
+   "credit": {
+    "licence": "CC BY-NC 4.0",
+    "auteur": "SoccaQuiz (leian)",
+    "fichier": ""
+   },
+   "type": "illustration",
+   "classesCibles": [
+    "PS",
+    "MS",
+    "GS",
+    "CP",
+    "CE1",
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e",
+    "5e"
+   ]
+  },
+  {
+   "id": "chevalier-conte",
+   "titre": "Le chevalier",
+   "matiere": "francais",
+   "classes": [
+    "CE1",
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e",
+    "5e",
+    "4e",
+    "3e",
+    "CP"
+   ],
+   "mots": [
+    "chevalier",
+    "chevaliers"
+   ],
+   "image": "chevalier-conte.webp",
+   "w": 1000,
+   "h": 600,
+   "zones": [],
+   "credit": {
+    "licence": "CC BY-NC 4.0",
+    "auteur": "SoccaQuiz (leian)",
+    "fichier": ""
+   },
+   "type": "illustration",
+   "classesCibles": [
+    "CE1",
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e",
+    "5e",
+    "4e",
+    "3e"
+   ]
+  },
+  {
+   "id": "lutin",
+   "titre": "Le lutin",
+   "matiere": "francais",
+   "classes": [
+    "PS",
+    "MS",
+    "GS",
+    "CP",
+    "CE1",
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e",
+    "5e",
+    "4e",
+    "3e"
+   ],
+   "mots": [
+    "lutin",
+    "lutins"
+   ],
+   "image": "lutin.webp",
+   "w": 1000,
+   "h": 600,
+   "zones": [],
+   "credit": {
+    "licence": "CC BY-NC 4.0",
+    "auteur": "SoccaQuiz (leian)",
+    "fichier": ""
+   },
+   "type": "illustration",
+   "classesCibles": [
+    "PS",
+    "MS",
+    "GS",
+    "CP",
+    "CE1",
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e",
+    "5e"
+   ]
+  },
+  {
+   "id": "maratre",
+   "titre": "La marâtre",
+   "matiere": "francais",
+   "classes": [
+    "CE1",
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e",
+    "5e",
+    "4e",
+    "3e",
+    "CP"
+   ],
+   "mots": [
+    "marâtre",
+    "marâtres"
+   ],
+   "image": "maratre.webp",
+   "w": 1000,
+   "h": 600,
+   "zones": [],
+   "credit": {
+    "licence": "CC BY-NC 4.0",
+    "auteur": "SoccaQuiz (leian)",
+    "fichier": ""
+   },
+   "type": "illustration",
+   "classesCibles": [
+    "CE1",
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e",
+    "5e",
+    "4e",
+    "3e"
+   ]
+  },
+  {
+   "id": "grotte-conte",
+   "titre": "La grotte",
+   "matiere": "francais",
+   "classes": [
+    "PS",
+    "MS",
+    "GS",
+    "CP",
+    "CE1",
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e",
+    "5e",
+    "4e",
+    "3e"
+   ],
+   "mots": [
+    "grotte",
+    "caverne"
+   ],
+   "image": "grotte-conte.webp",
+   "w": 1000,
+   "h": 600,
+   "zones": [],
+   "credit": {
+    "licence": "CC BY-NC 4.0",
+    "auteur": "SoccaQuiz (leian)",
+    "fichier": ""
+   },
+   "type": "illustration",
+   "classesCibles": [
+    "PS",
+    "MS",
+    "GS",
+    "CP",
+    "CE1",
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e",
+    "5e"
+   ]
+  },
+  {
+   "id": "palais-conte",
+   "titre": "Le palais merveilleux",
+   "matiere": "francais",
+   "classes": [
+    "PS",
+    "MS",
+    "GS",
+    "CP",
+    "CE1",
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e",
+    "5e",
+    "4e",
+    "3e"
+   ],
+   "mots": [
+    "palais enchanté",
+    "palais du sultan",
+    "palais merveilleux",
+    "palais"
+   ],
+   "image": "palais-conte.webp",
+   "w": 1000,
+   "h": 600,
+   "zones": [],
+   "credit": {
+    "licence": "CC BY-NC 4.0",
+    "auteur": "SoccaQuiz (leian)",
+    "fichier": ""
+   },
+   "type": "illustration",
+   "classesCibles": [
+    "PS",
+    "MS",
+    "GS",
+    "CP",
+    "CE1",
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e",
+    "5e"
+   ]
+  },
+  {
+   "id": "cle-barbe-bleue",
+   "titre": "La clé de Barbe-Bleue",
+   "matiere": "francais",
+   "classes": [
+    "CE1",
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e",
+    "5e",
+    "4e",
+    "3e",
+    "CP"
+   ],
+   "mots": [
+    "clé ensanglantée",
+    "clef ensanglantée",
+    "clé interdite",
+    "petite clé"
+   ],
+   "image": "cle-barbe-bleue.webp",
+   "w": 1000,
+   "h": 600,
+   "zones": [],
+   "credit": {
+    "licence": "CC BY-NC 4.0",
+    "auteur": "SoccaQuiz (leian)",
+    "fichier": ""
+   },
+   "type": "illustration",
+   "classesCibles": [
+    "CE1",
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e",
+    "5e",
+    "4e",
+    "3e"
+   ]
+  },
+  {
+   "id": "baguette-magique",
+   "titre": "La baguette magique",
+   "matiere": "francais",
+   "classes": [
+    "PS",
+    "MS",
+    "GS",
+    "CP",
+    "CE1",
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e",
+    "5e",
+    "4e",
+    "3e"
+   ],
+   "mots": [
+    "baguette magique",
+    "baguettes magiques"
+   ],
+   "image": "baguette-magique.webp",
+   "w": 1000,
+   "h": 600,
+   "zones": [],
+   "credit": {
+    "licence": "CC BY-NC 4.0",
+    "auteur": "SoccaQuiz (leian)",
+    "fichier": ""
+   },
+   "type": "illustration",
+   "classesCibles": [
+    "PS",
+    "MS",
+    "GS",
+    "CP",
+    "CE1",
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e",
+    "5e"
+   ]
+  },
+  {
+   "id": "miroir-magique",
+   "titre": "Le miroir magique",
+   "matiere": "francais",
+   "classes": [
+    "PS",
+    "MS",
+    "GS",
+    "CP",
+    "CE1",
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e",
+    "5e",
+    "4e",
+    "3e"
+   ],
+   "mots": [
+    "miroir magique",
+    "miroir enchanté",
+    "miroir"
+   ],
+   "image": "miroir-magique.webp",
+   "w": 1000,
+   "h": 600,
+   "zones": [],
+   "credit": {
+    "licence": "CC BY-NC 4.0",
+    "auteur": "SoccaQuiz (leian)",
+    "fichier": ""
+   },
+   "type": "illustration",
+   "classesCibles": [
+    "PS",
+    "MS",
+    "GS",
+    "CP",
+    "CE1",
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e",
+    "5e"
+   ]
+  },
+  {
+   "id": "carrosse-citrouille",
+   "titre": "Le carrosse de Cendrillon",
+   "matiere": "francais",
+   "classes": [
+    "PS",
+    "MS",
+    "GS",
+    "CP",
+    "CE1",
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e",
+    "5e",
+    "4e",
+    "3e"
+   ],
+   "mots": [
+    "carrosse de cendrillon",
+    "carrosse enchanté",
+    "carrosse",
+    "citrouille"
+   ],
+   "image": "carrosse-citrouille.webp",
+   "w": 1000,
+   "h": 600,
+   "zones": [],
+   "credit": {
+    "licence": "CC BY-NC 4.0",
+    "auteur": "SoccaQuiz (leian)",
+    "fichier": ""
+   },
+   "type": "illustration",
+   "classesCibles": [
+    "PS",
+    "MS",
+    "GS",
+    "CP",
+    "CE1",
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e",
+    "5e"
+   ]
+  },
+  {
+   "id": "pantoufle-verre",
+   "titre": "La pantoufle de verre",
+   "matiere": "francais",
+   "classes": [
+    "PS",
+    "MS",
+    "GS",
+    "CP",
+    "CE1",
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e",
+    "5e",
+    "4e",
+    "3e"
+   ],
+   "mots": [
+    "pantoufle de verre",
+    "pantoufles de verre"
+   ],
+   "image": "pantoufle-verre.webp",
+   "w": 1000,
+   "h": 600,
+   "zones": [],
+   "credit": {
+    "licence": "CC BY-NC 4.0",
+    "auteur": "SoccaQuiz (leian)",
+    "fichier": ""
+   },
+   "type": "illustration",
+   "classesCibles": [
+    "PS",
+    "MS",
+    "GS",
+    "CP",
+    "CE1",
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e",
+    "5e"
+   ]
+  },
+  {
+   "id": "haricot-geant",
+   "titre": "Le haricot géant",
+   "matiere": "francais",
+   "classes": [
+    "PS",
+    "MS",
+    "GS",
+    "CP",
+    "CE1",
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e",
+    "5e",
+    "4e",
+    "3e"
+   ],
+   "mots": [
+    "haricot géant",
+    "tige de haricot géante",
+    "haricot"
+   ],
+   "image": "haricot-geant.webp",
+   "w": 1000,
+   "h": 600,
+   "zones": [],
+   "credit": {
+    "licence": "CC BY-NC 4.0",
+    "auteur": "SoccaQuiz (leian)",
+    "fichier": ""
+   },
+   "type": "illustration",
+   "classesCibles": [
+    "PS",
+    "MS",
+    "GS",
+    "CP",
+    "CE1",
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e",
+    "5e"
+   ]
+  },
+  {
+   "id": "lampe-merveilleuse",
+   "titre": "La lampe merveilleuse",
+   "matiere": "francais",
+   "classes": [
+    "PS",
+    "MS",
+    "GS",
+    "CP",
+    "CE1",
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e",
+    "5e",
+    "4e",
+    "3e"
+   ],
+   "mots": [
+    "lampe merveilleuse",
+    "lampe magique",
+    "lampe d’aladin",
+    "lampe"
+   ],
+   "image": "lampe-merveilleuse.webp",
+   "w": 1000,
+   "h": 600,
+   "zones": [],
+   "credit": {
+    "licence": "CC BY-NC 4.0",
+    "auteur": "SoccaQuiz (leian)",
+    "fichier": ""
+   },
+   "type": "illustration",
+   "classesCibles": [
+    "PS",
+    "MS",
+    "GS",
+    "CP",
+    "CE1",
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e",
+    "5e"
+   ]
+  },
+  {
+   "id": "cyclope",
+   "titre": "Le Cyclope",
+   "matiere": "francais",
+   "classes": [
+    "CM1",
+    "CM2",
+    "6e",
+    "5e",
+    "4e",
+    "3e",
+    "CP",
+    "CE1",
+    "CE2"
+   ],
+   "mots": [
+    "cyclope",
+    "cyclopes",
+    "polyphème"
+   ],
+   "image": "cyclope.webp",
+   "w": 1000,
+   "h": 600,
+   "zones": [],
+   "credit": {
+    "licence": "CC BY-NC 4.0",
+    "auteur": "SoccaQuiz (leian)",
+    "fichier": ""
+   },
+   "type": "illustration",
+   "classesCibles": [
+    "CM1",
+    "CM2",
+    "6e",
+    "5e",
+    "4e",
+    "3e"
+   ]
+  },
+  {
+   "id": "minotaure",
+   "titre": "Le Minotaure",
+   "matiere": "francais",
+   "classes": [
+    "CM1",
+    "CM2",
+    "6e",
+    "5e",
+    "4e",
+    "3e",
+    "CP",
+    "CE1",
+    "CE2"
+   ],
+   "mots": [
+    "minotaure",
+    "monstre du labyrinthe"
+   ],
+   "image": "minotaure.webp",
+   "w": 1000,
+   "h": 600,
+   "zones": [],
+   "credit": {
+    "licence": "CC BY-NC 4.0",
+    "auteur": "SoccaQuiz (leian)",
+    "fichier": ""
+   },
+   "type": "illustration",
+   "classesCibles": [
+    "CM1",
+    "CM2",
+    "6e",
+    "5e",
+    "4e",
+    "3e"
+   ]
+  },
+  {
+   "id": "ulysse-navire",
+   "titre": "Le navire d’Ulysse",
+   "matiere": "francais",
+   "classes": [
+    "CM1",
+    "CM2",
+    "6e",
+    "5e",
+    "4e",
+    "3e",
+    "CP",
+    "CE1",
+    "CE2"
+   ],
+   "mots": [
+    "navire d’ulysse",
+    "bateau d’ulysse",
+    "ulysse"
+   ],
+   "image": "ulysse-navire.webp",
+   "w": 1000,
+   "h": 600,
+   "zones": [],
+   "credit": {
+    "licence": "CC BY-NC 4.0",
+    "auteur": "SoccaQuiz (leian)",
+    "fichier": ""
+   },
+   "type": "illustration",
+   "classesCibles": [
+    "CM1",
+    "CM2",
+    "6e",
+    "5e",
+    "4e",
+    "3e"
+   ]
+  },
+  {
+   "id": "cheval-troie",
+   "titre": "Le cheval de Troie",
+   "matiere": "francais",
+   "classes": [
+    "CM1",
+    "CM2",
+    "6e",
+    "5e",
+    "4e",
+    "3e",
+    "CP",
+    "CE1",
+    "CE2"
+   ],
+   "mots": [
+    "cheval de troie",
+    "cheval en bois de troie"
+   ],
+   "image": "cheval-troie.webp",
+   "w": 1000,
+   "h": 600,
+   "zones": [],
+   "credit": {
+    "licence": "CC BY-NC 4.0",
+    "auteur": "SoccaQuiz (leian)",
+    "fichier": ""
+   },
+   "type": "illustration",
+   "classesCibles": [
+    "CM1",
+    "CM2",
+    "6e",
+    "5e",
+    "4e",
+    "3e"
+   ]
+  },
+  {
+   "id": "meduse-mythologie",
+   "titre": "Méduse",
+   "matiere": "francais",
+   "classes": [
+    "CM1",
+    "CM2",
+    "6e",
+    "5e",
+    "4e",
+    "3e",
+    "CP",
+    "CE1",
+    "CE2"
+   ],
+   "mots": [
+    "gorgone méduse",
+    "la gorgone",
+    "chevelure de serpents",
+    "méduse"
+   ],
+   "image": "meduse-mythologie.webp",
+   "w": 1000,
+   "h": 600,
+   "zones": [],
+   "credit": {
+    "licence": "CC BY-NC 4.0",
+    "auteur": "SoccaQuiz (leian)",
+    "fichier": ""
+   },
+   "type": "illustration",
+   "classesCibles": [
+    "CM1",
+    "CM2",
+    "6e",
+    "5e",
+    "4e",
+    "3e"
+   ]
+  },
+  {
+   "id": "pirate-aventure",
+   "titre": "Le pirate",
+   "matiere": "francais",
+   "classes": [
+    "CE1",
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e",
+    "5e",
+    "4e",
+    "3e",
+    "CP"
+   ],
+   "mots": [
+    "pirate",
+    "pirates",
+    "flibustier"
+   ],
+   "image": "pirate-aventure.webp",
+   "w": 1000,
+   "h": 600,
+   "zones": [],
+   "credit": {
+    "licence": "CC BY-NC 4.0",
+    "auteur": "SoccaQuiz (leian)",
+    "fichier": ""
+   },
+   "type": "illustration",
+   "classesCibles": [
+    "CE1",
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e",
+    "5e",
+    "4e",
+    "3e"
+   ]
+  },
+  {
+   "id": "ile-tresor",
+   "titre": "L’île au trésor",
+   "matiere": "francais",
+   "classes": [
+    "CE1",
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e",
+    "5e",
+    "4e",
+    "3e",
+    "CP"
+   ],
+   "mots": [
+    "île au trésor",
+    "île des pirates"
+   ],
+   "image": "ile-tresor.webp",
+   "w": 1000,
+   "h": 600,
+   "zones": [],
+   "credit": {
+    "licence": "CC BY-NC 4.0",
+    "auteur": "SoccaQuiz (leian)",
+    "fichier": ""
+   },
+   "type": "illustration",
+   "classesCibles": [
+    "CE1",
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e",
+    "5e",
+    "4e",
+    "3e"
+   ]
+  },
+  {
+   "id": "bottes-sept-lieues",
+   "titre": "Les bottes de sept lieues",
+   "matiere": "francais",
+   "classes": [
+    "PS",
+    "MS",
+    "GS",
+    "CP",
+    "CE1",
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e",
+    "5e",
+    "4e",
+    "3e"
+   ],
+   "mots": [
+    "bottes de sept lieues",
+    "bottes merveilleuses"
+   ],
+   "image": "bottes-sept-lieues.webp",
+   "w": 1000,
+   "h": 600,
+   "zones": [],
+   "credit": {
+    "licence": "CC BY-NC 4.0",
+    "auteur": "SoccaQuiz (leian)",
+    "fichier": ""
+   },
+   "type": "illustration",
+   "classesCibles": [
+    "PS",
+    "MS",
+    "GS",
+    "CP",
+    "CE1",
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e",
+    "5e"
+   ]
+  },
+  {
+   "id": "renard-fable",
+   "titre": "Le renard des fables",
+   "matiere": "francais",
+   "classes": [
+    "PS",
+    "MS",
+    "GS",
+    "CP",
+    "CE1",
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e",
+    "5e",
+    "4e",
+    "3e"
+   ],
+   "mots": [
+    "renard des fables",
+    "le renard de la fontaine",
+    "le corbeau et le renard",
+    "renard"
+   ],
+   "image": "renard-fable.webp",
+   "w": 1000,
+   "h": 600,
+   "zones": [],
+   "credit": {
+    "licence": "CC BY-NC 4.0",
+    "auteur": "SoccaQuiz (leian)",
+    "fichier": ""
+   },
+   "type": "illustration",
+   "classesCibles": [
+    "PS",
+    "MS",
+    "GS",
+    "CP",
+    "CE1",
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e",
+    "5e"
+   ]
+  },
+  {
+   "id": "schema-narratif-conte",
+   "titre": "Les étapes du récit",
+   "matiere": "francais",
+   "classes": [
+    "CE1",
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e",
+    "5e",
+    "4e",
+    "3e",
+    "CP"
+   ],
+   "mots": [
+    "schéma narratif",
+    "étapes du récit"
+   ],
+   "image": "schema-narratif-conte.webp",
+   "w": 1000,
+   "h": 600,
+   "zones": [
+    [
+     "situation-initiale",
+     "Situation initiale",
+     "Au début, le garçon joue tranquillement avec sa balle.",
+     12.0,
+     50.0,
+     6.0
+    ],
+    [
+     "element-perturbateur",
+     "Élément perturbateur",
+     "Un coup de vent emporte la balle et bouleverse le calme.",
+     31.7,
+     50.0,
+     6.0
+    ],
+    [
+     "peripeties",
+     "Péripéties",
+     "Le garçon cherche la balle dans les buissons.",
+     50.4,
+     50.0,
+     6.0
+    ],
+    [
+     "resolution",
+     "Élément de résolution",
+     "Le garçon retrouve la balle dans un arbre.",
+     68.9,
+     50.0,
+     6.0
+    ],
+    [
+     "situation-finale",
+     "Situation finale",
+     "Le garçon est de nouveau heureux avec sa balle.",
+     88.3,
+     50.0,
+     6.0
+    ]
+   ],
+   "credit": {
+    "licence": "CC BY-NC 4.0",
+    "auteur": "SoccaQuiz (leian)",
+    "fichier": ""
+   },
+   "classesCibles": [
+    "CE1",
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e",
+    "5e",
+    "4e",
+    "3e"
+   ]
+  },
+  {
+   "id": "schema-actantiel-conte",
+   "titre": "Les rôles dans la quête",
+   "matiere": "francais",
+   "classes": [
+    "CM1",
+    "CM2",
+    "6e",
+    "5e",
+    "4e",
+    "3e",
+    "CP",
+    "CE1",
+    "CE2"
+   ],
+   "mots": [
+    "schéma actantiel",
+    "rôles actantiels"
+   ],
+   "image": "schema-actantiel-conte.webp",
+   "w": 1000,
+   "h": 600,
+   "zones": [
+    [
+     "heros",
+     "Héros",
+     "Celui qui entreprend la quête.",
+     19.5,
+     50.0,
+     6.0
+    ],
+    [
+     "objet",
+     "Objet de la quête",
+     "Ce que le personnage cherche à obtenir.",
+     80.5,
+     50.0,
+     6.0
+    ],
+    [
+     "opposant",
+     "Opposant",
+     "Celui qui fait obstacle à la quête.",
+     52.0,
+     18.3,
+     6.0
+    ],
+    [
+     "adjuvant",
+     "Adjuvant",
+     "Celui qui apporte son aide au personnage.",
+     51.5,
+     83.3,
+     6.0
+    ]
+   ],
+   "credit": {
+    "licence": "CC BY-NC 4.0",
+    "auteur": "SoccaQuiz (leian)",
+    "fichier": ""
+   },
+   "classesCibles": [
+    "CM1",
+    "CM2",
+    "6e",
+    "5e",
+    "4e",
+    "3e"
+   ]
+  },
+  {
+   "id": "ligne-temps-recit",
+   "titre": "Le passé, le présent et le futur",
+   "matiere": "francais",
+   "classes": [
+    "GS",
+    "CP",
+    "CE1",
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e",
+    "5e",
+    "4e",
+    "3e",
+    "PS",
+    "MS"
+   ],
+   "mots": [
+    "ligne du temps",
+    "passé présent futur"
+   ],
+   "image": "ligne-temps-recit.webp",
+   "w": 1000,
+   "h": 600,
+   "zones": [
+    [
+     "passe",
+     "Passé",
+     "Ce qui précède le moment choisi comme référence.",
+     21.1,
+     85.4,
+     3.8
+    ],
+    [
+     "present",
+     "Présent",
+     "Le moment pris comme référence, représenté ici par le point central.",
+     45.5,
+     85.4,
+     3.8
+    ],
+    [
+     "futur",
+     "Futur",
+     "Ce qui se situe après le moment choisi comme référence.",
+     70.0,
+     85.4,
+     3.8
+    ]
+   ],
+   "credit": {
+    "licence": "CC BY-NC 4.0",
+    "auteur": "SoccaQuiz (leian)",
+    "fichier": ""
+   },
+   "classesCibles": [
+    "GS",
+    "CP",
+    "CE1",
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e",
+    "5e",
+    "4e",
+    "3e"
+   ]
+  },
+  {
+   "id": "voyage-heros",
+   "titre": "Le voyage du héros",
+   "matiere": "francais",
+   "classes": [
+    "CE1",
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e",
+    "5e",
+    "4e",
+    "3e",
+    "CP"
+   ],
+   "mots": [
+    "voyage du héros",
+    "carte de la quête"
+   ],
+   "image": "voyage-heros.webp",
+   "w": 1000,
+   "h": 600,
+   "zones": [
+    [
+     "depart",
+     "Départ",
+     "Le héros quitte son foyer pour entreprendre sa quête.",
+     28.2,
+     77.1,
+     4.7
+    ],
+    [
+     "obstacle",
+     "Obstacle",
+     "Un pont cassé empêche le héros de poursuivre facilement.",
+     25.5,
+     39.6,
+     4.7
+    ],
+    [
+     "epreuve",
+     "Épreuve",
+     "Le héros doit franchir une montagne difficile.",
+     51.7,
+     21.1,
+     5.0
+    ],
+    [
+     "but",
+     "But",
+     "Le héros atteint ce qu’il cherchait au terme de sa quête.",
+     77.3,
+     38.5,
+     4.7
+    ],
+    [
+     "retour",
+     "Retour",
+     "Le héros revient chez lui après son aventure.",
+     73.7,
+     77.1,
+     4.7
+    ]
+   ],
+   "credit": {
+    "licence": "CC BY-NC 4.0",
+    "auteur": "SoccaQuiz (leian)",
+    "fichier": ""
+   },
+   "classesCibles": [
+    "CE1",
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e",
+    "5e",
+    "4e",
+    "3e"
+   ]
+  },
+  {
+   "id": "emotions-recit",
+   "titre": "Les émotions du personnage",
+   "matiere": "francais",
+   "classes": [
+    "GS",
+    "CP",
+    "CE1",
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e",
+    "5e",
+    "4e",
+    "3e",
+    "PS",
+    "MS"
+   ],
+   "mots": [
+    "émotions du personnage",
+    "sentiments du personnage"
+   ],
+   "image": "emotions-recit.webp",
+   "w": 1000,
+   "h": 600,
+   "zones": [
+    [
+     "joie",
+     "Joie",
+     "Un grand sourire traduit le bonheur du personnage.",
+     33.4,
+     27.3,
+     6.0
+    ],
+    [
+     "tristesse",
+     "Tristesse",
+     "Les larmes et la bouche abaissée traduisent le chagrin.",
+     67.7,
+     28.0,
+     6.0
+    ],
+    [
+     "peur",
+     "Peur",
+     "Les yeux écarquillés, la bouche ouverte et les mains levées expriment une inquiétude.",
+     32.9,
+     72.5,
+     6.0
+    ],
+    [
+     "colere",
+     "Colère",
+     "Les sourcils froncés et la bouche serrée expriment le mécontentement.",
+     67.8,
+     72.5,
+     6.0
+    ]
+   ],
+   "credit": {
+    "licence": "CC BY-NC 4.0",
+    "auteur": "SoccaQuiz (leian)",
+    "fichier": ""
+   },
+   "classesCibles": [
+    "GS",
+    "CP",
+    "CE1",
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e",
+    "5e",
+    "4e",
+    "3e"
+   ]
+  },
+  {
+   "id": "chronologie-action",
+   "titre": "L’ordre des actions",
+   "matiere": "francais",
+   "classes": [
+    "GS",
+    "CP",
+    "CE1",
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e",
+    "5e",
+    "4e",
+    "3e",
+    "PS",
+    "MS"
+   ],
+   "mots": [
+    "ordre chronologique",
+    "chronologie du récit"
+   ],
+   "image": "chronologie-action.webp",
+   "w": 1000,
+   "h": 600,
+   "zones": [
+    [
+     "avant",
+     "Avant",
+     "Les pièces sont encore séparées et la construction n’a pas commencé.",
+     20.2,
+     76.7,
+     5.5
+    ],
+    [
+     "pendant",
+     "Pendant",
+     "Le personnage assemble les pièces de la construction.",
+     51.4,
+     70.7,
+     5.5
+    ],
+    [
+     "apres",
+     "Après",
+     "La construction est achevée et le personnage admire le résultat.",
+     79.4,
+     71.8,
+     5.5
+    ]
+   ],
+   "credit": {
+    "licence": "CC BY-NC 4.0",
+    "auteur": "SoccaQuiz (leian)",
+    "fichier": ""
+   },
+   "classesCibles": [
+    "GS",
+    "CP",
+    "CE1",
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e",
+    "5e",
+    "4e",
+    "3e"
+   ]
+  },
+  {
+   "id": "ogre",
+   "titre": "L’ogre",
+   "matiere": "francais",
+   "classes": [
+    "PS",
+    "MS",
+    "GS",
+    "CP",
+    "CE1",
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e",
+    "5e",
+    "4e",
+    "3e"
+   ],
+   "mots": [
+    "ogre",
+    "ogres",
+    "ogresse"
+   ],
+   "image": "ogre.webp",
+   "w": 1000,
+   "h": 600,
+   "zones": [],
+   "credit": {
+    "licence": "CC BY-NC 4.0",
+    "auteur": "SoccaQuiz (leian)",
+    "fichier": ""
+   },
+   "type": "illustration",
+   "classesCibles": [
+    "PS",
+    "MS",
+    "GS",
+    "CP",
+    "CE1",
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e",
+    "5e"
+   ]
+  },
+  {
+   "id": "sorciere",
+   "titre": "La sorcière",
+   "matiere": "francais",
+   "classes": [
+    "PS",
+    "MS",
+    "GS",
+    "CP",
+    "CE1",
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e",
+    "5e",
+    "4e",
+    "3e"
+   ],
+   "mots": [
+    "sorcière",
+    "sorcières"
+   ],
+   "image": "sorciere.webp",
+   "w": 1000,
+   "h": 600,
+   "zones": [],
+   "credit": {
+    "licence": "CC BY-NC 4.0",
+    "auteur": "SoccaQuiz (leian)",
+    "fichier": ""
+   },
+   "type": "illustration",
+   "classesCibles": [
+    "PS",
+    "MS",
+    "GS",
+    "CP",
+    "CE1",
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e",
+    "5e"
+   ]
+  },
+  {
+   "id": "fee",
+   "titre": "La fée",
+   "matiere": "francais",
+   "classes": [
+    "PS",
+    "MS",
+    "GS",
+    "CP",
+    "CE1",
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e",
+    "5e",
+    "4e",
+    "3e"
+   ],
+   "mots": [
+    "bonne fée",
+    "les fées",
+    "marraine fée",
+    "fée"
+   ],
+   "image": "fee.webp",
+   "w": 1000,
+   "h": 600,
+   "zones": [],
+   "credit": {
+    "licence": "CC BY-NC 4.0",
+    "auteur": "SoccaQuiz (leian)",
+    "fichier": ""
+   },
+   "type": "illustration",
+   "classesCibles": [
+    "PS",
+    "MS",
+    "GS",
+    "CP",
+    "CE1",
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e",
+    "5e"
+   ]
+  },
+  {
+   "id": "loup",
+   "titre": "Le loup",
+   "matiere": "francais",
+   "classes": [
+    "PS",
+    "MS",
+    "GS",
+    "CP",
+    "CE1",
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e",
+    "5e",
+    "4e",
+    "3e"
+   ],
+   "mots": [
+    "loup",
+    "loups"
+   ],
+   "image": "loup.webp",
+   "w": 1000,
+   "h": 600,
+   "zones": [],
+   "credit": {
+    "licence": "CC BY-NC 4.0",
+    "auteur": "SoccaQuiz (leian)",
+    "fichier": ""
+   },
+   "type": "illustration",
+   "classesCibles": [
+    "PS",
+    "MS",
+    "GS",
+    "CP",
+    "CE1",
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e",
+    "5e"
+   ]
+  },
+  {
+   "id": "bete-conte",
+   "titre": "La Bête",
+   "matiere": "francais",
+   "classes": [
+    "CE1",
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e",
+    "5e",
+    "4e",
+    "3e",
+    "CP"
+   ],
+   "mots": [
+    "la belle et la bête",
+    "la bête du conte",
+    "bête"
+   ],
+   "image": "bete-conte.webp",
+   "w": 1000,
+   "h": 600,
+   "zones": [],
+   "credit": {
+    "licence": "CC BY-NC 4.0",
+    "auteur": "SoccaQuiz (leian)",
+    "fichier": ""
+   },
+   "type": "illustration",
+   "classesCibles": [
+    "CE1",
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e",
+    "5e",
+    "4e",
+    "3e"
+   ]
+  },
+  {
+   "id": "barbe-bleue",
+   "titre": "Barbe-Bleue",
+   "matiere": "francais",
+   "classes": [
+    "CE1",
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e",
+    "5e",
+    "4e",
+    "3e",
+    "CP"
+   ],
+   "mots": [
+    "barbe-bleue",
+    "barbe bleue"
+   ],
+   "image": "barbe-bleue.webp",
+   "w": 1000,
+   "h": 600,
+   "zones": [],
+   "credit": {
+    "licence": "CC BY-NC 4.0",
+    "auteur": "SoccaQuiz (leian)",
+    "fichier": ""
+   },
+   "type": "illustration",
+   "classesCibles": [
+    "CE1",
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e",
+    "5e",
+    "4e",
+    "3e"
+   ]
+  },
+  {
+   "id": "labyrinthe-thesee",
+   "titre": "Le labyrinthe de Thésée",
+   "matiere": "francais",
+   "classes": [
+    "CM1",
+    "CM2",
+    "6e",
+    "5e",
+    "4e",
+    "3e",
+    "CP",
+    "CE1",
+    "CE2"
+   ],
+   "mots": [
+    "labyrinthe de thésée",
+    "fil d’ariane"
+   ],
+   "image": "labyrinthe-thesee.webp",
+   "w": 1000,
+   "h": 600,
+   "zones": [
+    [
+     "entree",
+     "Entrée",
+     "Passage par lequel Thésée pénètre dans le dédale.",
+     7.5,
+     45.0,
+     3.2
+    ],
+    [
+     "fil",
+     "Fil d’Ariane",
+     "Il permet au héros de retrouver son chemin.",
+     41.0,
+     45.0,
+     3.2
+    ],
+    [
+     "minotaure",
+     "Minotaure",
+     "Créature mythologique à tête de taureau.",
+     29.0,
+     25.0,
+     3.2
+    ],
+    [
+     "sortie",
+     "Sortie",
+     "Passage permettant de quitter le dédale.",
+     92.5,
+     45.0,
+     3.2
+    ]
+   ],
+   "credit": {
+    "licence": "CC BY-NC 4.0",
+    "auteur": "SoccaQuiz (leian)",
+    "fichier": ""
+   },
+   "classesCibles": [
+    "CM1",
+    "CM2",
+    "6e",
+    "5e",
+    "4e",
+    "3e"
+   ]
+  },
+  {
+   "id": "structure-livre",
+   "titre": "Les parties du livre",
+   "matiere": "francais",
+   "classes": [
+    "GS",
+    "CP",
+    "CE1",
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e",
+    "5e",
+    "4e",
+    "3e",
+    "PS",
+    "MS"
+   ],
+   "mots": [
+    "parties du livre",
+    "anatomie du livre"
+   ],
+   "image": "structure-livre.webp",
+   "w": 1000,
+   "h": 600,
+   "zones": [
+    [
+     "couverture",
+     "Couverture",
+     "Partie extérieure qui protège les feuillets.",
+     30.4,
+     52.0,
+     5.0
+    ],
+    [
+     "dos",
+     "Dos",
+     "Partie qui relie les plats et maintient les feuillets.",
+     17.5,
+     55.3,
+     3.3
+    ],
+    [
+     "tranche",
+     "Tranche",
+     "Ensemble des bords des feuillets du volume fermé.",
+     27.1,
+     27.0,
+     3.3
+    ],
+    [
+     "pages",
+     "Pages",
+     "Faces des feuilles sur lesquelles on peut lire.",
+     73.4,
+     47.2,
+     5.0
+    ]
+   ],
+   "credit": {
+    "licence": "CC BY-NC 4.0",
+    "auteur": "SoccaQuiz (leian)",
+    "fichier": ""
+   },
+   "classesCibles": [
+    "GS",
+    "CP",
+    "CE1",
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e",
+    "5e",
+    "4e",
+    "3e"
+   ]
+  },
+  {
+   "id": "recit-dialogue",
+   "titre": "Le dialogue dans le récit",
+   "matiere": "francais",
+   "classes": [
+    "CE1",
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e",
+    "5e",
+    "4e",
+    "3e",
+    "CP"
+   ],
+   "mots": [
+    "dialogue dans le récit",
+    "prise de parole"
+   ],
+   "image": "recit-dialogue.webp",
+   "w": 1000,
+   "h": 600,
+   "zones": [
+    [
+     "locuteur",
+     "Locuteur",
+     "Personne qui prend la parole dans la première scène.",
+     29.0,
+     19.0,
+     5.0
+    ],
+    [
+     "interlocuteur",
+     "Interlocuteur",
+     "Personne qui écoute dans la première scène.",
+     71.0,
+     19.0,
+     5.0
+    ],
+    [
+     "alternance",
+     "Alternance",
+     "Passage de la parole d’une personne à l’autre au fil des scènes.",
+     94.0,
+     66.0,
+     3.8
+    ]
+   ],
+   "credit": {
+    "licence": "CC BY-NC 4.0",
+    "auteur": "SoccaQuiz (leian)",
+    "fichier": ""
+   },
+   "classesCibles": [
+    "CE1",
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e",
+    "5e",
+    "4e",
+    "3e"
+   ]
+  },
+  {
+   "id": "point-vue-visuel",
+   "titre": "Les points de vue dans une scène",
+   "matiere": "francais",
+   "classes": [
+    "CM1",
+    "CM2",
+    "6e",
+    "5e",
+    "4e",
+    "3e",
+    "CP",
+    "CE1",
+    "CE2"
+   ],
+   "mots": [
+    "point de vue visuel",
+    "angle de vue du personnage"
+   ],
+   "image": "point-vue-visuel.webp",
+   "w": 1000,
+   "h": 600,
+   "zones": [
+    [
+     "vue-personnage-a",
+     "Vue du garçon",
+     "Ce que voit le garçon lorsqu’il regarde la fille en face de lui.",
+     25.0,
+     24.0,
+     7.0
+    ],
+    [
+     "vue-personnage-b",
+     "Vue de la fille",
+     "Ce que voit la fille lorsqu’elle regarde le garçon en face d’elle.",
+     75.0,
+     24.0,
+     7.0
+    ],
+    [
+     "vue-exterieure",
+     "Vue extérieure",
+     "Vue de la scène depuis un emplacement extérieur aux deux personnages.",
+     50.0,
+     76.0,
+     8.0
+    ]
+   ],
+   "credit": {
+    "licence": "CC BY-NC 4.0",
+    "auteur": "SoccaQuiz (leian)",
+    "fichier": ""
+   },
+   "classesCibles": [
+    "CM1",
+    "CM2",
+    "6e",
+    "5e",
+    "4e",
+    "3e"
+   ]
+  },
+  {
+   "id": "chateau-conte",
+   "titre": "Le château de conte",
+   "matiere": "francais",
+   "classes": [
+    "PS",
+    "MS",
+    "GS",
+    "CP",
+    "CE1",
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e",
+    "5e",
+    "4e",
+    "3e"
+   ],
+   "mots": [
+    "château enchanté",
+    "château du roi",
+    "château de la princesse",
+    "château"
+   ],
+   "image": "chateau-conte.webp",
+   "w": 1000,
+   "h": 600,
+   "zones": [],
+   "credit": {
+    "licence": "CC BY-NC 4.0",
+    "auteur": "SoccaQuiz (leian)",
+    "fichier": ""
+   },
+   "type": "illustration",
+   "classesCibles": [
+    "PS",
+    "MS",
+    "GS",
+    "CP",
+    "CE1",
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e",
+    "5e"
+   ]
+  },
+  {
+   "id": "foret-sombre",
+   "titre": "La forêt sombre",
+   "matiere": "francais",
+   "classes": [
+    "PS",
+    "MS",
+    "GS",
+    "CP",
+    "CE1",
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e",
+    "5e",
+    "4e",
+    "3e"
+   ],
+   "mots": [
+    "forêt sombre",
+    "forêt enchantée",
+    "forêt du conte",
+    "forêt"
+   ],
+   "image": "foret-sombre.webp",
+   "w": 1000,
+   "h": 600,
+   "zones": [],
+   "credit": {
+    "licence": "CC BY-NC 4.0",
+    "auteur": "SoccaQuiz (leian)",
+    "fichier": ""
+   },
+   "type": "illustration",
+   "classesCibles": [
+    "PS",
+    "MS",
+    "GS",
+    "CP",
+    "CE1",
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e",
+    "5e"
+   ]
+  },
+  {
+   "id": "chaumiere",
+   "titre": "La chaumière",
+   "matiere": "francais",
+   "classes": [
+    "PS",
+    "MS",
+    "GS",
+    "CP",
+    "CE1",
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e",
+    "5e",
+    "4e",
+    "3e"
+   ],
+   "mots": [
+    "chaumière",
+    "chaumières"
+   ],
+   "image": "chaumiere.webp",
+   "w": 1000,
+   "h": 600,
+   "zones": [],
+   "credit": {
+    "licence": "CC BY-NC 4.0",
+    "auteur": "SoccaQuiz (leian)",
+    "fichier": ""
+   },
+   "type": "illustration",
+   "classesCibles": [
+    "PS",
+    "MS",
+    "GS",
+    "CP",
+    "CE1",
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e",
+    "5e"
+   ]
+  },
+  {
+   "id": "tour-conte",
+   "titre": "La tour isolée",
+   "matiere": "francais",
+   "classes": [
+    "PS",
+    "MS",
+    "GS",
+    "CP",
+    "CE1",
+    "CE2",
+    "CM1",
+    "CM2",
+    "6e",
+    "5e",
+    "4e",
+    "3e"
+   ],
+   "mots": [
+    "tour de raiponce",
+    "tour isolée",
+    "tour du château"
+   ],
+   "image": "tour-conte.webp",
+   "w": 1000,
+   "h": 600,
+   "zones": [],
+   "credit": {
+    "licence": "CC BY-NC 4.0",
+    "auteur": "SoccaQuiz (leian)",
+    "fichier": ""
+   },
+   "type": "illustration",
+   "classesCibles": [
+    "PS",
+    "MS",
+    "GS",
+    "CP",
+    "CE1",
+    "CE2",
+    "CM1",
+    "CM2",
     "6e",
     "5e"
    ]

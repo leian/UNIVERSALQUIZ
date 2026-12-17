@@ -40,6 +40,7 @@ def ecrire_liste(idx):
     """docs/illustrations/schemas.txt : liste des schémas prêts lue par les IA (quiz plus illustré), une ligne par schéma."""
     lignes = ['Schémas prêts SoccaQuiz : nom [classes] : zones. Seulement pour un « Quiz illustré ».']
     for it in idx['items']:
+        if it.get('type') == 'illustration': continue      # images posées par le site sur les questions, sans zone
         lignes.append('%s [%s] : %s' % (it['id'], ', '.join(it.get('classes') or ['toutes']), ', '.join(z[0] for z in it['zones'])))
     open(os.path.join(DOC, 'schemas.txt'), 'w', encoding='utf-8').write('\n'.join(lignes) + '\n')
 
@@ -81,7 +82,7 @@ def main():
         if im.width > 1000: im = im.resize((1000, round(im.height * 1000 / im.width)), Image.LANCZOS)
         k = im.width / w0
         zones = []
-        for z in s['zones']:
+        for z in s.get('zones') or []:
             x, y, r = z[3] / 100, z[4] / 100, z[5] / 100
             if s.get('rotation') == 90: x, y = 1 - y, x          # quart de tour vers la droite
             plus = []
@@ -100,6 +101,13 @@ def main():
         im.save(os.path.join(DOC, s['id'] + '.webp'), 'WEBP', quality=84, method=6)
         item = {'id': s['id'], 'titre': s['titre'], 'matiere': s['matiere'], 'classes': s['classes'], 'mots': s['mots'],
                 'image': s['id'] + '.webp', 'w': w, 'h': h, 'zones': zones, 'credit': s['credit']}
+        # image d'illustration (personnage, lieu, objet) : sans zone, posée par le site au-dessus des questions qui la nomment
+        if s.get('type') == 'illustration':
+            if zones: sys.exit('%s : une illustration n\'a pas de zone' % s['id'])
+            if len(s.get('mots') or []) < 2: sys.exit('%s : une illustration a au moins 2 mots déclencheurs' % s['id'])
+            item['type'] = 'illustration'
+        elif not zones:
+            sys.exit('%s : schéma sans zone (type « illustration » pour une image sans zone)' % s['id'])
         ouvrir_groupes(item)
         idx['items'] = [i for i in idx['items'] if i['id'] != s['id']] + [item]
         if apercu:

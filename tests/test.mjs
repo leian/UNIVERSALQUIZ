@@ -697,7 +697,7 @@ try {
       /Collez les consignes/.test(il.court) && il.complet.endsWith(consignesIllustrees) &&
       readFileSync(join(RACINE, 'docs', 'consignes', lienIllustre + '.txt'), 'utf8') === consignesIllustrees,
       'illustré : demande courte, consignes détaillées publiées et disponibles par copie');
-    const idxI = JSON.parse(readFileSync(join(dossier, 'index.json'), 'utf8')), listeI = readFileSync(join(dossier, 'schemas.txt'), 'utf8');
+    const idxI = JSON.parse(readFileSync(join(dossier, 'index.json'), 'utf8')); idxI.items = idxI.items.filter(i => i.type !== 'illustration'); const listeI = readFileSync(join(dossier, 'schemas.txt'), 'utf8');
     ok(idxI.items.every(i => listeI.includes('\n' + i.id + ' [') && listeI.includes(i.zones.map(z => z[0]).join(', '))) && listeI.trim().split('\n').length === idxI.items.length + 1,
       'illustré : schemas.txt à jour avec index.json — sinon : python3 outils/integrer-visuel.py --liste');
     ok(L.filter(l => /^F\|c\|<svg/.test(l)).length === 1 && L.filter(l => /^Z\|/.test(l)).length === 1 && L.filter(l => /^E\|/.test(l)).length === 1 && !L.some(l => /ribosome|coeur|sch=d|bibli:/.test(l)) && L.some(l => /^Q\|/.test(l)) && il.sans === 'Q|Q ?|a|b|c|x',
