@@ -82,7 +82,7 @@ Branche `codex/parcours-soccaquiz` intégrée à main par la PR #151. [Audit, co
 - **Échanges ChatGPT ↔ Claude** (6 déc. 2026, idée de Yan) : lots déposés décompressés dans `echanges/sqlq/<lot>/` ou `echanges/sqke/<lot>/` sur une branche + PR, validée par Yan ; retours et demandes de Claude toujours dans `connaissances/sqlq/` et `connaissances/passation/`. Mode d'emploi : `echanges/README.md`.
 
 ### Autres moteurs et interconnexion (13 déc. 2026, PR fusionnées)
-- **SQCE-001** (#124) : décision booléenne conservée, six motifs numériques ; la correction textuelle reste à traiter.
+- **SQCE-001** (#124) : décision booléenne conservée, six motifs numériques ; la correction textuelle reste à traiter. [SQCE-002 v0.2](echanges/sqce/SQCE-002-v0.2/SUIVI.md) (#170) étudie 300 saisies synthétiques hors notation. Contre-expertise Claude et validation Yannick en attente.
 - **SQPE-001** (#125) : deux erreurs successives du même type sur une notion ; une réussite remet la série à zéro.
 - **SQKE-016** (#127) : 12 produits décimaux de 6e, lot candidat dans `echanges/sqke/maths-c3-016-1.0/`, conforme, non publié (référentiel toujours à 363 faits ; 375 après publication, avec empreintes SQGE et attentes SQLQ à recalculer).
 - **Interconnexion 001** (#132) : exercice facultatif et sans note proposé après les séries numériques de Maths sans IA. Hors périmètre : anciens quiz, QCM, duels, révisions.
