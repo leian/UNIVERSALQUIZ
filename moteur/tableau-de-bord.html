@@ -884,7 +884,15 @@ document.getElementById("liste-quiz").addEventListener("click", e => {
   etat.setAttribute("role", "status"); etat.textContent = "Chargement de l’aperçu…";
   d.append(fermer, etat);
   fermer.onclick = () => d.close();
-  d.addEventListener("close", () => { d.remove(); if (b.isConnected) b.focus(); }, { once: true });
+  // « Corriger cette question » dans l'aperçu (moteur, cadre isolé) : l'aperçu se ferme, l'éditeur en fiches s'ouvre sur la question
+  const corriger = e => {
+    const c = d.querySelector("iframe");
+    if (!c || e.source !== c.contentWindow || !e.data || e.data.uq !== "corriger-question") return;
+    d.close();
+    modifierQuiz(b.dataset.apercu, String(e.data.question || "").slice(0, 400));
+  };
+  window.addEventListener("message", corriger);
+  d.addEventListener("close", () => { window.removeEventListener("message", corriger); d.remove(); if (b.isConnected) b.focus(); }, { once: true });
   document.body.appendChild(d); d.showModal();
   google.script.run.withSuccessHandler(r => {
     if (!d.isConnected || !d.open) return;

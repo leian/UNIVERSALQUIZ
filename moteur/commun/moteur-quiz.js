@@ -2273,7 +2273,8 @@
         ${indice}
         ${expBlock}
       </div>
-      ${answered ? `<div class="clearfix"><button class="next-btn" onclick="MoteurQuiz.next()">${nextLabel}</button></div>` : ''}`;
+      ${answered ? `<div class="clearfix"><button class="next-btn" onclick="MoteurQuiz.next()">${nextLabel}</button></div>` : ''}
+      ${answered && !duel ? boutonSignaler(cur) : ''}`;
     defiler('q' + cur, answered);
     if (T && T.monter) T.monter(q, ctxDe(q));
     if (q.dire) verifierVoix(langueLue(q));
@@ -2336,7 +2337,15 @@
      i = -2) : l'enfant dit ce qui ne va pas ; le signalement va à son parent (onglet Résultats de l'espace parent), qui corrige le quiz ou l'envoie à SoccaQuiz. */
   const peutSignaler = () => !!(window.__UQ && __UQ.espace === 'enfant' && !__UQ.apercu && window.google && google.script && google.script.run);
   const sansBalises = h => String(h == null ? '' : h).replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+  // aperçu de l'espace parent (« Tester », « Essayer le quiz ») : pas de signalement, mais « Corriger cette question »,
+  // qui demande à la page du parent (postMessage, cadre isolé) d'ouvrir l'éditeur en fiches sur cette question
+  const peutCorrigerApercu = () => !!(window.__UQ && __UQ.apercu && __UQ.espace === 'parent' && window.parent && window.parent !== window);
+  function corrigerApercu(i) {
+    const q = i >= 0 ? shuffled[i] : null;
+    try { window.parent.postMessage({ uq: 'corriger-question', question: q ? sansBalises(texteQuestion(q._orig || q)) : '' }, '*'); } catch (e) {}
+  }
   function boutonSignaler(i) {
+    if (peutCorrigerApercu()) return i === -1 ? '' : `<div class="signaler-zone" data-i="${i}"><button type="button" class="signaler" onclick="MoteurQuiz.corrigerApercu(${i})">${ic('crayon')} ${i === -2 ? 'Modifier ce quiz' : 'Corriger cette question'}</button></div>`;
     return peutSignaler() ? `<div class="signaler-zone" data-i="${i}"><button type="button" class="signaler" onclick="MoteurQuiz.signaler(${i}, this)">${ic('drapeau')} Signaler une erreur${i === -2 ? ' dans ce quiz' : ''}</button></div>` : '';
   }
   function signaler(i, bouton) {
@@ -2580,7 +2589,7 @@
     nombre(k) { nbChoisi = k; renderStart(); },
     niveau: choisirNiveau, voirChoix, schema: cacherSchema,
     famille: renderFamille, duel: () => { debloquerVoix(); lancerDuel(); }, revanche: () => lancerDuel(true), propositions: voirPropositions,
-    rafraichir: () => renderQuestion(), quitterQuiz, fermerQuitter, signaler, symbole: insererSymbole, _symboles: symbolesDe,
+    rafraichir: () => renderQuestion(), quitterQuiz, fermerQuitter, signaler, corrigerApercu, symbole: insererSymbole, _symboles: symbolesDe,
     _ex: (action, n) => actionExercice(action, n),
     _muetSaisie: el => { if (E && E.rep && el) E.rep[el.getAttribute('data-zone')] = el.value; },
     memory, _carte: carte, _memo: () => M,          // _memo : pour les tests
