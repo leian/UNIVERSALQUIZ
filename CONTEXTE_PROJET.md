@@ -6,6 +6,7 @@ Complète `CLAUDE.md` (architecture et conventions détaillées). Ici : l'état,
 
 ## Filtre parental · 17 déc. 2026
 - Demande de Yan : `filtreParental_` (bloc `FILTRE-DEBUT/FIN` de `src/Code.gs`, sans IA) dans `construireQuiz_` (création, bibliothèque, correction). Insultes, mots sexuels crus, injures racistes → quiz refusé ; drogue, violence, sexualité, gros mots, propos haineux, adresses web → quiz créé + encadré « ⚠️ À relire » (`filtreParental()` de `page-ajouter.html`). Anatomie jamais signalée ; svg/fig ignorés. Tests : `tests/filtre-parental.test.mjs` + bout en bout dans `tests/test.mjs`. Faux positif signalé : retirer le mot de la liste et ajouter le cas au test.
+- Suite : quiz enregistrés (`fp` gardé dans les métadonnées par `lireMeta_`, META_V 6 ; `apiFiltreQuiz` → onglet Quiz du tableau de bord, bandeau + détail sous le titre) ; console (bloc recopié à l'identique dans `console/Code.gs`, testé ; constats sur chaque proposition, `apiPublier` refuse un mot inapproprié). **Console à recoller** après fusion.
 
 ## Édition simple des questions · 17 déc. 2026 (PR #166 fusionnée)
 - Demande de Yan : modifier question, réponses et explication sans les balises Q|…, supprimer une question. Emplacements validés (option C) : « Modifier » dans Les quiz du site, « Corriger moi-même » (erreurs signalées, questions ratées), « Relire et modifier » sur la page Quiz prêt.

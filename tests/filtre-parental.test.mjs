@@ -38,3 +38,17 @@ test('ignore les dessins et les adresses de SoccaQuiz',()=>{
   const r=filtreParental_([q('Légende',{svg:'<image href="https://leian.github.io/UNIVERSALQUIZ/illustrations/a.webp"/> connard',fig:'A(1,1)'}),q('Voir soccaquiz.fr/aide.html')],'Quiz',[]);
   assert.deepEqual(r,{bloquants:[],avertissements:[]});
 });
+
+test('console : même bloc que le site, propositions en lignes',()=>{
+  const con=readFileSync(new URL('../console/Code.gs',import.meta.url),'utf8');
+  const c=con.slice(con.indexOf('/*FILTRE-DEBUT*/'),con.indexOf('/*FILTRE-FIN*/'));
+  assert.ok(c.length>100);
+  assert.equal(c,src.slice(a,b));
+  const {filtreLignes_,filtreResume_}=new Function(c+'\nreturn {filtreLignes_,filtreResume_};')();
+  const r=filtreLignes_('T|Quiz du cannabis|x|sciences\n## Notions|🧪\nQ|Capitale ?|Paris|Lyon|exp=x\nQ|Qui est un connard ?|a|b\nF|coeur|bibli:coeur\nM|À retenir');
+  assert.deepEqual(r.bloquants.map(x=>x.n),[2]);
+  assert.deepEqual(r.avertissements.map(x=>[x.n,x.categorie]),[[0,'drogue']]);
+  assert.deepEqual(filtreResume_(r).map(x=>[x.n,x.b]),[[2,1],[0,0]]);
+  assert.equal(filtreResume_({bloquants:[],avertissements:[]}),null);
+  assert.deepEqual(filtreLignes_('Q|Schéma|svg=<svg xmlns="http://www.w3.org/2000/svg"></svg>|b').avertissements,[]);
+});
