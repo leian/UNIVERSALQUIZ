@@ -4,7 +4,10 @@
 
 Complète `CLAUDE.md` (architecture et conventions détaillées). Ici : l'état, les décisions, ce qui reste à faire. Mettre à jour de façon ciblée, pas d'historique exhaustif.
 
-## Édition simple des questions · 17 déc. 2026 (PR à valider)
+## Filtre parental · 17 déc. 2026
+- Demande de Yan : `filtreParental_` (bloc `FILTRE-DEBUT/FIN` de `src/Code.gs`, sans IA) dans `construireQuiz_` (création, bibliothèque, correction). Insultes, mots sexuels crus, injures racistes → quiz refusé ; drogue, violence, sexualité, gros mots, propos haineux, adresses web → quiz créé + encadré « ⚠️ À relire » (`filtreParental()` de `page-ajouter.html`). Anatomie jamais signalée ; svg/fig ignorés. Tests : `tests/filtre-parental.test.mjs` + bout en bout dans `tests/test.mjs`. Faux positif signalé : retirer le mot de la liste et ajouter le cas au test.
+
+## Édition simple des questions · 17 déc. 2026 (PR #166 fusionnée)
 - Demande de Yan : modifier question, réponses et explication sans les balises Q|…, supprimer une question. Emplacements validés (option C) : « Modifier » dans Les quiz du site, « Corriger moi-même » (erreurs signalées, questions ratées), « Relire et modifier » sur la page Quiz prêt.
 - `moteur/commun/editeur-questions.js` (fiches) ; serveur `apiQuestionsQuiz` / `apiModifierQuestions` (champs autorisés par type, empreinte `u` contre les versions périmées, quiz refait par `lignesDeQuiz_` puis `construireQuiz_` : mêmes contrôles qu'à la création, filtre parental compris une fois la PR #165 fusionnée). Schéma, zones, sons, recette `rg` inchangés ; exercice R : suppression seule.
 - Bibliothèque (règle de Yan) : non modifiable dans l'onglet Bibliothèque, modifiable une fois ajoutée (copie du Drive). `cfg.modifie = '1'` → catalogue `modifie` (META_V 5) : « modifié par vous », « Proposer » masqué, avertissement avant « Mettre à jour » (qui retire la marque).

@@ -45,6 +45,7 @@ if (spawnSync(process.execPath, ['--test', join(ICI, 'synchronisation-hors-ligne
 
 // T07 : fidélité de l'importation des exercices.
 if (spawnSync(process.execPath, ['--test', join(ICI, 'importation-stricte.test.mjs')], {stdio:'inherit'}).status !== 0) process.exit(1);
+if (spawnSync(process.execPath, ['--test', join(ICI, 'filtre-parental.test.mjs')], {stdio:'inherit'}).status !== 0) process.exit(1);
 
 // T07b : sécurité et limites des imports.
 if (spawnSync(process.execPath, ['--test', join(ICI, 'importation-securisee.test.mjs')], {stdio:'inherit'}).status !== 0) process.exit(1);
@@ -1783,6 +1784,19 @@ try {
       'SQLQ pour tous : une famille ordinaire reçoit les conseils de relecture (sqlqAvis), quiz créé à l\'identique — ' + JSON.stringify(av));
     ok(tst.r && tst.r.ok && tst.r.nb === 3 && c.length === 1 && c[0].id === 'nat-002' && c[0].n === 1 && c[0].gravite === 'review' && c[0].description && c[0].question === 'Où se trouve le tympan ?' && tst.r.sqlqTest.regles >= 151,
       'mode test : le compte soccaquiz.test reçoit les constats lisibles (n° de question, règle, description), quiz créé à l\'identique — ' + JSON.stringify(tst.r && tst.r.sqlqTest));
+  }
+  // ---- filtre parental (17 déc. 2026) : refus d'un mot inapproprié, avertissement sur un sujet sensible ----
+  {
+    const espaceAvant = (await ev('CONFIG.espace')).r;
+    await ev('CONFIG.espace = ""');
+    const cru = JSON.stringify("T|Essai filtre|x|sciences|🧪|🧫\nQ|Qui est un connard ?|Lui|Elle|Moi|exp=x\nQ|Combien de côtés a un carré ?|4|3|5|exp=x\nQ|Combien de côtés a un triangle ?|3|4|5|exp=x");
+    const sensible = JSON.stringify("T|Essai filtre|x|sciences|🧪|🧫\nQ|Le cannabis est-il une drogue ?|Oui|Non|exp=x\nQ|Combien de côtés a un carré ?|4|3|5|exp=x\nQ|Combien de côtés a un triangle ?|3|4|5|exp=x");
+    const refus = await ev(`apiAjouterQuiz(${cru})`);
+    const avert = await ev(`(() => { const r = apiAjouterQuiz(${sensible}); apiSupprimerQuiz(r.page + ".html"); return r; })()`);
+    await ev('CONFIG.espace = ' + JSON.stringify(espaceAvant || ''));
+    ok(refus.r && !refus.r.ok && /inappropriés/.test(refus.r.erreur) && /question 1/.test(refus.r.erreur), 'filtre parental : un mot cru refuse le quiz — ' + JSON.stringify(refus.r));
+    ok(avert.r && avert.r.ok && avert.r.filtreParental.length === 1 && avert.r.filtreParental[0].categorie === 'drogue' && avert.r.filtreParental[0].n === 1,
+      'filtre parental : un sujet sensible crée le quiz et prévient le parent — ' + JSON.stringify(avert.r && avert.r.filtreParental));
   }
   // ---- signaler une erreur : l'enfant (questions à réviser, « À retenir »), le parent (résultats), la console ----
   {

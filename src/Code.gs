@@ -2136,12 +2136,12 @@ function apiAjouterQuiz(texte, aussi, source, biblioV, cibleIllustree) {
   // nouveaux quiz seulement : apostrophe typographique (apiRemplacerQuiz garde le texte, donc les clés des questions déjà jouées)
   const q = construireQuiz_(texte.replace(/(\p{L})'(?=\p{L})/gu, '$1’'), source, biblioV, cibleIllustree, true);
   if (q.erreur) return q;
-  const { html, titre, nb, jouables, illustrees, avert, sqlq } = q;
+  const { html, titre, nb, jouables, illustrees, avert, sqlq, filtre } = q;
   const inst = installer_();
   const nom = nomLibre_(inst.dossier, titre);
   inst.dossier.createFile(nom + '.html', html, MimeType.HTML);
   viderCatalogue_();
-  const r = { ok: true, page: nom, titre, icone: q.icone, matiere: q.matiere, nb, jouables, illustrees, avertissements: avert, sqlq, sqlqAvis: sqlqPourParent_(sqlq), aussi: copierAussi_(aussi, titre, html) };
+  const r = { ok: true, page: nom, titre, icone: q.icone, matiere: q.matiere, nb, jouables, illustrees, avertissements: avert, filtreParental: filtre, sqlq, sqlqAvis: sqlqPourParent_(sqlq), aussi: copierAussi_(aussi, titre, html) };
   if (compteTest_()) r.sqlqTest = sqlqPourTest_(sqlq);
   return r;
 }
@@ -2171,6 +2171,67 @@ function sqlqPourTest_(sqlq) {
   return { regles: sqlq.regles, examinees: sqlq.examinees, partielles: sqlq.partielles, horsPerimetre: sqlq.horsPerimetre,
     totalConstats: totalConstats, tronque: totalConstats > constats.length, constats: constats };
 }
+
+/*FILTRE-DEBUT*/
+/* Filtre parental (Yan, 17 déc. 2026) : relit, sans IA, tout le texte d'un quiz créé ou corrigé avant qu'un élève le voie.
+   - bloquant : insultes, mots sexuels crus, injures racistes. Aucun usage scolaire : le quiz est refusé, le parent corrige.
+   - avertissement : sujets sensibles qui ont leur place dans une leçon (prévention, histoire, SVT, littérature) et adresses web.
+     Le quiz est créé, le parent est prévenu en tête du résultat. Les mots du corps humain (SVT) ne sont jamais signalés.
+   Texte comparé en minuscules, sans accents, chiffres déguisés remis en lettres (p0rn0), lettres répétées réduites (puuute).
+   Champs ignorés : svg et fig (dessins, adresses de la bibliothèque d'illustrations). */
+const FILTRE_BLOQUANT_ = [
+  ['insulte', /(?<![a-z])(encul(e|es|ee|ees|er|eur|eurs)|niqu(e|er|ez) ta|fils de pute|putes?|salop(e|es|ard|ards)?|connard(e|es|s)?|connasses?|pedes?|tafiole?s?)(?![a-z])/],
+  ['insulte', /(?<![a-z])(fuck\w*|motherfuck\w*|cunts?|bitch(es)?|whores?|sluts?|faggots?|wankers?)(?![a-z])/],
+  ['injure raciste', /(?<![a-z])(bougnoules?|youpins?|nigg(er|a|ers|as)|sale (arabe|noir|juif|negre|race|bougnoule|blanc)s?)(?![a-z])/],
+  ['sexuel cru', /(?<![a-z])(branlettes?|branl(er|e|es|ent)|partouzes?|suce ma|bukkake|gangbang|baisable|nichons?)(?![a-z])/]
+];
+const FILTRE_AVERTIR_ = [
+  ['gros mot', /(?<![a-z])(merde(s|ux|use)?|putain|chi(er|ant|ante|ants|antes)|emmerd\w*|couilles?|connes?|ntm|fdp|batards?|bastards?|shit|bullshit)(?![a-z])/],
+  ['sexualité', /(?<![a-z])(porno\w*|sodomi\w*|fellations?|masturb\w*|orgasm\w*|prostitu\w*|viol(s|e|ee|es|ees|er|eur|eurs|ent)?|pedophil\w*|incest\w*|sexy)(?![a-z])/],
+  ['violence', /(?<![a-z])(suicid\w*|egorg\w*|decapit\w*|tortur\w*|automutil\w*|scarifi\w*)(?![a-z])/],
+  ['drogue', /(?<![a-z])(drogu(e|es|er|ee|es)|cannabis|cocaine|ecstasy|mdma|lsd|ketamine|methamphetamine|overdoses?)(?![a-z])/],
+  ['propos haineux', /(?<![a-z])(negres?|negresses?|mort aux|races? inferieures?)(?![a-z])/],
+  ['adresse web', /(https?:\/\/|(?<![a-z])www\.|(?<![a-z0-9-])[a-z0-9-]{2,}\.(com|net|org|io|xyz|ru|info|biz|gg|tk|fr)(?![a-z]))/]
+];
+const FILTRE_SURS_ = /(https?:\/\/)?(www\.)?(leian\.github\.io|soccaquiz\.fr|app\.soccaquiz\.fr)\S*/g;
+function filtreNormaliser_(s) {
+  const leet = { '0': 'o', '1': 'i', '3': 'e', '4': 'a', '5': 's', '7': 't', '@': 'a', '$': 's' };
+  return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’‘`]/g, "'")
+    .replace(FILTRE_SURS_, ' ')
+    .replace(/[a-z0-9@$]+/g, m => /[a-z]/.test(m) && /[0-9@$]/.test(m) && !/^\d+[a-z]{1,3}\d*$/.test(m) ? m.replace(/[0-9@$]/g, c => leet[c]) : m)
+    .replace(/([a-z])\1{2,}/g, '$1');
+}
+function filtreTextes_(v, out, cle) {
+  if (cle === 'svg' || cle === 'fig') return out;
+  if (typeof v === 'string') out.push(v);
+  else if (Array.isArray(v)) v.forEach(x => filtreTextes_(x, out));
+  else if (v && typeof v === 'object') Object.keys(v).forEach(k => filtreTextes_(v[k], out, k));
+  return out;
+}
+/* → { bloquants: [...], avertissements: [...] } ; chaque constat : { n (0 = titre ou « À retenir »), categorie, mot, extrait } */
+function filtreParental_(questions, titre, memo) {
+  const res = { bloquants: [], avertissements: [] }, vus = new Set();
+  const examiner = (n, textes) => textes.forEach(t => {
+    const norm = filtreNormaliser_(t);
+    [[FILTRE_BLOQUANT_, res.bloquants], [FILTRE_AVERTIR_, res.avertissements]].forEach(([liste, dest]) => liste.forEach(([categorie, re]) => {
+      const m = norm.match(re);
+      if (!m) return;
+      const cle = n + '|' + categorie;
+      if (vus.has(cle) || dest.length >= 20) return;
+      vus.add(cle);
+      dest.push({ n, categorie, mot: m[0].trim().slice(0, 40), extrait: String(t).replace(/\s+/g, ' ').trim().slice(0, 100) });
+    }));
+  });
+  examiner(0, filtreTextes_([titre || '', memo || []], []));
+  (questions || []).forEach((q, i) => examiner(i + 1, filtreTextes_(q, [])));
+  return res;
+}
+function filtreRefus_(b) {
+  const ou = c => c.n ? 'question ' + c.n : 'titre ou « À retenir »';
+  return 'Ce quiz contient des mots inappropriés pour des élèves (' + b.slice(0, 3).map(c => c.categorie + ' : « ' + c.mot + ' », ' + ou(c)).join(' ; ') +
+    (b.length > 3 ? ' ; et ' + (b.length - 3) + ' autre(s)' : '') + '). Il n’a pas été enregistré. Corrigez ou supprimez ces lignes dans le texte de l’IA, puis recommencez.';
+}
+/*FILTRE-FIN*/
 
 /* texte d'un quiz (format en lignes ou JSON) → page du quiz, avec tous les contrôles de la création ;
    source : identifiant de la bibliothèque, biblioV : sa version (pour proposer les mises à jour) */
@@ -2226,6 +2287,9 @@ function construireQuiz_(texte, source, biblioV, cibleIllustree, ecart, modifie)
   const icones = {};
   if (d.icones && typeof d.icones === 'object') Object.keys(d.icones).slice(0, 20).forEach(k => { const e = emoji_(d.icones[k]); if (e) icones[txt(k, 60)] = e; });
   const icone = emoji_(d.icone || d.emoji) || MATIERES[matiere].emo;
+  // filtre parental : refus si mot inapproprié, sinon avertissement au parent sur les sujets sensibles
+  const filtre = filtreParental_(questions, titre, memo);
+  if (filtre.bloquants.length) return { erreur: filtreRefus_(filtre.bloquants), filtreParental: filtre.bloquants };
   // badge : un emoji propre au thème ; l'étoile générique (souvent recopiée de l'exemple) laisse la place à l'icône du quiz
   let badge = emoji_(d.badge);
   if (!badge || /^(⭐|🌟|✨)$/u.test(badge)) badge = icone;
@@ -2248,7 +2312,7 @@ function construireQuiz_(texte, source, biblioV, cibleIllustree, ecart, modifie)
   let sqlq = null; try { sqlq = sqlqObserver_(questions, { matiere, declaree: String(d.matiere || '') }); } catch (e) { sqlq = { erreur: String(e && e.message || e).slice(0, 120) }; }
   if (sqlq && sqlq.constats) sqlq.constats.forEach(c => { c.q = String(questions[c.i] && questions[c.i].q || '').slice(0, 120); });
   const illustrees = questions.filter(estIllustree).length;
-  return { html, titre, icone, matiere: MATIERES[matiere].nom, nb: questions.length, jouables, illustrees, avert, sqlq };
+  return { html, titre, icone, matiere: MATIERES[matiere].nom, nb: questions.length, jouables, illustrees, avert, sqlq, filtre: filtre.avertissements };
 }
 
 /* même énoncé, même support (image, notes, phrase à écouter, figure) et réponses incompatibles : anomalie certaine,
