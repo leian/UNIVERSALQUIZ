@@ -383,11 +383,84 @@ function feuille_() {
 }
 
 /* ---------------- état de la console ---------------- */
+/* filtre parental : même bloc que src/Code.gs (recopié tel quel, vérifié par tests/filtre-parental.test.mjs) */
+/*FILTRE-DEBUT*/
+/* Filtre parental (Yan, 17 déc. 2026) : relit, sans IA, tout le texte d'un quiz créé ou corrigé avant qu'un élève le voie.
+   - bloquant : insultes, mots sexuels crus, injures racistes. Aucun usage scolaire : le quiz est refusé, le parent corrige.
+   - avertissement : sujets sensibles qui ont leur place dans une leçon (prévention, histoire, SVT, littérature) et adresses web.
+     Le quiz est créé, le parent est prévenu en tête du résultat. Les mots du corps humain (SVT) ne sont jamais signalés.
+   Texte comparé en minuscules, sans accents, chiffres déguisés remis en lettres (p0rn0), lettres répétées réduites (puuute).
+   Champs ignorés : svg et fig (dessins, adresses de la bibliothèque d'illustrations). */
+const FILTRE_BLOQUANT_ = [
+  ['insulte', /(?<![a-z])(encul(e|es|ee|ees|er|eur|eurs)|niqu(e|er|ez) ta|fils de pute|putes?|salop(e|es|ard|ards)?|connard(e|es|s)?|connasses?|pedes?|tafiole?s?)(?![a-z])/],
+  ['insulte', /(?<![a-z])(fuck\w*|motherfuck\w*|cunts?|bitch(es)?|whores?|sluts?|faggots?|wankers?)(?![a-z])/],
+  ['injure raciste', /(?<![a-z])(bougnoules?|youpins?|nigg(er|a|ers|as)|sale (arabe|noir|juif|negre|race|bougnoule|blanc)s?)(?![a-z])/],
+  ['sexuel cru', /(?<![a-z])(branlettes?|branl(er|e|es|ent)|partouzes?|suce ma|bukkake|gangbang|baisable|nichons?)(?![a-z])/]
+];
+const FILTRE_AVERTIR_ = [
+  ['gros mot', /(?<![a-z])(merde(s|ux|use)?|putain|chi(er|ant|ante|ants|antes)|emmerd\w*|couilles?|connes?|ntm|fdp|batards?|bastards?|shit|bullshit)(?![a-z])/],
+  ['sexualité', /(?<![a-z])(porno\w*|sodomi\w*|fellations?|masturb\w*|orgasm\w*|prostitu\w*|viol(s|e|ee|es|ees|er|eur|eurs|ent)?|pedophil\w*|incest\w*|sexy)(?![a-z])/],
+  ['violence', /(?<![a-z])(suicid\w*|egorg\w*|decapit\w*|tortur\w*|automutil\w*|scarifi\w*)(?![a-z])/],
+  ['drogue', /(?<![a-z])(drogu(e|es|er|ee|es)|cannabis|cocaine|ecstasy|mdma|lsd|ketamine|methamphetamine|overdoses?)(?![a-z])/],
+  ['propos haineux', /(?<![a-z])(negres?|negresses?|mort aux|races? inferieures?)(?![a-z])/],
+  ['adresse web', /(https?:\/\/|(?<![a-z])www\.|(?<![a-z0-9-])[a-z0-9-]{2,}\.(com|net|org|io|xyz|ru|info|biz|gg|tk|fr)(?![a-z]))/]
+];
+const FILTRE_SURS_ = /(https?:\/\/)?(www\.)?(leian\.github\.io|soccaquiz\.fr|app\.soccaquiz\.fr|w3\.org)\S*/g;
+function filtreNormaliser_(s) {
+  const leet = { '0': 'o', '1': 'i', '3': 'e', '4': 'a', '5': 's', '7': 't', '@': 'a', '$': 's' };
+  return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’‘`]/g, "'")
+    .replace(FILTRE_SURS_, ' ')
+    .replace(/[a-z0-9@$]+/g, m => /[a-z]/.test(m) && /[0-9@$]/.test(m) && !/^\d+[a-z]{1,3}\d*$/.test(m) ? m.replace(/[0-9@$]/g, c => leet[c]) : m)
+    .replace(/([a-z])\1{2,}/g, '$1');
+}
+function filtreTextes_(v, out, cle) {
+  if (cle === 'svg' || cle === 'fig') return out;
+  if (typeof v === 'string') out.push(v);
+  else if (Array.isArray(v)) v.forEach(x => filtreTextes_(x, out));
+  else if (v && typeof v === 'object') Object.keys(v).forEach(k => filtreTextes_(v[k], out, k));
+  return out;
+}
+/* → { bloquants: [...], avertissements: [...] } ; chaque constat : { n (0 = titre ou « À retenir »), categorie, mot, extrait } */
+function filtreParental_(questions, titre, memo) {
+  const res = { bloquants: [], avertissements: [] }, vus = new Set();
+  const examiner = (n, textes) => textes.forEach(t => {
+    const norm = filtreNormaliser_(t);
+    [[FILTRE_BLOQUANT_, res.bloquants], [FILTRE_AVERTIR_, res.avertissements]].forEach(([liste, dest]) => liste.forEach(([categorie, re]) => {
+      const m = norm.match(re);
+      if (!m) return;
+      const cle = n + '|' + categorie;
+      if (vus.has(cle) || dest.length >= 20) return;
+      vus.add(cle);
+      dest.push({ n, categorie, mot: m[0].trim().slice(0, 40), extrait: String(t).replace(/\s+/g, ' ').trim().slice(0, 100) });
+    }));
+  });
+  examiner(0, filtreTextes_([titre || '', memo || []], []));
+  (questions || []).forEach((q, i) => examiner(i + 1, filtreTextes_(q, [])));
+  return res;
+}
+/* texte en lignes (console : propositions pour la bibliothèque) : chaque ligne de question compte comme une question */
+function filtreLignes_(texte) {
+  const qs = [], autres = [];
+  String(texte || '').split('\n').forEach(l => { l = l.trim(); if (/^[A-Z]\|/.test(l) && !/^[TMF]\|/.test(l)) qs.push({ t: l }); else if (l) autres.push(l); });
+  return filtreParental_(qs, '', autres);
+}
+/* résumé court gardé avec les métadonnées d'un quiz enregistré (espace parent, onglet Quiz) : 6 constats au plus */
+function filtreResume_(r) {
+  const tous = r.bloquants.map(c => [c, 1]).concat(r.avertissements.map(c => [c, 0]));
+  return tous.length ? tous.slice(0, 6).map(([c, b]) => ({ n: c.n, c: c.categorie, b, x: c.extrait.slice(0, 80) })) : null;
+}
+function filtreRefus_(b) {
+  const ou = c => c.n ? 'question ' + c.n : 'titre ou « À retenir »';
+  return 'Ce quiz contient des mots inappropriés pour des élèves (' + b.slice(0, 3).map(c => c.categorie + ' : « ' + c.mot + ' », ' + ou(c)).join(' ; ') +
+    (b.length > 3 ? ' ; et ' + (b.length - 3) + ' autre(s)' : '') + '). Il n’a pas été enregistré. Corrigez ou supprimez ces lignes dans le texte de l’IA, puis recommencez.';
+}
+/*FILTRE-FIN*/
+
 function apiEtat() {
   exiger_();
   const p = PropertiesService.getScriptProperties(), u = PropertiesService.getUserProperties();
   const lignes = feuille_().getDataRange().getValues().slice(1).filter(r => r[0]);
-  const props = lignes.map(r => ({ id: String(r[0]), date: r[1] instanceof Date ? r[1].toISOString() : String(r[1]), statut: String(r[2]), titre: String(r[3]), classe: String(r[4]), matiere: String(r[5]), nb: +r[6] || 0, texte: String(r[7]), version: String(r[8]), publie: String(r[9] || '') }))
+  const props = lignes.map(r => ({ id: String(r[0]), date: r[1] instanceof Date ? r[1].toISOString() : String(r[1]), statut: String(r[2]), titre: String(r[3]), classe: String(r[4]), matiere: String(r[5]), nb: +r[6] || 0, texte: String(r[7]), version: String(r[8]), publie: String(r[9] || ''), filtre: filtreLignes_(r[7]) }))
     .sort((a, b) => b.date.localeCompare(a.date));
   let quota = null; try { quota = MailApp.getRemainingDailyQuota(); } catch (e) {}
   // quiz retirés de la bibliothèque (pour les signaler sur les propositions publiées)
@@ -541,6 +614,8 @@ function apiPublier(d) {
   const texte = String(d.texte || '').replace(/\r/g, '').trim() + '\n';
   const nb = texte.split('\n').filter(l => /^[QVSGOACXNPK]\|/.test(l.trim())).length;
   if (!/^T\|/m.test(texte) || nb < 3) return { erreur: 'Le texte doit contenir une ligne T| et au moins 3 questions.' };
+  const fp = filtreLignes_(texte);   // filtre parental : jamais de mot inapproprié dans la bibliothèque de toutes les familles
+  if (fp.bloquants.length) return { erreur: 'Filtre parental : ' + fp.bloquants.slice(0, 3).map(c => c.categorie + ' « ' + c.mot + ' »' + (c.n ? ' (question ' + c.n + ')' : '')).join(', ') + '. Corrige le texte avant de publier.' };
   const titre = texteCourt_(d.titre, 100); if (!titre) return { erreur: 'Donne un titre.' };
   const matiere = MATIERES_.indexOf(d.matiere) >= 0 ? d.matiere : 'autre';
   const classes = (Array.isArray(d.classes) ? d.classes : []).filter(c => CLASSES_.indexOf(c) >= 0);
@@ -1448,11 +1523,16 @@ function client_() {
   });
 
   /* ---------- Propositions ---------- */
+  function blocFiltre(f) {
+    if (!f || !(f.bloquants.length + f.avertissements.length)) return '';
+    var l = f.bloquants.map(function (c) { return [c, 'mot inapproprié, publication refusée']; }).concat(f.avertissements.map(function (c) { return [c, c.categorie]; }));
+    return '<div class="meta" style="color:#b91c1c">⚠️ Filtre parental : ' + l.slice(0, 6).map(function (x) { return esc((x[0].n ? 'question ' + x[0].n : 'titre') + ' (' + x[1] + ') « ' + x[0].extrait + ' »'); }).join(' · ') + '</div>';
+  }
   function carteProp(p) {
     var lib = { nouveau: 'À relire', publie: 'Publié', refuse: 'Refusé' }[p.statut] || p.statut;
     var ret = p.publie ? (ETAT.retires || []).filter(function (x) { return x && x.id === p.publie; })[0] : null;
     return '<div class="carte" data-id="' + esc(p.id) + '"><h3>' + esc(p.titre || 'Sans titre') + ' <span class="etiq ' + esc(ret ? 'refuse' : p.statut) + '">' + esc(ret ? 'Retiré' : lib) + '</span></h3>' +
-      (ret ? blocRetire(ret) : '') +
+      (ret ? blocRetire(ret) : '') + blocFiltre(p.filtre) +
       '<div class="meta">' + esc(date(p.date)) + ' · ' + esc(NOMS[p.matiere] || p.matiere || '?') + (p.classe ? ' · ' + esc(p.classe) : '') + ' · ' + p.nb + ' questions' + (p.version ? ' · site ' + esc(p.version) : '') + (p.publie ? ' · publié sous « ' + esc(p.publie) + ' »' : '') + '</div>' +
       '<div class="actions">' +
       (p.statut === 'nouveau' ? '<button class="btn principal" data-a="relire">' + I('eye') + ' Relire et publier</button><button class="btn" data-a="refuser">' + I('x') + ' Refuser</button>'

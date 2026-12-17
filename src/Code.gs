@@ -804,7 +804,7 @@ function catalogue_(dossier) {
   return cat;
 }
 
-const META_V = 5;                       // à augmenter quand lireMeta_ lit un nouveau champ : les quiz déjà lus sont relus
+const META_V = 6;                       // à augmenter quand lireMeta_ lit un nouveau champ : les quiz déjà lus sont relus
 function lireMeta_(html, nom, cree) {
   const i = html.lastIndexOf('MoteurQuiz.lancer');
   const bloc = i >= 0 ? html.slice(i) : html;
@@ -821,7 +821,11 @@ function lireMeta_(html, nom, cree) {
   const pool = +((html.match(/Pool\s*:\s*(\d+)\s*questions/i) || [])[1] || 0);
   const parPartie = +((bloc.match(/\bnbQuestions["']?\s*:\s*(\d+)/) || [])[1] || 0);
   const nq = pool ? Math.min(parPartie || 20, pool) : parPartie;
+  // filtre parental sur les quiz déjà enregistrés (créés avant le filtre, ou déposés dans le Drive) ; quiz faits à la main : non lus
+  let fp = null;
+  try { const cfg = configQuiz_(html); if (cfg) fp = filtreResume_(filtreParental_(cfg.questions, cfg.titre, cfg.memo)); } catch (e) {}
   return {
+    fp,
     titre: titre.slice(0, 120),
     matiere: MATIERES[matiere] ? matiere : 'autre',
     badge: (/^(⭐|🌟|✨)?$/u.test(champ('badge')) && champ('icone')) || champ('badge') || '',
@@ -1277,6 +1281,29 @@ function apiEmailParent() {
   try { email = Session.getActiveUser().getEmail() || ''; } catch (e) {}
   if (!email) email = proprio_();
   return { email, prenom: CONFIG.prenom || '', classe: classe_(), version: CONFIG.version || '' };
+}
+/* filtre parental des quiz enregistrés (espace parent, onglet Quiz) : constats gardés avec les métadonnées (lireMeta_),
+   donc aucune relecture des fichiers ; jamais pour le site de l'enfant. → { ok, quiz: { fichier: [{ n, c, b, x }] } } */
+function apiFiltreQuiz() {
+  if (interdit_()) return refusEnfant_();
+  const dossier = installer_().dossier;
+  const lire = () => {
+    const toutes = props_().getProperties(), quiz = {}, it = dossier.getFiles();
+    let perime = false;
+    while (it.hasNext()) {
+      const f = it.next();
+      if (f.isTrashed() || !/\.html?$/i.test(f.getName())) continue;
+      let m = null; try { m = JSON.parse(toutes['m_' + f.getId()] || 'null'); } catch (e) {}
+      if (!m || m.v !== META_V) perime = true;
+      else if (m.fp) quiz[f.getName()] = m.fp;
+    }
+    return { quiz, perime };
+  };
+  let r = lire();
+  // métadonnées d'avant le filtre (catalogue encore en mémoire) : on le refait une fois, les quiz ne sont relus que s'il le faut
+  if (r.perime) { try { cache_().remove('catalogue'); } catch (e) {} catalogue_(dossier); r = lire(); }
+  const quiz = r.quiz;
+  return { ok: true, quiz };
 }
 function apiTexteQuiz(nom) {
   if (interdit_()) return refusEnfant_();
@@ -2193,7 +2220,7 @@ const FILTRE_AVERTIR_ = [
   ['propos haineux', /(?<![a-z])(negres?|negresses?|mort aux|races? inferieures?)(?![a-z])/],
   ['adresse web', /(https?:\/\/|(?<![a-z])www\.|(?<![a-z0-9-])[a-z0-9-]{2,}\.(com|net|org|io|xyz|ru|info|biz|gg|tk|fr)(?![a-z]))/]
 ];
-const FILTRE_SURS_ = /(https?:\/\/)?(www\.)?(leian\.github\.io|soccaquiz\.fr|app\.soccaquiz\.fr)\S*/g;
+const FILTRE_SURS_ = /(https?:\/\/)?(www\.)?(leian\.github\.io|soccaquiz\.fr|app\.soccaquiz\.fr|w3\.org)\S*/g;
 function filtreNormaliser_(s) {
   const leet = { '0': 'o', '1': 'i', '3': 'e', '4': 'a', '5': 's', '7': 't', '@': 'a', '$': 's' };
   return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’‘`]/g, "'")
@@ -2225,6 +2252,17 @@ function filtreParental_(questions, titre, memo) {
   examiner(0, filtreTextes_([titre || '', memo || []], []));
   (questions || []).forEach((q, i) => examiner(i + 1, filtreTextes_(q, [])));
   return res;
+}
+/* texte en lignes (console : propositions pour la bibliothèque) : chaque ligne de question compte comme une question */
+function filtreLignes_(texte) {
+  const qs = [], autres = [];
+  String(texte || '').split('\n').forEach(l => { l = l.trim(); if (/^[A-Z]\|/.test(l) && !/^[TMF]\|/.test(l)) qs.push({ t: l }); else if (l) autres.push(l); });
+  return filtreParental_(qs, '', autres);
+}
+/* résumé court gardé avec les métadonnées d'un quiz enregistré (espace parent, onglet Quiz) : 6 constats au plus */
+function filtreResume_(r) {
+  const tous = r.bloquants.map(c => [c, 1]).concat(r.avertissements.map(c => [c, 0]));
+  return tous.length ? tous.slice(0, 6).map(([c, b]) => ({ n: c.n, c: c.categorie, b, x: c.extrait.slice(0, 80) })) : null;
 }
 function filtreRefus_(b) {
   const ou = c => c.n ? 'question ' + c.n : 'titre ou « À retenir »';

@@ -1815,11 +1815,14 @@ try {
     const cru = JSON.stringify("T|Essai filtre|x|sciences|🧪|🧫\nQ|Qui est un connard ?|Lui|Elle|Moi|exp=x\nQ|Combien de côtés a un carré ?|4|3|5|exp=x\nQ|Combien de côtés a un triangle ?|3|4|5|exp=x");
     const sensible = JSON.stringify("T|Essai filtre|x|sciences|🧪|🧫\nQ|Le cannabis est-il une drogue ?|Oui|Non|exp=x\nQ|Combien de côtés a un carré ?|4|3|5|exp=x\nQ|Combien de côtés a un triangle ?|3|4|5|exp=x");
     const refus = await ev(`apiAjouterQuiz(${cru})`);
-    const avert = await ev(`(() => { const r = apiAjouterQuiz(${sensible}); apiSupprimerQuiz(r.page + ".html"); return r; })()`);
+    const avert = await ev(`(() => { const r = apiAjouterQuiz(${sensible}); r.existants = apiFiltreQuiz(); apiSupprimerQuiz(r.page + ".html"); return r; })()`);
     await ev('CONFIG.espace = ' + JSON.stringify(espaceAvant || ''));
     ok(refus.r && !refus.r.ok && /inappropriés/.test(refus.r.erreur) && /question 1/.test(refus.r.erreur), 'filtre parental : un mot cru refuse le quiz — ' + JSON.stringify(refus.r));
     ok(avert.r && avert.r.ok && avert.r.filtreParental.length === 1 && avert.r.filtreParental[0].categorie === 'drogue' && avert.r.filtreParental[0].n === 1,
       'filtre parental : un sujet sensible crée le quiz et prévient le parent — ' + JSON.stringify(avert.r && avert.r.filtreParental));
+    const ex = avert.r && avert.r.existants && avert.r.existants.quiz && avert.r.existants.quiz[avert.r.page + '.html'];
+    ok(avert.r.existants.ok && ex && ex.length === 1 && ex[0].c === 'drogue' && ex[0].n === 1 && ex[0].b === 0 && Object.keys(avert.r.existants.quiz).length === 1,
+      'filtre parental : quiz enregistrés relus pour l\'onglet Quiz (apiFiltreQuiz) — ' + JSON.stringify(avert.r.existants));
   }
   // ---- signaler une erreur : l'enfant (questions à réviser, « À retenir »), le parent (résultats), la console ----
   {
