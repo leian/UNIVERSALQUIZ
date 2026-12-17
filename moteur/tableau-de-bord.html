@@ -7,6 +7,7 @@
 <script src="commun/catalogue.js"></script>
 <script src="commun/suivi.js"></script>
 <script src="commun/illustrations.js"></script>
+<script src="commun/editeur-questions.js"></script>
 <style>
 :root{
   --bg:#fff8ef; --card:#ffffff; --ink:#2a1f1a; --soft:#7a6658; --line:#efe2cf;
@@ -864,10 +865,10 @@ function afficherQuiz() {
   const nbRetires = Q.filter(retire).length;
   el.innerHTML = (nbRetires ? `<div class="msg maj" style="margin-bottom:10px">${I("info")} <b>${nbRetires > 1 ? nbRetires + " quiz ajoutés depuis la bibliothèque en ont été retirés" : "Un quiz ajouté depuis la bibliothèque en a été retiré"}</b> par SoccaQuiz, souvent à cause d'une erreur. Il reste sur le site de {{PRENOM}} tant que vous ne le supprimez pas.</div>` : "") +
     `<div class="tablewrap"><table><tr><th>Quiz</th><th class="hide-m">Matière</th><th class="hide-m">Ajouté le</th><th></th></tr>` +
-    Q.map(q => `<tr><td>${esc(q.titre)}${nouvelleV(q) && peutSupprimer ? `<br><span class="small" style="color:#15803d">${I("check")} Version corrigée dans la bibliothèque</span> <button class="btn" type="button" data-majbib="${esc(q.fichier)}">Mettre à jour</button>` : ""}${retire(q) ? `<br><span class="small" style="color:var(--rouge)">⚠️ Retiré de la bibliothèque${typeof BIB_RETIRES[q.biblio] === "string" ? " : " + esc(BIB_RETIRES[q.biblio]) : ""}</span>` : ""}</td>
+    Q.map(q => `<tr><td>${esc(q.titre)}${q.biblio && q.modifie ? ` <span class="small">· modifié par vous</span>` : ""}${nouvelleV(q) && peutSupprimer ? `<br><span class="small" style="color:#15803d">${I("check")} Version corrigée dans la bibliothèque</span> <button class="btn" type="button" data-majbib="${esc(q.fichier)}">Mettre à jour</button>` : ""}${retire(q) ? `<br><span class="small" style="color:var(--rouge)">⚠️ Retiré de la bibliothèque${typeof BIB_RETIRES[q.biblio] === "string" ? " : " + esc(BIB_RETIRES[q.biblio]) : ""}</span>` : ""}</td>
       <td class="hide-m">${esc((M[q.matiere] || M.autre || {}).emo || "")} ${esc((M[q.matiere] || M.autre || {}).nom || "")}</td>
       <td class="hide-m small">${q.date ? esc(new Date(q.date).toLocaleDateString("fr-FR")) : ""}</td>
-      <td style="text-align:right;white-space:nowrap"><button class="btn tester" type="button" data-apercu="${esc(q.fichier)}">${I('play')} Tester</button> ${peutSupprimer && autresEnfants().length ? `<button class="btn" type="button" data-partager="${esc(q.fichier)}">${I('copy')} Partager</button> ` : ""}${peutSupprimer ? `<button class="btn" type="button" data-p="${esc(q.fichier)}">${I('send')} Proposer</button> ` : ""}${peutSupprimer ? `<button class="btn danger" type="button" data-f="${esc(q.fichier)}">${I('trash')} Supprimer</button>` : ""}</td></tr>`).join("") +
+      <td style="text-align:right;white-space:nowrap"><button class="btn tester" type="button" data-apercu="${esc(q.fichier)}">${I('play')} Tester</button> ${peutSupprimer ? `<button class="btn" type="button" data-modifier="${esc(q.fichier)}">${I('crayon')} Modifier</button> ` : ""}${peutSupprimer && autresEnfants().length ? `<button class="btn" type="button" data-partager="${esc(q.fichier)}">${I('copy')} Partager</button> ` : ""}${peutSupprimer && !(q.biblio && q.modifie) ? `<button class="btn" type="button" data-p="${esc(q.fichier)}">${I('send')} Proposer</button> ` : ""}${peutSupprimer ? `<button class="btn danger" type="button" data-f="${esc(q.fichier)}">${I('trash')} Supprimer</button>` : ""}</td></tr>`).join("") +
     `</table></div><p class="small">Un quiz supprimé part dans la corbeille de votre Google Drive : vous pouvez le récupérer pendant 30 jours. Ses résultats restent dans le suivi.${window.__UQ && __UQ.espace === "parent" ? " Les parties jouées depuis l'espace parent (« ▶ Tester ») ne sont pas comptées dans les résultats de l'enfant." : ""}</p>`;
 }
 // fenêtre de confirmation : <dialog> modal (focus gardé dedans, Échap ferme), le focus revient ensuite où il était
@@ -1418,19 +1419,38 @@ setTimeout(() => {
   }).catch(() => {});
 })();
 
-/* mise à jour d'un quiz de la bibliothèque corrigé par SoccaQuiz : même fichier, résultats gardés */
+/* modifier les questions d'un quiz du site, sans le format en lignes (commun/editeur-questions.js) ; un quiz de la
+   bibliothèque n'est modifiable qu'une fois ajouté au site (copie dans le Drive), jamais dans l'onglet Bibliothèque */
+function modifierQuiz(fichier, cible, enregistre) {
+  const q = (window.QUIZ || []).find(x => x.fichier === fichier);
+  if (!window.EditeurQuestions) return Promise.resolve(null);
+  return EditeurQuestions.ouvrir({ fichier, cible, appel: (fn, ...a) => Sig.appel(fn, ...a), enregistre: r => {
+    if (q) { q.titre = r.titre || q.titre; q.modifie = true; afficherQuiz(); }
+    if (enregistre) enregistre(r);
+  } });
+}
 document.getElementById("liste-quiz").addEventListener("click", e => {
+  const b = e.target.closest("button[data-modifier]");
+  if (b) modifierQuiz(b.dataset.modifier);
+});
+
+/* mise à jour d'un quiz de la bibliothèque corrigé par SoccaQuiz : même fichier, résultats gardés */
+document.getElementById("liste-quiz").addEventListener("click", async e => {
   const b = e.target.closest("button[data-majbib]");
   if (!b) return;
   const q = (window.QUIZ || []).find(x => x.fichier === b.dataset.majbib);
   if (!q || !q.biblio) return;
+  // copie modifiée par le parent : la version de la bibliothèque remplacerait ses changements
+  if (q.modifie && !(await boite(`<h3>Remplacer vos modifications ?</h3><p><b>${esc(q.titre)}</b></p>
+    <p>Vous avez modifié ce quiz. La mise à jour le remplace par la nouvelle version de la bibliothèque : vos modifications seront perdues. Les résultats sont gardés.</p>
+    <div class="bts"><button class="btn" type="button" data-r="non">Garder ma version</button><button class="btn principal" type="button" data-r="oui">Mettre à jour</button></div>`))) return;
   b.disabled = true; b.textContent = "Mise à jour…";
   const v = String((window.BIB_V || {})[q.biblio] || 1);
   fetch("https:\/\/leian.github.io/UNIVERSALQUIZ/bibliotheque/" + encodeURIComponent(q.biblio) + ".txt", { cache: "no-cache" })
     .then(r => { if (!r.ok) throw new Error(); return r.text(); })
     .then(t => SQIllustrations.resoudre(t))
     .then(t => Sig.appel("apiRemplacerQuiz", q.fichier, t, { biblio: q.biblio, biblioV: v }))
-    .then(() => { q.biblioV = v; afficherQuiz(); })
+    .then(() => { q.biblioV = v; q.modifie = false; afficherQuiz(); })
     .catch(err => { b.disabled = false; b.textContent = "Mettre à jour"; boite(`<h3>😕 Oups</h3><p>${esc((err && err.message) || "Mise à jour impossible. Vérifiez la connexion, puis réessayez.")}</p><div class="bts"><button class="btn" type="button">OK</button></div>`); });
 });
 
@@ -1508,8 +1528,13 @@ var Sig = (() => {
   const trouver = id => LISTE.find(s => s.id === id);
   async function statut(s, st, code) { await appel("apiSignalementMaj", s.id, st, code || ""); s.statut = st; if (code) s.code = code; afficher(); }
 
-  // corriger le quiz soi-même : tout le texte du quiz, la ligne signalée sélectionnée
+  // corriger le quiz soi-même : les questions en fiches, la question signalée en premier (commun/editeur-questions.js) ;
+  // une correction envoyée par SoccaQuiz (texteImpose) reste montrée en texte, modifiable avant d'être appliquée
   async function corriger(s, texteImpose, apres) {
+    if (!texteImpose && window.EditeurQuestions) {
+      await modifierQuiz(s.fichier, s.question, () => { statut(s, "corrige").catch(() => {}); if (apres) apres(); });
+      return;
+    }
     let r;
     try { r = await appel("apiTexteQuiz", s.fichier); } catch (e) { return oups(e.message); }
     const texte = texteImpose || r.texte;

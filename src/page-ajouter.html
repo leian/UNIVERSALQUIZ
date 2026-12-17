@@ -317,6 +317,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
 </main>
 
 <script src="commun/illustrations.js"></script>
+<script src="commun/editeur-questions.js"></script>
 <script>
 (function () {
   const $ = id => document.getElementById(id);
@@ -1072,6 +1073,37 @@ V|La lave est de la roche fondue.|V|…</pre></div>
       '<br><span class="petit">Normal si la leçon en parle (prévention, histoire, sciences, lecture). Sinon, supprimez ce quiz de vos quiz et recréez-le.</span></div>';
   }
   window.__filtreParental = filtreParental;
+  /* « Relire et modifier » : les questions du quiz créé en fiches, sans le format en lignes (commun/editeur-questions.js).
+     Après l'enregistrement, les questions modifiées repassent par les contrôles sans IA de la création et, avec une clé
+     Gemini, par la contre-vérification à l'aveugle (rien n'est réécrit : le parent voit seulement quoi vérifier). */
+  function preparerEdition(res, page) {
+    const b = res.querySelector('button.modifier');
+    if (!b) return;
+    if (!window.EditeurQuestions || !(window.google && google.script && google.script.run)) { b.remove(); return; }
+    const appel = (fn, ...a) => new Promise((ok, ko) => google.script.run
+      .withSuccessHandler(r => r && r.erreur ? ko(new Error(r.erreur)) : ok(r)).withFailureHandler(ko)[fn](...a));
+    b.onclick = () => EditeurQuestions.ouvrir({ fichier: /\.html?$/i.test(page) ? page : page + '.html', appel, controle: controleEdition }).then(r => {
+      if (!r) return;
+      const t = res.querySelector('.resume strong');
+      if (t) t.textContent = t.textContent.split(' ')[0] + ' ' + r.titre;
+      let n = res.querySelector('.edition-faite');
+      if (!n) { n = document.createElement('p'); n.className = 'petit edition-faite'; res.querySelector('.resume').after(n); }
+      n.textContent = '✏️ Quiz modifié : ' + r.nb + (r.nb > 1 ? ' questions.' : ' question.');
+    });
+  }
+  async function controleEdition(r) {
+    if (!r || !r.lignes) return '';
+    const mini = 'T|' + String(r.titre || '').replace(/[|\r\n]+/g, ' ') + '\n' + r.lignes, L = mini.split('\n');
+    let s = reunir(ecartsReferentiel(mini, REF), suspects(mini));
+    if (cle) {
+      const a = await verifierAveugle(mini, Date.now() + 30000);
+      s = reunir(a.map(x => ({ i: x.i, ligne: (L[x.i] || '').trim(), motifs: x.motifs })), s);
+    }
+    if (!s.length) return '<p class="petit">🔎 Questions modifiées vérifiées' + (cle ? ', aussi par une autre IA' : '') + ' : rien à signaler.</p>';
+    const q = l => (l.split('|')[1] || l).replace(/\[[^\]]*\]/g, '___').trim();
+    return '<details open class="petit a-verifier"><summary>⚠️ ' + s.length + (s.length > 1 ? ' questions modifiées à vérifier' : ' question modifiée à vérifier') + '</summary><ul>' +
+      s.slice(0, 15).map(x => '<li>« ' + h(q(x.ligne)) + ' » : ' + h(x.motifs.join(' ; ')) + '</li>').join('') + '</ul></details>';
+  }
   function creerDirect(texte, res, bouton, cible, diagnostic, local = false) {
     const arret = () => { if (res.__p) res.__p.fin(); };
     if (!String(texte || '').trim()) { arret(); res.innerHTML = '<div class="ko">Rien à coller : cliquez d\'abord sur « Copier » sous la réponse de l\'IA.</div>'; return Promise.resolve(); }
@@ -1100,6 +1132,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
           (r.illustrees ? ', dont ' + h(r.illustrees) + (r.illustrees === 1 ? ' illustrée' : ' illustrées') : '') + '</div>' +
           '<div class="envoi"></div>' +
           '<button type="button" class="btn brille">▶ Essayer le quiz</button> ' +
+          '<button type="button" class="btn leger modifier">✏️ Relire et modifier</button> ' +
           '<button class="btn leger encore">Créer un autre quiz</button>' +
           '<p><a href="tableau-de-bord.html">Revenir à l’espace parent</a></p>' +
           (r.jouables && r.jouables < r.nb ? '<p>' + h(r.jouables) + ' questions vraiment différentes : les autres reposent une même définition sous une autre forme.</p>' : '') +
@@ -1120,6 +1153,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
           else window.top.location.href = urlPage('ajouter');
         };
         preparerEssai(res, r.page);
+        preparerEdition(res, r.page);
         if (!local) {
           publie = true;
           $('reponse').value = '';
