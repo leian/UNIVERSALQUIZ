@@ -1,15 +1,15 @@
 # SUIVI — lot 017 — Français
 
-Phase 1 : proposition, en attente de validation de Yan. Phase 2 non commencée. Prochaine : 01 ogre après validation.
+Phase 1 validée par Yan le 17 décembre 2026. Phase 2 en cours : paquet 01, quatre essais générés par IA, quatre ratés au contrôle visuel. Prochaine : 05 dragon. Reprises en phase 3.
 
-Catalogue main contrôlé : 438 entrées, aucune en francais. Aucun id commun (0). 38 illustrations, 10 schémas. Classement proposé, sans revendication de conformité exhaustive aux programmes. Les mots sont candidats et devront être testés sur de vrais quiz. Aucune image créée ni source tierce utilisée à ce stade. Licence prévue CC BY-NC 4.0, auteur SoccaQuiz (leian), fichier vide.
+Catalogue main contrôlé : 438 entrées, aucune en francais. Aucun id commun (0). 38 illustrations, 10 schémas. Classement proposé, sans revendication de conformité exhaustive aux programmes. Les mots sont candidats et devront être testés sur de vrais quiz. Quatre essais générés par IA, sans import de référence tierce. Aucun retenu pour intégration à ce stade. Licence prévue CC BY-NC 4.0, auteur SoccaQuiz (leian), fichier vide.
 
 | n° | id | titre | type | classes | mots | zones | utilité | statut | Réserves |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | ogre | L’ogre | illustration | ["PS","MS","GS","CP","CE1","CE2","CM1","CM2","6e","5e"] | ogre,ogres,ogresse | — | Reconnaître le monstre des contes | à faire | — |
-| 2 | sorciere | La sorcière | illustration | ["PS","MS","GS","CP","CE1","CE2","CM1","CM2","6e","5e"] | sorcière,sorcières | — | Identifier une figure inquiétante | à faire | — |
-| 3 | fee | La fée | illustration | ["PS","MS","GS","CP","CE1","CE2","CM1","CM2","6e","5e"] | bonne fée,les fées,marraine fée | — | Comprendre le rôle de l’aide merveilleuse | à faire | — |
-| 4 | loup | Le loup | illustration | ["PS","MS","GS","CP","CE1","CE2","CM1","CM2","6e","5e"] | loup,loups | — | Identifier le prédateur des contes | à faire | — |
+| 1 | ogre | L’ogre | illustration | ["PS","MS","GS","CP","CE1","CE2","CM1","CM2","6e","5e"] | ogre,ogres,ogresse | — | Reconnaître le monstre des contes | raté | Expression trop menaçante et massue à pointes pour PS ; à reprendre. |
+| 2 | sorciere | La sorcière | illustration | ["PS","MS","GS","CP","CE1","CE2","CM1","CM2","6e","5e"] | sorcière,sorcières | — | Identifier une figure inquiétante | raté | Cadrage tronqué, chat secondaire et accessoires trop nombreux. |
+| 3 | fee | La fée | illustration | ["PS","MS","GS","CP","CE1","CE2","CM1","CM2","6e","5e"] | bonne fée,les fées,marraine fée | — | Comprendre le rôle de l’aide merveilleuse | raté | Personnage tronqué en bas ; baguette susceptible de révéler une réponse. |
+| 4 | loup | Le loup | illustration | ["PS","MS","GS","CP","CE1","CE2","CM1","CM2","6e","5e"] | loup,loups | — | Identifier le prédateur des contes | raté | Décor forestier trop détaillé, fond non uni. |
 | 5 | dragon | Le dragon | illustration | ["PS","MS","GS","CP","CE1","CE2","CM1","CM2","6e","5e"] | dragon,dragons | — | Visualiser le monstre fantastique | à faire | — |
 | 6 | geant | Le géant | illustration | ["PS","MS","GS","CP","CE1","CE2","CM1","CM2","6e","5e"] | géant,géants | — | Comprendre la taille extraordinaire | à faire | — |
 | 7 | bete-conte | La Bête | illustration | ["CE1","CE2","CM1","CM2","6e","5e","4e","3e"] | la belle et la bête,la bête du conte | — | Comprendre l’apparence trompeuse | à faire | — |
