@@ -1,6 +1,6 @@
 # BILAN — lot 017 — phase 3
 
-Phase 2 validée par Yan. 38 visuels retenus, 10 reprises. Paquets 13 à 15 : 10 reprises retenues au contrôle local. Archive du paquet 05 absente du runtime actuel ; consolidation complète et dépôt binaire à faire.
+Phase 2 validée par Yan. 38 visuels retenus, 10 reprises. Paquets 13 à 15 : 10 reprises retenues au contrôle local. Paquet 05 régénéré ; consolidation locale complète : 48 WebP, 48 entrées JSON, 38 zones, zéro anomalie géométrique. Dépôt binaire et recette applicative à faire.
 
 | id | statut | défaut constaté | correction prévue / réalisée |
 |---|---|---|---|
