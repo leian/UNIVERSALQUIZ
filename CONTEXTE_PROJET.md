@@ -4,6 +4,12 @@
 
 Complète `CLAUDE.md` (architecture et conventions détaillées). Ici : l'état, les décisions, ce qui reste à faire. Mettre à jour de façon ciblée, pas d'historique exhaustif.
 
+## Édition simple des questions · 17 déc. 2026 (PR à valider)
+- Demande de Yan : modifier question, réponses et explication sans les balises Q|…, supprimer une question. Emplacements validés (option C) : « Modifier » dans Les quiz du site, « Corriger moi-même » (erreurs signalées, questions ratées), « Relire et modifier » sur la page Quiz prêt.
+- `moteur/commun/editeur-questions.js` (fiches) ; serveur `apiQuestionsQuiz` / `apiModifierQuestions` (champs autorisés par type, empreinte `u` contre les versions périmées, quiz refait par `lignesDeQuiz_` puis `construireQuiz_` : mêmes contrôles qu'à la création, filtre parental compris une fois la PR #165 fusionnée). Schéma, zones, sons, recette `rg` inchangés ; exercice R : suppression seule.
+- Bibliothèque (règle de Yan) : non modifiable dans l'onglet Bibliothèque, modifiable une fois ajoutée (copie du Drive). `cfg.modifie = '1'` → catalogue `modifie` (META_V 5) : « modifié par vous », « Proposer » masqué, avertissement avant « Mettre à jour » (qui retire la marque).
+- Quiz prêt : questions modifiées recontrôlées par `suspects()` + référentiel, et contre-vérification Gemini si clé. Ailleurs (pas de clé Gemini dans le tableau de bord) : contrôles du serveur seulement.
+
 ## Questions illustrées · décision du 16 déc. 2026
 - Validé par Yan : part visée de questions illustrées de 25 % (10 questions ou moins) à 45 % (40 questions), comptée sur un quiz d'au moins 10 questions ; schéma, figure `fig=` ou dessin du site comptent, pas les emojis ; les questions illustrées s'ajoutent au nombre demandé.
 - Sélection (`questionsDuCatalogue` de `src/page-ajouter.html`) : score = 10 par zone citée + 15 titre / 5 mot-clé + classe (6 même, 3 voisine) ; la classe n'écarte plus rien ; égalité départagée ; classes équivalentes (`classeCanonique`) ; mots souples (`memeTerme`) ; jusqu'à 3 schémas (un par tranche de 10 questions), plus le schéma dont le titre est celui de la leçon.

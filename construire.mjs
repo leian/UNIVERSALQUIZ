@@ -47,7 +47,8 @@ const COMMUN = {
   'animations.js':   ['animations-js', t => t],
   'dessins.js':      ['dessins-js', t => t],
   'badges.js':       ['badges-js', t => remplacer(t, /location\.pathname/g, CHEMIN, 'badges.js')],
-  'illustrations.js': ['illustrations-js', t => t]
+  'illustrations.js': ['illustrations-js', t => t],
+  'editeur-questions.js': ['editeur-questions-js', t => t]
 };
 
 const PAGES = {

@@ -322,7 +322,8 @@ const COMMUN = {
   'animations.js': 'lib/animations-js',
   'dessins.js': 'lib/dessins-js',
   'badges.js': 'lib/badges-js',
-  'illustrations.js': 'lib/illustrations-js'
+  'illustrations.js': 'lib/illustrations-js',
+  'editeur-questions.js': 'lib/editeur-questions-js'
 };
 const MATIERES = {
   francais:   { nom: 'Français',   emo: '📖', c: 'var(--fr)' },
@@ -780,7 +781,7 @@ function catalogue_(dossier) {
         meta = Object.assign({ u: maj, n: nom }, lireMeta_(f.getBlob().getDataAsString('UTF-8'), nom, f.getDateCreated()));
         aEcrire[cle] = JSON.stringify(meta);
       }
-      QUIZ.push(Object.assign({ titre: meta.titre, matiere: meta.matiere, fichier: nom, description: meta.description, date: meta.date, badge: meta.badge }, meta.nq ? { nq: meta.nq } : {}, meta.pool ? { pool: meta.pool } : {}, meta.biblio ? { biblio: meta.biblio } : {}, meta.biblio && meta.biblioV ? { biblioV: meta.biblioV } : {}));
+      QUIZ.push(Object.assign({ titre: meta.titre, matiere: meta.matiere, fichier: nom, description: meta.description, date: meta.date, badge: meta.badge }, meta.nq ? { nq: meta.nq } : {}, meta.pool ? { pool: meta.pool } : {}, meta.biblio ? { biblio: meta.biblio } : {}, meta.biblio && meta.biblioV ? { biblioV: meta.biblioV } : {}, meta.modifie ? { modifie: true } : {}));
     }
   }
 
@@ -803,7 +804,7 @@ function catalogue_(dossier) {
   return cat;
 }
 
-const META_V = 4;                       // à augmenter quand lireMeta_ lit un nouveau champ : les quiz déjà lus sont relus
+const META_V = 5;                       // à augmenter quand lireMeta_ lit un nouveau champ : les quiz déjà lus sont relus
 function lireMeta_(html, nom, cree) {
   const i = html.lastIndexOf('MoteurQuiz.lancer');
   const bloc = i >= 0 ? html.slice(i) : html;
@@ -830,7 +831,8 @@ function lireMeta_(html, nom, cree) {
     v: META_V,
     date: dateDepuisNom_(nom) || jour_(cree),
     biblio: /^[a-z0-9-]{1,80}$/.test(champ('biblio')) ? champ('biblio') : '',   // quiz ajouté depuis la bibliothèque : son identifiant
-    biblioV: /^\d{1,6}$/.test(champ('biblioV')) ? champ('biblioV') : ''           // … et sa version
+    biblioV: /^\d{1,6}$/.test(champ('biblioV')) ? champ('biblioV') : '',          // … et sa version
+    modifie: champ('modifie') === '1'                                               // questions modifiées par le parent
   };
 }
 
@@ -1314,26 +1316,143 @@ function apiApercuQuiz(nom) {
 
 /* Corriger un quiz du site : son texte (format en lignes) remplace son contenu, sous le même nom de fichier
    (adresse, résultats et révisions gardés). Mêmes contrôles qu'à la création. o.biblio / o.biblioV : mise à jour
-   depuis la bibliothèque ; sinon l'identifiant de la bibliothèque déjà dans le quiz est gardé. */
+   depuis la bibliothèque (la marque « modifié par le parent » tombe : c'est la version de SoccaQuiz) ; sinon
+   l'identifiant de la bibliothèque déjà dans le quiz et la marque sont gardés. */
 function apiRemplacerQuiz(nom, texte, o) {
   if (interdit_()) return refusEnfant_();
-  nom = String(nom || '').split('/').pop();
-  if (!/\.html?$/i.test(nom) || nom.length > 200) return { erreur: 'Quiz invalide.' };
+  const x = quizModifiable_(nom);
+  if (x.erreur) return x;
   texte = String(texte || '').trim();
   if (texte.length < 20 || texte.length > 900000) return { erreur: 'Texte du quiz vide ou trop long.' };
+  o = o || {};
+  return remplacerQuiz_(x.f, x.cfg, texte, { biblio: o.biblio, biblioV: o.biblioV, modifie: o.biblio ? false : x.cfg.modifie === '1' });
+}
+function quizModifiable_(nom) {
+  nom = String(nom || '').split('/').pop();
+  if (!/\.html?$/i.test(nom) || nom.length > 200) return { erreur: 'Quiz invalide.' };
   const f = trouverFichier_(installer_().dossier, nom);
   if (!f) return { erreur: 'Ce quiz n\'existe plus.' };
-  const ancien = configQuiz_(f.getBlob().getDataAsString('UTF-8'));
-  if (!ancien) return { erreur: 'Ce quiz a été fait à la main : il ne peut pas être corrigé depuis le site.' };
-  o = o || {};
+  const cfg = configQuiz_(f.getBlob().getDataAsString('UTF-8'));
+  if (!cfg) return { erreur: 'Ce quiz a été fait à la main : il ne peut pas être modifié depuis le site.' };
+  return { f, cfg };
+}
+function remplacerQuiz_(f, ancien, texte, o) {
   const biblio = /^[a-z0-9-]{1,80}$/.test(String(o.biblio || '')) ? String(o.biblio) : String(ancien.biblio || '');
   const biblioV = o.biblio ? String(o.biblioV || '') : String(ancien.biblioV || '');
-  const q = construireQuiz_(texte, biblio, biblioV, undefined, ancien.ecart === true);
+  const q = construireQuiz_(texte, biblio, biblioV, undefined, ancien.ecart === true, o.modifie === true);
   if (q.erreur) return q;
-  try { f.setContent(q.html); } catch (e) { return { erreur: 'Modification refusée par Google Drive : seul le parent qui a créé ce quiz peut le corriger.' }; }
+  try { f.setContent(q.html); } catch (e) { return { erreur: 'Modification refusée par Google Drive : seul le parent qui a créé ce quiz peut le modifier.' }; }
   viderCatalogue_();
-  const r = { ok: true, titre: q.titre, nb: q.nb, jouables: q.jouables, avertissements: q.avert, sqlq: q.sqlq, sqlqAvis: sqlqPourParent_(q.sqlq) };
+  const r = { ok: true, titre: q.titre, nb: q.nb, jouables: q.jouables, avertissements: q.avert, sqlq: q.sqlq, sqlqAvis: sqlqPourParent_(q.sqlq), modifie: o.modifie === true };
+  if (q.filtre) r.filtreParental = q.filtre;     // filtre parental (PR #165) : sujets sensibles à relire
   if (compteTest_()) r.sqlqTest = sqlqPourTest_(q.sqlq);
+  return r;
+}
+
+/* ---------------- modifier les questions sans le format en lignes ----------------
+   Le parent voit chaque question en fiche (question, bonne réponse, mauvaises réponses, explication) et peut
+   la supprimer. Seuls des textes changent : type, schéma, zones, sons, image et recette d'un exercice fabriqué
+   restent ceux du quiz. Le quiz est ensuite refait en lignes et repasse par construireQuiz_ (mêmes contrôles
+   qu'à la création, filtre parental compris), sous le même nom de fichier. Il est marqué « modifié par le
+   parent » (cfg.modifie) : « Mettre à jour » depuis la bibliothèque prévient avant de remplacer ces changements. */
+const NETTOYER_EDITION_ = s => String(s == null ? '' : s).replace(/<[^>]*>/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+  .replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+// empreinte des questions ouvertes : refus si le quiz a changé entre l'ouverture et l'enregistrement (autre appareil, mise à jour)
+function empreinteQuestions_(qs) {
+  const t = JSON.stringify(qs || []); let h = 5381;
+  for (let i = 0; i < t.length; i++) h = ((h << 5) + h + t.charCodeAt(i)) | 0;
+  return (h >>> 0).toString(36) + '-' + t.length;
+}
+function questionEditable_(q, i) {
+  const t = NETTOYER_EDITION_, e = { i, type: String(q.type || ''), cat: t(q.cat) };
+  if (q.svg || q.type === 'zone' || q.type === 'legende') e.illustree = true;
+  if (q.r) { e.auto = true; e.q = t(q.q); return e; }
+  e.exp = t(q.exp);
+  switch (q.type) {
+    case 'qcm': e.q = t(q.q); e.bonne = t(q.a); e.faux = (q.opts || []).filter(o => o !== q.a).map(t); break;
+    case 'vf': e.q = t(q.q); e.vrai = !!q.a; break;
+    case 'input': e.q = t(q.q); e.reponses = (q.ans || []).map(t); break;
+    case 'nombre': e.q = t(q.q); e.valeur = String(q.a).replace('.', ','); break;
+    case 'trous': e.texte = t(q.texte); break;
+    case 'cliquer': e.q = t(q.q); e.texte = t(q.texte); break;
+    case 'ordre': e.q = t(q.q); e.items = (q.items || []).map(t); break;
+    case 'paires': e.q = t(q.q); e.paires = (q.paires || []).map(p => [t(p[0]), t(p[1])]); delete e.exp; break;
+    case 'classer': e.q = t(q.q); e.groupes = (q.groupes || []).map(g => ({ nom: t(g.nom), items: (g.items || []).map(t) })); delete e.exp; break;
+    case 'legende': e.q = t(q.q); e.etiquettes = (q.legendes || []).map(p => t(p[1])); break;
+    case 'parler': e.q = t(q.q); e.phrase = t(q.phrase); break;
+    default: e.q = t(q.q);
+  }
+  return e;
+}
+function apiQuestionsQuiz(nom) {
+  if (interdit_()) return refusEnfant_();
+  const x = quizModifiable_(nom);
+  if (x.erreur) return x;
+  return { ok: true, titre: NETTOYER_EDITION_(x.cfg.titre), u: empreinteQuestions_(x.cfg.questions), biblio: String(x.cfg.biblio || ''),
+    modifie: x.cfg.modifie === '1', questions: x.cfg.questions.map(questionEditable_) };
+}
+/* d = { u, suppr: [i…], champs: { i: {…} } } : u = empreinte des questions ouvertes (refus si le quiz a changé depuis) */
+function apiModifierQuestions(nom, d) {
+  if (interdit_()) return refusEnfant_();
+  const x = quizModifiable_(nom);
+  if (x.erreur) return x;
+  d = d && typeof d === 'object' ? d : {};
+  if (String(d.u || '') !== empreinteQuestions_(x.cfg.questions)) return { erreur: 'Ce quiz a changé entre-temps : fermez puis rouvrez-le pour voir sa dernière version.' };
+  const cfg = x.cfg, n = cfg.questions.length;
+  const suppr = new Set((Array.isArray(d.suppr) ? d.suppr : []).map(Number).filter(i => Number.isInteger(i) && i >= 0 && i < n));
+  const champs = d.champs && typeof d.champs === 'object' ? d.champs : {};
+  const modifiees = [];
+  const txt = (v, max) => String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max || 300);
+  const liste = (v, max) => (Array.isArray(v) ? v : []).slice(0, 40).map(y => txt(y, max)).filter(Boolean);
+  for (const k of Object.keys(champs)) {
+    const i = +k, c = champs[k], q = cfg.questions[i];
+    if (!q || suppr.has(i) || !c || typeof c !== 'object' || q.r) continue;
+    const avant = JSON.stringify(q);
+    if ('q' in c && q.type !== 'trous') { const v = txt(c.q, 400); if (v) q.q = v; }
+    if ('exp' in c) q.exp = txt(c.exp, 600);
+    switch (q.type) {
+      case 'qcm': {
+        const bonne = txt(c.bonne).replace(/~/g, '-'), faux = liste(c.faux).map(y => y.replace(/~/g, '-'));
+        if (bonne && faux.length) {
+          const anciens = (q.opts || []).filter(o => o !== q.a), pq = {};
+          faux.forEach((y, j) => { const a = anciens[j]; if (q.pq && a != null && q.pq[a]) pq[y] = q.pq[a]; });
+          q.a = bonne; q.opts = [bonne].concat(faux);
+          if (Object.keys(pq).length) q.pq = pq; else delete q.pq;
+        }
+        break;
+      }
+      case 'vf': if (typeof c.vrai === 'boolean') q.a = c.vrai; break;
+      case 'input': { const r = liste(c.reponses).map(y => y.replace(/;/g, ',')); if (r.length) q.ans = r; break; }
+      case 'nombre': { const v = parseFloat(String(c.valeur || '').replace(/[\s\u00a0\u202f]/g, '').replace(',', '.')); if (isFinite(v)) q.a = v; break; }
+      case 'trous': { const v = txt(c.texte, 600); if (/\[[^\]]+\]/.test(v)) q.texte = v; break; }
+      case 'cliquer': { const v = txt(c.texte, 600); if (/\*[^*]+\*/.test(v)) q.texte = v; break; }
+      case 'ordre': { const v = liste(c.items); if (v.length >= 2) q.items = v; break; }
+      case 'paires': {
+        const v = (Array.isArray(c.paires) ? c.paires : []).slice(0, 20).map(p => [txt((p || [])[0], 120), txt((p || [])[1], 120)]).filter(p => p[0] && p[1]);
+        if (v.length >= 2) q.paires = v; break;
+      }
+      case 'classer': {
+        const v = (Array.isArray(c.groupes) ? c.groupes : []).slice(0, 8).map(g => ({ nom: txt(g && g.nom, 60), items: liste(g && g.items, 120) })).filter(g => g.nom && g.items.length);
+        if (v.length >= 2) q.groupes = v; break;
+      }
+      case 'legende': {
+        const v = Array.isArray(c.etiquettes) ? c.etiquettes : [];
+        (q.legendes || []).forEach((p, j) => { const e = txt(v[j], 120); if (e) p[1] = e; });
+        break;
+      }
+      case 'parler': { const v = txt(c.phrase, 300); if (v) { if (q.dire === q.phrase) q.dire = v; q.phrase = v; } break; }
+    }
+    if (JSON.stringify(q) !== avant) modifiees.push(q);
+  }
+  if (!suppr.size && !modifiees.length) return { erreur: 'Aucune modification à enregistrer.' };
+  cfg.questions = cfg.questions.filter((q, i) => !suppr.has(i));
+  if (!cfg.questions.length) return { erreur: 'Gardez au moins une question, ou supprimez tout le quiz depuis la liste des quiz.' };
+  const r = remplacerQuiz_(x.f, cfg, lignesDeQuiz_(cfg), { modifie: true });
+  if (r.erreur) return r;
+  r.supprimees = suppr.size;
+  r.modifiees = modifiees.length;
+  // les questions modifiées en lignes : la page « Quiz prêt » les fait recontrôler (sans IA, puis contre-vérification Gemini)
+  r.lignes = modifiees.length ? lignesDeQuiz_({ titre: cfg.titre, matiere: cfg.matiere, questions: modifiees }) : '';
   return r;
 }
 function configQuiz_(html) {
@@ -2055,7 +2174,7 @@ function sqlqPourTest_(sqlq) {
 
 /* texte d'un quiz (format en lignes ou JSON) → page du quiz, avec tous les contrôles de la création ;
    source : identifiant de la bibliothèque, biblioV : sa version (pour proposer les mises à jour) */
-function construireQuiz_(texte, source, biblioV, cibleIllustree, ecart) {
+function construireQuiz_(texte, source, biblioV, cibleIllustree, ecart, modifie) {
   const cible = cibleIllustree === true ? 20 : [20, 30, 40].includes(cibleIllustree) ? cibleIllustree : 0;
   if (htmlCompletImport_(texte)) return { erreur: 'Import HTML non autorisé. Demandez à l’IA le quiz au format SoccaQuiz en lignes ou JSON.' };
   if (blocsQuizImport_(texte).length > 1) return { erreur: 'Plusieurs blocs de quiz détectés. Collez un seul bloc complet pour ne perdre aucune question.' };
@@ -2120,7 +2239,7 @@ function construireQuiz_(texte, source, biblioV, cibleIllustree, ecart) {
     sousTitre: txt(d.sousTitre || d.sous_titre || d.niveau, 150),
     icone, badge, icones,
     langueAudio: /^[a-z]{2}(-[A-Za-z]{2})?$/.test(txt(d.langueAudio || d.langue, 10)) ? txt(d.langueAudio || d.langue, 10) : '',
-    couleur: COULEURS_[matiere], questions, memo, texte: true, ecart,
+    couleur: COULEURS_[matiere], questions, memo, texte: true, ecart, modifie: modifie === true,
     biblio: /^[a-z0-9-]{1,80}$/.test(String(source || '')) ? String(source) : '',   // ajouté depuis la bibliothèque : on saura s'il en est retiré
     biblioV: /^[a-z0-9-]{1,80}$/.test(String(source || '')) && /^\d{1,6}$/.test(String(biblioV || '')) ? String(biblioV) : ''
   });
@@ -2634,6 +2753,7 @@ function fabriquerQuizHtml_(c) {
   if (c.badge) cfg.badge = c.badge;
   if (c.biblio) cfg.biblio = c.biblio;
   if (c.biblioV) cfg.biblioV = c.biblioV;
+  if (c.modifie) cfg.modifie = '1';       // questions modifiées par le parent (avertissement avant « Mettre à jour » depuis la bibliothèque)
   if (c.icones && Object.keys(c.icones).length) cfg.icones = c.icones;
   if (c.langueAudio) cfg.langueAudio = c.langueAudio;
   const pills = [];

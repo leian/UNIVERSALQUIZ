@@ -106,7 +106,25 @@ async function adresseQuizCree() {
   if (!nom) throw new Error('Identifiant du quiz créé absent');
   return BASE + '/exec?page=' + encodeURIComponent(nom);
 }
+let editionTestee = false;
 async function ouvrirQuizCree() {
+  // page « Quiz prêt » : « Relire et modifier » ouvre les questions en fiches ; après l'enregistrement, contrôles sans IA rejoués
+  if (!editionTestee && await page.locator('#resultat button.modifier').count()) {
+    editionTestee = true;
+    await page.locator('#resultat button.modifier').click();
+    await page.locator('dialog.eq .eq-fiche').first().waitFor({ timeout: 8000 }).catch(() => {});
+    const nbF = await page.locator('dialog.eq .eq-fiche').count();
+    const exp = page.locator('dialog.eq textarea[data-c="exp"]').first();
+    const avant = await exp.inputValue().catch(() => '');
+    await exp.fill((avant || 'Explication') + ' (relu)');
+    await page.locator('dialog.eq [data-ok]').click();
+    await page.locator('dialog.eq', { hasText: 'Quiz enregistré' }).waitFor({ timeout: 8000 }).catch(() => {});
+    const txt = await page.locator('dialog.eq').innerText().catch(() => '');
+    ok(nbF > 0 && /1 modifiée/.test(txt) && /Questions modifiées vérifiées|à vérifier/.test(txt), 'page « Quiz prêt » : « Relire et modifier » (fiches, enregistrement, questions modifiées recontrôlées sans IA) — ' + txt.replace(/\s+/g, ' ').slice(0, 160));
+    await page.locator('dialog.eq .eq-bas [data-fermer]').click();
+    await page.locator('#resultat .edition-faite').waitFor({ timeout: 5000 }).catch(() => {});
+    ok(/Quiz modifié/.test(await page.locator('#resultat').innerText()), 'page « Quiz prêt » : la modification est rappelée sous le résumé');
+  }
   await page.locator('#resultat button.brille').click();
   await page.frameLocator('#apercu-creation').locator('.start-btn').waitFor();
   await page.locator('#essai-quiz button').click();
@@ -1830,19 +1848,22 @@ try {
     const s1 = l1.find(x => x.page === pageS);
     ok(s1 && s1.origine === 'enfant' && s1.motif === 'reponse' && s1.remarque === 'Je crois que la réponse est fausse' && s1.fichier === fichierS && s1.statut === 'nouveau' && /capitale/.test(s1.question) && s1.attendu,
       'espace parent : le signalement de l\'enfant est enregistré (question, réponse attendue, motif, remarque, quiz)');
-    // corriger soi-même : texte du quiz, ligne signalée sélectionnée, enregistré sous le même nom de fichier
+    // corriger soi-même : les questions en fiches (sans le format en lignes), la question signalée en premier, même nom de fichier
     await page.goto(BASE + '/exec?page=tableau-de-bord');
     await page.locator('#signalements .sig').first().waitFor({ timeout: 8000 }).catch(() => {});
     const bloc = await page.locator('#signalements').innerText().catch(() => '');
     ok(/Erreurs signalées/.test(bloc) && /a signalé/.test(bloc) && /Corriger moi-même/.test(bloc) && /Envoyer à SoccaQuiz/.test(bloc), 'espace parent : bloc « Erreurs signalées » dans Résultats, avec « Corriger moi-même » et « Envoyer à SoccaQuiz »');
     await page.locator(`#signalements .sig[data-id="${s1.id}"] [data-sig="corriger"]`).click();
-    await page.locator('dialog.boite textarea.editeur').waitFor({ timeout: 5000 });
-    await page.waitForFunction(() => { const t = document.querySelector('dialog.boite textarea.editeur'); return t && t.selectionEnd > t.selectionStart; }, null, { timeout: 3000 }).catch(() => {});
-    const sel = await page.evaluate(() => { const t = document.querySelector('dialog.boite textarea.editeur'); return t.value.slice(t.selectionStart, t.selectionEnd); });
-    ok(/^S\|Quelle est la capitale/.test(sel), 'corriger : la ligne de la question signalée est sélectionnée — « ' + sel + ' »');
-    await page.evaluate(() => { const t = document.querySelector('dialog.boite textarea.editeur'); t.value = t.value.replace(/\|Paris est la capitale\./, '|Paris est bien la capitale (corrigé).'); });
-    await page.locator('dialog.boite [data-ok]').click();
-    await page.locator('dialog.boite', { hasText: 'Quiz corrigé' }).waitFor({ timeout: 8000 }).catch(() => {});
+    await page.locator('dialog.eq .eq-fiche').first().waitFor({ timeout: 8000 });
+    const cibleTxt = await page.locator('dialog.eq .eq-fiche.cible').innerText().catch(() => '');
+    const cibleQ = await page.locator('dialog.eq .eq-fiche.cible textarea[data-c="q"]').inputValue().catch(() => '');
+    const balises = await page.evaluate(() => Array.from(document.querySelectorAll('dialog.eq input, dialog.eq textarea')).some(x => /^[QVSGOACXNPKLZEDRMT]\|/.test(x.value) || /\|/.test(x.value)));
+    ok(cibleQ && cibleQ.replace(/’/g, "'") === s1.question.replace(/’/g, "'") && /Réponse écrite/.test(cibleTxt) && /Bonne réponse/.test(cibleTxt) && /Explication/.test(cibleTxt) && !balises,
+      'corriger : la question signalée est montrée en premier, en fiche (question, réponse, explication), sans balise du format en lignes — ' + cibleQ);
+    await page.locator('dialog.eq .eq-fiche', { has: page.locator('textarea[data-c="q"]', { hasText: 'France' }) }).locator('textarea[data-c="exp"]').fill('Paris est bien la capitale (corrigé).');
+    await page.locator('dialog.eq [data-ok]').click();
+    await page.locator('dialog.eq', { hasText: 'Quiz enregistré' }).waitFor({ timeout: 8000 }).catch(() => {});
+    for (let i = 0; i < 30 && (await ev(`apiSignalements().liste.find(x => x.id === ${JSON.stringify(s1.id)}).statut`)).r !== 'corrige'; i++) await page.waitForTimeout(200);
     const apres1 = await ev(`[apiTexteQuiz(${JSON.stringify(fichierS)}).texte, apiSignalements().liste.find(x => x.id === ${JSON.stringify(s1.id)}).statut]`);
     ok(/bien la capitale \(corrigé\)/.test(apres1.r[0]) && apres1.r[1] === 'corrige', 'corriger soi-même : quiz enregistré sous le même fichier (résultats gardés), signalement « Corrigé »');
     await page.keyboard.press('Escape');
@@ -1884,27 +1905,86 @@ try {
     const nbQ = await page.locator('.det [data-sigq="corriger"]').count(), nbE = await page.locator('.det [data-sigq="envoyer"]').count();
     ok(nbQ > 0 && nbQ === nbE, 'résultats : « Corriger le quiz » et « Signaler à SoccaQuiz » sous chaque question ratée — ' + nbQ);
     await page.locator('.det [data-sigq="corriger"]').first().click();
-    await page.locator('dialog.boite textarea.editeur').waitFor({ timeout: 8000 }).catch(() => {});
-    ok(await page.locator('dialog.boite textarea.editeur').count() === 1, 'résultats → « Corriger le quiz » : l\'éditeur du quiz s\'ouvre');
+    await page.locator('dialog.eq .eq-fiche').first().waitFor({ timeout: 8000 }).catch(() => {});
+    ok(await page.locator('dialog.eq .eq-fiche.cible').count() === 1, 'résultats → « Corriger le quiz » : l\'éditeur en fiches s\'ouvre sur la question ratée');
     await page.evaluate(() => document.querySelectorAll('dialog').forEach(d => d.close()));
     // bibliothèque : quiz corrigé par SoccaQuiz (nouvelle version) → « Mettre à jour » dans l'onglet Quiz
     const routeV = /leian\.github\.io\/UNIVERSALQUIZ\/bibliotheque\/index\.json/;
     await page.route(routeV, r => { const i = JSON.parse(readFileSync(join(ICI, 'bibliotheque', 'index.json'), 'utf8')); i.quiz.forEach(q => { q.v = 2; }); r.fulfill({ status: 200, headers: { 'access-control-allow-origin': '*', 'content-type': 'application/json' }, body: JSON.stringify(i) }); });
+    // copie de la bibliothèque modifiée par le parent : « modifié par vous », pas de « Proposer », avertissement avant la mise à jour
+    const fBib = (await ev(`catalogue_(installer_().dossier).QUIZ.find(q => q.biblio === 'anglais-listen-and-repeat').fichier`)).r;
+    const lu = (await ev(`apiQuestionsQuiz(${JSON.stringify(fBib)})`)).r;
+    const modB = (await ev(`apiModifierQuestions(${JSON.stringify(fBib)}, { u: ${JSON.stringify(lu.u)}, suppr: [0], champs: {} })`)).r;
+    ok(lu.biblio === 'anglais-listen-and-repeat' && modB && modB.ok && modB.supprimees === 1 && modB.nb === lu.questions.length - 1,
+      'bibliothèque : une copie ajoutée au site se modifie (question supprimée) — ' + JSON.stringify(modB && (modB.erreur || modB.nb)));
     await page.reload();
     await page.locator('#o-quiz').click();
     const bMaj = page.locator('#liste-quiz button[data-majbib]');
     await bMaj.first().waitFor({ timeout: 8000 }).catch(() => {});
+    const ligneBib = page.locator('#liste-quiz tr', { has: page.locator(`button[data-majbib="${fBib}"]`) });
+    ok(/modifié par vous/.test(await ligneBib.innerText().catch(() => '')) && !(await ligneBib.locator('button[data-p]').count()) && await ligneBib.locator('button[data-modifier]').count() === 1,
+      'bibliothèque : copie modifiée marquée « modifié par vous », sans « Proposer », avec « Modifier »');
     const nMaj = await bMaj.count();
-    if (nMaj) await bMaj.first().click();
+    if (nMaj) {
+      await bMaj.first().click();
+      await page.locator('dialog.boite', { hasText: 'Remplacer vos modifications' }).waitFor({ timeout: 5000 }).catch(() => {});
+      ok(await page.locator('dialog.boite', { hasText: 'Remplacer vos modifications' }).count() === 1, 'bibliothèque : « Mettre à jour » une copie modifiée prévient que les modifications seront perdues');
+      await page.locator('dialog.boite [data-r="oui"]').click();
+    }
     await page.waitForFunction(() => !document.querySelector('#liste-quiz button[data-majbib]'), null, { timeout: 8000 }).catch(() => {});
     const v2 = await ev(`(() => { const it = installer_().dossier.getFiles(); while (it.hasNext()) { const f = it.next(); if (!f.virtuel) continue; const t = f.getBlob().getDataAsString(); if (/"biblio":\\s*"anglais-listen-and-repeat"/.test(t)) return /"biblioV":\\s*"2"/.test(t); } return false; })()`);
     ok(nMaj === 1 && v2.r === true && !(await bMaj.count()), 'bibliothèque : quiz corrigé par SoccaQuiz → « Mettre à jour » remplace le quiz de la famille (version 2)');
+    ok((await ev(`!catalogue_(installer_().dossier).QUIZ.find(q => q.biblio === 'anglais-listen-and-repeat').modifie`)).r === true, 'bibliothèque : après la mise à jour, la copie n\'est plus marquée « modifiée »');
     await page.unroute(routeV);
     await ev(`CONFIG.espace = ${JSON.stringify(espaceAvant)}`);
   }
   await page.unroute(/leian\.github\.io\/UNIVERSALQUIZ\/soccaquiz\.json/);
   await ev(`PropertiesService.getScriptProperties().deleteProperty('CLASSE')`);
 
+  // modifier les questions sans le format en lignes (apiQuestionsQuiz / apiModifierQuestions, commun/editeur-questions.js)
+  {
+    const avantM = (await ev('CONFIG.espace')).r;
+    await ev('CONFIG.espace = ""');
+    const texteM = "T|Les animaux à modifier|Essai|sciences|🐾|🦁\n## Animaux|🐾\nQ|Quel animal miaule ?|Le chat|Le chien|La vache|exp=Le chat miaule.\nV|La baleine est un poisson.|F|C'est un mammifère.\nS|Quel animal aboie ?|chien;le chien|Le chien aboie.\nN|Combien de pattes a une araignée ?|8|0|Huit pattes.\nG|Le [chat] chasse la souris.|Le chat est un prédateur.\nO|Range du plus petit au plus grand.|souris|chat|cheval\nA|Relie le petit à sa mère.|chaton=chatte|poulain=jument|veau=vache\nC|Classe.|Mammifères: chat;chien|Poissons: requin;thon\nR|multiplication|6-9|2";
+    const qm = (await ev(`apiAjouterQuiz(${JSON.stringify(texteM)})`)).r;
+    const fM = qm.page + '.html';
+    const L = (await ev(`apiQuestionsQuiz(${JSON.stringify(fM)})`)).r;
+    const types = L.questions.map(q => q.type + (q.auto ? '*' : '')).join(',');
+    const sansBalise = !/\|/.test(JSON.stringify(L.questions)) && !/exp=|sch=|rg=/.test(JSON.stringify(L.questions));
+    const qcm = L.questions.find(q => q.type === 'qcm'), vf = L.questions.find(q => q.type === 'vf'), g = L.questions.find(q => q.type === 'trous'), r = L.questions.find(q => q.auto);
+    ok(L.ok && sansBalise && qcm.bonne === 'Le chat' && qcm.faux.join() === 'Le chien,La vache' && vf.vrai === false && g && r && r.exp == null && /^[a-z0-9]+-\d+$/.test(L.u),
+      'modifier les questions : fiches lues sans balise du format en lignes (question, bonne réponse, mauvaises, explication ; exercice fabriqué = suppression seule) — ' + types);
+    const champs = {}; champs[qcm.i] = { q: 'Quel animal fait « miaou » ?', bonne: 'Le chat', faux: ['Le chien', 'Le cochon'], exp: 'Le chat fait miaou.' }; champs[vf.i] = { q: 'La baleine est un mammifère.', vrai: true, exp: 'Elle allaite ses petits.' };
+    champs[r.i] = { q: 'triche' };
+    const m1 = (await ev(`apiModifierQuestions(${JSON.stringify(fM)}, ${JSON.stringify({ u: L.u, suppr: [g.i], champs })})`)).r;
+    const tM = (await ev(`apiTexteQuiz(${JSON.stringify(fM)}).texte`)).r;
+    const catM = (await ev(`catalogue_(installer_().dossier).QUIZ.find(q => q.fichier === ${JSON.stringify(fM)})`)).r;
+    ok(m1 && m1.ok && m1.modifiees === 2 && m1.supprimees === 1 && m1.nb === qm.nb - 1 && /fait « miaou »/.test(tM) && /Le cochon/.test(tM) && !/La vache/.test(tM) && /V\|La baleine est un mammifère\.\|V\|/.test(tM) && !/\[chat\] chasse/.test(tM) && /rg=multiplication/.test(tM) && !/triche/.test(tM) && catM && catM.modifie === true && /fait « miaou »/.test(m1.lignes),
+      'modifier les questions : textes changés, question supprimée, exercice fabriqué intact, quiz marqué « modifié » — ' + JSON.stringify(m1 && (m1.erreur || [m1.nb, m1.modifiees, m1.supprimees])));
+    const perime = (await ev(`apiModifierQuestions(${JSON.stringify(fM)}, ${JSON.stringify({ u: L.u, suppr: [0], champs: {} })})`)).r;
+    const L2 = (await ev(`apiQuestionsQuiz(${JSON.stringify(fM)})`)).r;
+    const tout = (await ev(`apiModifierQuestions(${JSON.stringify(fM)}, ${JSON.stringify({ u: L2.u, suppr: L2.questions.map(q => q.i), champs: {} })})`)).r;
+    const rien = (await ev(`apiModifierQuestions(${JSON.stringify(fM)}, ${JSON.stringify({ u: L2.u, suppr: [], champs: {} })})`)).r;
+    ok(/changé entre-temps/.test(perime.erreur || '') && /au moins une question/.test(tout.erreur || '') && /Aucune modification/.test(rien.erreur || ''),
+      'modifier les questions : version périmée, quiz vidé ou rien changé → refus expliqué');
+    await ev('CONFIG.espace = "enfant"');
+    const refusM = (await ev(`[apiQuestionsQuiz(${JSON.stringify(fM)}), apiModifierQuestions(${JSON.stringify(fM)}, {})]`)).r;
+    ok(refusM.every(x => x && x.__status === 403), 'site de l\'enfant : lire ou modifier les questions d\'un quiz est refusé');
+    await ev('CONFIG.espace = ""');
+    // espace parent → Quiz → « Modifier » : fiches, corbeille, enregistrement
+    await page.goto(BASE + '/exec?page=tableau-de-bord');
+    await page.locator('#o-quiz').click();
+    await page.locator(`#liste-quiz button[data-modifier="${fM}"]`).click();
+    await page.locator('dialog.eq .eq-fiche').first().waitFor({ timeout: 8000 });
+    const nbF = await page.locator('dialog.eq .eq-fiche').count();
+    await page.locator('dialog.eq .eq-fiche').first().locator('[data-suppr]').click();
+    await page.locator('dialog.eq [data-ok]').click();
+    await page.locator('dialog.eq', { hasText: 'Quiz enregistré' }).waitFor({ timeout: 8000 }).catch(() => {});
+    const nbApres = (await ev(`apiQuestionsQuiz(${JSON.stringify(fM)}).questions.length`)).r;
+    ok(nbF === L2.questions.length && nbApres === nbF - 1 && await page.locator('dialog.eq .croix').count() === 1, 'espace parent → Quiz → « Modifier » : une fiche par question, « Supprimer cette question » puis « Enregistrer » — ' + nbF + ' → ' + nbApres);
+    await page.keyboard.press('Escape');
+    await ev(`CONFIG.espace = ${JSON.stringify(avantM)}`);
+  }
   const pol = await (await fetch(BASE + '/exec')).text();
   ok(!/fonts\.(googleapis|gstatic)/.test(pol) && /polices\/polices\.css/.test(pol), 'polices servies par GitHub Pages : aucune requête vers Google Fonts');
   // dessins du catalogue : img=labo:becher, propositions dessinées, horloge (le quiz n'écrit que les noms)
