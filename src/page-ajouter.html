@@ -879,10 +879,10 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     const parImage = Math.max(3, Math.ceil((total || 0) / 10));   // 3 questions par image, une de plus par tranche de 10 au-delà de 30
     if (voulu <= 0) return [];
     const canon = v => ' ' + normaliser(String(v || '')).replace(/\b(?:le|la|les|l|un|une|des|du|de|d)\b/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
-    const varier = m => [m, m.replace(/(\w{4,})s\b/g, '$1'), m.replace(/(\w{4,})\b/g, '$1s')];
+    const varier = m => [m, m.replace(/(\w{3,})s\b/g, '$1'), m.replace(/(\w{3,})\b/g, '$1s')];
     const images = catalogue.items.filter(item => item.type === 'illustration' && item.image &&
       (item.matiere === 'tous' || matieres.includes(normaliser(item.matiere || '')) || (item.matieres || []).some(m => matieres.includes(normaliser(m)))))
-      .map(item => ({ item, mots: [item.titre, ...(item.mots || [])].map(m => canon(m).trim()).filter(m => m.length >= 4).flatMap(varier), n: 0 }));
+      .map(item => ({ item, mots: [item.titre, ...(item.mots || [])].map(m => canon(m).trim()).filter(m => m.length >= 3).flatMap(varier), n: 0 }));
     if (!images.length) return [];
     const posees = [];
     lignes.forEach((ligne, i) => {
