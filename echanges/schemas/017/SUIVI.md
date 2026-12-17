@@ -1,8 +1,8 @@
 # SUIVI — lot 017 — Français
 
-Phase 1 validée par Yan le 17 décembre 2026. Phase 2 en cours : paquet 03 traité. 6 faits (WebP et JSON livrés en ZIP local, dépôt binaire restant), 6 ratés, 36 à faire. Prochaine : 13 reine-conte. Reprises en phase 3.
+Phase 1 validée par Yan le 17 décembre 2026. Phase 2 en cours : paquet 04 traité. 10 faits (WebP et JSON livrés en ZIP local, dépôt binaire restant), 6 ratés, 32 à faire. Prochaine : 17 chateau-conte. Reprises en phase 3.
 
-Catalogue main contrôlé : 438 entrées, aucune en francais. Aucun id commun (0). 38 illustrations, 10 schémas. Classement proposé, sans revendication de conformité exhaustive aux programmes. Les mots sont candidats et devront être testés sur de vrais quiz. Images générées par IA, sans import de référence tierce. Dragon, géant, Petit Poucet, prince, princesse et roi retenus après recadrage et contrôle local, non intégrés. Licence prévue CC BY-NC 4.0, auteur SoccaQuiz (leian), fichier vide.
+Catalogue main contrôlé : 438 entrées, aucune en francais. Aucun id commun (0). 38 illustrations, 10 schémas. Classement proposé, sans revendication de conformité exhaustive aux programmes. Les mots sont candidats et devront être testés sur de vrais quiz. Images générées par IA, sans import de référence tierce. Dragon, géant, Petit Poucet, prince, princesse, roi, reine, chevalier, lutin et marâtre retenus après recadrage et contrôle local, non intégrés. Licence prévue CC BY-NC 4.0, auteur SoccaQuiz (leian), fichier vide.
 
 | n° | id | titre | type | classes | mots | zones | utilité | statut | Réserves |
 |---|---|---|---|---|---|---|---|---|---|
@@ -18,10 +18,10 @@ Catalogue main contrôlé : 438 entrées, aucune en francais. Aucun id commun (0
 | 10 | prince | Le prince | illustration | ["PS","MS","GS","CP","CE1","CE2","CM1","CM2","6e","5e"] | prince,princes | — | Identifier un personnage royal | fait | IA, recadrage planche, 1000 × 600, 35604 octets ; aperçu 220 px contrôlé ; dépôt binaire restant. Déclencheur ambigu à tester |
 | 11 | princesse | La princesse | illustration | ["PS","MS","GS","CP","CE1","CE2","CM1","CM2","6e","5e"] | princesse,princesses | — | Identifier une héroïne de conte | fait | IA, recadrage planche, 1000 × 600, 39390 octets ; aperçu 220 px contrôlé ; dépôt binaire restant. |
 | 12 | roi-conte | Le roi | illustration | ["PS","MS","GS","CP","CE1","CE2","CM1","CM2","6e","5e"] | le roi,les rois | — | Reconnaître le souverain fictif | fait | IA, recadrage planche, 1000 × 600, 40150 octets ; aperçu 220 px contrôlé ; dépôt binaire restant. Déclencheur ambigu à tester |
-| 13 | reine-conte | La reine | illustration | ["PS","MS","GS","CP","CE1","CE2","CM1","CM2","6e","5e"] | reine,reines | — | Reconnaître la souveraine fictive | à faire | Déclencheur ambigu à tester |
-| 14 | chevalier-conte | Le chevalier | illustration | ["CE1","CE2","CM1","CM2","6e","5e","4e","3e"] | chevalier,chevaliers | — | Visualiser le héros chevaleresque | à faire | — |
-| 15 | lutin | Le lutin | illustration | ["PS","MS","GS","CP","CE1","CE2","CM1","CM2","6e","5e"] | lutin,lutins | — | Reconnaître un être merveilleux | à faire | — |
-| 16 | maratre | La marâtre | illustration | ["CE1","CE2","CM1","CM2","6e","5e","4e","3e"] | marâtre,marâtres | — | Identifier un rôle familial antagoniste | à faire | — |
+| 13 | reine-conte | La reine | illustration | ["PS","MS","GS","CP","CE1","CE2","CM1","CM2","6e","5e"] | reine,reines | — | Reconnaître la souveraine fictive | fait | IA, recadrage planche, 1000 × 600, 44008 octets ; aperçu réduit contrôlé ; dépôt binaire restant. Déclencheur ambigu à tester |
+| 14 | chevalier-conte | Le chevalier | illustration | ["CE1","CE2","CM1","CM2","6e","5e","4e","3e"] | chevalier,chevaliers | — | Visualiser le héros chevaleresque | fait | IA, recadrage planche, 1000 × 600, 31952 octets ; aperçu réduit contrôlé ; dépôt binaire restant. |
+| 15 | lutin | Le lutin | illustration | ["PS","MS","GS","CP","CE1","CE2","CM1","CM2","6e","5e"] | lutin,lutins | — | Reconnaître un être merveilleux | fait | IA, recadrage planche, 1000 × 600, 24982 octets ; aperçu réduit contrôlé ; dépôt binaire restant. |
+| 16 | maratre | La marâtre | illustration | ["CE1","CE2","CM1","CM2","6e","5e","4e","3e"] | marâtre,marâtres | — | Identifier un rôle familial antagoniste | fait | IA, recadrage planche, 1000 × 600, 42518 octets ; aperçu réduit contrôlé ; dépôt binaire restant. Lien familial non visible seul. |
 | 17 | chateau-conte | Le château de conte | illustration | ["PS","MS","GS","CP","CE1","CE2","CM1","CM2","6e","5e"] | château enchanté,château du roi,château de la princesse | — | Distinguer le décor fictif du château fort historique | à faire | Décor fictif distinct des schémas historiques |
 | 18 | foret-sombre | La forêt sombre | illustration | ["PS","MS","GS","CP","CE1","CE2","CM1","CM2","6e","5e"] | forêt sombre,forêt enchantée,forêt du conte | — | Visualiser le lieu des épreuves | à faire | — |
 | 19 | chaumiere | La chaumière | illustration | ["PS","MS","GS","CP","CE1","CE2","CM1","CM2","6e","5e"] | chaumière,chaumières | — | Comprendre un habitat traditionnel | à faire | — |
