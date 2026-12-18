@@ -1580,7 +1580,7 @@ function lignesDeQuiz_(c) {
   const ent = s => String(s == null ? '' : s).replace(/<[^>]*>/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
   const f = s => ent(s).replace(/[|\r\n]+/g, ' / ').replace(/\s+/g, ' ').trim();
   const L = [], schemas = {}, ecrits = {};
-  L.push(['T', f(c.titre), f(c.sousTitre), f(c.matiere || 'autre'), f(c.icone), f(c.badge || '')].join('|') + (c.langueAudio ? '|langue=' + f(c.langueAudio) : ''));
+  L.push(['T', f(c.titre), f(c.sousTitre), f(langueEtrangere_(c.langueEtrangere) || c.matiere || 'autre'), f(c.icone), f(c.badge || '')].join('|') + (c.langueAudio ? '|langue=' + f(c.langueAudio) : ''));
   let cat = null;
   c.questions.forEach(q => {
     if (q.cat !== cat) { cat = q.cat; L.push('## ' + f(cat) + ((c.icones || {})[cat] ? '|' + f(c.icones[cat]) : '')); }
@@ -1993,6 +1993,20 @@ function uniteNombreImport_(na, nt, explicite) {
   return {unit:u || na.u || '',tol:nt.v};
 }
 /*T07-FIN*/
+/* « un » / « une » nombre et non article : question qui demande un nombre ou suite de nombres.
+   Même règle que unCardinal() de moteur-quiz.js (correction des quiz déjà créés). */
+function unCardinal_(question, rep) {
+  const m = String(rep == null ? '' : rep).trim().match(/^(un|une)\s+(\S.*)$/i);
+  return !!m && (/en lettres|en chiffres|(^|[^\d,.])1(?![\d,.])|combien/i.test(String(question || '').replace(/<[^>]*>/g, ''))
+    || /^(?:[,;\d]|(?:puis|et|ou|plus|moins|fois|sur|virgule|z[ée]ro|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze|treize|quatorze|quinze|seize|vingt|trente|quarante|cinquante|soixante|cent|mille|millions?)(?![\p{L}]))/iu.test(m[2]));
+}
+/* langue étrangère autre que l'anglais (le site ramène espagnol, allemand… à « autre ») : gardée dans la configuration
+   du quiz pour que le moteur n'y tolère aucune faute de frappe, et réécrite dans la ligne T par lignesDeQuiz_ */
+function langueEtrangere_(declaree) {
+  const m = String(declaree || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z]/g, '')
+    .match(/^(espagnol|allemand|italien|portugais|latin|neerlandais)/);
+  return m ? m[1] : '';
+}
 function normaliserQuestion_(q, i, avert, d, souple) {   // souple : question ratée d'un quiz existant (pas les contrôles faits pour l'IA)
   d = d || {};
   const txt = (v, n) => String(v == null ? '' : v).replace(/<\/?script[^>]*>/gi, '').trim().slice(0, n);
@@ -2074,7 +2088,8 @@ function normaliserQuestion_(q, i, avert, d, souple) {   // souple : question ra
     const liste = [].concat(q.ans || [], q.a != null ? [q.a] : [], q.reponse != null ? [q.reponse] : [], q.alt || [])
       .map(x => txt(x, 80)).filter(Boolean);
     // « la photosynthèse » accepte aussi « photosynthèse » : l'IA n'a pas à écrire cette variante
-    liste.slice().forEach(x => { const s = x.replace(/^(le|la|les|un|une|des|du)\s+|^l['’]\s*/i, ''); if (s && s !== x) liste.push(s); });
+    // sauf si « un » / « une » y est un nombre (« Écris en lettres « 1 chat » » : un chat ; « un puis deux puis trois »)
+    liste.slice().forEach(x => { const s = x.replace(/^(le|la|les|un|une|des|du)\s+|^l['’]\s*/i, ''); if (s && s !== x && !unCardinal_(base.q, x)) liste.push(s); });
     if (!liste.length) { avert.push('Question ' + (i + 1) + ' ignorée (pas de réponse).'); return null; }
     const qq = Object.assign(base, { type: 'input', ans: Array.from(new Set(liste)) });
     // un indice qui contient la réponse (« Ce liquide porte le nom de chaux ») est retiré
@@ -2341,6 +2356,7 @@ function construireQuiz_(texte, source, biblioV, cibleIllustree, ecart, modifie)
     sousTitre: txt(d.sousTitre || d.sous_titre || d.niveau, 150),
     icone, badge, icones,
     langueAudio: /^[a-z]{2}(-[A-Za-z]{2})?$/.test(txt(d.langueAudio || d.langue, 10)) ? txt(d.langueAudio || d.langue, 10) : '',
+    langueEtrangere: matiere === 'autre' ? langueEtrangere_(d.matiere) : '',
     couleur: COULEURS_[matiere], questions, memo, texte: true, ecart, modifie: modifie === true,
     biblio: /^[a-z0-9-]{1,80}$/.test(String(source || '')) ? String(source) : '',   // ajouté depuis la bibliothèque : on saura s'il en est retiré
     biblioV: /^[a-z0-9-]{1,80}$/.test(String(source || '')) && /^\d{1,6}$/.test(String(biblioV || '')) ? String(biblioV) : ''
@@ -2858,6 +2874,7 @@ function fabriquerQuizHtml_(c) {
   if (c.modifie) cfg.modifie = '1';       // questions modifiées par le parent (avertissement avant « Mettre à jour » depuis la bibliothèque)
   if (c.icones && Object.keys(c.icones).length) cfg.icones = c.icones;
   if (c.langueAudio) cfg.langueAudio = c.langueAudio;
+  if (c.langueEtrangere) cfg.langueEtrangere = c.langueEtrangere;   // espagnol, allemand… : aucune faute de frappe tolérée (moteur)
   const pills = [];
   if (c.questions.some(q => q.dire)) pills.push('🔊 Phrases à écouter');
   if (c.questions.some(q => q.notes && q.portee !== 'seule')) pills.push('🎵 Notes à écouter');

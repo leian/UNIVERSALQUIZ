@@ -4,6 +4,9 @@
 
 Complète `CLAUDE.md` (architecture et conventions détaillées). Ici : l'état, les décisions, ce qui reste à faire. Mettre à jour de façon ciblée, pas d'historique exhaustif.
 
+## Tolérances de correction · 18 déc. 2026 (PR à valider, change des scores)
+- Décision 3 de l'avis SQCE-002, autorisée par Yan. Moteur : plus de faute de frappe tolérée avec un numéro romain (`romain()` dans `coquille()`) ni en langue étrangère (`regles().etr` : `C.langueEtrangere` écrit par le serveur via `langueEtrangere_`, sinon titre d'un quiz `autre` ou « en espagnol » dans la question) ; « un » nombre jamais retiré comme article (`unCardinal()` / `unCardinal_()` : « en lettres », « 1 », « combien », suite de nombres), variante déjà déduite écartée à la correction. Mesures et liste complète des verdicts changés : `echanges/sqce/tolerances-moteur/RAPPORT.md` ; tests `tests/sqce-tolerances.test.mjs`. **Ne pas fusionner sans nouvel accord de Yan** (la fusion republie le relais).
+
 ## Filtre parental · 17 déc. 2026
 - Demande de Yan : `filtreParental_` (bloc `FILTRE-DEBUT/FIN` de `src/Code.gs`, sans IA) dans `construireQuiz_` (création, bibliothèque, correction). Insultes, mots sexuels crus, injures racistes → quiz refusé ; drogue, violence, sexualité, gros mots, propos haineux, adresses web → quiz créé + encadré « ⚠️ À relire » (`filtreParental()` de `page-ajouter.html`). Anatomie jamais signalée ; svg/fig ignorés. Tests : `tests/filtre-parental.test.mjs` + bout en bout dans `tests/test.mjs`. Faux positif signalé : retirer le mot de la liste et ajouter le cas au test.
 - Suite : quiz enregistrés (`fp` gardé dans les métadonnées par `lireMeta_`, META_V 6 ; `apiFiltreQuiz` → onglet Quiz du tableau de bord, bandeau + détail sous le titre) ; console (bloc recopié à l'identique dans `console/Code.gs`, testé ; constats sur chaque proposition, `apiPublier` refuse un mot inapproprié). **Console à recoller** après fusion.

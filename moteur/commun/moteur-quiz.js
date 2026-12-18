@@ -164,21 +164,36 @@
     return sqceNombre(q, v).ok;
   }
   /*NOMBRE-STRICT-FIN*/
-  // articles tolérés des deux côtés (a, an, the : quiz d'anglais seulement, « a » est aussi un verbe en français)
-  function sansArticle(s, angl) {
+  // « un » / « une » nombre et non article : question qui demande un nombre (« en lettres », « 1 », « combien »)
+  // ou suite de nombres (« un puis deux », « un, deux, trois ») ; même règle côté serveur (unCardinal_ de Code.gs)
+  const Q_CARDINAL = /en lettres|en chiffres|(^|[^\d,.])1(?![\d,.])|combien/i;
+  const SUITE_NB = /^(?:[,;\d]|(?:puis|et|ou|plus|moins|fois|sur|virgule|z[ée]ro|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze|treize|quatorze|quinze|seize|vingt|trente|quarante|cinquante|soixante|cent|mille|millions?)(?![\p{L}]))/iu;
+  function unCardinal(question, rep) {
+    const m = String(rep ?? '').trim().match(/^(un|une)\s+(\S.*)$/i);
+    return !!m && (Q_CARDINAL.test(texteDe(question)) || SUITE_NB.test(m[2]));
+  }
+  // articles tolérés des deux côtés (a, an, the : quiz d'anglais seulement, « a » est aussi un verbe en français) ;
+  // card : « un » / « une » sont des nombres, jamais retirés
+  function sansArticle(s, angl, card) {
     const t = String(s ?? '').trim().replace(/[’‘ʼ]/g, "'");
     const m = t.match(/^(les|le|la|une|un|des|du|de la|the|an|a)\s+(\S.*)$/i);
+    if (m && card && /^(un|une)$/i.test(m[1])) return t;
     if (m && (angl || !/^(the|an|a)$/i.test(m[1]))) return m[2];
     const l = t.match(/^(?:de )?l'\s*(\S.*)$/i);
     return l ? l[1] : t;
   }
   const estArticle = (s, angl) => { const t = String(s ?? '').trim().toLowerCase().replace(/[’‘ʼ]/g, "'"); return ['le', 'la', 'les', 'l\'', 'un', 'une', 'des', 'du', 'de la', 'de l\''].includes(t) || (angl && ['the', 'a', 'an'].includes(t)); };
+  // langue étrangère autre que l'anglais (espagnol, allemand… ramenés à « autre ») : déclarée à la création
+  // (C.langueEtrangere), sinon devinée par le titre d'un quiz « autre » ou par la question (« en espagnol »)
+  const LANGUE_ETR = /espagnol|allemand|italien|portugais|latin|n[ée]erlandais|espa[ñn]ol|deutsch|italiano/i;
   // règles d'une question : accents exigés pour les trous et en français ; mauvais choix connus (QCM d'origine)
   function regles(q) {
     const o = (q && q._orig) || q || {}, mat = o.mat || C.matiere;
     return {
       strict: typeDe(q) === 'trous' || mat === 'francais',
       angl: mat === 'anglais' || /^en/i.test(o.langue || C.langueAudio || ''),
+      etr: !!C.langueEtrangere || (mat === 'autre' && LANGUE_ETR.test(C.titre || '')) || /\ben (espagnol|allemand|italien|portugais|latin|n[ée]erlandais)\b/i.test(texteDe(o.q)),
+      card: unCardinal(o.q, o.a) || (o.ans || []).some(a => unCardinal(o.q, a)),
       mauvais: (Array.isArray(o.opts) ? o.opts : []).filter(x => typeof x === 'string'), unit: q.unit
     };
   }
@@ -189,7 +204,7 @@
     if (!forme(a)) { const b = x => String(x ?? '').replace(/[’‘ʼ]/g, "'").replace(/\s+/g, '').toLowerCase(); return b(a) && b(a) === b(v) ? 1 : 0; }
     const na = nombre(a), nv = nombre(v);
     if (na && nv) return Math.abs(na.v - nv.v) < 1e-9 && (nv.u === na.u || !nv.u || (!na.u && (!R.unit || nv.u === uniteCanon(R.unit)))) ? 1 : 0;
-    const N = R.strict ? STRICT : {}, sa = x => sansArticle(x, R.angl);
+    const N = R.strict ? STRICT : {}, sa = x => sansArticle(x, R.angl, R.card);
     const paires = [[a, v]];
     // l'article est facultatif, sauf si la réponse est un article ou si un mauvais choix ne diffère que par l'article
     if (!estArticle(a, R.angl) && !R.mauvais.some(w => forme(w, N) !== forme(a, N) && forme(sa(w), N) === forme(sa(a), N))) paires.push([sa(a), sa(v)]);
@@ -283,15 +298,21 @@
     if (a.length === b.length) return a.slice(i + 1) === b.slice(i + 1) || (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2));
     return a.length > b.length ? a.slice(i + 1) === b.slice(i) : b.slice(i + 1) === a.slice(i);
   }
-  // faute de frappe tolérée : mot d'au moins 7 lettres, même initiale ; jamais en français ni en langue étrangère,
+  // numéro romain écrit en capitales, mot entier : Louis XVI, Henri IV, XVIIIe siècle, Ve République, Napoléon Ier, vitamine C
+  // (« Le », « Ce », « De », « L’eau » ne sont pas des numéros)
+  const ROMAIN = /^(?:[IVXLCDM]+|[IVXLCDM]{2,}(?:e|ème|eme)|[VX](?:e|ème|eme)|I(?:er|re))$/u;
+  const romain = s => String(s ?? '').normalize('NFC').split(/[\s\-]+/).some(m => ROMAIN.test(m));
+  // faute de frappe tolérée : mot d'au moins 7 lettres, même initiale ; jamais en français ni en langue étrangère
+  // (anglais, espagnol, allemand…), jamais avec un numéro romain (une lettre change le nombre),
   // ni si la saisie est un mauvais choix ou une autre réponse du quiz
   function coquille(attendus, val, q, R) {
     const o = q._orig || q;
-    if (R.strict || R.angl || C.langueAudio || o.langue) return false;
-    const v = forme(sansArticle(val, false));
+    if (R.strict || R.angl || R.etr || C.langueAudio || o.langue) return false;
+    if (attendus.some(romain) || romain(val)) return false;
+    const v = forme(sansArticle(val, false, R.card));
     const autres = [];
     C.questions.forEach(x => { if (x && typeof x === 'object') [x.a].concat(x.opts || [], x.ans || []).forEach(y => { if (typeof y === 'string') autres.push(forme(sansArticle(y, false))); }); });
-    return attendus.some(a => { const x = forme(sansArticle(a, false)); return /^\p{L}{7,}$/u.test(x) && v[0] === x[0] && uneFaute(x, v) && !autres.includes(v); });
+    return attendus.some(a => { const x = forme(sansArticle(a, false, R.card)); return /^\p{L}{7,}$/u.test(x) && v[0] === x[0] && uneFaute(x, v) && !autres.includes(v); });
   }
   // 1 juste, 2 juste à un accent près (compté faux), 3 juste avec une faute de frappe (compté juste), 0 faux
   function bonneSaisie(q, val) {
@@ -302,7 +323,11 @@
       const nu = String(val).replace(/^[\s«"“]+|[\s»"”.!?…;:,]+$/gu, '');
       return nu && nu !== val && C.verifier(q, nu) ? 1 : 0;
     }
-    const att = reponsesAcceptees(q), R = regles(q), r = comparer(att, val, R);
+    const R = regles(q);
+    let att = reponsesAcceptees(q);
+    // quiz déjà créés : la variante sans « un » déduite par le serveur (« chat » pour « un chat ») est retirée quand « un » est un nombre
+    if (R.card) { const o = q._orig || q, f = x => forme(x, STRICT); att = att.filter(a => !att.some(b => unCardinal(o.q, b) && f(sansArticle(b, false)) === f(a) && f(b) !== f(a))); }
+    const r = comparer(att, val, R);
     if (r || C.html) return r;
     if ((!R.angl && !C.langueAudio && memeNombre(att, val, q)) || memeListe(att, val, q, R)) return 1;
     return coquille(att, val, q, R) ? 3 : 0;
