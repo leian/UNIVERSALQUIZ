@@ -1,0 +1,68 @@
+# SoccaQuiz (leian) — CC BY-NC 4.0
+# Consigne | référence(s) | quatre essais annotés
+[francais]
+Recopie le groupe nominal « la maison ».|la maison|-article:maison|-genre:le maison|-nombre:les maisons|-orthographe:la maizon
+Complète avec le bon article défini devant « arbre » (groupe entier).|l’arbre|+typographie:l'arbre|-article:arbre|-article:un arbre|-nombre:les arbres
+Écris au féminin singulier « un ami ».|une amie|-genre:un ami|-genre:une ami|-nombre:des amies|-article:amie
+Écris au pluriel « le cheval ».|les chevaux|-nombre:le cheval|-orthographe:les chevals|-article:chevaux|-nombre:les cheval
+Quelle est l’orthographe du nom du lieu où vont les écoliers ?|école|-accent:ecole|-orthographe:écolle|+article:l’école|-orthographe:écol
+Complète « Il boit un … d’eau » (récipient).|verre|-homophone:vert|-homophone:vers|-homophone:ver|-nombre:verres
+Recopie sans faute « où ».|où|-accent:ou|-orthographe:oû|+casse:OÙ|-orthographe:hou
+Quel mot désigne un animal aquatique à nageoires et branchies ?|poisson|-paronyme:poison|+article:un poisson|-sens:poison violent|?portée:saumon
+Donne un synonyme de « rapide » pour un coureur.|véloce|+synonyme:prompt|+synonyme:vif|-sens:lent|?portée:agile
+Mets « il vient » à la forme négative avec ne…pas.|il ne vient pas|-négation:il vient|-incomplet:il vient pas|-sens:il ne part pas|+ponctuation:Il ne vient pas.
+Écris au masculin singulier « la directrice ».|le directeur|-genre:la directrice|-article:directeur|-nombre:les directeurs|-genre:la directeur
+Recopie le groupe nominal « la forêt » (nom seul également admis).|la forêt;forêt|+autorisé:forêt|-accent:la foret|-genre:le forêt|-nombre:les forêts
+[anglais]
+Complète avec le bon article indéfini en anglais pour « un chat » (groupe entier).|a cat|-article:the cat|-article:cat|-article:an cat|-nombre:cats
+Traduis « la pomme » avec le bon article défini.|the apple|-article:an apple|-article:apple|-nombre:the apples|-sens:the orange
+Écris au pluriel en anglais « child ».|children|-nombre:child|-orthographe:childs|-orthographe:childrens|+casse:Children
+Traduis « je vais bien » en anglais.|I am fine;I'm fine|+autorisé:I’m fine|+synonyme:I am well|-négation:I am not fine|-incomplet:I am
+Traduis « le 4 septembre » en anglais, sans article.|4th September;September 4th|+autorisé:September 4th|+synonyme:September fourth|-incomplet:September|-sens:September 5th
+Quel mot anglais signifie « mer » ?|sea|-homophone:see|-sens:lake|+article:the sea|?portée:ocean
+Traduis « bibliothèque » en anglais (institution).|library|-sens:bookshop|-orthographe:librairy|+article:a library|?portée:public library
+Écris en anglais le contraire de « hot » pour une boisson.|cold|-sens:hot|?portée:cool|-négation:not cold|+casse:COLD
+Traduis « je ne sais pas » en anglais.|I do not know;I don't know|+autorisé:I don’t know|-négation:I know|-incomplet:I do not|?portée:no idea
+Donne l’orthographe anglaise du nombre quatre.|four|-homophone:for|-homophone:fore|-orthographe:foor|+casse:Four
+Traduis « une heure » avec le bon article indéfini.|an hour|-article:a hour|-article:hour|-homophone:an our|-article:the hour
+Traduis « voiture » en anglais.|car|+synonyme:automobile|+article:a car|-sens:bicycle|?portée:vehicle
+[sciences]
+Quelle particule négative entoure le noyau atomique ?|électron|-paronyme:élection|+accent:electron|+article:un électron|-sens:proton
+Quel processus permet aux plantes vertes de fixer le carbone grâce à la lumière ?|photosynthèse|+coquille:photosyntèse|+accent:photosynthese|-sens:respiration|+article:la photosynthèse
+Comment appelle-t-on le choc entre deux corps ?|collision|-paronyme:collusion|+coquille:colision|+article:une collision|+synonyme:impact
+Quel terme désigne l’apport artificiel d’eau aux cultures ?|irrigation|-paronyme:irritation|+coquille:irigation|+article:l’irrigation|?portée:arrosage
+Quel nom générique désigne une substance toxique pouvant tuer à faible dose ?|poison|-paronyme:poisson|+article:un poison|?portée:venin|-sens:antidote
+Quelle est l’unité structurale du vivant ?|cellule|+nombre:cellules|+coquille:celule|+article:la cellule|-sens:molécule
+Comment nomme-t-on le passage du liquide au solide ?|solidification|+coquille:solidifcation|-sens:fusion|+article:la solidification|?portée:congélation
+Quel gaz de formule O₂ permet la respiration humaine ?|dioxygène|+accent:dioxygene|+coquille:dioxgène|-sens:ozone|?portée:oxygène
+Quels sont les deux constituants du sel de table pur (éléments) ?|sodium et chlore|+liste:chlore et sodium|-incomplet:sodium|-incomplet:chlore|-sens:sodium et carbone
+Donne au singulier le nom de l’organe qui pompe le sang.|cœur|+typographie:coeur|-nombre:cœurs|+article:le cœur|-sens:foie
+Quel terme désigne le mélange homogène d’un soluté dans un solvant ?|solution|+nombre:solutions|+coquille:soluton|-paronyme:dilution|+article:une solution
+Quelle est l’orthographe du nom du phénomène d’attraction universelle des masses ?|gravitation|-orthographe:gravitaion|-orthographe:gravittation|-paronyme:graviton|+casse:Gravitation
+[maths]
+Calcule 3 moins 7.|-4|-signe:4|+synonyme:moins quatre|-sens:-3|-sens:0
+Écris en chiffres trois fois quatre.|12|-format:douze|-signe:-12|-sens:21|+format:012
+Quelle est la moitié de 5 ?|2,5|+format:2.5|+format:2,50|+synonyme:5/2|-sens:2
+Quel est le nom du polygone à trois côtés ?|triangle|+coquille:triange|+article:un triangle|-sens:rectangle|?portée:triangle rectangle
+Dans quel ordre croissant ranger deux, un et trois (en lettres) ?|un puis deux puis trois|-ordre:trois puis deux puis un|-incomplet:un puis deux|+synonyme:un, deux, trois|-sens:un puis deux puis quatre
+Quel est le nom du résultat d’une division euclidienne hors reste ?|quotient|+article:le quotient|+coquille:quotien|-sens:produit|-paronyme:quotidien
+[histoire]
+Quelle est la capitale de la France ?|Paris|+casse:PARIS|-sens:Lyon|-sens:France|?portée:agglomération parisienne
+Quel océan sépare l’Europe de l’Amérique du Nord ?|océan Atlantique|+synonyme:Atlantique|+accent:ocean Atlantique|-incomplet:océan|-sens:océan Pacifique
+En quelle année débute la Révolution française ?|1789|-sens:1798|-incomplet:178|+synonyme:mille sept cent quatre-vingt-neuf|-signe:-1789
+Quels deux pays se partagent la péninsule Ibérique pour l’essentiel ?|Espagne et Portugal|+liste:Portugal et Espagne|-incomplet:Espagne|-incomplet:Portugal|-sens:France et Portugal
+Quel roi de France était surnommé le Roi-Soleil ?|Louis XIV|+synonyme:Louis 14|-incomplet:Louis|-sens:Louis XVI|+synonyme:le roi Louis XIV
+Quel fleuve traverse Londres ?|Tamise|+article:la Tamise|+synonyme:Thames|-sens:Seine|?portée:estuaire de la Tamise
+Quel événement désigne le choix des représentants par le vote ?|élection|-paronyme:électron|+accent:election|+article:une élection|?portée:scrutin
+Dans quel ordre chronologique placer Antiquité et Moyen Âge ?|Antiquité puis Moyen Âge|-ordre:Moyen Âge puis Antiquité|-incomplet:Antiquité|+accent:Antiquite puis Moyen Age|+synonyme:Antiquité, Moyen Âge
+[autre]
+Quel accord secret et frauduleux peut lier des concurrents ?|collusion|-paronyme:collision|+coquille:colusion|+article:une collusion|?portée:entente
+Quelle sensation de gêne cutanée peut provoquer un frottement ?|irritation|-paronyme:irrigation|+coquille:iritation|+article:une irritation|?portée:brûlure
+Quel instrument à six cordes accompagne souvent le chant en folk ?|guitare|+article:une guitare|+coquille:guitre|-sens:piano|+synonyme:guitare acoustique
+Qui a écrit Les Misérables ?|Victor Hugo|+synonyme:Hugo|-incomplet:Victor|-sens:Émile Zola|+casse:victor hugo
+Quels événements marquent le début et la fin de la présence du Soleil au-dessus de l’horizon ?|lever et coucher du soleil|-incomplet:lever|-incomplet:coucher|+synonyme:lever du soleil et coucher du soleil|?portée:aube et crépuscule
+Quelle couleur obtient-on avec des pigments bleu et jaune en peinture scolaire ?|vert|+genre:verte|-homophone:verre|-sens:rouge|+article:du vert
+Quel sport se joue avec un volant et des raquettes ?|badminton|+coquille:badmnton|+article:le badminton|-sens:tennis|-sens:squash
+Quel métier consiste à fabriquer du pain ?|boulanger|+genre:boulangère|+article:un boulanger|+coquille:boulangr|-sens:boucher
+Quel appareil indique le nord magnétique ?|boussole|+coquille:bousole|+article:la boussole|-sens:thermomètre|?portée:compas
+Quel animal domestique miaule ?|chat|+article:le chat|+nombre:chats|+genre:chatte|-sens:chien

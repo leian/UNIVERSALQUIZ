@@ -72,6 +72,7 @@ const sqke = spawnSync(process.execPath, [join(ICI, 'test-sqke.mjs')], { stdio: 
 
 // 1. construction + faux Google
 if (spawnSync(process.execPath, [join(RACINE, 'construire.mjs')], { stdio: 'inherit' }).status !== 0) process.exit(1);
+if (spawnSync(process.execPath, ['--test', join(ICI, 'sqce-tolerances.test.mjs')], { stdio: 'inherit' }).status !== 0) process.exit(1);
 rmSync(DRIVE, { recursive: true, force: true }); rmSync(join(ICI, 'corbeille'), { recursive: true, force: true });
 const serveur = spawn(process.execPath, [join(ICI, 'faux-google.mjs'), join(RACINE, 'build'), DRIVE, String(PORT)], { stdio: ['ignore', 'pipe', 'inherit'] });
 await attendreDemarrage(serveur, { port: PORT });
