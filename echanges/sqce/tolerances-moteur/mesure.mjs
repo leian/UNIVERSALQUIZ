@@ -31,7 +31,8 @@ function oracle() {
 }
 
 // C. quiz existants : bibliothèque + fichiers donnés ; essais = réponses acceptées, autres réponses du quiz,
-// et chaque réponse avec une lettre en moins ou deux lettres voisines inversées
+// chaque réponse sans accents, sans apostrophes, sans traits d'union, avec une lettre en moins ou deux lettres voisines inversées ;
+// textes à trous : chaque trou avec les mêmes variantes
 function essaisQuiz(fichier) {
   const texte = readFileSync(fichier, 'utf8'); let ca, cb;
   try { ca = A.quiz(texte); cb = B.quiz(texte); } catch (e) { return { fichier, erreur: e.message }; }
@@ -39,14 +40,27 @@ function essaisQuiz(fichier) {
   const refs = q => q.type === 'input' ? q.ans : q.type === 'qcm' ? [q.a] : [];
   const tous = ca.questions.flatMap(refs).filter(x => typeof x === 'string');
   let n = 0;
+  const sansAcc = x => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').normalize('NFC');
+  const variantes = (vus, r) => {
+    vus.add(r); vus.add(r.replace(/^(le|la|les|un|une|des|du)\s+|^l['’]\s*/i, ''));
+    vus.add(sansAcc(r)); vus.add(r.replace(/['’]/g, '')); vus.add(r.replace(/-/g, ' '));
+    for (let k = 0; k < r.length; k++) { vus.add(r.slice(0, k) + r.slice(k + 1)); if (k < r.length - 1) vus.add(r.slice(0, k) + r[k + 1] + r[k] + r.slice(k + 2)); }
+  };
+  // textes à trous : chaque trou jugé seul (accents exigés comme en français)
+  ca.questions.forEach((qa, i) => {
+    const qb = cb.questions[i];
+    if (!qb || qa.type !== 'trous' || qa.texte !== qb.texte) return;
+    const trous = [...String(qa.texte).matchAll(/\[([^\]]+)\]/g)].map(m => m[1].split(';').map(x => x.trim()).filter(Boolean));
+    trous.forEach(reps => {
+      const vus = new Set(); reps.forEach(r => variantes(vus, r));
+      for (const v of vus) { if (!v.trim()) continue; n++; const a = ja.trou(qa, reps, v), b = jb.trou(qb, reps, v); if (admis(a) !== admis(b)) res.push(['trou', String(qa.texte).slice(0, 60), reps.join(';'), v, CODES[a], CODES[b]]); }
+    });
+  });
   ca.questions.forEach((qa, i) => {
     const qb = cb.questions[i];
     if (!qb || qa.q !== qb.q || !refs(qa).length) return;
     const vus = new Set();
-    for (const r of [...refs(qa), ...refs(qb)]) {
-      vus.add(r); vus.add(r.replace(/^(le|la|les|un|une|des|du)\s+|^l['’]\s*/i, ''));
-      for (let k = 0; k < r.length; k++) { vus.add(r.slice(0, k) + r.slice(k + 1)); if (k < r.length - 1) vus.add(r.slice(0, k) + r[k + 1] + r[k] + r.slice(k + 2)); }
-    }
+    for (const r of [...refs(qa), ...refs(qb)]) variantes(vus, r);
     tous.forEach(x => vus.add(x));
     for (const v of vus) { if (!v.trim()) continue; n++; const a = ja(qa, v), b = jb(qb, v); if (admis(a) !== admis(b)) res.push([qa.type, qa.q, refs(qb).join(';'), v, CODES[a], CODES[b]]); }
   });

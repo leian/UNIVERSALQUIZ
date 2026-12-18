@@ -106,9 +106,10 @@
      signes gardés : - + / < > = % ² ³ ° π × ÷ ≤ ≥ ≠ √ et la virgule décimale (le point devient virgule).
        niveau {}                      tolérant : sans accents, sans apostrophes, sans espaces (cas général)
        STRICT                         accents, apostrophes et espaces comptent (trous G, quiz de français)
-       SANS_ACC                       comme STRICT, accents et apostrophes en moins : repère « juste à un accent près » */
+       SANS_ACC                       comme STRICT, accents et apostrophes en moins : repère « juste à un accent près »
+       SEUL_ACC                       comme STRICT, accents en moins : « école » = « ecole » (compté juste) */
   const SIGNES = '\\-+/<>=%²³°π×÷≤≥≠√∈∉⊂⊄⊃∩∪∅≈±→⇒⇔∞½¼¾';
-  const STRICT = { acc: 1, apos: 1, esp: 1 }, SANS_ACC = {};
+  const STRICT = { acc: 1, apos: 1, esp: 1 }, SANS_ACC = {}, SEUL_ACC = { apos: 1, esp: 1 };
   const RE_GARDE = new RegExp(`[^\\p{L}\\p{N}\\s'\\u0001${SIGNES}]`, 'gu'), RE_SIGNE = new RegExp(`\\s*([${SIGNES},])\\s*`, 'g');
   function forme(s, n) {
     n = n || {};
@@ -164,20 +165,10 @@
     return sqceNombre(q, v).ok;
   }
   /*NOMBRE-STRICT-FIN*/
-  // « un » / « une » nombre et non article : question qui demande un nombre (« en lettres », « 1 », « combien »)
-  // ou suite de nombres (« un puis deux », « un, deux, trois ») ; même règle côté serveur (unCardinal_ de Code.gs)
-  const Q_CARDINAL = /en lettres|en chiffres|(^|[^\d,.])1(?![\d,.])|combien/i;
-  const SUITE_NB = /^(?:[,;\d]|(?:puis|et|ou|plus|moins|fois|sur|virgule|z[ée]ro|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze|treize|quatorze|quinze|seize|vingt|trente|quarante|cinquante|soixante|cent|mille|millions?)(?![\p{L}]))/iu;
-  function unCardinal(question, rep) {
-    const m = String(rep ?? '').trim().match(/^(un|une)\s+(\S.*)$/i);
-    return !!m && (Q_CARDINAL.test(texteDe(question)) || SUITE_NB.test(m[2]));
-  }
-  // articles tolérés des deux côtés (a, an, the : quiz d'anglais seulement, « a » est aussi un verbe en français) ;
-  // card : « un » / « une » sont des nombres, jamais retirés
-  function sansArticle(s, angl, card) {
+  // articles tolérés des deux côtés (a, an, the : quiz d'anglais seulement, « a » est aussi un verbe en français)
+  function sansArticle(s, angl) {
     const t = String(s ?? '').trim().replace(/[’‘ʼ]/g, "'");
     const m = t.match(/^(les|le|la|une|un|des|du|de la|the|an|a)\s+(\S.*)$/i);
-    if (m && card && /^(un|une)$/i.test(m[1])) return t;
     if (m && (angl || !/^(the|an|a)$/i.test(m[1]))) return m[2];
     const l = t.match(/^(?:de )?l'\s*(\S.*)$/i);
     return l ? l[1] : t;
@@ -193,25 +184,36 @@
       strict: typeDe(q) === 'trous' || mat === 'francais',
       angl: mat === 'anglais' || /^en/i.test(o.langue || C.langueAudio || ''),
       etr: !!C.langueEtrangere || (mat === 'autre' && LANGUE_ETR.test(C.titre || '')) || /\ben (espagnol|allemand|italien|portugais|latin|n[ée]erlandais)\b/i.test(texteDe(o.q)),
-      card: unCardinal(o.q, o.a) || (o.ans || []).some(a => unCardinal(o.q, a)),
       mauvais: (Array.isArray(o.opts) ? o.opts : []).filter(x => typeof x === 'string'), unit: q.unit
     };
   }
-  // 1 = juste ; 2 = juste à un accent ou une apostrophe près (compté faux, avec un message) ; 0 = faux
+  // 1 = juste ; 4 = juste à des accents près (compté juste, avec un message ; décision de Yan du 18 déc. 2026 : « école » = « ecole ») ;
+  // 2 = faux à un accent près sur un homophone (a / à, ou / où, la / là…) ou à une apostrophe, un espace, un trait d'union près (compté faux, avec le message) ; 0 = faux
+  const HOMO_ACC = new Set(['à', 'a', 'où', 'ou', 'là', 'la', "l'a", 'çà', 'ça', 'dû', 'du', 'sûr', 'sur', 'sûre', 'sure', 'mûr', 'mur', 'mûre', 'mure', 'crû', 'cru', 'côte', 'cote', 'côté', 'tâche', 'tache', 'jeûne', 'jeune', 'pêche', 'péché', 'pèche', 'pêcher', 'pécher', 'ès', 'es']);
+  // l'erreur d'accent touche un homophone : un mot de la liste écrit d'un côté et absent de l'autre
+  function homophoneAcc(a, v) {
+    const m = x => forme(x, STRICT).split(' '), ma = m(a), mv = m(v);
+    return ma.some(w => HOMO_ACC.has(w) && !mv.includes(w)) || mv.some(w => HOMO_ACC.has(w) && !ma.includes(w));
+  }
+  const JUSTE = c => c === 1 || c === 3 || c === 4;
   // unité attendue (q.unit) ramenée comme celle tapée par nombre() : « cm² » → « cm2 », « jours » → « j »
   const uniteCanon = u => { const f = forme(u).replace(/²/g, '2').replace(/³/g, '3'); return UNITE_CANON[f] || f; };
   function egal(a, v, R) {
     if (!forme(a)) { const b = x => String(x ?? '').replace(/[’‘ʼ]/g, "'").replace(/\s+/g, '').toLowerCase(); return b(a) && b(a) === b(v) ? 1 : 0; }
     const na = nombre(a), nv = nombre(v);
     if (na && nv) return Math.abs(na.v - nv.v) < 1e-9 && (nv.u === na.u || !nv.u || (!na.u && (!R.unit || nv.u === uniteCanon(R.unit)))) ? 1 : 0;
-    const N = R.strict ? STRICT : {}, sa = x => sansArticle(x, R.angl, R.card);
+    const N = R.strict ? STRICT : {}, sa = x => sansArticle(x, R.angl);
     const paires = [[a, v]];
     // l'article est facultatif, sauf si la réponse est un article ou si un mauvais choix ne diffère que par l'article
     if (!estArticle(a, R.angl) && !R.mauvais.some(w => forme(w, N) !== forme(a, N) && forme(sa(w), N) === forme(sa(a), N))) paires.push([sa(a), sa(v)]);
     if (paires.some(([x, y]) => forme(x, N) === forme(y, N))) return 1;
-    return R.strict && paires.some(([x, y]) => forme(x, SANS_ACC) === forme(y, SANS_ACC)) ? 2 : 0;
+    if (!R.strict) return 0;
+    const p = paires.find(([x, y]) => forme(x, SEUL_ACC) === forme(y, SEUL_ACC));       // accents seuls : juste, sauf homophone
+    if (p) return homophoneAcc(p[0], p[1]) ? 2 : 4;
+    return paires.some(([x, y]) => forme(x, SANS_ACC) === forme(y, SANS_ACC)) ? 2 : 0;  // apostrophe, espace, trait d'union : faux, avec le message
   }
-  function comparer(attendus, v, R) { let r = 0; for (const a of attendus) { const x = egal(a, v, R); if (x === 1) return 1; if (x) r = x; } return r; }
+  // meilleur verdict sur toutes les réponses acceptées : 1, puis 4 (accents), puis 2
+  function comparer(attendus, v, R) { let r = 0; for (const a of attendus) { const x = egal(a, v, R); if (x === 1) return 1; if (x === 4 || (x && r !== 4)) r = x; } return r; }
 
   const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   // texte venant du quiz : échappé (sauf quelques balises de mise en forme sans attribut) ; HTML libre si le quiz déclare html: true
@@ -309,12 +311,12 @@
     const o = q._orig || q;
     if (R.strict || R.angl || R.etr || C.langueAudio || o.langue) return false;
     if (attendus.some(romain) || romain(val)) return false;
-    const v = forme(sansArticle(val, false, R.card));
+    const v = forme(sansArticle(val, false));
     const autres = [];
     C.questions.forEach(x => { if (x && typeof x === 'object') [x.a].concat(x.opts || [], x.ans || []).forEach(y => { if (typeof y === 'string') autres.push(forme(sansArticle(y, false))); }); });
-    return attendus.some(a => { const x = forme(sansArticle(a, false, R.card)); return /^\p{L}{7,}$/u.test(x) && v[0] === x[0] && uneFaute(x, v) && !autres.includes(v); });
+    return attendus.some(a => { const x = forme(sansArticle(a, false)); return /^\p{L}{7,}$/u.test(x) && v[0] === x[0] && uneFaute(x, v) && !autres.includes(v); });
   }
-  // 1 juste, 2 juste à un accent près (compté faux), 3 juste avec une faute de frappe (compté juste), 0 faux
+  // 1 juste, 4 juste à un accent près (compté juste), 2 faux à un accent près sur un homophone, 3 juste avec une faute de frappe, 0 faux
   function bonneSaisie(q, val) {
     if (C.verifier && !q._ecrit) {
       if (C.verifier(q, val)) return 1;
@@ -323,11 +325,7 @@
       const nu = String(val).replace(/^[\s«"“]+|[\s»"”.!?…;:,]+$/gu, '');
       return nu && nu !== val && C.verifier(q, nu) ? 1 : 0;
     }
-    const R = regles(q);
-    let att = reponsesAcceptees(q);
-    // quiz déjà créés : la variante sans « un » déduite par le serveur (« chat » pour « un chat ») est retirée quand « un » est un nombre
-    if (R.card) { const o = q._orig || q, f = x => forme(x, STRICT); att = att.filter(a => !att.some(b => unCardinal(o.q, b) && f(sansArticle(b, false)) === f(a) && f(b) !== f(a))); }
-    const r = comparer(att, val, R);
+    const att = reponsesAcceptees(q), R = regles(q), r = comparer(att, val, R);
     if (r || C.html) return r;
     if ((!R.angl && !C.langueAudio && memeNombre(att, val, q)) || memeListe(att, val, q, R)) return 1;
     return coquille(att, val, q, R) ? 3 : 0;
@@ -778,7 +776,7 @@
     if (!a || /[<>]/.test(a) || a.length > 25 || a.split(/\s+/).length > 3) return false;
     // pas d'écrit si un mauvais choix serait accepté comme bonne réponse (« a » pour « à » hors français…)
     const R = regles(p), bonnes = [p.a, ...(p.alt || p.alts || [])];
-    if ((Array.isArray(o.opts) ? o.opts : p.opts || []).some(w => w !== p.a && comparer(bonnes, w, R) === 1)) return false;
+    if ((Array.isArray(o.opts) ? o.opts : p.opts || []).some(w => w !== p.a && JUSTE(comparer(bonnes, w, R)))) return false;
     return !SANS_CHOIX_IMPOSSIBLE.test(texteDe(p.q));
   }
   function enEcrit(p) {
@@ -841,7 +839,7 @@
       // Après une apostrophe collée au trou, le choix doit pouvoir compléter le même début de mot.
       // Si le quiz manque de leurres plausibles, la reprise garde le format d’origine.
       const horsContexte = indiceDeForme(parts[parts.indexOf(trous[0]) - 1]?.txt || '', bonne);
-      const l = leurres(bonne, cat, v => comparer(trous[0].rep, v, R) === 1 || horsContexte(v));
+      const l = leurres(bonne, cat, v => JUSTE(comparer(trous[0].rep, v, R)) || horsContexte(v));
       if (l.length < 2) return null;
       const phrase = parts.map(x => x.txt != null ? x.txt : '_____').join('');
       const q = Object.assign({}, p, { type: 'qcm', q: (p.q ? p.q + '<br>' : 'Complète : ') + phrase, opts: shuffle([bonne, ...l]), a: bonne, _varie: true });
@@ -850,7 +848,7 @@
     if (t === 'input') {
       const bonne = String(p.a != null ? p.a : (p.ans || [])[0] || '').trim();
       if (!bonne || p.both || p.disp || /[<>]/.test(bonne) || dessin(bonne)) return null;
-      const l = leurres(bonne, cat, v => comparer(reponsesAcceptees(p), v, R) === 1);
+      const l = leurres(bonne, cat, v => JUSTE(comparer(reponsesAcceptees(p), v, R)));
       if (l.length < 2) return null;
       const u = p.unit ? ' ' + p.unit : '';
       // la consigne suit le mode affiché : « Écris la capitale… » devient « Choisis la capitale… » devant des boutons
@@ -1150,7 +1148,7 @@
     const champ = document.activeElement;
     if (TACTILE && champ && /^(INPUT|TEXTAREA)$/.test(champ.tagName)) try { champ.blur(); } catch (e) {}
     selected = donne === undefined ? '' : donne;
-    answers[cur] = { given: donne, ok: !!ok, texte, i: indicesVus.has(cur), note: ok && note !== 'coquille' ? '' : note || '' };
+    answers[cur] = { given: donne, ok: !!ok, texte, i: indicesVus.has(cur), note: ok && note !== 'coquille' && note !== 'accents' ? '' : note || '' };
     tQuestion = Date.now();                         // un second toucher rapide ne saute pas la correction
     renderQuestion();
     // la correction et le bouton « suivant » sous le pouce : on les fait apparaître s'ils sont sous l'écran
@@ -1193,7 +1191,7 @@
     const val = inp.value.trim();
     if (!val) { inp.focus(); return; }
     const r = bonneSaisie(q, val);
-    enregistrer(val, r === 1 || r === 3, undefined, r === 2 ? 'accents' : r === 3 ? 'coquille' : '');
+    enregistrer(val, JUSTE(r), undefined, r === 2 || r === 4 ? 'accents' : r === 3 ? 'coquille' : '');
   }
   function montrerIndice() { indicesVus.add(cur); const h = document.getElementById('hint-text'), b = document.getElementById('hint-btn'); if (h) h.style.display = ''; if (b) b.remove(); }
   // réponse à écrire trop difficile : on revient aux propositions, sans pénalité
@@ -1382,7 +1380,7 @@
     if (niv !== 'facile' && (BANQUE_THEMES.indexOf(theme) < 0 || (niv === 'costaud' && theme === 'explorateurs'))) return null;
     if (q._banque === undefined) {
       const parts = trousDe(q), reps = parts.filter(p => p.rep), R = regles(q), bonnes = reps.map(p => p.rep[0]);
-      const accepte = v => reps.some(p => comparer(p.rep, v, R) === 1);
+      const accepte = v => reps.some(p => JUSTE(comparer(p.rep, v, R)));
       const faux = [];
       // chaque étiquette fausse doit pouvoir aller dans le trou pour lequel elle a été choisie (article, nombre de mots)
       reps.forEach((t, i) => { const r = bonnes[i], hors = indiceDeForme(parts[parts.indexOf(t) - 1]?.txt || '', r); leurres(r, q.cat, v => accepte(v) || hors(v)).forEach(v => { if (faux.length < 3 && !faux.some(x => forme(x) === forme(v)) && !bonnes.some(x => forme(x) === forme(v))) faux.push(v); }); });
@@ -1623,7 +1621,7 @@
 
   // schéma muet : numéro de chaque zone légendée (ordre des zones du schéma), état de la partie, réponse juste
   const muetNumeros = q => { const ids = zonesDe(q).filter(z => q.legendes.some(l => l[0] === z)), r = {}; ids.forEach((z, i) => { r[z] = i + 1; }); return r; };
-  const muetJuste = (nom, rep) => { if (nom == null || !String(rep || '').trim()) return false; const r = bonneSaisie({ type: 'input', a: nom, cat: 'Schéma' }, String(rep)); return r === 1 || r === 3; };
+  const muetJuste = (nom, rep) => { if (nom == null || !String(rep || '').trim()) return false; const r = bonneSaisie({ type: 'input', a: nom, cat: 'Schéma' }, String(rep)); return JUSTE(r); };
   function etatMuet(q) {
     return etat(q, () => {
       const niv = niveauPartie(), L = q.legendes;
@@ -1831,7 +1829,7 @@
           if (p.txt != null) return esc(p.txt);
           const i = k++;
           if (!c.repondu) return `<input class="ex-trou" data-i="${i}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="${i + 1 < nb ? 'next' : 'done'}" aria-label="Trou ${i + 1}" style="width:${larg}ch">`;
-          const donne = (Array.isArray(c.donne) ? c.donne : [])[i] || '', bon = comparer(p.rep, donne, regles(q)) === 1;
+          const donne = (Array.isArray(c.donne) ? c.donne : [])[i] || '', bon = JUSTE(comparer(p.rep, donne, regles(q)));
           return `<span class="ex-mot ${bon ? 'ok' : 'ko'}">${esc(donne || '…')}${SR(bon ? 'ok' : 'ko')}</span>`;
         }).join('');
         return `<div class="ex-texte">${html}</div>${c.repondu ? '' : barreSymboles(parts.filter(p => p.rep).map(p => p.rep.join(' '))) + `<button class="validate-btn ex-valider" onclick="${ex('trous')}">Valider ✓</button>`}`;
@@ -2006,7 +2004,7 @@
         if (vide) { vide.focus(); return; }
         const reps = trousDe(q).filter(p => p.rep), R = regles(q);
         const res = vals.map((v, i) => reps[i] ? comparer(reps[i].rep, v, R) : 0);
-        return enregistrer(vals, res.every(x => x === 1), vals.map(esc).join(' / '), res.every(x => x) && res.includes(2) ? 'accents' : '');
+        return enregistrer(vals, res.every(JUSTE), vals.map(esc).join(' / '), res.every(x => x) && (res.includes(2) || res.includes(4)) ? 'accents' : '');
       }
       case 'banque-mettre': { const b = banque(q); if (!b) return; const k = b.mis.indexOf(null); if (k < 0) return clignoter('.ex-texte'); b.mis[k] = n; break; }
       case 'banque-retirer': { const b = banque(q); if (!b || b.mis[n] == null) return; b.mis[n] = null; break; }
@@ -2260,11 +2258,11 @@
     let expBlock = '';
     if (answered) {
       const att = String(attendu(q)).replace(/\s+$/, ''), fin = /[.!?…»]$/.test(att.replace(/<[^>]*>/g, '')) ? '' : '.';
-      const accents = !ok && answers[cur] && answers[cur].note === 'accents';
+      const accents = answers[cur] && answers[cur].note === 'accents';
       const frappe = ok && answers[cur] && answers[cur].note === 'coquille';
       // phrase à trous : la phrase reste en style normal, seuls les mots attendus sont surlignés, soulignés et en gras
       const fort = /class="mot-attendu"/.test(att) ? `<span class="phrase-attendue">${att}${fin}</span>` : `<strong>${att}</strong>${fin}`;
-      const intro = frappe ? `${ton().ok} Petite faute de frappe : ça s'écrit ${fort}` : ok ? ton().ok : accents ? `⚠️ Attention à l'orthographe (accents, apostrophes, traits d'union) : la bonne réponse s'écrit ${fort}` : `${ton().ko} ${fort}`;
+      const intro = frappe ? `${ton().ok} Petite faute de frappe : ça s'écrit ${fort}` : ok && accents ? `${ton().ok} Attention aux accents : ça s'écrit ${fort}` : ok ? ton().ok : accents ? `⚠️ Attention à l'orthographe (accents, apostrophes, traits d'union) : la bonne réponse s'écrit ${fort}` : `${ton().ko} ${fort}`;
       // mauvais choix qui a sa propre explication (« faux~pourquoi ») : elle passe avant l'explication générale
       const pq = !ok && q.pq && typeof selected === 'string' && Object.prototype.hasOwnProperty.call(q.pq, selected) ? H(q.pq[selected]) : '';
       const exp = [pq, H(q.exp || q.e || '')].filter(Boolean).join('<br>');

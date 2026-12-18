@@ -1993,13 +1993,6 @@ function uniteNombreImport_(na, nt, explicite) {
   return {unit:u || na.u || '',tol:nt.v};
 }
 /*T07-FIN*/
-/* « un » / « une » nombre et non article : question qui demande un nombre ou suite de nombres.
-   Même règle que unCardinal() de moteur-quiz.js (correction des quiz déjà créés). */
-function unCardinal_(question, rep) {
-  const m = String(rep == null ? '' : rep).trim().match(/^(un|une)\s+(\S.*)$/i);
-  return !!m && (/en lettres|en chiffres|(^|[^\d,.])1(?![\d,.])|combien/i.test(String(question || '').replace(/<[^>]*>/g, ''))
-    || /^(?:[,;\d]|(?:puis|et|ou|plus|moins|fois|sur|virgule|z[ée]ro|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze|treize|quatorze|quinze|seize|vingt|trente|quarante|cinquante|soixante|cent|mille|millions?)(?![\p{L}]))/iu.test(m[2]));
-}
 /* langue étrangère autre que l'anglais (le site ramène espagnol, allemand… à « autre ») : gardée dans la configuration
    du quiz pour que le moteur n'y tolère aucune faute de frappe, et réécrite dans la ligne T par lignesDeQuiz_ */
 function langueEtrangere_(declaree) {
@@ -2088,8 +2081,7 @@ function normaliserQuestion_(q, i, avert, d, souple) {   // souple : question ra
     const liste = [].concat(q.ans || [], q.a != null ? [q.a] : [], q.reponse != null ? [q.reponse] : [], q.alt || [])
       .map(x => txt(x, 80)).filter(Boolean);
     // « la photosynthèse » accepte aussi « photosynthèse » : l'IA n'a pas à écrire cette variante
-    // sauf si « un » / « une » y est un nombre (« Écris en lettres « 1 chat » » : un chat ; « un puis deux puis trois »)
-    liste.slice().forEach(x => { const s = x.replace(/^(le|la|les|un|une|des|du)\s+|^l['’]\s*/i, ''); if (s && s !== x && !unCardinal_(base.q, x)) liste.push(s); });
+    liste.slice().forEach(x => { const s = x.replace(/^(le|la|les|un|une|des|du)\s+|^l['’]\s*/i, ''); if (s && s !== x) liste.push(s); });
     if (!liste.length) { avert.push('Question ' + (i + 1) + ' ignorée (pas de réponse).'); return null; }
     const qq = Object.assign(base, { type: 'input', ans: Array.from(new Set(liste)) });
     // un indice qui contient la réponse (« Ce liquide porte le nom de chaux ») est retiré

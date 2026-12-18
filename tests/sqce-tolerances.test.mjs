@@ -1,6 +1,7 @@
 // Tolérances de correction (contre-expertise SQCE-002, décision 3 de Yan, 18 déc. 2026) :
-// numéros romains jamais pris pour une faute de frappe, « un » nombre jamais retiré comme un article,
-// aucune faute de frappe tolérée en espagnol, allemand, italien… Vrai serveur (build/Code.gs) + vraie correction du moteur.
+// numéros romains jamais pris pour une faute de frappe, aucune faute de frappe tolérée en espagnol, allemand, italien… ;
+// règle de Yan du 18 déc. 2026 : « chat » = « un chat », « pomme » = « la pomme », « ecole » = « école » (accents oubliés comptés justes).
+// Vrai serveur (build/Code.gs) + vraie correction du moteur.
 // Lancer après node construire.mjs (tests/test.mjs le fait).
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -25,21 +26,25 @@ test('numéros romains : une lettre de plus ou de moins change le nombre', () =>
   assert.equal(code('sciences', 'Quelle structure porte l’information génétique ?', 'chromosome', 'chromosone'), 3);
 });
 
-test('« un » nombre : jamais retiré comme un article', () => {
-  const L = 'Écris en lettres « 1 chat ».';
-  assert.equal(code('francais', L, 'un chat', 'chat'), 0);
-  assert.equal(code('francais', L, 'un chat', 'un chat'), 1);
-  // le serveur ne déduit plus la variante, sauf quand « un » est un article
-  assert.deepEqual(seule('francais', L, 'un chat').q.ans, ['un chat']);
-  assert.deepEqual(seule('maths', 'Range dans l’ordre croissant : deux, un, trois.', 'un puis deux puis trois').q.ans, ['un puis deux puis trois']);
-  assert.deepEqual(seule('sciences', 'Quel animal miaule ?', 'un chat').q.ans, ['un chat', 'chat']);
-  assert.equal(code('sciences', 'Quel animal miaule ?', 'un chat', 'chat'), 1);
-  assert.equal(ctx.unCardinal_('Combien de points communs ?', 'un seul'), true);
-  assert.equal(ctx.unCardinal_('Quel animal miaule ?', 'un chat'), false);
-  // quiz déjà créé (variante « chat » enregistrée avant ce changement) : retirée à la correction
-  const cfg = quiz('T|Essai||francais|🐱\n## Test\nS|Écris en lettres « 1 chat ».|un chat;chat|x\nV|Le ciel est bleu.|V|x\nV|L’eau mouille.|V|x\nV|Le feu brûle.|V|x');
-  const q = Object.assign({}, cfg.questions[0], { ans: ['un chat', 'chat'] });
-  assert.equal(correcteur(cfg)(q, 'chat'), 0);
+test('« un chat » et « chat », « la pomme » et « pomme » : toujours acceptés', () => {
+  assert.equal(code('francais', 'Écris en lettres « 1 chat ».', 'un chat', 'chat'), 1);
+  assert.equal(code('sciences', 'Quel fruit tombe du pommier ?', 'la pomme', 'pomme'), 1);
+  assert.equal(code('sciences', 'Quel fruit tombe du pommier ?', 'pomme', 'la pomme'), 1);
+});
+
+test('accents oubliés : comptés justes (avec le message), sauf sur un homophone', () => {
+  assert.equal(code('francais', 'Où vont les écoliers ?', 'école', 'ecole'), 4);
+  assert.equal(code('francais', 'Où vont les écoliers ?', 'école', 'école'), 1);
+  assert.equal(code('francais', 'Recopie « la forêt ».', 'la forêt', 'la foret'), 4);
+  assert.equal(code('sciences', 'Où vont les écoliers ?', 'école', 'ecole'), 1);     // hors français : déjà toléré
+  // texte à trous (accents exigés jusqu'ici)
+  const s = seule('francais', 'x', 'y'), q = { type: 'trous', texte: 'Il va à l’[école].' };
+  assert.equal(s.juger.trou(q, ['école'], 'ecole'), 4);
+  // homophones : a / à, ou / où, la / là, sur / sûr restent faux (code 2, « Attention aux accents »)
+  for (const [a, v] of [['à', 'a'], ['a', 'à'], ['où', 'ou'], ['là', 'la'], ['sûr', 'sur'], ['il a mangé', 'il à mangé']]) assert.equal(code('francais', 'Complète.', a, v), 2, a + ' / ' + v);
+  // apostrophe, espace, trait d'union : toujours faux, avec le message
+  assert.equal(code('francais', 'Conjugue « avoir ».', 'j’ai', 'jai'), 2);
+  assert.equal(code('francais', 'Conjugue « manger ».', 'je mangeais', 'jemangeais'), 2);
 });
 
 test('espagnol, allemand… : aucune faute de frappe tolérée', () => {
