@@ -288,8 +288,29 @@
     dem.classList.add('fini');
     try { f.contentWindow.focus(); } catch (e) {}
   }
+  // Fenêtre ouverte dans la page (<dialog> modal, signalée par le pont) : le retour arrière la ferme et laisse l'écran tel quel ;
+  // fermée par sa croix ou un bouton, son entrée d'historique est retirée (le retour suivant revient bien à l'écran précédent)
+  var fenetres = [], retourIgnore = 0, aPousser = [];
+  function fenetreOuverte(d) {
+    if (retourIgnore) { aPousser.push(d); return; }   // une fenêtre vient de se fermer (ex. aperçu → éditeur) : son retour d'abord
+    if (!d.open) return;
+    try { history.pushState({ sqFenetre: 1 }, '', location.href); } catch (e) { return; }
+    fenetres.push(d);
+    d.addEventListener('close', function () {
+      var i = fenetres.indexOf(d); if (i < 0) return;
+      fenetres.splice(i, 1);
+      if (history.state && history.state.sqFenetre) { retourIgnore++; history.back(); }
+    }, { once: true });
+  }
+  window.addEventListener('popstate', function () {
+    if (retourIgnore) { if (!--retourIgnore) aPousser.splice(0).forEach(fenetreOuverte); return; }
+    var d = fenetres.pop();
+    if (d && d.isConnected && d.open) { d.close(); return; }
+    if (history.state && history.state.sqFenetre) history.back();   // fenêtre partie avec sa page : entrée sautée
+  });
   function afficher(page, choix) {
     pageCourante = page;
+    fenetres = [];
     barre.classList.add('actif');
     var demande = { action: 'page', page: page, libs: Object.keys(COMMUN) };
     if (choix) demande.e = choix.id;
@@ -341,6 +362,7 @@
     if (ev.persisted && cle && lireCle() !== cle) { masquerSession(); location.replace('/connexion/'); }
   });
   window.SQ = {
+    fenetre: function (d) { if (d && d.showModal) fenetreOuverte(d); },
     choisirDestinataire: function (id, brouillon, echec) {
       if (pageCourante === 'ajouter') afficher('ajouter', { id: id, brouillon: brouillon, echec: echec });
     },

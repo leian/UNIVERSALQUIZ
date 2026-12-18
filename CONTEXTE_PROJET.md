@@ -4,6 +4,9 @@
 
 Complète `CLAUDE.md` (architecture et conventions détaillées). Ici : l'état, les décisions, ce qui reste à faire. Mettre à jour de façon ciblée, pas d'historique exhaustif.
 
+## Tolérances de correction · 18 déc. 2026 (PR #174 fusionnée, change des scores)
+- Règle de Yan : « chat » = « un chat », « pomme » = « la pomme », « ecole » = « école » ; Louis XIV ≠ Louis XVI. Moteur : accents oubliés en français et dans les trous comptés justes (code 4, « Attention aux accents »), sauf homophones (`HOMO_ACC` : a/à, ou/où, la/là…, code 2 faux) ; apostrophe/espace/trait d'union toujours faux (code 2) ; plus de faute de frappe avec un numéro romain (`romain()`) ni en langue étrangère (`regles().etr` : `C.langueEtrangere` via `langueEtrangere_`, sinon titre d'un quiz `autre` ou « en espagnol »). Mesures : `echanges/sqce/tolerances-moteur/RAPPORT.md` ; tests `tests/sqce-tolerances.test.mjs` ; aide : PR leian/soccaquiz.fr#10 associée (état à vérifier séparément). La fusion #174 est effectuée ; tout nouveau changement de score exige un nouvel accord explicite de Yan.
+
 ## Filtre parental · 17 déc. 2026
 - Demande de Yan : `filtreParental_` (bloc `FILTRE-DEBUT/FIN` de `src/Code.gs`, sans IA) dans `construireQuiz_` (création, bibliothèque, correction). Insultes, mots sexuels crus, injures racistes → quiz refusé ; drogue, violence, sexualité, gros mots, propos haineux, adresses web → quiz créé + encadré « ⚠️ À relire » (`filtreParental()` de `page-ajouter.html`). Anatomie jamais signalée ; svg/fig ignorés. Tests : `tests/filtre-parental.test.mjs` + bout en bout dans `tests/test.mjs`. Faux positif signalé : retirer le mot de la liste et ajouter le cas au test.
 - Suite : quiz enregistrés (`fp` gardé dans les métadonnées par `lireMeta_`, META_V 6 ; `apiFiltreQuiz` → onglet Quiz du tableau de bord, bandeau + détail sous le titre) ; console (bloc recopié à l'identique dans `console/Code.gs`, testé ; constats sur chaque proposition, `apiPublier` refuse un mot inapproprié). **Console à recoller** après fusion.
@@ -19,6 +22,8 @@ Complète `CLAUDE.md` (architecture et conventions détaillées). Ici : l'état,
 - Sélection (`questionsDuCatalogue` de `src/page-ajouter.html`) : score = 10 par zone citée + 15 titre / 5 mot-clé + classe (6 même, 3 voisine) ; la classe n'écarte plus rien ; égalité départagée ; classes équivalentes (`classeCanonique`) ; mots souples (`memeTerme`) ; jusqu'à 3 schémas (un par tranche de 10 questions), plus le schéma dont le titre est celui de la leçon.
 - Moteur : `tirer()` garde la part illustrée du quiz dans chaque partie, `espacerSchemas()` sépare deux questions d'un même schéma.
 - Journal des ratés : `journalRates()` envoie `{type:'illus'}` (notions sans schéma, classe, matière, titre) à la console → feuille « Illustrations », bloc « Notions sans schéma » de l'onglet Statistiques. **Console à recoller** (nouvelle version des deux déploiements) pour recevoir le journal.
+
+- **Images d'illustration (16 déc. 2026, accord de Yan)** : entrées `type: "illustration"` d'`index.json` (sans zones, `mots` déclencheurs ≥ 2, ajoutées par `integrer-visuel.py`, absentes de `schemas.txt`). `poserImages()` de `page-ajouter.html` ajoute `img=illus:<id>` aux Q/V/S/N dont la question nomme un déclencheur absent des réponses (même matière, 3 par image ou 1 pour 10 q.), après les schémas, jusqu'à la part visée. `Dessins` (`illus:<id>` → `docs/illustrations/<id>.webp`, caché si absente), `DESSIN_` du serveur, `espacerSchemas`. Premier lot : contes et récits (lot 017, branche `lot/schemas-017`).
 
 ## UX-TON-001 · décision éditoriale du 15 déc. 2026
 
@@ -82,7 +87,8 @@ Branche `codex/parcours-soccaquiz` intégrée à main par la PR #151. [Audit, co
 - **Échanges ChatGPT ↔ Claude** (6 déc. 2026, idée de Yan) : lots déposés décompressés dans `echanges/sqlq/<lot>/` ou `echanges/sqke/<lot>/` sur une branche + PR, validée par Yan ; retours et demandes de Claude toujours dans `connaissances/sqlq/` et `connaissances/passation/`. Mode d'emploi : `echanges/README.md`.
 
 ### Autres moteurs et interconnexion (13 déc. 2026, PR fusionnées)
-- **SQCE-001** (#124) : décision booléenne conservée, six motifs numériques ; la correction textuelle reste à traiter. [SQCE-002 v0.2](echanges/sqce/SQCE-002-v0.2/SUIVI.md) (#170) étudie 300 saisies synthétiques hors notation. Contre-expertise Claude et validation Yannick en attente.
+- **SQCE-001** (#124) : décision booléenne conservée, six motifs numériques ; la correction textuelle reste à traiter.
+- **SQCE-002 v0.2** (#170) : [étude documentaire hors notation](echanges/sqce/SQCE-002-v0.2/SUIVI.md) (300 cas), archivage autorisé par Yan le 18 déc. 2026 ; observateur non intégré et non activé. Contre-expertise Claude : 289/300 accords, CI verte sur la tête historique, seulement 1/10 acceptations erronées signalées sur 57 cas inédits (ancien moteur). #147 fermée sans fusion. #173 fusionnée : une variante retirée par le parent ne revient plus à l'édition ; correction inchangée. #174 fusionnée : tolérances de correction modifiées sur main ; la suite SQCE-003 doit comparer les références historiques et actuelles. POLITIQUE.md reste une proposition, sans approbation applicative.
 - **SQPE-001** (#125) : deux erreurs successives du même type sur une notion ; une réussite remet la série à zéro.
 - **SQKE-016** (#127) : 12 produits décimaux de 6e, lot candidat dans `echanges/sqke/maths-c3-016-1.0/`, conforme, non publié (référentiel toujours à 363 faits ; 375 après publication, avec empreintes SQGE et attentes SQLQ à recalculer).
 - **Interconnexion 001** (#132) : exercice facultatif et sans note proposé après les séries numériques de Maths sans IA. Hors périmètre : anciens quiz, QCM, duels, révisions.

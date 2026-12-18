@@ -333,6 +333,15 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', porteParent); else porteParent();
   // appli servie hors de Google : la page annonce à l'appli qu'elle est en place (l'appli retire la précédente)
+  // appli : chaque fenêtre (<dialog> modal) est signalée à l'appli, pour que le retour arrière la ferme au lieu de changer d'écran
+  if (CFG.direct && window.HTMLDialogElement && HTMLDialogElement.prototype.showModal) {
+    var showModal0 = HTMLDialogElement.prototype.showModal;
+    HTMLDialogElement.prototype.showModal = function () {
+      var r = showModal0.apply(this, arguments);
+      try { if (window.parent && window.parent !== window && window.parent.SQ && window.parent.SQ.fenetre) window.parent.SQ.fenetre(this); } catch (e) {}
+      return r;
+    };
+  }
   if (CFG.direct) {
     var annoncer = function () { try { if (window.parent && window.parent.SQ) window.parent.SQ.pret(window); } catch (e) {} };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', annoncer); else setTimeout(annoncer, 0);

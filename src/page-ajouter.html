@@ -789,7 +789,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
       if (!format || !/^[QVSGOACXNPKLZEDR]$/.test(format)) continue;
       const n = format === 'D' ? 2 : format === 'R' ? Math.max(1, Math.min(20, +(l.split('|')[3] || 1) || 1)) : 1;
       total += n;
-      if (/^[ZE]$/.test(format) || /\|\s*fig=/.test(l) || /\|\s*img=(?:labo|danger|protection|etat|heure|nombre):/.test(l)) illustrees += n;
+      if (/^[ZE]$/.test(format) || /\|\s*fig=/.test(l) || /\|\s*img=(?:labo|danger|protection|etat|heure|nombre|illus):/.test(l)) illustrees += n;
     }
     return { total, illustrees };
   }
@@ -814,7 +814,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     ]).map(canonique);
     const candidats = [];
     catalogue.items.forEach((item, ordre) => {
-      if (deja.has(item.id)) return;
+      if (deja.has(item.id) || item.type === 'illustration') return;
       const memeMatiere = matieres.includes(normaliser(item.matiere));
       const titreExact = contient(canonique(item.titre));
       const alias = ALIAS_ILLUSTRATIONS[item.id];
@@ -873,6 +873,39 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     }
     if (diagnostic) diagnostic.zonesPrises = pris.flatMap(p => p.zones.map(([, libelle]) => canonique(libelle)));
     return contenu;
+  }
+  // Images d'illustration (catalogue, type « illustration » : personnages, lieux, objets, sans zone) posées par le site au-dessus
+  // des questions qui en parlent (img=illus:<id>), jusqu'à la part visée. Jamais si le mot est dans la bonne réponse ou un choix
+  // (l'image donnerait la réponse), jamais sur une question qui a déjà une image, un son ou un schéma.
+  function poserImages(lignes, catalogue, { matieres, normaliser, voulu, total }) {
+    const parImage = Math.max(3, Math.ceil((total || 0) / 10));   // 3 questions par image, une de plus par tranche de 10 au-delà de 30
+    if (voulu <= 0) return [];
+    const canon = v => ' ' + normaliser(String(v || '')).replace(/\b(?:le|la|les|l|un|une|des|du|de|d)\b/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
+    const varier = m => [m, m.replace(/(\w{3,})s\b/g, '$1'), m.replace(/(\w{3,})\b/g, '$1s')];
+    const images = catalogue.items.filter(item => item.type === 'illustration' && item.image &&
+      (item.matiere === 'tous' || matieres.includes(normaliser(item.matiere || '')) || (item.matieres || []).some(m => matieres.includes(normaliser(m)))))
+      .map(item => ({ item, mots: [item.titre, ...(item.mots || [])].map(m => canon(m).trim()).filter(m => m.length >= 3).flatMap(varier), n: 0 }));
+    if (!images.length) return [];
+    const posees = [];
+    lignes.forEach((ligne, i) => {
+      if (posees.length >= voulu) return;
+      const champs = ligne.split('|'), format = champs[0].trim();
+      if (!/^[QVSN]$/.test(format) || champs.some(c => /^\s*(?:img|fig|sch|dire|notes|svg)=/.test(c))) return;
+      const question = canon(champs[1]);
+      const reponses = format === 'V' ? '' : canon(champs.slice(2).filter(c => !/^\s*\w+=/.test(c)).join(' | '));
+      let choix = null, long = 0;
+      for (const img of images) {
+        if (img.n >= parImage) continue;
+        for (const mot of img.mots) {
+          if (mot.length > long && question.includes(' ' + mot + ' ') && !reponses.includes(' ' + mot + ' ')) { choix = img; long = mot.length; }
+        }
+      }
+      if (!choix) return;
+      choix.n++;
+      lignes[i] = ligne.replace(/\s+$/, '') + '|img=illus:' + choix.item.id;
+      posees.push(choix.item.id);
+    });
+    return posees;
   }
   function ajouterQuestionsIllustrees(texte, catalogue, classe, diagnostic) {
     const lignes = String(texte || '').split(/\r?\n/);
@@ -956,11 +989,16 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     groupes.push(...questionsDuCatalogue(catalogue, {
       lignes, groupes, titre: lignes[titre].split('|')[1] || '', termes: termes.concat(notionsBrutes), niveau, matieres, normaliser, diagnostic, place
     }));
+    // puis des images d'illustration sur les questions de l'IA, jusqu'à la part visée
+    const ajouteesSchemas = groupes.filter(ligne => /^[ZE]\|/.test(ligne)).length;
+    const images = poserImages(lignes, catalogue, { matieres, normaliser, total: compte.total,
+      voulu: Math.ceil(cible * (compte.total + ajouteesSchemas) - (compte.illustrees + ajouteesSchemas) - 1e-9) });
     if (diagnostic) {
       diagnostic.planches = groupes.filter(ligne => ligne.startsWith('F|')).map(ligne => ligne.split('bibli:')[1]);
-      const ajoutees = groupes.filter(ligne => /^[ZE]\|/.test(ligne)).length;
+      diagnostic.images = images;
+      const ajoutees = groupes.filter(ligne => /^[ZE]\|/.test(ligne)).length + images.length;
       diagnostic.cible = Math.round(cible * 100);
-      diagnostic.part = compte.total ? Math.round((compte.illustrees + ajoutees) / (compte.total + ajoutees) * 100) : 0;
+      diagnostic.part = compte.total ? Math.round((compte.illustrees + ajoutees) / (compte.total + ajoutees - images.length) * 100) : 0;
       // journal des ratés : notions de la leçon qu'aucun schéma choisi n'illustre (pour les prochains lots de dessins)
       const prises = zonesEtudiees.concat(diagnostic.zonesPrises || []);
       const illustree = n => n.split(/[(),:]|\s+et\s+/i).map(x => normaliser(x).replace(/^(?:le |la |les |l |un |une |des )/, ''))
@@ -968,7 +1006,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
       diagnostic.sansSchema = diagnostic.part >= diagnostic.cible ? [] : [...new Set(notionsBrutes.map(n => n.replace(/[|\r\n]+/g, ' ').trim()).filter(n => n.length >= 3 && n.length <= 60))]
         .filter(n => !illustree(n)).slice(0, 15);
     }
-    if (!groupes.length) return texte;
+    if (!groupes.length) return images.length ? lignes.join('\n') : texte;
     // Adapter uniquement les consignes créées ici, jamais le texte importé ni les réponses.
     const consignesAdultes = { Touche: 'Touchez', Place: 'Placez', Complète: 'Complétez', Repère: 'Repérez' };
     const groupesDestinataire = niveau === 'adulte' ? groupes.map(ligne => {
