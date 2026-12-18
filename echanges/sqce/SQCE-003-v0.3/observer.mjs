@@ -6,7 +6,7 @@ const paires = [
   ['poisson','poison'], ['electron','election'], ['collision','collusion'],
   ['irrigation','irritation'], ['proton','photon'], ['mer','mere']
 ];
-const articles = /^(?:complète avec le bon article|recopie le groupe nominal)|\bavec le bon article\b/u;
+const articles = /^recopie le groupe nominal\b|\bavec (?:le bon article|l'article)\b/u;
 const orthographe = /^(?:recopie sans faute|(?:quelle est |donne )l'orthographe)/u;
 const genre = /^(?:écris|mets|donne) au (?:féminin|masculin)\b/u;
 const nombre = /^(?:écris|mets|donne) au (?:pluriel|singulier)\b/u;
@@ -21,7 +21,15 @@ function rangs(s) {
       ? [n] : [];
   });
 }
-const casse = /symbole chimique|symbole (?:de l'|d')?unité|sigle.*majuscules|respecte la casse/;
+// Le symbole doit être la réponse demandée, même pour un nom bref comme « or ».
+function casseEvaluee(q,ref) {
+  const cible = /^(?:quel(?:le)? (?:est )?(?:(?:le |l'))?|(?:donne|écris|indique|trouve|note|recopie) (?:le |l'|un |une ))(symbole|sigle|unité)(?!\p{L})/u.exec(q);
+  if (!cible || /en toutes lettres|en lettres|en entier/.test(q)) return false;
+  if (cible[1] === 'sigle') return /^[A-Z]{1,3}$/.test(ref);
+  if (/symbole chimique/.test(q)) return /^[A-Z][a-z]{0,2}$/.test(ref);
+  return /^[a-zA-ZµμΩ]{1,3}$/.test(ref) ||
+    /^(?:°[CF]|[kcm]?m[²³]|km\/h|m\/s²?|[kMGT]?Wh)$/.test(ref);
+}
 const langue = /\ben (?:espagnol|allemand|italien|portugais|latin|néerlandais|anglais|russe|arabe|japonais|chinois)\b/;
 
 // explicites provient de la source initiale. En son absence, ans peut être enrichi.
@@ -36,11 +44,11 @@ export function observer({q, ans, explicites, val, code, type} = {}) {
   if (refs.length !== 1 || /facultati|également admis|au choix|sans tenir compte|indifférente|casse libre|majuscule non exigée|peu importe la casse|article optionnel/.test(consigne))
     return 'abstention';
   const ref = refs[0], a = ref.toLowerCase(), v = saisie.toLowerCase();
-  if (a === v) return casse.test(consigne) ? 'casse' : 'abstention';
+  if (a === v) return casseEvaluee(consigne,ref) ? 'casse' : 'abstention';
   if (code === 4 || cle(a) === cle(v)) return 'abstention';
   const r = rangs(ref), t = rangs(saisie);
   if (r.length === 1 && t.length === 1 && r[0] !== t[0] &&
-      (r[0].length > 1 || t[0].length > 1 || /roi|siècle|romain|pape/.test(consigne)))
+      (r[0].length > 1 || t[0].length > 1 || /(?<!\p{L})\b(?:roi|siècle|romain|pape)\b(?!\p{L})/u.test(consigne)))
     return 'romain';
   if (code === 3 && langue.test(consigne)) return 'langue';
   const x = nu(a), y = nu(v);
@@ -55,10 +63,7 @@ export function observer({q, ans, explicites, val, code, type} = {}) {
     return 'troncature';
   if (!x || !y || !/^[\p{L} '-]+$/u.test(x+y)) return 'abstention';
   const indices = [articles, genre, nombre, orthographe].map(r => r.test(consigne));
-  const flexionGroupe = (indices[1] || indices[2]) &&
-    /« (?:les?|la|des|une?) |groupe nominal/.test(consigne);
-  if (x !== a && x === y && (indices[0] || flexionGroupe || /avec l'article/.test(consigne)))
-    return 'article';
+  if (x !== a && x === y && indices[0]) return 'article';
   if (indices.filter(Boolean).length > 1) return 'abstention';
   if (indices[1] && (x === y+'e' || y === x+'e')) return 'genre';
   if (indices[2] && (x === y+'s' || y === x+'s' || x === y+'x' || y === x+'x'))
