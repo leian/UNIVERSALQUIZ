@@ -1,0 +1,9 @@
+# Proposition à arbitrer pour les nouveaux quiz
+
+1. À la création, faire préciser l’objectif de la question S. Distinguer notion, graphie, déterminant, genre, nombre et séquence. Sans objectif fiable, garder le comportement historique et demander une relecture si les formes se contredisent.
+2. Conserver séparément les formes validées par l’auteur et les suggestions automatiques. Pour chaque suggestion, rattacher la référence, la transformation et sa version. Préserver ces informations à l’édition et dans un futur format d’échange versionné. À la lecture d’un export plat, marquer la provenance inconnue. Une déduction ne devient explicite qu’après confirmation de l’auteur.
+3. En mode notion, proposer les variantes contextuelles à l’auteur. Vérifier en particulier que « un » n’est pas un cardinal. Garder les signes, la négation, les identifiants et les constituants indispensables. Éviter la simple inclusion de mots. Préférer un QCM si plusieurs interprétations persistent.
+4. Si une marque est évaluée, proposer de désactiver uniquement la tolérance qui la supprime. Signaler à la création les variantes explicites incompatibles et conserver leur autorisation jusqu’à arbitrage. Une paire lexicale connue justifie une relecture. Un mot inconnu ne justifie jamais un refus.
+5. Conserver le contrat numérique N, les barèmes, l’historique et tous les anciens quiz. Aucune migration, aucune collecte de texte libre. Pour une future évaluation, compter localement les motifs agrégés sur exemples de test.
+
+Avant toute expérimentation intégrée, faire relire l’oracle et les contre-exemples par Claude, tester un ensemble inédit avec des distracteurs et des langues supplémentaires, puis soumettre à Yannick les choix de tolérance et de compatibilité. Toute modification du format ou de la notation relève d’un lot ultérieur autorisé.
