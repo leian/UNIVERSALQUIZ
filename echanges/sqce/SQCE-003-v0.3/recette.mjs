@@ -42,19 +42,28 @@ for (const l of lire(h+lot+'corpus.txt').split(/\r?\n/)) {
   const [q,a,...cas]=l.split('|');
   ajouter('Oracle',mat,[[q,a]],[[0,a.split(';')[0],'+'],...cas.map(x=>[0,x.slice(x.indexOf(':')+1),x[0]])]);
 }
-const communs = new Map();
-for (const l of lire(ici+'/corpus-inedit-003.txt').trim().split('\n').slice(2)) {
-  const [g,m,q,a,v,s,motif,raison] = l.split('|');
-  assert.ok(motif && raison && ['+','-','?'].includes(s));
-  if (g==='.') ajouter('Nouveau',m,[[q,a]],[[0,v,s]]);
-  else {
-    if (!communs.has(g)) {
-      ajouter('Nouveau',m,[],[],true);
-      communs.set(g,groupes.at(-1));
+const arbitrages=new Map();
+for (const ligne of lire(ici+'/arbitrage-003.tsv').trim().split('\n').slice(1)) {
+  const [id,a,v,s,decision]=ligne.split('\t');
+  assert.equal(decision,'?');
+  arbitrages.set(Number(id),{a,v,s,decision});
+}
+assert.deepEqual([...arbitrages.keys()],[93,96,99,102,105]);
+for (const [suffixe,nom] of [['003','Nouveau'],['003b','003b']]) {
+  const communs = new Map();
+  for (const l of lire(ici+'/corpus-inedit-'+suffixe+'.txt').trim().split('\n').slice(2)) {
+    const [g,m,q,a,v,s,motif,raison] = l.split('|');
+    assert.ok(motif && raison && ['+','-','?'].includes(s));
+    if (g==='.') ajouter(nom,m,[[q,a]],[[0,v,s]]);
+    else {
+      if (!communs.has(g)) {
+        ajouter(nom,m,[],[],true);
+        communs.set(g,groupes.at(-1));
+      }
+      const {qs,essais}=communs.get(g);
+      if (!qs.some(x=>x[0]===q)) qs.push([q,a]);
+      essais.push([qs.findIndex(x=>x[0]===q),v,s]);
     }
-    const {qs,essais}=communs.get(g);
-    if (!qs.some(x=>x[0]===q)) qs.push([q,a]);
-    essais.push([qs.findIndex(x=>x[0]===q),v,s]);
   }
 }
 const decisions = lire(h+lot+'decisions.tsv').trim().split('\n');
@@ -63,6 +72,11 @@ const versions = [ancien,observer];
 
 // Contrôles de contrat hors corpus, sans les intégrer aux taux.
 for (const [q,a,val,code,attendu] of [
+  ['Quel roi ?', 'V','X',1,'romain'],
+  ['Quel pape ?', 'I','V',1,'romain'],
+  ['Quel siècle ?', 'X','V',1,'romain'],
+  ['Quel chiffre romain ?', 'I','X',1,'romain'],
+  ['Respecte la casse.', 'Nom','nom',1,'abstention'],
   ['Quel symbole chimique ?', 'Fe','fe',1,'casse'],
   ['Quel symbole chimique (casse libre) ?', 'Fe','fe',1,'abstention'],
   ['Quelle ville ?', 'Rome','rome',1,'abstention'],
@@ -119,16 +133,24 @@ async function jouer(arbre,page) {
       if (nom==='Oracle' && historique)
         assert.deepEqual(decisions[id].split('\t').slice(3),[s,String(code),avant]);
       if (nom==='Claude') {
-        if ([25,27].includes(id)) assert.equal(apres,'article');
+        if (id===25) assert.equal(apres,'abstention');
+        if (id===27) assert.equal(apres,'article');
         if ([12,43,48,49].includes(id)) {
           assert.ok(ok);
           assert.equal(apres,'abstention');
         }
       }
+      if (nom==='003b') {
+        // Test complémentaire en admission forcée, hors mesures moteur.
+        const signal=observer(Object.freeze({...e,code:1}));
+        if (id>=43 && id<=50) assert.equal(signal,'abstention');
+        else if (s==='-') assert.equal(signal,id<=30 || id>55?'casse':'article');
+        else assert.equal(signal,'abstention');
+      }
       lignes.push({nom,id,mat:mat+(commun?'*':''),s,ok,e,signaux});
     }
   }
-  assert.deepEqual(compte,{Claude:57,Oracle:300,Nouveau:195});
+  assert.deepEqual(compte,{Claude:57,Oracle:300,Nouveau:195,'003b':57});
   return lignes;
 }
 const navigateur=await chromium.launch({executablePath:process.env.CHROME});
@@ -142,8 +164,15 @@ try {
   }
 } finally { await navigateur.close(); }
 
+function arbitrer(x) {
+  const choix=arbitrages.get(x.id);
+  if (!choix) return x;
+  assert.deepEqual([x.e.explicites[0],x.e.val,x.s],[choix.a,choix.v,choix.s]);
+  return {...x,s:choix.decision};
+}
+const seuils=[];
 const rapport=['# Mesures sur les saisies synthétiques','',
-  'Les lignes compatibles excluent seulement les deux accents contestés (oracle 22 et 58). Voir RAPPORT.md. Durée médiane en µs par appel.','',
+  'Nouveau désigne les 195 cas bruts. Arbitré reprend ces mêmes essais avec les cinq décisions séparées de Yan. Les lignes compatibles excluent seulement les deux accents contestés (oracle 22 et 58). Voir RAPPORT.md. Durée médiane en µs par appel.','',
   'Base | Corpus | v | N | + | − | ? | FP moteur/− | FN moteur/+ | Admis | VP/FP moteur | Fausses/+ admis | Alertes ? | Omissions | Abst. | Couverture/admis | µs',
   Array(17).fill('---').join('|')];
 const ratio=(a,b)=>b?a+'/'+b:'N/A';
@@ -165,7 +194,10 @@ function bilan(ref,nom,l,i) {
   const abst=n(x=>sig(x)==='abstention');
   if (nom==='Claude' && i===1) {
     if(ref==='historique') assert.equal(fp,10);
-    assert.ok(obsVP>=Math.ceil(0.9*fp));
+    const minimum=ref==='historique'?9:Math.ceil(0.9*fp);
+    seuils.push(ref+' — '+(fp ? obsVP+'/'+fp+' (minimum '+minimum+') '+(obsVP>=minimum?'atteint':'non atteint') : 'N/A'));
+    // Terminer les sorties même si le seuil contractuel échoue.
+    if (obsVP<minimum) process.exitCode=1;
   }
   rapport.push([ref,nom,'0.'+(2+i),l.length,plus,moins,l.length-plus-moins,ratio(fp,moins),ratio(fn,plus),
     admis,ratio(obsVP,fp),ratio(obsFP,plus-fn),n(x=>al(x)&&x.s==='?'),fp-obsVP,abst,
@@ -184,8 +216,8 @@ function sortie(l,i,stats) {
 }
 for (const [j,lignes] of jeux.entries()) {
   const ref=j?'actuelle':'historique';
-  for (const nom of ['Claude','Oracle','Nouveau','Compatible']) {
-    const l=lignes.filter(x=>nom==='Compatible'?x.nom==='Oracle'&&![22,58].includes(x.id):x.nom===nom);
+  for (const nom of ['Claude','Oracle','Nouveau','Arbitré','003b','Compatible']) {
+    const l=nom==='Arbitré'?lignes.filter(x=>x.nom==='Nouveau').map(arbitrer):lignes.filter(x=>nom==='Compatible'?x.nom==='Oracle'&&![22,58].includes(x.id):x.nom===nom);
     for (const i of [0,1]) {
       const stats=bilan(ref,nom,l,i);
       if (nom!=='Claude') continue;
@@ -200,15 +232,15 @@ for (const [j,lignes] of jeux.entries()) {
     }
   }
 }
-rapport.push('','## Changements de code entre les deux bases','',
+rapport.push('','## Seuils Claude v0.3','',...seuils.map(x=>'- '+x),'','## Changements de code entre les deux bases','',
   'Corpus | ID | Référence | Saisie | Signe | Avant | Après','---|---|---|---|---|---|---');
-const details=['corpus\tid\tsigne\tcode H\tv02 H\tv03 H\tcode A\tv02 A\tv03 A'];
+const details=['corpus\tid\tsigne\tcode H\tv02 H\tv03 H\tcode A\tv02 A\tv03 A\tsigne arbitré'];
 for(const [k,x] of jeux[0].entries()) {
   const y=jeux[1][k];
   assert.deepEqual([x.nom,x.id,x.s,x.e.val],[y.nom,y.id,y.s,y.e.val]);
-  details.push([x.nom,x.id,x.s,x.e.code,...x.signaux,y.e.code,...y.signaux].join('\t'));
+  details.push([x.nom,x.id,x.s,x.e.code,...x.signaux,y.e.code,...y.signaux,x.nom==='Nouveau'?arbitrer(x).s:x.s].join('\t'));
   if (x.e.code!==y.e.code) rapport.push([x.nom,x.id,x.e.explicites[0],x.e.val,x.s,x.e.code,y.e.code].join(' | '));
 }
 sauver('decisions.tsv',details.join('\n'));
 sauver('mesures.md',rapport.join('\n'));
-console.log(rapport.slice(6,22).join('\n'));
+console.log(rapport.slice(6,26).join('\n'),seuils);

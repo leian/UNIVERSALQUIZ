@@ -1,10 +1,10 @@
-# Contre-expertise proposée à Claude
+# Nouvelle lecture proposée à Claude
 
-Examiner la [PR brouillon #175](https://github.com/leian/UNIVERSALQUIZ/pull/175) depuis lot/SQCE-003-v0.3. Lire les consignes du dépôt, la [demande](../../../connaissances/sqce/DEMANDE-SQCE-003.md) et l’[avis précédent](../../../connaissances/sqce/AVIS-CLAUDE-SQCE-002.md). Ne rien fusionner ni activer.
+Examiner la [PR brouillon #175](https://github.com/leian/UNIVERSALQUIZ/pull/175) après dcfd9c1. Lire les consignes du dépôt, la [demande](../../../connaissances/sqce/DEMANDE-SQCE-003.md) et les décisions de Yan consignées dans le [rapport](RAPPORT.md). Ne rien fusionner ni activer.
 
-1. Contrôler que d938694 est le premier commit après 2cc5cdb, qu’il ne fixe que le corpus et que celui-ci n’a pas changé. Avant de consulter les sorties, masquer signe, motif et justification, puis réannoter les 195 cas. Distinguer quantité, article libre, groupe imposé, graphie étrangère et casse des symboles.
-2. Suivre le [rejeu](README.md) avec deux copies propres. Contrôler les entrées gelées, les variantes réelles, les distracteurs groupés et la langue, notamment 192 et 193. Vérifier les 1 104 codes directement contre le moteur. Comparer les diffs des 57 et les 300 décisions historiques. Séparer code 4 admis, code 2 refusé et ?.
-3. Vérifier les résultats bruts puis le sous-ensemble sans 22 et 58. Examiner 59 et les cinq noms allemands. Chercher des contre-exemples indépendants avec articles optionnels, symboles ambigus, plusieurs rangs, traductions inversées et variantes explicitement acceptées. Chronométrer au repos.
-4. Contrôler la non-régression, les sorties des constructions et les checks GitHub sur le dernier SHA. Signaler à Yan toute divergence, fausse alerte, provenance incertaine ou modification de note. Donner un avis avant toute décision d’intégration.
+1. Vérifier le périmètre depuis dcfd9c1 et le gel de 003b et de l’arbitrage à 135e187 avant la correction 0cb2f7e. Vérifier les 195 cas inchangés et les cinq seuls changements de signe dans la vue arbitrée.
+2. [Rejouer les quatre corpus](README.md) et comparer les 1 218 codes avec le moteur intégral. Distinguer les huit lettres refusées du test supplémentaire en admission forcée. Chercher des faux signaux sur des demandes de nom, symboles cités, sigles, unités et transformations sans article imposé.
+3. Vérifier les anciens signaux perdus (Claude 25 et oracle 15, 19, 53, 55). La recette écrit les sorties puis échoue au seuil actuel de Claude. Le cas « amies » reste − sans signal. Présenter à Yan la contradiction entre 4/5 et le minimum 5 sans réécrire les annotations ni inventer d’alerte.
+4. Contrôler les constructions, les tests locaux et la CI de tête. Signaler toute divergence avant une décision de Yan.
 
-Aucune demande de revue envoyée. SoccaQuiz (leian) — CC BY-NC 4.0.
+Aucune revue envoyée. SoccaQuiz (leian) — CC BY-NC 4.0.

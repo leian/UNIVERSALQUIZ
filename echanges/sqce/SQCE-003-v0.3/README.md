@@ -4,6 +4,12 @@
 
 Seul [observer.mjs](observer.mjs) constitue l’observateur. Il reçoit une entrée gelée avec type, q, ans, explicites, val et code. Il ne retourne qu’une chaîne. Les étiquettes sont hors (refus), conforme (correspondance explicite avec casse conservée), abstention ou un motif d’alerte. Aucun chargement par le produit, aucun appel réseau ni conservation de saisie. Les fichiers d’essai ne contiennent que des exemples synthétiques.
 
+## Révision après contre-expertise
+
+Le [corpus 003b](corpus-inedit-003b.txt) ajoute 57 cas distincts des 57 de Claude. Les [cinq arbitrages](arbitrage-003.tsv) donnent une seconde lecture des 195 cas. Les ID sont propres à chaque fichier. La dernière colonne du TSV contient le signe après arbitrage.
+
+**La recette termine avec le code 1 sur cette révision.** Elle écrit toutes les sorties avant de signaler le seuil actuel manqué (4/5, minimum 5). Voir le [rapport](RAPPORT.md) pour le cas 25. Exécuter également les commandes suivantes.
+
 ## Rejeu depuis la racine du dépôt
 
 Utiliser Node 24, Git, GNU diff et Chromium. Le script attend le code applicatif de la base 2cc5cdb et un arbre historique séparé. Choisir deux emplacements libres. L’installation des dépendances de test peut nécessiter le réseau. Les pages du contrôle de parité sont hors connexion.
@@ -19,7 +25,7 @@ export CHROME=/usr/bin/chromium
 node echanges/sqce/SQCE-003-v0.3/recette.mjs ../sqce-h
 node tests/sqce-001.test.mjs
 node tests/sqge/recette-aud066.mjs
-node tests/test.mjs
+NODE_PATH="$PWD/tests/playwright/node_modules" node tests/test.mjs
 (cd tests/playwright && npm test)
 diff -qr ../sqce-base/build build
 diff -qr ../sqce-base/build-site build-site

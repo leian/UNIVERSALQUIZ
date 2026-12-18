@@ -26,7 +26,7 @@ francais | Écris au féminin pluriel « un ami ». | des amies | des amis | - |
    (déduites: amies)
 francais | Écris au féminin pluriel « un ami ». | des amies | une amie | - | 0 | hors |
    (déduites: amies)
-francais | Écris au féminin pluriel « un ami ». | des amies | amies | - | 1 | article | FP
+francais | Écris au féminin pluriel « un ami ». | des amies | amies | - | 1 | abstention | FP
    (déduites: chevaux)
 francais | Écris au pluriel et avec l’article défini « c | les chevaux | les chevals | - | 0 | hors |
    (déduites: chevaux)
@@ -69,8 +69,8 @@ histoire* | Quel roi fut guillotiné en 1793 ? | Louis XVI | Louis XIV | - | 0 |
   fp: 5,
   fn: 4,
   admis: 9,
-  alertes: 5,
-  obsVP: 5,
+  alertes: 4,
+  obsVP: 4,
   obsFP: 0,
-  abst: 4
+  abst: 5
 }

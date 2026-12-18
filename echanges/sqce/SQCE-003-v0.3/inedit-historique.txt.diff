@@ -16,7 +16,7 @@
 +espagnol | Traduis « merci » en espagnol. | gracias | grasias | - | 3 | langue | FP
 @@ -29 +29 @@
 -francais | Écris au féminin pluriel « un ami ». | des amies | amies | - | 1 | genre | FP
-+francais | Écris au féminin pluriel « un ami ». | des amies | amies | - | 1 | article | FP
++francais | Écris au féminin pluriel « un ami ». | des amies | amies | - | 1 | abstention | FP
 @@ -33 +33 @@
 -francais | Écris au pluriel et avec l’article défini « c | les chevaux | chevaux | - | 1 | abstention | FP
 +francais | Écris au pluriel et avec l’article défini « c | les chevaux | chevaux | - | 1 | article | FP
@@ -31,8 +31,8 @@
 @@ -72,2 +72,2 @@
 -  alertes: 1,
 -  obsVP: 1,
-+  alertes: 10,
-+  obsVP: 10,
++  alertes: 9,
++  obsVP: 9,
 @@ -75 +75 @@
 -  abst: 11
-+  abst: 4
++  abst: 5
