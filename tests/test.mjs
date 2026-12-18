@@ -2009,6 +2009,15 @@ try {
     const rien = (await ev(`apiModifierQuestions(${JSON.stringify(fM)}, ${JSON.stringify({ u: L2.u, suppr: [], champs: {} })})`)).r;
     ok(/changé entre-temps/.test(perime.erreur || '') && /au moins une question/.test(tout.erreur || '') && /Aucune modification/.test(rien.erreur || ''),
       'modifier les questions : version périmée, quiz vidé ou rien changé → refus expliqué');
+    // variante déduite (« maison » pour « la maison ») retirée par le parent : elle ne revient pas (avis SQCE-002, § 3)
+    const texteV = "T|Variantes à retirer|Essai|francais|🏠\n## Test\nS|Recopie le groupe nominal « la maison ».|la maison|exp\nS|Dans quel ordre croissant ranger deux, un et trois ?|un puis deux puis trois|exp\nS|Quel animal aboie ?|le chien|exp\nQ|Combien font 2 + 2 ?|4|5|6|exp";
+    const fV = (await ev(`apiAjouterQuiz(${JSON.stringify(texteV)})`)).r.page + '.html';
+    const LV = (await ev(`apiQuestionsQuiz(${JSON.stringify(fV)})`)).r;
+    const champsV = {}; champsV[LV.questions[0].i] = { reponses: ['la maison'] }; champsV[LV.questions[1].i] = { reponses: ['un puis deux puis trois'] };
+    const mV = (await ev(`apiModifierQuestions(${JSON.stringify(fV)}, ${JSON.stringify({ u: LV.u, champs: champsV })})`)).r;
+    const apresV = (await ev(`apiQuestionsQuiz(${JSON.stringify(fV)})`)).r.questions.map(q => (q.reponses || []).join(';'));
+    ok(LV.questions[0].reponses.join(';') === 'la maison;maison' && mV.ok && mV.modifiees === 2 && JSON.stringify(apresV.slice(0, 3)) === JSON.stringify(['la maison', 'un puis deux puis trois', 'le chien;chien']),
+      'modifier les questions : variante déduite retirée par le parent, elle ne revient pas ; une question non modifiée garde la sienne — ' + JSON.stringify(apresV));
     await ev('CONFIG.espace = "enfant"');
     const refusM = (await ev(`[apiQuestionsQuiz(${JSON.stringify(fM)}), apiModifierQuestions(${JSON.stringify(fM)}, {})]`)).r;
     ok(refusM.every(x => x && x.__status === 403), 'site de l\'enfant : lire ou modifier les questions d\'un quiz est refusé');

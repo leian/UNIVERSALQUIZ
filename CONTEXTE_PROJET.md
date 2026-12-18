@@ -85,6 +85,7 @@ Branche `codex/parcours-soccaquiz` intégrée à main par la PR #151. [Audit, co
 
 ### Autres moteurs et interconnexion (13 déc. 2026, PR fusionnées)
 - **SQCE-001** (#124) : décision booléenne conservée, six motifs numériques ; la correction textuelle reste à traiter.
+- **SQCE-002** : #170 gardée en brouillon (étude documentaire), #147 fermée. Correctif d'édition (18 déc. 2026, décision de Yan) : une réponse écrite retirée par le parent dans « Modifier » ne revient plus (`construireQuiz_` → `reponsesExactes`, sans déduction de la forme sans article) ; correction inchangée (le moteur tolère toujours l'article). Restent à décider : tolérances du moteur (numéros romains, « un » cardinal, langues autres que l'anglais), suite de l'observateur, POLITIQUE.md.
 - **SQPE-001** (#125) : deux erreurs successives du même type sur une notion ; une réussite remet la série à zéro.
 - **SQKE-016** (#127) : 12 produits décimaux de 6e, lot candidat dans `echanges/sqke/maths-c3-016-1.0/`, conforme, non publié (référentiel toujours à 363 faits ; 375 après publication, avec empreintes SQGE et attentes SQLQ à recalculer).
 - **Interconnexion 001** (#132) : exercice facultatif et sans note proposé après les séries numériques de Maths sans IA. Hors périmètre : anciens quiz, QCM, duels, révisions.

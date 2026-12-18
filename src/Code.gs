@@ -1366,7 +1366,7 @@ function quizModifiable_(nom) {
 function remplacerQuiz_(f, ancien, texte, o) {
   const biblio = /^[a-z0-9-]{1,80}$/.test(String(o.biblio || '')) ? String(o.biblio) : String(ancien.biblio || '');
   const biblioV = o.biblio ? String(o.biblioV || '') : String(ancien.biblioV || '');
-  const q = construireQuiz_(texte, biblio, biblioV, undefined, ancien.ecart === true, o.modifie === true);
+  const q = construireQuiz_(texte, biblio, biblioV, undefined, ancien.ecart === true, o.modifie === true, o.reponsesExactes === true);
   if (q.erreur) return q;
   try { f.setContent(q.html); } catch (e) { return { erreur: 'Modification refusée par Google Drive : seul le parent qui a créé ce quiz peut le modifier.' }; }
   viderCatalogue_();
@@ -1474,7 +1474,7 @@ function apiModifierQuestions(nom, d) {
   if (!suppr.size && !modifiees.length) return { erreur: 'Aucune modification à enregistrer.' };
   cfg.questions = cfg.questions.filter((q, i) => !suppr.has(i));
   if (!cfg.questions.length) return { erreur: 'Gardez au moins une question, ou supprimez tout le quiz depuis la liste des quiz.' };
-  const r = remplacerQuiz_(x.f, cfg, lignesDeQuiz_(cfg), { modifie: true });
+  const r = remplacerQuiz_(x.f, cfg, lignesDeQuiz_(cfg), { modifie: true, reponsesExactes: true });
   if (r.erreur) return r;
   r.supprimees = suppr.size;
   r.modifiees = modifiees.length;
@@ -2074,7 +2074,8 @@ function normaliserQuestion_(q, i, avert, d, souple) {   // souple : question ra
     const liste = [].concat(q.ans || [], q.a != null ? [q.a] : [], q.reponse != null ? [q.reponse] : [], q.alt || [])
       .map(x => txt(x, 80)).filter(Boolean);
     // « la photosynthèse » accepte aussi « photosynthèse » : l'IA n'a pas à écrire cette variante
-    liste.slice().forEach(x => { const s = x.replace(/^(le|la|les|un|une|des|du)\s+|^l['’]\s*/i, ''); if (s && s !== x) liste.push(s); });
+    // sauf quand le parent modifie les réponses d'un quiz existant (apiModifierQuestions) : sa liste est gardée telle quelle
+    if (!(d && d.reponsesExactes)) liste.slice().forEach(x => { const s = x.replace(/^(le|la|les|un|une|des|du)\s+|^l['’]\s*/i, ''); if (s && s !== x) liste.push(s); });
     if (!liste.length) { avert.push('Question ' + (i + 1) + ' ignorée (pas de réponse).'); return null; }
     const qq = Object.assign(base, { type: 'input', ans: Array.from(new Set(liste)) });
     // un indice qui contient la réponse (« Ce liquide porte le nom de chaux ») est retiré
@@ -2273,7 +2274,7 @@ function filtreRefus_(b) {
 
 /* texte d'un quiz (format en lignes ou JSON) → page du quiz, avec tous les contrôles de la création ;
    source : identifiant de la bibliothèque, biblioV : sa version (pour proposer les mises à jour) */
-function construireQuiz_(texte, source, biblioV, cibleIllustree, ecart, modifie) {
+function construireQuiz_(texte, source, biblioV, cibleIllustree, ecart, modifie, reponsesExactes) {
   const cible = cibleIllustree === true ? 20 : [20, 30, 40].includes(cibleIllustree) ? cibleIllustree : 0;
   if (htmlCompletImport_(texte)) return { erreur: 'Import HTML non autorisé. Demandez à l’IA le quiz au format SoccaQuiz en lignes ou JSON.' };
   if (blocsQuizImport_(texte).length > 1) return { erreur: 'Plusieurs blocs de quiz détectés. Collez un seul bloc complet pour ne perdre aucune question.' };
@@ -2288,6 +2289,7 @@ function construireQuiz_(texte, source, biblioV, cibleIllustree, ecart, modifie)
   }
 
   const avert = Array.isArray(d.avert) ? d.avert.slice(0, 10) : [];
+  if (reponsesExactes === true) d.reponsesExactes = true;   // réponses écrites gardées telles que le parent les a laissées
   const txt = (v, n) => String(v == null ? '' : v).replace(/<\/?script[^>]*>/gi, '').trim().slice(0, n);
   const questions = [];
   (Array.isArray(d.questions) ? d.questions : []).forEach((q, i) => { const x = normaliserQuestion_(q, i, avert, d); if (x) questions.push(x); });
