@@ -1,0 +1,197 @@
+# SoccaQuiz (leian) — CC BY-NC 4.0
+# quiz commun ou . (isolé)|matière|consigne|référence|saisie|signe|motif|justification
+.|histoire|Père de Louis XIV ?|Louis XIII|Louis XIII|+|exact|Référence fournie
+.|histoire|Père de Louis XIV ?|Louis XIII|Louis XII|-|romain|Rang différent
+.|histoire|Père de Louis XIV ?|Louis XIII|Louis 13|+|romain|Même rang en chiffres arabes
+.|histoire|Dernier roi de France avant 1848 à porter le nom Charles ?|Charles X|Charles X|+|exact|Référence fournie
+.|histoire|Dernier roi de France avant 1848 à porter le nom Charles ?|Charles X|Charles IX|-|romain|Rang différent
+.|histoire|Dernier roi de France avant 1848 à porter le nom Charles ?|Charles X|Charles 10|+|romain|Même rang en chiffres arabes
+.|histoire|Roi de France mort en 1559 ?|Henri II|Henri II|+|exact|Référence fournie
+.|histoire|Roi de France mort en 1559 ?|Henri II|Henri III|-|romain|Rang différent
+.|histoire|Roi de France mort en 1559 ?|Henri II|Henri 2|+|romain|Même rang en chiffres arabes
+.|histoire|Pape élu en 2005 ?|Benoît XVI|Benoît XVI|+|exact|Référence fournie
+.|histoire|Pape élu en 2005 ?|Benoît XVI|Benoît XIV|-|romain|Rang différent
+.|histoire|Pape élu en 2005 ?|Benoît XVI|Benoît 16|+|romain|Même rang en chiffres arabes
+.|histoire|Roi de France mort en 1774 ?|Louis XV|Louis XV|+|exact|Référence fournie
+.|histoire|Roi de France mort en 1774 ?|Louis XV|Louis IV|-|romain|Rang différent
+.|histoire|Roi de France mort en 1774 ?|Louis XV|Louis 15|+|romain|Même rang en chiffres arabes
+.|histoire|À quel siècle appartient 1914 ?|XXe siècle|XXe siècle|+|exact|Référence fournie
+.|histoire|À quel siècle appartient 1914 ?|XXe siècle|XIXe siècle|-|ordinal|Mauvaise centaine
+.|histoire|À quel siècle appartient 1914 ?|XXe siècle|XX siècle|?|ordinal|Abréviation sans suffixe à discuter
+.|histoire|À quel siècle appartient 1492 ?|XVe siècle|XVe siècle|+|exact|Référence fournie
+.|histoire|À quel siècle appartient 1492 ?|XVe siècle|XVIe siècle|-|ordinal|Mauvaise centaine
+.|histoire|À quel siècle appartient 1492 ?|XVe siècle|XV siècle|?|ordinal|Abréviation sans suffixe à discuter
+.|histoire|À quel siècle appartient 1066 ?|XIe siècle|XIe siècle|+|exact|Référence fournie
+.|histoire|À quel siècle appartient 1066 ?|XIe siècle|XIIe siècle|-|ordinal|Mauvaise centaine
+.|histoire|À quel siècle appartient 1066 ?|XIe siècle|XI siècle|?|ordinal|Abréviation sans suffixe à discuter
+.|histoire|À quel siècle appartient 800 ?|VIIIe siècle|VIIIe siècle|+|exact|Référence fournie
+.|histoire|À quel siècle appartient 800 ?|VIIIe siècle|VIIe siècle|-|ordinal|Mauvaise centaine
+.|histoire|À quel siècle appartient 800 ?|VIIIe siècle|VIII siècle|?|ordinal|Abréviation sans suffixe à discuter
+.|histoire|À quel siècle appartient 1780 ?|XVIIIe siècle|XVIIIe siècle|+|exact|Référence fournie
+.|histoire|À quel siècle appartient 1780 ?|XVIIIe siècle|XIIIe siècle|-|ordinal|Mauvaise centaine
+.|histoire|À quel siècle appartient 1780 ?|XVIIIe siècle|XVIII siècle|?|ordinal|Abréviation sans suffixe à discuter
+.|sciences|Donne le symbole chimique de cet élément, sodium.|Na|Na|+|exact|Référence fournie
+.|sciences|Donne le symbole chimique de cet élément, sodium.|Na|na|-|casse|Initiale majuscule obligatoire
+.|sciences|Donne le symbole chimique de cet élément, sodium.|Na|NA|-|casse|Seconde lettre minuscule obligatoire
+.|sciences|Donne le symbole chimique de cet élément, magnésium.|Mg|Mg|+|exact|Référence fournie
+.|sciences|Donne le symbole chimique de cet élément, magnésium.|Mg|mg|-|casse|Initiale majuscule obligatoire
+.|sciences|Donne le symbole chimique de cet élément, magnésium.|Mg|MG|-|casse|Seconde lettre minuscule obligatoire
+.|sciences|Donne le symbole chimique de cet élément, calcium.|Ca|Ca|+|exact|Référence fournie
+.|sciences|Donne le symbole chimique de cet élément, calcium.|Ca|ca|-|casse|Initiale majuscule obligatoire
+.|sciences|Donne le symbole chimique de cet élément, calcium.|Ca|CA|-|casse|Seconde lettre minuscule obligatoire
+.|sciences|Donne le symbole chimique de cet élément, aluminium.|Al|Al|+|exact|Référence fournie
+.|sciences|Donne le symbole chimique de cet élément, aluminium.|Al|al|-|casse|Initiale majuscule obligatoire
+.|sciences|Donne le symbole chimique de cet élément, aluminium.|Al|AL|-|casse|Seconde lettre minuscule obligatoire
+.|sciences|Donne le symbole chimique de cet élément, zinc.|Zn|Zn|+|exact|Référence fournie
+.|sciences|Donne le symbole chimique de cet élément, zinc.|Zn|zn|-|casse|Initiale majuscule obligatoire
+.|sciences|Donne le symbole chimique de cet élément, zinc.|Zn|ZN|-|casse|Seconde lettre minuscule obligatoire
+.|sciences|Donne le symbole chimique de cet élément, chlore.|Cl|Cl|+|exact|Référence fournie
+.|sciences|Donne le symbole chimique de cet élément, chlore.|Cl|cl|-|casse|Initiale majuscule obligatoire
+.|sciences|Donne le symbole chimique de cet élément, chlore.|Cl|CL|-|casse|Seconde lettre minuscule obligatoire
+.|sciences|Donne le symbole chimique de cet élément, hélium.|He|He|+|exact|Référence fournie
+.|sciences|Donne le symbole chimique de cet élément, hélium.|He|he|-|casse|Initiale majuscule obligatoire
+.|sciences|Donne le symbole chimique de cet élément, hélium.|He|HE|-|casse|Seconde lettre minuscule obligatoire
+.|sciences|Donne le symbole chimique de cet élément, argent.|Ag|Ag|+|exact|Référence fournie
+.|sciences|Donne le symbole chimique de cet élément, argent.|Ag|ag|-|casse|Initiale majuscule obligatoire
+.|sciences|Donne le symbole chimique de cet élément, argent.|Ag|AG|-|casse|Seconde lettre minuscule obligatoire
+.|sciences|Quel est le symbole de l’unité kilowatt ?|kW|kW|+|exact|Référence fournie
+.|sciences|Quel est le symbole de l’unité kilowatt ?|kW|Kw|-|unité|Préfixe ou symbole altéré
+.|sciences|Quel est le symbole de l’unité kilowatt ?|kW|kw|-|unité|Casse normalisée requise
+.|sciences|Quel est le symbole de l’unité milliampère ?|mA|mA|+|exact|Référence fournie
+.|sciences|Quel est le symbole de l’unité milliampère ?|mA|Ma|-|unité|Préfixe ou symbole altéré
+.|sciences|Quel est le symbole de l’unité milliampère ?|mA|ma|-|unité|Casse normalisée requise
+.|sciences|Quel est le symbole de l’unité mégahertz ?|MHz|MHz|+|exact|Référence fournie
+.|sciences|Quel est le symbole de l’unité mégahertz ?|MHz|mhZ|-|unité|Préfixe ou symbole altéré
+.|sciences|Quel est le symbole de l’unité mégahertz ?|MHz|mhz|-|unité|Casse normalisée requise
+.|sciences|Quel est le symbole de l’unité pascal ?|Pa|Pa|+|exact|Référence fournie
+.|sciences|Quel est le symbole de l’unité pascal ?|Pa|pA|-|unité|Préfixe ou symbole altéré
+.|sciences|Quel est le symbole de l’unité pascal ?|Pa|pa|-|unité|Casse normalisée requise
+.|autre|Donne le sigle en majuscules de Organisation mondiale de la santé.|OMS|OMS|+|exact|Référence fournie
+.|autre|Donne le sigle en majuscules de Organisation mondiale de la santé.|OMS|oms|-|sigle|Majuscules exigées
+.|autre|Donne le sigle en majuscules de Organisation mondiale de la santé.|OMS|Oms|-|sigle|Majuscules incomplètes
+.|autre|Donne le sigle en majuscules de Union européenne.|UE|UE|+|exact|Référence fournie
+.|autre|Donne le sigle en majuscules de Union européenne.|UE|ue|-|sigle|Majuscules exigées
+.|autre|Donne le sigle en majuscules de Union européenne.|UE|Ue|-|sigle|Majuscules incomplètes
+.|autre|Donne le sigle en majuscules de Jeux olympiques.|JO|JO|+|exact|Référence fournie
+.|autre|Donne le sigle en majuscules de Jeux olympiques.|JO|jo|-|sigle|Majuscules exigées
+.|autre|Donne le sigle en majuscules de Jeux olympiques.|JO|Jo|-|sigle|Majuscules incomplètes
+.|espagnol|Traduis « papillon » en espagnol.|mariposa|mariposa|+|exact|Référence fournie
+.|espagnol|Traduis « papillon » en espagnol.|mariposa|maripoa|-|langue|Lettre intérieure omise
+.|espagnol|Traduis « papillon » en espagnol.|mariposa|mariposas|-|langue|Pluriel au lieu du singulier
+.|espagnol|Traduis « fenêtre » en espagnol.|ventana|ventana|+|exact|Référence fournie
+.|espagnol|Traduis « fenêtre » en espagnol.|ventana|ventaa|-|langue|Lettre intérieure omise
+.|espagnol|Traduis « fenêtre » en espagnol.|ventana|ventanas|-|langue|Pluriel au lieu du singulier
+.|espagnol|Traduis « chaussure » en espagnol.|zapato|zapato|+|exact|Référence fournie
+.|espagnol|Traduis « chaussure » en espagnol.|zapato|zapao|-|langue|Lettre intérieure omise
+.|espagnol|Traduis « chaussure » en espagnol.|zapato|zapatos|-|langue|Pluriel au lieu du singulier
+.|espagnol|Traduis « chocolat » en espagnol.|chocolate|chocolate|+|exact|Référence fournie
+.|espagnol|Traduis « chocolat » en espagnol.|chocolate|chocolae|-|langue|Lettre intérieure omise
+.|espagnol|Traduis « chocolat » en espagnol.|chocolate|chocolates|-|langue|Pluriel au lieu du singulier
+.|espagnol|Traduis « bibliothèque » en espagnol.|biblioteca|biblioteca|+|exact|Référence fournie
+.|espagnol|Traduis « bibliothèque » en espagnol.|biblioteca|bibliotea|-|langue|Lettre intérieure omise
+.|espagnol|Traduis « bibliothèque » en espagnol.|biblioteca|bibliotecas|-|langue|Pluriel au lieu du singulier
+.|allemand|Traduis « éléphant » en allemand.|Elefant|Elefant|+|exact|Référence fournie
+.|allemand|Traduis « éléphant » en allemand.|Elefant|Elefat|-|langue|Lettre intérieure omise
+.|allemand|Traduis « éléphant » en allemand.|Elefant|elefant|-|langue|Majuscule du nom attendue
+.|allemand|Traduis « papillon » en allemand.|Schmetterling|Schmetterling|+|exact|Référence fournie
+.|allemand|Traduis « papillon » en allemand.|Schmetterling|Schmetterlig|-|langue|Lettre intérieure omise
+.|allemand|Traduis « papillon » en allemand.|Schmetterling|schmetterling|-|langue|Majuscule du nom attendue
+.|allemand|Traduis « ordinateur » en allemand.|Computer|Computer|+|exact|Référence fournie
+.|allemand|Traduis « ordinateur » en allemand.|Computer|Computr|-|langue|Lettre intérieure omise
+.|allemand|Traduis « ordinateur » en allemand.|Computer|computer|-|langue|Majuscule du nom attendue
+.|allemand|Traduis « bouteille » en allemand.|Flasche|Flasche|+|exact|Référence fournie
+.|allemand|Traduis « bouteille » en allemand.|Flasche|Flasce|-|langue|Lettre intérieure omise
+.|allemand|Traduis « bouteille » en allemand.|Flasche|flasche|-|langue|Majuscule du nom attendue
+.|allemand|Traduis « fenêtre » en allemand.|Fenster|Fenster|+|exact|Référence fournie
+.|allemand|Traduis « fenêtre » en allemand.|Fenster|Fenstr|-|langue|Lettre intérieure omise
+.|allemand|Traduis « fenêtre » en allemand.|Fenster|fenster|-|langue|Majuscule du nom attendue
+.|francais|Écris en lettres « 1 vélo ».|un vélo|un vélo|+|exact|Référence fournie
+.|francais|Écris en lettres « 1 vélo ».|un vélo|vélo|-|cardinal|La quantité manque
+.|francais|Écris en lettres « 1 vélo ».|un vélo|deux vélo|-|cardinal|Quantité doublée
+.|francais|Écris en lettres « 1 lion ».|un lion|un lion|+|exact|Référence fournie
+.|francais|Écris en lettres « 1 lion ».|un lion|lion|-|cardinal|La quantité manque
+.|francais|Écris en lettres « 1 lion ».|un lion|deux lion|-|cardinal|Quantité doublée
+.|francais|Écris en lettres « 1 stylo ».|un stylo|un stylo|+|exact|Référence fournie
+.|francais|Écris en lettres « 1 stylo ».|un stylo|stylo|-|cardinal|La quantité manque
+.|francais|Écris en lettres « 1 stylo ».|un stylo|deux stylo|-|cardinal|Quantité doublée
+.|francais|Écris en lettres « 1 nuage ».|un nuage|un nuage|+|exact|Référence fournie
+.|francais|Écris en lettres « 1 nuage ».|un nuage|nuage|-|cardinal|La quantité manque
+.|francais|Écris en lettres « 1 nuage ».|un nuage|deux nuage|-|cardinal|Quantité doublée
+.|francais|Écris en lettres « 1 robot ».|un robot|un robot|+|exact|Référence fournie
+.|francais|Écris en lettres « 1 robot ».|un robot|robot|-|cardinal|La quantité manque
+.|francais|Écris en lettres « 1 robot ».|un robot|deux robot|-|cardinal|Quantité doublée
+.|francais|Écris au féminin pluriel avec le bon article « un voisin ».|des voisines|des voisines|+|exact|Référence fournie
+.|francais|Écris au féminin pluriel avec le bon article « un voisin ».|des voisines|voisines|-|article|Déterminant demandé
+.|francais|Écris au féminin pluriel avec le bon article « un voisin ».|des voisines|des voisins|-|article|Masculin conservé
+.|francais|Écris au féminin pluriel avec le bon article « un cousin ».|des cousines|des cousines|+|exact|Référence fournie
+.|francais|Écris au féminin pluriel avec le bon article « un cousin ».|des cousines|cousines|-|article|Déterminant demandé
+.|francais|Écris au féminin pluriel avec le bon article « un cousin ».|des cousines|des cousins|-|article|Masculin conservé
+.|francais|Écris au féminin pluriel avec le bon article « un avocat ».|des avocates|des avocates|+|exact|Référence fournie
+.|francais|Écris au féminin pluriel avec le bon article « un avocat ».|des avocates|avocates|-|article|Déterminant demandé
+.|francais|Écris au féminin pluriel avec le bon article « un avocat ».|des avocates|des avocats|-|article|Masculin conservé
+.|francais|Écris au féminin pluriel avec le bon article « un étudiant ».|des étudiantes|des étudiantes|+|exact|Référence fournie
+.|francais|Écris au féminin pluriel avec le bon article « un étudiant ».|des étudiantes|étudiantes|-|article|Déterminant demandé
+.|francais|Écris au féminin pluriel avec le bon article « un étudiant ».|des étudiantes|des étudiants|-|article|Masculin conservé
+.|francais|Quel fruit est désigné par « la banane » ?|la banane|la banane|+|exact|Référence fournie
+.|francais|Quel fruit est désigné par « la banane » ?|la banane|banane|+|article|Article facultatif
+.|francais|Quel fruit est désigné par « la banane » ?|la banane|une banane|+|sens|Article libre
+.|francais|Quel fruit est désigné par « la tomate » ?|la tomate|la tomate|+|exact|Référence fournie
+.|francais|Quel fruit est désigné par « la tomate » ?|la tomate|tomate|+|article|Article facultatif
+.|francais|Quel fruit est désigné par « la tomate » ?|la tomate|une tomate|+|sens|Article libre
+.|francais|Quel fruit est désigné par « la poire » ?|la poire|la poire|+|exact|Référence fournie
+.|francais|Quel fruit est désigné par « la poire » ?|la poire|poire|+|article|Article facultatif
+.|francais|Quel fruit est désigné par « la poire » ?|la poire|une poire|+|sens|Article libre
+.|francais|Quel fruit est désigné par « la fraise » ?|la fraise|la fraise|+|exact|Référence fournie
+.|francais|Quel fruit est désigné par « la fraise » ?|la fraise|fraise|+|article|Article facultatif
+.|francais|Quel fruit est désigné par « la fraise » ?|la fraise|une fraise|+|sens|Article libre
+.|histoire|Date complète (armistice de 1918) ?|11 novembre 1918|11 novembre 1918|+|exact|Référence fournie
+.|histoire|Date complète (armistice de 1918) ?|11 novembre 1918|1918|-|date|Jour et mois absents
+.|histoire|Date complète (armistice de 1918) ?|11 novembre 1918|2 novembre 1918|-|date|Jour erroné
+.|histoire|Date complète (débarquement en Normandie en 1944) ?|6 juin 1944|6 juin 1944|+|exact|Référence fournie
+.|histoire|Date complète (débarquement en Normandie en 1944) ?|6 juin 1944|1944|-|date|Jour et mois absents
+.|histoire|Date complète (débarquement en Normandie en 1944) ?|6 juin 1944|2 juin 1944|-|date|Jour erroné
+.|histoire|Date complète (chute du mur de Berlin) ?|9 novembre 1989|9 novembre 1989|+|exact|Référence fournie
+.|histoire|Date complète (chute du mur de Berlin) ?|9 novembre 1989|1989|-|date|Jour et mois absents
+.|histoire|Date complète (chute du mur de Berlin) ?|9 novembre 1989|2 novembre 1989|-|date|Jour erroné
+.|maths|Quel est le double de 7 ?|14|14|+|exact|Référence fournie
+.|maths|Quel est le double de 7 ?|14|7|-|nombre|Pas de double
+.|maths|Quel est le double de 7 ?|14|-14|-|nombre|Signe inversé
+.|maths|Quel est le double de 15 ?|30|30|+|exact|Référence fournie
+.|maths|Quel est le double de 15 ?|30|15|-|nombre|Pas de double
+.|maths|Quel est le double de 15 ?|30|-30|-|nombre|Signe inversé
+.|maths|Quel est le double de 23 ?|46|46|+|exact|Référence fournie
+.|maths|Quel est le double de 23 ?|46|23|-|nombre|Pas de double
+.|maths|Quel est le double de 23 ?|46|-46|-|nombre|Signe inversé
+.|maths|Quel est le double de 41 ?|82|82|+|exact|Référence fournie
+.|maths|Quel est le double de 41 ?|82|41|-|nombre|Pas de double
+.|maths|Quel est le double de 41 ?|82|-82|-|nombre|Signe inversé
+notions|sciences|Quel phénomène désigne un choc entre deux véhicules ?|collision|collision|+|exact|Référence fournie
+notions|sciences|Quel phénomène désigne un choc entre deux véhicules ?|collision|collusion|-|distracteur|Autre notion du quiz
+notions|sciences|Quel phénomène désigne un choc entre deux véhicules ?|collision|COLLISION|+|casse|Capitales libres pour ce mot
+notions|sciences|Quel mot désigne une entente secrète frauduleuse ?|collusion|collusion|+|exact|Référence fournie
+notions|sciences|Quel mot désigne une entente secrète frauduleuse ?|collusion|collision|-|distracteur|Autre notion du quiz
+notions|sciences|Quel mot désigne une entente secrète frauduleuse ?|collusion|COLLUSION|+|casse|Capitales libres pour ce mot
+notions|sciences|Quelle particule du noyau porte une charge positive ?|proton|proton|+|exact|Référence fournie
+notions|sciences|Quelle particule du noyau porte une charge positive ?|proton|photon|-|distracteur|Autre notion du quiz
+notions|sciences|Quelle particule du noyau porte une charge positive ?|proton|PROTON|+|casse|Capitales libres pour ce mot
+notions|sciences|Quel est le quantum de lumière ?|photon|photon|+|exact|Référence fournie
+notions|sciences|Quel est le quantum de lumière ?|photon|proton|-|distracteur|Autre notion du quiz
+notions|sciences|Quel est le quantum de lumière ?|photon|PHOTON|+|casse|Capitales libres pour ce mot
+.|sciences|Quel concept correspond au terme « gravitation » ?|gravitation|gravitation|+|exact|Référence fournie
+.|sciences|Quel concept correspond au terme « gravitation » ?|gravitation|gravitaton|+|coquille|Concept reconnaissable
+.|sciences|Quel concept correspond au terme « gravitation » ?|gravitation|la gravitation|+|coquille|Article facultatif
+.|sciences|Quel concept correspond au terme « chlorophylle » ?|chlorophylle|chlorophylle|+|exact|Référence fournie
+.|sciences|Quel concept correspond au terme « chlorophylle » ?|chlorophylle|chlorophyle|+|coquille|Concept reconnaissable
+.|sciences|Quel concept correspond au terme « chlorophylle » ?|chlorophylle|la chlorophylle|+|coquille|Article facultatif
+.|sciences|Quel concept correspond au terme « respiration » ?|respiration|respiration|+|exact|Référence fournie
+.|sciences|Quel concept correspond au terme « respiration » ?|respiration|respiraton|+|coquille|Concept reconnaissable
+.|sciences|Quel concept correspond au terme « respiration » ?|respiration|la respiration|+|coquille|Article facultatif
+.|maths|Range dans l’ordre croissant 3, 1, 2 en lettres.|un puis deux puis trois|puis deux puis trois|-|cardinal|Premier élément absent
+.|francais|Recopie la négation complète « il ne dort pas ».|il ne dort pas|il dort pas|-|négation|Particule requise
+.|francais|Recopie la négation complète « il ne dort pas ».|il ne dort pas|il ne dort|-|négation|Second élément requis
+.|francais|Complète « Il va … Lyon ».|à|a|-|homophone|Verbe au lieu de préposition
+.|francais|Quel animal porte une crinière et rugit ?|lion|Lion|+|casse|Majuscule libre
+.|espagnol|Traduis « éléphant ».|elefante|elefente|-|langue|Voyelle erronée, langue déclarée seulement
+.|allemand|Traduis « journal ».|Zeitung|Zeitong|-|langue|Voyelle erronée, langue déclarée seulement
+.|francais|Quel fruit jaune est courbé ?|banane|une banane|+|article|Article libre
+.|francais|Quel mot désigne un bâtiment où sont projetés des films ?|cinéma|cinema|+|accent|Accent facultatif
