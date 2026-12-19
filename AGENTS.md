@@ -44,3 +44,9 @@ Répondre en français, numéroter les réponses #NUMERO, signaler explicitement
 - Regrouper les opérations cohérentes, limiter les boucles de correction, produire des rapports synthétiques et consigner les résultats détaillés dans le dépôt. En cas de blocage persistant, documenter le problème et le point de reprise.
 - Signaler les missions susceptibles de consommer beaucoup de quota ; tenir compte des limites affichées sur 5 heures et sur la semaine lorsqu'elles sont accessibles. Ne pas inventer de consommation ni supposer des quotas indépendants entre outils.
 - Ces préférences ne doivent jamais réduire la couverture des tests requis, l'exactitude pédagogique, la sécurité ou les critères de validation. Elles ne changent pas automatiquement le modèle, la vitesse ou le raisonnement choisis dans l'interface.
+
+## Skills de projet (OPTI-002/003)
+- Pour une mission récurrente, utiliser le Skill de projet pertinent : `.agents/skills/soccaquiz-github/SKILL.md`, `soccaquiz-moteurs`, `soccaquiz-recette`, `soccaquiz-illustrations` ou `soccaquiz-pilotage` (même arborescence). Claude Code dispose de copies identiques sous `.claude/skills/`.
+- Les Skills sont des raccourcis procéduraux, pas des dérogations aux règles, contrats, critères et autorisations existants. N'activer que ceux nécessaires à la mission. Les références et scripts existants restent la source de vérité.
+- Modifier la source canonique et vérifier le miroir avec `python3 outils/synchroniser-skills.py`. Voir `.agents/skills/README.md`. Aucune activation ou fusion implicite.
+- Pour une mission suivie dans `pilotage/chantiers.json`, appliquer aussi `soccaquiz-pilotage` à la préparation et à la livraison. Actualiser le chantier uniquement dans le périmètre autorisé, avec preuve et prochaine action ; sinon transmettre une passation. La validation finale reste réservée à Yan.

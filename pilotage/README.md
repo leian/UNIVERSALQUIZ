@@ -18,7 +18,7 @@ Le tableau conserve la version 1 : les champs optionnels `moteurs` (les cinq ent
 Une mission référence un agent (ChatGPT, Codex, Claude), un mode (developpement, contre_expertise, recette, creation, documentation) et un état déclaré (a_confier, en_cours, livree, bloquee). À partir d'en_cours, une preuve textuelle est obligatoire (PR/SHA/rapport ou blocage réel). Aucun état n'est déduit d'un simple clic, d'une PR ou d'une CI. Ne jamais écrire un secret dans une preuve. Les prompts sont composés localement depuis la ligne et restent à transmettre par Yan : aucune IA n'est lancée automatiquement.
 
 ## Liaison Skills (004)
-Le Skill `soccaquiz-pilotage` est disponible au niveau du dépôt dans `.agents/skills/` et `.claude/skills/`. Les autres Skills lisent déjà les instructions communes et le suivi : suivre la section ajoutée dans echanges/README.md. PR #178 des quatre autres Skills indépendante ; après sa fusion, ajouter le cinquième nom à son script de synchronisation et vérifier les deux miroirs. Le contrôle ci-dessous vérifie déjà le miroir du Skill pilotage, indépendamment de #178.
+Le Skill `soccaquiz-pilotage` est disponible au niveau du dépôt dans `.agents/skills/` et `.claude/skills/`. Les autres Skills lisent déjà les instructions communes et le suivi : suivre la section ajoutée dans echanges/README.md. La PR #178 des quatre autres Skills est fusionnée. Le catalogue et `outils/synchroniser-skills.py` incluent désormais les cinq Skills ; chacun des quatre autres renvoie au Skill pilotage pour une mission suivie. Exécuter `python3 outils/synchroniser-skills.py` pour vérifier tous les miroirs, puis `node outils/pilotage.mjs verifier` pour le manifeste.
 
 Exemples (depuis la racine, sur la branche de travail) :
 ```sh

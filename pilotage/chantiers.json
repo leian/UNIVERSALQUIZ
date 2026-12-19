@@ -85,9 +85,9 @@
       "titre": "Productivité IA et Skills",
       "etat": "livre",
       "responsable": "ChatGPT / Codex / Claude",
-      "dependances": "Quatre Skills et synchronisation livrés dans #178.",
+      "dependances": "PR #178 fusionnée, quatre Skills intégrés ; catalogue de cinq Skills actualisé dans #180.",
       "validation": "CI, usage réel des Skills et mesure des économies.",
-      "action": "Qualifier #178 puis préparer OPTI-004 à 007.",
+      "action": "Qualifier l'usage réel des Skills, puis préparer OPTI-004 à 007.",
       "pr": 178,
       "missions": [
         {
@@ -258,9 +258,9 @@
       "titre": "Moteurs, missions et liaison Skills",
       "etat": "livre",
       "responsable": "ChatGPT / Yan",
-      "dependances": "PILOTAGE-001/002 fusionnés ; PR #178 des quatre Skills encore ouverte.",
+      "dependances": "PILOTAGE-001/002 et PR #178 fusionnés ; catalogue commun de cinq Skills actualisé.",
       "validation": "Vue moteurs et missions, prompts, outil local et tests validés ; pas de déploiement implicite.",
-      "action": "Contrôler et valider la livraison ; synchroniser le catalogue commun après #178.",
+      "action": "Vérifier la CI de #180, puis contrôler la console après mise à jour Apps Script.",
       "pr": 180
     }
   ],
