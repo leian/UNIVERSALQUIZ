@@ -261,7 +261,7 @@
       "dependances": "PILOTAGE-001/002 fusionnés ; PR #178 des quatre Skills encore ouverte.",
       "validation": "Vue moteurs et missions, prompts, outil local et tests validés ; pas de déploiement implicite.",
       "action": "Contrôler et valider la livraison ; synchroniser le catalogue commun après #178.",
-      "pr": 179
+      "pr": 180
     }
   ],
   "moteurs": [
