@@ -1,0 +1,84 @@
+# SoccaQuiz (leian) — CC BY-NC 4.0
+# quiz commun ou . (isolé)|matière|consigne|référence|saisie|signe|motif|justification
+.|sciences|Quel est le symbole du litre ?|L|l|+|sonde|Deux notations admises
+.|sciences|Quelle est l’unité de volume la plus courante ?|L|l|+|sonde|Deux notations admises
+.|géographie|Quelle est l’unité monétaire du Japon ?|yen|Yen|+|sonde|Nom monétaire
+.|histoire|Quel est le symbole de la France ?|coq|Coq|+|sonde|Emblème en lettres
+.|géographie|Quel pays appelle-t-on « España » en espagnol ?|Espagne|Espagnne|+|sonde|Pays en français reconnaissable
+.|histoire|Comment appelait-on le chancelier en allemand ?|Bismarck|Bismark|+|sonde|Nom propre reconnaissable
+.|géographie|Quelle est l’unité monétaire du Royaume-Uni ?|livre|Livre|+|sonde|Nom monétaire
+.|histoire|Quel animal est le symbole de la France ?|coq|Coq|+|sonde|Nom commun
+.|sciences|Quel pigment vert capte la lumière ?|chlorophylle|chlorophyle|+|sonde|Coquille reconnaissable
+.|sciences|Quel est le symbole de l’ohm ?|Ω|ω|-|sonde|Oméga majuscule requis
+.|français|Quel sigle désigne l’Union européenne ?|UE|ue|-|sonde|Capitales du sigle requises
+.|sciences|Quel est le symbole du litre ?|l|L|+|litre|Les deux casses du litre sont admises
+.|sciences|Quel est le symbole du millilitre ?|mL|ml|+|litre|Les deux casses du litre sont admises
+.|sciences|Quel est le symbole du centilitre ?|cl|cL|+|litre|Les deux casses du litre sont admises
+.|sciences|Quel est le symbole du décilitre ?|dL|dl|+|litre|Les deux casses du litre sont admises
+.|sciences|Quel est le symbole du hectolitre ?|hL|hl|+|litre|Les deux casses du litre sont admises
+.|sciences|Donne le symbole de l’unité « degré Celsius ».|°C|°c|-|unité|Symbole ou préfixe altéré
+.|sciences|Donne le symbole de l’unité « kilowattheure ».|kWh|KwH|-|unité|Symbole ou préfixe altéré
+.|sciences|Donne le symbole de l’unité « mégahertz ».|MHz|mhZ|-|unité|Symbole ou préfixe altéré
+.|sciences|Donne le symbole de l’unité « milliwatt ».|mW|Mw|-|unité|Symbole ou préfixe altéré
+.|sciences|Donne le symbole de l’unité « millilitre ».|mL|Ml|-|unité|Symbole ou préfixe altéré
+.|sciences|Donne le symbole de l’unité « kiloohm ».|kΩ|Kω|-|unité|Symbole ou préfixe altéré
+.|sciences|Donne le symbole de l’unité « microampère ».|μA|Μa|-|unité|Symbole ou préfixe altéré
+.|sciences|Donne le symbole de l’unité « pascal ».|Pa|pA|-|unité|Symbole ou préfixe altéré
+.|sciences|Donne le symbole de l’unité « kelvin ».|K|k|-|unité|Symbole ou préfixe altéré
+.|sciences|Donne le symbole de l’unité « joule ».|J|j|-|unité|Symbole ou préfixe altéré
+.|sciences|Donne le symbole de l’unité « kilogramme ».|kg|KG|-|unité|Symbole ou préfixe altéré
+.|sciences|Donne le symbole de l’unité « hertz ».|Hz|hZ|-|unité|Symbole ou préfixe altéré
+.|sciences|Donne le symbole de l’unité « kilomètre par heure ».|km/h|KM/H|-|unité|Symbole ou préfixe altéré
+.|sciences|Donne le symbole de l’unité « mètre carré ».|m²|M²|-|unité|Symbole ou préfixe altéré
+.|sciences|Quel est le symbole chimique de cet élément, néon ?|Ne|NE|-|élément|Casse normalisée du symbole
+.|sciences|Quel est le symbole chimique de cet élément, argent ?|Ag|AG|-|élément|Casse normalisée du symbole
+.|sciences|Quel est le symbole chimique de cet élément, or ?|Au|AU|-|élément|Casse normalisée du symbole
+.|sciences|Quel est le symbole chimique de cet élément, silicium ?|Si|SI|-|élément|Casse normalisée du symbole
+.|sciences|Quel est le symbole chimique de cet élément, carbone ?|C|c|-|élément|Casse normalisée du symbole
+.|sciences|Quel est le symbole chimique de cet élément, hélium ?|He|HE|-|élément|Casse normalisée du symbole
+.|sciences|Quel est le symbole chimique de cet élément, magnésium ?|Mg|MG|-|élément|Casse normalisée du symbole
+.|sciences|Quel est le symbole chimique de cet élément, oganesson ?|Og|OG|-|élément|Casse normalisée du symbole
+.|géographie|Quelle est l’unité monétaire de ce pays, France ?|euro|Euro|+|monnaie|Nom de monnaie en lettres
+.|géographie|Quelle est l’unité monétaire de ce pays, Corée du Sud ?|won|Won|+|monnaie|Nom de monnaie en lettres
+.|géographie|Quelle est l’unité monétaire de ce pays, Mexique ?|peso|Peso|+|monnaie|Nom de monnaie en lettres
+.|géographie|Quelle est l’unité monétaire de ce pays, Canada ?|dollar|Dollar|+|monnaie|Nom de monnaie en lettres
+.|géographie|Quelle est l’unité monétaire de ce pays, Roumanie ?|leu|Leu|+|monnaie|Nom de monnaie en lettres
+.|géographie|Quelle est l’unité monétaire de ce pays, Pérou ?|sol|Sol|+|monnaie|Nom de monnaie en lettres
+.|autre|Quel est le symbole de la royauté française ?|lys|Lys|+|emblème|Nom commun, initiale libre
+.|autre|Quel est le symbole de la fin des hostilités ?|paix|Paix|+|emblème|Nom commun, initiale libre
+.|autre|Quel est le symbole de la force ?|lion|Lion|+|emblème|Nom commun, initiale libre
+.|autre|Quel est le symbole de la paix ?|colombe|Colombe|+|emblème|Nom commun, initiale libre
+.|autre|Quel est le symbole de l’amour ?|rose|Rose|+|emblème|Nom commun, initiale libre
+.|sciences|Quelle est l’unité en toutes lettres pour cette notion, durée de douze mois ?|an|An|+|nom|Unité écrite en lettres
+.|sciences|Quelle est l’unité en toutes lettres pour cette notion, distance entre deux appuis ?|pas|Pas|+|nom|Unité écrite en lettres
+.|sciences|Quelle est l’unité en toutes lettres pour cette notion, information binaire ?|bit|Bit|+|nom|Unité écrite en lettres
+.|sciences|Quelle est l’unité en toutes lettres pour cette notion, durée de 24 heures ?|jour|Jour|+|nom|Unité écrite en lettres
+.|sciences|Quelle est l’unité en toutes lettres pour cette notion, pression égale à 100 000 Pa ?|bar|Bar|+|nom|Unité écrite en lettres
+.|autre|Quel sigle désigne l’organisation des Nations unies pour l’éducation, la science et la culture ?|UNESCO|unesco|-|sigle|Capitales attendues
+.|autre|Quel sigle désigne l’Organisation des Nations unies ?|ONU|onu|-|sigle|Capitales attendues
+.|autre|Quel sigle désigne la Société nationale des chemins de fer français ?|SNCF|sncf|-|sigle|Capitales attendues
+.|autre|Quel sigle désigne l’Organisation mondiale de la santé ?|OMS|oms|-|sigle|Capitales attendues
+.|autre|Traduis « papillon » en espagnol ?|mariposa|maripoza|-|cible|Orthographe du terme étranger demandée
+.|autre|Comment dit-on « papillon » en espagnol ?|mariposa|maripoza|-|cible|Orthographe du terme étranger demandée
+.|autre|Que signifie « mariposa » en espagnol ?|papillon|papilon|+|source|Sens français reconnaissable malgré la coquille
+.|autre|Traduis « mariposa » en français depuis le mot en espagnol.|papillon|papilon|+|source|Sens français reconnaissable malgré la coquille
+.|autre|Traduis « fenêtre » en allemand ?|Fenster|Fenstar|-|cible|Orthographe du terme étranger demandée
+.|autre|Comment dit-on « fenêtre » en allemand ?|Fenster|Fenstar|-|cible|Orthographe du terme étranger demandée
+.|autre|Que signifie « Fenster » en allemand ?|fenêtre|fenètre|+|source|Sens français reconnaissable malgré la coquille
+.|autre|Traduis « Fenster » en français depuis le mot en allemand.|fenêtre|fenètre|+|source|Sens français reconnaissable malgré la coquille
+.|autre|Traduis « fromage » en italien ?|formaggio|formagio|-|cible|Orthographe du terme étranger demandée
+.|autre|Comment dit-on « fromage » en italien ?|formaggio|formagio|-|cible|Orthographe du terme étranger demandée
+.|autre|Que signifie « formaggio » en italien ?|fromage|fromagee|+|source|Sens français reconnaissable malgré la coquille
+.|autre|Traduis « formaggio » en français depuis le mot en italien.|fromage|fromagee|+|source|Sens français reconnaissable malgré la coquille
+.|autre|Traduis « éléphant » en portugais ?|elefante|elefente|-|cible|Orthographe du terme étranger demandée
+.|autre|Comment dit-on « éléphant » en portugais ?|elefante|elefente|-|cible|Orthographe du terme étranger demandée
+.|autre|Que signifie « elefante » en portugais ?|éléphant|éléfant|+|source|Sens français reconnaissable malgré la coquille
+.|autre|Traduis « elefante » en français depuis le mot en portugais.|éléphant|éléfant|+|source|Sens français reconnaissable malgré la coquille
+.|autre|Traduis « ordinateur » en anglais ?|computer|computar|-|cible|Orthographe du terme étranger demandée
+.|autre|Comment dit-on « ordinateur » en anglais ?|computer|computar|-|cible|Orthographe du terme étranger demandée
+.|autre|Que signifie « computer » en anglais ?|ordinateur|ordinatur|+|source|Sens français reconnaissable malgré la coquille
+.|autre|Traduis « computer » en français depuis le mot en anglais.|ordinateur|ordinatur|+|source|Sens français reconnaissable malgré la coquille
+.|autre|Traduis « bibliothèque » en espagnol ?|biblioteca|biblioteka|-|cible|Orthographe du terme étranger demandée
+.|autre|Comment dit-on « bibliothèque » en espagnol ?|biblioteca|biblioteka|-|cible|Orthographe du terme étranger demandée
+.|autre|Que signifie « biblioteca » en espagnol ?|bibliothèque|bibliothèqe|+|source|Sens français reconnaissable malgré la coquille
+.|autre|Traduis « biblioteca » en français depuis le mot en espagnol.|bibliothèque|bibliothèqe|+|source|Sens français reconnaissable malgré la coquille
