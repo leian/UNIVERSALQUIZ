@@ -13,3 +13,5 @@ Lire AGENTS.md, echanges/README.md, CONTEXTE_PROJET.md et le contrat, le prompt 
 ## Exécution
 Relever la base, préciser les invariants et les critères d'arrêt du lot ; respecter le périmètre, la politique d'abstention et les décisions d'activation. Ne jamais inventer un oracle ou en dériver les attendus du code évalué. Rejouer les cas de référence sur la bonne version, produire des cas indépendants, documenter toute divergence et les mesures réelles. Préférer les validateurs existants et soccaquiz-recette.
 Déposer exactement les fichiers prescrits sous echanges/ ou le chemin du cahier des charges, avec A-REPRENDRE.md si demandé et une PR ciblée. Le rôle d'intégration et de contre-expertise défini pour le lot reste inchangé. Pas de modification de score, activation, extension de périmètre ou publication sans décision explicite.
+
+Pour une mission suivie dans `pilotage/chantiers.json`, appliquer aussi `soccaquiz-pilotage` à la préparation et à la livraison, sans élargir le mandat ni déduire une validation métier de la CI.

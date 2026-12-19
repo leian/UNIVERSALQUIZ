@@ -9,3 +9,5 @@ Lire AGENTS.md, CLAUDE.md (conventions et tests), tests/RECETTE-CI.md, .github/w
 - Documentation seule : contrôler le diff, les liens, les références et les outils ajoutés ; ne pas modifier la CI.
 - Recette réelle : respecter les autorisations OAuth et comptes de test ; aucune donnée famille dans GitHub. Simulateurs, Gemini/Grok, vrai Drive, affichage mobile et production sont des preuves distinctes.
 Rapport court : SHA, commandes et résultats (codes de sortie, nombres lorsqu'observés), preuves CI, échecs et limites, étapes non jouées, prochaine décision. Ne pas inventer une validation ni réduire les tests obligatoires pour économiser du quota.
+
+Pour une mission suivie dans `pilotage/chantiers.json`, appliquer aussi `soccaquiz-pilotage` à la préparation et à la livraison, sans élargir le mandat ni déduire une validation métier de la CI.

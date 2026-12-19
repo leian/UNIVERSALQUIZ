@@ -2,6 +2,8 @@
 
 **Organisation commune des agents : [AGENTS.md](../AGENTS.md).** Les conventions et protocoles spécifiques de ce document restent applicables.
 
+**Suivi des chantiers :** utiliser le [manifeste et la procédure de pilotage](../pilotage/README.md) et le Skill [soccaquiz-pilotage](../.agents/skills/soccaquiz-pilotage/SKILL.md) lorsqu'une mission concerne une ligne suivie. Après livraison, actualiser la seule ligne concernée avec preuve et prochaine action, si autorisé dans la PR ; vérifier avec `node outils/pilotage.mjs verifier`. Aucun statut de fusion, de recette réelle ou de production n'est déduit d'une déclaration. Si la mission ne peut modifier le suivi, remettre la passation correspondante.
+
 Dossier de dépôt des lots, **validé par Yan par pull request**. Rien ici n'est lu par l'application ni publié pour les familles (hors `docs/` et hors des chemins qui republient le relais).
 
 ## Qui dépose quoi

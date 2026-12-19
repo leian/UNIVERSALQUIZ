@@ -5,6 +5,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 import { createHash } from 'node:crypto';
+import { empreinte, appliquer } from '../outils/pilotage.mjs';
 const RACINE = join(dirname(fileURLToPath(import.meta.url)), '..');
 let echecs = 0;
 const ok = (c, m) => { console.log((c ? '✅ ' : '❌ ') + '[console] ' + m); if (!c) echecs++; };
@@ -70,6 +71,11 @@ const pilotageFixture = { version:1, revue:'2026-12-19', chantiers:[
   ['SQCE-003','P0','livre',175], ['SQCE-004','P0','livre',176], ['OPTI','P1','livre',178],
   ['SCHEMAS-017','P1','livre',169], ['UX-TON','P1','recette',157], ['AIDE','P1','livre',156], ['SQGE','P3','suspendu',148]
 ].map(([id,priorite,etat,pr]) => ({id,priorite,etat,pr,titre:id,responsable:'Yan',dependances:'Test',validation:'Vérifier',action:'Contrôler',reference:'connaissances/sqce/PROMPT-SQCE-003.md'})) };
+pilotageFixture.moteurs = JSON.parse(pilotageReel).moteurs;
+pilotageFixture.chantiers[0].moteur = 'SQCE';
+pilotageFixture.chantiers[0].missions = [{agent:'Claude',mode:'contre_expertise',etat:'a_confier'}];
+pilotageFixture.chantiers[2].missions = [{agent:'Codex',mode:'recette',etat:'a_confier'}];
+pilotageFixture.chantiers[6].moteur = 'SQGE';
 depot['pilotage/chantiers.json'] = JSON.stringify(pilotageFixture);
 let jetonValide = true;
 const props = {}, uprops = {}, cache = {};
@@ -379,6 +385,18 @@ ok(invitation.includes('https://app.soccaquiz.fr/connexion/'), 'le mail d\'invit
 // Pilotage : manifeste, accès, lecture GitHub, CI et cache.
 {
   ok(ctx.pilotageManifeste_(pilotageReel).chantiers.length > 0, 'pilotage : manifeste réel valide');
+  const invalid = modifier => { const m = JSON.parse(JSON.stringify(pilotageFixture)); modifier(m); try { ctx.pilotageManifeste_(JSON.stringify(m)); return false; } catch { return true; } };
+  const norme = ctx.pilotageManifeste_(JSON.stringify(pilotageFixture));
+  ok(norme.moteurs.length === 5 && norme.chantiers[0].missions[0].agent === 'Claude', 'pilotage : cinq moteurs et missions normalisés');
+  ok(invalid(m => m.moteurs[0].id = 'INCONNU') && invalid(m => m.moteurs[0].id = m.moteurs[1].id) && invalid(m => m.chantiers[0].moteur = 'INCONNU'), 'pilotage : moteurs inconnus et doublons refusés');
+  ok(invalid(m => m.chantiers[0].missions[0].agent = 'Autre') && invalid(m => m.chantiers[0].missions.push(m.chantiers[0].missions[0])) && invalid(m => m.chantiers[0].missions[0].etat = 'livree') && invalid(m => m.moteurs[0].reference = 'docs/../secret'), 'pilotage : missions sans preuve, agents inconnus, doublons et référence moteur arbitraire refusés');
+  const legacy = JSON.parse(JSON.stringify(pilotageFixture)); delete legacy.moteurs; legacy.chantiers.forEach(x => { delete x.moteur; delete x.missions; });
+  ok(ctx.pilotageManifeste_(JSON.stringify(legacy)).moteurs.length === 0, 'pilotage : ancien manifeste compatible');
+  const ini = JSON.stringify(pilotageFixture), h = empreinte(ini), date = '2026-12-19';
+  const mod = JSON.parse(appliquer(ini,'SQCE-003',h,date,{action:'Contrôler les preuves'}));
+  ok(mod.chantiers[0].action === 'Contrôler les preuves' && JSON.stringify(mod.chantiers.slice(1)) === JSON.stringify(pilotageFixture.chantiers.slice(1)) && JSON.stringify(mod.moteurs) === JSON.stringify(pilotageFixture.moteurs), 'outil pilotage : un seul chantier modifié');
+  const refuseMaj = (sha,patch) => { try { appliquer(ini,'SQCE-003',sha,date,patch); return false; } catch { return true; } };
+  ok(refuseMaj('ancien', {action:'x'}) && refuseMaj(h,{id:'AUTRE'}) && refuseMaj(h,{etat:'valide'}) && refuseMaj(h,{missions:[{agent:'Claude',mode:'contre_expertise',etat:'livree'}]}), 'outil pilotage : concurrence, champ interdit, validation et preuve manquante refusés');
   const commitsAvant = commits.length, appelsAvant = pilotageAppels.length;
   actif = '';
   let refuse = false; try { ctx.apiPilotage(true); } catch (e) { refuse = /Réservé/.test(e.message); }
@@ -421,6 +439,14 @@ ok(invitation.includes('https://app.soccaquiz.fr/connexion/'), 'le mail d\'invit
       r.pilotage = document.querySelector('[data-o="pilotage"]').classList.contains('on') && /Pilotage du projet/.test(document.body.textContent) && /SQCE-003/.test(document.body.textContent) && /CI en échec/.test(document.body.textContent) && !document.querySelector('#pilot-xss');
       val('#pilot-filtre', 'P3'); r.filtre = /SQGE/.test(document.querySelector('.pilot-cartes').textContent) && !/SQCE-003/.test(document.querySelector('.pilot-cartes').textContent);
       val('#pilot-filtre', 'tous'); clic('#pilot-refresh'); await t(50); r.raf = /SQCE-003/.test(document.querySelector('.pilot-cartes').textContent);
+      clic('[data-pilot-vue="moteurs"]'); await t(20);
+      r.moteurs = document.querySelectorAll('.pilot-carte').length === 5 && /SQCE-003/.test(document.querySelector('.pilot-cartes').textContent) && /SQGE/.test(document.querySelector('.pilot-cartes').textContent);
+      clic('[data-pilot-vue="missions"]'); await t(20);
+      r.missions = document.querySelectorAll('.pilot-carte').length === 2;
+      val('#pilot-agent','Claude');
+      const prompt = document.querySelector('#pilot-prompt-SQCE-003-0');
+      r.missionFiltre = document.querySelectorAll('.pilot-carte').length === 1 && !!prompt && /sans modifier la branche étudiée/.test(prompt.value) && /Pas de fusion/.test(prompt.value);
+      clic('[data-pilot-vue="chantiers"]');
       clic('[data-o="mascottes"]'); await t(50);
       r.m = /Mascottes de base/.test(document.body.textContent) && !document.querySelector('#m-type') && /toise-f\.png/.test(document.body.innerHTML);
       val('#m-img', 'bravo'); await t(20); r.m2 = /Modifie l.image Accueil/.test(document.querySelector('#m-prompt').value);
@@ -438,7 +464,7 @@ ok(invitation.includes('https://app.soccaquiz.fr/connexion/'), 'le mail d\'invit
     await pg.waitForSelector('.pilot-cartes');
     const mobile = await pg.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
     await br.close();
-    ok(!err.length && vu.pilotage && vu.filtre && vu.raf && mobile, 'console, Pilotage : accueil, filtre, actualisation, échappement et mobile — ' + JSON.stringify({ vu, mobile, err }));
+    ok(!err.length && vu.pilotage && vu.filtre && vu.raf && vu.moteurs && vu.missions && vu.missionFiltre && mobile, 'console, Pilotage : accueil, filtre, actualisation, échappement et mobile — ' + JSON.stringify({ vu, mobile, err }));
     ok(!err.length && vu.m && vu.m2, 'console, onglet Mascottes : mascottes de base seulement (toise + mascotte actuelle, puis modifications) — ' + err.join(' / '));
     ok(!err.length && vu.p && vu.n && vu.e, 'console, onglet Récompenses : socca à habiller d\'après la mascotte des petits, posture nouvelle (idées) ou à redessiner — ' + JSON.stringify(vu));
   }
