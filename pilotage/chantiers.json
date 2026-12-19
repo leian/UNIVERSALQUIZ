@@ -262,6 +262,75 @@
       "validation": "Vue moteurs et missions, prompts, outil local et tests validés ; pas de déploiement implicite.",
       "action": "Vérifier la CI de #180, puis contrôler la console après mise à jour Apps Script.",
       "pr": 180
+    },
+    {
+      "id": "ACCUEIL-001",
+      "titre": "Nouvelle page d’accueil soccaquiz.fr",
+      "responsable": "ChatGPT / Codex / Yan",
+      "dependances": "Benchmark initial ; inventaire et captures PLAQUETTE-001 ; dépôt leian/soccaquiz.fr.",
+      "validation": "Trois propositions desktop/mobile ; charte, accessibilité, liens et choix Yan ; recette avant publication.",
+      "action": "Maquettiser les trois directions, recommander une variante et la soumettre à Yan.",
+      "missions": [
+        {
+          "agent": "ChatGPT",
+          "mode": "creation",
+          "etat": "a_confier"
+        },
+        {
+          "agent": "Codex",
+          "mode": "developpement",
+          "etat": "a_confier"
+        }
+      ],
+      "priorite": "P1",
+      "etat": "a_faire",
+      "reference": "echanges/communication/ACCUEIL-001.md"
+    },
+    {
+      "id": "PLAQUETTE-001",
+      "titre": "Plaquette A4 fonctionnalités et écrans",
+      "responsable": "ChatGPT / Codex / Yan",
+      "dependances": "Sources UI, fixtures Playwright, mascottes et schémas GitHub ; captures fictives.",
+      "validation": "Fonctions par groupe et vrais écrans parent/apprenant ; PDF A4 lisible, HTML modifiable, inventaire exhaustif et crédits.",
+      "action": "Inventorier les fonctions et capturer les écrans réels de démonstration ; produire le PDF et sa source.",
+      "missions": [
+        {
+          "agent": "Codex",
+          "mode": "documentation",
+          "etat": "a_confier"
+        },
+        {
+          "agent": "ChatGPT",
+          "mode": "creation",
+          "etat": "a_confier"
+        }
+      ],
+      "priorite": "P1",
+      "etat": "a_faire",
+      "reference": "echanges/communication/PLAQUETTE-001.md"
+    },
+    {
+      "id": "ARCHITECTURE-001",
+      "titre": "Plaquette fonctionnement et interactions",
+      "responsable": "ChatGPT / Claude / Yan",
+      "dependances": "Code des interfaces, relais, Drive, IA, GitHub Pages et console ; architecture actuelle, pas historique.",
+      "validation": "Flux et droits exacts par rôle ; schéma A4, source modifiable ; contre-expertise et accord Yan.",
+      "action": "Auditer les routes et flux puis réaliser le diagramme et la plaquette ; prévoir accès console.",
+      "missions": [
+        {
+          "agent": "ChatGPT",
+          "mode": "documentation",
+          "etat": "a_confier"
+        },
+        {
+          "agent": "Claude",
+          "mode": "contre_expertise",
+          "etat": "a_confier"
+        }
+      ],
+      "priorite": "P1",
+      "etat": "a_faire",
+      "reference": "echanges/communication/ARCHITECTURE-001.md"
     }
   ],
   "moteurs": [
