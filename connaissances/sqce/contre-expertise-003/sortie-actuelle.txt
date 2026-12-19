@@ -1,0 +1,12 @@
+FAUSSE ALERTE	+	1	casse	Quel est le symbole du litre ?	L ← l
+FAUSSE ALERTE	+	1	casse	Quelle est l’unité de volume la plus courante ?	L ← l
+FAUSSE ALERTE	+	1	casse	Quelle est l’unité monétaire du Japon ?	yen ← Yen
+FAUSSE ALERTE	+	1	casse	Quel est le symbole de la France ?	coq ← Coq
+	+	0	hors	Quel pays appelle-t-on « España » en espagnol ?	Espagne ← Espagnne
+	+	0	hors	Comment appelait-on le chancelier en allemand ?	Bismarck ← Bismark
+	+	1	abstention	Quelle est l’unité monétaire du Royaume-Uni ?	livre ← Livre
+	+	1	abstention	Quel animal est le symbole de la France ?	coq ← Coq
+	+	3	abstention	Quel pigment vert capte la lumière ?	chlorophylle ← chlorophyle
+	-	1	casse	Quel est le symbole de l’ohm ?	Ω ← ω
+	-	1	casse	Quel sigle désigne l’Union européenne ?	UE ← ue
+fausses alertes : 4
