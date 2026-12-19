@@ -1,0 +1,23 @@
+FAUSSE ALERTE	+	1	casse	Quel sigle désigne la maladie à coronavirus 2019 ?	COVID ← covid
+FAUSSE ALERTE	+	1	casse	Quel sigle désigne le pacte civil de solidarité ?	PACS ← pacs
+FAUSSE ALERTE	+	1	casse	Quel sigle désigne une société d’investissement à capital variable ?	SICAV ← sicav
+FAUSSE ALERTE	+	1	casse	Quel sigle désigne le modulateur-démodulateur ?	MODEM ← modem
+FAUSSE ALERTE	+	1	casse	Quel sigle désigne une zone à urbaniser en priorité ?	ZUP ← zup
+FAUSSE ALERTE	+	1	casse	Quel sigle désigne une diode électroluminescente ?	LED ← led
+	-	1	abstention	Quel sigle en majuscules désigne le syndrome d’immunodéficience acquise ?	SIDA ← sida
+VRAIE	-	1	casse	Donne le sigle en majuscules de l’Organisation des Nations unies.	ONU ← Onu
+VRAIE	-	1	casse	Quel est le symbole de l’heure ?	h ← H
+VRAIE	-	1	casse	Quel est le symbole du kilooctet ?	ko ← Ko
+VRAIE	-	1	casse	Quel est le symbole du watt ?	W ← w
+VRAIE	-	1	casse	Quel est le symbole chimique du sodium ?	Na ← NA
+VRAIE	-	1	casse	Quel est le symbole du cobalt ?	Co ← CO
+VRAIE	-	1	casse	Quel est le symbole du degré Celsius ?	°C ← °c
+VRAIE	-	1	casse	Quel est le symbole de l’ohm ?	Ω ← ω
+	+	1	abstention	Quel est le symbole du litre ?	L ← l
+	+	0	hors	Quel est le symbole du micromètre ?	µm ← μm
+	+	1	abstention	Quel est le symbole du microlitre ?	µL ← µl
+	?	1	abstention	Quel est le symbole de la vitesse ?	v ← V
+	?	1	abstention	Quel est le symbole de l’intensité électrique ?	I ← i
+	+	1	abstention	Quel est le symbole du jour ?	j ← J
+	+	1	abstention	Quel est le symbole de la République française ?	Marianne ← marianne
+fausses alertes : 6 · discutables : 0 · vraies : 8
