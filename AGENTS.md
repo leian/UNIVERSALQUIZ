@@ -33,7 +33,7 @@ Privilégier les missions autonomes et complètes ; limiter les interventions de
 ## Qualité et livraison
 Respecter les contrats des moteurs et les licences ; ne pas élargir les périmètres sans décision. Pour les schémas, suivre exactement echanges/README.md : préserver les crédits existants, appliquer la licence des nouveaux lots, documenter la provenance réelle (génération IA comprise), vérifier exactitude scientifique, lisibilité, zones et catalogue. Privilégier SVG programmé lorsque la précision géométrique l'exige et la génération d'images pour le rendu artistique, si l'outil est effectivement disponible.
 Exécuter les tests pertinents prescrits dans CLAUDE.md et les contrats ; pour une modification documentaire seule, vérifier les liens et la cohérence du diff. Ne pas déclarer une recette réelle, un test, une fusion ou une publication sans preuve. Distinguer réalisé, testé, validé, fusionné et publié. Documenter les anomalies, limites, décisions et prochaine priorité dans la PR et le suivi existant si pertinent.
-Répondre en français, numéroter les réponses #NUMERO, signaler explicitement les limites techniques.
+Répondre en français, numéroter chaque réponse par un numéro incrémenté (#1, #2, #3…, jamais la chaîne littérale « #NUMERO » ; chaque fil ou conversation tient son propre compteur depuis #1), signaler explicitement les limites techniques.
 
 ## Optimisation de la consommation des ressources IA
 - Privilégier les modèles légers pour les tâches simples et répétitives ; raisonnement moyen par défaut, faible lorsque suffisant, élevé pour les difficultés justifiées.
