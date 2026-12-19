@@ -1,0 +1,23 @@
+FAUSSE ALERTE	+	1	casse	Quel sigle désigne le syndrome d’immunodéficience acquise ?	SIDA ← sida
+FAUSSE ALERTE	+	1	casse	Quel sigle désigne un objet volant non identifié ?	OVNI ← ovni
+FAUSSE ALERTE	+	1	casse	Quel sigle désigne un appareil qui émet une lumière très concentrée ?	LASER ← laser
+FAUSSE ALERTE	+	1	casse	Quel sigle désigne l’Organisation des Nations unies ?	ONU ← Onu
+FAUSSE ALERTE	+	1	casse	Quel sigle désigne l’organisation des Nations unies pour l’éducation et la culture ?	UNESCO ← Unesco
+FAUSSE ALERTE	+	1	casse	Quel sigle désigne le salaire minimum en France ?	SMIC ← Smic
+DISCUTABLE	?	1	casse	Quel est le symbole de la tension électrique ?	U ← u
+DISCUTABLE	?	1	casse	Quel est le symbole du chiffre romain cinq ?	V ← v
+DISCUTABLE	?	1	casse	Quel est le symbole du point cardinal nord ?	N ← n
+VRAIE	-	1	casse	Quel est le symbole de la masse ?	m ← M
+VRAIE	-	1	casse	Quel est le symbole du kilomètre carré ?	km² ← Km²
+VRAIE	-	1	casse	Quel est le symbole du kilomètre par heure ?	km/h ← KM/H
+VRAIE	-	1	casse	Quel est le symbole du mégaoctet ?	Mo ← mo
+VRAIE	-	1	casse	Quel est le symbole du millilitre ?	mL ← ML
+	+	1	abstention	Quel est le symbole du décalitre ?	daL ← dal
+VRAIE	-	1	casse	Quel est le symbole du kilowattheure ?	kWh ← kwh
+	+	1	abstention	Quel est le symbole du litre par minute ?	L/min ← l/min
+	+	0	hors	Traduis « dog » en français.	chien ← chein
+	+	0	hors	Comment dit-on « computer » en français ?	ordinateur ← ordinatuer
+	+	0	hors	Quel mot anglais « week-end » signifie-t-il en français ?	fin de semaine ← fin de semiane
+	-	0	hors	Comment dit-on « chien » en anglais ?	dog ← dgo
+	+	3	abstention	Quelle devise « Liberté, égalité, fraternité » traduit-on en latin ?	Libertas ← Libertsa
+fausses alertes : 6 · discutables : 3 · vraies : 6
