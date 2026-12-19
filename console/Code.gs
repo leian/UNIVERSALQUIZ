@@ -865,6 +865,10 @@ function apiEnvoyer(d) {
 const PILOTAGE_CACHE_ = 'pilotage-v1';
 const PILOTAGE_TENTATIVE_ = 'pilotage-tentative-v1';
 const PILOTAGE_ETATS_ = ['a_faire', 'livre', 'recette', 'suspendu', 'valide'];
+const PILOTAGE_MOTEURS_ = ['SQKE', 'SQLQ', 'SQPE', 'SQCE', 'SQGE'];
+const PILOTAGE_AGENTS_ = ['ChatGPT', 'Codex', 'Claude'];
+const PILOTAGE_MODES_ = ['developpement', 'contre_expertise', 'recette', 'creation', 'documentation'];
+const PILOTAGE_MISSIONS_ = ['a_confier', 'en_cours', 'livree', 'bloquee'];
 
 function pilotageManifeste_(texte) {
   if (typeof texte !== 'string' || texte.length > 24000) throw new Error('Manifeste de pilotage trop volumineux.');
@@ -874,6 +878,19 @@ function pilotageManifeste_(texte) {
     if (typeof v !== 'string' || !v.trim() || v.length > max) throw new Error('Champ de pilotage invalide.');
     return v;
   };
+  const reference = v => {
+    if (typeof v !== 'string' || v.length > 180 || !/^[a-zA-Z0-9_-]+(?:\/[a-zA-Z0-9_.-]+)+$/.test(v) || v.split('/').some(s => s === '.' || s === '..')) throw new Error('Référence de pilotage invalide.');
+    return v;
+  };
+  const moteurs = [], moteurIds = new Set();
+  if (m.moteurs !== undefined) {
+    if (!Array.isArray(m.moteurs) || m.moteurs.length !== 5) throw new Error('Les cinq moteurs doivent être référencés.');
+    m.moteurs.forEach(x => {
+      if (!x || !PILOTAGE_MOTEURS_.includes(x.id) || moteurIds.has(x.id)) throw new Error('Moteur invalide ou dupliqué.');
+      moteurIds.add(x.id);
+      moteurs.push({ id: x.id, role: champ(x.role, 100), version: champ(x.version, 100), couverture: champ(x.couverture, 240), etat: champ(x.etat, 240), limite: champ(x.limite, 240), reference: reference(x.reference) });
+    });
+  }
   const chantiers = m.chantiers.map(x => {
     if (!x || typeof x.id !== 'string' || typeof x.priorite !== 'string' || !/^[A-Z0-9-]{1,32}$/.test(x.id) || ids.has(x.id) || !/^P[0-3]$/.test(x.priorite) || !PILOTAGE_ETATS_.includes(x.etat)) throw new Error('Identifiant, priorité ou état invalide.');
     ids.add(x.id);
@@ -883,14 +900,29 @@ function pilotageManifeste_(texte) {
       if (!Number.isSafeInteger(x.pr) || x.pr < 1 || x.pr > 10000000) throw new Error('Numéro de PR invalide.');
       c.pr = x.pr; prs.add(x.pr);
     }
-    if (x.reference !== undefined) {
-      if (typeof x.reference !== 'string' || x.reference.length > 180 || !/^[a-zA-Z0-9_-]+(?:\/[a-zA-Z0-9_.-]+)+$/.test(x.reference) || x.reference.split('/').some(s => s === '.' || s === '..')) throw new Error('Référence de pilotage invalide.');
-      c.reference = x.reference;
+    if (x.reference !== undefined) c.reference = reference(x.reference);
+    if (x.moteur !== undefined) {
+      if (!moteurIds.has(x.moteur)) throw new Error('Moteur du chantier inconnu.');
+      c.moteur = x.moteur;
+    }
+    if (x.missions !== undefined) {
+      if (!Array.isArray(x.missions) || x.missions.length > 3) throw new Error('Missions invalides.');
+      const cles = new Set();
+      c.missions = x.missions.map(z => {
+        if (!z || !PILOTAGE_AGENTS_.includes(z.agent) || !PILOTAGE_MODES_.includes(z.mode) || !PILOTAGE_MISSIONS_.includes(z.etat)) throw new Error('Mission invalide.');
+        const cle = z.agent + '/' + z.mode;
+        if (cles.has(cle)) throw new Error('Mission dupliquée.');
+        cles.add(cle);
+        const mission = { agent: z.agent, mode: z.mode, etat: z.etat };
+        if (z.preuve !== undefined) mission.preuve = champ(z.preuve, 240);
+        if (z.etat !== 'a_confier' && !mission.preuve) throw new Error('Preuve de mission manquante.');
+        return mission;
+      });
     }
     return c;
   });
   if (prs.size > 12) throw new Error('Trop de PR suivies.');
-  return { revue: m.revue, chantiers };
+  return { revue: m.revue, chantiers, moteurs };
 }
 
 function pilotagePr_(p, numero) {
@@ -945,7 +977,7 @@ function pilotageCollecter_() {
   });
   const prs = Array.from(suivies.values());
   const autres = Array.from(ouvertes.values()).filter(p => !suivies.has(p.numero));
-  return { date: Date.now(), revue: m.revue, chantiers: m.chantiers, prs,
+  return { date: Date.now(), revue: m.revue, chantiers: m.chantiers, moteurs: m.moteurs, prs,
     autres: autres.slice(0, 15), autresTotal: autres.length, listeLimitee: r.j.length >= 50,
     partiel: prs.some(p => p.etat === 'inconnue' || (['ouverte', 'brouillon'].includes(p.etat) && p.ci.etat === 'non_verifiee')) };
 }
@@ -1171,12 +1203,51 @@ function client_() {
 
 
   /* ---------- Pilotage : données de projet en lecture seule ---------- */
-  var PILOTAGE = null, pilotageEnCours = false, pilotageErreur = '', pilotageFiltre = 'tous';
+  var PILOTAGE = null, pilotageEnCours = false, pilotageErreur = '', pilotageFiltre = 'tous', pilotageVue = 'chantiers', pilotageAgent = 'tous';
   var P_ETATS = { a_faire: 'À réaliser', livre: 'Livré — à qualifier', recette: 'Recette à confirmer', suspendu: 'Suspendu', valide: 'Validé' };
   var P_PR = { ouverte: 'PR ouverte', brouillon: 'PR brouillon', fusionnee: 'PR fusionnée', fermee: 'PR fermée sans fusion', inconnue: 'PR non vérifiée' };
   var P_CI = { reussie: 'CI réussie', echec: 'CI en échec', en_cours: 'CI en cours', annulee: 'CI annulée', absente: 'CI absente', non_verifiee: 'CI non vérifiée', action_requise: 'CI : action requise', ignoree: 'CI ignorée' };
+  var P_MISSION = { a_confier: 'À confier', en_cours: 'En cours (déclaré)', livree: 'Livrée (déclarée)', bloquee: 'Bloquée' };
+  var P_MODE = { developpement: 'Développement', contre_expertise: 'Contre-expertise', recette: 'Recette', creation: 'Création', documentation: 'Documentation' };
   var P_REPO = 'https:\/\/github.com/leian/UNIVERSALQUIZ';
   function lienPilotage(url, label) { return '<a class="btn" target="_blank" rel="noopener noreferrer" href="' + esc(url) + '">' + esc(label) + ' ' + I('ext') + '</a>'; }
+
+  function pilotagePrompt(x, m) {
+    var p = x.pr ? '\nPR à examiner : ' + P_REPO + '/pull/' + x.pr : '';
+    var ref = x.reference ? '\nRéférence : ' + P_REPO + '/blob/main/' + x.reference : '';
+    return 'SoccaQuiz — mission ' + x.id + ' (' + P_MODE[m.mode] + ') pour ' + m.agent + '.\n' +
+      'Dépôt leian/UNIVERSALQUIZ. Lire AGENTS.md, CLAUDE.md, CONTEXTE_PROJET.md, echanges/README.md, pilotage/README.md et le contrat du lot. Vérifier main, le SHA et les PR avant action.' + p + ref +
+      '\nObjectif : ' + x.action + '\nDépendances : ' + x.dependances + '\nCritères : ' + x.validation +
+      (m.mode === 'contre_expertise' ? '\nContre-expertise indépendante : analyser les preuves et livrer un avis, sans modifier la branche étudiée.' : '\nRespecter le périmètre et les rôles existants. Exécuter uniquement les tests et livrables requis.') +
+      '\nConsigner résultats réels, limites et prochaine action. Actualiser le chantier ' + x.id + ' selon pilotage/README.md, seulement dans le périmètre autorisé. Pas de fusion, activation, déploiement, changement de score ou de contrat sans accord explicite de Yan.';
+  }
+  function pilotageMoteurs(d) {
+    var moteurs = d.moteurs || [];
+    return '<div class="pilot-cartes">' + moteurs.map(function (m) {
+      var cs = d.chantiers.filter(function (x) { return x.moteur === m.id; });
+      return '<article class="box pilot-carte"><h2>' + esc(m.id) + ' — ' + esc(m.role) + '</h2><p class="petit">' + esc(m.version) +
+        '</p><p><strong>État déclaré :</strong> ' + esc(m.etat) + '</p><p><strong>Couverture :</strong> ' + esc(m.couverture) +
+        '</p><p><strong>Limites :</strong> ' + esc(m.limite) + '</p><h3>Chantiers associés</h3>' +
+        (cs.length ? '<ul>' + cs.map(function (x) { return '<li>' + esc(x.id) + ' · ' + esc(P_ETATS[x.etat]) + (x.pr ? ' <a href="' + esc(P_REPO + '/pull/' + x.pr) + '" target="_blank" rel="noopener noreferrer">#' + x.pr + '</a>' : '') + '</li>'; }).join('') + '</ul>' : '<p class="petit">Aucun chantier actif référencé.</p>') +
+        '<div class="actions">' + lienPilotage(P_REPO + '/blob/main/' + m.reference, 'Référence') + '</div></article>';
+    }).join('') + (!moteurs.length ? '<p class="vide">Aucun état moteur déclaré dans ce manifeste.</p>' : '') + '</div>';
+  }
+  function pilotageMissions(d) {
+    var lignes = [];
+    d.chantiers.forEach(function (x) { (x.missions || []).forEach(function (m, i) {
+      if (pilotageAgent === 'tous' || m.agent === pilotageAgent) lignes.push({ chantier: x, mission: m, i: i });
+    }); });
+    lignes.sort(function (a,b) { return a.chantier.priorite.localeCompare(b.chantier.priorite); });
+    return '<div class="box"><p class="petit">Les missions sont préparées ou déclarées par le suivi. Aucune IA n’est lancée par cette console.</p><label for="pilot-agent">Agent</label><select id="pilot-agent"><option value="tous">Tous les agents</option><option>ChatGPT</option><option>Codex</option><option>Claude</option></select></div>' +
+      '<div class="pilot-cartes">' + lignes.map(function (l) {
+        var x = l.chantier, m = l.mission, cle = x.id + '-' + l.i;
+        return '<article class="box pilot-carte"><h3>' + esc(x.id) + ' — ' + esc(m.agent) + '</h3><p class="pilot-badges"><span class="etiq">' + esc(P_MODE[m.mode]) + '</span> <span class="etiq">' + esc(P_MISSION[m.etat]) + '</span></p>' +
+          '<p>' + esc(x.action) + '</p>' + (m.preuve ? '<p class="petit">Preuve déclarée : ' + esc(m.preuve) + '</p>' : '') +
+          '<details><summary>Prompt à transmettre</summary><label for="pilot-prompt-' + esc(cle) + '">Mission</label><textarea readonly id="pilot-prompt-' + esc(cle) + '" rows="8">' + esc(pilotagePrompt(x,m)) + '</textarea>' +
+          '<button class="btn" type="button" data-pilot-copy="' + esc(cle) + '">Copier la mission</button></details></article>';
+      }).join('') + (!lignes.length ? '<p class="vide">Aucune mission pour ce filtre.</p>' : '') + '</div>';
+  }
+
   function afficherPilotage(c) {
     var d = PILOTAGE, pr = Object.create(null);
     if (d) (d.prs || []).forEach(function (x) { pr[x.numero] = x; });
@@ -1191,10 +1262,13 @@ function client_() {
       var ouvertes = d.prs.filter(function (x) { return x.etat === 'ouverte' || x.etat === 'brouillon'; }).length;
       var aVerifier = d.chantiers.filter(function (x) { return x.etat === 'livre' || x.etat === 'recette'; }).length;
       html += '<div class="chiffres"><div class="chiffre"><b>' + prioritaires + '</b><small>Chantiers P0 actifs</small></div><div class="chiffre"><b>' + ouvertes + '</b><small>PR suivies ouvertes</small></div><div class="chiffre"><b>' + aVerifier + '</b><small>Chantiers à qualifier</small></div></div>' +
-        '<label for="pilot-filtre">Afficher</label><select id="pilot-filtre"><option value="tous">Tous les chantiers</option><option value="P0">Priorité P0</option><option value="P1">Priorité P1</option><option value="P2">Priorité P2</option><option value="P3">Priorité P3</option><option value="livre">Livraisons à qualifier</option><option value="recette">Recettes à confirmer</option></select>';
+        '<div class="actions" role="group" aria-label="Vues du pilotage" style="margin-top:12px">' + [['chantiers','Chantiers'],['moteurs','Moteurs'],['missions','Missions IA']].map(function (v) { return '<button class="btn' + (pilotageVue === v[0] ? ' principal' : '') + '" data-pilot-vue="' + v[0] + '" aria-pressed="' + (pilotageVue === v[0]) + '">' + v[1] + '</button>'; }).join('') + '</div>' +
+        (pilotageVue === 'chantiers' ? '<label for="pilot-filtre">Afficher</label><select id="pilot-filtre"><option value="tous">Tous les chantiers</option><option value="P0">Priorité P0</option><option value="P1">Priorité P1</option><option value="P2">Priorité P2</option><option value="P3">Priorité P3</option><option value="livre">Livraisons à qualifier</option><option value="recette">Recettes à confirmer</option></select>' : '');
     }
     html += (pilotageErreur ? '<p class="ko" role="alert">' + esc(pilotageErreur) + '</p>' : '') + (!d && pilotageEnCours ? '<p class="petit" role="status">Lecture de GitHub…</p>' : '') + '</div>';
-    if (d) {
+    if (d && pilotageVue === 'moteurs') html += pilotageMoteurs(d);
+    if (d && pilotageVue === 'missions') html += pilotageMissions(d);
+    if (d && pilotageVue === 'chantiers') {
       var chantiers = d.chantiers.filter(function (x) { return pilotageFiltre === 'tous' || x.priorite === pilotageFiltre || x.etat === pilotageFiltre; }).slice().sort(function (a,b) { return a.priorite.localeCompare(b.priorite); });
       html += '<div class="pilot-cartes">' + chantiers.map(function (x) {
         var p = pr[x.pr], ci = p && p.ci;
@@ -1217,6 +1291,16 @@ function client_() {
     c.innerHTML = html;
     $('pilot-refresh').onclick = function () { chargerPilotage(true); };
     if ($('pilot-filtre')) { $('pilot-filtre').value = pilotageFiltre; $('pilot-filtre').onchange = function () { pilotageFiltre = this.value; afficherPilotage(c); }; }
+    if ($('pilot-agent')) { $('pilot-agent').value = pilotageAgent; $('pilot-agent').onchange = function () { pilotageAgent = this.value; afficherPilotage(c); }; }
+    c.querySelectorAll('[data-pilot-vue]').forEach(function (b) { b.onclick = function () { pilotageVue = b.dataset.pilotVue; afficherPilotage(c); }; });
+    c.querySelectorAll('[data-pilot-copy]').forEach(function (b) { b.onclick = function () {
+      var zone = $('pilot-prompt-' + b.dataset.pilotCopy);
+      if (!zone) return;
+      zone.focus(); zone.select();
+      function selection() { b.textContent = 'Texte sélectionné — copiez-le'; }
+      if (!navigator.clipboard || !navigator.clipboard.writeText) return selection();
+      navigator.clipboard.writeText(zone.value).then(function () { b.textContent = 'Mission copiée'; }, selection);
+    }; });
   }
   function chargerPilotage(force) {
     if (pilotageEnCours) return;

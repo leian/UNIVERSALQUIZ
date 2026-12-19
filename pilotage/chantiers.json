@@ -12,7 +12,15 @@
       "validation": "Contre-expertise et arbitrage du seuil avant toute activation.",
       "action": "Lire le rapport #175 et les constats de Claude.",
       "pr": 175,
-      "reference": "connaissances/sqce/PROMPT-SQCE-003.md"
+      "reference": "connaissances/sqce/PROMPT-SQCE-003.md",
+      "moteur": "SQCE",
+      "missions": [
+        {
+          "agent": "Claude",
+          "mode": "contre_expertise",
+          "etat": "a_confier"
+        }
+      ]
     },
     {
       "id": "SQCE-004",
@@ -23,7 +31,15 @@
       "dependances": "Étude construite sur le lot 003 non fusionné.",
       "validation": "Contrôler le corpus et les arbitrages ; aucun changement de score.",
       "action": "Contre-expertise indépendante du diff spécifique.",
-      "pr": 176
+      "pr": 176,
+      "moteur": "SQCE",
+      "missions": [
+        {
+          "agent": "Claude",
+          "mode": "contre_expertise",
+          "etat": "a_confier"
+        }
+      ]
     },
     {
       "id": "SQCE-005",
@@ -34,7 +50,15 @@
       "dependances": "Étude dépendante des lots 003 et 004 non fusionnés.",
       "validation": "Arbitrer les majuscules et vérifier les limites ; aucune activation.",
       "action": "Qualifier #177 sans fusion automatique des études précédentes.",
-      "pr": 177
+      "pr": 177,
+      "moteur": "SQCE",
+      "missions": [
+        {
+          "agent": "Claude",
+          "mode": "contre_expertise",
+          "etat": "a_confier"
+        }
+      ]
     },
     {
       "id": "SQCE-TOL",
@@ -45,7 +69,15 @@
       "dependances": "Modification des tolérances #174 fusionnée.",
       "validation": "Recette réelle et vérification de non-régression.",
       "action": "Rejouer les cas de correction sur la version déployée.",
-      "pr": 174
+      "pr": 174,
+      "moteur": "SQCE",
+      "missions": [
+        {
+          "agent": "Codex",
+          "mode": "recette",
+          "etat": "a_confier"
+        }
+      ]
     },
     {
       "id": "OPTI",
@@ -56,7 +88,14 @@
       "dependances": "Quatre Skills et synchronisation livrés dans #178.",
       "validation": "CI, usage réel des Skills et mesure des économies.",
       "action": "Qualifier #178 puis préparer OPTI-004 à 007.",
-      "pr": 178
+      "pr": 178,
+      "missions": [
+        {
+          "agent": "Codex",
+          "mode": "recette",
+          "etat": "a_confier"
+        }
+      ]
     },
     {
       "id": "SCHEMAS-017",
@@ -67,7 +106,14 @@
       "dependances": "48 visuels, 38 zones selon la livraison #169.",
       "validation": "Revue pédagogique, crédits, zones mobiles et intégration.",
       "action": "Qualifier les visuels avant intégration.",
-      "pr": 169
+      "pr": 169,
+      "missions": [
+        {
+          "agent": "Claude",
+          "mode": "contre_expertise",
+          "etat": "a_confier"
+        }
+      ]
     },
     {
       "id": "UX-TON",
@@ -78,7 +124,14 @@
       "dependances": "Charte éditoriale #157 ; aide parent #156 à examiner.",
       "validation": "Deux registres et parcours réels vérifiés.",
       "action": "Revoir les écrans et traiter la PR d’aide.",
-      "pr": 157
+      "pr": 157,
+      "missions": [
+        {
+          "agent": "Codex",
+          "mode": "recette",
+          "etat": "a_confier"
+        }
+      ]
     },
     {
       "id": "AIDE-PARENT",
@@ -89,7 +142,14 @@
       "dependances": "PR #156 encore ouverte.",
       "validation": "Vouvoiement et absence de doublon.",
       "action": "Revoir #156 et décider correction ou clôture.",
-      "pr": 156
+      "pr": 156,
+      "missions": [
+        {
+          "agent": "Codex",
+          "mode": "contre_expertise",
+          "etat": "a_confier"
+        }
+      ]
     },
     {
       "id": "RECETTE",
@@ -99,7 +159,14 @@
       "responsable": "Yan / Codex",
       "dependances": "Google, Drive, photos et appareils distincts.",
       "validation": "Gemini, Grok, partage et parcours adulte/enfant vérifiés.",
-      "action": "Effectuer une recette authentifiée."
+      "action": "Effectuer une recette authentifiée.",
+      "missions": [
+        {
+          "agent": "Codex",
+          "mode": "recette",
+          "etat": "a_confier"
+        }
+      ]
     },
     {
       "id": "SQKE-016",
@@ -110,7 +177,15 @@
       "dependances": "Lot candidat #127 ; publication non autorisée.",
       "validation": "Compatibilité SQLQ et empreintes SQGE ; cohérence des faits.",
       "action": "Revalider sans publier automatiquement.",
-      "pr": 127
+      "pr": 127,
+      "moteur": "SQKE",
+      "missions": [
+        {
+          "agent": "Codex",
+          "mode": "recette",
+          "etat": "a_confier"
+        }
+      ]
     },
     {
       "id": "SQPE",
@@ -120,7 +195,15 @@
       "responsable": "Codex / Yan",
       "dependances": "Prototype intégré et aide facultative hors note.",
       "validation": "Deux erreurs successives, réussite et absence de changement de score.",
-      "action": "Rejouer les scénarios sans réactiver SQGE."
+      "action": "Rejouer les scénarios sans réactiver SQGE.",
+      "moteur": "SQPE",
+      "missions": [
+        {
+          "agent": "Codex",
+          "mode": "recette",
+          "etat": "a_confier"
+        }
+      ]
     },
     {
       "id": "STORYBOARD",
@@ -130,7 +213,14 @@
       "responsable": "ChatGPT / Yan",
       "dependances": "Planches de révision avec appareils distincts.",
       "validation": "Conformité de la fleur, du pistil et de la charte ; montage à valider.",
-      "action": "Valider la planche finale."
+      "action": "Valider la planche finale.",
+      "missions": [
+        {
+          "agent": "ChatGPT",
+          "mode": "creation",
+          "etat": "a_confier"
+        }
+      ]
     },
     {
       "id": "SQGE",
@@ -141,7 +231,8 @@
       "dependances": "Carte masquée par décision #148.",
       "validation": "Ne pas réactiver sans accord.",
       "action": "Maintenir les tests internes.",
-      "pr": 148
+      "pr": 148,
+      "moteur": "SQGE"
     },
     {
       "id": "PASSATION",
@@ -152,18 +243,72 @@
       "dependances": "PR documentaire #152.",
       "validation": "Suivi, décisions et preuves à jour.",
       "action": "Actualiser après qualification des lots.",
-      "pr": 152
+      "pr": 152,
+      "missions": [
+        {
+          "agent": "ChatGPT",
+          "mode": "documentation",
+          "etat": "a_confier"
+        }
+      ]
     },
     {
       "id": "PILOTAGE",
       "priorite": "P1",
-      "titre": "Tableau de pilotage de la console",
+      "titre": "Moteurs, missions et liaison Skills",
       "etat": "livre",
       "responsable": "ChatGPT / Yan",
-      "dependances": "PILOTAGE-001 et 002 ; accès administrateur uniquement.",
-      "validation": "Tests simulés, CI, déploiement et recette réelle séparés.",
-      "action": "Valider la PR et mettre à jour Apps Script.",
+      "dependances": "PILOTAGE-001/002 fusionnés ; PR #178 des quatre Skills encore ouverte.",
+      "validation": "Vue moteurs et missions, prompts, outil local et tests validés ; pas de déploiement implicite.",
+      "action": "Contrôler et valider la livraison ; synchroniser le catalogue commun après #178.",
       "pr": 179
+    }
+  ],
+  "moteurs": [
+    {
+      "id": "SQKE",
+      "role": "Exactitude des connaissances",
+      "version": "Contrat v1.0",
+      "couverture": "363 faits publiés ; 15 lots validés",
+      "etat": "Référentiel intégré ; lot 016 candidat",
+      "limite": "Ne pas publier les 12 faits candidats sans validation de Yan.",
+      "reference": "connaissances/README.md"
+    },
+    {
+      "id": "SQLQ",
+      "role": "Qualité de la langue",
+      "version": "Contrat v1.0 · lot 014",
+      "couverture": "167 règles actives (bilan lot 014, #144)",
+      "etat": "Observation seulement",
+      "limite": "Terme inconnu jamais jugé faux ; aucune réécriture automatique.",
+      "reference": "connaissances/sqlq/CONTRAT-SQLQ-v1.md"
+    },
+    {
+      "id": "SQPE",
+      "role": "Pertinence pédagogique",
+      "version": "Prototype SQPE-001",
+      "couverture": "Deux erreurs successives du même type ; remise à zéro sur réussite",
+      "etat": "Prototype intégré (#125)",
+      "limite": "Aide facultative hors note ; ne pas élargir le périmètre sans accord.",
+      "reference": "tests/sqpe-001.test.mjs"
+    },
+    {
+      "id": "SQCE",
+      "role": "Acceptabilité des réponses",
+      "version": "Correction #174 ; études v0.3–v0.5",
+      "couverture": "SQCE-001 numérique ; observateurs textuels en étude",
+      "etat": "Correction actuelle intégrée ; observateurs non intégrés/non activés",
+      "limite": "Les PR #175–177 sont des études dépendantes, pas des versions de production ; arbitrages requis.",
+      "reference": "connaissances/sqce/PROMPT-SQCE-003.md"
+    },
+    {
+      "id": "SQGE",
+      "role": "Génération sans IA",
+      "version": "v0.9",
+      "couverture": "10 modèles, 44 couples modèle/classe (bilan du 13/12)",
+      "etat": "Intégré ; carte Maths sans IA masquée (#148)",
+      "limite": "Ne pas réactiver ni lancer SQGE-010 sans décision.",
+      "reference": "connaissances/sqge/CONTRAT-SQGE-v0.9.md"
     }
   ]
 }
