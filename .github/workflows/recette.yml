@@ -33,6 +33,10 @@ jobs:
       - name: Installer Chromium
         working-directory: tests/playwright
         run: npx --no-install playwright install --with-deps chromium
+      - name: Contrôler les Skills et le pilotage
+        run: |
+          python3 outils/synchroniser-skills.py
+          node outils/pilotage.mjs verifier
       - name: Vérifier le lancement des simulateurs
         run: node --test tests/demarrage.test.mjs
       - name: Construire et tester le relais local

@@ -87,7 +87,7 @@
       "responsable": "ChatGPT / Codex / Claude",
       "dependances": "PR #178 fusionnée, quatre Skills intégrés ; catalogue de cinq Skills actualisé dans #180.",
       "validation": "CI, usage réel des Skills et mesure des économies.",
-      "action": "Qualifier l'usage réel des Skills, puis préparer OPTI-004 à 007.",
+      "action": "Relire et fusionner la PR OPTI-docs, puis qualifier l’usage réel des Skills et préparer OPTI-004 à 007.",
       "pr": 178,
       "missions": [
         {
