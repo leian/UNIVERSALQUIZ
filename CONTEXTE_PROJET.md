@@ -1,5 +1,9 @@
 # SoccaQuiz — suivi synthétique
 
+## Pilotage console · 19 déc. 2026 (PILOTAGE-001/002)
+- Index opérationnel proposé dans `pilotage/chantiers.json` (priorités, responsable, critères et prochaine action) ; la console lit les PR et la recette CI indépendamment, sans appel IA, en lecture seule et réservée à l’éditeur. Voir `pilotage/README.md` et `console/LISEZMOI.md`. La recette navigateur, la fusion et la mise à jour des deux déploiements Apps Script restent à confirmer. Les rapports et décisions historiques ci-dessous demeurent la référence.
+- Au 19/12, SQCE-003, 004 et 005 sont des études livrées en brouillons #175, #176, #177, toutes ouvertes et non activées ; leurs rapports et arbitrages restent à qualifier. Ne pas les traiter comme des lots applicatifs fusionnés. L’index affiche ces trois PR séparément.
+
 **Organisation commune des agents : [AGENTS.md](AGENTS.md).** Les conventions et protocoles spécifiques de ce document restent applicables.
 
 Complète `CLAUDE.md` (architecture et conventions détaillées). Ici : l'état, les décisions, ce qui reste à faire. Mettre à jour de façon ciblée, pas d'historique exhaustif.
