@@ -1,0 +1,169 @@
+{
+  "version": 1,
+  "revue": "2026-12-19",
+  "chantiers": [
+    {
+      "id": "SQCE-003",
+      "priorite": "P0",
+      "titre": "Observateur SQCE v0.3",
+      "etat": "livre",
+      "responsable": "Codex / Claude",
+      "dependances": "Cahier #172, références historique et actuelle ; étude hors notation.",
+      "validation": "Contre-expertise et arbitrage du seuil avant toute activation.",
+      "action": "Lire le rapport #175 et les constats de Claude.",
+      "pr": 175,
+      "reference": "connaissances/sqce/PROMPT-SQCE-003.md"
+    },
+    {
+      "id": "SQCE-004",
+      "priorite": "P0",
+      "titre": "Observateur SQCE v0.4",
+      "etat": "livre",
+      "responsable": "Codex / Claude",
+      "dependances": "Étude construite sur le lot 003 non fusionné.",
+      "validation": "Contrôler le corpus et les arbitrages ; aucun changement de score.",
+      "action": "Contre-expertise indépendante du diff spécifique.",
+      "pr": 176
+    },
+    {
+      "id": "SQCE-005",
+      "priorite": "P0",
+      "titre": "Observateur SQCE v0.5",
+      "etat": "livre",
+      "responsable": "Codex / Claude",
+      "dependances": "Étude dépendante des lots 003 et 004 non fusionnés.",
+      "validation": "Arbitrer les majuscules et vérifier les limites ; aucune activation.",
+      "action": "Qualifier #177 sans fusion automatique des études précédentes.",
+      "pr": 177
+    },
+    {
+      "id": "SQCE-TOL",
+      "priorite": "P0",
+      "titre": "Tolérances de correction",
+      "etat": "recette",
+      "responsable": "Yan / Codex",
+      "dependances": "Modification des tolérances #174 fusionnée.",
+      "validation": "Recette réelle et vérification de non-régression.",
+      "action": "Rejouer les cas de correction sur la version déployée.",
+      "pr": 174
+    },
+    {
+      "id": "OPTI",
+      "priorite": "P1",
+      "titre": "Productivité IA et Skills",
+      "etat": "livre",
+      "responsable": "ChatGPT / Codex / Claude",
+      "dependances": "Quatre Skills et synchronisation livrés dans #178.",
+      "validation": "CI, usage réel des Skills et mesure des économies.",
+      "action": "Qualifier #178 puis préparer OPTI-004 à 007.",
+      "pr": 178
+    },
+    {
+      "id": "SCHEMAS-017",
+      "priorite": "P1",
+      "titre": "Illustrations de français",
+      "etat": "livre",
+      "responsable": "Claude / Codex",
+      "dependances": "48 visuels, 38 zones selon la livraison #169.",
+      "validation": "Revue pédagogique, crédits, zones mobiles et intégration.",
+      "action": "Qualifier les visuels avant intégration.",
+      "pr": 169
+    },
+    {
+      "id": "UX-TON",
+      "priorite": "P1",
+      "titre": "Tutoiement et vouvoiement",
+      "etat": "recette",
+      "responsable": "Codex / Yan",
+      "dependances": "Charte éditoriale #157 ; aide parent #156 à examiner.",
+      "validation": "Deux registres et parcours réels vérifiés.",
+      "action": "Revoir les écrans et traiter la PR d’aide.",
+      "pr": 157
+    },
+    {
+      "id": "AIDE-PARENT",
+      "priorite": "P1",
+      "titre": "Libellé de l’aide parent",
+      "etat": "livre",
+      "responsable": "Codex",
+      "dependances": "PR #156 encore ouverte.",
+      "validation": "Vouvoiement et absence de doublon.",
+      "action": "Revoir #156 et décider correction ou clôture.",
+      "pr": 156
+    },
+    {
+      "id": "RECETTE",
+      "priorite": "P1",
+      "titre": "Création et révision réelles",
+      "etat": "a_faire",
+      "responsable": "Yan / Codex",
+      "dependances": "Google, Drive, photos et appareils distincts.",
+      "validation": "Gemini, Grok, partage et parcours adulte/enfant vérifiés.",
+      "action": "Effectuer une recette authentifiée."
+    },
+    {
+      "id": "SQKE-016",
+      "priorite": "P2",
+      "titre": "Candidat SQKE-016",
+      "etat": "livre",
+      "responsable": "Yan / Codex",
+      "dependances": "Lot candidat #127 ; publication non autorisée.",
+      "validation": "Compatibilité SQLQ et empreintes SQGE ; cohérence des faits.",
+      "action": "Revalider sans publier automatiquement.",
+      "pr": 127
+    },
+    {
+      "id": "SQPE",
+      "priorite": "P2",
+      "titre": "Diagnostic pédagogique",
+      "etat": "recette",
+      "responsable": "Codex / Yan",
+      "dependances": "Prototype intégré et aide facultative hors note.",
+      "validation": "Deux erreurs successives, réussite et absence de changement de score.",
+      "action": "Rejouer les scénarios sans réactiver SQGE."
+    },
+    {
+      "id": "STORYBOARD",
+      "priorite": "P2",
+      "titre": "Storyboard vidéo",
+      "etat": "livre",
+      "responsable": "ChatGPT / Yan",
+      "dependances": "Planches de révision avec appareils distincts.",
+      "validation": "Conformité de la fleur, du pistil et de la charte ; montage à valider.",
+      "action": "Valider la planche finale."
+    },
+    {
+      "id": "SQGE",
+      "priorite": "P3",
+      "titre": "Maths sans IA",
+      "etat": "suspendu",
+      "responsable": "Yan",
+      "dependances": "Carte masquée par décision #148.",
+      "validation": "Ne pas réactiver sans accord.",
+      "action": "Maintenir les tests internes.",
+      "pr": 148
+    },
+    {
+      "id": "PASSATION",
+      "priorite": "P3",
+      "titre": "Passation des cinq moteurs",
+      "etat": "livre",
+      "responsable": "ChatGPT / Claude",
+      "dependances": "PR documentaire #152.",
+      "validation": "Suivi, décisions et preuves à jour.",
+      "action": "Actualiser après qualification des lots.",
+      "pr": 152
+    },
+    {
+      "id": "PILOTAGE",
+      "priorite": "P1",
+      "titre": "Tableau de pilotage de la console",
+      "etat": "livre",
+      "responsable": "ChatGPT / Yan",
+      "dependances": "PILOTAGE-001 et 002 ; accès administrateur uniquement.",
+      "validation": "Tests simulés, CI, déploiement et recette réelle séparés.",
+      "action": "Valider la PR et mettre à jour Apps Script.",
+      "pr": 179
+    }
+  ]
+}

@@ -2,6 +2,7 @@
 
 Une seule page pour tout gérer, réservée au compte soccaquiz, rangée en onglets :
 
+- **Pilotage** (accueil) : chantiers, priorités, responsables, critères de validation, PR et état de la Recette SoccaQuiz.
 - **Propositions** : les quiz envoyés par les familles avec « Proposer ». « Relire et publier » ouvre le texte (modifiable), l'aperçu des questions, le titre, la matière, les classes, puis publie dans la bibliothèque. « Refuser » les range à part. « Coller un quiz reçu par mail » sert pour ceux arrivés par mail.
 - **Bibliothèque** : les quiz publiés, à modifier ou retirer (ceux qui l'ont déjà ajouté le gardent). « Ajouter un quiz à la main » pour un quiz que tu as fait toi-même.
 - **Invitations** : l'envoi des mails d'invitation (remplace l'ancien projet « Envoi des invitations »).
@@ -57,3 +58,8 @@ Le bloc « Appels à Google Drive » montre les appels à l'API Drive faits par 
 Pourquoi pas Cloud Monitoring (essayé le 25 nov. 2026) : Google exige un compte de facturation (carte bancaire) sur le projet pour lire ces chiffres, même gratuits — contraire à la règle « coût nul ». L'API Cloud Monitoring activée dans le projet `soccaquiz` peut être désactivée.
 
 `autoriserConsole` (à exécuter dans l'éditeur) : exige toutes les autorisations du manifeste — Google ne redemande pas tout seul un accès ajouté après coup — et écrit dans le journal d'exécution celles qui sont réellement accordées.
+
+## Pilotage du projet
+Le nouvel onglet lit `pilotage/chantiers.json` sur la branche main et les PR publiques de GitHub, via le client serveur existant. Aucun appel IA, nouveau scope OAuth, accès aux données familles ou bouton de fusion. Les informations de chantier sont déclaratives, les PR et leur recette sont observées séparément. Une fusion ne valide ni une recette réelle ni la production.
+À l'ouverture, sur demande et toutes les 15 minutes tant que l'onglet est visible, le tableau demande une actualisation ; cache de 15 minutes, demandes forcées espacées d'une minute. En cas d'échec, la dernière lecture disponible est datée et signalée ancienne (cache Apps Script conservé jusqu'à 6 h, sous réserve d'éviction) ; sans cache, message d'indisponibilité. Une permission GitHub insuffisante ou une CI introuvable produit « non vérifiée » ou « absente », jamais un succès. La CI est contrôlée pour les PR ouvertes suivies uniquement, sur leur SHA actuel et le workflow recette.yml. Les autres PR ouvertes sont proposées sans contrôle CI ; la liste est bornée.
+Voir `pilotage/README.md` pour maintenir le manifeste. La mise à jour nécessite de recopier Code.gs après fusion et de mettre à jour les deux déploiements, comme indiqué ci-dessus. Tester l'accès réservé, le fonctionnement avec le jeton actuel, l'actualisation et l'état de la réception des propositions.

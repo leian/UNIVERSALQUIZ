@@ -59,6 +59,18 @@ ss.insertSheet = n => { if (n === 'Aide') { ongletA = true; return feuilleA; } i
 // faux GitHub (API contents)
 const depot = { 'docs/bibliotheque/index.json': JSON.stringify({ version: 1, quiz: [{ id: 'anglais-x', titre: 'X', matiere: 'anglais', classes: ['CM1'], nb: 5, ajoute: '2026-11-01' }] }), 'docs/bibliotheque/anglais-x.txt': 'T|X\nQ|a|b|c\n', 'docs/soccaquiz.json': '{}' };
 const commits = [];
+const pilotageAppels = [];
+let pilotagePanne = false;
+const psha = n => n.toString(16).padStart(40, '0');
+const ppr = (n, statut, draft = false, merged = false, titre = 'PR ' + n) => ({ number:n, state:statut, draft, merged_at:merged ? '2026-12-19T08:00:00Z' : null, title:titre, head:{sha:psha(n)} });
+const pilotageOuvertes = [ppr(175,'open',true),ppr(178,'open'),ppr(169,'open'),ppr(156,'open'),ppr(999,'open',false,false,'<img id="pilot-xss" src=x>')];
+const pilotageFermes = [ppr(157,'closed',false,true),ppr(148,'closed',false,true),ppr(127,'closed',false,true),ppr(174,'closed',false,true)];
+const pilotageReel = readFileSync(join(RACINE, 'pilotage', 'chantiers.json'), 'utf8');
+const pilotageFixture = { version:1, revue:'2026-12-19', chantiers:[
+  ['SQCE-003','P0','livre',175], ['SQCE-004','P0','livre',176], ['OPTI','P1','livre',178],
+  ['SCHEMAS-017','P1','livre',169], ['UX-TON','P1','recette',157], ['AIDE','P1','livre',156], ['SQGE','P3','suspendu',148]
+].map(([id,priorite,etat,pr]) => ({id,priorite,etat,pr,titre:id,responsable:'Yan',dependances:'Test',validation:'Vérifier',action:'Contrôler',reference:'connaissances/sqce/PROMPT-SQCE-003.md'})) };
+depot['pilotage/chantiers.json'] = JSON.stringify(pilotageFixture);
 let jetonValide = true;
 const props = {}, uprops = {}, cache = {};
 let actif = 'soccaquiz@gmail.com', quota = 100;
@@ -74,7 +86,7 @@ const ctx = {
   },
   SpreadsheetApp: { create: () => ss, openById: id => { if (id !== 'feuille123') throw new Error('x'); return ss; } },
   CacheService: { getScriptCache: () => ({ get: k => cache[k] ?? null, put: (k, v) => { cache[k] = v; } }) },
-  LockService: { getScriptLock: () => ({ waitLock: () => {}, releaseLock: () => {} }) },
+  LockService: { getScriptLock: () => ({ waitLock: () => {}, releaseLock: () => {} }), getUserLock: () => ({ tryLock: () => true, releaseLock: () => {} }) },
   Utilities: {
     getUuid: () => Math.random().toString(16).slice(2) + 'abcdef12',
     DigestAlgorithm: { SHA_256: 'sha256' }, computeDigest: (a, s) => [...createHash('sha256').update(String(s)).digest()],
@@ -106,6 +118,23 @@ const ctx = {
       if (!m) return rep(404, {});
       if (o.headers && o.headers.Authorization && !jetonValide) return rep(401, { message: 'Bad credentials' });
       const chemin = m[1];
+      if (chemin.startsWith('/pulls') || chemin.startsWith('/actions/runs') || chemin.startsWith('/contents/pilotage/')) {
+        pilotageAppels.push({ chemin, methode: o.method || 'get' });
+        if (pilotagePanne) return rep(503, {});
+      }
+      if (chemin.startsWith('/pulls?')) return rep(200, pilotageOuvertes);
+      if (/^\/pulls\/\d+$/.test(chemin)) {
+        const p = pilotageFermes.find(p => p.number === Number(chemin.split('/').pop()));
+        return p ? rep(200, p) : rep(404, {});
+      }
+      if (chemin.startsWith('/actions/runs?')) {
+        const sha = new URL(url).searchParams.get('head_sha');
+        if (sha === psha(156)) return rep(403, {});
+        const run = (id, head_sha, conclusion, number, path = '.github/workflows/recette.yml') => ({ id, head_sha, path, event:'pull_request', status:'completed', conclusion, pull_requests:[{number}] });
+        return rep(200,{workflow_runs:sha === psha(175) ? [
+          run(50, psha(999),'success',175), run(49,sha,'success',175,'.github/workflows/appli.yml'), run(48,sha,'failure',175)
+        ] : sha === psha(178) ? [run(51,sha,'success',178)] : []});
+      }
       if (chemin === '') return rep(200, { permissions: { push: true } });
       if (chemin.startsWith('/releases')) return rep(200, [{ tag_name: 'v2.57', published_at: '2026-11-15T12:00:00Z', prerelease: false, html_url: 'u' }]);
       const f = chemin.replace(/^\/contents\//, '').replace(/\?.*$/, '');
@@ -347,19 +376,51 @@ ok(invitation.includes('https://app.soccaquiz.fr/connexion/'), 'le mail d\'invit
   ok(/Réservé/.test(refus) && /Copier le code/.test(page) && /« <b>Propositions<\/b> »/.test(page) && /raw\.githubusercontent\.com/.test(page) && /Réception « Propositions »/.test(page) && /soccaquiz\.fr\/aide\.html/.test(page.replace(/\\\//g, '/'))
     && !/\balert\(/.test((page.match(/<script>([\s\S]*)<\/script>/) || [])[1].replace(/else alert\(m\)/, '')), 'liens : raccourcis « Copier le code », rappel « Console et Propositions », nouveaux liens');
 }
-// onglets Mascottes et Récompenses affichés dans un vrai navigateur (google.script.run simulé) : aucune erreur
+// Pilotage : manifeste, accès, lecture GitHub, CI et cache.
+{
+  ok(ctx.pilotageManifeste_(pilotageReel).chantiers.length > 0, 'pilotage : manifeste réel valide');
+  const commitsAvant = commits.length, appelsAvant = pilotageAppels.length;
+  actif = '';
+  let refuse = false; try { ctx.apiPilotage(true); } catch (e) { refuse = /Réservé/.test(e.message); }
+  ok(refuse && pilotageAppels.length === appelsAvant && !/data-o="pilotage"/.test(ctx.doGet().h), 'pilotage : administration seule, aucune lecture GitHub anonyme');
+  actif = 'soccaquiz@gmail.com';
+  const d = ctx.apiPilotage(false), p = n => d.prs.find(x => x.numero === n);
+  ok(d.chantiers.length === pilotageFixture.chantiers.length && p(175).etat === 'brouillon' && p(175).ci.etat === 'echec' && p(178).ci.etat === 'reussie', 'pilotage : PR brouillon, CI de la tête courante et bon workflow uniquement');
+  ok(p(169).ci.etat === 'absente' && p(156).ci.etat === 'non_verifiee' && p(157).etat === 'fusionnee' && p(157).ci.etat === 'non_verifiee' && p(176).etat === 'inconnue' && d.partiel, 'pilotage : états inconnus, CI absente, accès refusé et fusion distingués');
+  ok(d.chantiers.find(x => x.pr === 157).etat === 'recette' && d.autres.some(p => p.numero === 999) && d.autresTotal === 1, 'pilotage : fusion distincte de la validation, PR hors manifeste détectée');
+  const nb = pilotageAppels.length;
+  ok(ctx.apiPilotage(false).date === d.date && ctx.apiPilotage(true).message && pilotageAppels.length === nb, 'pilotage : cache 15 min et limitation du rafraîchissement manuel');
+  delete cache['pilotage-tentative-v1']; pilotagePanne = true;
+  const ancien = ctx.apiPilotage(true);
+  ok(ancien.ancien && ancien.date === d.date && ctx.apiPilotage(false).ancien, 'pilotage : panne GitHub, dernière lecture conservée et marquée ancienne');
+  delete cache['pilotage-tentative-v1']; delete cache['pilotage-v1'];
+  ok(!!ctx.apiPilotage(false).erreur, 'pilotage : panne sans cache, aucune donnée inventée');
+  pilotagePanne = false; delete cache['pilotage-tentative-v1'];
+  const source = depot['pilotage/chantiers.json'];
+  const invalide = JSON.parse(source); invalide.chantiers[0].reference = 'connaissances/../secret';
+  depot['pilotage/chantiers.json'] = JSON.stringify(invalide);
+  ok(!!ctx.apiPilotage(false).erreur, 'pilotage : chemin arbitraire refusé');
+  depot['pilotage/chantiers.json'] = source; delete cache['pilotage-tentative-v1'];
+  const retour = ctx.apiPilotage(false);
+  ok(retour.chantiers.length === pilotageFixture.chantiers.length && !retour.ancien && commits.length === commitsAvant && pilotageAppels.every(x => x.methode === 'get'), 'pilotage : récupération après panne, lecture seule');
+}
+
+// onglets Pilotage, Mascottes et Récompenses affichés dans un vrai navigateur (google.script.run simulé) : aucune erreur
 {
   let chromium = null; for (const m of ['playwright', process.env.PLAYWRIGHT || '/opt/npm-tools/node_modules/playwright/index.mjs']) { try { ({ chromium } = await import(m)); break; } catch (e) {} }
   if (chromium) {
-    const br = await chromium.launch(), pg = await br.newPage(), err = [];
+    const br = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {}), pg = await br.newPage(), err = [];
     pg.on('pageerror', e => err.push(String(e)));
         await pg.route('**/*', r => r.request().url().startsWith('http') ? r.fulfill({ status: 404, body: '' }) : r.continue());
-    const stub = "(" + ((etat) => { const fab = () => { let ok = null; const run = new Proxy({}, { get: (t, k) => k === 'withSuccessHandler' ? (f) => { ok = f; return run; } : k === 'withFailureHandler' ? () => run : () => setTimeout(() => ok && ok(k === 'apiEtat' ? etat : {}), 0) }); return run; }; window.google = { script: { get run() { return fab(); } } }; }).toString() + ")(" + JSON.stringify(ctx.apiEtat()).replace(/</g, '\\u003c') + ");";
+    const stub = "(" + ((etat, pilotage) => { const fab = () => { let ok = null; const run = new Proxy({}, { get: (t, k) => k === 'withSuccessHandler' ? (f) => { ok = f; return run; } : k === 'withFailureHandler' ? () => run : () => setTimeout(() => ok && ok(k === 'apiEtat' ? etat : k === 'apiPilotage' ? pilotage : {}), 0) }); return run; }; window.google = { script: { get run() { return fab(); } } }; }).toString() + ")(" + JSON.stringify(ctx.apiEtat()).replace(/</g, '\\u003c') + "," + JSON.stringify(ctx.apiPilotage(false)).replace(/</g, '\\u003c') + ");";
     await pg.setContent(ctx.doGet({ parameter: {} }).h.replace(/<head>/i, () => '<head><script>' + stub + '<\/script>'));
     await pg.waitForTimeout(300);
     const vu = await pg.evaluate(async () => {
       const t = ms => new Promise(r => setTimeout(r, ms)), clic = s => { const e = document.querySelector(s); if (e) e.click(); return !!e; }, val = (s, v) => { const e = document.querySelector(s); if (!e) throw new Error('absent : ' + s + ' — ' + document.body.textContent.slice(0, 400)); e.value = v; e.onchange && e.onchange.call(e); };
       const r = {}; await t(100);
+      r.pilotage = document.querySelector('[data-o="pilotage"]').classList.contains('on') && /Pilotage du projet/.test(document.body.textContent) && /SQCE-003/.test(document.body.textContent) && /CI en échec/.test(document.body.textContent) && !document.querySelector('#pilot-xss');
+      val('#pilot-filtre', 'P3'); r.filtre = /SQGE/.test(document.querySelector('.pilot-cartes').textContent) && !/SQCE-003/.test(document.querySelector('.pilot-cartes').textContent);
+      val('#pilot-filtre', 'tous'); clic('#pilot-refresh'); await t(50); r.raf = /SQCE-003/.test(document.querySelector('.pilot-cartes').textContent);
       clic('[data-o="mascottes"]'); await t(50);
       r.m = /Mascottes de base/.test(document.body.textContent) && !document.querySelector('#m-type') && /toise-f\.png/.test(document.body.innerHTML);
       val('#m-img', 'bravo'); await t(20); r.m2 = /Modifie l.image Accueil/.test(document.querySelector('#m-prompt').value);
@@ -372,7 +433,12 @@ ok(invitation.includes('https://app.soccaquiz.fr/connexion/'), 'le mail d\'invit
       r.e = /Sigma Boy/.test(document.querySelector('#r-prompt').value) && /sigma-f\.png/.test(document.body.textContent) && !/POSES/.test(document.querySelector('#r-claude').value);
       return r;
     });
+    await pg.setViewportSize({width:390,height:844});
+    await pg.locator('[data-o="pilotage"]').click();
+    await pg.waitForSelector('.pilot-cartes');
+    const mobile = await pg.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
     await br.close();
+    ok(!err.length && vu.pilotage && vu.filtre && vu.raf && mobile, 'console, Pilotage : accueil, filtre, actualisation, échappement et mobile — ' + JSON.stringify({ vu, mobile, err }));
     ok(!err.length && vu.m && vu.m2, 'console, onglet Mascottes : mascottes de base seulement (toise + mascotte actuelle, puis modifications) — ' + err.join(' / '));
     ok(!err.length && vu.p && vu.n && vu.e, 'console, onglet Récompenses : socca à habiller d\'après la mascotte des petits, posture nouvelle (idées) ou à redessiner — ' + JSON.stringify(vu));
   }

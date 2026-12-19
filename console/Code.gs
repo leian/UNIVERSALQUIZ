@@ -860,6 +860,124 @@ function apiEnvoyer(d) {
   return { ok: true, lignes: liste, quota: MailApp.getRemainingDailyQuota() };
 }
 
+
+/* ---------------- pilotage de projet (lecture seule, réservé à l'éditeur) ---------------- */
+const PILOTAGE_CACHE_ = 'pilotage-v1';
+const PILOTAGE_TENTATIVE_ = 'pilotage-tentative-v1';
+const PILOTAGE_ETATS_ = ['a_faire', 'livre', 'recette', 'suspendu', 'valide'];
+
+function pilotageManifeste_(texte) {
+  if (typeof texte !== 'string' || texte.length > 24000) throw new Error('Manifeste de pilotage trop volumineux.');
+  const m = JSON.parse(texte), ids = new Set(), prs = new Set();
+  if (!m || m.version !== 1 || typeof m.revue !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(m.revue) || !Array.isArray(m.chantiers) || m.chantiers.length > 25) throw new Error('Manifeste de pilotage invalide.');
+  const champ = (v, max) => {
+    if (typeof v !== 'string' || !v.trim() || v.length > max) throw new Error('Champ de pilotage invalide.');
+    return v;
+  };
+  const chantiers = m.chantiers.map(x => {
+    if (!x || typeof x.id !== 'string' || typeof x.priorite !== 'string' || !/^[A-Z0-9-]{1,32}$/.test(x.id) || ids.has(x.id) || !/^P[0-3]$/.test(x.priorite) || !PILOTAGE_ETATS_.includes(x.etat)) throw new Error('Identifiant, priorité ou état invalide.');
+    ids.add(x.id);
+    const c = { id: x.id, priorite: x.priorite, etat: x.etat, titre: champ(x.titre, 100), responsable: champ(x.responsable, 100),
+      dependances: champ(x.dependances, 240), validation: champ(x.validation, 240), action: champ(x.action, 240) };
+    if (x.pr !== undefined) {
+      if (!Number.isSafeInteger(x.pr) || x.pr < 1 || x.pr > 10000000) throw new Error('Numéro de PR invalide.');
+      c.pr = x.pr; prs.add(x.pr);
+    }
+    if (x.reference !== undefined) {
+      if (typeof x.reference !== 'string' || x.reference.length > 180 || !/^[a-zA-Z0-9_-]+(?:\/[a-zA-Z0-9_.-]+)+$/.test(x.reference) || x.reference.split('/').some(s => s === '.' || s === '..')) throw new Error('Référence de pilotage invalide.');
+      c.reference = x.reference;
+    }
+    return c;
+  });
+  if (prs.size > 12) throw new Error('Trop de PR suivies.');
+  return { revue: m.revue, chantiers };
+}
+
+function pilotagePr_(p, numero) {
+  if (!p || p.number !== numero || !['open', 'closed'].includes(p.state) || !p.head || !/^[a-f0-9]{40}$/.test(p.head.sha)) return null;
+  return { numero, titre: String(p.title || '').slice(0, 160), sha: p.head.sha,
+    etat: p.state === 'open' ? (p.draft ? 'brouillon' : 'ouverte') : (p.merged_at ? 'fusionnee' : 'fermee'),
+    ci: { etat: 'non_verifiee' } };
+}
+
+function pilotageCi_(pr) {
+  if (!pr || !['ouverte', 'brouillon'].includes(pr.etat)) return;
+  try {
+    const r = github_('get', '/actions/runs?event=pull_request&head_sha=' + pr.sha + '&per_page=20');
+    if (r.code !== 200 || !r.j || !Array.isArray(r.j.workflow_runs)) return;
+    const runs = r.j.workflow_runs.filter(x => x && x.head_sha === pr.sha && x.event === 'pull_request' &&
+      typeof x.path === 'string' && /^\.github\/workflows\/recette\.yml(?:@.*)?$/.test(x.path) &&
+      Number.isSafeInteger(x.id) && x.id > 0 &&
+      Array.isArray(x.pull_requests) && x.pull_requests.some(p => p.number === pr.numero));
+    runs.sort((a, b) => b.id - a.id);
+    const run = runs[0];
+    if (!run) { pr.ci.etat = 'absente'; return; }
+    pr.ci = { id: run.id, etat: run.status === 'completed' ?
+      ({ success: 'reussie', failure: 'echec', cancelled: 'annulee', timed_out: 'echec', action_required: 'action_requise', skipped: 'ignoree', neutral: 'ignoree' }[run.conclusion] || 'non_verifiee') :
+      (['queued', 'in_progress', 'requested', 'waiting', 'pending'].includes(run.status) ? 'en_cours' : 'non_verifiee') };
+  } catch (e) { /* La recette reste non vérifiée. Aucune extrapolation. */ }
+}
+
+function pilotageCollecter_() {
+  const fichier = lireFichier_('pilotage/chantiers.json');
+  if (!fichier) throw new Error('Manifeste absent.');
+  const m = pilotageManifeste_(fichier.texte);
+  const r = github_('get', '/pulls?state=open&per_page=50');
+  if (r.code !== 200 || !Array.isArray(r.j)) throw new Error('Liste des PR indisponible.');
+  const ouvertes = new Map(), suivies = new Map();
+  r.j.slice(0, 50).forEach(p => {
+    if (p && Number.isSafeInteger(p.number) && p.number > 0 && p.state === 'open') {
+      const pr = pilotagePr_(p, p.number);
+      if (pr) ouvertes.set(p.number, pr);
+    }
+  });
+  m.chantiers.forEach(c => {
+    if (!c.pr || suivies.has(c.pr)) return;
+    let pr = ouvertes.get(c.pr) || null;
+    if (!pr) {
+      try {
+        const rep = github_('get', '/pulls/' + c.pr);
+        if (rep.code === 200) pr = pilotagePr_(rep.j, c.pr);
+      } catch (e) {}
+    }
+    if (pr) pilotageCi_(pr);
+    suivies.set(c.pr, pr || { numero: c.pr, etat: 'inconnue', ci: { etat: 'non_verifiee' } });
+  });
+  const prs = Array.from(suivies.values());
+  const autres = Array.from(ouvertes.values()).filter(p => !suivies.has(p.numero));
+  return { date: Date.now(), revue: m.revue, chantiers: m.chantiers, prs,
+    autres: autres.slice(0, 15), autresTotal: autres.length, listeLimitee: r.j.length >= 50,
+    partiel: prs.some(p => p.etat === 'inconnue' || (['ouverte', 'brouillon'].includes(p.etat) && p.ci.etat === 'non_verifiee')) };
+}
+
+function apiPilotage(forcer) {
+  exiger_();
+  const cache = CacheService.getScriptCache();
+  function lire() { try { const s = JSON.parse(cache.get(PILOTAGE_CACHE_) || 'null'); return s && Number.isFinite(s.date) ? s : null; } catch (e) { return null; } }
+  function ancien(s, message) { return s ? { ...s, ancien: true, message } : { erreur: message }; }
+  let s = lire();
+  if (s && forcer !== true && Date.now() - s.date < 900000) return s;
+  if (cache.get(PILOTAGE_TENTATIVE_)) return s ?
+    { ...s, ancien: !!s.ancien || Date.now() - s.date >= 900000, message: 'Actualisation espacée d’une minute.' } : { erreur: 'Actualisation récente. Réessayez dans une minute.' };
+  const verrou = LockService.getUserLock();
+  if (!verrou.tryLock(100)) return ancien(s, 'Une actualisation est déjà en cours.');
+  try {
+    s = lire();
+    if (s && forcer !== true && Date.now() - s.date < 900000) return s;
+    if (cache.get(PILOTAGE_TENTATIVE_)) return ancien(s, 'Actualisation récente. Réessayez dans une minute.');
+    cache.put(PILOTAGE_TENTATIVE_, '1', 60);
+    try {
+      const resultat = pilotageCollecter_();
+      cache.put(PILOTAGE_CACHE_, JSON.stringify(resultat), 21600);
+      return resultat;
+    } catch (e) {
+      const secours = ancien(s, 'GitHub ou le manifeste de pilotage est indisponible. Réessayez plus tard.');
+      if (s) cache.put(PILOTAGE_CACHE_, JSON.stringify(secours), 21600);
+      return secours;
+    }
+  } finally { verrou.releaseLock(); }
+}
+
 /* ---------------- liens utiles (onglet Liens) ---------------- */
 const ADR_CONSOLE_ = 'https:\/\/script.google.com/macros/s/AKfycbxsZ8JGrlVuVaX6LyKZXYi5qFnMUen5PNs73QCaeGhu17HVdz8DaKikl2DH5uY6J2V8/exec';
 const ADR_PROPOSITIONS_ = 'https:\/\/script.google.com/macros/s/AKfycbybQbaKtUaeZHNGLT93Balt_NpVTOSo0jGVZjSsCqxg8wSqcKkn8ZAR1H8jSSSQoIsr/exec';
@@ -928,7 +1046,7 @@ function pageHtml_() {
   return '<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><base target="_top"><link rel="stylesheet" href="' + PAGES + 'polices/polices.css"><style>' + CSS_ + '</style></head><body>' +
     '<header class="tete"><img src="' + PAGES + 'icone-96.png" width="40" height="40" alt=""><span class="marque">Socca<em>Quiz</em></span><span class="badge">Console</span></header>' +
     '<nav class="onglets" id="onglets" role="tablist">' +
-    [['propositions', 'inbox', 'Propositions'], ['erreurs', 'flag', 'Erreurs'], ['aide', 'aide', 'Aide'], ['stats', 'chart', 'Statistiques'], ['mascottes', 'star', 'Mascottes'], ['saisons', 'star', 'Saisons'], ['recompenses', 'gift', 'Récompenses'], ['bibliotheque', 'book', 'Bibliothèque'], ['invitations', 'mail', 'Invitations'], ['liens', 'link', 'Liens'], ['reglages', 'settings', 'Réglages']]
+    [['pilotage', 'chart', 'Pilotage'], ['propositions', 'inbox', 'Propositions'], ['erreurs', 'flag', 'Erreurs'], ['aide', 'aide', 'Aide'], ['stats', 'chart', 'Statistiques'], ['mascottes', 'star', 'Mascottes'], ['saisons', 'star', 'Saisons'], ['recompenses', 'gift', 'Récompenses'], ['bibliotheque', 'book', 'Bibliothèque'], ['invitations', 'mail', 'Invitations'], ['liens', 'link', 'Liens'], ['reglages', 'settings', 'Réglages']]
       .map((o, i) => '<button type="button" role="tab" class="onglet' + (i ? '' : ' on') + '" data-o="' + o[0] + '"><i data-ic="' + o[1] + '"></i> ' + o[2] + (o[0] === 'propositions' ? ' <span class="nb" id="nb-prop" hidden></span>' : o[0] === 'erreurs' ? ' <span class="nb" id="nb-err" hidden></span>' : o[0] === 'aide' ? ' <span class="nb" id="nb-aide" hidden></span>' : '') + '</button>').join('') +
     '</nav><main id="contenu"><p class="petit">Chargement…</p></main>' +
     '<script>var LIENS = ' + liens + ';(' + client_.toString() + ')();</script></body></html>';
@@ -981,6 +1099,7 @@ textarea{min-height:120px;font:.84rem/1.45 ui-monospace,Menlo,monospace}
 .vide{text-align:center;color:var(--soft);padding:20px}
 details summary{cursor:pointer;font-weight:700;color:var(--soft);margin:8px 0}
 .message{padding:10px 14px;border-radius:12px;margin:10px 0;background:var(--rouge-c)}.message.ok{background:#dcfce7;color:#166534}
+ .pilot-tete{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}.pilot-tete p{margin:0}.pilot-badges{display:flex;flex-wrap:wrap;gap:5px}.pilot-cartes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:12px}.pilot-carte{margin:0;min-width:0;overflow-wrap:anywhere}.pilot-carte p{margin:6px 0}.pilot-carte details{margin-bottom:8px}
 ol.etapes{padding-left:22px}ol.etapes li{margin:4px 0}
 code{font-size:.85em;word-break:break-all}
 `;
@@ -1007,7 +1126,7 @@ function client_() {
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var $ = function (id) { return document.getElementById(id); };
   var NOMS = { francais: 'Français', maths: 'Maths', sciences: 'Sciences', anglais: 'Anglais', histoire: 'Histoire', geographie: 'Géographie', musique: 'Musique', autre: 'Autre' };
-  var ETAT = null, onglet = 'propositions', edition = null, BIB = null;
+  var ETAT = null, onglet = 'pilotage', edition = null, BIB = null;
   document.querySelectorAll('i[data-ic]').forEach(function (e) { e.outerHTML = I(e.dataset.ic); });
 
   function appel(fn, args, ok, ko) {
@@ -1042,12 +1161,78 @@ function client_() {
 
   function afficher() {
     var c = $('contenu');
+    if (onglet === 'pilotage') { vuePilotage(c); return; }
     if (!ETAT) { c.innerHTML = '<p class="petit">Chargement…</p>'; return; }
     if (edition && edition.erreur) return editeurErreur(c);
     if (edition) return editeur(c);
     ({ propositions: vuePropositions, erreurs: vueErreurs, aide: vueAide, stats: vueStats, mascottes: vueMascottes, saisons: vueSaisons, recompenses: vueRecompenses, bibliotheque: vueBibliotheque, invitations: vueInvitations, liens: vueLiens, reglages: vueReglages }[onglet])(c);
   }
 
+
+
+  /* ---------- Pilotage : données de projet en lecture seule ---------- */
+  var PILOTAGE = null, pilotageEnCours = false, pilotageErreur = '', pilotageFiltre = 'tous';
+  var P_ETATS = { a_faire: 'À réaliser', livre: 'Livré — à qualifier', recette: 'Recette à confirmer', suspendu: 'Suspendu', valide: 'Validé' };
+  var P_PR = { ouverte: 'PR ouverte', brouillon: 'PR brouillon', fusionnee: 'PR fusionnée', fermee: 'PR fermée sans fusion', inconnue: 'PR non vérifiée' };
+  var P_CI = { reussie: 'CI réussie', echec: 'CI en échec', en_cours: 'CI en cours', annulee: 'CI annulée', absente: 'CI absente', non_verifiee: 'CI non vérifiée', action_requise: 'CI : action requise', ignoree: 'CI ignorée' };
+  var P_REPO = 'https:\/\/github.com/leian/UNIVERSALQUIZ';
+  function lienPilotage(url, label) { return '<a class="btn" target="_blank" rel="noopener noreferrer" href="' + esc(url) + '">' + esc(label) + ' ' + I('ext') + '</a>'; }
+  function afficherPilotage(c) {
+    var d = PILOTAGE, pr = Object.create(null);
+    if (d) (d.prs || []).forEach(function (x) { pr[x.numero] = x; });
+    var html = '<div class="box"><div class="pilot-tete"><div><h2>' + I('chart') + 'Pilotage du projet</h2><p class="petit">Chantiers, pull requests et recette automatique. Une fusion ne vaut pas validation en production.</p></div>' +
+      '<button class="btn principal" id="pilot-refresh"' + (pilotageEnCours ? ' disabled' : '') + '>' + (pilotageEnCours ? 'Actualisation…' : 'Actualiser') + '</button></div>';
+    if (d) {
+      html += '<p class="petit">Dernière lecture GitHub : ' + esc(new Date(d.date).toLocaleString('fr-FR')) + ' · Suivi revu le ' + esc(d.revue) + '.</p>' +
+        (d.ancien ? '<p class="ko" role="status">Données anciennes — état actuel non confirmé.</p>' : '') +
+        (d.partiel ? '<p class="ko" role="status">Certaines informations ne sont pas vérifiées.</p>' : '') +
+        (d.message ? '<p class="petit" role="status">' + esc(d.message) + '</p>' : '');
+      var prioritaires = d.chantiers.filter(function (x) { return x.priorite === 'P0' && x.etat !== 'valide' && x.etat !== 'suspendu'; }).length;
+      var ouvertes = d.prs.filter(function (x) { return x.etat === 'ouverte' || x.etat === 'brouillon'; }).length;
+      var aVerifier = d.chantiers.filter(function (x) { return x.etat === 'livre' || x.etat === 'recette'; }).length;
+      html += '<div class="chiffres"><div class="chiffre"><b>' + prioritaires + '</b><small>Chantiers P0 actifs</small></div><div class="chiffre"><b>' + ouvertes + '</b><small>PR suivies ouvertes</small></div><div class="chiffre"><b>' + aVerifier + '</b><small>Chantiers à qualifier</small></div></div>' +
+        '<label for="pilot-filtre">Afficher</label><select id="pilot-filtre"><option value="tous">Tous les chantiers</option><option value="P0">Priorité P0</option><option value="P1">Priorité P1</option><option value="P2">Priorité P2</option><option value="P3">Priorité P3</option><option value="livre">Livraisons à qualifier</option><option value="recette">Recettes à confirmer</option></select>';
+    }
+    html += (pilotageErreur ? '<p class="ko" role="alert">' + esc(pilotageErreur) + '</p>' : '') + (!d && pilotageEnCours ? '<p class="petit" role="status">Lecture de GitHub…</p>' : '') + '</div>';
+    if (d) {
+      var chantiers = d.chantiers.filter(function (x) { return pilotageFiltre === 'tous' || x.priorite === pilotageFiltre || x.etat === pilotageFiltre; }).slice().sort(function (a,b) { return a.priorite.localeCompare(b.priorite); });
+      html += '<div class="pilot-cartes">' + chantiers.map(function (x) {
+        var p = pr[x.pr], ci = p && p.ci;
+        return '<article class="box pilot-carte"><div class="pilot-tete"><h3>' + esc(x.id) + ' — ' + esc(x.titre) + '</h3><span class="etiq ' + (x.priorite === 'P0' ? 'nouveau' : '') + '">' + esc(x.priorite) + '</span></div>' +
+          '<p class="pilot-badges"><span class="etiq">' + esc(P_ETATS[x.etat] || 'Non vérifié') + '</span>' +
+          (p ? ' <span class="etiq">' + esc(P_PR[p.etat] || 'PR non vérifiée') + '</span>' : '') +
+          (ci ? ' <span class="etiq ' + (ci.etat === 'reussie' ? 'publie' : ci.etat === 'echec' ? 'nouveau' : '') + '">' + esc(P_CI[ci.etat] || 'CI non vérifiée') + '</span>' : '') + '</p>' +
+          '<p class="petit">Responsable : ' + esc(x.responsable) + '</p><p><strong>Prochaine action :</strong> ' + esc(x.action) + '</p>' +
+          '<details><summary>Dépendances et critères de validation</summary><p>' + esc(x.dependances) + '</p><p>' + esc(x.validation) + '</p>' + (p && p.sha ? '<p class="petit">Tête PR : <code>' + esc(p.sha.slice(0, 12)) + '</code></p>' : '') + '</details>' +
+          '<div class="actions">' + (x.pr ? lienPilotage(P_REPO + '/pull/' + x.pr, 'PR #' + x.pr) : '') +
+          (ci && ci.id ? lienPilotage(P_REPO + '/actions/runs/' + ci.id, 'Recette CI') : '') +
+          (x.reference ? lienPilotage(P_REPO + '/blob/main/' + x.reference, 'Cahier des charges') : '') + '</div></article>';
+      }).join('') + (!chantiers.length ? '<p class="vide">Aucun chantier pour ce filtre.</p>' : '') + '</div>';
+      html += '<div class="box"><h2>Autres PR ouvertes</h2>' + (d.autres.length ? d.autres.map(function (p) {
+        return '<div class="carte"><h3>' + esc(p.titre) + '</h3><p class="petit">' + esc(P_PR[p.etat]) + ' · Non associée au manifeste</p>' + lienPilotage(P_REPO + '/pull/' + p.numero, 'PR #' + p.numero) + '</div>';
+      }).join('') : '<p class="petit">Aucune autre PR dans la liste reçue.</p>') +
+        (d.autresTotal > d.autres.length || d.listeLimitee ? '<p class="petit">Liste limitée. Consultez GitHub pour toutes les PR.</p>' : '') +
+        lienPilotage(P_REPO + '/pulls', 'Toutes les PR GitHub') + '</div>';
+    }
+    c.innerHTML = html;
+    $('pilot-refresh').onclick = function () { chargerPilotage(true); };
+    if ($('pilot-filtre')) { $('pilot-filtre').value = pilotageFiltre; $('pilot-filtre').onchange = function () { pilotageFiltre = this.value; afficherPilotage(c); }; }
+  }
+  function chargerPilotage(force) {
+    if (pilotageEnCours) return;
+    pilotageEnCours = true; pilotageErreur = '';
+    if (onglet === 'pilotage') afficherPilotage($('contenu'));
+    appel('apiPilotage', [force === true], function (d) {
+      PILOTAGE = d; pilotageEnCours = false;
+      if (onglet === 'pilotage') afficherPilotage($('contenu'));
+    }, function (m) {
+      pilotageEnCours = false; pilotageErreur = m;
+      if (PILOTAGE) PILOTAGE.ancien = true;
+      if (onglet === 'pilotage') afficherPilotage($('contenu'));
+    });
+  }
+  function vuePilotage(c) { afficherPilotage(c); chargerPilotage(false); }
+  setInterval(function () { if (onglet === 'pilotage' && !document.hidden) chargerPilotage(false); }, 900000);
 
   /* ---------- Mascottes : prompts ChatGPT pour redessiner une mascotte ou une posture (au féminin, au masculin, neutre) ---------- */
   var IMG = 'https:\/\/leian.github.io/UNIVERSALQUIZ/themes/';
@@ -1800,5 +1985,6 @@ function client_() {
     if ($('r-url-off')) $('r-url-off').onclick = function () { confirmer(this, 'Toucher encore pour couper (retour au mail)', function () { appel('apiUrlPropositions', [''], function () { charger(function () { vueReglages(c); }); }); }); };
   }
 
-  charger();
+  ouvrir('pilotage');
+  charger(function () { if (onglet !== 'pilotage') afficher(); });
 }
