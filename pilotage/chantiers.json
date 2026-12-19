@@ -162,7 +162,8 @@
       "responsable": "ChatGPT / Yan",
       "dependances": "PILOTAGE-001 et 002 ; accès administrateur uniquement.",
       "validation": "Tests simulés, CI, déploiement et recette réelle séparés.",
-      "action": "Valider la PR et mettre à jour Apps Script."
+      "action": "Valider la PR et mettre à jour Apps Script.",
+      "pr": 179
     }
   ]
 }
