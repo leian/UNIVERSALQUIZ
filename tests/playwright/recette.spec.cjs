@@ -1,4 +1,29 @@
 const { test, expect, cadre } = require('./soccaquiz.fixture.cjs');
+const fsPlaquette = require('node:fs/promises');
+const pathPlaquette = require('node:path');
+let capturePlaquette = null;
+// Réutiliser les parcours testés : pas de deuxième recette ni nouveau workflow.
+// En CI, seulement la branche du lot et le projet mobile. En local, SQ_PLAQUETTE=1.
+test.beforeEach(async ({}, info) => {
+  const cible = /^(UX-002 · découverte|UX-003 à 007|Schéma de la bibliothèque|Bibliothèque locale)/.test(info.title);
+  if (!cible || info.project.name !== 'mobile' || !(process.env.SQ_PLAQUETTE === '1' || process.env.GITHUB_HEAD_REF === 'lot/PLAQUETTE-001') || process.env.SQ_UX) return;
+  capturePlaquette = info.outputPath('plaquette-captures');
+  await fsPlaquette.mkdir(capturePlaquette, {recursive:true});
+  process.env.SQ_UX = capturePlaquette;
+});
+test.afterEach(async ({}, info) => {
+  if (!capturePlaquette) return;
+  const dir = capturePlaquette;
+  capturePlaquette = null;
+  delete process.env.SQ_UX;
+  for (const nom of await fsPlaquette.readdir(dir)) {
+    if (nom.endsWith('.png')) await info.attach(nom, {path:pathPlaquette.join(dir,nom),contentType:'image/png'});
+  }
+});
+async function captureEcranPlaquette(page, nom) {
+  if (capturePlaquette) await page.screenshot({scale:'css',animations:'disabled',path:pathPlaquette.join(capturePlaquette,nom+'.png')});
+}
+
 
 const titre = 'Recette Playwright — les formes';
 const formes = [
@@ -171,12 +196,23 @@ test('UX-003 à 007 · profil, import, partage et révision', async ({ page, fam
   await expect(parent.locator('#progression span')).toHaveCount(3);
   await capture('court-1');
   await expect(parent.locator('#suivant')).toBeDisabled();
-  const photo = require('node:path').join(__dirname, '../../docs/icone-96.png');
+  let photo = require('node:path').join(__dirname, '../../docs/icone-96.png');
+  if (capturePlaquette) {
+    // Une page de leçon fictive créée pour la recette, sans donnée de famille.
+    const feuille = await page.context().newPage();
+    try {
+      await feuille.setViewportSize({width:540,height:720});
+      await feuille.setContent('<!doctype html><html lang="fr"><meta charset="utf-8"><body style="font:24px/1.6 sans-serif;padding:32px;background:#fffdf4;color:#20242c"><h1 style="font-size:30px;color:#b3001b">Les figures géométriques</h1><p>Un triangle : trois côtés.</p><p>Un carré : quatre côtés égaux et quatre angles droits.</p><p>Un cercle : un contour rond.</p><p>Un rectangle : quatre côtés et quatre angles droits.</p><p style="font-size:16px">Leçon fictive de démonstration SoccaQuiz.</p></body></html>');
+      photo = {name:'lecon-demo.png',mimeType:'image/png',buffer:await feuille.screenshot({scale:'css'})};
+    } finally { await feuille.close(); }
+  }
   await parent.locator('#g-photos').setInputFiles(photo);
   await expect(parent.locator('#suivant')).toBeEnabled();
   await parent.getByRole('button',{name:'Retirer la page 1'}).click();
   await expect(parent.locator('#suivant')).toBeDisabled();
   await parent.locator('#g-photos').setInputFiles(photo);
+  await expect(parent.locator('#g-vignettes img')).toHaveCount(1);
+  await captureEcranPlaquette(page,'06-lecons-ajoutees');
   await parent.locator('#suivant').click();
   await verifierLargeurs(page);
   await capture('court-2');
@@ -770,6 +806,7 @@ test('Schéma de la bibliothèque : zone à toucher, légendes et rejet d’une 
     expect(attendues.delete(texte), texte).toBe(true);
     if (texte === toucher) {
       await expect(noyau).toBeVisible();
+      await captureEcranPlaquette(page,'15-schema-zone');
       if (hasTouch) await mitochondrie.tap();
       else {
         await expect(mitochondrie).toHaveAttribute('role', 'button');
@@ -781,8 +818,10 @@ test('Schéma de la bibliothèque : zone à toucher, légendes et rejet d’une 
       await expect(mitochondrie).toHaveClass(/\bko\b/);
       await expect(noyau).toHaveClass(/\bok\b/);
       await expect(quiz.locator('.explanation')).toContainText('Le noyau est la grande zone ronde du schéma.');
+      await captureEcranPlaquette(page,'16-schema-correction');
     } else if (texte === legender) {
       await expect(quiz.locator('.ex-valider')).toBeDisabled();
+      await captureEcranPlaquette(page,'17-schema-legendes');
       await quiz.getByRole('button', { name: 'Noyau', exact: true }).click();
       if (hasTouch) await noyau.tap();
       else {
@@ -1441,6 +1480,7 @@ test('Bibliothèque locale : filtre par classe, aperçu, ajout et démarrage', a
   await expect(panneau.getByRole('heading', { name: 'Listen and repeat' })).toHaveCount(0);
   await panneau.getByLabel('Classe :').selectOption('CE2');
   await expect(panneau.getByRole('heading', { name: 'Listen and repeat' })).toBeVisible();
+  await captureEcranPlaquette(page,'18-bibliotheque');
   const carte = panneau.locator('.bib-carte').filter({ has: parent.getByRole('heading', { name: 'Les spécialités niçoises' }) });
   await carte.getByRole('button', { name: 'Aperçu' }).click();
   await expect(carte.getByText('Quelle spécialité est préparée à partir de pois chiches ?', { exact: true })).toBeVisible();

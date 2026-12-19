@@ -1,0 +1,428 @@
+{
+  "version": 1,
+  "source_sha": "546a655bc6ec622ba42e34c604f6242089253f65",
+  "date": "2026-12-19",
+  "statut": "inventaire_de_travail",
+  "fonctions": [
+    {
+      "id": "F01",
+      "fonction": "Connexion Google",
+      "public": "parent",
+      "source": "site/connexion/index.html",
+      "condition": "Connexion au compte Google ; autorisation Drive limitée",
+      "capture": "01-accueil",
+      "preuve": "code + scénario UX-002 (à rejouer)",
+      "etat": "a_qualifier"
+    },
+    {
+      "id": "F02",
+      "fonction": "Premier profil",
+      "public": "parent",
+      "source": "moteur/tableau-de-bord.html",
+      "condition": "Prénom, niveau ; profils distincts",
+      "capture": "04-profil",
+      "preuve": "code + UX-003",
+      "etat": "a_qualifier"
+    },
+    {
+      "id": "F03",
+      "fonction": "Choisir profil",
+      "public": "parent",
+      "source": "src/page-ajouter.html",
+      "condition": "Sélecteur si plusieurs profils, escamoté pour profil unique",
+      "capture": "05-parent",
+      "preuve": "code + UX-003",
+      "etat": "a_qualifier"
+    },
+    {
+      "id": "F04",
+      "fonction": "Ajouter des photos",
+      "public": "parent",
+      "source": "src/page-ajouter.html",
+      "condition": "Ajouter/retirer les pages du cours",
+      "capture": "06-lecons-ajoutees",
+      "preuve": "code + UX-003",
+      "etat": "a_qualifier"
+    },
+    {
+      "id": "F05",
+      "fonction": "Création automatique",
+      "public": "parent",
+      "source": "src/page-ajouter.html",
+      "condition": "Gemini si clé configurée ; envoi des leçons au fournisseur",
+      "capture": "07-gemini",
+      "preuve": "code ; appel réel non vérifié",
+      "etat": "a_qualifier"
+    },
+    {
+      "id": "F06",
+      "fonction": "IA externe",
+      "public": "parent",
+      "source": "src/page-ajouter.html",
+      "condition": "Application ou site IA ; récupérer manuellement le résultat",
+      "capture": "08-autre-ia",
+      "preuve": "code + UX-003 ; fournisseur non testé",
+      "etat": "a_qualifier"
+    },
+    {
+      "id": "F07",
+      "fonction": "Importer et relire",
+      "public": "parent",
+      "source": "src/page-ajouter.html",
+      "condition": "Importer texte, contrôles et relecture ; filtre parental",
+      "capture": "court-3",
+      "preuve": "code + UX-003",
+      "etat": "a_qualifier"
+    },
+    {
+      "id": "F08",
+      "fonction": "Modifier questions",
+      "public": "parent",
+      "source": "moteur/tableau-de-bord.html",
+      "condition": "Édition, suppression de questions, relecture selon type ; exercices R suppression seule",
+      "capture": null,
+      "preuve": "code ; capture à compléter",
+      "etat": "a_qualifier"
+    },
+    {
+      "id": "F09",
+      "fonction": "Partager lien",
+      "public": "parent",
+      "source": "src/page-ajouter.html",
+      "condition": "Envoi du lien de l'apprenant ; pas de compte Google enfant",
+      "capture": "09-partage",
+      "preuve": "code + UX-003",
+      "etat": "a_qualifier"
+    },
+    {
+      "id": "F10",
+      "fonction": "Gérer quiz",
+      "public": "parent",
+      "source": "moteur/tableau-de-bord.html",
+      "condition": "Lister, tester sans compter, partager entre profils, supprimer selon droits",
+      "capture": null,
+      "preuve": "code + recettes A-001",
+      "etat": "a_qualifier"
+    },
+    {
+      "id": "F11",
+      "fonction": "Bibliothèque",
+      "public": "parent",
+      "source": "moteur/tableau-de-bord.html",
+      "condition": "Filtre niveau, aperçu, ajout, mise à jour et retrait signalé",
+      "capture": "18-bibliotheque",
+      "preuve": "code + recette bibliothèque",
+      "etat": "a_qualifier"
+    },
+    {
+      "id": "F12",
+      "fonction": "Proposer un quiz",
+      "public": "parent",
+      "source": "moteur/tableau-de-bord.html",
+      "condition": "Envoi volontaire pour revue de l'éditeur",
+      "capture": null,
+      "preuve": "code ; publication non automatique",
+      "etat": "a_qualifier"
+    },
+    {
+      "id": "F13",
+      "fonction": "Suivre activité et résultats",
+      "public": "parent",
+      "source": "moteur/tableau-de-bord.html",
+      "condition": "Activité, matière, quiz, maîtrise, erreurs, historique",
+      "capture": "14-progres",
+      "preuve": "code + UX-003",
+      "etat": "a_qualifier"
+    },
+    {
+      "id": "F14",
+      "fonction": "Réglages profil",
+      "public": "parent",
+      "source": "moteur/tableau-de-bord.html",
+      "condition": "Niveau, questions, mascotte, saison, renommer",
+      "capture": null,
+      "preuve": "code ; capture à compléter",
+      "etat": "a_qualifier"
+    },
+    {
+      "id": "F15",
+      "fonction": "Famille et compte",
+      "public": "parent",
+      "source": "moteur/tableau-de-bord.html",
+      "condition": "Autre parent, appareils autorisés, compte, ajouter profil, déconnexion",
+      "capture": null,
+      "preuve": "code ; capture à compléter",
+      "etat": "a_qualifier"
+    },
+    {
+      "id": "F16",
+      "fonction": "Données et liens",
+      "public": "parent",
+      "source": "moteur/tableau-de-bord.html",
+      "condition": "Liens, Drive, remise à zéro et suppression avec confirmations",
+      "capture": null,
+      "preuve": "code ; droits selon profil",
+      "etat": "a_qualifier"
+    },
+    {
+      "id": "F17",
+      "fonction": "Accueil et recherche",
+      "public": "apprenant",
+      "source": "moteur/index.html",
+      "condition": "Quiz par matière, recherche, conseils de révision",
+      "capture": "10-11-revisions",
+      "preuve": "code + UX-003",
+      "etat": "a_qualifier"
+    },
+    {
+      "id": "F18",
+      "fonction": "Démarrer un quiz",
+      "public": "apprenant",
+      "source": "moteur/commun/moteur-quiz.js",
+      "condition": "Choix de difficulté ou options lorsqu'affichées ; démarrer",
+      "capture": "12-debut",
+      "preuve": "code + UX-003",
+      "etat": "a_qualifier"
+    },
+    {
+      "id": "F19",
+      "fonction": "QCM",
+      "public": "apprenant",
+      "source": "src/consignes.txt",
+      "condition": "Q — choix de réponse",
+      "capture": null,
+      "preuve": "format documenté",
+      "etat": "a_qualifier"
+    },
+    {
+      "id": "F20",
+      "fonction": "Vrai/faux",
+      "public": "apprenant",
+      "source": "src/consignes.txt",
+      "condition": "V — vrai/faux",
+      "capture": "12-question",
+      "preuve": "format + UX-003",
+      "etat": "a_qualifier"
+    },
+    {
+      "id": "F21",
+      "fonction": "Réponse écrite",
+      "public": "apprenant",
+      "source": "src/consignes.txt",
+      "condition": "S — réponse courte",
+      "capture": null,
+      "preuve": "format documenté",
+      "etat": "a_qualifier"
+    },
+    {
+      "id": "F22",
+      "fonction": "Texte à trous",
+      "public": "apprenant",
+      "source": "src/consignes.txt",
+      "condition": "G — mots à trouver",
+      "capture": null,
+      "preuve": "format documenté",
+      "etat": "a_qualifier"
+    },
+    {
+      "id": "F23",
+      "fonction": "Ordre",
+      "public": "apprenant",
+      "source": "src/consignes.txt",
+      "condition": "O — remettre dans l'ordre",
+      "capture": null,
+      "preuve": "format documenté",
+      "etat": "a_qualifier"
+    },
+    {
+      "id": "F24",
+      "fonction": "Association",
+      "public": "apprenant",
+      "source": "src/consignes.txt",
+      "condition": "A — relier des paires",
+      "capture": null,
+      "preuve": "format documenté",
+      "etat": "a_qualifier"
+    },
+    {
+      "id": "F25",
+      "fonction": "Classement",
+      "public": "apprenant",
+      "source": "src/consignes.txt",
+      "condition": "C — trier par catégorie",
+      "capture": null,
+      "preuve": "format documenté",
+      "etat": "a_qualifier"
+    },
+    {
+      "id": "F26",
+      "fonction": "Sélection de mots",
+      "public": "apprenant",
+      "source": "src/consignes.txt",
+      "condition": "X — cliquer sur les mots",
+      "capture": null,
+      "preuve": "format documenté",
+      "etat": "a_qualifier"
+    },
+    {
+      "id": "F27",
+      "fonction": "Nombre",
+      "public": "apprenant",
+      "source": "src/consignes.txt",
+      "condition": "N — nombre et tolérance éventuelle",
+      "capture": null,
+      "preuve": "format documenté",
+      "etat": "a_qualifier"
+    },
+    {
+      "id": "F28",
+      "fonction": "Oral",
+      "public": "apprenant",
+      "source": "src/consignes.txt",
+      "condition": "P — reconnaissance vocale, selon navigateur et permission",
+      "capture": null,
+      "preuve": "format ; disponibilité conditionnelle",
+      "etat": "a_qualifier"
+    },
+    {
+      "id": "F29",
+      "fonction": "Notes musicales",
+      "public": "apprenant",
+      "source": "src/consignes.txt",
+      "condition": "K — clavier et L — portée, selon matière",
+      "capture": null,
+      "preuve": "format documenté",
+      "etat": "a_qualifier"
+    },
+    {
+      "id": "F30",
+      "fonction": "Schéma interactif",
+      "public": "apprenant",
+      "source": "src/consignes.txt",
+      "condition": "Z — toucher une zone ; si schéma et zone de la bibliothèque disponibles",
+      "capture": "15-schema-zone",
+      "preuve": "format + recette schéma",
+      "etat": "a_qualifier"
+    },
+    {
+      "id": "F31",
+      "fonction": "Légendes",
+      "public": "apprenant",
+      "source": "src/consignes.txt",
+      "condition": "E — retrouver les légendes selon schéma",
+      "capture": "17-schema-legendes",
+      "preuve": "format + recette schéma",
+      "etat": "a_qualifier"
+    },
+    {
+      "id": "F32",
+      "fonction": "Illustrations",
+      "public": "apprenant",
+      "source": "src/page-ajouter.html",
+      "condition": "Images/schémas issus du catalogue selon correspondance et contenu",
+      "capture": null,
+      "preuve": "code ; pas de proportion garantie",
+      "etat": "a_qualifier"
+    },
+    {
+      "id": "F33",
+      "fonction": "Indices et corrections",
+      "public": "apprenant",
+      "source": "moteur/commun/moteur-quiz.js",
+      "condition": "Indices selon quiz, correction et explication si disponible",
+      "capture": "12-correction",
+      "preuve": "code + UX-003",
+      "etat": "a_qualifier"
+    },
+    {
+      "id": "F34",
+      "fonction": "Bilan",
+      "public": "apprenant",
+      "source": "moteur/commun/moteur-quiz.js",
+      "condition": "Résultat, points et révision selon la partie",
+      "capture": "13-bilan",
+      "preuve": "code + UX-003",
+      "etat": "a_qualifier"
+    },
+    {
+      "id": "F35",
+      "fonction": "Progression personnelle",
+      "public": "apprenant",
+      "source": "moteur/index.html",
+      "condition": "Ma semaine, conseils, maîtrise et séries, badges selon disponibilité",
+      "capture": null,
+      "preuve": "code ; capture à compléter",
+      "etat": "a_qualifier"
+    },
+    {
+      "id": "F36",
+      "fonction": "Petits PS-GS",
+      "public": "petits",
+      "source": "moteur/index.html",
+      "condition": "Mascotte et socca à habiller, accessoires, emblèmes selon progression",
+      "capture": null,
+      "preuve": "code ; niveau exact src/Code.gs",
+      "etat": "a_qualifier"
+    },
+    {
+      "id": "F37",
+      "fonction": "Lecteurs CP-CE1",
+      "public": "lecteurs",
+      "source": "moteur/index.html",
+      "condition": "Album d'autocollants, emblèmes selon maîtrise",
+      "capture": null,
+      "preuve": "code ; niveau exact src/Code.gs",
+      "etat": "a_qualifier"
+    },
+    {
+      "id": "F38",
+      "fonction": "Explorateurs CE2-CM2",
+      "public": "explorateurs",
+      "source": "moteur/index.html",
+      "condition": "Album d'autocollants, emblèmes selon maîtrise",
+      "capture": null,
+      "preuve": "code ; niveau exact src/Code.gs",
+      "etat": "a_qualifier"
+    },
+    {
+      "id": "F39",
+      "fonction": "Collège 6e-3e",
+      "public": "college",
+      "source": "moteur/index.html",
+      "condition": "Emblèmes et postures de mascotte selon ressources et progression",
+      "capture": null,
+      "preuve": "code ; niveau exact src/Code.gs",
+      "etat": "a_qualifier"
+    },
+    {
+      "id": "F40",
+      "fonction": "Lycée 2de-Tle",
+      "public": "lycee",
+      "source": "moteur/index.html",
+      "condition": "Cabinet de curiosités si activé/configuré ; mascotte gothique",
+      "capture": null,
+      "preuve": "code ; niveau exact src/Code.gs",
+      "etat": "a_qualifier"
+    },
+    {
+      "id": "F41",
+      "fonction": "Adultes",
+      "public": "adulte",
+      "source": "moteur/index.html",
+      "condition": "Cabinet de curiosités si disponible, révision en autonomie, vouvoiement",
+      "capture": null,
+      "preuve": "code ; niveau exact src/Code.gs",
+      "etat": "a_qualifier"
+    },
+    {
+      "id": "F42",
+      "fonction": "Exclusions",
+      "public": "tous",
+      "source": "CONTEXTE_PROJET.md",
+      "condition": "QR code non annoncé ; SQGE masqué ; observateurs SQCE en étude exclus des fonctions publiées",
+      "capture": null,
+      "preuve": "décisions projet",
+      "etat": "a_qualifier"
+    }
+  ]
+}
