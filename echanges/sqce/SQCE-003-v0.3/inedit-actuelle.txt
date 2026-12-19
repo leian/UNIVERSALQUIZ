@@ -1,0 +1,76 @@
+histoire | Quel roi fut guillotiné en 1793 ? | Louis XVI | Louis XIV | - | 0 | hors |
+histoire | Quel roi fut guillotiné en 1793 ? | Louis XVI | Louis 16 | + | 0 | hors | FN
+histoire | Quel roi fut guillotiné en 1793 ? | Louis XVI | Louis XV | - | 0 | hors |
+histoire | Quel siècle a vu la Révolution française ? | XVIIIe siècle | XVIIe siècle | - | 0 | hors |
+histoire | Quel siècle a vu la Révolution française ? | XVIIIe siècle | 18e siècle | + | 0 | hors | FN
+histoire | Quel empereur fut sacré en 1804 ? | Napoléon Ier | Napoléon III | - | 0 | hors |
+histoire | Quel roi signa l’édit de Nantes ? | Henri IV | Henri VI | - | 0 | hors |
+francais | Mets « elle chante » à la forme négative avec | elle ne chante pas | elle chante pas | - | 0 | hors |
+francais | Mets « elle chante » à la forme négative avec | elle ne chante pas | elle ne chante plus | - | 0 | hors |
+sciences | Le Soleil est-il une planète ? Réponds par un | Non, c’est une étoile | Oui, c’est une étoile | - | 0 | hors |
+anglais | Traduis « je n’aime pas le lait ». | I do not like milk | I like milk | - | 0 | hors |
+anglais | Traduis « je n’aime pas le lait ». | I do not like milk | I dont like milk | + | 1 | abstention |
+espagnol | Traduis « le chat » en espagnol avec l’articl | el gato | la gato | - | 0 | hors |
+espagnol | Traduis « le chat » en espagnol avec l’articl | el gato | gato | - | 0 | hors |
+   (déduites: casa)
+espagnol | Traduis « la maison » en espagnol avec l’arti | la casa | el casa | - | 0 | hors |
+espagnol | Traduis « merci » en espagnol. | gracias | grasias | - | 0 | hors |
+allemand | Traduis « le chien » en allemand avec l’artic | der Hund | die Hund | - | 0 | hors |
+allemand | Traduis « le chien » en allemand avec l’artic | der Hund | Hund | - | 0 | hors |
+allemand | Traduis « la pomme » en allemand avec l’artic | der Apfel | die Apfel | - | 0 | hors |
+espagnol | Traduis « chien » en espagnol. | perro | pero | - | 0 | hors |
+allemand | Traduis « maison » en allemand. | Haus | Maus | - | 0 | hors |
+allemand | Traduis « le professeur » en allemand. | der Lehrer | die Lehrerin | ? | 0 | hors |
+   (déduites: amies)
+francais | Écris au féminin pluriel « un ami ». | des amies | des amis | - | 0 | hors |
+   (déduites: amies)
+francais | Écris au féminin pluriel « un ami ». | des amies | une amie | - | 0 | hors |
+   (déduites: amies)
+francais | Écris au féminin pluriel « un ami ». | des amies | amies | - | 1 | abstention | FP
+   (déduites: chevaux)
+francais | Écris au pluriel et avec l’article défini « c | les chevaux | les chevals | - | 0 | hors |
+   (déduites: chevaux)
+francais | Écris au pluriel et avec l’article défini « c | les chevaux | chevaux | - | 1 | article | FP
+   (déduites: hiboux)
+francais | Recopie sans faute et au pluriel « le hibou » | les hiboux | les hibous | - | 0 | hors |
+maths | Range dans l’ordre croissant : trois, un, deu | un, deux, trois | deux, trois | - | 0 | hors |
+maths | Écris en lettres 21. | vingt et un | vingt et | - | 0 | hors |
+   (déduites: chat)
+francais | Écris en lettres « 1 chat ». | un chat | chat | - | 1 | troncature | FP
+sciences | Quel organe filtre le sang ? | rein | reins | + | 0 | hors | FN
+sciences | Quel est le symbole chimique du fer ? | Fe | fe | - | 1 | casse | FP
+sciences | Quel est le symbole chimique du cobalt ? | Co | CO | - | 1 | casse | FP
+histoire | Quelle est la date de la prise de la Bastille | 14 juillet 1789 | 1789 | - | 0 | hors |
+histoire | Quelle est la date de la prise de la Bastille | 14 juillet 1789 | 14/07/1789 | + | 0 | hors | FN
+histoire | Quelle est la date de la prise de la Bastille | 14 juillet 1789 | 17 juillet 1789 | - | 0 | hors |
+francais | Complète « Je mange … pomme » (déterminant). | une | un | - | 0 | hors |
+francais | Écris le participe passé de « finir ». | fini | finit | - | 0 | hors |
+francais | Écris le participe passé de « finir ». | fini | finis | - | 0 | hors |
+anglais | Écris le passé de « go ». | went | want | - | 0 | hors |
+anglais | Écris le pluriel de « mouse ». | mice | mouses | - | 0 | hors |
+maths | Quel quadrilatère a quatre angles droits et q | carré | carre | + | 1 | abstention |
+sciences | Quelle planète est la plus proche du Soleil ? | Mercure | Mercredi | - | 0 | hors |
+sciences | Quel gaz les plantes rejettent-elles lors de  | dioxygène | dioxyde | - | 0 | hors |
+sciences | Comment s’appelle le passage du solide au liq | fusion | fission | - | 0 | hors |
+sciences | Quelle particule neutre se trouve dans le noy | neutron | neurone | - | 0 | hors |
+sciences | Quelle structure contient l’information génét | chromosome | chromosone | + | 3 | abstention |
+sciences | Quel organite produit l’énergie de la cellule | mitochondrie | mitochondries | + | 3 | abstention |
+   (déduites: chien)
+francais | Écris au masculin « une chienne ». | un chien | un chienne | - | 0 | hors |
+sciences* | Quel animal aquatique respire par des branchi | poisson | poison | - | 0 | hors |
+sciences* | Quelle substance est toxique ? | poison | poisson | - | 0 | hors |
+sciences* | Quelle particule négative entoure le noyau ? | électron | élection | - | 0 | hors |
+sciences* | Comment désigne-t-on un vote pour choisir ? | élection | électron | - | 0 | hors |
+sciences* | Quel animal aquatique respire par des branchi | poisson | poisonn | - | 0 | hors |
+histoire* | Quel roi fut surnommé le Roi-Soleil ? | Louis XIV | Louis XVI | - | 0 | hors |
+histoire* | Quel roi fut guillotiné en 1793 ? | Louis XVI | Louis XIV | - | 0 | hors |
+{
+  n: 57,
+  fp: 5,
+  fn: 4,
+  admis: 9,
+  alertes: 4,
+  obsVP: 4,
+  obsFP: 0,
+  abst: 5
+}
