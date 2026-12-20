@@ -292,7 +292,7 @@
       "responsable": "ChatGPT / Codex / Yan",
       "dependances": "Sources UI, fixtures Playwright, mascottes et schémas GitHub ; captures fictives.",
       "validation": "Fonctions par groupe et vrais écrans parent/apprenant ; PDF A4 lisible, HTML modifiable, inventaire exhaustif et crédits.",
-      "action": "Inventorier les fonctions et capturer les écrans réels de démonstration ; produire le PDF et sa source.",
+      "action": "Relire et qualifier la V1 A4 et les 42 entrées (couverture par groupe) ; intégrer ensuite la rubrique Documentation de la console et réutiliser les captures pour ACCUEIL-001.",
       "missions": [
         {
           "agent": "Codex",
@@ -302,12 +302,13 @@
         {
           "agent": "ChatGPT",
           "mode": "creation",
-          "etat": "a_confier"
+          "etat": "livree",
+          "preuve": "PR #183 ; CI #203 verte (8a65b63), PDF 2 pages A4 contrôlé et 21 captures de recette ; qualification Yan restante."
         }
       ],
       "priorite": "P1",
-      "etat": "a_faire",
-      "reference": "echanges/communication/PLAQUETTE-001.md"
+      "etat": "livre",
+      "reference": "echanges/communication/plaquette-001/README.md"
     },
     {
       "id": "ARCHITECTURE-001",

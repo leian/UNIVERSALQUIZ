@@ -2,6 +2,7 @@
 
 ## Communication et documentation · 19 déc. 2026
 - ACCUEIL-001, PLAQUETTE-001 et ARCHITECTURE-001 : cahiers préparés dans `echanges/communication/`, indexés dans `pilotage/chantiers.json`. Inventaire et captures mutualisés, sources modifiables + PDF A4 à réaliser, future rubrique Documentation de la console. Choix de maquette et publication soumis à Yan ; aucune modification de l'application à ce stade.
+- PLAQUETTE-001 : V1 livrée pour relecture dans la PR #183, 21 captures de recette fictive, inventaire de travail (42 entrées dont une exclusion), source HTML et PDF A4 recto-verso contrôlé (CI #203). Voir `echanges/communication/plaquette-001/README.md`. Reste à qualifier les fonctions par groupe et à intégrer la rubrique Documentation dans la console après accord de Yan.
 
 ## Pilotage console · 19 déc. 2026 (PILOTAGE-001/002)
 - PILOTAGE-003/004 : le manifeste version 1 devient l'index des cinq moteurs et missions IA (états déclarés, preuves et prompts à transmettre) ; le Skill `soccaquiz-pilotage` est commun à Codex et Claude Code, et l'outil local `node outils/pilotage.mjs verifier` contrôle manifeste, références et miroir. Pas d'appel IA ni de lancement automatique. Voir pilotage/README.md ; #178 est fusionnée ; #180 ajoute le cinquième Skill au catalogue commun et relie les autres Skills au pilotage. Fusion et déploiement des extensions à valider.
