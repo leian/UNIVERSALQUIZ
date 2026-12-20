@@ -3,10 +3,10 @@ const fsPlaquette = require('node:fs/promises');
 const pathPlaquette = require('node:path');
 let capturePlaquette = null;
 // Réutiliser les parcours testés : pas de deuxième recette ni nouveau workflow.
-// En CI, seulement la branche du lot et le projet mobile. En local, SQ_PLAQUETTE=1.
+// Seulement sur demande explicite (SQ_PLAQUETTE=1), projet mobile ; jamais dans la recette ordinaire.
 test.beforeEach(async ({}, info) => {
   const cible = /^(UX-002 · découverte|UX-003 à 007|Schéma de la bibliothèque|Bibliothèque locale)/.test(info.title);
-  if (!cible || info.project.name !== 'mobile' || !(process.env.SQ_PLAQUETTE === '1' || process.env.GITHUB_HEAD_REF === 'lot/PLAQUETTE-001') || process.env.SQ_UX) return;
+  if (!cible || info.project.name !== 'mobile' || process.env.SQ_PLAQUETTE !== '1' || process.env.SQ_UX) return;
   capturePlaquette = info.outputPath('plaquette-captures');
   await fsPlaquette.mkdir(capturePlaquette, {recursive:true});
   process.env.SQ_UX = capturePlaquette;
