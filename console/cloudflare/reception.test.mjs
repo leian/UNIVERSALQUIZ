@@ -148,3 +148,86 @@ test('Adresses de bascule : anciennes acceptées, hôte exact, sonde Google dist
   for(const p of ['../../src/page-ajouter.html','../../relais/coque-fin.js','../../moteur/tableau-de-bord.html'])assert.ok(readFileSync(new URL(p,import.meta.url),'utf8').includes(rx.source),p);
   for(const p of ['../../site/index.html','../../site/parent/index.html'])assert.match(readFileSync(new URL(p,import.meta.url),'utf8'),/c\.sondeGoogle \|\| c\.propositions/);
 });
+
+import {construireChangement,bibliotheque} from './bibliotheque.mjs';
+import {repondreFamille,envoyerInvitation,invitation} from './envois.mjs';
+const catalog={version:1,quiz:[],retires:[]};
+const draft={action:'publier',id:'fleur-test',titre:'La fleur',classes:['6e'],matiere:'sciences',texte:quiz};
+test('Bibliothèque : publication validée, version, retraite, réintégration, données privées et filtre',()=>{
+  const p=construireChangement(catalog,draft,now);
+  const a=JSON.parse(p.fichiers[0].content);assert.equal(p.fichiers.length,2);assert.equal(a.quiz[0].nb,3);assert.equal(catalog.quiz.length,0);
+  assert.throws(()=>construireChangement(a,draft,now));
+  const b=JSON.parse(construireChangement(a,{...draft,remplacer:true},now).fichiers[0].content);assert.equal(b.quiz[0].v,2);
+  const c=JSON.parse(construireChangement(b,{action:'retirer',id:draft.id,raison:'À revoir'},now).fichiers[0].content);assert.equal(c.quiz.length,0);assert.equal(c.retires[0].entree.v,2);
+  const d=JSON.parse(construireChangement(c,{action:'reintegrer',id:draft.id},now).fichiers[0].content);assert.equal(d.quiz[0].v,2);assert.equal(d.retires.length,0);
+  for(const x of [{...draft,id:'../autre'},{...draft,classes:['x']},{...draft,texte:quiz+'\nparent@example.invalid'},{...draft,texte:quiz+'\nQ|insulte connard|x|y'}])assert.throws(()=>construireChangement(catalog,x,now));
+});
+test('Bibliothèque : aperçu sans écriture ; PR brouillon bornée à deux fichiers et idempotence',async()=>{
+  const db=makeDB();let appels=[];const sha='a'.repeat(40);
+  const fetcher=async(url,o)=>{
+    const p=new URL(url).pathname.split('/UNIVERSALQUIZ')[1],body=o.body?JSON.parse(o.body):null;appels.push({p,method:o.method,body});
+    if(p==='/git/ref/heads/main')return Response.json({object:{sha}});
+    if(p==='/contents/docs/bibliotheque/index.json')return Response.json({encoding:'base64',content:Buffer.from(JSON.stringify(catalog)).toString('base64')});
+    if(p==='/git/commits/'+sha)return Response.json({tree:{sha}});
+    if(p==='/git/trees'||p==='/git/commits'||p==='/git/refs')return Response.json({sha});
+    if(p==='/pulls')return Response.json({number:123});
+    throw Error('Route imprévue.');
+  };
+  const env={BIBLIO_ACTIVE:'pr',GITHUB_BIBLIO_PR:'fictif'};
+  const a=await bibliotheque(db,env,draft,fetcher,now);assert.equal(appels.filter(x=>x.method==='POST').length,0);
+  const d={...draft,base:a.base,empreinte:a.empreinte,envoyer:true,confirmer:true,sansDonnees:true};
+  assert.ok((await bibliotheque(db,{},d,fetcher,now)).erreur);
+  assert.ok((await bibliotheque(db,env,{...d,texte:quiz+'\n# changé'},fetcher,now)).erreur);
+  const p=await bibliotheque(db,env,d,fetcher,now);assert.equal(p.pr,123);
+  const post=appels.filter(x=>x.method==='POST');assert.equal(post.length,4);assert.deepEqual(post[0].body.tree.map(x=>x.path),['docs/bibliotheque/index.json','docs/bibliotheque/fleur-test.txt']);
+  assert.match(post[2].body.ref,/^refs\/heads\/console\/biblio-/);assert.equal(post[3].body.draft,true);assert.equal(post[3].body.base,'main');
+  assert.ok((await bibliotheque(db,env,d,fetcher,now)).erreur);assert.equal(appels.filter(x=>x.method==='POST').length,4);
+});
+const prod={MAIL_ACTIVE:'production',ADMIN_ROLLOUT:'autorise',RECEPTION_ADMIN_ACTIVE:'production',MAIL_PLAFOND_24H:'2',GMAIL_CLIENT_ID:'fictif',GMAIL_CLIENT_SECRET:'fictif',GMAIL_REFRESH_TOKEN:'fictif',MAIL_DEDUP_KEY:'x'.repeat(32)};
+test('Réponse réelle simulée : destinataire tiré de D1, activation explicite, journal, statut et quota',async()=>{
+  const db=makeDB();await recevoir(db,aide,now);const row=rows(db)[0];let vus=[];
+  const envoyer=async(...args)=>vus.push(args.slice(1,4));
+  const d={id:row.id,attendu:T,texte:'Voici une réponse fictive.',email:'autre@example.invalid',confirmer:true};
+  assert.ok((await repondreFamille(db,{...prod,RECEPTION_ADMIN_ACTIVE:'recette'},d,now,envoyer)).erreur);
+  assert.ok((await repondreFamille(db,prod,d,now,envoyer)).ok);
+  assert.equal(vus.length,1);assert.equal(vus[0][0],aide.email);assert.equal(rows(db)[0].statut,'repondu');assert.equal(JSON.parse(rows(db)[0].donnees).reponse,d.texte);
+  assert.ok((await repondreFamille(db,prod,d,now,envoyer)).erreur);
+  const i={email:'contact@example.invalid',prenom:'Test',signature:'SoccaQuiz',consentement:true,confirmer:true};
+  assert.ok((await envoyerInvitation(db,prod,i,now,envoyer)).ok);
+  assert.ok((await envoyerInvitation(db,prod,{...i,email:'autre@example.invalid'},now,envoyer)).erreur);
+  assert.equal(vus.length,2);
+  assert.ok(!JSON.stringify(db.sql.prepare('SELECT * FROM mails_v2').all()).includes(i.email));
+});
+test('Échec ambigu : aucune relance de courrier, modification de demande verrouillée',async()=>{
+  const db=makeDB();await recevoir(db,aide,now);const row=rows(db)[0];
+  const d={id:row.id,attendu:T,texte:'Réponse fictive',confirmer:true};
+  let appels=0;const envoyer=async()=>{appels++;throw Error('réseau');};
+  assert.ok((await repondreFamille(db,prod,d,now,envoyer)).erreur);
+  assert.ok((await repondreFamille(db,prod,d,now,envoyer)).erreur);assert.equal(appels,1);
+  assert.ok((await moderer(db,{id:row.id,attendu:T,action:'supprimer'},prod,now)).erreur);
+  assert.ok((await moderer(db,{id:row.id,attendu:T,action:'classe'},prod,now)).erreur);
+  assert.equal(rows(db)[0].statut,'nouveau');
+});
+test('Invitation : modèle original, échappement, consentement et essai isolé',async()=>{
+  const m=invitation('<img onerror=alert(1)>','& signature');
+  assert.match(m.html,/&lt;img/);assert.match(m.html,/&amp; signature/);
+  const db=makeDB(),env={...prod,MAIL_ACTIVE:'recette',RECEPTION_ADMIN_ACTIVE:'recette'};
+  let vus=[];const envoyer=async(...args)=>vus.push(args);
+  const d={email:'contact@example.invalid',prenom:'Test',confirmer:true};
+  assert.ok((await envoyerInvitation(db,prod,d,now,envoyer)).erreur);
+  assert.ok((await envoyerInvitation(db,env,{...d,essai:true},now,envoyer)).ok);
+  assert.equal(vus[0][1],'soccaquiz@gmail.com');assert.ok(vus[0][5]);
+  assert.ok((await envoyerInvitation(db,env,{...d,essai:true},now,envoyer)).erreur);
+  assert.equal(vus.length,1);
+});
+test('Nouveaux endpoints : Access, origine, double activation production et aucun appel sans accord',async()=>{
+  const db=makeDB(),ctx={access:{aud:'recette',getIdentity:async()=>({email:'soccaquiz@gmail.com'})}};
+  const env={ACCESS_AUD:'recette',RECEPTION_DB:db,RECEPTION_ADMIN_ACTIVE:'recette'};
+  for(const path of ['/api/invitation','/api/bibliotheque']){
+    const post=origin=>req(path,{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:'{}'});
+    assert.equal((await admin.fetch(post('https://recette.example.invalid'),env,{})).status,403);
+    assert.equal((await admin.fetch(post('https://else.example.invalid'),env,ctx)).status,403);
+    assert.equal((await admin.fetch(post('https://recette.example.invalid'),{...env,RECEPTION_ADMIN_ACTIVE:'production'},ctx)).status,503);
+  }
+  assert.equal((await admin.fetch(req('/api/invitation',{method:'POST',headers:{Origin:'https://recette.example.invalid','Content-Type':'application/json'},body:'{}'}),env,ctx)).status,400);
+});

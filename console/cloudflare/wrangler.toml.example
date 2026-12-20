@@ -12,6 +12,9 @@ command = "node construire.mjs"
 ACCESS_AUD = ""
 RECEPTION_ADMIN_ACTIVE = ""
 MAIL_ACTIVE = ""
+ADMIN_ROLLOUT = ""
+BIBLIO_ACTIVE = ""
+MAIL_PLAFOND_24H = ""
 
 [[d1_databases]]
 binding = "CONSOLE_DB"
@@ -27,3 +30,7 @@ database_id = ""
 
 [observability]
 enabled = false
+# Les variables suivantes restent volontairement inactives. À configurer dans
+# [vars] seulement après validation séparée ; les secrets restent hors fichier.
+# GITHUB_BIBLIO_PR : secret distinct, Contents et Pull requests écriture, dépôt seul.
+# MAIL_DEDUP_KEY : secret dédié HMAC invitations, ne pas tourner sans rapprochement.

@@ -29,7 +29,7 @@ export async function moderer(db,d,env,now=Date.now,envoyer=envoyerTest) {
   if(!['proposition','erreur','aide'].includes(r.type))return {erreur:'Cette donnée ne peut pas être modérée.'};
   let statut=d.action, correction=r.correction,message=r.message, donnees=JSON.parse(r.donnees), t=Math.max(now(),d.attendu+1);
   if(statut==='supprimer'){
-    const x=await db.prepare("DELETE FROM reception WHERE id=? AND coalesce(maj,date)=? AND NOT EXISTS (SELECT 1 FROM reception_mails WHERE reception_id=? AND statut!='envoye')").bind(r.id,d.attendu,r.id).run();
+    const x=await db.prepare("DELETE FROM reception WHERE id=? AND coalesce(maj,date)=? AND NOT EXISTS (SELECT 1 FROM reception_mails WHERE reception_id=? AND statut!='envoye') AND NOT EXISTS (SELECT 1 FROM mails_v2 WHERE reception_id=? AND statut!='envoye')").bind(r.id,d.attendu,r.id,r.id).run();
     return x.meta.changes===1?{ok:true}:{erreur:'Suppression refusée : demande modifiée ou envoi incertain.'};
   }
   if(r.type==='proposition'&&!['nouveau','refuse'].includes(statut))return {erreur:'Action non autorisée.'};
@@ -64,6 +64,6 @@ export async function moderer(db,d,env,now=Date.now,envoyer=envoyerTest) {
     }
     if(!['nouveau','classe'].includes(statut))return {erreur:'Action non autorisée.'};
   }
-  const x=await db.prepare('UPDATE reception SET statut=?, correction=?, message=?, maj=? WHERE id=? AND coalesce(maj,date)=?').bind(statut,correction,message,t,r.id,d.attendu).run();
+  const x=await db.prepare('UPDATE reception SET statut=?, correction=?, message=?, maj=? WHERE id=? AND coalesce(maj,date)=? AND NOT EXISTS (SELECT 1 FROM mails_v2 WHERE reception_id=? AND statut!=?)').bind(statut,correction,message,t,r.id,d.attendu,r.id,'envoye').run();
   return x.meta.changes===1?{ok:true}:{erreur:'La demande a changé. Actualisez la page.'};
 }

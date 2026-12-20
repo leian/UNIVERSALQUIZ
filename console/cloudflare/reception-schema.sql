@@ -32,3 +32,16 @@ CREATE TABLE IF NOT EXISTS reception_mails (
 );
 CREATE INDEX IF NOT EXISTS reception_mails_date ON reception_mails(date);
 CREATE UNIQUE INDEX IF NOT EXISTS reception_mails_demande ON reception_mails(reception_id);
+
+-- Journal de publication : aucun texte de proposition ni identifiant famille.
+CREATE TABLE IF NOT EXISTS bibliotheque_actions (
+ id TEXT PRIMARY KEY, date INTEGER NOT NULL,
+ statut TEXT NOT NULL CHECK(statut IN ('en_cours','pr','incertain')), pr INTEGER
+);
+-- Journal distinct des essais historiques. Identifiants = empreintes, pas d'adresse brute.
+CREATE TABLE IF NOT EXISTS mails_v2 (
+ id TEXT PRIMARY KEY, date INTEGER NOT NULL, reception_id TEXT, usage TEXT NOT NULL CHECK(usage IN ('aide','invitation','essai')),
+ statut TEXT NOT NULL CHECK(statut IN ('en_cours','envoye','incertain'))
+);
+CREATE INDEX IF NOT EXISTS mails_v2_date ON mails_v2(date);
+CREATE INDEX IF NOT EXISTS mails_v2_reception ON mails_v2(reception_id);

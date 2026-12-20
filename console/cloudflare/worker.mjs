@@ -1,3 +1,5 @@
+import {bibliotheque,lireBibliotheque} from './bibliotheque.mjs';
+import {repondreFamille,envoyerInvitation} from './envois.mjs';
 // Required Notice: Copyright 2026 leian (https://github.com/leian/UNIVERSALQUIZ)
 // Licence PolyForm Noncommercial 1.0.0
 import { lister, moderer } from './admin-reception.mjs';
@@ -80,14 +82,18 @@ const HTML = '<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta n
 export default { async fetch(req,env,ctx) {
   if (!(await autorise(ctx,env))) return rep({erreur:'Accès réservé à l’administration de SoccaQuiz.'},403);
   const u=new URL(req.url);
-  if(req.method==='POST'&&u.pathname==='/api/reception'){
-    if(env.RECEPTION_ADMIN_ACTIVE!=='recette'||!env.RECEPTION_DB)return rep({erreur:'Réception non reliée à la console.'},503);
+  const actif=env.RECEPTION_DB&&(env.RECEPTION_ADMIN_ACTIVE==='recette'||env.RECEPTION_ADMIN_ACTIVE==='production'&&env.ADMIN_ROLLOUT==='autorise');
+  if(req.method==='POST'&&['/api/reception','/api/bibliotheque','/api/invitation'].includes(u.pathname)){
+    if(!actif)return rep({erreur:'Réception non reliée à la console.'},503);
     if(req.headers.get('Origin')!==u.origin||req.headers.get('Content-Type')!=='application/json')return rep({erreur:'Origine ou format refusé.'},403);
     try {
       const reader=req.body.getReader(), chunks=[]; let taille=0;
       while(true){const {done,value}=await reader.read();if(done)break;taille+=value.length;if(taille>131072){await reader.cancel();return rep({erreur:'Requête trop longue.'},413);}chunks.push(value);}
       const b=new Uint8Array(taille);let i=0;for(const c of chunks){b.set(c,i);i+=c.length;}
-      const d=await moderer(env.RECEPTION_DB,JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(b)),env);
+      const body=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(b));
+      const d=u.pathname==='/api/bibliotheque'?await bibliotheque(env.RECEPTION_DB,env,body):
+        u.pathname==='/api/invitation'?await envoyerInvitation(env.RECEPTION_DB,env,body):
+        body?.action==='repondre'?await repondreFamille(env.RECEPTION_DB,env,body):await moderer(env.RECEPTION_DB,body,env);
       return rep(d,d.erreur?400:200);
     }catch{return rep({erreur:'Action non confirmée. Actualisez la page.'},503);}
   }
@@ -96,9 +102,13 @@ export default { async fetch(req,env,ctx) {
   if (u.pathname==='/console.css') return rep(CSS_,200,'text/css; charset=utf-8');
   if (u.pathname==='/reception.js') return rep(RECEPTION_CLIENT,200,'text/javascript; charset=utf-8');
   if (u.pathname==='/console.js') return rep(CLIENT,200,'text/javascript; charset=utf-8');
+  if(u.pathname==='/api/bibliotheque'){
+    if(!actif)return rep({erreur:'Bibliothèque non reliée à la console.'},503);
+    try{return rep(await lireBibliotheque(env,u));}catch{return rep({erreur:'Bibliothèque indisponible.'},503);}
+  }
   if (u.pathname==='/api/reception') {
-    if (env.RECEPTION_ADMIN_ACTIVE!=='recette'||!env.RECEPTION_DB) return rep({erreur:'Réception non reliée à la console.'},503);
-    try {const d=await lister(env.RECEPTION_DB,u); return rep(d,d.erreur?400:200);}
+    if (!actif) return rep({erreur:'Réception non reliée à la console.'},503);
+    try {const d=await lister(env.RECEPTION_DB,u); return rep({...d,mailReel:env.RECEPTION_ADMIN_ACTIVE==='production'&&env.ADMIN_ROLLOUT==='autorise'&&env.MAIL_ACTIVE==='production'},d.erreur?400:200);}
     catch {return rep({erreur:'Réception indisponible.'},503);}
   }
   if (u.pathname==='/api/pilotage') {

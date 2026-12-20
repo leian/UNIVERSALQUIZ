@@ -19,3 +19,8 @@ mkdirSync(join(ici, 'dist'), { recursive: true });
 writeFileSync(join(ici, 'dist/commun.mjs'), serveur + '\n' + filtre + '\nexport { filtreLignes_ };\nexport { pilotageManifeste_, pilotagePr_ };\n' + css + '\nexport { CSS_ };\nexport const CLIENT = ' + JSON.stringify(client) + ';\n');
 writeFileSync(join(ici, 'dist/commun.mjs'), '\nexport const RECEPTION_CLIENT = ' + JSON.stringify(readFileSync(join(ici,'reception-client.js'),'utf8')) + ';\n', {flag:'a'});
 console.log('Blocs de pilotage partagés générés.');
+
+const invitation = readFileSync(join(ici,'../../docs/invitation.html'),'utf8');
+const debutMail=invitation.indexOf('<!--MAIL-->'), finMail=invitation.indexOf('<!--/MAIL-->');
+if(debutMail<0||finMail<=debutMail)throw Error('Modèle d’invitation absent.');
+writeFileSync(join(ici,'dist/commun.mjs'), '\nexport const INVITATION = '+JSON.stringify(invitation.slice(debutMail+11,finMail))+';\n',{flag:'a'});
