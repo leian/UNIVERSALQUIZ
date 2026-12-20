@@ -85,10 +85,10 @@
       "titre": "Productivité IA et Skills",
       "etat": "livre",
       "responsable": "ChatGPT / Codex / Claude",
-      "dependances": "#178, #180, #181 fusionnées ; six Skills communs, dont soccaquiz-communication (vitrine, prévisualisation, plaquettes), dans lot/OPTI-skills-passation.",
+      "dependances": "#178, #180, #181 et #185 fusionnées ; six Skills communs dont soccaquiz-communication.",
       "validation": "CI, usage réel des Skills et mesure des économies.",
-      "action": "Relire et fusionner lot/OPTI-skills-passation, puis qualifier l’usage réel des Skills et préparer OPTI-004 à 007.",
-      "pr": 178,
+      "action": "Qualifier l’usage réel des Skills et mesurer les économies ; préparer OPTI-004 à 007 sans refaire les lots fusionnés.",
+      "pr": 185,
       "missions": [
         {
           "agent": "Codex",
@@ -256,12 +256,12 @@
       "id": "PILOTAGE",
       "priorite": "P1",
       "titre": "Moteurs, missions et liaison Skills",
-      "etat": "livre",
+      "etat": "recette",
       "responsable": "ChatGPT / Yan",
-      "dependances": "PILOTAGE-001/002 et PR #178 fusionnés ; catalogue commun de cinq Skills actualisé.",
+      "dependances": "#179/#180 fusionnées ; 6 Skills communs ; #187 plafond 24 PR fusionnée.",
       "validation": "Vue moteurs et missions, prompts, outil local et tests validés ; pas de déploiement implicite.",
-      "action": "Vérifier la CI de #180, puis contrôler la console après mise à jour Apps Script.",
-      "pr": 180
+      "action": "Yan confirme la console actualisée ; contrôler actualisation GitHub et réception Propositions avec la nouvelle capacité, puis qualifier la recette.",
+      "pr": 187
     },
     {
       "id": "ACCUEIL-001",
@@ -292,7 +292,7 @@
       "responsable": "ChatGPT / Codex / Yan",
       "dependances": "Sources UI, fixtures Playwright, mascottes et schémas GitHub ; captures fictives.",
       "validation": "Fonctions par groupe et vrais écrans parent/apprenant ; PDF A4 lisible, HTML modifiable, inventaire exhaustif et crédits.",
-      "action": "Relire et qualifier la V1 A4 et les 42 entrées (couverture par groupe) ; intégrer ensuite la rubrique Documentation de la console et réutiliser les captures pour ACCUEIL-001.",
+      "action": "Contre-expertise : 25/42 fonctions sans capture signalées ; retirer libellés de test et Noël, contrôler crédit cellule animale ; valider avec Yan avant rubrique Documentation.",
       "missions": [
         {
           "agent": "Codex",
@@ -308,7 +308,8 @@
       ],
       "priorite": "P1",
       "etat": "livre",
-      "reference": "echanges/communication/plaquette-001/README.md"
+      "reference": "echanges/communication/plaquette-001/README.md",
+      "pr": 183
     },
     {
       "id": "ARCHITECTURE-001",
@@ -316,7 +317,7 @@
       "responsable": "ChatGPT / Claude / Yan",
       "dependances": "Code des interfaces, relais, Drive, IA, GitHub Pages et console ; architecture actuelle, pas historique.",
       "validation": "Flux et droits exacts par rôle ; schéma A4, source modifiable ; contre-expertise et accord Yan.",
-      "action": "PR #186 : contre-expertise Claude des droits et flux, validation Yan du PDF, puis rubrique Documentation avec PLAQUETTE-001.",
+      "action": "Contre-expertise des droits, flux et PDF ; actualiser avec la politique de confidentialité #188 / vitrine #13 ; validation Yan avant rubrique Documentation.",
       "missions": [
         {
           "agent": "ChatGPT",
@@ -332,7 +333,8 @@
       ],
       "priorite": "P1",
       "etat": "livre",
-      "reference": "echanges/communication/ARCHITECTURE-001.md"
+      "reference": "echanges/communication/ARCHITECTURE-001.md",
+      "pr": 186
     }
   ],
   "moteurs": [
