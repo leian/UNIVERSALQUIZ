@@ -1,9 +1,11 @@
-import {bibliotheque,lireBibliotheque} from './bibliotheque.mjs';
+import {lireSaisons,saisons} from './saisons.mjs';
+import {statistiques,archiver,bilanRelais} from './statistiques.mjs';
+import {bibliotheque,lireBibliotheque,reconcilier} from './bibliotheque.mjs';
 import {repondreFamille,envoyerInvitation} from './envois.mjs';
 // Required Notice: Copyright 2026 leian (https://github.com/leian/UNIVERSALQUIZ)
 // Licence PolyForm Noncommercial 1.0.0
 import { lister, moderer } from './admin-reception.mjs';
-import { pilotageManifeste_, pilotagePr_, CSS_, CLIENT, RECEPTION_CLIENT } from './dist/commun.mjs';
+import { pilotageManifeste_, pilotagePr_, CSS_, CLIENT, RECEPTION_CLIENT, HISTORIQUE_CLIENT } from './dist/commun.mjs';
 const API = 'https://api.github.com/repos/leian/UNIVERSALQUIZ';
 const MAX_GITHUB = 40; // marge pour D1 et Access sur le forfait gratuit
 const FRAIS = 900_000, SECOURS = 21_600_000, PAUSE = 60_000, BAIL = 180_000;
@@ -78,12 +80,12 @@ export async function pilotage(db, force, collect, now=Date.now) {
     return ancien(row,'GitHub ou le manifeste est indisponible. Réessayez plus tard.');
   }
 }
-const HTML = '<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>SoccaQuiz — Console de recette</title><link rel="stylesheet" href="/console.css"><script defer src="/console.js"></script><script defer src="/reception.js"></script></head><body><header class="tete"><img src="https://leian.github.io/UNIVERSALQUIZ/icone-96.png" width="40" height="40" alt=""><span class="marque">Socca<em>Quiz</em></span><span class="badge">Recette — Pilotage</span><a class="btn" href="/cdn-cgi/access/logout">Se déconnecter</a></header><nav class="onglets" id="reception-nav" aria-label="Console"></nav><main id="contenu"><p>Chargement…</p></main><main id="reception" hidden></main></body></html>';
+const HTML = '<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>SoccaQuiz — Console de recette</title><link rel="stylesheet" href="/console.css"><script defer src="/console.js"></script><script defer src="/historique.js"></script><script defer src="/reception.js"></script></head><body><header class="tete"><img src="https://leian.github.io/UNIVERSALQUIZ/icone-96.png" width="40" height="40" alt=""><span class="marque">Socca<em>Quiz</em></span><span class="badge">Recette — Pilotage</span><a class="btn" href="/cdn-cgi/access/logout">Se déconnecter</a></header><nav class="onglets" id="reception-nav" aria-label="Console"></nav><main id="contenu"><p>Chargement…</p></main><main id="reception" hidden></main><main id="historique" hidden></main></body></html>';
 export default { async fetch(req,env,ctx) {
   if (!(await autorise(ctx,env))) return rep({erreur:'Accès réservé à l’administration de SoccaQuiz.'},403);
   const u=new URL(req.url);
   const actif=env.RECEPTION_DB&&(env.RECEPTION_ADMIN_ACTIVE==='recette'||env.RECEPTION_ADMIN_ACTIVE==='production'&&env.ADMIN_ROLLOUT==='autorise');
-  if(req.method==='POST'&&['/api/reception','/api/bibliotheque','/api/invitation'].includes(u.pathname)){
+  if(req.method==='POST'&&['/api/reception','/api/bibliotheque','/api/invitation','/api/statistiques','/api/saisons'].includes(u.pathname)){
     if(!actif)return rep({erreur:'Réception non reliée à la console.'},503);
     if(req.headers.get('Origin')!==u.origin||req.headers.get('Content-Type')!=='application/json')return rep({erreur:'Origine ou format refusé.'},403);
     try {
@@ -91,7 +93,7 @@ export default { async fetch(req,env,ctx) {
       while(true){const {done,value}=await reader.read();if(done)break;taille+=value.length;if(taille>131072){await reader.cancel();return rep({erreur:'Requête trop longue.'},413);}chunks.push(value);}
       const b=new Uint8Array(taille);let i=0;for(const c of chunks){b.set(c,i);i+=c.length;}
       const body=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(b));
-      const d=u.pathname==='/api/bibliotheque'?await bibliotheque(env.RECEPTION_DB,env,body):
+      const d=u.pathname==='/api/saisons'?await saisons(env.RECEPTION_DB,env,body):u.pathname==='/api/statistiques'?await archiver(env.RECEPTION_DB,body):u.pathname==='/api/bibliotheque'?(body?.action==='reconcilier'?await reconcilier(env.RECEPTION_DB,env,body):await bibliotheque(env.RECEPTION_DB,env,body)):
         u.pathname==='/api/invitation'?await envoyerInvitation(env.RECEPTION_DB,env,body):
         body?.action==='repondre'?await repondreFamille(env.RECEPTION_DB,env,body):await moderer(env.RECEPTION_DB,body,env);
       return rep(d,d.erreur?400:200);
@@ -100,8 +102,22 @@ export default { async fetch(req,env,ctx) {
   if(req.method!=='GET')return rep({erreur:'Méthode non autorisée.'},405);
   if (u.pathname==='/') return rep(HTML,200,'text/html; charset=utf-8');
   if (u.pathname==='/console.css') return rep(CSS_,200,'text/css; charset=utf-8');
+  if(u.pathname==='/historique.js')return rep(HISTORIQUE_CLIENT,200,'text/javascript; charset=utf-8');
   if (u.pathname==='/reception.js') return rep(RECEPTION_CLIENT,200,'text/javascript; charset=utf-8');
   if (u.pathname==='/console.js') return rep(CLIENT,200,'text/javascript; charset=utf-8');
+  if(u.pathname==='/api/saisons'){
+    try{const d=await lireSaisons(env);delete d.src;return rep(d);}catch{return rep({erreur:'Saisons indisponibles.'},503);}
+  }
+  if(u.pathname==='/api/statistiques'){
+    if(!actif)return rep({erreur:'Réception non reliée à la console.'},503);
+    try{return rep(await statistiques(env.RECEPTION_DB));}catch{return rep({erreur:'Statistiques indisponibles.'},503);}
+  }
+  if(u.pathname==='/api/bilan-relais'){
+    try{return rep(await bilanRelais(env));}catch{return rep({erreur:'Bilan du relais indisponible.'},503);}
+  }
+  if(u.pathname==='/api/reglages'){
+    return rep({access:true,reception:!!actif,mode:env.RECEPTION_ADMIN_ACTIVE==='production'&&env.ADMIN_ROLLOUT==='autorise'?'production':env.RECEPTION_ADMIN_ACTIVE==='recette'?'recette':'inactif',githubLecture:!!env.GITHUB_LECTURE,bibliotheque:env.BIBLIO_ACTIVE==='pr'&&!!env.GITHUB_BIBLIO_PR,mail:env.MAIL_ACTIVE==='recette'?'essai':env.MAIL_ACTIVE==='production'&&env.ADMIN_ROLLOUT==='autorise'&&env.RECEPTION_ADMIN_ACTIVE==='production'?'production':'inactif',gmailConfigure:!!(env.GMAIL_CLIENT_ID&&env.GMAIL_CLIENT_SECRET&&env.GMAIL_REFRESH_TOKEN),mailPlafond:/^\d{1,3}$/.test(env.MAIL_PLAFOND_24H||'')?Number(env.MAIL_PLAFOND_24H):null,bilanRelais:!!env.RELAIS_BILAN_TOKEN,saisons:env.SAISONS_ACTIVE==='pr'&&!!env.GITHUB_SAISONS_PR});
+  }
   if(u.pathname==='/api/bibliotheque'){
     if(!actif)return rep({erreur:'Bibliothèque non reliée à la console.'},503);
     try{return rep(await lireBibliotheque(env,u));}catch{return rep({erreur:'Bibliothèque indisponible.'},503);}

@@ -1,6 +1,7 @@
 // Required Notice: Copyright 2026 leian (https://github.com/leian/UNIVERSALQUIZ)
 // Licence PolyForm Noncommercial 1.0.0
 // Worker séparé du Worker administrateur. Désactivé sans configuration explicite.
+import {semaineParis} from './calendrier.mjs';
 const LIMITE_CORPS=128*1024, DIX=600_000, SIX=21_600_000;
 const CLASSES=['PS','MS','GS','CP','CE1','CE2','CM1','CM2','6e','5e','4e','3e','2de','1re','Tle','adulte'];
 const EMAIL=/^[^\s@<>"',;:()\[\]\\]{1,64}@[a-z0-9.-]{1,190}\.[a-z]{2,24}$/i;
@@ -64,6 +65,7 @@ const DECISION=`SELECT CASE
 export async function recevoir(db,d,now=Date.now) {
   const l=await normaliser(d); if(l.erreur||l.ok) return l;
   const t=now(), groupe=l.type==='stat'?'stats':l.type==='illus'?'illus':'envois', max=groupe==='envois'?20:300;
+  if(l.type==='stat')l.donnees.semaine=semaineParis(t);
   const id=crypto.randomUUID(), args=[l.empreinte,l.type,t-SIX,groupe,Math.floor(t/DIX)*DIX,max,l.mail];
   const resultats=await db.batch([
     db.prepare(DECISION).bind(...args),
@@ -96,7 +98,13 @@ async function lireCorps(req) {
   const b=new Uint8Array(taille); let pos=0; for(const c of chunks){b.set(c,pos);pos+=c.byteLength;}
   try{return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(b));}catch{return null;}
 }
-export default {async fetch(req,env){
+export async function purgerLimites(db,now=Date.now){
+  const r=await db.prepare('DELETE FROM reception_limites WHERE id IN (SELECT id FROM reception_limites WHERE date<=? ORDER BY date LIMIT 1000)').bind(now()-SIX).run();
+  return Number(r.meta.changes);
+}
+export default {async scheduled(_event,env){
+  if(env.RECEPTION_ACTIVE==='recette'&&env.RECEPTION_DB)await purgerLimites(env.RECEPTION_DB);
+},async fetch(req,env){
   const origin=req.headers.get('Origin'), autorise=(env.ORIGINES_RECETTE||'').split(',').map(s=>s.trim()).filter(s=>/^https:\/\/[a-z0-9.-]+$/.test(s));
   const headers={'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Robots-Tag':'noindex, nofollow','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','Vary':'Origin'};
   if(origin&&autorise.includes(origin))headers['Access-Control-Allow-Origin']=origin;

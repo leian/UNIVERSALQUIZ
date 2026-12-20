@@ -11,11 +11,8 @@ export async function lister(db,u) {
   const p=db.prepare(q), r=await (date===null?p.bind(type):p.bind(type,+date,+date,id)).all();
   const lignes=r.results.slice(0,25).map(x=>({...x,donnees:JSON.parse(x.donnees)}));
   const dernier=lignes.at(-1);
-  const bilan=type==='stat'&&date===null?await db.prepare(`SELECT json_extract(e.value,'$.e') AS evenement,
-    COALESCE(SUM(COALESCE(json_extract(e.value,'$.n'),1)),0) AS n
-    FROM reception r, json_each(r.donnees,'$.evts') e
-    WHERE r.type='stat' AND COALESCE(json_extract(r.donnees,'$.archive'),'')=''
-    AND json_extract(e.value,'$.e') IN ('installation','suppression') GROUP BY evenement`).all():null;
+  const bilan=type==='stat'&&date===null?await db.prepare(`SELECT 'installation' AS evenement, coalesce(sum(installation),0) AS n FROM stats_semaine WHERE cycle=(SELECT id FROM stats_cycle WHERE ferme IS NULL)
+    UNION ALL SELECT 'suppression',coalesce(sum(suppression),0) FROM stats_semaine WHERE cycle=(SELECT id FROM stats_cycle WHERE ferme IS NULL)`).all():null;
   return {lignes,suite:r.results.length>25?{avant:dernier.date,id:dernier.id}:null,...(bilan?{bilan:bilan.results}:{})};
 }
 

@@ -49,6 +49,7 @@ jobs:
         run: |
           node console/cloudflare/construire.mjs
           node --test console/cloudflare/worker.test.mjs console/cloudflare/reception.test.mjs
+          node console/cloudflare/historique.browser.test.mjs
       - name: Recette générale
         run: node tests/test.mjs
 

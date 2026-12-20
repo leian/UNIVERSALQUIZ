@@ -16,3 +16,7 @@ enabled = false
 binding = "RECEPTION_DB"
 database_name = "soccaquiz-reception-recette"
 database_id = ""
+
+# Après accord : purge périodique des seules empreintes de limitation expirées.
+# [triggers]
+# crons = ["*/15 * * * *"]

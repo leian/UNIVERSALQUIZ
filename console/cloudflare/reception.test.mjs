@@ -32,7 +32,7 @@ test('Cinq contrats réels : formats, bornes, normalisation et aucune donnée é
   assert.equal(rows(db).length,5);
   assert.deepEqual(JSON.parse(rows(db)[0].donnees),{titre:'La fleur',classe:'6e',matiere:'sciences',nb:3,texte:quiz,version:'v1',publie:''});
   assert.ok(!JSON.stringify(rows(db)).includes(err.code));assert.ok(!JSON.stringify(rows(db)).includes('127.0.0.1'));assert.ok(!JSON.stringify(rows(db)).includes('ignored@example.invalid'));
-  assert.deepEqual(JSON.parse(rows(db)[3].donnees),{evts:[{e:'installation',v:'relais'},{e:'suppression',v:'relais'}]});
+  assert.deepEqual(JSON.parse(rows(db)[3].donnees).evts,[{e:'installation',v:'relais'},{e:'suppression',v:'relais'}]);
   assert.deepEqual(await recevoir(db,{...aide,piege:'robot',message:'X'},now),{ok:true});assert.equal(rows(db).length,5);
 });
 test('Rejets et longueurs : chaque type, stat plafonnée, illus bornée',async()=>{
@@ -230,4 +230,89 @@ test('Nouveaux endpoints : Access, origine, double activation production et aucu
     assert.equal((await admin.fetch(post('https://recette.example.invalid'),{...env,RECEPTION_ADMIN_ACTIVE:'production'},ctx)).status,503);
   }
   assert.equal((await admin.fetch(req('/api/invitation',{method:'POST',headers:{Origin:'https://recette.example.invalid','Content-Type':'application/json'},body:'{}'}),env,ctx)).status,400);
+});
+
+import {semaineParis} from './calendrier.mjs';
+import {statistiques,archiver,bilanRelais} from './statistiques.mjs';
+import {appliquerPlaces,modifierForce,saisons} from './saisons.mjs';
+import {purgerLimites} from './reception.mjs';
+test('Statistiques : semaines Paris, cycles atomiques, événements conservés, archives importées exclues',async()=>{
+  assert.equal(semaineParis(Date.parse('2026-07-12T22:30:00Z')),'2026-07-13');
+  assert.equal(semaineParis(Date.parse('2026-01-11T22:30:00Z')),'2026-01-05');
+  const db=makeDB();await recevoir(db,{type:'stat',evts:[{e:'installation'},{e:'installation'},{e:'suppression'}]},now);
+  await recevoir(db,illus,now);
+  let s=await statistiques(db,now);assert.deepEqual(s.totaux,{installation:2,suppression:1});assert.equal(s.semaines.length,1);assert.equal(s.illus.envois,1);assert.equal(s.illus.notions.length,2);
+  assert.ok((await archiver(db,{cycle:s.cycle,confirmer:true},now)).ok);
+  assert.ok((await archiver(db,{cycle:s.cycle,confirmer:true},now)).erreur);
+  s=await statistiques(db,now);assert.deepEqual(s.totaux,{installation:0,suppression:0});assert.equal(s.archives.length,1);assert.equal(rows(db).length,2);
+  await recevoir(db,{type:'stat',evts:[{e:'installation'}]},now);
+  assert.equal((await statistiques(db,now)).totaux.installation,1);
+  assert.equal(db.sql.prepare('SELECT count(*) n FROM stats_affectation').get().n,2);
+  db.sql.prepare("INSERT INTO reception(id,type,date,statut,donnees) VALUES('archive','stat',?,'recu',?)").run(T,JSON.stringify({archive:'ancienne',evts:[{e:'installation',n:10}],semaine:semaineParis(T)}));
+  assert.equal((await statistiques(db,now)).totaux.installation,1);
+});
+test('Bilan relais : lecture seule fixe et filtrage des champs, absence de secret renvoyé',async()=>{
+  let appel;
+  const r=await bilanRelais({RELAIS_BILAN_TOKEN:'fictif'},async(url,opts)=>{appel={url,opts};return new Response(JSON.stringify({ok:true,familles:5,enfants:8,actives7:2,identifiant:'IGNORER',drive:{jours:[{jour:'2026-12-20',appels:42,refus:1,erreurs:2,secret:'IGNORER'}],pointeMinute:4}}));});
+  assert.equal(appel.url,'https://soccaquiz-relais.soccaquiz.workers.dev/bilan');assert.equal(appel.opts.redirect,'error');assert.equal(r.drive.total30,42);assert.equal(r.drive.quota30,1);assert.equal(r.familles,5);assert.ok(!JSON.stringify(r).includes('IGNORER'));assert.ok(!JSON.stringify(r).includes('fictif'));
+});
+test('Saisons : placement borné, suppression locale, saison forcée, refus hors catalogue',()=>{
+  const k='petits-f/accueil',reg={[k]:{'bonnet-noel':[1,2,3,4]}};
+  assert.deepEqual(appliquerPlaces(reg,{[k]:{'bonnet-noel':[3.7,4,5,6]}},['bonnet-noel'])[k]['bonnet-noel'],[4,4,5,6]);
+  assert.deepEqual(appliquerPlaces(reg,{[k]:null},['bonnet-noel']),{});
+  assert.throws(()=>appliquerPlaces(reg,{[k]:{'inconnu':[1,2,3,4]}},['bonnet-noel']));
+  assert.throws(()=>appliquerPlaces(reg,{'../src':{}},['bonnet-noel']));
+  assert.equal(modifierForce("const SAISON_EDITEUR_ = '';",'noel'),"const SAISON_EDITEUR_ = 'noel';");
+  assert.throws(()=>modifierForce("const SAISON_EDITEUR_ = '';","invalide"));
+});
+test('Saisons : plan local seul sans secret, PR brouillon limitée à reglages.json',async()=>{
+  const db=makeDB(),sha='a'.repeat(40),k='petits-f/accueil',calls=[],dir='/contents/docs/themes/accessoires-saison';
+  const content=o=>({encoding:'base64',content:Buffer.from(typeof o==='string'?o:JSON.stringify(o)).toString('base64')});
+  const fetcher=async(url,o)=>{const p=new URL(url).pathname.split('/UNIVERSALQUIZ')[1],body=o.body?JSON.parse(o.body):null;calls.push({p,body});
+    if(p==='/git/ref/heads/main')return Response.json({object:{sha}});
+    if(p===dir+'/catalogue.json')return Response.json(content({accessoires:[{id:'bonnet-noel',nom:'Bonnet',saison:'noel'}]}));
+    if(p===dir+'/auto.json'||p===dir+'/reglages.json')return Response.json(content({[k]:{'bonnet-noel':[1,2,3,4]}}));
+    if(p===dir)return Response.json([{type:'file',name:'bonnet-noel.png'}]);
+    if(p==='/contents/src/Code.gs')return Response.json(content("const SAISON_EDITEUR_ = '';"));
+    if(p==='/git/commits/'+sha)return Response.json({tree:{sha}});
+    if(p==='/git/trees'||p==='/git/commits'||p==='/git/refs')return Response.json({sha});
+    if(p==='/pulls')return Response.json({number:101});
+    throw Error('Route imprévue.');
+  };
+  const d={base:sha,action:'places',lot:{[k]:{'bonnet-noel':[2,3,4,5]}},confirmer:true};
+  const a=await saisons(db,{},d,fetcher,now);assert.ok(a.local);assert.equal(a.plan.path,'docs/themes/accessoires-saison/reglages.json');assert.equal(calls.filter(x=>x.body).length,0);
+  const p=await saisons(db,{SAISONS_ACTIVE:'pr',GITHUB_SAISONS_PR:'fictif'},d,fetcher,now);assert.equal(p.pr,101);
+  const post=calls.filter(x=>x.body);assert.equal(post.length,4);assert.equal(post[0].body.tree.length,1);assert.equal(post[0].body.tree[0].path,a.plan.path);assert.equal(post[3].body.draft,true);
+});
+test('Purge : seules empreintes de limitation expirées, aucune demande supprimée',async()=>{
+  const db=makeDB();await recevoir(db,aide,now);assert.equal(db.sql.prepare('SELECT count(*) n FROM reception_limites').get().n,1);
+  assert.equal(await purgerLimites(db,()=>T+6*3600e3),1);assert.equal(rows(db).length,1);
+});
+import {reconcilier} from './bibliotheque.mjs';
+test('Rapprochement privé publication : aucune marque publiée avant fusion et contenu main exact',async()=>{
+  const db=makeDB(),p=await recevoir(db,prop,now),sha='a'.repeat(40);
+  let merged=false,branch='',index=catalog,texte='',planIndex;
+  const content=o=>({encoding:'base64',content:Buffer.from(typeof o==='string'?o:JSON.stringify(o)).toString('base64')});
+  const fetcher=async(url,o)=>{const path=new URL(url).pathname.split('/UNIVERSALQUIZ')[1],body=o.body?JSON.parse(o.body):null;
+    if(path==='/git/ref/heads/main')return Response.json({object:{sha}});
+    if(path==='/contents/docs/bibliotheque/index.json')return Response.json(content(index));
+    if(path==='/contents/docs/bibliotheque/fleur-test.txt')return Response.json(content(texte));
+    if(path==='/git/commits/'+sha)return Response.json({tree:{sha}});
+    if(path==='/git/trees'){planIndex=JSON.parse(body.tree[0].content);texte=body.tree[1].content;return Response.json({sha});}
+    if(path==='/git/commits')return Response.json({sha});
+    if(path==='/git/refs'){branch=body.ref.replace('refs/heads/','');return Response.json({sha});}
+    if(path==='/pulls')return Response.json({number:123});
+    if(path==='/pulls/123')return Response.json({merged,base:{ref:'main'},head:{ref:branch}});
+    throw Error('Route imprévue.');
+  };
+  const env={BIBLIO_ACTIVE:'pr',GITHUB_BIBLIO_PR:'fictif'},d={...draft,proposition:p.id,attendu:T};
+  const a=await bibliotheque(db,env,d,fetcher,now);
+  assert.ok((await bibliotheque(db,env,{...d,base:a.base,empreinte:a.empreinte,envoyer:true,confirmer:true,sansDonnees:true},fetcher,now)).ok);
+  const rec={proposition:p.id,attendu:T,confirmer:true};
+  assert.ok((await reconcilier(db,env,rec,fetcher,now)).erreur);assert.equal(rows(db)[0].statut,'nouveau');
+  merged=true;assert.ok((await reconcilier(db,env,rec,fetcher,now)).erreur);
+  index=planIndex;assert.ok((await reconcilier(db,env,rec,fetcher,now)).ok);
+  assert.equal(rows(db)[0].statut,'publie');assert.equal(JSON.parse(rows(db)[0].donnees).publie,'fleur-test');
+  assert.ok((await reconcilier(db,env,rec,fetcher,now)).erreur);
+  assert.ok(!branch.includes(p.id));
 });

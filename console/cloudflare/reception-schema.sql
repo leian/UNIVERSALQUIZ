@@ -45,3 +45,40 @@ CREATE TABLE IF NOT EXISTS mails_v2 (
 );
 CREATE INDEX IF NOT EXISTS mails_v2_date ON mails_v2(date);
 CREATE INDEX IF NOT EXISTS mails_v2_reception ON mails_v2(reception_id);
+
+-- Compteurs agrégés par période, sans réécriture des événements ni scan intégral.
+CREATE TABLE IF NOT EXISTS stats_cycle (id INTEGER PRIMARY KEY, ouvert INTEGER NOT NULL, ferme INTEGER);
+INSERT OR IGNORE INTO stats_cycle(id,ouvert) VALUES(1,0);
+CREATE UNIQUE INDEX IF NOT EXISTS stats_cycle_actif ON stats_cycle((1)) WHERE ferme IS NULL;
+CREATE TABLE IF NOT EXISTS stats_affectation (
+ reception_id TEXT PRIMARY KEY, cycle INTEGER NOT NULL REFERENCES stats_cycle(id)
+);
+CREATE TABLE IF NOT EXISTS stats_semaine (
+ cycle INTEGER NOT NULL REFERENCES stats_cycle(id), semaine TEXT NOT NULL,
+ installation INTEGER NOT NULL DEFAULT 0, suppression INTEGER NOT NULL DEFAULT 0,
+ debut INTEGER NOT NULL, PRIMARY KEY(cycle,semaine)
+);
+CREATE TRIGGER IF NOT EXISTS stats_agreger AFTER INSERT ON reception
+WHEN NEW.type='stat' AND COALESCE(json_extract(NEW.donnees,'$.archive'),'')=''
+BEGIN
+  SELECT CASE WHEN COALESCE(json_extract(NEW.donnees,'$.semaine'),'') NOT GLOB '????-??-??'
+    THEN RAISE(ABORT,'semaine stat absente') END;
+  INSERT INTO stats_affectation(reception_id,cycle)
+    SELECT NEW.id,id FROM stats_cycle WHERE ferme IS NULL;
+  INSERT INTO stats_semaine(cycle,semaine,installation,suppression,debut)
+    SELECT a.cycle,json_extract(NEW.donnees,'$.semaine'),
+      SUM(CASE WHEN json_extract(e.value,'$.e')='installation' THEN COALESCE(json_extract(e.value,'$.n'),1) ELSE 0 END),
+      SUM(CASE WHEN json_extract(e.value,'$.e')='suppression' THEN COALESCE(json_extract(e.value,'$.n'),1) ELSE 0 END),NEW.date
+    FROM stats_affectation a,json_each(NEW.donnees,'$.evts') e
+    WHERE a.reception_id=NEW.id AND json_extract(e.value,'$.e') IN ('installation','suppression')
+    GROUP BY a.cycle
+    ON CONFLICT(cycle,semaine) DO UPDATE SET installation=installation+excluded.installation,
+       suppression=suppression+excluded.suppression,debut=min(debut,excluded.debut);
+END;
+-- Association privée, jamais mentionnée dans la PR publique.
+CREATE TABLE IF NOT EXISTS bibliotheque_propositions (
+ proposition TEXT NOT NULL, action_id TEXT PRIMARY KEY REFERENCES bibliotheque_actions(id),
+ attendu INTEGER NOT NULL, quiz TEXT NOT NULL, texte_hash TEXT NOT NULL,
+ entree_hash TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS bibliotheque_propositions_id ON bibliotheque_propositions(proposition);

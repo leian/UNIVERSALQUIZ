@@ -1,6 +1,7 @@
 // Required Notice: Copyright 2026 leian (https://github.com/leian/UNIVERSALQUIZ)
 // Licence PolyForm Noncommercial 1.0.0
 // Hors Worker : lire un export JSON privé et produire un SQL privé, sans réseau.
+import {semaineParis} from './calendrier.mjs';
 import {createHash} from 'node:crypto';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {resolve,dirname} from 'node:path';
@@ -44,7 +45,7 @@ export function convertir(exportPrive){
           donnees=Object.fromEntries(['email','origine','prenom','classe','version','message','reponse'].map(k=>[k,r[k]]));
         }else if(base==='Statistiques'){
           type='stat';statut='recu';id='import-'+hash(nom,i).slice(0,40);
-          donnees={evts:[{e:r.evenement,v:r.version,n:entier(r.n||1)}],archive:nom===base?'':nom};
+          donnees={evts:[{e:r.evenement,v:r.version,n:entier(r.n||1)}],archive:nom===base?'':nom,semaine:semaineParis(date(r.date))};
         }else{
           type='illus';statut='recu';id='import-'+hash(nom,i).slice(0,40);
           donnees={titre:r.titre,classe:r.classe,matiere:r.matiere,notions:r.notions,part:entier(r.part),cible:entier(r.cible),version:r.version};

@@ -48,7 +48,7 @@ export function construireChangement(index,d,now=Date.now){
   if(texte!==null)fichiers.push({path:'docs/bibliotheque/'+id+'.txt',mode:'100644',type:'blob',content:texte});
   return {action,id,fichiers,entree:i.quiz.find(q=>q.id===id)||null};
 }
-async function github(env,path,body,fetcher,write=false){
+export async function github(env,path,body,fetcher,write=false){
   const token=write?env.GITHUB_BIBLIO_PR:env.GITHUB_LECTURE;
   const headers={'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','User-Agent':'SoccaQuiz-console'};
   if(token)headers.Authorization='Bearer '+token;
@@ -58,7 +58,7 @@ async function github(env,path,body,fetcher,write=false){
   const text=await r.text();if(text.length>2_000_000)throw Error('Réponse GitHub trop grande.');
   return JSON.parse(text);
 }
-async function fichier(env,path,base,fetcher){
+export async function fichier(env,path,base,fetcher){
   const f=await github(env,'/contents/'+path+'?ref='+base,null,fetcher);
   if(f.encoding!=='base64'||typeof f.content!=='string')throw Error('Fichier indisponible.');
   return new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(f.content.replace(/\s/g,'')),c=>c.charCodeAt(0)));
@@ -79,6 +79,13 @@ export async function bibliotheque(db,env,d,fetcher=fetch,now=Date.now){
   const {base,index}=await catalogue(env,fetcher);
   const plan=construireChangement(index,d,now);
   if(d.action==='reintegrer')await fichier(env,'docs/bibliotheque/'+d.id+'.txt',base,fetcher);
+  let lien=null;
+  if(d.proposition!==undefined){
+    if(d.action!=='publier'||! /^[a-zA-Z0-9-]{1,80}$/.test(d.proposition)||!Number.isSafeInteger(d.attendu))return {erreur:'Proposition invalide.'};
+    const r=await db.prepare("SELECT date,maj,statut FROM reception WHERE id=? AND type='proposition'").bind(d.proposition).first();
+    if(!r||Number(r.maj??r.date)!==d.attendu||r.statut==='publie')return {erreur:'Proposition modifiée ou déjà publiée.'};
+    lien={proposition:d.proposition,attendu:d.attendu,quiz:d.id,texte_hash:await hash(plan.fichiers[1].content),entree_hash:await hash(JSON.stringify(plan.entree))};
+  }
   const empreinte=await hash(JSON.stringify([base,plan.fichiers]));
   if(d.envoyer!==true)return {base,empreinte,action:plan.action,id:plan.id,entree:plan.entree,fichiers:plan.fichiers.map(f=>f.path)};
   if(env.BIBLIO_ACTIVE!=='pr'||!env.GITHUB_BIBLIO_PR||d.confirmer!==true||d.sansDonnees!==true||d.empreinte!==empreinte||d.base!==base)return {erreur:'Publication non autorisée ou aperçu périmé. Préparez un nouvel aperçu.'};
@@ -95,10 +102,27 @@ export async function bibliotheque(db,env,d,fetcher=fetch,now=Date.now){
     await github(env,'/git/refs',{ref:'refs/heads/'+branche,sha:commit.sha},fetcher,true);
     const pr=await github(env,'/pulls',{title:'Bibliothèque : '+plan.action+' '+plan.id,head:branche,base:'main',draft:true,body:'Préparation depuis la console SoccaQuiz. Relire le contenu et les tests avant toute fusion ; aucune publication automatique.'},fetcher,true);
     if(!Number.isSafeInteger(pr.number)||pr.number<1)throw Error('PR non confirmée.');
-    await db.prepare("UPDATE bibliotheque_actions SET statut='pr',pr=? WHERE id=?").bind(pr.number,empreinte).run();
+    const maj=db.prepare("UPDATE bibliotheque_actions SET statut='pr',pr=? WHERE id=?").bind(pr.number,empreinte);
+    if(lien)await db.batch([maj,db.prepare('INSERT INTO bibliotheque_propositions(proposition,action_id,attendu,quiz,texte_hash,entree_hash) VALUES(?,?,?,?,?,?)').bind(lien.proposition,empreinte,lien.attendu,lien.quiz,lien.texte_hash,lien.entree_hash)]);
+    else await maj.run();
     return {ok:true,pr:pr.number,branche};
   }catch{
     await db.prepare("UPDATE bibliotheque_actions SET statut='incertain' WHERE id=?").bind(empreinte).run();
     return {erreur:'Création non confirmée. Vérifiez GitHub, sans relancer.',branche};
   }
+}
+
+export async function reconcilier(db,env,d,fetcher=fetch,now=Date.now){
+  if(!d||! /^[a-zA-Z0-9-]{1,80}$/.test(d.proposition||'')||!Number.isSafeInteger(d.attendu)||d.confirmer!==true)return {erreur:'Proposition invalide.'};
+  const r=await db.prepare("SELECT * FROM reception WHERE id=? AND type='proposition'").bind(d.proposition).first();
+  if(!r||Number(r.maj??r.date)!==d.attendu||r.statut==='publie')return {erreur:'Proposition modifiée ou déjà publiée.'};
+  const l=await db.prepare("SELECT p.*,a.pr FROM bibliotheque_propositions p JOIN bibliotheque_actions a ON a.id=p.action_id WHERE p.proposition=? AND p.attendu=? AND a.statut='pr' ORDER BY a.date DESC LIMIT 1").bind(d.proposition,d.attendu).first();
+  if(!l||!Number.isSafeInteger(l.pr)||!ID.test(l.quiz))return {erreur:'Aucune PR associée.'};
+  const pr=await github(env,'/pulls/'+l.pr,null,fetcher);
+  if(pr.merged!==true||pr.base?.ref!=='main'||pr.head?.ref!=='console/biblio-'+l.action_id.slice(0,32))return {erreur:'PR non fusionnée ou association invalide.'};
+  const {base,index}=await catalogue(env,fetcher),entree=index.quiz.find(q=>q.id===l.quiz);
+  if(!entree||await hash(JSON.stringify(entree))!==l.entree_hash||await hash(await fichier(env,'docs/bibliotheque/'+l.quiz+'.txt',base,fetcher))!==l.texte_hash)return {erreur:'Contenu main différent de la proposition relue. Rapprochement manuel requis.'};
+  const data=JSON.parse(r.donnees);data.publie=l.quiz;
+  const x=await db.prepare("UPDATE reception SET statut='publie',donnees=?,maj=? WHERE id=? AND type='proposition' AND coalesce(maj,date)=? AND statut!='publie'").bind(JSON.stringify(data),Math.max(now(),d.attendu+1),r.id,d.attendu).run();
+  return x.meta.changes===1?{ok:true,pr:l.pr}:{erreur:'Proposition modifiée.'};
 }
