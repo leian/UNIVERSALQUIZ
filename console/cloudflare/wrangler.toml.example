@@ -10,8 +10,20 @@ command = "node construire.mjs"
 
 [vars]
 ACCESS_AUD = ""
+RECEPTION_ADMIN_ACTIVE = ""
+MAIL_ACTIVE = ""
 
 [[d1_databases]]
 binding = "CONSOLE_DB"
 database_name = "soccaquiz-console-recette"
 database_id = ""
+
+# À renseigner uniquement avec une base D1 de recette dédiée à la réception.
+# Jamais la D1 du relais. Les trois secrets GMAIL_* restent hors fichier.
+[[d1_databases]]
+binding = "RECEPTION_DB"
+database_name = "soccaquiz-reception-recette"
+database_id = ""
+
+[observability]
+enabled = false

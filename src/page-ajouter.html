@@ -1029,7 +1029,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     if (!d || !d.catalogueCharge || !(d.sansSchema || []).length || U.apercu) return;
     const titre = ((String(texte).split(/\r?\n/).find(l => /^\s*T\s*\|/i.test(l)) || '').split('|')[1] || '').trim().slice(0, 80);
     fetch('https:\/\/leian.github.io/UNIVERSALQUIZ/soccaquiz.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : {}).then(cfg => {
-      const url = typeof cfg.propositions === 'string' && /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(cfg.propositions) ? cfg.propositions : '';
+      const url = typeof cfg.propositions === 'string' && /^https:\/\/(?:script\.google\.com\/macros\/s\/[\w-]+\/exec|reception\.soccaquiz\.fr\/)$/.test(cfg.propositions) ? cfg.propositions : '';
       if (!url) return;
       return fetch(url, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({
         type: 'illus', titre, classe: d.classe || '', matiere: d.matiere || '', notions: d.sansSchema, part: d.part, cible: d.cible, version: U.version || ''

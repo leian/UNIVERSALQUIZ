@@ -997,7 +997,7 @@ document.getElementById("liste-quiz").addEventListener("click", e => {
   google.script.run
     .withSuccessHandler(async r => {
       const cfg = await lireConfigSQ();
-      const direct = typeof cfg.propositions === "string" && /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(cfg.propositions) ? cfg.propositions : "";
+      const direct = typeof cfg.propositions === "string" && /^https:\/\/(?:script\.google\.com\/macros\/s\/[\w-]+\/exec|reception\.soccaquiz\.fr\/)$/.test(cfg.propositions) ? cfg.propositions : "";
       b.disabled = false;
       if (!r || r.erreur) { boite(`<h3>😕 Oups</h3><p>${esc((r && r.erreur) || "Lecture du quiz impossible.")}</p><div class="bts"><button class="btn" type="button">OK</button></div>`); return; }
       const classe = (window.__UQ || {}).classe || "";
@@ -1484,7 +1484,7 @@ var Sig = (() => {
   const PRENOM = "{{PRENOM}}";
   let LISTE = [], CORR = {}, voirTraites = false;
   const zone = document.getElementById("signalements");
-  const urlConsole = async () => { const c = await lireConfigSQ(); return typeof c.propositions === "string" && /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(c.propositions) ? c.propositions : ""; };
+  const urlConsole = async () => { const c = await lireConfigSQ(); return typeof c.propositions === "string" && /^https:\/\/(?:script\.google\.com\/macros\/s\/[\w-]+\/exec|reception\.soccaquiz\.fr\/)$/.test(c.propositions) ? c.propositions : ""; };
   const oups = m => boite(`<h3>😕 Oups</h3><p>${esc(m)}</p><div class="bts"><button class="btn" type="button">OK</button></div>`);
   // fenêtre qui reste ouverte pendant l'action (boite() se ferme au premier bouton)
   function fenetre(html) {
@@ -1799,7 +1799,7 @@ var Sig = (() => {
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { etat.className = "ko"; etat.textContent = "Indique l'adresse mail où recevoir la réponse."; champMail.focus(); return; }
       envoyer.disabled = true; etat.className = "small"; etat.textContent = "Envoi…";
       const cfg = await lireConfigSQ();
-      const direct = typeof cfg.propositions === "string" && /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(cfg.propositions) ? cfg.propositions : "";
+      const direct = typeof cfg.propositions === "string" && /^https:\/\/(?:script\.google\.com\/macros\/s\/[\w-]+\/exec|reception\.soccaquiz\.fr\/)$/.test(cfg.propositions) ? cfg.propositions : "";
       const corps = { type: "aide", email, message, origine: "parent", prenom: infos.prenom || "", classe: infos.classe || "", version: infos.version || "" };
       if (!direct) {
         // pas d'adresse de réception publiée : le message part par la messagerie du parent

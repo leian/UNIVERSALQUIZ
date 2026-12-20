@@ -6,6 +6,8 @@
 
 - Suite CONSOLE-002 : réception D1 isolée des cinq types public, correction par code haché et lecture admin paginée. 14 tests locaux (dont 8 nouveaux) réussis. Routes désactivées par défaut ; pas de déploiement. Restent modération et publication, envois mail, agrégation, import, adaptation des consommateurs et recette réelle. Voir console/cloudflare/README.md.
 
+- Troisième incrément CONSOLE-002 : écrans de réception et modération D1, correction protégée par filtre parental, test Gmail limité au compte SoccaQuiz, convertisseur d'archives privé et adaptation des cinq fichiers consommateurs sans bascule du JSON publié. 19 tests ciblés locaux réussis ; CI complète et recette réelle à confirmer. Restent parité bibliothèque/invitations/onglets, envoi réel, import privé réel, recette CORS et vitrine ; aucun changement de production. Voir console/cloudflare/README.md.
+
 ## Communication et documentation · 19 déc. 2026
 - ACCUEIL-001, PLAQUETTE-001 et ARCHITECTURE-001 : cahiers préparés dans `echanges/communication/`, indexés dans `pilotage/chantiers.json`. Inventaire et captures mutualisés, sources modifiables + PDF A4 à réaliser, future rubrique Documentation de la console. Choix de maquette et publication soumis à Yan ; aucune modification de l'application à ce stade.
 - PLAQUETTE-001 : V1 livrée pour relecture dans la PR #183, 21 captures de recette fictive, inventaire de travail (42 entrées dont une exclusion), source HTML et PDF A4 recto-verso contrôlé (CI #203). Voir `echanges/communication/plaquette-001/README.md`. Reste à qualifier les fonctions par groupe et à intégrer la rubrique Documentation dans la console après accord de Yan.

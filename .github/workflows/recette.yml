@@ -45,6 +45,10 @@ jobs:
           node relais/construire.mjs
           node tests/test-relais.mjs
           node tests/test-pilote-fleur.mjs
+      - name: Console Cloudflare locale (sans secret)
+        run: |
+          node console/cloudflare/construire.mjs
+          node --test console/cloudflare/worker.test.mjs console/cloudflare/reception.test.mjs
       - name: Recette générale
         run: node tests/test.mjs
 

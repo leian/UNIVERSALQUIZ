@@ -2,3 +2,6 @@ dist/
 wrangler.toml
 .dev.vars
 .wrangler/
+*.private.json
+*.private.sql
+export-prive-*

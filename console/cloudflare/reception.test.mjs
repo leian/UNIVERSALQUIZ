@@ -12,7 +12,7 @@ const err={type:'erreur',code:'abcdefghijklmnopqrstuvwx',texte:quiz,titre:'La fl
 const aide={type:'aide',email:'parent@example.invalid',message:'Je souhaite obtenir une aide.'};
 const illus={type:'illus',titre:'Fleur',classe:'6e',matiere:'sciences',notions:['pistil','pétale'],part:20,cible:35,version:'v1'};
 function makeDB(){const sql=new DatabaseSync(':memory:');sql.exec(schema);
-  function prepare(q){let p=[];return {q,bind(...a){p=a;return this;},async first(){return sql.prepare(q).get(...p);},async all(){return {results:sql.prepare(q).all(...p)};},local(){const st=sql.prepare(q); // Node sqlite expects numbered placeholders as named bindings.
+  function prepare(q){let p=[];return {q,bind(...a){p=a;return this;},async first(){return sql.prepare(q).get(...p);},async run(){return {meta:sql.prepare(q).run(...p)};},async all(){return {results:sql.prepare(q).all(...p)};},local(){const st=sql.prepare(q); // Node sqlite expects numbered placeholders as named bindings.
     const a=Object.fromEntries(p.map((v,i)=>[String(i+1),v]));
     const args=/\?\d/.test(q)?[a]:p;
     if(st.columns().length)return {results:st.all(...args),meta:{changes:0}};
@@ -90,4 +90,61 @@ test('Lecture admin : refus des anonymes, activation distincte, pagination déte
   const b=await (await admin.fetch(req(path+'&avant='+a.suite.avant+'&id='+a.suite.id),env,auth)).json();
   assert.equal(b.lignes.length,5);assert.equal(new Set([...a.lignes,...b.lignes].map(x=>x.id)).size,30);assert.equal(b.suite,null);
   assert.equal((await admin.fetch(req(path+'&avant=1'),env,auth)).status,400);
+});
+
+import {moderer} from './admin-reception.mjs';
+import {envoyerTest,messageBrut} from './mail.mjs';
+import {convertir,produireSQL} from './migration.mjs';
+test('Modération : contrôle version, filtre parental, correction publique, refus et suppression',async()=>{
+  const db=makeDB();const p=await recevoir(db,prop,now);await recevoir(db,err,now);
+  const a=rows(db).find(r=>r.type==='erreur');
+  assert.ok((await moderer(db,{id:a.id,attendu:T,action:'corrige',texte:quiz+'\nQ|insulte connard|x|y'}, {},now)).erreur);
+  assert.ok((await moderer(db,{id:a.id,attendu:T,action:'corrige',texte:quiz,message:'Merci'}, {},now)).ok);
+  assert.equal((await correction(db,err.code)).statut,'corrige');
+  assert.ok((await moderer(db,{id:a.id,attendu:T,action:'nouveau'}, {},now)).erreur);
+  assert.ok((await moderer(db,{id:p.id,attendu:T,action:'refuse'}, {},now)).ok);
+  assert.ok((await moderer(db,{id:p.id,attendu:T+1,action:'supprimer'}, {},now)).ok);
+});
+test('POST administration : Access, origine exacte, activation séparée',async()=>{
+  const db=makeDB(),p=await recevoir(db,prop,now);
+  const env={ACCESS_AUD:'recette',RECEPTION_ADMIN_ACTIVE:'recette',RECEPTION_DB:db};
+  const ctx={access:{aud:'recette',getIdentity:async()=>({email:'soccaquiz@gmail.com'})}};
+  const request=origin=>req('/api/reception',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:JSON.stringify({id:p.id,attendu:T,action:'refuse'})});
+  assert.equal((await admin.fetch(request('https://recette.example.invalid'),env,{})).status,403);
+  assert.equal((await admin.fetch(request('https://autre.example.invalid'),env,ctx)).status,403);
+  assert.equal((await admin.fetch(request('https://recette.example.invalid'),env,ctx)).status,200);
+});
+test('Mail : mode recette seulement, destinataire fixe, jeton hors corps, aucune relance automatique',async()=>{
+  const db=makeDB();await recevoir(db,aide,now);const a=rows(db)[0];
+  const env={MAIL_ACTIVE:'recette',GMAIL_CLIENT_ID:'fictif',GMAIL_CLIENT_SECRET:'fictif',GMAIL_REFRESH_TOKEN:'fictif'};
+  const d={id:a.id,attendu:T,action:'repondre-test',texte:'Réponse fictive',confirmer:true};
+  let appels=0;
+  const envoi=async()=>{appels++;throw Error('réseau');};
+  assert.ok((await moderer(db,d,env,now,envoi)).erreur);
+  assert.ok((await moderer(db,d,env,now,envoi)).erreur);assert.equal(appels,1);
+  assert.equal(rows(db)[0].statut,'nouveau');
+  const vus=[];await envoyerTest(env,'Essai','Réponse fictive',async(url,opts)=>{vus.push([url,opts]);return Response.json(vus.length===1?{access_token:'fictif'}:{id:'fictif'});});
+  assert.equal(vus.length,2);const raw=JSON.parse(vus[1][1].body).raw;
+  const mime=Buffer.from(raw,'base64url').toString('utf8');
+  assert.ok(mime.includes('To: soccaquiz@gmail.com'));assert.ok(!mime.includes(aide.email));assert.throws(()=>messageBrut('x@example.invalid\r\nBcc: y@example.invalid','X','X'));
+});
+test('Migration fictive : IDs, dates, archive, compteurs, correction par ancien code, collisions refusées',async()=>{
+  const date=new Date(T).toISOString();
+  const exp={version:1,feuilles:[
+    {nom:'Propositions',lignes:[['id','date','statut','titre','classe','matiere','nb','texte','version','publie'],['ancien01',date,'publie','Fleur','6e','sciences',3,quiz,'v1','fleur']]},
+    {nom:'Erreurs',lignes:[['id','date','statut','code','titre','classe','biblio','question','attendu','motif','remarque','texte','version','correction','message','maj'],['ancien02',date,'corrige',err.code,'Fleur','6e','','Q','R','question','',quiz,'v1',quiz,'Merci',date]]},
+    {nom:'Statistiques (archive du 01/01/2026 10:00:00)',lignes:[['date','evenement','version','n'],[date,'installation','relais',12]]}
+  ]};
+  const {lignes,compte}=convertir(exp);assert.equal(lignes.length,3);assert.equal(compte.Propositions,1);
+  const sql=produireSQL(lignes);assert.ok(!sql.includes(err.code));const db=makeDB();db.sql.exec(sql);
+  assert.equal((await correction(db,err.code)).statut,'corrige');assert.equal(rows(db)[0].id,'ancien01');
+  assert.equal(JSON.parse(rows(db)[2].donnees).evts[0].n,12);
+  exp.feuilles[0].lignes.push(exp.feuilles[0].lignes[1]);assert.throws(()=>convertir(exp));
+});
+test('Adresses de bascule : anciennes acceptées, hôte exact, sonde Google distincte',()=>{
+  const rx=/^https:\/\/(?:script\.google\.com\/macros\/s\/[\w-]+\/exec|reception\.soccaquiz\.fr\/)$/;
+  for(const s of ['https://script.google.com/macros/s/abc_123/exec','https://reception.soccaquiz.fr/'])assert.ok(rx.test(s));
+  for(const s of ['https://reception.soccaquiz.fr.evil.invalid/','https://reception.soccaquiz.fr/admin','http://reception.soccaquiz.fr/','https://reception.soccaquiz.fr/?x=1'])assert.ok(!rx.test(s));
+  for(const p of ['../../src/page-ajouter.html','../../relais/coque-fin.js','../../moteur/tableau-de-bord.html'])assert.ok(readFileSync(new URL(p,import.meta.url),'utf8').includes(rx.source),p);
+  for(const p of ['../../site/index.html','../../site/parent/index.html'])assert.match(readFileSync(new URL(p,import.meta.url),'utf8'),/c\.sondeGoogle \|\| c\.propositions/);
 });

@@ -10,10 +10,12 @@ function bloc(debut, fin) {
   return source.slice(a, b);
 }
 const serveur = bloc('const PILOTAGE_ETATS_', 'function pilotageCi_');
+const filtre = bloc('/*FILTRE-DEBUT*/', '/*FILTRE-FIN*/');
 const css = bloc('const CSS_ = `', '/* code de la page, envoyé');
 const icones = bloc('  var ICONES =', '  var NOMS =');
 const vue = bloc('  var PILOTAGE = null', '  /* ---------- Mascottes');
 const client = `(() => {\n${icones}\nvar onglet = 'pilotage';\nfunction appel(fn, args, ok, ko) {\n  if (fn !== 'apiPilotage') return ko('Action indisponible.');\n  fetch('/api/pilotage' + (args[0] ? '?actualiser=1' : ''), {credentials:'same-origin',cache:'no-store',redirect:'error'})\n    .then(async r => { const d = await r.json(); if (!r.ok || d.erreur) throw new Error(d.erreur || 'Lecture indisponible.'); return d; })\n    .then(ok, () => ko('Lecture indisponible. Vérifiez votre connexion à la console.'));\n}\n${vue}\nvuePilotage($('contenu'));\n})();`;
 mkdirSync(join(ici, 'dist'), { recursive: true });
-writeFileSync(join(ici, 'dist/commun.mjs'), serveur + '\nexport { pilotageManifeste_, pilotagePr_ };\n' + css + '\nexport { CSS_ };\nexport const CLIENT = ' + JSON.stringify(client) + ';\n');
+writeFileSync(join(ici, 'dist/commun.mjs'), serveur + '\n' + filtre + '\nexport { filtreLignes_ };\nexport { pilotageManifeste_, pilotagePr_ };\n' + css + '\nexport { CSS_ };\nexport const CLIENT = ' + JSON.stringify(client) + ';\n');
+writeFileSync(join(ici, 'dist/commun.mjs'), '\nexport const RECEPTION_CLIENT = ' + JSON.stringify(readFileSync(join(ici,'reception-client.js'),'utf8')) + ';\n', {flag:'a'});
 console.log('Blocs de pilotage partagés générés.');

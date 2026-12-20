@@ -530,7 +530,7 @@ async function compterRelais_(e) {
       ADR_STATS_ = '';
       const r = await fetch('https://leian.github.io/UNIVERSALQUIZ/soccaquiz.json', { signal: AbortSignal.timeout(3000) });
       const c = r.ok ? await r.json() : {};
-      if (typeof c.propositions === 'string' && /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(c.propositions)) ADR_STATS_ = c.propositions;
+      if (typeof c.propositions === 'string' && /^https:\/\/(?:script\.google\.com\/macros\/s\/[\w-]+\/exec|reception\.soccaquiz\.fr\/)$/.test(c.propositions)) ADR_STATS_ = c.propositions;
     }
     if (!ADR_STATS_) return;
     await fetch(ADR_STATS_, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ type: 'stat', evts: [{ e, v: 'relais' }] }), signal: AbortSignal.timeout(4000) });

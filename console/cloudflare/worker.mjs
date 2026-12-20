@@ -1,7 +1,7 @@
 // Required Notice: Copyright 2026 leian (https://github.com/leian/UNIVERSALQUIZ)
 // Licence PolyForm Noncommercial 1.0.0
-import { lister } from './admin-reception.mjs';
-import { pilotageManifeste_, pilotagePr_, CSS_, CLIENT } from './dist/commun.mjs';
+import { lister, moderer } from './admin-reception.mjs';
+import { pilotageManifeste_, pilotagePr_, CSS_, CLIENT, RECEPTION_CLIENT } from './dist/commun.mjs';
 const API = 'https://api.github.com/repos/leian/UNIVERSALQUIZ';
 const MAX_GITHUB = 40; // marge pour D1 et Access sur le forfait gratuit
 const FRAIS = 900_000, SECOURS = 21_600_000, PAUSE = 60_000, BAIL = 180_000;
@@ -76,13 +76,25 @@ export async function pilotage(db, force, collect, now=Date.now) {
     return ancien(row,'GitHub ou le manifeste est indisponible. Réessayez plus tard.');
   }
 }
-const HTML = '<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>SoccaQuiz — Console de recette</title><link rel="stylesheet" href="/console.css"><script defer src="/console.js"></script></head><body><header class="tete"><img src="https://leian.github.io/UNIVERSALQUIZ/icone-96.png" width="40" height="40" alt=""><span class="marque">Socca<em>Quiz</em></span><span class="badge">Recette — Pilotage</span><a class="btn" href="/cdn-cgi/access/logout">Se déconnecter</a></header><main id="contenu"><p>Chargement…</p></main></body></html>';
+const HTML = '<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>SoccaQuiz — Console de recette</title><link rel="stylesheet" href="/console.css"><script defer src="/console.js"></script><script defer src="/reception.js"></script></head><body><header class="tete"><img src="https://leian.github.io/UNIVERSALQUIZ/icone-96.png" width="40" height="40" alt=""><span class="marque">Socca<em>Quiz</em></span><span class="badge">Recette — Pilotage</span><a class="btn" href="/cdn-cgi/access/logout">Se déconnecter</a></header><nav class="onglets" id="reception-nav" aria-label="Console"></nav><main id="contenu"><p>Chargement…</p></main><main id="reception" hidden></main></body></html>';
 export default { async fetch(req,env,ctx) {
   if (!(await autorise(ctx,env))) return rep({erreur:'Accès réservé à l’administration de SoccaQuiz.'},403);
-  if (req.method!=='GET') return rep({erreur:'Méthode non autorisée.'},405);
   const u=new URL(req.url);
+  if(req.method==='POST'&&u.pathname==='/api/reception'){
+    if(env.RECEPTION_ADMIN_ACTIVE!=='recette'||!env.RECEPTION_DB)return rep({erreur:'Réception non reliée à la console.'},503);
+    if(req.headers.get('Origin')!==u.origin||req.headers.get('Content-Type')!=='application/json')return rep({erreur:'Origine ou format refusé.'},403);
+    try {
+      const reader=req.body.getReader(), chunks=[]; let taille=0;
+      while(true){const {done,value}=await reader.read();if(done)break;taille+=value.length;if(taille>131072){await reader.cancel();return rep({erreur:'Requête trop longue.'},413);}chunks.push(value);}
+      const b=new Uint8Array(taille);let i=0;for(const c of chunks){b.set(c,i);i+=c.length;}
+      const d=await moderer(env.RECEPTION_DB,JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(b)),env);
+      return rep(d,d.erreur?400:200);
+    }catch{return rep({erreur:'Action non confirmée. Actualisez la page.'},503);}
+  }
+  if(req.method!=='GET')return rep({erreur:'Méthode non autorisée.'},405);
   if (u.pathname==='/') return rep(HTML,200,'text/html; charset=utf-8');
   if (u.pathname==='/console.css') return rep(CSS_,200,'text/css; charset=utf-8');
+  if (u.pathname==='/reception.js') return rep(RECEPTION_CLIENT,200,'text/javascript; charset=utf-8');
   if (u.pathname==='/console.js') return rep(CLIENT,200,'text/javascript; charset=utf-8');
   if (u.pathname==='/api/reception') {
     if (env.RECEPTION_ADMIN_ACTIVE!=='recette'||!env.RECEPTION_DB) return rep({erreur:'Réception non reliée à la console.'},503);
