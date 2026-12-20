@@ -1,0 +1,67 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { DatabaseSync } from 'node:sqlite';
+import vm from 'node:vm';
+import worker, { autorise, collecter, pilotage } from './worker.mjs';
+import { pilotageManifeste_, CLIENT } from './dist/commun.mjs';
+const env={ACCESS_AUD:'recette'};
+const auth={access:{aud:'recette',getIdentity:async()=>({email:'soccaquiz@gmail.com'})}};
+const request=(path='/', options={})=>new Request('https://console.example.invalid'+path,options);
+const c=(i)=>({id:'LOT-'+i,priorite:'P1',etat:'a_faire',titre:'Test',responsable:'Yan',dependances:'Aucune',validation:'Recette',action:'Tester',pr:i});
+const sha='a'.repeat(40);
+function mock(count=2, allOpen=false) {
+  const appels=[];
+  const m={version:1,revue:'2026-12-20',chantiers:Array.from({length:count},(_,i)=>c(i+1))};
+  const p=n=>({number:n,state:'open',head:{sha},title:'PR',draft:false});
+  const f=async (url, opts)=>{
+    appels.push([url,opts]);
+    const path=new URL(url).pathname;
+    if(path.endsWith('/chantiers.json')) return Response.json({encoding:'base64',content:Buffer.from(JSON.stringify(m)).toString('base64')});
+    if(path.endsWith('/pulls')) return Response.json(allOpen?m.chantiers.map(x=>p(x.pr)):[p(1)]);
+    if(/\/pulls\/\d+$/.test(path)) return Response.json(p(+path.split('/').pop()));
+    if(path.endsWith('/actions/runs')) return Response.json({workflow_runs:[{id:12,head_sha:sha,event:'pull_request',path:'.github/workflows/recette.yml',pull_requests:[{number:1}],status:'completed',conclusion:'success'}]});
+    throw new Error('inattendu');
+  };
+  return {appels,f,m};
+}
+function db() {
+  const sql=new DatabaseSync(':memory:'); sql.exec(readFileSync(new URL('./schema.sql',import.meta.url),'utf8'));
+  return {prepare(q){const st=sql.prepare(q);let params=[];return {bind(...p){params=p;return this;},async first(){return st.get(...params);},async run(){return {meta:st.run(...params)};}};}};
+}
+test('Access : refus absent, AUD incorrect, compte distinct, en-tête forgé, panne',async()=>{
+  assert.equal(await autorise(auth,env),true);
+  for(const ctx of [{}, {access:{...auth.access,aud:'production'}},{access:{aud:'recette',getIdentity:async()=>({email:'autre@example.invalid'})}},{access:{aud:'recette',getIdentity:async()=>{throw Error();}}}]) assert.equal(await autorise(ctx,env),false);
+  assert.equal(await autorise(auth,{}),false);
+  assert.equal((await worker.fetch(request('/',{headers:{'Cf-Access-Authenticated-User-Email':'soccaquiz@gmail.com'}}),env,{})).status,403);
+});
+test('Toutes les routes sont réservées, seule lecture autorisée, noindex et no-store',async()=>{
+  for(const path of ['/','/console.css','/console.js','/api/pilotage']) assert.equal((await worker.fetch(request(path),env,{})).status,403);
+  const html=await worker.fetch(request(),env,auth); assert.equal(html.status,200); assert.match(await html.text(),/Recette — Pilotage/); assert.match(html.headers.get('Cache-Control'),/no-store/); assert.match(html.headers.get('X-Robots-Tag'),/noindex/);
+  assert.equal((await worker.fetch(request('/api/pilotage',{method:'POST'}),env,auth)).status,405);
+  assert.equal((await worker.fetch(request('/api/jeton'),env,auth)).status,404);
+  assert.equal((await worker.fetch(request('/api/pilotage'),env,auth)).status,503);
+  new vm.Script(CLIENT); assert.doesNotMatch(CLIENT,/google\.script/);
+});
+test('Validateur commun et tête exacte de CI ; GET uniquement vers le dépôt fixé',async()=>{
+  const {f,appels,m}=mock(); assert.equal(pilotageManifeste_(JSON.stringify(m)).chantiers.length,2);
+  const d=await collecter({},f); assert.equal(d.prs[0].ci.etat,'reussie'); assert.equal(d.prs[1].ci.etat,'absente');
+  assert.ok(appels.every(([url,opt])=>url.startsWith('https://api.github.com/repos/leian/UNIVERSALQUIZ/')&&opt.method==='GET'&&opt.redirect==='error'));
+});
+test('Plafond 24 PR, budget 40 GET et absence de fausse réussite',async()=>{
+  const {f,appels}=mock(24); const d=await collecter({},f); assert.equal(d.prs.length,24); assert.ok(d.partiel); assert.equal(appels.length,40); assert.equal(d.prs.at(-1).ci.etat,'non_verifiee');
+});
+test('Cache 15 min ; actualisation forcée espacée ; secours borné',async()=>{
+  let t=1_000_000_000, n=0; const d=db(); const collecte=async()=>({date:t,prs:[],chantiers:[],n:++n});
+  assert.equal((await pilotage(d,false,collecte,()=>t)).n,1);
+  t+=10_000; assert.equal((await pilotage(d,false,collecte,()=>t)).n,1); assert.equal((await pilotage(d,true,collecte,()=>t)).ancien,true);
+  t+=60_000; assert.equal((await pilotage(d,true,collecte,()=>t)).n,2);
+  t+=1_000_000; const fail=async()=>{throw Error('panne');}; assert.equal((await pilotage(d,false,fail,()=>t)).ancien,true);
+  t+=22_000_000; assert.ok((await pilotage(d,false,fail,()=>t)).erreur);
+});
+test('Bail D1 atomique : une seule collecte en cours',async()=>{
+  const d=db(); let resolve; const gate=new Promise(r=>resolve=r); const t=1_000_000_000;
+  let calls=0; const collect=async()=>{calls++; await gate; return {date:t};};
+  const a=pilotage(d,true,collect,()=>t); await new Promise(r=>setImmediate(r));
+  const b=await pilotage(d,true,collect,()=>t); assert.ok(b.erreur); assert.equal(calls,1); resolve(); assert.equal((await a).date,t);
+});
