@@ -269,13 +269,13 @@
       "responsable": "ChatGPT / Codex / Yan",
       "dependances": "Benchmark initial ; inventaire et captures PLAQUETTE-001 ; dépôt leian/soccaquiz.fr.",
       "validation": "Direction A+C choisie par Yan ; rendu desktop/mobile, charte, accessibilité, liens, crédits, recette réelle et accord avant publication.",
-      "action": "Contrôler et ajuster visuellement la maquette de la PR soccaquiz.fr#12 (A+C), tester les tailles et l’accessibilité ; soumettre à Yan avant toute fusion.",
+      "action": "Contrôler et ajuster https://preview.soccaquiz.fr/ sur mobile/ordinateur ; accessibilité, liens, crédits, Lighthouse et validation Yan avant fusion de soccaquiz.fr#12.",
       "missions": [
         {
           "agent": "ChatGPT",
           "mode": "creation",
           "etat": "livree",
-          "preuve": "Choix A+C ; maquette PR leian/soccaquiz.fr#12 (9582f12) ; scénario JS local et ressources contrôlés ; recette navigateur restante."
+          "preuve": "A+C, soccaquiz.fr#12 (9582f12) ; démo navigateur testée ; CI preview 50639048324 verte, HTTPS/SHA/noindex vérifiés ; recette complète à faire."
         },
         {
           "agent": "Codex",
