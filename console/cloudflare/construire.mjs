@@ -1,0 +1,19 @@
+// Migration progressive : les blocs indépendants d'Apps Script restent la source unique.
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+const ici = dirname(fileURLToPath(import.meta.url));
+const source = readFileSync(join(ici, '../Code.gs'), 'utf8');
+function bloc(debut, fin) {
+  const a = source.indexOf(debut), b = source.indexOf(fin, a + debut.length);
+  if (a < 0 || b < 0) throw new Error('Bloc console introuvable : ' + debut);
+  return source.slice(a, b);
+}
+const serveur = bloc('const PILOTAGE_ETATS_', 'function pilotageCi_');
+const css = bloc('const CSS_ = `', '/* code de la page, envoyé');
+const icones = bloc('  var ICONES =', '  var NOMS =');
+const vue = bloc('  var PILOTAGE = null', '  /* ---------- Mascottes');
+const client = `(() => {\n${icones}\nvar onglet = 'pilotage';\nfunction appel(fn, args, ok, ko) {\n  if (fn !== 'apiPilotage') return ko('Action indisponible.');\n  fetch('/api/pilotage' + (args[0] ? '?actualiser=1' : ''), {credentials:'same-origin',cache:'no-store',redirect:'error'})\n    .then(async r => { const d = await r.json(); if (!r.ok || d.erreur) throw new Error(d.erreur || 'Lecture indisponible.'); return d; })\n    .then(ok, () => ko('Lecture indisponible. Vérifiez votre connexion à la console.'));\n}\n${vue}\nvuePilotage($('contenu'));\n})();`;
+mkdirSync(join(ici, 'dist'), { recursive: true });
+writeFileSync(join(ici, 'dist/commun.mjs'), serveur + '\nexport { pilotageManifeste_, pilotagePr_ };\n' + css + '\nexport { CSS_ };\nexport const CLIENT = ' + JSON.stringify(client) + ';\n');
+console.log('Blocs de pilotage partagés générés.');
