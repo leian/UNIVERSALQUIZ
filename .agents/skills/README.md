@@ -1,6 +1,6 @@
 # Skills de projet SoccaQuiz
 
-Source canonique : les cinq dossiers `soccaquiz-*` de ce répertoire. Claude Code lit les copies identiques sous `.claude/skills/`. Les références et scripts restent dans le dépôt, sans duplication.
+Source canonique : les six dossiers `soccaquiz-*` de ce répertoire. Claude Code lit les copies identiques sous `.claude/skills/`. Les références et scripts restent dans le dépôt, sans duplication.
 
 - Codex : invoquer le Skill par son nom (par exemple `$soccaquiz-moteurs`).
 - Claude Code : `/soccaquiz-moteurs`, après ouverture du dépôt sur la branche contenant les Skills.
