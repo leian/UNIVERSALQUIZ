@@ -10,6 +10,7 @@ Ce dépôt (leian/UNIVERSALQUIZ, nom gardé pour ne pas changer l'adresse GitHub
 Ce fichier mêle l'architecture en vigueur et des sections historiques. Pour limiter la lecture :
 - **Toujours** : `AGENTS.md` (rôles, règles communes), `CONTEXTE_PROJET.md` (état et décisions), puis ici « Avant chaque commit » et « Sécurité et données ».
 - **Mission suivie dans le tableau** : la ligne du chantier dans `pilotage/chantiers.json` et le Skill de projet pertinent (`.agents/skills/`, copies Claude Code dans `.claude/skills/`) ; ils indiquent les références techniques à ouvrir.
+- **Vitrine soccaquiz.fr, prévisualisation et plaquettes** : Skill `soccaquiz-communication` (dépôt leian/soccaquiz.fr, branche `preview` et `PREVIEW.md`).
 - **Selon le sujet** : « Organisation » (architecture Apps Script, moteur, thèmes), « Diffuser une modification » (publication), « Consignes pour l'IA et Gemini », sections SQKE / SQLQ (moteurs ; contrats à jour dans `connaissances/`).
 - **Historique, à ne lire qu'en cas de besoin** : tout ce qui mentionne l'installateur, `en-ligne/` ou la v3.0 (retirés le 30 nov. 2026, voir ci-dessous), ainsi que les sections datées signalées comme remplacées. En cas de doute, l'état de `main` et `CONTEXTE_PROJET.md` font foi.
 

@@ -4,7 +4,7 @@ from pathlib import Path
 import argparse
 import sys
 
-NAMES = ("soccaquiz-github", "soccaquiz-moteurs", "soccaquiz-recette", "soccaquiz-illustrations", "soccaquiz-pilotage")
+NAMES = ("soccaquiz-github", "soccaquiz-moteurs", "soccaquiz-recette", "soccaquiz-illustrations", "soccaquiz-pilotage", "soccaquiz-communication")
 ROOT = Path(__file__).resolve().parents[1]
 
 def main():

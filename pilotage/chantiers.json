@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "revue": "2026-12-19",
+  "revue": "2026-12-20",
   "chantiers": [
     {
       "id": "SQCE-003",
@@ -85,9 +85,9 @@
       "titre": "Productivité IA et Skills",
       "etat": "livre",
       "responsable": "ChatGPT / Codex / Claude",
-      "dependances": "PR #178 fusionnée, quatre Skills intégrés ; catalogue de cinq Skills actualisé dans #180.",
+      "dependances": "#178, #180, #181 fusionnées ; six Skills communs, dont soccaquiz-communication (vitrine, prévisualisation, plaquettes), dans lot/OPTI-skills-passation.",
       "validation": "CI, usage réel des Skills et mesure des économies.",
-      "action": "Relire et fusionner la PR OPTI-docs, puis qualifier l’usage réel des Skills et préparer OPTI-004 à 007.",
+      "action": "Relire et fusionner lot/OPTI-skills-passation, puis qualifier l’usage réel des Skills et préparer OPTI-004 à 007.",
       "pr": 178,
       "missions": [
         {
