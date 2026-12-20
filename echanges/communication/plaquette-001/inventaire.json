@@ -1,7 +1,7 @@
 {
   "version": 1,
   "source_sha": "546a655bc6ec622ba42e34c604f6242089253f65",
-  "date": "2026-12-19",
+  "date": "2026-12-20",
   "statut": "inventaire_de_travail",
   "fonctions": [
     {
@@ -11,7 +11,7 @@
       "source": "site/connexion/index.html",
       "condition": "Connexion au compte Google ; autorisation Drive limitée",
       "capture": "01-accueil",
-      "preuve": "code + scénario UX-002 (à rejouer)",
+      "preuve": "code + scénario UX-002 ; capture de recette simulée disponible (CI #203 pour le suivi, #202 sinon)",
       "etat": "a_qualifier"
     },
     {
@@ -21,7 +21,7 @@
       "source": "moteur/tableau-de-bord.html",
       "condition": "Prénom, niveau ; profils distincts",
       "capture": "04-profil",
-      "preuve": "code + UX-003",
+      "preuve": "code + UX-003 ; capture de recette simulée disponible (CI #203 pour le suivi, #202 sinon)",
       "etat": "a_qualifier"
     },
     {
@@ -31,7 +31,7 @@
       "source": "src/page-ajouter.html",
       "condition": "Sélecteur si plusieurs profils, escamoté pour profil unique",
       "capture": "05-parent",
-      "preuve": "code + UX-003",
+      "preuve": "code + UX-003 ; capture de recette simulée disponible (CI #203 pour le suivi, #202 sinon)",
       "etat": "a_qualifier"
     },
     {
@@ -41,7 +41,7 @@
       "source": "src/page-ajouter.html",
       "condition": "Ajouter/retirer les pages du cours",
       "capture": "06-lecons-ajoutees",
-      "preuve": "code + UX-003",
+      "preuve": "code + UX-003 ; capture de recette simulée disponible (CI #203 pour le suivi, #202 sinon)",
       "etat": "a_qualifier"
     },
     {
@@ -51,7 +51,7 @@
       "source": "src/page-ajouter.html",
       "condition": "Gemini si clé configurée ; envoi des leçons au fournisseur",
       "capture": "07-gemini",
-      "preuve": "code ; appel réel non vérifié",
+      "preuve": "code ; appel réel non vérifié ; capture de recette simulée disponible (CI #203 pour le suivi, #202 sinon)",
       "etat": "a_qualifier"
     },
     {
@@ -61,7 +61,7 @@
       "source": "src/page-ajouter.html",
       "condition": "Application ou site IA ; récupérer manuellement le résultat",
       "capture": "08-autre-ia",
-      "preuve": "code + UX-003 ; fournisseur non testé",
+      "preuve": "code + UX-003 ; fournisseur non testé ; capture de recette simulée disponible (CI #203 pour le suivi, #202 sinon)",
       "etat": "a_qualifier"
     },
     {
@@ -71,7 +71,7 @@
       "source": "src/page-ajouter.html",
       "condition": "Importer texte, contrôles et relecture ; filtre parental",
       "capture": "court-3",
-      "preuve": "code + UX-003",
+      "preuve": "code + UX-003 ; capture de recette simulée disponible (CI #203 pour le suivi, #202 sinon)",
       "etat": "a_qualifier"
     },
     {
@@ -91,7 +91,7 @@
       "source": "src/page-ajouter.html",
       "condition": "Envoi du lien de l'apprenant ; pas de compte Google enfant",
       "capture": "09-partage",
-      "preuve": "code + UX-003",
+      "preuve": "code + UX-003 ; capture de recette simulée disponible (CI #203 pour le suivi, #202 sinon)",
       "etat": "a_qualifier"
     },
     {
@@ -111,7 +111,7 @@
       "source": "moteur/tableau-de-bord.html",
       "condition": "Filtre niveau, aperçu, ajout, mise à jour et retrait signalé",
       "capture": "18-bibliotheque",
-      "preuve": "code + recette bibliothèque",
+      "preuve": "code + recette bibliothèque ; capture de recette simulée disponible (CI #203 pour le suivi, #202 sinon)",
       "etat": "a_qualifier"
     },
     {
@@ -131,7 +131,7 @@
       "source": "moteur/tableau-de-bord.html",
       "condition": "Activité, matière, quiz, maîtrise, erreurs, historique",
       "capture": "14-progres",
-      "preuve": "code + UX-003",
+      "preuve": "code + UX-003 ; capture de recette simulée disponible (CI #203 pour le suivi, #202 sinon)",
       "etat": "a_qualifier"
     },
     {
@@ -171,7 +171,7 @@
       "source": "moteur/index.html",
       "condition": "Quiz par matière, recherche, conseils de révision",
       "capture": "10-11-revisions",
-      "preuve": "code + UX-003",
+      "preuve": "code + UX-003 ; capture de recette simulée disponible (CI #203 pour le suivi, #202 sinon)",
       "etat": "a_qualifier"
     },
     {
@@ -181,7 +181,7 @@
       "source": "moteur/commun/moteur-quiz.js",
       "condition": "Choix de difficulté ou options lorsqu'affichées ; démarrer",
       "capture": "12-debut",
-      "preuve": "code + UX-003",
+      "preuve": "code + UX-003 ; capture de recette simulée disponible (CI #203 pour le suivi, #202 sinon)",
       "etat": "a_qualifier"
     },
     {
@@ -201,7 +201,7 @@
       "source": "src/consignes.txt",
       "condition": "V — vrai/faux",
       "capture": "12-question",
-      "preuve": "format + UX-003",
+      "preuve": "format + UX-003 ; capture de recette simulée disponible (CI #203 pour le suivi, #202 sinon)",
       "etat": "a_qualifier"
     },
     {
@@ -301,7 +301,7 @@
       "source": "src/consignes.txt",
       "condition": "Z — toucher une zone ; si schéma et zone de la bibliothèque disponibles",
       "capture": "15-schema-zone",
-      "preuve": "format + recette schéma",
+      "preuve": "format + recette schéma ; capture de recette simulée disponible (CI #203 pour le suivi, #202 sinon)",
       "etat": "a_qualifier"
     },
     {
@@ -311,7 +311,7 @@
       "source": "src/consignes.txt",
       "condition": "E — retrouver les légendes selon schéma",
       "capture": "17-schema-legendes",
-      "preuve": "format + recette schéma",
+      "preuve": "format + recette schéma ; capture de recette simulée disponible (CI #203 pour le suivi, #202 sinon)",
       "etat": "a_qualifier"
     },
     {
@@ -331,7 +331,7 @@
       "source": "moteur/commun/moteur-quiz.js",
       "condition": "Indices selon quiz, correction et explication si disponible",
       "capture": "12-correction",
-      "preuve": "code + UX-003",
+      "preuve": "code + UX-003 ; capture de recette simulée disponible (CI #203 pour le suivi, #202 sinon)",
       "etat": "a_qualifier"
     },
     {
@@ -341,7 +341,7 @@
       "source": "moteur/commun/moteur-quiz.js",
       "condition": "Résultat, points et révision selon la partie",
       "capture": "13-bilan",
-      "preuve": "code + UX-003",
+      "preuve": "code + UX-003 ; capture de recette simulée disponible (CI #203 pour le suivi, #202 sinon)",
       "etat": "a_qualifier"
     },
     {
