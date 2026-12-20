@@ -316,12 +316,13 @@
       "responsable": "ChatGPT / Claude / Yan",
       "dependances": "Code des interfaces, relais, Drive, IA, GitHub Pages et console ; architecture actuelle, pas historique.",
       "validation": "Flux et droits exacts par rôle ; schéma A4, source modifiable ; contre-expertise et accord Yan.",
-      "action": "Auditer les routes et flux puis réaliser le diagramme et la plaquette ; prévoir accès console.",
+      "action": "PR #186 : contre-expertise Claude des droits et flux, validation Yan du PDF, puis rubrique Documentation avec PLAQUETTE-001.",
       "missions": [
         {
           "agent": "ChatGPT",
           "mode": "documentation",
-          "etat": "a_confier"
+          "etat": "livree",
+          "preuve": "PR #186 : PDF A4 2 pages contrôlé, source HTML et matrice des flux, audit main 546a655 ; plan console."
         },
         {
           "agent": "Claude",
@@ -330,7 +331,7 @@
         }
       ],
       "priorite": "P1",
-      "etat": "a_faire",
+      "etat": "livre",
       "reference": "echanges/communication/ARCHITECTURE-001.md"
     }
   ],
