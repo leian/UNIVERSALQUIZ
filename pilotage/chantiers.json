@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "revue": "2026-12-19",
+  "revue": "2026-12-20",
   "chantiers": [
     {
       "id": "SQCE-003",
@@ -292,7 +292,7 @@
       "responsable": "ChatGPT / Codex / Yan",
       "dependances": "Sources UI, fixtures Playwright, mascottes et schémas GitHub ; captures fictives.",
       "validation": "Fonctions par groupe et vrais écrans parent/apprenant ; PDF A4 lisible, HTML modifiable, inventaire exhaustif et crédits.",
-      "action": "Inspecter les captures issues de la CI ; compléter les écrans/groupes, contrôler les crédits et exporter le PDF A4 après validation visuelle.",
+      "action": "Banque de 20 captures contrôlée ; recapturer le suivi et imprimer les deux faces A4 via CI, puis inspecter et intégrer.",
       "missions": [
         {
           "agent": "Codex",
@@ -303,7 +303,7 @@
           "agent": "ChatGPT",
           "mode": "creation",
           "etat": "en_cours",
-          "preuve": "Inventaire et source A4 dans echanges/communication/plaquette-001/ ; captures préparées via la recette existante."
+          "preuve": "CI #202 verte (SHA 0cc2eef) ; 20 PNG retenus, suivi à reprendre ; impression du PDF préparée."
         }
       ],
       "priorite": "P1",

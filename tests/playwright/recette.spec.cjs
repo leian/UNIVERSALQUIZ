@@ -168,7 +168,7 @@ async function verifierLargeurs(page) {
   }
 }
 
-test('UX-003 à 007 · profil, import, partage et révision', async ({ page, famille }) => {
+test('UX-003 à 007 · profil, import, partage et révision', async ({ page, famille, browser }) => {
   test.setTimeout(120000);
   const capture = async nom => {
     if (process.env.SQ_UX) await page.screenshot({scale:'css', path: process.env.SQ_UX + '/' + nom + '.png'});
@@ -291,7 +291,16 @@ test('UX-003 à 007 · profil, import, partage et révision', async ({ page, fam
   await expect.poll(famille.parties).toBe(1);
   await page.goto(famille.parent);
   await expect(cadre(page).locator('#contenu')).toContainText(titre);
+  if (capturePlaquette) {
+    await expect.poll(() => page.locator('#demarrage').evaluate(el => getComputedStyle(el).opacity)).toBe('0');
+  }
   await capture('14-progres');
+  if (capturePlaquette) {
+    const { imprimer } = require('../../echanges/communication/plaquette-001/imprimer.cjs');
+    const pdf = test.info().outputPath('SoccaQuiz-fonctionnalites-A4.pdf');
+    await imprimer(browser, pathPlaquette.join(capturePlaquette,'14-progres.png'), pdf);
+    await test.info().attach('SoccaQuiz-fonctionnalites-A4.pdf',{path:pdf,contentType:'application/pdf'});
+  }
 });
 
 test('SQ-ACC-001 · accès parent et persistance de l’appareil autorisé', async ({ page, famille }) => {
