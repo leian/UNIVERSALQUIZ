@@ -1,5 +1,6 @@
 // Required Notice: Copyright 2026 leian (https://github.com/leian/UNIVERSALQUIZ)
 // Licence PolyForm Noncommercial 1.0.0
+import { lister } from './admin-reception.mjs';
 import { pilotageManifeste_, pilotagePr_, CSS_, CLIENT } from './dist/commun.mjs';
 const API = 'https://api.github.com/repos/leian/UNIVERSALQUIZ';
 const MAX_GITHUB = 40; // marge pour D1 et Access sur le forfait gratuit
@@ -83,6 +84,11 @@ export default { async fetch(req,env,ctx) {
   if (u.pathname==='/') return rep(HTML,200,'text/html; charset=utf-8');
   if (u.pathname==='/console.css') return rep(CSS_,200,'text/css; charset=utf-8');
   if (u.pathname==='/console.js') return rep(CLIENT,200,'text/javascript; charset=utf-8');
+  if (u.pathname==='/api/reception') {
+    if (env.RECEPTION_ADMIN_ACTIVE!=='recette'||!env.RECEPTION_DB) return rep({erreur:'Réception non reliée à la console.'},503);
+    try {const d=await lister(env.RECEPTION_DB,u); return rep(d,d.erreur?400:200);}
+    catch {return rep({erreur:'Réception indisponible.'},503);}
+  }
   if (u.pathname==='/api/pilotage') {
     try {const d=await pilotage(env.CONSOLE_DB,u.searchParams.get('actualiser')==='1',()=>collecter(env)); return rep(d,d.erreur?503:200);}
     catch {return rep({erreur:'Pilotage indisponible.'},503);}
