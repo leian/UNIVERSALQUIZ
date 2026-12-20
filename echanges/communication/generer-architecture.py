@@ -18,7 +18,7 @@ src=html.parse(str(HERE/'SoccaQuiz-architecture.html'))
 pages=src.xpath('//section[contains(concat(" ",normalize-space(@class)," ")," page ")]')
 assert len(pages)==2
 W,H=landscape(A4)
-C=canvas.Canvas(str(HERE/'SoccaQuiz-architecture.pdf'),pagesize=(W,H))
+C=canvas.Canvas(str(HERE/'SoccaQuiz-architecture.pdf'),pagesize=(W,H),invariant=1)
 C.setTitle("SoccaQuiz - Comment ça fonctionne")
 C.setAuthor("SoccaQuiz (leian)")
 RED='#b3001b'; CREAM='#fff8ee'; GOLD='#edb84c'; INK='#2f2520'; SOFT='#665951'; LINE='#e6d7c6'
