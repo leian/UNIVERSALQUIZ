@@ -1,0 +1,17 @@
+# Exemple seulement. Ne pas déployer tant que l'accès Access et la recette ne sont pas validés.
+name = "soccaquiz-console-recette"
+main = "worker.mjs"
+compatibility_date = "2026-12-20"
+workers_dev = false
+preview_urls = false
+
+[build]
+command = "node construire.mjs"
+
+[vars]
+ACCESS_AUD = ""
+
+[[d1_databases]]
+binding = "CONSOLE_DB"
+database_name = "soccaquiz-console-recette"
+database_id = ""
