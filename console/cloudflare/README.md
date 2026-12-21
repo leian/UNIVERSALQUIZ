@@ -204,3 +204,20 @@ Avec ces hypothèses, le quota Workers Free de 100 000 invocations/j (tous Worke
 **Priorités :** P0 mesurer les parcours réels sur environnement de recette (HAR filtré, compte fictif ; aucun secret/donnée famille), distinguer invocations/CPU/lignes D1/Drive unités/egress, taux cache, p95/p99 et erreurs. P1 supprimer les appels redondants après validation fonctionnelle : résultats/filtre/appareils/signalements chargés à la demande ; synchronisation enfant de fin de partie et cache quiz avec stratégie de fraîcheur explicite, sans perdre les progrès ; agréger compteurs Drive et illustrations, sans réduire la sûreté des transactions. P2 ajouter au pilotage seuils 70/85/95 % et vue quotidienne par plateforme, coûts hypothétiques et réels séparés ; actualisation du manifeste coordonnée après #189, aucune donnée familiale. Puis recette de charge distante bornée, retour arrière, validation de Yan. Aucun changement de code ni de forfait dans cet audit.
 
 Sources officielles consultées le 21/12/2026 : [Workers](https://developers.cloudflare.com/workers/platform/pricing/), [D1](https://developers.cloudflare.com/d1/platform/pricing/), [quotas Drive](https://developers.google.com/workspace/drive/api/guides/quotas). Ne pas confondre quotas du serveur MCP et de l'API REST Drive utilisée par SoccaQuiz.
+
+
+### Mesures reproductibles des parcours relais — 21/12/2026
+
+Référence avant optimisation : commit `9153dcedca515a7d16ce45a69f34f997635d4291`, [CI complète verte](https://github.com/leian/UNIVERSALQUIZ/actions/runs/50777694587) (moteur et Playwright). `tests/test-relais.mjs` produit les lignes JSON `MESURE_RELAIS` : appels au Worker, opérations SQL simulées, OAuth, appels Drive par type, Apps Script et configuration GitHub. Famille fictive, Google et SQLite simulés, sans charge sur les services réels.
+
+| Parcours | Worker | SELECT | Lignes modifiées SQLite | OAuth | Drive media | Drive écriture |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| État froid | 1 | 1 | 2 | 1 | 3 | 0 |
+| État chaud | 1 | 1 | 0 | 0 | 0 | 0 |
+| Deux parties enfant, chaud | 7 | 13 | 8 | 0 | 0 | 4 |
+| Tableau parent, chaud | 5 | 5 | 0 | 0 | 0 | 0 |
+| Création, chaud, hors IA | 2 | 5 | 4 | 0 | 0 | 2 |
+
+Aucun appel Apps Script, aucun statut HTTP non 200 sur ces cinq scénarios. Le compteur SQLite ne mesure pas les lignes D1 facturées (index, scans, purges éventuelles), ni le CPU réel, ni les unités Google ; les invocations sont celles du scénario, hors préflight et reprises.
+
+Premier gain P1 : `relais/coque-fin.js` vérifie le verrou avant chaque phase Drive réellement nécessaire (corbeille, tableurs, index), plus la validation conditionnelle finale inchangée. Une phase vide ne justifie plus une lecture D1. 18 tests de verrou locaux verts, dont deux nouveaux tests (contrôle des phases vides/non vides et perte du bail). Attendu avant mesure CI : deux SELECT de moins pour deux parties usuelles, un de moins pour la création habituelle. Aucun gain annoncé sur les écritures, l'invocation Worker ou la consommation Drive. Les scénarios réels et les chiffres après optimisation restent à confirmer. Prochaine priorité : les quatre appels parent de données complémentaires (chargement à la demande), puis l'agrégation durable des compteurs Drive sans perte ni double comptage. Pas de modification de production, de secret ou de forfait.
