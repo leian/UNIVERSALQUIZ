@@ -10,14 +10,16 @@ const k='lecteurs-f/accueil',positions={[k]:{'bonnet-noel':[100,30,50,0]}};
 let postes=0;
 try{
  for(const viewport of [{width:1200,height:800},{width:375,height:812}]){
-  const page=await browser.newPage({viewport});const erreurs=[];let bilanDisponible=false,lecturesBilan=0,lecturesCF=0,cfDisponible=false,cfPartiel=false,lecturesJournal=0;page.on('pageerror',e=>erreurs.push(e.message));page.on('dialog',d=>d.accept());
+  const page=await browser.newPage({viewport});const erreurs=[];let bilanDisponible=false,lecturesBilan=0,lecturesCF=0,cfDisponible=false,cfPartiel=false,lecturesJournal=0,diagnosticsGmail=0;page.on('pageerror',e=>erreurs.push(e.message));page.on('dialog',d=>d.accept());
   await page.route('**/*',async route=>{
    const u=new URL(route.request().url());if(u.origin!==origine)return route.abort();
    let data;
    if(u.pathname==='/api/pilotage')data={erreur:'Recette simulée'};
    if(u.pathname==='/api/saisons')data=route.request().method()==='POST'?(postes++,{forcee:'hiver',local:true,plan:{path:'src/Code.gs',forcee:'hiver'}}):{base:'a'.repeat(40),catalogue:{accessoires:[{id:'bonnet-noel',nom:'Bonnet',saison:'noel',place:'tete'}]},auto:positions,reglages:{},dispo:['bonnet-noel'],forcee:'',jeton:false};
    if(u.pathname==='/api/journal-mails'){assert.equal(route.request().method(),'GET');lecturesJournal++;data={plafond:5,tentatives24h:2,lignes:[{date:1790000000000,usage:'essai',statut:'incertain'},{date:1790000000001,usage:'invitation',statut:'envoye'}]};}
-   if(u.pathname==='/api/reglages')data={access:true,mode:'recette',githubLecture:false};
+   if(u.pathname==='/api/reglages')data={access:true,mode:'recette',githubLecture:false,gmailConfigure:true,mail:'inactif'};
+   if(u.pathname==='/api/diagnostic-gmail'){assert.equal(route.request().method(),'POST');diagnosticsGmail++;data={etat:'echec',cause:'invalid_grant',http:400};}
+   assert.notEqual(u.pathname,'/api/invitation');
    if(u.pathname==='/api/statistiques')data={cycle:1,totaux:{installation:5,suppression:1},semaines:[{semaine:'2026-12-14',installation:5,suppression:1}],archives:[{id:0,ferme:1790000000000,installation:8,suppression:2}],archivesImportees:[{nom:'Statistiques (archive du 01/01/2026)',installation:12,suppression:3}],archiveSuite:null,illus:{envois:1,partMoyenne:12,notions:[{notion:'pistil',n:1,classes:['6e'],matieres:['sciences']}]}};
    if(u.pathname==='/api/bilan-relais'){lecturesBilan++;data=bilanDisponible?{drive:{jours:[{jour:'2026-12-20',appels:42,refus:1,erreurs:2}],total30:42,pointeMinute:4,quota30:1,erreurs30:2}}:{sansJeton:true};}
    if(u.pathname==='/api/quotas-cloudflare'){lecturesCF++;data=cfPartiel?{etat:'partiel',jourUTC:'2026-12-21',luA:'2026-12-21T12:00:00Z',mesures:{workers:30000,d1Lectures:null,d1Ecritures:null},diagnostics:{workers:{cause:'aucune',http:200},d1:{cause:'graphql_schema',http:200,message:'NE_PAS_AFFICHER'}}}:cfDisponible?{etat:'ok',jourUTC:'2026-12-21',luA:'2026-12-21T12:00:00Z',mesures:{workers:30000,d1Lectures:12000,d1Ecritures:0}}:{etat:'non_configure'};}
@@ -55,6 +57,7 @@ try{
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),viewport.width);
   await tab('Liens').click();await page.getByRole('link',{name:'Quota Drive'}).waitFor();
   await tab('Réglages').click();await page.getByText('Aperçu seulement',{exact:true}).waitFor();
+  assert.equal(diagnosticsGmail,0);await page.getByRole('button',{name:'Tester l’autorisation Gmail (sans envoi)'}).click();await page.getByText('Autorisation de renouvellement refusée (invalid_grant). HTTP 400.',{exact:true}).waitFor();assert.equal(diagnosticsGmail,1);
   assert.deepEqual(erreurs,[]);await page.close();
  }
  assert.equal(postes,2);console.log('2 formats : 8 onglets contrôlés par format, saison locale sans écriture distante.');

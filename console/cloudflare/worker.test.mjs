@@ -213,3 +213,28 @@ test('Analytics : catégories fixes pour schéma, refus HTTP, quota, compte, JSO
    assert.doesNotMatch(JSON.stringify(d),/FAUX_JETON/);
  }
 });
+
+test('Diagnostic Gmail : renouvellement seul, garde-fous et résultats sans données sensibles',async()=>{
+  const {diagnosticGmail}=await import('./mail.mjs');
+  const g={...env,RECEPTION_ADMIN_ACTIVE:'recette',GMAIL_CLIENT_ID:'client-fictif',GMAIL_CLIENT_SECRET:'secret-fictif',GMAIL_REFRESH_TOKEN:'refresh-fictif'};
+  let n=0;
+  const mock=async(url,opts)=>{
+    n++;assert.equal(url,'https://oauth2.googleapis.com/token');assert.equal(opts.method,'POST');assert.equal(opts.redirect,'error');
+    return Response.json({access_token:'access-fictif',scope:'donnee-fictive'});
+  };
+  for(const a of [{...g,MAIL_ACTIVE:'recette'},{...g,ADMIN_ROLLOUT:'autorise'},{...g,RECEPTION_ADMIN_ACTIVE:'production'}])assert.equal((await diagnosticGmail(a,mock)).etat,'desactive');
+  assert.equal((await diagnosticGmail({...g,GMAIL_REFRESH_TOKEN:''},mock)).etat,'non_configure');assert.equal(n,0);
+  assert.deepEqual(await diagnosticGmail(g,mock),{etat:'ok',cause:'aucune',http:200});assert.equal(n,1);
+  for(const [status,data,cause] of [[400,{error:'invalid_grant',error_description:'secret-fictif'},'invalid_grant'],[401,{error:'invalid_client'},'invalid_client'],[400,{error:'secret-fictif'},'http'],[429,{},'quota'],[503,{},'service'],[200,{},'reponse_invalide'],[200,{access_token:'x'.repeat(17000)},'reponse_invalide']]){
+    assert.deepEqual(await diagnosticGmail(g,async()=>Response.json(data,{status})),{etat:'echec',cause,http:status});
+  }
+  assert.deepEqual(await diagnosticGmail(g,async()=>{throw Error('secret-fictif');}),{etat:'echec',cause:'reseau_delai',http:null});
+});
+test('Diagnostic Gmail : POST protégé par Access et origine, désactivé pendant envoi',async()=>{
+  const g={...env,RECEPTION_DB:db(),RECEPTION_ADMIN_ACTIVE:'recette',MAIL_ACTIVE:'recette'};
+  const req=origin=>request('/api/diagnostic-gmail',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:'{}'});
+  assert.equal((await worker.fetch(req('https://console.example.invalid'),g,{})).status,403);
+  assert.equal((await worker.fetch(req('https://autre.invalid'),g,auth)).status,403);
+  assert.equal((await worker.fetch(request('/api/diagnostic-gmail'),g,auth)).status,404);
+  assert.deepEqual(await (await worker.fetch(req('https://console.example.invalid'),g,auth)).json(),{etat:'desactive',cause:'mode',http:null});
+});

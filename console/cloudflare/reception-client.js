@@ -42,6 +42,19 @@
           finally{b.disabled=false;}
         });
       }
+      if(d.mode==='recette'&&d.mail==='inactif'){
+        const section=el('section',null,panel);el('h3','Diagnostic Gmail',section);
+        el('p','Ce test vérifie uniquement le renouvellement OAuth. Il ne consulte ni n’envoie aucun message.',section);
+        const resultat=el('p',null,section);resultat.setAttribute('role','status');
+        const b=button('Tester l’autorisation Gmail (sans envoi)',section,async()=>{
+          b.disabled=true;resultat.textContent='Test en cours…';
+          try{const x=await api('/api/diagnostic-gmail',{});if(g!==generation)return;
+            const labels={aucune:'Renouvellement OAuth réussi. Envoi Gmail non testé.',mode:'Diagnostic réservé à la recette, envoi désactivé.',configuration:'Configuration Gmail incomplète.',invalid_grant:'Autorisation de renouvellement refusée (invalid_grant).',invalid_client:'Client OAuth refusé (invalid_client).',unauthorized_client:'Client OAuth non autorisé (unauthorized_client).',invalid_scope:'Autorisation de portée invalide (invalid_scope).',invalid_request:'Requête OAuth invalide (invalid_request).',unsupported_grant_type:'Type de renouvellement non accepté.',quota:'Limite de requêtes atteinte.',service:'Service Google indisponible.',reseau_delai:'Connexion OAuth ou délai échoué.',reponse_invalide:'Réponse OAuth inexploitable.',http:'Requête OAuth refusée.'};
+            resultat.textContent=(labels[x.cause]||'Diagnostic indisponible.')+(Number.isInteger(x.http)?' HTTP '+x.http+'.':'');
+          }catch{if(g===generation)resultat.textContent='Diagnostic indisponible.';}
+          finally{b.disabled=false;}
+        });
+      }
       el('p','Les secrets se configurent dans Cloudflare uniquement après autorisation. Aucun secret ne transite par cet écran.',panel);
       lien(panel,'Cloudflare — Workers et Pages','https://dash.cloudflare.com/?to=/:account/workers-and-pages');
       el('p','Ne modifiez pas les clés du relais familles. La bascule de l’adresse publique nécessite une PR spécifique.',panel);

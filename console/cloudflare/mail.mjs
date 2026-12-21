@@ -17,6 +17,36 @@ export function mailConfigure(env,prod=false){
     ?env.MAIL_ACTIVE==='production'&&env.RECEPTION_ADMIN_ACTIVE==='production'&&env.ADMIN_ROLLOUT==='autorise'
     :env.MAIL_ACTIVE==='recette'&&env.RECEPTION_ADMIN_ACTIVE==='recette'&&!env.ADMIN_ROLLOUT);
 }
+// Le jeton reste interne. Seules des catégories fermées sortent du diagnostic.
+async function obtenirJeton(env,fetcher){
+  let token;
+  try{
+    token=await fetcher('https://oauth2.googleapis.com/token',{method:'POST',redirect:'error',signal:AbortSignal.timeout(8000),body:new URLSearchParams({client_id:env.GMAIL_CLIENT_ID,client_secret:env.GMAIL_CLIENT_SECRET,refresh_token:env.GMAIL_REFRESH_TOKEN,grant_type:'refresh_token'})});
+  }catch{return {etat:'echec',cause:'reseau_delai',http:null};}
+  const http=token.status;
+  const echec=cause=>({etat:'echec',cause,http});
+  if(http===429)return echec('quota');
+  if(http>=500)return echec('service');
+  let data;
+  try{
+    const reader=token.body.getReader(), chunks=[];let taille=0;
+    while(true){const {done,value}=await reader.read();if(done)break;taille+=value.length;if(taille>16384){await reader.cancel();return echec('reponse_invalide');}chunks.push(value);}
+    const b=new Uint8Array(taille);let i=0;for(const c of chunks){b.set(c,i);i+=c.length;}
+    data=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(b));
+  }catch{return echec(token.ok?'reponse_invalide':'http');}
+  if(!token.ok){
+    const codes=['invalid_grant','invalid_client','unauthorized_client','invalid_scope','invalid_request','unsupported_grant_type'];
+    return echec(codes.includes(data?.error)?data.error:'http');
+  }
+  if(typeof data?.access_token!=='string'||!data.access_token)return echec('reponse_invalide');
+  return {etat:'ok',cause:'aucune',http,access_token:data.access_token};
+}
+export async function diagnosticGmail(env,fetcher=fetch){
+  if(env.RECEPTION_ADMIN_ACTIVE!=='recette'||env.ADMIN_ROLLOUT||env.MAIL_ACTIVE)return {etat:'desactive',cause:'mode',http:null};
+  if(!(env.GMAIL_CLIENT_ID&&env.GMAIL_CLIENT_SECRET&&env.GMAIL_REFRESH_TOKEN))return {etat:'non_configure',cause:'configuration',http:null};
+  const {etat,cause,http}=await obtenirJeton(env,fetcher);
+  return {etat,cause,http};
+}
 export async function envoyerTest(env,subject,body,fetcher=fetch){
   if(!mailConfigure(env))throw Error('Service mail non configuré.');
   return envoyerGmail(env,ADMIN,subject,body,fetcher);
@@ -26,10 +56,8 @@ export async function envoyerTest(env,subject,body,fetcher=fetch){
 export async function envoyerGmail(env,to,subject,body,fetcher=fetch,html=null){
   if(!(to===ADMIN&&mailConfigure(env))&&!mailConfigure(env,true))throw Error('Envoi non autorisé.');
   const raw=messageBrut(to,subject,body,html);
-  const token=await fetcher('https://oauth2.googleapis.com/token',{method:'POST',redirect:'error',signal:AbortSignal.timeout(8000),body:new URLSearchParams({client_id:env.GMAIL_CLIENT_ID,client_secret:env.GMAIL_CLIENT_SECRET,refresh_token:env.GMAIL_REFRESH_TOKEN,grant_type:'refresh_token'})});
-  if(!token.ok)throw Error('Autorisation Gmail indisponible.');
-  const {access_token}=await token.json();
-  if(typeof access_token!=='string'||!access_token)throw Error('Autorisation Gmail indisponible.');
+  const {access_token}=await obtenirJeton(env,fetcher);
+  if(!access_token)throw Error('Autorisation Gmail indisponible.');
   const r=await fetcher('https://gmail.googleapis.com/gmail/v1/users/'+encodeURIComponent(ADMIN)+'/messages/send',{method:'POST',redirect:'error',signal:AbortSignal.timeout(10000),headers:{Authorization:'Bearer '+access_token,'Content-Type':'application/json'},body:JSON.stringify({raw})});
   if(!r.ok||typeof (await r.json()).id!=='string')throw Error('Envoi non confirmé.');
 }

@@ -1,4 +1,4 @@
-import {mailConfigure} from './mail.mjs';
+import {mailConfigure,diagnosticGmail} from './mail.mjs';
 import {lireAnalytics} from './analytics.mjs';
 import {lireSaisons,saisons} from './saisons.mjs';
 import {statistiques,archiver,bilanRelais} from './statistiques.mjs';
@@ -133,7 +133,7 @@ export default { async fetch(req,env,ctx) {
   if (!(await autorise(ctx,env))) return rep({erreur:'Accès réservé à l’administration de SoccaQuiz.'},403);
   const u=new URL(req.url);
   const actif=env.RECEPTION_DB&&(env.RECEPTION_ADMIN_ACTIVE==='recette'||env.RECEPTION_ADMIN_ACTIVE==='production'&&env.ADMIN_ROLLOUT==='autorise');
-  if(req.method==='POST'&&['/api/reception','/api/bibliotheque','/api/invitation','/api/statistiques','/api/saisons'].includes(u.pathname)){
+  if(req.method==='POST'&&['/api/reception','/api/bibliotheque','/api/invitation','/api/statistiques','/api/saisons','/api/diagnostic-gmail'].includes(u.pathname)){
     if(!actif)return rep({erreur:'Réception non reliée à la console.'},503);
     if(req.headers.get('Origin')!==u.origin||req.headers.get('Content-Type')!=='application/json')return rep({erreur:'Origine ou format refusé.'},403);
     try {
@@ -141,7 +141,7 @@ export default { async fetch(req,env,ctx) {
       while(true){const {done,value}=await reader.read();if(done)break;taille+=value.length;if(taille>131072){await reader.cancel();return rep({erreur:'Requête trop longue.'},413);}chunks.push(value);}
       const b=new Uint8Array(taille);let i=0;for(const c of chunks){b.set(c,i);i+=c.length;}
       const body=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(b));
-      const d=u.pathname==='/api/saisons'?await saisons(env.RECEPTION_DB,env,body):u.pathname==='/api/statistiques'?await archiver(env.RECEPTION_DB,body):u.pathname==='/api/bibliotheque'?(body?.action==='reconcilier'?await reconcilier(env.RECEPTION_DB,env,body):await bibliotheque(env.RECEPTION_DB,env,body)):
+      const d=u.pathname==='/api/diagnostic-gmail'?await diagnosticGmail(env):u.pathname==='/api/saisons'?await saisons(env.RECEPTION_DB,env,body):u.pathname==='/api/statistiques'?await archiver(env.RECEPTION_DB,body):u.pathname==='/api/bibliotheque'?(body?.action==='reconcilier'?await reconcilier(env.RECEPTION_DB,env,body):await bibliotheque(env.RECEPTION_DB,env,body)):
         u.pathname==='/api/invitation'?await envoyerInvitation(env.RECEPTION_DB,env,body):
         body?.action==='repondre'?await repondreFamille(env.RECEPTION_DB,env,body):await moderer(env.RECEPTION_DB,body,env);
       return rep(d,d.erreur?400:200);
