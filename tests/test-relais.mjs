@@ -8,6 +8,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const ICI = dirname(fileURLToPath(import.meta.url));
 if (spawnSync(process.execPath, ['--test', join(ICI, 'verrou-relais.test.mjs')], {stdio:'inherit'}).status !== 0) process.exit(1);
 if (spawnSync(process.execPath, ['--test', join(ICI, 'suppression-famille.test.mjs')], {stdio:'inherit'}).status !== 0) process.exit(1);
+if (spawnSync(process.execPath, ['--test', join(ICI, 'usage-relais.test.mjs')], {stdio:'inherit'}).status !== 0) process.exit(1);
 const WORKER = pathToFileURL(join(ICI, '..', 'relais', 'dist', 'worker.js')).href;
 let echecs = 0;
 const ok = (c, m) => { console.log((c ? '✅ ' : '❌ ') + m); if (!c) echecs++; };
