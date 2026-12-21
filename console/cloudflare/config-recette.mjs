@@ -19,7 +19,7 @@ export function configRecette(chaine, attendu=ATTENDUE) {
     empreinte(a)!==attendu) throw Error('Identifiants de recette non conformes : aucun déploiement.');
   return {name:'soccaquiz-console-recette',account_id:a.account_id,main:'worker.mjs',compatibility_date:'2026-12-20',
     workers_dev:true,preview_urls:false,
-    vars:{ACCESS_AUD:a.access_aud,RECEPTION_ADMIN_ACTIVE:'recette',MAIL_ACTIVE:'',ADMIN_ROLLOUT:'',BIBLIO_ACTIVE:'',MAIL_PLAFOND_24H:'',SAISONS_ACTIVE:''},
+    vars:{CLOUDFLARE_ANALYTICS_ACCOUNT_ID:a.account_id,ACCESS_AUD:a.access_aud,RECEPTION_ADMIN_ACTIVE:'recette',MAIL_ACTIVE:'',ADMIN_ROLLOUT:'',BIBLIO_ACTIVE:'',MAIL_PLAFOND_24H:'',SAISONS_ACTIVE:''},
     d1_databases:[{binding:'CONSOLE_DB',database_name:'soccaquiz-console-recette',database_id:a.console_db_id},
       {binding:'RECEPTION_DB',database_name:'soccaquiz-reception-recette',database_id:a.reception_db_id}],
     observability:{enabled:true}};
