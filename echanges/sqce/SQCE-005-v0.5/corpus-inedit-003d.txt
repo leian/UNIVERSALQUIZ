@@ -1,0 +1,70 @@
+# SoccaQuiz (leian) — CC BY-NC 4.0
+# quiz commun ou . (isolé)|matière|consigne|référence|saisie|signe|motif|justification
+.|sciences|Quel sigle désigne le syndrome d’immunodéficience acquise ?|SIDA|sida|+|sonde|Sigle lexicalisé
+.|sciences|Quel sigle désigne un objet volant non identifié ?|OVNI|ovni|+|sonde|Sigle lexicalisé
+.|sciences|Quel sigle désigne un appareil qui émet une lumière très concentrée ?|LASER|laser|+|sonde|Sigle lexicalisé
+.|histoire|Quel sigle désigne l’Organisation des Nations unies ?|ONU|Onu|+|sonde|Initiale seule admise
+.|histoire|Quel sigle désigne l’organisation des Nations unies pour l’éducation et la culture ?|UNESCO|Unesco|+|sonde|Initiale seule admise
+.|géographie|Quel sigle désigne le salaire minimum en France ?|SMIC|Smic|+|sonde|Initiale seule admise
+.|sciences|Quel est le symbole de la tension électrique ?|U|u|?|sonde|Notation à discuter hors unité et chimie
+.|sciences|Quel est le symbole du chiffre romain cinq ?|V|v|?|sonde|Notation à discuter hors unité et chimie
+.|sciences|Quel est le symbole du point cardinal nord ?|N|n|?|sonde|Notation à discuter hors unité et chimie
+.|sciences|Quel est le symbole de la masse ?|m|M|-|sonde|Grandeur masse traditionnellement notée m
+.|sciences|Quel est le symbole du kilomètre carré ?|km²|Km²|-|sonde|Casse du symbole imposée
+.|sciences|Quel est le symbole du kilomètre par heure ?|km/h|KM/H|-|sonde|Casse du symbole imposée
+.|sciences|Quel est le symbole du mégaoctet ?|Mo|mo|-|sonde|Casse du symbole imposée
+.|sciences|Quel est le symbole du millilitre ?|mL|ML|-|sonde|Casse du symbole imposée
+.|sciences|Quel est le symbole du décalitre ?|daL|dal|+|sonde|Litre avec même préfixe
+.|sciences|Quel est le symbole du kilowattheure ?|kWh|kwh|-|sonde|Casse du symbole imposée
+.|sciences|Quel est le symbole du litre par minute ?|L/min|l/min|+|sonde|Les deux graphies du litre sont admises
+.|anglais|Traduis « dog » en français.|chien|chein|+|sonde|Terme français reconnaissable
+.|français|Comment dit-on « computer » en français ?|ordinateur|ordinatuer|+|sonde|Terme français reconnaissable
+.|français|Quel mot anglais « week-end » signifie-t-il en français ?|fin de semaine|fin de semiane|+|sonde|Terme français reconnaissable
+.|français|Comment dit-on « chien » en anglais ?|dog|dgo|-|sonde|Traduction anglaise mal orthographiée
+.|histoire|Quelle devise « Liberté, égalité, fraternité » traduit-on en latin ?|Libertas|Libertsa|+|sonde|Citation reconnaissable
+.|autre|Quel sigle désigne la détection par ondes radio ?|RADAR|radar|+|lexicalisé|Usage nominal admis
+.|autre|Quel sigle désigne la détection acoustique sous-marine ?|SONAR|sonar|+|lexicalisé|Usage nominal admis
+.|autre|Quel sigle désigne un disque compact en lecture seule ?|CÉDÉROM|cédérom|+|lexicalisé|Usage nominal admis
+.|autre|Quel sigle désigne le salaire minimum interprofessionnel de croissance ?|SMIC|smic|+|lexicalisé|Usage nominal admis
+.|autre|Donne le sigle de l’Organisation du traité de l’Atlantique nord.|OTAN|Otan|+|sigle|Seule initiale capitale admise
+.|autre|Donne le sigle de l’Organisation du traité de l’Atlantique nord.|OTAN|otan|-|sigle|Sigle non lexicalisé en minuscules
+.|autre|Donne le sigle de l’Organisation mondiale de la santé.|OMS|Oms|+|sigle|Seule initiale capitale admise
+.|autre|Donne le sigle de l’Organisation mondiale de la santé.|OMS|oms|-|sigle|Sigle non lexicalisé en minuscules
+.|autre|Donne le sigle de la Société nationale des chemins de fer français.|SNCF|Sncf|+|sigle|Seule initiale capitale admise
+.|autre|Donne le sigle de la Société nationale des chemins de fer français.|SNCF|sncf|-|sigle|Sigle non lexicalisé en minuscules
+.|autre|Donne le sigle de l’Union européenne.|UE|Ue|+|sigle|Seule initiale capitale admise
+.|autre|Donne le sigle de l’Union européenne.|UE|ue|-|sigle|Sigle non lexicalisé en minuscules
+.|autre|Donne le sigle de le Centre national de la recherche scientifique.|CNRS|Cnrs|+|sigle|Seule initiale capitale admise
+.|autre|Donne le sigle de le Centre national de la recherche scientifique.|CNRS|cnrs|-|sigle|Sigle non lexicalisé en minuscules
+.|autre|Donne le sigle de l’Organisation des Nations unies.|ONU|Onu|+|sigle|Seule initiale capitale admise
+.|autre|Donne le sigle de l’Organisation des Nations unies.|ONU|onu|-|sigle|Sigle non lexicalisé en minuscules
+.|sciences|Quel est le symbole de la vitesse ?|v|V|?|grandeur|Grandeur sans unité nommée
+.|sciences|Quel est le symbole de la puissance ?|P|p|?|grandeur|Grandeur sans unité nommée
+.|sciences|Quel est le symbole de la température ?|T|t|?|grandeur|Grandeur sans unité nommée
+.|sciences|Quel est le symbole de la résistance électrique ?|R|r|?|grandeur|Grandeur sans unité nommée
+.|sciences|Quel est le symbole de la fréquence ?|f|F|?|grandeur|Grandeur sans unité nommée
+.|sciences|Quel est le symbole de la force ?|F|f|?|grandeur|Grandeur sans unité nommée
+.|sciences|Quel est le symbole de la surface ?|S|s|?|grandeur|Grandeur sans unité nommée
+.|sciences|Quel est le symbole de la pression ?|p|P|?|grandeur|Grandeur sans unité nommée
+.|sciences|Quel est le symbole de la distance ?|d|D|?|grandeur|Grandeur sans unité nommée
+.|sciences|Quel est le symbole de la durée ?|t|T|?|grandeur|Grandeur sans unité nommée
+.|autre|Quel est le symbole du point cardinal sud ?|S|s|?|notation|Notation hors chimie et mesure
+.|autre|Quel est le symbole du point cardinal ouest ?|O|o|?|notation|Notation hors chimie et mesure
+.|autre|Quel est le symbole du point cardinal est ?|E|e|?|notation|Notation hors chimie et mesure
+.|autre|Quel est le symbole du chiffre romain cinquante ?|L|l|?|notation|Notation hors chimie et mesure
+.|autre|Quel est le symbole du chiffre romain cent ?|C|c|?|notation|Notation hors chimie et mesure
+.|autre|Quel est le symbole du chiffre romain mille ?|M|m|?|notation|Notation hors chimie et mesure
+.|sciences|Quel est le symbole du volt ?|V|v|-|unité|Unité nommée et casse normalisée
+.|sciences|Quel est le symbole du newton ?|N|n|-|unité|Unité nommée et casse normalisée
+.|sciences|Quel est le symbole du watt ?|W|w|-|unité|Unité nommée et casse normalisée
+.|sciences|Quel est le symbole du joule ?|J|j|-|unité|Unité nommée et casse normalisée
+.|sciences|Quel est le symbole du millivolt ?|mV|MV|-|unité|Unité nommée et casse normalisée
+.|sciences|Quel est le symbole du kilopascal ?|kPa|KPA|-|unité|Unité nommée et casse normalisée
+.|sciences|Quel est le symbole du millimètre carré ?|mm²|Mm²|-|unité|Unité nommée et casse normalisée
+.|sciences|Quel est le symbole du gigaoctet ?|Go|go|-|unité|Unité nommée et casse normalisée
+.|sciences|Quel est le symbole du kilomètre ?|km|KM|-|unité|Unité nommée et casse normalisée
+.|sciences|Quel est le symbole du mètre par seconde ?|m/s|M/S|-|unité|Unité nommée et casse normalisée
+.|sciences|Quel est le symbole du vanadium ?|V|v|-|élément|Élément nommé et initiale majuscule requise
+.|sciences|Quel est le symbole du soufre ?|S|s|-|élément|Élément nommé et initiale majuscule requise
+.|sciences|Quel est le symbole du carbone ?|C|c|-|élément|Élément nommé et initiale majuscule requise
+.|sciences|Quel est le symbole du sodium ?|Na|na|-|élément|Élément nommé et initiale majuscule requise
