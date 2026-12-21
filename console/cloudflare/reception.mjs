@@ -77,14 +77,17 @@ export async function recevoir(db,d,now=Date.now,profil='standard') {
     db.prepare(DECISION).bind(...args),
     db.prepare(`INSERT INTO reception(id,type,date,statut,empreinte,donnees) SELECT ?8,?2,?9,?10,?1,?11 WHERE (${DECISION})='ok'`).bind(...args,id,t,l.statut,JSON.stringify(l.donnees)),
     db.prepare('INSERT INTO reception_limites(id,groupe,date,mail_hash) SELECT id,?,date,? FROM reception WHERE id=?').bind(groupe,l.mail,id),
-    db.prepare('DELETE FROM reception_limites WHERE id IN (SELECT id FROM reception_limites WHERE date<=? ORDER BY date LIMIT 1000)').bind(t-SIX)
+    db.prepare('DELETE FROM reception_limites WHERE id IN (SELECT id FROM reception_limites WHERE date<=? ORDER BY date LIMIT 1000)').bind(t-SIX),
+    db.prepare('SELECT EXISTS(SELECT 1 FROM reception WHERE id=?) AS recu, EXISTS(SELECT 1 FROM reception_limites WHERE id=?) AS limite').bind(id,id)
   ]);
   const decision=resultats[0]?.results?.[0]?.decision;
   if(decision==='doublon') return l.type==='illus'?{ok:true,doublon:true}:{ok:true,deja:true};
   if(decision==='quota') return erreur('Trop d’envois en ce moment. Réessayez plus tard.');
   if(decision==='mail') return erreur('Vous avez déjà envoyé plusieurs demandes : SoccaQuiz vous répond dès que possible.');
   if(decision==='plein') return erreur('Trop de demandes en attente. Réessayez plus tard.');
-  if(decision!=='ok'||resultats[1]?.meta?.changes!==1||resultats[2]?.meta?.changes!==1) throw Error('Écriture non confirmée.');
+  // D1 peut inclure les effets des triggers dans meta.changes : vérifier les deux lignes, dans le même batch.
+  const preuve=resultats[4]?.results?.[0];
+  if(decision!=='ok'||preuve?.recu!==1||preuve?.limite!==1) throw Error('Écriture non confirmée.');
   return l.type==='proposition'?{ok:true,id}:{ok:true};
 }
 export async function correction(db,code) {
@@ -102,7 +105,7 @@ async function lireCorps(req) {
   try {while(true){const {done,value}=await r.read(); if(done)break; taille+=value.byteLength; if(taille>LIMITE_CORPS){await r.cancel();return null;} chunks.push(value);}}
   finally {r.releaseLock();}
   const b=new Uint8Array(taille); let pos=0; for(const c of chunks){b.set(c,pos);pos+=c.byteLength;}
-  try{return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(b));}catch{return null;}
+  try{return JSON.parse(new TextDecoder('utf-8',{fatal:true,ignoreBOM:false}).decode(b));}catch{return null;}
 }
 export async function purgerLimites(db,now=Date.now){
   const r=await db.prepare('DELETE FROM reception_limites WHERE id IN (SELECT id FROM reception_limites WHERE date<=? ORDER BY date LIMIT 1000)').bind(now()-SIX).run();

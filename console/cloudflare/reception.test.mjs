@@ -11,12 +11,15 @@ const prop={type:'proposition',texte:quiz,classe:'6e',version:'v1'};
 const err={type:'erreur',code:'abcdefghijklmnopqrstuvwx',texte:quiz,titre:'La fleur',classe:'6e',motif:'question'};
 const aide={type:'aide',email:'parent@example.invalid',message:'Je souhaite obtenir une aide.'};
 const illus={type:'illus',titre:'Fleur',classe:'6e',matiere:'sciences',notions:['pistil','pétale'],part:20,cible:35,version:'v1'};
-function makeDB(){const sql=new DatabaseSync(':memory:');sql.exec(schema);
+function makeDB({avecTriggers=false}={}){const sql=new DatabaseSync(':memory:');sql.exec(schema);
   function prepare(q){let p=[];return {q,bind(...a){p=a;return this;},async first(){return sql.prepare(q).get(...p);},async run(){return {meta:sql.prepare(q).run(...p)};},async all(){return {results:sql.prepare(q).all(...p)};},local(){const st=sql.prepare(q); // Node sqlite expects numbered placeholders as named bindings.
     const a=Object.fromEntries(p.map((v,i)=>[String(i+1),v]));
     const args=/\?\d/.test(q)?[a]:p;
     if(st.columns().length)return {results:st.all(...args),meta:{changes:0}};
-    return {results:[],meta:st.run(...args)};
+    const avant=sql.prepare('SELECT total_changes() n').get().n;
+    const meta=st.run(...args);
+    if(avecTriggers)meta.changes=sql.prepare('SELECT total_changes() n').get().n-avant;
+    return {results:[],meta};
   }};}
   return {sql,prepare,async batch(stmts){sql.exec('BEGIN IMMEDIATE');try{const r=stmts.map(s=>s.local());sql.exec('COMMIT');return r;}catch(e){sql.exec('ROLLBACK');throw e;}}};}
 const rows=db=>db.sql.prepare('SELECT * FROM reception ORDER BY rowid').all();
@@ -34,6 +37,16 @@ test('Cinq contrats réels : formats, bornes, normalisation et aucune donnée é
   assert.ok(!JSON.stringify(rows(db)).includes(err.code));assert.ok(!JSON.stringify(rows(db)).includes('127.0.0.1'));assert.ok(!JSON.stringify(rows(db)).includes('ignored@example.invalid'));
   assert.deepEqual(JSON.parse(rows(db)[3].donnees).evts,[{e:'installation',v:'relais'},{e:'suppression',v:'relais'}]);
   assert.deepEqual(await recevoir(db,{...aide,piege:'robot',message:'X'},now),{ok:true});assert.equal(rows(db).length,5);
+});
+test('Accusé de réception D1 : effets des triggers inclus dans changes, preuve des lignes dans le batch',async()=>{
+  const db=makeDB({avecTriggers:true});
+  const p=await recevoir(db,prop,now);assert.ok(p.id);
+  assert.deepEqual(await recevoir(db,{type:'stat',evts:[{e:'installation',v:'relais'}]},now),{ok:true});
+  assert.equal(rows(db).length,2);
+  assert.equal(db.sql.prepare('SELECT count(*) n FROM reception_limites').get().n,2);
+  const batch=db.batch.bind(db);
+  db.batch=async stmts=>{const r=await batch(stmts);r[4].results=[{recu:1,limite:0}];return r;};
+  await assert.rejects(recevoir(db,{...prop,texte:quiz+'\n# nouveau'},now),/Écriture non confirmée/);
 });
 test('Rejets et longueurs : chaque type, stat plafonnée, illus bornée',async()=>{
   for(const d of [null,[],{type:'x'},{...prop,texte:'court'},{...prop,texte:'x'.repeat(30001)},{...err,code:'court'},{...aide,email:'invalid'},{...aide,message:'x'.repeat(3001)},{type:'stat',evts:[{e:'maj'}]},{...illus,notions:[]}])assert.ok((await normaliser(d)).erreur);
