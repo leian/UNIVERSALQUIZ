@@ -272,17 +272,25 @@ async function enregistrerMagasin_(env, fam, ctx, fichiers, bail) {
   let indexSale = ctx.sale.has('index');
   // tableau mis à la corbeille (ou dans un dossier mis à la corbeille, ex. un enfant supprimé) : son fichier aussi
   const jete = t => t.trashed || (t.parents || []).some(p => M.dossiers[p] && M.dossiers[p].trashed);
-  await verifierVerrou_(env, fam, bail);
-  await attendreEcritures_(Object.keys(M.tableurs).filter(id => fichiers[id] && jete(M.tableurs[id]) && !M.tableurs[id].fichierJete).map(async id => {
-    await jsonOk_(await drive_(jeton, 'https://www.googleapis.com/drive/v3/files/' + fichiers[id] + '?fields=id', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ trashed: true }) }), 'corbeille du Drive');
-    M.tableurs[id].fichierJete = true; indexSale = true;
-  }));
-  await verifierVerrou_(env, fam, bail);
-  await attendreEcritures_(ids.filter(id => !M.tableurs[id].fichierJete).map(async id => {
-    const t = M.tableurs[id], contenu = JSON.stringify({ feuilles: t.feuilles });
-    if (fichiers[id]) await ecrireFichier_(jeton, fichiers[id], contenu);
-    else { fichiers[id] = await creerFichier_(jeton, nomFichierTableur_(M, t), fam.dossier, contenu); indexSale = true; }
-  }));
+  // Une phase vide ne touche pas Drive : inutile de relire le verrou dans ce cas.
+  // Chaque phase réelle conserve sa vérification juste avant ses écritures.
+  const aJeter = Object.keys(M.tableurs).filter(id => fichiers[id] && jete(M.tableurs[id]) && !M.tableurs[id].fichierJete);
+  if (aJeter.length) {
+    await verifierVerrou_(env, fam, bail);
+    await attendreEcritures_(aJeter.map(async id => {
+      await jsonOk_(await drive_(jeton, 'https://www.googleapis.com/drive/v3/files/' + fichiers[id] + '?fields=id', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ trashed: true }) }), 'corbeille du Drive');
+      M.tableurs[id].fichierJete = true; indexSale = true;
+    }));
+  }
+  const aEcrire = ids.filter(id => !M.tableurs[id].fichierJete);
+  if (aEcrire.length) {
+    await verifierVerrou_(env, fam, bail);
+    await attendreEcritures_(aEcrire.map(async id => {
+      const t = M.tableurs[id], contenu = JSON.stringify({ feuilles: t.feuilles });
+      if (fichiers[id]) await ecrireFichier_(jeton, fichiers[id], contenu);
+      else { fichiers[id] = await creerFichier_(jeton, nomFichierTableur_(M, t), fam.dossier, contenu); indexSale = true; }
+    }));
+  }
   if (indexSale) {
     await verifierVerrou_(env, fam, bail);
     const tableurs = {};
