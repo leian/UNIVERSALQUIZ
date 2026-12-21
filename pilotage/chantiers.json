@@ -149,10 +149,10 @@
       "titre": "Illustrations de français",
       "etat": "recette",
       "responsable": "Claude / Codex",
-      "dependances": "Publié : 48 visuels et 38 zones intégrés par #164 le 17/12 (2bcb9c6, catalogue v28, 486 entrées). #169 = dépôt source.",
+      "dependances": "Publié : 48 visuels et 38 zones intégrés par #164 (catalogue v28). #169, dépôt source, fermée sans fusion par décision de Yan le 21/12, branche gardée.",
       "validation": "Images qui ne donnent pas la réponse et restent dans le sujet ; schéma labyrinthe-thesee corrigé ; zones essayées sur mobile.",
-      "action": "Corriger le choix des images (poserImages) et tests/test-groupes-schemas.py, en échec depuis #164. Clore #169 sans fusion sur accord de Yan.",
-      "pr": 169,
+      "action": "Décision de Yan sur la fusion de #191 (choix des images et tests/test-groupes-schemas.py), puis corriger labyrinthe-thesee.",
+      "pr": 191,
       "missions": [
         {
           "agent": "Claude",
@@ -352,7 +352,8 @@
       ],
       "priorite": "P1",
       "etat": "recette",
-      "reference": "echanges/communication/ACCUEIL-001.md"
+      "reference": "echanges/communication/ACCUEIL-001.md",
+      "pr": 184
     },
     {
       "id": "PLAQUETTE-001",
