@@ -17,6 +17,36 @@ export async function autorise(ctx, env) {
   if (!env.ACCESS_AUD || !ctx?.access || ctx.access.aud !== env.ACCESS_AUD) return false;
   try { return (await ctx.access.getIdentity())?.email?.toLowerCase() === ADMIN; } catch { return false; }
 }
+// Diagnostic borné, sans corps, sans secret ni en-tête arbitraire dans la réponse.
+export async function diagnosticGithub(env, fetcher=fetch) {
+  const headers={'Accept':'application/vnd.github+json','User-Agent':'SoccaQuiz-console','X-GitHub-Api-Version':'2022-11-28'};
+  if(env.GITHUB_LECTURE)headers.Authorization='Bearer '+env.GITHUB_LECTURE;
+  const tests=[];
+  for(const [nom,chemin,valider] of [
+    ['Manifeste','/contents/pilotage/chantiers.json?ref=main',f=>{
+      if(f?.encoding!=='base64'||typeof f.content!=='string'||f.content.length>150000)throw Error();
+      pilotageManifeste_(new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(f.content.replace(/\s/g,'')),c=>c.charCodeAt(0))));
+    }],
+    ['Référence main','/git/ref/heads/main',f=>{if(!/^[a-f0-9]{40}$/.test(f?.object?.sha||''))throw Error();}],
+    ['Pull requests','/pulls?state=open&per_page=1',f=>{if(!Array.isArray(f))throw Error();}]
+  ]){
+    const d={nom,http:null,etat:'réseau ou délai',limite:null,restant:null,reinitialisation:null,attente:null};
+    tests.push(d);
+    try{
+      const r=await fetcher(API+chemin,{method:'GET',headers,redirect:'error',signal:AbortSignal.timeout(6000)});
+      d.http=r.status;
+      const nombre=k=>{const v=r.headers.get(k);return v!==null&&/^\d{1,12}$/.test(v)?Number(v):null;};
+      d.limite=nombre('x-ratelimit-limit');d.restant=nombre('x-ratelimit-remaining');d.reinitialisation=nombre('x-ratelimit-reset');d.attente=nombre('retry-after');
+      if(!r.ok){
+        d.etat=r.status===429||r.status===403&&(d.restant===0||d.attente!==null)?'quota ou limitation':r.status===401?'authentification refusée':r.status===403?'accès refusé':r.status===404?'ressource introuvable':r.status>=500?'service indisponible':'réponse inattendue';
+        break; // aucune répétition ni appels supplémentaires après un refus
+      }
+      try{valider(await r.json());d.etat='OK';}catch{d.etat='contenu invalide';break;}
+      if(d.restant===0)break;
+    }catch{break;}
+  }
+  return {mode:env.GITHUB_LECTURE?'authentifié':'public',tests};
+}
 export async function collecter(env, fetcher = fetch, now = Date.now) {
   let appels = 0;
   async function get(chemin) {
@@ -114,6 +144,10 @@ export default { async fetch(req,env,ctx) {
   }
   if(u.pathname==='/api/bilan-relais'){
     try{return rep(await bilanRelais(env));}catch{return rep({erreur:'Bilan du relais indisponible.'},503);}
+  }
+  if(u.pathname==='/api/diagnostic-github'){
+    if(env.RECEPTION_ADMIN_ACTIVE!=='recette')return rep({erreur:'Page introuvable.'},404);
+    return rep(await diagnosticGithub(env));
   }
   if(u.pathname==='/api/reglages'){
     return rep({access:true,reception:!!actif,mode:env.RECEPTION_ADMIN_ACTIVE==='production'&&env.ADMIN_ROLLOUT==='autorise'?'production':env.RECEPTION_ADMIN_ACTIVE==='recette'?'recette':'inactif',githubLecture:!!env.GITHUB_LECTURE,bibliotheque:env.BIBLIO_ACTIVE==='pr'&&!!env.GITHUB_BIBLIO_PR,mail:env.MAIL_ACTIVE==='recette'?'essai':env.MAIL_ACTIVE==='production'&&env.ADMIN_ROLLOUT==='autorise'&&env.RECEPTION_ADMIN_ACTIVE==='production'?'production':'inactif',gmailConfigure:!!(env.GMAIL_CLIENT_ID&&env.GMAIL_CLIENT_SECRET&&env.GMAIL_REFRESH_TOKEN),mailPlafond:/^\d{1,3}$/.test(env.MAIL_PLAFOND_24H||'')?Number(env.MAIL_PLAFOND_24H):null,bilanRelais:!!env.RELAIS_BILAN_TOKEN,saisons:env.SAISONS_ACTIVE==='pr'&&!!env.GITHUB_SAISONS_PR});
