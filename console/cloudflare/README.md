@@ -293,3 +293,43 @@ Run #254 (ee748e7) réussi. Yan ne constate aucun message reçu, envoyé ni en s
 **Conséquences.** L'appel `messages/send` gardait `redirect:'error'` : un nouvel essai aurait encore échoué et consommé la réservation du jour. Le premier essai (804de79) échouait déjà à l'étape OAuth, donc aucun message n'a pu partir ; son entrée « incertain » est conservée. Même défaut dans `analytics.mjs` (cause probable de « Échec réseau ou redirection », à confirmer en recette) et `statistiques.mjs` (bilan du relais).
 **Correctif.** `redirect:'manual'` et refus explicite des 3xx dans les trois modules ; pas d'indicateur de compatibilité ajouté. L'envoi rend l'identifiant Gmail (affiché à l'administrateur, non journalisé en D1) et, en cas d'échec, l'étape, une cause fermée et le statut HTTP. Un échec reste « incertain » et n'est jamais relancé. Sujet découpé selon la RFC 2047 (75 caractères par mot encodé).
 **Preuves locales.** `transport.test.mjs` simule le refus du runtime et interdit `redirect:'error'` dans les modules serveur. Chaîne complète rejouée dans workerd avec D1 locale et un faux Google : invitation et réponse d'aide envoyées, doublons refusés, journal 2/5, messages MIME relus sans défaut. **Aucun envoi réel.** Restent : déploiement de recette approuvé par Yan, puis essai réel sur son accord.
+
+### 21/12 — sauvegarde et retour arrière (procédure à valider par Yan, aucune donnée réelle touchée)
+
+**Ce qui est vérifié.** Sur D1 locale (Wrangler 4.176.0) : schéma complet, données fictives, `d1 export`, restauration dans une base vide, nouvel export, puis `verifier-sauvegarde.mjs` : contenu identique. Les déclencheurs arrivent en fin d'export : la restauration ne compte pas deux fois les statistiques. À rejouer sur les D1 distantes de recette avant toute bascule.
+
+```sh
+# Fichiers privés, hors dépôt. L'export contient des adresses et des messages : jamais sur GitHub.
+npx wrangler d1 export soccaquiz-reception-recette --remote --output /prive/reception-AAAA-MM-JJ.sql
+node console/cloudflare/verifier-sauvegarde.mjs /prive/reception-AAAA-MM-JJ.sql            # lisible, cohérent, complet
+node console/cloudflare/verifier-sauvegarde.mjs /prive/avant.sql /prive/restauration.sql   # comparaison
+```
+
+L'outil n'affiche que des nombres de lignes et des empreintes. L'export occupe la base pendant sa durée : le faire réception fermée. Time Travel (7 jours en gratuit, 30 en payant) complète cet export, il ne le remplace pas : il restaure la base en place et efface les écritures postérieures.
+
+**Bascule (chaque étape attend l'accord de Yan).**
+1. Exporter les feuilles Apps Script (`export-prive.gs.example`), faire l'import à blanc, comparer les comptages.
+2. Fermer brièvement l'ancienne réception, refaire l'export final, importer dans une D1 vide, vérifier avec l'outil et garder l'export.
+3. Changer l'adresse `propositions` de `docs/soccaquiz.json` par une PR dédiée, en ajoutant `sondeGoogle` = ancienne adresse Apps Script (la détection de site supprimé en dépend).
+4. Garder les deux déploiements Apps Script et leur classeur intacts, en lecture, jusqu'à la validation finale.
+
+**Retour arrière.**
+1. Remettre l'ancienne adresse `propositions` (annulation de la PR). Les clients déjà ouverts peuvent garder un temps la nouvelle : laisser la réception Cloudflare ouverte pendant le rattrapage.
+2. Exporter D1 et vérifier l'export avant toute autre action. Ne rien effacer.
+3. Traiter dans la console Cloudflare les demandes reçues entre la bascule et le retour, jusqu'à épuisement.
+4. **Limite à connaître :** les codes de correction sont conservés hachés dans D1, alors que le classeur Apps Script attend le code en clair. Une erreur signalée pendant la période Cloudflare ne peut donc pas être réimportée dans le classeur, et la famille ne verrait pas la correction après le retour. Il faut soit y répondre avant le retour, soit conserver l'adresse Cloudflare en seconde source de lecture (à développer si Yan le souhaite).
+5. Statistiques : ajouter à la main les totaux du cycle Cloudflare, sans rejouer les événements (ils n'ont pas d'identifiant, un rejeu les compterait deux fois).
+
+**Critères d'arrêt pendant la bascule :** écart de comptage, erreurs 503 répétées, proposition ou aide absente de la console, ou 85 % d'un quota journalier atteint.
+
+### 21/12 — capacité et coût : ne pas confondre inscrits, actifs et simultanés
+
+Projection de `quota-model.mjs` (réglages par défaut), **pas une mesure**. Tarifs officiels consultés le 21/12/2026 : [Workers](https://developers.cloudflare.com/workers/platform/pricing/).
+
+| 50 000 inscrits dont… | Requêtes Workers/j | Écritures D1 logiques/j | Pic moyen (10 % en 10 min) | Unités Drive/min au pic | Cloudflare gratuit |
+|---|---:|---:|---:|---:|---|
+| 2 500 actifs/j | 16 400 (16 %) | 15 625 (16 %) | 3 req/s | 23 625 (2 %) | suffisant |
+| 10 000 actifs/j | 65 300 (65 %) | 62 500 (63 %) | 11 req/s | 94 500 (9 %) | proche du premier seuil, écritures d'index non comptées |
+| 50 000 actifs/j | 326 100 (326 %) | 312 500 (313 %) | 54 req/s | 472 500 (47 %) | insuffisant |
+
+Forfait payant, scénario 50 000 actifs/j sur 30 jours : 9,8 M de requêtes (10 M incluses) et 9,4 M d'écritures logiques (50 M incluses), soit 5 USD/mois, plus environ 1,4 USD de CPU si une requête consomme 10 ms en moyenne (hypothèse non mesurée). Hors taxes, stockage et index. Aucune souscription sans accord de Yan. Une fois le correctif Analytics déployé, les mesures réelles remplaceront ces hypothèses ; la charge distante reste à faire, bornée, sur la recette.

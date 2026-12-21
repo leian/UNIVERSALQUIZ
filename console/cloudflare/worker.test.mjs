@@ -141,7 +141,7 @@ const donneesAnalytics=(workers=30000,reads=12345,writes=0)=>({data:{viewer:{acc
 test('Analytics : deux POST GraphQL fixes et indépendants, journée UTC, totaux compte, aucune fuite',async()=>{
  const appels=[];
  const d=await lireAnalytics(analyticsEnv,async(url,opt)=>{
-   assert.equal(url,'https://api.cloudflare.com/client/v4/graphql');assert.equal(opt.method,'POST');assert.equal(opt.redirect,'error');assert.ok(opt.signal);
+   assert.equal(url,'https://api.cloudflare.com/client/v4/graphql');assert.equal(opt.method,'POST');assert.equal(opt.redirect,'manual');assert.ok(opt.signal);
    assert.equal(opt.headers.Authorization,'Bearer FAUX_JETON_ANALYTICS');
    const {query,variables}=JSON.parse(opt.body);assert.doesNotMatch(query,/scriptName:|databaseId:|mutation/);
    if(query.includes('workersInvocationsAdaptive')){
