@@ -316,3 +316,51 @@ test('Rapprochement privé publication : aucune marque publiée avant fusion et 
   assert.ok((await reconcilier(db,env,rec,fetcher,now)).erreur);
   assert.ok(!branch.includes(p.id));
 });
+
+test('Archives historiques : import, rapprochement, pagination et séparation des cycles',async()=>{
+  const db=makeDB(),date=new Date(T).toISOString();
+  const feuilles=[{nom:'Propositions',lignes:[['id','date','statut','titre','classe','matiere','nb','texte','version','publie']]}];
+  for(let i=0;i<27;i++)feuilles.push({nom:'Statistiques (archive du '+String(i+1).padStart(2,'0')+')',lignes:[['date','evenement','version','n'],[date,'installation','v1',i+1],[date,'suppression','v1',2]]});
+  const {lignes,compte}=convertir({version:1,feuilles});assert.equal(lignes.length,54);assert.equal(Object.keys(compte).length,28);
+  db.sql.exec(produireSQL(lignes));
+  await recevoir(db,{type:'stat',evts:[{e:'installation'},{e:'suppression'}]},now);
+  await archiver(db,{cycle:1,confirmer:true},now);
+  const a=await statistiques(db,now),b=await statistiques(db,now,a.archiveSuite);
+  assert.deepEqual(a.totaux,{installation:0,suppression:0});
+  assert.equal(a.archives[0].installation,1);assert.equal(a.archives[0].suppression,1);
+  assert.equal(a.archivesImportees.length,25);assert.equal(b.archivesImportees.length,2);assert.equal(b.archiveSuite,null);
+  const toutes=[...a.archivesImportees,...b.archivesImportees];
+  assert.equal(new Set(toutes.map(x=>x.nom)).size,27);
+  assert.equal(toutes.reduce((n,x)=>n+x.installation,0),378);
+  assert.equal(toutes.reduce((n,x)=>n+x.suppression,0),54);
+  assert.equal(rows(db).length,55);
+});
+test('Compteur indexé : reprise du schéma sans double comptage ni remise à zéro',async()=>{
+  const db=makeDB();db.sql.exec('DROP TRIGGER reception_fenetres_compter; DROP TABLE reception_fenetres;');
+  db.sql.prepare("INSERT INTO reception_limites(id,groupe,date) VALUES(?,'stats',?)").run('ancienne',T);
+  db.sql.exec(schema); db.sql.exec(schema);
+  const q=()=>db.sql.prepare("SELECT n FROM reception_fenetres WHERE groupe='stats'").get().n;
+  assert.equal(q(),1);
+  await recevoir(db,{type:'stat',evts:[{e:'installation'}]},now);
+  assert.equal(q(),2);db.sql.exec(schema);assert.equal(q(),2);
+  assert.equal(await purgerLimites(db,()=>T+21600000),2);assert.equal(q(),2);
+});
+test('Profil charge : 50 000 réceptions fictives, plafonds et isolation des groupes',async()=>{
+  const db=makeDB(),stat={type:'stat',evts:[{e:'installation'}]};
+  const debut=Math.floor(T/600000)*600000;
+  // Pic de 6 000 dans la première fenêtre ; total de 50 000 sur 10 fenêtres.
+  let n=0;
+  for(let w=0;w<10;w++){
+    const t=()=>debut+w*600000,taille=w===0?6000:w===9?4000:5000;
+    for(let i=0;i<taille;i++){assert.ok((await recevoir(db,stat,t,'charge-50000')).ok);n++;}
+    if(w===0){
+      assert.ok((await recevoir(db,stat,t,'charge-50000')).erreur);
+      assert.ok((await recevoir(db,illus,t,'charge-50000')).ok);
+      assert.ok((await recevoir(db,aide,t,'charge-50000')).ok);
+    }
+  }
+  assert.equal(n,50000);
+  assert.equal((await statistiques(db,now)).totaux.installation,50000);
+  assert.equal(db.sql.prepare("SELECT count(*) n FROM reception WHERE type='stat'").get().n,50000);
+  assert.equal((await call(stat,{RECEPTION_ACTIVE:'recette',RECEPTION_PROFIL:'invalide',RECEPTION_DB:db,ORIGINES_RECETTE:'https://app.example.invalid'})).status,503);
+});

@@ -46,9 +46,9 @@
       el('p','Ne modifiez pas les clés du relais familles. La bascule de l’adresse publique nécessite une PR spécifique.',panel);
     }catch(e){if(g===generation)panel.replaceChildren(el('p',e.message));}
   }
-  async function statistiques(g){
+  async function statistiques(g,archiveApres=""){
     panel.replaceChildren(el('p','Chargement…'));
-    try{const d=await api('/api/statistiques');if(g!==generation)return;panel.replaceChildren();el('h2','Statistiques',panel);
+    try{const d=await api('/api/statistiques'+(archiveApres?'?archiveApres='+encodeURIComponent(archiveApres):''));if(g!==generation)return;panel.replaceChildren();el('h2','Statistiques',panel);
       const bilan=el('section',null,panel);el('h3','Familles inscrites et Google Drive',bilan);el('p','Lecture du relais…',bilan);
       api('/api/bilan-relais').then(x=>{if(g!==generation)return;bilan.replaceChildren(el('h3','Familles inscrites et Google Drive'));
         if(x.sansJeton){el('p','Bilan non relié. Voir Réglages.',bilan);return;}
@@ -58,7 +58,12 @@
       el('h3','Compteurs anonymes — cycle '+d.cycle,panel);tableau(panel,['Inscriptions','Suppressions'],[[d.totaux.installation,d.totaux.suppression]]);
       tableau(panel,['Semaine du','Inscriptions','Suppressions'],d.semaines.map(w=>[w.semaine,w.installation,w.suppression]));
       button('Archiver et remettre les compteurs à zéro',panel,async()=>{if(!confirm('Archiver le cycle actuel sans effacer les événements ?'))return;try{await api('/api/statistiques',{cycle:d.cycle,confirmer:true});if(g===generation)statistiques(g);}catch(e){el('p',e.message,panel);}});
-      if(d.archives.length){el('h3','Cycles archivés',panel);tableau(panel,['Cycle','Date de clôture'],d.archives.map(a=>[a.id,new Date(a.ferme).toLocaleString('fr-FR')]));}
+      if(d.archives.length){el('h3','Cycles archivés',panel);tableau(panel,['Cycle','Date de clôture','Inscriptions','Suppressions'],d.archives.map(a=>[a.id,new Date(a.ferme).toLocaleString('fr-FR'),a.installation,a.suppression]));}
+      if(d.archivesImportees?.length||archiveApres){el('h3','Archives Apps Script',panel);
+        tableau(panel,['Archive','Inscriptions','Suppressions'],(d.archivesImportees||[]).map(a=>[a.nom,a.installation,a.suppression]));
+        if(archiveApres)button('Premières archives',panel,()=>statistiques(g));
+        if(d.archiveSuite)button('Archives suivantes',panel,()=>statistiques(g,d.archiveSuite));
+      }
       el('h3','Notions sans schéma — 90 jours',panel);el('p',d.illus.envois+' envois examinés'+(d.illus.partiel?' (extrait limité aux 5 000 plus récents, bilan partiel)':'')+' ; '+d.illus.partMoyenne+' % illustrés en moyenne.',panel);
       tableau(panel,['Notion','Fois','Classes','Matières'],d.illus.notions.map(n=>[n.notion,n.n,n.classes.join(', '),n.matieres.join(', ')]));
       button('Voir les événements bruts',panel,()=>charger('stat',null,g));

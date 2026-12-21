@@ -1,12 +1,20 @@
 // Required Notice: Copyright 2026 leian (https://github.com/leian/UNIVERSALQUIZ)
 // Licence PolyForm Noncommercial 1.0.0
 const JOUR=86400000;
-export async function statistiques(db,now=Date.now){
+export async function statistiques(db,now=Date.now,archiveApres=""){
   const cycle=await db.prepare('SELECT id,ouvert FROM stats_cycle WHERE ferme IS NULL').first();
   if(!cycle)throw Error('Cycle absent.');
   const q=await db.prepare('SELECT coalesce(sum(installation),0) installation,coalesce(sum(suppression),0) suppression,min(debut) debut FROM stats_semaine WHERE cycle=?').bind(cycle.id).first();
   const sem=await db.prepare('SELECT semaine,installation,suppression FROM stats_semaine WHERE cycle=? ORDER BY semaine DESC LIMIT 12').bind(cycle.id).all();
-  const archives=await db.prepare('SELECT id,ouvert,ferme FROM stats_cycle WHERE ferme IS NOT NULL ORDER BY id DESC LIMIT 25').all();
+  const archives=await db.prepare('SELECT c.id,c.ouvert,c.ferme,coalesce(sum(s.installation),0) installation,coalesce(sum(s.suppression),0) suppression FROM stats_cycle c LEFT JOIN stats_semaine s ON s.cycle=c.id WHERE c.ferme IS NOT NULL GROUP BY c.id ORDER BY c.id DESC LIMIT 25').all();
+  // Les feuilles Apps Script archivées ne sont jamais affectées au cycle actif.
+  const historiques=await db.prepare(`SELECT json_extract(r.donnees,'$.archive') nom,
+    SUM(CASE WHEN json_extract(e.value,'$.e')='installation' THEN COALESCE(json_extract(e.value,'$.n'),1) ELSE 0 END) installation,
+    SUM(CASE WHEN json_extract(e.value,'$.e')='suppression' THEN COALESCE(json_extract(e.value,'$.n'),1) ELSE 0 END) suppression
+    FROM reception r,json_each(r.donnees,'$.evts') e
+    WHERE r.type='stat' AND json_extract(r.donnees,'$.archive')>?
+    GROUP BY nom ORDER BY nom LIMIT 26`).bind(archiveApres).all();
+  const archivesImportees=historiques.results.slice(0,25), archiveSuite=historiques.results.length>25?archivesImportees.at(-1).nom:null;
   // Fenêtre et volume bornés ; un dépassement est explicite et ne signifie pas un total exhaustif.
   const ill=await db.prepare("SELECT donnees FROM reception WHERE type='illus' AND date>=? ORDER BY date DESC,id DESC LIMIT 5001").bind(now()-90*JOUR).all();
   const partiel=ill.results.length>5000,rows=ill.results.slice(0,5000),notions=new Map();let somme=0;
@@ -15,7 +23,7 @@ export async function statistiques(db,now=Date.now){
       let e=notions.get(k);if(!e)notions.set(k,e={notion,n:0,classes:new Set(),matieres:new Set()});e.n++;if(d.classe)e.classes.add(d.classe);if(d.matiere)e.matieres.add(d.matiere);
     }
   }
-  return {cycle:cycle.id,totaux:{installation:q.installation,suppression:q.suppression},debut:q.debut,semaines:sem.results,archives:archives.results,
+  return {cycle:cycle.id,totaux:{installation:q.installation,suppression:q.suppression},debut:q.debut,semaines:sem.results,archives:archives.results,archivesImportees,archiveSuite,
     illus:{envois:rows.length,partiel,partMoyenne:rows.length?Math.round(somme/rows.length):0,notions:[...notions.values()].sort((a,b)=>b.n-a.n||a.notion.localeCompare(b.notion,'fr')).slice(0,60).map(e=>({...e,classes:[...e.classes].slice(0,6),matieres:[...e.matieres].slice(0,4)}))}};
 }
 export async function archiver(db,d,now=Date.now){

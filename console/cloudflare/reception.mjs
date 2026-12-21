@@ -56,15 +56,21 @@ export async function normaliser(d) {
 }
 // Décision et écriture dans une seule transaction D1 batch. La condition d'insertion
 // est calculée côté SQL, pas depuis un compteur en mémoire ou une lecture préalable.
+// Le profil charge est réservé à la recette synthétique, jamais activé par défaut.
+export function plafonds(profil='standard'){
+  if(profil==='standard')return {envois:20,stats:300,illus:300};
+  if(profil==='charge-50000')return {envois:200,stats:6000,illus:6000};
+  throw Error('Profil de réception inconnu.');
+}
 const DECISION=`SELECT CASE
  WHEN ?1 IS NOT NULL AND EXISTS (SELECT 1 FROM reception WHERE type=?2 AND empreinte=?1 AND (?2!='illus' OR date>?3)) THEN 'doublon'
- WHEN (SELECT count(*) FROM reception_limites WHERE groupe=?4 AND date>=?5)>=?6 THEN 'quota'
+ WHEN COALESCE((SELECT n FROM reception_fenetres WHERE groupe=?4 AND debut=?5),0)>=?6 THEN 'quota'
  WHEN ?7 IS NOT NULL AND (SELECT count(*) FROM reception_limites WHERE mail_hash=?7 AND date>?3)>=5 THEN 'mail'
  WHEN ?2 IN ('proposition','erreur','aide') AND (SELECT count(*) FROM reception WHERE type=?2 AND statut='nouveau')>=300 THEN 'plein'
  ELSE 'ok' END AS decision`;
-export async function recevoir(db,d,now=Date.now) {
+export async function recevoir(db,d,now=Date.now,profil='standard') {
   const l=await normaliser(d); if(l.erreur||l.ok) return l;
-  const t=now(), groupe=l.type==='stat'?'stats':l.type==='illus'?'illus':'envois', max=groupe==='envois'?20:300;
+  const t=now(), groupe=l.type==='stat'?'stats':l.type==='illus'?'illus':'envois', max=plafonds(profil)[groupe];
   if(l.type==='stat')l.donnees.semaine=semaineParis(t);
   const id=crypto.randomUUID(), args=[l.empreinte,l.type,t-SIX,groupe,Math.floor(t/DIX)*DIX,max,l.mail];
   const resultats=await db.batch([
@@ -119,6 +125,6 @@ export default {async scheduled(_event,env){
     if(req.method==='GET')return rep(erreur('Cette adresse reçoit les propositions SoccaQuiz.'));
     if(req.method!=='POST')return rep(erreur('Méthode non autorisée.'),405);
     if(!/^(?:text\/plain|application\/json)(?:\s*;|$)/i.test(req.headers.get('Content-Type')||''))return rep(erreur('Format non accepté.'),415);
-    return rep(await recevoir(env.RECEPTION_DB,await lireCorps(req)));
+    return rep(await recevoir(env.RECEPTION_DB,await lireCorps(req),Date.now,env.RECEPTION_PROFIL||'standard'));
   }catch{return rep(erreur('Réception indisponible. Réessayez plus tard.'),503);}
 }};

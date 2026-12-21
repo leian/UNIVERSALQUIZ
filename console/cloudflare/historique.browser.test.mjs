@@ -17,7 +17,7 @@ try{
    if(u.pathname==='/api/pilotage')data={erreur:'Recette simulée'};
    if(u.pathname==='/api/saisons')data=route.request().method()==='POST'?(postes++,{forcee:'hiver',local:true,plan:{path:'src/Code.gs',forcee:'hiver'}}):{base:'a'.repeat(40),catalogue:{accessoires:[{id:'bonnet-noel',nom:'Bonnet',saison:'noel',place:'tete'}]},auto:positions,reglages:{},dispo:['bonnet-noel'],forcee:'',jeton:false};
    if(u.pathname==='/api/reglages')data={access:true,mode:'recette',githubLecture:false};
-   if(u.pathname==='/api/statistiques')data={cycle:1,totaux:{installation:5,suppression:1},semaines:[{semaine:'2026-12-14',installation:5,suppression:1}],archives:[],illus:{envois:1,partMoyenne:12,notions:[{notion:'pistil',n:1,classes:['6e'],matieres:['sciences']}]}};
+   if(u.pathname==='/api/statistiques')data={cycle:1,totaux:{installation:5,suppression:1},semaines:[{semaine:'2026-12-14',installation:5,suppression:1}],archives:[{id:0,ferme:1790000000000,installation:8,suppression:2}],archivesImportees:[{nom:'Statistiques (archive du 01/01/2026)',installation:12,suppression:3}],archiveSuite:null,illus:{envois:1,partMoyenne:12,notions:[{notion:'pistil',n:1,classes:['6e'],matieres:['sciences']}]}};
    if(u.pathname==='/api/bilan-relais')data={sansJeton:true};
    if(data)return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(data)});
    const r=await admin.fetch(new Request(u),{ACCESS_AUD:'recette'},ctx);return route.fulfill({status:r.status,headers:Object.fromEntries(r.headers),body:await r.text()});
@@ -27,7 +27,7 @@ try{
   await tab('Mascottes').click();await page.locator('#m-quoi').waitFor();await page.locator('#m-quoi').selectOption('college');assert.match(await page.locator('#m-prompt').inputValue(),/Collège/);
   await tab('Récompenses').click();await page.locator('#historique textarea').first().waitFor();
   await tab('Saisons').click();await page.locator('#sa-forcee').waitFor();await page.locator('#sa-forcee').selectOption('hiver');await page.getByText('Plan local uniquement',{exact:false}).waitFor();assert.equal(await page.locator('#historique').getByText('Plan local uniquement',{exact:false}).count(),1);
-  await tab('Statistiques').click();await page.getByText('pistil',{exact:true}).waitFor();await page.getByText('Bilan non relié.',{exact:false}).waitFor();
+  await tab('Statistiques').click();await page.getByText('pistil',{exact:true}).waitFor();await page.getByText('Statistiques (archive du 01/01/2026)',{exact:true}).waitFor();await page.getByText('Bilan non relié.',{exact:false}).waitFor();
   await tab('Liens').click();await page.getByRole('link',{name:'Quota Drive'}).waitFor();
   await tab('Réglages').click();await page.getByText('Aperçu seulement',{exact:true}).waitFor();
   assert.deepEqual(erreurs,[]);await page.close();

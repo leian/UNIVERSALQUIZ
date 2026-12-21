@@ -82,3 +82,22 @@ CREATE TABLE IF NOT EXISTS bibliotheque_propositions (
  entree_hash TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS bibliotheque_propositions_id ON bibliotheque_propositions(proposition);
+
+-- Lecture paginée des archives historiques, distinctes des cycles natifs.
+CREATE INDEX IF NOT EXISTS stats_archive_importee ON reception(json_extract(donnees,'$.archive')) WHERE type='stat';
+
+-- Compteur par fenêtre fixe : évite de relire toutes les empreintes à chaque requête.
+CREATE TABLE IF NOT EXISTS reception_fenetres (
+ groupe TEXT NOT NULL CHECK(groupe IN ('envois','stats','illus')),
+ debut INTEGER NOT NULL, n INTEGER NOT NULL CHECK(n>=0), PRIMARY KEY(groupe,debut)
+);
+CREATE INDEX IF NOT EXISTS reception_fenetres_date ON reception_fenetres(debut);
+-- À appliquer avant le déploiement, sans Worker public actif. Rejouable sans doubler.
+INSERT OR IGNORE INTO reception_fenetres(groupe,debut,n)
+ SELECT groupe,(date/600000)*600000,count(*) FROM reception_limites GROUP BY groupe,(date/600000)*600000;
+CREATE TRIGGER IF NOT EXISTS reception_fenetres_compter AFTER INSERT ON reception_limites
+BEGIN
+ INSERT INTO reception_fenetres(groupe,debut,n) VALUES(NEW.groupe,(NEW.date/600000)*600000,1)
+ ON CONFLICT(groupe,debut) DO UPDATE SET n=n+1;
+ DELETE FROM reception_fenetres WHERE debut<=(NEW.date/600000)*600000-21600000;
+END;
