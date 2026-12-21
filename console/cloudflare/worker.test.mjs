@@ -219,7 +219,7 @@ test('Diagnostic Gmail : renouvellement seul, garde-fous et résultats sans donn
   const g={...env,RECEPTION_ADMIN_ACTIVE:'recette',GMAIL_CLIENT_ID:'client-fictif',GMAIL_CLIENT_SECRET:'secret-fictif',GMAIL_REFRESH_TOKEN:'refresh-fictif'};
   let n=0;
   const mock=async(url,opts)=>{
-    n++;assert.equal(url,'https://oauth2.googleapis.com/token');assert.equal(opts.method,'POST');assert.equal(opts.redirect,'error');
+    n++;assert.equal(url,'https://oauth2.googleapis.com/token');assert.equal(opts.method,'POST');assert.equal(opts.redirect,'manual');assert.ok(opts.signal instanceof AbortSignal);assert.equal(opts.headers['Content-Type'],'application/x-www-form-urlencoded');
     return Response.json({access_token:'access-fictif',scope:'donnee-fictive'});
   };
   for(const a of [{...g,MAIL_ACTIVE:'recette'},{...g,ADMIN_ROLLOUT:'autorise'},{...g,RECEPTION_ADMIN_ACTIVE:'production'}])assert.equal((await diagnosticGmail(a,mock)).etat,'desactive');
@@ -228,7 +228,23 @@ test('Diagnostic Gmail : renouvellement seul, garde-fous et résultats sans donn
   for(const [status,data,cause] of [[400,{error:'invalid_grant',error_description:'secret-fictif'},'invalid_grant'],[401,{error:'invalid_client'},'invalid_client'],[400,{error:'secret-fictif'},'http'],[429,{},'quota'],[503,{},'service'],[200,{},'reponse_invalide'],[200,{access_token:'x'.repeat(17000)},'reponse_invalide']]){
     assert.deepEqual(await diagnosticGmail(g,async()=>Response.json(data,{status})),{etat:'echec',cause,http:status});
   }
-  assert.deepEqual(await diagnosticGmail(g,async()=>{throw Error('secret-fictif');}),{etat:'echec',cause:'reseau_delai',http:null});
+  assert.deepEqual(await diagnosticGmail(g,async()=>{throw Error('secret-fictif');}),{etat:'echec',cause:'reseau',http:null});
+  assert.deepEqual(await diagnosticGmail(g,async()=>{throw new DOMException('secret-fictif','AbortError');}),{etat:'echec',cause:'delai',http:null});
+  assert.deepEqual(await diagnosticGmail(g,async()=>new Response(null,{status:302,headers:{Location:'https://example.invalid'}})),{etat:'echec',cause:'redirection',http:302});
+});
+test('Diagnostic Gmail : transport indépendant de AbortSignal.timeout, envoi toujours verrouillé',async()=>{
+  const {diagnosticGmail,envoyerGmail}=await import('./mail.mjs');
+  const g={RECEPTION_ADMIN_ACTIVE:'recette',GMAIL_CLIENT_ID:'client-fictif',GMAIL_CLIENT_SECRET:'secret-fictif',GMAIL_REFRESH_TOKEN:'refresh-fictif'};
+  const initial=AbortSignal.timeout;let n=0;
+  try{
+    AbortSignal.timeout=()=>{throw Error('API simulée indisponible');};
+    const mock=async(url,o)=>{n++;assert.ok(o.signal instanceof AbortSignal);return Response.json(url.includes('/token')?{access_token:'fictif'}:{id:'fictif'});};
+    assert.equal((await diagnosticGmail(g,mock)).etat,'ok');
+    await assert.rejects(envoyerGmail(g,'soccaquiz@gmail.com','Test','Test',mock));
+    assert.equal(n,1);
+    await envoyerGmail({...g,MAIL_ACTIVE:'recette'},'soccaquiz@gmail.com','Test','Test',mock);
+    assert.equal(n,3);
+  }finally{AbortSignal.timeout=initial;}
 });
 test('Diagnostic Gmail : POST protégé par Access et origine, désactivé pendant envoi',async()=>{
   const g={...env,RECEPTION_DB:db(),RECEPTION_ADMIN_ACTIVE:'recette',MAIL_ACTIVE:'recette'};
