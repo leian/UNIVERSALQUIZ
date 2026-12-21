@@ -1,0 +1,38 @@
+--- inedit-resultats.txt
++++ inedit-historique.txt
+@@ -1 +1 @@
+-histoire | Quel roi fut guillotiné en 1793 ? | Louis XVI | Louis XIV | - | 3 | abstention | FP
++histoire | Quel roi fut guillotiné en 1793 ? | Louis XVI | Louis XIV | - | 3 | romain | FP
+@@ -3,2 +3,2 @@
+-histoire | Quel roi fut guillotiné en 1793 ? | Louis XVI | Louis XV | - | 3 | abstention | FP
+-histoire | Quel siècle a vu la Révolution française ? | XVIIIe siècle | XVIIe siècle | - | 3 | abstention | FP
++histoire | Quel roi fut guillotiné en 1793 ? | Louis XVI | Louis XV | - | 3 | romain | FP
++histoire | Quel siècle a vu la Révolution française ? | XVIIIe siècle | XVIIe siècle | - | 3 | romain | FP
+@@ -7 +7 @@
+-histoire | Quel roi signa l’édit de Nantes ? | Henri IV | Henri VI | - | 3 | abstention | FP
++histoire | Quel roi signa l’édit de Nantes ? | Henri IV | Henri VI | - | 3 | romain | FP
+@@ -17 +17 @@
+-espagnol | Traduis « merci » en espagnol. | gracias | grasias | - | 3 | abstention | FP
++espagnol | Traduis « merci » en espagnol. | gracias | grasias | - | 3 | langue | FP
+@@ -29 +29 @@
+-francais | Écris au féminin pluriel « un ami ». | des amies | amies | - | 1 | genre | FP
++francais | Écris au féminin pluriel « un ami ». | des amies | amies | - | 1 | abstention | FP
+@@ -33 +33 @@
+-francais | Écris au pluriel et avec l’article défini « c | les chevaux | chevaux | - | 1 | abstention | FP
++francais | Écris au pluriel et avec l’article défini « c | les chevaux | chevaux | - | 1 | article | FP
+@@ -39 +39 @@
+-francais | Écris en lettres « 1 chat ». | un chat | chat | - | 1 | abstention | FP
++francais | Écris en lettres « 1 chat ». | un chat | chat | - | 1 | troncature | FP
+@@ -41,2 +41,2 @@
+-sciences | Quel est le symbole chimique du fer ? | Fe | fe | - | 1 | conforme | FP
+-sciences | Quel est le symbole chimique du cobalt ? | Co | CO | - | 1 | conforme | FP
++sciences | Quel est le symbole chimique du fer ? | Fe | fe | - | 1 | casse | FP
++sciences | Quel est le symbole chimique du cobalt ? | Co | CO | - | 1 | casse | FP
+@@ -72,2 +72,2 @@
+-  alertes: 1,
+-  obsVP: 1,
++  alertes: 9,
++  obsVP: 9,
+@@ -75 +75 @@
+-  abst: 11
++  abst: 5
