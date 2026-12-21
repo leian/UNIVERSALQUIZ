@@ -159,6 +159,12 @@
           "mode": "contre_expertise",
           "etat": "livree",
           "preuve": "Contre-expertise du 21/12 sur 9af1777 : technique, licences et zones conformes ; trois réserves visuelles et un défaut de choix des images."
+        },
+        {
+          "agent": "Claude",
+          "mode": "developpement",
+          "etat": "livree",
+          "preuve": "#191, 89a3236 : 10 questions pièges sans image, 4 témoins illustrés, mêmes images sur 4 quiz existants, tests/test-groupes-schemas.py réparé, CI verte. Fusion non décidée."
         }
       ]
     },
