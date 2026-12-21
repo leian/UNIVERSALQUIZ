@@ -147,7 +147,7 @@ export default { async fetch(req,env,ctx) {
   }
   if(req.method!=='GET')return rep({erreur:'Méthode non autorisée.'},405);
   if (u.pathname==='/') return rep(HTML,200,'text/html; charset=utf-8');
-  if (u.pathname==='/console.css') return rep(CSS_,200,'text/css; charset=utf-8');
+  if (u.pathname==='/console.css') return rep(CSS_ + '\n@media (max-width:600px){.tete{flex-wrap:wrap}.tete .btn{min-width:0;max-width:100%}}\n#reception.quota-vue{min-width:0;overflow-wrap:anywhere}#reception.quota-vue .box,#reception.quota-vue .carte{min-width:0;max-width:100%}#reception.quota-vue input,#reception.quota-vue select,#reception.quota-vue progress{min-width:0;width:100%;max-width:100%;font:inherit}#reception.quota-vue table.stats{table-layout:fixed;width:100%}#reception.quota-vue table.stats td,#reception.quota-vue table.stats th{overflow-wrap:anywhere}',200,'text/css; charset=utf-8');
   if(u.pathname==='/historique.js')return rep(HISTORIQUE_CLIENT,200,'text/javascript; charset=utf-8');
   if (u.pathname==='/reception.js') return rep(RECEPTION_CLIENT,200,'text/javascript; charset=utf-8');
   if (u.pathname==='/console.js') return rep(CLIENT,200,'text/javascript; charset=utf-8');
