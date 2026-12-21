@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import vm from 'node:vm';
-import worker, { autorise, collecter, pilotage } from './worker.mjs';
+import worker, { autorise, collecter, pilotage, diagnosticGithub } from './worker.mjs';
 import { pilotageManifeste_, CLIENT } from './dist/commun.mjs';
 const env={ACCESS_AUD:'recette'};
 const auth={access:{aud:'recette',getIdentity:async()=>({email:'soccaquiz@gmail.com'})}};
@@ -64,4 +64,30 @@ test('Bail D1 atomique : une seule collecte en cours',async()=>{
   let calls=0; const collect=async()=>{calls++; await gate; return {date:t};};
   const a=pilotage(d,true,collect,()=>t); await new Promise(r=>setImmediate(r));
   const b=await pilotage(d,true,collect,()=>t); assert.ok(b.erreur); assert.equal(calls,1); resolve(); assert.equal((await a).date,t);
+});
+
+test('Diagnostic GitHub : trois GET fixes, quota numérique et aucune fuite',async()=>{
+  const {f}=mock();const appels=[];
+  const d=await diagnosticGithub({GITHUB_LECTURE:'FAUX_JETON_TEST'},async(url,opt)=>{
+    appels.push([url,opt]);assert.equal(opt.headers.Authorization,'Bearer FAUX_JETON_TEST');
+    if(url.endsWith('/git/ref/heads/main'))return Response.json({object:{sha},secret:'FAUX_JETON_TEST'});
+    return f(url,opt);
+  });
+  assert.equal(d.mode,'authentifié');assert.deepEqual(d.tests.map(t=>t.etat),['OK','OK','OK']);
+  assert.equal(appels.length,3);assert.ok(appels.every(([url,opt])=>url.startsWith('https://api.github.com/repos/leian/UNIVERSALQUIZ/')&&opt.method==='GET'&&opt.redirect==='error'&&opt.signal));
+  assert.doesNotMatch(JSON.stringify(d),/FAUX_JETON_TEST/);
+});
+test('Diagnostic : quota, accès, authentification, contenu et réseau sans répétition',async()=>{
+  for(const [status,headers,etat] of [[403,{'x-ratelimit-remaining':'0','x-ratelimit-limit':'60'},'quota ou limitation'],[429,{'retry-after':'90'},'quota ou limitation'],[403,{},'accès refusé'],[401,{},'authentification refusée'],[404,{},'ressource introuvable'],[503,{},'service indisponible'],[200,{},'contenu invalide']]){
+    let n=0;
+    const d=await diagnosticGithub({},async()=>{n++;return new Response('NE_PAS_RESTITUER',{status,headers:{...headers,'x-ratelimit-reset':'non numérique'}});});
+    assert.equal(n,1);assert.equal(d.tests[0].etat,etat);assert.equal(d.tests[0].reinitialisation,null);assert.doesNotMatch(JSON.stringify(d),/NE_PAS_RESTITUER/);
+  }
+  const d=await diagnosticGithub({},async()=>{throw Error('NE_PAS_RESTITUER');});assert.equal(d.tests[0].etat,'réseau ou délai');assert.doesNotMatch(JSON.stringify(d),/NE_PAS_RESTITUER/);
+});
+test('Diagnostic inaccessible hors recette et sans Access ; POST interdit',async()=>{
+  const path='/api/diagnostic-github';
+  assert.equal((await worker.fetch(request(path),{...env,RECEPTION_ADMIN_ACTIVE:'recette'},{})).status,403);
+  for(const mode of [undefined,'production'])assert.equal((await worker.fetch(request(path),{...env,RECEPTION_ADMIN_ACTIVE:mode},auth)).status,404);
+  assert.equal((await worker.fetch(request(path,{method:'POST'}),{...env,RECEPTION_ADMIN_ACTIVE:'recette'},auth)).status,405);
 });
