@@ -12,6 +12,22 @@ const WORKER = pathToFileURL(join(ICI, '..', 'relais', 'dist', 'worker.js')).hre
 let echecs = 0;
 const ok = (c, m) => { console.log((c ? '✅ ' : '❌ ') + m); if (!c) echecs++; };
 
+// Mesures reproductibles, uniquement sur les parcours fictifs ci-dessous.
+// Les lignes retournées/changées par SQLite ne sont PAS les lignes facturées par D1.
+let mesure = null;
+const incrementer = (k, n = 1) => { if (mesure) mesure[k] += n; };
+async function mesurer(parcours, fn) {
+  const c = Object.fromEntries([
+    'worker', 'http_non_200', 'd1_select', 'd1_lignes_retournees', 'd1_run',
+    'd1_lignes_modifiees', 'd1_batch', 'oauth', 'drive_media', 'drive_ecriture',
+    'drive_metadata', 'drive_autre', 'apps_script', 'config_github', 'autre_fetch'
+  ].map(k => [k, 0]));
+  mesure = c;
+  try { await fn(); }
+  finally { mesure = null; console.log('MESURE_RELAIS ' + JSON.stringify({ parcours, ...c })); }
+  return c;
+}
+
 /* ---------- fausse base D1 ---------- */
 const sql = new DatabaseSync(':memory:');
 const DB = {
@@ -19,13 +35,28 @@ const DB = {
     let args = [];
     const st = {
       bind: (...a) => { args = a; return st; },
-      first: async () => sql.prepare(q).get(...args) || null,
-      all: async () => ({ results: sql.prepare(q).all(...args) }),
-      run: async () => { const r = sql.prepare(q).run(...args); return { meta: { changes: Number(r.changes) } }; }
+      first: async () => {
+        incrementer('d1_select');
+        const ligne = sql.prepare(q).get(...args) || null;
+        incrementer('d1_lignes_retournees', ligne ? 1 : 0);
+        return ligne;
+      },
+      all: async () => {
+        incrementer('d1_select');
+        const results = sql.prepare(q).all(...args);
+        incrementer('d1_lignes_retournees', results.length);
+        return { results };
+      },
+      run: async () => {
+        incrementer('d1_run');
+        const r = sql.prepare(q).run(...args);
+        if (/^\s*(INSERT|UPDATE|DELETE|REPLACE)\b/i.test(q)) incrementer('d1_lignes_modifiees', Number(r.changes));
+        return { meta: { changes: Number(r.changes) } };
+      }
     };
     return st;
   },
-  batch: async (liste) => { sql.exec('BEGIN'); try { const r = []; for (const st of liste) r.push(await st.run()); sql.exec('COMMIT'); return r; } catch (e) { sql.exec('ROLLBACK'); throw e; } }
+  batch: async (liste) => { incrementer('d1_batch'); sql.exec('BEGIN'); try { const r = []; for (const st of liste) r.push(await st.run()); sql.exec('COMMIT'); return r; } catch (e) { sql.exec('ROLLBACK'); throw e; } }
 };
 
 /* ---------- faux Google ---------- */
@@ -38,6 +69,15 @@ const vraiFetch = globalThis.fetch;
 const STATS = [];
 globalThis.fetch = async (url, o = {}) => {
   const u = new URL(typeof url === 'string' ? url : url.url), corps = o.body;
+  if (u.host === 'oauth2.googleapis.com') incrementer('oauth');
+  else if (u.host === 'www.googleapis.com') {
+    if (['POST', 'PATCH', 'DELETE', 'PUT'].includes(o.method)) incrementer('drive_ecriture');
+    else if (u.searchParams.get('alt') === 'media') incrementer('drive_media');
+    else if (u.pathname === '/drive/v3/about') incrementer('drive_metadata');
+    else incrementer('drive_autre');
+  } else if (u.host === 'script.google.com') incrementer('apps_script');
+  else if (u.host === 'leian.github.io') incrementer('config_github');
+  else incrementer('autre_fetch');
   if (u.host === 'oauth2.googleapis.com' && u.pathname === '/token') {
     const p = new URLSearchParams(String(corps));
     if (p.get('client_secret') !== 'secret-essai') return rep({ error: 'invalid_client' }, 401);
@@ -72,7 +112,9 @@ globalThis.fetch = async (url, o = {}) => {
 const env = { DB, GOOGLE_CLIENT_ID: 'client-essai', GOOGLE_CLIENT_SECRET: 'secret-essai', CLE_CHIFFREMENT: Buffer.alloc(32, 7).toString('base64') };
 let relais = (await import(WORKER)).default;
 const appel = async (chemin, corps, methode) => {
+  incrementer('worker');
   const r = await relais.fetch(new Request('https://relais.test' + chemin, corps === undefined ? { method: methode || 'GET', headers: { Origin: 'https://app.soccaquiz.fr' } } : { method: 'POST', body: typeof corps === 'string' ? corps : JSON.stringify(corps), headers: { Origin: 'https://app.soccaquiz.fr' } }), env);
+  if (r.status !== 200) incrementer('http_non_200');
   return { statut: r.status, cors: r.headers.get('Access-Control-Allow-Origin'), d: await r.json() };
 };
 
@@ -312,6 +354,47 @@ ok(STATS.length >= 2 && STATS.every(x => x.type === 'stat' && x.evts.length === 
   ok(ab.statut === 401 && ba.statut === 401 && !ab.d.html && !ba.d.html, 'deux comptes : clés croisées refusées');
   const sortie = await appel('/f/'+a.d.s,{api:'parent',cle:ka.d.cle,action:'deconnexion'});
   ok(sortie.d.ok && (await lire(a.d.s,ka.d.cle)).statut === 401 && (await lire(b.d.s,kb.d.cle)).d.prenom === 'Beta', 'déconnexion A : B reste accessible');
+  // Parcours représentatifs : une famille équipée, deux quiz, aucune requête réseau réelle.
+  const changement = await compte('apiClasse', { classe: 'CM1' });
+  ok(changement.d.r.ok, 'mesure : profil enfant CM1');
+  relais = (await import(WORKER + '?mesure-froid=1')).default;
+  const froid = await mesurer('etat_froid', async () => {
+    const x = await catalogue();
+    ok(x.statut === 200 && x.d.reglages.classe === 'CM1', 'mesure : catalogue à froid');
+  });
+  const chaud = await mesurer('etat_chaud', async () => {
+    ok((await catalogue()).statut === 200, 'mesure : catalogue à chaud');
+  });
+  ok(froid.drive_media > 0 && chaud.drive_media === 0, 'mesure : bénéfice du cache Drive');
+  const enfant = await mesurer('enfant_2_parties_chaud', async () => {
+    const x = await catalogue();
+    const pages = x.d.quiz.slice(0, 2).map(q => (q.page || q.fichier || '').replace(/\.html$/, ''));
+    ok(pages.length === 2 && pages.every(Boolean), 'mesure : deux quiz disponibles');
+    for (const [i, p] of pages.entries()) {
+      const q = await appel('/f/'+b.d.s+'?api=quiz&page='+encodeURIComponent(p));
+      ok(q.statut === 200 && q.d.html, 'mesure : quiz ouvert');
+      const e = await appel('/f/'+b.d.s, { api: 'enregistrer', d: JSON.stringify({ ...partie, quiz: p, _id: 'mesure-partie-'+i }) });
+      ok(e.statut === 200 && e.d.ok && !e.d.deja, 'mesure : résultat enregistré');
+      ok((await catalogue()).statut === 200, 'mesure : actualisation après partie');
+    }
+  });
+  ok(enfant.worker === 7 && enfant.http_non_200 === 0 && enfant.drive_ecriture >= 2, 'mesure : 7 requêtes relais pour deux parties');
+  const parent = await mesurer('parent_tableau_chaud', async () => {
+    const p = await lire(b.d.s, kb.d.cle);
+    ok(p.statut === 200 && p.d.html, 'mesure : page parent ouverte');
+    for (const [action, args] of [['apiLister', [{details:'1'}]], ['apiFiltreQuiz', []], ['apiAppareils', []], ['apiSignalements', []]]) {
+      const x = await appel('/f/'+b.d.s, {api:'parent',cle:kb.d.cle,action,args});
+      ok(x.statut === 200 && x.d.r && !x.d.r.erreur, 'mesure : '+action);
+    }
+  });
+  ok(parent.worker === 5 && parent.http_non_200 === 0, 'mesure : 5 requêtes relais pour le tableau parent');
+  const creation = await mesurer('parent_creation_chaud', async () => {
+    const p = await appel('/f/'+b.d.s, {api:'parent',cle:kb.d.cle,action:'page',page:'ajouter'});
+    ok(p.statut === 200 && p.d.html, 'mesure : page de création ouverte');
+    const x = await compte('apiAjouterQuiz', texteSch.replace(/^T\|[^|]+/, 'T|Mesure création'));
+    ok(x.statut === 200 && x.d.r.ok, 'mesure : quiz créé');
+  });
+  ok(creation.worker === 2 && creation.http_non_200 === 0 && creation.drive_ecriture > 0, 'mesure : 2 requêtes relais pour la création (hors IA)');
 }
 console.log(echecs ? '\n' + echecs + ' échec(s).' : '\nTout est vert.');
 process.exit(echecs ? 1 : 0);
