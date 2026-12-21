@@ -317,6 +317,41 @@ test('SQ-ACC-001 · accès parent et persistance de l’appareil autorisé', asy
   await expect(cadre(page).getByText(/Aucune partie enregistrée/)).toBeVisible();
 });
 
+
+test('QUOTAS-001 · données parent demandées uniquement dans leur onglet', async ({ page, famille }) => {
+  await creerQuiz(page, famille);
+  const actions = [];
+  const action = r => r.method() === 'POST' && new URL(r.url()).pathname === '/exec' && r.postDataJSON()?.api === 'parent' ? r.postDataJSON().action : null;
+  const nombre = a => actions.filter(x => x === a).length;
+  page.on('request', r => { const a = action(r); if (a) actions.push(a); });
+  await page.goto(famille.parent);
+  const c = cadre(page);
+  await expect(c.getByText(/Aucune partie enregistrée/)).toBeVisible();
+  await expect.poll(() => nombre('apiSignalements')).toBe(1);
+  await expect.poll(() => nombre('apiLister')).toBe(1);
+  expect(nombre('apiFiltreQuiz')).toBe(0);
+  expect(nombre('apiAppareils')).toBe(0);
+  expect(nombre('page')).toBe(1);
+  const initial = actions.length;
+
+  await c.getByRole('tab', { name: /^Quiz/ }).click();
+  await expect(c.locator('#liste-quiz')).toContainText(titre);
+  await expect.poll(() => c.locator('body').evaluate(() => !!window.FILTRE)).toBe(true);
+  expect(nombre('apiFiltreQuiz')).toBe(1);
+  expect(nombre('apiAppareils')).toBe(0);
+
+  await c.getByRole('tab', { name: 'Réglages' }).click();
+  await expect(c.locator('#parents [data-inviter="parent"]')).toBeVisible();
+  expect(nombre('apiAppareils')).toBe(1);
+  await c.getByRole('tab', { name: 'Résultats' }).click();
+  await c.getByRole('tab', { name: /^Quiz/ }).click();
+  await c.getByRole('tab', { name: 'Réglages' }).click();
+  expect(nombre('apiFiltreQuiz')).toBe(1);
+  expect(nombre('apiAppareils')).toBe(1);
+  expect(nombre('apiSignalements')).toBe(1);
+  console.log('MESURE_PARENT_NAVIGATEUR ' + JSON.stringify({ ouverture: initial, parcours: actions.length, actions }));
+});
+
 test('SQ-QUI-001 · rejette le texte libre et accepte une leçon courte', async ({ page, famille }) => {
   await ouvrirImport(page, famille);
   await importer(page, 'Voici une leçon sans question à importer.');
