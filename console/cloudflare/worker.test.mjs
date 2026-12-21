@@ -111,3 +111,25 @@ test('Transport : annulation au délai sans nouvel appel et sans divulgation',as
   },()=>assert.fail('Pas de réponse')),e=>e.message==='délai dépassé');
   assert.equal(n,1);
 });
+
+import {QUOTAS_REFERENCE,niveauQuota,projeterQuotas} from './quota-model.mjs';
+test('seuils 70/85/95/100, zéro distinct de l’inconnu',()=>{
+ const l=100000;
+ for(const [v,etat] of [[null,'Non renseigné'],[0,'Sous le seuil de vigilance'],[69999,'Sous le seuil de vigilance'],[70000,'Vigilance'],[85000,'Très élevé'],[95000,'Critique'],[100000,'Plafond atteint ou dépassé'],[120000,'Plafond atteint ou dépassé']])assert.equal(niveauQuota(v,l).etat,etat);
+ assert.equal(niveauQuota(null,l).ratio,null);
+ assert.equal(niveauQuota(120000,l).ratio,120);
+ assert.equal(QUOTAS_REFERENCE.length,4);
+});
+test('50 000 actifs, mêmes hypothèses que la recette parent et le modèle documenté',()=>{
+ const a=projeterQuotas(50000,{actifsPct:100,ongletsPct:0,cachePct:20,picPct:10});
+ assert.equal(a.relais,315000);assert.equal(a.workers,316100);
+ assert.equal(a.d1Lectures,480000);assert.equal(a.d1Ecritures,310500);
+ assert.equal(a.media,189000);assert.equal(a.ecriture,165000);
+ assert.equal(a.drive,460500);
+ assert.equal(projeterQuotas(50000,{actifsPct:100,ongletsPct:100}).relais,335000);
+});
+test('les choix de scénario ont un effet et les valeurs invalides sont refusées',()=>{
+ const bas=projeterQuotas(5000,{actifsPct:5,cachePct:0}), haut=projeterQuotas(5000,{actifsPct:100,cachePct:100});
+ assert.equal(bas.actifs,250);assert.equal(bas.media,0);assert.ok(haut.drive>bas.drive);
+ assert.throws(()=>projeterQuotas(50001));assert.throws(()=>projeterQuotas(100,{cachePct:-1}));assert.throws(()=>projeterQuotas(100,{picPct:NaN}));
+});
