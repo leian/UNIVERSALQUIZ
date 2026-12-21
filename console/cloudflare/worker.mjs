@@ -1,6 +1,6 @@
 import {lireSaisons,saisons} from './saisons.mjs';
 import {statistiques,archiver,bilanRelais} from './statistiques.mjs';
-import {bibliotheque,lireBibliotheque,reconcilier} from './bibliotheque.mjs';
+import {bibliotheque,lireBibliotheque,reconcilier,transportGithub} from './bibliotheque.mjs';
 import {repondreFamille,envoyerInvitation} from './envois.mjs';
 // Required Notice: Copyright 2026 leian (https://github.com/leian/UNIVERSALQUIZ)
 // Licence PolyForm Noncommercial 1.0.0
@@ -33,17 +33,35 @@ export async function diagnosticGithub(env, fetcher=fetch) {
     const d={nom,http:null,etat:'réseau ou délai',limite:null,restant:null,reinitialisation:null,attente:null};
     tests.push(d);
     try{
-      const r=await fetcher(API+chemin,{method:'GET',headers,redirect:'error',signal:AbortSignal.timeout(6000)});
+      await transportGithub(API+chemin,{method:'GET',headers},6000,fetcher,async (r,signal)=>{
       d.http=r.status;
       const nombre=k=>{const v=r.headers.get(k);return v!==null&&/^\d{1,12}$/.test(v)?Number(v):null;};
       d.limite=nombre('x-ratelimit-limit');d.restant=nombre('x-ratelimit-remaining');d.reinitialisation=nombre('x-ratelimit-reset');d.attente=nombre('retry-after');
       if(!r.ok){
-        d.etat=r.status===429||r.status===403&&(d.restant===0||d.attente!==null)?'quota ou limitation':r.status===401?'authentification refusée':r.status===403?'accès refusé':r.status===404?'ressource introuvable':r.status>=500?'service indisponible':'réponse inattendue';
-        break; // aucune répétition ni appels supplémentaires après un refus
+        d.etat=r.status===429||r.status===403&&(d.restant===0||d.attente!==null)?'quota ou limitation':r.status===401?'authentification refusée':r.status===403?'accès refusé':r.status===404?'ressource introuvable':r.status>=500?'service indisponible':r.status>=300&&r.status<400?'redirection refusée':'réponse inattendue';
+        return; // aucune répétition ni appels supplémentaires après un refus
       }
-      try{valider(await r.json());d.etat='OK';}catch{d.etat='contenu invalide';break;}
-      if(d.restant===0)break;
-    }catch{break;}
+      try{const t=await r.text();if(t.length>200000)throw Error();valider(JSON.parse(t));d.etat='OK';}catch{d.etat=signal.aborted?'délai dépassé':'contenu invalide';}
+      });
+      if(d.etat!=='OK'||d.restant===0)break;
+    }catch(e){
+      const categories=['préparation du délai indisponible','délai dépassé','résolution DNS','connexion TLS','connexion réseau','requête refusée par le runtime','erreur de transport'];
+      d.etat=categories.includes(e?.message)?e.message:'erreur de transport';
+      // Comparaison indépendante UNIQUEMENT après échec de transport dès le premier appel.
+      // Aucun Authorization vers ce domaine, aucun contournement de refus HTTP.
+      if(tests.length===1&&d.http===null){
+        const brut={nom:'Manifeste public brut',http:null,etat:'erreur de transport',limite:null,restant:null,reinitialisation:null,attente:null};
+        tests.push(brut);
+        try{
+          await transportGithub('https://raw.githubusercontent.com/leian/UNIVERSALQUIZ/main/pilotage/chantiers.json',{method:'GET',headers:{'Accept':'text/plain','User-Agent':'SoccaQuiz-console'}},6000,fetcher,async (r,signal)=>{
+            brut.http=r.status;
+            if(!r.ok){brut.etat='HTTP non réussi';return;}
+            try{const t=await r.text();if(t.length>150000)throw Error();pilotageManifeste_(t);brut.etat='OK';}catch{brut.etat=signal.aborted?'délai dépassé':'contenu invalide';}
+          });
+        }catch(e){if(categories.includes(e?.message))brut.etat=e.message;}
+      }
+      break;
+    }
   }
   return {mode:env.GITHUB_LECTURE?'authentifié':'public',tests};
 }
@@ -54,9 +72,7 @@ export async function collecter(env, fetcher = fetch, now = Date.now) {
     try {
       const headers = { 'Accept': 'application/vnd.github+json', 'User-Agent': 'SoccaQuiz-console', 'X-GitHub-Api-Version': '2022-11-28' };
       if (env.GITHUB_LECTURE) headers.Authorization = 'Bearer ' + env.GITHUB_LECTURE;
-      const r = await fetcher(API + chemin, {method:'GET', headers, redirect:'error', signal: AbortSignal.timeout(3500)});
-      if (!r.ok) return null;
-      return await r.json();
+      return await transportGithub(API+chemin,{method:'GET',headers},3500,fetcher,async r=>r.ok?await r.json():null);
     } catch { return null; }
   }
   const f = await get('/contents/pilotage/chantiers.json?ref=main');
