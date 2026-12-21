@@ -6,10 +6,11 @@
   function selection(t){generation++;type=t;const legacy=['mascottes','saisons','recompenses'].includes(t);
     window.SQHistorique?.fermer();pilotage.hidden=!!t;panel.hidden=!t||legacy;historique.hidden=!legacy;
     if(legacy){window.SQHistorique?.ouvrir(t);return;}
-    if(t==='bibliotheque')bibliotheque(generation);else if(t==='invitations')invitations();else if(t==='stat')statistiques(generation);else if(t==='liens')liens();else if(t==='reglages')reglages(generation);else if(t)charger(t,null,generation);
+    if(t==='bibliotheque')bibliotheque(generation);else if(t==='invitations')invitations();else if(t==='stat')statistiques(generation);else if(t==='quotas')quotas(generation);else if(t==='liens')liens();else if(t==='reglages')reglages(generation);else if(t)charger(t,null,generation);
   }
   button('Pilotage',nav,()=>selection(''));
   for(const [t,label] of Object.entries({proposition:'Propositions',erreur:'Erreurs',aide:'Aide',stat:'Statistiques',illus:'Schémas manquants'}))button(label,nav,()=>selection(t));
+  button('Quotas',nav,()=>selection('quotas'));
   button('Bibliothèque',nav,()=>selection('bibliotheque'));
   button('Invitations',nav,()=>selection('invitations'));
   for(const [t,label] of Object.entries({mascottes:'Mascottes',saisons:'Saisons',recompenses:'Récompenses',liens:'Liens',reglages:'Réglages'}))button(label,nav,()=>selection(t));
@@ -45,6 +46,68 @@
       lien(panel,'Cloudflare — Workers et Pages','https://dash.cloudflare.com/?to=/:account/workers-and-pages');
       el('p','Ne modifiez pas les clés du relais familles. La bascule de l’adresse publique nécessite une PR spécifique.',panel);
     }catch(e){if(g===generation)panel.replaceChildren(el('p',e.message));}
+  }
+  function quotas(g){
+    const {QUOTAS_REFERENCE,niveauQuota,projeterQuotas}=QUOTAS_MODELE;
+    const fmt=n=>n.toLocaleString('fr-FR',{maximumFractionDigits:1});
+    const nombre=n=>Number.isSafeInteger(n)&&n>=0;
+    panel.replaceChildren(el('h2','Capacité et quotas'));
+    el('p','Seuils de vigilance : 70 %, 85 %, 95 %. À 100 %, le plafond de référence est atteint. Références publiques Free et Standard vérifiées le 21/12/2026 ; les plafonds propres au compte restent à confirmer.',panel);
+    function jauge(parent,val,ref){
+      const n=niveauQuota(val,ref.limite);parent.replaceChildren();
+      if(n.ratio===null){el('span','Non renseigné',parent);return;}
+      const p=el('progress',null,parent);p.max=100;p.value=Math.min(100,n.ratio);p.style.width='100%';p.style.accentColor=n.couleur;p.setAttribute('aria-label',ref.nom+' : '+fmt(n.ratio)+' % du plafond de référence');
+      el('p',fmt(n.ratio)+' % — '+n.etat,parent).style.color=n.couleur;
+    }
+    const observation=el('section',null,panel);observation.className='box';
+    el('h3','Consommation observée',observation);
+    el('p','Cloudflare Workers, lignes facturées D1 et unités/minute Drive : sources officielles non connectées. Saisissez, si besoin, un relevé de votre tableau fournisseur. La saisie est locale à cet écran et n’est pas enregistrée.',observation);
+    for(const ref of QUOTAS_REFERENCE){
+      const c=el('div',null,observation);c.className='carte';
+      el('h4',ref.nom,c);const label=el('label','Relevé manuel — '+ref.unite,c);const input=el('input',null,label);input.type='number';input.min='0';input.step='1';input.style.display='block';input.style.maxWidth='100%';input.placeholder='Non renseigné';input.id='quota-releve-'+ref.id;
+      el('p','Référence '+ref.offre+' : '+fmt(ref.limite)+' '+ref.unite,c);
+      const sortie=el('div',null,c);sortie.setAttribute('role','status');
+      jauge(sortie,null,ref);input.addEventListener('input',()=>{const v=input.valueAsNumber;jauge(sortie,nombre(v)?v:null,ref);});
+      lien(c,'Tableau fournisseur',ref.tableau);
+    }
+    const drive=el('section',null,panel);drive.className='box';el('h3','Google Drive — télémétrie du relais',drive);
+    const zone=el('div',null,drive);zone.setAttribute('role','status');
+    let enCours=false;
+    const rafraichir=button('Actualiser les mesures Drive',drive,chargerDrive);
+    async function chargerDrive(){
+      if(enCours)return;enCours=true;rafraichir.disabled=true;
+      zone.replaceChildren(el('p','Lecture du relais…'));
+      try{
+        const x=await api('/api/bilan-relais');if(g!==generation)return;
+        zone.replaceChildren();
+        if(x.sansJeton){el('p','Bilan non relié. Voir Réglages.',zone);return;}
+        const d=x.drive;
+        if(!d||!Array.isArray(d.jours)||!d.jours.length){el('p','Aucune mesure Drive disponible.',zone);return;}
+        const jour=new Intl.DateTimeFormat('fr-CA',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+        const a=d.jours.find(j=>j.jour===jour);
+        el('p','Dernière lecture : '+new Date().toLocaleString('fr-FR',{timeZone:'Europe/Paris'})+' (Paris). Compteurs indicatifs du relais, distincts des unités facturées et du quota global du projet.',zone);
+        tableau(zone,['Indicateur','Valeur'],[['Appels aujourd’hui (Paris)',a?fmt(a.appels):'Non mesuré'],['Appels sur la période disponible (30 jours max.)',fmt(d.total30)],['Pointe sur 24 h — appels/minute',fmt(d.pointeMinute)],['Refus HTTP 429',fmt(d.quota30)],['Autres erreurs HTTP',fmt(d.erreurs30)]]);
+        el('p','Pas de pourcentage de quota calculé à partir de ces appels bruts : Google pondère les méthodes en unités.',zone);
+      }catch{if(g===generation)zone.replaceChildren(el('p','Bilan du relais indisponible. Réessayez.'));}
+      finally{enCours=false;rafraichir.disabled=false;}
+    }
+    const scenario=el('section',null,panel);scenario.className='box';el('h3','Projection de croissance — simulation',scenario);
+    el('p','80 % des actifs sont des apprenants (2 parties/jour), 20 % des parents (1 tableau et 0,25 création/jour). Les mesures locales servent de base ; ce ne sont ni les usages enregistrés ni la capacité garantie.',scenario);
+    function choix(t,id,options,def){const l=el('label',t,scenario),c=el('select',null,l);c.id=id;c.style.display='block';for(const v of options){const o=el('option',v+' %',c);o.value=v;}c.value=def;return c;}
+    const actifs=choix('Utilisateurs actifs par jour','quota-actifs',[5,20,50,100],20),onglets=choix('Parents ouvrant Quiz et Réglages','quota-onglets',[0,50,100],50),cache=choix('Défauts de cache Drive','quota-cache',[0,20,50,100],20),pic=choix('Part du trafic concentrée en 10 minutes','quota-pic',[5,10,25],10);
+    const sortie=el('div',null,scenario);sortie.id='quota-projections';sortie.setAttribute('aria-live','polite');
+    function rendre(){
+      sortie.replaceChildren();
+      const p={actifsPct:+actifs.value,ongletsPct:+onglets.value,cachePct:+cache.value,picPct:+pic.value};
+      for(const inscrits of [5000,10000,25000,50000]){
+        const x=projeterQuotas(inscrits,p),c=el('article',null,sortie);c.className='carte';el('h4',fmt(inscrits)+' inscrits · '+fmt(x.actifs)+' actifs/jour',c);
+        for(const ref of QUOTAS_REFERENCE){const l=el('div',null,c);el('p',ref.nom+' : '+fmt(x[ref.id])+' / '+fmt(ref.limite)+' '+ref.unite,l);jauge(l.appendChild(el('div')),x[ref.id],ref);}
+      }
+    }
+    for(const c of [actifs,onglets,cache,pic])c.addEventListener('change',rendre);
+    el('p','Workers : inclut 0,02 appel de réception par actif et 100 appels admin/jour, hypothèses. D1 : opérations logiques du relais seul, hors index, scans, consolidation et réception. Drive : 3 téléchargements par défaut de cache (200 unités chacun) et 50 unités par écriture ; pic moyen sur 10 min, hors OAuth et autres méthodes. Même sous 70 %, la capacité réelle n’est pas garantie.',scenario);
+    const sources=el('p',null,scenario);for(const ref of QUOTAS_REFERENCE.filter(r=>r.id!=='d1Ecritures')){lien(sources,'Référence '+ref.nom,ref.source);sources.append(' · ');}
+    rendre();chargerDrive();
   }
   async function statistiques(g,archiveApres=""){
     panel.replaceChildren(el('p','Chargement…'));
