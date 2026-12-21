@@ -1,16 +1,59 @@
 {
   "version": 1,
-  "revue": "2026-12-20",
+  "revue": "2026-12-21",
   "chantiers": [
+    {
+      "id": "CONSOLE-002",
+      "priorite": "P0",
+      "titre": "Console d’administration sur Cloudflare",
+      "etat": "recette",
+      "responsable": "Claude / ChatGPT / Yan",
+      "dependances": "#190 en brouillon, déployée en recette isolée seulement ; vitrine #14 en brouillon. Production toujours sur Apps Script.",
+      "validation": "Parité des 14 onglets, écritures, envoi Gmail réel, sécurité, reprise de l’historique, sauvegarde et retour arrière ; accord de Yan avant bascule.",
+      "action": "Approuver le déploiement de recette du correctif Gmail (37a4adc), puis un essai réel au seul compte SoccaQuiz, sur accord de Yan.",
+      "pr": 190,
+      "missions": [
+        {
+          "agent": "ChatGPT",
+          "mode": "developpement",
+          "etat": "livree",
+          "preuve": "#190, tête b31ab7a : CI et déploiement de recette verts (run 50876405586), 14 onglets lus, import fictif 19/19."
+        },
+        {
+          "agent": "Claude",
+          "mode": "recette",
+          "etat": "en_cours",
+          "preuve": "37a4adc : cause probable de l’échec Gmail reproduite (redirect:'error' refusé avant connexion) et corrigée ; 64 tests Node verts ; envoi réel non démontré."
+        }
+      ]
+    },
+    {
+      "id": "QUOTAS-001",
+      "priorite": "P1",
+      "titre": "Capacité 50 000 utilisateurs et quotas",
+      "etat": "a_faire",
+      "responsable": "Claude / ChatGPT / Yan",
+      "dependances": "Outils de mesure et onglet Quotas dans #190, non fusionnés. Lecture Cloudflare corrigée en 37a4adc, à confirmer après déploiement de recette.",
+      "validation": "Mesures réelles Workers, D1 et Drive ; inscrits, 10 000 et 50 000 actifs par jour et pics distingués ; seuils 70, 85 et 95 % ; coûts.",
+      "action": "Mesurer sur Cloudflare isolé, par paliers bornés. Les projections actuelles sont des hypothèses, pas une capacité prouvée.",
+      "pr": 190,
+      "missions": [
+        {
+          "agent": "Claude",
+          "mode": "recette",
+          "etat": "a_confier"
+        }
+      ]
+    },
     {
       "id": "SQCE-003",
       "priorite": "P0",
       "titre": "Observateur SQCE v0.3",
       "etat": "livre",
       "responsable": "Codex / Claude",
-      "dependances": "Cahier #172, références historique et actuelle ; étude hors notation.",
-      "validation": "Contre-expertise et arbitrage du seuil avant toute activation.",
-      "action": "Lire le rapport #175 et les constats de Claude.",
+      "dependances": "Étude non activée, #175 en brouillon. Première de la chaîne #175 → #176 → #177 ; #172 et #174 fusionnées.",
+      "validation": "Seuil de 90 % non atteint : 4 cas sur 5 (cas 25 « amies »). Arbitrage de Yan ; aucune activation ni changement de score.",
+      "action": "Arbitrer le résultat 4/5 sans reclasser le cas 25, puis décider du sort de #175 avant #176 et #177.",
       "pr": 175,
       "reference": "connaissances/sqce/PROMPT-SQCE-003.md",
       "moteur": "SQCE",
@@ -18,7 +61,8 @@
         {
           "agent": "Claude",
           "mode": "contre_expertise",
-          "etat": "a_confier"
+          "etat": "livree",
+          "preuve": "Avis sur 6ddb2f6 (branche prompt/SQCE-004, 13e7447). Recontrôle du 21/12 : rejeu et builds identiques à main f14e4c2, CI verte ; non intégrable en l’état."
         }
       ]
     },
@@ -28,16 +72,17 @@
       "titre": "Observateur SQCE v0.4",
       "etat": "livre",
       "responsable": "Codex / Claude",
-      "dependances": "Étude construite sur le lot 003 non fusionné.",
+      "dependances": "Étude non activée, #176 en brouillon ; construite sur #175 non fusionnée.",
       "validation": "Contrôler le corpus et les arbitrages ; aucun changement de score.",
-      "action": "Contre-expertise indépendante du diff spécifique.",
+      "action": "Attendre la décision sur #175 ; les défauts de casse relevés sont traités dans #177.",
       "pr": 176,
       "moteur": "SQCE",
       "missions": [
         {
           "agent": "Claude",
           "mode": "contre_expertise",
-          "etat": "a_confier"
+          "etat": "livree",
+          "preuve": "Avis sur 1ab05bd (branche prompt/SQCE-005, aea7a31). Recontrôle du 21/12 : rejeu et builds identiques à main f14e4c2, CI verte ; non intégrable en l’état."
         }
       ]
     },
@@ -47,16 +92,17 @@
       "titre": "Observateur SQCE v0.5",
       "etat": "livre",
       "responsable": "Codex / Claude",
-      "dependances": "Étude dépendante des lots 003 et 004 non fusionnés.",
+      "dependances": "Étude non activée, #177 en brouillon ; construite sur #175 et #176 non fusionnées.",
       "validation": "Arbitrer les majuscules et vérifier les limites ; aucune activation.",
-      "action": "Qualifier #177 sans fusion automatique des études précédentes.",
+      "action": "Suite prête : cahier SQCE-006 sur la branche prompt/SQCE-006 (22de96d), abstention sur les sigles en minuscules ; à lancer après décision sur la chaîne.",
       "pr": 177,
       "moteur": "SQCE",
       "missions": [
         {
           "agent": "Claude",
           "mode": "contre_expertise",
-          "etat": "a_confier"
+          "etat": "livree",
+          "preuve": "Avis sur aa9a176 (branche prompt/SQCE-006, 22de96d). Recontrôle du 21/12 : rejeu et builds identiques à main f14e4c2, CI verte ; non intégrable en l’état."
         }
       ]
     },
@@ -66,7 +112,7 @@
       "titre": "Tolérances de correction",
       "etat": "recette",
       "responsable": "Yan / Codex",
-      "dependances": "Modification des tolérances #174 fusionnée.",
+      "dependances": "Publié : #174 fusionnée le 18/12 (8361b1a), workflow du relais réussi le même jour.",
       "validation": "Recette réelle et vérification de non-régression.",
       "action": "Rejouer les cas de correction sur la version déployée.",
       "pr": 174,
@@ -85,10 +131,10 @@
       "titre": "Productivité IA et Skills",
       "etat": "livre",
       "responsable": "ChatGPT / Codex / Claude",
-      "dependances": "#178, #180, #181 fusionnées ; six Skills communs, dont soccaquiz-communication (vitrine, prévisualisation, plaquettes), dans lot/OPTI-skills-passation.",
+      "dependances": "#178, #180, #181 et #185 fusionnées ; six Skills communs dont soccaquiz-communication.",
       "validation": "CI, usage réel des Skills et mesure des économies.",
-      "action": "Relire et fusionner lot/OPTI-skills-passation, puis qualifier l’usage réel des Skills et préparer OPTI-004 à 007.",
-      "pr": 178,
+      "action": "Qualifier l’usage réel des Skills et mesurer les économies ; préparer OPTI-004 à 007 sans refaire les lots fusionnés.",
+      "pr": 185,
       "missions": [
         {
           "agent": "Codex",
@@ -101,17 +147,18 @@
       "id": "SCHEMAS-017",
       "priorite": "P1",
       "titre": "Illustrations de français",
-      "etat": "livre",
+      "etat": "recette",
       "responsable": "Claude / Codex",
-      "dependances": "48 visuels, 38 zones selon la livraison #169.",
-      "validation": "Revue pédagogique, crédits, zones mobiles et intégration.",
-      "action": "Qualifier les visuels avant intégration.",
+      "dependances": "Publié : 48 visuels et 38 zones intégrés par #164 le 17/12 (2bcb9c6, catalogue v28, 486 entrées). #169 = dépôt source.",
+      "validation": "Images qui ne donnent pas la réponse et restent dans le sujet ; schéma labyrinthe-thesee corrigé ; zones essayées sur mobile.",
+      "action": "Corriger le choix des images (poserImages) et tests/test-groupes-schemas.py, en échec depuis #164. Clore #169 sans fusion sur accord de Yan.",
       "pr": 169,
       "missions": [
         {
           "agent": "Claude",
           "mode": "contre_expertise",
-          "etat": "a_confier"
+          "etat": "livree",
+          "preuve": "Contre-expertise du 21/12 sur 9af1777 : technique, licences et zones conformes ; trois réserves visuelles et un défaut de choix des images."
         }
       ]
     },
@@ -121,9 +168,9 @@
       "titre": "Tutoiement et vouvoiement",
       "etat": "recette",
       "responsable": "Codex / Yan",
-      "dependances": "Charte éditoriale #157 ; aide parent #156 à examiner.",
+      "dependances": "Publié : charte #157 fusionnée le 15/12. #156 dépassée par cette charte.",
       "validation": "Deux registres et parcours réels vérifiés.",
-      "action": "Revoir les écrans et traiter la PR d’aide.",
+      "action": "Contrôler les messages serveur, les pages d’aide hors dépôt et les parcours réels dans les deux registres.",
       "pr": 157,
       "missions": [
         {
@@ -139,15 +186,16 @@
       "titre": "Libellé de l’aide parent",
       "etat": "livre",
       "responsable": "Codex",
-      "dependances": "PR #156 encore ouverte.",
+      "dependances": "#156 dépassée par #157, qui a passé le formulaire au vouvoiement ; fermeture sans fusion décidée par Yan le 21/12.",
       "validation": "Vouvoiement et absence de doublon.",
-      "action": "Revoir #156 et décider correction ou clôture.",
+      "action": "Aucun développement ; ligne à archiver à la prochaine revue. Libellé actuel conservé.",
       "pr": 156,
       "missions": [
         {
-          "agent": "Codex",
+          "agent": "Claude",
           "mode": "contre_expertise",
-          "etat": "a_confier"
+          "etat": "livree",
+          "preuve": "Comparaison avec main f14e4c2 : #157 (b0d5cb5) a passé le formulaire au vouvoiement ; #156 (20dddce) y remettrait le tutoiement."
         }
       ]
     },
@@ -157,9 +205,9 @@
       "titre": "Création et révision réelles",
       "etat": "a_faire",
       "responsable": "Yan / Codex",
-      "dependances": "Google, Drive, photos et appareils distincts.",
-      "validation": "Gemini, Grok, partage et parcours adulte/enfant vérifiés.",
-      "action": "Effectuer une recette authentifiée.",
+      "dependances": "Bloqué sans essai humain : comptes Google, Drive, photos et deux appareils. Les scénarios Playwright verts restent des simulations.",
+      "validation": "Aucun, un ou plusieurs comptes Google ; un ou plusieurs enfants ; Gemini, Grok, partage, second appareil et déconnexion vérifiés.",
+      "action": "Effectuer la recette authentifiée selon tests/recettes/parcours-ux.md, avec preuves anonymisées.",
       "missions": [
         {
           "agent": "Codex",
@@ -174,7 +222,7 @@
       "titre": "Candidat SQKE-016",
       "etat": "livre",
       "responsable": "Yan / Codex",
-      "dependances": "Lot candidat #127 ; publication non autorisée.",
+      "dependances": "Candidat non publié : #127 fusionne le dépôt du lot, pas ses 12 faits (référentiel à 363).",
       "validation": "Compatibilité SQLQ et empreintes SQGE ; cohérence des faits.",
       "action": "Revalider sans publier automatiquement.",
       "pr": 127,
@@ -188,14 +236,33 @@
       ]
     },
     {
+      "id": "SQLQ-015",
+      "priorite": "P2",
+      "titre": "Lot SQLQ-015",
+      "etat": "a_faire",
+      "responsable": "ChatGPT / Claude",
+      "dependances": "Lot 014 fusionné et publié (#144) ; demande et prompt sur main, aucun lot déposé.",
+      "validation": "Zéro nouveau faux positif sur les quiz réels ; observation seulement ; contre-expertise de Claude.",
+      "action": "Transmettre le prompt du lot 015, puis mesurer faux positifs et abstentions.",
+      "reference": "connaissances/sqlq/PROMPT-SQLQ-015.md",
+      "moteur": "SQLQ",
+      "missions": [
+        {
+          "agent": "ChatGPT",
+          "mode": "developpement",
+          "etat": "a_confier"
+        }
+      ]
+    },
+    {
       "id": "SQPE",
       "priorite": "P2",
       "titre": "Diagnostic pédagogique",
       "etat": "recette",
       "responsable": "Codex / Yan",
-      "dependances": "Prototype intégré et aide facultative hors note.",
+      "dependances": "Fusionné : #125 et entraînement facultatif sans note #132, limité aux séries numériques SQGE.",
       "validation": "Deux erreurs successives, réussite et absence de changement de score.",
-      "action": "Rejouer les scénarios sans réactiver SQGE.",
+      "action": "Rejouer les scénarios sans réactiver SQGE ; extension aux QCM en étude seulement, après accord de Yan.",
       "moteur": "SQPE",
       "missions": [
         {
@@ -228,9 +295,9 @@
       "titre": "Maths sans IA",
       "etat": "suspendu",
       "responsable": "Yan",
-      "dependances": "Carte masquée par décision #148.",
+      "dependances": "Fusionné (v0.9) mais carte masquée par décision de Yan #148 ; séries déjà enregistrées toujours jouables.",
       "validation": "Ne pas réactiver sans accord.",
-      "action": "Maintenir les tests internes.",
+      "action": "Maintenir les tests de non-régression ; pas de lot 010.",
       "pr": 148,
       "moteur": "SQGE"
     },
@@ -240,13 +307,13 @@
       "titre": "Passation des cinq moteurs",
       "etat": "livre",
       "responsable": "ChatGPT / Claude",
-      "dependances": "PR documentaire #152.",
-      "validation": "Suivi, décisions et preuves à jour.",
-      "action": "Actualiser après qualification des lots.",
-      "pr": 152,
+      "dependances": "Bilan du 14/12 (#152) repris dans #189 ; fermeture sans fusion décidée par Yan le 21/12.",
+      "validation": "Rapport unique : moteurs, Cloudflare, Gmail, PR, tests, production, anomalies, décisions, risques et SHA exact.",
+      "action": "Préparer le rapport de fin de semaine de Claude vers ChatGPT.",
+      "pr": 189,
       "missions": [
         {
-          "agent": "ChatGPT",
+          "agent": "Claude",
           "mode": "documentation",
           "etat": "a_confier"
         }
@@ -256,12 +323,12 @@
       "id": "PILOTAGE",
       "priorite": "P1",
       "titre": "Moteurs, missions et liaison Skills",
-      "etat": "livre",
+      "etat": "recette",
       "responsable": "ChatGPT / Yan",
-      "dependances": "PILOTAGE-001/002 et PR #178 fusionnés ; catalogue commun de cinq Skills actualisé.",
+      "dependances": "Fusionné : #179, #180, plafond de 24 PR #187 et mise à jour du 21/12 #189 ; six Skills communs.",
       "validation": "Vue moteurs et missions, prompts, outil local et tests validés ; pas de déploiement implicite.",
-      "action": "Vérifier la CI de #180, puis contrôler la console après mise à jour Apps Script.",
-      "pr": 180
+      "action": "Yan confirme la console actualisée ; contrôler actualisation GitHub et réception Propositions avec la nouvelle capacité, puis qualifier la recette.",
+      "pr": 187
     },
     {
       "id": "ACCUEIL-001",
@@ -293,7 +360,7 @@
       "responsable": "ChatGPT / Codex / Yan",
       "dependances": "Sources UI, fixtures Playwright, mascottes et schémas GitHub ; captures fictives.",
       "validation": "Fonctions par groupe et vrais écrans parent/apprenant ; PDF A4 lisible, HTML modifiable, inventaire exhaustif et crédits.",
-      "action": "Relire et qualifier la V1 A4 et les 42 entrées (couverture par groupe) ; intégrer ensuite la rubrique Documentation de la console et réutiliser les captures pour ACCUEIL-001.",
+      "action": "Contre-expertise : 25/42 fonctions sans capture signalées ; retirer libellés de test et Noël, contrôler crédit cellule animale ; valider avec Yan avant rubrique Documentation.",
       "missions": [
         {
           "agent": "Codex",
@@ -309,7 +376,8 @@
       ],
       "priorite": "P1",
       "etat": "livre",
-      "reference": "echanges/communication/plaquette-001/README.md"
+      "reference": "echanges/communication/plaquette-001/README.md",
+      "pr": 183
     },
     {
       "id": "ARCHITECTURE-001",
@@ -317,7 +385,7 @@
       "responsable": "ChatGPT / Claude / Yan",
       "dependances": "Code des interfaces, relais, Drive, IA, GitHub Pages et console ; architecture actuelle, pas historique.",
       "validation": "Flux et droits exacts par rôle ; schéma A4, source modifiable ; contre-expertise et accord Yan.",
-      "action": "PR #186 : contre-expertise Claude des droits et flux, validation Yan du PDF, puis rubrique Documentation avec PLAQUETTE-001.",
+      "action": "Vérifier que le PDF reflète la politique de confidentialité #188 / vitrine #13 ; validation Yan avant rubrique Documentation.",
       "missions": [
         {
           "agent": "ChatGPT",
@@ -328,12 +396,14 @@
         {
           "agent": "Claude",
           "mode": "contre_expertise",
-          "etat": "a_confier"
+          "etat": "livree",
+          "preuve": "Contre-expertise commune #183/#186 du 20/12 avant fusion ; écart sur le relevé des schémas manquants corrigé par #188."
         }
       ],
       "priorite": "P1",
       "etat": "livre",
-      "reference": "echanges/communication/ARCHITECTURE-001.md"
+      "reference": "echanges/communication/ARCHITECTURE-001.md",
+      "pr": 186
     }
   ],
   "moteurs": [
@@ -350,7 +420,7 @@
       "id": "SQLQ",
       "role": "Qualité de la langue",
       "version": "Contrat v1.0 · lot 014",
-      "couverture": "167 règles actives (bilan lot 014, #144)",
+      "couverture": "167 règles actives (#144) ; 104 faits SQKE reconnus sur 363 ; 3 conseils sur 536 questions réelles (recette du lot 014)",
       "etat": "Observation seulement",
       "limite": "Terme inconnu jamais jugé faux ; aucune réécriture automatique.",
       "reference": "connaissances/sqlq/CONTRAT-SQLQ-v1.md"
