@@ -85,9 +85,9 @@
       "titre": "Productivité IA et Skills",
       "etat": "livre",
       "responsable": "ChatGPT / Codex / Claude",
-      "dependances": "PR #178 fusionnée, quatre Skills intégrés ; catalogue de cinq Skills actualisé dans #180.",
+      "dependances": "#178, #180, #181 fusionnées ; six Skills communs, dont soccaquiz-communication (vitrine, prévisualisation, plaquettes), dans lot/OPTI-skills-passation.",
       "validation": "CI, usage réel des Skills et mesure des économies.",
-      "action": "Relire et fusionner la PR OPTI-docs, puis qualifier l’usage réel des Skills et préparer OPTI-004 à 007.",
+      "action": "Relire et fusionner lot/OPTI-skills-passation, puis qualifier l’usage réel des Skills et préparer OPTI-004 à 007.",
       "pr": 178,
       "missions": [
         {
@@ -293,7 +293,7 @@
       "responsable": "ChatGPT / Codex / Yan",
       "dependances": "Sources UI, fixtures Playwright, mascottes et schémas GitHub ; captures fictives.",
       "validation": "Fonctions par groupe et vrais écrans parent/apprenant ; PDF A4 lisible, HTML modifiable, inventaire exhaustif et crédits.",
-      "action": "Inventorier les fonctions et capturer les écrans réels de démonstration ; produire le PDF et sa source.",
+      "action": "Relire et qualifier la V1 A4 et les 42 entrées (couverture par groupe) ; intégrer ensuite la rubrique Documentation de la console et réutiliser les captures pour ACCUEIL-001.",
       "missions": [
         {
           "agent": "Codex",
@@ -303,12 +303,13 @@
         {
           "agent": "ChatGPT",
           "mode": "creation",
-          "etat": "a_confier"
+          "etat": "livree",
+          "preuve": "PR #183 ; CI #203 verte (8a65b63), PDF 2 pages A4 contrôlé et 21 captures de recette ; qualification Yan restante."
         }
       ],
       "priorite": "P1",
-      "etat": "a_faire",
-      "reference": "echanges/communication/PLAQUETTE-001.md"
+      "etat": "livre",
+      "reference": "echanges/communication/plaquette-001/README.md"
     },
     {
       "id": "ARCHITECTURE-001",
@@ -316,12 +317,13 @@
       "responsable": "ChatGPT / Claude / Yan",
       "dependances": "Code des interfaces, relais, Drive, IA, GitHub Pages et console ; architecture actuelle, pas historique.",
       "validation": "Flux et droits exacts par rôle ; schéma A4, source modifiable ; contre-expertise et accord Yan.",
-      "action": "Auditer les routes et flux puis réaliser le diagramme et la plaquette ; prévoir accès console.",
+      "action": "PR #186 : contre-expertise Claude des droits et flux, validation Yan du PDF, puis rubrique Documentation avec PLAQUETTE-001.",
       "missions": [
         {
           "agent": "ChatGPT",
           "mode": "documentation",
-          "etat": "a_confier"
+          "etat": "livree",
+          "preuve": "PR #186 : PDF A4 2 pages contrôlé, source HTML et matrice des flux, audit main 546a655 ; plan console."
         },
         {
           "agent": "Claude",
@@ -330,7 +332,7 @@
         }
       ],
       "priorite": "P1",
-      "etat": "a_faire",
+      "etat": "livre",
       "reference": "echanges/communication/ARCHITECTURE-001.md"
     }
   ],

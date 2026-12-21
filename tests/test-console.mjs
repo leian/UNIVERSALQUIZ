@@ -397,6 +397,21 @@ ok(invitation.includes('https://app.soccaquiz.fr/connexion/'), 'le mail d\'invit
   ok(mod.chantiers[0].action === 'Contrôler les preuves' && JSON.stringify(mod.chantiers.slice(1)) === JSON.stringify(pilotageFixture.chantiers.slice(1)) && JSON.stringify(mod.moteurs) === JSON.stringify(pilotageFixture.moteurs), 'outil pilotage : un seul chantier modifié');
   const refuseMaj = (sha,patch) => { try { appliquer(ini,'SQCE-003',sha,date,patch); return false; } catch { return true; } };
   ok(refuseMaj('ancien', {action:'x'}) && refuseMaj(h,{id:'AUTRE'}) && refuseMaj(h,{etat:'valide'}) && refuseMaj(h,{missions:[{agent:'Claude',mode:'contre_expertise',etat:'livree'}]}), 'outil pilotage : concurrence, champ interdit, validation et preuve manquante refusés');
+  // 24 PR distinctes, 25 chantiers au maximum ; les liens partagés ne consomment pas deux places.
+  const capacite = n => ({ ...legacy, chantiers: Array.from({ length:n }, (_, i) => ({
+    ...legacy.chantiers[0], id:'CAP-' + (i + 1), pr:1000 + i
+  })) });
+  const max = capacite(24), partage = capacite(25);
+  partage.chantiers[24].pr = partage.chantiers[0].pr;
+  ok(ctx.pilotageManifeste_(JSON.stringify(max)).chantiers.length === 24 &&
+    ctx.pilotageManifeste_(JSON.stringify(partage)).chantiers.length === 25,
+    'pilotage : 24 PR distinctes acceptées, même avec 25 chantiers partageant une PR');
+  ok(invalid(m => { m.chantiers = capacite(25).chantiers; }) &&
+    invalid(m => { m.chantiers = capacite(26).chantiers.map(x => ({ ...x, pr:1000 })); }),
+    'pilotage : 25 PR distinctes ou 26 chantiers refusés');
+  const ajouter = capacite(24); delete ajouter.chantiers[23].pr;
+  const aj = JSON.stringify(ajouter), plein = appliquer(aj,'CAP-24',empreinte(aj),date,{pr:1023});
+  ok(JSON.parse(plein).chantiers[23].pr === 1023, 'outil pilotage : association de la 24e PR acceptée');
   const commitsAvant = commits.length, appelsAvant = pilotageAppels.length;
   actif = '';
   let refuse = false; try { ctx.apiPilotage(true); } catch (e) { refuse = /Réservé/.test(e.message); }
@@ -421,6 +436,34 @@ ok(invitation.includes('https://app.soccaquiz.fr/connexion/'), 'le mail d\'invit
   depot['pilotage/chantiers.json'] = source; delete cache['pilotage-tentative-v1'];
   const retour = ctx.apiPilotage(false);
   ok(retour.chantiers.length === pilotageFixture.chantiers.length && !retour.ancien && commits.length === commitsAvant && pilotageAppels.every(x => x.methode === 'get'), 'pilotage : récupération après panne, lecture seule');
+  // Charge maximale, avec un chantier supplémentaire pointant vers une PR déjà suivie.
+  // Deux cas : les 24 PR figurent dans la liste ouverte ; puis aucune, nécessitant 24 lectures individuelles.
+  const ouvertesAvant = pilotageOuvertes.slice(), fermesAvant = pilotageFermes.slice();
+  const vingtQuatre = max.chantiers.map(c => ppr(c.pr,'open'));
+  try {
+    depot['pilotage/chantiers.json'] = JSON.stringify(partage);
+    pilotageOuvertes.splice(0, pilotageOuvertes.length, ...vingtQuatre);
+    let debut = pilotageAppels.length;
+    let resultat = ctx.pilotageCollecter_();
+    ok(resultat.prs.length === 24 && resultat.chantiers.length === 25 &&
+      resultat.prs.every(p => p.etat === 'ouverte' && p.ci.etat === 'absente') &&
+      pilotageAppels.length - debut === 26,
+      'pilotage : 24 PR ouvertes, CI de chacune, 26 GET (manifeste + liste + 24 CI)');
+    pilotageOuvertes.splice(0, pilotageOuvertes.length, ...Array.from({ length:50 }, (_, i) => ppr(2000 + i,'open')));
+    pilotageFermes.push(...vingtQuatre);
+    debut = pilotageAppels.length;
+    resultat = ctx.pilotageCollecter_();
+    const appels = pilotageAppels.slice(debut);
+    ok(resultat.prs.length === 24 && resultat.prs.every(p => p.etat === 'ouverte' && p.ci.etat === 'absente') &&
+      resultat.listeLimitee && resultat.autres.length === 15 && resultat.autresTotal === 50 &&
+      appels.length === 50 && appels.every(x => x.methode === 'get'),
+      'pilotage : 24 PR hors liste récupérées individuellement, 50 GET au maximum, autres PR toujours bornées');
+  } finally {
+    pilotageOuvertes.splice(0, pilotageOuvertes.length, ...ouvertesAvant);
+    pilotageFermes.splice(0, pilotageFermes.length, ...fermesAvant);
+    depot['pilotage/chantiers.json'] = source;
+  }
+
 }
 
 // onglets Pilotage, Mascottes et Récompenses affichés dans un vrai navigateur (google.script.run simulé) : aucune erreur

@@ -921,7 +921,7 @@ function pilotageManifeste_(texte) {
     }
     return c;
   });
-  if (prs.size > 12) throw new Error('Trop de PR suivies.');
+  if (prs.size > 24) throw new Error('Trop de PR suivies.');
   return { revue: m.revue, chantiers, moteurs };
 }
 
