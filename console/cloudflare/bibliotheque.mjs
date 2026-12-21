@@ -48,15 +48,38 @@ export function construireChangement(index,d,now=Date.now){
   if(texte!==null)fichiers.push({path:'docs/bibliotheque/'+id+'.txt',mode:'100644',type:'blob',content:texte});
   return {action,id,fichiers,entree:i.quiz.find(q=>q.id===id)||null};
 }
+// Transport partagé : délai explicite sur la lecture complète, aucune redirection suivie.
+export async function transportGithub(url,options,delai,fetcher,traiter){
+  let controle,timer;
+  try{
+    controle=new AbortController();
+    timer=setTimeout(()=>controle.abort(),delai);
+  }catch{throw Error('préparation du délai indisponible');}
+  try{
+    let r;
+    try{r=await fetcher(url,{...options,redirect:'manual',signal:controle.signal});}
+    catch(e){
+      if(controle.signal.aborted||e?.name==='AbortError'||e?.name==='TimeoutError')throw Error('délai dépassé');
+      // Catégories fermées, jamais le message brut (qui peut contenir des données sensibles).
+      const m=String(e?.message||'').toLowerCase();
+      if(/\bdns\b|enotfound|eai_again|resolve host/.test(m))throw Error('résolution DNS');
+      if(/\btls\b|certificate|\bssl\b/.test(m))throw Error('connexion TLS');
+      if(/network|fetch failed|connection|socket/.test(m))throw Error('connexion réseau');
+      throw Error(e?.name==='TypeError'?'requête refusée par le runtime':'erreur de transport');
+    }
+    return await traiter(r,controle.signal);
+  }finally{clearTimeout(timer);}
+}
 export async function github(env,path,body,fetcher,write=false){
   const token=write?env.GITHUB_BIBLIO_PR:env.GITHUB_LECTURE;
   const headers={'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','User-Agent':'SoccaQuiz-console'};
   if(token)headers.Authorization='Bearer '+token;
   if(body)headers['Content-Type']='application/json';
-  const r=await fetcher(ROOT+path,{method:body?'POST':'GET',headers,body:body?JSON.stringify(body):undefined,redirect:'error',signal:AbortSignal.timeout(6000)});
-  if(!r.ok)throw Error('GitHub indisponible ou action refusée.');
-  const text=await r.text();if(text.length>2_000_000)throw Error('Réponse GitHub trop grande.');
-  return JSON.parse(text);
+  return transportGithub(ROOT+path,{method:body?'POST':'GET',headers,body:body?JSON.stringify(body):undefined},6000,fetcher,async r=>{
+    if(!r.ok)throw Error('GitHub indisponible ou action refusée.');
+    const text=await r.text();if(text.length>2_000_000)throw Error('Réponse GitHub trop grande.');
+    return JSON.parse(text);
+  });
 }
 export async function fichier(env,path,base,fetcher){
   const f=await github(env,'/contents/'+path+'?ref='+base,null,fetcher);
