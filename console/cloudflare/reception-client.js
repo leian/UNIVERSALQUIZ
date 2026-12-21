@@ -28,6 +28,19 @@
     panel.replaceChildren(el('p','Chargement…'));
     try{const d=await api('/api/reglages');if(g!==generation)return;panel.replaceChildren();el('h2','Réglages',panel);
       tableau(panel,['Service','État'],[['Access',d.access?'Compte vérifié':'Non vérifié'],['Réception',d.mode],['GitHub lecture',d.githubLecture?'Jeton configuré':'Lecture publique'],['Bibliothèque',d.bibliotheque?'PR autorisées':'Aperçu seulement'],['Saisons',d.saisons?'PR autorisées':'Plan local'],['Gmail',d.gmailConfigure?d.mail:'Non configuré'],['Plafond mail sur 24 h',d.mailPlafond??'Non défini'],['Bilan relais',d.bilanRelais?'Jeton configuré':'Non relié']]);
+      if(d.mode==='recette'){
+        const section=el('section',null,panel);el('h3','Diagnostic GitHub',section);
+        const resultat=el('div',null,section);resultat.setAttribute('role','status');
+        const b=button('Tester la lecture GitHub',section,async()=>{
+          b.disabled=true;resultat.replaceChildren(el('p','Test en cours…'));
+          try{const x=await api('/api/diagnostic-github');if(g!==generation)return;
+            resultat.replaceChildren(el('p','Mode : '+x.mode));
+            tableau(resultat,['Lecture','HTTP','État','Quota restant','Quota total','Réessai (s)'],x.tests.map(t=>[t.nom,t.http??'—',t.etat,t.restant??'—',t.limite??'—',t.attente??'—']));
+            const derniere=x.tests.at(-1);if(derniere?.reinitialisation)el('p','Renouvellement du quota : '+new Date(derniere.reinitialisation*1000).toLocaleString('fr-FR',{timeZone:'Europe/Paris'}),resultat);
+          }catch{if(g===generation)resultat.replaceChildren(el('p','Diagnostic indisponible.'));}
+          finally{b.disabled=false;}
+        });
+      }
       el('p','Les secrets se configurent dans Cloudflare uniquement après autorisation. Aucun secret ne transite par cet écran.',panel);
       lien(panel,'Cloudflare — Workers et Pages','https://dash.cloudflare.com/?to=/:account/workers-and-pages');
       el('p','Ne modifiez pas les clés du relais familles. La bascule de l’adresse publique nécessite une PR spécifique.',panel);
