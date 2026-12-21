@@ -10,7 +10,7 @@ const k='lecteurs-f/accueil',positions={[k]:{'bonnet-noel':[100,30,50,0]}};
 let postes=0;
 try{
  for(const viewport of [{width:1200,height:800},{width:375,height:812}]){
-  const page=await browser.newPage({viewport});const erreurs=[];page.on('pageerror',e=>erreurs.push(e.message));page.on('dialog',d=>d.accept());
+  const page=await browser.newPage({viewport});const erreurs=[];let bilanDisponible=false,lecturesBilan=0;page.on('pageerror',e=>erreurs.push(e.message));page.on('dialog',d=>d.accept());
   await page.route('**/*',async route=>{
    const u=new URL(route.request().url());if(u.origin!==origine)return route.abort();
    let data;
@@ -18,7 +18,7 @@ try{
    if(u.pathname==='/api/saisons')data=route.request().method()==='POST'?(postes++,{forcee:'hiver',local:true,plan:{path:'src/Code.gs',forcee:'hiver'}}):{base:'a'.repeat(40),catalogue:{accessoires:[{id:'bonnet-noel',nom:'Bonnet',saison:'noel',place:'tete'}]},auto:positions,reglages:{},dispo:['bonnet-noel'],forcee:'',jeton:false};
    if(u.pathname==='/api/reglages')data={access:true,mode:'recette',githubLecture:false};
    if(u.pathname==='/api/statistiques')data={cycle:1,totaux:{installation:5,suppression:1},semaines:[{semaine:'2026-12-14',installation:5,suppression:1}],archives:[{id:0,ferme:1790000000000,installation:8,suppression:2}],archivesImportees:[{nom:'Statistiques (archive du 01/01/2026)',installation:12,suppression:3}],archiveSuite:null,illus:{envois:1,partMoyenne:12,notions:[{notion:'pistil',n:1,classes:['6e'],matieres:['sciences']}]}};
-   if(u.pathname==='/api/bilan-relais')data={sansJeton:true};
+   if(u.pathname==='/api/bilan-relais'){lecturesBilan++;data=bilanDisponible?{drive:{jours:[{jour:'2026-12-20',appels:42,refus:1,erreurs:2}],total30:42,pointeMinute:4,quota30:1,erreurs30:2}}:{sansJeton:true};}
    if(data)return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(data)});
    const r=await admin.fetch(new Request(u),{ACCESS_AUD:'recette'},ctx);return route.fulfill({status:r.status,headers:Object.fromEntries(r.headers),body:await r.text()});
   });
@@ -28,9 +28,19 @@ try{
   await tab('Récompenses').click();await page.locator('#historique textarea').first().waitFor();
   await tab('Saisons').click();await page.locator('#sa-forcee').waitFor();await page.locator('#sa-forcee').selectOption('hiver');await page.getByText('Plan local uniquement',{exact:false}).waitFor();assert.equal(await page.locator('#historique').getByText('Plan local uniquement',{exact:false}).count(),1);
   await tab('Statistiques').click();await page.getByText('pistil',{exact:true}).waitFor();await page.getByText('Statistiques (archive du 01/01/2026)',{exact:true}).waitFor();await page.getByText('Bilan non relié.',{exact:false}).waitFor();
+  await tab('Quotas').click();await page.getByText('Bilan non relié.',{exact:false}).waitFor();
+  assert.equal(lecturesBilan,2); // Statistiques + Quotas, aucune lecture périodique
+  await page.locator('#quota-releve-workers').fill('95000');await page.getByText('95 % — Critique',{exact:true}).waitFor();
+  await page.locator('#quota-actifs').selectOption('100');
+  await page.getByRole('heading',{name:/50.000 inscrits.*50.000 actifs/}).waitFor();
+  assert.match(await page.locator('#quota-projections').innerText(),/Plafond atteint ou dépassé/);
+  assert.equal(lecturesBilan,2); // Les hypothèses ne déclenchent aucune requête
+  bilanDisponible=true;await page.getByRole('button',{name:'Actualiser les mesures Drive'}).click();await page.getByText('Appels sur la période disponible (30 jours max.)',{exact:true}).waitFor();
+  assert.equal(lecturesBilan,3);
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),viewport.width);
   await tab('Liens').click();await page.getByRole('link',{name:'Quota Drive'}).waitFor();
   await tab('Réglages').click();await page.getByText('Aperçu seulement',{exact:true}).waitFor();
   assert.deepEqual(erreurs,[]);await page.close();
  }
- assert.equal(postes,2);console.log('2 formats : 6 onglets contrôlés par format, saison locale sans écriture distante.');
+ assert.equal(postes,2);console.log('2 formats : 7 onglets contrôlés par format, saison locale sans écriture distante.');
 }finally{await browser.close();}
