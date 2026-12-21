@@ -61,10 +61,27 @@
     }
     const observation=el('section',null,panel);observation.className='box';
     el('h3','Consommation observée',observation);
-    el('p','Cloudflare Workers, lignes facturées D1 et unités/minute Drive : sources officielles non connectées. Saisissez, si besoin, un relevé de votre tableau fournisseur. La saisie est locale à cet écran et n’est pas enregistrée.',observation);
+    el('p','Cloudflare : relevé agrégé du compte de recette depuis minuit UTC, potentiellement différé ou échantillonné. Ce n’est pas un relevé de facturation. Les unités/minute Drive restent manuelles. La saisie manuelle est locale à cet écran et n’est pas enregistrée.',observation);
+    const etatCF=el('p','Lecture Cloudflare…',observation);etatCF.setAttribute('role','status');
+    let enCoursCF=false;const sortiesCF=new Map();
+    const boutonCF=button('Actualiser les mesures Cloudflare',observation,chargerCF);
+    async function chargerCF(){
+      if(enCoursCF)return;enCoursCF=true;boutonCF.disabled=true;etatCF.textContent='Lecture Cloudflare…';
+      for(const {zone,ref} of sortiesCF.values()){zone.replaceChildren(el('p','Lecture en cours…'));}
+      try{
+        const x=await api('/api/quotas-cloudflare');if(g!==generation)return;
+        const messages={non_configure:'Lecture Cloudflare non configurée en recette.',refuse:'Accès Cloudflare refusé.',limite:'Limite de lecture Cloudflare atteinte.',indisponible:'Mesures Cloudflare indisponibles.',sans_donnees:'Aucune donnée Cloudflare retournée.',partiel:'Mesures Cloudflare partielles.',ok:'Mesures Cloudflare reçues.'};
+        etatCF.textContent=(messages[x.etat]||messages.indisponible)+(x.etat==='ok'||x.etat==='partiel'?' Journée UTC : '+x.jourUTC+' · lecture à '+new Date(x.luA).toLocaleTimeString('fr-FR',{timeZone:'UTC'})+' UTC.':'');
+        for(const [id,{zone,ref}] of sortiesCF){
+          const n=x.mesures?.[id];zone.replaceChildren(el('p','Cloudflare Analytics : '+(Number.isFinite(n)&&n>=0?fmt(n)+' '+ref.unite:'Non renseigné')));
+          if(Number.isFinite(n)&&n>=0)jauge(el('div',null,zone),n,ref);
+        }
+      }catch{if(g===generation){etatCF.textContent='Mesures Cloudflare indisponibles. Réessayez.';for(const {zone} of sortiesCF.values())zone.replaceChildren(el('p','Cloudflare Analytics : Non renseigné'));}}
+      finally{enCoursCF=false;boutonCF.disabled=false;}
+    }
     for(const ref of QUOTAS_REFERENCE){
       const c=el('div',null,observation);c.className='carte';
-      el('h4',ref.nom,c);const label=el('label','Relevé manuel — '+ref.unite,c);const input=el('input',null,label);input.type='number';input.min='0';input.step='1';input.style.display='block';input.style.maxWidth='100%';input.placeholder='Non renseigné';input.id='quota-releve-'+ref.id;
+      el('h4',ref.nom,c);if(ref.id!=='drive'){const zone=el('div',null,c);sortiesCF.set(ref.id,{zone,ref});}const label=el('label','Relevé manuel — '+ref.unite,c);const input=el('input',null,label);input.type='number';input.min='0';input.step='1';input.style.display='block';input.style.maxWidth='100%';input.placeholder='Non renseigné';input.id='quota-releve-'+ref.id;
       el('p','Référence '+ref.offre+' : '+fmt(ref.limite)+' '+ref.unite,c);
       const sortie=el('div',null,c);sortie.setAttribute('role','status');
       jauge(sortie,null,ref);input.addEventListener('input',()=>{const v=input.valueAsNumber;jauge(sortie,nombre(v)?v:null,ref);});
@@ -107,7 +124,7 @@
     for(const c of [actifs,onglets,cache,pic])c.addEventListener('change',rendre);
     el('p','Workers : inclut 0,02 appel de réception par actif et 100 appels admin/jour, hypothèses. D1 : opérations logiques du relais seul, hors index, scans, consolidation et réception. Drive : 3 téléchargements par défaut de cache (200 unités chacun) et 50 unités par écriture ; pic moyen sur 10 min, hors OAuth et autres méthodes. Même sous 70 %, la capacité réelle n’est pas garantie.',scenario);
     const sources=el('p',null,scenario);for(const ref of QUOTAS_REFERENCE.filter(r=>r.id!=='d1Ecritures')){lien(sources,'Référence '+ref.nom,ref.source);sources.append(' · ');}
-    rendre();chargerDrive();
+    rendre();chargerDrive();chargerCF();
   }
   async function statistiques(g,archiveApres=""){
     panel.replaceChildren(el('p','Chargement…'));

@@ -14,6 +14,8 @@
 
 - 21 déc. 2026, PR #190 : archives statistiques Apps Script consultables par pages de 25 et compteurs des cycles D1 fermés affichés ; profil de charge explicite non activé, compteur de fenêtre indexé et migration de schéma additive. 50 000 réceptions statistiques fictives en SQLite local (dont 6 000 sur 10 min), aucune perte ; ne démontre ni quota ni concurrence D1 réelle. Ne pas utiliser le profil charge sur un hôte public avant protections WAF et budget validés. Voir console/cloudflare/README.md. Pas de production, import réel ni mail. #189 reste ouverte : suivi à coordonner.
 
+- Suite 21 déc., PR #190 : onglet Quotas et modèle 50 000 inscrits, CI ordinateur/mobile verte sur 4b1a960. Lecture analytique Cloudflare facultative développée en recette uniquement, sans secret créé ; accès réel et vérification des chiffres à autoriser. Drive unités toujours manuelles. Voir console/cloudflare/README.md ; #189 reste propriétaire de l’actualisation du manifeste.
+
 ## Communication et documentation · 19 déc. 2026
 - ACCUEIL-001, PLAQUETTE-001 et ARCHITECTURE-001 : cahiers préparés dans `echanges/communication/`, indexés dans `pilotage/chantiers.json`. Inventaire et captures mutualisés, sources modifiables + PDF A4 à réaliser, future rubrique Documentation de la console. Choix de maquette et publication soumis à Yan ; aucune modification de l'application à ce stade.
 - PLAQUETTE-001 : V1 livrée pour relecture dans la PR #183, 21 captures de recette fictive, inventaire de travail (42 entrées dont une exclusion), source HTML et PDF A4 recto-verso contrôlé (CI #203). Voir `echanges/communication/plaquette-001/README.md`. Reste à qualifier les fonctions par groupe et à intégrer la rubrique Documentation dans la console après accord de Yan.

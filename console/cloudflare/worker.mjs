@@ -1,3 +1,4 @@
+import {lireAnalytics} from './analytics.mjs';
 import {lireSaisons,saisons} from './saisons.mjs';
 import {statistiques,archiver,bilanRelais} from './statistiques.mjs';
 import {bibliotheque,lireBibliotheque,reconcilier,transportGithub} from './bibliotheque.mjs';
@@ -159,6 +160,7 @@ export default { async fetch(req,env,ctx) {
     const apres=u.searchParams.get('archiveApres')||''; if(apres.length>200)return rep({erreur:'Archive invalide.'},400);
     try{return rep(await statistiques(env.RECEPTION_DB,Date.now,apres));}catch{return rep({erreur:'Statistiques indisponibles.'},503);}
   }
+  if(u.pathname==='/api/quotas-cloudflare')return rep(await lireAnalytics(env));
   if(u.pathname==='/api/bilan-relais'){
     try{return rep(await bilanRelais(env));}catch{return rep({erreur:'Bilan du relais indisponible.'},503);}
   }

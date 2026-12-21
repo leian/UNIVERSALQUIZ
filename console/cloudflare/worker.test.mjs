@@ -133,3 +133,48 @@ test('les choix de scénario ont un effet et les valeurs invalides sont refusée
  assert.equal(bas.actifs,250);assert.equal(bas.media,0);assert.ok(haut.drive>bas.drive);
  assert.throws(()=>projeterQuotas(50001));assert.throws(()=>projeterQuotas(100,{cachePct:-1}));assert.throws(()=>projeterQuotas(100,{picPct:NaN}));
 });
+
+import {lireAnalytics} from './analytics.mjs';
+const analyticsEnv={...env,RECEPTION_ADMIN_ACTIVE:'recette',CLOUDFLARE_ANALYTICS_TOKEN:'FAUX_JETON_ANALYTICS',CLOUDFLARE_ANALYTICS_ACCOUNT_ID:'b'.repeat(32)};
+const instant=()=>Date.parse('2026-12-21T00:02:03Z');
+const donneesAnalytics=(workers=30000,reads=12345,writes=0)=>({data:{viewer:{accounts:[{workersInvocationsAdaptive:[{sum:{requests:workers}}],d1AnalyticsAdaptiveGroups:[{sum:{rowsRead:reads,rowsWritten:writes}}]}]}},errors:null});
+test('Analytics : un POST GraphQL fixe, journée UTC, totaux compte, aucune fuite',async()=>{
+ let appels=0;
+ const d=await lireAnalytics(analyticsEnv,async(url,opt)=>{
+   appels++;assert.equal(url,'https://api.cloudflare.com/client/v4/graphql');assert.equal(opt.method,'POST');assert.equal(opt.redirect,'error');assert.ok(opt.signal);
+   assert.equal(opt.headers.Authorization,'Bearer FAUX_JETON_ANALYTICS');
+   const {query,variables}=JSON.parse(opt.body);assert.match(query,/workersInvocationsAdaptive/);assert.match(query,/d1AnalyticsAdaptiveGroups/);assert.doesNotMatch(query,/scriptName:|databaseId:|mutation/);
+   assert.deepEqual(variables,{accountTag:'b'.repeat(32),start:'2026-12-21T00:00:00.000Z',end:'2026-12-21T00:02:03.000Z',day:'2026-12-21'});
+   return Response.json(donneesAnalytics());
+ },instant);
+ assert.equal(appels,1);assert.equal(d.etat,'ok');assert.deepEqual(d.mesures,{workers:30000,d1Lectures:12345,d1Ecritures:0});
+ assert.doesNotMatch(JSON.stringify(d),/FAUX_JETON|b{32}/);
+});
+test('Analytics : désactivé sans les deux réglages ou hors recette ; route GET Access uniquement',async()=>{
+ for(const e of [{...analyticsEnv,CLOUDFLARE_ANALYTICS_TOKEN:undefined},{...analyticsEnv,CLOUDFLARE_ANALYTICS_ACCOUNT_ID:'invalide'},{...analyticsEnv,RECEPTION_ADMIN_ACTIVE:'production'}]){
+   let appels=0;const d=await lireAnalytics(e,async()=>{appels++;},instant);assert.equal(d.etat,'non_configure');assert.equal(appels,0);
+ }
+ const path='/api/quotas-cloudflare';
+ assert.equal((await worker.fetch(request(path),analyticsEnv,{})).status,403);
+ assert.equal((await worker.fetch(request(path,{method:'POST'}),analyticsEnv,auth)).status,405);
+ const r=await worker.fetch(request(path+'?account=autre'),env,auth);assert.equal(r.status,200);assert.equal((await r.json()).etat,'non_configure');assert.match(r.headers.get('Cache-Control'),/no-store/);
+});
+test('Analytics : inconnues distinctes de zéro, pas de total trompeur en cas GraphQL incomplet',async()=>{
+ const p=donneesAnalytics(0,123,0);p.data.viewer.accounts[0].d1AnalyticsAdaptiveGroups=[];
+ let d=await lireAnalytics(analyticsEnv,async()=>Response.json(p),instant);
+ assert.equal(d.etat,'partiel');assert.deepEqual(d.mesures,{workers:0,d1Lectures:null,d1Ecritures:null});
+ for(const resultat of [{data:{viewer:{accounts:[]}}},{...donneesAnalytics(),errors:[{message:'FAUX_JETON_ANALYTICS'}]},{errors:'invalide'}]){
+   d=await lireAnalytics(analyticsEnv,async()=>Response.json(resultat),instant);
+   assert.equal(d.etat,'indisponible');assert.ok(Object.values(d.mesures).every(v=>v===null));assert.doesNotMatch(JSON.stringify(d),/FAUX_JETON/);
+ }
+ d=await lireAnalytics(analyticsEnv,async()=>Response.json(donneesAnalytics('0',-1,null)),instant);assert.equal(d.etat,'sans_donnees');
+});
+test('Analytics : aucun retry, redirection, réponse invalide, limite ou délai sans message brut',async()=>{
+ for(const [status,etat] of [[401,'refuse'],[403,'refuse'],[429,'limite'],[302,'indisponible'],[503,'indisponible'],[200,'indisponible']]){
+   let n=0;const d=await lireAnalytics(analyticsEnv,async()=>{n++;return new Response('FAUX_JETON_ANALYTICS',{status});},instant);
+   assert.equal(n,1);assert.equal(d.etat,etat);assert.doesNotMatch(JSON.stringify(d),/FAUX_JETON/);
+ }
+ const grand=await lireAnalytics(analyticsEnv,async()=>new Response('x'.repeat(65537)),instant);assert.equal(grand.etat,'indisponible');
+ const timeout=await lireAnalytics(analyticsEnv,async(_url,opt)=>new Promise((_res,rej)=>opt.signal.addEventListener('abort',()=>rej(Error('FAUX_JETON_ANALYTICS')),{once:true})),instant,5);
+ assert.equal(timeout.etat,'indisponible');assert.doesNotMatch(JSON.stringify(timeout),/FAUX_JETON/);
+});
