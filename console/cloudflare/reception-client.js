@@ -72,6 +72,15 @@
         const x=await api('/api/quotas-cloudflare');if(g!==generation)return;
         const messages={non_configure:'Lecture Cloudflare non configurée en recette.',refuse:'Accès Cloudflare refusé.',limite:'Limite de lecture Cloudflare atteinte.',indisponible:'Mesures Cloudflare indisponibles.',sans_donnees:'Aucune donnée Cloudflare retournée.',partiel:'Mesures Cloudflare partielles.',ok:'Mesures Cloudflare reçues.'};
         etatCF.textContent=(messages[x.etat]||messages.indisponible)+(x.etat==='ok'||x.etat==='partiel'?' Journée UTC : '+x.jourUTC+' · lecture à '+new Date(x.luA).toLocaleTimeString('fr-FR',{timeZone:'UTC'})+' UTC.':'');
+        if(x.diagnostics&&(x.etat!=='ok')){
+          const causes={aucune:'Lecture réussie',http:'Erreur HTTP',graphql:'Erreur GraphQL',graphql_acces:'Accès GraphQL refusé',graphql_schema:'Schéma ou paramètres GraphQL refusés',graphql_limite:'Limite GraphQL atteinte',reponse:'Réponse illisible',taille:'Réponse trop volumineuse',compte:'Compte absent ou ambigu',donnees:'Données absentes ou partielles',delai:'Délai dépassé',reseau:'Échec réseau ou redirection'};
+          const diagnostic=(jeu,nom)=>{
+            const d=x.diagnostics[jeu];if(!d)return '';
+            const cause=Object.hasOwn(causes,d.cause)?causes[d.cause]:'Indisponible';
+            return nom+' : '+cause+(Number.isInteger(d.http)&&d.http>=100&&d.http<=599?' (HTTP '+d.http+')':'')+'.';
+          };
+          etatCF.textContent+=' '+[diagnostic('workers','Workers'),diagnostic('d1','D1')].filter(Boolean).join(' ');
+        }
         for(const [id,{zone,ref}] of sortiesCF){
           const n=x.mesures?.[id];zone.replaceChildren(el('p','Cloudflare Analytics : '+(Number.isFinite(n)&&n>=0?fmt(n)+' '+ref.unite:'Non renseigné')));
           if(Number.isFinite(n)&&n>=0)jauge(el('div',null,zone),n,ref);
@@ -259,3 +268,4 @@
     }catch{if(g===generation)panel.replaceChildren(el('p','Réception indisponible.'));}
   }
 })();
+

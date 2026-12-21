@@ -138,16 +138,22 @@ import {lireAnalytics} from './analytics.mjs';
 const analyticsEnv={...env,RECEPTION_ADMIN_ACTIVE:'recette',CLOUDFLARE_ANALYTICS_TOKEN:'FAUX_JETON_ANALYTICS',CLOUDFLARE_ANALYTICS_ACCOUNT_ID:'b'.repeat(32)};
 const instant=()=>Date.parse('2026-12-21T00:02:03Z');
 const donneesAnalytics=(workers=30000,reads=12345,writes=0)=>({data:{viewer:{accounts:[{workersInvocationsAdaptive:[{sum:{requests:workers}}],d1AnalyticsAdaptiveGroups:[{sum:{rowsRead:reads,rowsWritten:writes}}]}]}},errors:null});
-test('Analytics : un POST GraphQL fixe, journée UTC, totaux compte, aucune fuite',async()=>{
- let appels=0;
+test('Analytics : deux POST GraphQL fixes et indépendants, journée UTC, totaux compte, aucune fuite',async()=>{
+ const appels=[];
  const d=await lireAnalytics(analyticsEnv,async(url,opt)=>{
-   appels++;assert.equal(url,'https://api.cloudflare.com/client/v4/graphql');assert.equal(opt.method,'POST');assert.equal(opt.redirect,'error');assert.ok(opt.signal);
+   assert.equal(url,'https://api.cloudflare.com/client/v4/graphql');assert.equal(opt.method,'POST');assert.equal(opt.redirect,'error');assert.ok(opt.signal);
    assert.equal(opt.headers.Authorization,'Bearer FAUX_JETON_ANALYTICS');
-   const {query,variables}=JSON.parse(opt.body);assert.match(query,/workersInvocationsAdaptive/);assert.match(query,/d1AnalyticsAdaptiveGroups/);assert.doesNotMatch(query,/scriptName:|databaseId:|mutation/);
-   assert.deepEqual(variables,{accountTag:'b'.repeat(32),start:'2026-12-21T00:00:00.000Z',end:'2026-12-21T00:02:03.000Z',day:'2026-12-21'});
+   const {query,variables}=JSON.parse(opt.body);assert.doesNotMatch(query,/scriptName:|databaseId:|mutation/);
+   if(query.includes('workersInvocationsAdaptive')){
+     appels.push('workers');assert.doesNotMatch(query,/d1AnalyticsAdaptiveGroups/);
+     assert.deepEqual(variables,{accountTag:'b'.repeat(32),start:'2026-12-21T00:00:00.000Z',end:'2026-12-21T00:02:03.000Z'});
+   }else{
+     appels.push('d1');assert.match(query,/d1AnalyticsAdaptiveGroups/);assert.deepEqual(variables,{accountTag:'b'.repeat(32),day:'2026-12-21'});
+   }
    return Response.json(donneesAnalytics());
  },instant);
- assert.equal(appels,1);assert.equal(d.etat,'ok');assert.deepEqual(d.mesures,{workers:30000,d1Lectures:12345,d1Ecritures:0});
+ assert.deepEqual(appels.sort(),['d1','workers']);assert.equal(d.etat,'ok');assert.deepEqual(d.mesures,{workers:30000,d1Lectures:12345,d1Ecritures:0});
+ assert.deepEqual(d.diagnostics,{workers:{etat:'ok',cause:'aucune',http:200},d1:{etat:'ok',cause:'aucune',http:200}});
  assert.doesNotMatch(JSON.stringify(d),/FAUX_JETON|b{32}/);
 });
 test('Analytics : désactivé sans les deux réglages ou hors recette ; route GET Access uniquement',async()=>{
@@ -172,9 +178,38 @@ test('Analytics : inconnues distinctes de zéro, pas de total trompeur en cas Gr
 test('Analytics : aucun retry, redirection, réponse invalide, limite ou délai sans message brut',async()=>{
  for(const [status,etat] of [[401,'refuse'],[403,'refuse'],[429,'limite'],[302,'indisponible'],[503,'indisponible'],[200,'indisponible']]){
    let n=0;const d=await lireAnalytics(analyticsEnv,async()=>{n++;return new Response('FAUX_JETON_ANALYTICS',{status});},instant);
-   assert.equal(n,1);assert.equal(d.etat,etat);assert.doesNotMatch(JSON.stringify(d),/FAUX_JETON/);
+   assert.equal(n,2);assert.equal(d.etat,etat);assert.doesNotMatch(JSON.stringify(d),/FAUX_JETON/);
  }
  const grand=await lireAnalytics(analyticsEnv,async()=>new Response('x'.repeat(65537)),instant);assert.equal(grand.etat,'indisponible');
  const timeout=await lireAnalytics(analyticsEnv,async(_url,opt)=>new Promise((_res,rej)=>opt.signal.addEventListener('abort',()=>rej(Error('FAUX_JETON_ANALYTICS')),{once:true})),instant,5);
  assert.equal(timeout.etat,'indisponible');assert.doesNotMatch(JSON.stringify(timeout),/FAUX_JETON/);
+});
+
+
+test('Analytics : un échec GraphQL D1 laisse le total Workers indépendant, diagnostic fermé',async()=>{
+ const d=await lireAnalytics(analyticsEnv,async(_url,opt)=>JSON.parse(opt.body).query.includes('workersInvocationsAdaptive')
+   ?Response.json(donneesAnalytics(0,123,456))
+   :Response.json({...donneesAnalytics(),errors:[{message:'does not have access to the path FAUX_JETON_ANALYTICS',extensions:{secret:'b'.repeat(32)}}]}),instant);
+ assert.equal(d.etat,'partiel');assert.deepEqual(d.mesures,{workers:0,d1Lectures:null,d1Ecritures:null});
+ assert.deepEqual(d.diagnostics.d1,{etat:'refuse',cause:'graphql_acces',http:200});
+ assert.doesNotMatch(JSON.stringify(d),/FAUX_JETON|b{32}|does not have access/);
+});
+test('Analytics : catégories fixes pour schéma, refus HTTP, quota, compte, JSON, taille et délai',async()=>{
+ const cas=[
+   [()=>Response.json({errors:[{message:'Cannot query field FAUX_JETON_ANALYTICS'}]}),'graphql_schema',200],
+   [()=>Response.json({errors:[{message:'Too many requests FAUX_JETON_ANALYTICS'}]}),'graphql_limite',200],
+   [()=>Response.json({errors:[{message:'FAUX_JETON_ANALYTICS'}]}),'graphql',200],
+   [()=>new Response('FAUX_JETON_ANALYTICS',{status:403}),'http',403],
+   [()=>Response.json({data:{viewer:{accounts:[]}}}),'compte',200],
+   [()=>new Response('FAUX_JETON_ANALYTICS'),'reponse',200],
+   [()=>new Response('x'.repeat(65537)),'taille',200],
+   [()=>{throw Error('FAUX_JETON_ANALYTICS')},'reseau',null],
+   [(_url,opt)=>new Promise((_res,rej)=>opt.signal.addEventListener('abort',()=>rej(Error('FAUX_JETON_ANALYTICS')),{once:true})),'delai',null]
+ ];
+ for(const [f,cause,http] of cas){
+   const d=await lireAnalytics(analyticsEnv,f,instant,10);
+   assert.equal(d.diagnostics.workers.cause,cause);assert.equal(d.diagnostics.d1.cause,cause);
+   assert.equal(d.diagnostics.workers.http,http);assert.ok(Object.values(d.mesures).every(v=>v===null));
+   assert.doesNotMatch(JSON.stringify(d),/FAUX_JETON/);
+ }
 });
