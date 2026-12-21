@@ -186,9 +186,9 @@
       "titre": "Libellé de l’aide parent",
       "etat": "livre",
       "responsable": "Codex",
-      "dependances": "#156 ouverte et en conflit : écrite avant #157, elle remettrait « Ton adresse » dans un formulaire passé au vouvoiement.",
+      "dependances": "#156 dépassée par #157, qui a passé le formulaire au vouvoiement ; fermeture sans fusion décidée par Yan le 21/12.",
       "validation": "Vouvoiement et absence de doublon.",
-      "action": "Décision de Yan : clore #156 sans fusion ; le libellé actuel « La réponse arrivera par mail à » est déjà neutre.",
+      "action": "Aucun développement ; ligne à archiver à la prochaine revue. Libellé actuel conservé.",
       "pr": 156,
       "missions": [
         {
@@ -307,9 +307,9 @@
       "titre": "Passation des cinq moteurs",
       "etat": "livre",
       "responsable": "ChatGPT / Claude",
-      "dependances": "Bilan du 14/12 (#152) dépassé : ses éléments encore utiles sont repris dans #189.",
+      "dependances": "Bilan du 14/12 (#152) repris dans #189 ; fermeture sans fusion décidée par Yan le 21/12.",
       "validation": "Rapport unique : moteurs, Cloudflare, Gmail, PR, tests, production, anomalies, décisions, risques et SHA exact.",
-      "action": "Clore #152 sans fusion sur accord de Yan, puis préparer le rapport de fin de semaine de Claude vers ChatGPT.",
+      "action": "Préparer le rapport de fin de semaine de Claude vers ChatGPT.",
       "pr": 189,
       "missions": [
         {
@@ -325,7 +325,7 @@
       "titre": "Moteurs, missions et liaison Skills",
       "etat": "recette",
       "responsable": "ChatGPT / Yan",
-      "dependances": "Fusionné : #179, #180 et plafond de 24 PR #187 ; six Skills communs. #189 en attente de fusion.",
+      "dependances": "Fusionné : #179, #180, plafond de 24 PR #187 et mise à jour du 21/12 #189 ; six Skills communs.",
       "validation": "Vue moteurs et missions, prompts, outil local et tests validés ; pas de déploiement implicite.",
       "action": "Yan confirme la console actualisée ; contrôler actualisation GitHub et réception Propositions avec la nouvelle capacité, puis qualifier la recette.",
       "pr": 187
