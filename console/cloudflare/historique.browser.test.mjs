@@ -10,12 +10,13 @@ const k='lecteurs-f/accueil',positions={[k]:{'bonnet-noel':[100,30,50,0]}};
 let postes=0;
 try{
  for(const viewport of [{width:1200,height:800},{width:375,height:812}]){
-  const page=await browser.newPage({viewport});const erreurs=[];let bilanDisponible=false,lecturesBilan=0,lecturesCF=0,cfDisponible=false,cfPartiel=false;page.on('pageerror',e=>erreurs.push(e.message));page.on('dialog',d=>d.accept());
+  const page=await browser.newPage({viewport});const erreurs=[];let bilanDisponible=false,lecturesBilan=0,lecturesCF=0,cfDisponible=false,cfPartiel=false,lecturesJournal=0;page.on('pageerror',e=>erreurs.push(e.message));page.on('dialog',d=>d.accept());
   await page.route('**/*',async route=>{
    const u=new URL(route.request().url());if(u.origin!==origine)return route.abort();
    let data;
    if(u.pathname==='/api/pilotage')data={erreur:'Recette simulée'};
    if(u.pathname==='/api/saisons')data=route.request().method()==='POST'?(postes++,{forcee:'hiver',local:true,plan:{path:'src/Code.gs',forcee:'hiver'}}):{base:'a'.repeat(40),catalogue:{accessoires:[{id:'bonnet-noel',nom:'Bonnet',saison:'noel',place:'tete'}]},auto:positions,reglages:{},dispo:['bonnet-noel'],forcee:'',jeton:false};
+   if(u.pathname==='/api/journal-mails'){assert.equal(route.request().method(),'GET');lecturesJournal++;data={plafond:5,tentatives24h:2,lignes:[{date:1790000000000,usage:'essai',statut:'incertain'},{date:1790000000001,usage:'invitation',statut:'envoye'}]};}
    if(u.pathname==='/api/reglages')data={access:true,mode:'recette',githubLecture:false};
    if(u.pathname==='/api/statistiques')data={cycle:1,totaux:{installation:5,suppression:1},semaines:[{semaine:'2026-12-14',installation:5,suppression:1}],archives:[{id:0,ferme:1790000000000,installation:8,suppression:2}],archivesImportees:[{nom:'Statistiques (archive du 01/01/2026)',installation:12,suppression:3}],archiveSuite:null,illus:{envois:1,partMoyenne:12,notions:[{notion:'pistil',n:1,classes:['6e'],matieres:['sciences']}]}};
    if(u.pathname==='/api/bilan-relais'){lecturesBilan++;data=bilanDisponible?{drive:{jours:[{jour:'2026-12-20',appels:42,refus:1,erreurs:2}],total30:42,pointeMinute:4,quota30:1,erreurs30:2}}:{sansJeton:true};}
@@ -49,10 +50,13 @@ try{
   bilanDisponible=true;await page.getByRole('button',{name:'Actualiser les mesures Drive'}).click();await page.getByText('Appels sur la période disponible (30 jours max.)',{exact:true}).waitFor();
   assert.equal(lecturesBilan,3);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),viewport.width);
+  await tab('Invitations').click();await page.getByText('2 tentative(s) sur 24 h — plafond : 5.',{exact:true}).waitFor();await page.getByText('Incertain — ne pas renvoyer',{exact:true}).waitFor();
+  assert.equal(lecturesJournal,1);await Promise.all([page.waitForResponse(r=>r.url().endsWith('/api/journal-mails')),page.getByRole('button',{name:'Actualiser le journal'}).click()]);assert.equal(lecturesJournal,2);
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),viewport.width);
   await tab('Liens').click();await page.getByRole('link',{name:'Quota Drive'}).waitFor();
   await tab('Réglages').click();await page.getByText('Aperçu seulement',{exact:true}).waitFor();
   assert.deepEqual(erreurs,[]);await page.close();
  }
- assert.equal(postes,2);console.log('2 formats : 7 onglets contrôlés par format, saison locale sans écriture distante.');
+ assert.equal(postes,2);console.log('2 formats : 8 onglets contrôlés par format, saison locale sans écriture distante.');
 }finally{await browser.close();}
 

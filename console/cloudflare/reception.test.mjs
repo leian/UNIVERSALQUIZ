@@ -129,7 +129,7 @@ test('POST administration : Access, origine exacte, activation séparée',async(
 });
 test('Mail : mode recette seulement, destinataire fixe, jeton hors corps, aucune relance automatique',async()=>{
   const db=makeDB();await recevoir(db,aide,now);const a=rows(db)[0];
-  const env={MAIL_ACTIVE:'recette',GMAIL_CLIENT_ID:'fictif',GMAIL_CLIENT_SECRET:'fictif',GMAIL_REFRESH_TOKEN:'fictif'};
+  const env={MAIL_ACTIVE:'recette',RECEPTION_ADMIN_ACTIVE:'recette',MAIL_PLAFOND_24H:'2',GMAIL_CLIENT_ID:'fictif',GMAIL_CLIENT_SECRET:'fictif',GMAIL_REFRESH_TOKEN:'fictif'};
   const d={id:a.id,attendu:T,action:'repondre-test',texte:'Réponse fictive',confirmer:true};
   let appels=0;
   const envoi=async()=>{appels++;throw Error('réseau');};
@@ -163,7 +163,7 @@ test('Adresses de bascule : anciennes acceptées, hôte exact, sonde Google dist
 });
 
 import {construireChangement,bibliotheque} from './bibliotheque.mjs';
-import {repondreFamille,envoyerInvitation,invitation} from './envois.mjs';
+import {repondreFamille,envoyerInvitation,invitation,journalMails} from './envois.mjs';
 const catalog={version:1,quiz:[],retires:[]};
 const draft={action:'publier',id:'fleur-test',titre:'La fleur',classes:['6e'],matiere:'sciences',texte:quiz};
 test('Bibliothèque : publication validée, version, retraite, réintégration, données privées et filtre',()=>{
@@ -224,7 +224,7 @@ test('Échec ambigu : aucune relance de courrier, modification de demande verrou
 test('Invitation : modèle original, échappement, consentement et essai isolé',async()=>{
   const m=invitation('<img onerror=alert(1)>','& signature');
   assert.match(m.html,/&lt;img/);assert.match(m.html,/&amp; signature/);
-  const db=makeDB(),env={...prod,MAIL_ACTIVE:'recette',RECEPTION_ADMIN_ACTIVE:'recette'};
+  const db=makeDB(),env={...prod,MAIL_ACTIVE:'recette',RECEPTION_ADMIN_ACTIVE:'recette',ADMIN_ROLLOUT:''};
   let vus=[];const envoyer=async(...args)=>vus.push(args);
   const d={email:'contact@example.invalid',prenom:'Test',confirmer:true};
   assert.ok((await envoyerInvitation(db,prod,d,now,envoyer)).erreur);
@@ -376,4 +376,36 @@ test('Profil charge : 50 000 réceptions fictives, plafonds et isolation des gro
   assert.equal((await statistiques(db,now)).totaux.installation,50000);
   assert.equal(db.sql.prepare("SELECT count(*) n FROM reception WHERE type='stat'").get().n,50000);
   assert.equal((await call(stat,{RECEPTION_ACTIVE:'recette',RECEPTION_PROFIL:'invalide',RECEPTION_DB:db,ORIGINES_RECETTE:'https://app.example.invalid'})).status,503);
+});
+
+test('Mail : plafond atomique commun aux essais aide/invitations, historique inclus, aucun renouvellement',async()=>{
+  const db=makeDB();await recevoir(db,aide,now);const a=rows(db)[0];
+  const env={...prod,MAIL_ACTIVE:'recette',RECEPTION_ADMIN_ACTIVE:'recette',ADMIN_ROLLOUT:'',MAIL_PLAFOND_24H:'1'};
+  const d={id:a.id,attendu:T,action:'repondre-test',texte:'Réponse fictive',confirmer:true};
+  let appels=0;const envoyer=async()=>{appels++;};
+  assert.ok((await moderer(db,d,{...env,MAIL_PLAFOND_24H:''},now,envoyer)).erreur);
+  assert.ok((await moderer(db,d,{...env,RECEPTION_ADMIN_ACTIVE:'production'},now,envoyer)).erreur);
+  assert.equal(appels,0);
+  const [x,y]=await Promise.all([moderer(db,d,env,now,envoyer),envoyerInvitation(db,env,{essai:true,confirmer:true},now,envoyer)]);
+  assert.equal([x,y].filter(r=>r.ok).length,1);assert.equal(appels,1);
+  assert.equal((await journalMails(db,env,now)).tentatives24h,1);
+  assert.equal(rows(db)[0].statut,'nouveau');
+  const autre=makeDB();await recevoir(autre,aide,now);const row=rows(autre)[0];
+  autre.sql.prepare("INSERT INTO reception_mails(id,reception_id,date,statut) VALUES(?,?,?,'envoye')").run('ancien',row.id,T);
+  assert.ok((await envoyerInvitation(autre,env,{essai:true,confirmer:true},now,envoyer)).erreur);
+  assert.ok((await moderer(autre,{...d,id:row.id},{...env,MAIL_PLAFOND_24H:'2'},now,envoyer)).erreur);
+  assert.equal(appels,1);assert.equal((await journalMails(autre,env,now)).tentatives24h,1);
+  assert.equal((await journalMails(autre,env,()=>T+86400001)).tentatives24h,0);
+});
+test('Journal mail : lecture Access seule, données minimales et plafond invalide désactivé',async()=>{
+  const db=makeDB();
+  db.sql.prepare("INSERT INTO mails_v2 VALUES(?,?,?,?,?)").run('reference-privee',Date.now(),'demande-privee','aide','incertain');
+  const env={ACCESS_AUD:'recette',RECEPTION_ADMIN_ACTIVE:'recette',RECEPTION_DB:db,MAIL_PLAFOND_24H:'101'};
+  const ctx={access:{aud:'recette',getIdentity:async()=>({email:'soccaquiz@gmail.com'})}};
+  assert.equal((await admin.fetch(req('/api/journal-mails'),env,{})).status,403);
+  const r=await admin.fetch(req('/api/journal-mails'),env,ctx);assert.equal(r.status,200);
+  const data=await r.json();assert.equal(data.plafond,null);assert.equal(data.tentatives24h,1);
+  assert.deepEqual(Object.keys(data.lignes[0]).sort(),['date','statut','usage']);
+  assert.equal(data.lignes[0].statut,'incertain');assert.ok(!JSON.stringify(data).includes('privee'));
+  assert.equal((await admin.fetch(req('/api/journal-mails'),{...env,RECEPTION_ADMIN_ACTIVE:''},ctx)).status,503);
 });

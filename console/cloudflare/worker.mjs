@@ -1,8 +1,9 @@
+import {mailConfigure} from './mail.mjs';
 import {lireAnalytics} from './analytics.mjs';
 import {lireSaisons,saisons} from './saisons.mjs';
 import {statistiques,archiver,bilanRelais} from './statistiques.mjs';
 import {bibliotheque,lireBibliotheque,reconcilier,transportGithub} from './bibliotheque.mjs';
-import {repondreFamille,envoyerInvitation} from './envois.mjs';
+import {repondreFamille,envoyerInvitation,journalMails,limite} from './envois.mjs';
 // Required Notice: Copyright 2026 leian (https://github.com/leian/UNIVERSALQUIZ)
 // Licence PolyForm Noncommercial 1.0.0
 import { lister, moderer } from './admin-reception.mjs';
@@ -168,8 +169,12 @@ export default { async fetch(req,env,ctx) {
     if(env.RECEPTION_ADMIN_ACTIVE!=='recette')return rep({erreur:'Page introuvable.'},404);
     return rep(await diagnosticGithub(env));
   }
+  if(u.pathname==='/api/journal-mails'){
+    if(!actif)return rep({erreur:'Réception non reliée à la console.'},503);
+    try{return rep(await journalMails(env.RECEPTION_DB,env));}catch{return rep({erreur:'Journal mail indisponible.'},503);}
+  }
   if(u.pathname==='/api/reglages'){
-    return rep({access:true,reception:!!actif,mode:env.RECEPTION_ADMIN_ACTIVE==='production'&&env.ADMIN_ROLLOUT==='autorise'?'production':env.RECEPTION_ADMIN_ACTIVE==='recette'?'recette':'inactif',githubLecture:!!env.GITHUB_LECTURE,bibliotheque:env.BIBLIO_ACTIVE==='pr'&&!!env.GITHUB_BIBLIO_PR,mail:env.MAIL_ACTIVE==='recette'?'essai':env.MAIL_ACTIVE==='production'&&env.ADMIN_ROLLOUT==='autorise'&&env.RECEPTION_ADMIN_ACTIVE==='production'?'production':'inactif',gmailConfigure:!!(env.GMAIL_CLIENT_ID&&env.GMAIL_CLIENT_SECRET&&env.GMAIL_REFRESH_TOKEN),mailPlafond:/^\d{1,3}$/.test(env.MAIL_PLAFOND_24H||'')?Number(env.MAIL_PLAFOND_24H):null,bilanRelais:!!env.RELAIS_BILAN_TOKEN,saisons:env.SAISONS_ACTIVE==='pr'&&!!env.GITHUB_SAISONS_PR});
+    return rep({access:true,reception:!!actif,mode:env.RECEPTION_ADMIN_ACTIVE==='production'&&env.ADMIN_ROLLOUT==='autorise'?'production':env.RECEPTION_ADMIN_ACTIVE==='recette'?'recette':'inactif',githubLecture:!!env.GITHUB_LECTURE,bibliotheque:env.BIBLIO_ACTIVE==='pr'&&!!env.GITHUB_BIBLIO_PR,mail:limite(env)&&mailConfigure(env)?'essai':limite(env)&&mailConfigure(env,true)?'production':'inactif',gmailConfigure:!!(env.GMAIL_CLIENT_ID&&env.GMAIL_CLIENT_SECRET&&env.GMAIL_REFRESH_TOKEN),mailPlafond:limite(env)||null,bilanRelais:!!env.RELAIS_BILAN_TOKEN,saisons:env.SAISONS_ACTIVE==='pr'&&!!env.GITHUB_SAISONS_PR});
   }
   if(u.pathname==='/api/bibliotheque'){
     if(!actif)return rep({erreur:'Bibliothèque non reliée à la console.'},503);

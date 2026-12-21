@@ -15,7 +15,7 @@ export function messageBrut(to,subject,body,html=null) {
 export function mailConfigure(env,prod=false){
   return !!(env.GMAIL_CLIENT_ID&&env.GMAIL_CLIENT_SECRET&&env.GMAIL_REFRESH_TOKEN)&&(prod
     ?env.MAIL_ACTIVE==='production'&&env.RECEPTION_ADMIN_ACTIVE==='production'&&env.ADMIN_ROLLOUT==='autorise'
-    :env.MAIL_ACTIVE==='recette');
+    :env.MAIL_ACTIVE==='recette'&&env.RECEPTION_ADMIN_ACTIVE==='recette'&&!env.ADMIN_ROLLOUT);
 }
 export async function envoyerTest(env,subject,body,fetcher=fetch){
   if(!mailConfigure(env))throw Error('Service mail non configuré.');

@@ -6,7 +6,7 @@
   function selection(t){generation++;type=t;panel.classList.toggle('quota-vue',t==='quotas');const legacy=['mascottes','saisons','recompenses'].includes(t);
     window.SQHistorique?.fermer();pilotage.hidden=!!t;panel.hidden=!t||legacy;historique.hidden=!legacy;
     if(legacy){window.SQHistorique?.ouvrir(t);return;}
-    if(t==='bibliotheque')bibliotheque(generation);else if(t==='invitations')invitations();else if(t==='stat')statistiques(generation);else if(t==='quotas')quotas(generation);else if(t==='liens')liens();else if(t==='reglages')reglages(generation);else if(t)charger(t,null,generation);
+    if(t==='bibliotheque')bibliotheque(generation);else if(t==='invitations')invitations(generation);else if(t==='stat')statistiques(generation);else if(t==='quotas')quotas(generation);else if(t==='liens')liens();else if(t==='reglages')reglages(generation);else if(t)charger(t,null,generation);
   }
   button('Pilotage',nav,()=>selection(''));
   for(const [t,label] of Object.entries({proposition:'Propositions',erreur:'Erreurs',aide:'Aide',stat:'Statistiques',illus:'Schémas manquants'}))button(label,nav,()=>selection(t));
@@ -214,7 +214,7 @@
       }
     }catch(e){if(g===generation)panel.replaceChildren(el('p',e.message));}
   }
-  function invitations(){
+  function invitations(g){
     panel.replaceChildren();el('h2','Invitations',panel);
     const email=champ(panel,'Adresse du destinataire');email.type='email';
     const prenom=champ(panel,'Prénom (facultatif)'),signature=champ(panel,'Signature (facultative)');
@@ -224,8 +224,18 @@
       if(!essai&&!consent.checked)return;
       if(!confirm(essai?'Envoyer uniquement à SoccaQuiz ?':'Confirmer l’envoi à '+email.value+' ?'))return;
       try{await api('/api/invitation',{email:email.value,prenom:prenom.value,signature:signature.value,essai,consentement:consent.checked,confirmer:true});feedback.textContent='Envoi confirmé.';}
-      catch(e){feedback.textContent=e.message;}
+      catch(e){feedback.textContent=e.message;}finally{if(g===generation)chargerJournal();}
     });
+    const section=el('section',null,panel);el('h3','Journal des envois',section);
+    el('p','Les tentatives incertaines ou en cours consomment aussi le plafond. Vérifiez les messages envoyés dans Gmail avant toute décision ; aucune relance automatique.',section);
+    const journal=el('div',null,section);journal.setAttribute('role','status');
+    async function chargerJournal(){
+      try{const j=await api('/api/journal-mails');if(g!==generation)return;
+        journal.replaceChildren(el('p',j.tentatives24h+' tentative(s) sur 24 h — plafond : '+(j.plafond??'non défini')+'.'));
+        const table=tableau(journal,['Date','Type','État'],j.lignes.map(x=>[new Date(x.date).toLocaleString('fr-FR'),x.usage,({en_cours:'En cours / à vérifier',envoye:'Envoi confirmé',incertain:'Incertain — ne pas renvoyer'})[x.statut]||'Inconnu']));table.style.tableLayout='fixed';table.style.width='100%';table.style.overflowWrap='anywhere';
+      }catch{if(g===generation)journal.replaceChildren(el('p','Journal mail indisponible.'));}
+    }
+    button('Actualiser le journal',section,chargerJournal);chargerJournal();
   }
   async function charger(t,suite,g){
     panel.replaceChildren(el('p','Chargement…'));

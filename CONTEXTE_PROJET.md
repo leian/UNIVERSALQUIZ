@@ -14,6 +14,7 @@
 
 - 21 déc. 2026, PR #190 : archives statistiques Apps Script consultables par pages de 25 et compteurs des cycles D1 fermés affichés ; profil de charge explicite non activé, compteur de fenêtre indexé et migration de schéma additive. 50 000 réceptions statistiques fictives en SQLite local (dont 6 000 sur 10 min), aucune perte ; ne démontre ni quota ni concurrence D1 réelle. Ne pas utiliser le profil charge sur un hôte public avant protections WAF et budget validés. Voir console/cloudflare/README.md. Pas de production, import réel ni mail. #189 reste ouverte : suivi à coordonner.
 
+- Suite 21 déc., PR #190 : recette réelle des 14 onglets en lecture, import D1 fictif 19/19, télémétrie Cloudflare automatique différée (échec transport). Gmail : plafond commun et journal sans adresse ni contenu, 53 tests Node ciblés verts ; CI, autorisation Gmail de recette, test mail réel et contre-expertise restent à faire. Voir console/cloudflare/README.md et PR #190 ; production inchangée.
 - Suite 21 déc., PR #190 : onglet Quotas et modèle 50 000 inscrits, CI ordinateur/mobile verte sur 4b1a960. Lecture analytique Cloudflare facultative développée en recette uniquement, sans secret créé ; accès réel et vérification des chiffres à autoriser. Drive unités toujours manuelles. Voir console/cloudflare/README.md ; #189 reste propriétaire de l’actualisation du manifeste.
 
 ## Communication et documentation · 19 déc. 2026

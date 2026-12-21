@@ -17,7 +17,8 @@ export async function lister(db,u) {
 }
 
 import {filtreLignes_} from './dist/commun.mjs';
-import {envoyerTest,mailConfigure} from './mail.mjs';
+import {envoyerTest} from './mail.mjs';
+import {repondreEssai} from './envois.mjs';
 const texte=(v,max)=>typeof v==='string'&&v.length<=max?v.replace(/\r/g,'').trim():null;
 export async function moderer(db,d,env,now=Date.now,envoyer=envoyerTest) {
   if(!d||! /^[a-zA-Z0-9-]{1,80}$/.test(d.id||'')||!Number.isSafeInteger(d.attendu))return {erreur:'Demande invalide.'};
@@ -43,22 +44,7 @@ export async function moderer(db,d,env,now=Date.now,envoyer=envoyerTest) {
     }else correction='';
   }
   if(r.type==='aide'){
-    if(statut==='repondre-test'){
-      const reponse=texte(d.texte,5000);
-      if(!reponse||reponse.length<2||d.confirmer!==true||!mailConfigure(env)||r.statut==='repondu')return {erreur:'Réponse, confirmation et configuration de recette requises.'};
-      const id=crypto.randomUUID();
-      const lock=await db.prepare("INSERT OR IGNORE INTO reception_mails(id,reception_id,date,statut) SELECT ?,id,?,'en_cours' FROM reception WHERE id=? AND coalesce(maj,date)=?").bind(id,t,r.id,d.attendu).run();
-      if(lock.meta.changes!==1)return {erreur:'Un envoi a déjà été tenté. Vérifiez Gmail sans renvoyer.'};
-      try{
-        // Ne pas citer la demande ni son adresse dans le mail de test.
-        await envoyer(env,'SoccaQuiz — essai de réponse',reponse);
-        await db.prepare("UPDATE reception_mails SET statut='envoye' WHERE id=?").bind(id).run();
-        return {ok:true,essai:true,message:'Essai envoyé au compte SoccaQuiz uniquement. Aucune réponse familiale envoyée.'};
-      }catch{
-        await db.prepare("UPDATE reception_mails SET statut='incertain' WHERE id=?").bind(id).run();
-        return {erreur:'Envoi non confirmé. Vérifiez Gmail avant toute nouvelle tentative.'};
-      }
-    }
+    if(statut==='repondre-test')return repondreEssai(db,env,r,d,now,envoyer);
     if(!['nouveau','classe'].includes(statut))return {erreur:'Action non autorisée.'};
   }
   const x=await db.prepare('UPDATE reception SET statut=?, correction=?, message=?, maj=? WHERE id=? AND coalesce(maj,date)=? AND NOT EXISTS (SELECT 1 FROM mails_v2 WHERE reception_id=? AND statut!=?)').bind(statut,correction,message,t,r.id,d.attendu,r.id,'envoye').run();
