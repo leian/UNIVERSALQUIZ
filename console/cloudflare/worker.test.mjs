@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import vm from 'node:vm';
 import worker, { autorise, collecter, pilotage, diagnosticGithub } from './worker.mjs';
+import {transportGithub} from './bibliotheque.mjs';
 import { pilotageManifeste_, CLIENT } from './dist/commun.mjs';
 const env={ACCESS_AUD:'recette'};
 const auth={access:{aud:'recette',getIdentity:async()=>({email:'soccaquiz@gmail.com'})}};
@@ -46,7 +47,7 @@ test('Toutes les routes sont réservées, seule lecture autorisée, noindex et n
 test('Validateur commun et tête exacte de CI ; GET uniquement vers le dépôt fixé',async()=>{
   const {f,appels,m}=mock(); assert.equal(pilotageManifeste_(JSON.stringify(m)).chantiers.length,2);
   const d=await collecter({},f); assert.equal(d.prs[0].ci.etat,'reussie'); assert.equal(d.prs[1].ci.etat,'absente');
-  assert.ok(appels.every(([url,opt])=>url.startsWith('https://api.github.com/repos/leian/UNIVERSALQUIZ/')&&opt.method==='GET'&&opt.redirect==='error'));
+  assert.ok(appels.every(([url,opt])=>url.startsWith('https://api.github.com/repos/leian/UNIVERSALQUIZ/')&&opt.method==='GET'&&opt.redirect==='manual'));
 });
 test('Plafond 24 PR, budget 40 GET et absence de fausse réussite',async()=>{
   const {f,appels}=mock(24); const d=await collecter({},f); assert.equal(d.prs.length,24); assert.ok(d.partiel); assert.equal(appels.length,40); assert.equal(d.prs.at(-1).ci.etat,'non_verifiee');
@@ -74,7 +75,7 @@ test('Diagnostic GitHub : trois GET fixes, quota numérique et aucune fuite',asy
     return f(url,opt);
   });
   assert.equal(d.mode,'authentifié');assert.deepEqual(d.tests.map(t=>t.etat),['OK','OK','OK']);
-  assert.equal(appels.length,3);assert.ok(appels.every(([url,opt])=>url.startsWith('https://api.github.com/repos/leian/UNIVERSALQUIZ/')&&opt.method==='GET'&&opt.redirect==='error'&&opt.signal));
+  assert.equal(appels.length,3);assert.ok(appels.every(([url,opt])=>url.startsWith('https://api.github.com/repos/leian/UNIVERSALQUIZ/')&&opt.method==='GET'&&opt.redirect==='manual'&&opt.signal));
   assert.doesNotMatch(JSON.stringify(d),/FAUX_JETON_TEST/);
 });
 test('Diagnostic : quota, accès, authentification, contenu et réseau sans répétition',async()=>{
@@ -83,11 +84,30 @@ test('Diagnostic : quota, accès, authentification, contenu et réseau sans rép
     const d=await diagnosticGithub({},async()=>{n++;return new Response('NE_PAS_RESTITUER',{status,headers:{...headers,'x-ratelimit-reset':'non numérique'}});});
     assert.equal(n,1);assert.equal(d.tests[0].etat,etat);assert.equal(d.tests[0].reinitialisation,null);assert.doesNotMatch(JSON.stringify(d),/NE_PAS_RESTITUER/);
   }
-  const d=await diagnosticGithub({},async()=>{throw Error('NE_PAS_RESTITUER');});assert.equal(d.tests[0].etat,'réseau ou délai');assert.doesNotMatch(JSON.stringify(d),/NE_PAS_RESTITUER/);
+  const d=await diagnosticGithub({},async()=>{throw Error('NE_PAS_RESTITUER');});assert.equal(d.tests[0].etat,'erreur de transport');assert.equal(d.tests.length,2);assert.doesNotMatch(JSON.stringify(d),/NE_PAS_RESTITUER/);
 });
 test('Diagnostic inaccessible hors recette et sans Access ; POST interdit',async()=>{
   const path='/api/diagnostic-github';
   assert.equal((await worker.fetch(request(path),{...env,RECEPTION_ADMIN_ACTIVE:'recette'},{})).status,403);
   for(const mode of [undefined,'production'])assert.equal((await worker.fetch(request(path),{...env,RECEPTION_ADMIN_ACTIVE:mode},auth)).status,404);
   assert.equal((await worker.fetch(request(path,{method:'POST'}),{...env,RECEPTION_ADMIN_ACTIVE:'recette'},auth)).status,405);
+});
+
+test('Diagnostic : transport indépendant brut sans jeton, redirection jamais suivie',async()=>{
+  const {m}=mock();const appels=[];
+  const d=await diagnosticGithub({GITHUB_LECTURE:'FAUX_JETON_TEST'},async(url,opt)=>{
+    appels.push([url,opt]);if(url.startsWith('https://api.github.com/'))throw Error('getaddrinfo ENOTFOUND FAUX_JETON_TEST');
+    assert.equal(opt.headers.Authorization,undefined);return new Response(JSON.stringify(m));
+  });
+  assert.equal(appels.length,2);assert.equal(d.tests[0].etat,'résolution DNS');assert.equal(d.tests[1].etat,'OK');assert.doesNotMatch(JSON.stringify(d),/FAUX_JETON_TEST/);
+  const x=await diagnosticGithub({},async(url,opt)=>{assert.equal(opt.redirect,'manual');return new Response('',{status:302,headers:{Location:'https://example.invalid/'}});});
+  assert.equal(x.tests.length,1);assert.equal(x.tests[0].etat,'redirection refusée');
+});
+
+test('Transport : annulation au délai sans nouvel appel et sans divulgation',async()=>{
+  let n=0;
+  await assert.rejects(transportGithub('https://api.github.com/repos/leian/UNIVERSALQUIZ',{method:'GET'},5,async(_url,opt)=>{
+    n++;return new Promise((_res,rej)=>opt.signal.addEventListener('abort',()=>rej(Error('FAUX_SECRET')), {once:true}));
+  },()=>assert.fail('Pas de réponse')),e=>e.message==='délai dépassé');
+  assert.equal(n,1);
 });
