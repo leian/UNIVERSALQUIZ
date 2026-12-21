@@ -28,7 +28,13 @@
       "auteur": "SoccaQuiz (leian)",
       "fichier": ""
     },
-    "zones": []
+    "zones": [],
+    "montre": [
+      "aile",
+      "queue",
+      "écaille",
+      "griffe"
+    ]
   },
   {
     "id": "geant",
@@ -124,7 +130,10 @@
       "auteur": "SoccaQuiz (leian)",
       "fichier": ""
     },
-    "zones": []
+    "zones": [],
+    "sauf": [
+      "petit prince"
+    ]
   },
   {
     "id": "princesse",
@@ -155,7 +164,10 @@
       "auteur": "SoccaQuiz (leian)",
       "fichier": ""
     },
-    "zones": []
+    "zones": [],
+    "montre": [
+      "couronne"
+    ]
   },
   {
     "id": "roi-conte",
@@ -187,7 +199,11 @@
       "auteur": "SoccaQuiz (leian)",
       "fichier": ""
     },
-    "zones": []
+    "zones": [],
+    "montre": [
+      "couronne",
+      "barbe"
+    ]
   },
   {
     "id": "reine-conte",
@@ -218,7 +234,10 @@
       "auteur": "SoccaQuiz (leian)",
       "fichier": ""
     },
-    "zones": []
+    "zones": [],
+    "montre": [
+      "couronne"
+    ]
   },
   {
     "id": "chevalier-conte",
@@ -247,7 +266,11 @@
       "auteur": "SoccaQuiz (leian)",
       "fichier": ""
     },
-    "zones": []
+    "zones": [],
+    "montre": [
+      "armure",
+      "cape"
+    ]
   },
   {
     "id": "lutin",
@@ -278,7 +301,10 @@
       "auteur": "SoccaQuiz (leian)",
       "fichier": ""
     },
-    "zones": []
+    "zones": [],
+    "montre": [
+      "bonnet"
+    ]
   },
   {
     "id": "maratre",
@@ -371,7 +397,11 @@
       "auteur": "SoccaQuiz (leian)",
       "fichier": ""
     },
-    "zones": []
+    "zones": [],
+    "montre": [
+      "coupole",
+      "dôme"
+    ]
   },
   {
     "id": "cle-barbe-bleue",
@@ -402,7 +432,11 @@
       "auteur": "SoccaQuiz (leian)",
       "fichier": ""
     },
-    "zones": []
+    "zones": [],
+    "montre": [
+      "sang",
+      "tache"
+    ]
   },
   {
     "id": "baguette-magique",
@@ -433,7 +467,10 @@
       "auteur": "SoccaQuiz (leian)",
       "fichier": ""
     },
-    "zones": []
+    "zones": [],
+    "montre": [
+      "étoile"
+    ]
   },
   {
     "id": "miroir-magique",
@@ -498,7 +535,11 @@
       "auteur": "SoccaQuiz (leian)",
       "fichier": ""
     },
-    "zones": []
+    "zones": [],
+    "montre": [
+      "légume",
+      "roue"
+    ]
   },
   {
     "id": "pantoufle-verre",
@@ -549,8 +590,7 @@
     ],
     "mots": [
       "haricot géant",
-      "tige de haricot géante",
-      "haricot"
+      "tige de haricot géante"
     ],
     "type": "illustration",
     "source": "haricot-geant.webp",
@@ -561,7 +601,11 @@
       "auteur": "SoccaQuiz (leian)",
       "fichier": ""
     },
-    "zones": []
+    "zones": [],
+    "montre": [
+      "nuage",
+      "ciel"
+    ]
   },
   {
     "id": "lampe-merveilleuse",
@@ -582,8 +626,7 @@
     "mots": [
       "lampe merveilleuse",
       "lampe magique",
-      "lampe d’aladin",
-      "lampe"
+      "lampe d’aladin"
     ],
     "type": "illustration",
     "source": "lampe-merveilleuse.webp",
@@ -622,7 +665,11 @@
       "auteur": "SoccaQuiz (leian)",
       "fichier": ""
     },
-    "zones": []
+    "zones": [],
+    "montre": [
+      "œil",
+      "yeux"
+    ]
   },
   {
     "id": "minotaure",
@@ -649,7 +696,13 @@
       "auteur": "SoccaQuiz (leian)",
       "fichier": ""
     },
-    "zones": []
+    "zones": [],
+    "montre": [
+      "taureau",
+      "tête",
+      "corne",
+      "corps"
+    ]
   },
   {
     "id": "ulysse-navire",
@@ -677,7 +730,11 @@
       "auteur": "SoccaQuiz (leian)",
       "fichier": ""
     },
-    "zones": []
+    "zones": [],
+    "montre": [
+      "voile",
+      "rame"
+    ]
   },
   {
     "id": "cheval-troie",
@@ -704,7 +761,13 @@
       "auteur": "SoccaQuiz (leian)",
       "fichier": ""
     },
-    "zones": []
+    "zones": [],
+    "montre": [
+      "bois",
+      "matière",
+      "matériau",
+      "roue"
+    ]
   },
   {
     "id": "meduse-mythologie",
@@ -721,7 +784,6 @@
     "mots": [
       "gorgone méduse",
       "la gorgone",
-      "chevelure de serpents",
       "méduse"
     ],
     "type": "illustration",
@@ -733,7 +795,12 @@
       "auteur": "SoccaQuiz (leian)",
       "fichier": ""
     },
-    "zones": []
+    "zones": [],
+    "montre": [
+      "serpent",
+      "cheveux",
+      "chevelure"
+    ]
   },
   {
     "id": "pirate-aventure",
@@ -763,7 +830,10 @@
       "auteur": "SoccaQuiz (leian)",
       "fichier": ""
     },
-    "zones": []
+    "zones": [],
+    "montre": [
+      "chapeau"
+    ]
   },
   {
     "id": "ile-tresor",
@@ -792,7 +862,10 @@
       "auteur": "SoccaQuiz (leian)",
       "fichier": ""
     },
-    "zones": []
+    "zones": [],
+    "montre": [
+      "palmier"
+    ]
   },
   {
     "id": "bottes-sept-lieues",
@@ -856,7 +929,11 @@
       "fichier": ""
     },
     "zones": [],
-    "type": "illustration"
+    "type": "illustration",
+    "montre": [
+      "roux",
+      "couleur"
+    ]
   },
   {
     "id": "schema-narratif-conte",
@@ -1289,7 +1366,10 @@
       "auteur": "SoccaQuiz (leian)",
       "fichier": ""
     },
-    "zones": []
+    "zones": [],
+    "montre": [
+      "chapeau"
+    ]
   },
   {
     "id": "fee",
@@ -1322,7 +1402,10 @@
       "auteur": "SoccaQuiz (leian)",
       "fichier": ""
     },
-    "zones": []
+    "zones": [],
+    "montre": [
+      "aile"
+    ]
   },
   {
     "id": "loup",
@@ -1383,7 +1466,13 @@
       "fichier": ""
     },
     "zones": [],
-    "type": "illustration"
+    "type": "illustration",
+    "montre": [
+      "sanglier"
+    ],
+    "sauf": [
+      "bête du gévaudan"
+    ]
   },
   {
     "id": "barbe-bleue",
@@ -1412,7 +1501,10 @@
       "fichier": ""
     },
     "zones": [],
-    "type": "illustration"
+    "type": "illustration",
+    "montre": [
+      "couleur"
+    ]
   },
   {
     "id": "labyrinthe-thesee",
@@ -1735,7 +1827,12 @@
       "auteur": "SoccaQuiz (leian)",
       "fichier": ""
     },
-    "zones": []
+    "zones": [],
+    "montre": [
+      "toit",
+      "chaume",
+      "paille"
+    ]
   },
   {
     "id": "tour-conte",
@@ -1767,6 +1864,9 @@
       "auteur": "SoccaQuiz (leian)",
       "fichier": ""
     },
-    "zones": []
+    "zones": [],
+    "montre": [
+      "fenêtre"
+    ]
   }
 ]

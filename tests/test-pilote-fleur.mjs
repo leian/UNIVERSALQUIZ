@@ -267,6 +267,19 @@ const compileImages = compiler(conteIllustre, '', '', 0);
 assert.ok(/"img":"illus:ogre-essai"/.test(compileImages.html || ''), 'img=illus:<id> gardé par le serveur — ' + JSON.stringify(compileImages.erreur || compileImages.avert));
 assert.equal(pilote.ajouterQuestionsIllustrees(conte.replace('|francais|', '|maths|'), avecImages, '6e'), conte.replace('|francais|', '|maths|'), 'image d’une autre matière : non posée');
 
+// 21 déc. 2026 : une image ne montre jamais la réponse (`montre`, autres déclencheurs) et n'est pas posée hors sujet (`sauf`), avec le vrai catalogue.
+const imagesDe = question => { const d = {}; pilote.ajouterQuestionsIllustrees(['T|Lecture|Révision|francais|📖|📚', '# Notions : lecture', question,
+  ...Array.from({ length: 9 }, (_, i) => 'V|Affirmation ' + i + '.|V|x')].join('\n'), catalogue, '6e', d); return d.images || []; };
+for (const question of ['Q|Combien d’yeux possède le Cyclope ?|un seul|deux|trois|x', 'N|Combien d’yeux a le Cyclope ?|1|0|x', 'V|Le Cyclope a un seul œil.|V|x',
+  'Q|Quelle tête a le Minotaure ?|une tête de taureau|une tête de lion|une tête de loup|x', 'Q|Qu’a Méduse à la place des cheveux ?|des serpents|des plumes|des algues|x',
+  'Q|En quelle matière est le cheval de Troie ?|en bois|en pierre|en bronze|x', 'Q|En quoi est changée la citrouille ?|en carrosse|en lampe|en pont|x',
+  'Q|Dans quel légume est fabriqué le carrosse de Cendrillon ?|une citrouille|une courgette|un navet|x',
+  'Q|Qui a écrit Le Petit Prince ?|Saint-Exupéry|Hugo|Verne|x', 'Q|Dans « Elle allume la lampe du salon », quel est le verbe ?|allume|salon|elle|x'])
+  assert.deepEqual(imagesDe(question), [], 'image qui donne la réponse ou hors sujet : ' + question);
+for (const [question, id] of [['Q|Que garde le dragon ?|un trésor|un pont|un livre|x', 'dragon'], ['Q|Où vit le Cyclope Polyphème ?|sur une île|en ville|au pôle|x', 'cyclope'],
+  ['Q|Qui réveille la princesse ?|le prince|le loup|le roi|x', 'princesse'], ['Q|Que sort Aladin de la lampe merveilleuse ?|un génie|un chat|un pain|x', 'lampe-merveilleuse']])
+  assert.deepEqual(imagesDe(question), [id], 'image attendue : ' + question);
+
 // Chaque entrée du catalogue dispose d’un chemin de génération et de rendu.
 for (const item of catalogue.items.filter(i => i.type !== 'illustration')) {
   const texte = [

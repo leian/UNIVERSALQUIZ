@@ -1,5 +1,5 @@
 {
- "v": 28,
+ "v": 29,
  "items": [
   {
    "id": "cellule-animale",
@@ -28332,6 +28332,12 @@
     "CM2",
     "6e",
     "5e"
+   ],
+   "montre": [
+    "aile",
+    "queue",
+    "écaille",
+    "griffe"
    ]
   },
   {
@@ -28470,6 +28476,9 @@
     "CM2",
     "6e",
     "5e"
+   ],
+   "sauf": [
+    "petit prince"
    ]
   },
   {
@@ -28515,6 +28524,9 @@
     "CM2",
     "6e",
     "5e"
+   ],
+   "montre": [
+    "couronne"
    ]
   },
   {
@@ -28561,6 +28573,10 @@
     "CM2",
     "6e",
     "5e"
+   ],
+   "montre": [
+    "couronne",
+    "barbe"
    ]
   },
   {
@@ -28606,6 +28622,9 @@
     "CM2",
     "6e",
     "5e"
+   ],
+   "montre": [
+    "couronne"
    ]
   },
   {
@@ -28646,6 +28665,10 @@
     "5e",
     "4e",
     "3e"
+   ],
+   "montre": [
+    "armure",
+    "cape"
    ]
   },
   {
@@ -28691,6 +28714,9 @@
     "CM2",
     "6e",
     "5e"
+   ],
+   "montre": [
+    "bonnet"
    ]
   },
   {
@@ -28823,6 +28849,10 @@
     "CM2",
     "6e",
     "5e"
+   ],
+   "montre": [
+    "coupole",
+    "dôme"
    ]
   },
   {
@@ -28865,6 +28895,10 @@
     "5e",
     "4e",
     "3e"
+   ],
+   "montre": [
+    "sang",
+    "tache"
    ]
   },
   {
@@ -28910,6 +28944,9 @@
     "CM2",
     "6e",
     "5e"
+   ],
+   "montre": [
+    "étoile"
    ]
   },
   {
@@ -29003,6 +29040,10 @@
     "CM2",
     "6e",
     "5e"
+   ],
+   "montre": [
+    "légume",
+    "roue"
    ]
   },
   {
@@ -29070,8 +29111,7 @@
    ],
    "mots": [
     "haricot géant",
-    "tige de haricot géante",
-    "haricot"
+    "tige de haricot géante"
    ],
    "image": "haricot-geant.webp",
    "w": 1000,
@@ -29094,6 +29134,10 @@
     "CM2",
     "6e",
     "5e"
+   ],
+   "montre": [
+    "nuage",
+    "ciel"
    ]
   },
   {
@@ -29117,8 +29161,7 @@
    "mots": [
     "lampe merveilleuse",
     "lampe magique",
-    "lampe d’aladin",
-    "lampe"
+    "lampe d’aladin"
    ],
    "image": "lampe-merveilleuse.webp",
    "w": 1000,
@@ -29180,6 +29223,10 @@
     "5e",
     "4e",
     "3e"
+   ],
+   "montre": [
+    "œil",
+    "yeux"
    ]
   },
   {
@@ -29218,6 +29265,12 @@
     "5e",
     "4e",
     "3e"
+   ],
+   "montre": [
+    "taureau",
+    "tête",
+    "corne",
+    "corps"
    ]
   },
   {
@@ -29257,6 +29310,10 @@
     "5e",
     "4e",
     "3e"
+   ],
+   "montre": [
+    "voile",
+    "rame"
    ]
   },
   {
@@ -29295,6 +29352,12 @@
     "5e",
     "4e",
     "3e"
+   ],
+   "montre": [
+    "bois",
+    "matière",
+    "matériau",
+    "roue"
    ]
   },
   {
@@ -29315,7 +29378,6 @@
    "mots": [
     "gorgone méduse",
     "la gorgone",
-    "chevelure de serpents",
     "méduse"
    ],
    "image": "meduse-mythologie.webp",
@@ -29335,6 +29397,11 @@
     "5e",
     "4e",
     "3e"
+   ],
+   "montre": [
+    "serpent",
+    "cheveux",
+    "chevelure"
    ]
   },
   {
@@ -29376,6 +29443,9 @@
     "5e",
     "4e",
     "3e"
+   ],
+   "montre": [
+    "chapeau"
    ]
   },
   {
@@ -29416,6 +29486,9 @@
     "5e",
     "4e",
     "3e"
+   ],
+   "montre": [
+    "palmier"
    ]
   },
   {
@@ -29508,6 +29581,10 @@
     "CM2",
     "6e",
     "5e"
+   ],
+   "montre": [
+    "roux",
+    "couleur"
    ]
   },
   {
@@ -30044,6 +30121,9 @@
     "CM2",
     "6e",
     "5e"
+   ],
+   "montre": [
+    "chapeau"
    ]
   },
   {
@@ -30091,6 +30171,9 @@
     "CM2",
     "6e",
     "5e"
+   ],
+   "montre": [
+    "aile"
    ]
   },
   {
@@ -30177,6 +30260,12 @@
     "5e",
     "4e",
     "3e"
+   ],
+   "montre": [
+    "sanglier"
+   ],
+   "sauf": [
+    "bête du gévaudan"
    ]
   },
   {
@@ -30217,6 +30306,9 @@
     "5e",
     "4e",
     "3e"
+   ],
+   "montre": [
+    "couleur"
    ]
   },
   {
@@ -30629,6 +30721,11 @@
     "CM2",
     "6e",
     "5e"
+   ],
+   "montre": [
+    "toit",
+    "chaume",
+    "paille"
    ]
   },
   {
@@ -30675,6 +30772,9 @@
     "CM2",
     "6e",
     "5e"
+   ],
+   "montre": [
+    "fenêtre"
    ]
   }
  ]
