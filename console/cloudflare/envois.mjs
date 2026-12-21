@@ -1,6 +1,6 @@
 // Required Notice: Copyright 2026 leian (https://github.com/leian/UNIVERSALQUIZ)
 // Licence PolyForm Noncommercial 1.0.0
-import {ADMIN,emailValide,mailConfigure,envoyerGmail,envoyerTest} from './mail.mjs';
+import {ADMIN,emailValide,mailConfigure,envoyerGmail,envoyerTest,detailEchec} from './mail.mjs';
 import {INVITATION} from './dist/commun.mjs';
 const DAY=86400000;
 const encoder=new TextEncoder();
@@ -33,13 +33,13 @@ export async function repondreEssai(db,env,r,d,now=Date.now,envoyer=envoyerTest)
   if(!await reserver(db,id,'essai',t,env,r.id,d.attendu))return refus();
   try{
     // Ni adresse ni message de la demande ne sont repris automatiquement.
-    await envoyer(env,'SoccaQuiz — essai de réponse',reponse);
+    const envoi=await envoyer(env,'SoccaQuiz — essai de réponse',reponse);
     const x=await db.prepare("UPDATE mails_v2 SET statut='envoye' WHERE id=? AND statut='en_cours'").bind(id).run();
     if(x.meta.changes!==1)return {erreur:'Mail envoyé mais journal à vérifier. Ne renvoyez pas.'};
-    return {ok:true,essai:true,message:'Essai envoyé au compte SoccaQuiz uniquement. Aucune réponse familiale envoyée.'};
-  }catch{
+    return {ok:true,essai:true,gmailId:envoi?.id??null,message:'Essai envoyé au compte SoccaQuiz uniquement. Aucune réponse familiale envoyée.'};
+  }catch(e){
     await db.prepare("UPDATE mails_v2 SET statut='incertain' WHERE id=? AND statut='en_cours'").bind(id).run();
-    return {erreur:'Envoi non confirmé. Vérifiez Gmail sans renvoyer.'};
+    return {erreur:'Envoi non confirmé'+detailEchec(e)+'. Vérifiez Gmail sans renvoyer.'};
   }
 }
 // Lecture administrative uniquement : ni destinataire, ni texte, ni identifiant de demande.
@@ -68,9 +68,9 @@ export async function repondreFamille(db,env,d,now=Date.now,envoyer=envoyerGmail
     ]);
     if(result[0].meta.changes!==1||result[1].meta.changes!==1)return {erreur:'Mail envoyé mais état à rapprocher manuellement. Ne renvoyez pas.'};
     return {ok:true};
-  }catch{
+  }catch(e){
     await db.prepare("UPDATE mails_v2 SET statut='incertain' WHERE id=? AND statut='en_cours'").bind(id).run();
-    return {erreur:'Envoi non confirmé. Vérifiez Gmail sans renvoyer.'};
+    return {erreur:'Envoi non confirmé'+detailEchec(e)+'. Vérifiez Gmail sans renvoyer.'};
   }
 }
 export async function envoyerInvitation(db,env,d,now=Date.now,envoyer=envoyerGmail){
@@ -82,12 +82,12 @@ export async function envoyerInvitation(db,env,d,now=Date.now,envoyer=envoyerGma
   const id=essai?await hash('essai-invitation:'+Math.floor(t/DAY)):await keyed('invitation:'+to,env.MAIL_DEDUP_KEY);
   if(!await reserver(db,id,essai?'essai':'invitation',t,env))return refus();
   try{
-    await envoyer(env,to,m.subject,m.body,fetch,m.html);
+    const envoi=await envoyer(env,to,m.subject,m.body,fetch,m.html);
     const x=await db.prepare("UPDATE mails_v2 SET statut='envoye' WHERE id=? AND statut='en_cours'").bind(id).run();
     if(x.meta.changes!==1)return {erreur:'Mail envoyé mais journal à vérifier. Ne renvoyez pas.'};
-    return {ok:true,essai};
-  }catch{
+    return {ok:true,essai,gmailId:envoi?.id??null};
+  }catch(e){
     await db.prepare("UPDATE mails_v2 SET statut='incertain' WHERE id=? AND statut='en_cours'").bind(id).run();
-    return {erreur:'Envoi non confirmé. Vérifiez Gmail sans renvoyer.'};
+    return {erreur:'Envoi non confirmé'+detailEchec(e)+'. Vérifiez Gmail sans renvoyer.'};
   }
 }

@@ -31,10 +31,11 @@ async function lireJeu(env,fetcher,signal,query,variables,extraire){
   let http=null;
   const echec=(cause,etat='indisponible')=>({diagnostic:{etat,cause,http},mesures:{}});
   try{
-    const r=await fetcher(URL_API,{method:'POST',redirect:'error',signal,
+    const r=await fetcher(URL_API,{method:'POST',redirect:'manual',signal,
       headers:{Accept:'application/json','Content-Type':'application/json',Authorization:'Bearer '+env.CLOUDFLARE_ANALYTICS_TOKEN},
       body:JSON.stringify({query,variables})});
     http=Number.isInteger(r.status)&&r.status>=100&&r.status<=599?r.status:null;
+    if(http!==null&&http>=300&&http<400)return echec('redirection');
     if(!r.ok)return echec('http',http===401||http===403?'refuse':http===429?'limite':'indisponible');
     const reader=r.body?.getReader();if(!reader)return echec('reponse');
     // Plafond indépendant 64 Kio par jeu; délai commun aux deux lectures.

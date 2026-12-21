@@ -86,7 +86,7 @@
         const messages={non_configure:'Lecture Cloudflare non configurée en recette.',refuse:'Accès Cloudflare refusé.',limite:'Limite de lecture Cloudflare atteinte.',indisponible:'Mesures Cloudflare indisponibles.',sans_donnees:'Aucune donnée Cloudflare retournée.',partiel:'Mesures Cloudflare partielles.',ok:'Mesures Cloudflare reçues.'};
         etatCF.textContent=(messages[x.etat]||messages.indisponible)+(x.etat==='ok'||x.etat==='partiel'?' Journée UTC : '+x.jourUTC+' · lecture à '+new Date(x.luA).toLocaleTimeString('fr-FR',{timeZone:'UTC'})+' UTC.':'');
         if(x.diagnostics&&(x.etat!=='ok')){
-          const causes={aucune:'Lecture réussie',http:'Erreur HTTP',graphql:'Erreur GraphQL',graphql_acces:'Accès GraphQL refusé',graphql_schema:'Schéma ou paramètres GraphQL refusés',graphql_limite:'Limite GraphQL atteinte',reponse:'Réponse illisible',taille:'Réponse trop volumineuse',compte:'Compte absent ou ambigu',donnees:'Données absentes ou partielles',delai:'Délai dépassé',reseau:'Échec réseau ou redirection'};
+          const causes={aucune:'Lecture réussie',http:'Erreur HTTP',graphql:'Erreur GraphQL',graphql_acces:'Accès GraphQL refusé',graphql_schema:'Schéma ou paramètres GraphQL refusés',graphql_limite:'Limite GraphQL atteinte',reponse:'Réponse illisible',taille:'Réponse trop volumineuse',compte:'Compte absent ou ambigu',donnees:'Données absentes ou partielles',delai:'Délai dépassé',reseau:'Échec réseau',redirection:'Redirection refusée'};
           const diagnostic=(jeu,nom)=>{
             const d=x.diagnostics[jeu];if(!d)return '';
             const cause=Object.hasOwn(causes,d.cause)?causes[d.cause]:'Indisponible';
@@ -236,7 +236,7 @@
     for(const essai of [true,false])button(essai?'Envoyer un essai à SoccaQuiz':'Envoyer l’invitation',panel,async()=>{
       if(!essai&&!consent.checked)return;
       if(!confirm(essai?'Envoyer uniquement à SoccaQuiz ?':'Confirmer l’envoi à '+email.value+' ?'))return;
-      try{await api('/api/invitation',{email:email.value,prenom:prenom.value,signature:signature.value,essai,consentement:consent.checked,confirmer:true});feedback.textContent='Envoi confirmé.';}
+      try{const r=await api('/api/invitation',{email:email.value,prenom:prenom.value,signature:signature.value,essai,consentement:consent.checked,confirmer:true});feedback.textContent='Envoi confirmé par Gmail.'+(r.gmailId?' Identifiant Gmail : '+r.gmailId:'');}
       catch(e){feedback.textContent=e.message;}finally{if(g===generation)chargerJournal();}
     });
     const section=el('section',null,panel);el('h3','Journal des envois',section);
@@ -282,7 +282,7 @@
           try{
             const r=await fetch('/api/reception',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:row.id,attendu:row.maj??row.date,action,texte:txt.value,message:msg.value,confirmer:true}),redirect:'error'});
             const d=await r.json();if(!r.ok||d.erreur)throw Error(d.erreur||'Action non confirmée.');
-            if(d.essai){feedback.textContent=d.message;return;}
+            if(d.essai){feedback.textContent=d.message+(d.gmailId?' Identifiant Gmail : '+d.gmailId:'');return;}
             if(g===generation)charger(t,suite,g);
           }catch(e){feedback.textContent=e.message;}finally{for(const b of zone.querySelectorAll('button'))b.disabled=false;}
         });

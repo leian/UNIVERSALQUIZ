@@ -49,7 +49,7 @@ jobs:
       - name: Console Cloudflare locale (sans secret)
         run: |
           node console/cloudflare/construire.mjs
-          node --test console/cloudflare/worker.test.mjs console/cloudflare/reception.test.mjs console/cloudflare/config-recette.test.mjs
+          node --test console/cloudflare/worker.test.mjs console/cloudflare/transport.test.mjs console/cloudflare/reception.test.mjs console/cloudflare/config-recette.test.mjs
           node console/cloudflare/historique.browser.test.mjs
       - name: Recette générale
         run: node tests/test.mjs

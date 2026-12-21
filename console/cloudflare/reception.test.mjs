@@ -267,7 +267,7 @@ test('Statistiques : semaines Paris, cycles atomiques, événements conservés, 
 test('Bilan relais : lecture seule fixe et filtrage des champs, absence de secret renvoyé',async()=>{
   let appel;
   const r=await bilanRelais({RELAIS_BILAN_TOKEN:'fictif'},async(url,opts)=>{appel={url,opts};return new Response(JSON.stringify({ok:true,familles:5,enfants:8,actives7:2,identifiant:'IGNORER',drive:{jours:[{jour:'2026-12-20',appels:42,refus:1,erreurs:2,secret:'IGNORER'}],pointeMinute:4}}));});
-  assert.equal(appel.url,'https://soccaquiz-relais.soccaquiz.workers.dev/bilan');assert.equal(appel.opts.redirect,'error');assert.equal(r.drive.total30,42);assert.equal(r.drive.quota30,1);assert.equal(r.familles,5);assert.ok(!JSON.stringify(r).includes('IGNORER'));assert.ok(!JSON.stringify(r).includes('fictif'));
+  assert.equal(appel.url,'https://soccaquiz-relais.soccaquiz.workers.dev/bilan');assert.equal(appel.opts.redirect,'manual');assert.equal(r.drive.total30,42);assert.equal(r.drive.quota30,1);assert.equal(r.familles,5);assert.ok(!JSON.stringify(r).includes('IGNORER'));assert.ok(!JSON.stringify(r).includes('fictif'));
 });
 test('Saisons : placement borné, suppression locale, saison forcée, refus hors catalogue',()=>{
   const k='petits-f/accueil',reg={[k]:{'bonnet-noel':[1,2,3,4]}};

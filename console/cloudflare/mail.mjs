@@ -3,7 +3,13 @@
 export const ADMIN='soccaquiz@gmail.com';
 const b64=s=>btoa(Array.from(new TextEncoder().encode(s),b=>String.fromCharCode(b)).join(''));
 export const emailValide=s=>typeof s==='string'&&s.length<=254&&/^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9.-]+\.[a-z]{2,24}$/i.test(s);
-const titre=s=>'=?UTF-8?B?'+b64(s)+'?=';
+// RFC 2047 : un mot encodé fait 75 caractères au plus ; ne jamais couper un caractère.
+const titre=s=>{
+  const mots=[];let m='';
+  for(const c of s){if(new TextEncoder().encode(m+c).length>45){mots.push(m);m='';}m+=c;}
+  mots.push(m);
+  return mots.map(x=>'=?UTF-8?B?'+b64(x)+'?=').join('\r\n ');
+};
 export function messageBrut(to,subject,body,html=null) {
   if(!/^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9.-]+\.[a-z]{2,24}$/i.test(to)||to.length>254||/[\r\n]/.test(subject))throw Error('Adresse ou sujet invalide.');
   const partie=(mime,contenu)=>['Content-Type: '+mime+'; charset=UTF-8','Content-Transfer-Encoding: base64','',(b64(contenu).match(/.{1,76}/g)||[]).join('\r\n')];
@@ -51,6 +57,14 @@ export async function diagnosticGmail(env,fetcher=fetch){
   const {etat,cause,http}=await obtenirJeton(env,fetcher);
   return {etat,cause,http};
 }
+// Catégories fermées uniquement : ni jeton, ni destinataire, ni réponse brute du fournisseur.
+function echecMail(etape,cause,http){return Object.assign(Error('Envoi non confirmé.'),{diagnostic:{etape,cause,http}});}
+const CAUSES=['preparation_delai','redirection','quota','service','delai','reponse_invalide','http','invalid_grant','invalid_client','unauthorized_client','invalid_scope','invalid_request','unsupported_grant_type','reseau','acces','transport'];
+export function detailEchec(e){
+  const d=e?.diagnostic;
+  if(!d||!['autorisation','envoi'].includes(d.etape)||!CAUSES.includes(d.cause))return '';
+  return ' (étape '+d.etape+', '+d.cause+(Number.isInteger(d.http)?', HTTP '+d.http:'')+')';
+}
 export async function envoyerTest(env,subject,body,fetcher=fetch){
   if(!mailConfigure(env))throw Error('Service mail non configuré.');
   return envoyerGmail(env,ADMIN,subject,body,fetcher);
@@ -60,11 +74,21 @@ export async function envoyerTest(env,subject,body,fetcher=fetch){
 export async function envoyerGmail(env,to,subject,body,fetcher=fetch,html=null){
   if(!(to===ADMIN&&mailConfigure(env))&&!mailConfigure(env,true))throw Error('Envoi non autorisé.');
   const raw=messageBrut(to,subject,body,html);
-  const {access_token}=await obtenirJeton(env,fetcher);
-  if(!access_token)throw Error('Autorisation Gmail indisponible.');
+  const jeton=await obtenirJeton(env,fetcher);
+  if(!jeton.access_token)throw echecMail('autorisation',jeton.cause,jeton.http);
+  // redirect:'error' est refusé par le runtime Workers à cette date de compatibilité
+  // (TypeError avant toute connexion) : 'manual', puis refus explicite des 3xx.
   const controle=new AbortController(),timer=setTimeout(()=>controle.abort(),10000);
+  let http=null;
   try{
-    const r=await fetcher('https://gmail.googleapis.com/gmail/v1/users/'+encodeURIComponent(ADMIN)+'/messages/send',{method:'POST',redirect:'error',signal:controle.signal,headers:{Authorization:'Bearer '+access_token,'Content-Type':'application/json'},body:JSON.stringify({raw})});
-    if(!r.ok||typeof (await r.json()).id!=='string')throw Error('Envoi non confirmé.');
+    const r=await fetcher('https://gmail.googleapis.com/gmail/v1/users/'+encodeURIComponent(ADMIN)+'/messages/send',{method:'POST',redirect:'manual',signal:controle.signal,headers:{Authorization:'Bearer '+jeton.access_token,'Content-Type':'application/json'},body:JSON.stringify({raw})});
+    http=r.status;
+    if(!r.ok)throw echecMail('envoi',http>=300&&http<400?'redirection':http===429?'quota':http===401||http===403?'acces':http>=500?'service':'http',http);
+    let id;try{id=(await r.json()).id;}catch{throw echecMail('envoi',controle.signal.aborted?'delai':'reponse_invalide',http);}
+    if(typeof id!=='string'||!/^[a-zA-Z0-9_-]{1,64}$/.test(id))throw echecMail('envoi','reponse_invalide',http);
+    return {id};
+  }catch(e){
+    if(e?.diagnostic)throw e;
+    throw echecMail('envoi',controle.signal.aborted||e?.name==='AbortError'?'delai':e?.name==='TypeError'?'transport':'reseau',http);
   }finally{clearTimeout(timer);}
 }

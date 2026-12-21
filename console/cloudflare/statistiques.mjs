@@ -40,7 +40,7 @@ const compte=n=>Number.isSafeInteger(n)&&n>=0?n:0;
 // Lecture uniquement du bilan du relais existant. Ne pas modifier le Worker ni son secret.
 export async function bilanRelais(env,fetcher=fetch){
   if(!env.RELAIS_BILAN_TOKEN)return {sansJeton:true};
-  const r=await fetcher('https://soccaquiz-relais.soccaquiz.workers.dev/bilan',{headers:{Authorization:'Bearer '+env.RELAIS_BILAN_TOKEN},redirect:'error',signal:AbortSignal.timeout(6000)});
+  const r=await fetcher('https://soccaquiz-relais.soccaquiz.workers.dev/bilan',{headers:{Authorization:'Bearer '+env.RELAIS_BILAN_TOKEN},redirect:'manual',signal:AbortSignal.timeout(6000)});
   if(!r.ok)throw Error('Relais indisponible.');
   const raw=await r.text();if(raw.length>100000)throw Error('Bilan trop grand.');
   const x=JSON.parse(raw);if(!x.ok)throw Error('Bilan indisponible.');
