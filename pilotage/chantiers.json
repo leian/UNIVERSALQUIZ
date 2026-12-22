@@ -8,10 +8,10 @@
       "titre": "Console d’administration sur Cloudflare",
       "etat": "recette",
       "responsable": "Claude / ChatGPT / Yan",
-      "dependances": "#190 en brouillon, déployée en recette isolée seulement ; vitrine #14 en brouillon. Production toujours sur Apps Script.",
+      "dependances": "Fusionné : #190 et vitrine #14 le 22/12, relais vérifié par Yan sur une vraie famille. Console en recette isolée ; production toujours sur Apps Script.",
       "validation": "Parité des 14 onglets, écritures, envoi Gmail réel, sécurité, reprise de l’historique, sauvegarde et retour arrière ; accord de Yan avant bascule.",
-      "action": "Yan : autoriser l’export privé des feuilles pour l’import à blanc. Claude : retester Gmail le 30/12. Suite : console/cloudflare/BASCULE.md.",
-      "pr": 190,
+      "action": "Yan : créer les ressources Cloudflare de production. Claude : inscrire l’empreinte dans #192, retester Gmail le 30/12. Suite : console/cloudflare/BASCULE.md.",
+      "pr": 192,
       "missions": [
         {
           "agent": "ChatGPT",
