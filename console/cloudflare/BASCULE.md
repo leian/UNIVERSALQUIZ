@@ -7,7 +7,7 @@ Rien de ce plan n'est exécuté. Chaque étape marquée **[Yan]** attend son acc
 | Point | Constat au 22/12 | À faire |
 | --- | --- | --- |
 | Code de réception publique | mode `production` écrit et testé en local, à deux verrous (`RECEPTION_ACTIVE=production` et `RECEPTION_ROLLOUT=autorise`) et origines propres | recette réelle |
-| Adresse de réception | choix de Yan le 22/12 : `https://soccaquiz-reception.soccaquiz.workers.dev/`, sans changement DNS. Les pages des familles de cette PR n'acceptent plus qu'elle ou Apps Script | adapter le formulaire d'aide de la vitrine (#14), qui attend encore `reception.soccaquiz.fr` |
+| Adresse de réception | choix de Yan le 22/12 : `https://soccaquiz-reception.soccaquiz.workers.dev/`, sans changement DNS. Les pages des familles de cette PR n'acceptent plus qu'elle ou Apps Script | publier d'abord les pages (#190) et le formulaire d'aide de la vitrine (#14, adapté) |
 | Déploiement | `config-production.mjs` prêt : quatre phases explicites (`fermee`, `controle`, `ouverte`, `mails`), refus de toute génération tant que l'empreinte des identifiants n'est pas inscrite | créer les bases, inscrire l'empreinte, écrire le workflow et l'environnement GitHub `console-production` avec approbation de Yan |
 | Autorisation Gmail | application Google en « Test » : jeton valable 7 jours | voir partie 2 |
 | Preuves manquantes | refus d'un autre compte par Access, import à blanc des vraies feuilles, charge distante bornée, publication réelle d'une PR de bibliothèque | recette avant bascule |
