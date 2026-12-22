@@ -20,6 +20,7 @@ Si une adresse ne s'ouvre pas, dis-le et demande le fichier à Yan.
 - 18 déc. 2026 : poursuivre l'observateur. Règle de correction : « chat » = « un chat », « pomme » = « la pomme », accents oubliés comptés justes en français (sauf homophones a/à, ou/où, la/là) ; Louis XIV ≠ Louis XVI.
 - 19 déc. 2026 : cas Claude 25 (`amies`) arbitré `?` dans la vue actuelle, signe brut conservé (arbitrage-004.tsv, inchangé).
 - 19 déc. 2026 : sigles : abstention sur toute différence de casse, sauf exigence explicite de majuscules dans la consigne ; la liste de sigles lexicalisés est abandonnée (avis SQCE-005).
+- 22 déc. 2026 : quand la consigne demande le nombre (« Écris en lettres : 1 pomme »), « pomme » pour « une pomme » est une erreur : l'alerte `troncature` est conservée. Sans nombre demandé, l'article reste facultatif (règle du 18 déc.).
 - #173 et #174 fusionnées ; #175, #176 et #177 restent en brouillon. Ne modifier aucun de ces comportements. Rien n'est fusionné ni activé sans l'accord explicite de Yan, après contre-expertise de Claude.
 
 ## 3. FAIRE
