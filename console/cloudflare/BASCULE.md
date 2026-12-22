@@ -1,0 +1,59 @@
+# Bascule de la console en production — plan à valider par Yan (22 décembre 2026)
+
+Rien de ce plan n'est exécuté. Chaque étape marquée **[Yan]** attend son accord. L'ancienne console Apps Script, son classeur et ses deux déploiements restent en place jusqu'à la validation finale. Détails de sauvegarde : fin de `README.md`.
+
+## 1. Ce qui manque avant de pouvoir basculer
+
+| Point | Constat au 22/12 | À faire |
+| --- | --- | --- |
+| Code de réception publique | `reception.mjs` n'accepte que `RECEPTION_ACTIVE=recette` : aucun mode production n'existe | ajouter un mode `production` verrouillé, avec tests |
+| Adresse de réception | les pages des familles n'acceptent que Apps Script ou `https://reception.soccaquiz.fr/`. Un Worker n'accepte un domaine personnalisé que si la zone est gérée par Cloudflare ([documentation](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/)) ; d'après nos notes, le DNS est chez Gandi (à vérifier) | choisir A ou B ci-dessous |
+| Déploiement | le workflow et `config-recette.mjs` ne visent que la recette | configuration et environnement GitHub `console-production` séparés, approbation de Yan |
+| Autorisation Gmail | application Google en « Test » : jeton valable 7 jours | voir partie 2 |
+| Preuves manquantes | refus d'un autre compte par Access, import à blanc des vraies feuilles, charge distante bornée, publication réelle d'une PR de bibliothèque | recette avant bascule |
+
+**Adresse de réception.**
+- **A, recommandée : adresse `workers.dev` du nouveau Worker.** Aucun changement de DNS, comme pour le relais actuel. Il faut l'ajouter à la liste acceptée par les pages des familles et par le formulaire d'aide (vitrine #14), puis publier avant la bascule.
+- **B : `reception.soccaquiz.fr`.** Il faut transférer la gestion DNS de soccaquiz.fr vers Cloudflare, ce qui touche aussi la vitrine et l'application. Plus risqué pour le même service.
+
+Les anciens sites installés avec l'installateur (v3.x) n'ont pas les pages à jour : vérifier qu'ils retombent sur l'envoi par mail.
+
+## 2. Autorisation Gmail
+
+En « Test », Google fait expirer le jeton sept jours après l'autorisation : celui de la recette, créé le 21/12, cessera vers le 28/12 ([règle Google](https://developers.google.com/identity/protocols/oauth2)). Les envois seraient alors refusés (`invalid_grant`), sans autre effet : la réception continue.
+
+Recommandation : passer l'application en production, puis refaire l'autorisation une fois. `gmail.send` est une permission sensible : sans validation Google, l'écran « application non validée » s'affiche au moment de l'autorisation, et le nombre d'utilisateurs est limité à 100 ([règle Google](https://support.google.com/cloud/answer/13464323)). Seul le compte soccaquiz s'y connecte. Le jeton peut encore tomber : mot de passe changé, accès retiré, six mois sans usage.
+
+1. **[Yan]** Google Cloud, compte soccaquiz, projet « Soccaquiz gmail recette » > Audience > « Publier l'application ». Ne pas demander la validation, ne rien changer au client OAuth des familles.
+2. **[Yan]** Refaire l'autorisation avec le compte soccaquiz, permission `gmail.send` seule, et remplacer le secret `GMAIL_REFRESH_TOKEN` du Worker.
+3. Tester l'autorisation sans envoi, puis de nouveau après le huitième jour : c'est la seule preuve que la limite a disparu.
+
+## 3. Bascule
+
+1. Préparer le code et la configuration (partie 1), CI verte, contre-expertise.
+2. **[Yan]** Créer deux Workers et deux bases D1 de production, distincts de la recette ; Access réservé à soccaquiz@gmail.com. Forfait gratuit, aucun abonnement.
+3. **[Yan]** Installer les secrets de production, distincts de ceux de la recette, dont `MAIL_DEDUP_KEY`. Envois coupés.
+4. **[Yan]** Import à blanc : export privé des feuilles, import dans une base vide, comparaison des comptages. Rien sur GitHub.
+5. Tester la console de production, réception fermée : connexion, refus d'un autre compte, quatorze onglets.
+6. **[Yan]** Fixer un créneau calme. Fermer l'ancienne réception, export final, import, comparaison, conservation de l'export.
+7. **[Yan]** Ouvrir la réception Cloudflare et vérifier un envoi fictif de chacun des cinq types.
+8. **[Yan]** Fusionner une PR dédiée qui change seulement `docs/soccaquiz.json` : nouvelle adresse `propositions`, et `sondeGoogle` = ancienne adresse Apps Script (la détection d'un site supprimé en dépend).
+9. **[Yan]** Activer les mails (plafond 5 sur 24 h), avec un premier essai vers soccaquiz.
+10. Surveiller sept jours : demandes reçues, erreurs, quotas. Apps Script n'est retiré que plus tard, sur décision séparée.
+
+**Arrêt immédiat :** écart de comptage, erreurs 503 répétées, demande absente de la console, 85 % d'un quota atteint.
+
+## 4. Retour arrière
+
+1. Annuler la PR de l'étape 8 : les pages rechargées reprennent l'ancienne adresse. Rouvrir l'ancienne réception.
+2. Laisser la réception Cloudflare ouverte pendant le rattrapage : des pages déjà ouvertes gardent la nouvelle adresse.
+3. Couper les mails Cloudflare, exporter D1 et vérifier l'export. Ne rien effacer.
+4. Traiter dans la console Cloudflare les demandes arrivées pendant la bascule.
+5. **Limite :** les codes de correction sont hachés dans D1 et ne peuvent pas revenir dans le classeur. Il faut répondre à ces erreurs avant de fermer la réception Cloudflare ; après le retour, la famille ne lira plus la réponse avec l'ancienne adresse.
+6. Ajouter à la main les totaux de statistiques de la période, sans rejouer les événements.
+
+## 5. Décisions attendues de Yan
+
+1. Passer l'application Gmail en production (partie 2) : oui ou non.
+2. Adresse de réception : A ou B.
+3. Autoriser la préparation du code de production, sans déploiement.

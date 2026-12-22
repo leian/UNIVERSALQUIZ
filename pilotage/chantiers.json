@@ -10,7 +10,7 @@
       "responsable": "Claude / ChatGPT / Yan",
       "dependances": "#190 en brouillon, déployée en recette isolée seulement ; vitrine #14 en brouillon. Production toujours sur Apps Script.",
       "validation": "Parité des 14 onglets, écritures, envoi Gmail réel, sécurité, reprise de l’historique, sauvegarde et retour arrière ; accord de Yan avant bascule.",
-      "action": "Poursuivre la recette réelle : actions des onglets, refus Access d’un autre compte, sauvegarde D1 distante. Bascule et fusion : décision de Yan.",
+      "action": "Yan : décider du passage de l’application Gmail en production, de l’adresse de réception et du code de production (console/cloudflare/BASCULE.md).",
       "pr": 190,
       "missions": [
         {

@@ -348,4 +348,4 @@ Déploiement de recette du run 50887621117 (37a4adc) approuvé par Yan et réuss
 | Fin d'essai | `MAIL_ACTIVE` vidé dans Cloudflare, console : Gmail « inactif » ; le plafond 5 reste réglé |
 | Lecture Cloudflare Analytics | reçue à 08:13:47 UTC : 16 requêtes Workers, 23 lignes D1 lues, 7 écrites depuis minuit UTC (relevé éventuellement différé ou échantillonné) |
 
-Ces chiffres montrent que la mesure fonctionne, pas la capacité à 50 000 utilisateurs. Non essayés : envoi à une vraie famille, invitation à une autre adresse, refus d'un autre compte par Access, charge distante, import de données réelles. À vérifier dans Google Cloud : si l'application OAuth est en mode Testing, le jeton de renouvellement peut expirer au bout de sept jours.
+Ces chiffres montrent que la mesure fonctionne, pas la capacité à 50 000 utilisateurs. Non essayés : envoi à une vraie famille, invitation à une autre adresse, refus d'un autre compte par Access, charge distante, import de données réelles. L'application OAuth est en mode « Test » (confirmé par Yan le 22/12) : le jeton de renouvellement expire sept jours après l'autorisation. Suite et plan de bascule : [BASCULE.md](BASCULE.md).
