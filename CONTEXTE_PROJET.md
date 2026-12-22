@@ -131,7 +131,7 @@ Branche `codex/parcours-soccaquiz` intégrée à main par la PR #151. [Audit, co
 - Lot 8 fusionné (PR #36) : catalogue de 94 schémas. Lot 02 reconstruit (6 déc. 2026, `connaissances/RETOUR-CLAUDE-SCHEMAS-LOT-02.md`) : oreille et squelette remplacés par les versions de ChatGPT corrigées (numéros retirés), cœur, œil et dent conservés ; catalogue v 16, toujours 94 ; validé par Yan (CC0), PR #43 fusionnée. Dossier du lot 2 clos. ChatGPT dépose les nouveaux lots sur git (`echanges/README.md`) ; Claude compare au catalogue, contrôle les zones sur mobile, intègre. PR #32 et #34 obsolètes, à fermer sans fusion.
 
 ## Décisions de Yan (5-6 déc. 2026)
-- Licences : connaissances publiées CC BY-NC 4.0 ; sources acceptées CC0, PDM, Licence Ouverte 2.0, CC BY 4.0 (BY-SA, NC, ND refusées). Illustrations : CC0 conservé pour le déjà publié, CC BY-NC 4.0 pour les nouveaux schémas (Yan, 13 déc. 2026).
+- Licences : connaissances publiées CC BY-NC 4.0 ; sources acceptées CC0, PDM, Licence Ouverte 2.0, CC BY 4.0 (BY-SA, NC, ND refusées). Illustrations : CC0 conservé pour le déjà publié en CC0, CC BY-NC 4.0 pour les nouveaux schémas (Yan, 13 déc. 2026) et pour les 12 SVG restés sans crédit (Yan, 22 déc. 2026).
 - Lots SQKE 001 à 015 validés tels quels (classes et cas limites gardés comme proposés).
 - SQLQ : contrat v1 validé, observation seulement ; lots 002, 003, 004 v1.1, 005, 006 v1.1, 007 et 008 validés tels quels et 009 validés (142 règles) ; extension de l'adaptateur aux formats G, A, C, O, X validée (6 déc.) ; abstention sur les accords dans tout V/F de français (faute volontaire possible).
 - Contraintes permanentes : aucun appel IA, clé ou abonnement de plus ; déterministe et local ; rien publié sans accord de Yan.
