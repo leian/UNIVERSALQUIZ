@@ -335,8 +335,8 @@
       "titre": "Nouvelle page d’accueil soccaquiz.fr",
       "responsable": "ChatGPT / Claude / Yan",
       "dependances": "Publié sur soccaquiz.fr le 22/12 : soccaquiz.fr#12 fusionnée (d7f2ae2) sur accord de Yan.",
-      "validation": "Page validée par Yan le 22/12 sur la preview ; parcours 320 à 1440 px, axe-core WCAG 2.1 AA et Lighthouse contrôlés. Restent iPhone et connexion Google réelle.",
-      "action": "Yan : essayer « Créer un quiz avec Google » sur téléphone. Ajouter la cellule animale (dessin repris du catalogue) à la page des crédits.",
+      "validation": "Page validée par Yan le 22/12 sur la preview ; parcours 320 à 1440 px, axe-core WCAG 2.1 AA et Lighthouse contrôlés ; connexion Google réelle vérifiée par Yan. Reste l’essai sur iPhone.",
+      "action": "Yan : essayer la page et la connexion sur iPhone quand il en aura un sous la main.",
       "missions": [
         {
           "agent": "ChatGPT",
