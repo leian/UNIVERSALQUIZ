@@ -8,7 +8,7 @@ Rien de ce plan n'est exécuté. Chaque étape marquée **[Yan]** attend son acc
 | --- | --- | --- |
 | Code de réception publique | mode `production` écrit et testé en local, à deux verrous (`RECEPTION_ACTIVE=production` et `RECEPTION_ROLLOUT=autorise`) et origines propres | recette réelle |
 | Adresse de réception | choix de Yan le 22/12 : `https://soccaquiz-reception.soccaquiz.workers.dev/`, sans changement DNS. Les pages des familles de cette PR n'acceptent plus qu'elle ou Apps Script | publier d'abord les pages (#190) et le formulaire d'aide de la vitrine (#14, adapté) |
-| Déploiement | `config-production.mjs` prêt : quatre phases explicites (`fermee`, `controle`, `ouverte`, `mails`), refus de toute génération tant que l'empreinte des identifiants n'est pas inscrite | créer les bases, inscrire l'empreinte, écrire le workflow et l'environnement GitHub `console-production` avec approbation de Yan |
+| Déploiement | `config-production.mjs` prêt : quatre phases explicites (`fermee`, `controle`, `ouverte`, `mails`), refus de toute génération tant que l'empreinte des identifiants n'est pas inscrite | créer les ressources (étape 2), inscrire l'empreinte ; workflow manuel `console-production.yml` prêt |
 | Autorisation Gmail | application publiée par Yan le 22/12, nouveau secret et nouveau jeton ; renouvellement réussi (HTTP 200, sans envoi), aussi après désactivation de l'ancien secret | nouveau test après le huitième jour (30/12) |
 | Preuves manquantes | refus d'un autre compte par Access **non vérifié en réel** (22/12 : un visiteur non connecté est arrêté par Access, capture de Yan ; pas de second compte Cloudflare pour aller plus loin ; le refus par le code est couvert par les tests), import à blanc des vraies feuilles, charge distante bornée, publication réelle d'une PR de bibliothèque | recette avant bascule |
 
@@ -32,12 +32,12 @@ Décision de Yan le 22/12 : passer l'application en production, puis refaire l'a
 
 ## 3. Bascule
 
-1. Préparer le code et la configuration (partie 1), CI verte, contre-expertise.
-2. **[Yan]** Créer deux Workers et deux bases D1 de production, distincts de la recette ; Access réservé à soccaquiz@gmail.com. Forfait gratuit, aucun abonnement.
-3. **[Yan]** Installer les secrets de production, distincts de ceux de la recette, dont `MAIL_DEDUP_KEY`. Envois coupés.
-4. **[Yan]** Import à blanc : export privé des feuilles, import dans une base vide, comparaison des comptages. Rien sur GitHub.
+1. Code et configuration : #190 fusionnée le 22/12 (accord de Yan), relais vérifié par Yan sur une vraie famille le même jour. Workflow de production dans une PR séparée.
+2. **[Yan]** Cloudflare, forfait gratuit : créer les bases D1 `soccaquiz-console` et `soccaquiz-reception`, le Worker `soccaquiz-console`, et y activer Access pour soccaquiz@gmail.com **avant** tout déploiement. Relever les deux identifiants de base, celui du compte et l'AUD d'Access (ce ne sont pas des secrets).
+3. **[Yan]** GitHub : environnement `console-production` avec Yan comme approbateur et la seule branche `main`, **créé avant le premier lancement** (sinon GitHub le crée sans protection). Variable `CONSOLE_PRODUCTION_CONFIG` (JSON des quatre identifiants) et secret `CLOUDFLARE_CONSOLE_PRODUCTION_API_TOKEN` (Workers Scripts et D1 en écriture, ce compte seul). Claude inscrit l'empreinte dans `config-production.mjs`, puis Yan décide de la fusion.
+4. **[Yan]** Lancer « Console de production (manuel) », phase `fermee` : tables créées, deux Workers déployés mais inactifs, Access et fermeture vérifiés. Puis secrets du Worker, distincts de ceux de la recette, dont `MAIL_DEDUP_KEY`. Envois coupés.
 5. Phase `controle` : tester la console de production, réception fermée : connexion, accès refusé sans connexion, quatorze onglets.
-6. **[Yan]** Fixer un créneau calme. Fermer l'ancienne réception, export final, import, comparaison, conservation de l'export.
+6. **[Yan]** Fixer un créneau calme. Fermer l'ancienne réception, télécharger le classeur `.xlsx`, produire le fichier d'import avec la page locale (`construire-controle.mjs`), l'importer dans la base vide, comparer les comptages, conserver l'export.
 7. **[Yan]** Phase `ouverte` : ouvrir la réception Cloudflare et vérifier un envoi fictif de chacun des cinq types.
 8. **[Yan]** Fusionner une PR dédiée qui change seulement `docs/soccaquiz.json` : nouvelle adresse `propositions`, et `sondeGoogle` = ancienne adresse Apps Script (la détection d'un site supprimé en dépend).
 9. **[Yan]** Phase `mails` (plafond 5 sur 24 h) : première invitation adressée à soccaquiz@gmail.com.
@@ -58,7 +58,7 @@ Décision de Yan le 22/12 : passer l'application en production, puis refaire l'a
 
 Essai avec des données fictives (Wrangler 4.176.0, D1 locale) : la première version échouait sur un signalement contenant un long quiz et sa correction (`statement too long` ; [limite D1](https://developers.cloudflare.com/d1/platform/limits/) de 100 000 octets par instruction). `migration.mjs` découpe désormais ces textes, rejoue le SQL dans une base neuve et refuse de le livrer si la relecture diffère. Résultat : 6 lignes importées, contenu identique ; un second import est refusé sans rien modifier.
 
-Contrôle après un import réel, fichiers privés hors dépôt : réunir `reception-schema.sql` et le SQL produit dans un fichier, exporter la base D1, puis comparer les deux avec `verifier-sauvegarde.mjs`. Le premier passage à blanc sur les vraies feuilles (accord de Yan le 22/12) ne demande ni base, ni installation, ni nouvelle autorisation Google : télécharger le classeur en `.xlsx`, puis l'ouvrir dans la page fabriquée par `construire-controle.mjs`. Elle applique les mêmes règles que `migration.mjs`, ne peut rien envoyer (politique de sécurité vérifiée dans Chromium) et n'affiche que des nombres et des numéros de ligne.
+Contrôle après un import réel, fichiers privés hors dépôt : réunir `reception-schema.sql` et le SQL produit dans un fichier, exporter la base D1, puis comparer les deux avec `verifier-sauvegarde.mjs`. Le premier passage à blanc sur les vraies feuilles (accord de Yan le 22/12) ne demande ni base, ni installation, ni nouvelle autorisation Google : télécharger le classeur en `.xlsx`, puis l'ouvrir dans la page fabriquée par `construire-controle.mjs`. Elle applique les mêmes règles que `migration.mjs`, ne peut rien envoyer (politique de sécurité vérifiée dans Chromium) et n'affiche que des nombres et des numéros de ligne. Si tout est importable, elle propose d'enregistrer le SQL, identique octet pour octet à celui de `migration.mjs` dans l'essai fictif.
 
 **Résultat sur les vraies feuilles (22/12, copié par Yan) :** 40 lignes sur 40 importables, aucun doublon ni format refusé : Propositions 3, Illustrations 2, Statistiques 5, Aide 1, archive de statistiques 29. Aucun onglet Erreurs à ce jour. C'est un contrôle de format, pas encore un import dans D1.
 
