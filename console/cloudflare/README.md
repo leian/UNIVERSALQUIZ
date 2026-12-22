@@ -333,3 +333,19 @@ Projection de `quota-model.mjs` (réglages par défaut), **pas une mesure**. Tar
 | 50 000 actifs/j | 326 100 (326 %) | 312 500 (313 %) | 54 req/s | 472 500 (47 %) | insuffisant |
 
 Forfait payant, scénario 50 000 actifs/j sur 30 jours : 9,8 M de requêtes (10 M incluses) et 9,4 M d'écritures logiques (50 M incluses), soit 5 USD/mois, plus environ 1,4 USD de CPU si une requête consomme 10 ms en moyenne (hypothèse non mesurée). Hors taxes, stockage et index. Aucune souscription sans accord de Yan. Une fois le correctif Analytics déployé, les mesures réelles remplaceront ces hypothèses ; la charge distante reste à faire, bornée, sur la recette.
+
+### 22/12 — recette réelle Gmail et Analytics (Claude, accord de Yan du 21/12)
+
+Déploiement de recette du run 50887621117 (37a4adc) approuvé par Yan et réussi. Essais faits dans la console de recette, avec le navigateur et le compte de Yan, vers soccaquiz@gmail.com seulement.
+
+| Contrôle | Résultat réel |
+| --- | --- |
+| Renouvellement OAuth sans envoi | réussi, HTTP 200, sans nouveau secret |
+| Invitation d'essai, 9 h 12 | confirmée par Gmail (`1a29ccec7cff336d`), présente dans les messages envoyés et reçus, mise en page correcte |
+| Réponse d'essai à la demande fictive, 9 h 12 | confirmée par Gmail (`1a29ccf876d40c05`), présente dans les messages envoyés et reçus |
+| Second clic sur chaque essai | refusé (« Envoi non réservé »), aucun message supplémentaire |
+| Journal | 3 tentatives sur 24 h, plafond 5 ; l'essai du 21/12 reste « incertain » |
+| Fin d'essai | `MAIL_ACTIVE` vidé dans Cloudflare, console : Gmail « inactif » ; le plafond 5 reste réglé |
+| Lecture Cloudflare Analytics | reçue à 08:13:47 UTC : 16 requêtes Workers, 23 lignes D1 lues, 7 écrites depuis minuit UTC (relevé éventuellement différé ou échantillonné) |
+
+Ces chiffres montrent que la mesure fonctionne, pas la capacité à 50 000 utilisateurs. Non essayés : envoi à une vraie famille, invitation à une autre adresse, refus d'un autre compte par Access, charge distante, import de données réelles. À vérifier dans Google Cloud : si l'application OAuth est en mode Testing, le jeton de renouvellement peut expirer au bout de sept jours.
