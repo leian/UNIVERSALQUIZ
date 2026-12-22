@@ -60,6 +60,8 @@ Essai avec des données fictives (Wrangler 4.176.0, D1 locale) : la première ve
 
 Contrôle après un import réel, fichiers privés hors dépôt : réunir `reception-schema.sql` et le SQL produit dans un fichier, exporter la base D1, puis comparer les deux avec `verifier-sauvegarde.mjs`. Le premier passage à blanc sur les vraies feuilles (accord de Yan le 22/12) ne demande ni base, ni installation, ni nouvelle autorisation Google : télécharger le classeur en `.xlsx`, puis l'ouvrir dans la page fabriquée par `construire-controle.mjs`. Elle applique les mêmes règles que `migration.mjs`, ne peut rien envoyer (politique de sécurité vérifiée dans Chromium) et n'affiche que des nombres et des numéros de ligne.
 
+**Résultat sur les vraies feuilles (22/12, copié par Yan) :** 40 lignes sur 40 importables, aucun doublon ni format refusé : Propositions 3, Illustrations 2, Statistiques 5, Aide 1, archive de statistiques 29. Aucun onglet Erreurs à ce jour. C'est un contrôle de format, pas encore un import dans D1.
+
 `export-prive.gs.example` ne marche pas dans le projet actuel de la console : son manifeste n'a pas l'autorisation Drive. Préférer le classeur `.xlsx`, lu par `classeur.mjs`.
 
 ## 4 bis. Compteurs du relais : à vérifier avant l'étape 8
