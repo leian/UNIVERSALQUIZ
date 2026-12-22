@@ -61,6 +61,8 @@ jobs:
           name = "soccaquiz-relais"
           main = "worker.js"
           compatibility_date = "2026-11-01"
+          # Le relais envoie ses compteurs anonymes à la réception, autre Worker du même compte (erreur 1042 sinon).
+          compatibility_flags = ["global_fetch_strictly_public"]
           workers_dev = true
           keep_vars = true
 
