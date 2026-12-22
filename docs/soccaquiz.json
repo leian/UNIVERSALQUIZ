@@ -1,4 +1,5 @@
 {
-  "propositions": "https://script.google.com/macros/s/AKfycbybQbaKtUaeZHNGLT93Balt_NpVTOSo0jGVZjSsCqxg8wSqcKkn8ZAR1H8jSSSQoIsr/exec",
+  "propositions": "https://soccaquiz-reception.soccaquiz.workers.dev/",
+  "sondeGoogle": "https://script.google.com/macros/s/AKfycbybQbaKtUaeZHNGLT93Balt_NpVTOSo0jGVZjSsCqxg8wSqcKkn8ZAR1H8jSSSQoIsr/exec",
   "appli": "direct"
 }
