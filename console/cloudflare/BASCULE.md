@@ -9,7 +9,7 @@ Rien de ce plan n'est exécuté. Chaque étape marquée **[Yan]** attend son acc
 | Code de réception publique | mode `production` écrit et testé en local, à deux verrous (`RECEPTION_ACTIVE=production` et `RECEPTION_ROLLOUT=autorise`) et origines propres | recette réelle |
 | Adresse de réception | choix de Yan le 22/12 : `https://soccaquiz-reception.soccaquiz.workers.dev/`, sans changement DNS. Les pages des familles de cette PR n'acceptent plus qu'elle ou Apps Script | publier d'abord les pages (#190) et le formulaire d'aide de la vitrine (#14, adapté) |
 | Déploiement | `config-production.mjs` prêt : quatre phases explicites (`fermee`, `controle`, `ouverte`, `mails`), refus de toute génération tant que l'empreinte des identifiants n'est pas inscrite | créer les bases, inscrire l'empreinte, écrire le workflow et l'environnement GitHub `console-production` avec approbation de Yan |
-| Autorisation Gmail | application Google en « Test » : jeton valable 7 jours | voir partie 2 |
+| Autorisation Gmail | application publiée par Yan le 22/12, nouveau secret et nouveau jeton ; renouvellement réussi (HTTP 200, sans envoi), aussi après désactivation de l'ancien secret | nouveau test après le huitième jour (30/12) |
 | Preuves manquantes | refus d'un autre compte par Access, import à blanc des vraies feuilles, charge distante bornée, publication réelle d'une PR de bibliothèque | recette avant bascule |
 
 **Adresse de réception.**
@@ -20,7 +20,9 @@ Les anciens sites installés avec l'installateur (v3.x) n'ont pas les pages à j
 
 ## 2. Autorisation Gmail
 
-En « Test », Google fait expirer le jeton sept jours après l'autorisation : celui de la recette, créé le 21/12, cessera vers le 28/12 ([règle Google](https://developers.google.com/identity/protocols/oauth2)). Les envois seraient alors refusés (`invalid_grant`), sans autre effet : la réception continue.
+État au 22/12 : application publiée et autorisation refaite ; reste le contrôle du 30/12 (point 3).
+
+Avant cette publication : en « Test », Google fait expirer le jeton sept jours après l'autorisation : celui de la recette, créé le 21/12, cessera vers le 28/12 ([règle Google](https://developers.google.com/identity/protocols/oauth2)). Les envois seraient alors refusés (`invalid_grant`), sans autre effet : la réception continue.
 
 Décision de Yan le 22/12 : passer l'application en production, puis refaire l'autorisation une fois. `gmail.send` est une permission sensible : sans validation Google, l'écran « application non validée » s'affiche au moment de l'autorisation, et le nombre d'utilisateurs est limité à 100 ([règle Google](https://support.google.com/cloud/answer/13464323)). Seul le compte soccaquiz s'y connecte. Le jeton peut encore tomber : mot de passe changé, accès retiré, six mois sans usage.
 
