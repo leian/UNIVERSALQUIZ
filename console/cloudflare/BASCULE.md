@@ -34,10 +34,10 @@ Décision de Yan le 22/12 : passer l'application en production, puis refaire l'a
 
 1. Code et configuration : #190 fusionnée le 22/12 (accord de Yan), relais vérifié par Yan sur une vraie famille le même jour. Workflow de production dans une PR séparée.
 2. **Fait le 22/12** (accord de Yan, dans son navigateur ; bases vides, données dans l'Union européenne ; Access sur tout le trafic du Worker, encore vide, aperçus coupés). Cloudflare, forfait gratuit : créer les bases D1 `soccaquiz-console` et `soccaquiz-reception`, le Worker `soccaquiz-console`, et y activer Access pour soccaquiz@gmail.com **avant** tout déploiement. Relever les deux identifiants de base, celui du compte et l'AUD d'Access (ce ne sont pas des secrets).
-3. **[Yan]** GitHub : environnement `console-production` avec Yan comme approbateur et la seule branche `main`, **créé avant le premier lancement** (sinon GitHub le crée sans protection). Variable `CONSOLE_PRODUCTION_CONFIG` (JSON des quatre identifiants) et secret `CLOUDFLARE_CONSOLE_PRODUCTION_API_TOKEN` (Workers Scripts et D1 en écriture, ce compte seul). L'empreinte est inscrite dans `config-production.mjs` ; Yan décide de la fusion.
-4. **[Yan]** Lancer « Console de production (manuel) », phase `fermee` : tables créées, deux Workers déployés mais inactifs, Access et fermeture vérifiés. Puis secrets du Worker, distincts de ceux de la recette, dont `MAIL_DEDUP_KEY`. Envois coupés.
-5. Phase `controle` : tester la console de production, réception fermée : connexion, accès refusé sans connexion, quatorze onglets.
-6. **[Yan]** Fixer un créneau calme. Fermer l'ancienne réception, télécharger le classeur `.xlsx`, produire le fichier d'import avec la page locale (`construire-controle.mjs`), l'importer dans la base vide, comparer les comptages, conserver l'export.
+3. **Fait le 22/12 par Yan ; #192 fusionnée.** GitHub : environnement `console-production` avec Yan comme approbateur et la seule branche `main`, **créé avant le premier lancement** (sinon GitHub le crée sans protection). Variable `CONSOLE_PRODUCTION_CONFIG` (JSON des quatre identifiants) et secret `CLOUDFLARE_CONSOLE_PRODUCTION_API_TOKEN` (Workers Scripts et D1 en écriture, ce compte seul). L'empreinte est inscrite dans `config-production.mjs` ; Yan décide de la fusion.
+4. **Fait le 22/12**, phase `fermee` ([journal](https://github.com/leian/UNIVERSALQUIZ/actions/runs/51064151798)) : tables créées, deux Workers déployés mais inactifs, « Access confirmé ; réception fermée ». Les secrets Gmail et `MAIL_DEDUP_KEY`, distincts de ceux de la recette, ne servent qu'à l'étape 9.
+5. **Fait le 22/12**, phase `controle` ([journal](https://github.com/leian/UNIVERSALQUIZ/actions/runs/51065243579)) : quatorze onglets ouverts dans le navigateur de Yan, base vide, envois coupés. Un point : la Bibliothèque a échoué une fois (« indisponible »), puis répondu cinq fois sur cinq. Cause probable, non prouvée : la limite de lecture GitHub sans jeton, partagée entre les clients de Cloudflare. Remède : un secret `GITHUB_LECTURE` en lecture publique seule, avec l'accord de Yan.
+6. **[Yan]** Télécharger le classeur `.xlsx`, produire le fichier d'import avec la page locale (`construire-controle.mjs`), l'importer dans la base vide, comparer les comptages, conserver l'export. L'ancienne réception reste ouverte : la fermer ferait perdre des envois et gênerait le retour arrière. Après l'étape 8, télécharger de nouveau le classeur et reprendre les seules demandes arrivées entre-temps.
 7. **[Yan]** Phase `ouverte` : ouvrir la réception Cloudflare et vérifier un envoi fictif de chacun des cinq types.
 8. **[Yan]** Fusionner une PR dédiée qui change seulement `docs/soccaquiz.json` : nouvelle adresse `propositions`, et `sondeGoogle` = ancienne adresse Apps Script (la détection d'un site supprimé en dépend).
 9. **[Yan]** Phase `mails` (plafond 5 sur 24 h) : première invitation adressée à soccaquiz@gmail.com.
@@ -47,7 +47,7 @@ Décision de Yan le 22/12 : passer l'application en production, puis refaire l'a
 
 ## 4. Retour arrière
 
-1. Annuler la PR de l'étape 8 : les pages rechargées reprennent l'ancienne adresse. Rouvrir l'ancienne réception.
+1. Annuler la PR de l'étape 8 : les pages rechargées reprennent l'ancienne adresse. L'ancienne réception est restée ouverte.
 2. Laisser la réception Cloudflare ouverte pendant le rattrapage : des pages déjà ouvertes gardent la nouvelle adresse.
 3. Revenir à la phase `ouverte` (mails coupés), exporter D1 et vérifier l'export. Ne rien effacer.
 4. Traiter dans la console Cloudflare les demandes arrivées pendant la bascule.
@@ -70,4 +70,4 @@ Le relais des familles enverra ses compteurs anonymes à un autre Worker du mêm
 
 ## 5. Décisions de Yan
 
-Prises le 22/12 : application Gmail en production, adresse `workers.dev`, préparation du code sans déploiement. Accordées ensuite le même jour : fusion de #190, création des deux bases et du Worker protégé. Restent à demander, chacune en son temps : fusion de #192, déploiement, secrets de production, import, ouverture, changement d'adresse, envoi de mails.
+Prises le 22/12 : application Gmail en production, adresse `workers.dev`, préparation du code sans déploiement. Accordées ensuite le même jour : fusion de #190, création des deux bases et du Worker protégé, fusion de #192, phases `fermee` et `controle`. Restent à demander, chacune en son temps : secrets de production, import, ouverture, changement d'adresse, envoi de mails.

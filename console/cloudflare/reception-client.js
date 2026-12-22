@@ -28,7 +28,7 @@
   async function reglages(g){
     panel.replaceChildren(el('p','Chargement…'));
     try{const d=await api('/api/reglages');if(g!==generation)return;panel.replaceChildren();el('h2','Réglages',panel);
-      tableau(panel,['Service','État'],[['Access',d.access?'Compte vérifié':'Non vérifié'],['Réception',d.mode],['GitHub lecture',d.githubLecture?'Jeton configuré':'Lecture publique'],['Bibliothèque',d.bibliotheque?'PR autorisées':'Aperçu seulement'],['Saisons',d.saisons?'PR autorisées':'Plan local'],['Gmail',d.gmailConfigure?d.mail:'Non configuré'],['Plafond mail sur 24 h',d.mailPlafond??'Non défini'],['Bilan relais',d.bilanRelais?'Jeton configuré':'Non relié']]);
+      tableau(panel,['Service','État'],[['Access',d.access?'Compte vérifié':'Non vérifié'],['Console reliée aux demandes',d.mode],['GitHub lecture',d.githubLecture?'Jeton configuré':'Lecture publique'],['Bibliothèque',d.bibliotheque?'PR autorisées':'Aperçu seulement'],['Saisons',d.saisons?'PR autorisées':'Plan local'],['Gmail',d.gmailConfigure?d.mail:'Non configuré'],['Plafond mail sur 24 h',d.mailPlafond??'Non défini'],['Bilan relais',d.bilanRelais?'Jeton configuré':'Non relié']]);
       if(d.mode==='recette'){
         const section=el('section',null,panel);el('h3','Diagnostic GitHub',section);
         const resultat=el('div',null,section);resultat.setAttribute('role','status');
@@ -74,7 +74,7 @@
     }
     const observation=el('section',null,panel);observation.className='box';
     el('h3','Consommation observée',observation);
-    el('p','Cloudflare : relevé agrégé du compte de recette depuis minuit UTC, potentiellement différé ou échantillonné. Ce n’est pas un relevé de facturation. Les unités/minute Drive restent manuelles. La saisie manuelle est locale à cet écran et n’est pas enregistrée.',observation);
+    el('p','Cloudflare : relevé agrégé du compte depuis minuit UTC, potentiellement différé ou échantillonné. Ce n’est pas un relevé de facturation. Les unités/minute Drive restent manuelles. La saisie manuelle est locale à cet écran et n’est pas enregistrée.',observation);
     const etatCF=el('p','Lecture Cloudflare…',observation);etatCF.setAttribute('role','status');
     let enCoursCF=false;const sortiesCF=new Map();
     const boutonCF=button('Actualiser les mesures Cloudflare',observation,chargerCF);
@@ -83,7 +83,7 @@
       for(const {zone,ref} of sortiesCF.values()){zone.replaceChildren(el('p','Lecture en cours…'));}
       try{
         const x=await api('/api/quotas-cloudflare');if(g!==generation)return;
-        const messages={non_configure:'Lecture Cloudflare non configurée en recette.',refuse:'Accès Cloudflare refusé.',limite:'Limite de lecture Cloudflare atteinte.',indisponible:'Mesures Cloudflare indisponibles.',sans_donnees:'Aucune donnée Cloudflare retournée.',partiel:'Mesures Cloudflare partielles.',ok:'Mesures Cloudflare reçues.'};
+        const messages={non_configure:'Lecture Cloudflare non configurée.',refuse:'Accès Cloudflare refusé.',limite:'Limite de lecture Cloudflare atteinte.',indisponible:'Mesures Cloudflare indisponibles.',sans_donnees:'Aucune donnée Cloudflare retournée.',partiel:'Mesures Cloudflare partielles.',ok:'Mesures Cloudflare reçues.'};
         etatCF.textContent=(messages[x.etat]||messages.indisponible)+(x.etat==='ok'||x.etat==='partiel'?' Journée UTC : '+x.jourUTC+' · lecture à '+new Date(x.luA).toLocaleTimeString('fr-FR',{timeZone:'UTC'})+' UTC.':'');
         if(x.diagnostics&&(x.etat!=='ok')){
           const causes={aucune:'Lecture réussie',http:'Erreur HTTP',graphql:'Erreur GraphQL',graphql_acces:'Accès GraphQL refusé',graphql_schema:'Schéma ou paramètres GraphQL refusés',graphql_limite:'Limite GraphQL atteinte',reponse:'Réponse illisible',taille:'Réponse trop volumineuse',compte:'Compte absent ou ambigu',donnees:'Données absentes ou partielles',delai:'Délai dépassé',reseau:'Échec réseau',redirection:'Redirection refusée'};
