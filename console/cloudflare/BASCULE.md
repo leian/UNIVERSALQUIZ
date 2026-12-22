@@ -58,7 +58,9 @@ Décision de Yan le 22/12 : passer l'application en production, puis refaire l'a
 
 Essai avec des données fictives (Wrangler 4.176.0, D1 locale) : la première version échouait sur un signalement contenant un long quiz et sa correction (`statement too long` ; [limite D1](https://developers.cloudflare.com/d1/platform/limits/) de 100 000 octets par instruction). `migration.mjs` découpe désormais ces textes, rejoue le SQL dans une base neuve et refuse de le livrer si la relecture diffère. Résultat : 6 lignes importées, contenu identique ; un second import est refusé sans rien modifier.
 
-Contrôle après un import réel, fichiers privés hors dépôt : réunir `reception-schema.sql` et le SQL produit dans un fichier, exporter la base D1, puis comparer les deux avec `verifier-sauvegarde.mjs`. Le premier passage à blanc sur les vraies feuilles ne demande aucune base : `migration.mjs` avec le seul export suffit à révéler un format refusé ou un doublon.
+Contrôle après un import réel, fichiers privés hors dépôt : réunir `reception-schema.sql` et le SQL produit dans un fichier, exporter la base D1, puis comparer les deux avec `verifier-sauvegarde.mjs`. Le premier passage à blanc sur les vraies feuilles (accord de Yan le 22/12) ne demande ni base, ni installation, ni nouvelle autorisation Google : télécharger le classeur en `.xlsx`, puis l'ouvrir dans la page fabriquée par `construire-controle.mjs`. Elle applique les mêmes règles que `migration.mjs`, ne peut rien envoyer (politique de sécurité vérifiée dans Chromium) et n'affiche que des nombres et des numéros de ligne.
+
+`export-prive.gs.example` ne marche pas dans le projet actuel de la console : son manifeste n'a pas l'autorisation Drive. Préférer le classeur `.xlsx`, lu par `classeur.mjs`.
 
 ## 4 bis. Compteurs du relais : à vérifier avant l'étape 8
 

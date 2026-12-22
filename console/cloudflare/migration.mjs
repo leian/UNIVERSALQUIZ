@@ -1,65 +1,16 @@
 // Required Notice: Copyright 2026 leian (https://github.com/leian/UNIVERSALQUIZ)
 // Licence PolyForm Noncommercial 1.0.0
 // Hors Worker : lire un export JSON privé et produire un SQL privé, sans réseau.
-import {semaineParis} from './calendrier.mjs';
+import {analyser,refus} from './conversion.mjs';
 import {createHash} from 'node:crypto';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {resolve,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {DatabaseSync} from 'node:sqlite';
-// Refus dont le message ne contient aucune donnée : lui seul peut être affiché.
-const refus=m=>Object.assign(Error(m),{sur:true});
 const hash=(...x)=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
-const defs={
-  Propositions:['id','date','statut','titre','classe','matiere','nb','texte','version','publie'],
-  Erreurs:['id','date','statut','code','titre','classe','biblio','question','attendu','motif','remarque','texte','version','correction','message','maj'],
-  Aide:['id','date','statut','email','origine','prenom','classe','version','message','reponse','maj'],
-  Statistiques:['date','evenement','version','n'],
-  Illustrations:['date','titre','classe','matiere','notions','part','cible','version']
-};
-const nonCellule=v=>String(v??'').replace(/^'(?=[=+\-@])/,'');
-const date=v=>{if(typeof v!=='string'||!/^\d{4}-\d\d-\d\dT/.test(v)||!Number.isFinite(Date.parse(v)))throw Error('Date ISO requise.');return Date.parse(v);};
-const idVal=v=>{if(!/^[a-zA-Z0-9-]{1,80}$/.test(v))throw Error('Identifiant historique invalide.');return v;};
-const entier=v=>{const n=Number(v);if(!Number.isSafeInteger(n)||n<0)throw Error('Compteur invalide.');return n;};
 export function convertir(exportPrive){
-  if(exportPrive?.version!==1||!Array.isArray(exportPrive.feuilles))throw refus('Export version 1 requis.');
-  const lignes=[],compte={},noms=new Set();
-  for(const f of exportPrive.feuilles){
-    const nom=f.nom, base=nom?.startsWith('Statistiques (archive du ')?'Statistiques':nom;
-    if(!Object.hasOwn(defs,base)||noms.has(nom)||!Array.isArray(f.lignes)||JSON.stringify(f.lignes[0])!==JSON.stringify(defs[base]))throw refus('Feuille ou en-tête incompatible.');
-    noms.add(nom);compte[nom]=0;
-    for(const [i,row] of f.lignes.slice(1).entries()){
-      if(!Array.isArray(row)||row.length!==defs[base].length)throw refus('Ligne incompatible.');
-      if(row.every(v=>v===''||v===null))continue;
-      try{
-        const r=Object.fromEntries(defs[base].map((k,j)=>[k,base==='Propositions'?String(row[j]??''):nonCellule(row[j])]));
-        let id,type,statut,empreinte=null,donnees,correction='',message='',maj=null;
-        if(base==='Propositions'){
-          type='proposition';id=idVal(r.id);statut=r.statut;empreinte=hash(type,r.texte);
-          donnees={titre:r.titre,classe:r.classe,matiere:r.matiere,nb:entier(r.nb),texte:r.texte,version:r.version,publie:r.publie};
-        }else if(base==='Erreurs'){
-          type='erreur';id=idVal(r.id);statut=r.statut;
-          if(!/^[a-z0-9]{20,40}$/.test(r.code))throw Error('Code invalide.');
-          empreinte=hash(type,r.code);correction=r.correction;message=r.message;maj=r.maj?date(r.maj):null;
-          donnees=Object.fromEntries(['titre','classe','biblio','question','attendu','motif','remarque','texte','version'].map(k=>[k,r[k]]));
-        }else if(base==='Aide'){
-          type='aide';id=idVal(r.id);statut=r.statut;empreinte=hash(type,r.email,r.message);maj=r.maj?date(r.maj):null;
-          donnees=Object.fromEntries(['email','origine','prenom','classe','version','message','reponse'].map(k=>[k,r[k]]));
-        }else if(base==='Statistiques'){
-          type='stat';statut='recu';id='import-'+hash(nom,i).slice(0,40);
-          donnees={evts:[{e:r.evenement,v:r.version,n:entier(r.n||1)}],archive:nom===base?'':nom,semaine:semaineParis(date(r.date))};
-        }else{
-          type='illus';statut='recu';id='import-'+hash(nom,i).slice(0,40);
-          donnees={titre:r.titre,classe:r.classe,matiere:r.matiere,notions:r.notions,part:entier(r.part),cible:entier(r.cible),version:r.version};
-          empreinte=hash(type,r.titre,r.classe,r.matiere,r.notions);
-        }
-        const permis={proposition:['nouveau','refuse','publie'],erreur:['nouveau','corrige','sans-erreur'],aide:['nouveau','classe','repondu'],stat:['recu'],illus:['recu']};
-        if(!permis[type].includes(statut))throw Error('Statut incompatible.');
-        lignes.push([id,type,date(r.date),statut,empreinte,JSON.stringify(donnees),correction,message,maj]);compte[nom]++;
-      }catch{throw refus('Ligne incompatible : '+base+' / '+(i+2)+'. Aucun export produit.');}
-    }
-  }
-  if(!noms.has('Propositions'))throw refus('Feuille Propositions absente.');
+  const {lignes,compte,problemes}=analyser(exportPrive,hash);
+  if(problemes.length)throw refus('Ligne incompatible : '+problemes.slice(0,20).map(p=>p.feuille+' / '+p.ligne+' ('+p.raison+')').join(' ; ')+(problemes.length>20?' ; … '+problemes.length+' au total':'')+' Aucun export produit.');
   // Validation réelle SQLite ; collision de clé ou de doublon = échec, jamais écrasement.
   const db=new DatabaseSync(':memory:');db.exec(readFileSync(new URL('./reception-schema.sql',import.meta.url),'utf8'));
   const st=db.prepare('INSERT INTO reception(id,type,date,statut,empreinte,donnees,correction,message,maj) VALUES(?,?,?,?,?,?,?,?,?)');
