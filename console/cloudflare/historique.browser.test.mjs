@@ -33,7 +33,7 @@ try{
   await tab('Saisons').click();await page.locator('#sa-forcee').waitFor();await page.locator('#sa-forcee').selectOption('hiver');await page.getByText('Plan local uniquement',{exact:false}).waitFor();assert.equal(await page.locator('#historique').getByText('Plan local uniquement',{exact:false}).count(),1);
   await tab('Statistiques').click();await page.getByText('pistil',{exact:true}).waitFor();await page.getByText('Statistiques (archive du 01/01/2026)',{exact:true}).waitFor();await page.getByText('Bilan non relié.',{exact:false}).waitFor();
   await tab('Quotas').click();await page.getByText('Bilan non relié.',{exact:false}).waitFor();
-  await page.getByText('Lecture Cloudflare non configurée en recette.',{exact:true}).waitFor();
+  await page.getByText('Lecture Cloudflare non configurée.',{exact:true}).waitFor();
   assert.equal(lecturesBilan,2);assert.equal(lecturesCF,1); // aucune lecture périodique
   cfDisponible=true;await page.getByRole('button',{name:'Actualiser les mesures Cloudflare'}).click();
   await page.getByText('Mesures Cloudflare reçues.',{exact:false}).waitFor();
