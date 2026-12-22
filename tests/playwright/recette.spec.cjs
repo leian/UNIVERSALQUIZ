@@ -317,6 +317,71 @@ test('SQ-ACC-001 · accès parent et persistance de l’appareil autorisé', asy
   await expect(cadre(page).getByText(/Aucune partie enregistrée/)).toBeVisible();
 });
 
+
+test('QUOTAS-001 · données parent demandées uniquement dans leur onglet', async ({ page, famille }) => {
+  await creerQuiz(page, famille);
+  const actions = [];
+  const action = r => r.method() === 'POST' && new URL(r.url()).pathname === '/exec' && r.postDataJSON()?.api === 'parent' ? r.postDataJSON().action : null;
+  const nombre = a => actions.filter(x => x === a).length;
+  page.on('request', r => { const a = action(r); if (a) actions.push(a); });
+  await page.goto(famille.parent);
+  const c = cadre(page);
+  await expect(c.getByText(/Aucune partie enregistrée/)).toBeVisible();
+  await expect.poll(() => nombre('apiSignalements')).toBe(1);
+  await expect.poll(() => nombre('apiLister')).toBe(1);
+  expect(nombre('apiFiltreQuiz')).toBe(0);
+  expect(nombre('apiAppareils')).toBe(0);
+  expect(nombre('page')).toBe(1);
+  const initial = actions.length;
+
+  await c.getByRole('tab', { name: /^Quiz/ }).click();
+  await expect(c.locator('#liste-quiz')).toContainText(titre);
+  await expect.poll(() => c.locator('body').evaluate(() => !!window.FILTRE)).toBe(true);
+  expect(nombre('apiFiltreQuiz')).toBe(1);
+  expect(nombre('apiAppareils')).toBe(0);
+
+  await c.getByRole('tab', { name: 'Réglages' }).click();
+  await expect(c.locator('#parents [data-inviter="parent"]')).toBeVisible();
+  expect(nombre('apiAppareils')).toBe(1);
+  await c.getByRole('tab', { name: 'Résultats' }).click();
+  await c.getByRole('tab', { name: /^Quiz/ }).click();
+  await c.getByRole('tab', { name: 'Réglages' }).click();
+  expect(nombre('apiFiltreQuiz')).toBe(1);
+  expect(nombre('apiAppareils')).toBe(1);
+  expect(nombre('apiSignalements')).toBe(1);
+  console.log('MESURE_PARENT_NAVIGATEUR ' + JSON.stringify({ ouverture: initial, parcours: actions.length, actions }));
+});
+
+
+test('QUOTAS-001 · accès direct et reprise après échec des appareils', async ({ page, famille }) => {
+  await creerQuiz(page, famille);
+  let appareils = 0, filtres = 0;
+  await page.route('**/exec**', async route => {
+    const r = route.request();
+    if (r.method() === 'POST' && new URL(r.url()).pathname === '/exec') {
+      const o = r.postDataJSON();
+      if (o?.api === 'parent' && o.action === 'apiAppareils' && ++appareils === 1) return route.abort('failed');
+      if (o?.api === 'parent' && o.action === 'apiFiltreQuiz') filtres++;
+    }
+    return route.fallback();
+  });
+  await page.goto(famille.parent + '&recette=reglages#reglages');
+  const c = cadre(page);
+  await expect(c.getByRole('tab', { name: 'Réglages' })).toHaveAttribute('aria-selected', 'true');
+  await expect(c.locator('#parents [data-reessayer-appareils]')).toBeVisible();
+  expect(appareils).toBe(1);
+  expect(filtres).toBe(0);
+  await c.locator('#parents [data-reessayer-appareils]').click();
+  await expect(c.locator('#parents [data-inviter="parent"]')).toBeVisible();
+  expect(appareils).toBe(2);
+
+  await page.goto(famille.parent + '&recette=quiz#quiz');
+  await expect(c.getByRole('tab', { name: /^Quiz/ })).toHaveAttribute('aria-selected', 'true');
+  await expect.poll(() => c.locator('body').evaluate(() => !!window.FILTRE)).toBe(true);
+  expect(filtres).toBe(1);
+  expect(appareils).toBe(2);
+});
+
 test('SQ-QUI-001 · rejette le texte libre et accepte une leçon courte', async ({ page, famille }) => {
   await ouvrirImport(page, famille);
   await importer(page, 'Voici une leçon sans question à importer.');

@@ -124,8 +124,7 @@ async function schema_(env) {
   await env.DB.prepare('CREATE TABLE IF NOT EXISTS familles (id TEXT PRIMARY KEY, email_h TEXT UNIQUE, email_c TEXT, jeton_c TEXT, dossier TEXT, index_id TEXT, props_c TEXT, rev INTEGER NOT NULL DEFAULT 0, verrou INTEGER NOT NULL DEFAULT 0, cree INTEGER, maj INTEGER)').run();
   // nombre d'enfants de la famille, en clair (un simple nombre, pour le bilan de la console ; les prénoms restent chiffrés)
   try { await env.DB.prepare('ALTER TABLE familles ADD COLUMN nb_enfants INTEGER').run(); } catch (e) {}
-  await env.DB.prepare('CREATE TABLE IF NOT EXISTS usage_jour (jour TEXT PRIMARY KEY, appels INTEGER NOT NULL DEFAULT 0, refus INTEGER NOT NULL DEFAULT 0, erreurs INTEGER NOT NULL DEFAULT 0)').run();
-  await env.DB.prepare('CREATE TABLE IF NOT EXISTS usage_minute (minute INTEGER PRIMARY KEY, n INTEGER NOT NULL DEFAULT 0)').run();
+  await schemaUsage_(env);
   SCHEMA_OK_ = true;
 }
 const nbEnfants_ = props => { try { const l = JSON.parse(props.ENFANTS || '[]'); return Array.isArray(l) ? Math.min(l.length, 99) : 0; } catch (e) { return 0; } };
@@ -187,27 +186,67 @@ async function acces_(env, fam) {
   garderMemoire_(fam.id, m);
   return j.access_token;
 }
-/* chaque appel à l'API Google Drive (toutes familles) est compté : totaux par jour et par minute dans D1 (tables usage_*),
-   pour suivre le quota du projet Google « soccaquiz » dans la console (bilan). Aucun identifiant de famille. */
-const APPELS_ = { n: 0, refus: 0, erreurs: 0, minutes: {} };
+/* USAGE-RELAIS-DEBUT */
+// Compteurs anonymes : les deux tables historiques restent lisibles. Seule la minute v2
+// est alimentée par les nouvelles demandes. Aucune donnée de famille dans ces tables.
+async function schemaUsage_(env) {
+  await env.DB.prepare('CREATE TABLE IF NOT EXISTS usage_jour (jour TEXT PRIMARY KEY, appels INTEGER NOT NULL DEFAULT 0, refus INTEGER NOT NULL DEFAULT 0, erreurs INTEGER NOT NULL DEFAULT 0)').run();
+  await env.DB.prepare('CREATE TABLE IF NOT EXISTS usage_minute (minute INTEGER PRIMARY KEY, n INTEGER NOT NULL DEFAULT 0)').run();
+  await env.DB.prepare('CREATE TABLE IF NOT EXISTS usage_minute_v2 (minute INTEGER PRIMARY KEY, jour TEXT NOT NULL, n INTEGER NOT NULL, refus INTEGER NOT NULL, erreurs INTEGER NOT NULL)').run();
+}
+let APPELS_ = new Map();
+const FORMAT_JOUR_PARIS_ = new Intl.DateTimeFormat('fr-CA', { timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit' });
+const jourParis_ = t => FORMAT_JOUR_PARIS_.format(new Date(t));
 const drive_ = async (jeton, adresse, o = {}) => {
   const r = await fetch(adresse, Object.assign({}, o, { headers: Object.assign({ Authorization: 'Bearer ' + jeton }, o.headers || {}) }));
-  APPELS_.n++; if (r.status === 429) APPELS_.refus++; else if (r.status >= 400) APPELS_.erreurs++;
-  const mn = Math.floor(Date.now() / 60000); APPELS_.minutes[mn] = (APPELS_.minutes[mn] || 0) + 1;
+  const mn = Math.floor(Date.now() / 60000);
+  const c = APPELS_.get(mn) || { n: 0, refus: 0, erreurs: 0 };
+  c.n++; if (r.status === 429) c.refus++; else if (r.status >= 400) c.erreurs++;
+  APPELS_.set(mn, c);
   return r;
 };
-const jourParis_ = t => new Intl.DateTimeFormat('fr-CA', { timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(t));
 async function enregistrerAppels_(env) {
-  if (!APPELS_.n) return;
-  const a = { n: APPELS_.n, refus: APPELS_.refus, erreurs: APPELS_.erreurs, minutes: APPELS_.minutes };
-  APPELS_.n = 0; APPELS_.refus = 0; APPELS_.erreurs = 0; APPELS_.minutes = {};
+  if (!APPELS_.size) return;
+  const a = APPELS_; APPELS_ = new Map(); // détacher avant tout await : pas de double envoi dans le même isolat
   try {
-    const t = Date.now(), req = [env.DB.prepare('INSERT INTO usage_jour (jour, appels, refus, erreurs) VALUES (?, ?, ?, ?) ON CONFLICT(jour) DO UPDATE SET appels = appels + excluded.appels, refus = refus + excluded.refus, erreurs = erreurs + excluded.erreurs').bind(jourParis_(t), a.n, a.refus, a.erreurs)];
-    Object.keys(a.minutes).forEach(m => req.push(env.DB.prepare('INSERT INTO usage_minute (minute, n) VALUES (?, ?) ON CONFLICT(minute) DO UPDATE SET n = n + excluded.n').bind(+m, a.minutes[m])));
-    if (Math.random() < 0.02) { req.push(env.DB.prepare('DELETE FROM usage_minute WHERE minute < ?').bind(Math.floor(t / 60000) - 2880)); req.push(env.DB.prepare('DELETE FROM usage_jour WHERE jour < ?').bind(jourParis_(t - 400 * 864e5))); }
-    await env.DB.batch(req);
-  } catch (e) { console.error('compteur des appels Drive : ' + (e && e.message || e)); }
+    await env.DB.batch([...a].map(([m,c]) => env.DB.prepare(
+      'INSERT INTO usage_minute_v2 (minute, jour, n, refus, erreurs) VALUES (?, ?, ?, ?, ?) ON CONFLICT(minute) DO UPDATE SET n = n + excluded.n, refus = refus + excluded.refus, erreurs = erreurs + excluded.erreurs'
+    ).bind(m, jourParis_(m * 60000), c.n, c.refus, c.erreurs)));
+  } catch (e) {
+    // Une réponse D1 perdue peut cacher un commit réussi. Ne pas rejouer sans identifiant durable.
+    // Les compteurs de quota restent indicatifs, jamais une preuve de facturation.
+    console.error('compteur Drive : écriture D1 non confirmée');
+  }
 }
+async function compacterUsage_(env, t) {
+  const limite = Math.floor(t / 60000) - 2880;
+  const ancien = await env.DB.prepare('SELECT MIN(minute) AS minute FROM usage_minute_v2 WHERE minute < ?').bind(limite).first();
+  const req = [];
+  if (ancien && ancien.minute != null) {
+    // Un lot d'au plus sept jours, même après une longue absence de consultation.
+    const borne = Math.min(limite, Number(ancien.minute) + 10080);
+    // L'ajout aux jours et la suppression des minutes sont dans la même transaction D1.
+    // Deux bilans concurrents ou un rejeu du lot ne peuvent donc pas archiver deux fois.
+    req.push(env.DB.prepare('INSERT INTO usage_jour (jour, appels, refus, erreurs) SELECT jour, SUM(n), SUM(refus), SUM(erreurs) FROM usage_minute_v2 WHERE minute < ? GROUP BY jour ON CONFLICT(jour) DO UPDATE SET appels = appels + excluded.appels, refus = refus + excluded.refus, erreurs = erreurs + excluded.erreurs').bind(borne));
+    req.push(env.DB.prepare('DELETE FROM usage_minute_v2 WHERE minute < ?').bind(borne));
+  }
+  req.push(env.DB.prepare('DELETE FROM usage_minute WHERE minute < ?').bind(limite));
+  req.push(env.DB.prepare('DELETE FROM usage_jour WHERE jour < ?').bind(jourParis_(t - 400 * 864e5)));
+  await env.DB.batch(req);
+}
+async function bilanUsage_(env, t) {
+  // La maintenance est réservée au bilan autorisé, hors parcours familiaux. Le bilan
+  // reste exact même si des minutes plus anciennes attendent encore leur consolidation.
+  try { await compacterUsage_(env, t); } catch (e) { console.error('compteur Drive : consolidation D1 non confirmée'); }
+  const depuis = jourParis_(t - 30 * 864e5);
+  const uj = await env.DB.prepare('SELECT jour, SUM(appels) AS appels, SUM(refus) AS refus, SUM(erreurs) AS erreurs FROM (SELECT jour, appels, refus, erreurs FROM usage_jour WHERE jour >= ? UNION ALL SELECT jour, n AS appels, refus, erreurs FROM usage_minute_v2 WHERE minute >= ? AND jour >= ?) GROUP BY jour ORDER BY jour DESC').bind(depuis, Math.floor((t - 32 * 864e5) / 60000), depuis).all();
+  // Le pic combine les anciennes et nouvelles invocations du relais pendant une transition.
+  const minute = Math.floor(t / 60000) - 1440;
+  const pm = await env.DB.prepare('SELECT minute, SUM(n) AS n FROM (SELECT minute, n FROM usage_minute WHERE minute >= ? UNION ALL SELECT minute, n FROM usage_minute_v2 WHERE minute >= ?) GROUP BY minute ORDER BY n DESC, minute DESC LIMIT 1').bind(minute, minute).first();
+  const jours = (uj.results || []).map(x => ({ jour: x.jour, appels: +x.appels || 0, refus: +x.refus || 0, erreurs: +x.erreurs || 0 }));
+  return { jours, pointeMinute: pm ? +pm.n || 0 : 0, pointeA: pm ? new Date(pm.minute * 60000).toISOString() : '' };
+}
+/* USAGE-RELAIS-FIN */
 async function lireFichier_(jeton, id) {
   const r = await drive_(jeton, 'https://www.googleapis.com/drive/v3/files/' + id + '?alt=media');
   const t = await r.text();
@@ -272,17 +311,25 @@ async function enregistrerMagasin_(env, fam, ctx, fichiers, bail) {
   let indexSale = ctx.sale.has('index');
   // tableau mis à la corbeille (ou dans un dossier mis à la corbeille, ex. un enfant supprimé) : son fichier aussi
   const jete = t => t.trashed || (t.parents || []).some(p => M.dossiers[p] && M.dossiers[p].trashed);
-  await verifierVerrou_(env, fam, bail);
-  await attendreEcritures_(Object.keys(M.tableurs).filter(id => fichiers[id] && jete(M.tableurs[id]) && !M.tableurs[id].fichierJete).map(async id => {
-    await jsonOk_(await drive_(jeton, 'https://www.googleapis.com/drive/v3/files/' + fichiers[id] + '?fields=id', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ trashed: true }) }), 'corbeille du Drive');
-    M.tableurs[id].fichierJete = true; indexSale = true;
-  }));
-  await verifierVerrou_(env, fam, bail);
-  await attendreEcritures_(ids.filter(id => !M.tableurs[id].fichierJete).map(async id => {
-    const t = M.tableurs[id], contenu = JSON.stringify({ feuilles: t.feuilles });
-    if (fichiers[id]) await ecrireFichier_(jeton, fichiers[id], contenu);
-    else { fichiers[id] = await creerFichier_(jeton, nomFichierTableur_(M, t), fam.dossier, contenu); indexSale = true; }
-  }));
+  // Une phase vide ne touche pas Drive : inutile de relire le verrou dans ce cas.
+  // Chaque phase réelle conserve sa vérification juste avant ses écritures.
+  const aJeter = Object.keys(M.tableurs).filter(id => fichiers[id] && jete(M.tableurs[id]) && !M.tableurs[id].fichierJete);
+  if (aJeter.length) {
+    await verifierVerrou_(env, fam, bail);
+    await attendreEcritures_(aJeter.map(async id => {
+      await jsonOk_(await drive_(jeton, 'https://www.googleapis.com/drive/v3/files/' + fichiers[id] + '?fields=id', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ trashed: true }) }), 'corbeille du Drive');
+      M.tableurs[id].fichierJete = true; indexSale = true;
+    }));
+  }
+  const aEcrire = ids.filter(id => !M.tableurs[id].fichierJete);
+  if (aEcrire.length) {
+    await verifierVerrou_(env, fam, bail);
+    await attendreEcritures_(aEcrire.map(async id => {
+      const t = M.tableurs[id], contenu = JSON.stringify({ feuilles: t.feuilles });
+      if (fichiers[id]) await ecrireFichier_(jeton, fichiers[id], contenu);
+      else { fichiers[id] = await creerFichier_(jeton, nomFichierTableur_(M, t), fam.dossier, contenu); indexSale = true; }
+    }));
+  }
   if (indexSale) {
     await verifierVerrou_(env, fam, bail);
     const tableurs = {};
@@ -514,12 +561,10 @@ async function bilan_(env, req, json) {
   const ne = await env.DB.prepare('SELECT nb_enfants AS k, COUNT(*) AS n FROM familles GROUP BY nb_enfants').all();
   const parFamille = { '1': 0, '2': 0, '3': 0, '4+': 0 }; let enfants = 0;
   (ne.results || []).forEach(x => { const k = +x.k || 0, n = +x.n || 0; enfants += k * n; if (k >= 1) parFamille[k >= 4 ? '4+' : String(k)] += n; });
-  const uj = await env.DB.prepare('SELECT jour, appels, refus, erreurs FROM usage_jour WHERE jour >= ? ORDER BY jour DESC').bind(jourParis_(t - 30 * J)).all();
-  const pm = await env.DB.prepare('SELECT minute, n FROM usage_minute WHERE minute >= ? ORDER BY n DESC LIMIT 1').bind(Math.floor(t / 60000) - 1440).first();
-  const jours = (uj.results || []).map(x => ({ jour: x.jour, appels: +x.appels || 0, refus: +x.refus || 0, erreurs: +x.erreurs || 0 }));
+  const drive = await bilanUsage_(env, t);
   return json({ ok: true, t, familles: +(tot && tot.n) || 0, enfants, parFamille, actives7: +(tot && tot.a7) || 0, actives30: +(tot && tot.a30) || 0,
     semaines: Object.keys(semaines).sort().reverse().map(k => ({ semaine: k, n: semaines[k] })),
-    drive: { jours, pointeMinute: pm ? +pm.n || 0 : 0, pointeA: pm ? new Date(pm.minute * 60000).toISOString() : '' } });
+    drive });
 }
 
 /* compteurs anonymes pour la console (onglet Statistiques) : l'événement et « relais », rien d'autre ; jamais bloquant */
@@ -530,7 +575,7 @@ async function compterRelais_(e) {
       ADR_STATS_ = '';
       const r = await fetch('https://leian.github.io/UNIVERSALQUIZ/soccaquiz.json', { signal: AbortSignal.timeout(3000) });
       const c = r.ok ? await r.json() : {};
-      if (typeof c.propositions === 'string' && /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(c.propositions)) ADR_STATS_ = c.propositions;
+      if (typeof c.propositions === 'string' && /^https:\/\/(?:script\.google\.com\/macros\/s\/[\w-]+\/exec|soccaquiz-reception\.soccaquiz\.workers\.dev\/)$/.test(c.propositions)) ADR_STATS_ = c.propositions;
     }
     if (!ADR_STATS_) return;
     await fetch(ADR_STATS_, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ type: 'stat', evts: [{ e, v: 'relais' }] }), signal: AbortSignal.timeout(4000) });

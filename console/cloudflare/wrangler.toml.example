@@ -1,0 +1,40 @@
+# Exemple seulement. Ne pas déployer tant que l'accès Access et la recette ne sont pas validés.
+name = "soccaquiz-console-recette"
+main = "worker.mjs"
+compatibility_date = "2026-12-20"
+workers_dev = false
+preview_urls = false
+
+[build]
+command = "node construire.mjs"
+
+[vars]
+ACCESS_AUD = ""
+RECEPTION_ADMIN_ACTIVE = ""
+MAIL_ACTIVE = ""
+ADMIN_ROLLOUT = ""
+BIBLIO_ACTIVE = ""
+MAIL_PLAFOND_24H = ""
+
+[[d1_databases]]
+binding = "CONSOLE_DB"
+database_name = "soccaquiz-console-recette"
+database_id = ""
+
+# À renseigner uniquement avec une base D1 de recette dédiée à la réception.
+# Jamais la D1 du relais. Les trois secrets GMAIL_* restent hors fichier.
+[[d1_databases]]
+binding = "RECEPTION_DB"
+database_name = "soccaquiz-reception-recette"
+database_id = ""
+
+[observability]
+enabled = false
+# Les variables suivantes restent volontairement inactives. À configurer dans
+# [vars] seulement après validation séparée ; les secrets restent hors fichier.
+# GITHUB_BIBLIO_PR : secret distinct, Contents et Pull requests écriture, dépôt seul.
+# MAIL_DEDUP_KEY : secret dédié HMAC invitations, ne pas tourner sans rapprochement.
+# RELAIS_BILAN_TOKEN : secret de lecture du bilan, à fournir par Yan uniquement.
+# Ne pas modifier le secret JETON_CONSOLE ni les clés du Worker des familles.
+# SAISONS_ACTIVE = "pr" dans [vars] uniquement après accord de Yan.
+# GITHUB_SAISONS_PR : secret distinct, limité au dépôt, sans droit de fusion.

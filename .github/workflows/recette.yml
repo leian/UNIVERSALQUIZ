@@ -1,4 +1,5 @@
-# Recette pré-fusion : aucun secret ni déploiement. Les suites utilisent les simulateurs locaux.
+# Recette pré-fusion : aucun secret ni déploiement sur pull_request.
+# Déploiement isolé uniquement sur dispatch manuel et approbation console-recette.
 name: Recette SoccaQuiz
 
 on:
@@ -45,6 +46,11 @@ jobs:
           node relais/construire.mjs
           node tests/test-relais.mjs
           node tests/test-pilote-fleur.mjs
+      - name: Console Cloudflare locale (sans secret)
+        run: |
+          node console/cloudflare/construire.mjs
+          node --test console/cloudflare/worker.test.mjs console/cloudflare/transport.test.mjs console/cloudflare/sauvegarde.test.mjs console/cloudflare/reception.test.mjs console/cloudflare/config-recette.test.mjs console/cloudflare/production.test.mjs console/cloudflare/classeur.test.mjs
+          node console/cloudflare/historique.browser.test.mjs
       - name: Recette générale
         run: node tests/test.mjs
 
@@ -78,3 +84,42 @@ jobs:
             tests/playwright/test-results/
           retention-days: 7
           if-no-files-found: warn
+
+  console-recette:
+    name: Déployer exclusivement la console de recette
+    if: github.event_name == 'workflow_dispatch' && github.repository == 'leian/UNIVERSALQUIZ' && github.ref == 'refs/heads/lot/CONSOLE-002-cloudflare'
+    needs: [moteur, navigateur]
+    environment: console-recette
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - name: Préparer Wrangler (version exacte, sans secret)
+        run: npm install --prefix "$RUNNER_TEMP/sq-wrangler" --no-audit --no-fund --save-exact wrangler@4.176.0
+      - name: Construire et vérifier la configuration dédiée
+        env:
+          CONSOLE_RECETTE_CONFIG: ${{ vars.CONSOLE_RECETTE_CONFIG }}
+        run: |
+          node console/cloudflare/construire.mjs
+          node console/cloudflare/config-recette.mjs
+          "$RUNNER_TEMP/sq-wrangler/node_modules/.bin/wrangler" deploy --dry-run --config console/cloudflare/wrangler.recette.generated.json
+      - name: Déployer le seul Worker de recette
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_CONSOLE_RECETTE_API_TOKEN }}
+          WRANGLER_SEND_METRICS: 'false'
+        run: |
+          test -n "$CLOUDFLARE_API_TOKEN"
+          "$RUNNER_TEMP/sq-wrangler/node_modules/.bin/wrangler" deploy --config console/cloudflare/wrangler.recette.generated.json
+      - name: Vérifier la redirection Access sans session
+        run: |
+          node --input-type=module <<'JS'
+          const r=await fetch('https://soccaquiz-console-recette.soccaquiz.workers.dev/',{redirect:'manual',signal:AbortSignal.timeout(15000)});
+          const url=r.headers.get('location');
+          if (![302,303,307,308].includes(r.status)||!url||!new URL(url).hostname.endsWith('.cloudflareaccess.com')) throw Error('Redirection Access non confirmée. Bloquer la recette et vérifier le Worker.');
+          console.log('Redirection Access confirmée sans session.');
+          JS

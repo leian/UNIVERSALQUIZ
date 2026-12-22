@@ -1,0 +1,17 @@
+// À exécuter manuellement dans un contexte Google privé et autorisé, jamais via doGet/doPost.
+// Export en lecture seule des feuilles existantes. Aucun log, aucun partage.
+function exporterReceptionPrivee() {
+  exiger_();
+  const id = PropertiesService.getScriptProperties().getProperty('PROPOSITIONS');
+  if (!id) throw new Error('Classeur absent.');
+  const ss = SpreadsheetApp.openById(id);
+  const premier = ss.getSheets()[0];
+  const feuilles = ss.getSheets().filter(sh => sh === premier || sh.getSheetId() === premier.getSheetId() ||
+    /^(Erreurs|Aide|Statistiques|Illustrations|Statistiques \(archive du .+\))$/.test(sh.getName())).map(sh => ({
+      nom: sh.getSheetId() === premier.getSheetId() ? 'Propositions' : sh.getName(),
+      lignes: sh.getDataRange().getValues().map(r => r.map(v => v instanceof Date ? v.toISOString() : v))
+    }));
+  const fichier = DriveApp.createFile('SoccaQuiz-export-prive-' + Utilities.getUuid() + '.json',JSON.stringify({version:1,feuilles}),MimeType.PLAIN_TEXT);
+  // Identifier le fichier dans son Drive privé ; ne jamais publier ni copier dans GitHub.
+  return fichier.getId();
+}
