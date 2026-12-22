@@ -55,6 +55,6 @@ Yan a validé la réalisation des retouches sur la prévisualisation uniquement.
 - Demandes de Yan appliquées sur la preview : cellule animale à la place de la fleur, cinq captures sans décor saisonnier, essai de trois questions, bilan avec questions à rejouer, titres fidèles au score, tutoiement dans l'essai (quiz d'élève) et vouvoiement ailleurs, deux animations de mascotte (planches ChatGPT).
 - Validation de Yan le 22/12/2026, puis accord explicite de mise en ligne : [soccaquiz.fr#12](https://github.com/leian/soccaquiz.fr/pull/12) (tête `724556d`) fusionnée dans `main` (`d7f2ae2`). GitHub Pages publié avec succès, page en ligne relue (essai, liens, absence de bandeau).
 - Contrôles : parcours complet à 320, 390, 768, 1024 et 1440 px ; axe-core WCAG 2.1 A/AA sans violation ; Lighthouse mobile 95 en performance, 100 en accessibilité, bonnes pratiques et SEO (serveur local).
-- Connexion Google réelle essayée par Yan : OK (22/12/2026). Crédit de la cellule animale (création SoccaQuiz, CC0) ajouté à `docs/illustrations/credits.html`.
+- Connexion Google réelle essayée par Yan : OK (22/12/2026). Crédit de la cellule animale (création SoccaQuiz, CC BY 4.0, licence minimale fixée par Yan le 22/12/2026) ajouté à `docs/illustrations/credits.html`.
 - Reste : essai sur iPhone, reporté par Yan.
 - Statut : livré, en production. Remplace le statut de la section V2 ci-dessus. Détail technique : `ACCUEIL-001.md` du dépôt leian/soccaquiz.fr.
