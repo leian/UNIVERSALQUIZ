@@ -2,7 +2,9 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {deflateRawSync} from 'node:zlib';
 import {lireClasseur,dateTableur} from './classeur.mjs';
+import {createHash} from 'node:crypto';
 import {convertir} from './migration.mjs';
+import {sha256} from './empreinte.mjs';
 import {pageControle} from './construire-controle.mjs';
 // Archive ZIP minimale : pas de contrôle CRC à la lecture, les champs inutiles restent à zéro.
 function zip(fichiers){
@@ -37,4 +39,7 @@ test('Doublons : tous signalés par feuille et ligne, sans citer de valeur',asyn
 });
 test('Page de contrôle : aucun envoi possible',()=>{
   const p=pageControle();assert.match(p,/default-src 'none'/);assert.doesNotMatch(p,/connect-src|fetch\(|XMLHttpRequest|sendBeacon|https?:\/\/(?!github\.com)/);
+});
+test('SHA-256 de la page identique à celui de Node, y compris aux limites de bloc',()=>{
+  for(const s of ['','abc','é🌸|\n',...[55,56,63,64,65,119,120,1000,70000].map(n=>'x'.repeat(n))])assert.equal(sha256(s),createHash('sha256').update(s).digest('hex'));
 });

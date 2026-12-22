@@ -48,3 +48,15 @@ test('familles : seule l’adresse Cloudflare exacte est acceptée, partout la m
     assert.equal(t.split(rx).length-1,n,f);assert.ok(!t.includes('reception\\.soccaquiz\\.fr'),f);
   }
 });
+import {verifier} from './verifier-production.mjs';
+test('contrôle après déploiement : Access obligatoire, réception conforme à la phase',async()=>{
+  const faux=(access,statut)=>async u=>u.includes('soccaquiz-console')?new Response('',access?{status:302,headers:{location:'https://essai.cloudflareaccess.com/x'}}:{status:200}):new Response('',{status:statut});
+  assert.match(await verifier('fermee',faux(true,503),0),/fermée/);assert.match(await verifier('ouverte',faux(true,200),0),/ouverte/);
+  await assert.rejects(verifier('fermee',faux(true,200),0),/au lieu de 503/);await assert.rejects(verifier('fermee',faux(false,503),0),/Access/);
+  await assert.rejects(verifier('autre',faux(true,503),0));
+});
+test('workflow de production : manuel, depuis main, avec approbation, sans secret dans la première étape',()=>{
+  const w=readFileSync(new URL('../../.github/workflows/console-production.yml',import.meta.url),'utf8');
+  assert.match(w,/environment: console-production/);assert.match(w,/github\.ref == 'refs\/heads\/main'/);assert.doesNotMatch(w,/\n  (push|pull_request|schedule)/);
+  assert.doesNotMatch(w,/RECETTE|soccaquiz-relais|secrets\.CLOUDFLARE_API_TOKEN/);
+});

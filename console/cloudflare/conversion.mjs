@@ -62,3 +62,20 @@ export function analyser(exportPrive,hash){
   if(!noms.has('Propositions'))throw refus('Feuille Propositions absente.');
   return {lignes,compte,problemes};
 }
+const sql=v=>v===null?'NULL':typeof v==='number'?String(v):"CAST(X'"+[...new TextEncoder().encode(v)].map(o=>o.toString(16).padStart(2,'0')).join('')+"' AS TEXT)";
+// D1 refuse une instruction de plus de 100 000 octets : un long quiz corrigé est écrit en plusieurs morceaux.
+export const MAX_SQL=90000;
+const morceaux=v=>{const c=[...v],r=[];for(let i=0;i<c.length;i+=8000)r.push(c.slice(i,i+8000).join(''));return r;};
+const inserer=r=>'INSERT INTO reception(id,type,date,statut,empreinte,donnees,correction,message,maj) VALUES('+r.map(sql).join(',')+');';
+export function produireSQL(lignes){
+  return lignes.flatMap(r=>{
+    const simple=inserer(r);if(simple.length<=MAX_SQL)return [simple];
+    const d=JSON.parse(r[5]),texte=d.texte||'',court=[...r],ou=' WHERE id='+sql(r[0])+';';
+    court[5]=JSON.stringify({...d,texte:''});court[6]='';
+    const suite=[inserer(court),
+      ...morceaux(texte).map(m=>"UPDATE reception SET donnees=json_set(donnees,'$.texte',json_extract(donnees,'$.texte')||"+sql(m)+')'+ou),
+      ...morceaux(r[6]).map(m=>'UPDATE reception SET correction=correction||'+sql(m)+ou)];
+    if(suite.some(x=>x.length>MAX_SQL))throw refus('Ligne trop longue pour D1.');
+    return suite;
+  }).join('\n')+'\n';
+}

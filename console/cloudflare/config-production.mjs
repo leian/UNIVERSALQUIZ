@@ -1,14 +1,14 @@
 // Required Notice: Copyright 2026 leian (https://github.com/leian/UNIVERSALQUIZ)
 // Licence PolyForm Noncommercial 1.0.0
-// Configurations de production, préparées mais verrouillées : voir BASCULE.md. Aucun workflow ne les déploie.
+// Configurations de production : voir BASCULE.md. Déployées seulement par console-production.yml, lancé à la main et approuvé par Yan.
 import { writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 const uuid = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
 const champs = ['account_id', 'access_aud', 'console_db_id', 'reception_db_id'];
 const empreinte = a => createHash('sha256').update(JSON.stringify(champs.map(k=>a[k]))).digest('hex');
-// Vide = toute génération refusée. À renseigner par une PR, après création des bases et accord de Yan.
-const ATTENDUE = '';
+// Empreinte des ressources créées le 22/12/2026 (vide = toute génération refusée). Ne change que par une PR validée par Yan.
+const ATTENDUE = '7706d9474e21022f3a7addc568cfac25597fdfcea9b325ab1c2c7aefea485779';
 export const ORIGINES = ['https://app.soccaquiz.fr','https://soccaquiz.fr','https://www.soccaquiz.fr'];
 // Chaque phase est un choix explicite : un redéploiement ne rouvre ni ne coupe rien en silence.
 export const PHASES = {

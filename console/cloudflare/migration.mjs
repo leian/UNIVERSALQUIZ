@@ -1,7 +1,8 @@
 // Required Notice: Copyright 2026 leian (https://github.com/leian/UNIVERSALQUIZ)
 // Licence PolyForm Noncommercial 1.0.0
 // Hors Worker : lire un export JSON privé et produire un SQL privé, sans réseau.
-import {analyser,refus} from './conversion.mjs';
+import {analyser,produireSQL,refus} from './conversion.mjs';
+export {produireSQL};
 import {createHash} from 'node:crypto';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {resolve,dirname} from 'node:path';
@@ -16,23 +17,6 @@ export function convertir(exportPrive){
   const st=db.prepare('INSERT INTO reception(id,type,date,statut,empreinte,donnees,correction,message,maj) VALUES(?,?,?,?,?,?,?,?,?)');
   try{for(const r of lignes)st.run(...r);}catch{throw refus('Conflit de données historiques : rapprocher les doublons en privé.');}finally{db.close();}
   return {lignes,compte};
-}
-const sql=v=>v===null?'NULL':typeof v==='number'?String(v):"CAST(X'"+Buffer.from(v).toString('hex')+"' AS TEXT)";
-// D1 refuse une instruction de plus de 100 000 octets : un long quiz corrigé est écrit en plusieurs morceaux.
-export const MAX_SQL=90000;
-const morceaux=v=>{const c=[...v],r=[];for(let i=0;i<c.length;i+=8000)r.push(c.slice(i,i+8000).join(''));return r;};
-const inserer=r=>'INSERT INTO reception(id,type,date,statut,empreinte,donnees,correction,message,maj) VALUES('+r.map(sql).join(',')+');';
-export function produireSQL(lignes){
-  return lignes.flatMap(r=>{
-    const simple=inserer(r);if(simple.length<=MAX_SQL)return [simple];
-    const d=JSON.parse(r[5]),texte=d.texte||'',court=[...r],ou=' WHERE id='+sql(r[0])+';';
-    court[5]=JSON.stringify({...d,texte:''});court[6]='';
-    const suite=[inserer(court),
-      ...morceaux(texte).map(m=>"UPDATE reception SET donnees=json_set(donnees,'$.texte',json_extract(donnees,'$.texte')||"+sql(m)+')'+ou),
-      ...morceaux(r[6]).map(m=>'UPDATE reception SET correction=correction||'+sql(m)+ou)];
-    if(suite.some(x=>x.length>MAX_SQL))throw refus('Ligne trop longue pour D1.');
-    return suite;
-  }).join('\n')+'\n';
 }
 // Rejoue le SQL dans une base neuve et compare chaque ligne : rien n'est livré sans relecture identique.
 export function relire(contenu,lignes){
