@@ -107,7 +107,7 @@ test('Lecture admin : refus des anonymes, activation distincte, pagination déte
 
 import {moderer} from './admin-reception.mjs';
 import {envoyerTest,messageBrut} from './mail.mjs';
-import {convertir,produireSQL} from './migration.mjs';
+import {convertir,produireSQL,relire} from './migration.mjs';
 test('Modération : contrôle version, filtre parental, correction publique, refus et suppression',async()=>{
   const db=makeDB();const p=await recevoir(db,prop,now);await recevoir(db,err,now);
   const a=rows(db).find(r=>r.type==='erreur');
@@ -140,6 +140,16 @@ test('Mail : mode recette seulement, destinataire fixe, jeton hors corps, aucune
   assert.equal(vus.length,2);const raw=JSON.parse(vus[1][1].body).raw;
   const mime=Buffer.from(raw,'base64url').toString('utf8');
   assert.ok(mime.includes('To: soccaquiz@gmail.com'));assert.ok(!mime.includes(aide.email));assert.throws(()=>messageBrut('x@example.invalid\r\nBcc: y@example.invalid','X','X'));
+});
+test('Migration : longs textes découpés sous la limite D1 de 100 000 octets, relus à l’identique',()=>{
+  const date=new Date(T).toISOString(),long=s=>('T|'+s+"|6e|sciences|🌸\n"+"Q|Où se forme l’« été » ;?|À côté|l'eau|\t\\|Étrange 🐘\n".repeat(900)).slice(0,30000);
+  const cols=['id','date','statut','code','titre','classe','biblio','question','attendu','motif','remarque','texte','version','correction','message','maj'];
+  const {lignes}=convertir({version:1,feuilles:[
+    {nom:'Propositions',lignes:[['id','date','statut','titre','classe','matiere','nb','texte','version','publie'],['long01',date,'nouveau','Long','6e','sciences',900,'é'.repeat(30000),'v1','']]},
+    {nom:'Erreurs',lignes:[cols,['long02',date,'corrige',err.code,'Long','6e','','Q','R','question','',long('E'),'v1',long('C'),'Merci',date]]}]});
+  const sql=produireSQL(lignes);
+  assert.ok(Math.max(...sql.split('\n').map(x=>Buffer.byteLength(x)))<100000);assert.ok(sql.includes('UPDATE reception'));
+  assert.ok(relire(sql,lignes));assert.ok(!relire(sql.split('\n').slice(0,-2).join('\n'),lignes));
 });
 test('Migration fictive : IDs, dates, archive, compteurs, correction par ancien code, collisions refusées',async()=>{
   const date=new Date(T).toISOString();

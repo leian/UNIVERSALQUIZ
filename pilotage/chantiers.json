@@ -10,7 +10,7 @@
       "responsable": "Claude / ChatGPT / Yan",
       "dependances": "#190 en brouillon, déployée en recette isolée seulement ; vitrine #14 en brouillon. Production toujours sur Apps Script.",
       "validation": "Parité des 14 onglets, écritures, envoi Gmail réel, sécurité, reprise de l’historique, sauvegarde et retour arrière ; accord de Yan avant bascule.",
-      "action": "Yan : vérifier le refus Access avec un autre compte Google. Claude : préparer l’import à blanc, retester Gmail le 30/12. Suite : console/cloudflare/BASCULE.md.",
+      "action": "Yan : autoriser l’export privé des feuilles pour l’import à blanc. Claude : retester Gmail le 30/12. Suite : console/cloudflare/BASCULE.md.",
       "pr": 190,
       "missions": [
         {

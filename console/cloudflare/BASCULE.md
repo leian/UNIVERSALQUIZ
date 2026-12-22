@@ -10,7 +10,7 @@ Rien de ce plan n'est exécuté. Chaque étape marquée **[Yan]** attend son acc
 | Adresse de réception | choix de Yan le 22/12 : `https://soccaquiz-reception.soccaquiz.workers.dev/`, sans changement DNS. Les pages des familles de cette PR n'acceptent plus qu'elle ou Apps Script | publier d'abord les pages (#190) et le formulaire d'aide de la vitrine (#14, adapté) |
 | Déploiement | `config-production.mjs` prêt : quatre phases explicites (`fermee`, `controle`, `ouverte`, `mails`), refus de toute génération tant que l'empreinte des identifiants n'est pas inscrite | créer les bases, inscrire l'empreinte, écrire le workflow et l'environnement GitHub `console-production` avec approbation de Yan |
 | Autorisation Gmail | application publiée par Yan le 22/12, nouveau secret et nouveau jeton ; renouvellement réussi (HTTP 200, sans envoi), aussi après désactivation de l'ancien secret | nouveau test après le huitième jour (30/12) |
-| Preuves manquantes | refus d'un autre compte par Access, import à blanc des vraies feuilles, charge distante bornée, publication réelle d'une PR de bibliothèque | recette avant bascule |
+| Preuves manquantes | refus d'un autre compte par Access **non vérifié en réel** (22/12 : un visiteur non connecté est arrêté par Access, capture de Yan ; pas de second compte Cloudflare pour aller plus loin ; le refus par le code est couvert par les tests), import à blanc des vraies feuilles, charge distante bornée, publication réelle d'une PR de bibliothèque | recette avant bascule |
 
 **Adresse de réception.**
 - **A, choisie par Yan : adresse `workers.dev` du nouveau Worker.** Aucun changement de DNS, comme pour le relais actuel. La liste acceptée par les pages des familles est à jour ; elles doivent être publiées avant la bascule.
@@ -36,7 +36,7 @@ Décision de Yan le 22/12 : passer l'application en production, puis refaire l'a
 2. **[Yan]** Créer deux Workers et deux bases D1 de production, distincts de la recette ; Access réservé à soccaquiz@gmail.com. Forfait gratuit, aucun abonnement.
 3. **[Yan]** Installer les secrets de production, distincts de ceux de la recette, dont `MAIL_DEDUP_KEY`. Envois coupés.
 4. **[Yan]** Import à blanc : export privé des feuilles, import dans une base vide, comparaison des comptages. Rien sur GitHub.
-5. Phase `controle` : tester la console de production, réception fermée : connexion, refus d'un autre compte, quatorze onglets.
+5. Phase `controle` : tester la console de production, réception fermée : connexion, accès refusé sans connexion, quatorze onglets.
 6. **[Yan]** Fixer un créneau calme. Fermer l'ancienne réception, export final, import, comparaison, conservation de l'export.
 7. **[Yan]** Phase `ouverte` : ouvrir la réception Cloudflare et vérifier un envoi fictif de chacun des cinq types.
 8. **[Yan]** Fusionner une PR dédiée qui change seulement `docs/soccaquiz.json` : nouvelle adresse `propositions`, et `sondeGoogle` = ancienne adresse Apps Script (la détection d'un site supprimé en dépend).
@@ -53,6 +53,12 @@ Décision de Yan le 22/12 : passer l'application en production, puis refaire l'a
 4. Traiter dans la console Cloudflare les demandes arrivées pendant la bascule.
 5. **Limite :** les codes de correction sont hachés dans D1 et ne peuvent pas revenir dans le classeur. Il faut répondre à ces erreurs avant de fermer la réception Cloudflare ; après le retour, la famille ne lira plus la réponse avec l'ancienne adresse.
 6. Ajouter à la main les totaux de statistiques de la période, sans rejouer les événements.
+
+## 3 bis. Import des données : répété en local le 22/12
+
+Essai avec des données fictives (Wrangler 4.176.0, D1 locale) : la première version échouait sur un signalement contenant un long quiz et sa correction (`statement too long` ; [limite D1](https://developers.cloudflare.com/d1/platform/limits/) de 100 000 octets par instruction). `migration.mjs` découpe désormais ces textes, rejoue le SQL dans une base neuve et refuse de le livrer si la relecture diffère. Résultat : 6 lignes importées, contenu identique ; un second import est refusé sans rien modifier.
+
+Contrôle après un import réel, fichiers privés hors dépôt : réunir `reception-schema.sql` et le SQL produit dans un fichier, exporter la base D1, puis comparer les deux avec `verifier-sauvegarde.mjs`. Le premier passage à blanc sur les vraies feuilles ne demande aucune base : `migration.mjs` avec le seul export suffit à révéler un format refusé ou un doublon.
 
 ## 4 bis. Compteurs du relais : à vérifier avant l'étape 8
 
