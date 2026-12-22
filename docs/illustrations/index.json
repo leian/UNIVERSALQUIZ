@@ -32,7 +32,12 @@
    "classesCibles": [
     "6e",
     "5e"
-   ]
+   ],
+   "credit": {
+    "licence": "CC BY-NC 4.0",
+    "auteur": "SoccaQuiz (leian)",
+    "fichier": ""
+   }
   },
   {
    "id": "cellule-vegetale",

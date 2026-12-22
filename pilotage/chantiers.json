@@ -333,25 +333,26 @@
     {
       "id": "ACCUEIL-001",
       "titre": "Nouvelle page d’accueil soccaquiz.fr",
-      "responsable": "ChatGPT / Codex / Yan",
-      "dependances": "Benchmark initial ; inventaire et captures PLAQUETTE-001 ; dépôt leian/soccaquiz.fr.",
-      "validation": "Direction A+C choisie par Yan ; rendu desktop/mobile, charte, accessibilité, liens, crédits, recette réelle et accord avant publication.",
-      "action": "Contrôler et ajuster https://preview.soccaquiz.fr/ sur mobile/ordinateur ; accessibilité, liens, crédits, Lighthouse et validation Yan avant fusion de soccaquiz.fr#12.",
+      "responsable": "ChatGPT / Claude / Yan",
+      "dependances": "Publié sur soccaquiz.fr le 22/12 : soccaquiz.fr#12 fusionnée (d7f2ae2) sur accord de Yan.",
+      "validation": "Page validée par Yan le 22/12 sur la preview ; parcours 320 à 1440 px, axe-core WCAG 2.1 AA et Lighthouse contrôlés ; connexion Google réelle vérifiée par Yan. Reste l’essai sur iPhone.",
+      "action": "Yan : essayer la page et la connexion sur iPhone quand il en aura un sous la main.",
       "missions": [
         {
           "agent": "ChatGPT",
           "mode": "creation",
           "etat": "livree",
-          "preuve": "A+C, soccaquiz.fr#12 (9582f12) ; démo navigateur testée ; CI preview 50639048324 verte, HTTPS/SHA/noindex vérifiés ; recette complète à faire."
+          "preuve": "A+C et V2 (457200f) sur la preview ; planches des deux animations de mascotte."
         },
         {
-          "agent": "Codex",
+          "agent": "Claude",
           "mode": "developpement",
-          "etat": "a_confier"
+          "etat": "livree",
+          "preuve": "V3 à la demande de Yan : essai de 3 questions, bilan animé, captures sans saison ; soccaquiz.fr#12 (724556d) fusionnée, page en ligne relue."
         }
       ],
       "priorite": "P1",
-      "etat": "recette",
+      "etat": "livre",
       "reference": "echanges/communication/ACCUEIL-001.md",
       "pr": 184
     },
