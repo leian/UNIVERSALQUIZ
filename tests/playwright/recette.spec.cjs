@@ -143,6 +143,25 @@ test('UX-002 · découverte sans profil et départ OAuth officiel', async ({ pag
   if (process.env.SQ_UX) await page.screenshot({scale:'css',path:process.env.SQ_UX + '/02-annulation.png'});
 });
 
+test('CONNEXION-001 · départ direct vers Google : le retour ramène à l’écran d’avant', async ({ page, famille }) => {
+  const origine = new URL(famille.enfant).origin;
+  await page.route('https://accounts.google.com/**', route => route.fulfill({ contentType: 'text/html', body: 'Simulation' }));
+  await page.route(origine + '/avant', route => route.fulfill({ contentType: 'text/html',
+    body: '<a id="direct" href="/connexion/?reconnecter=1">Commencer</a><a id="page" href="/connexion/">Page</a>' }));
+  await page.goto(origine + '/avant');
+  await page.locator('#direct').click();
+  await page.waitForURL('https://accounts.google.com/**');
+  await page.goBack();
+  await expect(page).toHaveURL(origine + '/avant');
+  // Départ par le bouton : le retour ramène à la page connexion.
+  await page.locator('#page').click();
+  await page.getByRole('button', { name: 'Continuer avec Google' }).click();
+  await page.waitForURL('https://accounts.google.com/**');
+  await page.goBack();
+  await expect(page).toHaveURL(origine + '/connexion/');
+  await expect(page.getByRole('button', { name: 'Continuer avec Google' })).toBeVisible();
+});
+
 test('UX-002 · la racine reprend le contexte parent, le lien enfant reste prioritaire', async ({page, famille}) => {
   const origine = new URL(famille.enfant).origin;
   const id = 'r' + 'a'.repeat(23);
