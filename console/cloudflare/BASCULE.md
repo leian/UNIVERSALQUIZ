@@ -1,6 +1,6 @@
 # Bascule de la console en production — plan à valider par Yan (22 décembre 2026)
 
-Rien de ce plan n'est exécuté. Chaque étape marquée **[Yan]** attend son accord. L'ancienne console Apps Script, son classeur et ses deux déploiements restent en place jusqu'à la validation finale. Détails de sauvegarde : fin de `README.md`.
+Seules les étapes notées « fait » ou « fusionnée » sont exécutées. Chaque autre étape marquée **[Yan]** attend son accord. L'ancienne console Apps Script, son classeur et ses deux déploiements restent en place jusqu'à la validation finale. Détails de sauvegarde : fin de `README.md`.
 
 ## 1. Ce qui manque avant de pouvoir basculer
 
@@ -8,7 +8,7 @@ Rien de ce plan n'est exécuté. Chaque étape marquée **[Yan]** attend son acc
 | --- | --- | --- |
 | Code de réception publique | mode `production` écrit et testé en local, à deux verrous (`RECEPTION_ACTIVE=production` et `RECEPTION_ROLLOUT=autorise`) et origines propres | recette réelle |
 | Adresse de réception | choix de Yan le 22/12 : `https://soccaquiz-reception.soccaquiz.workers.dev/`, sans changement DNS. Les pages des familles de cette PR n'acceptent plus qu'elle ou Apps Script | publier d'abord les pages (#190) et le formulaire d'aide de la vitrine (#14, adapté) |
-| Déploiement | `config-production.mjs` prêt : quatre phases explicites (`fermee`, `controle`, `ouverte`, `mails`), refus de toute génération tant que l'empreinte des identifiants n'est pas inscrite | créer les ressources (étape 2), inscrire l'empreinte ; workflow manuel `console-production.yml` prêt |
+| Déploiement | `config-production.mjs` prêt : quatre phases explicites (`fermee`, `controle`, `ouverte`, `mails`), empreinte des identifiants inscrite le 22/12 ; toute autre valeur est refusée | environnement, variable et secret GitHub (étape 3) ; workflow manuel `console-production.yml` prêt |
 | Autorisation Gmail | application publiée par Yan le 22/12, nouveau secret et nouveau jeton ; renouvellement réussi (HTTP 200, sans envoi), aussi après désactivation de l'ancien secret | nouveau test après le huitième jour (30/12) |
 | Preuves manquantes | refus d'un autre compte par Access **non vérifié en réel** (22/12 : un visiteur non connecté est arrêté par Access, capture de Yan ; pas de second compte Cloudflare pour aller plus loin ; le refus par le code est couvert par les tests), import à blanc des vraies feuilles, charge distante bornée, publication réelle d'une PR de bibliothèque | recette avant bascule |
 
@@ -33,8 +33,8 @@ Décision de Yan le 22/12 : passer l'application en production, puis refaire l'a
 ## 3. Bascule
 
 1. Code et configuration : #190 fusionnée le 22/12 (accord de Yan), relais vérifié par Yan sur une vraie famille le même jour. Workflow de production dans une PR séparée.
-2. **[Yan]** Cloudflare, forfait gratuit : créer les bases D1 `soccaquiz-console` et `soccaquiz-reception`, le Worker `soccaquiz-console`, et y activer Access pour soccaquiz@gmail.com **avant** tout déploiement. Relever les deux identifiants de base, celui du compte et l'AUD d'Access (ce ne sont pas des secrets).
-3. **[Yan]** GitHub : environnement `console-production` avec Yan comme approbateur et la seule branche `main`, **créé avant le premier lancement** (sinon GitHub le crée sans protection). Variable `CONSOLE_PRODUCTION_CONFIG` (JSON des quatre identifiants) et secret `CLOUDFLARE_CONSOLE_PRODUCTION_API_TOKEN` (Workers Scripts et D1 en écriture, ce compte seul). Claude inscrit l'empreinte dans `config-production.mjs`, puis Yan décide de la fusion.
+2. **Fait le 22/12** (accord de Yan, dans son navigateur ; bases vides, données dans l'Union européenne ; Access sur tout le trafic du Worker, encore vide, aperçus coupés). Cloudflare, forfait gratuit : créer les bases D1 `soccaquiz-console` et `soccaquiz-reception`, le Worker `soccaquiz-console`, et y activer Access pour soccaquiz@gmail.com **avant** tout déploiement. Relever les deux identifiants de base, celui du compte et l'AUD d'Access (ce ne sont pas des secrets).
+3. **[Yan]** GitHub : environnement `console-production` avec Yan comme approbateur et la seule branche `main`, **créé avant le premier lancement** (sinon GitHub le crée sans protection). Variable `CONSOLE_PRODUCTION_CONFIG` (JSON des quatre identifiants) et secret `CLOUDFLARE_CONSOLE_PRODUCTION_API_TOKEN` (Workers Scripts et D1 en écriture, ce compte seul). L'empreinte est inscrite dans `config-production.mjs` ; Yan décide de la fusion.
 4. **[Yan]** Lancer « Console de production (manuel) », phase `fermee` : tables créées, deux Workers déployés mais inactifs, Access et fermeture vérifiés. Puis secrets du Worker, distincts de ceux de la recette, dont `MAIL_DEDUP_KEY`. Envois coupés.
 5. Phase `controle` : tester la console de production, réception fermée : connexion, accès refusé sans connexion, quatorze onglets.
 6. **[Yan]** Fixer un créneau calme. Fermer l'ancienne réception, télécharger le classeur `.xlsx`, produire le fichier d'import avec la page locale (`construire-controle.mjs`), l'importer dans la base vide, comparer les comptages, conserver l'export.
@@ -70,4 +70,4 @@ Le relais des familles enverra ses compteurs anonymes à un autre Worker du mêm
 
 ## 5. Décisions de Yan
 
-Prises le 22/12 : application Gmail en production, adresse `workers.dev`, préparation du code sans déploiement. Restent à demander, chacune en son temps : fusion de #190, création des Workers, bases et secrets de production, import, ouverture, changement d'adresse, envoi de mails.
+Prises le 22/12 : application Gmail en production, adresse `workers.dev`, préparation du code sans déploiement. Accordées ensuite le même jour : fusion de #190, création des deux bases et du Worker protégé. Restent à demander, chacune en son temps : fusion de #192, déploiement, secrets de production, import, ouverture, changement d'adresse, envoi de mails.
