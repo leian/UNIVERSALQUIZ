@@ -111,14 +111,20 @@ export async function purgerLimites(db,now=Date.now){
   const r=await db.prepare('DELETE FROM reception_limites WHERE id IN (SELECT id FROM reception_limites WHERE date<=? ORDER BY date LIMIT 1000)').bind(now()-SIX).run();
   return Number(r.meta.changes);
 }
+// Deux verrous distincts pour la production ; chaque mode a sa propre liste d'origines.
+export function modeReception(env){
+  if(env.RECEPTION_ACTIVE==='recette'&&!env.RECEPTION_ROLLOUT)return 'recette';
+  if(env.RECEPTION_ACTIVE==='production'&&env.RECEPTION_ROLLOUT==='autorise')return 'production';
+  return '';
+}
 export default {async scheduled(_event,env){
-  if(env.RECEPTION_ACTIVE==='recette'&&env.RECEPTION_DB)await purgerLimites(env.RECEPTION_DB);
+  if(modeReception(env)&&env.RECEPTION_DB)await purgerLimites(env.RECEPTION_DB);
 },async fetch(req,env){
-  const origin=req.headers.get('Origin'), autorise=(env.ORIGINES_RECETTE||'').split(',').map(s=>s.trim()).filter(s=>/^https:\/\/[a-z0-9.-]+$/.test(s));
+  const origin=req.headers.get('Origin'), mode=modeReception(env), autorise=((mode==='production'?env.ORIGINES_PRODUCTION:env.ORIGINES_RECETTE)||'').split(',').map(s=>s.trim()).filter(s=>/^https:\/\/[a-z0-9.-]+$/.test(s));
   const headers={'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Robots-Tag':'noindex, nofollow','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','Vary':'Origin'};
   if(origin&&autorise.includes(origin))headers['Access-Control-Allow-Origin']=origin;
   const rep=(o,status=200)=>new Response(JSON.stringify(o),{status,headers});
-  if(env.RECEPTION_ACTIVE!=='recette'||!env.RECEPTION_DB) return rep(erreur('Réception indisponible.'),503);
+  if(!mode||!env.RECEPTION_DB) return rep(erreur('Réception indisponible.'),503);
   // CORS n'authentifie personne. Les clients serveur sans Origin utilisent les mêmes garde-fous.
   if(origin&&!autorise.includes(origin))return rep(erreur('Origine non autorisée.'),403);
   const u=new URL(req.url); if(u.pathname!=='/')return rep(erreur('Page introuvable.'),404);

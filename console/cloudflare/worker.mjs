@@ -129,6 +129,8 @@ export async function pilotage(db, force, collect, now=Date.now) {
   }
 }
 const HTML = '<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>SoccaQuiz — Console de recette</title><link rel="stylesheet" href="/console.css"><script defer src="/console.js"></script><script defer src="/historique.js"></script><script defer src="/reception.js"></script></head><body><header class="tete"><img src="https://leian.github.io/UNIVERSALQUIZ/icone-96.png" width="40" height="40" alt=""><span class="marque">Socca<em>Quiz</em></span><span class="badge">Recette — Pilotage</span><a class="btn" href="/cdn-cgi/access/logout">Se déconnecter</a></header><nav class="onglets" id="reception-nav" aria-label="Console"></nav><main id="contenu"><p>Chargement…</p></main><main id="reception" hidden></main><main id="historique" hidden></main></body></html>';
+export const pageConsole = env => env.CONSOLE_ENVIRONNEMENT!=='production' ? HTML :
+  HTML.replace('Console de recette','Console').replace('Recette — Pilotage','Production');
 export default { async fetch(req,env,ctx) {
   if (!(await autorise(ctx,env))) return rep({erreur:'Accès réservé à l’administration de SoccaQuiz.'},403);
   const u=new URL(req.url);
@@ -148,7 +150,7 @@ export default { async fetch(req,env,ctx) {
     }catch{return rep({erreur:'Action non confirmée. Actualisez la page.'},503);}
   }
   if(req.method!=='GET')return rep({erreur:'Méthode non autorisée.'},405);
-  if (u.pathname==='/') return rep(HTML,200,'text/html; charset=utf-8');
+  if (u.pathname==='/') return rep(pageConsole(env),200,'text/html; charset=utf-8');
   if (u.pathname==='/console.css') return rep(CSS_ + '\n@media (max-width:600px){.tete{flex-wrap:wrap}.tete .btn{min-width:0;max-width:100%}}\n#reception.quota-vue{min-width:0;overflow-wrap:anywhere}#reception.quota-vue .box,#reception.quota-vue .carte{min-width:0;max-width:100%}#reception.quota-vue input,#reception.quota-vue select,#reception.quota-vue progress{min-width:0;width:100%;max-width:100%;font:inherit}#reception.quota-vue table.stats{table-layout:fixed;width:100%}#reception.quota-vue table.stats td,#reception.quota-vue table.stats th{overflow-wrap:anywhere}',200,'text/css; charset=utf-8');
   if(u.pathname==='/historique.js')return rep(HISTORIQUE_CLIENT,200,'text/javascript; charset=utf-8');
   if (u.pathname==='/reception.js') return rep(RECEPTION_CLIENT,200,'text/javascript; charset=utf-8');

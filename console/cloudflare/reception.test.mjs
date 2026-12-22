@@ -155,9 +155,9 @@ test('Migration fictive : IDs, dates, archive, compteurs, correction par ancien 
   exp.feuilles[0].lignes.push(exp.feuilles[0].lignes[1]);assert.throws(()=>convertir(exp));
 });
 test('Adresses de bascule : anciennes acceptées, hôte exact, sonde Google distincte',()=>{
-  const rx=/^https:\/\/(?:script\.google\.com\/macros\/s\/[\w-]+\/exec|reception\.soccaquiz\.fr\/)$/;
-  for(const s of ['https://script.google.com/macros/s/abc_123/exec','https://reception.soccaquiz.fr/'])assert.ok(rx.test(s));
-  for(const s of ['https://reception.soccaquiz.fr.evil.invalid/','https://reception.soccaquiz.fr/admin','http://reception.soccaquiz.fr/','https://reception.soccaquiz.fr/?x=1'])assert.ok(!rx.test(s));
+  const rx=/^https:\/\/(?:script\.google\.com\/macros\/s\/[\w-]+\/exec|soccaquiz-reception\.soccaquiz\.workers\.dev\/)$/;
+  for(const s of ['https://script.google.com/macros/s/abc_123/exec','https://soccaquiz-reception.soccaquiz.workers.dev/'])assert.ok(rx.test(s));
+  for(const s of ['https://soccaquiz-reception.soccaquiz.workers.dev.evil.invalid/','https://soccaquiz-reception.soccaquiz.workers.dev/admin','http://soccaquiz-reception.soccaquiz.workers.dev/','https://soccaquiz-reception.soccaquiz.workers.dev/?x=1','https://reception.soccaquiz.fr/','https://autre.soccaquiz.workers.dev/'])assert.ok(!rx.test(s));
   for(const p of ['../../src/page-ajouter.html','../../relais/coque-fin.js','../../moteur/tableau-de-bord.html'])assert.ok(readFileSync(new URL(p,import.meta.url),'utf8').includes(rx.source),p);
   for(const p of ['../../site/index.html','../../site/parent/index.html'])assert.match(readFileSync(new URL(p,import.meta.url),'utf8'),/c\.sondeGoogle \|\| c\.propositions/);
 });
