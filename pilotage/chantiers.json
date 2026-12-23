@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "revue": "2026-12-22",
+  "revue": "2026-12-23",
   "chantiers": [
     {
       "id": "CONSOLE-002",
@@ -8,10 +8,10 @@
       "titre": "Console d’administration sur Cloudflare",
       "etat": "recette",
       "responsable": "Claude / ChatGPT / Yan",
-      "dependances": "Fusionné : #190, #192 et vitrine #14 le 22/12. Console de production déployée, vide, réservée à Yan ; réception fermée. Les familles restent sur Apps Script.",
+      "dependances": "Publié le 22/12 : les demandes des familles arrivent dans la console Cloudflare (#192 à #194, vitrine #15 et #16). Mails encore envoyés hors de cette console. Apps Script conservé.",
       "validation": "Parité des 14 onglets, écritures, envoi Gmail réel, sécurité, reprise de l’historique, sauvegarde et retour arrière ; accord de Yan avant bascule.",
-      "action": "Yan : import des demandes dans la base de production, puis ouverture de la réception. Claude : retester Gmail le 30/12. Suite : console/cloudflare/BASCULE.md.",
-      "pr": 192,
+      "action": "Surveiller jusqu’au 29/12. Le 30/12 : retester Gmail, puis Yan décide de l’envoi des mails en production. Suite : console/cloudflare/BASCULE.md.",
+      "pr": 194,
       "missions": [
         {
           "agent": "ChatGPT",
