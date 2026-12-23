@@ -36,7 +36,8 @@ try{
   assert.equal(await tab('Propositions').getAttribute('aria-current'),'page');
   assert.equal(await page.locator('#reception b').count(),0); // titre échappé
   assert.ok(await supprimer().first().isDisabled());
-  const carte=await page.locator('#reception .carte').first().boundingBox();assert.ok(carte.height<(nom==='ordinateur'?100:220),'carte trop haute : '+carte.height);
+  // marge d'une ligne : la police de secours, plus large sur certaines machines, peut couper le détail en deux
+  const carte=await page.locator('#reception .carte').first().boundingBox();assert.ok(carte.height<(nom==='ordinateur'?125:240),'carte trop haute : '+carte.height);
   await page.getByLabel('Sélectionner Les volcans').check();await page.getByLabel('Sélectionner Le passé composé').check();
   await photo('propositions');await largeur();
   await supprimer().first().click();await page.getByText('À relire (1)').waitFor();
