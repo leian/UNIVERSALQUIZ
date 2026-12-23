@@ -29,15 +29,33 @@
     return {barre,cocher(l,titre,item){const x=el('input');x.type='checkbox';x.setAttribute('aria-label','Sélectionner '+titre);l.prepend(x);x.addEventListener('change',maj);cases.push({x,item});maj();}};
   }
   let generation=0, type='';
-  function selection(t){generation++;for(const b of nav.children){const on=b.dataset.o===t;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');}
+  function selection(t){generation++;marquer(t);
     type=t;panel.classList.toggle('quota-vue',t==='quotas');const legacy=['mascottes','saisons','recompenses'].includes(t);
     window.SQHistorique?.fermer();pilotage.hidden=!!t;panel.hidden=!t||legacy;historique.hidden=!legacy;
     if(legacy){window.SQHistorique?.ouvrir(t);return;}
     if(t==='bibliotheque')bibliotheque(generation);else if(t==='invitations')invitations(generation);else if(t==='stat')statistiques(generation);else if(t==='quotas')quotas(generation);else if(t==='liens')liens();else if(t==='reglages')reglages(generation);else if(t)charger(t,null,generation);
   }
-  for(const [t,ic,label] of [['','chart','Pilotage'],['proposition','inbox','Propositions'],['bibliotheque','book','Bibliothèque'],['erreur','flag','Erreurs'],['aide','aide','Aide'],['stat','chart','Statistiques'],['illus','eye','Schémas manquants'],['quotas','chart','Quotas'],['mascottes','star','Mascottes'],['saisons','star','Saisons'],['recompenses','gift','Récompenses'],['invitations','mail','Invitations'],['liens','link','Liens'],['reglages','settings','Réglages']]){
-    const b=button(label,nav,()=>selection(t),ic);b.className='onglet'+(t?'':' on');b.dataset.o=t;
+  // Deux niveaux : un thème, puis ses onglets. Un thème rouvre le dernier onglet consulté.
+  const THEMES=[
+    ['Administration','settings',[['','chart','Pilotage'],['stat','chart','Statistiques'],['quotas','chart','Quotas'],['liens','link','Liens'],['reglages','settings','Réglages']]],
+    ['À traiter','inbox',[['proposition','inbox','Propositions'],['erreur','flag','Erreurs'],['illus','eye','Schémas manquants']]],
+    ['Messages','mail',[['aide','aide','Aide'],['invitations','mail','Invitations']]],
+    ['Contenu','book',[['bibliotheque','book','Bibliothèque'],['mascottes','star','Mascottes'],['saisons','star','Saisons'],['recompenses','gift','Récompenses']]]
+  ];
+  const themes=bloc('div','themes',nav),groupes=THEMES.map(([nom,ic,onglets])=>{
+    const g={dernier:onglets[0][0],b:button(nom,themes,()=>{if(g.rang.hidden)selection(g.dernier);},ic),rang:el('div')};
+    g.b.className='theme';g.rang.className='rang';g.rang.setAttribute('role','group');g.rang.setAttribute('aria-label',nom);nav.append(g.rang);
+    for(const [t,i,label] of onglets){const b=button(label,g.rang,()=>selection(t),i);b.className='onglet';b.dataset.o=t;}
+    return g;
+  });
+  function marquer(t){
+    for(const g of groupes){
+      let ici=false;
+      for(const b of g.rang.children){const on=b.dataset.o===t;b.classList.toggle('on',on);if(on){ici=true;g.dernier=t;b.setAttribute('aria-current','page');}else b.removeAttribute('aria-current');}
+      g.rang.hidden=!ici;g.b.classList.toggle('on',ici);g.b.setAttribute('aria-expanded',ici);
+    }
   }
+  marquer('');
   function lien(parent,label,url){const a=el('a',label,parent);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;}
   function tableau(parent,titres,lignes){const t=el('table',null,parent);t.className='stats';const head=el('tr',null,t);for(const h of titres)el('th',h,head);for(const l of lignes){const r=el('tr',null,t);for(const v of l)el('td',String(v??''),r);}return t;}
   function liens(){

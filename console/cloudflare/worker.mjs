@@ -138,6 +138,11 @@ const CSS_LISTES = `
 .ligne input[type=checkbox],.lot input[type=checkbox]{width:18px;height:18px;margin:0;flex:none;accent-color:var(--rouge)}
 .lot{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:6px 0}.lot label{display:inline-flex;align-items:center;gap:8px;margin:0;font-size:.9rem}
 .lot input:not([type]){width:auto;flex:1 1 200px;padding:4px 10px}
+#reception-nav{display:block;overflow:visible;padding-top:4px}
+.themes,.rang{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}.rang[hidden]{display:none}.themes{gap:6px;padding:4px 0}
+.theme{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);padding:6px 14px;font:600 .95rem Fredoka,system-ui,sans-serif;cursor:pointer}
+.theme.on{background:var(--rouge);border-color:var(--rouge);color:#fff}.theme:focus-visible{outline:3px solid var(--dore);outline-offset:-3px}
+@media (max-width:600px){.themes{gap:4px;flex-wrap:wrap}.theme{padding:6px 7px;font-size:.8rem}.theme .ic{display:none}}
 .box>details>summary{font:600 1.05rem Fredoka,system-ui,sans-serif}`;
 const HTML = '<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>SoccaQuiz — Console de recette</title><link rel="stylesheet" href="/console.css"><script defer src="/console.js"></script><script defer src="/historique.js"></script><script defer src="/reception.js"></script></head><body><header class="tete"><img src="https://leian.github.io/UNIVERSALQUIZ/icone-96.png" width="40" height="40" alt=""><span class="marque">Socca<em>Quiz</em></span><span class="badge">Recette — Pilotage</span><a class="btn" href="/cdn-cgi/access/logout">Se déconnecter</a></header><nav class="onglets" id="reception-nav" aria-label="Console"></nav><main id="contenu"><p>Chargement…</p></main><main id="reception" hidden></main><main id="historique" hidden></main></body></html>';
 export const pageConsole = env => env.CONSOLE_ENVIRONNEMENT!=='production' ? HTML :

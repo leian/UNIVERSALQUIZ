@@ -29,11 +29,16 @@ try{
    const r=await admin.fetch(new Request(u),{ACCESS_AUD:'recette'},ctx);return route.fulfill({status:r.status,headers:Object.fromEntries(r.headers),body:await r.text()});
   });
   await page.goto(origine);
-  const tab=label=>page.locator('#reception-nav').getByRole('button',{name:label,exact:true}),supprimer=()=>page.getByRole('button',{name:/^Supprimer les quiz sélectionnés/});
+  const theme={Pilotage:'Administration',Statistiques:'Administration',Quotas:'Administration',Liens:'Administration','Réglages':'Administration',Propositions:'À traiter',Erreurs:'À traiter','Schémas manquants':'À traiter',Aide:'Messages',Invitations:'Messages'};
+  const nav=page.locator('#reception-nav'),tab=label=>({async click(){await nav.getByRole('button',{name:theme[label]||'Contenu',exact:true}).click();await nav.locator('.rang:not([hidden])').getByRole('button',{name:label,exact:true}).click();},getAttribute:a=>nav.getByRole('button',{name:label,exact:true}).getAttribute(a)}),supprimer=()=>page.getByRole('button',{name:/^Supprimer les quiz sélectionnés/});
   const largeur=async()=>assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),viewport.width);
   const photo=async n=>{if(process.env.CAPTURES&&(actif||n==='bibliotheque'))await page.screenshot({path:`${process.env.CAPTURES}/${n}-${nom}${actif?'':'-lecture'}.png`,fullPage:true});};
   await tab('Propositions').click();await page.getByText('À relire (3)').waitFor();
   assert.equal(await tab('Propositions').getAttribute('aria-current'),'page');
+  assert.equal(await nav.locator('.theme').count(),4);assert.equal(await nav.locator('.onglet').count(),14);assert.equal(await nav.locator('.onglet:visible').count(),3);
+  await tab('Erreurs').click();await nav.getByRole('button',{name:'Messages',exact:true}).click();await nav.getByRole('button',{name:'À traiter',exact:true}).click();
+  assert.equal(await tab('Erreurs').getAttribute('aria-current'),'page'); // le thème rouvre son dernier onglet
+  await tab('Propositions').click();await page.getByText('À relire (3)').waitFor();
   assert.equal(await page.locator('#reception b').count(),0); // titre échappé
   assert.ok(await supprimer().first().isDisabled());
   // marge d'une ligne : la police de secours, plus large sur certaines machines, peut couper le détail en deux

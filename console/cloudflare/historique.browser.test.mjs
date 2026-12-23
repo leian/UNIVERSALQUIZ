@@ -27,7 +27,8 @@ try{
    const r=await admin.fetch(new Request(u),{ACCESS_AUD:'recette'},ctx);return route.fulfill({status:r.status,headers:Object.fromEntries(r.headers),body:await r.text()});
   });
   await page.goto(origine);
-  const tab=label=>page.locator('#reception-nav').getByRole('button',{name:label,exact:true});
+  const theme={Pilotage:'Administration',Statistiques:'Administration',Quotas:'Administration',Liens:'Administration','Réglages':'Administration',Propositions:'À traiter',Erreurs:'À traiter','Schémas manquants':'À traiter',Aide:'Messages',Invitations:'Messages'};
+  const nav=page.locator('#reception-nav'),tab=label=>({async click(){await nav.getByRole('button',{name:theme[label]||'Contenu',exact:true}).click();await nav.locator('.rang:not([hidden])').getByRole('button',{name:label,exact:true}).click();},getAttribute:a=>nav.getByRole('button',{name:label,exact:true}).getAttribute(a)});
   await tab('Mascottes').click();await page.locator('#m-quoi').waitFor();await page.locator('#m-quoi').selectOption('college');assert.match(await page.locator('#m-prompt').inputValue(),/Collège/);
   await tab('Récompenses').click();await page.locator('#historique textarea').first().waitFor();
   await tab('Saisons').click();await page.locator('#sa-forcee').waitFor();await page.locator('#sa-forcee').selectOption('hiver');await page.getByText('Plan local uniquement',{exact:false}).waitFor();assert.equal(await page.locator('#historique').getByText('Plan local uniquement',{exact:false}).count(),1);
