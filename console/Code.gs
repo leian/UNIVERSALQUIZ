@@ -1221,11 +1221,23 @@ function client_() {
       (m.mode === 'contre_expertise' ? '\nContre-expertise indépendante : analyser les preuves et livrer un avis, sans modifier la branche étudiée.' : '\nRespecter le périmètre et les rôles existants. Exécuter uniquement les tests et livrables requis.') +
       '\nConsigner résultats réels, limites et prochaine action. Actualiser le chantier ' + x.id + ' selon pilotage/README.md, seulement dans le périmètre autorisé. Pas de fusion, activation, déploiement, changement de score ou de contrat sans accord explicite de Yan.';
   }
+  var P_SIGLES = {
+    SQKE: ['SoccaQuiz Knowledge Engine', 'moteur de connaissances : vérifie que les réponses sont exactes'],
+    SQLQ: ['SoccaQuiz Language Quality', 'qualité de la langue : repère les questions mal formulées ou ambiguës'],
+    SQPE: ['SoccaQuiz Pedagogy Engine', 'moteur pédagogique : propose une aide après des erreurs répétées'],
+    SQCE: ['SoccaQuiz Correction Engine', 'moteur de correction : décide si la réponse de l’enfant est acceptée'],
+    SQGE: ['SoccaQuiz Generation Engine', 'moteur de génération : fabrique des exercices sans IA']
+  };
+  function pilotageSigles() {
+    return '<details class="pilot-sigles"><summary>Que veulent dire SQKE, SQLQ, SQPE, SQCE et SQGE ?</summary><ul>' + Object.keys(P_SIGLES).map(function (k) {
+      return '<li><b>' + k + '</b> : <span lang="en">' + P_SIGLES[k][0] + '</span>, ' + P_SIGLES[k][1] + '.</li>';
+    }).join('') + '</ul></details>';
+  }
   function pilotageMoteurs(d) {
     var moteurs = d.moteurs || [];
     return '<div class="pilot-cartes">' + moteurs.map(function (m) {
       var cs = d.chantiers.filter(function (x) { return x.moteur === m.id; });
-      return '<article class="box pilot-carte"><h2>' + esc(m.id) + ' — ' + esc(m.role) + '</h2><p class="petit">' + esc(m.version) +
+      return '<article class="box pilot-carte"><h2>' + esc(m.id) + ' — ' + esc(m.role) + '</h2>' + (P_SIGLES[m.id] ? '<p class="petit" lang="en">' + P_SIGLES[m.id][0] + '</p>' : '') + '<p class="petit">' + esc(m.version) +
         '</p><p><strong>État déclaré :</strong> ' + esc(m.etat) + '</p><p><strong>Couverture :</strong> ' + esc(m.couverture) +
         '</p><p><strong>Limites :</strong> ' + esc(m.limite) + '</p><h3>Chantiers associés</h3>' +
         (cs.length ? '<ul>' + cs.map(function (x) { return '<li>' + esc(x.id) + ' · ' + esc(P_ETATS[x.etat]) + (x.pr ? ' <a href="' + esc(P_REPO + '/pull/' + x.pr) + '" target="_blank" rel="noopener noreferrer">#' + x.pr + '</a>' : '') + '</li>'; }).join('') + '</ul>' : '<p class="petit">Aucun chantier actif référencé.</p>') +
@@ -1265,7 +1277,7 @@ function client_() {
         '<div class="actions" role="group" aria-label="Vues du pilotage" style="margin-top:12px">' + [['chantiers','Chantiers'],['moteurs','Moteurs'],['missions','Missions IA']].map(function (v) { return '<button class="btn' + (pilotageVue === v[0] ? ' principal' : '') + '" data-pilot-vue="' + v[0] + '" aria-pressed="' + (pilotageVue === v[0]) + '">' + v[1] + '</button>'; }).join('') + '</div>' +
         (pilotageVue === 'chantiers' ? '<label for="pilot-filtre">Afficher</label><select id="pilot-filtre"><option value="tous">Tous les chantiers</option><option value="P0">Priorité P0</option><option value="P1">Priorité P1</option><option value="P2">Priorité P2</option><option value="P3">Priorité P3</option><option value="livre">Livraisons à qualifier</option><option value="recette">Recettes à confirmer</option></select>' : '');
     }
-    html += (pilotageErreur ? '<p class="ko" role="alert">' + esc(pilotageErreur) + '</p>' : '') + (!d && pilotageEnCours ? '<p class="petit" role="status">Lecture de GitHub…</p>' : '') + '</div>';
+    html += (pilotageErreur ? '<p class="ko" role="alert">' + esc(pilotageErreur) + '</p>' : '') + (!d && pilotageEnCours ? '<p class="petit" role="status">Lecture de GitHub…</p>' : '') + pilotageSigles() + '</div>';
     if (d && pilotageVue === 'moteurs') html += pilotageMoteurs(d);
     if (d && pilotageVue === 'missions') html += pilotageMissions(d);
     if (d && pilotageVue === 'chantiers') {

@@ -484,6 +484,7 @@ ok(invitation.includes('https://app.soccaquiz.fr/connexion/'), 'le mail d\'invit
       val('#pilot-filtre', 'tous'); clic('#pilot-refresh'); await t(50); r.raf = /SQCE-003/.test(document.querySelector('.pilot-cartes').textContent);
       clic('[data-pilot-vue="moteurs"]'); await t(20);
       r.moteurs = document.querySelectorAll('.pilot-carte').length === 5 && /SQCE-003/.test(document.querySelector('.pilot-cartes').textContent) && /SQGE/.test(document.querySelector('.pilot-cartes').textContent);
+      r.sigles = document.querySelectorAll('.pilot-sigles li').length === 5 && [...document.querySelectorAll('.pilot-carte')].every(c => /SoccaQuiz \w+ (Engine|Quality)/.test(c.textContent));
       clic('[data-pilot-vue="missions"]'); await t(20);
       r.missions = document.querySelectorAll('.pilot-carte').length === 2;
       val('#pilot-agent','Claude');
@@ -507,7 +508,7 @@ ok(invitation.includes('https://app.soccaquiz.fr/connexion/'), 'le mail d\'invit
     await pg.waitForSelector('.pilot-cartes');
     const mobile = await pg.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
     await br.close();
-    ok(!err.length && vu.pilotage && vu.filtre && vu.raf && vu.moteurs && vu.missions && vu.missionFiltre && mobile, 'console, Pilotage : accueil, filtre, actualisation, échappement et mobile — ' + JSON.stringify({ vu, mobile, err }));
+    ok(!err.length && vu.pilotage && vu.filtre && vu.raf && vu.moteurs && vu.sigles && vu.missions && vu.missionFiltre && mobile, 'console, Pilotage : accueil, filtre, actualisation, échappement et mobile — ' + JSON.stringify({ vu, mobile, err }));
     ok(!err.length && vu.m && vu.m2, 'console, onglet Mascottes : mascottes de base seulement (toise + mascotte actuelle, puis modifications) — ' + err.join(' / '));
     ok(!err.length && vu.p && vu.n && vu.e, 'console, onglet Récompenses : socca à habiller d\'après la mascotte des petits, posture nouvelle (idées) ou à redessiner — ' + JSON.stringify(vu));
   }
