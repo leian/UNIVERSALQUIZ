@@ -26,7 +26,7 @@ test('chaque phase n’ouvre que ce qu’elle annonce',()=>{
       assert.equal(c[k].preview_urls,false);assert.equal(c[k].observability.enabled,false);assert.equal(c[k].routes,undefined);
     }
     assert.equal(c.console.vars.BIBLIO_ACTIVE,p.admin?'pr':''); // sans le secret GITHUB_BIBLIO_PR, aucune écriture
-    assert.equal(c.console.vars.SAISONS_ACTIVE,'');
+    assert.equal(c.console.vars.BIBLIO_SUPPRESSION,p.admin?'directe':'');assert.equal(c.console.vars.SAISONS_ACTIVE,'');
   }
 });
 test('réception de production : deux verrous et origines propres',async()=>{

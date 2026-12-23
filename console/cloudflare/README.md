@@ -358,3 +358,4 @@ Ces chiffres montrent que la mesure fonctionne, pas la capacité à 50 000 utili
 - `BIBLIO_ACTIVE` vaut `pr` en production dès que la console est ouverte. Sans le secret `GITHUB_BIBLIO_PR` du Worker `soccaquiz-console`, la bibliothèque reste en lecture seule.
 - Contrôle : `node console/cloudflare/listes.browser.test.mjs` (`CAPTURES=<dossier>` pour les écrans).
 - Onglets regroupés en quatre thèmes : Administration, À traiter, Messages, Contenu. Un thème rouvre le dernier onglet consulté ; liste `THEMES` de `reception-client.js`.
+- Suppressions directes (accord de Yan, 23/12) : avec `BIBLIO_SUPPRESSION=directe` (production), retirer et oublier écrivent un commit sur `main`, sans PR, en avance rapide seulement (refus si `main` a changé). Publier, modifier et réintégrer passent toujours par une PR brouillon.

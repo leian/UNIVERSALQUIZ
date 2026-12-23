@@ -11,7 +11,7 @@ const T=1_795_000_000_000,quiz='T|Spécialités|Test|autre\nQ|Question 1|Bonne|F
 const prop=(id,titre,statut,plus={})=>({id,type:'proposition',date:T,maj:null,statut,correction:'',message:'',donnees:{titre,classe:'6e',matiere:'autre',nb:20,texte:quiz,version:'v3.14',...plus}});
 const entree=(id,titre)=>({id,titre,matiere:'maths',classes:['CM2','6e'],nb:12,icone:'📐',ajoute:'2026-12-05'});
 try{
- for(const [nom,viewport] of [['ordinateur',{width:1000,height:800}],['telephone',{width:375,height:812}]])for(const actif of [true,false]){
+ for(const [nom,viewport] of [['ordinateur',{width:1000,height:800}],['telephone',{width:375,height:812}]])for(const [actif,directe] of [[true,false],[true,true],[false,false]]){
   const page=await browser.newPage({viewport}),erreurs=[],postes=[];page.on('pageerror',e=>erreurs.push(e.message));page.on('dialog',d=>d.accept());
   let lignes=[prop('p1','Les volcans','nouveau'),prop('p2','<b>Fractions</b>','nouveau'),prop('p3','Le passé composé','nouveau'),prop('p4','Les spécialités niçoises','publie',{publie:'autre-nice'}),prop('p5','Essai','refuse')];
   await page.route('**/*',async route=>{
@@ -23,8 +23,8 @@ try{
     const b=q.postDataJSON();postes.push(b);lignes=lignes.filter(l=>!b.lignes?.some(x=>x.id===l.id));return json({ok:true,n:b.lignes?.length,refus:0});
    }
    if(u.pathname==='/api/bibliotheque'){
-    if(q.method()==='GET')return json(u.searchParams.has('id')?{texte:quiz}:{quiz:[entree('maths-a','Angles'),entree('maths-b','Aires'),entree('maths-c','Volumes')],retires:[{id:'maths-r',titre:'Retiré un',date:'2026-12-12',raison:'Erreur',entree:entree('maths-r','Retiré un')}],publicationActive:actif});
-    const b=q.postDataJSON();postes.push(b);return json(b.envoyer?{ok:true,pr:321}:{base:'a',empreinte:'e',action:b.action,id:'2 quiz',fichiers:['index.json']});
+    if(q.method()==='GET')return json(u.searchParams.has('id')?{texte:quiz}:{quiz:[entree('maths-a','Angles'),entree('maths-b','Aires'),entree('maths-c','Volumes')],retires:[{id:'maths-r',titre:'Retiré un',date:'2026-12-12',raison:'Erreur',entree:entree('maths-r','Retiré un')}],publicationActive:actif,suppressionDirecte:directe});
+    const b=q.postDataJSON();postes.push(b);return json(b.envoyer?(directe?{ok:true,directe:true}:{ok:true,pr:321}):{base:'a',empreinte:'e',action:b.action,id:'2 quiz',fichiers:['index.json']});
    }
    const r=await admin.fetch(new Request(u),{ACCESS_AUD:'recette'},ctx);return route.fulfill({status:r.status,headers:Object.fromEntries(r.headers),body:await r.text()});
   });
@@ -51,7 +51,9 @@ try{
   await page.getByRole('button',{name:'Relire et publier'}).click();await page.getByLabel('Texte de quiz à relire et anonymiser').waitFor();await largeur();await photo('relecture');
   postes.length=0;await tab('Bibliothèque').click();await page.getByText('Bibliothèque publiée (3)').waitFor();
   await page.getByLabel('Tout sélectionner').first().check();await page.getByLabel('Sélectionner Aires').uncheck();await photo('bibliotheque');await largeur();
-  if(actif){
+  if(directe){
+   await supprimer().first().click();await page.getByText('2 quiz supprimés de la bibliothèque',{exact:false}).waitFor();assert.equal(postes.length,2);assert.equal(await page.getByText('PR #').count(),0);
+  }else if(actif){
    await supprimer().first().click();await page.getByRole('link',{name:'PR #321'}).waitFor();
    assert.equal(postes.length,2);assert.deepEqual(postes[0],{action:'retirer',ids:['maths-a','maths-c'],raison:''});assert.equal(postes[1].envoyer,true);
    await page.getByLabel('Sélectionner Retiré un').check();await supprimer().nth(1).click();await page.getByRole('link',{name:'PR #321'}).nth(1).waitFor();assert.equal(postes.at(-1).action,'oublier');

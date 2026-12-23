@@ -225,6 +225,33 @@ test('Bibliothèque : aperçu sans écriture ; PR brouillon bornée à deux fich
   assert.match(post[2].body.ref,/^refs\/heads\/console\/biblio-/);assert.equal(post[3].body.draft,true);assert.equal(post[3].body.base,'main');
   assert.ok((await bibliotheque(db,env,d,fetcher,now)).erreur);assert.equal(appels.filter(x=>x.method==='POST').length,4);
 });
+test('Bibliothèque : suppression directe sur main, avance rapide seulement ; publier et réintégrer restent en PR',async()=>{
+  const sha='a'.repeat(40),neuf='b'.repeat(40);let index=catalog,appels=[],refuse=false;
+  for(const id of ['quiz-a','quiz-b'])index=JSON.parse(construireChangement(index,{...draft,id},now).fichiers[0].content);
+  const fetcher=async(url,o)=>{
+    const p=new URL(url).pathname.split('/UNIVERSALQUIZ')[1],body=o.body?JSON.parse(o.body):null;appels.push({p,method:o.method,body});
+    if(p==='/git/ref/heads/main')return Response.json({object:{sha}});
+    if(p.startsWith('/contents/'))return Response.json({encoding:'base64',content:Buffer.from(p.endsWith('.json')?JSON.stringify(index):quiz).toString('base64')});
+    if(p==='/git/commits/'+sha)return Response.json({tree:{sha}});
+    if(p==='/git/refs/heads/main')return refuse?Response.json({},{status:422}):Response.json({object:{sha:body.sha}});
+    if(p==='/git/commits')return Response.json({sha:neuf});
+    if(p==='/git/trees'||p==='/git/refs')return Response.json({sha});
+    if(p==='/pulls')return Response.json({number:123});
+    throw Error('Route imprévue.');
+  };
+  const env={BIBLIO_ACTIVE:'pr',GITHUB_BIBLIO_PR:'fictif',BIBLIO_SUPPRESSION:'directe'};
+  const jouer=async(d,e=env)=>{const db=makeDB(),a=await bibliotheque(db,e,d,fetcher,now);appels=[];return bibliotheque(db,e,{...d,base:a.base,empreinte:a.empreinte,envoyer:true,confirmer:true,sansDonnees:true},fetcher,now);};
+  const lot={action:'retirer',ids:['quiz-a','quiz-b'],raison:''};
+  assert.deepEqual(await jouer(lot),{ok:true,directe:true});
+  assert.deepEqual(appels.filter(x=>x.p==='/git/refs/heads/main').map(x=>[x.method,x.body]),[['PATCH',{sha:neuf,force:false}]]);
+  assert.ok(!appels.some(x=>x.p==='/pulls'||x.p==='/git/refs'));
+  refuse=true;assert.match((await jouer(lot)).erreur,/non confirmée/);refuse=false;
+  assert.equal((await jouer(lot,{...env,BIBLIO_SUPPRESSION:''})).pr,123);
+  assert.equal((await jouer({...draft,id:'quiz-c'})).pr,123);assert.ok(!appels.some(x=>x.method==='PATCH'));
+  index=JSON.parse(construireChangement(index,{action:'retirer',id:'quiz-a'},now).fichiers[0].content);
+  assert.equal((await jouer({action:'reintegrer',id:'quiz-a'})).pr,123);assert.ok(!appels.some(x=>x.method==='PATCH'));
+  assert.ok((await jouer(lot,{BIBLIO_SUPPRESSION:'directe'}).catch(()=>({erreur:1}))).erreur);
+});
 const prod={MAIL_ACTIVE:'production',ADMIN_ROLLOUT:'autorise',RECEPTION_ADMIN_ACTIVE:'production',MAIL_PLAFOND_24H:'2',GMAIL_CLIENT_ID:'fictif',GMAIL_CLIENT_SECRET:'fictif',GMAIL_REFRESH_TOKEN:'fictif',MAIL_DEDUP_KEY:'x'.repeat(32)};
 test('Réponse réelle simulée : destinataire tiré de D1, activation explicite, journal, statut et quota',async()=>{
   const db=makeDB();await recevoir(db,aide,now);const row=rows(db)[0];let vus=[];
