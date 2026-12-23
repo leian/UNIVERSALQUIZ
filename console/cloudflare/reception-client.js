@@ -255,12 +255,13 @@
       }catch(e){el('p',e.message,resultat);}finally{b.disabled=false;}
     });
   }
-  async function bibliotheque(g){
+  async function bibliotheque(g,info){
     panel.replaceChildren(el('p','Chargement…'));
     try{
       const data=await api('/api/bibliotheque');if(g!==generation)return;
       panel.replaceChildren();
-      const actif=data.publicationActive;
+      const actif=data.publicationActive,suite=data.suppressionDirecte?'':' Une demande de fusion (PR) sera créée.';
+      if(info){const p=el('p',info,panel);p.className='message ok';p.setAttribute('role','status');}
       if(!actif)el('p','Lecture seule : pour modifier ou supprimer ici, il manque le jeton GitHub de la bibliothèque (GITHUB_BIBLIO_PR, dans Cloudflare).',panel).className='message';
       const editer=async(card,q)=>{
         card.querySelector('.edition')?.remove();const zone=bloc('div','edition',card);
@@ -268,10 +269,11 @@
       };
       const lot=(action,raison)=>async(items,etat)=>{
         const n=items.length+' quiz';
-        if(!confirm(action==='retirer'?'Supprimer '+n+' de la bibliothèque ? Une demande de fusion (PR) sera créée. Les familles qui les ont ajoutés gardent leur copie.':'Supprimer définitivement '+n+' de la liste des retirés ? Une demande de fusion (PR) sera créée.'))return;
-        etat.textContent='Préparation…';
+        if(!confirm(action==='retirer'?'Supprimer '+n+' de la bibliothèque ? Les familles qui les ont ajoutés gardent leur copie.'+suite:'Supprimer définitivement '+n+' de la liste des retirés ?'+suite))return;
+        etat.textContent='Suppression…';
         const corps={action,ids:items.map(q=>q.id),raison:raison?.value||''},vu=await api('/api/bibliotheque',corps);
         const x=await api('/api/bibliotheque',{...corps,base:vu.base,empreinte:vu.empreinte,envoyer:true,confirmer:true,sansDonnees:true});
+        if(x.directe){if(g===generation)bibliotheque(g,action==='retirer'?n+' supprimé'+(items.length>1?'s':'')+' de la bibliothèque, visible chez les familles d’ici quelques minutes. Réintégration possible depuis « Retirés ».':n+' supprimé'+(items.length>1?'s':'')+' de la liste des retirés.');return;}
         etat.textContent='Suppression préparée, effective après fusion : ';lien(etat,'PR #'+x.pr,'https://github.com/leian/UNIVERSALQUIZ/pull/'+x.pr);
       };
       for(const [items,retire] of [[data.quiz,false],[data.retires,true]]){
