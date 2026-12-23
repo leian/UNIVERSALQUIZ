@@ -8,6 +8,13 @@ export const QUOTAS_REFERENCE = Object.freeze([
 ]);
 // Unités de la méthode Drive la plus chère utilisée par le relais (téléchargement).
 export const DRIVE_UNITES_MAX = 200;
+// Explications en langage courant, affichées sur chaque carte de la page Quotas.
+export const QUOTAS_CLAIRS = Object.freeze({
+  workers: { titre:'Demandes traitées', technique:'Workers', aide:'Les petits programmes de SoccaQuiz hébergés chez Cloudflare. Ils travaillent à chaque ouverture de l’appli ou enregistrement d’une partie.', unite:'requêtes par jour', atteinte:'L’appli répondrait par une erreur jusqu’à la remise à zéro du compteur, chaque nuit à 1 h (2 h en été).' },
+  d1Lectures: { titre:'Consultations de la base', technique:'D1, lectures', aide:'D1 est la base de données de Cloudflare : liste des familles, réglages chiffrés, messages reçus. Ici, les lignes consultées.', unite:'lignes par jour', atteinte:'La base ne répondrait plus jusqu’à la remise à zéro du compteur, chaque nuit à 1 h (2 h en été).' },
+  d1Ecritures: { titre:'Enregistrements dans la base', technique:'D1, écritures', aide:'La même base D1 : ici, les lignes ajoutées ou modifiées.', unite:'lignes par jour', atteinte:'Plus rien ne s’enregistrerait dans la base jusqu’à la remise à zéro du compteur, chaque nuit à 1 h (2 h en été).' },
+  drive: { titre:'Échanges avec Google Drive', technique:'Drive API', aide:'L’accès aux quiz et aux résultats, rangés dans le Google Drive de chaque famille. Google compte en unités : un téléchargement en vaut 200. Estimation haute.', unite:'unités par minute', atteinte:'Google refuserait des demandes pendant quelques instants.' }
+});
 export function niveauQuota(valeur, limite) {
   if (!Number.isFinite(valeur) || valeur<0 || !Number.isFinite(limite) || limite<=0) return {ratio:null,etat:'Non renseigné',couleur:'#6b7280'};
   const ratio=100*valeur/limite;
