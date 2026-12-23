@@ -18,7 +18,7 @@ const client = `(() => {\n${icones}\nvar onglet = 'pilotage';\nfunction appel(fn
 mkdirSync(join(ici, 'dist'), { recursive: true });
 writeFileSync(join(ici, 'dist/commun.mjs'), serveur + '\n' + filtre + '\nexport { filtreLignes_ };\nexport { pilotageManifeste_, pilotagePr_ };\n' + css + '\nexport { CSS_ };\nexport const CLIENT = ' + JSON.stringify(client) + ';\n');
 const quotaModele = readFileSync(join(ici,'quota-model.mjs'),'utf8').replace(/^export /gm,'');
-const receptionClient = 'const ICONE = (() => {\n' + icones + '\nreturn I;\n})();\n' + 'const QUOTAS_MODELE = (() => {\n' + quotaModele + '\nreturn {QUOTAS_REFERENCE,DRIVE_UNITES_MAX,niveauQuota,projeterQuotas};\n})();\n' + readFileSync(join(ici,'reception-client.js'),'utf8');
+const receptionClient = 'const ICONE = (() => {\n' + icones + '\nreturn I;\n})();\n' + 'const QUOTAS_MODELE = (() => {\n' + quotaModele + '\nreturn {QUOTAS_REFERENCE,QUOTAS_CLAIRS,DRIVE_UNITES_MAX,niveauQuota,projeterQuotas};\n})();\n' + readFileSync(join(ici,'reception-client.js'),'utf8');
 writeFileSync(join(ici, 'dist/commun.mjs'), '\nexport const RECEPTION_CLIENT = ' + JSON.stringify(receptionClient) + ';\n', {flag:'a'});
 console.log('Blocs de pilotage partagés générés.');
 

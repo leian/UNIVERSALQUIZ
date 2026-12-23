@@ -260,7 +260,9 @@ Synchronisation Wrangler : `config-recette.mjs` dérive `CLOUDFLARE_ANALYTICS_AC
 
 ### 23/12/2026 — Mesures automatiques en production
 
-La lecture Cloudflare fonctionne aussi en production autorisée (`RECEPTION_ADMIN_ACTIVE=production` et `ADMIN_ROLLOUT=autorise`), à l'ouverture de Quotas et sur demande, sans lecture périodique ni enregistrement. La jauge Drive est une **estimation haute** : pointe par minute sur 24 h comptée par le relais × 200 unités (téléchargement, méthode la plus chère du modèle) ; ce n'est pas un relevé Google. Les relevés manuels restent disponibles, repliés.
+La lecture Cloudflare fonctionne aussi en production autorisée (`RECEPTION_ADMIN_ACTIVE=production` et `ADMIN_ROLLOUT=autorise`), à l'ouverture de Quotas et sur demande, sans lecture périodique ni enregistrement. La jauge Drive est une **estimation haute** : pointe par minute sur 24 h comptée par le relais × 200 unités (téléchargement, méthode la plus chère du modèle) ; ce n'est pas un relevé Google. 
+
+Présentation : verdict en tête (jamais « Tout va bien » si une mesure manque), une carte par mesure avec son explication (`QUOTAS_CLAIRS` de `quota-model.mjs`), simulation en un tableau, détails techniques repliés. La saisie manuelle a été retirée.
 
 Deux secrets du Worker `soccaquiz-console`, saisis par Yan seulement : `CLOUDFLARE_ANALYTICS_TOKEN` (jeton dédié, permission *Account Analytics Read*, compte SoccaQuiz) et `RELAIS_BILAN_TOKEN` (même valeur que `JETON_CONSOLE` du relais, à ne pas modifier). Sans eux, la page l'indique et rien n'est appelé. `wrangler deploy` conserve ces secrets.
 
