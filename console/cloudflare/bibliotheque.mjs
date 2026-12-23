@@ -10,7 +10,17 @@ const court=(v,n)=>typeof v==='string'&&v.length<=n?v.trim():null;
 const secret=(s)=>/[\w.+-]+@[\w.-]+\.[a-z]{2,}|https?:\/\/script\.google\.com\/|(?:gh[pousr]_|github_pat_)[a-zA-Z0-9_]+/i.test(s);
 const jour=t=>{const p=Object.fromEntries(new Intl.DateTimeFormat('fr-FR',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(t)).map(x=>[x.type,x.value]));return p.year+'-'+p.month+'-'+p.day;};
 const hash=async s=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s))),b=>b.toString(16).padStart(2,'0')).join('');
+const LOT_MAX=50;
+// Retrait ou oubli de plusieurs quiz : mêmes contrôles que pour un seul, un seul fichier modifié.
+function construireLot(index,d,now){
+  const ids=d.ids;
+  if(!['retirer','oublier'].includes(d.action)||!ids.length||ids.length>LOT_MAX||new Set(ids).size!==ids.length)throw Error('Sélection invalide.');
+  let plan;
+  for(const id of ids){plan=construireChangement(index,{action:d.action,id,raison:d.raison},now);index=JSON.parse(plan.fichiers[0].content);}
+  return {...plan,id:ids.length>1?ids.length+' quiz':ids[0],entree:null};
+}
 export function construireChangement(index,d,now=Date.now){
+  if(Array.isArray(d?.ids))return construireLot(index,d,now);
   if(!index||index.version!==1||!Array.isArray(index.quiz)||!Array.isArray(index.retires??[])||index.quiz.length>2000||(index.retires??[]).length>200)throw Error('Catalogue invalide.');
   const i=JSON.parse(JSON.stringify(index));i.retires??=[];
   if(!d||!ID.test(d.id||''))throw Error('Identifiant invalide.');

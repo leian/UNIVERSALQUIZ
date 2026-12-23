@@ -349,3 +349,11 @@ Déploiement de recette du run 50887621117 (37a4adc) approuvé par Yan et réuss
 | Lecture Cloudflare Analytics | reçue à 08:13:47 UTC : 16 requêtes Workers, 23 lignes D1 lues, 7 écrites depuis minuit UTC (relevé éventuellement différé ou échantillonné) |
 
 Ces chiffres montrent que la mesure fonctionne, pas la capacité à 50 000 utilisateurs. Non essayés : envoi à une vraie famille, invitation à une autre adresse, refus d'un autre compte par Access, charge distante, import de données réelles. L'application OAuth est en mode « Test » (confirmé par Yan le 22/12) : le jeton de renouvellement expire sept jours après l'autorisation. Suite et plan de bascule : [BASCULE.md](BASCULE.md).
+
+### 23/12 — listes compactes et suppression en lot (demande de Yan)
+
+- Navigation et cartes reprennent la présentation de l'ancienne console Apps Script (onglets à icônes, une ligne par quiz).
+- Propositions : « À relire » et « Déjà traitées » ; cases à cocher et « Supprimer les quiz sélectionnés » (`supprimer-lot`, 25 au plus, version contrôlée, jamais une demande dont un envoi est incertain). Supprimer une proposition publiée ne touche pas à la bibliothèque. « Rouvrir » s'appelle « Remettre à relire » et n'apparaît que sur un quiz refusé.
+- Bibliothèque : même bouton. Il crée une seule PR brouillon pour toute la sélection (50 au plus) : retrait réversible des quiz publiés, ou oubli définitif des quiz déjà retirés. Le fichier `.txt` reste toujours sur GitHub.
+- `BIBLIO_ACTIVE` vaut `pr` en production dès que la console est ouverte. Sans le secret `GITHUB_BIBLIO_PR` du Worker `soccaquiz-console`, la bibliothèque reste en lecture seule.
+- Contrôle : `node console/cloudflare/listes.browser.test.mjs` (`CAPTURES=<dossier>` pour les écrans).
