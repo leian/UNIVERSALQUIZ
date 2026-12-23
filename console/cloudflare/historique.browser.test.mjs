@@ -34,7 +34,7 @@ try{
   await tab('Saisons').click();await page.locator('#sa-forcee').waitFor();await page.locator('#sa-forcee').selectOption('hiver');await page.getByText('Plan local uniquement',{exact:false}).waitFor();assert.equal(await page.locator('#historique').getByText('Plan local uniquement',{exact:false}).count(),1);
   await tab('Statistiques').click();await page.getByText('pistil',{exact:true}).waitFor();await page.getByText('Statistiques (archive du 01/01/2026)',{exact:true}).waitFor();await page.getByText('Bilan non relié.',{exact:false}).waitFor();
   await tab('Quotas').click();await page.getByText('Bilan non relié.',{exact:false}).waitFor();
-  await page.getByText('Lecture Cloudflare non configurée.',{exact:true}).waitFor();
+  await page.getByText('Lecture Cloudflare non configurée.',{exact:false}).waitFor();
   assert.equal(lecturesBilan,2);assert.equal(lecturesCF,1); // aucune lecture périodique
   cfDisponible=true;await page.getByRole('button',{name:'Actualiser les mesures Cloudflare'}).click();
   await page.getByText('Mesures Cloudflare reçues.',{exact:false}).waitFor();
@@ -45,13 +45,14 @@ try{
   await page.getByText('30 % — Sous le seuil de vigilance',{exact:true}).waitFor();
   assert.equal(await page.getByText('Cloudflare Analytics : Non renseigné',{exact:true}).count(),2);
   assert.doesNotMatch(await page.locator('#reception').innerText(),/NE_PAS_AFFICHER/);
-  await page.locator('#quota-releve-workers').fill('95000');await page.getByText('95 % — Critique',{exact:true}).waitFor();
+  await page.locator('details:has(#quota-releve-workers) summary').click();await page.locator('#quota-releve-workers').fill('95000');await page.getByText('95 % — Critique',{exact:true}).waitFor();
   await page.locator('#quota-actifs').selectOption('100');
   await page.getByRole('heading',{name:/50.000 inscrits.*50.000 actifs/}).waitFor();
   assert.match(await page.locator('#quota-projections').innerText(),/Plafond atteint ou dépassé/);
   assert.equal(lecturesBilan,2);assert.equal(lecturesCF,3); // Les hypothèses ne déclenchent aucune requête
   bilanDisponible=true;await page.getByRole('button',{name:'Actualiser les mesures Drive'}).click();await page.getByText('Appels sur la période disponible (30 jours max.)',{exact:true}).waitFor();
   assert.equal(lecturesBilan,3);
+  await page.getByText('Au plus 800 unités/minute/projet (pointe sur 24 h : 4 appels/minute, 200 unités chacun)',{exact:true}).waitFor();await page.getByText('0,1 % — Sous le seuil de vigilance',{exact:true}).waitFor();
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),viewport.width);
   await tab('Invitations').click();await page.getByText('2 tentative(s) sur 24 h — plafond : 5.',{exact:true}).waitFor();await page.getByText('Incertain — ne pas renvoyer',{exact:true}).waitFor();
   assert.equal(lecturesJournal,1);await Promise.all([page.waitForResponse(r=>r.url().endsWith('/api/journal-mails')),page.getByRole('button',{name:'Actualiser le journal'}).click()]);assert.equal(lecturesJournal,2);

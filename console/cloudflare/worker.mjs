@@ -192,7 +192,7 @@ export default { async fetch(req,env,ctx) {
     try{return rep(await journalMails(env.RECEPTION_DB,env));}catch{return rep({erreur:'Journal mail indisponible.'},503);}
   }
   if(u.pathname==='/api/reglages'){
-    return rep({access:true,reception:!!actif,mode:env.RECEPTION_ADMIN_ACTIVE==='production'&&env.ADMIN_ROLLOUT==='autorise'?'production':env.RECEPTION_ADMIN_ACTIVE==='recette'?'recette':'inactif',githubLecture:!!env.GITHUB_LECTURE,bibliotheque:env.BIBLIO_ACTIVE==='pr'&&!!env.GITHUB_BIBLIO_PR,mail:limite(env)&&mailConfigure(env)?'essai':limite(env)&&mailConfigure(env,true)?'production':'inactif',gmailConfigure:!!(env.GMAIL_CLIENT_ID&&env.GMAIL_CLIENT_SECRET&&env.GMAIL_REFRESH_TOKEN),mailPlafond:limite(env)||null,bilanRelais:!!env.RELAIS_BILAN_TOKEN,saisons:env.SAISONS_ACTIVE==='pr'&&!!env.GITHUB_SAISONS_PR});
+    return rep({access:true,reception:!!actif,mode:env.RECEPTION_ADMIN_ACTIVE==='production'&&env.ADMIN_ROLLOUT==='autorise'?'production':env.RECEPTION_ADMIN_ACTIVE==='recette'?'recette':'inactif',githubLecture:!!env.GITHUB_LECTURE,bibliotheque:env.BIBLIO_ACTIVE==='pr'&&!!env.GITHUB_BIBLIO_PR,mail:limite(env)&&mailConfigure(env)?'essai':limite(env)&&mailConfigure(env,true)?'production':'inactif',gmailConfigure:!!(env.GMAIL_CLIENT_ID&&env.GMAIL_CLIENT_SECRET&&env.GMAIL_REFRESH_TOKEN),mailPlafond:limite(env)||null,bilanRelais:!!env.RELAIS_BILAN_TOKEN,mesuresCloudflare:!!env.CLOUDFLARE_ANALYTICS_TOKEN,saisons:env.SAISONS_ACTIVE==='pr'&&!!env.GITHUB_SAISONS_PR});
   }
   if(u.pathname==='/api/bibliotheque'){
     if(!actif)return rep({erreur:'Bibliothèque non reliée à la console.'},503);

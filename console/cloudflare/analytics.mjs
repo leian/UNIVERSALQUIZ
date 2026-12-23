@@ -1,4 +1,4 @@
-// Lecture agrégée du compte Cloudflare, exclusivement en recette.
+// Lecture agrégée du compte Cloudflare (recette, ou production autorisée).
 // Aucun identifiant, secret, message fournisseur ou donnée famille dans la réponse.
 const URL_API='https://api.cloudflare.com/client/v4/graphql';
 // Deux jeux indépendants : un échec GraphQL D1 ne masque pas un relevé Workers valide.
@@ -55,7 +55,8 @@ async function lireJeu(env,fetcher,signal,query,variables,extraire){
 export async function lireAnalytics(env,fetcher=fetch,now=Date.now,delai=6000){
   const date=new Date(now()).toISOString(),jour=date.slice(0,10);
   const base={jourUTC:jour,luA:date,mesures:{workers:null,d1Lectures:null,d1Ecritures:null}};
-  if(env.RECEPTION_ADMIN_ACTIVE!=='recette'||typeof env.CLOUDFLARE_ANALYTICS_TOKEN!=='string'||!env.CLOUDFLARE_ANALYTICS_TOKEN.trim()||!/^[a-f0-9]{32}$/i.test(env.CLOUDFLARE_ANALYTICS_ACCOUNT_ID||''))return {...base,etat:'non_configure'};
+  const actif=env.RECEPTION_ADMIN_ACTIVE==='recette'||env.RECEPTION_ADMIN_ACTIVE==='production'&&env.ADMIN_ROLLOUT==='autorise';
+  if(!actif||typeof env.CLOUDFLARE_ANALYTICS_TOKEN!=='string'||!env.CLOUDFLARE_ANALYTICS_TOKEN.trim()||!/^[a-f0-9]{32}$/i.test(env.CLOUDFLARE_ANALYTICS_ACCOUNT_ID||''))return {...base,etat:'non_configure'};
   const controle=new AbortController(),timer=setTimeout(()=>controle.abort(),delai),accountTag=env.CLOUDFLARE_ANALYTICS_ACCOUNT_ID;
   try{
     const [w,d]=await Promise.all([

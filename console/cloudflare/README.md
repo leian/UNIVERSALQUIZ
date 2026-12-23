@@ -258,6 +258,12 @@ Recette locale de cet incrément : construction réussie, 18/18 tests `worker.te
 Synchronisation Wrangler : `config-recette.mjs` dérive `CLOUDFLARE_ANALYTICS_ACCOUNT_ID` du compte déjà vérifié dans `CONSOLE_RECETTE_CONFIG`, sans ajouter d'identifiant au dépôt. Le jeton reste un secret du Worker, jamais dans `vars`. Pas de `keep_vars: true` global : conserver les garde-fous de recette explicitement déclarés. [Référence Wrangler](https://developers.cloudflare.com/workers/wrangler/configuration/#source-of-truth). Yan signale avoir ajouté les variables dans Cloudflare ; présence effective et lecture Analytics réelle à confirmer. Aucune mise en production.
 
 
+### 23/12/2026 — Mesures automatiques en production
+
+La lecture Cloudflare fonctionne aussi en production autorisée (`RECEPTION_ADMIN_ACTIVE=production` et `ADMIN_ROLLOUT=autorise`), à l'ouverture de Quotas et sur demande, sans lecture périodique ni enregistrement. La jauge Drive est une **estimation haute** : pointe par minute sur 24 h comptée par le relais × 200 unités (téléchargement, méthode la plus chère du modèle) ; ce n'est pas un relevé Google. Les relevés manuels restent disponibles, repliés.
+
+Deux secrets du Worker `soccaquiz-console`, saisis par Yan seulement : `CLOUDFLARE_ANALYTICS_TOKEN` (jeton dédié, permission *Account Analytics Read*, compte SoccaQuiz) et `RELAIS_BILAN_TOKEN` (même valeur que `JETON_CONSOLE` du relais, à ne pas modifier). Sans eux, la page l'indique et rien n'est appelé. `wrangler deploy` conserve ces secrets.
+
 ### 21/12/2026 — Diagnostic Analytics indépendant (recette #248)
 
 Le déploiement `ce42167` a réussi, mais après renouvellement et installation du secret Analytics, l'écran passe de « non configurée » à « indisponibles ». Aucun total réel attesté. Le diagnostic remplace la requête combinée par **deux POST fixes parallèles au maximum par actualisation** (Workers et D1 séparés, même journée UTC, délai commun de 6 s, limite de 64 Kio par réponse, sans retry ni redirection). Un échec d'un jeu ne masque plus un total valide de l'autre. Chaque jeu renvoie seulement un état, une cause fermée et éventuellement le statut HTTP ; aucun message brut, identifiant, secret ni donnée familiale. Les catégories GraphQL sont indicatives, la cause réelle reste à vérifier sur le compte. Aucun appel lorsque non configuré ou hors recette ; pas de polling ni d'appel lié aux réglages de simulation. Le secret reste inchangé, aucun privilège supplémentaire.

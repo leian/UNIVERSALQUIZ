@@ -70,7 +70,7 @@
   async function reglages(g){
     panel.replaceChildren(el('p','Chargement…'));
     try{const d=await api('/api/reglages');if(g!==generation)return;panel.replaceChildren();el('h2','Réglages',panel);
-      tableau(panel,['Service','État'],[['Access',d.access?'Compte vérifié':'Non vérifié'],['Console reliée aux demandes',d.mode],['GitHub lecture',d.githubLecture?'Jeton configuré':'Lecture publique'],['Bibliothèque',d.bibliotheque?'PR autorisées':'Aperçu seulement'],['Saisons',d.saisons?'PR autorisées':'Plan local'],['Gmail',d.gmailConfigure?d.mail:'Non configuré'],['Plafond mail sur 24 h',d.mailPlafond??'Non défini'],['Bilan relais',d.bilanRelais?'Jeton configuré':'Non relié']]);
+      tableau(panel,['Service','État'],[['Access',d.access?'Compte vérifié':'Non vérifié'],['Console reliée aux demandes',d.mode],['GitHub lecture',d.githubLecture?'Jeton configuré':'Lecture publique'],['Bibliothèque',d.bibliotheque?'PR autorisées':'Aperçu seulement'],['Saisons',d.saisons?'PR autorisées':'Plan local'],['Gmail',d.gmailConfigure?d.mail:'Non configuré'],['Plafond mail sur 24 h',d.mailPlafond??'Non défini'],['Bilan relais',d.bilanRelais?'Jeton configuré':'Non relié'],['Mesures Cloudflare (Quotas)',d.mesuresCloudflare?'Jeton configuré':'Non reliées']]);
       if(d.mode==='recette'){
         const section=el('section',null,panel);el('h3','Diagnostic GitHub',section);
         const resultat=el('div',null,section);resultat.setAttribute('role','status');
@@ -103,7 +103,7 @@
     }catch(e){if(g===generation)panel.replaceChildren(el('p',e.message));}
   }
   function quotas(g){
-    const {QUOTAS_REFERENCE,niveauQuota,projeterQuotas}=QUOTAS_MODELE;
+    const {QUOTAS_REFERENCE,DRIVE_UNITES_MAX,niveauQuota,projeterQuotas}=QUOTAS_MODELE;
     const fmt=n=>n.toLocaleString('fr-FR',{maximumFractionDigits:1});
     const nombre=n=>Number.isSafeInteger(n)&&n>=0;
     panel.replaceChildren(el('h2','Capacité et quotas'));
@@ -116,7 +116,7 @@
     }
     const observation=el('section',null,panel);observation.className='box';
     el('h3','Consommation observée',observation);
-    el('p','Cloudflare : relevé agrégé du compte depuis minuit UTC, potentiellement différé ou échantillonné. Ce n’est pas un relevé de facturation. Les unités/minute Drive restent manuelles. La saisie manuelle est locale à cet écran et n’est pas enregistrée.',observation);
+    el('p','Cloudflare : relevé agrégé du compte depuis minuit UTC, potentiellement différé ou échantillonné. Ce n’est pas un relevé de facturation. Drive : estimation haute d’après la pointe comptée par le relais. Tout se met à jour à l’ouverture de la page.',observation);
     const etatCF=el('p','Lecture Cloudflare…',observation);etatCF.setAttribute('role','status');
     let enCoursCF=false;const sortiesCF=new Map();
     const boutonCF=button('Actualiser les mesures Cloudflare',observation,chargerCF);
@@ -125,7 +125,7 @@
       for(const {zone,ref} of sortiesCF.values()){zone.replaceChildren(el('p','Lecture en cours…'));}
       try{
         const x=await api('/api/quotas-cloudflare');if(g!==generation)return;
-        const messages={non_configure:'Lecture Cloudflare non configurée.',refuse:'Accès Cloudflare refusé.',limite:'Limite de lecture Cloudflare atteinte.',indisponible:'Mesures Cloudflare indisponibles.',sans_donnees:'Aucune donnée Cloudflare retournée.',partiel:'Mesures Cloudflare partielles.',ok:'Mesures Cloudflare reçues.'};
+        const messages={non_configure:'Lecture Cloudflare non configurée. Secret à ajouter : CLOUDFLARE_ANALYTICS_TOKEN.',refuse:'Accès Cloudflare refusé.',limite:'Limite de lecture Cloudflare atteinte.',indisponible:'Mesures Cloudflare indisponibles.',sans_donnees:'Aucune donnée Cloudflare retournée.',partiel:'Mesures Cloudflare partielles.',ok:'Mesures Cloudflare reçues.'};
         etatCF.textContent=(messages[x.etat]||messages.indisponible)+(x.etat==='ok'||x.etat==='partiel'?' Journée UTC : '+x.jourUTC+' · lecture à '+new Date(x.luA).toLocaleTimeString('fr-FR',{timeZone:'UTC'})+' UTC.':'');
         if(x.diagnostics&&(x.etat!=='ok')){
           const causes={aucune:'Lecture réussie',http:'Erreur HTTP',graphql:'Erreur GraphQL',graphql_acces:'Accès GraphQL refusé',graphql_schema:'Schéma ou paramètres GraphQL refusés',graphql_limite:'Limite GraphQL atteinte',reponse:'Réponse illisible',taille:'Réponse trop volumineuse',compte:'Compte absent ou ambigu',donnees:'Données absentes ou partielles',delai:'Délai dépassé',reseau:'Échec réseau',redirection:'Redirection refusée'};
@@ -143,11 +143,13 @@
       }catch{if(g===generation){etatCF.textContent='Mesures Cloudflare indisponibles. Réessayez.';for(const {zone} of sortiesCF.values())zone.replaceChildren(el('p','Cloudflare Analytics : Non renseigné'));}}
       finally{enCoursCF=false;boutonCF.disabled=false;}
     }
+    let estimationDrive;
     for(const ref of QUOTAS_REFERENCE){
       const c=el('div',null,observation);c.className='carte';
-      el('h4',ref.nom,c);if(ref.id!=='drive'){const zone=el('div',null,c);sortiesCF.set(ref.id,{zone,ref});}const label=el('label','Relevé manuel — '+ref.unite,c);const input=el('input',null,label);input.type='number';input.min='0';input.step='1';input.style.display='block';input.style.maxWidth='100%';input.placeholder='Non renseigné';input.id='quota-releve-'+ref.id;
+      el('h4',ref.nom,c);const auto=el('div',null,c);if(ref.id==='drive')estimationDrive={zone:auto,ref};else sortiesCF.set(ref.id,{zone:auto,ref});
       el('p','Référence '+ref.offre+' : '+fmt(ref.limite)+' '+ref.unite,c);
-      const sortie=el('div',null,c);sortie.setAttribute('role','status');
+      const manuel=el('details',null,c);el('summary','Saisir un relevé à la main (non enregistré)',manuel);const label=el('label','Relevé manuel — '+ref.unite,manuel);const input=el('input',null,label);input.type='number';input.min='0';input.step='1';input.style.display='block';input.style.maxWidth='100%';input.placeholder='Non renseigné';input.id='quota-releve-'+ref.id;
+      const sortie=el('div',null,manuel);sortie.setAttribute('role','status');
       jauge(sortie,null,ref);input.addEventListener('input',()=>{const v=input.valueAsNumber;jauge(sortie,nombre(v)?v:null,ref);});
       lien(c,'Tableau fournisseur',ref.tableau);
     }
@@ -155,20 +157,29 @@
     const zone=el('div',null,drive);zone.setAttribute('role','status');
     let enCours=false;
     const rafraichir=button('Actualiser les mesures Drive',drive,chargerDrive);
+    // Le relais compte des appels, Google des unités : chaque appel est compté au tarif de la méthode la plus chère.
+    function jaugeDrive(appels){
+      const {zone:z,ref}=estimationDrive;
+      if(!Number.isFinite(appels)){z.replaceChildren(el('p','Relais : Non renseigné'));return;}
+      const n=appels*DRIVE_UNITES_MAX;
+      z.replaceChildren(el('p','Au plus '+fmt(n)+' '+ref.unite+' (pointe sur 24 h : '+pluriel(appels,'appel')+'/minute, '+DRIVE_UNITES_MAX+' unités chacun)'));
+      jauge(el('div',null,z),n,ref);
+    }
     async function chargerDrive(){
-      if(enCours)return;enCours=true;rafraichir.disabled=true;
+      if(enCours)return;enCours=true;rafraichir.disabled=true;jaugeDrive(null);
       zone.replaceChildren(el('p','Lecture du relais…'));
       try{
         const x=await api('/api/bilan-relais');if(g!==generation)return;
         zone.replaceChildren();
-        if(x.sansJeton){el('p','Bilan non relié. Voir Réglages.',zone);return;}
+        if(x.sansJeton){el('p','Bilan non relié. Secret à ajouter : RELAIS_BILAN_TOKEN.',zone);return;}
         const d=x.drive;
         if(!d||!Array.isArray(d.jours)||!d.jours.length){el('p','Aucune mesure Drive disponible.',zone);return;}
+        jaugeDrive(d.pointeMinute);
         const jour=new Intl.DateTimeFormat('fr-CA',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
         const a=d.jours.find(j=>j.jour===jour);
         el('p','Dernière lecture : '+new Date().toLocaleString('fr-FR',{timeZone:'Europe/Paris'})+' (Paris). Compteurs indicatifs du relais, distincts des unités facturées et du quota global du projet.',zone);
         tableau(zone,['Indicateur','Valeur'],[['Appels aujourd’hui (Paris)',a?fmt(a.appels):'Non mesuré'],['Appels sur la période disponible (30 jours max.)',fmt(d.total30)],['Pointe sur 24 h — appels/minute',fmt(d.pointeMinute)],['Refus HTTP 429',fmt(d.quota30)],['Autres erreurs HTTP',fmt(d.erreurs30)]]);
-        el('p','Pas de pourcentage de quota calculé à partir de ces appels bruts : Google pondère les méthodes en unités.',zone);
+        el('p','Google pondère les méthodes en unités : le pourcentage affiché plus haut est une estimation haute, pas un relevé Google.',zone);
       }catch{if(g===generation)zone.replaceChildren(el('p','Bilan du relais indisponible. Réessayez.'));}
       finally{enCours=false;rafraichir.disabled=false;}
     }
