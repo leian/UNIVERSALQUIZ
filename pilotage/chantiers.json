@@ -8,10 +8,10 @@
       "titre": "Console d’administration sur Cloudflare",
       "etat": "recette",
       "responsable": "Claude / ChatGPT / Yan",
-      "dependances": "Fusionné et en service : console et réception Cloudflare depuis le 22/12 (bascule #194). Phase mails non ouverte.",
+      "dependances": "Publié le 22/12 : les demandes des familles arrivent dans la console Cloudflare (#192 à #194, vitrine #15 et #16). Mails encore envoyés hors de cette console. Apps Script conservé.",
       "validation": "Parité des 14 onglets, écritures, envoi Gmail réel, sécurité, reprise de l’historique, sauvegarde et retour arrière ; accord de Yan avant bascule.",
-      "action": "Yan : relire la PR des listes compactes, puis fusion et redéploiement (phase ouverte). Claude : lignes tardives du classeur le 23/12, retester Gmail le 30/12.",
-      "pr": 192,
+      "action": "Surveiller jusqu’au 29/12. Le 30/12 : retester Gmail, puis Yan décide de l’envoi des mails en production. Suite : console/cloudflare/BASCULE.md.",
+      "pr": 194,
       "missions": [
         {
           "agent": "ChatGPT",
