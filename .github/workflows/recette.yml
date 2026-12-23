@@ -51,6 +51,7 @@ jobs:
           node console/cloudflare/construire.mjs
           node --test console/cloudflare/worker.test.mjs console/cloudflare/transport.test.mjs console/cloudflare/sauvegarde.test.mjs console/cloudflare/reception.test.mjs console/cloudflare/config-recette.test.mjs console/cloudflare/production.test.mjs console/cloudflare/classeur.test.mjs
           node console/cloudflare/historique.browser.test.mjs
+          node console/cloudflare/listes.browser.test.mjs
       - name: Recette générale
         run: node tests/test.mjs
 

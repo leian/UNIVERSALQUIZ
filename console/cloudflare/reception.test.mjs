@@ -118,6 +118,18 @@ test('Modération : contrôle version, filtre parental, correction publique, ref
   assert.ok((await moderer(db,{id:p.id,attendu:T,action:'refuse'}, {},now)).ok);
   assert.ok((await moderer(db,{id:p.id,attendu:T+1,action:'supprimer'}, {},now)).ok);
 });
+test('Suppression en lot : propositions seulement, version contrôlée, envoi incertain préservé, sélection bornée',async()=>{
+  const db=makeDB(),ids=[];
+  for(const n of [1,2,3,4])ids.push((await recevoir(db,{...prop,texte:quiz.replace('Question 1','Question '+n+'0')},now)).id);
+  await recevoir(db,err,now);const e=rows(db).find(r=>r.type==='erreur');
+  db.sql.prepare("UPDATE reception SET statut='publie' WHERE id=?").run(ids[0]);
+  db.sql.prepare("INSERT INTO mails_v2(id,date,reception_id,usage,statut) VALUES('m',?,?,'aide','incertain')").run(T,ids[2]);
+  const lot=lignes=>moderer(db,{action:'supprimer-lot',lignes},{},now),l=id=>({id,attendu:T});
+  for(const x of [undefined,[],[l(ids[0]),l(ids[0])],[{id:"x' OR 1",attendu:T}],[{id:ids[0]}],Array.from({length:26},(_,i)=>l('a'+i))])assert.ok((await lot(x)).erreur);
+  assert.equal(rows(db).length,5);
+  assert.deepEqual(await lot([l(ids[0]),{id:ids[1],attendu:T-1},l(ids[2]),l(ids[3]),l(e.id)]),{ok:true,n:2,refus:3});
+  assert.deepEqual(rows(db).map(r=>r.id).sort(),[ids[1],ids[2],e.id].sort());
+});
 test('POST administration : Access, origine exacte, activation séparée',async()=>{
   const db=makeDB(),p=await recevoir(db,prop,now);
   const env={ACCESS_AUD:'recette',RECEPTION_ADMIN_ACTIVE:'recette',RECEPTION_DB:db};
@@ -184,6 +196,13 @@ test('Bibliothèque : publication validée, version, retraite, réintégration, 
   const c=JSON.parse(construireChangement(b,{action:'retirer',id:draft.id,raison:'À revoir'},now).fichiers[0].content);assert.equal(c.quiz.length,0);assert.equal(c.retires[0].entree.v,2);
   const d=JSON.parse(construireChangement(c,{action:'reintegrer',id:draft.id},now).fichiers[0].content);assert.equal(d.quiz[0].v,2);assert.equal(d.retires.length,0);
   for(const x of [{...draft,id:'../autre'},{...draft,classes:['x']},{...draft,texte:quiz+'\nparent@example.invalid'},{...draft,texte:quiz+'\nQ|insulte connard|x|y'}])assert.throws(()=>construireChangement(catalog,x,now));
+});
+test('Bibliothèque en lot : un seul fichier, retrait puis oubli, tout ou rien',()=>{
+  let c=catalog;for(const id of ['quiz-a','quiz-b','quiz-c'])c=JSON.parse(construireChangement(c,{...draft,id},now).fichiers[0].content);
+  const p=construireChangement(c,{action:'retirer',ids:['quiz-a','quiz-c'],raison:'Doublon'},now),r=JSON.parse(p.fichiers[0].content);
+  assert.equal(p.id,'2 quiz');assert.equal(p.fichiers.length,1);assert.deepEqual(r.quiz.map(q=>q.id),['quiz-b']);assert.ok(r.retires.every(x=>x.raison==='Doublon'&&x.entree));
+  assert.equal(JSON.parse(construireChangement(r,{action:'oublier',ids:['quiz-a','quiz-c']},now).fichiers[0].content).retires.length,0);
+  for(const x of [{action:'retirer',ids:[]},{action:'retirer',ids:['quiz-a','quiz-a']},{action:'retirer',ids:['quiz-a','absent']},{action:'reintegrer',ids:['quiz-a']},{action:'publier',ids:['quiz-a']}])assert.throws(()=>construireChangement(c,x,now));
 });
 test('Bibliothèque : aperçu sans écriture ; PR brouillon bornée à deux fichiers et idempotence',async()=>{
   const db=makeDB();let appels=[];const sha='a'.repeat(40);

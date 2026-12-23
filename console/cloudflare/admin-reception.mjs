@@ -20,14 +20,25 @@ import {filtreLignes_} from './dist/commun.mjs';
 import {envoyerTest} from './mail.mjs';
 import {repondreEssai} from './envois.mjs';
 const texte=(v,max)=>typeof v==='string'&&v.length<=max?v.replace(/\r/g,'').trim():null;
+// Un envoi de mail non abouti bloque la suppression : il faut d'abord le vérifier.
+const effacer=(db,id,attendu,type)=>db.prepare("DELETE FROM reception WHERE id=? AND type=? AND coalesce(maj,date)=? AND NOT EXISTS (SELECT 1 FROM reception_mails WHERE reception_id=? AND statut!='envoye') AND NOT EXISTS (SELECT 1 FROM mails_v2 WHERE reception_id=? AND statut!='envoye')").bind(id,type,attendu,id,id);
+const LOT_MAX=25; // une page de la console ; une requête D1 par ligne
+async function supprimerLot(db,lignes){
+  if(!Array.isArray(lignes)||!lignes.length||lignes.length>LOT_MAX||new Set(lignes.map(l=>l?.id)).size!==lignes.length||
+    lignes.some(l=>! /^[a-zA-Z0-9-]{1,80}$/.test(l?.id||'')||!Number.isSafeInteger(l.attendu)))return {erreur:'Sélection invalide.'};
+  const r=await db.batch(lignes.map(l=>effacer(db,l.id,l.attendu,'proposition')));
+  const n=r.filter(x=>x.meta.changes===1).length;
+  return {ok:true,n,refus:lignes.length-n};
+}
 export async function moderer(db,d,env,now=Date.now,envoyer=envoyerTest) {
+  if(d?.action==='supprimer-lot')return supprimerLot(db,d.lignes);
   if(!d||! /^[a-zA-Z0-9-]{1,80}$/.test(d.id||'')||!Number.isSafeInteger(d.attendu))return {erreur:'Demande invalide.'};
   const r=await db.prepare('SELECT * FROM reception WHERE id=?').bind(d.id).first();
   if(!r||Number(r.maj??r.date)!==d.attendu)return {erreur:'La demande a changé. Actualisez la page.'};
   if(!['proposition','erreur','aide'].includes(r.type))return {erreur:'Cette donnée ne peut pas être modérée.'};
   let statut=d.action, correction=r.correction,message=r.message, donnees=JSON.parse(r.donnees), t=Math.max(now(),d.attendu+1);
   if(statut==='supprimer'){
-    const x=await db.prepare("DELETE FROM reception WHERE id=? AND coalesce(maj,date)=? AND NOT EXISTS (SELECT 1 FROM reception_mails WHERE reception_id=? AND statut!='envoye') AND NOT EXISTS (SELECT 1 FROM mails_v2 WHERE reception_id=? AND statut!='envoye')").bind(r.id,d.attendu,r.id,r.id).run();
+    const x=await effacer(db,r.id,d.attendu,r.type).run();
     return x.meta.changes===1?{ok:true}:{erreur:'Suppression refusée : demande modifiée ou envoi incertain.'};
   }
   if(r.type==='proposition'&&!['nouveau','refuse'].includes(statut))return {erreur:'Action non autorisée.'};

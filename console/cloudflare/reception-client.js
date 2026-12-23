@@ -1,19 +1,61 @@
 (() => {
   const nav=document.getElementById('reception-nav'), panel=document.getElementById('reception'), pilotage=document.getElementById('contenu'),historique=document.getElementById('historique');
   const el=(tag,text,parent)=>{const node=document.createElement(tag);if(text!=null)node.textContent=text;if(parent)parent.append(node);return node;};
-  const button=(label,parent,fn)=>{const b=el('button',label,parent);b.type='button';b.className='btn';b.addEventListener('click',fn);return b;};
+  const button=(label,parent,fn,icone,style)=>{const b=el('button',null,parent);b.type='button';b.className='btn'+(style?' '+style:'');if(icone)b.innerHTML=ICONE(icone);b.append(label);b.addEventListener('click',fn);return b;};
+  const NOMS={francais:'Français',maths:'Maths',sciences:'Sciences',anglais:'Anglais',histoire:'Histoire',geographie:'Géographie',musique:'Musique',autre:'Autre'};
+  const bloc=(tag,classe,parent)=>{const n=el(tag,null,parent);n.className=classe;return n;};
+  const pluriel=(n,mot)=>n+' '+mot+(n>1?'s':'');
+  // Ligne compacte : case facultative, titre, étiquette, détail sur une ligne, boutons à droite.
+  function ligne(parent,titre,statut,meta){
+    const card=bloc('article','carte',parent),l=bloc('div','ligne',card),corps=bloc('div','corps',l);
+    const h=el('h3',titre+' ',corps);if(statut){const e=el('span',statut[1],h);e.className='etiq '+statut[0];}
+    const m=el('div',meta.filter(Boolean).join(' · '),corps);m.className='meta';
+    return {card,l,corps,actions:bloc('div','actions',l)};
+  }
+  // Barre « Tout sélectionner » + suppression, propre à une liste : rien n'est coché hors de la liste visible.
+  function barreLot(parent,supprimer,actif=true){
+    const barre=bloc('div','lot',parent),cases=[],label=el('label',null,barre),tout=el('input',null,label);tout.type='checkbox';label.append('Tout sélectionner');
+    const etat=el('span',null,barre);etat.setAttribute('role','status');
+    let enCours=false;
+    const choisis=()=>cases.filter(c=>c.x.checked);
+    const b=button('Supprimer les quiz sélectionnés',barre,async()=>{
+      enCours=true;maj();
+      try{await supprimer(choisis().map(c=>c.item),etat);}catch(e){etat.textContent=e.message;}
+      finally{enCours=false;maj();}
+    },'trash','danger');
+    function maj(){const n=choisis().length;b.lastChild.textContent='Supprimer les quiz sélectionnés'+(n?' ('+n+')':'');b.disabled=enCours||!actif||!n;tout.checked=n>0&&n===cases.length;tout.indeterminate=n>0&&n<cases.length;for(const c of [tout,...cases.map(c=>c.x)])c.disabled=enCours;}
+    tout.addEventListener('change',()=>{for(const c of cases)c.x.checked=tout.checked;maj();});
+    maj();
+    return {barre,cocher(l,titre,item){const x=el('input');x.type='checkbox';x.setAttribute('aria-label','Sélectionner '+titre);l.prepend(x);x.addEventListener('change',maj);cases.push({x,item});maj();}};
+  }
   let generation=0, type='';
-  function selection(t){generation++;type=t;panel.classList.toggle('quota-vue',t==='quotas');const legacy=['mascottes','saisons','recompenses'].includes(t);
+  function selection(t){generation++;marquer(t);
+    type=t;panel.classList.toggle('quota-vue',t==='quotas');const legacy=['mascottes','saisons','recompenses'].includes(t);
     window.SQHistorique?.fermer();pilotage.hidden=!!t;panel.hidden=!t||legacy;historique.hidden=!legacy;
     if(legacy){window.SQHistorique?.ouvrir(t);return;}
     if(t==='bibliotheque')bibliotheque(generation);else if(t==='invitations')invitations(generation);else if(t==='stat')statistiques(generation);else if(t==='quotas')quotas(generation);else if(t==='liens')liens();else if(t==='reglages')reglages(generation);else if(t)charger(t,null,generation);
   }
-  button('Pilotage',nav,()=>selection(''));
-  for(const [t,label] of Object.entries({proposition:'Propositions',erreur:'Erreurs',aide:'Aide',stat:'Statistiques',illus:'Schémas manquants'}))button(label,nav,()=>selection(t));
-  button('Quotas',nav,()=>selection('quotas'));
-  button('Bibliothèque',nav,()=>selection('bibliotheque'));
-  button('Invitations',nav,()=>selection('invitations'));
-  for(const [t,label] of Object.entries({mascottes:'Mascottes',saisons:'Saisons',recompenses:'Récompenses',liens:'Liens',reglages:'Réglages'}))button(label,nav,()=>selection(t));
+  // Deux niveaux : un thème, puis ses onglets. Un thème rouvre le dernier onglet consulté.
+  const THEMES=[
+    ['Administration','settings',[['','chart','Pilotage'],['stat','chart','Statistiques'],['quotas','chart','Quotas'],['liens','link','Liens'],['reglages','settings','Réglages']]],
+    ['À traiter','inbox',[['proposition','inbox','Propositions'],['erreur','flag','Erreurs'],['illus','eye','Schémas manquants']]],
+    ['Messages','mail',[['aide','aide','Aide'],['invitations','mail','Invitations']]],
+    ['Contenu','book',[['bibliotheque','book','Bibliothèque'],['mascottes','star','Mascottes'],['saisons','star','Saisons'],['recompenses','gift','Récompenses']]]
+  ];
+  const themes=bloc('div','themes',nav),groupes=THEMES.map(([nom,ic,onglets])=>{
+    const g={dernier:onglets[0][0],b:button(nom,themes,()=>{if(g.rang.hidden)selection(g.dernier);},ic),rang:el('div')};
+    g.b.className='theme';g.rang.className='rang';g.rang.setAttribute('role','group');g.rang.setAttribute('aria-label',nom);nav.append(g.rang);
+    for(const [t,i,label] of onglets){const b=button(label,g.rang,()=>selection(t),i);b.className='onglet';b.dataset.o=t;}
+    return g;
+  });
+  function marquer(t){
+    for(const g of groupes){
+      let ici=false;
+      for(const b of g.rang.children){const on=b.dataset.o===t;b.classList.toggle('on',on);if(on){ici=true;g.dernier=t;b.setAttribute('aria-current','page');}else b.removeAttribute('aria-current');}
+      g.rang.hidden=!ici;g.b.classList.toggle('on',ici);g.b.setAttribute('aria-expanded',ici);
+    }
+  }
+  marquer('');
   function lien(parent,label,url){const a=el('a',label,parent);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;}
   function tableau(parent,titres,lignes){const t=el('table',null,parent);t.className='stats';const head=el('tr',null,t);for(const h of titres)el('th',h,head);for(const l of lignes){const r=el('tr',null,t);for(const v of l)el('td',String(v??''),r);}return t;}
   function liens(){
@@ -180,16 +222,18 @@
   }
   function formulaireQuiz(parent,initial={},actif=false){
     const form=el('article',null,parent);form.className='carte';
-    el('h3','Préparer un quiz pour la bibliothèque',form);
-    const id=champ(form,'Identifiant (minuscules, chiffres, tirets)','input',initial.id||'');
-    const titre=champ(form,'Titre','input',initial.titre||'');
-    const matiere=champ(form,'Matière','select');
-    for(const m of ['francais','maths','sciences','anglais','histoire','geographie','musique','autre']){const o=el('option',m,matiere);o.value=m;}matiere.value=initial.matiere||'autre';
-    const classes=champ(form,'Classes (séparées par des virgules)','input',(initial.classes||[]).join(', '));
-    const icone=champ(form,'Icône','input',initial.icone||'');
-    const description=champ(form,'Description','input',initial.description||'');
+    el('h3',initial.id?'Modifier un quiz de la bibliothèque':'Relire et publier dans la bibliothèque',form);
+    const grille=bloc('div','grille',form);
+    const id=champ(grille,'Identifiant (minuscules, chiffres, tirets)','input',initial.id||'');
+    const titre=champ(grille,'Titre','input',initial.titre||'');
+    const matiere=champ(grille,'Matière','select');
+    for(const m of ['francais','maths','sciences','anglais','histoire','geographie','musique','autre']){const o=el('option',NOMS[m],matiere);o.value=m;}matiere.value=initial.matiere||'autre';
+    const classes=champ(grille,'Classes (séparées par des virgules)','input',(initial.classes||[]).join(', '));
+    const icone=champ(grille,'Icône','input',initial.icone||'');
+    const description=champ(grille,'Description','input',initial.description||'');
     const texte=champ(form,'Texte de quiz à relire et anonymiser','textarea',initial.texte||'');texte.rows=10;
-    const label=el('label',' Remplacer un quiz existant',form);const remplacer=el('input',null,label);remplacer.type='checkbox';
+    const label=el('label',' Remplacer un quiz existant',form);const remplacer=el('input',null,label);remplacer.type='checkbox';remplacer.checked=!!initial.remplacer;
+    button('Fermer',form,()=>form.remove());
     preparer(form,()=>({action:'publier',id:id.value,titre:titre.value,matiere:matiere.value,classes:classes.value.split(',').map(s=>s.trim()).filter(Boolean),icone:icone.value,description:description.value,texte:texte.value,remplacer:remplacer.checked,...(initial.proposition?{proposition:initial.proposition,attendu:initial.attendu}:{})}),actif);
   }
   function preparer(parent,lire,actif){
@@ -215,14 +259,34 @@
     panel.replaceChildren(el('p','Chargement…'));
     try{
       const data=await api('/api/bibliotheque');if(g!==generation)return;
-      panel.replaceChildren();el('h2','Bibliothèque',panel);formulaireQuiz(panel,{},data.publicationActive);
+      panel.replaceChildren();
+      const actif=data.publicationActive;
+      if(!actif)el('p','Lecture seule : pour modifier ou supprimer ici, il manque le jeton GitHub de la bibliothèque (GITHUB_BIBLIO_PR, dans Cloudflare).',panel).className='message';
+      const editer=async(card,q)=>{
+        card.querySelector('.edition')?.remove();const zone=bloc('div','edition',card);
+        try{const f=await api('/api/bibliotheque?id='+encodeURIComponent(q.id));if(g===generation)formulaireQuiz(zone,{...(q.entree||q),texte:f.texte,remplacer:!q.entree},actif);}catch(e){el('p',e.message,zone);}
+      };
+      const lot=(action,raison)=>async(items,etat)=>{
+        const n=items.length+' quiz';
+        if(!confirm(action==='retirer'?'Supprimer '+n+' de la bibliothèque ? Une demande de fusion (PR) sera créée. Les familles qui les ont ajoutés gardent leur copie.':'Supprimer définitivement '+n+' de la liste des retirés ? Une demande de fusion (PR) sera créée.'))return;
+        etat.textContent='Préparation…';
+        const corps={action,ids:items.map(q=>q.id),raison:raison?.value||''},vu=await api('/api/bibliotheque',corps);
+        const x=await api('/api/bibliotheque',{...corps,base:vu.base,empreinte:vu.empreinte,envoyer:true,confirmer:true,sansDonnees:true});
+        etat.textContent='Suppression préparée, effective après fusion : ';lien(etat,'PR #'+x.pr,'https://github.com/leian/UNIVERSALQUIZ/pull/'+x.pr);
+      };
       for(const [items,retire] of [[data.quiz,false],[data.retires,true]]){
-        el('h3',retire?'Quiz retirés':'Quiz publiés',panel);
-        for(const q of items){const card=el('article',null,panel);card.className='carte';el('p',q.titre+' — '+q.id,card);
-          button('Relire le quiz',card,async()=>{try{const f=await api('/api/bibliotheque?id='+encodeURIComponent(q.id));if(g===generation)formulaireQuiz(card,{...(q.entree||q),texte:f.texte},data.publicationActive);}catch(e){el('p',e.message,card);}});
-          const raison=retire?null:champ(card,'Motif de retrait (facultatif)');
-          preparer(card,()=>({action:retire?'reintegrer':'retirer',id:q.id,raison:raison?.value||''}),data.publicationActive);
-          if(retire)button('Oublier le retrait',card,()=>preparer(card,()=>({action:'oublier',id:q.id}),data.publicationActive));
+        const box=bloc('section','box',panel);el('h2',(retire?'Retirés de la bibliothèque (':'Bibliothèque publiée (')+items.length+')',box);
+        if(!retire){const zone=el('div');button('Ajouter un quiz à la main',box,()=>{zone.replaceChildren();formulaireQuiz(zone,{},actif);},'plus');box.append(zone);}
+        if(!items.length){el('p',retire?'Aucun quiz retiré.':'La bibliothèque est vide.',box).className='petit';continue;}
+        let raison;
+        const barre=barreLot(box,(i,e)=>lot(retire?'oublier':'retirer',raison)(i,e),actif);
+        if(!retire){raison=el('input',null,barre.barre);raison.maxLength=200;raison.placeholder='Raison montrée aux familles (facultatif)';raison.setAttribute('aria-label',raison.placeholder);}
+        for(const q of retire?[...items].reverse():items){
+          const e=q.entree||q,{card,l,actions}=ligne(box,(e.icone?e.icone+' ':'')+(q.titre||q.id),retire?['refuse','Retiré']:null,[NOMS[e.matiere]||e.matiere,(e.classes||[]).join(', '),e.nb&&e.nb+' questions',retire?'retiré le '+(q.date||'?'):'ajouté le '+(q.ajoute||'?'),retire&&q.raison]);
+          barre.cocher(l,q.titre||q.id,q);
+          button(retire?'Corriger et republier':'Modifier',actions,()=>editer(card,q),'eye');
+          lien(actions,'Texte','https://leian.github.io/UNIVERSALQUIZ/bibliotheque/'+encodeURIComponent(q.id)+'.txt').className='btn';
+          if(retire&&q.entree)button('Réintégrer',actions,()=>{card.querySelector('.edition')?.remove();preparer(bloc('div','edition',card),()=>({action:'reintegrer',id:q.id}),actif);},'undo');
         }
       }
     }catch(e){if(g===generation)panel.replaceChildren(el('p',e.message));}
@@ -250,6 +314,40 @@
     }
     button('Actualiser le journal',section,chargerJournal);chargerJournal();
   }
+  function propositions(d,suite,g){
+    const recharger=()=>{if(g===generation)charger('proposition',suite,g);};
+    const supprimer=async(rows,etat)=>{
+      if(!confirm('Supprimer définitivement '+pluriel(rows.length,'proposition')+' ? Un quiz déjà publié reste dans la bibliothèque.'))return;
+      etat.textContent='Suppression…';
+      const r=await api('/api/reception',{action:'supprimer-lot',lignes:rows.map(x=>({id:x.id,attendu:x.maj??x.date}))});
+      if(r.refus){alert(pluriel(r.refus,'proposition')+' non supprimée(s) : modifiée(s) entre-temps ou envoi de mail à vérifier.');}
+      recharger();
+    };
+    const nouvelles=d.lignes.filter(x=>x.statut==='nouveau'),traitees=d.lignes.filter(x=>x.statut!=='nouveau');
+    for(const [rows,titre] of [[nouvelles,'À relire'],[traitees,'Déjà traitées']]){
+      if(rows===traitees&&!rows.length)continue;
+      const box=bloc('section','box',panel);let zone=box;
+      if(rows===nouvelles)el('h2',titre+' ('+rows.length+')',box);
+      else{zone=el('details',null,box);zone.open=!nouvelles.length;el('summary',titre+' ('+rows.length+')',zone);}
+      if(!rows.length){el('p','Aucune proposition à relire sur cette page.',zone).className='petit';continue;}
+      const barre=barreLot(zone,supprimer);
+      for(const row of rows){
+        const q=row.donnees,titreQuiz=q.titre||'Sans titre',version=row.maj??row.date;
+        const {card,l,actions}=ligne(zone,titreQuiz,[row.statut,({nouveau:'À relire',publie:'Publié',refuse:'Refusé'})[row.statut]||row.statut],[new Date(row.date).toLocaleString('fr-FR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}),NOMS[q.matiere]||q.matiere,q.classe,q.nb&&q.nb+' questions',q.version&&'site '+q.version,q.publie&&'publié sous « '+q.publie+' »']);
+        barre.cocher(l,titreQuiz,row);
+        const feedback=el('p');feedback.setAttribute('role','status');
+        const agir=(corps,url='/api/reception')=>async()=>{for(const b of actions.children)b.disabled=true;try{await api(url,corps);recharger();}catch(e){feedback.textContent=e.message;}finally{for(const b of actions.children)b.disabled=false;}};
+        const statut=action=>agir({id:row.id,attendu:version,action});
+        if(row.statut==='nouveau'){
+          button('Relire et publier',actions,async()=>{card.querySelector('.edition')?.remove();const z=bloc('div','edition',card);try{const b=await api('/api/bibliotheque');if(g===generation)formulaireQuiz(z,{titre:q.titre,matiere:q.matiere,classes:q.classe?[q.classe]:[],texte:q.texte,proposition:row.id,attendu:version},b.publicationActive);}catch(e){el('p',e.message,z);}},'eye','principal');
+          button('Refuser',actions,statut('refuse'),'x');
+          button('Déjà fusionné ?',actions,agir({action:'reconcilier',proposition:row.id,attendu:version,confirmer:true},'/api/bibliotheque')).title='Marque la proposition « Publié » si sa PR est fusionnée sur GitHub';
+        }else if(row.statut==='refuse')button('Remettre à relire',actions,statut('nouveau'),'undo');
+        const detail=el('details',null,card);el('summary','Voir le quiz',detail);el('pre',q.texte||'',detail);
+        card.append(feedback);
+      }
+    }
+  }
   async function charger(t,suite,g){
     panel.replaceChildren(el('p','Chargement…'));
     try{
@@ -262,20 +360,21 @@
       if(d.bilan)for(const b of d.bilan)el('p',b.evenement+' : '+b.n+' (hors archives)',panel);
       if(suite)button('Première page',panel,()=>charger(t,null,g));
       if(!d.lignes.length)el('p','Aucune demande.',panel);
-      for(const row of d.lignes){
+      if(t==='proposition')propositions(d,suite,g);else for(const row of d.lignes){
         const card=el('article',null,panel);card.className='carte';
         el('h3',row.donnees.titre||row.donnees.email||row.id,card);
         el('p',new Date(row.date).toLocaleString('fr-FR')+' — '+row.statut,card);
-        for(const [k,v] of Object.entries(row.donnees)){const detail=el('details',null,card);el('summary',k,detail);el('pre',typeof v==='string'?v:JSON.stringify(v,null,2),detail).style.whiteSpace='pre-wrap';}
-        if(!['proposition','erreur','aide'].includes(t))continue;
+        const court=([,v])=>v===''||v==null||typeof v!=='object'&&String(v).length<=80&&!String(v).includes('\n');
+        const champs=Object.entries(row.donnees);
+        el('p',champs.filter(c=>court(c)&&c[1]!==''&&c[1]!=null).map(([k,v])=>k+' : '+v).join(' · '),card).className='meta';
+        for(const [k,v] of champs.filter(c=>!court(c))){const detail=el('details',null,card);el('summary',k,detail);el('pre',typeof v==='string'?v:JSON.stringify(v,null,2),detail).style.whiteSpace='pre-wrap';}
+        if(!['erreur','aide'].includes(t))continue;
         const feedback=el('p',null,card);feedback.setAttribute('role','status');
         const txt=el('textarea',null,card);txt.rows=5;txt.setAttribute('aria-label',t==='erreur'?'Quiz corrigé':'Réponse');txt.value=t==='erreur'?(row.correction||row.donnees.texte||''):'';
-        txt.hidden=t==='proposition';txt.maxLength=t==='erreur'?30000:5000;txt.style.width='100%';
+        txt.maxLength=t==='erreur'?30000:5000;txt.style.width='100%';
         const msg=el('input',null,card);msg.setAttribute('aria-label','Message pour la famille');msg.maxLength=400;msg.value=row.message||'';msg.hidden=t!=='erreur';
-        if(t==='proposition')button('Préparer pour la bibliothèque',card,async()=>{try{const b=await api('/api/bibliotheque');if(g===generation)formulaireQuiz(card,{titre:row.donnees.titre,matiere:row.donnees.matiere,classes:row.donnees.classe?[row.donnees.classe]:[],texte:row.donnees.texte,proposition:row.id,attendu:row.maj??row.date},b.publicationActive);}catch(e){feedback.textContent=e.message;}});
-        if(t==='proposition'&&row.statut!=='publie')button('Vérifier la publication sur GitHub',card,async()=>{if(!confirm('Vérifier la PR et rapprocher la proposition si son contenu est fusionné ?'))return;try{await api('/api/bibliotheque',{action:'reconcilier',proposition:row.id,attendu:row.maj??row.date,confirmer:true});if(g===generation)charger(t,suite,g);}catch(e){feedback.textContent=e.message;}});
-        const actions=t==='proposition'?{refuse:'Refuser',nouveau:'Rouvrir'}:t==='erreur'?{corrige:'Corriger', 'sans-erreur':'Sans erreur',nouveau:'Rouvrir'}:{...(d.mailReel?{repondre:'Envoyer la réponse'}:{'repondre-test':'Tester la réponse (à SoccaQuiz)'}),classe:'Classer',nouveau:'Rouvrir'};
-        const zone=el('div',null,card);
+        const actions=t==='erreur'?{corrige:'Corriger', 'sans-erreur':'Sans erreur',nouveau:'Rouvrir'}:{...(d.mailReel?{repondre:'Envoyer la réponse'}:{'repondre-test':'Tester la réponse (à SoccaQuiz)'}),classe:'Classer',nouveau:'Rouvrir'};
+        const zone=bloc('div','actions',card);
         for(const [action,label] of Object.entries({...actions,supprimer:'Supprimer'}))button(label,zone,async()=>{
           if((action==='supprimer'||action==='repondre-test'||action==='repondre'||action==='corrige'||action==='sans-erreur')&&!confirm(label+' ?'))return;
           for(const b of zone.querySelectorAll('button'))b.disabled=true;

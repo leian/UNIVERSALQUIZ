@@ -128,6 +128,22 @@ export async function pilotage(db, force, collect, now=Date.now) {
     return ancien(row,'GitHub ou le manifeste est indisponible. Réessayez plus tard.');
   }
 }
+const POLICES = [['Fredoka',500],['Fredoka',600],['Fredoka',700],['Nunito',400],['Nunito',700]].map(([f,g])=>`@font-face{font-family:'${f}';font-weight:${g};font-display:swap;src:url(https://leian.github.io/UNIVERSALQUIZ/polices/${f.toLowerCase()}-latin-${g}-normal.woff2) format('woff2')}`).join('\n');
+const CSS_LISTES = `
+#reception .carte{padding:8px 12px;margin:6px 0}#reception .carte p{margin:4px 0}#reception .carte p:empty{display:none}
+#reception .carte .meta{margin:0}#reception .carte details summary{margin:2px 0;font-size:.88rem}
+#reception .carte pre{margin:4px 0;font-size:.82rem;line-height:1.35;white-space:pre-wrap;overflow-wrap:anywhere;max-height:320px;overflow:auto}
+#reception .carte .btn,.lot .btn{min-height:34px;padding:3px 11px;font-size:.86rem}
+.ligne{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}.ligne .corps{flex:1 1 200px;min-width:0;overflow-wrap:anywhere}
+.ligne input[type=checkbox],.lot input[type=checkbox]{width:18px;height:18px;margin:0;flex:none;accent-color:var(--rouge)}
+.lot{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:6px 0}.lot label{display:inline-flex;align-items:center;gap:8px;margin:0;font-size:.9rem}
+.lot input:not([type]){width:auto;flex:1 1 200px;padding:4px 10px}
+#reception-nav{display:block;overflow:visible;padding-top:4px}
+.themes,.rang{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}.rang[hidden]{display:none}.themes{gap:6px;padding:4px 0}
+.theme{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);padding:6px 14px;font:600 .95rem Fredoka,system-ui,sans-serif;cursor:pointer}
+.theme.on{background:var(--rouge);border-color:var(--rouge);color:#fff}.theme:focus-visible{outline:3px solid var(--dore);outline-offset:-3px}
+@media (max-width:600px){.themes{gap:4px;flex-wrap:wrap}.theme{padding:6px 7px;font-size:.8rem}.theme .ic{display:none}}
+.box>details>summary{font:600 1.05rem Fredoka,system-ui,sans-serif}`;
 const HTML = '<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>SoccaQuiz — Console de recette</title><link rel="stylesheet" href="/console.css"><script defer src="/console.js"></script><script defer src="/historique.js"></script><script defer src="/reception.js"></script></head><body><header class="tete"><img src="https://leian.github.io/UNIVERSALQUIZ/icone-96.png" width="40" height="40" alt=""><span class="marque">Socca<em>Quiz</em></span><span class="badge">Recette — Pilotage</span><a class="btn" href="/cdn-cgi/access/logout">Se déconnecter</a></header><nav class="onglets" id="reception-nav" aria-label="Console"></nav><main id="contenu"><p>Chargement…</p></main><main id="reception" hidden></main><main id="historique" hidden></main></body></html>';
 export const pageConsole = env => env.CONSOLE_ENVIRONNEMENT!=='production' ? HTML :
   HTML.replace('Console de recette','Console').replace('Recette — Pilotage','Production');
@@ -151,7 +167,7 @@ export default { async fetch(req,env,ctx) {
   }
   if(req.method!=='GET')return rep({erreur:'Méthode non autorisée.'},405);
   if (u.pathname==='/') return rep(pageConsole(env),200,'text/html; charset=utf-8');
-  if (u.pathname==='/console.css') return rep(CSS_ + '\n@media (max-width:600px){.tete{flex-wrap:wrap}.tete .btn{min-width:0;max-width:100%}}\n#reception.quota-vue{min-width:0;overflow-wrap:anywhere}#reception.quota-vue .box,#reception.quota-vue .carte{min-width:0;max-width:100%}#reception.quota-vue input,#reception.quota-vue select,#reception.quota-vue progress{min-width:0;width:100%;max-width:100%;font:inherit}#reception.quota-vue table.stats{table-layout:fixed;width:100%}#reception.quota-vue table.stats td,#reception.quota-vue table.stats th{overflow-wrap:anywhere}',200,'text/css; charset=utf-8');
+  if (u.pathname==='/console.css') return rep(POLICES + CSS_ + CSS_LISTES + '\n@media (max-width:600px){.tete{flex-wrap:wrap}.tete .btn{min-width:0;max-width:100%}}\n#reception.quota-vue{min-width:0;overflow-wrap:anywhere}#reception.quota-vue .box,#reception.quota-vue .carte{min-width:0;max-width:100%}#reception.quota-vue input,#reception.quota-vue select,#reception.quota-vue progress{min-width:0;width:100%;max-width:100%;font:inherit}#reception.quota-vue table.stats{table-layout:fixed;width:100%}#reception.quota-vue table.stats td,#reception.quota-vue table.stats th{overflow-wrap:anywhere}',200,'text/css; charset=utf-8');
   if(u.pathname==='/historique.js')return rep(HISTORIQUE_CLIENT,200,'text/javascript; charset=utf-8');
   if (u.pathname==='/reception.js') return rep(RECEPTION_CLIENT,200,'text/javascript; charset=utf-8');
   if (u.pathname==='/console.js') return rep(CLIENT,200,'text/javascript; charset=utf-8');
