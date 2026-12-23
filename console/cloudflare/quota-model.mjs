@@ -6,6 +6,8 @@ export const QUOTAS_REFERENCE = Object.freeze([
   { id:'d1Ecritures', nom:'D1 — écritures', unite:'lignes/jour', limite:100000, source:'https://developers.cloudflare.com/d1/platform/pricing/', tableau:'https://dash.cloudflare.com/?to=/:account/d1', offre:'Free' },
   { id:'drive', nom:'Drive API', unite:'unités/minute/projet', limite:1000000, source:'https://developers.google.com/workspace/drive/api/guides/quotas', tableau:'https://console.cloud.google.com/apis/api/drive.googleapis.com/quotas?project=soccaquiz', offre:'Standard' }
 ]);
+// Unités de la méthode Drive la plus chère utilisée par le relais (téléchargement).
+export const DRIVE_UNITES_MAX = 200;
 export function niveauQuota(valeur, limite) {
   if (!Number.isFinite(valeur) || valeur<0 || !Number.isFinite(limite) || limite<=0) return {ratio:null,etat:'Non renseigné',couleur:'#6b7280'};
   const ratio=100*valeur/limite;
