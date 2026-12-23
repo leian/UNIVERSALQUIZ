@@ -221,25 +221,6 @@
         "ajoute": "2026-12-13",
         "v": 2
       }
-    },
-    {
-      "id": "autre-test-schemas-muets",
-      "titre": "Test schémas muets",
-      "date": "2026-12-13",
-      "raison": "",
-      "entree": {
-        "id": "autre-test-schemas-muets",
-        "titre": "Test schémas muets",
-        "matiere": "autre",
-        "classes": [
-          "6e",
-          "5e",
-          "4e",
-          "3e"
-        ],
-        "nb": 4,
-        "ajoute": "2026-12-13"
-      }
     }
   ]
 }
