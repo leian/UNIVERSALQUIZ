@@ -354,7 +354,7 @@ Ces chiffres montrent que la mesure fonctionne, pas la capacité à 50 000 utili
 
 - Navigation et cartes reprennent la présentation de l'ancienne console Apps Script (onglets à icônes, une ligne par quiz).
 - Propositions : « À relire » et « Déjà traitées » ; cases à cocher et « Supprimer les quiz sélectionnés » (`supprimer-lot`, 25 au plus, version contrôlée, jamais une demande dont un envoi est incertain). Supprimer une proposition publiée ne touche pas à la bibliothèque. « Rouvrir » s'appelle « Remettre à relire » et n'apparaît que sur un quiz refusé.
-- Bibliothèque : même bouton. Il crée une seule PR brouillon pour toute la sélection (50 au plus) : retrait réversible des quiz publiés, ou oubli définitif des quiz déjà retirés. Le fichier `.txt` reste toujours sur GitHub.
+- Bibliothèque : « Retirer les quiz sélectionnés » pour les quiz publiés, « Supprimer » pour les retirés. Hors suppression directe, il crée une seule PR brouillon pour toute la sélection (50 au plus) : retrait réversible des quiz publiés, ou oubli définitif des quiz déjà retirés. Le fichier `.txt` reste toujours sur GitHub.
 - `BIBLIO_ACTIVE` vaut `pr` en production dès que la console est ouverte. Sans le secret `GITHUB_BIBLIO_PR` du Worker `soccaquiz-console`, la bibliothèque reste en lecture seule.
 - Contrôle : `node console/cloudflare/listes.browser.test.mjs` (`CAPTURES=<dossier>` pour les écrans).
 - Onglets regroupés en quatre thèmes : Administration, À traiter, Messages, Contenu. Un thème rouvre le dernier onglet consulté ; liste `THEMES` de `reception-client.js`.

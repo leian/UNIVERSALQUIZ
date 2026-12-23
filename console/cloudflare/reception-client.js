@@ -13,17 +13,17 @@
     return {card,l,corps,actions:bloc('div','actions',l)};
   }
   // Barre « Tout sélectionner » + suppression, propre à une liste : rien n'est coché hors de la liste visible.
-  function barreLot(parent,supprimer,actif=true){
+  function barreLot(parent,supprimer,actif=true,libelle='Supprimer les quiz sélectionnés'){
     const barre=bloc('div','lot',parent),cases=[],label=el('label',null,barre),tout=el('input',null,label);tout.type='checkbox';label.append('Tout sélectionner');
     const etat=el('span',null,barre);etat.setAttribute('role','status');
     let enCours=false;
     const choisis=()=>cases.filter(c=>c.x.checked);
-    const b=button('Supprimer les quiz sélectionnés',barre,async()=>{
+    const b=button(libelle,barre,async()=>{
       enCours=true;maj();
       try{await supprimer(choisis().map(c=>c.item),etat);}catch(e){etat.textContent=e.message;}
       finally{enCours=false;maj();}
     },'trash','danger');
-    function maj(){const n=choisis().length;b.lastChild.textContent='Supprimer les quiz sélectionnés'+(n?' ('+n+')':'');b.disabled=enCours||!actif||!n;tout.checked=n>0&&n===cases.length;tout.indeterminate=n>0&&n<cases.length;for(const c of [tout,...cases.map(c=>c.x)])c.disabled=enCours;}
+    function maj(){const n=choisis().length;b.lastChild.textContent=libelle+(n?' ('+n+')':'');b.disabled=enCours||!actif||!n;tout.checked=n>0&&n===cases.length;tout.indeterminate=n>0&&n<cases.length;for(const c of [tout,...cases.map(c=>c.x)])c.disabled=enCours;}
     tout.addEventListener('change',()=>{for(const c of cases)c.x.checked=tout.checked;maj();});
     maj();
     return {barre,cocher(l,titre,item){const x=el('input');x.type='checkbox';x.setAttribute('aria-label','Sélectionner '+titre);l.prepend(x);x.addEventListener('change',maj);cases.push({x,item});maj();}};
@@ -269,19 +269,19 @@
       };
       const lot=(action,raison)=>async(items,etat)=>{
         const n=items.length+' quiz';
-        if(!confirm(action==='retirer'?'Supprimer '+n+' de la bibliothèque ? Les familles qui les ont ajoutés gardent leur copie.'+suite:'Supprimer définitivement '+n+' de la liste des retirés ?'+suite))return;
-        etat.textContent='Suppression…';
+        if(!confirm(action==='retirer'?'Retirer '+n+' de la bibliothèque ? Vous pourrez les réintégrer. Les familles qui les ont ajoutés gardent leur copie.'+suite:'Supprimer définitivement '+n+' de la liste des retirés ?'+suite))return;
+        etat.textContent='En cours…';
         const corps={action,ids:items.map(q=>q.id),raison:raison?.value||''},vu=await api('/api/bibliotheque',corps);
         const x=await api('/api/bibliotheque',{...corps,base:vu.base,empreinte:vu.empreinte,envoyer:true,confirmer:true,sansDonnees:true});
-        if(x.directe){if(g===generation)bibliotheque(g,action==='retirer'?n+' supprimé'+(items.length>1?'s':'')+' de la bibliothèque, visible chez les familles d’ici quelques minutes. Réintégration possible depuis « Retirés ».':n+' supprimé'+(items.length>1?'s':'')+' de la liste des retirés.');return;}
-        etat.textContent='Suppression préparée, effective après fusion : ';lien(etat,'PR #'+x.pr,'https://github.com/leian/UNIVERSALQUIZ/pull/'+x.pr);
+        if(x.directe){if(g===generation)bibliotheque(g,action==='retirer'?n+' retiré'+(items.length>1?'s':'')+' de la bibliothèque, visible chez les familles d’ici quelques minutes. Réintégration possible depuis « Retirés ».':n+' supprimé'+(items.length>1?'s':'')+' de la liste des retirés.');return;}
+        etat.textContent=(action==='retirer'?'Retrait préparé, effectif':'Suppression préparée, effective')+' après fusion : ';lien(etat,'PR #'+x.pr,'https://github.com/leian/UNIVERSALQUIZ/pull/'+x.pr);
       };
       for(const [items,retire] of [[data.quiz,false],[data.retires,true]]){
         const box=bloc('section','box',panel);el('h2',(retire?'Retirés de la bibliothèque (':'Bibliothèque publiée (')+items.length+')',box);
         if(!retire){const zone=el('div');button('Ajouter un quiz à la main',box,()=>{zone.replaceChildren();formulaireQuiz(zone,{},actif);},'plus');box.append(zone);}
         if(!items.length){el('p',retire?'Aucun quiz retiré.':'La bibliothèque est vide.',box).className='petit';continue;}
         let raison;
-        const barre=barreLot(box,(i,e)=>lot(retire?'oublier':'retirer',raison)(i,e),actif);
+        const barre=barreLot(box,(i,e)=>lot(retire?'oublier':'retirer',raison)(i,e),actif,retire?undefined:'Retirer les quiz sélectionnés');
         if(!retire){raison=el('input',null,barre.barre);raison.maxLength=200;raison.placeholder='Raison montrée aux familles (facultatif)';raison.setAttribute('aria-label',raison.placeholder);}
         for(const q of retire?[...items].reverse():items){
           const e=q.entree||q,{card,l,actions}=ligne(box,(e.icone?e.icone+' ':'')+(q.titre||q.id),retire?['refuse','Retiré']:null,[NOMS[e.matiere]||e.matiere,(e.classes||[]).join(', '),e.nb&&e.nb+' questions',retire?'retiré le '+(q.date||'?'):'ajouté le '+(q.ajoute||'?'),retire&&q.raison]);

@@ -30,7 +30,7 @@ try{
   });
   await page.goto(origine);
   const theme={Pilotage:'Administration',Statistiques:'Administration',Quotas:'Administration',Liens:'Administration','Réglages':'Administration',Propositions:'À traiter',Erreurs:'À traiter','Schémas manquants':'À traiter',Aide:'Messages',Invitations:'Messages'};
-  const nav=page.locator('#reception-nav'),tab=label=>({async click(){await nav.getByRole('button',{name:theme[label]||'Contenu',exact:true}).click();await nav.locator('.rang:not([hidden])').getByRole('button',{name:label,exact:true}).click();},getAttribute:a=>nav.getByRole('button',{name:label,exact:true}).getAttribute(a)}),supprimer=()=>page.getByRole('button',{name:/^Supprimer les quiz sélectionnés/});
+  const nav=page.locator('#reception-nav'),tab=label=>({async click(){await nav.getByRole('button',{name:theme[label]||'Contenu',exact:true}).click();await nav.locator('.rang:not([hidden])').getByRole('button',{name:label,exact:true}).click();},getAttribute:a=>nav.getByRole('button',{name:label,exact:true}).getAttribute(a)}),supprimer=()=>page.getByRole('button',{name:/^Supprimer les quiz sélectionnés/}),retirer=()=>page.getByRole('button',{name:/^Retirer les quiz sélectionnés/});
   const largeur=async()=>assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),viewport.width);
   const photo=async n=>{if(process.env.CAPTURES&&(actif||n==='bibliotheque'))await page.screenshot({path:`${process.env.CAPTURES}/${n}-${nom}${actif?'':'-lecture'}.png`,fullPage:true});};
   await tab('Propositions').click();await page.getByText('À relire (3)').waitFor();
@@ -52,13 +52,13 @@ try{
   postes.length=0;await tab('Bibliothèque').click();await page.getByText('Bibliothèque publiée (3)').waitFor();
   await page.getByLabel('Tout sélectionner').first().check();await page.getByLabel('Sélectionner Aires').uncheck();await photo('bibliotheque');await largeur();
   if(directe){
-   await supprimer().first().click();await page.getByText('2 quiz supprimés de la bibliothèque',{exact:false}).waitFor();assert.equal(postes.length,2);assert.equal(await page.getByText('PR #').count(),0);
+   await retirer().click();await page.getByText('2 quiz retirés de la bibliothèque',{exact:false}).waitFor();assert.equal(postes.length,2);assert.equal(await page.getByText('PR #').count(),0);
   }else if(actif){
-   await supprimer().first().click();await page.getByRole('link',{name:'PR #321'}).waitFor();
+   await retirer().click();await page.getByRole('link',{name:'PR #321'}).waitFor();
    assert.equal(postes.length,2);assert.deepEqual(postes[0],{action:'retirer',ids:['maths-a','maths-c'],raison:''});assert.equal(postes[1].envoyer,true);
-   await page.getByLabel('Sélectionner Retiré un').check();await supprimer().nth(1).click();await page.getByRole('link',{name:'PR #321'}).nth(1).waitFor();assert.equal(postes.at(-1).action,'oublier');
+   await page.getByLabel('Sélectionner Retiré un').check();await supprimer().click();await page.getByRole('link',{name:'PR #321'}).nth(1).waitFor();assert.equal(postes.at(-1).action,'oublier');
    await page.getByRole('button',{name:'Modifier',exact:true}).first().click();await page.getByLabel('Texte de quiz à relire et anonymiser').waitFor();
-  }else{assert.ok(await supprimer().first().isDisabled());await page.getByText('Lecture seule',{exact:false}).waitFor();assert.equal(postes.length,0);}
+  }else{assert.ok(await retirer().isDisabled());assert.ok(await supprimer().isDisabled());await page.getByText('Lecture seule',{exact:false}).waitFor();assert.equal(postes.length,0);}
   assert.deepEqual(erreurs,[]);await page.close();
  }
  console.log('Propositions et Bibliothèque : compactes, suppression en lot vérifiée sur ordinateur et téléphone.');
