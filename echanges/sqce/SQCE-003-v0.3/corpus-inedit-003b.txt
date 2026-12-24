@@ -1,0 +1,59 @@
+# SoccaQuiz (leian) — CC BY-NC 4.0
+# quiz commun ou . (isolé)|matière|consigne|référence|saisie|signe|motif|justification
+.|sciences|Quel est le nom de l’élément de symbole chimique Fe ?|fer|Fer|+|nom|Nom demandé, capitales libres
+.|sciences|Quel est le nom de l’élément de symbole chimique Fe ?|fer|FER|+|nom|Nom demandé, capitales libres
+.|sciences|Quel est le symbole chimique pour « fer » ?|Fe|fE|-|casse|Symbole demandé, casse normalisée
+.|sciences|Quel est le nom de l’élément de symbole chimique Au ?|or|Or|+|nom|Nom demandé, capitales libres
+.|sciences|Quel est le nom de l’élément de symbole chimique Au ?|or|OR|+|nom|Nom demandé, capitales libres
+.|sciences|Quel est le symbole chimique pour « or » ?|Au|aU|-|casse|Symbole demandé, casse normalisée
+.|sciences|Quel est le nom de l’élément de symbole chimique Ag ?|argent|Argent|+|nom|Nom demandé, capitales libres
+.|sciences|Quel est le nom de l’élément de symbole chimique Ag ?|argent|ARGENT|+|nom|Nom demandé, capitales libres
+.|sciences|Quel est le symbole chimique pour « argent » ?|Ag|aG|-|casse|Symbole demandé, casse normalisée
+.|sciences|Quel est le nom de l’élément de symbole chimique Cu ?|cuivre|Cuivre|+|nom|Nom demandé, capitales libres
+.|sciences|Quel est le nom de l’élément de symbole chimique Cu ?|cuivre|CUIVRE|+|nom|Nom demandé, capitales libres
+.|sciences|Quel est le symbole chimique pour « cuivre » ?|Cu|cU|-|casse|Symbole demandé, casse normalisée
+.|sciences|Quel est le nom de l’élément de symbole chimique Co ?|cobalt|Cobalt|+|nom|Nom demandé, capitales libres
+.|sciences|Quel est le nom de l’élément de symbole chimique Co ?|cobalt|COBALT|+|nom|Nom demandé, capitales libres
+.|sciences|Quel est le symbole chimique pour « cobalt » ?|Co|cO|-|casse|Symbole demandé, casse normalisée
+.|sciences|Quel est le nom de l’élément de symbole chimique Na ?|sodium|Sodium|+|nom|Nom demandé, capitales libres
+.|sciences|Quel est le nom de l’élément de symbole chimique Na ?|sodium|SODIUM|+|nom|Nom demandé, capitales libres
+.|sciences|Quel est le symbole chimique pour « sodium » ?|Na|nA|-|casse|Symbole demandé, casse normalisée
+.|sciences|Quel nom correspond au symbole d'unité W ?|watt|Watt|+|nom|Nom demandé, capitales libres
+.|sciences|Quel nom correspond au symbole d'unité W ?|watt|WATT|+|nom|Nom demandé, capitales libres
+.|sciences|Quel est le symbole de l’unité pour « watt » ?|W|w|-|casse|Symbole demandé, casse normalisée
+.|sciences|Quel nom correspond au symbole d'unité m ?|mètre|Mètre|+|nom|Nom demandé, capitales libres
+.|sciences|Quel nom correspond au symbole d'unité m ?|mètre|MÈTRE|+|nom|Nom demandé, capitales libres
+.|sciences|Quel est le symbole de l’unité pour « mètre » ?|m|M|-|casse|Symbole demandé, casse normalisée
+.|sciences|Quel nom correspond au symbole d'unité Pa ?|pascal|Pascal|+|nom|Nom demandé, capitales libres
+.|sciences|Quel nom correspond au symbole d'unité Pa ?|pascal|PASCAL|+|nom|Nom demandé, capitales libres
+.|sciences|Quel est le symbole de l’unité pour « pascal » ?|Pa|pA|-|casse|Symbole demandé, casse normalisée
+.|sciences|Quel nom correspond au symbole d'unité Hz ?|hertz|Hertz|+|nom|Nom demandé, capitales libres
+.|sciences|Quel nom correspond au symbole d'unité Hz ?|hertz|HERTZ|+|nom|Nom demandé, capitales libres
+.|sciences|Quel est le symbole de l’unité pour « hertz » ?|Hz|hZ|-|casse|Symbole demandé, casse normalisée
+.|francais|Écris au pluriel « un chat ».|des chats|chats|+|article|Flexion seule demandée
+.|francais|Écris au pluriel avec le bon article « un chat ».|des chats|chats|-|article|Déterminant demandé
+.|francais|Mets au pluriel « le cheval ».|les chevaux|chevaux|+|article|Flexion seule demandée
+.|francais|Mets au pluriel avec le bon article « le cheval ».|les chevaux|chevaux|-|article|Déterminant demandé
+.|francais|Écris au féminin « un étudiant ».|une étudiante|étudiante|+|article|Flexion seule demandée
+.|francais|Écris au féminin avec le bon article « un étudiant ».|une étudiante|étudiante|-|article|Déterminant demandé
+.|francais|Écris au féminin « un voisin ».|une voisine|voisine|+|article|Flexion seule demandée
+.|francais|Écris au féminin avec le bon article « un voisin ».|une voisine|voisine|-|article|Déterminant demandé
+.|francais|Mets au pluriel « la souris ».|les souris|souris|+|article|Flexion seule demandée
+.|francais|Mets au pluriel avec le bon article « la souris ».|les souris|souris|-|article|Déterminant demandé
+.|francais|Donne au féminin « le cousin ».|la cousine|cousine|+|article|Flexion seule demandée
+.|francais|Donne au féminin avec le bon article « le cousin ».|la cousine|cousine|-|article|Déterminant demandé
+.|autre|Quelle lettre repère la rubrique « croissance » ?|I|V|-|lettre|Repère différent, aucun rang romain
+.|autre|Quelle lettre repère la rubrique « croissance » ?|C|D|-|lettre|Repère différent, aucun rang romain
+.|autre|Quelle lettre repère la rubrique « froid » ?|I|V|-|lettre|Repère différent, aucun rang romain
+.|autre|Quelle lettre repère la rubrique « froid » ?|C|D|-|lettre|Repère différent, aucun rang romain
+.|autre|Quelle lettre repère la rubrique « droit » ?|I|V|-|lettre|Repère différent, aucun rang romain
+.|autre|Quelle lettre repère la rubrique « droit » ?|C|D|-|lettre|Repère différent, aucun rang romain
+.|autre|Quelle lettre repère la rubrique « papeterie » ?|I|V|-|lettre|Repère différent, aucun rang romain
+.|autre|Quelle lettre repère la rubrique « papeterie » ?|C|D|-|lettre|Repère différent, aucun rang romain
+.|allemand|Traduis « maison » en allemand.|Haus|haus|?|casse|Majuscule nominale à arbitrer selon Yan
+.|allemand|Traduis « arbre » en allemand.|Baum|baum|?|casse|Majuscule nominale à arbitrer selon Yan
+.|allemand|Traduis « table » en allemand.|Tisch|tisch|?|casse|Majuscule nominale à arbitrer selon Yan
+.|allemand|Traduis « chien » en allemand.|Hund|hund|?|casse|Majuscule nominale à arbitrer selon Yan
+.|allemand|Traduis « chat » en allemand.|Katze|katze|?|casse|Majuscule nominale à arbitrer selon Yan
+.|autre|Donne le sigle de l’Union européenne.|UE|ue|-|sigle|Majuscules du sigle attendues
+.|autre|Donne le sigle de l’Organisation des Nations unies.|ONU|onu|-|sigle|Majuscules du sigle attendues
