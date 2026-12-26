@@ -1,0 +1,68 @@
+# Console Cloudflare de production : lancement manuel depuis main seulement, puis approbation de Yan (environnement
+# GitHub « console-production »). Refusé tant que l'empreinte des identifiants n'est pas inscrite dans config-production.mjs.
+# Plan complet et retour arrière : console/cloudflare/BASCULE.md. Ne touche ni au relais des familles ni à la recette.
+name: Console de production (manuel)
+
+on:
+  workflow_dispatch:
+    inputs:
+      phase:
+        description: 'fermee : tout inactif ; controle : console seule ; ouverte : réception ; mails : envois (5 par 24 h)'
+        type: choice
+        options: [fermee, controle, ouverte, mails]
+        default: fermee
+
+permissions:
+  contents: read
+
+concurrency:
+  group: console-production
+  cancel-in-progress: false
+
+jobs:
+  deployer:
+    name: Déployer la console de production
+    if: github.repository == 'leian/UNIVERSALQUIZ' && github.ref == 'refs/heads/main'
+    environment: console-production
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PHASE_PRODUCTION: ${{ inputs.phase }}
+      WRANGLER_SEND_METRICS: 'false'
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - name: Construire, tester et vérifier la configuration (sans secret)
+        env:
+          CONSOLE_PRODUCTION_CONFIG: ${{ vars.CONSOLE_PRODUCTION_CONFIG }}
+        run: |
+          npm install --prefix "$RUNNER_TEMP/sq-wrangler" --no-audit --no-fund --save-exact wrangler@4.176.0
+          node console/cloudflare/construire.mjs
+          node --test console/cloudflare/worker.test.mjs console/cloudflare/transport.test.mjs console/cloudflare/reception.test.mjs console/cloudflare/production.test.mjs
+          node console/cloudflare/config-production.mjs
+          for k in console reception; do
+            "$RUNNER_TEMP/sq-wrangler/node_modules/.bin/wrangler" deploy --dry-run --config "console/cloudflare/wrangler.$k.production.generated.json"
+          done
+      - name: Créer les tables manquantes (première mise en place, sans effacement)
+        if: inputs.phase == 'fermee'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_CONSOLE_PRODUCTION_API_TOKEN }}
+        run: |
+          test -n "$CLOUDFLARE_API_TOKEN"
+          W="$RUNNER_TEMP/sq-wrangler/node_modules/.bin/wrangler"
+          "$W" d1 execute CONSOLE_DB --remote --yes --config console/cloudflare/wrangler.console.production.generated.json --file console/cloudflare/schema.sql
+          "$W" d1 execute RECEPTION_DB --remote --yes --config console/cloudflare/wrangler.console.production.generated.json --file console/cloudflare/reception-schema.sql
+      - name: Déployer les deux Workers de production
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_CONSOLE_PRODUCTION_API_TOKEN }}
+        run: |
+          test -n "$CLOUDFLARE_API_TOKEN"
+          for k in console reception; do
+            "$RUNNER_TEMP/sq-wrangler/node_modules/.bin/wrangler" deploy --config "console/cloudflare/wrangler.$k.production.generated.json"
+          done
+      - name: Vérifier Access et l'état de la réception
+        run: node console/cloudflare/verifier-production.mjs

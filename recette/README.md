@@ -26,3 +26,7 @@ Le déploiement est manuel et ne doit être lancé qu'après la configuration et
 Actions > Recette SoccaQuiz > Run workflow > recette/application. Attendre les deux jobs de tests et approuver l'environnement de recette uniquement. Le script de préparation refuse le client OAuth de production, impose un compte autorisé et réécrit les URLs de sortie. Le Worker refuse tout autre compte avant création de données et désactive la remontée des compteurs production. Le dossier Drive est nommé SoccaQuiz - Recette. La santé du Worker doit répondre `{"ok":true,"recette":true}` avant publication Pages.
 
 Après publication, vérifier le bandeau recette, la création et le partage d'un quiz, le parcours enfant, les résultats, la reprise après perte de réseau, le refus d'un compte non autorisé et vérifier dans Drive/D1 que seules les ressources test sont utilisées. Ne pas utiliser les comptes ou données réelles. En cas d'échec, arrêter la recette, ne pas déployer sur main.
+
+## Contrôle documentaire de production
+
+Le workflow de la console de production est conservé comme copie non exécutable `recette/fixtures/console-production.yml.txt` pour conserver les assertions du test `production.test.mjs`. Le test vérifie également qu'en recette seul `recette.yml` est actif. Aucun déploiement de production ne doit être réintroduit sur cette branche.
