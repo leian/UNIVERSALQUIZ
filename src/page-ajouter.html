@@ -1154,6 +1154,17 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     return '<details open class="petit a-verifier"><summary>⚠️ ' + s.length + (s.length > 1 ? ' questions modifiées à vérifier' : ' question modifiée à vérifier') + '</summary><ul>' +
       s.slice(0, 15).map(x => '<li>« ' + h(q(x.ligne)) + ' » : ' + h(x.motifs.join(' ; ')) + '</li>').join('') + '</ul></details>';
   }
+  // Le même envoi incertain conserve ses arguments et son identifiant ; aucune nouvelle génération IA pour le réessai.
+  function preparerPublication(args, attente, hasard = crypto) {
+    if (attente) return attente;
+    const octets = hasard.getRandomValues(new Uint8Array(16));
+    const operation = Array.from(octets, n => n.toString(16).padStart(2, '0')).join('');
+    return { args: args.concat(operation) };
+  }
+  function erreurPublicationDefinitive(r) {
+    // Le pont renvoie parfois une panne serveur comme une réponse avec __status, même après une écriture.
+    return !!(r && r.erreur && !r.__status);
+  }
   function creerDirect(texte, res, bouton, cible, diagnostic, local = false) {
     const arret = () => { if (res.__p) res.__p.fin(); };
     if (!String(texte || '').trim()) { arret(); res.innerHTML = '<div class="ko">Rien à coller : cliquez d\'abord sur « Copier » sous la réponse de l\'IA.</div>'; return Promise.resolve(); }
@@ -1166,14 +1177,36 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     if (!(window.google && google.script && google.script.run)) { arret(); res.innerHTML = '<div class="ko">Connexion à Google indisponible : rechargez la page.</div>'; return Promise.resolve(); }
     const p = res.__p || suivre(res, 3, bouton);
     p.etape(3, '');
-    const args = [texte, local ? [] : aussiCoches(), '', '', cible];
+    let tentative;
+    try {
+      tentative = preparerPublication([texte, local ? [] : aussiCoches(), '', '', cible], res.__publication);
+    } catch (_) {
+      p.fin(); res.innerHTML = '<div class="ko">Publication impossible dans ce navigateur. Réessayez dans un navigateur récent.</div>'; return Promise.resolve(null);
+    }
+    res.__publication = tentative;
+    const args = tentative.args;
+    texte = args[0]; cible = args[4];
+    const incertain = () => {
+      res.innerHTML = '<div class="ko">Enregistrement non confirmé. Le quiz préparé est conservé sur cette page : réessayez sa publication sans relancer l’IA.</div>' +
+        '<button type="button" class="btn principal reessai-publication">Réessayer la publication</button>';
+      res.querySelector('.reessai-publication').onclick = async () => {
+        if (creation || publie) return;
+        verrouiller(true);
+        try { await creerDirect(args[0], res, bouton, args[4], diagnostic, local); }
+        finally { verrouiller(false); }
+      };
+    };
     return new Promise(fini => google.script.run
       .withSuccessHandler(r => {
         p.fin(); if (bouton) bouton.disabled = false;
         if (!r || !r.ok || !r.page || r.erreur) {
-          res.innerHTML = '<div class="ko">😕 ' + h(r && r.erreur || 'Enregistrement non confirmé. Vérifiez vos quiz avant de réessayer.') + '</div>';
-          fini(r && r.erreur ? r : null); return;
+          if (erreurPublicationDefinitive(r)) {
+            res.__publication = null;
+            res.innerHTML = '<div class="ko">😕 ' + h(r.erreur) + '</div>';
+          } else incertain();
+          fini(erreurPublicationDefinitive(r) ? r : null); return;
         }
+        res.__publication = null;
         const titre = adulte ? 'Votre quiz est prêt !' : prenom ? 'Le quiz de ' + prenom + ' est prêt !' : 'Le quiz est prêt !';
         res.innerHTML = '<div class="ok"><span class="mascotte m-bravo cr-bravo"></span><h2>' + h(titre) + '</h2>' +
           '<div class="resume"><strong>' + h(r.icone || '') + ' ' + h(r.titre) + '</strong><br>' +
@@ -1214,7 +1247,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
         if (!res.querySelector('.principal')) montrerJouer(res);
         fini(r);
       })
-      .withFailureHandler(e => { p.fin(); if (bouton) bouton.disabled = false; res.innerHTML = '<div class="ko">😕 ' + h(echecGoogle(e)) + '</div>'; fini(null); })
+      .withFailureHandler(() => { p.fin(); if (bouton) bouton.disabled = false; incertain(); fini(null); })
       .apiAjouterQuiz(...args));
   }
   /* SQLQ pour tous (13 déc. 2026) : conseils de relecture sous le quiz créé, pour chaque parent. Observation seulement : le quiz est
@@ -1488,6 +1521,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     if (actif) { partiIA = false; barre(false); }
   }
   async function importer(texte, res, bouton) {
+    if (res.__publication) return creerDirect(res.__publication.args[0], res, bouton, res.__publication.args[4], null);
     let t = String(texte || '');
     if (t.trim()) suivre(res, 2, bouton);
     if (cle && t.trim() && nbQuestions(t) >= 3 && (suspects(t).length || notionsSansQuestion(t).length)) {
@@ -2021,6 +2055,10 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     const p = suivre(res, 0, b);
     p.etape(0, 'Envoi de la leçon à Gemini…');
     try {
+      if (res.__publication) {
+        await creerDirect(res.__publication.args[0], res, null, res.__publication.args[4], null);
+        return;
+      }
       p.etape(1, 'En attente de la réponse de Gemini…');
       const echeance = Date.now() + BUDGET_GEMINI;
       let texte = await appelGemini(lot, MODELES, CONSIGNES_ILLUSTREES, demandeIA(), echeance);
@@ -2031,10 +2069,11 @@ V|La lave est de la roche fondue.|V|…</pre></div>
       if (r && r.erreur) res.innerHTML += '<p class="petit">Réponse de Gemini : « ' + h(texte.slice(0, 300)) + (texte.length > 300 ? '…' : '') + ' »</p>';
     } catch (e) {
       p.fin(); res.innerHTML = '<div class="ko">😕 ' + h(e.message) + '</div>';
+    } finally {
+      if (!publie) configuration = false;
+      p.fin(); verrouiller(false); choixPhotos(true);
+      b.disabled = !photos.length;
     }
-    if (!publie) configuration = false;
-    p.fin(); verrouiller(false); choixPhotos(true);
-    b.disabled = !photos.length;
   });
 
   if (reprise) {

@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const src=readFileSync(new URL('../src/Code.gs',import.meta.url),'utf8');
@@ -61,4 +62,93 @@ test('écriture principale échouée : aucune copie secondaire ni faux succès',
 });
 test('refus enfant et import invalide : aucune écriture ni copie',()=>{
   for(const params of [{interdit:true},{importInvalide:true}]){const s=publicationFictive({...params,selection:['parent-b']});const r=s.executer();assert.ok(r.erreur);assert.deepEqual(s.fichiers,[]);assert.deepEqual(s.consultations,[]);}
+});
+
+ // Publication principale : simulation du stockage durable (la ligne est visible même après une confirmation perdue).
+function tentativeFictive() {
+  const bases = {a:[], b:[]}, ecritures=[], copies=[], STOCKS_={};
+  let profil='a', panne='', verrouille=false, compteur=0;
+  const services = {
+    interdit_:()=>false, construireQuiz_:t=>({html:t,titre:'Lecture',nb:5,jouables:5,illustrees:0,avert:[],sqlq:null}),
+    installer_:()=>({dossier:{getId:()=>profil,createFile:(nom,html)=>{bases[profil].push(['legacy'+(++compteur),nom,'','',html]);}}}),
+    empreinte_:t=>createHash('sha256').update(t).digest('hex'),
+    nomLibre_:()=> 'quiz-'+(++compteur), MimeType:{HTML:'text/html'}, viderCatalogue_:()=>{},
+    sqlqPourParent_:()=>null, compteTest_:()=>false, copierAussi_:(a)=>{copies.push(a);return ['Léo'];},
+    LockService:{getScriptLock:()=>({waitLock:()=>{assert.equal(verrouille,false);verrouille=true;},releaseLock:()=>{verrouille=false;}})},
+    tableurQuiz_:id=>id, STOCKS_, stock_:sid=>STOCKS_[sid]||(STOCKS_[sid]=bases[sid].map(x=>x.slice())),
+    contenuLigne_:l=>l.slice(4).join(''),
+    creerFichierVirtuel_:(sid,nom,html,id)=>{
+      assert.equal(verrouille,true);if(panne==='avant'){panne='';throw Error('Panne avant écriture');}
+      bases[sid].push([id,nom,'','',html]);ecritures.push(id);
+      if(panne==='apres'){panne='';throw Error('Confirmation perdue');}
+    }
+  };
+  const creation = new Function(...Object.keys(services),sourceCreation+'\nreturn apiAjouterQuiz;')(...Object.values(services));
+  const publier=(id,texte='T|Lecture|Réponse suffisamment longue',dest=['parent-b'])=>creation(texte,dest,'','',20,id);
+  return {publier,bases,ecritures,copies,panne:v=>panne=v,profil:v=>profil=v,estVerrouille:()=>verrouille};
+}
+const OPE1='a'.repeat(32), OPE2='b'.repeat(32);
+test('une confirmation perdue après l’écriture principale ne produit pas de doublon',()=>{
+  const s=tentativeFictive();s.panne('apres');assert.throws(()=>s.publier(OPE1));assert.equal(s.estVerrouille(),false);
+  const r=s.publier(OPE1);assert.equal(r.ok,true);assert.equal(r.reutilise,true);assert.equal(s.bases.a.length,1);assert.equal(s.copies.length,0);
+  assert.match(r.avertissements.join(' '),/aucun doublon/i);assert.match(r.avertissements.join(' '),/copies.*vérifier/i);
+});
+test('rejouer une confirmation réussie retourne le même nom et ne répète pas les copies',()=>{
+  const s=tentativeFictive();const a=s.publier(OPE1),b=s.publier(OPE1);
+  assert.equal(a.page,b.page);assert.equal(s.ecritures.length,1);assert.equal(s.copies.length,1);
+});
+test('panne avant écriture : la même opération peut être effectivement créée au réessai',()=>{
+  const s=tentativeFictive();s.panne('avant');assert.throws(()=>s.publier(OPE1));assert.equal(s.bases.a.length,0);
+  assert.equal(s.publier(OPE1).ok,true);assert.equal(s.bases.a.length,1);assert.equal(s.copies.length,1);
+});
+test('une opération ne peut pas être réutilisée avec un autre texte ou des destinations différentes',()=>{
+  const s=tentativeFictive();s.publier(OPE1);assert.ok(s.publier(OPE1,'T|Autre|Réponse suffisamment longue').erreur);
+  assert.ok(s.publier(OPE1,undefined,['parent-c']).erreur);assert.equal(s.bases.a.length,1);
+});
+test('même contenu volontairement republié avec un nouvel identifiant : deux quiz distincts',()=>{
+  const s=tentativeFictive();const a=s.publier(OPE1),b=s.publier(OPE2);assert.notEqual(a.page,b.page);assert.equal(s.bases.a.length,2);
+});
+test('même identifiant dans deux profils : aucune fuite ou déduplication inter-profils',()=>{
+  const s=tentativeFictive();s.publier(OPE1);s.profil('b');assert.equal(s.publier(OPE1).reutilise,false);
+  assert.equal(s.bases.a.length,1);assert.equal(s.bases.b.length,1);
+});
+test('opérations invalides refusées ; les anciens appels sans identifiant restent compatibles',()=>{
+  const s=tentativeFictive();for(const id of ['','x','A'.repeat(32),[OPE1]])assert.ok(s.publier(id).erreur);
+  assert.equal(s.bases.a.length,0);assert.equal(s.publier(undefined).ok,true);assert.equal(s.bases.a.length,1);
+});
+test('un quiz modifié après la publication initiale n’est ni écrasé ni dupliqué',()=>{
+  const s=tentativeFictive();s.publier(OPE1);s.bases.a[0][4]='quiz modifié';const r=s.publier(OPE1);
+  assert.ok(r.erreur);assert.equal(s.bases.a.length,1);assert.equal(s.bases.a[0][4],'quiz modifié');
+});
+test('navigateur : tentative incertaine garde ses arguments et son identifiant ; nouvelle action en crée un autre',()=>{
+  const page=readFileSync(new URL('../src/page-ajouter.html',import.meta.url),'utf8');
+  const debut=page.indexOf('function preparerPublication('),fin=page.indexOf('function creerDirect(',debut);
+  assert.ok(debut>=0&&fin>debut);
+  const preparer=new Function(page.slice(debut,fin)+'\nreturn preparerPublication;')();
+  let tirages=0;const hasard={getRandomValues:a=>a.fill(++tirages)};
+  const a=preparer(['quiz',['parent-b'],'','',20],null,hasard);
+  assert.equal(a.args[5],'01'.repeat(16));assert.equal(preparer(['autre'],a,hasard),a);
+  assert.equal(tirages,1);const b=preparer(['quiz',[],'','',20],null,hasard);assert.equal(b.args[5],'02'.repeat(16));
+});
+
+test('pont du navigateur : une panne HTTP peut suivre une écriture, seul le refus métier est définitif',()=>{
+  const page=readFileSync(new URL('../src/page-ajouter.html',import.meta.url),'utf8');
+  const debut=page.indexOf('function erreurPublicationDefinitive('),fin=page.indexOf('function creerDirect(',debut);
+  const fn=new Function(page.slice(debut,fin)+'\nreturn erreurPublicationDefinitive;')();
+  assert.equal(fn({erreur:'Import invalide'}),true);
+  for(const r of [null,{erreur:'timeout',__status:500},{erreur:'occupé',__status:503},{erreur:'connexion',__status:401},{ok:true}])assert.equal(fn(r),false);
+});
+test('stockage virtuel réel : identifiant attaché au contenu dans la même ligne, puis relu après perte de confirmation',()=>{
+  const debut=src.indexOf('const STOCKS_ ='),fin=src.indexOf('const TABLEUR_QUIZ_',debut);
+  const stockage=src.slice(debut,fin);
+  const lignes=[['id','nom','créé','modifié','contenu']];
+  const id='pub_'+OPE1+'_'+'f'.repeat(64);
+  let perdre=true;
+  const Sheets={Spreadsheets:{Values:{
+    get:()=>({values:lignes.map(l=>l.slice())}),
+    append:({values})=>{lignes.push(...values.map(l=>l.slice()));if(perdre){perdre=false;throw Error('Confirmation perdue');}}
+  }}};
+  const creer=()=>new Function('Sheets','Utilities','ONGLET_FICHIERS_','MORCEAU_',stockage+'\nreturn {creerFichierVirtuel_,stock_};')(Sheets,{getUuid:()=>{throw Error('identifiant aléatoire inattendu');}},'Fichiers',30);
+  assert.throws(()=>creer().creerFichierVirtuel_('sid','quiz.html','contenu test',id));
+  const l=creer().stock_('sid')[1];assert.equal(l[0],id);assert.equal(l[1],'quiz.html');assert.equal(l.slice(4).join(''),'contenu test');assert.equal(lignes.length,2);
 });
