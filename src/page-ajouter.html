@@ -438,7 +438,8 @@ V|La lave est de la roche fondue.|V|…</pre></div>
   $('confirmer').onclick = () => {
     if (choix.ici) return afficher('lecon');
     if (!sq || !sq.choisirDestinataire || !choix.id) {
-      window.top.location.href = choix.parent.split('#')[0] + (sq ? '#ajouter/lecons' : (choix.parent.includes('?') ? '&' : '?') + 'page=ajouter&lecons=1');
+      const adresse = choix.parent.split('#')[0] + (sq ? '#ajouter/lecons' : (choix.parent.includes('?') ? '&' : '?') + 'page=ajouter&lecons=1');
+      if (sq && sq.ouvrir) sq.ouvrir(adresse); else window.top.location.href = adresse;
       return;
     }
     $('confirmer').disabled = true;

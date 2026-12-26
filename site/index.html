@@ -501,6 +501,9 @@
   /* ---------- ce que les pages demandent à l'appli (pont.html, mode direct) ---------- */
   window.SQ = {
     fenetre: function (d) { if (d && d.showModal) fenetreOuverte(d); },
+    // la coquille change elle-même d'adresse : depuis une page du cadre, le navigateur le refuse quand le site
+    // est lui-même affiché dans un cadre isolé (émulateur de téléphone)
+    ouvrir: function (adresse) { if (/^https?:/i.test(adresse)) location.href = adresse; },
     pret: function (win) {
       Array.prototype.forEach.call(document.querySelectorAll('iframe.page'), function (x) { if (x.contentWindow === win) prete(x); });
     },
