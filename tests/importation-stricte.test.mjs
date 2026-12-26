@@ -1,5 +1,5 @@
 import test from 'node:test';
-import {createHash} from 'node:crypto';
+import {createHash, webcrypto} from 'node:crypto';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const src=readFileSync(new URL('../src/Code.gs',import.meta.url),'utf8');
@@ -122,7 +122,7 @@ test('un quiz modifié après la publication initiale n’est ni écrasé ni dup
 });
 test('navigateur : tentative incertaine garde ses arguments et son identifiant ; nouvelle action en crée un autre',()=>{
   const page=readFileSync(new URL('../src/page-ajouter.html',import.meta.url),'utf8');
-  const debut=page.indexOf('function preparerPublication('),fin=page.indexOf('function creerDirect(',debut);
+  const debut=page.indexOf('function preparerPublication('),fin=page.indexOf('async function creerDirect(',debut);
   assert.ok(debut>=0&&fin>debut);
   const preparer=new Function(page.slice(debut,fin)+'\nreturn preparerPublication;')();
   let tirages=0;const hasard={getRandomValues:a=>a.fill(++tirages)};
@@ -133,7 +133,7 @@ test('navigateur : tentative incertaine garde ses arguments et son identifiant ;
 
 test('pont du navigateur : une panne HTTP peut suivre une écriture, seul le refus métier est définitif',()=>{
   const page=readFileSync(new URL('../src/page-ajouter.html',import.meta.url),'utf8');
-  const debut=page.indexOf('function erreurPublicationDefinitive('),fin=page.indexOf('function creerDirect(',debut);
+  const debut=page.indexOf('function erreurPublicationDefinitive('),fin=page.indexOf('async function creerDirect(',debut);
   const fn=new Function(page.slice(debut,fin)+'\nreturn erreurPublicationDefinitive;')();
   assert.equal(fn({erreur:'Import invalide'}),true);
   for(const r of [null,{erreur:'timeout',__status:500},{erreur:'occupé',__status:503},{erreur:'connexion',__status:401},{ok:true}])assert.equal(fn(r),false);
@@ -151,4 +151,37 @@ test('stockage virtuel réel : identifiant attaché au contenu dans la même lig
   const creer=()=>new Function('Sheets','Utilities','ONGLET_FICHIERS_','MORCEAU_',stockage+'\nreturn {creerFichierVirtuel_,stock_};')(Sheets,{getUuid:()=>{throw Error('identifiant aléatoire inattendu');}},'Fichiers',30);
   assert.throws(()=>creer().creerFichierVirtuel_('sid','quiz.html','contenu test',id));
   const l=creer().stock_('sid')[1];assert.equal(l[0],id);assert.equal(l[1],'quiz.html');assert.equal(l.slice(4).join(''),'contenu test');assert.equal(lignes.length,2);
+});
+
+test('journal de reprise : marqueurs datés seulement, isolation par profil et expiration',async()=>{
+  const page=readFileSync(new URL('../src/page-ajouter.html',import.meta.url),'utf8');
+  const debut=page.indexOf('async function ouvrirJournalPublication('),fin=page.indexOf('const journalPublication',debut);
+  const ouvrir=new Function(page.slice(debut,fin)+'\nreturn ouvrirJournalPublication;')();
+  const map=new Map(), memoire={get length(){return map.size;},key:i=>[...map.keys()][i],getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v),removeItem:k=>map.delete(k)};
+  let maintenant=Date.UTC(2026,11,26);
+  const a=await ouvrir('https://exemple.fr/famille|a',memoire,webcrypto,()=>maintenant);
+  const b=await ouvrir('https://exemple.fr/famille|b',memoire,webcrypto,()=>maintenant);
+  a.noter(OPE1); b.noter(OPE2); a.noter('texte interdit');
+  assert.deepEqual(a.lister(),[OPE1]);assert.deepEqual(b.lister(),[OPE2]);assert.equal(map.size,2);
+  for(const [k,v] of map){assert.match(k,/^sq\.pub\.v1\.[a-f0-9]{64}\.[a-f0-9]{32}$/);assert.equal(v,String(maintenant));}
+  a.oublier(OPE2);assert.deepEqual(b.lister(),[OPE2]);
+  maintenant+=7*86400000+1;assert.deepEqual(a.lister(),[]);assert.deepEqual(b.lister(),[]);assert.equal(map.size,0);
+  for(let i=0;i<12;i++){maintenant++;a.noter(i.toString(16).padStart(32,'0'));}
+  assert.equal(a.lister().length,10); assert.equal(a.lister()[0],'b'.padStart(32,'0'));
+  a.oublier('b'.padStart(32,'0'));assert.equal(a.lister()[0],'a'.padStart(32,'0'));
+});
+test('état de publication : refus enfant, limites, lecture fraîche et isolation du profil',()=>{
+  const debut=src.indexOf('function apiEtatPublications('),fin=src.indexOf('/* mode test',debut);
+  const bases={a:[['pub_'+OPE1+'_'+'f'.repeat(64),'quiz.html'],['pub_'+OPE2+'_'+'f'.repeat(64),'autre.json']],b:[]};
+  const STOCKS_={a:[]};let profil='a',interdit=false,dossier=true,lectures=0;
+  const services={interdit_:()=>interdit,refusEnfant_:()=>({erreur:'Refus'}),props_:()=>({getProperty:()=>profil}),ouvrirDossier_:()=>dossier,
+    tableurQuiz_:(id,creer)=>{assert.equal(creer,false);return id;},STOCKS_,stock_:id=>{lectures++;return STOCKS_[id]||(STOCKS_[id]=bases[id].slice());}};
+  const etat=new Function(...Object.keys(services),src.slice(debut,fin)+'\nreturn apiEtatPublications;')(...Object.values(services));
+  interdit=true;assert.ok(etat([OPE1]).erreur);interdit=false;
+  for(const invalide of [null,[],['x'],Array(11).fill(OPE1),[{}]])assert.ok(etat(invalide).erreur);
+  assert.equal(lectures,0);
+  assert.deepEqual(etat([OPE1,OPE1,OPE2]),{ok:true,trouvees:[OPE1]});
+  profil='b';assert.deepEqual(etat([OPE1]),{ok:true,trouvees:[]});
+  profil='a';bases.a=[];assert.deepEqual(etat([OPE1]),{ok:true,trouvees:[]});
+  dossier=false;assert.ok(etat([OPE1]).erreur);
 });

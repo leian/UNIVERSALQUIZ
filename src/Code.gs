@@ -2220,6 +2220,27 @@ function publierUneFois_(dossier, titre, html, id) {
     return { nom, deja: false };
   } finally { verrou.releaseLock(); }
 }
+
+// Lecture seule du stockage du profil courant. Une absence n'est pas la preuve d'un échec réseau.
+function apiEtatPublications(operations) {
+  if (interdit_()) return refusEnfant_();
+  if (!Array.isArray(operations) || !operations.length || operations.length > 10 ||
+      operations.some(id => typeof id !== 'string' || !/^[a-f0-9]{32}$/.test(id)))
+    return { erreur: 'Tentatives de publication invalides.' };
+  const souhaitees = new Set(operations);
+  // Ne pas installer ni créer de dossier pour une simple vérification.
+  const dossier = props_().getProperty('DOSSIER');
+  if (!dossier || !ouvrirDossier_(dossier)) return { erreur: 'Vérification indisponible.' };
+  const sid = tableurQuiz_(dossier, false);
+  if (!sid) return { ok: true, trouvees: [] };
+  delete STOCKS_[sid];
+  const trouvees = new Set();
+  for (const ligne of stock_(sid)) {
+    const m = typeof ligne[0] === 'string' && ligne[0].match(/^pub_([a-f0-9]{32})_[a-f0-9]{64}$/);
+    if (m && souhaitees.has(m[1]) && /\.html$/i.test(ligne[1])) trouvees.add(m[1]);
+  }
+  return { ok: true, trouvees: [...trouvees] };
+}
 /* mode test (Yan, 6 déc. 2026) : le compte de test voit en plus TOUS les constats SQLQ (info compris, identifiants des règles)
    sous le quiz créé, à la place des conseils de relecture des familles (sqlqAvis). Observation seulement. */
 const COMPTES_TEST_ = ['soccaquiz.test@gmail.com'];

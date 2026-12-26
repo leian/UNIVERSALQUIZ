@@ -174,6 +174,11 @@ body:has(#essai-quiz[open]){overflow:hidden}
   </details>
   <p id="erreur-chargement" class="ko" hidden>Impossible de charger les profils. Revenez à l’espace parent et réessayez.</p>
   <div id="progression" role="group" tabindex="-1"></div>
+  <section id="reprise-publication" class="methode" hidden>
+    <p id="reprise-publication-etat" role="status" aria-live="polite"></p>
+    <button type="button" class="btn leger" id="reprise-publication-verifier">Vérifier à nouveau</button>
+    <button type="button" class="btn leger" id="reprise-publication-fermer">J’ai vérifié, continuer</button>
+  </section>
   <section id="guide" class="etape" hidden>
     <h2>Pour qui créez-vous ce quiz ?</h2>
     <div id="changer-profil"></div>
@@ -1154,6 +1159,74 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     return '<details open class="petit a-verifier"><summary>⚠️ ' + s.length + (s.length > 1 ? ' questions modifiées à vérifier' : ' question modifiée à vérifier') + '</summary><ul>' +
       s.slice(0, 15).map(x => '<li>« ' + h(q(x.ligne)) + ' » : ' + h(x.motifs.join(' ; ')) + '</li>').join('') + '</ul></details>';
   }
+  // Journal minimal : uniquement identifiants aléatoires et dates, cloisonnés par empreinte de profil.
+  async function ouvrirJournalPublication(portee, memoire, hasard = crypto, maintenant = Date.now) {
+    if (!portee || !memoire || !hasard.subtle) return null;
+    const digest = await hasard.subtle.digest('SHA-256', new TextEncoder().encode(portee));
+    const hash = Array.from(new Uint8Array(digest), n => n.toString(16).padStart(2, '0')).join('');
+    const base = 'sq.pub.v1.', prefixe = base + hash + '.';
+    const valide = id => typeof id === 'string' && /^[a-f0-9]{32}$/.test(id);
+    const duree = 7 * 86400000;
+    function lister() {
+      const t = maintenant(), ids = [], effacer = [];
+      for (let i = 0; i < memoire.length; i++) {
+        const cle = memoire.key(i);
+        if (!cle || !cle.startsWith(prefixe)) continue;
+        const date = Number(memoire.getItem(cle));
+        if (!date || date > t || t - date > duree) { effacer.push(cle); continue; }
+        if (cle.startsWith(prefixe) && valide(cle.slice(prefixe.length))) ids.push({id:cle.slice(prefixe.length), date});
+      }
+      effacer.forEach(cle => memoire.removeItem(cle));
+      return ids.sort((a,b) => b.date - a.date).slice(0,10).map(x => x.id);
+    }
+    return {
+      lister,
+      noter(id) { if (valide(id)) memoire.setItem(prefixe + id, String(maintenant())); },
+      oublier(id) { if (valide(id)) memoire.removeItem(prefixe + id); }
+    };
+  }
+  const journalPublication = (async () => {
+    try {
+      // Ne jamais enregistrer l'adresse personnelle du profil ni le contenu du quiz.
+      const portee = U.appli ? U.appli + '|' + (profil?.id || '') : '';
+      return await ouvrirJournalPublication(portee, localStorage);
+    } catch (_) { return null; }
+  })();
+  let cycleReprisePublication = 0;
+  async function reprendrePublications() {
+    const cycle = ++cycleReprisePublication;
+    const journal = await journalPublication;
+    if (cycle !== cycleReprisePublication) return;
+    if (!journal || !(window.google && google.script && google.script.run)) return;
+    let ids;
+    try { ids = journal.lister(); } catch (_) { return; }
+    const zone = $('reprise-publication'), etat = $('reprise-publication-etat');
+    const verifier = $('reprise-publication-verifier'), fermer = $('reprise-publication-fermer');
+    zone.hidden = !ids.length;
+    if (!ids.length) return;
+    etat.textContent = 'Vérification des publications interrompues…';
+    verifier.disabled = true;
+    const afficher = r => {
+      if (zone.hidden || cycle !== cycleReprisePublication) return;
+      verifier.disabled = false;
+      if (!r || !r.ok || !Array.isArray(r.trouvees)) {
+        etat.textContent = 'Impossible de vérifier les publications précédentes. Réessayez lorsque la connexion sera rétablie.';
+        return;
+      }
+      const n = ids.filter(id => r.trouvees.includes(id)).length;
+      const reste = ids.length - n;
+      etat.textContent = (n ? (n === 1 ? 'Un quiz déjà enregistré a été retrouvé.' : n + ' quiz déjà enregistrés ont été retrouvés.') + ' Retrouvez-le' + (n > 1 ? 's' : '') + ' dans votre espace parent. Vérifiez aussi les éventuelles copies. ' : '') +
+        (reste ? 'Une ou plusieurs publications restent non confirmées. Vérifiez vos quiz avant de recréer : une absence de confirmation ne prouve pas un échec.' : '');
+    };
+    verifier.onclick = reprendrePublications;
+    fermer.onclick = () => {
+      try { ids.forEach(id => journal.oublier(id)); } catch (_) {}
+      zone.hidden = true;
+      ++cycleReprisePublication;
+      reprendrePublications();  // affiche les éventuelles autres tentatives, sans effacer celles d'un autre onglet.
+    };
+    google.script.run.withSuccessHandler(afficher).withFailureHandler(() => afficher(null)).apiEtatPublications(ids);
+  }
   // Le même envoi incertain conserve ses arguments et son identifiant ; aucune nouvelle génération IA pour le réessai.
   function preparerPublication(args, attente, hasard = crypto) {
     if (attente) return attente;
@@ -1165,7 +1238,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     // Le pont renvoie parfois une panne serveur comme une réponse avec __status, même après une écriture.
     return !!(r && r.erreur && !r.__status);
   }
-  function creerDirect(texte, res, bouton, cible, diagnostic, local = false) {
+  async function creerDirect(texte, res, bouton, cible, diagnostic, local = false) {
     const arret = () => { if (res.__p) res.__p.fin(); };
     if (!String(texte || '').trim()) { arret(); res.innerHTML = '<div class="ko">Rien à coller : cliquez d\'abord sur « Copier » sous la réponse de l\'IA.</div>'; return Promise.resolve(); }
     // le presse-papiers contient encore notre demande (mise là au clic sur Claude, ChatGPT, Mistral ou Grok), pas la réponse de l'IA
@@ -1186,6 +1259,9 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     res.__publication = tentative;
     const args = tentative.args;
     texte = args[0]; cible = args[4];
+    const journal = await journalPublication;
+    try { if (journal) journal.noter(args[5]); } catch (_) {}
+    const oublier = () => { try { if (journal) journal.oublier(args[5]); } catch (_) {} };
     const incertain = () => {
       res.innerHTML = '<div class="ko">Enregistrement non confirmé. Le quiz préparé est conservé sur cette page : réessayez sa publication sans relancer l’IA.</div>' +
         '<button type="button" class="btn principal reessai-publication">Réessayer la publication</button>';
@@ -1201,12 +1277,12 @@ V|La lave est de la roche fondue.|V|…</pre></div>
         p.fin(); if (bouton) bouton.disabled = false;
         if (!r || !r.ok || !r.page || r.erreur) {
           if (erreurPublicationDefinitive(r)) {
-            res.__publication = null;
+            res.__publication = null; oublier();
             res.innerHTML = '<div class="ko">😕 ' + h(r.erreur) + '</div>';
           } else incertain();
           fini(erreurPublicationDefinitive(r) ? r : null); return;
         }
-        res.__publication = null;
+        res.__publication = null; oublier();
         const titre = adulte ? 'Votre quiz est prêt !' : prenom ? 'Le quiz de ' + prenom + ' est prêt !' : 'Le quiz est prêt !';
         res.innerHTML = '<div class="ok"><span class="mascotte m-bravo cr-bravo"></span><h2>' + h(titre) + '</h2>' +
           '<div class="resume"><strong>' + h(r.icone || '') + ' ' + h(r.titre) + '</strong><br>' +
@@ -2084,6 +2160,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     majLiens();
   }
   dessinerPages();
+  reprendrePublications();
   if (sq && !profil) {
     $('erreur-chargement').hidden = false;
   } else if (sq && U.proprio && profil && !prenom && !multiple && !(window.QUIZ || []).some(q => q.fichier && q.fichier !== 'quiz_exemple_capitales.html')) {

@@ -278,6 +278,10 @@ ok(/^F\|s1\|<svg/m.test(lignes) && /^Z\|Touche le cœur\.\|coeur\|.*sch=s1/m.tes
   const requete = a => appel('/f/' + S, {api:'parent',cle:app.d.cle,action:'apiAjouterQuiz',args:a});
   const premiere = await requete(args);
   relais = (await import(WORKER + '?redemarrage-publication=1')).default;
+  const etat = await appel('/f/' + S, {api:'parent',cle:app.d.cle,action:'apiEtatPublications',args:[[args[5],'c'.repeat(32)]]});
+  ok(etat.d.r?.ok && JSON.stringify(etat.d.r.trouvees)===JSON.stringify([args[5]]), 'publication : état retrouvé après redémarrage, sans nouveau quiz');
+  const autreProfil = await appel('/f/' + S, {api:'parent',cle:app.d.cle,action:'apiEtatPublications',args:[[args[5]]],e:idHugo});
+  ok(autreProfil.d.r?.ok && autreProfil.d.r.trouvees.length===0, 'publication : état absent dans un autre profil');
   const reprise = await requete(args);
   const cat = await appel('/f/' + S + '?api=etat');
   const comptes = (cat.d.quiz || []).filter(q=>q.titre==='Recette publication unique');
