@@ -36,7 +36,7 @@ async function partieConfirmationPerdue(page, famille, titre) {
     await c.locator('.next-btn').click();
   }
   await expect(c.locator('.result-score')).toHaveText('5/5');
-  await expect(c.locator('.attente-envoi')).toBeVisible();
+  await expect(c.locator('.attente-envoi')).toHaveAttribute('data-etat','attente');
   return {c, estEnregistrement, tentatives};
 }
 
@@ -80,6 +80,10 @@ test('Résultats · confirmation perdue, réessai automatique sans recharger ni 
   ]);
   expect(await confirmation.json()).toMatchObject({ok:true,deja:true});
   await expect.poll(()=>c.locator('body').evaluate(()=>window.Suivi.enAttente())).toBe(0);
+  await expect(c.locator('.attente-envoi')).toHaveAttribute('data-etat','confirme');
+  await expect(c.locator('.attente-envoi')).toHaveText('Résultat enregistré.');
+  await expect(c.locator('.attente-envoi')).toHaveAttribute('role','status');
+  await expect(c.locator('.attente-envoi')).toHaveCount(1);
   expect(page.url()).toBe(adresse);
   expect(tentatives).toEqual([tentatives[0],tentatives[0]]);
   expect(await famille.parties()).toBe(1);

@@ -169,3 +169,91 @@ test('refus définitif : résultat gardé à part, aucun réessai automatique',a
   await e.suivi.envoyerFile();assert.equal(e.suivi.enAttente(),0);assert.equal(e.suivi.refuses(),1);assert.deepEqual(e.delais(),[]);
   await e.avancer(600000);assert.equal(e.envois.length,1);
 });
+
+
+// La confirmation doit concerner la partie affichée, pas simplement la file locale entière.
+const nouvellePartie=()=>({titre:'Quiz de test',score:1,total:1,questions:[]});
+test('indicateur : envoi, attente, réessai, confirmation ; désabonnement effectif',async()=>{
+  const e=environnement(enfant,[echec,succes],new Map());
+  const etats=[];
+  const arreter=e.suivi.observerSynchronisation(x=>etats.push(x.etat));
+  const premier=e.suivi.enregistrer(nouvellePartie());
+  assert.equal(e.suivi.etatSynchronisation().etat,'envoi');
+  await premier;
+  assert.equal(e.suivi.etatSynchronisation().etat,'attente');
+  await e.avancer(33000);
+  assert.equal(e.suivi.etatSynchronisation().etat,'confirme');
+  assert.deepEqual([...new Set(etats)],['attente','envoi','confirme']);
+  assert.ok(etats.lastIndexOf('envoi')>etats.indexOf('attente'));
+  const n=etats.length;arreter();e.events.get('storage')();assert.equal(etats.length,n);
+});
+test('indicateur : un refus définitif et une remise à zéro ne sont pas un succès',async()=>{
+  for(const [response,attendu] of [[{status:400,body:{erreur:'refus'}},'refuse'],[{status:200,body:{ok:true,ignore:'remise à zéro'}},'ignore']]){
+    const e=environnement(enfant,[response],new Map());
+    await e.suivi.enregistrer(nouvellePartie());
+    assert.equal(e.suivi.enAttente(),0);
+    assert.equal(e.suivi.etatSynchronisation().etat,attendu);
+  }
+});
+test('indicateur : aperçu et enregistrement désactivé ne revendiquent aucune confirmation',async()=>{
+  const a=environnement({apercu:true,espace:'enfant',direct:true},[],new Map());
+  await a.suivi.enregistrer(nouvellePartie()); assert.equal(a.suivi.etatSynchronisation(),null);
+  const e=environnement(enfant,[],new Map([['uqSuivi.off','1']]));
+  await e.suivi.enregistrer(nouvellePartie());assert.equal(e.envois.length,0);
+  assert.equal(e.suivi.etatSynchronisation().etat,'desactive');
+});
+test('indicateur : réponse essai et disparition externe de la file restent non confirmées',async()=>{
+  const e=environnement(enfant,[{status:201,body:{ok:true,essai:true}}],new Map());
+  await e.suivi.enregistrer(nouvellePartie());assert.equal(e.suivi.etatSynchronisation().etat,'attente');
+  e.memoire.set('uqSuivi.file','[]');
+  e.events.get('storage')();assert.equal(e.suivi.etatSynchronisation().etat,'incertain');
+});
+test('indicateur : une ancienne partie confirmée ne valide pas la nouvelle en attente',async()=>{
+  let confirmer;
+  const e=environnement(enfant,[succes,()=>new Promise(ok=>confirmer=ok)],fileDe());
+  const p=e.suivi.enregistrer(nouvellePartie());await e.stabiliser();
+  assert.equal(e.envois.length,2);
+  assert.equal(e.suivi.etatSynchronisation().etat,'envoi');
+  confirmer(echec);await p;
+  assert.equal(e.suivi.etatSynchronisation().etat,'attente');
+  assert.equal(e.suivi.etatSynchronisation().autresAttente,0);
+});
+test('indicateur : les messages enfant/adulte sont distincts et les états non confirmés ne disent pas succès',()=>{
+  const moteur=readFileSync(new URL('../moteur/commun/moteur-quiz.js',import.meta.url),'utf8');
+  const debut=moteur.indexOf('function messageSynchronisation('),fin=moteur.indexOf('function noteEnvoi(',debut);
+  assert.ok(debut>=0&&fin>debut);
+  const message=new Function(moteur.slice(debut,fin)+'\nreturn messageSynchronisation;')();
+  const enfant=(a,b)=>a, adulte=(a,b)=>b;
+  const e={etat:'attente',durable:false,autresAttente:0,autresRefus:0};
+  assert.match(message(e,enfant),/Réessaie .+ne ferme pas/);
+  assert.match(message(e,adulte),/Réessayez .+ne fermez pas/);
+  assert.equal(message({...e,etat:'confirme',durable:true},enfant),'Résultat enregistré.');
+  for(const etat of ['envoi','attente','refuse','ignore','incertain','impossible','desactive']){
+    assert.ok(message({...e,etat,durable:true},adulte));
+    assert.doesNotMatch(message({...e,etat,durable:true},adulte),/^Résultat enregistré\./);
+  }
+  assert.equal(message(null,enfant),'');
+});
+
+test('indicateur : le même élément accessible est mis à jour puis désabonné en quittant le résultat',()=>{
+  const moteur=readFileSync(new URL('../moteur/commun/moteur-quiz.js',import.meta.url),'utf8');
+  const debut=moteur.indexOf('let arreterNoteEnvoi = null;'),fin=moteur.indexOf('function refaireErreurs()',debut);
+  const elements=[],observateurs=new Set();
+  const bouton={isConnected:true,before:n=>{n.isConnected=true;elements.push(n);}};
+  const document={createElement:()=>({dataset:{},attrs:{},textContent:'',isConnected:false,
+    setAttribute(k,v){this.attrs[k]=v;},remove(){this.isConnected=false;}})};
+  const snapshot={etat:'attente',durable:true,autresAttente:0,autresRefus:0};
+  const Suivi={enAttente:()=>1,etatSynchronisation:()=>snapshot,observerSynchronisation:fn=>{observateurs.add(fn);return ()=>observateurs.delete(fn);}};
+  const window={__UQ:{espace:'enfant'},Suivi};
+  const api=new Function('window','Suivi','document','appli','registreQuiz',
+    "let state='result';\n"+moteur.slice(debut,fin)+"\nreturn {noteEnvoi,nettoyerNoteEnvoi,quitter:()=>{state='q';nettoyerNoteEnvoi();}};")
+    (window,Suivi,document,()=>({querySelector:()=>bouton}),(a,b)=>a);
+  api.noteEnvoi(Promise.resolve());assert.equal(elements.length,1);assert.equal(observateurs.size,1);
+  assert.equal(elements[0].attrs.role,'status');assert.equal(elements[0].dataset.etat,'attente');
+  for(const fn of observateurs)fn({...snapshot,etat:'envoi'});
+  assert.equal(elements[0].dataset.etat,'envoi');
+  for(const fn of observateurs)fn({...snapshot,etat:'confirme'});
+  assert.equal(elements[0].textContent,'Résultat enregistré.');assert.equal(elements.length,1);
+  api.quitter();assert.equal(observateurs.size,0);
+  window.__UQ.apercu=true;api.noteEnvoi(Promise.resolve());assert.equal(observateurs.size,0);
+});

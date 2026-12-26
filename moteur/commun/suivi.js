@@ -14,7 +14,8 @@
 (function () {
   const API = '/api/resultats';
   const K_FILE = 'uqSuivi.file', K_LOCAL = 'uqSuivi.local', K_OFF = 'uqSuivi.off';
-  let t0 = null;
+  let t0 = null, derniere = null;
+  const observateurs = new Set();
   // Un aperçu ou l’espace parent ne doit jamais vider la file réelle de l’apprenant.
   const horsEnregistrement = () => !!(window.__UQ && (window.__UQ.apercu || window.__UQ.espace === 'parent'));
 
@@ -65,6 +66,23 @@
   const DELAI_CONFIRMATION = 20000;
   let enCours = null, minuteur = null, repetitions = 0;
   const cle = r => r._id || JSON.stringify(r);
+  // État de la dernière partie de cette page, jamais déduit du seul fait que la file est vide.
+  function etatSynchronisation() {
+    if (!derniere || horsEnregistrement()) return null;
+    const file = lireFile(), refus = lireRefus(), id = derniere.id;
+    let etat = derniere.etat;
+    if (etat === 'attente' && id && !file.some(r => cle(r) === id)) etat = 'incertain';
+    return { etat, durable: stockage, autresAttente: file.filter(r => cle(r) !== id).length,
+      autresRefus: refus.filter(r => cle(r) !== id).length };
+  }
+  function notifierSynchronisation() {
+    if (!observateurs.size) return;
+    const etat = etatSynchronisation();
+    for (const fn of observateurs) try { fn(etat); } catch (_) {}
+  }
+  function etatPartie(r, etat) {
+    if (derniere && derniere.id === cle(r)) { derniere.etat = etat; notifierSynchronisation(); }
+  }
   const connecte = () => navigator.onLine !== false;
   const visible = () => document.visibilityState !== 'hidden';
   const envoyable = () => !horsEnregistrement() && connecte() &&
@@ -95,6 +113,7 @@
       enCours = null;
       if (!lireFile().length) repetitions = 0;
       else planifierReprise();
+      notifierSynchronisation();
     });
     return enCours;
   }
@@ -120,15 +139,18 @@
     for (const r of file) {
       if (!envoyable()) break;
       try {
+        etatPartie(r, 'envoi');
         const statut = await envoyerAvecDelai(JSON.stringify(r));
         if (statut === 'confirme' || statut === 'ignore' || (statut === 'refuse' && garderRefus(r))) {
           partis.add(cle(r));
           if (statut !== 'confirme') ecrire(K_LOCAL, lire(K_LOCAL, []).filter(x => x._id !== r._id));
+          etatPartie(r, statut);
         } else {
+          etatPartie(r, 'attente');
           // Un incident transitoire (dont 429) : ne pas insister sur le reste de la file pendant la panne.
           break;
         }
-      } catch (e) { break; }
+      } catch (e) { etatPartie(r, 'attente'); break; }
     }
     // on relit la file : une partie a pu y être ajoutée pendant l'envoi
     if (partis.size) ecrireFile(lireFile().filter(r => !partis.has(cle(r))));
@@ -145,6 +167,12 @@
     refuses: () => lireRefus().length,
     stockageDurable: () => stockage,
     envoyerFile,
+    etatSynchronisation,
+    observerSynchronisation(fn) {
+      if (typeof fn !== 'function') return () => {};
+      observateurs.add(fn);
+      return () => observateurs.delete(fn);
+    },
 
     debut() { t0 = Date.now(); },
 
@@ -152,7 +180,8 @@
        mode : 'normal' | 'erreurs' (Refaire mes erreurs) | 'duel' (défi en famille) | 'revision' (Mes révisions, défi du mois)
        renvoie une promesse résolue quand l'envoi est terminé (réussi ou non : voir enAttente()) */
     enregistrer(r) {
-      if (horsEnregistrement()) { t0 = null; return Promise.resolve(); }   // parent/aperçu : ni historique local, ni file d'envoi
+      if (horsEnregistrement()) { t0 = null; derniere = null; return Promise.resolve(); }   // parent/aperçu : ni historique local, ni file d'envoi
+      derniere = { id: null, etat: 'impossible' };
       try {
         const questions = (r.questions || []).slice(0, 200).map(x => ({
           q: texte(x.q), cat: texte(x.cat), donne: texte(x.donne), attendu: texte(x.attendu), ok: !!x.ok,
@@ -177,13 +206,15 @@
         const hist = lire(K_LOCAL, []);
         hist.push({ _id: rec._id, quiz: rec.quiz, score: rec.score, total: rec.total, date: rec.dateLocale, mode: rec.mode, autonome: rec.total > 0 && rec.score === rec.total && questions.length === rec.total && questions.every(q => q.ok === true && !q.i) });
         ecrire(K_LOCAL, hist.slice(-300));
-        if (!Suivi.actif()) return Promise.resolve();
+        if (!Suivi.actif()) { derniere.etat = 'desactive'; notifierSynchronisation(); return Promise.resolve(); }
         const file = lireFile();
         if (!file.length) repetitions = 0;
         file.push(rec);
         ecrireFile(file);
+        derniere = { id: cle(rec), etat: 'attente' };
+        notifierSynchronisation();
         return envoyerFile(true);
-      } catch (e) { console.warn('Suivi : enregistrement impossible', e); return Promise.resolve(); }
+      } catch (e) { derniere.etat = 'impossible'; notifierSynchronisation(); console.warn('Suivi : enregistrement impossible', e); return Promise.resolve(); }
     }
   };
 
@@ -202,5 +233,7 @@
       if (visible()) planifierReprise(); else annulerReprise();
     });
     window.addEventListener('pageshow', () => planifierReprise());
+    // Un autre onglet peut avoir modifié la file. Ne jamais en déduire une confirmation serveur.
+    window.addEventListener('storage', notifierSynchronisation);
   }
 })();
