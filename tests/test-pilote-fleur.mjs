@@ -274,7 +274,10 @@ for (const question of ['Q|Combien d’yeux possède le Cyclope ?|un seul|deux|t
   'Q|Quelle tête a le Minotaure ?|une tête de taureau|une tête de lion|une tête de loup|x', 'Q|Qu’a Méduse à la place des cheveux ?|des serpents|des plumes|des algues|x',
   'Q|En quelle matière est le cheval de Troie ?|en bois|en pierre|en bronze|x', 'Q|En quoi est changée la citrouille ?|en carrosse|en lampe|en pont|x',
   'Q|Dans quel légume est fabriqué le carrosse de Cendrillon ?|une citrouille|une courgette|un navet|x',
-  'Q|Qui a écrit Le Petit Prince ?|Saint-Exupéry|Hugo|Verne|x', 'Q|Dans « Elle allume la lampe du salon », quel est le verbe ?|allume|salon|elle|x'])
+  'Q|Qui a écrit Le Petit Prince ?|Saint-Exupéry|Hugo|Verne|x', 'Q|Dans « Elle allume la lampe du salon », quel est le verbe ?|allume|salon|elle|x',
+  'Q|De quelle teinte est la barbe de Barbe-Bleue ?|bleue|rouge|noire|x', 'V|La barbe de Barbe-Bleue est bleue.|V|x',
+  // Son nom est aussi un attribut visible : abstention conservatrice pour toute pose automatique de ce portrait.
+  'Q|Quel secret cache Barbe-Bleue ?|une chambre interdite|un palais|un navire|x'])
   assert.deepEqual(imagesDe(question), [], 'image qui donne la réponse ou hors sujet : ' + question);
 for (const [question, id] of [['Q|Que garde le dragon ?|un trésor|un pont|un livre|x', 'dragon'], ['Q|Où vit le Cyclope Polyphème ?|sur une île|en ville|au pôle|x', 'cyclope'],
   ['Q|Qui réveille la princesse ?|le prince|le loup|le roi|x', 'princesse'], ['Q|Que sort Aladin de la lampe merveilleuse ?|un génie|un chat|un pain|x', 'lampe-merveilleuse']])

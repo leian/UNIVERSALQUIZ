@@ -1503,7 +1503,11 @@
     "zones": [],
     "type": "illustration",
     "montre": [
-      "couleur"
+      "couleur",
+      "teinte",
+      "barbe",
+      "bleu",
+      "bleue"
     ]
   },
   {

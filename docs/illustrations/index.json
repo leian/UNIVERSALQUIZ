@@ -30308,7 +30308,11 @@
     "3e"
    ],
    "montre": [
-    "couleur"
+    "couleur",
+    "teinte",
+    "barbe",
+    "bleu",
+    "bleue"
    ]
   },
   {
