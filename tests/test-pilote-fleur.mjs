@@ -278,10 +278,14 @@ for (const question of ['Q|Combien d’yeux possède le Cyclope ?|un seul|deux|t
   'Q|De quelle teinte est la barbe de Barbe-Bleue ?|bleue|rouge|noire|x', 'V|La barbe de Barbe-Bleue est bleue.|V|x',
   // Son nom est aussi un attribut visible : abstention conservatrice pour toute pose automatique de ce portrait.
   'Q|Quel secret cache Barbe-Bleue ?|une chambre interdite|un palais|un navire|x',
-  'Q|De quelle teinte est le pelage du renard des fables ?|orange|bleu|noir|x', 'V|Le renard des fables a quatre pattes.|V|x'])
+  'Q|De quelle teinte est le pelage du renard des fables ?|orange|bleu|noir|x', 'V|Le renard des fables a quatre pattes.|V|x',
+  // 26 déc. 2026 : revue des 38 images ; description (combien de, que porte, « est / a / porte » en vrai ou faux) et attributs visibles, vrais ou faux.
+  'V|Le dragon peut voler.|V|x', 'V|La sorcière est âgée.|V|x', 'V|Le pirate a une jambe de bois.|F|x', 'Q|Que tient le géant dans la main ?|un bâton|une épée|un livre|x',
+  'Q|Combien de rames a le navire d’Ulysse ?|six|deux|zéro|x', 'V|Le renard des fables est assis.|F|x', 'Q|Avec quoi le Cyclope est-il habillé ?|une peau|une toge|rien|x'])
   assert.deepEqual(imagesDe(question), [], 'image qui donne la réponse ou hors sujet : ' + question);
 for (const [question, id] of [['Q|Que garde le dragon ?|un trésor|un pont|un livre|x', 'dragon'], ['Q|Où vit le Cyclope Polyphème ?|sur une île|en ville|au pôle|x', 'cyclope'],
-  ['Q|Qui réveille la princesse ?|le prince|le loup|le roi|x', 'princesse'], ['Q|Que sort Aladin de la lampe merveilleuse ?|un génie|un chat|un pain|x', 'lampe-merveilleuse'], ['Q|Quel animal est trompé par le renard des fables ?|le corbeau|le chat|le loup|x', 'renard-fable']])
+  ['Q|Qui réveille la princesse ?|le prince|le loup|le roi|x', 'princesse'], ['Q|Que sort Aladin de la lampe merveilleuse ?|un génie|un chat|un pain|x', 'lampe-merveilleuse'], ['Q|Quel animal est trompé par le renard des fables ?|le corbeau|le chat|le loup|x', 'renard-fable'],
+  ['V|La fée aide Cendrillon.|V|x', 'fee'], ['S|Combien de temps dure le voyage d’Ulysse ?|dix ans|x', 'ulysse-navire'], ['Q|Pourquoi le roi est-il triste ?|son fils est parti|il pleut|il a faim|x', 'roi-conte']])
   assert.deepEqual(imagesDe(question), [id], 'image attendue : ' + question);
 
 // Chaque entrée du catalogue dispose d’un chemin de génération et de rendu.

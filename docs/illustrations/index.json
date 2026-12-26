@@ -28402,7 +28402,15 @@
     "aile",
     "queue",
     "écaille",
-    "griffe"
+    "griffe",
+    "vert",
+    "verte",
+    "patte",
+    "voler",
+    "vole",
+    "corne",
+    "dent",
+    "cou"
    ]
   },
   {
@@ -28450,6 +28458,14 @@
     "CM2",
     "6e",
     "5e"
+   ],
+   "montre": [
+    "barbe",
+    "barbu",
+    "bâton",
+    "main",
+    "ceinture",
+    "taille"
    ]
   },
   {
@@ -28496,6 +28512,12 @@
     "CM2",
     "6e",
     "5e"
+   ],
+   "montre": [
+    "pantalon",
+    "gilet",
+    "cheveux",
+    "pied"
    ]
   },
   {
@@ -28541,6 +28563,10 @@
     "CM2",
     "6e",
     "5e"
+   ],
+   "montre": [
+    "cape",
+    "cheveux"
    ],
    "sauf": [
     "petit prince"
@@ -28591,7 +28617,10 @@
     "5e"
    ],
    "montre": [
-    "couronne"
+    "couronne",
+    "robe",
+    "cheveux",
+    "bijou"
    ]
   },
   {
@@ -28641,7 +28670,13 @@
    ],
    "montre": [
     "couronne",
-    "barbe"
+    "barbe",
+    "tête",
+    "manteau",
+    "cape",
+    "robe",
+    "âgé",
+    "vieux"
    ]
   },
   {
@@ -28689,7 +28724,12 @@
     "5e"
    ],
    "montre": [
-    "couronne"
+    "couronne",
+    "tête",
+    "robe",
+    "cape",
+    "manteau",
+    "bijou"
    ]
   },
   {
@@ -28733,7 +28773,12 @@
    ],
    "montre": [
     "armure",
-    "cape"
+    "cape",
+    "casque",
+    "épée",
+    "lion",
+    "bouclier",
+    "rouge"
    ]
   },
   {
@@ -28781,7 +28826,14 @@
     "5e"
    ],
    "montre": [
-    "bonnet"
+    "bonnet",
+    "tête",
+    "oreille",
+    "pointu",
+    "pointue",
+    "taille",
+    "vert",
+    "verte"
    ]
   },
   {
@@ -28822,6 +28874,10 @@
     "5e",
     "4e",
     "3e"
+   ],
+   "montre": [
+    "robe",
+    "cheveux"
    ]
   },
   {
@@ -28867,6 +28923,12 @@
     "CM2",
     "6e",
     "5e"
+   ],
+   "montre": [
+    "pierre",
+    "rocher",
+    "roche",
+    "lierre"
    ]
   },
   {
@@ -28917,7 +28979,12 @@
    ],
    "montre": [
     "coupole",
-    "dôme"
+    "dôme",
+    "or",
+    "doré",
+    "dorée",
+    "palmier",
+    "escalier"
    ]
   },
   {
@@ -28963,7 +29030,11 @@
    ],
    "montre": [
     "sang",
-    "tache"
+    "tache",
+    "métal",
+    "rouillé",
+    "rouillée",
+    "fer"
    ]
   },
   {
@@ -29011,7 +29082,11 @@
     "5e"
    ],
    "montre": [
-    "étoile"
+    "étoile",
+    "forme",
+    "bout",
+    "or",
+    "bois"
    ]
   },
   {
@@ -29058,6 +29133,13 @@
     "CM2",
     "6e",
     "5e"
+   ],
+   "montre": [
+    "ovale",
+    "forme",
+    "cadre",
+    "pied",
+    "rubis"
    ]
   },
   {
@@ -29108,7 +29190,10 @@
    ],
    "montre": [
     "légume",
-    "roue"
+    "roue",
+    "orange",
+    "cheval",
+    "chevaux"
    ]
   },
   {
@@ -29154,6 +29239,13 @@
     "CM2",
     "6e",
     "5e"
+   ],
+   "montre": [
+    "talon",
+    "transparent",
+    "transparente",
+    "matière",
+    "matériau"
    ]
   },
   {
@@ -29202,7 +29294,11 @@
    ],
    "montre": [
     "nuage",
-    "ciel"
+    "ciel",
+    "feuille",
+    "vert",
+    "verte",
+    "tige"
    ]
   },
   {
@@ -29249,6 +29345,13 @@
     "CM2",
     "6e",
     "5e"
+   ],
+   "montre": [
+    "or",
+    "doré",
+    "dorée",
+    "métal",
+    "forme"
    ]
   },
   {
@@ -29291,7 +29394,10 @@
    ],
    "montre": [
     "œil",
-    "yeux"
+    "yeux",
+    "barbe",
+    "front",
+    "taille"
    ]
   },
   {
@@ -29335,7 +29441,10 @@
     "taureau",
     "tête",
     "corne",
-    "corps"
+    "corps",
+    "moitié",
+    "homme",
+    "animal"
    ]
   },
   {
@@ -29378,7 +29487,10 @@
    ],
    "montre": [
     "voile",
-    "rame"
+    "rame",
+    "mât",
+    "proue",
+    "bois"
    ]
   },
   {
@@ -29422,7 +29534,10 @@
     "bois",
     "matière",
     "matériau",
-    "roue"
+    "roue",
+    "roulette",
+    "roule",
+    "rouler"
    ]
   },
   {
@@ -29466,7 +29581,9 @@
    "montre": [
     "serpent",
     "cheveux",
-    "chevelure"
+    "chevelure",
+    "tête",
+    "robe"
    ]
   },
   {
@@ -29510,7 +29627,14 @@
     "3e"
    ],
    "montre": [
-    "chapeau"
+    "chapeau",
+    "jambe",
+    "barbe",
+    "bandeau",
+    "crochet",
+    "perroquet",
+    "sabre",
+    "moustache"
    ]
   },
   {
@@ -29553,7 +29677,10 @@
     "3e"
    ],
    "montre": [
-    "palmier"
+    "palmier",
+    "arbre",
+    "plage",
+    "sable"
    ]
   },
   {
@@ -29599,6 +29726,12 @@
     "CM2",
     "6e",
     "5e"
+   ],
+   "montre": [
+    "cuir",
+    "matière",
+    "matériau",
+    "boucle"
    ]
   },
   {
@@ -30151,6 +30284,15 @@
     "CM2",
     "6e",
     "5e"
+   ],
+   "montre": [
+    "maigre",
+    "gros",
+    "grosse",
+    "barbe",
+    "massue",
+    "taille",
+    "dent"
    ]
   },
   {
@@ -30198,7 +30340,18 @@
     "5e"
    ],
    "montre": [
-    "chapeau"
+    "chapeau",
+    "tête",
+    "âgé",
+    "âgée",
+    "vieille",
+    "vieux",
+    "jeune",
+    "cape",
+    "robe",
+    "balai",
+    "chat",
+    "verrue"
    ]
   },
   {
@@ -30248,7 +30401,12 @@
     "5e"
    ],
    "montre": [
-    "aile"
+    "aile",
+    "robe",
+    "voler",
+    "vole",
+    "baguette",
+    "cheveux"
    ]
   },
   {
@@ -30294,6 +30452,19 @@
     "CM2",
     "6e",
     "5e"
+   ],
+   "montre": [
+    "pelage",
+    "gris",
+    "grise",
+    "noir",
+    "noire",
+    "poil",
+    "fourrure",
+    "patte",
+    "queue",
+    "oreille",
+    "dent"
    ]
   },
   {
@@ -30337,7 +30508,12 @@
     "3e"
    ],
    "montre": [
-    "sanglier"
+    "sanglier",
+    "animal",
+    "corne",
+    "défense",
+    "poil",
+    "cape"
    ],
    "sauf": [
     "bête du gévaudan"
@@ -30387,7 +30563,9 @@
     "teinte",
     "barbe",
     "bleu",
-    "bleue"
+    "bleue",
+    "chapeau",
+    "plume"
    ]
   },
   {
@@ -30708,6 +30886,11 @@
     "CM2",
     "6e",
     "5e"
+   ],
+   "montre": [
+    "tour",
+    "drapeau",
+    "toit"
    ]
   },
   {
@@ -30755,6 +30938,11 @@
     "CM2",
     "6e",
     "5e"
+   ],
+   "montre": [
+    "arbre",
+    "chemin",
+    "sentier"
    ]
   },
   {
@@ -30804,7 +30992,11 @@
    "montre": [
     "toit",
     "chaume",
-    "paille"
+    "paille",
+    "fenêtre",
+    "cheminée",
+    "volet",
+    "fleur"
    ]
   },
   {
@@ -30853,7 +31045,11 @@
     "5e"
    ],
    "montre": [
-    "fenêtre"
+    "fenêtre",
+    "toit",
+    "porte",
+    "escalier",
+    "pierre"
    ]
   }
  ]

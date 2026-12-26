@@ -33,7 +33,15 @@
       "aile",
       "queue",
       "écaille",
-      "griffe"
+      "griffe",
+      "vert",
+      "verte",
+      "patte",
+      "voler",
+      "vole",
+      "corne",
+      "dent",
+      "cou"
     ]
   },
   {
@@ -67,7 +75,15 @@
       "auteur": "SoccaQuiz (leian)",
       "fichier": ""
     },
-    "zones": []
+    "zones": [],
+    "montre": [
+      "barbe",
+      "barbu",
+      "bâton",
+      "main",
+      "ceinture",
+      "taille"
+    ]
   },
   {
     "id": "petit-poucet",
@@ -99,7 +115,13 @@
       "auteur": "SoccaQuiz (leian)",
       "fichier": ""
     },
-    "zones": []
+    "zones": [],
+    "montre": [
+      "pantalon",
+      "gilet",
+      "cheveux",
+      "pied"
+    ]
   },
   {
     "id": "prince",
@@ -131,6 +153,10 @@
       "fichier": ""
     },
     "zones": [],
+    "montre": [
+      "cape",
+      "cheveux"
+    ],
     "sauf": [
       "petit prince"
     ]
@@ -166,7 +192,10 @@
     },
     "zones": [],
     "montre": [
-      "couronne"
+      "couronne",
+      "robe",
+      "cheveux",
+      "bijou"
     ]
   },
   {
@@ -202,7 +231,13 @@
     "zones": [],
     "montre": [
       "couronne",
-      "barbe"
+      "barbe",
+      "tête",
+      "manteau",
+      "cape",
+      "robe",
+      "âgé",
+      "vieux"
     ]
   },
   {
@@ -236,7 +271,12 @@
     },
     "zones": [],
     "montre": [
-      "couronne"
+      "couronne",
+      "tête",
+      "robe",
+      "cape",
+      "manteau",
+      "bijou"
     ]
   },
   {
@@ -269,7 +309,12 @@
     "zones": [],
     "montre": [
       "armure",
-      "cape"
+      "cape",
+      "casque",
+      "épée",
+      "lion",
+      "bouclier",
+      "rouge"
     ]
   },
   {
@@ -303,7 +348,14 @@
     },
     "zones": [],
     "montre": [
-      "bonnet"
+      "bonnet",
+      "tête",
+      "oreille",
+      "pointu",
+      "pointue",
+      "taille",
+      "vert",
+      "verte"
     ]
   },
   {
@@ -333,7 +385,11 @@
       "auteur": "SoccaQuiz (leian)",
       "fichier": ""
     },
-    "zones": []
+    "zones": [],
+    "montre": [
+      "robe",
+      "cheveux"
+    ]
   },
   {
     "id": "grotte-conte",
@@ -364,7 +420,13 @@
       "auteur": "SoccaQuiz (leian)",
       "fichier": ""
     },
-    "zones": []
+    "zones": [],
+    "montre": [
+      "pierre",
+      "rocher",
+      "roche",
+      "lierre"
+    ]
   },
   {
     "id": "palais-conte",
@@ -400,7 +462,12 @@
     "zones": [],
     "montre": [
       "coupole",
-      "dôme"
+      "dôme",
+      "or",
+      "doré",
+      "dorée",
+      "palmier",
+      "escalier"
     ]
   },
   {
@@ -435,7 +502,11 @@
     "zones": [],
     "montre": [
       "sang",
-      "tache"
+      "tache",
+      "métal",
+      "rouillé",
+      "rouillée",
+      "fer"
     ]
   },
   {
@@ -469,7 +540,11 @@
     },
     "zones": [],
     "montre": [
-      "étoile"
+      "étoile",
+      "forme",
+      "bout",
+      "or",
+      "bois"
     ]
   },
   {
@@ -502,7 +577,14 @@
       "auteur": "SoccaQuiz (leian)",
       "fichier": ""
     },
-    "zones": []
+    "zones": [],
+    "montre": [
+      "ovale",
+      "forme",
+      "cadre",
+      "pied",
+      "rubis"
+    ]
   },
   {
     "id": "carrosse-citrouille",
@@ -538,7 +620,10 @@
     "zones": [],
     "montre": [
       "légume",
-      "roue"
+      "roue",
+      "orange",
+      "cheval",
+      "chevaux"
     ]
   },
   {
@@ -570,7 +655,14 @@
       "auteur": "SoccaQuiz (leian)",
       "fichier": ""
     },
-    "zones": []
+    "zones": [],
+    "montre": [
+      "talon",
+      "transparent",
+      "transparente",
+      "matière",
+      "matériau"
+    ]
   },
   {
     "id": "haricot-geant",
@@ -604,7 +696,11 @@
     "zones": [],
     "montre": [
       "nuage",
-      "ciel"
+      "ciel",
+      "feuille",
+      "vert",
+      "verte",
+      "tige"
     ]
   },
   {
@@ -637,7 +733,14 @@
       "auteur": "SoccaQuiz (leian)",
       "fichier": ""
     },
-    "zones": []
+    "zones": [],
+    "montre": [
+      "or",
+      "doré",
+      "dorée",
+      "métal",
+      "forme"
+    ]
   },
   {
     "id": "cyclope",
@@ -668,7 +771,10 @@
     "zones": [],
     "montre": [
       "œil",
-      "yeux"
+      "yeux",
+      "barbe",
+      "front",
+      "taille"
     ]
   },
   {
@@ -701,7 +807,10 @@
       "taureau",
       "tête",
       "corne",
-      "corps"
+      "corps",
+      "moitié",
+      "homme",
+      "animal"
     ]
   },
   {
@@ -733,7 +842,10 @@
     "zones": [],
     "montre": [
       "voile",
-      "rame"
+      "rame",
+      "mât",
+      "proue",
+      "bois"
     ]
   },
   {
@@ -766,7 +878,10 @@
       "bois",
       "matière",
       "matériau",
-      "roue"
+      "roue",
+      "roulette",
+      "roule",
+      "rouler"
     ]
   },
   {
@@ -799,7 +914,9 @@
     "montre": [
       "serpent",
       "cheveux",
-      "chevelure"
+      "chevelure",
+      "tête",
+      "robe"
     ]
   },
   {
@@ -832,7 +949,14 @@
     },
     "zones": [],
     "montre": [
-      "chapeau"
+      "chapeau",
+      "jambe",
+      "barbe",
+      "bandeau",
+      "crochet",
+      "perroquet",
+      "sabre",
+      "moustache"
     ]
   },
   {
@@ -864,7 +988,10 @@
     },
     "zones": [],
     "montre": [
-      "palmier"
+      "palmier",
+      "arbre",
+      "plage",
+      "sable"
     ]
   },
   {
@@ -896,7 +1023,13 @@
       "fichier": ""
     },
     "zones": [],
-    "type": "illustration"
+    "type": "illustration",
+    "montre": [
+      "cuir",
+      "matière",
+      "matériau",
+      "boucle"
+    ]
   },
   {
     "id": "renard-fable",
@@ -1345,7 +1478,16 @@
       "auteur": "SoccaQuiz (leian)",
       "fichier": ""
     },
-    "zones": []
+    "zones": [],
+    "montre": [
+      "maigre",
+      "gros",
+      "grosse",
+      "barbe",
+      "massue",
+      "taille",
+      "dent"
+    ]
   },
   {
     "id": "sorciere",
@@ -1378,7 +1520,18 @@
     },
     "zones": [],
     "montre": [
-      "chapeau"
+      "chapeau",
+      "tête",
+      "âgé",
+      "âgée",
+      "vieille",
+      "vieux",
+      "jeune",
+      "cape",
+      "robe",
+      "balai",
+      "chat",
+      "verrue"
     ]
   },
   {
@@ -1414,7 +1567,12 @@
     },
     "zones": [],
     "montre": [
-      "aile"
+      "aile",
+      "robe",
+      "voler",
+      "vole",
+      "baguette",
+      "cheveux"
     ]
   },
   {
@@ -1446,7 +1604,20 @@
       "auteur": "SoccaQuiz (leian)",
       "fichier": ""
     },
-    "zones": []
+    "zones": [],
+    "montre": [
+      "pelage",
+      "gris",
+      "grise",
+      "noir",
+      "noire",
+      "poil",
+      "fourrure",
+      "patte",
+      "queue",
+      "oreille",
+      "dent"
+    ]
   },
   {
     "id": "bete-conte",
@@ -1478,7 +1649,12 @@
     "zones": [],
     "type": "illustration",
     "montre": [
-      "sanglier"
+      "sanglier",
+      "animal",
+      "corne",
+      "défense",
+      "poil",
+      "cape"
     ],
     "sauf": [
       "bête du gévaudan"
@@ -1517,7 +1693,9 @@
       "teinte",
       "barbe",
       "bleu",
-      "bleue"
+      "bleue",
+      "chapeau",
+      "plume"
     ]
   },
   {
@@ -1777,7 +1955,12 @@
       "auteur": "SoccaQuiz (leian)",
       "fichier": ""
     },
-    "zones": []
+    "zones": [],
+    "montre": [
+      "tour",
+      "drapeau",
+      "toit"
+    ]
   },
   {
     "id": "foret-sombre",
@@ -1810,7 +1993,12 @@
       "auteur": "SoccaQuiz (leian)",
       "fichier": ""
     },
-    "zones": []
+    "zones": [],
+    "montre": [
+      "arbre",
+      "chemin",
+      "sentier"
+    ]
   },
   {
     "id": "chaumiere",
@@ -1845,7 +2033,11 @@
     "montre": [
       "toit",
       "chaume",
-      "paille"
+      "paille",
+      "fenêtre",
+      "cheminée",
+      "volet",
+      "fleur"
     ]
   },
   {
@@ -1880,7 +2072,11 @@
     },
     "zones": [],
     "montre": [
-      "fenêtre"
+      "fenêtre",
+      "toit",
+      "porte",
+      "escalier",
+      "pierre"
     ]
   }
 ]

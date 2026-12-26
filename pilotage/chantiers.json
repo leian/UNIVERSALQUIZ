@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "revue": "2026-12-23",
+  "revue": "2026-12-26",
   "chantiers": [
     {
       "id": "CONSOLE-002",
@@ -164,7 +164,7 @@
           "agent": "Claude",
           "mode": "developpement",
           "etat": "livree",
-          "preuve": "#191, 89a3236 : 10 questions pièges sans image, 4 témoins illustrés, mêmes images sur 4 quiz existants, tests/test-groupes-schemas.py réparé, CI verte. Fusion non décidée."
+          "preuve": "#191 : règle durcie le 26/12 après relecture de ChatGPT ; 38 images revues, suite générale verte. Sur 12 pièges jamais vus, 3 passent encore. Fusion non décidée."
         }
       ]
     },
