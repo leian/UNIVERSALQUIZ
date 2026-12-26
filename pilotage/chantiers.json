@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "revue": "2026-12-23",
+  "revue": "2026-12-26",
   "chantiers": [
     {
       "id": "CONSOLE-002",
@@ -159,6 +159,12 @@
           "mode": "contre_expertise",
           "etat": "livree",
           "preuve": "Contre-expertise du 21/12 sur 9af1777 : technique, licences et zones conformes ; trois réserves visuelles et un défaut de choix des images."
+        },
+        {
+          "agent": "Claude",
+          "mode": "developpement",
+          "etat": "livree",
+          "preuve": "#191 : règle durcie le 26/12 après relecture de ChatGPT ; 38 images revues, suite générale verte. Sur 12 pièges jamais vus, 3 passent encore. Fusion non décidée."
         }
       ]
     },

@@ -877,14 +877,23 @@ V|La lave est de la roche fondue.|V|…</pre></div>
   // Images d'illustration (catalogue, type « illustration » : personnages, lieux, objets, sans zone) posées par le site au-dessus
   // des questions qui en parlent (img=illus:<id>), jusqu'à la part visée. Jamais si le mot est dans la bonne réponse ou un choix
   // (l'image donnerait la réponse), jamais sur une question qui a déjà une image, un son ou un schéma.
+  // Au catalogue : `montre` = ce que l'image fait voir (question ou réponses qui en parlent : pas d'image) ;
+  // `sauf` = expressions où le déclencheur désigne autre chose (« petit prince »).
   function poserImages(lignes, catalogue, { matieres, normaliser, voulu, total }) {
     const parImage = Math.max(3, Math.ceil((total || 0) / 10));   // 3 questions par image, une de plus par tranche de 10 au-delà de 30
     if (voulu <= 0) return [];
-    const canon = v => ' ' + normaliser(String(v || '')).replace(/\b(?:le|la|les|l|un|une|des|du|de|d)\b/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
+    const canon = v => ' ' + normaliser(String(v || '').replace(/œ/gi, 'oe')).replace(/\b(?:le|la|les|l|un|une|des|du|de|d)\b/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
     const varier = m => [m, m.replace(/(\w{3,})s\b/g, '$1'), m.replace(/(\w{3,})\b/g, '$1s')];
+    const formes = liste => (liste || []).map(m => canon(m).trim()).filter(m => m.length >= 3).flatMap(varier);
+    const cite = (texte, mots) => mots.some(m => texte.includes(' ' + m + ' '));
+    const APPARENCE = formes(['couleur', 'teinte', 'apparence', 'aspect', 'physique', 'ressemble', 'ressembler', 'décris', 'décrire',
+      'vêtu', 'vêtue', 'habillé', 'habillée', 'vêtement', 'costume', 'tenue']);   // question sur ce qu'on voit : jamais d'image
+    // Les listes de mots ne suffisent pas : « combien de… », « que porte / tient… » et, en vrai ou faux, « le lutin est / a / porte… » décrivent aussi l'image.
+    const DEMANDE_VUE = / combien (?!temps |jours? |nuits? |an(?:s|nees?)? |fois |heures? )| qu(?:e|oi)? (?:a|ont|porte|portent|tient|tiennent) /;
+    const DECRIT = / (?:n )?(?:a|ont|est|sont|porte|portent|possede|possedent|tient|tiennent|semble|semblent|parait|sourit|mesure) /;
     const images = catalogue.items.filter(item => item.type === 'illustration' && item.image &&
       (item.matiere === 'tous' || matieres.includes(normaliser(item.matiere || '')) || (item.matieres || []).some(m => matieres.includes(normaliser(m)))))
-      .map(item => ({ item, mots: [item.titre, ...(item.mots || [])].map(m => canon(m).trim()).filter(m => m.length >= 3).flatMap(varier), n: 0 }));
+      .map(item => ({ item, mots: formes([item.titre, ...(item.mots || [])]), montre: formes(item.montre), sauf: formes(item.sauf), n: 0 }));
     if (!images.length) return [];
     const posees = [];
     lignes.forEach((ligne, i) => {
@@ -892,12 +901,14 @@ V|La lave est de la roche fondue.|V|…</pre></div>
       const champs = ligne.split('|'), format = champs[0].trim();
       if (!/^[QVSN]$/.test(format) || champs.some(c => /^\s*(?:img|fig|sch|dire|notes|svg)=/.test(c))) return;
       const question = canon(champs[1]);
+      if (cite(question, APPARENCE) || DEMANDE_VUE.test(question)) return;
+      const decrit = mot => format === 'V' && question.split(' ' + mot).slice(1).some(suite => suite.search(DECRIT) === 0);
       const reponses = format === 'V' ? '' : canon(champs.slice(2).filter(c => !/^\s*\w+=/.test(c)).join(' | '));
       let choix = null, long = 0;
       for (const img of images) {
-        if (img.n >= parImage) continue;
+        if (img.n >= parImage || cite(reponses, img.mots) || cite(question + reponses, img.montre) || cite(question, img.sauf) || img.mots.some(decrit)) continue;
         for (const mot of img.mots) {
-          if (mot.length > long && question.includes(' ' + mot + ' ') && !reponses.includes(' ' + mot + ' ')) { choix = img; long = mot.length; }
+          if (mot.length > long && question.includes(' ' + mot + ' ')) { choix = img; long = mot.length; }
         }
       }
       if (!choix) return;
