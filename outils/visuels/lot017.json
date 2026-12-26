@@ -932,7 +932,17 @@
     "type": "illustration",
     "montre": [
       "roux",
-      "couleur"
+      "couleur",
+      "teinte",
+      "pelage",
+      "orange",
+      "fourrure",
+      "patte",
+      "oreille",
+      "queue",
+      "museau",
+      "blanc",
+      "noir"
     ]
   },
   {
