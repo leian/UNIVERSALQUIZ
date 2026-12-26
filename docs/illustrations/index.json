@@ -1,5 +1,5 @@
 {
- "v": 28,
+ "v": 29,
  "items": [
   {
    "id": "cellule-animale",
@@ -28397,6 +28397,20 @@
     "CM2",
     "6e",
     "5e"
+   ],
+   "montre": [
+    "aile",
+    "queue",
+    "écaille",
+    "griffe",
+    "vert",
+    "verte",
+    "patte",
+    "voler",
+    "vole",
+    "corne",
+    "dent",
+    "cou"
    ]
   },
   {
@@ -28444,6 +28458,17 @@
     "CM2",
     "6e",
     "5e"
+   ],
+   "montre": [
+    "barbe",
+    "barbu",
+    "bâton",
+    "main",
+    "ceinture",
+    "taille"
+   ],
+   "sauf": [
+    "haricot géant"
    ]
   },
   {
@@ -28490,6 +28515,12 @@
     "CM2",
     "6e",
     "5e"
+   ],
+   "montre": [
+    "pantalon",
+    "gilet",
+    "cheveux",
+    "pied"
    ]
   },
   {
@@ -28535,6 +28566,13 @@
     "CM2",
     "6e",
     "5e"
+   ],
+   "montre": [
+    "cape",
+    "cheveux"
+   ],
+   "sauf": [
+    "petit prince"
    ]
   },
   {
@@ -28580,6 +28618,12 @@
     "CM2",
     "6e",
     "5e"
+   ],
+   "montre": [
+    "couronne",
+    "robe",
+    "cheveux",
+    "bijou"
    ]
   },
   {
@@ -28626,6 +28670,16 @@
     "CM2",
     "6e",
     "5e"
+   ],
+   "montre": [
+    "couronne",
+    "barbe",
+    "tête",
+    "manteau",
+    "cape",
+    "robe",
+    "âgé",
+    "vieux"
    ]
   },
   {
@@ -28671,6 +28725,14 @@
     "CM2",
     "6e",
     "5e"
+   ],
+   "montre": [
+    "couronne",
+    "tête",
+    "robe",
+    "cape",
+    "manteau",
+    "bijou"
    ]
   },
   {
@@ -28711,6 +28773,15 @@
     "5e",
     "4e",
     "3e"
+   ],
+   "montre": [
+    "armure",
+    "cape",
+    "casque",
+    "épée",
+    "lion",
+    "bouclier",
+    "rouge"
    ]
   },
   {
@@ -28756,6 +28827,16 @@
     "CM2",
     "6e",
     "5e"
+   ],
+   "montre": [
+    "bonnet",
+    "tête",
+    "oreille",
+    "pointu",
+    "pointue",
+    "taille",
+    "vert",
+    "verte"
    ]
   },
   {
@@ -28796,6 +28877,10 @@
     "5e",
     "4e",
     "3e"
+   ],
+   "montre": [
+    "robe",
+    "cheveux"
    ]
   },
   {
@@ -28841,6 +28926,12 @@
     "CM2",
     "6e",
     "5e"
+   ],
+   "montre": [
+    "pierre",
+    "rocher",
+    "roche",
+    "lierre"
    ]
   },
   {
@@ -28888,6 +28979,15 @@
     "CM2",
     "6e",
     "5e"
+   ],
+   "montre": [
+    "coupole",
+    "dôme",
+    "or",
+    "doré",
+    "dorée",
+    "palmier",
+    "escalier"
    ]
   },
   {
@@ -28930,6 +29030,14 @@
     "5e",
     "4e",
     "3e"
+   ],
+   "montre": [
+    "sang",
+    "tache",
+    "métal",
+    "rouillé",
+    "rouillée",
+    "fer"
    ]
   },
   {
@@ -28975,6 +29083,13 @@
     "CM2",
     "6e",
     "5e"
+   ],
+   "montre": [
+    "étoile",
+    "forme",
+    "bout",
+    "or",
+    "bois"
    ]
   },
   {
@@ -29021,6 +29136,13 @@
     "CM2",
     "6e",
     "5e"
+   ],
+   "montre": [
+    "ovale",
+    "forme",
+    "cadre",
+    "pied",
+    "rubis"
    ]
   },
   {
@@ -29068,6 +29190,13 @@
     "CM2",
     "6e",
     "5e"
+   ],
+   "montre": [
+    "légume",
+    "roue",
+    "orange",
+    "cheval",
+    "chevaux"
    ]
   },
   {
@@ -29113,6 +29242,13 @@
     "CM2",
     "6e",
     "5e"
+   ],
+   "montre": [
+    "talon",
+    "transparent",
+    "transparente",
+    "matière",
+    "matériau"
    ]
   },
   {
@@ -29135,8 +29271,7 @@
    ],
    "mots": [
     "haricot géant",
-    "tige de haricot géante",
-    "haricot"
+    "tige de haricot géante"
    ],
    "image": "haricot-geant.webp",
    "w": 1000,
@@ -29159,6 +29294,14 @@
     "CM2",
     "6e",
     "5e"
+   ],
+   "montre": [
+    "nuage",
+    "ciel",
+    "feuille",
+    "vert",
+    "verte",
+    "tige"
    ]
   },
   {
@@ -29182,8 +29325,7 @@
    "mots": [
     "lampe merveilleuse",
     "lampe magique",
-    "lampe d’aladin",
-    "lampe"
+    "lampe d’aladin"
    ],
    "image": "lampe-merveilleuse.webp",
    "w": 1000,
@@ -29206,6 +29348,13 @@
     "CM2",
     "6e",
     "5e"
+   ],
+   "montre": [
+    "or",
+    "doré",
+    "dorée",
+    "métal",
+    "forme"
    ]
   },
   {
@@ -29245,6 +29394,13 @@
     "5e",
     "4e",
     "3e"
+   ],
+   "montre": [
+    "œil",
+    "yeux",
+    "barbe",
+    "front",
+    "taille"
    ]
   },
   {
@@ -29283,6 +29439,15 @@
     "5e",
     "4e",
     "3e"
+   ],
+   "montre": [
+    "taureau",
+    "tête",
+    "corne",
+    "corps",
+    "moitié",
+    "homme",
+    "animal"
    ]
   },
   {
@@ -29322,6 +29487,13 @@
     "5e",
     "4e",
     "3e"
+   ],
+   "montre": [
+    "voile",
+    "rame",
+    "mât",
+    "proue",
+    "bois"
    ]
   },
   {
@@ -29360,6 +29532,15 @@
     "5e",
     "4e",
     "3e"
+   ],
+   "montre": [
+    "bois",
+    "matière",
+    "matériau",
+    "roue",
+    "roulette",
+    "roule",
+    "rouler"
    ]
   },
   {
@@ -29380,7 +29561,6 @@
    "mots": [
     "gorgone méduse",
     "la gorgone",
-    "chevelure de serpents",
     "méduse"
    ],
    "image": "meduse-mythologie.webp",
@@ -29400,6 +29580,13 @@
     "5e",
     "4e",
     "3e"
+   ],
+   "montre": [
+    "serpent",
+    "cheveux",
+    "chevelure",
+    "tête",
+    "robe"
    ]
   },
   {
@@ -29441,6 +29628,16 @@
     "5e",
     "4e",
     "3e"
+   ],
+   "montre": [
+    "chapeau",
+    "jambe",
+    "barbe",
+    "bandeau",
+    "crochet",
+    "perroquet",
+    "sabre",
+    "moustache"
    ]
   },
   {
@@ -29481,6 +29678,12 @@
     "5e",
     "4e",
     "3e"
+   ],
+   "montre": [
+    "palmier",
+    "arbre",
+    "plage",
+    "sable"
    ]
   },
   {
@@ -29526,6 +29729,12 @@
     "CM2",
     "6e",
     "5e"
+   ],
+   "montre": [
+    "cuir",
+    "matière",
+    "matériau",
+    "boucle"
    ]
   },
   {
@@ -29573,6 +29782,20 @@
     "CM2",
     "6e",
     "5e"
+   ],
+   "montre": [
+    "roux",
+    "couleur",
+    "teinte",
+    "pelage",
+    "orange",
+    "fourrure",
+    "patte",
+    "oreille",
+    "queue",
+    "museau",
+    "blanc",
+    "noir"
    ]
   },
   {
@@ -30064,6 +30287,16 @@
     "CM2",
     "6e",
     "5e"
+   ],
+   "montre": [
+    "maigre",
+    "gros",
+    "grosse",
+    "barbe",
+    "massue",
+    "taille",
+    "dent",
+    "ceinture"
    ]
   },
   {
@@ -30109,6 +30342,20 @@
     "CM2",
     "6e",
     "5e"
+   ],
+   "montre": [
+    "chapeau",
+    "tête",
+    "âgé",
+    "âgée",
+    "vieille",
+    "vieux",
+    "jeune",
+    "cape",
+    "robe",
+    "balai",
+    "chat",
+    "verrue"
    ]
   },
   {
@@ -30156,6 +30403,14 @@
     "CM2",
     "6e",
     "5e"
+   ],
+   "montre": [
+    "aile",
+    "robe",
+    "voler",
+    "vole",
+    "baguette",
+    "cheveux"
    ]
   },
   {
@@ -30201,6 +30456,19 @@
     "CM2",
     "6e",
     "5e"
+   ],
+   "montre": [
+    "pelage",
+    "gris",
+    "grise",
+    "noir",
+    "noire",
+    "poil",
+    "fourrure",
+    "patte",
+    "queue",
+    "oreille",
+    "dent"
    ]
   },
   {
@@ -30242,6 +30510,17 @@
     "5e",
     "4e",
     "3e"
+   ],
+   "montre": [
+    "sanglier",
+    "animal",
+    "corne",
+    "défense",
+    "poil",
+    "cape"
+   ],
+   "sauf": [
+    "bête du gévaudan"
    ]
   },
   {
@@ -30282,6 +30561,15 @@
     "5e",
     "4e",
     "3e"
+   ],
+   "montre": [
+    "couleur",
+    "teinte",
+    "barbe",
+    "bleu",
+    "bleue",
+    "chapeau",
+    "plume"
    ]
   },
   {
@@ -30602,6 +30890,12 @@
     "CM2",
     "6e",
     "5e"
+   ],
+   "montre": [
+    "tour",
+    "drapeau",
+    "toit",
+    "drapeaux"
    ]
   },
   {
@@ -30649,6 +30943,11 @@
     "CM2",
     "6e",
     "5e"
+   ],
+   "montre": [
+    "arbre",
+    "chemin",
+    "sentier"
    ]
   },
   {
@@ -30694,6 +30993,15 @@
     "CM2",
     "6e",
     "5e"
+   ],
+   "montre": [
+    "toit",
+    "chaume",
+    "paille",
+    "fenêtre",
+    "cheminée",
+    "volet",
+    "fleur"
    ]
   },
   {
@@ -30740,6 +31048,15 @@
     "CM2",
     "6e",
     "5e"
+   ],
+   "montre": [
+    "fenêtre",
+    "toit",
+    "porte",
+    "escalier",
+    "pierre",
+    "forme",
+    "ronde"
    ]
   }
  ]
