@@ -118,6 +118,18 @@ test('Modération : contrôle version, filtre parental, correction publique, ref
   assert.ok((await moderer(db,{id:p.id,attendu:T,action:'refuse'}, {},now)).ok);
   assert.ok((await moderer(db,{id:p.id,attendu:T+1,action:'supprimer'}, {},now)).ok);
 });
+test('Suppression en lot : propositions seulement, version contrôlée, envoi incertain préservé, sélection bornée',async()=>{
+  const db=makeDB(),ids=[];
+  for(const n of [1,2,3,4])ids.push((await recevoir(db,{...prop,texte:quiz.replace('Question 1','Question '+n+'0')},now)).id);
+  await recevoir(db,err,now);const e=rows(db).find(r=>r.type==='erreur');
+  db.sql.prepare("UPDATE reception SET statut='publie' WHERE id=?").run(ids[0]);
+  db.sql.prepare("INSERT INTO mails_v2(id,date,reception_id,usage,statut) VALUES('m',?,?,'aide','incertain')").run(T,ids[2]);
+  const lot=lignes=>moderer(db,{action:'supprimer-lot',lignes},{},now),l=id=>({id,attendu:T});
+  for(const x of [undefined,[],[l(ids[0]),l(ids[0])],[{id:"x' OR 1",attendu:T}],[{id:ids[0]}],Array.from({length:26},(_,i)=>l('a'+i))])assert.ok((await lot(x)).erreur);
+  assert.equal(rows(db).length,5);
+  assert.deepEqual(await lot([l(ids[0]),{id:ids[1],attendu:T-1},l(ids[2]),l(ids[3]),l(e.id)]),{ok:true,n:2,refus:3});
+  assert.deepEqual(rows(db).map(r=>r.id).sort(),[ids[1],ids[2],e.id].sort());
+});
 test('POST administration : Access, origine exacte, activation séparée',async()=>{
   const db=makeDB(),p=await recevoir(db,prop,now);
   const env={ACCESS_AUD:'recette',RECEPTION_ADMIN_ACTIVE:'recette',RECEPTION_DB:db};
@@ -185,6 +197,13 @@ test('Bibliothèque : publication validée, version, retraite, réintégration, 
   const d=JSON.parse(construireChangement(c,{action:'reintegrer',id:draft.id},now).fichiers[0].content);assert.equal(d.quiz[0].v,2);assert.equal(d.retires.length,0);
   for(const x of [{...draft,id:'../autre'},{...draft,classes:['x']},{...draft,texte:quiz+'\nparent@example.invalid'},{...draft,texte:quiz+'\nQ|insulte connard|x|y'}])assert.throws(()=>construireChangement(catalog,x,now));
 });
+test('Bibliothèque en lot : un seul fichier, retrait puis oubli, tout ou rien',()=>{
+  let c=catalog;for(const id of ['quiz-a','quiz-b','quiz-c'])c=JSON.parse(construireChangement(c,{...draft,id},now).fichiers[0].content);
+  const p=construireChangement(c,{action:'retirer',ids:['quiz-a','quiz-c'],raison:'Doublon'},now),r=JSON.parse(p.fichiers[0].content);
+  assert.equal(p.id,'2 quiz');assert.equal(p.fichiers.length,1);assert.deepEqual(r.quiz.map(q=>q.id),['quiz-b']);assert.ok(r.retires.every(x=>x.raison==='Doublon'&&x.entree));
+  assert.equal(JSON.parse(construireChangement(r,{action:'oublier',ids:['quiz-a','quiz-c']},now).fichiers[0].content).retires.length,0);
+  for(const x of [{action:'retirer',ids:[]},{action:'retirer',ids:['quiz-a','quiz-a']},{action:'retirer',ids:['quiz-a','absent']},{action:'reintegrer',ids:['quiz-a']},{action:'publier',ids:['quiz-a']}])assert.throws(()=>construireChangement(c,x,now));
+});
 test('Bibliothèque : aperçu sans écriture ; PR brouillon bornée à deux fichiers et idempotence',async()=>{
   const db=makeDB();let appels=[];const sha='a'.repeat(40);
   const fetcher=async(url,o)=>{
@@ -205,6 +224,33 @@ test('Bibliothèque : aperçu sans écriture ; PR brouillon bornée à deux fich
   const post=appels.filter(x=>x.method==='POST');assert.equal(post.length,4);assert.deepEqual(post[0].body.tree.map(x=>x.path),['docs/bibliotheque/index.json','docs/bibliotheque/fleur-test.txt']);
   assert.match(post[2].body.ref,/^refs\/heads\/console\/biblio-/);assert.equal(post[3].body.draft,true);assert.equal(post[3].body.base,'main');
   assert.ok((await bibliotheque(db,env,d,fetcher,now)).erreur);assert.equal(appels.filter(x=>x.method==='POST').length,4);
+});
+test('Bibliothèque : suppression directe sur main, avance rapide seulement ; publier et réintégrer restent en PR',async()=>{
+  const sha='a'.repeat(40),neuf='b'.repeat(40);let index=catalog,appels=[],refuse=false;
+  for(const id of ['quiz-a','quiz-b'])index=JSON.parse(construireChangement(index,{...draft,id},now).fichiers[0].content);
+  const fetcher=async(url,o)=>{
+    const p=new URL(url).pathname.split('/UNIVERSALQUIZ')[1],body=o.body?JSON.parse(o.body):null;appels.push({p,method:o.method,body});
+    if(p==='/git/ref/heads/main')return Response.json({object:{sha}});
+    if(p.startsWith('/contents/'))return Response.json({encoding:'base64',content:Buffer.from(p.endsWith('.json')?JSON.stringify(index):quiz).toString('base64')});
+    if(p==='/git/commits/'+sha)return Response.json({tree:{sha}});
+    if(p==='/git/refs/heads/main')return refuse?Response.json({},{status:422}):Response.json({object:{sha:body.sha}});
+    if(p==='/git/commits')return Response.json({sha:neuf});
+    if(p==='/git/trees'||p==='/git/refs')return Response.json({sha});
+    if(p==='/pulls')return Response.json({number:123});
+    throw Error('Route imprévue.');
+  };
+  const env={BIBLIO_ACTIVE:'pr',GITHUB_BIBLIO_PR:'fictif',BIBLIO_SUPPRESSION:'directe'};
+  const jouer=async(d,e=env)=>{const db=makeDB(),a=await bibliotheque(db,e,d,fetcher,now);appels=[];return bibliotheque(db,e,{...d,base:a.base,empreinte:a.empreinte,envoyer:true,confirmer:true,sansDonnees:true},fetcher,now);};
+  const lot={action:'retirer',ids:['quiz-a','quiz-b'],raison:''};
+  assert.deepEqual(await jouer(lot),{ok:true,directe:true});
+  assert.deepEqual(appels.filter(x=>x.p==='/git/refs/heads/main').map(x=>[x.method,x.body]),[['PATCH',{sha:neuf,force:false}]]);
+  assert.ok(!appels.some(x=>x.p==='/pulls'||x.p==='/git/refs'));
+  refuse=true;assert.match((await jouer(lot)).erreur,/non confirmée/);refuse=false;
+  assert.equal((await jouer(lot,{...env,BIBLIO_SUPPRESSION:''})).pr,123);
+  assert.equal((await jouer({...draft,id:'quiz-c'})).pr,123);assert.ok(!appels.some(x=>x.method==='PATCH'));
+  index=JSON.parse(construireChangement(index,{action:'retirer',id:'quiz-a'},now).fichiers[0].content);
+  assert.equal((await jouer({action:'reintegrer',id:'quiz-a'})).pr,123);assert.ok(!appels.some(x=>x.method==='PATCH'));
+  assert.ok((await jouer(lot,{BIBLIO_SUPPRESSION:'directe'}).catch(()=>({erreur:1}))).erreur);
 });
 const prod={MAIL_ACTIVE:'production',ADMIN_ROLLOUT:'autorise',RECEPTION_ADMIN_ACTIVE:'production',MAIL_PLAFOND_24H:'2',GMAIL_CLIENT_ID:'fictif',GMAIL_CLIENT_SECRET:'fictif',GMAIL_REFRESH_TOKEN:'fictif',MAIL_DEDUP_KEY:'x'.repeat(32)};
 test('Réponse réelle simulée : destinataire tiré de D1, activation explicite, journal, statut et quota',async()=>{

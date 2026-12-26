@@ -258,6 +258,14 @@ Recette locale de cet incrément : construction réussie, 18/18 tests `worker.te
 Synchronisation Wrangler : `config-recette.mjs` dérive `CLOUDFLARE_ANALYTICS_ACCOUNT_ID` du compte déjà vérifié dans `CONSOLE_RECETTE_CONFIG`, sans ajouter d'identifiant au dépôt. Le jeton reste un secret du Worker, jamais dans `vars`. Pas de `keep_vars: true` global : conserver les garde-fous de recette explicitement déclarés. [Référence Wrangler](https://developers.cloudflare.com/workers/wrangler/configuration/#source-of-truth). Yan signale avoir ajouté les variables dans Cloudflare ; présence effective et lecture Analytics réelle à confirmer. Aucune mise en production.
 
 
+### 23/12/2026 — Mesures automatiques en production
+
+La lecture Cloudflare fonctionne aussi en production autorisée (`RECEPTION_ADMIN_ACTIVE=production` et `ADMIN_ROLLOUT=autorise`), à l'ouverture de Quotas et sur demande, sans lecture périodique ni enregistrement. La jauge Drive est une **estimation haute** : pointe par minute sur 24 h comptée par le relais × 200 unités (téléchargement, méthode la plus chère du modèle) ; ce n'est pas un relevé Google. 
+
+Présentation : verdict en tête (jamais « Tout va bien » si une mesure manque), une carte par mesure avec son explication (`QUOTAS_CLAIRS` de `quota-model.mjs`), simulation en un tableau, détails techniques repliés. La saisie manuelle a été retirée.
+
+Deux secrets du Worker `soccaquiz-console`, saisis par Yan seulement : `CLOUDFLARE_ANALYTICS_TOKEN` (jeton dédié, permission *Account Analytics Read*, compte SoccaQuiz) et `RELAIS_BILAN_TOKEN` (même valeur que `JETON_CONSOLE` du relais, à ne pas modifier). Sans eux, la page l'indique et rien n'est appelé. `wrangler deploy` conserve ces secrets.
+
 ### 21/12/2026 — Diagnostic Analytics indépendant (recette #248)
 
 Le déploiement `ce42167` a réussi, mais après renouvellement et installation du secret Analytics, l'écran passe de « non configurée » à « indisponibles ». Aucun total réel attesté. Le diagnostic remplace la requête combinée par **deux POST fixes parallèles au maximum par actualisation** (Workers et D1 séparés, même journée UTC, délai commun de 6 s, limite de 64 Kio par réponse, sans retry ni redirection). Un échec d'un jeu ne masque plus un total valide de l'autre. Chaque jeu renvoie seulement un état, une cause fermée et éventuellement le statut HTTP ; aucun message brut, identifiant, secret ni donnée familiale. Les catégories GraphQL sont indicatives, la cause réelle reste à vérifier sur le compte. Aucun appel lorsque non configuré ou hors recette ; pas de polling ni d'appel lié aux réglages de simulation. Le secret reste inchangé, aucun privilège supplémentaire.
@@ -349,3 +357,13 @@ Déploiement de recette du run 50887621117 (37a4adc) approuvé par Yan et réuss
 | Lecture Cloudflare Analytics | reçue à 08:13:47 UTC : 16 requêtes Workers, 23 lignes D1 lues, 7 écrites depuis minuit UTC (relevé éventuellement différé ou échantillonné) |
 
 Ces chiffres montrent que la mesure fonctionne, pas la capacité à 50 000 utilisateurs. Non essayés : envoi à une vraie famille, invitation à une autre adresse, refus d'un autre compte par Access, charge distante, import de données réelles. L'application OAuth est en mode « Test » (confirmé par Yan le 22/12) : le jeton de renouvellement expire sept jours après l'autorisation. Suite et plan de bascule : [BASCULE.md](BASCULE.md).
+
+### 23/12 — listes compactes et suppression en lot (demande de Yan)
+
+- Navigation et cartes reprennent la présentation de l'ancienne console Apps Script (onglets à icônes, une ligne par quiz).
+- Propositions : « À relire » et « Déjà traitées » ; cases à cocher et « Supprimer les quiz sélectionnés » (`supprimer-lot`, 25 au plus, version contrôlée, jamais une demande dont un envoi est incertain). Supprimer une proposition publiée ne touche pas à la bibliothèque. « Rouvrir » s'appelle « Remettre à relire » et n'apparaît que sur un quiz refusé.
+- Bibliothèque : « Retirer les quiz sélectionnés » pour les quiz publiés, « Supprimer » pour les retirés. Hors suppression directe, il crée une seule PR brouillon pour toute la sélection (50 au plus) : retrait réversible des quiz publiés, ou oubli définitif des quiz déjà retirés. Le fichier `.txt` reste toujours sur GitHub.
+- `BIBLIO_ACTIVE` vaut `pr` en production dès que la console est ouverte. Sans le secret `GITHUB_BIBLIO_PR` du Worker `soccaquiz-console`, la bibliothèque reste en lecture seule.
+- Contrôle : `node console/cloudflare/listes.browser.test.mjs` (`CAPTURES=<dossier>` pour les écrans).
+- Onglets regroupés en quatre thèmes : Administration, À traiter, Messages, Contenu. Un thème rouvre le dernier onglet consulté ; liste `THEMES` de `reception-client.js`.
+- Suppressions directes (accord de Yan, 23/12) : avec `BIBLIO_SUPPRESSION=directe` (production), retirer et oublier écrivent un commit sur `main`, sans PR, en avance rapide seulement (refus si `main` a changé). Publier, modifier et réintégrer passent toujours par une PR brouillon.

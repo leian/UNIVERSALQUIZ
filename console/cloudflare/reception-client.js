@@ -1,19 +1,61 @@
 (() => {
   const nav=document.getElementById('reception-nav'), panel=document.getElementById('reception'), pilotage=document.getElementById('contenu'),historique=document.getElementById('historique');
   const el=(tag,text,parent)=>{const node=document.createElement(tag);if(text!=null)node.textContent=text;if(parent)parent.append(node);return node;};
-  const button=(label,parent,fn)=>{const b=el('button',label,parent);b.type='button';b.className='btn';b.addEventListener('click',fn);return b;};
+  const button=(label,parent,fn,icone,style)=>{const b=el('button',null,parent);b.type='button';b.className='btn'+(style?' '+style:'');if(icone)b.innerHTML=ICONE(icone);b.append(label);b.addEventListener('click',fn);return b;};
+  const NOMS={francais:'Français',maths:'Maths',sciences:'Sciences',anglais:'Anglais',histoire:'Histoire',geographie:'Géographie',musique:'Musique',autre:'Autre'};
+  const bloc=(tag,classe,parent)=>{const n=el(tag,null,parent);n.className=classe;return n;};
+  const pluriel=(n,mot)=>n+' '+mot+(n>1?'s':'');
+  // Ligne compacte : case facultative, titre, étiquette, détail sur une ligne, boutons à droite.
+  function ligne(parent,titre,statut,meta){
+    const card=bloc('article','carte',parent),l=bloc('div','ligne',card),corps=bloc('div','corps',l);
+    const h=el('h3',titre+' ',corps);if(statut){const e=el('span',statut[1],h);e.className='etiq '+statut[0];}
+    const m=el('div',meta.filter(Boolean).join(' · '),corps);m.className='meta';
+    return {card,l,corps,actions:bloc('div','actions',l)};
+  }
+  // Barre « Tout sélectionner » + suppression, propre à une liste : rien n'est coché hors de la liste visible.
+  function barreLot(parent,supprimer,actif=true,libelle='Supprimer les quiz sélectionnés'){
+    const barre=bloc('div','lot',parent),cases=[],label=el('label',null,barre),tout=el('input',null,label);tout.type='checkbox';label.append('Tout sélectionner');
+    const etat=el('span',null,barre);etat.setAttribute('role','status');
+    let enCours=false;
+    const choisis=()=>cases.filter(c=>c.x.checked);
+    const b=button(libelle,barre,async()=>{
+      enCours=true;maj();
+      try{await supprimer(choisis().map(c=>c.item),etat);}catch(e){etat.textContent=e.message;}
+      finally{enCours=false;maj();}
+    },'trash','danger');
+    function maj(){const n=choisis().length;b.lastChild.textContent=libelle+(n?' ('+n+')':'');b.disabled=enCours||!actif||!n;tout.checked=n>0&&n===cases.length;tout.indeterminate=n>0&&n<cases.length;for(const c of [tout,...cases.map(c=>c.x)])c.disabled=enCours;}
+    tout.addEventListener('change',()=>{for(const c of cases)c.x.checked=tout.checked;maj();});
+    maj();
+    return {barre,cocher(l,titre,item){const x=el('input');x.type='checkbox';x.setAttribute('aria-label','Sélectionner '+titre);l.prepend(x);x.addEventListener('change',maj);cases.push({x,item});maj();}};
+  }
   let generation=0, type='';
-  function selection(t){generation++;type=t;panel.classList.toggle('quota-vue',t==='quotas');const legacy=['mascottes','saisons','recompenses'].includes(t);
+  function selection(t){generation++;marquer(t);
+    type=t;panel.classList.toggle('quota-vue',t==='quotas');const legacy=['mascottes','saisons','recompenses'].includes(t);
     window.SQHistorique?.fermer();pilotage.hidden=!!t;panel.hidden=!t||legacy;historique.hidden=!legacy;
     if(legacy){window.SQHistorique?.ouvrir(t);return;}
     if(t==='bibliotheque')bibliotheque(generation);else if(t==='invitations')invitations(generation);else if(t==='stat')statistiques(generation);else if(t==='quotas')quotas(generation);else if(t==='liens')liens();else if(t==='reglages')reglages(generation);else if(t)charger(t,null,generation);
   }
-  button('Pilotage',nav,()=>selection(''));
-  for(const [t,label] of Object.entries({proposition:'Propositions',erreur:'Erreurs',aide:'Aide',stat:'Statistiques',illus:'Schémas manquants'}))button(label,nav,()=>selection(t));
-  button('Quotas',nav,()=>selection('quotas'));
-  button('Bibliothèque',nav,()=>selection('bibliotheque'));
-  button('Invitations',nav,()=>selection('invitations'));
-  for(const [t,label] of Object.entries({mascottes:'Mascottes',saisons:'Saisons',recompenses:'Récompenses',liens:'Liens',reglages:'Réglages'}))button(label,nav,()=>selection(t));
+  // Deux niveaux : un thème, puis ses onglets. Un thème rouvre le dernier onglet consulté.
+  const THEMES=[
+    ['Administration','settings',[['','chart','Pilotage'],['stat','chart','Statistiques'],['quotas','chart','Quotas'],['liens','link','Liens'],['reglages','settings','Réglages']]],
+    ['À traiter','inbox',[['proposition','inbox','Propositions'],['erreur','flag','Erreurs'],['illus','eye','Schémas manquants']]],
+    ['Messages','mail',[['aide','aide','Aide'],['invitations','mail','Invitations']]],
+    ['Contenu','book',[['bibliotheque','book','Bibliothèque'],['mascottes','star','Mascottes'],['saisons','star','Saisons'],['recompenses','gift','Récompenses']]]
+  ];
+  const themes=bloc('div','themes',nav),groupes=THEMES.map(([nom,ic,onglets])=>{
+    const g={dernier:onglets[0][0],b:button(nom,themes,()=>{if(g.rang.hidden)selection(g.dernier);},ic),rang:el('div')};
+    g.b.className='theme';g.rang.className='rang';g.rang.setAttribute('role','group');g.rang.setAttribute('aria-label',nom);nav.append(g.rang);
+    for(const [t,i,label] of onglets){const b=button(label,g.rang,()=>selection(t),i);b.className='onglet';b.dataset.o=t;}
+    return g;
+  });
+  function marquer(t){
+    for(const g of groupes){
+      let ici=false;
+      for(const b of g.rang.children){const on=b.dataset.o===t;b.classList.toggle('on',on);if(on){ici=true;g.dernier=t;b.setAttribute('aria-current','page');}else b.removeAttribute('aria-current');}
+      g.rang.hidden=!ici;g.b.classList.toggle('on',ici);g.b.setAttribute('aria-expanded',ici);
+    }
+  }
+  marquer('');
   function lien(parent,label,url){const a=el('a',label,parent);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;}
   function tableau(parent,titres,lignes){const t=el('table',null,parent);t.className='stats';const head=el('tr',null,t);for(const h of titres)el('th',h,head);for(const l of lignes){const r=el('tr',null,t);for(const v of l)el('td',String(v??''),r);}return t;}
   function liens(){
@@ -28,7 +70,7 @@
   async function reglages(g){
     panel.replaceChildren(el('p','Chargement…'));
     try{const d=await api('/api/reglages');if(g!==generation)return;panel.replaceChildren();el('h2','Réglages',panel);
-      tableau(panel,['Service','État'],[['Access',d.access?'Compte vérifié':'Non vérifié'],['Console reliée aux demandes',d.mode],['GitHub lecture',d.githubLecture?'Jeton configuré':'Lecture publique'],['Bibliothèque',d.bibliotheque?'PR autorisées':'Aperçu seulement'],['Saisons',d.saisons?'PR autorisées':'Plan local'],['Gmail',d.gmailConfigure?d.mail:'Non configuré'],['Plafond mail sur 24 h',d.mailPlafond??'Non défini'],['Bilan relais',d.bilanRelais?'Jeton configuré':'Non relié']]);
+      tableau(panel,['Service','État'],[['Access',d.access?'Compte vérifié':'Non vérifié'],['Console reliée aux demandes',d.mode],['GitHub lecture',d.githubLecture?'Jeton configuré':'Lecture publique'],['Bibliothèque',d.bibliotheque?'PR autorisées':'Aperçu seulement'],['Saisons',d.saisons?'PR autorisées':'Plan local'],['Gmail',d.gmailConfigure?d.mail:'Non configuré'],['Plafond mail sur 24 h',d.mailPlafond??'Non défini'],['Bilan relais',d.bilanRelais?'Jeton configuré':'Non relié'],['Mesures Cloudflare (Quotas)',d.mesuresCloudflare?'Jeton configuré':'Non reliées']]);
       if(d.mode==='recette'){
         const section=el('section',null,panel);el('h3','Diagnostic GitHub',section);
         const resultat=el('div',null,section);resultat.setAttribute('role','status');
@@ -61,92 +103,99 @@
     }catch(e){if(g===generation)panel.replaceChildren(el('p',e.message));}
   }
   function quotas(g){
-    const {QUOTAS_REFERENCE,niveauQuota,projeterQuotas}=QUOTAS_MODELE;
+    const {QUOTAS_REFERENCE,QUOTAS_CLAIRS,DRIVE_UNITES_MAX,niveauQuota,projeterQuotas}=QUOTAS_MODELE;
     const fmt=n=>n.toLocaleString('fr-FR',{maximumFractionDigits:1});
-    const nombre=n=>Number.isSafeInteger(n)&&n>=0;
+    const part=r=>r>0&&r<0.1?'moins de 0,1 %':fmt(r)+' %';
     panel.replaceChildren(el('h2','Capacité et quotas'));
-    el('p','Seuils de vigilance : 70 %, 85 %, 95 %. À 100 %, le plafond de référence est atteint. Références publiques Free et Standard vérifiées le 21/12/2026 ; les plafonds propres au compte restent à confirmer.',panel);
-    function jauge(parent,val,ref){
-      const n=niveauQuota(val,ref.limite);parent.replaceChildren();
-      if(n.ratio===null){el('span','Non renseigné',parent);return;}
-      const p=el('progress',null,parent);p.max=100;p.value=Math.min(100,n.ratio);p.style.width='100%';p.style.accentColor=n.couleur;p.setAttribute('aria-label',ref.nom+' : '+fmt(n.ratio)+' % du plafond de référence');
-      el('p',fmt(n.ratio)+' % — '+n.etat,parent).style.color=n.couleur;
+    const verdict=bloc('section','quota-verdict',panel);verdict.setAttribute('role','status');
+    const alertes=el('div',null,panel);alertes.setAttribute('role','status');
+    const actualiser=button('Actualiser',panel,charger);
+    const mesures={},cartes={},grille=bloc('div','quota-grille',panel);
+    for(const ref of QUOTAS_REFERENCE){
+      const info=QUOTAS_CLAIRS[ref.id],c=bloc('section','carte',grille),h=el('h3',info.titre+' ',c);el('small',info.technique,h);
+      el('p',info.aide,c).className='petit';cartes[ref.id]=el('div',null,c);
+      const d=el('details',null,c);el('summary','Si la limite est atteinte',d);el('p',info.atteinte,d);lien(d,'Voir chez '+(ref.id==='drive'?'Google':'Cloudflare'),ref.tableau);
     }
-    const observation=el('section',null,panel);observation.className='box';
-    el('h3','Consommation observée',observation);
-    el('p','Cloudflare : relevé agrégé du compte depuis minuit UTC, potentiellement différé ou échantillonné. Ce n’est pas un relevé de facturation. Les unités/minute Drive restent manuelles. La saisie manuelle est locale à cet écran et n’est pas enregistrée.',observation);
-    const etatCF=el('p','Lecture Cloudflare…',observation);etatCF.setAttribute('role','status');
-    let enCoursCF=false;const sortiesCF=new Map();
-    const boutonCF=button('Actualiser les mesures Cloudflare',observation,chargerCF);
+    function afficher(id,n,enCours){
+      const ref=QUOTAS_REFERENCE.find(r=>r.id===id),info=QUOTAS_CLAIRS[id],z=cartes[id];
+      mesures[id]=Number.isFinite(n)&&n>=0?n:null;z.replaceChildren();
+      if(mesures[id]===null){el('p',enCours?'Lecture en cours…':'Mesure indisponible',z);return;}
+      const q=niveauQuota(n,ref.limite),t=el('p',null,z);t.className='quota-part';el('b',part(q.ratio),t).style.color=q.couleur;t.append(' utilisés');
+      const p=el('progress',null,z);p.max=100;p.value=Math.min(100,q.ratio);p.style.accentColor=q.couleur;p.setAttribute('aria-label',info.titre+' : '+part(q.ratio)+' de la limite');
+      el('p',fmt(n)+' sur '+fmt(ref.limite)+' '+info.unite,z).className='petit';
+    }
+    // Jamais « Tout va bien » si une seule mesure manque.
+    function juger(enCours){
+      verdict.replaceChildren();
+      if(enCours){verdict.style.borderColor='';el('span','Lecture des mesures…',verdict);return;}
+      const lus=QUOTAS_REFERENCE.filter(r=>mesures[r.id]!==null).map(r=>({titre:QUOTAS_CLAIRS[r.id].titre,q:niveauQuota(mesures[r.id],r.limite)})).sort((a,b)=>b.q.ratio-a.q.ratio);
+      const manque=QUOTAS_REFERENCE.length-lus.length,max=lus[0],r=max?max.q.ratio:0;
+      const mot=r>=100?'Limite atteinte':r>=85?'Limite proche':r>=70?'À surveiller':manque?'Relevé incomplet':'✓ Tout va bien';
+      const couleur=manque&&r<70?'#6b7280':max.q.couleur;
+      verdict.style.borderColor=couleur;el('b',mot,verdict).style.color=couleur;
+      el('span',(max?'La limite la plus proche est remplie à '+part(r)+' ('+max.titre+'). ':'')+(manque?pluriel(manque,'mesure')+' indisponible'+(manque>1?'s':'')+'. ':'')+'Relevé du '+new Date().toLocaleString('fr-FR',{timeZone:'Europe/Paris',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})+'.',verdict);
+    }
+    const cloudflare=['workers','d1Lectures','d1Ecritures'];
     async function chargerCF(){
-      if(enCoursCF)return;enCoursCF=true;boutonCF.disabled=true;etatCF.textContent='Lecture Cloudflare…';
-      for(const {zone,ref} of sortiesCF.values()){zone.replaceChildren(el('p','Lecture en cours…'));}
       try{
         const x=await api('/api/quotas-cloudflare');if(g!==generation)return;
-        const messages={non_configure:'Lecture Cloudflare non configurée.',refuse:'Accès Cloudflare refusé.',limite:'Limite de lecture Cloudflare atteinte.',indisponible:'Mesures Cloudflare indisponibles.',sans_donnees:'Aucune donnée Cloudflare retournée.',partiel:'Mesures Cloudflare partielles.',ok:'Mesures Cloudflare reçues.'};
-        etatCF.textContent=(messages[x.etat]||messages.indisponible)+(x.etat==='ok'||x.etat==='partiel'?' Journée UTC : '+x.jourUTC+' · lecture à '+new Date(x.luA).toLocaleTimeString('fr-FR',{timeZone:'UTC'})+' UTC.':'');
-        if(x.diagnostics&&(x.etat!=='ok')){
+        const messages={non_configure:'Lecture Cloudflare non configurée. Secret à ajouter : CLOUDFLARE_ANALYTICS_TOKEN.',refuse:'Accès Cloudflare refusé.',limite:'Limite de lecture Cloudflare atteinte.',indisponible:'Mesures Cloudflare indisponibles.',sans_donnees:'Aucune donnée Cloudflare retournée.',partiel:'Mesures Cloudflare partielles.'};
+        if(x.etat!=='ok'){
           const causes={aucune:'Lecture réussie',http:'Erreur HTTP',graphql:'Erreur GraphQL',graphql_acces:'Accès GraphQL refusé',graphql_schema:'Schéma ou paramètres GraphQL refusés',graphql_limite:'Limite GraphQL atteinte',reponse:'Réponse illisible',taille:'Réponse trop volumineuse',compte:'Compte absent ou ambigu',donnees:'Données absentes ou partielles',delai:'Délai dépassé',reseau:'Échec réseau',redirection:'Redirection refusée'};
           const diagnostic=(jeu,nom)=>{
-            const d=x.diagnostics[jeu];if(!d)return '';
+            const d=x.diagnostics?.[jeu];if(!d)return '';
             const cause=Object.hasOwn(causes,d.cause)?causes[d.cause]:'Indisponible';
             return nom+' : '+cause+(Number.isInteger(d.http)&&d.http>=100&&d.http<=599?' (HTTP '+d.http+')':'')+'.';
           };
-          etatCF.textContent+=' '+[diagnostic('workers','Workers'),diagnostic('d1','D1')].filter(Boolean).join(' ');
+          el('p',[messages[x.etat]||messages.indisponible,diagnostic('workers','Workers'),diagnostic('d1','D1')].filter(Boolean).join(' '),alertes);
         }
-        for(const [id,{zone,ref}] of sortiesCF){
-          const n=x.mesures?.[id];zone.replaceChildren(el('p','Cloudflare Analytics : '+(Number.isFinite(n)&&n>=0?fmt(n)+' '+ref.unite:'Non renseigné')));
-          if(Number.isFinite(n)&&n>=0)jauge(el('div',null,zone),n,ref);
-        }
-      }catch{if(g===generation){etatCF.textContent='Mesures Cloudflare indisponibles. Réessayez.';for(const {zone} of sortiesCF.values())zone.replaceChildren(el('p','Cloudflare Analytics : Non renseigné'));}}
-      finally{enCoursCF=false;boutonCF.disabled=false;}
+        for(const id of cloudflare)afficher(id,x.mesures?.[id]??null);
+      }catch{if(g===generation){el('p','Mesures Cloudflare indisponibles. Réessayez.',alertes);for(const id of cloudflare)afficher(id,null);}}
     }
-    for(const ref of QUOTAS_REFERENCE){
-      const c=el('div',null,observation);c.className='carte';
-      el('h4',ref.nom,c);if(ref.id!=='drive'){const zone=el('div',null,c);sortiesCF.set(ref.id,{zone,ref});}const label=el('label','Relevé manuel — '+ref.unite,c);const input=el('input',null,label);input.type='number';input.min='0';input.step='1';input.style.display='block';input.style.maxWidth='100%';input.placeholder='Non renseigné';input.id='quota-releve-'+ref.id;
-      el('p','Référence '+ref.offre+' : '+fmt(ref.limite)+' '+ref.unite,c);
-      const sortie=el('div',null,c);sortie.setAttribute('role','status');
-      jauge(sortie,null,ref);input.addEventListener('input',()=>{const v=input.valueAsNumber;jauge(sortie,nombre(v)?v:null,ref);});
-      lien(c,'Tableau fournisseur',ref.tableau);
-    }
-    const drive=el('section',null,panel);drive.className='box';el('h3','Google Drive — télémétrie du relais',drive);
-    const zone=el('div',null,drive);zone.setAttribute('role','status');
-    let enCours=false;
-    const rafraichir=button('Actualiser les mesures Drive',drive,chargerDrive);
+    // Le relais compte des appels, Google des unités : chaque appel est compté au tarif de la méthode la plus chère.
     async function chargerDrive(){
-      if(enCours)return;enCours=true;rafraichir.disabled=true;
-      zone.replaceChildren(el('p','Lecture du relais…'));
+      let n=null;
       try{
         const x=await api('/api/bilan-relais');if(g!==generation)return;
-        zone.replaceChildren();
-        if(x.sansJeton){el('p','Bilan non relié. Voir Réglages.',zone);return;}
-        const d=x.drive;
-        if(!d||!Array.isArray(d.jours)||!d.jours.length){el('p','Aucune mesure Drive disponible.',zone);return;}
-        const jour=new Intl.DateTimeFormat('fr-CA',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
-        const a=d.jours.find(j=>j.jour===jour);
-        el('p','Dernière lecture : '+new Date().toLocaleString('fr-FR',{timeZone:'Europe/Paris'})+' (Paris). Compteurs indicatifs du relais, distincts des unités facturées et du quota global du projet.',zone);
-        tableau(zone,['Indicateur','Valeur'],[['Appels aujourd’hui (Paris)',a?fmt(a.appels):'Non mesuré'],['Appels sur la période disponible (30 jours max.)',fmt(d.total30)],['Pointe sur 24 h — appels/minute',fmt(d.pointeMinute)],['Refus HTTP 429',fmt(d.quota30)],['Autres erreurs HTTP',fmt(d.erreurs30)]]);
-        el('p','Pas de pourcentage de quota calculé à partir de ces appels bruts : Google pondère les méthodes en unités.',zone);
-      }catch{if(g===generation)zone.replaceChildren(el('p','Bilan du relais indisponible. Réessayez.'));}
-      finally{enCours=false;rafraichir.disabled=false;}
+        const d=x.drive;zone.replaceChildren();
+        if(x.sansJeton)el('p','Bilan non relié. Secret à ajouter : RELAIS_BILAN_TOKEN.',alertes);
+        else if(!d||!Array.isArray(d.jours)||!d.jours.length)el('p','Aucune mesure Drive disponible.',alertes);
+        else{
+          n=d.pointeMinute*DRIVE_UNITES_MAX;
+          const jour=new Intl.DateTimeFormat('fr-CA',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()),a=d.jours.find(j=>j.jour===jour);
+          tableau(zone,['Google Drive, compté par le relais','Valeur'],[['Appels aujourd’hui',a?fmt(a.appels):'Non mesuré'],['Appels sur 30 jours au plus',fmt(d.total30)],['Minute la plus chargée sur 24 h',pluriel(d.pointeMinute,'appel')],['Demandes refusées par Google (quota)',fmt(d.quota30)],['Autres erreurs',fmt(d.erreurs30)]]);
+        }
+      }catch{if(g===generation)el('p','Bilan du relais indisponible. Réessayez.',alertes);}
+      if(g===generation)afficher('drive',n);
     }
-    const scenario=el('section',null,panel);scenario.className='box';el('h3','Projection de croissance — simulation',scenario);
-    el('p','80 % des actifs sont des apprenants (2 parties/jour), 20 % des parents (1 tableau et 0,25 création/jour). Les mesures locales servent de base ; ce ne sont ni les usages enregistrés ni la capacité garantie.',scenario);
-    function choix(t,id,options,def){const l=el('label',t,scenario),c=el('select',null,l);c.id=id;c.style.display='block';for(const v of options){const o=el('option',v+' %',c);o.value=v;}c.value=def;return c;}
-    const actifs=choix('Utilisateurs actifs par jour','quota-actifs',[5,20,50,100],20),onglets=choix('Parents ouvrant Quiz et Réglages','quota-onglets',[0,50,100],50),cache=choix('Défauts de cache Drive','quota-cache',[0,20,50,100],20),pic=choix('Part du trafic concentrée en 10 minutes','quota-pic',[5,10,25],10);
+    let enCours=false;
+    async function charger(){
+      if(enCours)return;enCours=true;actualiser.disabled=true;alertes.replaceChildren();
+      for(const ref of QUOTAS_REFERENCE)afficher(ref.id,null,true);juger(true);
+      await Promise.all([chargerCF(),chargerDrive()]);
+      enCours=false;actualiser.disabled=false;if(g===generation)juger();
+    }
+    const scenario=bloc('section','box',panel);el('h3','Et si SoccaQuiz grandit ?',scenario);
+    const resume=el('p',null,scenario);resume.className='petit';
     const sortie=el('div',null,scenario);sortie.id='quota-projections';sortie.setAttribute('aria-live','polite');
+    const hypotheses=el('details',null,scenario);el('summary','Modifier les hypothèses',hypotheses);
+    function choix(t,id,options,def){const l=el('label',t,hypotheses),c=el('select',null,l);c.id=id;c.style.display='block';for(const v of options){const o=el('option',v+' %',c);o.value=v;}c.value=def;return c;}
+    const actifs=choix('Inscrits actifs chaque jour','quota-actifs',[5,20,50,100],20),onglets=choix('Parents ouvrant les onglets Quiz et Réglages','quota-onglets',[0,50,100],50),cache=choix('Lectures à refaire dans Google Drive (cache vide)','quota-cache',[0,20,50,100],20),pic=choix('Part du trafic concentrée en 10 minutes','quota-pic',[5,10,25],10);
     function rendre(){
-      sortie.replaceChildren();
       const p={actifsPct:+actifs.value,ongletsPct:+onglets.value,cachePct:+cache.value,picPct:+pic.value};
-      for(const inscrits of [5000,10000,25000,50000]){
-        const x=projeterQuotas(inscrits,p),c=el('article',null,sortie);c.className='carte';el('h4',fmt(inscrits)+' inscrits · '+fmt(x.actifs)+' actifs/jour',c);
-        for(const ref of QUOTAS_REFERENCE){const l=el('div',null,c);el('p',ref.nom+' : '+fmt(x[ref.id])+' / '+fmt(ref.limite)+' '+ref.unite,l);jauge(l.appendChild(el('div')),x[ref.id],ref);}
-      }
+      resume.textContent='Simulation, avec '+p.actifsPct+' % des inscrits actifs chaque jour. Ce n’est pas une capacité garantie.';
+      const lignes=[5000,10000,25000,50000].map(n=>{const x=projeterQuotas(n,p),m=QUOTAS_REFERENCE.map(r=>({titre:QUOTAS_CLAIRS[r.id].titre,q:niveauQuota(x[r.id],r.limite)})).sort((a,b)=>b.q.ratio-a.q.ratio)[0];return {n,x,m};});
+      sortie.replaceChildren();const t=tableau(sortie,['Inscrits','Actifs par jour','Limite la plus proche','Remplie à'],lignes.map(({n,x,m})=>[fmt(n),fmt(x.actifs),m.titre,part(m.q.ratio)+(m.q.ratio>=100?' (dépassée)':'')]));
+      lignes.forEach(({m},k)=>{const c=t.rows[k+1].lastChild;c.style.color=m.q.couleur;c.style.fontWeight='700';});
     }
     for(const c of [actifs,onglets,cache,pic])c.addEventListener('change',rendre);
-    el('p','Workers : inclut 0,02 appel de réception par actif et 100 appels admin/jour, hypothèses. D1 : opérations logiques du relais seul, hors index, scans, consolidation et réception. Drive : 3 téléchargements par défaut de cache (200 unités chacun) et 50 unités par écriture ; pic moyen sur 10 min, hors OAuth et autres méthodes. Même sous 70 %, la capacité réelle n’est pas garantie.',scenario);
-    const sources=el('p',null,scenario);for(const ref of QUOTAS_REFERENCE.filter(r=>r.id!=='d1Ecritures')){lien(sources,'Référence '+ref.nom,ref.source);sources.append(' · ');}
-    rendre();chargerDrive();chargerCF();
+    const technique=bloc('details','box',panel);el('summary','Détails techniques',technique);
+    const zone=el('div',null,technique);
+    el('p','Couleurs : vert sous 70 %, puis à surveiller, limite proche à 85 %, limite atteinte à 100 %. Limites publiques des offres Free (Cloudflare) et Standard (Google) relevées le 21/12/2026 ; celles de votre compte restent à confirmer.',technique);
+    el('p','Cloudflare : relevé du compte entier depuis minuit UTC, parfois en retard ou échantillonné ; ce n’est pas une facture. Google Drive : minute la plus chargée sur 24 h × '+DRIVE_UNITES_MAX+' unités par appel, donc une estimation haute et non un relevé de Google.',technique);
+    el('p','Simulation : 80 % des actifs sont des apprenants (2 parties par jour), 20 % des parents (1 tableau et 0,25 création par jour). Workers : avec 0,02 appel de réception par actif et 100 appels d’administration par jour. D1 : opérations du relais seul, hors index et réception. Drive : 3 téléchargements par cache vide et 50 unités par écriture, pic moyen sur 10 minutes.',technique);
+    const sources=el('p','Sources : ',technique);for(const ref of QUOTAS_REFERENCE.filter(r=>r.id!=='d1Ecritures')){lien(sources,ref.nom.replace(' — lectures',''),ref.source);sources.append(' ');}
+    rendre();charger();
   }
   async function statistiques(g,archiveApres=""){
     panel.replaceChildren(el('p','Chargement…'));
@@ -180,16 +229,18 @@
   }
   function formulaireQuiz(parent,initial={},actif=false){
     const form=el('article',null,parent);form.className='carte';
-    el('h3','Préparer un quiz pour la bibliothèque',form);
-    const id=champ(form,'Identifiant (minuscules, chiffres, tirets)','input',initial.id||'');
-    const titre=champ(form,'Titre','input',initial.titre||'');
-    const matiere=champ(form,'Matière','select');
-    for(const m of ['francais','maths','sciences','anglais','histoire','geographie','musique','autre']){const o=el('option',m,matiere);o.value=m;}matiere.value=initial.matiere||'autre';
-    const classes=champ(form,'Classes (séparées par des virgules)','input',(initial.classes||[]).join(', '));
-    const icone=champ(form,'Icône','input',initial.icone||'');
-    const description=champ(form,'Description','input',initial.description||'');
+    el('h3',initial.id?'Modifier un quiz de la bibliothèque':'Relire et publier dans la bibliothèque',form);
+    const grille=bloc('div','grille',form);
+    const id=champ(grille,'Identifiant (minuscules, chiffres, tirets)','input',initial.id||'');
+    const titre=champ(grille,'Titre','input',initial.titre||'');
+    const matiere=champ(grille,'Matière','select');
+    for(const m of ['francais','maths','sciences','anglais','histoire','geographie','musique','autre']){const o=el('option',NOMS[m],matiere);o.value=m;}matiere.value=initial.matiere||'autre';
+    const classes=champ(grille,'Classes (séparées par des virgules)','input',(initial.classes||[]).join(', '));
+    const icone=champ(grille,'Icône','input',initial.icone||'');
+    const description=champ(grille,'Description','input',initial.description||'');
     const texte=champ(form,'Texte de quiz à relire et anonymiser','textarea',initial.texte||'');texte.rows=10;
-    const label=el('label',' Remplacer un quiz existant',form);const remplacer=el('input',null,label);remplacer.type='checkbox';
+    const label=el('label',' Remplacer un quiz existant',form);const remplacer=el('input',null,label);remplacer.type='checkbox';remplacer.checked=!!initial.remplacer;
+    button('Fermer',form,()=>form.remove());
     preparer(form,()=>({action:'publier',id:id.value,titre:titre.value,matiere:matiere.value,classes:classes.value.split(',').map(s=>s.trim()).filter(Boolean),icone:icone.value,description:description.value,texte:texte.value,remplacer:remplacer.checked,...(initial.proposition?{proposition:initial.proposition,attendu:initial.attendu}:{})}),actif);
   }
   function preparer(parent,lire,actif){
@@ -211,18 +262,40 @@
       }catch(e){el('p',e.message,resultat);}finally{b.disabled=false;}
     });
   }
-  async function bibliotheque(g){
+  async function bibliotheque(g,info){
     panel.replaceChildren(el('p','Chargement…'));
     try{
       const data=await api('/api/bibliotheque');if(g!==generation)return;
-      panel.replaceChildren();el('h2','Bibliothèque',panel);formulaireQuiz(panel,{},data.publicationActive);
+      panel.replaceChildren();
+      const actif=data.publicationActive,suite=data.suppressionDirecte?'':' Une demande de fusion (PR) sera créée.';
+      if(info){const p=el('p',info,panel);p.className='message ok';p.setAttribute('role','status');}
+      if(!actif)el('p','Lecture seule : pour modifier ou supprimer ici, il manque le jeton GitHub de la bibliothèque (GITHUB_BIBLIO_PR, dans Cloudflare).',panel).className='message';
+      const editer=async(card,q)=>{
+        card.querySelector('.edition')?.remove();const zone=bloc('div','edition',card);
+        try{const f=await api('/api/bibliotheque?id='+encodeURIComponent(q.id));if(g===generation)formulaireQuiz(zone,{...(q.entree||q),texte:f.texte,remplacer:!q.entree},actif);}catch(e){el('p',e.message,zone);}
+      };
+      const lot=(action,raison)=>async(items,etat)=>{
+        const n=items.length+' quiz';
+        if(!confirm(action==='retirer'?'Retirer '+n+' de la bibliothèque ? Vous pourrez les réintégrer. Les familles qui les ont ajoutés gardent leur copie.'+suite:'Supprimer définitivement '+n+' de la liste des retirés ?'+suite))return;
+        etat.textContent='En cours…';
+        const corps={action,ids:items.map(q=>q.id),raison:raison?.value||''},vu=await api('/api/bibliotheque',corps);
+        const x=await api('/api/bibliotheque',{...corps,base:vu.base,empreinte:vu.empreinte,envoyer:true,confirmer:true,sansDonnees:true});
+        if(x.directe){if(g===generation)bibliotheque(g,action==='retirer'?n+' retiré'+(items.length>1?'s':'')+' de la bibliothèque, visible chez les familles d’ici quelques minutes. Réintégration possible depuis « Retirés ».':n+' supprimé'+(items.length>1?'s':'')+' de la liste des retirés.');return;}
+        etat.textContent=(action==='retirer'?'Retrait préparé, effectif':'Suppression préparée, effective')+' après fusion : ';lien(etat,'PR #'+x.pr,'https://github.com/leian/UNIVERSALQUIZ/pull/'+x.pr);
+      };
       for(const [items,retire] of [[data.quiz,false],[data.retires,true]]){
-        el('h3',retire?'Quiz retirés':'Quiz publiés',panel);
-        for(const q of items){const card=el('article',null,panel);card.className='carte';el('p',q.titre+' — '+q.id,card);
-          button('Relire le quiz',card,async()=>{try{const f=await api('/api/bibliotheque?id='+encodeURIComponent(q.id));if(g===generation)formulaireQuiz(card,{...(q.entree||q),texte:f.texte},data.publicationActive);}catch(e){el('p',e.message,card);}});
-          const raison=retire?null:champ(card,'Motif de retrait (facultatif)');
-          preparer(card,()=>({action:retire?'reintegrer':'retirer',id:q.id,raison:raison?.value||''}),data.publicationActive);
-          if(retire)button('Oublier le retrait',card,()=>preparer(card,()=>({action:'oublier',id:q.id}),data.publicationActive));
+        const box=bloc('section','box',panel);el('h2',(retire?'Retirés de la bibliothèque (':'Bibliothèque publiée (')+items.length+')',box);
+        if(!retire){const zone=el('div');button('Ajouter un quiz à la main',box,()=>{zone.replaceChildren();formulaireQuiz(zone,{},actif);},'plus');box.append(zone);}
+        if(!items.length){el('p',retire?'Aucun quiz retiré.':'La bibliothèque est vide.',box).className='petit';continue;}
+        let raison;
+        const barre=barreLot(box,(i,e)=>lot(retire?'oublier':'retirer',raison)(i,e),actif,retire?undefined:'Retirer les quiz sélectionnés');
+        if(!retire){raison=el('input',null,barre.barre);raison.maxLength=200;raison.placeholder='Raison montrée aux familles (facultatif)';raison.setAttribute('aria-label',raison.placeholder);}
+        for(const q of retire?[...items].reverse():items){
+          const e=q.entree||q,{card,l,actions}=ligne(box,(e.icone?e.icone+' ':'')+(q.titre||q.id),retire?['refuse','Retiré']:null,[NOMS[e.matiere]||e.matiere,(e.classes||[]).join(', '),e.nb&&e.nb+' questions',retire?'retiré le '+(q.date||'?'):'ajouté le '+(q.ajoute||'?'),retire&&q.raison]);
+          barre.cocher(l,q.titre||q.id,q);
+          button(retire?'Corriger et republier':'Modifier',actions,()=>editer(card,q),'eye');
+          lien(actions,'Texte','https://leian.github.io/UNIVERSALQUIZ/bibliotheque/'+encodeURIComponent(q.id)+'.txt').className='btn';
+          if(retire&&q.entree)button('Réintégrer',actions,()=>{card.querySelector('.edition')?.remove();preparer(bloc('div','edition',card),()=>({action:'reintegrer',id:q.id}),actif);},'undo');
         }
       }
     }catch(e){if(g===generation)panel.replaceChildren(el('p',e.message));}
@@ -250,6 +323,40 @@
     }
     button('Actualiser le journal',section,chargerJournal);chargerJournal();
   }
+  function propositions(d,suite,g){
+    const recharger=()=>{if(g===generation)charger('proposition',suite,g);};
+    const supprimer=async(rows,etat)=>{
+      if(!confirm('Supprimer définitivement '+pluriel(rows.length,'proposition')+' ? Un quiz déjà publié reste dans la bibliothèque.'))return;
+      etat.textContent='Suppression…';
+      const r=await api('/api/reception',{action:'supprimer-lot',lignes:rows.map(x=>({id:x.id,attendu:x.maj??x.date}))});
+      if(r.refus){alert(pluriel(r.refus,'proposition')+' non supprimée(s) : modifiée(s) entre-temps ou envoi de mail à vérifier.');}
+      recharger();
+    };
+    const nouvelles=d.lignes.filter(x=>x.statut==='nouveau'),traitees=d.lignes.filter(x=>x.statut!=='nouveau');
+    for(const [rows,titre] of [[nouvelles,'À relire'],[traitees,'Déjà traitées']]){
+      if(rows===traitees&&!rows.length)continue;
+      const box=bloc('section','box',panel);let zone=box;
+      if(rows===nouvelles)el('h2',titre+' ('+rows.length+')',box);
+      else{zone=el('details',null,box);zone.open=!nouvelles.length;el('summary',titre+' ('+rows.length+')',zone);}
+      if(!rows.length){el('p','Aucune proposition à relire sur cette page.',zone).className='petit';continue;}
+      const barre=barreLot(zone,supprimer);
+      for(const row of rows){
+        const q=row.donnees,titreQuiz=q.titre||'Sans titre',version=row.maj??row.date;
+        const {card,l,actions}=ligne(zone,titreQuiz,[row.statut,({nouveau:'À relire',publie:'Publié',refuse:'Refusé'})[row.statut]||row.statut],[new Date(row.date).toLocaleString('fr-FR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}),NOMS[q.matiere]||q.matiere,q.classe,q.nb&&q.nb+' questions',q.version&&'site '+q.version,q.publie&&'publié sous « '+q.publie+' »']);
+        barre.cocher(l,titreQuiz,row);
+        const feedback=el('p');feedback.setAttribute('role','status');
+        const agir=(corps,url='/api/reception')=>async()=>{for(const b of actions.children)b.disabled=true;try{await api(url,corps);recharger();}catch(e){feedback.textContent=e.message;}finally{for(const b of actions.children)b.disabled=false;}};
+        const statut=action=>agir({id:row.id,attendu:version,action});
+        if(row.statut==='nouveau'){
+          button('Relire et publier',actions,async()=>{card.querySelector('.edition')?.remove();const z=bloc('div','edition',card);try{const b=await api('/api/bibliotheque');if(g===generation)formulaireQuiz(z,{titre:q.titre,matiere:q.matiere,classes:q.classe?[q.classe]:[],texte:q.texte,proposition:row.id,attendu:version},b.publicationActive);}catch(e){el('p',e.message,z);}},'eye','principal');
+          button('Refuser',actions,statut('refuse'),'x');
+          button('Déjà fusionné ?',actions,agir({action:'reconcilier',proposition:row.id,attendu:version,confirmer:true},'/api/bibliotheque')).title='Marque la proposition « Publié » si sa PR est fusionnée sur GitHub';
+        }else if(row.statut==='refuse')button('Remettre à relire',actions,statut('nouveau'),'undo');
+        const detail=el('details',null,card);el('summary','Voir le quiz',detail);el('pre',q.texte||'',detail);
+        card.append(feedback);
+      }
+    }
+  }
   async function charger(t,suite,g){
     panel.replaceChildren(el('p','Chargement…'));
     try{
@@ -262,20 +369,21 @@
       if(d.bilan)for(const b of d.bilan)el('p',b.evenement+' : '+b.n+' (hors archives)',panel);
       if(suite)button('Première page',panel,()=>charger(t,null,g));
       if(!d.lignes.length)el('p','Aucune demande.',panel);
-      for(const row of d.lignes){
+      if(t==='proposition')propositions(d,suite,g);else for(const row of d.lignes){
         const card=el('article',null,panel);card.className='carte';
         el('h3',row.donnees.titre||row.donnees.email||row.id,card);
         el('p',new Date(row.date).toLocaleString('fr-FR')+' — '+row.statut,card);
-        for(const [k,v] of Object.entries(row.donnees)){const detail=el('details',null,card);el('summary',k,detail);el('pre',typeof v==='string'?v:JSON.stringify(v,null,2),detail).style.whiteSpace='pre-wrap';}
-        if(!['proposition','erreur','aide'].includes(t))continue;
+        const court=([,v])=>v===''||v==null||typeof v!=='object'&&String(v).length<=80&&!String(v).includes('\n');
+        const champs=Object.entries(row.donnees);
+        el('p',champs.filter(c=>court(c)&&c[1]!==''&&c[1]!=null).map(([k,v])=>k+' : '+v).join(' · '),card).className='meta';
+        for(const [k,v] of champs.filter(c=>!court(c))){const detail=el('details',null,card);el('summary',k,detail);el('pre',typeof v==='string'?v:JSON.stringify(v,null,2),detail).style.whiteSpace='pre-wrap';}
+        if(!['erreur','aide'].includes(t))continue;
         const feedback=el('p',null,card);feedback.setAttribute('role','status');
         const txt=el('textarea',null,card);txt.rows=5;txt.setAttribute('aria-label',t==='erreur'?'Quiz corrigé':'Réponse');txt.value=t==='erreur'?(row.correction||row.donnees.texte||''):'';
-        txt.hidden=t==='proposition';txt.maxLength=t==='erreur'?30000:5000;txt.style.width='100%';
+        txt.maxLength=t==='erreur'?30000:5000;txt.style.width='100%';
         const msg=el('input',null,card);msg.setAttribute('aria-label','Message pour la famille');msg.maxLength=400;msg.value=row.message||'';msg.hidden=t!=='erreur';
-        if(t==='proposition')button('Préparer pour la bibliothèque',card,async()=>{try{const b=await api('/api/bibliotheque');if(g===generation)formulaireQuiz(card,{titre:row.donnees.titre,matiere:row.donnees.matiere,classes:row.donnees.classe?[row.donnees.classe]:[],texte:row.donnees.texte,proposition:row.id,attendu:row.maj??row.date},b.publicationActive);}catch(e){feedback.textContent=e.message;}});
-        if(t==='proposition'&&row.statut!=='publie')button('Vérifier la publication sur GitHub',card,async()=>{if(!confirm('Vérifier la PR et rapprocher la proposition si son contenu est fusionné ?'))return;try{await api('/api/bibliotheque',{action:'reconcilier',proposition:row.id,attendu:row.maj??row.date,confirmer:true});if(g===generation)charger(t,suite,g);}catch(e){feedback.textContent=e.message;}});
-        const actions=t==='proposition'?{refuse:'Refuser',nouveau:'Rouvrir'}:t==='erreur'?{corrige:'Corriger', 'sans-erreur':'Sans erreur',nouveau:'Rouvrir'}:{...(d.mailReel?{repondre:'Envoyer la réponse'}:{'repondre-test':'Tester la réponse (à SoccaQuiz)'}),classe:'Classer',nouveau:'Rouvrir'};
-        const zone=el('div',null,card);
+        const actions=t==='erreur'?{corrige:'Corriger', 'sans-erreur':'Sans erreur',nouveau:'Rouvrir'}:{...(d.mailReel?{repondre:'Envoyer la réponse'}:{'repondre-test':'Tester la réponse (à SoccaQuiz)'}),classe:'Classer',nouveau:'Rouvrir'};
+        const zone=bloc('div','actions',card);
         for(const [action,label] of Object.entries({...actions,supprimer:'Supprimer'}))button(label,zone,async()=>{
           if((action==='supprimer'||action==='repondre-test'||action==='repondre'||action==='corrige'||action==='sans-erreur')&&!confirm(label+' ?'))return;
           for(const b of zone.querySelectorAll('button'))b.disabled=true;

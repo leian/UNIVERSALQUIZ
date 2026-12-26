@@ -33,7 +33,7 @@ export function configProduction(chaine, phase, attendu=ATTENDUE) {
       compatibility_flags:['global_fetch_strictly_public'],
       vars:{CONSOLE_ENVIRONNEMENT:'production',ACCESS_AUD:a.access_aud,CLOUDFLARE_ANALYTICS_ACCOUNT_ID:a.account_id,
         RECEPTION_ADMIN_ACTIVE:p.admin?'production':'',ADMIN_ROLLOUT:p.admin?'autorise':'',
-        MAIL_ACTIVE:p.mails?'production':'',MAIL_PLAFOND_24H:p.mails?'5':'',BIBLIO_ACTIVE:'',SAISONS_ACTIVE:''},
+        MAIL_ACTIVE:p.mails?'production':'',MAIL_PLAFOND_24H:p.mails?'5':'',BIBLIO_ACTIVE:p.admin?'pr':'',BIBLIO_SUPPRESSION:p.admin?'directe':'',SAISONS_ACTIVE:''},
       d1_databases:[{binding:'CONSOLE_DB',database_name:'soccaquiz-console',database_id:a.console_db_id},base]},
     reception:{...commun,name:'soccaquiz-reception',main:'reception.mjs',
       vars:{RECEPTION_ACTIVE:p.reception?'production':'',RECEPTION_ROLLOUT:p.reception?'autorise':'',RECEPTION_PROFIL:'standard',ORIGINES_PRODUCTION:ORIGINES.join(',')},

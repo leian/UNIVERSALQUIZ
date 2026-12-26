@@ -70,23 +70,6 @@
       }
     },
     {
-      "id": "francais-claude-les-fractions",
-      "titre": "CLAUDE Les fractions",
-      "date": "2026-12-12",
-      "raison": "",
-      "entree": {
-        "id": "francais-claude-les-fractions",
-        "titre": "CLAUDE Les fractions",
-        "matiere": "maths",
-        "classes": [
-          "6e"
-        ],
-        "nb": 22,
-        "ajoute": "2026-12-05",
-        "v": 2
-      }
-    },
-    {
       "id": "francais-les-monstres-dans-les-recits",
       "titre": "les monstres dans les récits",
       "date": "2026-12-13",
@@ -220,25 +203,6 @@
         "nb": 10,
         "ajoute": "2026-12-13",
         "v": 2
-      }
-    },
-    {
-      "id": "autre-test-schemas-muets",
-      "titre": "Test schémas muets",
-      "date": "2026-12-13",
-      "raison": "",
-      "entree": {
-        "id": "autre-test-schemas-muets",
-        "titre": "Test schémas muets",
-        "matiere": "autre",
-        "classes": [
-          "6e",
-          "5e",
-          "4e",
-          "3e"
-        ],
-        "nb": 4,
-        "ajoute": "2026-12-13"
       }
     }
   ]

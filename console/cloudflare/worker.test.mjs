@@ -156,10 +156,11 @@ test('Analytics : deux POST GraphQL fixes et indépendants, journée UTC, totaux
  assert.deepEqual(d.diagnostics,{workers:{etat:'ok',cause:'aucune',http:200},d1:{etat:'ok',cause:'aucune',http:200}});
  assert.doesNotMatch(JSON.stringify(d),/FAUX_JETON|b{32}/);
 });
-test('Analytics : désactivé sans les deux réglages ou hors recette ; route GET Access uniquement',async()=>{
- for(const e of [{...analyticsEnv,CLOUDFLARE_ANALYTICS_TOKEN:undefined},{...analyticsEnv,CLOUDFLARE_ANALYTICS_ACCOUNT_ID:'invalide'},{...analyticsEnv,RECEPTION_ADMIN_ACTIVE:'production'}]){
+test('Analytics : désactivé sans les deux réglages ou sans mode autorisé ; route GET Access uniquement',async()=>{
+ for(const e of [{...analyticsEnv,CLOUDFLARE_ANALYTICS_TOKEN:undefined},{...analyticsEnv,CLOUDFLARE_ANALYTICS_ACCOUNT_ID:'invalide'},{...analyticsEnv,RECEPTION_ADMIN_ACTIVE:'production'},{...analyticsEnv,RECEPTION_ADMIN_ACTIVE:''}]){
    let appels=0;const d=await lireAnalytics(e,async()=>{appels++;},instant);assert.equal(d.etat,'non_configure');assert.equal(appels,0);
  }
+ const prod=await lireAnalytics({...analyticsEnv,RECEPTION_ADMIN_ACTIVE:'production',ADMIN_ROLLOUT:'autorise'},async()=>Response.json(donneesAnalytics(1,2,3)),instant);assert.deepEqual(prod.mesures,{workers:1,d1Lectures:2,d1Ecritures:3});
  const path='/api/quotas-cloudflare';
  assert.equal((await worker.fetch(request(path),analyticsEnv,{})).status,403);
  assert.equal((await worker.fetch(request(path,{method:'POST'}),analyticsEnv,auth)).status,405);
