@@ -32,7 +32,12 @@
    "classesCibles": [
     "6e",
     "5e"
-   ]
+   ],
+   "credit": {
+    "licence": "CC BY-NC 4.0",
+    "auteur": "SoccaQuiz (leian)",
+    "fichier": ""
+   }
   },
   {
    "id": "cellule-vegetale",
@@ -69,7 +74,12 @@
    "classesCibles": [
     "6e",
     "5e"
-   ]
+   ],
+   "credit": {
+    "licence": "CC BY-NC 4.0",
+    "auteur": "SoccaQuiz (leian)",
+    "fichier": ""
+   }
   },
   {
    "id": "volcan",
@@ -107,7 +117,12 @@
     "5e",
     "4e",
     "3e"
-   ]
+   ],
+   "credit": {
+    "licence": "CC BY-NC 4.0",
+    "auteur": "SoccaQuiz (leian)",
+    "fichier": ""
+   }
   },
   {
    "id": "organes-plante",
@@ -160,7 +175,12 @@
     "CM1",
     "CM2",
     "6e"
-   ]
+   ],
+   "credit": {
+    "licence": "CC BY-NC 4.0",
+    "auteur": "SoccaQuiz (leian)",
+    "fichier": ""
+   }
   },
   {
    "id": "fleur-en-coupe",
@@ -215,7 +235,12 @@
     "CM2",
     "6e",
     "5e"
-   ]
+   ],
+   "credit": {
+    "licence": "CC BY-NC 4.0",
+    "auteur": "SoccaQuiz (leian)",
+    "fichier": ""
+   }
   },
   {
    "id": "graine-et-germination",
@@ -264,7 +289,12 @@
     "CM1",
     "CM2",
     "6e"
-   ]
+   ],
+   "credit": {
+    "licence": "CC BY-NC 4.0",
+    "auteur": "SoccaQuiz (leian)",
+    "fichier": ""
+   }
   },
   {
    "id": "appareil-digestif",
@@ -324,7 +354,12 @@
     "CM2",
     "6e",
     "5e"
-   ]
+   ],
+   "credit": {
+    "licence": "CC BY-NC 4.0",
+    "auteur": "SoccaQuiz (leian)",
+    "fichier": ""
+   }
   },
   {
    "id": "appareil-respiratoire",
@@ -379,7 +414,12 @@
     "CM2",
     "6e",
     "5e"
-   ]
+   ],
+   "credit": {
+    "licence": "CC BY-NC 4.0",
+    "auteur": "SoccaQuiz (leian)",
+    "fichier": ""
+   }
   },
   {
    "id": "coeur-et-circulation",
@@ -439,7 +479,12 @@
     "6e",
     "5e",
     "4e"
-   ]
+   ],
+   "credit": {
+    "licence": "CC BY-NC 4.0",
+    "auteur": "SoccaQuiz (leian)",
+    "fichier": ""
+   }
   },
   {
    "id": "oeil",
@@ -488,7 +533,12 @@
      "Nerf optique",
      "Le nerf optique transmet les messages de la rétine au cerveau."
     ]
-   ]
+   ],
+   "credit": {
+    "licence": "CC BY-NC 4.0",
+    "auteur": "SoccaQuiz (leian)",
+    "fichier": ""
+   }
   },
   {
    "id": "oreille",
@@ -549,7 +599,12 @@
     "5e",
     "4e",
     "3e"
-   ]
+   ],
+   "credit": {
+    "licence": "CC BY-NC 4.0",
+    "auteur": "SoccaQuiz (leian)",
+    "fichier": ""
+   }
   },
   {
    "id": "squelette",
@@ -609,7 +664,12 @@
     "CM1",
     "CM2",
     "6e"
-   ]
+   ],
+   "credit": {
+    "licence": "CC BY-NC 4.0",
+    "auteur": "SoccaQuiz (leian)",
+    "fichier": ""
+   }
   },
   {
    "id": "dent",
@@ -669,7 +729,12 @@
     "CM1",
     "CM2",
     "6e"
-   ]
+   ],
+   "credit": {
+    "licence": "CC BY-NC 4.0",
+    "auteur": "SoccaQuiz (leian)",
+    "fichier": ""
+   }
   },
   {
    "id": "continents-oceans",

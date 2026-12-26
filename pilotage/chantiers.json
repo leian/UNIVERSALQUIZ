@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "revue": "2026-12-21",
+  "revue": "2026-12-23",
   "chantiers": [
     {
       "id": "CONSOLE-002",
@@ -8,10 +8,10 @@
       "titre": "Console d’administration sur Cloudflare",
       "etat": "recette",
       "responsable": "Claude / ChatGPT / Yan",
-      "dependances": "#190 en brouillon, déployée en recette isolée seulement ; vitrine #14 en brouillon. Production toujours sur Apps Script.",
+      "dependances": "Publié le 22/12 : les demandes des familles arrivent dans la console Cloudflare (#192 à #194, vitrine #15 et #16). Mails encore envoyés hors de cette console. Apps Script conservé.",
       "validation": "Parité des 14 onglets, écritures, envoi Gmail réel, sécurité, reprise de l’historique, sauvegarde et retour arrière ; accord de Yan avant bascule.",
-      "action": "Approuver le déploiement de recette du correctif Gmail (37a4adc), puis un essai réel au seul compte SoccaQuiz, sur accord de Yan.",
-      "pr": 190,
+      "action": "Surveiller jusqu’au 29/12. Le 30/12 : retester Gmail, puis Yan décide de l’envoi des mails en production. Suite : console/cloudflare/BASCULE.md.",
+      "pr": 194,
       "missions": [
         {
           "agent": "ChatGPT",
@@ -23,7 +23,7 @@
           "agent": "Claude",
           "mode": "recette",
           "etat": "en_cours",
-          "preuve": "37a4adc : cause probable de l’échec Gmail reproduite (redirect:'error' refusé avant connexion) et corrigée ; 64 tests Node verts ; envoi réel non démontré."
+          "preuve": "37a4adc déployé en recette (run 50887621117). 22/12 : 2 envois réels au seul compte SoccaQuiz, reçus ; doublons refusés ; envoi recoupé."
         }
       ]
     },
@@ -33,7 +33,7 @@
       "titre": "Capacité 50 000 utilisateurs et quotas",
       "etat": "a_faire",
       "responsable": "Claude / ChatGPT / Yan",
-      "dependances": "Outils de mesure et onglet Quotas dans #190, non fusionnés. Lecture Cloudflare corrigée en 37a4adc, à confirmer après déploiement de recette.",
+      "dependances": "Outils de mesure et onglet Quotas dans #190, non fusionnés. Lecture Cloudflare réelle obtenue en recette le 22/12 (Workers et D1) ; Drive reste manuel.",
       "validation": "Mesures réelles Workers, D1 et Drive ; inscrits, 10 000 et 50 000 actifs par jour et pics distingués ; seuils 70, 85 et 95 % ; coûts.",
       "action": "Mesurer sur Cloudflare isolé, par paliers bornés. Les projections actuelles sont des hypothèses, pas une capacité prouvée.",
       "pr": 190,
@@ -339,25 +339,26 @@
     {
       "id": "ACCUEIL-001",
       "titre": "Nouvelle page d’accueil soccaquiz.fr",
-      "responsable": "ChatGPT / Codex / Yan",
-      "dependances": "Benchmark initial ; inventaire et captures PLAQUETTE-001 ; dépôt leian/soccaquiz.fr.",
-      "validation": "Direction A+C choisie par Yan ; rendu desktop/mobile, charte, accessibilité, liens, crédits, recette réelle et accord avant publication.",
-      "action": "Contrôler et ajuster https://preview.soccaquiz.fr/ sur mobile/ordinateur ; accessibilité, liens, crédits, Lighthouse et validation Yan avant fusion de soccaquiz.fr#12.",
+      "responsable": "ChatGPT / Claude / Yan",
+      "dependances": "Publié sur soccaquiz.fr le 22/12 : soccaquiz.fr#12 fusionnée (d7f2ae2) sur accord de Yan.",
+      "validation": "Page validée par Yan le 22/12 sur la preview ; parcours 320 à 1440 px, axe-core WCAG 2.1 AA et Lighthouse contrôlés ; connexion Google réelle vérifiée par Yan. Reste l’essai sur iPhone.",
+      "action": "Yan : essayer la page et la connexion sur iPhone quand il en aura un sous la main.",
       "missions": [
         {
           "agent": "ChatGPT",
           "mode": "creation",
           "etat": "livree",
-          "preuve": "A+C, soccaquiz.fr#12 (9582f12) ; démo navigateur testée ; CI preview 50639048324 verte, HTTPS/SHA/noindex vérifiés ; recette complète à faire."
+          "preuve": "A+C et V2 (457200f) sur la preview ; planches des deux animations de mascotte."
         },
         {
-          "agent": "Codex",
+          "agent": "Claude",
           "mode": "developpement",
-          "etat": "a_confier"
+          "etat": "livree",
+          "preuve": "V3 à la demande de Yan : essai de 3 questions, bilan animé, captures sans saison ; soccaquiz.fr#12 (724556d) fusionnée, page en ligne relue."
         }
       ],
       "priorite": "P1",
-      "etat": "recette",
+      "etat": "livre",
       "reference": "echanges/communication/ACCUEIL-001.md",
       "pr": 184
     },

@@ -50,3 +50,12 @@ Yan a validé la réalisation des retouches sur la prévisualisation uniquement.
 
 5/5 tailles réussies, navigation visible, pas de débordement horizontal, image cassée, erreur JS ni ancre manquante ; cibles principales et réponses ≥ 44 px. Rendu desktop réel et correction de la première V2 contrôlés ; cadrage final du dessin vérifié sur domaine de test. Pas de recette visuelle mobile, téléphone physique, connexion Google, Lighthouse ou audit WCAG complet.
 - Statut : recette, validation visuelle Yan attendue sur https://preview.soccaquiz.fr/. Après accord, reporter les améliorations de V2 dans la PR de production #12, hors bandeau/noindex/workflows spécifiques à preview, puis contrôler avant toute fusion. PR #12 encore en V1, aucune publication ni modification de production ; ne jamais fusionner preview dans main.
+
+## V3 et mise en production — 22/12/2026
+- Demandes de Yan appliquées sur la preview : cellule animale à la place de la fleur, cinq captures sans décor saisonnier, essai de trois questions, bilan avec questions à rejouer, titres fidèles au score, tutoiement dans l'essai (quiz d'élève) et vouvoiement ailleurs, deux animations de mascotte (planches ChatGPT).
+- Validation de Yan le 22/12/2026, puis accord explicite de mise en ligne : [soccaquiz.fr#12](https://github.com/leian/soccaquiz.fr/pull/12) (tête `724556d`) fusionnée dans `main` (`d7f2ae2`). GitHub Pages publié avec succès, page en ligne relue (essai, liens, absence de bandeau).
+- Contrôles : parcours complet à 320, 390, 768, 1024 et 1440 px ; axe-core WCAG 2.1 A/AA sans violation ; Lighthouse mobile 95 en performance, 100 en accessibilité, bonnes pratiques et SEO (serveur local).
+- Connexion Google réelle essayée par Yan : OK (22/12/2026). Crédit de la cellule animale (création SoccaQuiz (leian), CC BY-NC 4.0) ajouté à `docs/illustrations/credits.html`.
+- Reste : essai sur iPhone, reporté par Yan.
+- Statut : livré, en production. Remplace le statut de la section V2 ci-dessus. Détail technique : `ACCUEIL-001.md` du dépôt leian/soccaquiz.fr.
+- **Règle permanente de Yan (22/12/2026)** : la licence minimale des créations SoccaQuiz est toujours CC BY-NC 4.0, auteur « SoccaQuiz (leian) ».

@@ -118,8 +118,10 @@
   var PUBLIC = 'https:\/\/leian.github.io/UNIVERSALQUIZ/soccaquiz.json';
   function googleRepond() {
     return fetch(PUBLIC, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (c) {
-      if (!c || !/^https:\/\/script\.google\.com\//.test(c.propositions || '')) return false;
-      return fetch(c.propositions + '?correction=0', { credentials: 'omit' }).then(function (r) { return r.json(); }).then(function (d) { return !!(d && d.statut); });
+      // Cloudflare ne prouve pas que Google répond : conserver une sonde Google distincte.
+      var sonde = c && (c.sondeGoogle || c.propositions);
+      if (!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(sonde || '')) return false;
+      return fetch(sonde + '?correction=0', { credentials: 'omit' }).then(function (r) { return r.json(); }).then(function (d) { return !!(d && d.statut); });
     }).catch(function () { return false; });
   }
   function siPasSupprime(err, sinon) {

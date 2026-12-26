@@ -866,9 +866,9 @@ function afficherQuiz() {
   // filtre parental (apiFiltreQuiz, demandé une fois) : sujets sensibles ou mots inappropriés dans un quiz enregistré
   const fp = q => window.FILTRE && FILTRE[q.fichier];
   const nbFp = Q.filter(fp).length;
-  if (!window.FILTRE_DEMANDE && window.google && google.script && google.script.run && (window.__UQ || {}).espace !== "enfant") {
+  if (!document.getElementById("p-quiz").hidden && !window.FILTRE_DEMANDE && window.google && google.script && google.script.run && (window.__UQ || {}).espace !== "enfant") {
     window.FILTRE_DEMANDE = 1;
-    google.script.run.withSuccessHandler(r => { if (r && r.quiz) { window.FILTRE = r.quiz; if (Object.keys(r.quiz).length) afficherQuiz(); } }).withFailureHandler(() => {}).apiFiltreQuiz();
+    google.script.run.withSuccessHandler(r => { if (r && r.quiz) { window.FILTRE = r.quiz; if (Object.keys(r.quiz).length) afficherQuiz(); } else window.FILTRE_DEMANDE = 0; }).withFailureHandler(() => { window.FILTRE_DEMANDE = 0; }).apiFiltreQuiz();
   }
   el.innerHTML = (nbFp ? `<div class="msg maj" style="margin-bottom:10px">⚠️ <b>Filtre parental : ${nbFp > 1 ? nbFp + " quiz sont à relire" : "un quiz est à relire"}</b> (sujet sensible ou mot inapproprié, détaillé sous son titre). Normal si la leçon en parle ; sinon, modifiez ou supprimez le quiz.</div>` : "") +
     (nbRetires ? `<div class="msg maj" style="margin-bottom:10px">${I("info")} <b>${nbRetires > 1 ? nbRetires + " quiz ajoutés depuis la bibliothèque en ont été retirés" : "Un quiz ajouté depuis la bibliothèque en a été retiré"}</b> par SoccaQuiz, souvent à cause d'une erreur. Il reste sur le site de {{PRENOM}} tant que vous ne le supprimez pas.</div>` : "") +
@@ -997,7 +997,7 @@ document.getElementById("liste-quiz").addEventListener("click", e => {
   google.script.run
     .withSuccessHandler(async r => {
       const cfg = await lireConfigSQ();
-      const direct = typeof cfg.propositions === "string" && /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(cfg.propositions) ? cfg.propositions : "";
+      const direct = typeof cfg.propositions === "string" && /^https:\/\/(?:script\.google\.com\/macros\/s\/[\w-]+\/exec|soccaquiz-reception\.soccaquiz\.workers\.dev\/)$/.test(cfg.propositions) ? cfg.propositions : "";
       b.disabled = false;
       if (!r || r.erreur) { boite(`<h3>😕 Oups</h3><p>${esc((r && r.erreur) || "Lecture du quiz impossible.")}</p><div class="bts"><button class="btn" type="button">OK</button></div>`); return; }
       const classe = (window.__UQ || {}).classe || "";
@@ -1173,6 +1173,8 @@ function ouvrirOnglet(o, focus) {
   document.querySelectorAll(".onglet").forEach(b => { const on = b.dataset.o === o; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus(); });
   ["resultats", "quiz", "bibliotheque", "reglages"].forEach(x => { document.getElementById("p-" + x).hidden = x !== o; });
   if (o === "bibliotheque") Bib.ouvrir();
+  if (o === "quiz") afficherQuiz(); // le filtre parental est chargé seulement lorsque sa liste est visible
+  document.dispatchEvent(new CustomEvent("sq:onglet", { detail: o }));
   const actif = document.getElementById("o-" + o);       // onglet choisi ramené dans la barre (elle défile sur petit écran)
   if (actif) try { actif.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" }); } catch (e) {}
   try { history.replaceState(null, "", "#" + o); } catch (e) {}
@@ -1365,24 +1367,37 @@ setTimeout(() => {
   const mail = lien => "mailto:?subject=" + encodeURIComponent("Espace parent SoccaQuiz") + "&body=" + encodeURIComponent(
     "Bonjour,\n\nVoici votre accès à l'espace parent SoccaQuiz, pour suivre les révisions et créer des quiz :\n" + lien +
     "\n\nOuvrez-le sur votre téléphone (ou votre ordinateur) : il s'ouvre directement, sans compte ni mot de passe. Ensuite, gardez la page en favori.\nCe lien ne sert qu'une fois et pendant 24 heures.\n");
-  let liste = null, invit = null, msg = "";
+  let liste = null, invit = null, msg = "", chargement = false, erreurChargement = false;
   function rendre() {
     const l = (liste && liste.appareils) || [], peut = liste && liste.peutInviter;
     z.innerHTML = `<p style="margin:0 0 8px">L'espace parent s'ouvre <b>sans compte Google</b>, sur chaque appareil, avec un lien d'invitation. ${peut ? "Invitez l'autre parent ou ouvrez l'espace parent sur un autre de vos appareils." : ""}</p>` +
       (liste ? l.map(x => `<p style="margin:4px 0"><b>${esc(x.nom)}</b> <small>${x.role === "proprio" ? "parent qui a installé" : "autre parent"}${x.vu ? " · vu le " + jour(x.vu) : ""}${x.moi ? " · cet appareil" : ""}</small>` +
         (peut || x.moi ? ` <button type="button" class="btn" data-renommer-appareil="${esc(x.id)}" data-nom="${esc(x.nom)}">Renommer</button> <button type="button" class="btn" data-retirer-appareil="${esc(x.id)}">Retirer</button>` : "") + `</p>`).join("") || "<p class=\"small\" style=\"margin:4px 0\">Aucun appareil pour l'instant : l'espace parent est ouvert ici avec votre compte Google.</p>"
-        : "<p class=\"small\">Chargement…</p>") +
+        : erreurChargement ? '<p class="small ko" role="status">Liste des appareils indisponible. <button type="button" class="btn" data-reessayer-appareils>Réessayer</button></p>' : "<p class=\"small\">Chargement…</p>") +
       (peut ? `<p style="margin:10px 0 0;display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="btn principal" data-inviter="parent">Inviter l'autre parent</button> <button type="button" class="btn" data-inviter="proprio">Ouvrir sur un autre de mes appareils</button></p>` : "") +
       (invit ? `<div class="ok" style="margin:10px 0 0;padding:10px;border-radius:10px"><p style="margin:0 0 6px">✅ Lien prêt (une seule fois, pendant 24 h) :</p><p class="adr" style="margin:0 0 8px;word-break:break-all">${esc(invit)}</p>` +
         `<p style="margin:0;display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="btn" id="copier-invit">Copier le lien</button> <a class="btn" href="${esc(mail(invit))}" target="_top">Envoyer par mail</a></p></div>` : "") +
       msg;
   }
   function charger() {
-    google.script.run.withSuccessHandler(r => { liste = r && !r.erreur && r.appareils ? r : { appareils: [], peutInviter: !!U.proprio }; rendre(); })
-      .withFailureHandler(() => { liste = { appareils: [], peutInviter: !!U.proprio }; rendre(); }).apiAppareils();
+    if (chargement) return;
+    chargement = true; erreurChargement = false; rendre();
+    const echec = () => { chargement = false; liste = null; erreurChargement = true; rendre(); };
+    google.script.run.withSuccessHandler(r => {
+      if (!r || r.erreur || !Array.isArray(r.appareils)) return echec();
+      chargement = false; liste = r; rendre();
+    }).withFailureHandler(echec).apiAppareils();
   }
-  rendre(); charger();
+  // Ne rien demander au relais tant que les réglages ne sont pas consultés.
+  // Le lien direct et la navigation clavier passent aussi par ouvrirOnglet.
+  function chargerSiVisible() {
+    if (!document.getElementById("p-reglages").hidden && !liste) charger();
+  }
+  rendre();
+  document.addEventListener("sq:onglet", chargerSiVisible);
+  chargerSiVisible();
   z.addEventListener("click", ev => {
+    if (ev.target.closest("[data-reessayer-appareils]")) { charger(); return; }
     const inv = ev.target.closest("[data-inviter]"), ret = ev.target.closest("[data-retirer-appareil]"), cop = ev.target.closest("#copier-invit");
     const ren = ev.target.closest("[data-renommer-appareil]"), enr = ev.target.closest("[data-nom-ok]");
     if (ren) {   // champ sur place (pas de prompt(), bloqué dans le cadre de Google)
@@ -1484,7 +1499,7 @@ var Sig = (() => {
   const PRENOM = "{{PRENOM}}";
   let LISTE = [], CORR = {}, voirTraites = false;
   const zone = document.getElementById("signalements");
-  const urlConsole = async () => { const c = await lireConfigSQ(); return typeof c.propositions === "string" && /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(c.propositions) ? c.propositions : ""; };
+  const urlConsole = async () => { const c = await lireConfigSQ(); return typeof c.propositions === "string" && /^https:\/\/(?:script\.google\.com\/macros\/s\/[\w-]+\/exec|soccaquiz-reception\.soccaquiz\.workers\.dev\/)$/.test(c.propositions) ? c.propositions : ""; };
   const oups = m => boite(`<h3>😕 Oups</h3><p>${esc(m)}</p><div class="bts"><button class="btn" type="button">OK</button></div>`);
   // fenêtre qui reste ouverte pendant l'action (boite() se ferme au premier bouton)
   function fenetre(html) {
@@ -1799,7 +1814,7 @@ var Sig = (() => {
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { etat.className = "ko"; etat.textContent = "Indique l'adresse mail où recevoir la réponse."; champMail.focus(); return; }
       envoyer.disabled = true; etat.className = "small"; etat.textContent = "Envoi…";
       const cfg = await lireConfigSQ();
-      const direct = typeof cfg.propositions === "string" && /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(cfg.propositions) ? cfg.propositions : "";
+      const direct = typeof cfg.propositions === "string" && /^https:\/\/(?:script\.google\.com\/macros\/s\/[\w-]+\/exec|soccaquiz-reception\.soccaquiz\.workers\.dev\/)$/.test(cfg.propositions) ? cfg.propositions : "";
       const corps = { type: "aide", email, message, origine: "parent", prenom: infos.prenom || "", classe: infos.classe || "", version: infos.version || "" };
       if (!direct) {
         // pas d'adresse de réception publiée : le message part par la messagerie du parent

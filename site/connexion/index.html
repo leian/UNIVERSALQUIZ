@@ -30,7 +30,6 @@
   .attente { display: flex; align-items: center; gap: 12px; font-weight: 600; }
   .roue { width: 26px; height: 26px; border: 4px solid #f0d9d0; border-top-color: var(--rouge); border-radius: 50%; animation: tourne 1s linear infinite; }
   @keyframes tourne { to { transform: rotate(360deg); } }
-  ul.points { padding-left: 20px; margin: 14px 0 0; color: var(--doux); font-size: .92rem; }
   [hidden] { display: none !important; }
 </style>
 </head>
@@ -39,24 +38,12 @@
   <div class="logo"><img src="/icone-192.png" alt=""><span>SoccaQuiz</span></div>
 
   <section id="formulaire" class="carte" hidden>
-    <img src="https://leian.github.io/UNIVERSALQUIZ/themes/explorateurs/accueil.webp" alt="" width="76" height="76" style="float:right;object-fit:contain">
-    <h1>Des leçons aux quiz illustrés</h1>
-    <p class="note">Gratuit · Sans publicité</p>
-    <ol style="clear:both;padding-left:1.4em;line-height:1.65">
-      <li>Photographiez les leçons.</li>
-      <li>Transformez-les en quiz illustrés.</li>
-      <li>Partagez le lien du quiz.</li>
-      <li>Suivez ses progrès.</li>
-    </ol>
-    <p class="note">Vous pouvez aussi réviser pour vous-même.</p>
+    <h1>Votre espace parent</h1>
+    <p>Connectez-vous pour ouvrir ou créer votre espace SoccaQuiz.</p>
     <form id="f">
       <button class="principal" type="submit"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.8 6C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4 7.1-10 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.5-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.8-6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.8 6C6.6 42.6 14.6 48 24 48z"/></svg>Continuer avec Google</button>
     </form>
-    <ul class="points">
-      <li>Les quiz et les résultats restent dans <strong>votre</strong> Google Drive.</li>
-      <li>SoccaQuiz ne voit que les fichiers qu'il crée, jamais le reste de votre Drive.</li>
-      <li>Les enfants n'ont besoin d'aucun compte.</li>
-    </ul>
+    <p class="note">SoccaQuiz ne voit que les fichiers qu'il crée, jamais le reste de votre Google Drive.</p>
     <p class="note"><a href="https://soccaquiz.fr/confidentialite.html">Règles de confidentialité</a> · <a href="https://soccaquiz.fr/aide.html">Aide</a></p>
   </section>
 
@@ -85,12 +72,13 @@
 
   var reprendreReconnexion = false;
 
-  function versGoogle() {
+  // direct (?reconnecter=1) : cette page est remplacée dans l'historique, le retour ramène donc à l'écran d'avant
+  function versGoogle(direct) {
     var etat = Array.from(crypto.getRandomValues(new Uint8Array(16)), function (x) { return x.toString(16).padStart(2, '0'); }).join('');
     memo('sq-etat', etat);
     memo('sq-inscription', '{}');
     var p = new URLSearchParams({ client_id: CLIENT, redirect_uri: RETOUR, response_type: 'code', scope: 'https://www.googleapis.com/auth/drive.file', access_type: 'offline', prompt: 'consent select_account', state: etat });
-    location.assign('https://accounts.google.com/o/oauth2/v2/auth?' + p.toString());
+    location[direct ? 'replace' : 'assign']('https://accounts.google.com/o/oauth2/v2/auth?' + p.toString());
   }
 
   $('f').addEventListener('submit', function (e) {
@@ -113,7 +101,7 @@
     probleme(q.get('error') === 'access_denied' ? 'La connexion Google a été annulée. Recommencez quand vous le souhaitez.' : 'Google a refusé la connexion (' + q.get('error') + ').');
     return;
   }
-  if (!q.get('code')) { if (q.get('reconnecter')) { versGoogle(); return; } montrer('formulaire'); return; }
+  if (!q.get('code')) { if (q.get('reconnecter')) { versGoogle(true); return; } montrer('formulaire'); return; }
 
   // retour de Google : vérifier, puis créer (ou retrouver) le SoccaQuiz de la famille
   var code = q.get('code'), etat = q.get('state');
