@@ -115,6 +115,8 @@ La sélection se fait dans le contexte du profil, par identifiant interne. Dans 
 
 Le verrou du formulaire empêche les doubles clics. Il ne garantit pas une opération unique si la connexion se coupe après l’écriture côté serveur et que le parent renvoie sa demande. Vérifier le catalogue en cas de réponse perdue. Aucun changement de stockage, de format de quiz, de consignes ni des cinq moteurs. La carte Maths sans IA reste masquée conformément à la décision du 13 décembre.
 
+**26 déc. 2026 — copie vers plusieurs profils :** une panne de Drive ou de la lecture famille après l'enregistrement principal ne doit pas faire croire que le quiz principal a échoué. Les copies confirmées sont listées normalement ; une copie non confirmée ou un profil indisponible produit un avertissement visible dans le résultat existant, sans détail technique privé. En cas de confirmation perdue, vérifier le catalogue du profil avant de réessayer ; aucun renvoi automatique. Les huit cas simulés de `tests/importation-stricte.test.mjs` couvrent notamment une panne avant et après l'écriture secondaire, une famille indisponible, les destinations inconnues et le refus enfant. La perte de confirmation de l'écriture principale reste un risque distinct à traiter ; recette authentifiée et CI complète à confirmer.
+
 ### Captures à 390 × 844
 
 Chromium mobile, profils fictifs et ressources officielles locales. La photo de démonstration est l’icône existante. Seul le haut des écrans 6 et 7 était visible dans la référence jointe. Les autres dispositions suivent le brief écrit.

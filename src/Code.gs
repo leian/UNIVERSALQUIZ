@@ -2176,7 +2176,10 @@ function apiAjouterQuiz(texte, aussi, source, biblioV, cibleIllustree) {
   const nom = nomLibre_(inst.dossier, titre);
   inst.dossier.createFile(nom + '.html', html, MimeType.HTML);
   viderCatalogue_();
-  const r = { ok: true, page: nom, titre, icone: q.icone, matiere: q.matiere, nb, jouables, illustrees, avertissements: avert, filtreParental: filtre, sqlq, sqlqAvis: sqlqPourParent_(sqlq), aussi: copierAussi_(aussi, titre, html) };
+  // Le quiz principal est déjà enregistré : une copie secondaire non confirmée ne doit pas faire perdre ce résultat.
+  const avertissements = avert.slice();
+  const copies = copierAussi_(aussi, titre, html, avertissements);
+  const r = { ok: true, page: nom, titre, icone: q.icone, matiere: q.matiere, nb, jouables, illustrees, avertissements, filtreParental: filtre, sqlq, sqlqAvis: sqlqPourParent_(sqlq), aussi: copies };
   if (compteTest_()) r.sqlqTest = sqlqPourTest_(sqlq);
   return r;
 }
@@ -2518,16 +2521,31 @@ function apiFamilleRetirer(d) {
 
 // même quiz déposé dans le dossier d'autres enfants de la famille (adresses de leur espace parent) ;
 // seuls les enfants inscrits dans le fichier de la famille sont acceptés. Il apparaît chez eux en moins d'une minute.
-function copierAussi_(aussi, titre, html) {
+function copierAussi_(aussi, titre, html, avertissements) {
   if (!Array.isArray(aussi) || !aussi.length) return [];
-  const faits = [];
-  familleListe_().forEach(x => {
-    if (x.ici || aussi.indexOf(x.parent) < 0) return;
+  const demandes = new Set(aussi), faits = [];
+  let famille;
+  try { famille = familleListe_(); }
+  catch (_) {
+    avertissements.push('Le quiz principal est enregistré, mais les copies demandées sont non confirmées. Vérifiez les quiz des profils concernés avant de réessayer.');
+    return faits;
+  }
+  famille.forEach(x => {
+    if (x.ici || !demandes.delete(x.parent)) return;
+    const qui = x.prenom || 'un autre profil';
     try {
-      pourEnfant_(x.id, () => { const d = installer_().dossier; d.createFile(nomLibre_(d, titre) + '.html', html, MimeType.HTML); viderCatalogue_(); });
-      faits.push(x.prenom || 'un autre enfant');
-    } catch (e) { console.error(e); }
+      pourEnfant_(x.id, () => {
+        const d = installer_().dossier;
+        // Même si Drive perd la confirmation après écriture, le catalogue doit pouvoir retrouver le fichier.
+        try { d.createFile(nomLibre_(d, titre) + '.html', html, MimeType.HTML); }
+        finally { viderCatalogue_(); }
+      });
+      faits.push(qui);
+    } catch (_) {
+      avertissements.push('Copie non confirmée pour ' + qui + '. Vérifiez les quiz de ce profil avant de réessayer.');
+    }
   });
+  if (demandes.size) avertissements.push('Un ou plusieurs profils choisis sont indisponibles pour la copie. Le quiz principal est enregistré.');
   return faits;
 }
 
