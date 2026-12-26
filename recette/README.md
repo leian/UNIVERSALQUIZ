@@ -19,7 +19,8 @@ Le déploiement est manuel et ne doit être lancé qu'après la configuration et
 - Google Cloud : client OAuth Web distinct de la production, avec URI exacte https://soccaquiz-recette.pages.dev/connexion/, accès Drive limité à drive.file et écran de consentement de test, compte Google de test autorisé uniquement.
 - GitHub : environnement **application-recette** avec approbation manuelle et restriction à recette/application.
 - Variables de cet environnement : RECETTE_GOOGLE_CLIENT, RECETTE_GOOGLE_EMAIL, RECETTE_D1_ID.
-- Secrets de cet environnement : RECETTE_CF_TOKEN (jeton dédié permissions minimales possibles), RECETTE_CF_ACCOUNT, RECETTE_GOOGLE_SECRET, RECETTE_CLE_CHIFFREMENT (32 octets aléatoires base64, stable, jamais reprise du secret de production).
+- Secrets de cet environnement : RECETTE_CF_TOKEN (jeton dédié permissions minimales possibles), RECETTE_CF_ACCOUNT, RECETTE_GOOGLE_SECRET.
+- La clé `CLE_CHIFFREMENT` (32 octets aléatoires en base64) est générée automatiquement au premier déploiement du Worker de recette et enregistrée exclusivement comme secret Cloudflare. Elle n'est ni transmise à GitHub ni affichée. Les redéploiements la conservent. Un Worker existant sans clé ou une réponse API non vérifiable bloque le déploiement ; ne pas régénérer ni effacer ce Worker/D1 sans diagnostic. Si le premier déploiement est interrompu avant la création de la clé, examiner le Worker et la D1 de recette avant toute reprise manuelle.
 - Ne jamais communiquer les secrets dans le chat ou les journaux.
 
 ## Recette
