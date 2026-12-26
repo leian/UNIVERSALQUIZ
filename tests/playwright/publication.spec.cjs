@@ -61,7 +61,7 @@ test('Publication · fermeture du formulaire après confirmation perdue', async 
   famille.perdreProchainePublication();
   await c.locator('#creer').click();
   await expect(c.getByRole('button',{name:'Réessayer la publication',exact:true})).toBeVisible();
-  const marqueurs = await c.locator('body').evaluate(() => Object.entries(localStorage).filter(([k])=>k.startsWith('sq.pub.v1.')));
+  const marqueurs = await c.locator('body').evaluate(() => Object.keys(localStorage).filter(k=>k.startsWith('sq.pub.v1.')).map(k=>[k,localStorage.getItem(k)]));
   expect(marqueurs).toHaveLength(1);
   expect(marqueurs[0][0]).toMatch(/^sq\.pub\.v1\.[a-f0-9]{64}\.[a-f0-9]{32}$/);
   expect(marqueurs[0][1]).toMatch(/^\d+$/);
