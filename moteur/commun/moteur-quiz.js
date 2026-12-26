@@ -2180,7 +2180,7 @@
     document.body.classList.toggle('en-question', !!oui);
     if (!oui) fermerQuitter();
   }
-  function quitter() { couperSon(); if (E && E.reco) try { E.reco.abort(); } catch (e) {} if (C && C.quitterQuestion) try { C.quitterQuestion(); } catch (e) {} }
+  function quitter() { nettoyerNoteEnvoi(); couperSon(); if (E && E.reco) try { E.reco.abort(); } catch (e) {} if (C && C.quitterQuestion) try { C.quitterQuestion(); } catch (e) {} }
 
   // revenir en arrière réaffiche la question telle qu'elle a été répondue, en lecture seule : la première réponse compte
   const repondue = i => answers[i] ? (answers[i].given === undefined ? '' : answers[i].given) : null;
@@ -2344,7 +2344,7 @@
     // (sans prénom dans les réglages : seulement si « Joueur 1 » n'a pas été renommé, un parent peut jouer en premier)
     if (window.Suivi && N[0] === (PRENOM_ENFANT || 'Joueur 1')) {
       const miens = shuffled.map((q, i) => ({ q, i })).filter(x => joueur(x.i) === 0);
-      Suivi.enregistrer({ titre: C.titre, matiere: C.matiere, score: s[0], total: miens.length, mode: 'duel', questions: miens.map(x => resumeQuestion(x.q, x.i)) });
+      noteEnvoi(Suivi.enregistrer({ titre: C.titre, matiere: C.matiere, score: s[0], total: miens.length, mode: 'duel', questions: miens.map(x => resumeQuestion(x.q, x.i)) }));
     }
   }
   // ce qu'on envoie au suivi pour une question (la question entière si elle est ratée, pour « Mes révisions »)
@@ -2536,9 +2536,58 @@
   }
   // pages « Mes révisions » et défi du mois, fabriquées par le serveur
   const pageRevision = () => { let p = (window.__UQ && window.__UQ.page) || ''; if (!p) try { p = decodeURIComponent(location.pathname.split('/').pop() || ''); } catch (e) {} return /^(revisions|defi)$/i.test(String(p).replace(/\.html?$/i, '')); };
-  // résultat pas encore parti (hors ligne…) : petite note sur l'écran de fin
+  // Indicateur lié au résultat de cette partie, actualisé par Suivi pendant les réessais.
+  let arreterNoteEnvoi = null;
+  function nettoyerNoteEnvoi() {
+    if (arreterNoteEnvoi) arreterNoteEnvoi();
+    arreterNoteEnvoi = null;
+  }
+  function messageSynchronisation(e, registre) {
+    if (!e) return '';
+    const messages = [];
+    const attente = registre('Des résultats restent à envoyer. Réessaie lorsque la connexion revient.', 'Des résultats restent à envoyer. Réessayez lorsque la connexion revient.');
+    const refus = registre('Des résultats ont été refusés par le serveur. Demande à ton parent de vérifier la situation.', 'Des résultats ont été refusés par le serveur. Vérifiez la situation.');
+    const etats = {
+      envoi: 'Enregistrement du résultat en cours…',
+      confirme: 'Résultat enregistré.',
+      attente,
+      refuse: refus,
+      ignore: 'Ce résultat n’a pas été enregistré : les résultats ont été remis à zéro.',
+      incertain: registre('Enregistrement non confirmé. Consulte tes résultats.', 'Enregistrement non confirmé. Consultez vos résultats.'),
+      impossible: registre('Impossible d’enregistrer ce résultat. Demande à ton parent de vérifier la situation.', 'Impossible d’enregistrer ce résultat. Vérifiez la situation.'),
+      desactive: 'Enregistrement désactivé sur cet appareil.'
+    };
+    if (etats[e.etat]) messages.push(etats[e.etat]);
+    if (e.autresAttente && e.etat !== 'attente') messages.push('D’autres résultats restent à envoyer.');
+    if (e.autresRefus && e.etat !== 'refuse') messages.push(refus);
+    if (!e.durable && (e.etat === 'attente' || e.etat === 'envoi' || e.etat === 'refuse' || e.autresAttente || e.autresRefus)) {
+      messages.push(registre('Stockage local indisponible : ne ferme pas cette page, les résultats en mémoire peuvent être perdus.', 'Stockage local indisponible : ne fermez pas cette page, les résultats en mémoire peuvent être perdus.'));
+    }
+    return messages.join(' ');
+  }
   function noteEnvoi(envoi) {
-    if (!window.Suivi || !Suivi.enAttente) return;
+    nettoyerNoteEnvoi();
+    if (!window.Suivi || !Suivi.enAttente || (window.__UQ && (window.__UQ.apercu || window.__UQ.espace === 'parent'))) return;
+    if (typeof Suivi.etatSynchronisation === 'function' && typeof Suivi.observerSynchronisation === 'function') {
+      const b = appli().querySelector('.result-btns');
+      if (!b || state !== 'result') return;
+      const note = document.createElement('p');
+      note.className = 'attente-envoi';
+      note.setAttribute('role', 'status');
+      note.setAttribute('aria-atomic', 'true');
+      function actualiser(e) {
+        if (state !== 'result' || !b.isConnected) { nettoyerNoteEnvoi(); return; }
+        const texte = messageSynchronisation(e, registreQuiz);
+        if (!texte) { note.remove(); return; }
+        if (!note.isConnected) b.before(note);
+        note.dataset.etat = e.etat;
+        if (note.textContent !== texte) note.textContent = texte;
+      }
+      arreterNoteEnvoi = Suivi.observerSynchronisation(actualiser);
+      actualiser(Suivi.etatSynchronisation());
+      return;
+    }
+    // Compatibilité avec un ancien module Suivi encore en cache : pas de faux succès.
     Promise.resolve(envoi).then(() => {
       if (state !== 'result' || appli().querySelector('.attente-envoi')) return;
       const messages = [];
