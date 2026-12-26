@@ -53,3 +53,21 @@ test('Lecture coupée par l’élève : ni relais ni message', () => {
   p.direPhrase(Q); p.avancer(500); p.couperSon(); p.avancer(20000);
   assert.deepEqual(p.lues, ['Google UK English']); assert.equal(p.note.hidden, true);
 });
+
+test('Annulation pendant le chargement des voix : aucune lecture tardive', () => {
+  const p = poste({ voix: [], reaction: u => u.onstart() });
+  p.direPhrase(Q); p.avancer(200); p.couperSon(); p.avancer(5000);
+  assert.deepEqual(p.lues, []);
+});
+test('Exception synchrone de speak sur tactile : message sans boucle', () => {
+  const p = poste({ voix: [LOCALE], tactile: true, reaction: () => { throw Error('speak failed'); } });
+  p.direPhrase(Q); p.avancer(5000);
+  assert.equal(p.note.hidden, false);
+  assert.equal(p.lues.length, 1);
+});
+test('Une nouvelle lecture réussie efface le précédent message d’échec', () => {
+  let ok = false;
+  const p = poste({ voix: [LOCALE], reaction: u => { if (ok) u.onstart(); } });
+  p.direPhrase(Q); p.avancer(5000); assert.equal(p.note.hidden, false);
+  ok = true; p.direPhrase(Q); p.avancer(5000); assert.equal(p.note.hidden, true);
+});

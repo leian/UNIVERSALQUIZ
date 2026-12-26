@@ -1236,21 +1236,23 @@
   // echec (facultatif) : appelé une fois si la lecture ne démarre pas. Sur PC, une voix en ligne (« Google … ») peut
   // rester muette sans prévenir : sans départ au bout de 3 s, on abandonne. Pas de délai sur écran tactile, où
   // l'événement de départ n'est pas fiable : seule une erreur annoncée compte.
-  let lectureCourante = null, veille = 0;                   // référence gardée : Chrome perd sinon les événements de la lecture
-  function lancerLecture(u, echec) {
+  let lectureCourante = null, veille = 0, lectureEnCours = 0;                   // référence gardée : Chrome perd sinon les événements de la lecture
+  function lancerLecture(u, echec, reussi) {
     const attente = Math.max(0, 120 - (Date.now() - dernierCancel));
     clearTimeout(veille); lectureCourante = u;
     const rate = () => { if (lectureCourante !== u) return; lectureCourante = null; clearTimeout(veille); echec(); };
     if (echec) {
-      u.onstart = u.onend = () => { if (lectureCourante === u) clearTimeout(veille); };
+      u.onstart = () => { if (lectureCourante === u) { clearTimeout(veille); if (reussi) reussi(); } };
+      u.onend = () => { if (lectureCourante === u) clearTimeout(veille); };
       u.onerror = e => { if (!/^(canceled|interrupted)$/.test(e.error)) rate(); };
       if (!TACTILE) veille = setTimeout(rate, attente + 3000);
     }
-    const dire = () => { if (lectureCourante === u) try { speechSynthesis.speak(u); } catch (e) {} };
+    const dire = () => { if (lectureCourante === u) try { speechSynthesis.speak(u); } catch (e) { if (echec) rate(); } };
     if (!attente) return dire();                             // tout de suite : iOS veut la lecture dans le toucher
     setTimeout(dire, attente);
   }
-  function couperSon() {
+  function couperSon(invalider = true) {
+    if (invalider) lectureEnCours++;
     clearTimeout(veille); lectureCourante = null;
     // Android : cancel() et getVoices() passent par le moteur de synthèse du téléphone et peuvent bloquer la page
     // un instant ; on ne coupe que si une lecture est en cours ou en attente
@@ -1302,12 +1304,11 @@
     return voixListe().filter(x => l(x).startsWith(base)).sort((x, y) => rang(x) - rang(y));
   }
   try { if ('speechSynthesis' in window) speechSynthesis.getVoices(); } catch (e) {}       // lance le chargement des voix dès l'ouverture
-  let lectureEnCours = 0;
   function noteVoix(texte) { const el = document.getElementById('voix-note'); if (el) { el.textContent = texte; el.hidden = !texte; } }
   function direPhrase(q, lent) {
     couperSon();
     if (!('speechSynthesis' in window)) return;
-    const langue = langueLue(q), moi = ++lectureEnCours;      // une lecture demandée plus tard annule celle qui attend
+    const langue = langueLue(q), moi = lectureEnCours;      // une lecture demandée plus tard annule celle qui attend
     const parler = () => {
       if (moi !== lectureEnCours) return;
       const voix = voixPossibles(langue);
@@ -1321,9 +1322,9 @@
       if (v) try { u.voice = v; } catch (e) {}
       lancerLecture(u, () => {
         if (moi !== lectureEnCours) return;
-        couperSon();
-        if (secours) essayer(secours); else noteVoix('Le son ne démarre pas sur cet appareil : demande à quelqu\'un de lire la phrase.');
-      });
+        couperSon(false);
+        if (secours) essayer(secours); else noteVoix('Le son ne démarre pas sur cet appareil. La phrase peut être lue par une autre personne.');
+      }, v ? () => noteVoix('') : undefined);
     };
     if (voixListe().length) return parler();
     let fait = false;
