@@ -56,6 +56,8 @@ jobs:
           node console/cloudflare/listes.browser.test.mjs
       - name: Recette générale
         run: node tests/test.mjs
+      - name: Vérifier les garde-fous de la recette isolée (faux Google)
+        run: node recette/verifier.mjs
 
   navigateur:
     name: Playwright ordinateur et mobile
