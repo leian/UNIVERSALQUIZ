@@ -12,19 +12,38 @@ for(const [i,[status,d,expected]] of cas.entries())test('T06 réponse '+(i+1),as
 // Exécuter le module entier, avec une file persistée identique dans l'aperçu et le vrai quiz.
 const partie={_id:'partie-test-20261226',quiz:'quiz-test',score:1,total:1,questions:[]};
 function environnement(config,reponses,memoire=new Map(),etat='loading') {
-  const events=new Map(),envois=[];
+  const events=new Map(),envois=[],timers=new Map();
+  let temps=0,numero=0;
   const stockage={getItem:k=>memoire.get(k)??null,setItem:(k,v)=>memoire.set(k,String(v)),removeItem:k=>memoire.delete(k)};
   const window={__UQ:config,addEventListener:(nom,fn)=>events.set(nom,fn)};
-  const document={readyState:etat,title:'Quiz test'};
+  const document={readyState:etat,title:'Quiz test',visibilityState:'visible',addEventListener:(nom,fn)=>events.set(nom,fn)};
+  const navigator={userAgent:'Test',onLine:true};
+  const math=Object.create(Math); math.random=()=>0.5;
   const fetch=async (url,options)=>{
     envois.push(JSON.parse(options.body));
-    const r=reponses.shift();
+    let r=reponses.shift();
+    if(typeof r==='function')r=await r(options);
     if(r instanceof Error)throw r;
     if(!r)throw Error('Envoi inattendu');
     return {ok:r.status>=200&&r.status<300,status:r.status,json:async()=>r.body};
   };
-  runInNewContext(src,{window,document,localStorage:stockage,location:{protocol:'https:',pathname:'/quiz-test.html'},navigator:{userAgent:'Test'},fetch,setTimeout:fn=>fn(),console});
-  return {suivi:window.Suivi,events,envois,memoire};
+  const setTimeout=(fn,duree=0)=>{const id=++numero;timers.set(id,{fn,a:temps+Number(duree)});return id;};
+  const clearTimeout=id=>timers.delete(id);
+  const contexte={window,document,localStorage:stockage,location:{protocol:'https:',pathname:'/quiz-test.html'},navigator,fetch,setTimeout,clearTimeout,Math:math,AbortController,console};
+  runInNewContext(src,contexte);
+  contexte.Suivi=window.Suivi;
+  const stabiliser=()=>new Promise(ok=>setImmediate(ok));
+  async function avancer(ms){
+    const cible=temps+ms;
+    await stabiliser();
+    while(true){
+      const prochain=[...timers].filter(([,t])=>t.a<=cible).sort((a,b)=>a[1].a-b[1].a)[0];
+      if(!prochain)break;
+      const [id,t]=prochain;timers.delete(id);temps=t.a;t.fn();await stabiliser();
+    }
+    temps=cible;await stabiliser();
+  }
+  return {suivi:window.Suivi,events,envois,memoire,avancer,stabiliser,navigator,document,timers,delais:()=>[...timers.values()].map(t=>t.a-temps).sort((a,b)=>a-b)};
 }
 const fileDe=()=>new Map([['uqSuivi.file',JSON.stringify([partie])],['uqSuivi.local',JSON.stringify([{_id:partie._id,score:1}])]]);
 test('aperçu parent : chargement, retour réseau et envoi manuel ne consomment jamais la file enfant',async()=>{
@@ -63,4 +82,90 @@ test('panne réseau : la file traverse un aperçu puis un rechargement du vrai q
 test('profil adulte apprenant : les résultats utilisent bien la voie normale',async()=>{
   const e=environnement({espace:'enfant',classe:'adulte',direct:true},[{status:201,body:{ok:true}}],fileDe());
   await e.suivi.envoyerFile();assert.deepEqual(e.envois,[partie]);assert.equal(e.suivi.enAttente(),0);
+});
+
+
+const enfant={espace:'enfant',direct:true};
+const echec={status:503,body:{erreur:'Relais indisponible'}};
+const succes={status:201,body:{ok:true,deja:true}};
+test('reprise automatique : retour du serveur sans événement online, même identifiant et aucun appel ensuite',async()=>{
+  const e=environnement(enfant,[echec,succes],fileDe());
+  await e.suivi.envoyerFile();
+  assert.equal(e.suivi.enAttente(),1);assert.deepEqual(e.delais(),[33000]);
+  await e.avancer(32999);assert.equal(e.envois.length,1);
+  await e.avancer(1);assert.deepEqual(e.envois,[partie,partie]);
+  assert.equal(e.suivi.enAttente(),0);assert.deepEqual(e.delais(),[]);
+  await e.avancer(600000);assert.equal(e.envois.length,2);
+});
+test('panne persistante : quatre réessais progressifs maximum, résultat inchangé',async()=>{
+  const e=environnement(enfant,Array(5).fill(echec),fileDe());
+  await e.suivi.envoyerFile();
+  for(const [i,d] of [33000,66000,132000,330000].entries()){
+    assert.deepEqual(e.delais(),[d]);
+    await e.avancer(d);assert.equal(e.envois.length,i+2);
+  }
+  assert.equal(e.suivi.enAttente(),1);assert.deepEqual(e.delais(),[]);
+  await e.avancer(3600000);assert.equal(e.envois.length,5);
+  assert.deepEqual(JSON.parse(e.memoire.get('uqSuivi.file')),[partie]);
+});
+test('hors ligne : pas de sollicitation ; le retour de la connexion relance une seule fois',async()=>{
+  const e=environnement(enfant,[echec,succes],fileDe());
+  await e.suivi.envoyerFile();e.navigator.onLine=false;e.events.get('offline')();
+  assert.deepEqual(e.delais(),[]);await e.suivi.envoyerFile();await e.avancer(600000);
+  assert.equal(e.envois.length,1);assert.equal(e.suivi.enAttente(),1);
+  e.navigator.onLine=true;e.events.get('online')();await e.stabiliser();
+  assert.deepEqual(e.envois,[partie,partie]);assert.equal(e.suivi.enAttente(),0);
+});
+test('onglet masqué : suspension, puis reprise temporisée quand redevient visible',async()=>{
+  const e=environnement(enfant,[echec,succes],fileDe());
+  await e.suivi.envoyerFile();e.document.visibilityState='hidden';e.events.get('visibilitychange')();
+  await e.avancer(600000);assert.equal(e.envois.length,1);
+  e.document.visibilityState='visible';e.events.get('visibilitychange')();assert.deepEqual(e.delais(),[33000]);
+  await e.avancer(33000);assert.equal(e.suivi.enAttente(),0);assert.equal(e.envois.length,2);
+});
+test('confirmation bloquée : délai maximal, aucun effacement, reprise avec le même numéro',async()=>{
+  let confirmer,signal;
+  const e=environnement(enfant,[options=>{signal=options.signal;return new Promise(ok=>confirmer=ok);},succes],fileDe());
+  const premier=e.suivi.envoyerFile();await e.stabiliser();
+  assert.equal(e.envois.length,1);assert.deepEqual(e.delais(),[20000]);
+  await e.avancer(19999);assert.equal(signal.aborted,false);
+  await e.avancer(1);await premier;assert.equal(signal.aborted,true);
+  assert.equal(e.suivi.enAttente(),1);assert.deepEqual(e.delais(),[33000]);
+  await e.avancer(33000);assert.equal(e.suivi.enAttente(),0);assert.deepEqual(e.envois,[partie,partie]);
+  confirmer(succes);await e.stabiliser();assert.equal(e.envois.length,2);assert.deepEqual(e.delais(),[]);
+});
+test('429 : le reste de la file attend la reprise, au lieu de multiplier les appels',async()=>{
+  const memoire=fileDe(),partie2={...partie,_id:'partie-suivante'};
+  memoire.set('uqSuivi.file',JSON.stringify([partie,partie2]));
+  const e=environnement(enfant,[{status:429,body:{}},succes,succes],memoire);
+  await e.suivi.envoyerFile();assert.deepEqual(e.envois,[partie]);assert.equal(e.suivi.enAttente(),2);
+  await e.avancer(33000);assert.deepEqual(e.envois,[partie,partie,partie2]);assert.equal(e.suivi.enAttente(),0);
+});
+test('appels simultanés : un seul envoi en cours et pas de réessai immédiat supplémentaire',async()=>{
+  let confirmer;
+  const e=environnement(enfant,[()=>new Promise(ok=>confirmer=ok),succes],fileDe());
+  const premier=e.suivi.envoyerFile(),second=e.suivi.envoyerFile();
+  assert.equal(premier,second);await e.stabiliser();assert.equal(e.envois.length,1);
+  confirmer(echec);await premier;assert.equal(e.envois.length,1);assert.deepEqual(e.delais(),[33000]);
+  await e.avancer(33000);assert.equal(e.envois.length,2);assert.equal(e.suivi.enAttente(),0);
+});
+test('nouvelle partie pendant un envoi : elle est ensuite envoyée sans attendre une reconnexion',async()=>{
+  let confirmer;
+  const e=environnement(enfant,[()=>new Promise(ok=>confirmer=ok),succes],fileDe());
+  const premier=e.suivi.envoyerFile();await e.stabiliser();
+  e.suivi.debut();const second=e.suivi.enregistrer({titre:'Deuxième',score:1,total:1,questions:[]});
+  assert.equal(e.suivi.enAttente(),2);
+  confirmer(succes);await Promise.all([premier,second]);
+  assert.equal(e.envois.length,2);assert.equal(e.envois[0]._id,partie._id);
+  assert.notEqual(e.envois[1]._id,partie._id);assert.equal(e.suivi.enAttente(),0);assert.deepEqual(e.delais(),[]);
+});
+test('aperçu parent : aucune minuterie ni reprise au retour réseau',async()=>{
+  const e=environnement({apercu:true,espace:'enfant',direct:true},[],fileDe(),'complete');
+  await e.suivi.envoyerFile();await e.avancer(3600000);
+  assert.equal(e.envois.length,0);assert.equal(e.suivi.enAttente(),1);assert.deepEqual(e.delais(),[]);
+});
+test('refus définitif : résultat gardé à part, aucun réessai automatique',async()=>{
+  const e=environnement(enfant,[{status:400,body:{erreur:'Invalide'}}],fileDe());
+  await e.suivi.envoyerFile();assert.equal(e.suivi.enAttente(),0);assert.equal(e.suivi.refuses(),1);assert.deepEqual(e.delais(),[]);
+  await e.avancer(600000);assert.equal(e.envois.length,1);
 });

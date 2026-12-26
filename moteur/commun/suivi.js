@@ -6,7 +6,7 @@
    Les résultats sont envoyés à /api/resultats (Cloudflare Pages Function
    + KV). En cas d'échec (hors ligne, KV pas encore relié…), ils restent
    dans une file d'attente locale et sont renvoyés au prochain chargement
-   ou au retour de la connexion. Chaque partie a un _id : le serveur
+   ou au retour de la connexion, et par quelques réessais temporisés lorsque la page reste ouverte. Chaque partie a un _id : le serveur
    ignore une partie déjà reçue (envoi interrompu puis recommencé).
    Un appareil « parent » peut désactiver l'enregistrement depuis le
    tableau de bord (clé localStorage uqSuivi.off = "1").
@@ -59,35 +59,79 @@
     return 'attente';
   }
   /*T06-FIN*/
-  // un seul envoi à la fois : sinon l'envoi lancé au chargement de la page et celui de fin de partie
-  // pouvaient envoyer deux fois la même partie (le serveur écarte aussi un _id déjà reçu)
-  let enCours = null;
+  // Réessais bornés : une panne du service ne doit ni bloquer la page ni la transformer en sonde réseau.
+  // Les délais sont des minimums, un léger décalage évite des reprises simultanées après une panne générale.
+  const DELAIS_REPRISE = [30000, 60000, 120000, 300000];
+  const DELAI_CONFIRMATION = 20000;
+  let enCours = null, minuteur = null, repetitions = 0;
   const cle = r => r._id || JSON.stringify(r);
-  function envoyerFile() {
-    if (horsEnregistrement()) return Promise.resolve();
-    if (enCours) return enCours.then(() => envoyerFile());
-    enCours = envoyer().catch(() => {}).finally(() => { enCours = null; });
+  const connecte = () => navigator.onLine !== false;
+  const visible = () => document.visibilityState !== 'hidden';
+  const envoyable = () => !horsEnregistrement() && connecte() &&
+    (/^https?:/.test(location.protocol) || !!(window.__UQ && window.__UQ.direct));
+  function annulerReprise() {
+    if (minuteur !== null) clearTimeout(minuteur);
+    minuteur = null;
+  }
+  function planifierReprise() {
+    if (minuteur !== null || enCours || !envoyable() || !visible() ||
+        !lireFile().length || repetitions >= DELAIS_REPRISE.length) return;
+    const delai = DELAIS_REPRISE[repetitions];
+    minuteur = setTimeout(() => {
+      minuteur = null;
+      if (!envoyable() || !visible() || !lireFile().length) return;
+      repetitions++;
+      envoyerFile();
+    }, delai + Math.floor(Math.random() * delai / 5));
+  }
+  function envoyerFile(nouvelle = false) {
+    if (!envoyable()) return Promise.resolve();
+    // Seule l'arrivée effective d'une nouvelle partie demande un passage supplémentaire pendant un envoi.
+    // Les appels de chargement, retour réseau et interface partagent la promesse en cours.
+    if (enCours) return nouvelle === true ? enCours.then(() => envoyerFile()) : enCours;
+    annulerReprise();
+    if (!lireFile().length) { repetitions = 0; return Promise.resolve(); }
+    enCours = envoyer().catch(() => {}).finally(() => {
+      enCours = null;
+      if (!lireFile().length) repetitions = 0;
+      else planifierReprise();
+    });
     return enCours;
   }
+  async function envoyerAvecDelai(body) {
+    let garde;
+    const controle = typeof AbortController === 'function' ? new AbortController() : null;
+    const options = { method: 'POST', headers: { 'content-type': 'application/json' }, body, keepalive: body.length < 60000, credentials: 'same-origin' };
+    if (controle) options.signal = controle.signal;
+    // Le pont Google peut ne pas prendre en charge AbortSignal. La course borne quand même l'attente
+    // et toute confirmation tardive sera recoupée avec le même identifiant de partie au réessai.
+    const reponse = Promise.resolve().then(() => fetch(API, options)).then(statutEnvoi_).catch(() => 'attente');
+    try {
+      return await Promise.race([reponse, new Promise(ok => {
+        garde = setTimeout(() => { ok('attente'); if (controle) controle.abort(); }, DELAI_CONFIRMATION);
+      })]);
+    } finally { clearTimeout(garde); }
+  }
   async function envoyer() {
-    if (horsEnregistrement()) return;
+    if (!envoyable()) return;
     const file = lireFile();
-    if (!file.length || (!/^https?:/.test(location.protocol) && !(window.__UQ && window.__UQ.direct))) return;   // __UQ.direct : page assemblée par l'appli (about:srcdoc)
+    if (!file.length) return;
     const partis = new Set();
     for (const r of file) {
+      if (!envoyable()) break;
       try {
-        const body = JSON.stringify(r);
-        // keepalive : l'envoi survit à la fermeture de la page, mais le navigateur refuse alors plus de 64 Ko
-        const res = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body, keepalive: body.length < 60000, credentials: 'same-origin' });
-        const statut = await statutEnvoi_(res);
+        const statut = await envoyerAvecDelai(JSON.stringify(r));
         if (statut === 'confirme' || statut === 'ignore' || (statut === 'refuse' && garderRefus(r))) {
           partis.add(cle(r));
           if (statut !== 'confirme') ecrire(K_LOCAL, lire(K_LOCAL, []).filter(x => x._id !== r._id));
+        } else {
+          // Un incident transitoire (dont 429) : ne pas insister sur le reste de la file pendant la panne.
+          break;
         }
-      } catch (e) {}
+      } catch (e) { break; }
     }
     // on relit la file : une partie a pu y être ajoutée pendant l'envoi
-    ecrireFile(lireFile().filter(r => !partis.has(cle(r))));
+    if (partis.size) ecrireFile(lireFile().filter(r => !partis.has(cle(r))));
   }
 
   window.Suivi = {
@@ -135,9 +179,10 @@
         ecrire(K_LOCAL, hist.slice(-300));
         if (!Suivi.actif()) return Promise.resolve();
         const file = lireFile();
+        if (!file.length) repetitions = 0;
         file.push(rec);
         ecrireFile(file);
-        return envoyerFile();
+        return envoyerFile(true);
       } catch (e) { console.warn('Suivi : enregistrement impossible', e); return Promise.resolve(); }
     }
   };
@@ -147,6 +192,15 @@
     if (document.readyState === 'complete') envoyerFile();
     else window.addEventListener('load', () => setTimeout(envoyerFile, 800));
     // et dès que la connexion revient (partie finie hors ligne)
-    window.addEventListener('online', () => envoyerFile());
+    window.addEventListener('online', () => {
+      repetitions = 0;
+      if (visible()) envoyerFile();
+    });
+    window.addEventListener('offline', annulerReprise);
+    window.addEventListener('pagehide', annulerReprise);
+    document.addEventListener('visibilitychange', () => {
+      if (visible()) planifierReprise(); else annulerReprise();
+    });
+    window.addEventListener('pageshow', () => planifierReprise());
   }
 })();

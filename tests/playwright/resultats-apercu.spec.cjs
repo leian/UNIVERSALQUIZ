@@ -1,7 +1,6 @@
 const { test, expect, cadre } = require('./soccaquiz.fixture.cjs');
 
-test('Résultats · un aperçu parent ne vide pas la partie enfant en attente', async ({page, famille}) => {
-  const titre = 'Recette résultat conservé pendant un aperçu';
+async function partieConfirmationPerdue(page, famille, titre) {
   const formes = [
     ['Un triangle a trois côtés.', 'Vrai', 'Compte les côtés.'],
     ['Un rectangle a deux côtés.', 'Faux', 'Il possède quatre côtés.'],
@@ -38,6 +37,11 @@ test('Résultats · un aperçu parent ne vide pas la partie enfant en attente', 
   }
   await expect(c.locator('.result-score')).toHaveText('5/5');
   await expect(c.locator('.attente-envoi')).toBeVisible();
+  return {c, estEnregistrement, tentatives};
+}
+
+test('Résultats · un aperçu parent ne vide pas la partie enfant en attente', async ({page, famille}) => {
+  const {c, estEnregistrement, tentatives}=await partieConfirmationPerdue(page, famille, 'Recette résultat conservé pendant un aperçu');
   const vrai=page.url(), apercu=new URL(vrai);
   apercu.searchParams.set('apercu','1');
   expect(tentatives).toHaveLength(1);
@@ -58,6 +62,25 @@ test('Résultats · un aperçu parent ne vide pas la partie enfant en attente', 
   ]);
   expect(await confirmation.json()).toMatchObject({ok:true,deja:true});
   await expect.poll(()=>c.locator('body').evaluate(()=>window.Suivi.enAttente())).toBe(0);
+  expect(tentatives).toEqual([tentatives[0],tentatives[0]]);
+  expect(await famille.parties()).toBe(1);
+});
+
+
+test('Résultats · confirmation perdue, réessai automatique sans recharger ni reconnecter', async ({page, famille}) => {
+  await page.clock.install();
+  const {c, estEnregistrement, tentatives}=await partieConfirmationPerdue(page, famille, 'Recette reprise résultat automatique');
+  const adresse=page.url();
+  expect(tentatives).toHaveLength(1);
+  expect(await famille.parties()).toBe(1);
+  await expect.poll(()=>c.locator('body').evaluate(()=>window.Suivi.enAttente())).toBe(1);
+  const [confirmation]=await Promise.all([
+    page.waitForResponse(r=>estEnregistrement(r.request())),
+    page.clock.fastForward(36000),
+  ]);
+  expect(await confirmation.json()).toMatchObject({ok:true,deja:true});
+  await expect.poll(()=>c.locator('body').evaluate(()=>window.Suivi.enAttente())).toBe(0);
+  expect(page.url()).toBe(adresse);
   expect(tentatives).toEqual([tentatives[0],tentatives[0]]);
   expect(await famille.parties()).toBe(1);
 });
