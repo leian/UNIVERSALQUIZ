@@ -83,6 +83,9 @@
       "main",
       "ceinture",
       "taille"
+    ],
+    "sauf": [
+      "haricot géant"
     ]
   },
   {
@@ -1486,7 +1489,8 @@
       "barbe",
       "massue",
       "taille",
-      "dent"
+      "dent",
+      "ceinture"
     ]
   },
   {
@@ -1959,7 +1963,8 @@
     "montre": [
       "tour",
       "drapeau",
-      "toit"
+      "toit",
+      "drapeaux"
     ]
   },
   {
@@ -2076,7 +2081,9 @@
       "toit",
       "porte",
       "escalier",
-      "pierre"
+      "pierre",
+      "forme",
+      "ronde"
     ]
   }
 ]
