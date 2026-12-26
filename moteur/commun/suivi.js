@@ -15,6 +15,8 @@
   const API = '/api/resultats';
   const K_FILE = 'uqSuivi.file', K_LOCAL = 'uqSuivi.local', K_OFF = 'uqSuivi.off';
   let t0 = null;
+  // Un aperçu ou l’espace parent ne doit jamais vider la file réelle de l’apprenant.
+  const horsEnregistrement = () => !!(window.__UQ && (window.__UQ.apercu || window.__UQ.espace === 'parent'));
 
   const lire = (k, def) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? def : v; } catch (e) { return def; } };
   const ecrire = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } };
@@ -50,6 +52,7 @@
     if (!res.ok) return 'attente';
     try {
       const d = await res.json();
+      if (d && d.essai) return 'attente';   // un aperçu n’a rien enregistré, même si HTTP et ok sont positifs
       if (d && d.supprime) return 'refuse';
       if (d && d.ok === true && !d.erreur) return d.ignore ? 'ignore' : 'confirme';
     } catch (e) {}
@@ -61,11 +64,13 @@
   let enCours = null;
   const cle = r => r._id || JSON.stringify(r);
   function envoyerFile() {
+    if (horsEnregistrement()) return Promise.resolve();
     if (enCours) return enCours.then(() => envoyerFile());
     enCours = envoyer().catch(() => {}).finally(() => { enCours = null; });
     return enCours;
   }
   async function envoyer() {
+    if (horsEnregistrement()) return;
     const file = lireFile();
     if (!file.length || (!/^https?:/.test(location.protocol) && !(window.__UQ && window.__UQ.direct))) return;   // __UQ.direct : page assemblée par l'appli (about:srcdoc)
     const partis = new Set();
@@ -103,7 +108,7 @@
        mode : 'normal' | 'erreurs' (Refaire mes erreurs) | 'duel' (défi en famille) | 'revision' (Mes révisions, défi du mois)
        renvoie une promesse résolue quand l'envoi est terminé (réussi ou non : voir enAttente()) */
     enregistrer(r) {
-      if (window.__UQ && window.__UQ.apercu) { t0 = null; return Promise.resolve(); }   // aperçu du parent : ni historique local, ni file d'envoi
+      if (horsEnregistrement()) { t0 = null; return Promise.resolve(); }   // parent/aperçu : ni historique local, ni file d'envoi
       try {
         const questions = (r.questions || []).slice(0, 200).map(x => ({
           q: texte(x.q), cat: texte(x.cat), donne: texte(x.donne), attendu: texte(x.attendu), ok: !!x.ok,
@@ -138,8 +143,10 @@
   };
 
   // renvoie ce qui n'a pas pu partir lors d'une visite précédente
-  if (document.readyState === 'complete') envoyerFile();
-  else window.addEventListener('load', () => setTimeout(envoyerFile, 800));
-  // et dès que la connexion revient (partie finie hors ligne)
-  window.addEventListener('online', () => envoyerFile());
+  if (!horsEnregistrement()) {
+    if (document.readyState === 'complete') envoyerFile();
+    else window.addEventListener('load', () => setTimeout(envoyerFile, 800));
+    // et dès que la connexion revient (partie finie hors ligne)
+    window.addEventListener('online', () => envoyerFile());
+  }
 })();
