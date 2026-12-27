@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "revue": "2026-12-26",
+  "revue": "2026-12-27",
   "chantiers": [
     {
       "id": "CONSOLE-002",
@@ -209,18 +209,20 @@
       "id": "RECETTE",
       "priorite": "P1",
       "titre": "Création et révision réelles",
-      "etat": "a_faire",
-      "responsable": "Yan / Codex",
-      "dependances": "Bloqué sans essai humain : comptes Google, Drive, photos et deux appareils. Les scénarios Playwright verts restent des simulations.",
+      "etat": "recette",
+      "responsable": "Yan / Claude",
+      "dependances": "Publié le 27/12 (#212, 37c9b0e). Restent iPhone, PC (Écouter) et contrôle en famille réelle.",
       "validation": "Aucun, un ou plusieurs comptes Google ; un ou plusieurs enfants ; Gemini, Grok, partage, second appareil et déconnexion vérifiés.",
-      "action": "Effectuer la recette authentifiée selon tests/recettes/parcours-ux.md, avec preuves anonymisées.",
+      "action": "Faire les essais iPhone et PC sur la version publiée.",
       "missions": [
         {
-          "agent": "Codex",
-          "mode": "recette",
-          "etat": "a_confier"
+          "agent": "Claude",
+          "mode": "documentation",
+          "etat": "livree",
+          "preuve": "Plan de mise en production et retour arrière du 27/12, à valider."
         }
-      ]
+      ],
+      "reference": "tests/recettes/migration-production-2026-12.md"
     },
     {
       "id": "SQKE-016",
