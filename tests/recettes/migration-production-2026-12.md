@@ -1,6 +1,8 @@
 # Mise en production de la recette du 27 décembre 2026
 
-État au 27/12 : plan à valider par Yan. Aucune fusion, aucun déploiement de production.
+État au 27/12, après accord de Yan : #211 fusionnée (`dcf96b4`, run 213 vert, `/sante` correct). PR de livraison #212 ouverte en brouillon, recette CI verte (`61a8918`). **Elle n’est pas fusionnée.**
+
+Repères de retour arrière avant livraison : `main` `dcf96b4`, Worker `37818b16-5d0a-47a6-9222-b8ad41edf5b8`, Pages `d4993c01`.
 
 ## 1. Constat : l'application est déjà sur Cloudflare
 - `app.soccaquiz.fr` : Cloudflare Pages `soccaquiz`. Relais : Worker `soccaquiz-relais` + D1 `soccaquiz-relais` (`/sante` répond le 27/12). `Code.gs` tourne **dans** le Worker ; quiz et résultats restent dans le Drive de chaque famille.
@@ -24,7 +26,7 @@ Non vérifiables depuis la session : protections des environnements GitHub, secr
 ## 4. Sécurité, OAuth et données
 | Point | Constat | Gravité |
 | --- | --- | --- |
-| `relais.yml` : création de `CLE_CHIFFREMENT` | Si `wrangler secret list` échoue, le `grep` ne trouve rien et une clé neuve **écrase** l'ancienne : toutes les familles deviennent illisibles. Corrigé dans une PR séparée. | Critique (latent) |
+| `relais.yml` : création de `CLE_CHIFFREMENT` | Si `wrangler secret list` échoue, le `grep` ne trouve rien et une clé neuve **écrase** l'ancienne : toutes les familles deviennent illisibles. Corrigé par #211, en production. | Critique (latent) |
 | Clé sans copie | Un secret Cloudflare ne se relit pas. | Élevée |
 | `main` sans protection (API : « Branch not protected », aucun ruleset) | Un push direct déploie en production. | Élevée |
 | `relais.yml` se déclenche aussi sur la branche `relais` | Un push sur cette branche ancienne déploie en production. | Moyenne |
@@ -45,9 +47,9 @@ En recette, avant fusion :
 6. Tenter un compte Google non autorisé : refus attendu (déjà couvert avec un faux Google).
 
 ## 6. Procédure de mise en production (chaque étape sur accord de Yan)
-1. Fusionner d'abord le correctif de `relais.yml` (cette fusion republie la production actuelle). Vérifier la clé présente avant et après.
-2. Créer une branche `release/2026-12` depuis `main` et y réunir #198, #207, #208, #209, #191. Essai à blanc du 27/12 : aucun conflit entre ces cinq PR (avec la documentation #210, un seul : la date `revue` de `pilotage/chantiers.json`, garder la plus récente) ; écart avec `recette/application` limité aux fichiers de recette, workflows et test associé. Revérifier les SHA : #198 `51c9072`, #207 `239b5b5`, #208 `466d401`, #209 `8d32305`, #191 `dfefde3`.
-3. Ouvrir la PR de livraison ; attendre la recette CI complète. **Une seule fusion = un seul déploiement.** Ne jamais fusionner `recette/application` (elle supprime les workflows de production).
+1. **Fait (#211).** Fusionner d'abord le correctif de `relais.yml` (cette fusion republie la production actuelle). Vérifier la clé présente avant et après.
+2. **Fait.** Créer une branche `release/2026-12` depuis `main` et y réunir #198, #207, #208, #209, #191. Essai à blanc du 27/12 : aucun conflit entre ces cinq PR (avec la documentation #210, un seul : la date `revue` de `pilotage/chantiers.json`, garder la plus récente) ; écart avec `recette/application` limité aux fichiers de recette, workflows et test associé. Revérifier les SHA : #198 `51c9072`, #207 `239b5b5`, #208 `466d401`, #209 `8d32305`, #191 `dfefde3`.
+3. **Ouverte (#212).** Ouvrir la PR de livraison ; attendre la recette CI complète. **Une seule fusion = un seul déploiement.** Ne jamais fusionner `recette/application` (elle supprime les workflows de production).
 4. Avant de fusionner : noter la version active du Worker, le déploiement Pages actif, le SHA de `main` et le signet D1 (`wrangler d1 time-travel info soccaquiz-relais`).
 5. Fusionner à une heure creuse ; suivre « Publier le relais » jusqu'au vert.
 6. Contrôler : `/sante` ; avec la famille réelle de Yan : reconnexion, anciens quiz et résultats présents, une partie jouée et son résultat ; console sans erreurs nouvelles. Surveiller 48 h.
