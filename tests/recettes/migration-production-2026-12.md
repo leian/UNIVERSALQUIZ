@@ -63,4 +63,6 @@ Déclencheurs : connexion impossible, quiz ou résultats absents, erreurs 5xx r�
 4. Ne jamais régénérer `CLE_CHIFFREMENT`, supprimer la D1 ou les anciens secrets.
 
 ## 8. Recette durable
-Conserver les ressources Cloudflare, le client OAuth et l'environnement GitHub de recette. La branche actuelle est un instantané : à terme, porter `recette/` dans `main` avec un workflow séparé, limité aux branches `recette/*`, et faire lire à la recette ses propres illustrations. Lot distinct, non commencé.
+Conserver les ressources Cloudflare, le client OAuth et l'environnement GitHub de recette. La branche actuelle est un instantané : à terme, porter `recette/` dans `main` avec un workflow séparé, limité aux branches `recette/*`, et faire lire à la recette ses propres illustrations. Lot distinct : voir [recette durable](../../recette/README.md), proposition à vérifier en PR avant activation. La branche historique reste intacte.
+
+Après publication, #213 (main `86d571d`) a limité le déclenchement automatique du relais à main ; ancienne branche `relais` supprimée selon le compte rendu de Claude du 27/12. Les lancements manuels sont verrouillés dans la proposition de recette durable. Le contrôle utilisateur de production a été annoncé OK ; surveillance 48 h et essais iPhone/PC restent distincts.
