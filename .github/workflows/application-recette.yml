@@ -43,14 +43,21 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.RECETTE_CF_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.RECETTE_CF_ACCOUNT }}
-          GOOGLE_SECRET: ${{ secrets.RECETTE_GOOGLE_SECRET }}
+          WRANGLER_SEND_METRICS: 'false'
           RECETTE_D1_ID: ${{ vars.RECETTE_D1_ID }}
         run: |
           set -euo pipefail
           test -n "$CLOUDFLARE_API_TOKEN"
           test -n "$CLOUDFLARE_ACCOUNT_ID"
-          test -n "$GOOGLE_SECRET"
           wrangler d1 list --json | node -e 'let s="";process.stdin.on("data",d=>s+=d);process.stdin.on("end",()=>{const l=JSON.parse(s);if(!l.some(x=>x.name==="soccaquiz-relais-recette"&&x.uuid===process.env.RECETTE_D1_ID))process.exit(1)})'
-          node recette/publier-relais.mjs
+          # Recette existante : contrôle strict avant/après, aucune écriture de secret.
+          node -e 'const fs=require("node:fs"),p="recette/wrangler.json",c=JSON.parse(fs.readFileSync(p));if(c.name!=="soccaquiz-relais-recette"||c.keep_vars!==true||c.d1_databases.length!==1||c.d1_databases[0].database_id!==process.env.RECETTE_D1_ID||c.d1_databases[0].database_name!=="soccaquiz-relais-recette")process.exit(1);c.observability={enabled:false,redact_query_string:true,logs:{enabled:false,invocation_logs:false},traces:{enabled:false}};fs.writeFileSync(p,JSON.stringify(c));'
+          verifier_secrets() {
+            wrangler secret list --config recette/wrangler.json --name soccaquiz-relais-recette --format json | node -e 'let s="";process.stdin.on("data",d=>s+=d);process.stdin.on("end",()=>{const l=JSON.parse(s);if(!Array.isArray(l)||!["CLE_CHIFFREMENT","GOOGLE_CLIENT_SECRET"].every(n=>l.some(x=>x.name===n&&x.type==="secret_text")))process.exit(1);process.stdout.write(JSON.stringify(l.map(x=>[x.name,x.type]).sort()))})'
+          }
+          AVANT=$(verifier_secrets)
+          wrangler deploy --config recette/wrangler.json
+          APRES=$(verifier_secrets)
+          test "$AVANT" = "$APRES"
           curl --fail --silent --show-error https://soccaquiz-relais-recette.soccaquiz.workers.dev/sante | node -e 'let s="";process.stdin.on("data",d=>s+=d);process.stdin.on("end",()=>{const o=JSON.parse(s);if(!o.ok||!o.recette)process.exit(1)})'
           wrangler pages deploy build-site --project-name=soccaquiz-recette --branch=recette --commit-dirty=true

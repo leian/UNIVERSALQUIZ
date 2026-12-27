@@ -9,8 +9,8 @@ Le projet Cloudflare de recette, ses données et son client OAuth restent ceux v
 - Client OAuth distinct avec retour exact https://soccaquiz-recette.pages.dev/connexion/.
 - Environnement GitHub **application-recette** : approbation manuelle et restriction existante à `recette/application`. Ne pas élargir cette règle sans accord de Yan.
 - Variables existantes : RECETTE_GOOGLE_CLIENT, RECETTE_GOOGLE_EMAIL, RECETTE_D1_ID.
-- Secrets existants : RECETTE_CF_TOKEN, RECETTE_CF_ACCOUNT, RECETTE_GOOGLE_SECRET. Ne jamais les afficher ni les recopier.
-- La clé CLE_CHIFFREMENT est conservée sur le Worker ; un Worker existant sans clé bloque la publication. Aucune régénération en cas d'erreur ni suppression de ressources.
+- Secrets GitHub utilisés par le workflow : RECETTE_CF_TOKEN, RECETTE_CF_ACCOUNT. Le secret historique RECETTE_GOOGLE_SECRET n'est plus transmis au job de publication ; ne pas le supprimer sans accord. Les bindings OAuth et de chiffrement résident sur le Worker.
+- La publication courante exige un Worker de recette existant ; vérifie les secrets chiffrés avant et après, conserve tout binding supplémentaire (dont GOOGLE_CLIENT_SECRET_SECURISE), n'écrit aucun secret et ne génère aucune clé. Le script historique `publier-relais.mjs` est réservé à une initialisation distincte explicitement autorisée, jamais appelé par le workflow courant. Les journaux détaillés sont désactivés.
 - Les workflows de production et historiques (y compris les lancements manuels) refusent toute branche autre que main. La console de recette garde son propre workflow.
 - Aucun déploiement sur PR. Le workflow application de recette appelle les tests pré-fusion sans transmission de secrets puis exige l'approbation de l'environnement.
 - Les ressources du commit testé (illustrations, crédits, thèmes, polices, bibliothèque, consignes, référentiel, page Parler) sont copiées sous /ressources/. Leur empreinte entre dans la version du cache. La configuration publique de production n'est pas copiée : recette-config.json est vide, les compteurs production restent désactivés.
@@ -26,6 +26,10 @@ Le projet Cloudflare de recette, ses données et son client OAuth restent ceux v
 
 ## Tests
 
+Le run #338 (`c27a358`) a validé le mécanisme de publication isolé temporaire ; la présente correction le reporte dans le workflow durable, avec contrôle d'identité des bindings. Après cette modification, une nouvelle CI est nécessaire. Le workflow production exige la D1 existante et son binding actif, la clé avant/après, aucune création automatique et un contrôle santé ; son exécution réelle reste soumise à la validation de Yan.
+
 `node recette/verifier.mjs` construit depuis les vraies sources et utilise faux Google et fausse D1. `node --test recette/publier-relais.test.mjs recette/ressources.test.mjs recette/workflows.test.mjs` vérifie la conservation de la clé, la copie locale et les garde-fous. Les tests Node et Playwright existants sont conservés. Une CI verte ne constitue pas une recette réelle.
 
 Retour arrière : ne jamais toucher au Worker/D1/secrets de production. Redéployer en recette l'ancien instantané archivé (après accord) ou revenir au dernier déploiement de la seule Pages/Worker recette. Ne pas restaurer D1 par défaut.
+
+Contrôles locaux du durcissement : 15 tests ciblés réussis, YAML et scripts Bash vérifiés. Simulation du script de publication de production avec commandes/fetch fictifs : succès nominal ; arrêt avant déploiement si D1 absente, mauvais binding, clé absente ou liste secrets en échec ; arrêt avant Pages si un secret disparaît après le déploiement ou si `/sante` échoue (7/7). Les deux derniers cas nécessitent une intervention/retour arrière Worker, pas de restauration automatique de D1. Aucune API réelle ni modification de production pendant ces simulations.

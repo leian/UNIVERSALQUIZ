@@ -26,3 +26,23 @@ test('le déploiement du relais conserve la politique de minimisation des journa
   const w=lire('relais');
   assert.match(w,/\[observability\]\s+enabled = false\s+redact_query_string = true\s+\[observability.logs\]\s+enabled = false\s+invocation_logs = false\s+\[observability.traces\]\s+enabled = false\s+TOML/);
 });
+
+test('publication recette existante : aucun secret réécrit, contrôle avant et après',()=>{
+  const w=lire('application-recette');
+  assert.doesNotMatch(w,/GOOGLE_SECRET:|node recette\/publier-relais\.mjs|secret put/);
+  assert.match(w,/AVANT=\$\(verifier_secrets\)\s+wrangler deploy --config recette\/wrangler\.json\s+APRES=\$\(verifier_secrets\)\s+test "\$AVANT" = "\$APRES"/);
+  assert.match(w,/CLE_CHIFFREMENT","GOOGLE_CLIENT_SECRET"/);
+  assert.match(w,/observability=\{enabled:false/);
+});
+test('production : pas de création D1, contrôle du binding et des secrets avant publication',()=>{
+  const w=lire('relais');
+  assert.doesNotMatch(w,/d1 create|secret put|npx --yes wrangler@4/);
+  assert.match(w,/b\.name==="DB"&&b\.type==="d1"&&b\.id===process\.env\.ID/);
+  assert.match(w,/CLE_CHIFFREMENT"&&x\.type==="secret_text"/);
+  assert.match(w,/AVANT=\$\(verifier_secrets\)\s+wrangler deploy\s+APRES=\$\(verifier_secrets\)\s+test "\$AVANT" = "\$APRES"/);
+  assert.match(w,/BINDINGS_AVANT=\$\(verifier_bindings\)/);
+  assert.match(w,/BINDINGS_APRES=\$\(verifier_bindings\)/);
+  assert.match(w,/test "\$BINDINGS_AVANT" = "\$BINDINGS_APRES"/);
+  assert.match(w,/keep_vars = true/);
+  assert.match(w,/wrangler@4\.176\.0/);
+});
