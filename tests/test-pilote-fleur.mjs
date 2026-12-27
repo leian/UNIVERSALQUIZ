@@ -267,6 +267,76 @@ const compileImages = compiler(conteIllustre, '', '', 0);
 assert.ok(/"img":"illus:ogre-essai"/.test(compileImages.html || ''), 'img=illus:<id> gardé par le serveur — ' + JSON.stringify(compileImages.erreur || compileImages.avert));
 assert.equal(pilote.ajouterQuestionsIllustrees(conte.replace('|francais|', '|maths|'), avecImages, '6e'), conte.replace('|francais|', '|maths|'), 'image d’une autre matière : non posée');
 
+// 21 déc. 2026 : une image ne montre jamais la réponse (`montre`, autres déclencheurs) et n'est pas posée hors sujet (`sauf`), avec le vrai catalogue.
+const imagesDe = question => { const d = {}; pilote.ajouterQuestionsIllustrees(['T|Lecture|Révision|francais|📖|📚', '# Notions : lecture', question,
+  ...Array.from({ length: 9 }, (_, i) => 'V|Affirmation ' + i + '.|V|x')].join('\n'), catalogue, '6e', d); return d.images || []; };
+for (const question of ['Q|Combien d’yeux possède le Cyclope ?|un seul|deux|trois|x', 'N|Combien d’yeux a le Cyclope ?|1|0|x', 'V|Le Cyclope a un seul œil.|V|x',
+  'Q|Quelle tête a le Minotaure ?|une tête de taureau|une tête de lion|une tête de loup|x', 'Q|Qu’a Méduse à la place des cheveux ?|des serpents|des plumes|des algues|x',
+  'Q|En quelle matière est le cheval de Troie ?|en bois|en pierre|en bronze|x', 'Q|En quoi est changée la citrouille ?|en carrosse|en lampe|en pont|x',
+  'Q|Dans quel légume est fabriqué le carrosse de Cendrillon ?|une citrouille|une courgette|un navet|x',
+  'Q|Qui a écrit Le Petit Prince ?|Saint-Exupéry|Hugo|Verne|x', 'Q|Dans « Elle allume la lampe du salon », quel est le verbe ?|allume|salon|elle|x',
+  'Q|De quelle teinte est la barbe de Barbe-Bleue ?|bleue|rouge|noire|x', 'V|La barbe de Barbe-Bleue est bleue.|V|x',
+  // Son nom est aussi un attribut visible : abstention conservatrice pour toute pose automatique de ce portrait.
+  'Q|Quel secret cache Barbe-Bleue ?|une chambre interdite|un palais|un navire|x',
+  'Q|De quelle teinte est le pelage du renard des fables ?|orange|bleu|noir|x', 'V|Le renard des fables a quatre pattes.|V|x',
+  // 26 déc. 2026 : revue des 38 images ; description (combien de, que porte, « est / a / porte » en vrai ou faux) et attributs visibles, vrais ou faux.
+  'V|Le dragon peut voler.|V|x', 'V|La sorcière est âgée.|V|x', 'V|Le pirate a une jambe de bois.|F|x', 'Q|Que tient le géant dans la main ?|un bâton|une épée|un livre|x',
+  'Q|Combien de rames a le navire d’Ulysse ?|six|deux|zéro|x', 'V|Le renard des fables est assis.|F|x', 'Q|Avec quoi le Cyclope est-il habillé ?|une peau|une toge|rien|x'])
+  assert.deepEqual(imagesDe(question), [], 'image qui donne la réponse ou hors sujet : ' + question);
+for (const [question, id] of [['Q|Que garde le dragon ?|un trésor|un pont|un livre|x', 'dragon'], ['Q|Où vit le Cyclope Polyphème ?|sur une île|en ville|au pôle|x', 'cyclope'],
+  ['Q|Qui réveille la princesse ?|le prince|le loup|le roi|x', 'princesse'], ['Q|Que sort Aladin de la lampe merveilleuse ?|un génie|un chat|un pain|x', 'lampe-merveilleuse'], ['Q|Quel animal est trompé par le renard des fables ?|le corbeau|le chat|le loup|x', 'renard-fable'],
+  ['V|La fée aide Cendrillon.|V|x', 'fee'], ['S|Combien de temps dure le voyage d’Ulysse ?|dix ans|x', 'ulysse-navire'], ['Q|Pourquoi le roi est-il triste ?|son fils est parti|il pleut|il a faim|x', 'roi-conte']])
+  assert.deepEqual(imagesDe(question), [id], 'image attendue : ' + question);
+
+// 26 déc. 2026 : revue visuelle des 38 portraits et objets du lot 017.
+const auditVisuel017 = [
+  ["dragon","Quelle couleur a le dragon ?","vert","Le dragon est vert.","Que garde le dragon ?","un trésor"],
+  ["geant","Quel objet tient le géant ?","un bâton","Le géant tient un bâton.","Quel héros rencontre le géant ?","Jack"],
+  ["petit-poucet","Quelle pièce de vêtement porte le Petit Poucet ?","un gilet","Le Petit Poucet porte un gilet.","Que sème le Petit Poucet pour retrouver son chemin ?","des cailloux"],
+  ["prince","Quel accessoire porte le prince ?","une cape","Le prince porte une cape.","Pourquoi le prince part-il en voyage ?","pour délivrer un ami"],
+  ["princesse","Quel habit porte la princesse ?","une robe","La princesse porte une robe.","Qui réveille la princesse ?","le prince"],
+  ["roi-conte","Que porte le roi sur les épaules ?","un manteau","Le roi porte un manteau.","Pourquoi le roi organise-t-il une fête ?","pour célébrer la victoire"],
+  ["reine-conte","Quelle est la couleur de la robe de la reine ?","verte","La reine porte une robe.","Pourquoi la reine interroge-t-elle son reflet ?","par jalousie"],
+  ["chevalier-conte","De quoi est équipé le chevalier ?","une épée","Le chevalier porte une armure.","Quelle mission confie-t-on au chevalier ?","libérer un prisonnier"],
+  ["lutin","Que porte le lutin sur la tête ?","un bonnet","Le lutin porte un bonnet.","Quel service rend le lutin ?","il répare les souliers"],
+  ["maratre","Quel habit porte la marâtre ?","une robe","La marâtre porte une robe.","Pourquoi la marâtre rejette-t-elle sa belle-fille ?","par jalousie"],
+  ["grotte-conte","De quoi est constituée la grotte ?","des rochers","La grotte est entourée de rochers.","Quel secret cache la grotte ?","un trésor"],
+  ["palais-conte","Quels arbres entourent le palais merveilleux ?","des palmiers","Le palais merveilleux a des coupoles.","Qui habite le palais merveilleux ?","un sultan"],
+  ["cle-barbe-bleue","En quelle matière est la clé de Barbe-Bleue ?","du métal","La clé de Barbe-Bleue a un anneau.","Pourquoi la clé de Barbe-Bleue est-elle interdite ?","elle ouvre une chambre secrète"],
+  ["baguette-magique","Quelle forme termine la baguette magique ?","une étoile","La baguette magique se termine par une étoile.","Quel pouvoir a la baguette magique ?","transformer les objets"],
+  ["miroir-magique","Quelle est la forme du miroir magique ?","ovale","Le miroir magique est ovale.","Que répond le miroir magique à la reine ?","que Blanche-Neige est la plus belle"],
+  ["carrosse-citrouille","De quel légume vient le carrosse de Cendrillon ?","une citrouille","Le carrosse de Cendrillon a des roues.","À quelle heure le carrosse de Cendrillon disparaît-il ?","minuit"],
+  ["pantoufle-verre","Quelle matière compose la pantoufle de verre ?","du verre","La pantoufle de verre a un talon.","Qui perd la pantoufle de verre ?","Cendrillon"],
+  ["haricot-geant","Jusqu’où monte le haricot géant ?","aux nuages","Le haricot géant a des feuilles.","Comment Jack obtient-il le haricot géant ?","en échangeant sa vache"],
+  ["lampe-merveilleuse","De quelle couleur est la lampe merveilleuse ?","dorée","La lampe merveilleuse a une anse.","Que sort Aladin de la lampe merveilleuse ?","un génie"],
+  ["cyclope","Combien d’yeux a le Cyclope ?","un","Le Cyclope porte une ceinture.","Où vit le Cyclope Polyphème ?","sur une île"],
+  ["minotaure","Quel animal évoque la tête du Minotaure ?","un taureau","Le Minotaure a des cornes.","Qui vainc le Minotaure ?","Thésée"],
+  ["ulysse-navire","Comment avance le navire d’Ulysse ?","avec des rames","Le navire d’Ulysse a une voile.","Pourquoi le navire d’Ulysse rentre-t-il à Ithaque ?","pour retrouver Pénélope"],
+  ["cheval-troie","De quoi est fait le cheval de Troie ?","du bois","Le cheval de Troie a des roues.","Que cachent les Grecs dans le cheval de Troie ?","des soldats"],
+  ["meduse-mythologie","Qu’a Méduse à la place des cheveux ?","des serpents","Méduse a des serpents sur la tête.","Qui affronte Méduse ?","Persée"],
+  ["pirate-aventure","Quel couvre-chef porte le pirate ?","un chapeau","Le pirate porte des bottes.","Pourquoi le pirate cherche-t-il une carte ?","pour trouver un trésor"],
+  ["ile-tresor","Quels arbres poussent sur l’île au trésor ?","des palmiers","L’île au trésor possède une plage.","Qui cherche l’île au trésor ?","Jim Hawkins"],
+  ["bottes-sept-lieues","De quelle matière sont les bottes de sept lieues ?","du cuir","Les bottes de sept lieues ont des boucles.","Quel pouvoir ont les bottes de sept lieues ?","parcourir de grandes distances"],
+  ["renard-fable","De quelle teinte est le renard des fables ?","roux","Le renard des fables a quatre pattes.","Quel animal est trompé par le renard des fables ?","le corbeau"],
+  ["ogre","Quel accessoire porte l’ogre ?","une ceinture","L’ogre porte des bottes.","Pourquoi l’ogre poursuit-il les enfants ?","pour les dévorer"],
+  ["sorciere","Quel couvre-chef porte la sorcière ?","un chapeau","La sorcière porte une cape.","Quel sort lance la sorcière ?","un sort de sommeil"],
+  ["fee","Qu’a la fée dans le dos ?","des ailes","La fée porte une robe.","Que promet la fée à son protégé ?","de l’aider"],
+  ["loup","Quelle couleur a le loup ?","gris","Le loup a une queue.","Qui le loup tente-t-il de tromper ?","le Petit Chaperon rouge"],
+  ["bete-conte","À quel animal ressemble le visage de la Bête ?","un sanglier","La Bête a un groin.","Pourquoi la Bête est-elle victime d’un sort ?","pour son orgueil"],
+  ["barbe-bleue","De quelle teinte est la barbe de Barbe-Bleue ?","bleue","La barbe de Barbe-Bleue est bleue.",null,null],
+  ["chateau-conte","Que voit-on au sommet du château ?","des drapeaux","Le château a des tourelles.","Quel événement a lieu dans le château ?","un bal"],
+  ["foret-sombre","Que trouve-t-on dans la forêt sombre ?","des arbres","La forêt sombre comporte un chemin.","Pourquoi les enfants traversent-ils la forêt sombre ?","pour rentrer chez eux"],
+  ["chaumiere","De quoi est fait le toit de la chaumière ?","de paille","La chaumière a une cheminée.","Qui accueille le voyageur dans la chaumière ?","une vieille dame"],
+  ["tour-conte","De quelle forme est la tour isolée ?","ronde","La tour isolée est faite de pierre.","Pourquoi Raiponce est-elle enfermée dans la tour isolée ?","par un sort"]
+];
+for (const [id, question, reponse, affirmation, contexte, bonneReponse] of auditVisuel017) {
+  for (const ligne of ['Q|' + question + '|' + reponse + '|autre possibilité|sans rapport|x', 'V|' + affirmation + '|V|x'])
+    assert.deepEqual(imagesDe(ligne), [], id + ' révèle la réponse ou déclenche une image hors sujet : ' + ligne);
+  if (contexte)
+    assert.ok(imagesDe('Q|' + contexte + '|' + bonneReponse + '|autre possibilité|sans rapport|x').includes(id), id + ' doit rester disponible pour la narration : ' + contexte);
+}
+assert.equal(auditVisuel017.length, 38);
+
 // Chaque entrée du catalogue dispose d’un chemin de génération et de rendu.
 for (const item of catalogue.items.filter(i => i.type !== 'illustration')) {
   const texte = [

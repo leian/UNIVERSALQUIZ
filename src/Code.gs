@@ -2162,23 +2162,84 @@ function limitesImport_(q) {
   return '';
 }
 /*T07B-FIN*/
-function apiAjouterQuiz(texte, aussi, source, biblioV, cibleIllustree) {
+function apiAjouterQuiz(texte, aussi, source, biblioV, cibleIllustree, operation) {
   if (interdit_()) return refusEnfant_();
   texte = String(texte || '').trim();
   if (texte.length < 20) return { erreur: "Collez d'abord la réponse de l'IA dans le cadre." };
   if (texte.length > 900000) return { erreur: 'Texte trop long.' };
+  if (operation != null && (typeof operation !== 'string' || !/^[a-f0-9]{32}$/.test(operation))) return { erreur: 'Identifiant de publication invalide.' };
+  const idPublication = operation == null ? '' : 'pub_' + operation + '_' + empreinte_(JSON.stringify([operation, texte, aussi, source, biblioV, cibleIllustree]));
   // Ne plus enregistrer de code HTML fourni par un import. Les quiz existants restent inchangés.
   // nouveaux quiz seulement : apostrophe typographique (apiRemplacerQuiz garde le texte, donc les clés des questions déjà jouées)
   const q = construireQuiz_(texte.replace(/(\p{L})'(?=\p{L})/gu, '$1’'), source, biblioV, cibleIllustree, true);
   if (q.erreur) return q;
   const { html, titre, nb, jouables, illustrees, avert, sqlq, filtre } = q;
   const inst = installer_();
-  const nom = nomLibre_(inst.dossier, titre);
-  inst.dossier.createFile(nom + '.html', html, MimeType.HTML);
-  viderCatalogue_();
-  const r = { ok: true, page: nom, titre, icone: q.icone, matiere: q.matiere, nb, jouables, illustrees, avertissements: avert, filtreParental: filtre, sqlq, sqlqAvis: sqlqPourParent_(sqlq), aussi: copierAussi_(aussi, titre, html) };
+  let nom, deja = false;
+  if (idPublication) {
+    const publication = publierUneFois_(inst.dossier, titre, html, idPublication);
+    if (publication.erreur) return publication;
+    nom = publication.nom; deja = publication.deja;
+  } else {
+    nom = nomLibre_(inst.dossier, titre);
+    inst.dossier.createFile(nom + '.html', html, MimeType.HTML);
+    viderCatalogue_();
+  }
+  // Le quiz principal est déjà enregistré : une copie secondaire non confirmée ne doit pas faire perdre ce résultat.
+  const avertissements = avert.slice();
+  const copies = deja ? [] : copierAussi_(aussi, titre, html, avertissements);
+  if (deja) {
+    avertissements.unshift('Ce quiz était déjà enregistré. Aucun doublon n’a été créé.');
+    if (Array.isArray(aussi) && aussi.length) avertissements.push('Les copies de la première tentative restent à vérifier dans les profils concernés. Aucune nouvelle copie n’a été lancée.');
+  }
+  const r = { ok: true, page: nom, titre, icone: q.icone, matiere: q.matiere, nb, jouables, illustrees, avertissements, filtreParental: filtre, sqlq, sqlqAvis: sqlqPourParent_(sqlq), aussi: copies, reutilise: deja };
   if (compteTest_()) r.sqlqTest = sqlqPourTest_(sqlq);
   return r;
+}
+
+// L'identifiant durable et l'empreinte sont écrits dans la même ligne que le quiz (pas dans un cache).
+// Sous Apps Script, le verrou protège lecture + écriture ; le relais arbitre la révision de la famille avant de persister.
+function publierUneFois_(dossier, titre, html, id) {
+  const verrou = LockService.getScriptLock();
+  verrou.waitLock(30000);
+  try {
+    const sid = tableurQuiz_(dossier.getId(), true);
+    delete STOCKS_[sid];  // ne pas utiliser une lecture antérieure à la prise du verrou
+    const prefixe = id.slice(0, id.lastIndexOf('_') + 1);
+    const ligne = stock_(sid).find(l => typeof l[0] === 'string' && l[0].startsWith(prefixe));
+    if (ligne) {
+      if (ligne[0] !== id) return { erreur: 'Cette tentative correspond à un autre quiz. Vérifiez vos quiz avant de recommencer.' };
+      if (!/\.html$/i.test(ligne[1])) return { erreur: 'Le quiz de cette tentative est indisponible. Vérifiez vos quiz.' };
+      if (contenuLigne_(ligne) !== html) return { erreur: 'Ce quiz a déjà été enregistré, mais sa version a changé. Retrouvez-le dans votre espace parent.' };
+      viderCatalogue_();
+      return { nom: ligne[1].slice(0, -5), deja: true };
+    }
+    const nom = nomLibre_(dossier, titre);
+    try { creerFichierVirtuel_(sid, nom + '.html', html, id); }
+    finally { viderCatalogue_(); }
+    return { nom, deja: false };
+  } finally { verrou.releaseLock(); }
+}
+
+// Lecture seule du stockage du profil courant. Une absence n'est pas la preuve d'un échec réseau.
+function apiEtatPublications(operations) {
+  if (interdit_()) return refusEnfant_();
+  if (!Array.isArray(operations) || !operations.length || operations.length > 10 ||
+      operations.some(id => typeof id !== 'string' || !/^[a-f0-9]{32}$/.test(id)))
+    return { erreur: 'Tentatives de publication invalides.' };
+  const souhaitees = new Set(operations);
+  // Ne pas installer ni créer de dossier pour une simple vérification.
+  const dossier = props_().getProperty('DOSSIER');
+  if (!dossier || !ouvrirDossier_(dossier)) return { erreur: 'Vérification indisponible.' };
+  const sid = tableurQuiz_(dossier, false);
+  if (!sid) return { ok: true, trouvees: [] };
+  delete STOCKS_[sid];
+  const trouvees = new Set();
+  for (const ligne of stock_(sid)) {
+    const m = typeof ligne[0] === 'string' && ligne[0].match(/^pub_([a-f0-9]{32})_[a-f0-9]{64}$/);
+    if (m && souhaitees.has(m[1]) && /\.html$/i.test(ligne[1])) trouvees.add(m[1]);
+  }
+  return { ok: true, trouvees: [...trouvees] };
 }
 /* mode test (Yan, 6 déc. 2026) : le compte de test voit en plus TOUS les constats SQLQ (info compris, identifiants des règles)
    sous le quiz créé, à la place des conseils de relecture des familles (sqlqAvis). Observation seulement. */
@@ -2518,16 +2579,31 @@ function apiFamilleRetirer(d) {
 
 // même quiz déposé dans le dossier d'autres enfants de la famille (adresses de leur espace parent) ;
 // seuls les enfants inscrits dans le fichier de la famille sont acceptés. Il apparaît chez eux en moins d'une minute.
-function copierAussi_(aussi, titre, html) {
+function copierAussi_(aussi, titre, html, avertissements) {
   if (!Array.isArray(aussi) || !aussi.length) return [];
-  const faits = [];
-  familleListe_().forEach(x => {
-    if (x.ici || aussi.indexOf(x.parent) < 0) return;
+  const demandes = new Set(aussi), faits = [];
+  let famille;
+  try { famille = familleListe_(); }
+  catch (_) {
+    avertissements.push('Le quiz principal est enregistré, mais les copies demandées sont non confirmées. Vérifiez les quiz des profils concernés avant de réessayer.');
+    return faits;
+  }
+  famille.forEach(x => {
+    if (x.ici || !demandes.delete(x.parent)) return;
+    const qui = x.prenom || 'un autre profil';
     try {
-      pourEnfant_(x.id, () => { const d = installer_().dossier; d.createFile(nomLibre_(d, titre) + '.html', html, MimeType.HTML); viderCatalogue_(); });
-      faits.push(x.prenom || 'un autre enfant');
-    } catch (e) { console.error(e); }
+      pourEnfant_(x.id, () => {
+        const d = installer_().dossier;
+        // Même si Drive perd la confirmation après écriture, le catalogue doit pouvoir retrouver le fichier.
+        try { d.createFile(nomLibre_(d, titre) + '.html', html, MimeType.HTML); }
+        finally { viderCatalogue_(); }
+      });
+      faits.push(qui);
+    } catch (_) {
+      avertissements.push('Copie non confirmée pour ' + qui + '. Vérifiez les quiz de ce profil avant de réessayer.');
+    }
   });
+  if (demandes.size) avertissements.push('Un ou plusieurs profils choisis sont indisponibles pour la copie. Le quiz principal est enregistré.');
   return faits;
 }
 
@@ -3319,8 +3395,8 @@ function fichierVirtuel_(sid, rid) {
 function fichiersVirtuels_(sid) {
   return stock_(sid).filter((l, i) => i > 0 && l[0]).map(l => fichierVirtuel_(sid, l[0]));
 }
-function creerFichierVirtuel_(sid, nom, contenu) {
-  const rid = Utilities.getUuid().replace(/-/g, '').slice(0, 16), maintenant = new Date().toISOString();
+function creerFichierVirtuel_(sid, nom, contenu, identifiant) {
+  const rid = identifiant || Utilities.getUuid().replace(/-/g, '').slice(0, 16), maintenant = new Date().toISOString();
   const l = ligneStock_(rid, String(nom), maintenant, maintenant, contenu), lignes = stock_(sid);   // lu avant l'ajout
   Sheets.Spreadsheets.Values.append({ values: [l] }, sid, ONGLET_FICHIERS_ + '!A1', { valueInputOption: 'RAW', insertDataOption: 'INSERT_ROWS' });
   lignes.push(l);

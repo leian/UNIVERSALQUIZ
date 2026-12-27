@@ -1233,12 +1233,27 @@
   try { if ('speechSynthesis' in window) speechSynthesis.addEventListener('voiceschanged', () => { voixCache = []; }); } catch (e) {}
   // lecture lancée un peu après une coupure : sur Android, speak() juste après cancel() est parfois ignoré,
   // et l'enfant retouche le bouton en boucle
-  function lancerLecture(u) {
+  // echec (facultatif) : appelé une fois si la lecture ne démarre pas. Sur PC, une voix en ligne (« Google … ») peut
+  // rester muette sans prévenir : sans départ au bout de 3 s, on abandonne. Pas de délai sur écran tactile, où
+  // l'événement de départ n'est pas fiable : seule une erreur annoncée compte.
+  let lectureCourante = null, veille = 0, lectureEnCours = 0;                   // référence gardée : Chrome perd sinon les événements de la lecture
+  function lancerLecture(u, echec, reussi) {
     const attente = Math.max(0, 120 - (Date.now() - dernierCancel));
-    if (!attente) { try { speechSynthesis.speak(u); } catch (e) {} return; }   // tout de suite : iOS veut la lecture dans le toucher
-    setTimeout(() => { try { speechSynthesis.speak(u); } catch (e) {} }, attente);
+    clearTimeout(veille); lectureCourante = u;
+    const rate = () => { if (lectureCourante !== u) return; lectureCourante = null; clearTimeout(veille); echec(); };
+    if (echec) {
+      u.onstart = () => { if (lectureCourante === u) { clearTimeout(veille); if (reussi) reussi(); } };
+      u.onend = () => { if (lectureCourante === u) clearTimeout(veille); };
+      u.onerror = e => { if (!/^(canceled|interrupted)$/.test(e.error)) rate(); };
+      if (!TACTILE) veille = setTimeout(rate, attente + 3000);
+    }
+    const dire = () => { if (lectureCourante === u) try { speechSynthesis.speak(u); } catch (e) { if (echec) rate(); } };
+    if (!attente) return dire();                             // tout de suite : iOS veut la lecture dans le toucher
+    setTimeout(dire, attente);
   }
-  function couperSon() {
+  function couperSon(invalider = true) {
+    if (invalider) lectureEnCours++;
+    clearTimeout(veille); lectureCourante = null;
     // Android : cancel() et getVoices() passent par le moteur de synthèse du téléphone et peuvent bloquer la page
     // un instant ; on ne coupe que si une lecture est en cours ou en attente
     try { if ('speechSynthesis' in window && (speechSynthesis.speaking || speechSynthesis.pending)) { speechSynthesis.cancel(); dernierCancel = Date.now(); } } catch (e) {}
@@ -1283,23 +1298,33 @@
   }
   // voix de la langue (exacte, sinon même langue de base) ; sans voix choisie, Android et Brave lisent avec la voix
   // par défaut du téléphone, souvent française (« I » dit « i ») : on attend que la liste des voix soit chargée
-  function voixPour(langue) {
-    const voix = voixListe(), base = langue.slice(0, 2).toLowerCase(), l = x => String(x.lang).replace('_', '-').toLowerCase();
-    return voix.find(x => l(x) === langue.toLowerCase() && x.localService) || voix.find(x => l(x) === langue.toLowerCase())
-      || voix.find(x => l(x).startsWith(base) && x.localService) || voix.find(x => l(x).startsWith(base)) || null;
+  function voixPossibles(langue) {
+    const l = x => String(x.lang).replace('_', '-').toLowerCase(), exacte = langue.toLowerCase(), base = exacte.slice(0, 2);
+    const rang = x => (l(x) === exacte ? 0 : 2) + (x.localService ? 0 : 1);
+    return voixListe().filter(x => l(x).startsWith(base)).sort((x, y) => rang(x) - rang(y));
   }
   try { if ('speechSynthesis' in window) speechSynthesis.getVoices(); } catch (e) {}       // lance le chargement des voix dès l'ouverture
-  let lectureEnCours = 0;
+  function noteVoix(texte) { const el = document.getElementById('voix-note'); if (el) { el.textContent = texte; el.hidden = !texte; } }
   function direPhrase(q, lent) {
     couperSon();
     if (!('speechSynthesis' in window)) return;
-    const langue = langueLue(q), moi = ++lectureEnCours;      // une lecture demandée plus tard annule celle qui attend
+    const langue = langueLue(q), moi = lectureEnCours;      // une lecture demandée plus tard annule celle qui attend
     const parler = () => {
+      if (moi !== lectureEnCours) return;
+      const voix = voixPossibles(langue);
+      // une voix muette : on en essaie une autre, installée sur l'appareil si possible, puis on le dit
+      essayer(voix[0], voix.slice(1).find(x => x.localService) || voix[1]);
+    };
+    const essayer = (v, secours) => {
       if (moi !== lectureEnCours) return;
       const u = new SpeechSynthesisUtterance(String(q.dire));
       u.lang = langue; u.rate = lent ? 0.6 : 0.9;
-      const v = voixPour(langue); if (v) try { u.voice = v; } catch (e) {}
-      lancerLecture(u);
+      if (v) try { u.voice = v; } catch (e) {}
+      lancerLecture(u, () => {
+        if (moi !== lectureEnCours) return;
+        couperSon(false);
+        if (secours) essayer(secours); else noteVoix('Le son ne démarre pas sur cet appareil. La phrase peut être lue par une autre personne.');
+      }, v ? () => noteVoix('') : undefined);
     };
     if (voixListe().length) return parler();
     let fait = false;
@@ -1314,8 +1339,7 @@
     const base = String(langue).slice(0, 2).toLowerCase();
     const test = () => {
       const voix = voixListe(); if (!voix.length) return false;
-      const el = document.getElementById('voix-note');
-      if (el && !voix.some(x => String(x.lang).replace('_', '-').toLowerCase().startsWith(base))) { el.textContent = `Pas de voix ${NOMS_LANGUES[base] || 'pour cette langue'} sur cet appareil : demande à quelqu'un de lire la phrase.`; el.hidden = false; }
+      if (!voix.some(x => String(x.lang).replace('_', '-').toLowerCase().startsWith(base))) noteVoix(`Pas de voix ${NOMS_LANGUES[base] || 'pour cette langue'} sur cet appareil : demande à quelqu'un de lire la phrase.`);
       return true;
     };
     if (!test()) try { speechSynthesis.addEventListener('voiceschanged', test, { once: true }); } catch (e) {}
@@ -2180,7 +2204,7 @@
     document.body.classList.toggle('en-question', !!oui);
     if (!oui) fermerQuitter();
   }
-  function quitter() { couperSon(); if (E && E.reco) try { E.reco.abort(); } catch (e) {} if (C && C.quitterQuestion) try { C.quitterQuestion(); } catch (e) {} }
+  function quitter() { nettoyerNoteEnvoi(); couperSon(); if (E && E.reco) try { E.reco.abort(); } catch (e) {} if (C && C.quitterQuestion) try { C.quitterQuestion(); } catch (e) {} }
 
   // revenir en arrière réaffiche la question telle qu'elle a été répondue, en lecture seule : la première réponse compte
   const repondue = i => answers[i] ? (answers[i].given === undefined ? '' : answers[i].given) : null;
@@ -2344,7 +2368,7 @@
     // (sans prénom dans les réglages : seulement si « Joueur 1 » n'a pas été renommé, un parent peut jouer en premier)
     if (window.Suivi && N[0] === (PRENOM_ENFANT || 'Joueur 1')) {
       const miens = shuffled.map((q, i) => ({ q, i })).filter(x => joueur(x.i) === 0);
-      Suivi.enregistrer({ titre: C.titre, matiere: C.matiere, score: s[0], total: miens.length, mode: 'duel', questions: miens.map(x => resumeQuestion(x.q, x.i)) });
+      noteEnvoi(Suivi.enregistrer({ titre: C.titre, matiere: C.matiere, score: s[0], total: miens.length, mode: 'duel', questions: miens.map(x => resumeQuestion(x.q, x.i)) }));
     }
   }
   // ce qu'on envoie au suivi pour une question (la question entière si elle est ratée, pour « Mes révisions »)
@@ -2536,9 +2560,58 @@
   }
   // pages « Mes révisions » et défi du mois, fabriquées par le serveur
   const pageRevision = () => { let p = (window.__UQ && window.__UQ.page) || ''; if (!p) try { p = decodeURIComponent(location.pathname.split('/').pop() || ''); } catch (e) {} return /^(revisions|defi)$/i.test(String(p).replace(/\.html?$/i, '')); };
-  // résultat pas encore parti (hors ligne…) : petite note sur l'écran de fin
+  // Indicateur lié au résultat de cette partie, actualisé par Suivi pendant les réessais.
+  let arreterNoteEnvoi = null;
+  function nettoyerNoteEnvoi() {
+    if (arreterNoteEnvoi) arreterNoteEnvoi();
+    arreterNoteEnvoi = null;
+  }
+  function messageSynchronisation(e, registre) {
+    if (!e) return '';
+    const messages = [];
+    const attente = registre('Des résultats restent à envoyer. Réessaie lorsque la connexion revient.', 'Des résultats restent à envoyer. Réessayez lorsque la connexion revient.');
+    const refus = registre('Des résultats ont été refusés par le serveur. Demande à ton parent de vérifier la situation.', 'Des résultats ont été refusés par le serveur. Vérifiez la situation.');
+    const etats = {
+      envoi: 'Enregistrement du résultat en cours…',
+      confirme: 'Résultat enregistré.',
+      attente,
+      refuse: refus,
+      ignore: 'Ce résultat n’a pas été enregistré : les résultats ont été remis à zéro.',
+      incertain: registre('Enregistrement non confirmé. Consulte tes résultats.', 'Enregistrement non confirmé. Consultez vos résultats.'),
+      impossible: registre('Impossible d’enregistrer ce résultat. Demande à ton parent de vérifier la situation.', 'Impossible d’enregistrer ce résultat. Vérifiez la situation.'),
+      desactive: 'Enregistrement désactivé sur cet appareil.'
+    };
+    if (etats[e.etat]) messages.push(etats[e.etat]);
+    if (e.autresAttente && e.etat !== 'attente') messages.push('D’autres résultats restent à envoyer.');
+    if (e.autresRefus && e.etat !== 'refuse') messages.push(refus);
+    if (!e.durable && (e.etat === 'attente' || e.etat === 'envoi' || e.etat === 'refuse' || e.autresAttente || e.autresRefus)) {
+      messages.push(registre('Stockage local indisponible : ne ferme pas cette page, les résultats en mémoire peuvent être perdus.', 'Stockage local indisponible : ne fermez pas cette page, les résultats en mémoire peuvent être perdus.'));
+    }
+    return messages.join(' ');
+  }
   function noteEnvoi(envoi) {
-    if (!window.Suivi || !Suivi.enAttente) return;
+    nettoyerNoteEnvoi();
+    if (!window.Suivi || !Suivi.enAttente || (window.__UQ && (window.__UQ.apercu || window.__UQ.espace === 'parent'))) return;
+    if (typeof Suivi.etatSynchronisation === 'function' && typeof Suivi.observerSynchronisation === 'function') {
+      const b = appli().querySelector('.result-btns');
+      if (!b || state !== 'result') return;
+      const note = document.createElement('p');
+      note.className = 'attente-envoi';
+      note.setAttribute('role', 'status');
+      note.setAttribute('aria-atomic', 'true');
+      function actualiser(e) {
+        if (state !== 'result' || !b.isConnected) { nettoyerNoteEnvoi(); return; }
+        const texte = messageSynchronisation(e, registreQuiz);
+        if (!texte) { note.remove(); return; }
+        if (!note.isConnected) b.before(note);
+        note.dataset.etat = e.etat;
+        if (note.textContent !== texte) note.textContent = texte;
+      }
+      arreterNoteEnvoi = Suivi.observerSynchronisation(actualiser);
+      actualiser(Suivi.etatSynchronisation());
+      return;
+    }
+    // Compatibilité avec un ancien module Suivi encore en cache : pas de faux succès.
     Promise.resolve(envoi).then(() => {
       if (state !== 'result' || appli().querySelector('.attente-envoi')) return;
       const messages = [];
