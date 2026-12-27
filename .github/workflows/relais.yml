@@ -1,5 +1,5 @@
 # Publie le relais SoccaQuiz (voie 2, « sans installation ») : Cloudflare Worker « soccaquiz-relais » + base D1.
-# Déclenché par un push sur la branche « relais » (ou main) qui touche le relais, Code.gs, le moteur ou le site,
+# Déclenché par un push sur main qui touche le relais, Code.gs, le moteur ou le site,
 # ou à la main (Actions → Run workflow).
 #  1. tests du relais (faux Google, fausse D1) puis tests complets ;
 #  2. base D1 « soccaquiz-relais » créée si besoin, Worker publié, présence du secret CLE_CHIFFREMENT vérifiée (jamais créé ici ; ne JAMAIS le supprimer : les données des familles deviendraient illisibles) ;
@@ -10,7 +10,7 @@ name: Publier le relais (Cloudflare)
 
 on:
   push:
-    branches: [relais, main]
+    branches: [main]
     paths: ['relais/**', 'src/**', 'moteur/**', 'site/**', 'construire.mjs', 'tests/test-relais.mjs', '.github/workflows/relais.yml']
   workflow_dispatch:
 
