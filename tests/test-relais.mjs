@@ -9,6 +9,7 @@ const ICI = dirname(fileURLToPath(import.meta.url));
 if (spawnSync(process.execPath, ['--test', join(ICI, 'verrou-relais.test.mjs')], {stdio:'inherit'}).status !== 0) process.exit(1);
 if (spawnSync(process.execPath, ['--test', join(ICI, 'suppression-famille.test.mjs')], {stdio:'inherit'}).status !== 0) process.exit(1);
 if (spawnSync(process.execPath, ['--test', join(ICI, 'usage-relais.test.mjs')], {stdio:'inherit'}).status !== 0) process.exit(1);
+if (spawnSync(process.execPath, ['--test', join(ICI, 'oauth-secret-transition.test.mjs')], {stdio:'inherit'}).status !== 0) process.exit(1);
 const WORKER = pathToFileURL(join(ICI, '..', 'relais', 'dist', 'worker.js')).href;
 let echecs = 0;
 const ok = (c, m) => { console.log((c ? '✅ ' : '❌ ') + m); if (!c) echecs++; };
@@ -122,7 +123,12 @@ const appel = async (chemin, corps, methode) => {
 /* 1. inscription */
 const refus = await appel('/connexion', { code: 'mauvais-code' });
 ok(refus.d.erreur === 'code' && !refus.d.s, 'connexion : un mauvais code est refusé');
+// Le nouveau binding doit servir à la connexion, même si l'ancien est invalide.
+env.GOOGLE_CLIENT_SECRET_SECURISE = 'secret-essai';
+env.GOOGLE_CLIENT_SECRET = 'ancien-invalide';
 const ins = await appel('/connexion', { code: 'bon-code', prenom: 'Lana', classe: 'CM1' });
+delete env.GOOGLE_CLIENT_SECRET_SECURISE;
+env.GOOGLE_CLIENT_SECRET = 'secret-essai'; // la suite couvre la compatibilité avec la version antérieure
 ok(ins.d.ok && /^r[A-Za-z0-9]{23}$/.test(ins.d.s) && ins.d.code && ins.d.nouvelle, 'connexion : nouvelle famille, identifiant et code du premier appareil — ' + JSON.stringify(ins.d).slice(0, 120));
 const S = ins.d.s;
 const ligne = sql.prepare('SELECT * FROM familles').get();
