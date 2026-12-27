@@ -7,7 +7,7 @@ const WORKER = 'soccaquiz-relais-recette';
 const KEY = 'CLE_CHIFFREMENT';
 
 export async function publierRelais({ env = process.env, fetcher = globalThis.fetch,
-  deploy = () => execFileSync('npx', ['--yes', 'wrangler@4', 'deploy', '--config', 'recette/wrangler.json'],
+  deploy = () => execFileSync('wrangler', ['deploy', '--config', 'recette/wrangler.json'],
     { stdio: 'inherit', env: { ...process.env, GOOGLE_SECRET: '' } }),
   hasard = randomBytes } = {}) {
   const account = env.CLOUDFLARE_ACCOUNT_ID;

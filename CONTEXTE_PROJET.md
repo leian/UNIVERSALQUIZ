@@ -1,5 +1,8 @@
 # SoccaQuiz — suivi synthétique
 
+## Mise en production après recette · 27 déc. 2026
+- Recette isolée attestée (runs #323 et #324, `ce0f401`, essai Android de Yan). L'application est déjà sur Cloudflare : reste à livrer #198, #207, #208, #209 et #191. Risques, procédure, retour arrière et décisions : [plan](tests/recettes/migration-production-2026-12.md). #211 (clé de chiffrement) en production ; #212 (#191, #198, #207, #208, #209) publiée le 27/12 après accord de Yan. Restent iPhone, PC et le contrôle en famille réelle. Ne jamais fusionner `recette/application`.
+
 ## CONSOLE-002 / QUOTAS-001 · décision du 20 déc. 2026
 - Yan demande le remplacement d’Apps Script par Cloudflare, sans bascule de production prématurée. Objectif de capacité durable : **50 000 utilisateurs inscrits**, avec scénario de 50 000 actifs/jour et pics simultanés à mesurer. Ne pas traiter ce chiffre comme une fréquentation réelle.
 - Premier lot de migration : Worker administratif isolé, pilotage en lecture seule, Access, cache D1 dédié et interface existante réutilisée. Contrat, tests et prochaines étapes : [console/cloudflare/README.md](console/cloudflare/README.md). Six tests locaux simulés réussis ; recette réelle, parité de tous les onglets, migration des données, mail et bascule restent à faire. Ne pas arrêter Apps Script ni modifier le relais familles avant validation. Mise en suivi à coordonner avec la PR #189 ; aucun nouveau statut validé.

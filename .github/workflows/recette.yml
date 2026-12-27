@@ -1,13 +1,12 @@
 # Recette pré-fusion : aucun secret ni déploiement sur pull_request.
-# Déploiement isolé uniquement sur dispatch manuel et approbation application-recette.
+# Déploiement isolé uniquement sur dispatch manuel et approbation console-recette.
 name: Recette SoccaQuiz
 
 on:
   pull_request:
     branches: [main]
-  push:
-    branches: [recette/application]
   workflow_dispatch:
+  workflow_call:
 
 permissions:
   contents: read
@@ -56,10 +55,10 @@ jobs:
           node console/cloudflare/listes.browser.test.mjs
       - name: Recette générale
         run: node tests/test.mjs
-      - name: Vérifier les garde-fous de la recette isolée (faux Google)
+      - name: Vérifier l’isolation de l’application de recette (sans secret)
         run: |
           node recette/verifier.mjs
-          node --test recette/publier-relais.test.mjs
+          node --test recette/publier-relais.test.mjs recette/ressources.test.mjs recette/workflows.test.mjs
 
   navigateur:
     name: Playwright ordinateur et mobile
@@ -92,6 +91,46 @@ jobs:
           retention-days: 7
           if-no-files-found: warn
 
+  console-recette:
+    name: Déployer exclusivement la console de recette
+    if: github.event_name == 'workflow_dispatch' && github.repository == 'leian/UNIVERSALQUIZ' && github.ref == 'refs/heads/lot/CONSOLE-002-cloudflare'
+    needs: [moteur, navigateur]
+    environment: console-recette
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - name: Préparer Wrangler (version exacte, sans secret)
+        run: npm install --prefix "$RUNNER_TEMP/sq-wrangler" --no-audit --no-fund --save-exact wrangler@4.176.0
+      - name: Construire et vérifier la configuration dédiée
+        env:
+          CONSOLE_RECETTE_CONFIG: ${{ vars.CONSOLE_RECETTE_CONFIG }}
+        run: |
+          node console/cloudflare/construire.mjs
+          node console/cloudflare/config-recette.mjs
+          "$RUNNER_TEMP/sq-wrangler/node_modules/.bin/wrangler" deploy --dry-run --config console/cloudflare/wrangler.recette.generated.json
+      - name: Déployer le seul Worker de recette
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_CONSOLE_RECETTE_API_TOKEN }}
+          WRANGLER_SEND_METRICS: 'false'
+        run: |
+          test -n "$CLOUDFLARE_API_TOKEN"
+          "$RUNNER_TEMP/sq-wrangler/node_modules/.bin/wrangler" deploy --config console/cloudflare/wrangler.recette.generated.json
+      - name: Vérifier la redirection Access sans session
+        run: |
+          node --input-type=module <<'JS'
+          const r=await fetch('https://soccaquiz-console-recette.soccaquiz.workers.dev/',{redirect:'manual',signal:AbortSignal.timeout(15000)});
+          const url=r.headers.get('location');
+          if (![302,303,307,308].includes(r.status)||!url||!new URL(url).hostname.endsWith('.cloudflareaccess.com')) throw Error('Redirection Access non confirmée. Bloquer la recette et vérifier le Worker.');
+          console.log('Redirection Access confirmée sans session.');
+          JS
+
+  # Pont temporaire : workflow déjà enregistré sur main. Ne pas fusionner cette branche.
   application-recette:
     name: Déployer l’application de recette (approbation requise)
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/recette/application' && github.repository == 'leian/UNIVERSALQUIZ'
@@ -106,6 +145,10 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: 22
+      - name: Installer Wrangler (version exacte, sans secret)
+        run: |
+          npm install --prefix "$RUNNER_TEMP/sq-wrangler" --no-audit --no-fund --save-exact wrangler@4.176.0
+          echo "$RUNNER_TEMP/sq-wrangler/node_modules/.bin" >> "$GITHUB_PATH"
       - name: Vérifier les réglages dédiés et construire
         env:
           RECETTE_GOOGLE_CLIENT: ${{ vars.RECETTE_GOOGLE_CLIENT }}
@@ -120,14 +163,20 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.RECETTE_CF_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.RECETTE_CF_ACCOUNT }}
-          GOOGLE_SECRET: ${{ secrets.RECETTE_GOOGLE_SECRET }}
+          WRANGLER_SEND_METRICS: 'false'
           RECETTE_D1_ID: ${{ vars.RECETTE_D1_ID }}
         run: |
           set -euo pipefail
           test -n "$CLOUDFLARE_API_TOKEN"
           test -n "$CLOUDFLARE_ACCOUNT_ID"
-          test -n "$GOOGLE_SECRET"
-          npx --yes wrangler@4 d1 list --json | node -e 'let s="";process.stdin.on("data",d=>s+=d);process.stdin.on("end",()=>{const l=JSON.parse(s);if(!l.some(x=>x.name==="soccaquiz-relais-recette"&&x.uuid===process.env.RECETTE_D1_ID))process.exit(1)})'
-          node recette/publier-relais.mjs
+          wrangler d1 list --json | node -e 'let s="";process.stdin.on("data",d=>s+=d);process.stdin.on("end",()=>{const l=JSON.parse(s);if(!l.some(x=>x.name==="soccaquiz-relais-recette"&&x.uuid===process.env.RECETTE_D1_ID))process.exit(1)})'
+          # Recette existante : contrôle strict avant/après, aucune écriture de secret.
+          node -e 'const fs=require("node:fs"),p="recette/wrangler.json",c=JSON.parse(fs.readFileSync(p));if(c.name!=="soccaquiz-relais-recette"||c.keep_vars!==true||c.d1_databases.length!==1||c.d1_databases[0].database_id!==process.env.RECETTE_D1_ID||c.d1_databases[0].database_name!=="soccaquiz-relais-recette")process.exit(1);c.observability={enabled:false,redact_query_string:true,logs:{enabled:false,invocation_logs:false},traces:{enabled:false}};fs.writeFileSync(p,JSON.stringify(c));'
+          verifier_secrets() {
+            wrangler secret list --config recette/wrangler.json --name soccaquiz-relais-recette --format json | node -e 'let s="";process.stdin.on("data",d=>s+=d);process.stdin.on("end",()=>{const l=JSON.parse(s);if(!Array.isArray(l)||!["CLE_CHIFFREMENT","GOOGLE_CLIENT_SECRET"].every(n=>l.some(x=>x.name===n&&x.type==="secret_text")))process.exit(1)})'
+          }
+          verifier_secrets
+          wrangler deploy --config recette/wrangler.json
+          verifier_secrets
           curl --fail --silent --show-error https://soccaquiz-relais-recette.soccaquiz.workers.dev/sante | node -e 'let s="";process.stdin.on("data",d=>s+=d);process.stdin.on("end",()=>{const o=JSON.parse(s);if(!o.ok||!o.recette)process.exit(1)})'
-          npx --yes wrangler@4 pages deploy build-site --project-name=soccaquiz-recette --branch=recette --commit-dirty=true
+          wrangler pages deploy build-site --project-name=soccaquiz-recette --branch=recette --commit-dirty=true

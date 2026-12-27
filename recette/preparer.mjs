@@ -2,6 +2,7 @@
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
+import { copierRessources, redirigerRessources } from './ressources.mjs';
 const SITE = 'https://soccaquiz-recette.pages.dev';
 const RELAIS = 'https://soccaquiz-relais-recette.soccaquiz.workers.dev';
 const PROD_CLIENT = '807028385743-iaqmp4ns39q250ceh6nrqfjjlukmvt02.apps.googleusercontent.com';
@@ -17,10 +18,9 @@ function remplacer(s, avant, apres) {
   return s.replace(avant, apres);
 }
 function rediriger(s) {
-  return s.replaceAll('soccaquiz-relais.soccaquiz.workers.dev', 'soccaquiz-relais-recette.soccaquiz.workers.dev')
+  return redirigerRessources(s).replaceAll('soccaquiz-relais.soccaquiz.workers.dev', 'soccaquiz-relais-recette.soccaquiz.workers.dev')
     .replaceAll('app.soccaquiz.fr', 'soccaquiz-recette.pages.dev')
     .replaceAll('essai.soccaquiz.pages.dev', 'soccaquiz-recette.pages.dev')
-    .replaceAll('leian.github.io/UNIVERSALQUIZ/soccaquiz.json', 'soccaquiz-recette.pages.dev/recette-config.json')
     .replaceAll(PROD_CLIENT, CLIENT);
 }
 function parcourir(d) {
@@ -32,6 +32,10 @@ function parcourir(d) {
 }
 parcourir('build-site');
 writeFileSync('build-site/recette-config.json', '{}\n');
+const ressources = copierRessources();
+const headers = 'build-site/_headers';
+writeFileSync(headers, readFileSync(headers,'utf8') + '\n/ressources/*\n  Cache-Control: no-cache\n/recette-config.json\n  Cache-Control: no-store\n');
+console.log('Ressources de recette : '+ressources.fichiers+' fichiers, '+ressources.octets+' octets.');
 for (const p of ['build-site/index.html','build-site/parent/index.html','build-site/connexion/index.html']) {
   let s = readFileSync(p,'utf8');
   if (!s.includes('soccaquiz-relais-recette.soccaquiz.workers.dev')) throw new Error('Relais de recette absent : ' + p);
@@ -39,7 +43,7 @@ for (const p of ['build-site/index.html','build-site/parent/index.html','build-s
   writeFileSync(p,s);
 }
 let sw = readFileSync('build-site/sw.js','utf8');
-const empreinte = createHash('sha256').update(CLIENT + EMAIL + sw).digest('hex').slice(0,12);
+const empreinte = createHash('sha256').update(CLIENT + EMAIL + sw + ressources.empreinte).digest('hex').slice(0,12);
 sw = sw.replace(/const CACHE = 'soccaquiz-[^']+';/, "const CACHE = 'soccaquiz-recette-"+empreinte+"';");
 writeFileSync('build-site/sw.js',sw);
 const p = 'relais/dist/worker.js';
@@ -54,7 +58,7 @@ w = remplacer(w, "return json({ ok: true });", "return json({ ok: true, recette:
 const debutStats = w.lastIndexOf('async function compterRelais_(e) {');
 if (debutStats < 0) throw new Error('Compteurs de production introuvables');
 w = w.slice(0,debutStats) + 'async function compterRelais_(e) {}\n';
-if (w.includes('soccaquiz-relais.soccaquiz.workers.dev') || w.includes(PROD_CLIENT)) throw new Error('Référence de production résiduelle');
+if (w.includes('soccaquiz-relais.soccaquiz.workers.dev') || w.includes(PROD_CLIENT) || w.includes('leian.github.io/UNIVERSALQUIZ/')) throw new Error('Référence de production résiduelle');
 writeFileSync(p,w);
 writeFileSync('recette/wrangler.json', JSON.stringify({
   name:'soccaquiz-relais-recette', main:'../relais/dist/worker.js', compatibility_date:'2026-11-01',

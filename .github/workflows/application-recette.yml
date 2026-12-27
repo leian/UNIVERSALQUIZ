@@ -1,0 +1,56 @@
+# Publication volontaire et approuvée de l'application de recette uniquement.
+name: Application de recette (manuel)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: application-recette
+  cancel-in-progress: false
+jobs:
+  tests:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/recette/application' && github.repository == 'leian/UNIVERSALQUIZ'
+    uses: ./.github/workflows/recette.yml
+  application-recette:
+    name: Déployer l’application de recette (approbation requise)
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/recette/application' && github.repository == 'leian/UNIVERSALQUIZ'
+    needs: [tests]
+    environment: application-recette
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22
+      - name: Installer Wrangler (version exacte, sans secret)
+        run: |
+          npm install --prefix "$RUNNER_TEMP/sq-wrangler" --no-audit --no-fund --save-exact wrangler@4.176.0
+          echo "$RUNNER_TEMP/sq-wrangler/node_modules/.bin" >> "$GITHUB_PATH"
+      - name: Vérifier les réglages dédiés et construire
+        env:
+          RECETTE_GOOGLE_CLIENT: ${{ vars.RECETTE_GOOGLE_CLIENT }}
+          RECETTE_GOOGLE_EMAIL: ${{ vars.RECETTE_GOOGLE_EMAIL }}
+          RECETTE_D1_ID: ${{ vars.RECETTE_D1_ID }}
+        run: |
+          node construire.mjs
+          node relais/construire.mjs
+          node recette/preparer.mjs
+          node --check relais/dist/worker.js
+      - name: Publier exclusivement les ressources de recette
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.RECETTE_CF_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.RECETTE_CF_ACCOUNT }}
+          GOOGLE_SECRET: ${{ secrets.RECETTE_GOOGLE_SECRET }}
+          RECETTE_D1_ID: ${{ vars.RECETTE_D1_ID }}
+        run: |
+          set -euo pipefail
+          test -n "$CLOUDFLARE_API_TOKEN"
+          test -n "$CLOUDFLARE_ACCOUNT_ID"
+          test -n "$GOOGLE_SECRET"
+          wrangler d1 list --json | node -e 'let s="";process.stdin.on("data",d=>s+=d);process.stdin.on("end",()=>{const l=JSON.parse(s);if(!l.some(x=>x.name==="soccaquiz-relais-recette"&&x.uuid===process.env.RECETTE_D1_ID))process.exit(1)})'
+          node recette/publier-relais.mjs
+          curl --fail --silent --show-error https://soccaquiz-relais-recette.soccaquiz.workers.dev/sante | node -e 'let s="";process.stdin.on("data",d=>s+=d);process.stdin.on("end",()=>{const o=JSON.parse(s);if(!o.ok||!o.recette)process.exit(1)})'
+          wrangler pages deploy build-site --project-name=soccaquiz-recette --branch=recette --commit-dirty=true

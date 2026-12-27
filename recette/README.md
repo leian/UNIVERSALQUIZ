@@ -1,33 +1,31 @@
-# Recette application — isolée, ne jamais fusionner cette branche
+# Application de recette durable — proposition du 27 décembre 2026
 
-Instantané de main b2c46645c4972252041d3c7cd3d6ab1341372534, avec les changements des PR ouvertes :
-- #191 dfefde3ae32371b455da129b9a4986f334e6ff09
-- #198 51c9072cc7ab87e69f8ae270c697dc9284663d96
-- #207 239b5b57b92b4ecc459caf70ac62fd4c1e81a8eb
-- #208 466d401f4c0b3de1d78097312c1f470ccdf8bc2b
-- #209 8d32305b89931c3717d9f5ab8fdb8e846453881c
+Le projet Cloudflare de recette, ses données et son client OAuth restent ceux vérifiés lors du run #324 (branche historique `recette/application`, SHA `ce0f401`). Cette PR porte uniquement les scripts de recette depuis cet instantané sur une branche issue de main `86d571d` ; elle ne fusionne **pas** la branche historique et ne déclenche aucun déploiement.
 
-Fusion des fichiers de travail uniquement, aucune PR fusionnée sur main.
-Sur cette branche, les workflows de production ont été retirés. Les tests normaux sont conservés.
-Le déploiement est manuel et ne doit être lancé qu'après la configuration et l'approbation de Yannick.
+## Ressources et garde-fous
 
-## Ressources distinctes à préparer
+- Pages : **soccaquiz-recette**, branche Pages **recette**, https://soccaquiz-recette.pages.dev.
+- Worker **soccaquiz-relais-recette**, D1 **soccaquiz-relais-recette**, dossier Drive **SoccaQuiz - Recette**, compte Google de test seulement.
+- Client OAuth distinct avec retour exact https://soccaquiz-recette.pages.dev/connexion/.
+- Environnement GitHub **application-recette** : approbation manuelle et restriction existante à `recette/application`. Ne pas élargir cette règle sans accord de Yan.
+- Variables existantes : RECETTE_GOOGLE_CLIENT, RECETTE_GOOGLE_EMAIL, RECETTE_D1_ID.
+- Secrets existants : RECETTE_CF_TOKEN, RECETTE_CF_ACCOUNT, RECETTE_GOOGLE_SECRET. Ne jamais les afficher ni les recopier.
+- La clé CLE_CHIFFREMENT est conservée sur le Worker ; un Worker existant sans clé bloque la publication. Aucune régénération en cas d'erreur ni suppression de ressources.
+- Les workflows de production et historiques (y compris les lancements manuels) refusent toute branche autre que main. La console de recette garde son propre workflow.
+- Aucun déploiement sur PR. Le workflow application de recette appelle les tests pré-fusion sans transmission de secrets puis exige l'approbation de l'environnement.
+- Les ressources du commit testé (illustrations, crédits, thèmes, polices, bibliothèque, consignes, référentiel, page Parler) sont copiées sous /ressources/. Leur empreinte entre dans la version du cache. La configuration publique de production n'est pas copiée : recette-config.json est vide, les compteurs production restent désactivés.
+- Les liens de documentation/aide peuvent encore ouvrir le site public ; ne pas envoyer de demande réelle depuis la recette. Quotas Cloudflare communs au compte. Le contrôle des permissions réelles du jeton et des règles d'environnement reste à faire.
 
-- Cloudflare Pages : projet **soccaquiz-recette**, branche de production du projet de recette **recette**. URL prévue https://soccaquiz-recette.pages.dev/connexion/
-- Cloudflare D1 : **soccaquiz-relais-recette**, vide, jamais une D1 de production.
-- Worker : **soccaquiz-relais-recette**, aucun domaine de production.
-- Google Cloud : client OAuth Web distinct de la production, avec URI exacte https://soccaquiz-recette.pages.dev/connexion/, accès Drive limité à drive.file et écran de consentement de test, compte Google de test autorisé uniquement.
-- GitHub : environnement **application-recette** avec approbation manuelle et restriction à recette/application.
-- Variables de cet environnement : RECETTE_GOOGLE_CLIENT, RECETTE_GOOGLE_EMAIL, RECETTE_D1_ID.
-- Secrets de cet environnement : RECETTE_CF_TOKEN (jeton dédié permissions minimales possibles), RECETTE_CF_ACCOUNT, RECETTE_GOOGLE_SECRET.
-- La clé `CLE_CHIFFREMENT` (32 octets aléatoires en base64) est générée automatiquement au premier déploiement du Worker de recette et enregistrée exclusivement comme secret Cloudflare. Elle n'est ni transmise à GitHub ni affichée. Les redéploiements la conservent. Un Worker existant sans clé ou une réponse API non vérifiable bloque le déploiement ; ne pas régénérer ni effacer ce Worker/D1 sans diagnostic. Si le premier déploiement est interrompu avant la création de la clé, examiner le Worker et la D1 de recette avant toute reprise manuelle.
-- Ne jamais communiquer les secrets dans le chat ou les journaux.
+## Activation (après validation de Yan, jamais automatiquement)
 
-## Recette
-Actions > Recette SoccaQuiz > Run workflow > recette/application. Attendre les deux jobs de tests et approuver l'environnement de recette uniquement. Le script de préparation refuse le client OAuth de production, impose un compte autorisé et réécrit les URLs de sortie. Le Worker refuse tout autre compte avant création de données et désactive la remontée des compteurs production. Le dossier Drive est nommé SoccaQuiz - Recette. La santé du Worker doit répondre `{"ok":true,"recette":true}` avant publication Pages.
+1. Vérifier les deux checks de la PR et la contre-expertise. Fusionner seulement sur accord de Yan ; les modifications des workflows relais peuvent déclencher une publication de production sur main, donc choisir une fenêtre appropriée après surveillance.
+2. Archiver la tête historique de `recette/application` avant tout déplacement. Après accord spécifique, resynchroniser cette branche à partir du main qui contient la PR (ne jamais fusionner l'ancien instantané ni effacer les ressources). Vérifier que la restriction de l'environnement est toujours exacte.
+3. Actions > **Application de recette (manuel)** > Run workflow > `recette/application`. Attendre les tests et approuver uniquement application-recette.
+4. Contrôler /sante du Worker (ok et recette vrais), le bandeau recette, les ressources effectivement servies par Pages recette (dont catalogue et une illustration de #191), la synthèse vocale, le compte non autorisé, la création de quiz et les résultats persistants. Les connexions réelles iPhone/PC requièrent un essai séparé.
+5. Pour chaque évolution suivante, resynchroniser la branche de recette sur main, puis ajouter seulement les commits candidats avant le dispatch manuel. Aucune fusion retour de cette branche dans main. Toute approbation et modification de configuration restent réservées à Yan.
 
-Après publication, vérifier le bandeau recette, la création et le partage d'un quiz, le parcours enfant, les résultats, la reprise après perte de réseau, le refus d'un compte non autorisé et vérifier dans Drive/D1 que seules les ressources test sont utilisées. Ne pas utiliser les comptes ou données réelles. En cas d'échec, arrêter la recette, ne pas déployer sur main.
+## Tests
 
-## Contrôle documentaire de production
+`node recette/verifier.mjs` construit depuis les vraies sources et utilise faux Google et fausse D1. `node --test recette/publier-relais.test.mjs recette/ressources.test.mjs recette/workflows.test.mjs` vérifie la conservation de la clé, la copie locale et les garde-fous. Les tests Node et Playwright existants sont conservés. Une CI verte ne constitue pas une recette réelle.
 
-Le workflow de la console de production est conservé comme copie non exécutable `recette/fixtures/console-production.yml.txt` pour conserver les assertions du test `production.test.mjs`. Le test vérifie également qu'en recette seul `recette.yml` est actif. Aucun déploiement de production ne doit être réintroduit sur cette branche.
+Retour arrière : ne jamais toucher au Worker/D1/secrets de production. Redéployer en recette l'ancien instantané archivé (après accord) ou revenir au dernier déploiement de la seule Pages/Worker recette. Ne pas restaurer D1 par défaut.

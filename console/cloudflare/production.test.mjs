@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {readFileSync,existsSync,readdirSync} from 'node:fs';
+import {readFileSync} from 'node:fs';
 import {configProduction,ORIGINES,PHASES} from './config-production.mjs';
 import reception,{modeReception} from './reception.mjs';
 import {pageConsole} from './worker.mjs';
@@ -57,14 +57,7 @@ test('contrôle après déploiement : Access obligatoire, réception conforme à
   await assert.rejects(verifier('autre',faux(true,503),0));
 });
 test('workflow de production : manuel, depuis main, avec approbation, sans secret dans la première étape',()=>{
-  // L'instantané de recette garde une copie documentaire, jamais un workflow exécutable.
-  const actif=new URL('../../.github/workflows/console-production.yml',import.meta.url);
-  const copie=new URL('../../recette/fixtures/console-production.yml.txt',import.meta.url);
-  if(existsSync(copie)) {
-    assert.equal(existsSync(actif),false,'Le workflow de production ne doit pas être actif en recette');
-    assert.deepEqual(readdirSync(new URL('../../.github/workflows/',import.meta.url)).filter(f=>/\.ya?ml$/.test(f)).sort(),['recette.yml']);
-  }
-  const w=readFileSync(existsSync(copie)?copie:actif,'utf8');
+  const w=readFileSync(new URL('../../.github/workflows/console-production.yml',import.meta.url),'utf8');
   assert.match(w,/environment: console-production/);assert.match(w,/github\.ref == 'refs\/heads\/main'/);assert.doesNotMatch(w,/\n  (push|pull_request|schedule)/);
   assert.doesNotMatch(w,/RECETTE|soccaquiz-relais|secrets\.CLOUDFLARE_API_TOKEN/);
 });
