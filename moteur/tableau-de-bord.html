@@ -1291,7 +1291,9 @@ setTimeout(() => {
     l.forEach((x, i) => select.add(new Option(x.prenom || "Sans prénom", String(i), false, i === ici)));
     select.addEventListener("change", () => {
       const choix = l[Number(select.value)];
-      if (choix && !choix.ici && choix.parent) window.top.location.href = choix.parent;
+      if (!choix || choix.ici || !choix.parent) return;
+      const sq = U.direct && window.parent.SQ;
+      if (sq && sq.ouvrir) sq.ouvrir(choix.parent); else window.top.location.href = choix.parent;
     });
     el.replaceChildren(select);
     el.hidden = false;

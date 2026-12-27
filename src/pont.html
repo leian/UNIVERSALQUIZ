@@ -234,6 +234,9 @@
     else if (CFG.espace === 'enfant' && CFG.classique) garderClassique(a);
     else if (CFG.appli) versAppliEnfant(a);
   }
+  function ouvrirIci(adresse) {
+    try { if (window.parent.SQ && window.parent.SQ.ouvrir) window.parent.SQ.ouvrir(adresse); else window.parent.location.href = adresse; } catch (x) {}
+  }
   /* appli servie hors de Google : une page du site est demandée à l'appli (pas de rechargement) ;
      les pages des parents et les autres sites s'ouvrent à part */
   function lienDirect(a, e) {
@@ -262,7 +265,7 @@
     // espace parent servi hors de Google : l'espace parent d'un autre enfant s'ouvre à la place de celui-ci
     if (CFG.espaceDirect === 'parent' && /\/parent\/\?/.test(brut)) {
       e.preventDefault();
-      if (e.type === 'click' && !e.button) try { window.parent.location.href = a.href; } catch (x) {}
+      if (e.type === 'click' && !e.button) ouvrirIci(a.href);
       return;
     }
     // même site (app.soccaquiz.fr : « Espace parent » depuis le site de l'enfant, et l'inverse) : même fenêtre.
@@ -273,7 +276,7 @@
     if (origine && origine !== 'null' && a.href.indexOf(origine + '/') === 0) {
       if (e.type !== 'click' || e.button || e.ctrlKey || e.metaKey || e.shiftKey) return;
       e.preventDefault();
-      try { window.parent.location.href = a.href; } catch (x) {}
+      ouvrirIci(a.href);
       return;
     }
     a.setAttribute('target', '_blank');
