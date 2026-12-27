@@ -46,7 +46,7 @@ En recette, avant fusion :
 
 ## 6. Procédure de mise en production (chaque étape sur accord de Yan)
 1. Fusionner d'abord le correctif de `relais.yml` (cette fusion republie la production actuelle). Vérifier la clé présente avant et après.
-2. Créer une branche `release/2026-12` depuis `main` et y réunir #198, #207, #208, #209, #191. Essai à blanc du 27/12 : aucun conflit ; écart avec `recette/application` limité aux fichiers de recette, workflows et test associé. Revérifier les SHA : #198 `51c9072`, #207 `239b5b5`, #208 `466d401`, #209 `8d32305`, #191 `dfefde3`.
+2. Créer une branche `release/2026-12` depuis `main` et y réunir #198, #207, #208, #209, #191. Essai à blanc du 27/12 : aucun conflit entre ces cinq PR (avec la documentation #210, un seul : la date `revue` de `pilotage/chantiers.json`, garder la plus récente) ; écart avec `recette/application` limité aux fichiers de recette, workflows et test associé. Revérifier les SHA : #198 `51c9072`, #207 `239b5b5`, #208 `466d401`, #209 `8d32305`, #191 `dfefde3`.
 3. Ouvrir la PR de livraison ; attendre la recette CI complète. **Une seule fusion = un seul déploiement.** Ne jamais fusionner `recette/application` (elle supprime les workflows de production).
 4. Avant de fusionner : noter la version active du Worker, le déploiement Pages actif, le SHA de `main` et le signet D1 (`wrangler d1 time-travel info soccaquiz-relais`).
 5. Fusionner à une heure creuse ; suivre « Publier le relais » jusqu'au vert.
