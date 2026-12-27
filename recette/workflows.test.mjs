@@ -20,3 +20,9 @@ test('recette application exclusivement manuelle, branche fixe, tests réutilis�
   assert.match(w,/soccaquiz-relais-recette/);
   assert.match(lire('recette'),/workflow_call:/);
 });
+
+
+test('le déploiement du relais conserve la politique de minimisation des journaux',()=>{
+  const w=lire('relais');
+  assert.match(w,/\[observability\]\s+enabled = false\s+redact_query_string = true\s+\[observability.logs\]\s+enabled = false\s+invocation_logs = false\s+\[observability.traces\]\s+enabled = false\s+TOML/);
+});

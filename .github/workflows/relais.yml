@@ -74,8 +74,15 @@ jobs:
           database_name = "soccaquiz-relais"
           database_id = "$ID"
 
+          # Minimisation des données : pas de journaux détaillés sur le relais des familles.
           [observability]
-          enabled = true
+          enabled = false
+          redact_query_string = true
+          [observability.logs]
+          enabled = false
+          invocation_logs = false
+          [observability.traces]
+          enabled = false
           TOML
           sed -i 's/^          //' relais/dist/wrangler.toml
           cd relais/dist
