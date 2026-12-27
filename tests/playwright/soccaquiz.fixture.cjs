@@ -52,7 +52,7 @@ const test = base.extend({
         0
       `);
 
-      let perdreReponseEnregistrement = false;
+      let perdreReponseEnregistrement = false, perdreReponsePublication = false;
       await context.route('**/*', async route => {
         const request = route.request();
         const url = new URL(request.url());
@@ -66,6 +66,13 @@ const test = base.extend({
             const resultat = await response.clone().json();
             if (response.ok && resultat.ok === true) {
               perdreReponseEnregistrement = false;
+              return route.abort('connectionreset');
+            }
+          }
+          if (perdreReponsePublication && method === 'POST' && request.postDataJSON()?.action === 'apiAjouterQuiz') {
+            const resultat = await response.clone().json();
+            if (response.ok && resultat.r?.ok === true) {
+              perdreReponsePublication = false;
               return route.abort('connectionreset');
             }
           }
@@ -149,6 +156,7 @@ const test = base.extend({
           0
         `),
         perdreProchaineConfirmation: () => { perdreReponseEnregistrement = true; },
+        perdreProchainePublication: () => { perdreReponsePublication = true; },
       });
     } finally {
       // Laisser finir les requêtes en vol avant de fermer le serveur local.

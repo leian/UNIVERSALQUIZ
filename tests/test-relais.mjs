@@ -271,6 +271,30 @@ const txt = await appel('/f/' + S, { api: 'parent', cle: app.d.cle, action: 'api
 const lignes = String(txt.d.r && (txt.d.r.texte || txt.d.r) || '');
 ok(/^F\|s1\|<svg/m.test(lignes) && /^Z\|Touche le cœur\.\|coeur\|.*sch=s1/m.test(lignes) && /^E\|Légende le schéma\.\|coeur=Cœur\|poumons=Poumons\|estomac=Estomac\|.*sch=s1/m.test(lignes) && (lignes.match(/^F\|/gm) || []).length === 1, 'schémas : texte en lignes (Corriger moi-même) avec un seul F et sch= — ' + lignes.split('\n').filter(l => /^[FZE]\|/.test(l)).map(l => l.slice(0, 60)).join(' / '));
 
+/* Publication idempotente : ignorer la première confirmation, puis redémarrer le relais avant le réessai. */
+{
+  const texte = texteSch.replace(/^T\|[^|]+/, 'T|Recette publication unique');
+  const args = [texte, [], '', '', 20, 'a'.repeat(32)];
+  const requete = a => appel('/f/' + S, {api:'parent',cle:app.d.cle,action:'apiAjouterQuiz',args:a});
+  const premiere = await requete(args);
+  relais = (await import(WORKER + '?redemarrage-publication=1')).default;
+  const etat = await appel('/f/' + S, {api:'parent',cle:app.d.cle,action:'apiEtatPublications',args:[[args[5],'c'.repeat(32)]]});
+  ok(etat.d.r?.ok && JSON.stringify(etat.d.r.trouvees)===JSON.stringify([args[5]]), 'publication : état retrouvé après redémarrage, sans nouveau quiz');
+  const autreProfil = await appel('/f/' + S, {api:'parent',cle:app.d.cle,action:'apiEtatPublications',args:[[args[5]]],e:idHugo});
+  ok(autreProfil.d.r?.ok && autreProfil.d.r.trouvees.length===0, 'publication : état absent dans un autre profil');
+  const reprise = await requete(args);
+  const cat = await appel('/f/' + S + '?api=etat');
+  const comptes = (cat.d.quiz || []).filter(q=>q.titre==='Recette publication unique');
+  ok(premiere.d.r?.ok && reprise.d.r?.ok && reprise.d.r.reutilise && premiere.d.r.page===reprise.d.r.page && comptes.length===1,
+    'publication : même demande après redémarrage du relais, un seul quiz persistant');
+  const autre = await requete([...args.slice(0,5),'b'.repeat(32)]);
+  ok(autre.d.r?.ok && autre.d.r.page!==premiere.d.r?.page, 'publication : nouvel identifiant, nouveau quiz même si contenu identique');
+  const conflit = await requete([texte.replace('Recette publication unique','Recette différente'), ...args.slice(1)]);
+  ok(!!conflit.d.r?.erreur, 'publication : identifiant réutilisé avec un contenu différent, refus');
+  for(const resultat of [premiere,autre]) if(resultat.d.r?.page)
+    await appel('/f/' + S, {api:'parent',cle:app.d.cle,action:'apiSupprimerQuiz',args:[resultat.d.r.page+'.html']});
+}
+
 /* 5. reconnexion du même compte : même famille, nouveau code d'appareil */
 const re = await appel('/connexion', { code: 'bon-code', prenom: '', classe: '' });
 ok(re.d.s === S && re.d.code && re.d.nouvelle === false && !re.d.ajoute, 'reconnexion : même famille, nouveau code');
