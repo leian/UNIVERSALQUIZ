@@ -32,6 +32,29 @@ L'API GitHub indique une branche main non protégée et aucun ruleset au point d
 
 **Phase A :** préparer un ruleset ciblant exactement main, interdisant la suppression et les mises à jour non fast-forward. Garder les écritures fast-forward existantes et ne pas imposer encore de PR obligatoire. Faire valider les réglages par Yan avant activation ; tester les cas positifs/négatifs sur une branche de test équivalente, sans tentative destructive sur main. Ne pas ajouter de dérogation générale.
 
+### Configuration de la phase A (27/12, préparée, non activée)
+
+Dans GitHub : Settings → Rules → Rulesets → New branch ruleset. Nom proposé : `SOCCAQUIZ-main-socle`. Cible : uniquement `main` ; aucune exemption. Cocher uniquement **Restrict deletions** et **Block force pushes**. Ne pas sélectionner Restrict updates, Require a pull request before merging, Require status checks, Require signed commits ou Require linear history à ce stade. Ne pas étendre le périmètre à toutes les branches.
+
+Équivalent REST (spécification uniquement, ne pas exécuter sans accord) :
+
+```json
+{
+  "name": "SOCCAQUIZ-main-socle",
+  "target": "branch",
+  "enforcement": "active",
+  "bypass_actors": [],
+  "conditions": {"ref_name": {"include": ["refs/heads/main"], "exclude": []}},
+  "rules": [{"type": "deletion"}, {"type": "non_fast_forward"}]
+}
+```
+
+Contrôle documentaire : [API GitHub des rulesets](https://docs.github.com/en/rest/repos/rules). L'intégration de travail ne dispose pas de l'autorisation Administration nécessaire, ne pas créer de jeton supplémentaire pour ce seul geste.
+
+Contrôle local non destructif sur un dépôt Git temporaire avec `receive.denyNonFastForwards=true` et `receive.denyDeletes=true` : mise à jour fast-forward acceptée, retour forcé refusé, suppression refusée, historique intact (4/4). Ce résultat illustre les propriétés Git ; il ne valide pas les permissions/automatisations GitHub. Tester, sur une branche de test dotée d'une règle équivalente, les opérations autorisées et refusées avant de tester les opérations normales sur main. Ne jamais provoquer une suppression ou réécriture sur main pour vérifier un garde-fou.
+
+Après activation : vérifier par lecture le ruleset actif et sa cible, les dernières exécutions normales des workflows, conserver le retour arrière applicatif par revert (fast-forward). En cas de blocage réel, analyser la règle exacte avant toute décision de désactivation par Yan. La phase A ne garantit pas une revue avant tout déploiement.
+
 **Phase B :** avant d'exiger une PR pour toute écriture, convertir ou retirer chaque auteur direct :
 - faire produire au workflow saisons une branche candidate et une PR (pas de push direct main) ; tester les images générées et le redéploiement après fusion. Vérifier comment démarrer les checks lorsqu'une PR est créée avec le jeton Actions ; aucune clé personnelle ou GitHub App supplémentaire sans accord ;
 - préserver la procédure de retrait urgent d'un contenu de bibliothèque. Ne pas bloquer cette fonction sans solution validée (par exemple PR prioritaire contrôlée, avec procédure exceptionnelle décidée par Yan) ;
