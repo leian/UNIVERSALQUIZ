@@ -1,8 +1,8 @@
 # Mise en production de la recette du 27 décembre 2026
 
-État au 27/12, après accord de Yan : #211 fusionnée (`dcf96b4`, run 213 vert, `/sante` correct). PR de livraison #212 ouverte en brouillon, recette CI verte (`61a8918`). **Elle n’est pas fusionnée.**
+**Livré le 27/12 avec l’accord de Yan** : #211 puis #212 (`37c9b0e`, run 214 et GitHub Pages verts, `/sante` correct). Avant fusion : profils et quiz pour les deux enfants, hors ligne, client OAuth « En production ». **Restent à faire : iPhone, PC (bouton « Écouter »), contrôle avec la famille réelle après livraison, surveillance 48 h.**
 
-Repères de retour arrière avant livraison : `main` `dcf96b4`, Worker `37818b16-5d0a-47a6-9222-b8ad41edf5b8`, Pages `d4993c01`.
+Repères de retour arrière (version d’avant #212) : `main` `dcf96b4`, Worker `37818b16-5d0a-47a6-9222-b8ad41edf5b8`, Pages `d4993c01`.
 
 ## 1. Constat : l'application est déjà sur Cloudflare
 - `app.soccaquiz.fr` : Cloudflare Pages `soccaquiz`. Relais : Worker `soccaquiz-relais` + D1 `soccaquiz-relais` (`/sante` répond le 27/12). `Code.gs` tourne **dans** le Worker ; quiz et résultats restent dans le Drive de chaque famille.

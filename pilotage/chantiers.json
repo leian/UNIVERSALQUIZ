@@ -205,9 +205,9 @@
       "titre": "Création et révision réelles",
       "etat": "recette",
       "responsable": "Yan / Claude",
-      "dependances": "Non publié : recette isolée réussie (runs 323 et 324, ce0f401) et parcours Android de Yan le 27/12. Restent PC, iPhone, multi-profils, hors ligne.",
+      "dependances": "Publié le 27/12 (#212, 37c9b0e). Restent iPhone, PC (Écouter) et contrôle en famille réelle.",
       "validation": "Aucun, un ou plusieurs comptes Google ; un ou plusieurs enfants ; Gemini, Grok, partage, second appareil et déconnexion vérifiés.",
-      "action": "Yan décide du plan de mise en production de #191, #198, #207, #208 et #209.",
+      "action": "Faire les essais iPhone et PC sur la version publiée.",
       "missions": [
         {
           "agent": "Claude",

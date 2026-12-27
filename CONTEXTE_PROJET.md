@@ -1,7 +1,7 @@
 # SoccaQuiz — suivi synthétique
 
 ## Mise en production après recette · 27 déc. 2026
-- Recette isolée attestée (runs #323 et #324, `ce0f401`, essai Android de Yan). L'application est déjà sur Cloudflare : reste à livrer #198, #207, #208, #209 et #191. Risques, procédure, retour arrière et décisions : [plan](tests/recettes/migration-production-2026-12.md). #211 (clé de chiffrement) en production ; livraison #212 prête, non fusionnée, en attente des essais et de l’accord de Yan. Ne jamais fusionner `recette/application`.
+- Recette isolée attestée (runs #323 et #324, `ce0f401`, essai Android de Yan). L'application est déjà sur Cloudflare : reste à livrer #198, #207, #208, #209 et #191. Risques, procédure, retour arrière et décisions : [plan](tests/recettes/migration-production-2026-12.md). #211 (clé de chiffrement) en production ; #212 (#191, #198, #207, #208, #209) publiée le 27/12 après accord de Yan. Restent iPhone, PC et le contrôle en famille réelle. Ne jamais fusionner `recette/application`.
 
 ## CONSOLE-002 / QUOTAS-001 · décision du 20 déc. 2026
 - Yan demande le remplacement d’Apps Script par Cloudflare, sans bascule de production prématurée. Objectif de capacité durable : **50 000 utilisateurs inscrits**, avec scénario de 50 000 actifs/jour et pics simultanés à mesurer. Ne pas traiter ce chiffre comme une fréquentation réelle.
