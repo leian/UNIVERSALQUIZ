@@ -339,6 +339,10 @@ button, .ex-case, .opt-btn { touch-action: manipulation; -webkit-tap-highlight-c
 /* classer au clavier : bouton « Ranger ici » dans chaque case quand un élément est choisi */
 .ex-case-btn { display: block; width: 100%; margin-top: 6px; min-height: 44px; border: 2px solid var(--main); background: #fff; color: var(--main-dark); border-radius: 10px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
 .attente-envoi { font-size: 13px; color: #4b5563; background: #f3f4f6; border-radius: 10px; padding: 8px 12px; margin: 0.5rem auto 0; max-width: 460px; }
+.attente-envoi[data-etat="confirme"] { color: #166534; background: #dcfce7; }
+.attente-envoi[data-etat="envoi"] { color: #1e40af; background: #dbeafe; }
+.attente-envoi[data-etat="attente"], .attente-envoi[data-etat="incertain"] { color: #854d0e; background: #fef3c7; }
+.attente-envoi[data-etat="refuse"], .attente-envoi[data-etat="impossible"] { color: #991b1b; background: #fee2e2; }
 /* défi en famille sur petit écran (320 px) : les scores passent sous la barre de progression */
 @media (max-width: 400px) {
   .barre-quiz { flex-wrap: wrap; gap: 6px; }
