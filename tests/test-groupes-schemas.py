@@ -13,8 +13,9 @@ groupes = [set(g.split()) for g in (
     'PS MS GS', 'CP CE1 CE2 CM1 CM2', '6e 5e 4e 3e', '2de 2nde 1re Tle')]
 index = json.loads((doc / 'index.json').read_text(encoding='utf8'))
 liste = (doc / 'schemas.txt').read_text(encoding='utf8').splitlines()[1:]
-assert len(liste) == len(index['items'])
-for item, ligne in zip(index['items'], liste):
+schemas = [i for i in index['items'] if i.get('type') != 'illustration']      # illustrations absentes de schemas.txt
+assert len(liste) == len(schemas)
+for item, ligne in zip(schemas, liste):
     cibles = set(item.get('classesCibles', item['classes']))
     attendu = cibles.union(*(g for g in groupes if g & cibles))
     assert set(item['classes']) == attendu and len(item['classes']) == len(attendu), item['id']

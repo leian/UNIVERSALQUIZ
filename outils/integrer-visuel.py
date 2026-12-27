@@ -106,6 +106,8 @@ def main():
             if zones: sys.exit('%s : une illustration n\'a pas de zone' % s['id'])
             if len(s.get('mots') or []) < 2: sys.exit('%s : une illustration a au moins 2 mots déclencheurs' % s['id'])
             item['type'] = 'illustration'
+            for k in ('montre', 'sauf'):      # ce que l'image fait voir (jamais posée si la question en parle) ; expressions à écarter
+                if s.get(k): item[k] = s[k]
         elif not zones:
             sys.exit('%s : schéma sans zone (type « illustration » pour une image sans zone)' % s['id'])
         ouvrir_groupes(item)

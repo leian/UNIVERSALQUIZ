@@ -565,6 +565,27 @@ test('SQ-PRO-001 · créer, basculer et renommer sans mélanger les quiz', async
   await expect(parent.locator('#liste-quiz')).toContainText(titre);
 });
 
+test('SQ-PRO-003 · changer de profil quand le site est lui-même dans un cadre isolé (émulateur de téléphone)', async ({ page, famille }) => {
+  // l'émulateur est une page d'ordinateur ; en mode mobile, Playwright réduit à tort le cadre d'un autre site
+  test.skip(test.info().project.use.isMobile, 'émulateur ouvert sur ordinateur');
+  const erreurs = [];
+  page.on('pageerror', e => erreurs.push(e.message));
+  const src = famille.invitation.replace(/&/g, '&amp;');
+  await page.route('http://emulateur.test/', r => r.fulfill({ contentType: 'text/html', body: `<!doctype html><meta name="viewport" content="width=device-width"><iframe id="telephone" sandbox="allow-scripts allow-same-origin allow-forms" style="width:390px;height:760px" src="${src}"></iframe>` }));
+  await page.goto('http://emulateur.test/');
+  const parent = page.frameLocator('#telephone').frameLocator('iframe.page').last();
+  await expect(parent.locator('#choix-suivi select')).toBeVisible();
+  await parent.getByRole('tab', { name: /Réglages/ }).click();
+  await parent.getByPlaceholder('Prénom', { exact: true }).fill('Robin');
+  await parent.locator('#nouvel-classe').selectOption('CE2');
+  await parent.getByRole('button', { name: 'Ajouter un enfant' }).click();
+  await parent.locator('#choix-suivi select').selectOption({ label: 'Robin' });
+  await expect(parent.locator('#choix-suivi select option:checked')).toHaveText('Robin');
+  await expect(parent.locator('#uq-erreur')).toHaveCount(0);
+  expect(page.url()).toBe('http://emulateur.test/');
+  expect(erreurs).toEqual([]);
+});
+
 test('SQ-JEU-002 · saisie vide, casse, espaces, variante, erreur et suivi filtré par matière et période', async ({ page, famille }) => {
   const titreSaisie = 'Recette Playwright — réponses saisies';
   const questions = [

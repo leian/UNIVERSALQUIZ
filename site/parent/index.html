@@ -220,9 +220,9 @@
     var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone;
     if (standalone) return;
     document.getElementById('astuce-texte').textContent = ios
-      ? 'Pour revenir facilement : touchez Partager, puis « Sur l\'écran d\'accueil ». Sur iPhone, l\'icône a sa propre mémoire : ouvrez-la, puis connectez-vous avec Google.'
+      ? 'Ajoutez SoccaQuiz à votre écran d\'accueil : touchez Partager, puis « Sur l\'écran d\'accueil ». À la première ouverture, reconnectez-vous avec Google.'
       : installation ? 'Installez l\'espace parent comme une appli, pour le retrouver sur votre écran d\'accueil.'
-      : 'Pour revenir facilement : menu ⋮, puis « Installer l\'application » (ou « Ajouter à l\'écran d\'accueil »). Cet appareil est reconnu dans ce navigateur seulement.';
+      : 'Ajoutez SoccaQuiz à votre écran d\'accueil : ouvrez le menu ⋮, puis touchez « Installer l\'application » ou « Ajouter à l\'écran d\'accueil ».';
     var a = document.getElementById('astuce'); a.hidden = false;
     var bi = document.getElementById('astuce-installer');
     if (installation && !ios) {
@@ -365,6 +365,9 @@
   });
   window.SQ = {
     fenetre: function (d) { if (d && d.showModal) fenetreOuverte(d); },
+    // la coquille change elle-même d'adresse : depuis une page du cadre, le navigateur le refuse quand le site
+    // est lui-même affiché dans un cadre isolé (émulateur de téléphone)
+    ouvrir: function (adresse) { if (/^https?:/i.test(adresse)) location.href = adresse; },
     choisirDestinataire: function (id, brouillon, echec) {
       if (pageCourante === 'ajouter') afficher('ajouter', { id: id, brouillon: brouillon, echec: echec });
     },
