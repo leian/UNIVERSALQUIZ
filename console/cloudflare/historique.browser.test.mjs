@@ -58,6 +58,22 @@ try{
   assert.equal(lecturesJournal,1);await Promise.all([page.waitForResponse(r=>r.url().endsWith('/api/journal-mails')),page.getByRole('button',{name:'Actualiser le journal'}).click()]);assert.equal(lecturesJournal,2);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),viewport.width);
   await tab('Liens').click();await page.getByRole('link',{name:'Quota Drive'}).waitFor();
+  for(const [nom,url] of [
+    ['Application de production','https://app.soccaquiz.fr/'],
+    ['Connexion familles (production)','https://app.soccaquiz.fr/connexion/'],
+    ['Application de recette (essais isolés)','https://soccaquiz-recette.pages.dev/'],
+    ['Connexion Google de recette (compte de test)','https://soccaquiz-recette.pages.dev/connexion/'],
+    ['Santé du relais de recette','https://soccaquiz-relais-recette.soccaquiz.workers.dev/sante'],
+    ['Clients OAuth de recette','https://console.cloud.google.com/auth/clients?project=soccaquiz-application-recette'],
+    ['Clients OAuth de production','https://console.cloud.google.com/auth/clients?project=soccaquiz'],
+    ['Console administrative de recette (accès protégé)','https://soccaquiz-console-recette.soccaquiz.workers.dev/']
+  ]){
+    const l=page.getByRole('link',{name:nom,exact:true});
+    assert.equal(await l.getAttribute('href'),url);
+    assert.equal(await l.getAttribute('rel'),'noopener noreferrer');
+  }
+  assert.equal(await page.locator('a[href*="essai.soccaquiz.pages.dev"],a[href*="soccaquiz-recette-151.pages.dev"]').count(),0);
+  await page.getByText('Pour les essais de l’application, utilisez la recette isolée.',{exact:false}).waitFor();
   await tab('Réglages').click();await page.getByText('Aperçu seulement',{exact:true}).waitFor();
   assert.equal(diagnosticsGmail,0);await page.getByRole('button',{name:'Tester l’autorisation Gmail (sans envoi)'}).click();await page.getByText('Autorisation de renouvellement refusée (invalid_grant). HTTP 400.',{exact:true}).waitFor();assert.equal(diagnosticsGmail,1);
   assert.deepEqual(erreurs,[]);await page.close();
