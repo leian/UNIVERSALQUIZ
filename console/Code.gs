@@ -1015,7 +1015,8 @@ const ADR_CONSOLE_ = 'https:\/\/script.google.com/macros/s/AKfycbxsZ8JGrlVuVaX6L
 const ADR_PROPOSITIONS_ = 'https:\/\/script.google.com/macros/s/AKfycbybQbaKtUaeZHNGLT93Balt_NpVTOSo0jGVZjSsCqxg8wSqcKkn8ZAR1H8jSSSQoIsr/exec';
 const LIENS_ = [
   ['Cette console', [
-    ['Console SoccaQuiz', ADR_CONSOLE_, 'Déploiement « Console » (Seulement moi). Après chaque collage de son code : Nouvelle version de « Console » ET de « Propositions ».'],
+    ['Console SoccaQuiz (Cloudflare)', 'https:\/\/soccaquiz.fr/console', 'Entrée actuelle de la console.'],
+    ['Console Apps Script historique', ADR_CONSOLE_, 'À conserver jusqu’à validation de son retrait.'],
     ['Réception « Propositions »', ADR_PROPOSITIONS_, '⚠️ Ne jamais oublier de la republier (Nouvelle version) : c\'est par elle qu\'arrivent quiz proposés, erreurs, demandes d\'aide et compteurs. Adresse publiée dans docs/soccaquiz.json.'],
     ['Liste publiée par la console (soccaquiz.json)', PAGES + 'soccaquiz.json', 'Adresse « Propositions » lue par les sites, et interrupteur de l\'appli.']
   ]],
@@ -1027,13 +1028,23 @@ const LIENS_ = [
     ['Créer une clé Gemini gratuite', 'https:\/\/aistudio.google.com/apikey', 'Projet « Default Gemini Project ».'],
     ['Appli de l\'enfant (Cloudflare Pages)', 'https:\/\/app.soccaquiz.fr/', 'Ouverte avec ?s=<identifiant du site> ; l\'enveloppe leian.github.io/app choisit le mode (soccaquiz.json → « appli »).']
   ]],
+  ['Applications — production et recette', [
+    ['Application de production', 'https:\/\/app.soccaquiz.fr/', 'Environnement réel des familles.'],
+    ['Application de recette (essais isolés)', 'https:\/\/soccaquiz-recette.pages.dev/', 'Compte de test uniquement ; données et services séparés de la production. Utiliser cette adresse plutôt que l’ancien environnement essai ou la recette PR 151.'],
+    ['Connexion Google de recette (compte de test)', 'https:\/\/soccaquiz-recette.pages.dev/connexion/', 'Client OAuth distinct, réservé aux essais.'],
+    ['Santé du relais de recette', 'https:\/\/soccaquiz-relais-recette.soccaquiz.workers.dev/sante', 'Doit répondre {"ok":true,"recette":true}.'],
+    ['Console administrative de recette (accès protégé)', 'https:\/\/soccaquiz-console-recette.soccaquiz.workers.dev/', 'Recette administrative distincte de l’application famille.'],
+    ['Prévisualisation de la vitrine (pas un espace famille)', 'https:\/\/preview.soccaquiz.fr/', 'Prévisualisation du site public.'],
+    ['Clients OAuth de recette', 'https:\/\/console.cloud.google.com/auth/clients?project=soccaquiz-application-recette', 'Ne jamais modifier le client de production depuis la recette.'],
+    ['Branche de recette', 'https:\/\/github.com/' + DEPOT + '/tree/recette/application', 'Ne jamais fusionner cette branche dans main.']
+  ]],
   ['Nouvelle installation (connexion Google + relais)', [
     ['Page « Commencer avec Google »', 'https:\/\/app.soccaquiz.fr/connexion/', 'Le nouveau point de départ des familles : prénom, classe, compte Google, et c\'est installé (rien dans Apps Script). Rouvrir son espace : ?reconnecter=1.'],
     ['Relais : est-il en marche ?', 'https:\/\/soccaquiz-relais.soccaquiz.workers.dev/sante', 'Doit répondre {"ok":true}. L\'adresse du Worker seule (bouton Visit de Cloudflare) répond « Introuvable » : normal, le relais n\'a pas de page d\'accueil. Worker « soccaquiz-relais » du compte Cloudflare soccaquiz, publié par l\'Action « Relais » à chaque push.'],
     ['Cloudflare : Workers et D1', 'https:\/\/dash.cloudflare.com/?to=/:account/workers-and-pages', 'Worker « soccaquiz-relais » → Settings → Variables and Secrets : CLE_CHIFFREMENT (Secret, NE JAMAIS l\'effacer ni la modifier), GOOGLE_CLIENT_SECRET (Secret), GOOGLE_CLIENT_ID (Variable), JETON_CONSOLE (Secret, facultatif : bilan de l\'onglet Statistiques, voir Réglages). Base D1 « soccaquiz-relais » : une ligne par famille, données chiffrées.'],
     ['Journal du relais (Cloudflare)', 'https:\/\/dash.cloudflare.com/?to=/:account/workers-and-pages', 'Worker « soccaquiz-relais » → onglet Logs : demandes et erreurs des derniers jours. À ouvrir seulement pour comprendre une panne (règles de confidentialité, § 3).'],
     ['Quotas de l\'API Drive (projet soccaquiz)', 'https:\/\/console.cloud.google.com/apis/api/drive.googleapis.com/quotas?project=soccaquiz', 'Limites de Google pour le relais (toutes les familles). Niveaux Workspace « Standard » (gratuit) / « Scaled » (payant) à partir du 1er avril 2027 : comparer avec le bloc « Appels à Google Drive » de l\'onglet Statistiques (comptés par le relais).'],
-    ['Google Cloud : projet « soccaquiz »', 'https:\/\/console.cloud.google.com/auth/overview', 'Choisir le projet soccaquiz : marque, client OAuth « SoccaQuiz relais », accès drive.file seulement. Ne pas toucher aux accès du projet 710131532855 pendant la validation.'],
+    ['Google Cloud : projet « soccaquiz » (production)', 'https:\/\/console.cloud.google.com/auth/clients?project=soccaquiz', 'Choisir le projet soccaquiz : marque, client OAuth « SoccaQuiz relais », accès drive.file seulement. Ne pas toucher aux accès du projet 710131532855 pendant la validation.'],
     ['Action « Relais » (GitHub)', 'https:\/\/github.com/' + DEPOT + '/actions/workflows/relais.yml', 'Tests, puis publication du relais et de app.soccaquiz.fr. Compteurs : les installations par le relais apparaissent avec la version « relais » dans l\'onglet Statistiques.']
   ]],
   ['Site public soccaquiz.fr', [
