@@ -1,0 +1,12 @@
+# Essai « IA incluse » (28 déc. 2026) : compare des modèles Workers AI sur des photos de leçons.
+# Worker jetable, séparé du relais. Aucun secret, aucun stockage, aucune donnée de famille.
+name = "soccaquiz-essai-ia"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+[ai]
+binding = "AI"
+
+[observability]
+enabled = false
