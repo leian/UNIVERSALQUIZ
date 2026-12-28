@@ -1,0 +1,201 @@
+{
+  "date": "28/12/2026",
+  "reference": "1b5680e",
+  "sections": [
+    {
+      "titre": "Application familles — production",
+      "type": "production",
+      "noeuds": [
+        [
+          "Parent / enfant",
+          "Parent : compte Google personnel. Enfant : lien de révision, sans compte Google."
+        ],
+        [
+          "Cloudflare Pages",
+          "soccaquiz · app.soccaquiz.fr"
+        ],
+        [
+          "Cloudflare Worker",
+          "soccaquiz-relais · D1 technique : index et autorisations chiffrées"
+        ],
+        [
+          "Google Drive",
+          "Quiz et résultats dans le Drive de chaque famille. OAuth : projet soccaquiz."
+        ]
+      ],
+      "note": "Le navigateur corrige les quiz ; la création peut utiliser Gemini ou une IA externe. Les ressources d’illustration sont servies par GitHub Pages.",
+      "liens": [
+        [
+          "Application",
+          "https://app.soccaquiz.fr/"
+        ],
+        [
+          "Santé du relais",
+          "https://soccaquiz-relais.soccaquiz.workers.dev/sante"
+        ],
+        [
+          "OAuth production",
+          "https://console.cloud.google.com/auth/clients?project=soccaquiz"
+        ]
+      ]
+    },
+    {
+      "titre": "Application familles — recette",
+      "type": "recette",
+      "noeuds": [
+        [
+          "Testeur",
+          "Compte Google de test distinct."
+        ],
+        [
+          "Cloudflare Pages",
+          "soccaquiz-recette"
+        ],
+        [
+          "Cloudflare Worker",
+          "soccaquiz-relais-recette · D1 de recette"
+        ],
+        [
+          "Google Drive",
+          "Espace de test ; OAuth soccaquiz-application-recette."
+        ]
+      ],
+      "note": "Isolation des données et des autorisations ; compte Cloudflare et catalogue d’illustrations partagés. Branche recette/application : ne jamais fusionner.",
+      "liens": [
+        [
+          "Application de recette",
+          "https://soccaquiz-recette.pages.dev/"
+        ],
+        [
+          "Santé du relais de recette",
+          "https://soccaquiz-relais-recette.soccaquiz.workers.dev/sante"
+        ],
+        [
+          "OAuth recette",
+          "https://console.cloud.google.com/auth/clients?project=soccaquiz-application-recette"
+        ]
+      ]
+    },
+    {
+      "titre": "Administration — production et recette",
+      "type": "admin",
+      "noeuds": [
+        [
+          "Administrateur",
+          "Compte autorisé par Cloudflare Access."
+        ],
+        [
+          "Cloudflare Access",
+          "Contrôle d’accès à la console."
+        ],
+        [
+          "Workers console",
+          "soccaquiz-console / soccaquiz-console-recette"
+        ],
+        [
+          "D1",
+          "Bases console et réception distinctes par environnement."
+        ]
+      ],
+      "note": "La console pilote les demandes, le contenu et GitHub. Envoi Gmail automatique désactivé lors du relevé.",
+      "liens": [
+        [
+          "Console production",
+          "https://soccaquiz.fr/console"
+        ],
+        [
+          "Console recette",
+          "https://soccaquiz-console-recette.soccaquiz.workers.dev/"
+        ]
+      ]
+    },
+    {
+      "titre": "Réception des demandes",
+      "type": "admin",
+      "noeuds": [
+        [
+          "Familles",
+          "Propositions, erreurs, aide et schémas manquants."
+        ],
+        [
+          "Workers réception",
+          "soccaquiz-reception / soccaquiz-reception-recette"
+        ],
+        [
+          "D1 réception",
+          "Bases séparées ; lecture administrative via la console."
+        ]
+      ],
+      "note": "Réception de production active ; réception publique de recette inactive lors du relevé.",
+      "liens": []
+    },
+    {
+      "titre": "Développement, vitrine et ressources",
+      "type": "commun",
+      "noeuds": [
+        [
+          "GitHub",
+          "leian/UNIVERSALQUIZ (application), leian/soccaquiz.fr (vitrine)."
+        ],
+        [
+          "GitHub Actions",
+          "Tests et déploiements par environnement."
+        ],
+        [
+          "Cloudflare / GitHub Pages",
+          "Application et API sur Cloudflare ; vitrine et ressources publiques sur GitHub Pages."
+        ],
+        [
+          "DNS / Gandi",
+          "Domaine soccaquiz.fr ; prévisualisation vitrine sur Cloudflare Pages."
+        ]
+      ],
+      "note": "La branche preview de la vitrine n’est pas à fusionner. Apps Script historique conservé pour transition et sondes.",
+      "liens": [
+        [
+          "Dépôt application",
+          "https://github.com/leian/UNIVERSALQUIZ"
+        ],
+        [
+          "Dépôt vitrine",
+          "https://github.com/leian/soccaquiz.fr"
+        ],
+        [
+          "Prévisualisation vitrine",
+          "https://preview.soccaquiz.fr/"
+        ]
+      ]
+    }
+  ],
+  "comptes": [
+    [
+      "GitHub",
+      "leian — dépôt et automatisations"
+    ],
+    [
+      "Cloudflare",
+      "Compte d’exploitation SoccaQuiz ; ressources de production et recette distinctes"
+    ],
+    [
+      "Google Cloud – famille",
+      "Projets soccaquiz et soccaquiz-application-recette"
+    ],
+    [
+      "Google Drive",
+      "Compte personnel de chaque parent ; compte de test séparé"
+    ],
+    [
+      "Google Cloud – Gmail",
+      "Projet soccaquiz-gmail-recette ; autorisation distincte des familles"
+    ],
+    [
+      "Cloudflare Access",
+      "Administrateurs autorisés ; droits selon environnement"
+    ],
+    [
+      "Gandi",
+      "Gestion du domaine ; titulaire à confirmer dans le registre privé"
+    ]
+  ],
+  "note": "Les identifiants privés et secrets sont exclus de ce dépôt public. Carte datée, pas un état de santé en temps réel."
+}
