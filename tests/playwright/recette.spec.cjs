@@ -251,6 +251,29 @@ test('UX-003 à 007 · profil, import, partage et révision', async ({ page, fam
   await parent.locator('#choisir-site').click();
   await expect(parent.locator('#choix-methodes')).toBeHidden();
   await expect(parent.locator('#ouvrir-ia a.ia')).toHaveCount(4);
+  // Même sans accès au lien public : copie locale des consignes complètes, puis secours manuel.
+  await parent.locator('body').evaluate(() => {
+    window.__copieRecette = '';
+    window.__descripteurCopie = Object.getOwnPropertyDescriptor(navigator,'clipboard');
+    Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async t=>{window.__copieRecette=t;}}});
+  });
+  await expect(parent.locator('#copier')).toBeVisible();
+  await parent.locator('#copier').click();
+  await expect(parent.locator('#copie-ok')).toContainText('Consignes complètes copiées');
+  const copie = await parent.locator('body').evaluate(() => ({texte:window.__copieRecette,complet:window.__consignes.messageComplet()}));
+  expect(copie.texte).toBe(copie.complet);
+  expect(copie.texte).toContain('Q|question|bonne réponse');
+  expect(copie.texte).toContain('Tutoie l’apprenant enfant ou adolescent.');
+  await parent.locator('body').evaluate(() => {
+    const commande = document.execCommand;
+    window.__restaurerCopie = () => { document.execCommand=commande; if (window.__descripteurCopie) Object.defineProperty(navigator,'clipboard',window.__descripteurCopie); else delete navigator.clipboard; };
+    Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async()=>{throw new Error('refus');}}});
+    document.execCommand=()=>false;
+  });
+  await parent.locator('#copier').click();
+  await expect(parent.locator('#texte-consignes')).toBeVisible();
+  await expect(parent.locator('#texte-consignes')).toHaveValue(copie.complet);
+  await parent.locator('body').evaluate(() => window.__restaurerCopie());
   const telechargement = page.waitForEvent('download');
   await parent.locator('#fichiers-lecon a').click();
   const fichier = await telechargement;

@@ -234,6 +234,12 @@ body:has(#essai-quiz[open]){overflow:hidden}
     <button class="lien" id="retour-methodes" type="button">← Changer de méthode</button>
     <h2 id="titre-ia"></h2>
     <p id="partage-info" role="status"></p>
+    <div id="consignes-secours">
+      <button class="btn leger" id="copier" type="button">Copier les consignes complètes</button>
+      <p class="petit">Si l’IA ne peut pas ouvrir le lien, collez ces consignes dans la même conversation.</p>
+      <p class="petit" id="copie-ok" role="status"></p>
+      <div id="copie-manuelle" hidden><label for="texte-consignes">Sélectionnez et copiez le texte ci-dessous.</label><textarea id="texte-consignes" rows="5" readonly></textarea></div>
+    </div>
     <ol class="ia-pas">
       <li id="ouvrir-ia">
         <b>Enregistrez les photos si nécessaire.</b>
@@ -256,14 +262,12 @@ V|La lave est de la roche fondue.|V|…</pre></div>
       <li><b>Revenez ici</b> et cliquez sur :<br>
         <button class="btn grand" id="coller-creer" type="button">📥 Coller et créer le quiz</button></li>
     </ol>
-    <p class="petit" id="copie-ok" role="status"></p>
     <div id="resultat" aria-live="polite"></div>
     <details id="secours">
       <summary>Importer un quiz</summary>
       <p class="petit">Collez la réponse de l'IA ici (appui long, puis « Coller »), puis cliquez sur « Créer le quiz ».</p>
       <textarea id="reponse" rows="6" placeholder="Collez ici la réponse de l'IA…"></textarea>
       <button class="btn leger" id="creer" type="button">✨ Créer le quiz</button>
-      <p class="petit">L'IA vous demande les consignes ? <button class="lien" id="copier" type="button">Copier les consignes</button>, puis collez-les dans l'IA.</p>
     </details>
   </section>
   <div id="options-quiz">
@@ -405,6 +409,8 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     $('retour-methodes').hidden = !photos.length;
     $('precedent').textContent = retourAuChoix() ? '← Retour au choix de la méthode' : '← Retour aux leçons';
     $('copie-ok').textContent = '';
+    $('copie-manuelle').hidden = true;
+    $('texte-consignes').value = '';
     $('titre-ia').textContent = importe ? 'Importer mon quiz' : site ? 'Choisir un site' : 'Mon application IA';
     $('partage-info').textContent = '';
     $('ouvrir-ia').hidden = !site;
@@ -582,7 +588,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
   const messageCourt = () => demandeIA() + '\nSuis :\n' + URL_CONSIGNES_ILLUSTREES +
     '\nLien inaccessible ? Réponds « 📋 Collez les consignes. »';
   const messageImage = () => demandeIA(true) +
-    '\nSuis les consignes :\n' + URL_CONSIGNES_ILLUSTREES + '\nLien inaccessible ? Demande les consignes au vouvoiement.';
+    '\nSuis les consignes :\n' + URL_CONSIGNES_ILLUSTREES + '\nLien inaccessible ? Demande de coller les consignes complètes SoccaQuiz.';
   const messageComplet = () => demandeIA() + '\n\n' + CONSIGNES_ILLUSTREES;
   window.__consignes = { messageCourt, messageComplet };     // pour les tests
 
@@ -609,17 +615,30 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     try { await navigator.clipboard.writeText(texte); return true; } catch (e) {}
     const t = document.createElement('textarea');
     t.value = texte; t.style.position = 'fixed'; t.style.opacity = '0';
-    document.body.appendChild(t); t.select();
+    document.body.appendChild(t); t.select(); t.setSelectionRange(0, t.value.length);
     let ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
     t.remove(); return ok;
   }
-  $('copier').addEventListener('click', async () => {
-    $('copie-ok').textContent = (await copier(messageComplet())) ? '✅ Consignes copiées : collez-les dans l\'IA.' : 'Copie impossible sur cet appareil.';
-  });
-  // si l'appli de l'IA ignore le message pré-écrit, il est aussi dans le presse-papiers
+  // Le lien reste court ; la copie contient les règles complètes embarquées, sans accès réseau.
+  async function copierConsignes(manuel = false) {
+    const texte = messageComplet(), tentative = tentativePartage;
+    const ok = await copier(texte);
+    if (tentative !== tentativePartage) return;
+    $('copie-ok').textContent = ok ? '✅ Consignes complètes copiées. Si le lien est inaccessible, collez-les dans votre conversation IA.' : 'La copie automatique est indisponible. Utilisez le bouton Copier les consignes complètes.';
+    if (manuel) {
+      $('copie-manuelle').hidden = ok;
+      $('texte-consignes').value = ok ? '' : texte;
+      if (!ok) {
+        $('copie-ok').textContent = 'Copiez le texte manuellement, puis collez-le dans votre conversation IA.';
+        $('texte-consignes').focus();
+        $('texte-consignes').select();
+      }
+    }
+  }
+  $('copier').addEventListener('click', () => copierConsignes(true));
   liensIA.forEach(a => a.addEventListener('click', () => {
     majLiens();
-    copier(messageCourt()).then(ok => { if (ok) $('copie-ok').textContent = '✅ Message copié aussi : si la case de l\'IA est vide, collez-le.'; });
+    copierConsignes();
   }));
 
   /* ---------- création du quiz à partir d'un texte (réponse d'une IA) ---------- */
@@ -1693,7 +1712,7 @@ V|La lave est de la roche fondue.|V|…</pre></div>
 
   const peutPartager = (() => { try { return !!(navigator.share && navigator.canShare && navigator.canShare({ files: [new File(['x'], 'p.jpg', { type: 'image/jpeg' })] })); } catch (e) { return false; } })();
   $('partager').addEventListener('click', async () => {
-    const info = $('partage-info'), texte = messageCourt();
+    const info = $('partage-info'), texte = messageComplet();
     if (!photos.length) return;
     changerMethode('application');
     const tentative = tentativePartage;
@@ -1707,13 +1726,13 @@ V|La lave est de la roche fondue.|V|…</pre></div>
     if (tentative !== tentativePartage || etape !== 'methodes' || creation) return;
     // la demande ne part que sur l'image (même envoi pour toutes les IA) ; texte seulement si l'image n'a pas pu être faite
     const data = image ? { files: [image].concat(fichiersPartage) } : { files: fichiersPartage, text: texte };
-    copier(texte);                             // au cas où l'appli de l'IA ne garde que les photos
+    copierConsignes();                       // au cas où l'appli ne garde que les photos ou ne lit pas le lien
     partiIA = true;
     try {
       if (navigator.canShare && !navigator.canShare(data)) throw Object.assign(new Error('refus'), { name: 'NotAllowedError' });
       await navigator.share(data);
       if (tentative !== tentativePartage || etape !== 'methodes' || creation) return;
-      info.textContent = image ? 'Photos envoyées. Les consignes sont sur la première image. Confirmez l’envoi dans votre application.' : 'Photos envoyées. Si les consignes manquent, collez-les dans votre application.';
+      info.textContent = image ? 'Photos envoyées. La demande est sur la première image. Si le lien est inaccessible, collez les consignes complètes dans votre conversation.' : 'Photos envoyées. Si les consignes manquent, collez les consignes complètes dans votre conversation.';
     } catch (e) {
       if (tentative !== tentativePartage || etape !== 'methodes' || creation) return;
       partiIA = false;
