@@ -254,8 +254,8 @@ test('UX-003 à 007 · profil, import, partage et révision', async ({ page, fam
   // Même sans accès au lien public : copie locale des consignes complètes, puis secours manuel.
   await parent.locator('body').evaluate(() => {
     window.__copieRecette = '';
-    window.__descripteurCopie = Object.getOwnPropertyDescriptor(navigator,'clipboard');
-    Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async t=>{window.__copieRecette=t;}}});
+    window.__ecritureCopie = navigator.clipboard.writeText;
+    navigator.clipboard.writeText = async t => { window.__copieRecette=t; };
   });
   await expect(parent.locator('#copier')).toBeVisible();
   await parent.locator('#copier').click();
@@ -266,8 +266,8 @@ test('UX-003 à 007 · profil, import, partage et révision', async ({ page, fam
   expect(copie.texte).toContain('Tutoie l’apprenant enfant ou adolescent.');
   await parent.locator('body').evaluate(() => {
     const commande = document.execCommand;
-    window.__restaurerCopie = () => { document.execCommand=commande; if (window.__descripteurCopie) Object.defineProperty(navigator,'clipboard',window.__descripteurCopie); else delete navigator.clipboard; };
-    Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async()=>{throw new Error('refus');}}});
+    window.__restaurerCopie = () => { document.execCommand=commande; navigator.clipboard.writeText=window.__ecritureCopie; };
+    navigator.clipboard.writeText = async () => { throw new Error('refus'); };
     document.execCommand=()=>false;
   });
   await parent.locator('#copier').click();
