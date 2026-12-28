@@ -1,4 +1,6 @@
 # ARCHITECTURE-001 — comprendre précisément SoccaQuiz
+
+> **Mise à jour du 28/12/2026 :** la carte des services et des rôles, actualisée après le passage des consoles sur Cloudflare, est désormais maintenue dans [`console/cloudflare/architecture.json`](../../console/cloudflare/architecture.json) et affichée dans Administration → Architecture de la console Cloudflare. La plaquette PDF/HTML ci-dessous est la version historique du 20/12 : elle n’a pas été rééditée dans ce lot. Les identifiants privés restent hors du dépôt public.
 Préparation du 19/12/2026, référence 8f5bec0c153418d51876d7fd10c21817a2127e71. Plaquette A4 à deux niveaux : expliquer simplement le parcours sur recto, exposer les interactions techniques, rôles, stockage et limites sur verso. Vérifier la topologie actuelle avant publication ; l'ancien installateur Apps Script famille est historique, voir la lecture rapide de CLAUDE.md.
 
 ## Schéma de départ (à confronter aux routes et code actifs)

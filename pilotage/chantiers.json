@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "revue": "2026-12-27",
+  "revue": "2026-12-28",
   "chantiers": [
     {
       "id": "CONSOLE-002",
@@ -395,13 +395,13 @@
       "responsable": "ChatGPT / Claude / Yan",
       "dependances": "Code des interfaces, relais, Drive, IA, GitHub Pages et console ; architecture actuelle, pas historique.",
       "validation": "Flux et droits exacts par rôle ; schéma A4, source modifiable ; contre-expertise et accord Yan.",
-      "action": "Vérifier que le PDF reflète la politique de confidentialité #188 / vitrine #13 ; validation Yan avant rubrique Documentation.",
+      "action": "Valider la carte Architecture dans la console Cloudflare, sur PC et smartphone ; rééditer ensuite la plaquette A4 historique. Tenir à jour architecture.json après tout changement de service ou de compte.",
       "missions": [
         {
           "agent": "ChatGPT",
           "mode": "documentation",
           "etat": "livree",
-          "preuve": "PR #186 : PDF A4 2 pages contrôlé, source HTML et matrice des flux, audit main 546a655 ; plan console."
+          "preuve": "PR #186 : PDF A4 2 pages contrôlé, source HTML et matrice des flux, audit main 546a655 ; plan console. Carte console Cloudflare datée du 28/12/2026, comptes par rôle sans identifiants privés ; publication à valider."
         },
         {
           "agent": "Claude",

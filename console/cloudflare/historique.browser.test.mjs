@@ -27,7 +27,7 @@ try{
    const r=await admin.fetch(new Request(u),{ACCESS_AUD:'recette'},ctx);return route.fulfill({status:r.status,headers:Object.fromEntries(r.headers),body:await r.text()});
   });
   await page.goto(origine);
-  const theme={Pilotage:'Administration',Statistiques:'Administration',Quotas:'Administration',Liens:'Administration','Réglages':'Administration',Propositions:'À traiter',Erreurs:'À traiter','Schémas manquants':'À traiter',Aide:'Messages',Invitations:'Messages'};
+  const theme={Pilotage:'Administration',Statistiques:'Administration',Quotas:'Administration',Liens:'Administration',Architecture:'Administration','Réglages':'Administration',Propositions:'À traiter',Erreurs:'À traiter','Schémas manquants':'À traiter',Aide:'Messages',Invitations:'Messages'};
   const nav=page.locator('#reception-nav'),tab=label=>({async click(){await nav.getByRole('button',{name:theme[label]||'Contenu',exact:true}).click();await nav.locator('.rang:not([hidden])').getByRole('button',{name:label,exact:true}).click();},getAttribute:a=>nav.getByRole('button',{name:label,exact:true}).getAttribute(a)});
   await tab('Mascottes').click();await page.locator('#m-quoi').waitFor();await page.locator('#m-quoi').selectOption('college');assert.match(await page.locator('#m-prompt').inputValue(),/Collège/);
   await tab('Récompenses').click();await page.locator('#historique textarea').first().waitFor();
@@ -74,10 +74,18 @@ try{
   }
   assert.equal(await page.locator('a[href*="essai.soccaquiz.pages.dev"],a[href*="soccaquiz-recette-151.pages.dev"]').count(),0);
   await page.getByText('Pour les essais de l’application, utilisez la recette isolée.',{exact:false}).waitFor();
+  const architectureRequetes=[];const ecouterArchitecture=r=>architectureRequetes.push(r.url());page.on('request',ecouterArchitecture);
+  await tab('Architecture').click();await page.getByRole('heading',{name:'Architecture de SoccaQuiz'}).waitFor();
+  assert.equal(await page.locator('.architecture-flux').count(),5);
+  await page.getByRole('heading',{name:'Comptes et responsabilités'}).waitFor();
+  assert.equal(await page.getByRole('link',{name:'Application de recette',exact:true}).getAttribute('href'),'https://soccaquiz-recette.pages.dev/');
+  assert.doesNotMatch(await page.locator('#reception').innerText(),/@|apps\.googleusercontent\.com/);
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),viewport.width);
+  assert.deepEqual(architectureRequetes,[]);page.off('request',ecouterArchitecture);
   await tab('Réglages').click();await page.getByText('Aperçu seulement',{exact:true}).waitFor();
   assert.equal(diagnosticsGmail,0);await page.getByRole('button',{name:'Tester l’autorisation Gmail (sans envoi)'}).click();await page.getByText('Autorisation de renouvellement refusée (invalid_grant). HTTP 400.',{exact:true}).waitFor();assert.equal(diagnosticsGmail,1);
   assert.deepEqual(erreurs,[]);await page.close();
  }
- assert.equal(postes,2);console.log('2 formats : 8 onglets contrôlés par format, saison locale sans écriture distante.');
+ assert.equal(postes,2);console.log('2 formats : 9 onglets contrôlés par format, saison locale sans écriture distante.');
 }finally{await browser.close();}
 

@@ -33,11 +33,11 @@
     type=t;panel.classList.toggle('quota-vue',t==='quotas');const legacy=['mascottes','saisons','recompenses'].includes(t);
     window.SQHistorique?.fermer();pilotage.hidden=!!t;panel.hidden=!t||legacy;historique.hidden=!legacy;
     if(legacy){window.SQHistorique?.ouvrir(t);return;}
-    if(t==='bibliotheque')bibliotheque(generation);else if(t==='invitations')invitations(generation);else if(t==='stat')statistiques(generation);else if(t==='quotas')quotas(generation);else if(t==='liens')liens();else if(t==='reglages')reglages(generation);else if(t)charger(t,null,generation);
+    if(t==='bibliotheque')bibliotheque(generation);else if(t==='invitations')invitations(generation);else if(t==='stat')statistiques(generation);else if(t==='quotas')quotas(generation);else if(t==='liens')liens();else if(t==='architecture')architecture();else if(t==='reglages')reglages(generation);else if(t)charger(t,null,generation);
   }
   // Deux niveaux : un thème, puis ses onglets. Un thème rouvre le dernier onglet consulté.
   const THEMES=[
-    ['Administration','settings',[['','chart','Pilotage'],['stat','chart','Statistiques'],['quotas','chart','Quotas'],['liens','link','Liens'],['reglages','settings','Réglages']]],
+    ['Administration','settings',[['','chart','Pilotage'],['stat','chart','Statistiques'],['quotas','chart','Quotas'],['liens','link','Liens'],['architecture','eye','Architecture'],['reglages','settings','Réglages']]],
     ['À traiter','inbox',[['proposition','inbox','Propositions'],['erreur','flag','Erreurs'],['illus','eye','Schémas manquants']]],
     ['Messages','mail',[['aide','aide','Aide'],['invitations','mail','Invitations']]],
     ['Contenu','book',[['bibliotheque','book','Bibliothèque'],['mascottes','star','Mascottes'],['saisons','star','Saisons'],['recompenses','gift','Récompenses']]]
@@ -58,6 +58,28 @@
   marquer('');
   function lien(parent,label,url){const a=el('a',label,parent);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;}
   function tableau(parent,titres,lignes){const t=el('table',null,parent);t.className='stats';const head=el('tr',null,t);for(const h of titres)el('th',h,head);for(const l of lignes){const r=el('tr',null,t);for(const v of l)el('td',String(v??''),r);}return t;}
+  function architecture(){
+    panel.replaceChildren();
+    const vue=bloc('section','architecture-vue',panel);
+    el('h2','Architecture de SoccaQuiz',vue);
+    el('p','État au '+ARCHITECTURE.date+' · référence GitHub '+ARCHITECTURE.reference+' — photographie, non surveillance en direct.',vue);
+    for(const section of ARCHITECTURE.sections){
+      const carte=bloc('section','box architecture-section '+section.type,vue);
+      el('h3',section.titre,carte);
+      const flux=bloc('ol','architecture-flux',carte);
+      for(const [titre,detail] of section.noeuds){
+        const noeud=bloc('li','architecture-noeud',flux);
+        el('strong',titre,noeud);el('p',detail,noeud);
+      }
+      el('p',section.note,carte);
+      if(section.liens.length){const liens=bloc('ul','architecture-liens',carte);for(const [label,url] of section.liens)lien(el('li',null,liens),label,url);}
+    }
+    const comptes=bloc('section','box',vue);el('h3','Comptes et responsabilités',comptes);
+    const liste=bloc('dl','architecture-comptes',comptes);
+    for(const [service,role] of ARCHITECTURE.comptes){const item=el('div',null,liste);el('dt',service,item);el('dd',role,item);}
+    el('p',ARCHITECTURE.note,comptes);
+    lien(vue,'Source de la carte (GitHub)','https://github.com/leian/UNIVERSALQUIZ/blob/main/console/cloudflare/architecture.json');
+  }
   function liens(){
     panel.replaceChildren();el('h2','Liens utiles',panel);
     for(const [g,items] of Object.entries({
