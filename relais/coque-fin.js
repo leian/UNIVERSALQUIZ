@@ -6,7 +6,7 @@
      POST /f/<famille>                → doPost de Code.gs (enregistrer, signaler, appairer, parent…)
      GET  /sante                     → « ok »
      GET  /bilan                     → totaux pour la console de l'éditeur (en-tête Authorization: Bearer <JETON_CONSOLE>)
-   Secrets (Cloudflare) : GOOGLE_CLIENT_SECRET, CLE_CHIFFREMENT (32 octets en base64), JETON_CONSOLE (facultatif, posé à la main).
+   Secrets (Cloudflare) : GOOGLE_CLIENT_SECRET_SECURISE (prioritaire si configuré), GOOGLE_CLIENT_SECRET (transition), CLE_CHIFFREMENT (32 octets en base64), JETON_CONSOLE (facultatif, posé à la main).
    Variable : GOOGLE_CLIENT_ID.
    Base D1 (liaison DB) : une ligne par famille ; les réglages de Code.gs (propriétés du script) y sont chiffrés.
    Données de la famille : dans SON Drive, dossier « SoccaQuiz » (autorisation drive.file seule) :
@@ -167,10 +167,31 @@ async function jsonOk_(r, etape) {
   return t ? JSON.parse(t) : {};
 }
 async function jetonGoogle_(env, corps, etape) {
-  return jsonOk_(await fetch('https://oauth2.googleapis.com/token', {
+  // Transition contrôlée : un nouveau binding Secret peut être préparé sans supprimer l'ancien.
+  // Une fois configuré, le nouveau binding est seul utilisé ; aucun repli sur échec OAuth.
+  const secret = env.GOOGLE_CLIENT_SECRET_SECURISE === undefined
+    ? env.GOOGLE_CLIENT_SECRET : env.GOOGLE_CLIENT_SECRET_SECURISE;
+  const indisponible = () => {
+    const e = new Error('Connexion Google temporairement indisponible.');
+    e.statut = 503;
+    return e;
+  };
+  if (typeof env.GOOGLE_CLIENT_ID !== 'string' || !env.GOOGLE_CLIENT_ID.trim()
+      || typeof secret !== 'string' || !secret.trim()) throw indisponible();
+  const r = await fetch('https://oauth2.googleapis.com/token', {
     method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-    body: new URLSearchParams(Object.assign({ client_id: env.GOOGLE_CLIENT_ID, client_secret: env.GOOGLE_CLIENT_SECRET }, corps))
-  }), etape);
+    body: new URLSearchParams(Object.assign({}, corps, { client_id: env.GOOGLE_CLIENT_ID, client_secret: secret }))
+  });
+  if (!r.ok) {
+    // Ne jamais propager le corps de la réponse OAuth (ni des identifiants) dans les erreurs.
+    let code;
+    try { code = (await r.json()).error; } catch (_) {}
+    if (code === 'invalid_client' || code === 'unauthorized_client') throw indisponible();
+    const e = new Error(etape + ' : échec Google (' + r.status + ').');
+    e.google = r.status;
+    throw e;
+  }
+  return jsonOk_(r, etape);
 }
 async function acces_(env, fam) {
   const mem = lireMemoire_(fam.id);
