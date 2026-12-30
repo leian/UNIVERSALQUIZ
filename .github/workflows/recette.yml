@@ -6,6 +6,7 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+  workflow_call:
 
 permissions:
   contents: read
@@ -54,6 +55,10 @@ jobs:
           node console/cloudflare/listes.browser.test.mjs
       - name: Recette générale
         run: node tests/test.mjs
+      - name: Vérifier l’isolation de l’application de recette (sans secret)
+        run: |
+          node recette/verifier.mjs
+          node --test recette/publier-relais.test.mjs recette/ressources.test.mjs recette/workflows.test.mjs
 
   navigateur:
     name: Playwright ordinateur et mobile

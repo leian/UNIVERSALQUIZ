@@ -2,7 +2,7 @@
 # Déclenché par un push sur main qui touche le relais, Code.gs, le moteur ou le site,
 # ou à la main (Actions → Run workflow).
 #  1. tests du relais (faux Google, fausse D1) puis tests complets ;
-#  2. base D1 « soccaquiz-relais » créée si besoin, Worker publié, présence du secret CLE_CHIFFREMENT vérifiée (jamais créé ici ; ne JAMAIS le supprimer : les données des familles deviendraient illisibles) ;
+#  2. base D1 « soccaquiz-relais » existante obligatoire, clé CLE_CHIFFREMENT vérifiée avant et après publication du Worker (jamais créé ici ; ne JAMAIS le supprimer : les données des familles deviendraient illisibles) ;
 #  3. appli (app.soccaquiz.fr) republiée : page /connexion/ et coquilles qui savent parler au relais.
 # Jeton Cloudflare (secret CLOUDFLARE_API_TOKEN) : Pages Edit + Workers Scripts Edit + D1 Edit.
 # Secret à poser à la main dans Cloudflare (Worker soccaquiz-relais → Settings → Variables and Secrets) : GOOGLE_CLIENT_SECRET.
@@ -23,6 +23,7 @@ concurrency:
 
 jobs:
   publier:
+    if: github.repository == 'leian/UNIVERSALQUIZ' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5   # v4.3.1
@@ -43,19 +44,26 @@ jobs:
           npm install --no-save --ignore-scripts playwright@1.63.0
           npx --no-install playwright install --with-deps chromium
           node tests/test.mjs
+      - name: Installer Wrangler (version exacte, sans secret)
+        run: |
+          npm install --prefix "$RUNNER_TEMP/sq-wrangler" --no-audit --no-fund --save-exact wrangler@4.176.0
+          echo "$RUNNER_TEMP/sq-wrangler/node_modules/.bin" >> "$GITHUB_PATH"
       - name: Base D1, Worker et secret de chiffrement
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: 'false'
         run: |
+          set -euo pipefail
           if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then echo "::error::Secrets Cloudflare absents."; exit 1; fi
-          W="npx --yes wrangler@4"
-          ID=$($W d1 list --json | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const l=JSON.parse(s);const b=l.find(x=>x.name==='soccaquiz-relais');process.stdout.write(b?b.uuid:'')})")
-          if [ -z "$ID" ]; then
-            $W d1 create soccaquiz-relais >/dev/null
-            ID=$($W d1 list --json | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const l=JSON.parse(s);const b=l.find(x=>x.name==='soccaquiz-relais');process.stdout.write(b?b.uuid:'')})")
-          fi
-          if [ -z "$ID" ]; then echo "::error::Base D1 introuvable (le jeton a-t-il l'autorisation D1 Edit ?)"; exit 1; fi
+          ID=$(wrangler d1 list --json | node -e 'let s="";process.stdin.on("data",d=>s+=d);process.stdin.on("end",()=>{const l=JSON.parse(s);const b=l.filter(x=>x.name==="soccaquiz-relais");if(b.length!==1||!/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(b[0].uuid))process.exit(1);process.stdout.write(b[0].uuid)})')
+          test -n "$ID"
+          # L'identité de la base doit correspondre au binding déjà actif ; pas de création automatique.
+          export ID
+          verifier_bindings() {
+            node -e 'void(async()=>{try{const r=await fetch("https://api.cloudflare.com/client/v4/accounts/"+process.env.CLOUDFLARE_ACCOUNT_ID+"/workers/scripts/soccaquiz-relais/settings",{headers:{Authorization:"Bearer "+process.env.CLOUDFLARE_API_TOKEN},redirect:"error"});const j=await r.json();if(!r.ok||!j.success||!Array.isArray(j.result?.bindings))throw Error();const l=j.result.bindings;if(!l.some(b=>b.name==="DB"&&b.type==="d1"&&b.id===process.env.ID)||!l.some(b=>b.name==="CLE_CHIFFREMENT"&&b.type==="secret_text")||!l.some(b=>b.name==="GOOGLE_CLIENT_SECRET"&&["plain_text","secret_text"].includes(b.type))||l.some(b=>b.name==="GOOGLE_CLIENT_SECRET_SECURISE"&&b.type!=="secret_text"))throw Error();process.stdout.write(JSON.stringify(l.map(b=>[b.name,b.type]).sort()))}catch{process.exitCode=1}})()'
+          }
+          BINDINGS_AVANT=$(verifier_bindings)
           cat > relais/dist/wrangler.toml <<TOML
           name = "soccaquiz-relais"
           main = "worker.js"
@@ -73,21 +81,31 @@ jobs:
           database_name = "soccaquiz-relais"
           database_id = "$ID"
 
+          # Minimisation des données : pas de journaux détaillés sur le relais des familles.
           [observability]
-          enabled = true
+          enabled = false
+          redact_query_string = true
+          [observability.logs]
+          enabled = false
+          invocation_logs = false
+          [observability.traces]
+          enabled = false
           TOML
           sed -i 's/^          //' relais/dist/wrangler.toml
           cd relais/dist
-          $W deploy
-          # La clé de chiffrement des familles n'est jamais créée ni remplacée ici : un échec de lecture
-          # ou une clé absente arrête la publication (une clé neuve rendrait les données illisibles).
-          SECRETS=$($W secret list --name soccaquiz-relais) || { echo "::error::Liste des secrets illisible : arrêt."; exit 1; }
-          if ! printf '%s' "$SECRETS" | grep -q '"CLE_CHIFFREMENT"'; then
-            echo "::error::CLE_CHIFFREMENT absente du Worker : intervention manuelle, aucune clé générée."
-            exit 1
-          fi
+          verifier_secrets() {
+            wrangler secret list --name soccaquiz-relais --format json | node -e 'let s="";process.stdin.on("data",d=>s+=d);process.stdin.on("end",()=>{const l=JSON.parse(s);if(!Array.isArray(l)||!l.some(x=>x.name==="CLE_CHIFFREMENT"&&x.type==="secret_text"))process.exit(1);process.stdout.write(JSON.stringify(l.map(x=>[x.name,x.type]).sort()))})'
+          }
+          AVANT=$(verifier_secrets)
+          wrangler deploy
+          APRES=$(verifier_secrets)
+          test "$AVANT" = "$APRES"
+          BINDINGS_APRES=$(verifier_bindings)
+          test "$BINDINGS_AVANT" = "$BINDINGS_APRES"
+          curl --fail --silent --show-error https://soccaquiz-relais.soccaquiz.workers.dev/sante | node -e 'let s="";process.stdin.on("data",d=>s+=d);process.stdin.on("end",()=>{const o=JSON.parse(s);if(!o.ok||o.recette)process.exit(1)})'
       - name: Publier l'appli (app.soccaquiz.fr)
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: npx --yes wrangler@4 pages deploy build-site --project-name=soccaquiz --branch=main --commit-dirty=true
+          WRANGLER_SEND_METRICS: 'false'
+        run: wrangler pages deploy build-site --project-name=soccaquiz --branch=main --commit-dirty=true
