@@ -49,6 +49,8 @@ if (spawnSync(process.execPath, ['--test', join(ICI, 'filtre-parental.test.mjs')
 
 // T07b : sécurité et limites des imports.
 if (spawnSync(process.execPath, ['--test', join(ICI, 'importation-securisee.test.mjs')], {stdio:'inherit'}).status !== 0) process.exit(1);
+// Étude locale de rotation de clé : données fictives, aucun code embarqué dans le relais.
+if (spawnSync(process.execPath, ['--test', join(ICI, 'securite', 'rotation-prototype.test.mjs')], {stdio:'inherit'}).status !== 0) process.exit(1);
 
 // T07c : transformations explicites.
 if (spawnSync(process.execPath, ['--test', join(ICI, 'transformations-explicites.test.mjs')], {stdio:'inherit'}).status !== 0) process.exit(1);
