@@ -84,8 +84,11 @@ Page manuscrite réelle, un seul onglet, trois lectures :
 |---|---|---|---|---|---|
 | Première page essayée | 70 | 1,9 s | 1,6 s | 15,6 s | **20,1 s** |
 | Seconde page | 22 | 1,9 s | 1,6 s | 12,0 s | **16,5 s** |
+| Seconde page, relue | 22 | 2,3 s | 1,7 s | 12,4 s | **17,4 s** |
 
-Aucun blocage visible sur ces deux captures. La cible de 10 s n'est **pas atteinte** pour la page entièrement vérifiée. Le prototype affiche désormais le texte avant la vérification : sur ordinateur, 3,4 s au lieu de 7,1 s (même page manuscrite, 4 cœurs). Durée du premier affichage sur téléphone : à mesurer. iPhone non mesuré, le pic mémoire y reste un risque.
+**Fidélité sur le téléphone**, seconde page (cahier de français, écriture très lisible) : 13,6 % de caractères faux et **57 % de mots faux**, apostrophes et ponctuation comprises. Même ordre de grandeur que sur ordinateur (16,3 %). Dans une leçon de conjugaison, « mogeais » pour « nageais » rend le texte inutilisable sans tout relire.
+
+Aucun blocage visible sur ces captures. La cible de 10 s n'est **pas atteinte** pour la page entièrement vérifiée. Le prototype affiche désormais le texte avant la vérification : sur ordinateur, 3,4 s au lieu de 7,1 s (même page manuscrite, 4 cœurs). Durée du premier affichage sur téléphone : à mesurer. iPhone non mesuré, le pic mémoire y reste un risque.
 
 ## 5. Objectifs
 | Critère | Cible | Résultat | Verdict |
