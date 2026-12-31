@@ -1,5 +1,5 @@
 # mesure sur les mains françaises mises de côté (jamais vues) : CER simple
-import sys,re,zlib,pickle; from mesure import *
+import sys,re,zlib,pickle; JEU=('gnhk',) if sys.argv[1]=='photos' else ('Copiste-d-un-jour','cremma-wikipedia'); sys.argv[1:]=[a for a in sys.argv[1:] if a!='photos']; from mesure import *
 def dist(a,b):
     p=list(range(len(b)+1))
     for i,x in enumerate(a,1):
@@ -9,11 +9,11 @@ def dist(a,b):
     return p[-1]
 Z=[]
 for s,m,c,t in pickle.load(open(TR+'corpus.pkl','rb')):
-    num=re.findall(r'\d+',m); cle='-'.join(num[:2]) if s.startswith('cremma') else num[0]
-    if s in('Copiste-d-un-jour','cremma-wikipedia') and zlib.crc32((s+cle).encode())%10==0: Z.append((s+cle,c,t))
-Z=Z[::2]; N=lambda t:unicodedata.normalize('NFC',t).replace('’',"'")
+    num=re.findall(r'\d+',m) or ['0']; cle='-'.join(num[:2]) if s.startswith('cremma') else num[0]
+    if s in JEU and zlib.crc32((s+cle).encode())%10==0: Z.append((s+cle,c,t))
+Z=Z[::2] if JEU[0]!='gnhk' else Z[::3]; N=lambda t:unicodedata.normalize('NFC',t).replace('’',"'")
 for nom in sys.argv[1:]:
-    n=modele(); nom!='-' and n.load_state_dict(torch.load(nom)); n.eval(); H=96 if nom=='-' else 80; e=k=0; M={}
+    n=modele(); nom!='-' and n.load_state_dict({k:sum(torch.load(a)[k] for a in nom.split('+'))/len(nom.split('+')) if v.is_floating_point() else v for k,v in torch.load(nom.split('+')[0]).items()}); n.eval(); H=96 if nom=='-' else 80; e=k=0; M={}
     with torch.no_grad():
         for s,c,t in Z:
             x=np.pad(inv(c,H),((0,0),(16,16))); r=decode(n.forward_train(torch.from_numpy(x)[None,None].float().expand(1,3,-1,-1))[0][0,:,0].T.numpy()); d=dist(N(r),N(t)); e+=d; k+=len(t); a=M.setdefault(s,[0,0]); a[0]+=d; a[1]+=len(t)

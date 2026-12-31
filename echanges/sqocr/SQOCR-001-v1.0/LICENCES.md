@@ -12,7 +12,7 @@
 | Polices @fontsource du corpus | génération | libres (OFL ou Apache), non déposées ici | sans objet |
 
 ## Modifications à déclarer
-Alphabets réduits au français (257 et 173 classes) et poids stockés sur 16 bits. Le modèle d'essai `htr-adapte` a été réentraîné par SoccaQuiz sur des lignes synthétiques et réelles : polices `@fontsource` sous OFL 1.1 ou Apache-2.0, liste de mots `an-array-of-french-words` sous MIT, textes du dépôt. Il a aussi appris sur Copiste d'un jour (BAnQ), CREMMA Wikipedia, Moonshines, BRESSAY et ScaDS.AI (CC BY 4.0, attribution obligatoire) et School Notebooks EN (MIT). Liens et détails : `ADAPTATION.md`. Aucun fichier de modèle n'est déposé dans ce dépôt.
+Alphabets réduits au français (257 et 173 classes) et poids stockés sur 16 bits. Le modèle d'essai `htr-adapte` a été réentraîné par SoccaQuiz sur des lignes synthétiques et réelles : polices `@fontsource` sous OFL 1.1 ou Apache-2.0, liste de mots `an-array-of-french-words` sous MIT, textes du dépôt. Il a aussi appris sur Copiste d'un jour (BAnQ), CREMMA Wikipedia, Moonshines, BRESSAY, ScaDS.AI, GNHK, Testaments de Poilus, Péraire, CREMMA Manuscrits du 20e et Doniau-Danest (CC BY 4.0, attribution obligatoire) et School Notebooks EN (MIT). Liens et détails : `ADAPTATION.md`. Aucun fichier de modèle n'est déposé dans ce dépôt.
 
 ## Points d'attention
 - **RIMES** ([Zenodo](https://zenodo.org/records/10812725)) : CC BY-NC 4.0. Entraîner un modèle dessus limiterait un usage commercial futur de SoccaQuiz. À éviter pour SQOCR-002, sauf décision contraire de Yannick.

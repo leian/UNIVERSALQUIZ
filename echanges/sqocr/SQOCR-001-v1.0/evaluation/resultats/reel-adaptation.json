@@ -127,5 +127,35 @@
  "mains_inconnues_autres": {
   "avant_adaptation": 0.1206,
   "A": 0.1762
+ },
+ "E": {
+  "entrainement": "C prolongé avec photos et carnets, moyenne des poids, élève jamais vue",
+  "navigateur_cer_lignes": {
+   "manuscrit": 0.0675,
+   "imprime": 0.0901,
+   "mixte": 0.0301
+  },
+  "manuscrit_wer_lignes": 0.2927,
+  "manuscrit_erreurs_signalees": 0.9008,
+  "lecteur_seul": {
+   "eleve": 0.0625,
+   "mains_inconnues": {
+    "lignes": 283,
+    "mains": 46,
+    "cer": 0.0799,
+    "mediane_par_main": 0.071,
+    "pire_decile": 0.129
+   },
+   "photos_gnhk": {
+    "lignes": 318,
+    "feuillets": 35,
+    "cer": 0.1277
+   }
+  }
+ },
+ "photos_gnhk_autres": {
+  "avant_adaptation": 0.2111,
+  "C": 0.1478,
+  "prolongation_seule": 0.1249
  }
 }
