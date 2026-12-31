@@ -28,6 +28,8 @@ Tests du 31 décembre 2026 : 28 sur 28 réussis (`node --test tests/*.test.mjs`)
 - Colonnes mêlées : ordre de lecture réécrit.
 - Le second lecteur recevait des images trop peu contrastées : contraste étiré, erreurs de 28,7 à 22,1 % sur le manuscrit.
 
+- L'ancienne page restait affichée après une mise à jour en ligne : le réseau passe désormais avant la copie locale pour la page et le code.
+
 ## Blocages
 - iPhone : inaccessible. Android : premier essai fait par Yannick, voir `BENCHMARK.md`.
 - IA généraliste : envoi de cahiers d'élève non autorisé.

@@ -20,6 +20,7 @@ Un moteur de lecture local, gratuit et sans compte **fonctionne** dans le naviga
 
 ## Ce qui ne l'est pas
 - **Durée sur téléphone** : 16,5 et 20,1 s par page sur l'Android de Yannick, pour une cible de 10 s. Le texte s'affiche maintenant avant la vérification ; gain à mesurer sur téléphone. iPhone non essayé (pic mémoire d'environ 800 Mo sur ordinateur).
+- **Cahier manuscrit** : l'essai de Yannick sur téléphone confirme 57 % de mots faux sur une page pourtant très lisible. Inutilisable en l'état.
 - Une seule écriture d'élève, 10 pages réelles, transcriptions à faire vérifier.
 - Des erreurs restent muettes : 4 mots à chiffres ou symboles sur les pages réelles.
 - Fractions empilées, flèches manuscrites et légendes de schéma sont mal lues.
