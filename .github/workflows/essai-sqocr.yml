@@ -1,0 +1,51 @@
+# Publie le prototype SQOCR à une adresse d'essai séparée (projet Pages « soccaquiz-essai-ocr »), depuis sa branche seulement.
+# Accepté par Yan le 31 déc. 2026 ; projet à supprimer après l'essai. Ne touche ni à l'application, ni au relais.
+name: Publier l'essai SQOCR (Cloudflare)
+
+on:
+  push:
+    branches: ['essai/sqocr-prototype']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: essai-sqocr
+  cancel-in-progress: false
+
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LOT: echanges/sqocr/SQOCR-001-v1.0
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5   # v4.3.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020   # v4.4.0
+        with:
+          node-version: 22
+      - name: Installer les composants (empreintes vérifiées) et tester
+        run: |
+          python3 -m venv "$RUNNER_TEMP/v" && "$RUNNER_TEMP/v/bin/pip" install -q numpy onnx
+          npm install --prefix "$RUNNER_TEMP/pw" --ignore-scripts --no-audit --no-fund playwright-core@1.63.0
+          cd "$LOT" && node outils/installer.mjs "$RUNNER_TEMP/v/bin/python"
+          PLAYWRIGHT="$RUNNER_TEMP/pw/node_modules/playwright-core" node --test tests/*.test.mjs
+      - name: Préparer les seuls fichiers utiles
+        run: |
+          cp -r "$LOT/prototype" "$RUNNER_TEMP/site" && cp essai-sqocr/_headers essai-sqocr/LICENCES.txt "$RUNNER_TEMP/site/"
+          cd "$RUNNER_TEMP/site" && rm -f banc.html composants/{det-v6,rec-v6,rec-fr32,htr32,htr-complet}.onnx composants/codec-htr.json
+          test -z "$(find . -size +25M)" && du -sh .
+      - name: Publier
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then echo "::error::Secrets Cloudflare absents."; exit 1; fi
+          npx --yes wrangler@4 pages project create soccaquiz-essai-ocr --production-branch=main 2>&1 | tail -3 || true
+          npx --yes wrangler@4 pages deploy "$RUNNER_TEMP/site" --project-name=soccaquiz-essai-ocr --branch=main --commit-dirty=true | tee "$RUNNER_TEMP/deploy.txt"
+      - name: Contrôler l'adresse publiée dans Chrome
+        run: |
+          sleep 20
+          PLAYWRIGHT="$RUNNER_TEMP/pw/node_modules/playwright-core" node essai-sqocr/controle.mjs "$(grep -oE 'https://[a-z0-9-]+\.soccaquiz-essai-ocr[a-z0-9-]*\.pages\.dev' "$RUNNER_TEMP/deploy.txt" | tail -1 | sed -E 's#https://[a-z0-9]+\.#https://#')/"
