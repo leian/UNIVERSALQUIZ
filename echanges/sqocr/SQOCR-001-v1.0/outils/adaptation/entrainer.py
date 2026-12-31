@@ -1,6 +1,6 @@
 import os,re,zlib,sys,time,random,pickle,json,numpy as np,cv2,torch
 from reseau import *; from mesure import *
-# CORPUS_LIGNES : lignes des corpus libres (corpus.py, ecole.py, photos.py). GRAINE : tirage.
+# CORPUS_LIGNES : corpus.pkl (corpus.py, ecole.py, photos.py). ENFANTS : cz.pkl (enfants.py). GRAINE : tirage.
 # usage : entrainer.py nom depart|- lots taille lr [pages de test,…|-] [part réelle]
 FR=('Copiste-d-un-jour','cremma-wikipedia','moonshines','CREMMA-AN-TestamentDePoilus','peraire-ground-truth','CREMMA-MSS-20','dataset-celestine-doniau-danest')
 COTE=('Copiste-d-un-jour','cremma-wikipedia','gnhk'); PHOTO=('ecole','gnhk')
@@ -46,6 +46,14 @@ if HC:
         if s_ in COTE and zlib.crc32((s_+cle).encode())%10==0: continue # mains françaises mises de côté
         if c_.shape[1]<=1500: CO.append((s_,(c_,cod(t_))))
     CF=[y for s_,y in CO if s_ in FR]; CE=[y for s_,y in CO if s_ not in FR and s_ not in PHOTO]; CP=[y for s_,y in CO if s_ in PHOTO]; print('corpus français',len(CF),'étrangers',len(CE),'photos',len(CP),flush=True)
+EN=[]
+if os.environ.get('ENFANTS'):
+    for part_ in pickle.load(open(os.environ['ENFANTS'],'rb')):
+        for e_,g_,t_,_ in part_:
+            if zlib.crc32(e_.encode())%10==0: continue # enfants mis de côté
+            k=80/g_.shape[0]; g_=cv2.resize(g_,(int(g_.shape[1]*k),80),interpolation=cv2.INTER_AREA)
+            if 60<g_.shape[1]<=1500: EN.append((g_,cod(t_)))
+    print('lignes enfants',len(EN),flush=True)
 def pioche(L,m,w): return [(x[0],x[1]) for x in sorted(rg.sample(L,min(len(L),m*6)),key=lambda x:abs(x[0].shape[1]-w))[:m]]
 if part:
     for l in D:
@@ -67,9 +75,9 @@ def lots():
         if RL:
             m=round(B*part); w=np.mean([x[0][0].shape[1] for x in b[m:]]) if m<B else 700; c=sorted(rg.sample(RL,min(len(RL),m*4)),key=lambda x:abs(x[0].shape[1]-w))[:m]; b=b[m:]+[(x,1) for x in c]
         if HC:
-            w=b[-1][0][0].shape[1] if rg.random()<.4 else rg.uniform(500,1400); f=round(B*.42); e=round(B*.12); ph=round(B*.21)
-            b=[(x,0) for x in pioche(CF,f,w)+pioche(CE,e,w)+pioche(CP,ph,w)+pioche(rg.sample(S,400),B-f-e-ph,w)]
-            b=[((reglure(g),y),z) if i<f+e and rg.random()<.6 else ((g,y),z) for i,((g,y),z) in enumerate(b)]
+            w=b[-1][0][0].shape[1] if rg.random()<.4 else rg.uniform(500,1400); f=round(B*(.33 if EN else .42)); e=round(B*(.08 if EN else .12)); ph=round(B*(.17 if EN else .21)); en=round(B*.25) if EN else 0
+            b=[(x,0) for x in pioche(CF,f,w)+pioche(CE,e,w)+pioche(EN,en,w)+pioche(CP,ph,w)+pioche(rg.sample(S,400),B-f-e-ph-en,w)]
+            b=[((reglure(g),y),z) if i<f+e+en and rg.random()<.6 else ((g,y),z) for i,((g,y),z) in enumerate(b)]
         yield b
 t0=time.time(); pe=0; L=lots()
 for it in range(N):
@@ -81,5 +89,5 @@ for it in range(N):
     loss=torch.nn.functional.ctc_loss(P,torch.tensor([k for _,y in b for k in y]),l,torch.tensor([len(y) for _,y in b]),zero_infinity=True)
     opt.zero_grad(); loss.backward(); torch.nn.utils.clip_grad_norm_(n.parameters(),2.); opt.step(); sch.step(); pe=loss.item() if not it else .97*pe+.03*loss.item()
     if it%25==0: print(it,round(pe,3),round(time.time()-t0),'s',flush=True)
-    if (it+1)%300==0 or it==N-1:
-        torch.save(n.state_dict(),TR+nom+'.pt'); T=[l for l in D if l['type']=='manuscrit' and (not tests or l['page'] in tests)]; print('MESURE',it+1,cer(lire(n,T,80),nom),flush=True)
+    if (it+1)%200==0 or it==N-1:
+        torch.save(n.state_dict(),TR+f'{nom}.pt'); T=[l for l in D if l['type']=='manuscrit' and (not tests or l['page'] in tests)]; print('MESURE',it+1,cer(lire(n,T,80),nom),flush=True)
