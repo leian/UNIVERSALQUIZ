@@ -94,7 +94,7 @@ Aucun blocage visible sur ces captures. La cible de 10 s n'est **pas atteinte** 
 | Critère | Cible | Résultat | Verdict |
 |---|---|---|---|
 | CER imprimé | ≤ 2 % | 0,8 % synthétique ; 1,1 % et 14,3 % sur deux pages réelles | **non vérifiable** (2 pages) ; non atteint sur photo floue |
-| CER manuscrit scolaire | ≤ 8 % | 17,7 % ; après adaptation 7,5 % sans avoir vu l'élève, voir ADAPTATION.md | atteint pour une élève, **non démontré** au-delà |
+| CER manuscrit scolaire | ≤ 8 % | 17,7 % ; après adaptation 6,8 % sans avoir vu l'élève, voir ADAPTATION.md | atteint pour une élève, **non démontré** au-delà |
 | Durée sur smartphone | < 10 s | 16,5 et 20,1 s, page vérifiée, un Android | **non atteint** ; premier affichage à mesurer |
 | Coût serveur | 0 €/page | 0 € | atteint |
 | Compte externe | aucun | aucun | atteint |

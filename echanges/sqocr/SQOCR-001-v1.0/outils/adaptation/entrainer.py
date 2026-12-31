@@ -1,8 +1,9 @@
 import os,re,zlib,sys,time,random,pickle,json,numpy as np,cv2,torch
 from reseau import *; from mesure import *
-# CORPUS_LIGNES : lignes des corpus libres (corpus.py, ecole.py). GRAINE : tirage.
+# CORPUS_LIGNES : lignes des corpus libres (corpus.py, ecole.py, photos.py). GRAINE : tirage.
 # usage : entrainer.py nom depart|- lots taille lr [pages de test,…|-] [part réelle]
-FR=('Copiste-d-un-jour','cremma-wikipedia','moonshines')
+FR=('Copiste-d-un-jour','cremma-wikipedia','moonshines','CREMMA-AN-TestamentDePoilus','peraire-ground-truth','CREMMA-MSS-20','dataset-celestine-doniau-danest')
+COTE=('Copiste-d-un-jour','cremma-wikipedia','gnhk'); PHOTO=('ecole','gnhk')
 nom,dep,N,B,lr=sys.argv[1],sys.argv[2],int(sys.argv[3]),int(sys.argv[4]),float(sys.argv[5]); tests=sys.argv[6].split(',') if len(sys.argv)>6 else []; part=float(sys.argv[7]) if len(sys.argv)>7 else 0
 GR=int(os.environ.get('GRAINE','1')); rg=random.Random(GR); ng=np.random.default_rng(GR); torch.manual_seed(1)
 ix={c:i for i,c in enumerate(A)}
@@ -41,10 +42,10 @@ RL=[]
 CO=[]; HC=os.environ.get('CORPUS_LIGNES')
 if HC:
     for s_,m_,c_,t_ in pickle.load(open(HC,'rb')):
-        num=re.findall(r'\d+',m_); cle='-'.join(num[:2]) if s_.startswith('cremma') else num[0]
-        if s_ in FR and zlib.crc32((s_+cle).encode())%10==0: continue # mains françaises mises de côté
+        num=re.findall(r'\d+',m_) or ['0']; cle='-'.join(num[:2]) if s_.startswith('cremma') else num[0]
+        if s_ in COTE and zlib.crc32((s_+cle).encode())%10==0: continue # mains françaises mises de côté
         if c_.shape[1]<=1500: CO.append((s_,(c_,cod(t_))))
-    CF=[y for s_,y in CO if s_ in FR]; CE=[y for s_,y in CO if s_ not in FR]; print('corpus français',len(CF),'étrangers',len(CE),flush=True)
+    CF=[y for s_,y in CO if s_ in FR]; CE=[y for s_,y in CO if s_ not in FR and s_ not in PHOTO]; CP=[y for s_,y in CO if s_ in PHOTO]; print('corpus français',len(CF),'étrangers',len(CE),'photos',len(CP),flush=True)
 def pioche(L,m,w): return [(x[0],x[1]) for x in sorted(rg.sample(L,min(len(L),m*6)),key=lambda x:abs(x[0].shape[1]-w))[:m]]
 if part:
     for l in D:
@@ -66,8 +67,8 @@ def lots():
         if RL:
             m=round(B*part); w=np.mean([x[0][0].shape[1] for x in b[m:]]) if m<B else 700; c=sorted(rg.sample(RL,min(len(RL),m*4)),key=lambda x:abs(x[0].shape[1]-w))[:m]; b=b[m:]+[(x,1) for x in c]
         if HC:
-            w=b[-1][0][0].shape[1] if rg.random()<.4 else rg.uniform(500,1400); f=round(B*.42); e=round(B*.23)
-            b=[(x,0) for x in pioche(CF,f,w)+pioche(CE,e,w)+pioche(rg.sample(S,400),B-f-e,w)]
+            w=b[-1][0][0].shape[1] if rg.random()<.4 else rg.uniform(500,1400); f=round(B*.42); e=round(B*.12); ph=round(B*.21)
+            b=[(x,0) for x in pioche(CF,f,w)+pioche(CE,e,w)+pioche(CP,ph,w)+pioche(rg.sample(S,400),B-f-e-ph,w)]
             b=[((reglure(g),y),z) if i<f+e and rg.random()<.6 else ((g,y),z) for i,((g,y),z) in enumerate(b)]
         yield b
 t0=time.time(); pe=0; L=lots()
