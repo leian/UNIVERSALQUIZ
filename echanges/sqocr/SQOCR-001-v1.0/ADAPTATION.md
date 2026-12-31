@@ -32,10 +32,57 @@ Le modèle A de référence est celui prévu au départ (fin des 600 pas). Les m
 Une élève, 7 pages, transcriptions faites par Claude et non vérifiées. Le jeu est trop petit pour promettre un taux aux familles. Durée sur téléphone non remesurée avec ce modèle (même taille, lignes moins hautes).
 
 ## Confidentialité
-Le modèle A n'a vu aucune photo : il peut être essayé en ligne. Les modèles B ont vu le cahier d'une élève : ils restent **hors du dépôt et hors ligne**. Les photos n'ont servi que sur la machine de travail.
+Les modèles A et C n'ont vu aucune photo de l'élève : ils peuvent être essayés en ligne. Les modèles B ont vu le cahier d'une élève : ils restent **hors du dépôt et hors ligne**. Les photos n'ont servi que sur la machine de travail.
 
 ## Refaire l'essai
 Scripts dans `outils/adaptation/`, avec `TRAVAIL` (dossier de travail) et `CORPUS` (pages réelles privées) : `textes.py`, `generer-lignes.mjs`, `preparer.py`, `entrainer.py A - 600 16 4e-4`, `exporter.py`, puis `../compacter-poids.py` vers `prototype/composants/htr-adapte.onnx`. Prérequis : PyTorch, OpenCV, polices `@fontsource` et `an-array-of-french-words` (npm), code `kraken/lib/ppocr` (kraken 7.3) et poids `small.safetensors`. Le second lecteur s'active avec le modèle `sqocr+adapte`.
 
 ## Suite recommandée
 **10 autres élèves, 4 pages chacun**, sans nom, avec accord écrit des parents. Entraîner sur 7, mesurer sur 3 jamais vus. Continuer si l'on reste sous 8 % sur ces 3 élèves. Coût : 0 € si l'entraînement reste sur cette machine.
+
+---
+
+# Deuxième essai : corpus libres en ligne (31 décembre 2026)
+
+Demandé par Yannick en attendant d'autres copies. **Ce modèle C remplace le modèle A**, et aucune photo de l'élève n'a servi à l'entraîner.
+
+| Modèle (aucun n'a vu l'élève) | Élève, 7 pages | 46 mains françaises mises de côté |
+|---|---|---|
+| Avant adaptation, lecteur seul | 22,0 % | 12,1 % |
+| A, synthétique seul | 10,8 % | **17,6 %** : il reculait |
+| **C, corpus libres et synthétique** | **7,3 %** | **8,7 %** (1 main sur 10 au-delà de 13 %) |
+
+Moteur complet dans Chrome avec C : manuscrit **7,5 %** (31,6 % de mots faux), mixte 3,4 %, imprimé 9,0 %. Erreurs signalées sur le manuscrit : 91 %. La cible de 8 % est atteinte sur cette élève **sans avoir vu son écriture**.
+
+En ajoutant à C les autres pages de l'élève (même validation croisée, lecteur seul) : 6,0 % au lieu de 7,3 %. Connaître l'écriture n'apporte plus qu'un peu plus d'un point. Ces modèles restent privés.
+
+**Leçon** : la mesure sur une seule élève cachait le recul du modèle A sur d'autres écritures. Toute suite doit être jugée sur les deux colonnes.
+
+## Corpus utilisés
+| Corpus | Contenu | Lignes gardées | Licence |
+|---|---|---|---|
+| [Copiste d'un jour](https://github.com/banq-dcn/Copiste-d-un-jour), BAnQ | français, plus de 260 copistes volontaires | 4 403 | CC BY 4.0 |
+| [CREMMA Wikipedia](https://github.com/HTR-United/cremma-wikipedia) | français, 343 feuillets | 1 531 | CC BY 4.0 |
+| [Moonshines](https://github.com/alix-tz/moonshines) | français, une main | 905 | CC BY 4.0 |
+| [BRESSAY](https://zenodo.org/records/11637681) | dissertations en portugais du Brésil, 1 000 scripteurs | 4 797 | CC BY 4.0 |
+| [ScaDS.AI](https://zenodo.org/records/18301532) | allemand | 5 378 | CC BY 4.0 |
+| [School Notebooks EN](https://huggingface.co/datasets/ai-forever/school_notebooks_EN) | photos de pages scolaires réglées, en anglais | 2 153 | MIT |
+
+Lignes écartées : ratures, passages illisibles, caractères hors de notre alphabet. Une mise de côté de 10 % des mains françaises est décidée par empreinte du numéro de feuillet, avant l'entraînement.
+
+## Corpus écartés
+| Corpus | Motif |
+|---|---|
+| [E-CALM / Scoledit](https://huggingface.co/datasets/datasets-CNRS/e-calm) | vraies copies d'élèves français, du CP au lycée : le plus intéressant. Seules les transcriptions sont diffusées, sous CC BY-NC-ND 3.0. Il faut l'accord des auteurs pour les images et pour l'entraînement |
+| [RIMES 2011](https://zenodo.org/records/10805048) | 1 300 scripteurs français, CC BY-NC 4.0. La copie de Hugging Face marquée MIT ne change pas la licence d'origine. Possible seulement si SoccaQuiz reste non commercial : décision de Yannick |
+| IAM | anglais, réservé à la recherche non commerciale d'après ses auteurs ; à vérifier avant tout usage |
+| Belfort, POPP, Poilus, notaires | libres, mais écritures anciennes, éloignées des cahiers |
+
+## Méthode
+Départ : modèle HTR d'origine. 800 puis 900 pas de 12 lignes, environ 1 h 25 sur 4 cœurs, 0 €. Chaque lot : 42 % de lignes françaises, 23 % étrangères, 35 % de cursive synthétique. Des réglures de cahier sont ajoutées à 60 % des lignes réelles. Scripts : `corpus.py`, `ecole.py`, `entrainer.py` (avec `CORPUS_LIGNES`), `mains-inconnues.py`.
+
+## Limites
+- Les 46 mains sont surtout adultes et scannées proprement, sans réglure : ce n'est pas un cahier d'enfant photographié.
+- Le modèle d'origine de l'Inria a pu voir une partie de ces corpus libres. L'écart entre modèles reste comparable, le niveau absolu sur ces mains est peut-être flatté.
+- Près d'un mot sur trois contient encore une erreur : relecture nécessaire.
+- Le choix de prolonger a été fait en regardant les mesures ; de vraies copies d'autres élèves restent le juge.

@@ -103,5 +103,29 @@
     "dont_non_signales": 2
    }
   }
+ },
+ "C": {
+  "entrainement": "corpus libres et synthétique, élève jamais vue",
+  "navigateur_cer_lignes": {
+   "manuscrit": 0.0747,
+   "imprime": 0.0897,
+   "mixte": 0.0336
+  },
+  "manuscrit_wer_lignes": 0.3164,
+  "manuscrit_erreurs_signalees": 0.9097,
+  "lecteur_seul": {
+   "eleve": 0.0725,
+   "mains_inconnues": {
+    "lignes": 283,
+    "mains": 46,
+    "cer": 0.0866,
+    "mediane_par_main": 0.084,
+    "pire_decile": 0.133
+   }
+  }
+ },
+ "mains_inconnues_autres": {
+  "avant_adaptation": 0.1206,
+  "A": 0.1762
  }
 }
