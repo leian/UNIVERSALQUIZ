@@ -38,7 +38,7 @@ jobs:
           cd "$RUNNER_TEMP/site" && rm -f banc.html composants/{det-v6,rec-v6,rec-fr32,htr32,htr-complet}.onnx composants/codec-htr.json
           # Essai du second lecteur adapté (corpus libres et lignes synthétiques, aucune photo d'élève).
           cp "$GITHUB_WORKSPACE/essai-sqocr/htr-adapte.onnx" composants/ && rm composants/htr.onnx
-          sed -i 's/sqocr+htr/sqocr+adapte/g' app.mjs lecture.mjs ouvrier.mjs && sed -i 's#composants/htr.onnx#composants/htr-adapte.onnx#; s/sqocr-001-4/sqocr-001-4e/' sw.js
+          sed -i 's/sqocr+htr/sqocr+adapte/g' app.mjs lecture.mjs ouvrier.mjs && sed -i 's#composants/htr.onnx#composants/htr-adapte.onnx#; s/sqocr-001-4/sqocr-001-4f/' sw.js
           grep -q 'sqocr+adapte' ouvrier.mjs && grep -q 'htr-adapte.onnx' sw.js
           test -z "$(find . -size +25M)" && du -sh .
       - name: Publier
