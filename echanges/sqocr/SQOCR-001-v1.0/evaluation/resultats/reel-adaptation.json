@@ -1,0 +1,107 @@
+{
+ "date": "2026-12-31",
+ "A": "synthétique seul",
+ "B": "A + autres pages réelles, validation croisée par page",
+ "resultats": {
+  "A": {
+   "manuscrit": {
+    "pages": 7,
+    "cer_lignes": 0.1116,
+    "cer_page": 0.3145,
+    "wer_lignes": 0.4418,
+    "lignes_omises": 0,
+    "nombres_exacts": 0.8182,
+    "n_nombres": 11,
+    "symboles_exacts": 0.7143,
+    "n_symboles": 7,
+    "ordre": 0.8477,
+    "erreurs_signalees": 0.905,
+    "alertes_justes": 0.6051,
+    "mots_chiffres_faux": 16,
+    "dont_non_signales": 1
+   },
+   "imprime": {
+    "pages": 2,
+    "cer_lignes": 0.0998,
+    "cer_page": 0.6558,
+    "wer_lignes": 0.2281,
+    "lignes_omises": 0.0109,
+    "nombres_exacts": 0.3333,
+    "n_nombres": 6,
+    "symboles_exacts": null,
+    "n_symboles": 0,
+    "ordre": 0.8714,
+    "erreurs_signalees": 0.8416,
+    "alertes_justes": 0.5782,
+    "mots_chiffres_faux": 7,
+    "dont_non_signales": 2
+   },
+   "mixte": {
+    "pages": 1,
+    "cer_lignes": 0.0392,
+    "cer_page": 0.2077,
+    "wer_lignes": 0.1674,
+    "lignes_omises": 0,
+    "nombres_exacts": 0.9333,
+    "n_nombres": 15,
+    "symboles_exacts": 1,
+    "n_symboles": 1,
+    "ordre": 0.8611,
+    "erreurs_signalees": 0.7857,
+    "alertes_justes": 0.6567,
+    "mots_chiffres_faux": 2,
+    "dont_non_signales": 2
+   }
+  },
+  "B": {
+   "manuscrit": {
+    "pages": 7,
+    "cer_lignes": 0.0624,
+    "cer_page": 0.2705,
+    "wer_lignes": 0.2825,
+    "lignes_omises": 0,
+    "nombres_exacts": 0.8182,
+    "n_nombres": 11,
+    "symboles_exacts": 0.2857,
+    "n_symboles": 7,
+    "ordre": 0.8609,
+    "erreurs_signalees": 0.8943,
+    "alertes_justes": 0.3867,
+    "mots_chiffres_faux": 11,
+    "dont_non_signales": 1
+   },
+   "imprime": {
+    "pages": 2,
+    "cer_lignes": 0.1014,
+    "cer_page": 0.6577,
+    "wer_lignes": 0.235,
+    "lignes_omises": 0.0109,
+    "nombres_exacts": 0.3333,
+    "n_nombres": 6,
+    "symboles_exacts": null,
+    "n_symboles": 0,
+    "ordre": 0.8732,
+    "erreurs_signalees": 0.8696,
+    "alertes_justes": 0.6452,
+    "mots_chiffres_faux": 10,
+    "dont_non_signales": 2
+   },
+   "mixte": {
+    "pages": 1,
+    "cer_lignes": 0.0203,
+    "cer_page": 0.1895,
+    "wer_lignes": 0.0944,
+    "lignes_omises": 0,
+    "nombres_exacts": 0.9333,
+    "n_nombres": 15,
+    "symboles_exacts": 1,
+    "n_symboles": 1,
+    "ordre": 0.8611,
+    "erreurs_signalees": 0.7353,
+    "alertes_justes": 0.4464,
+    "mots_chiffres_faux": 2,
+    "dont_non_signales": 2
+   }
+  }
+ }
+}

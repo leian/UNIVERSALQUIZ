@@ -10,6 +10,7 @@ const MODELES = {
 // Second lecteur, entraîné sur du manuscrit : relit les lignes peu sûres. 'pylaia' n'est là que pour le banc.
 const SECONDS = {
   'htr': { nom: 'PP-OCRv6-small-HTR/fr173/f16', rec: 'htr.onnx', alphabet: 'alphabet-htr.json', format: 'kraken' },
+  'adapte': { nom: 'PP-OCRv6-small-HTR/cursive-fr/f16', rec: 'htr-adapte.onnx', alphabet: 'alphabet-htr.json', format: 'adapte' },
   'pylaia': { nom: 'PyLaia-RIMES', rec: 'pylaia.onnx', alphabet: 'alphabet-pylaia.json', format: 'pylaia' },
 };
 const prets = {};

@@ -9,6 +9,8 @@ export function tenseurLigne(im) {
 export const FORMATS = {
   // PP-OCRv6 HTR (kraken, Inria) : 3 couleurs, hauteur 96, marge blanche de 16 points ; sortie C×T.
   kraken: { hauteur: 96, canaux: 3, marge: 16, transposer: true },
+  // Le même, adapté à l'écriture cursive française avec des lignes de 80 points (voir outils/adaptation/).
+  adapte: { hauteur: 80, canaux: 3, marge: 16, transposer: true },
   // PyLaia RIMES (Teklia) : niveaux de gris, hauteur 128 ; sortie T×C.
   pylaia: { hauteur: 128, canaux: 1, marge: 0, transposer: false },
 };

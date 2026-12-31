@@ -33,4 +33,4 @@ Moteurs du banc : `sqocr`, `sqocr+htr` (défaut du prototype), `ppocrv5`, `tesse
 | `evaluation/` | mesures, bancs, résultats bruts (`resultats/`) |
 | `tests/` | tests automatisés |
 
-Documents : [étude comparative](ETUDE-COMPARATIVE.md), [architecture](ARCHITECTURE.md), [corpus](CORPUS.md), [mesures](BENCHMARK.md), [licences](LICENCES.md), [coûts](COUTS.md), [contrat](CONTRAT-SQOCR.md), [suivi](SUIVI.md), [cahier des charges](PROMPT-SQOCR-001.md).
+Documents : [étude comparative](ETUDE-COMPARATIVE.md), [architecture](ARCHITECTURE.md), [corpus](CORPUS.md), [mesures](BENCHMARK.md), [essai d'adaptation](ADAPTATION.md), [licences](LICENCES.md), [coûts](COUTS.md), [contrat](CONTRAT-SQOCR.md), [suivi](SUIVI.md), [cahier des charges](PROMPT-SQOCR-001.md).

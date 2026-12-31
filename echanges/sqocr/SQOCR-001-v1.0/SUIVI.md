@@ -10,7 +10,7 @@
 | 5. Interface | faite, vue en format téléphone et ordinateur dans Chrome |
 | 6. Fidélité | faite ; des erreurs muettes subsistent |
 | 7. Contrat | `sqocr/1.0` proposé ; interconnexions étudiées, aucun moteur modifié |
-| 8. Entraînement | étudié et chiffré, non lancé |
+| 8. Entraînement | essai court et gratuit fait, voir `ADAPTATION.md` ; SQOCR-002 non lancé |
 | 9. 50 000 utilisateurs | étudié |
 
 Tests du 31 décembre 2026 : 28 sur 28 réussis (`node --test tests/*.test.mjs`).
