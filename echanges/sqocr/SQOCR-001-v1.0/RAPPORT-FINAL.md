@@ -3,7 +3,7 @@
 ## Réponse courte
 Un moteur de lecture local, gratuit et sans compte **fonctionne** dans le navigateur. Il est prometteur pour l'**imprimé net**, mais **pas encore fiable pour le cahier manuscrit** : 17,7 % de caractères faux, pour une cible de 8 %. Il ne doit pas alimenter seul la création de quiz.
 
-**Mise à jour : après adaptation sur des corpus libres, ce taux tombe à 6,8 % sans avoir jamais vu l'écriture de l'élève, et à 8,0 % sur 46 autres mains françaises (lecteur seul).** Voir [ADAPTATION.md](ADAPTATION.md). À confirmer sur des cahiers d'autres enfants.
+**Mise à jour : après adaptation sur des corpus libres, ce taux tombe à 6,2 % sans avoir jamais vu l'écriture de l'élève, et à 8,1 % sur 46 autres mains françaises (lecteur seul).** Voir [ADAPTATION.md](ADAPTATION.md). À confirmer sur des cahiers d'autres enfants.
 
 ## Les cinq décisions demandées
 | Option | Constat mesuré | Recommandation |
@@ -11,7 +11,7 @@ Un moteur de lecture local, gratuit et sans compte **fonctionne** dans le naviga
 | Intégrer un modèle existant | imprimé net 1,1 % (une page réelle), 0,8 % en synthétique | **oui pour l'imprimé et les PDF**, après une vingtaine de pages réelles |
 | Adapter un modèle préentraîné | les deux modèles retenus sont adaptables, légers et sous Apache-2.0 | **oui, c'est la voie du manuscrit** |
 | Hybride imprimé / manuscrit | l'aiguillage dégrade la lecture ; même un choix presque parfait resterait à 16,6 % | **non comme aiguillage, oui comme contrôle** : deux lecteurs font passer les erreurs signalées de 66 à 90 % |
-| SQOCR-002, entraînement | essai court fait : 17,7 → 6,8 % (écriture inconnue, corpus libres) | **oui, à poursuivre** : 10 scripteurs et 40 pages |
+| SQOCR-002, entraînement | essai court fait : 17,7 → 6,2 % (écriture inconnue, corpus libres) | **oui, à poursuivre** : 10 scripteurs et 40 pages |
 | Abandons | Tesseract, PyLaia RIMES, TrOCR sur téléphone, quantification 8 bits, modèle créé de zéro | **abandonner**, motifs dans l'étude comparative |
 
 ## Ce qui est démontré

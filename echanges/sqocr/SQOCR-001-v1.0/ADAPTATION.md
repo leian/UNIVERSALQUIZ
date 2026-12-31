@@ -32,7 +32,7 @@ Le modèle A de référence est celui prévu au départ (fin des 600 pas). Les m
 Une élève, 7 pages, transcriptions faites par Claude et non vérifiées. Le jeu est trop petit pour promettre un taux aux familles. Durée sur téléphone non remesurée avec ce modèle (même taille, lignes moins hautes).
 
 ## Confidentialité
-Les modèles A, C et E n'ont vu aucune photo de l'élève : ils peuvent être essayés en ligne. Les modèles B ont vu le cahier d'une élève : ils restent **hors du dépôt et hors ligne**. Les photos n'ont servi que sur la machine de travail.
+Les modèles A, C, E et F n'ont vu aucune photo de l'élève : ils peuvent être essayés en ligne. Les modèles B ont vu le cahier d'une élève : ils restent **hors du dépôt et hors ligne**. Les photos n'ont servi que sur la machine de travail.
 
 ## Refaire l'essai
 Scripts dans `outils/adaptation/`, avec `TRAVAIL` (dossier de travail) et `CORPUS` (pages réelles privées) : `textes.py`, `generer-lignes.mjs`, `preparer.py`, `entrainer.py A - 600 16 4e-4`, `exporter.py`, puis `../compacter-poids.py` vers `prototype/composants/htr-adapte.onnx`. Prérequis : PyTorch, OpenCV, polices `@fontsource` et `an-array-of-french-words` (npm), code `kraken/lib/ppocr` (kraken 7.3) et poids `small.safetensors`. Le second lecteur s'active avec le modèle `sqocr+adapte`.
@@ -91,7 +91,7 @@ Départ : modèle HTR d'origine. 800 puis 900 pas de 12 lignes, environ 1 h 25 s
 
 # Troisième essai : photos au téléphone et carnets français (31 décembre 2026, soir)
 
-**Le modèle E remplace le modèle C.** Il progresse sur les trois mesures, sans avoir vu l'élève.
+**Le modèle E remplaçait le modèle C** (voir le quatrième essai plus bas). Il progresse sur les trois mesures, sans avoir vu l'élève.
 
 | Lecteur seul | Élève, 7 pages | 46 mains françaises mises de côté | 35 photos au téléphone mises de côté (anglais) |
 |---|---|---|---|
@@ -120,3 +120,37 @@ E est la moyenne des poids de C et d'une prolongation de 1 200 pas de 12 lignes 
 - Corpus payants (Nexdata) et corpus dont la licence n'est pas claire : écartés.
 
 **Constat** : 12 500 lignes de plus font gagner environ un point. Les corpus libres trouvés n'ont toujours aucun cahier d'enfant français. Le prochain gain important viendra de vraies pages d'élèves. Script ajouté : `photos.py`.
+
+---
+
+# Quatrième essai : écritures d'enfants non françaises (31 décembre 2026, nuit)
+
+**Le modèle F remplace le modèle E.** Il est stable sur les écritures françaises et nettement meilleur sur des enfants.
+
+| Lecteur seul | Élève, 7 pages | 46 mains françaises mises de côté | 35 photos mises de côté (anglais) | 28 enfants tchèques mis de côté |
+|---|---|---|---|---|
+| E | 6,3 % | 8,0 % | 12,8 % | 26,5 % |
+| **F** | **6,1 %** | **8,1 %** | **12,3 %** | **15,4 %** |
+
+Moteur complet dans Chrome avec F : manuscrit **6,2 %** (E : 6,8 %), 28,0 % de mots faux, mixte 2,5 %, imprimé 9,0 %. Erreurs signalées sur le manuscrit : 89 %.
+
+**Lecture prudente** : sur le français, les écarts (de -0,2 à +0,1 point, lecteur seul) sont trop petits pour conclure. Le gain sur les enfants tchèques est surestimé : ces 28 enfants n'ont jamais été vus, mais ils ont écrit les mêmes phrases que les enfants de l'entraînement. Leur texte de référence est la phrase attendue, sans leurs fautes.
+
+## Base utilisée
+[DiaGraMo](https://zenodo.org/records/21236910) (Académie tchèque des sciences, CC BY 4.0) : enfants tchèques de 8 à 12 ans, écriture cursive au stylet sur tablette, dont plus de la moitié ont des difficultés d'écriture. Les tracés sont redessinés en images, découpés en 2 890 lignes, puis rapprochés de la phrase attendue ; 1 863 lignes sont gardées. 1 191 autres sont recomposées en mélangeant les mots d'un même enfant, pour que le modèle n'apprenne pas les phrases par cœur. Les signes tchèques absents du français (ˇ et ˚) sont effacés des tracés quand ils sont détachés.
+
+Ce ne sont pas des photos de cahier : ni papier, ni encre, ni ombre. Les réglures sont ajoutées. Les phrases viennent de tests protégés et ne sont donc pas dans le dépôt. Script : `enfants.py`.
+
+F est la moyenne à parts égales de E et d'une prolongation de 1 000 pas de 12 lignes, dont un quart de lignes d'enfants (environ 50 min, 0 €). La prolongation seule donnait 7,1 %, 8,8 %, 12,5 % et 11,7 %.
+
+## Bases d'écoliers examinées et non utilisées
+| Base | Contenu | Raison |
+|---|---|---|
+| [FD-LEX](https://www.forschungsdaten-bildung.de/fileadmin/FDB/Downloads/How-to_Daten-teilen/Zugangsbedingungen/Zugangsbedinungen_FD-LEX.pdf) | environ 5 600 pages scannées, 940 élèves allemands de 5e et 9e année | usage scientifique seulement, inscription ; accord des responsables pour les scans. **La plus intéressante** |
+| [CatK12HW](https://zenodo.org/records/24159255) | 5 465 lignes d'écoliers catalans | recherche non commerciale, sur demande motivée, avis éthique en attente |
+| [Litkey](https://www.linguistics.rub.de/litkeycorpus/) | 1 922 textes d'enfants allemands | aucune image proposée dans les téléchargements |
+| [IRISA, IntuiScript](https://www-shadoc.irisa.fr/children-handwritings-database/) | 27 000 lettres cursives de 147 enfants | lettres isolées, sous forme de mesures ; recherche seulement |
+| [Entraînement à l'orthographe, Hanovre et Lübeck](https://zenodo.org/records/7850898) | 97 enfants allemands, tablette, CC0 | lettres écrites une par une, pas de mots liés |
+| [ClozeFormHandwriting](https://zenodo.org/records/18851954) | 3 000 mots en anglais, réponses en classe, CC BY 4.0 | 6 styles seulement, mots isolés, écriture d'allure adulte |
+| [SMHD](https://huggingface.co/datasets/marfberg/Student-Messy-Handwritten-Dataset) | étudiants australiens, anglais | CC BY-NC 4.0 |
+| [ExamHW-OCR](https://zenodo.org/records/19145349) | copies d'examen chinoises | aucune transcription |

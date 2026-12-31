@@ -157,5 +157,42 @@
   "avant_adaptation": 0.2111,
   "C": 0.1478,
   "prolongation_seule": 0.1249
+ },
+ "F": {
+  "entrainement": "E prolongé avec des écritures d’enfants tchèques, moyenne des poids, élève jamais vue",
+  "navigateur_cer_lignes": {
+   "manuscrit": 0.0624,
+   "imprime": 0.0901,
+   "mixte": 0.0252
+  },
+  "manuscrit_wer_lignes": 0.2802,
+  "manuscrit_erreurs_signalees": 0.8902,
+  "lecteur_seul": {
+   "eleve": 0.061,
+   "mains_inconnues": {
+    "lignes": 283,
+    "mains": 46,
+    "cer": 0.081,
+    "mediane_par_main": 0.071,
+    "pire_decile": 0.126
+   },
+   "photos_gnhk": {
+    "lignes": 318,
+    "feuillets": 35,
+    "cer": 0.1226
+   },
+   "enfants_tcheques": {
+    "lignes": 178,
+    "enfants": 28,
+    "cer": 0.1539,
+    "mediane_par_enfant": 0.164,
+    "pire_decile": 0.263,
+    "reserve": "mêmes phrases que dans l’entraînement"
+   }
+  }
+ },
+ "enfants_tcheques_autres": {
+  "E": 0.2654,
+  "prolongation_seule": 0.1168
  }
 }
