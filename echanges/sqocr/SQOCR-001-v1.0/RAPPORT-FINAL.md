@@ -6,7 +6,7 @@ Un moteur de lecture local, gratuit et sans compte **fonctionne** dans le naviga
 ## Les cinq décisions demandées
 | Option | Constat mesuré | Recommandation |
 |---|---|---|
-| Intégrer un modèle existant | imprimé net 1,1 % (une page réelle), 0,8 % en synthétique | **oui pour l'imprimé et les PDF**, après essai sur téléphone et une vingtaine de pages réelles |
+| Intégrer un modèle existant | imprimé net 1,1 % (une page réelle), 0,8 % en synthétique | **oui pour l'imprimé et les PDF**, après une vingtaine de pages réelles |
 | Adapter un modèle préentraîné | les deux modèles retenus sont adaptables, légers et sous Apache-2.0 | **oui, c'est la voie du manuscrit** |
 | Hybride imprimé / manuscrit | l'aiguillage dégrade la lecture ; même un choix presque parfait resterait à 16,6 % | **non comme aiguillage, oui comme contrôle** : deux lecteurs font passer les erreurs signalées de 66 à 90 % |
 | SQOCR-002, entraînement | seul moyen identifié d'approcher 8 % | **à préparer, sans le lancer** : d'abord 10 scripteurs et 40 pages |
@@ -19,14 +19,14 @@ Un moteur de lecture local, gratuit et sans compte **fonctionne** dans le naviga
 - Le texte n'est jamais corrigé en silence et les doutes sont montrés au parent.
 
 ## Ce qui ne l'est pas
-- **Aucun essai sur un vrai téléphone.** Risques : durée en double lecture et mémoire (pic d'environ 790 Mo sur ordinateur).
+- **Durée sur téléphone** : 16,5 et 20,1 s par page sur l'Android de Yannick, pour une cible de 10 s. Le texte s'affiche maintenant avant la vérification ; gain à mesurer sur téléphone. iPhone non essayé (pic mémoire d'environ 800 Mo sur ordinateur).
 - Une seule écriture d'élève, 10 pages réelles, transcriptions à faire vérifier.
 - Des erreurs restent muettes : 4 mots à chiffres ou symboles sur les pages réelles.
 - Fractions empilées, flèches manuscrites et légendes de schéma sont mal lues.
 - Pas de comparaison avec une IA généraliste sur ces pages.
 
 ## Suite proposée
-1. Yannick essaie le prototype sur son téléphone Android et vérifie quelques transcriptions.
+1. Yannick mesure le premier affichage sur son Android et vérifie quelques transcriptions.
 2. Si la durée convient : proposer la lecture locale pour l'imprimé et les PDF, avec relecture par le parent.
 3. Réunir 40 pages de 10 scripteurs, avec accord des familles, pour un essai court d'adaptation.
 4. Décider de SQOCR-002 selon la baisse d'erreurs obtenue. Chiffrage dans [COUTS.md](COUTS.md).

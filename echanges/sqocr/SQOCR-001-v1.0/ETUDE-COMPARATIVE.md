@@ -32,7 +32,7 @@
 | WebGPU | non mesuré. Le composant dépasse 25 Mio, limite par fichier de Cloudflare Pages |
 | Quantification 8 bits | mesurée sur le lecteur principal : fichier 2 fois plus petit, mais plus d'erreurs et aucune accélération. Écartée |
 | Poids sur 16 bits | taille divisée par 2, lecture inchangée. Retenue |
-| Smartphone | **non mesuré** : aucun appareil réel accessible depuis cet environnement |
+| Smartphone | mesuré sur l'Android de Yannick : 16,5 et 20,1 s par page, sans blocage. iPhone non mesuré |
 | Pérennité | PaddleOCR et ONNX Runtime sont actifs ; une copie des poids chez SoccaQuiz évite toute dépendance |
 
 Une IA généraliste n'a pas été comparée sur les pages réelles : elles contiennent les cahiers d'une élève et ne pouvaient pas être envoyées sans autorisation.

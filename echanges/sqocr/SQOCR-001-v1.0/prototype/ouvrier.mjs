@@ -26,7 +26,7 @@ self.onmessage = async ({ data: q }) => {
   try {
     const m = await charger(q.modele || 'sqocr+htr', q.fils);
     if (q.action === 'charger') { self.postMessage({ id: q.id, chargement: m.chargement, fils: m.fils, octets: m.octets }); return; }
-    const r = await m.moteur.lirePage({ w: q.w, h: q.h, d: new Uint8ClampedArray(q.pixels) }, q.reglages, q.numero, (etape, part) => self.postMessage({ id: q.id, etape, part }));
+    const r = await m.moteur.lirePage({ w: q.w, h: q.h, d: new Uint8ClampedArray(q.pixels) }, q.reglages, q.numero, (etape, part, d) => self.postMessage({ id: q.id, etape, part, ...(d ? { apercu: { ...d, temps: { ...d.temps, chargement_modele: m.chargement }, fils: m.fils, image: { w: d.image.w, h: d.image.h, pixels: d.image.d.slice().buffer } } } : {}) }));
     self.postMessage({ id: q.id, page: r.page, diagnostic: r.diagnostic, temps: { ...r.temps, chargement_modele: m.chargement }, fils: m.fils, image: { w: r.image.w, h: r.image.h, pixels: r.image.d.buffer } }, [r.image.d.buffer]);
   } catch (e) { self.postMessage({ id: q.id, erreur: String(e?.message || e) }); }
 };

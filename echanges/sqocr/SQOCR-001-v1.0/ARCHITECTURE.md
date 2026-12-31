@@ -19,7 +19,8 @@ Tout s'exécute dans un fil séparé du navigateur (`ouvrier.mjs`). Aucune photo
 1. Le lecteur principal (PP-OCRv6 small) lit chaque ligne.
 2. Si sa confiance est inférieure à 0,97, le second lecteur (PP-OCRv6 HTR, entraîné sur du manuscrit) relit la ligne. Il n'est téléchargé et chargé qu'à la première ligne concernée.
 3. La lecture la plus sûre est gardée, sans retouche.
-4. Chaque mot sur lequel ils diffèrent est signalé, avec l'autre lecture.
+4. Le texte s'affiche dès la fin de l'étape 1 ; copie et enregistrement attendent la fin de la vérification.
+5. Chaque mot sur lequel ils diffèrent est signalé, avec l'autre lecture.
 
 **Pourquoi pas un aiguillage imprimé / manuscrit ?** Il a été mesuré et il est moins bon : confier les lignes manuscrites au modèle manuscrit fait passer les erreurs de 18,9 à 22,0 %. Même un choix presque parfait ligne par ligne resterait à 16,6 %. L'intérêt du second lecteur est ailleurs : il **révèle les erreurs** du premier.
 
