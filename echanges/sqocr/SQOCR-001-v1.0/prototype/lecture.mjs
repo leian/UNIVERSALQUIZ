@@ -1,7 +1,7 @@
 // Côté page : images, PDF, appel du fil de lecture et assemblage du document au contrat.
 import { construireDocument, construirePage } from './moteur/contrat.mjs';
 let w, n = 0; const attente = new Map();
-const fil = () => { if (w) return w; w = new Worker(new URL('./ouvrier.mjs', import.meta.url), { type: 'module' }); w.onmessage = ({ data: d }) => { const a = attente.get(d.id); if (!a) return; if (d.etape) { a.suivi(d.etape, d.part); return; } attente.delete(d.id); d.erreur ? a.non(new Error(d.erreur)) : a.ok(d); }; w.onerror = e => { for (const a of attente.values()) a.non(new Error(e.message || 'lecture interrompue')); attente.clear(); w = null; }; return w; };
+const fil = () => { if (w) return w; w = new Worker(new URL('./ouvrier.mjs', import.meta.url), { type: 'module' }); w.onmessage = ({ data: d }) => { const a = attente.get(d.id); if (!a) return; if (d.etape) { a.suivi(d.etape, d.part, d.apercu); return; } attente.delete(d.id); d.erreur ? a.non(new Error(d.erreur)) : a.ok(d); }; w.onerror = e => { for (const a of attente.values()) a.non(new Error(e.message || 'lecture interrompue')); attente.clear(); w = null; }; return w; };
 export const demander = (m, transfert = [], suivi = () => {}) => new Promise((ok, non) => { const id = ++n; attente.set(id, { ok, non, suivi }); fil().postMessage({ ...m, id }, transfert); });
 
 export async function pixels(source, coteMax = 2800) {
@@ -25,7 +25,7 @@ export function lignesNatives(contenu, h) {
 
 export async function lireFichier(fichier, { modele = 'sqocr+htr', reglages, fils, suivi = () => {}, pagesMax = 10 } = {}) {
   const t0 = performance.now(), pages = [], images = [], temps = [], noms = new Set(); let lus = 0, total = 1;
-  const ocr = async (im, numero) => { const r = await demander({ modele, reglages, fils, numero, w: im.w, h: im.h, pixels: im.d.buffer }, [im.d.buffer], suivi); pages.push(r.page); temps.push(r.temps); for (const l of r.page.lignes) noms.add(l.modele); lus = r.fils; images.push({ w: r.image.w, h: r.image.h, d: new Uint8ClampedArray(r.image.pixels) }); };
+  const ocr = async (im, numero) => { const r = await demander({ modele, reglages, fils, numero, w: im.w, h: im.h, pixels: im.d.buffer }, [im.d.buffer], (e, p, x) => { if (!x) suivi(e, p); else if (!pdf) suivi('apercu', 0, { doc: construireDocument([x.page], { modeles: [...new Set(x.page.lignes.map(l => l.modele))], fichier: 'image', temps: { total: Math.round(performance.now() - t0), pages: [x.temps], fils: x.fils } }), images: [{ w: x.image.w, h: x.image.h, d: new Uint8ClampedArray(x.image.pixels) }] }); }); pages.push(r.page); temps.push(r.temps); for (const l of r.page.lignes) noms.add(l.modele); lus = r.fils; images.push({ w: r.image.w, h: r.image.h, d: new Uint8ClampedArray(r.image.pixels) }); };
   const pdf = fichier.type === 'application/pdf' || /\.pdf$/i.test(fichier.name || '');
   if (!pdf) await ocr(await pixels(fichier), 1);
   else {

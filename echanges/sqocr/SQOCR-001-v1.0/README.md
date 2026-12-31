@@ -17,7 +17,7 @@ Sur un téléphone, `http://<adresse du PC>:8787/` ouvre la page, mais sans hors
 ## Tests et mesures
 ```
 export PLAYWRIGHT=<dossier de playwright-core>      # Chrome : /usr/bin/google-chrome, ou variable CHROME
-node --test tests/*.test.mjs                         # 27 tests : 19 sans modèle, 8 parcours dans Chrome
+node --test tests/*.test.mjs                         # 28 tests : 19 sans modèle, 9 parcours dans Chrome
 POLICES=<dossier @fontsource> node outils/generer-corpus.mjs /tmp/syn
 node evaluation/banc.mjs /tmp/syn sortie.json --moteur sqocr+htr --ensemble test
 node evaluation/deux-lecteurs.mjs <corpus> htr sortie.json

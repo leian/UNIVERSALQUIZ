@@ -78,14 +78,21 @@ Page manuscrite réelle, un seul onglet, trois lectures :
 
 - Chargement initial : 0,5 à 0,65 s, fichiers déjà sur l'ordinateur, second lecteur non compris (il se charge pendant la première page).
 - Les durées des fichiers `resultats/` sont gonflées : plusieurs onglets tournaient ensemble.
-- **Smartphone : non vérifiable ici.** Un téléphone intermédiaire est souvent plus lent qu'un ordinateur : l'objectif de 10 s n'est probablement pas garanti en double lecture. Le pic mémoire est aussi un risque sur iPhone.
+
+### Téléphone Android de Yannick (31 décembre 2026, Chrome, 4 cœurs, modèle non relevé)
+| Page | Lignes | Sens | Recherche | Lecture et vérification | Total |
+|---|---|---|---|---|---|
+| Première page essayée | 70 | 1,9 s | 1,6 s | 15,6 s | **20,1 s** |
+| Seconde page | 22 | 1,9 s | 1,6 s | 12,0 s | **16,5 s** |
+
+Aucun blocage visible sur ces deux captures. La cible de 10 s n'est **pas atteinte** pour la page entièrement vérifiée. Le prototype affiche désormais le texte avant la vérification : sur ordinateur, 3,4 s au lieu de 7,1 s (même page manuscrite, 4 cœurs). Durée du premier affichage sur téléphone : à mesurer. iPhone non mesuré, le pic mémoire y reste un risque.
 
 ## 5. Objectifs
 | Critère | Cible | Résultat | Verdict |
 |---|---|---|---|
 | CER imprimé | ≤ 2 % | 0,8 % synthétique ; 1,1 % et 14,3 % sur deux pages réelles | **non vérifiable** (2 pages) ; non atteint sur photo floue |
 | CER manuscrit scolaire | ≤ 8 % | 17,7 %, une seule écriture | **non atteint** |
-| Durée sur smartphone | < 10 s | 7 à 8 s sur ordinateur, 4 cœurs | **non vérifiable** |
+| Durée sur smartphone | < 10 s | 16,5 et 20,1 s, page vérifiée, un Android | **non atteint** ; premier affichage à mesurer |
 | Coût serveur | 0 €/page | 0 € | atteint |
 | Compte externe | aucun | aucun | atteint |
 | Transmission externe | aucune | aucune, vérifié par un test | atteint |

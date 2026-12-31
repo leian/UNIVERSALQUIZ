@@ -427,7 +427,7 @@
           "agent": "Claude",
           "mode": "developpement",
           "etat": "livree",
-          "preuve": "Étude, prototype, banc et 27 tests réussis ; 10 pages réelles : manuscrit 17,7 % d'erreurs (cible 8 % non atteinte) ; smartphone non mesuré."
+          "preuve": "Étude, prototype, banc et 28 tests réussis ; 10 pages réelles : manuscrit 17,7 % d'erreurs (cible 8 % non atteinte) ; Android 16,5 et 20,1 s par page (cible 10 s)."
         }
       ],
       "priorite": "P2",

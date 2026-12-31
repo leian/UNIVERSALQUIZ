@@ -1,7 +1,7 @@
 import { demander, lireFichier, lireTesseract } from './lecture.mjs';
 const $ = i => document.getElementById(i), el = (t, x, c) => { const e = document.createElement(t); if (x != null) e.textContent = x; if (c) e.className = c; return e; };
 let R = null, fichier = null, tour = 0;
-const ETAPES = { orientation: 'Recherche du sens de la page…', detection: 'Recherche du texte…', lecture: 'Lecture…', page: 'Ouverture du PDF…' };
+const ETAPES = { orientation: 'Recherche du sens de la page…', detection: 'Recherche du texte…', lecture: 'Lecture…', controle: 'Vérification du texte…', page: 'Ouverture du PDF…' };
 const AVIS = { controle_indisponible: 'La seconde lecture n’a pas pu être faite.', image_floue: 'La photo est un peu floue.', image_petite: 'La photo est petite.', orientation_incertaine: 'Le sens de la page n’est pas certain.' };
 
 for (const id of ['photo', 'fichier']) $(id).addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; if (f) lire(f); });
@@ -9,7 +9,7 @@ for (const id of ['photo', 'fichier']) $(id).addEventListener('change', e => { c
 async function lire(f) {
   const t = ++tour; fichier = f; $('erreur').hidden = $('resultat').hidden = true; $('attente').hidden = false; $('barre').removeAttribute('value'); $('etape').textContent = 'Préparation… La première fois est plus longue.';
   try {
-    const r = await lireFichier(f, { suivi: (e, p) => { if (t !== tour) return; $('etape').textContent = ETAPES[e] || 'Lecture…'; p ? $('barre').value = p : $('barre').removeAttribute('value'); } });
+    const r = await lireFichier(f, { suivi: (e, p, apercu) => { if (t !== tour) return; if (apercu) { R = apercu; afficher(true); return; } $('etape').textContent = ETAPES[e] || 'Lecture…'; p ? $('barre').value = p : $('barre').removeAttribute('value'); } });
     if (t !== tour) return; R = r; afficher();
   } catch (e) { if (t !== tour) return; console.error(e); $('erreur').textContent = /composant absent/.test(e.message) ? 'La lecture n’est pas installée sur cet appareil. Connectez-vous à Internet, puis réessayez.' : 'Ce fichier n’a pas pu être lu. Essayez une autre photo.'; $('erreur').hidden = false; }
   finally { if (t === tour) $('attente').hidden = true; }
@@ -22,7 +22,8 @@ function ligne(p, id) {
   f.append(c.slice(k).join('')); return f;
 }
 
-function afficher() {
+function afficher(enCours = false) {
+  $('copier').disabled = $('json').disabled = enCours; // Rien ne sort avant la fin de la vérification.
   const d = R.doc, T = $('texte'), P = $('photos'); T.replaceChildren(); P.replaceChildren();
   d.pages.forEach((p, n) => {
     for (const b of p.blocs) {
@@ -33,8 +34,8 @@ function afficher() {
     const doute = new Set(p.incertains.map(i => i.ligne)); x.lineWidth = Math.max(3, im.w / 500); for (const l of p.lignes) { x.strokeStyle = doute.has(l.id) ? '#d97706' : '#15803d'; x.beginPath(); l.coordonnees.forEach(([u, v], i) => i ? x.lineTo(u, v) : x.moveTo(u, v)); x.closePath(); x.stroke(); } P.append(c);
   });
   const n = d.bilan.mots_incertains, avis = [...new Set(d.pages.flatMap(p => p.avertissements))].map(a => AVIS[a]).filter(Boolean);
-  $('bilan').textContent = [!d.bilan.mots ? 'Aucun texte trouvé. Reprenez la photo de plus près.' : d.pages.every(p => p.source === 'texte_natif') ? 'Texte déjà présent dans le PDF : repris tel quel.' : d.bilan.a_relire ? `${n} mots à vérifier sur ${d.bilan.mots}. Relisez ce texte avant de l’utiliser.` : n ? `${n} ${n > 1 ? 'mots à vérifier, surlignés' : 'mot à vérifier, surligné'} dans le texte.` : 'Texte lu. Relisez-le avant de l’utiliser.', ...avis].join(' ');
-  const t = d.temps_ms.pages[0] || {}, L = [['Durée totale', d.temps_ms.total + ' ms'], ['Chargement du moteur', (t.chargement_modele ?? 0) + ' ms'], ['Sens de la page', (t.orientation ?? 0) + ' ms'], ['Recherche du texte', (t.detection ?? 0) + ' ms'], ['Lecture', (t.lecture ?? 0) + ' ms'], ['Fils de calcul', d.temps_ms.fils || '–'], ['Modèle', d.moteur.modeles.join(', ')], ['Lignes', d.pages.reduce((s, p) => s + p.lignes.length, 0)]];
+  $('bilan').textContent = enCours ? 'Voici le texte. La vérification continue : d’autres mots peuvent être surlignés.' : [!d.bilan.mots ? 'Aucun texte trouvé. Reprenez la photo de plus près.' : d.pages.every(p => p.source === 'texte_natif') ? 'Texte déjà présent dans le PDF : repris tel quel.' : d.bilan.a_relire ? `${n} mots à vérifier sur ${d.bilan.mots}. Relisez ce texte avant de l’utiliser.` : n ? `${n} ${n > 1 ? 'mots à vérifier, surlignés' : 'mot à vérifier, surligné'} dans le texte.` : 'Texte lu. Relisez-le avant de l’utiliser.', ...avis].join(' ');
+  const t = d.temps_ms.pages[0] || {}, L = [['Durée totale', d.temps_ms.total + ' ms'], ['Chargement du moteur', (t.chargement_modele ?? 0) + ' ms'], ['Sens de la page', (t.orientation ?? 0) + ' ms'], ['Recherche du texte', (t.detection ?? 0) + ' ms'], ['Lecture', (t.lecture ?? 0) + ' ms'], ['Vérification', enCours ? 'en cours' : `${t.controle ?? 0} ms (${t.lignes_controlees ?? 0} lignes)`], ['Texte affiché après', (t.premier_texte ?? 0) + ' ms'], ['Fils de calcul', d.temps_ms.fils || '–'], ['Modèle', d.moteur.modeles.join(', ')], ['Lignes', d.pages.reduce((s, p) => s + p.lignes.length, 0)]];
   $('mesures').replaceChildren(...L.map(([a, b]) => { const r = el('tr'); r.append(el('td', a), el('td', b)); return r; })); $('comparaisons').replaceChildren(); $('resultat').hidden = false;
 }
 

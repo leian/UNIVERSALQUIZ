@@ -50,22 +50,29 @@ export async function creerMoteur(ort, { det, rec, alphabet, nom, second = null,
     let feuille = null; if (o.feuille) { const r = rectifierFeuille(im, orient.textes); im = r.im; feuille = r.feuille; } top('redressement');
     const propre = o.eclairage ? uniformiserEclairage(im) : im; top('contraste');
     suivi('detection'); const B = (await detecter(propre, o)).filter(b => largeur(b.quad) > hauteur(b.quad) * .4); top('detection');
-    const lignes = []; let k = 0, ecartees = 0, controlees = 0, panne = false;
+    // 1. Première lecture de toutes les lignes : le texte peut déjà être montré.
+    const lignes = []; let k = 0, ecartees = 0;
     for (const b of B) {
       const r = await lire(decouper(propre, b.quad)); suivi('lecture', ++k / B.length);
       if (!r.texte || r.confiance < o.confianceMin) { ecartees++; continue; }
-      const ecriture = r.cars.length < 4 ? 'inconnue' : r.confiance >= o.seuilManuscrit ? 'imprimee_probable' : 'manuscrite_probable';
-      let choisi = r, autre = null;
-      if (second && !panne && (o.diagnostic || o.lecteur === 'second' || r.confiance < o.seuilControle)) {
-        try { autre = await relire(propre, b.quad); choisi = choisirLecture(r, autre, o.lecteur); controlees++; } catch { panne = true; avert.push('controle_indisponible'); }
-      }
-      lignes.push({ ...choisi, controle: autre && (choisi === r ? autre : r).texte, quad: b.quad, modele: choisi.modele || nom, ecriture, ...(o.diagnostic ? { deux: [r, autre] } : {}) });
+      lignes.push({ ...r, quad: b.quad, modele: nom, ecriture: r.cars.length < 4 ? 'inconnue' : r.confiance >= o.seuilManuscrit ? 'imprimee_probable' : 'manuscrite_probable' });
     }
-    top('lecture');
     if (ecartees) avert.push(`zones_non_lues:${ecartees}`);
     if (!lignes.length) prob.push('aucun_texte');
-    const page = construirePage({ numero, w: im.w, h: im.h, lignes, source: 'ocr', preparation: { quarts_de_tour: orient.quarts, feuille_redressee: !!feuille, eclairage_uniformise: o.eclairage, nettete: Math.round(net) }, avertissements: avert, problemes: prob });
-    top('structure'); T.lignes_controlees = controlees; T.total = Math.round(performance.now() - t0);
+    const composerPage = () => construirePage({ numero, w: im.w, h: im.h, lignes, source: 'ocr', preparation: { quarts_de_tour: orient.quarts, feuille_redressee: !!feuille, eclairage_uniformise: o.eclairage, nettete: Math.round(net) }, avertissements: avert.slice(), problemes: prob });
+    top('lecture');
+    // 2. Seconde lecture des lignes peu sûres.
+    const aVoir = second ? lignes.filter(l => o.diagnostic || o.lecteur === 'second' || l.confiance < o.seuilControle) : []; let controlees = 0;
+    if (aVoir.length) {
+      T.premier_texte = Math.round(performance.now() - t0); suivi('apercu', 0, { page: composerPage(), image: im, temps: { ...T } });
+      for (const l of aVoir) {
+        const r = { ...l }; let autre;
+        try { autre = await relire(propre, l.quad); } catch { avert.push('controle_indisponible'); break; }
+        const choisi = choisirLecture(r, autre, o.lecteur); Object.assign(l, choisi, { controle: (choisi === r ? autre : r).texte }, o.diagnostic ? { deux: [r, autre] } : {}); suivi('controle', ++controlees / aVoir.length);
+      }
+    }
+    top('controle'); const page = composerPage();
+    top('structure'); T.lignes_controlees = controlees; T.total = Math.round(performance.now() - t0); T.premier_texte ??= T.total;
     return { page, temps: T, image: im, ...(o.diagnostic ? { diagnostic: lignes.map(l => ({ quad: l.quad, deux: l.deux })) } : {}) };
   }
   return { lirePage };
