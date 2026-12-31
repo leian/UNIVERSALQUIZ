@@ -1,0 +1,22 @@
+# Licences
+
+| Composant | Usage | Licence | Redistribution par SoccaQuiz |
+|---|---|---|---|
+| PP-OCRv6 small, détection et lecture (PaddleOCR, extraits de `rapidocr`) | principal | Apache-2.0 | oui, avec licence, attribution et mention des modifications |
+| PP-OCRv6 small HTR (B. Kiessling, ALMAnaCH, Inria ; [Zenodo](https://zenodo.org/records/21788405)), conversion ONNX Magn1mf | second lecteur | Apache-2.0 | oui, mêmes conditions |
+| ONNX Runtime Web 1.31.1 | calcul | MIT | oui |
+| pdf.js 6.5.438 | PDF | Apache-2.0 | oui |
+| PP-OCRv5 mobile | comparaison | Apache-2.0 | non utilisé |
+| Tesseract.js 7 et données françaises | comparaison | Apache-2.0 | non utilisé |
+| PyLaia RIMES (Teklia) | comparaison | MIT pour les poids, entraînés sur RIMES (CC BY-NC 4.0) | non utilisé |
+| Polices @fontsource du corpus | génération | libres (OFL ou Apache), non déposées ici | sans objet |
+
+## Modifications à déclarer
+Alphabets réduits au français (257 et 173 classes) et poids stockés sur 16 bits. Aucun poids réentraîné. Aucun fichier de modèle n'est déposé dans ce dépôt.
+
+## Points d'attention
+- **RIMES** ([Zenodo](https://zenodo.org/records/10812725)) : CC BY-NC 4.0. Entraîner un modèle dessus limiterait un usage commercial futur de SoccaQuiz. À éviter pour SQOCR-002, sauf décision contraire de Yannick.
+- **Données d'entraînement du modèle HTR** : l'auteur publie les poids sous Apache-2.0 à partir de nombreux corpus. Nous nous appuyons sur cette licence, sans avoir audité chaque corpus.
+- **Indra OCR, handwriting-reader** : conditions restrictives, écartés.
+- **Photos d'élèves** : l'accord des parents ne vaut que pour l'usage décrit. L'écriture est une donnée personnelle.
+- La licence du code de ce lot suit celle du dépôt.

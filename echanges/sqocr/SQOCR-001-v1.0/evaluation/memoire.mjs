@@ -1,0 +1,7 @@
+// Mémoire maximale du processus d'onglet (Linux, /proc) : node evaluation/memoire.mjs <image> [fils]
+import { createRequire } from 'node:module'; import { execSync } from 'node:child_process'; import { dirname, basename } from 'node:path'; import { demarrer } from '../outils/serveur.mjs';
+const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT || 'playwright-core'), f = process.argv[2], fils = +process.argv[3] || 1;
+const s = await demarrer(0, dirname(f)), nav = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--no-sandbox'] }), p = await nav.newPage(); await p.goto(`http://127.0.0.1:${s.address().port}/banc.html`); await p.waitForFunction('window.pret');
+const pic = () => Math.max(...execSync("grep -lsa -- --type=renderer /proc/[0-9]*/cmdline || true", { encoding: 'utf8' }).trim().split('\n').map(x => { try { return +execSync(`grep VmHWM ${x.replace('cmdline', 'status')}`, { encoding: 'utf8' }).match(/\d+/)[0]; } catch { return 0; } })) / 1024 | 0;
+const vide = pic(), t = []; for (let i = 0; i < 3; i++) t.push(await p.evaluate(async ({ f, fils }) => { const b = await (await fetch(f)).blob(), { doc } = await L.lireFichier(b, { fils }); return doc.temps_ms; }, { f: '/corpus/' + basename(f), fils }));
+console.log(JSON.stringify({ fils, onglet_vide_Mo: vide, pic_Mo: pic(), chargement_ms: t[0].pages[0].chargement_modele, pages_ms: t.map(x => x.pages[0].total) })); await nav.close(); s.close();

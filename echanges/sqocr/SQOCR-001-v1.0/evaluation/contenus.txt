@@ -1,0 +1,189 @@
+# Leçons rédigées pour SQOCR-001 (aucun manuel recopié). Format :
+# @id|cycle|matière|titre   p paragraphe   - puce   t cellule|cellule   s légendes de schéma   {3/4} fraction empilée
+@01|2|mathématiques|Les nombres jusqu'à 100
+p Dans 47, le chiffre 4 est le chiffre des dizaines et 7 est le chiffre des unités.
+p 47 = 40 + 7. On compare toujours les dizaines en premier : 52 > 49.
+- 30 + 8 = 38
+- 65 - 5 = 60
+- 9 + 6 = 15
+@02|2|français|Le pluriel des noms
+p Au pluriel, on ajoute souvent un s à la fin du nom : un chat, des chats.
+p Les noms en -eau prennent un x : un gâteau, des gâteaux.
+t singulier|pluriel
+t un vélo|des vélos
+t un château|des châteaux
+t un nez|des nez
+@03|2|questionner le monde|Les cinq sens
+p Nous découvrons le monde grâce à nos cinq sens.
+- la vue avec les yeux
+- l'ouïe avec les oreilles
+- l'odorat avec le nez
+- le goût avec la langue
+- le toucher avec la peau
+@04|2|questionner le monde|La journée et les saisons
+p Une journée dure 24 heures. Une semaine compte 7 jours et une année 365 jours.
+p Il y a quatre saisons : le printemps, l'été, l'automne et l'hiver.
+p En été, le Soleil est haut dans le ciel et les journées sont longues.
+@05|2|mathématiques|Mesurer des longueurs
+p L'unité de longueur est le mètre (m). 1 m = 100 cm et 1 km = 1 000 m.
+p Pour mesurer un segment, je place le zéro de la règle au bord du trait.
+t objet|longueur
+t crayon|17 cm
+t table|1 m 20 cm
+t stylo|14 cm
+@06|2|français|Les sons an et en
+p Le son [ɑ̃] s'écrit an, en, am ou em.
+p Devant m, b et p, j'écris m à la place de n : une jambe, un temple, emmener.
+p Exceptions : un bonbon, une bonbonnière, néanmoins.
+@07|3|mathématiques|Les fractions simples
+p Une fraction représente une partie d'une unité partagée en parts égales.
+p Dans {3/4}, 3 est le numérateur et 4 est le dénominateur.
+- {1/2} se lit un demi
+- {1/3} se lit un tiers
+- {5/10} = {1/2} = 0,5
+@08|3|mathématiques|Périmètre et aire
+p Le périmètre d'un rectangle est la longueur de son contour : P = 2 × (L + l).
+p Son aire est la mesure de sa surface : A = L × l.
+p Exemple : L = 8 cm et l = 5 cm, donc P = 26 cm et A = 40 cm².
+@09|3|histoire|La Révolution française
+p En 1789, la France connaît une grave crise. Le roi Louis XVI réunit les états généraux le 5 mai 1789.
+p Le 14 juillet 1789, les Parisiens prennent la Bastille.
+p Le 26 août 1789, l'Assemblée adopte la Déclaration des droits de l'homme et du citoyen.
+p La République est proclamée le 22 septembre 1792.
+@10|3|géographie|Habiter une métropole
+p Une métropole est une grande ville qui concentre population, activités et pouvoirs.
+p Paris compte environ 2,1 millions d'habitants ; son agglomération dépasse 10 millions.
+- le centre historique
+- le quartier des affaires
+- les banlieues et l'espace périurbain
+@11|3|sciences|Les états de l'eau
+p L'eau existe sous trois états : solide, liquide et gazeux.
+p Sous la pression habituelle, la glace fond à 0 °C et l'eau bout à 100 °C.
+t passage|nom
+t solide → liquide|fusion
+t liquide → solide|solidification
+t liquide → gaz|vaporisation
+@12|3|sciences|La cellule
+p Tous les êtres vivants sont constitués de cellules.
+p La plupart des cellules contiennent un noyau, un cytoplasme et une membrane.
+s noyau|cytoplasme|membrane|Cellule vue au microscope (× 400)
+@13|3|français|L'accord du participe passé
+p Avec l'auxiliaire être, le participe passé s'accorde avec le sujet : elles sont parties.
+p Avec l'auxiliaire avoir, il ne s'accorde pas avec le sujet : elles ont mangé.
+p S'il y a un COD placé avant le verbe, il s'accorde avec lui : les pommes qu'elles ont mangées.
+@14|3|français|Le schéma du récit
+- Situation initiale : on présente les personnages et le lieu.
+- Élément déclencheur : un événement bouleverse l'équilibre.
+- Péripéties : le héros affronte plusieurs épreuves.
+- Dénouement : le problème est résolu.
+- Situation finale : un nouvel équilibre s'installe.
+@15|3|anglais|Talking about yourself
+p Hello! My name is Emma. I am eleven years old and I live in Leeds.
+p I've got a brother but I haven't got a sister.
+t anglais|français
+t I like|j'aime
+t I don't like|je n'aime pas
+t I can swim|je sais nager
+@16|3|sciences|Le système solaire
+p Huit planètes tournent autour du Soleil. La Terre est la troisième planète.
+p La Terre fait un tour sur elle-même en 24 h et un tour autour du Soleil en 365,25 jours.
+s Mercure|Vénus|Terre|Mars|Jupiter|Saturne|Uranus|Neptune
+@17|3|histoire|Le Moyen Âge : les châteaux forts
+p Au XIe siècle, les seigneurs construisent des châteaux en bois sur une motte.
+p Aux XIIe et XIIIe siècles, ils bâtissent des forteresses en pierre.
+s donjon|rempart|pont-levis|douves|créneaux
+@18|3|mathématiques|Les nombres décimaux
+p Un nombre décimal peut s'écrire avec une virgule : 12,37 = 12 + {37/100}.
+p Dans 12,37 le chiffre des dixièmes est 3 et celui des centièmes est 7.
+p Attention : 4,5 > 4,35 car 4,50 > 4,35.
+@19|4|mathématiques|Le théorème de Pythagore
+p Si un triangle ABC est rectangle en A, alors BC² = AB² + AC².
+p Exemple : AB = 3 cm et AC = 4 cm. BC² = 9 + 16 = 25, donc BC = 5 cm.
+p L'hypoténuse est le côté opposé à l'angle droit ; c'est le plus long côté.
+@20|4|mathématiques|Les puissances de 10
+p Pour n entier positif, 10ⁿ = 10 × 10 × ... × 10 (n facteurs).
+- 10² = 100
+- 10³ = 1 000
+- 10⁶ = 1 000 000
+p La vitesse de la lumière est environ 3 × 10⁸ m/s.
+@21|4|physique-chimie|Atomes et molécules
+p Une molécule est un assemblage d'atomes liés entre eux.
+t nom|formule
+t eau|H₂O
+t dioxyde de carbone|CO₂
+t dioxygène|O₂
+t méthane|CH₄
+p Combustion du méthane : CH₄ + 2 O₂ → CO₂ + 2 H₂O.
+@22|4|physique-chimie|La loi d'Ohm
+p La tension U aux bornes d'une résistance est proportionnelle à l'intensité I : U = R × I.
+p U s'exprime en volts (V), R en ohms (Ω) et I en ampères (A).
+p Pour R = 220 Ω et I = 0,05 A, on obtient U = 11 V.
+@23|4|SVT|La tectonique des plaques
+p La lithosphère est découpée en plaques qui se déplacent de quelques centimètres par an.
+p Aux dorsales, les plaques s'écartent. Aux fosses océaniques, une plaque plonge sous l'autre : c'est la subduction.
+s dorsale|fosse océanique|lithosphère|asthénosphère
+@24|4|SVT|La digestion
+p La digestion transforme les aliments en nutriments grâce aux enzymes digestives.
+p Les nutriments passent dans le sang au niveau de l'intestin grêle : c'est l'absorption.
+s bouche|œsophage|estomac|intestin grêle|gros intestin
+@25|4|histoire|La Première Guerre mondiale
+p Le conflit commence à l'été 1914 après l'assassinat de François-Ferdinand à Sarajevo le 28 juin 1914.
+p La bataille de Verdun dure de février à décembre 1916.
+p L'armistice est signé le 11 novembre 1918 à Rethondes.
+@26|4|géographie|Le développement durable
+p Le développement durable répond aux besoins du présent sans compromettre ceux des générations futures.
+- pilier économique
+- pilier social
+- pilier environnemental
+p En 2015, l'ONU a adopté 17 objectifs à atteindre d'ici 2030.
+@27|4|français|Les figures de style
+- Comparaison : elle est rusée comme un renard.
+- Métaphore : cet homme est un lion.
+- Personnification : le vent murmure dans les arbres.
+- Antithèse : je vis, je meurs.
+p La comparaison utilise un outil : comme, tel que, semblable à.
+@28|4|espagnol|Ser y estar
+p Ser exprime l'identité, l'origine ou le caractère : soy francesa, eres simpático.
+p Estar exprime le lieu ou l'état passager : estoy en casa, ¿ cómo estás ?
+t ser|estar
+t soy|estoy
+t eres|estás
+t es|está
+@29|4|mathématiques|Statistiques et pourcentages
+p La moyenne est la somme des valeurs divisée par l'effectif total.
+p Notes : 12, 15, 9 et 16. Moyenne : 52 ÷ 4 = 13.
+p Augmenter un prix de 20 %, c'est le multiplier par 1,2 : 45 € devient 54 €.
+@30|4|physique-chimie|Masse, volume et densité
+p La masse volumique se calcule par ρ = {m/V}, avec m en grammes et V en cm³.
+t matière|g/cm³
+t aluminium|2,7
+t fer|7,9
+t or|19,3
+@31|2|français|Les mots invariables
+p Un mot invariable s'écrit toujours de la même façon. Je les apprends par cœur.
+t toujours|jamais|souvent
+t avant|après|pendant
+t dehors|dedans|dessous
+t aujourd'hui|hier|demain
+@32|3|musique|Les instruments de l'orchestre
+p L'orchestre symphonique réunit quatre familles d'instruments.
+- les cordes : violon, alto, violoncelle, contrebasse
+- les bois : flûte, hautbois, clarinette, basson
+- les cuivres : trompette, cor, trombone, tuba
+- les percussions : timbales, triangle, cymbales
+@33|3|EMC|Les symboles de la République
+p Marianne, le drapeau tricolore et la devise représentent la République française.
+p Notre devise est : Liberté, Égalité, Fraternité.
+p La Constitution de la Ve République date du 4 octobre 1958.
+@34|4|technologie|La chaîne d'énergie
+p Une chaîne d'énergie comporte quatre fonctions : alimenter, distribuer, convertir et transmettre.
+s batterie|interrupteur|moteur|roue
+p Un vélo électrique a une batterie de 36 V et une autonomie d'environ 70 km.
+@35|4|mathématiques|Calcul littéral
+p Développer : k(a + b) = ka + kb. Exemple : 3(x + 4) = 3x + 12.
+p Factoriser : 5x + 15 = 5(x + 3).
+p Résoudre 2x - 7 = 9 : on ajoute 7, 2x = 16, puis on divise par 2, x = 8.
+@36|3|sciences|La chaîne alimentaire
+p Une chaîne alimentaire montre qui est mangé par qui. La flèche signifie « est mangé par ».
+p herbe → criquet → grenouille → héron
+p Le premier maillon est toujours un producteur ; les autres sont des consommateurs.

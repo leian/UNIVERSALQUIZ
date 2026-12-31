@@ -1,0 +1,116 @@
+{
+ "date": "2026-12-31",
+ "second": "htr",
+ "regles": {
+  "premier seul": {
+   "global": {
+    "pages": 10,
+    "cer_lignes": 0.1428,
+    "wer_lignes": 0.4278
+   },
+   "imprime": {
+    "pages": 2,
+    "cer_lignes": 0.0897,
+    "wer_lignes": 0.2281
+   },
+   "manuscrit": {
+    "pages": 7,
+    "cer_lignes": 0.1892,
+    "wer_lignes": 0.5864
+   },
+   "mixte": {
+    "pages": 1,
+    "cer_lignes": 0.0748,
+    "wer_lignes": 0.1974
+   }
+  },
+  "second seul": {
+   "global": {
+    "pages": 10,
+    "cer_lignes": 0.1859,
+    "wer_lignes": 0.4452
+   },
+   "imprime": {
+    "pages": 2,
+    "cer_lignes": 0.1914,
+    "wer_lignes": 0.3687
+   },
+   "manuscrit": {
+    "pages": 7,
+    "cer_lignes": 0.2206,
+    "wer_lignes": 0.5548
+   },
+   "mixte": {
+    "pages": 1,
+    "cer_lignes": 0.0538,
+    "wer_lignes": 0.1717
+   }
+  },
+  "le plus sûr": {
+   "global": {
+    "pages": 10,
+    "cer_lignes": 0.1341,
+    "wer_lignes": 0.4059
+   },
+   "imprime": {
+    "pages": 2,
+    "cer_lignes": 0.0943,
+    "wer_lignes": 0.2281
+   },
+   "manuscrit": {
+    "pages": 7,
+    "cer_lignes": 0.1765,
+    "wer_lignes": 0.5559
+   },
+   "mixte": {
+    "pages": 1,
+    "cer_lignes": 0.0559,
+    "wer_lignes": 0.1674
+   }
+  },
+  "second si écriture supposée manuscrite": {
+   "global": {
+    "pages": 10,
+    "cer_lignes": 0.1699,
+    "wer_lignes": 0.4091
+   },
+   "imprime": {
+    "pages": 2,
+    "cer_lignes": 0.1407,
+    "wer_lignes": 0.2581
+   },
+   "manuscrit": {
+    "pages": 7,
+    "cer_lignes": 0.2198,
+    "wer_lignes": 0.5514
+   },
+   "mixte": {
+    "pages": 1,
+    "cer_lignes": 0.0462,
+    "wer_lignes": 0.1502
+   }
+  },
+  "choix parfait (plafond théorique)": {
+   "global": {
+    "pages": 10,
+    "cer_lignes": 0.1274,
+    "wer_lignes": 0.3853
+   },
+   "imprime": {
+    "pages": 2,
+    "cer_lignes": 0.099,
+    "wer_lignes": 0.2258
+   },
+   "manuscrit": {
+    "pages": 7,
+    "cer_lignes": 0.1656,
+    "wer_lignes": 0.5288
+   },
+   "mixte": {
+    "pages": 1,
+    "cer_lignes": 0.0441,
+    "wer_lignes": 0.1373
+   }
+  }
+ }
+}

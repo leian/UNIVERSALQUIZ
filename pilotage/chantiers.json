@@ -414,6 +414,25 @@
       "etat": "livre",
       "reference": "echanges/communication/ARCHITECTURE-001.md",
       "pr": 186
+    },
+    {
+      "id": "SQOCR-001",
+      "titre": "Lecture locale des leçons (OCR)",
+      "responsable": "Claude / Yan",
+      "dependances": "Prototype isolé dans echanges/ ; aucun moteur ni page de SoccaQuiz modifié ; photos réelles hors dépôt.",
+      "validation": "Essai sur téléphone réel, transcriptions vérifiées, puis choix de Yan entre imprimé seul, SQOCR-002 et abandon.",
+      "action": "Essayer le prototype sur un téléphone Android et vérifier les transcriptions réelles avant toute décision d'intégration.",
+      "missions": [
+        {
+          "agent": "Claude",
+          "mode": "developpement",
+          "etat": "livree",
+          "preuve": "Étude, prototype, banc et 27 tests réussis ; 10 pages réelles : manuscrit 17,7 % d'erreurs (cible 8 % non atteinte) ; smartphone non mesuré."
+        }
+      ],
+      "priorite": "P2",
+      "etat": "recette",
+      "reference": "echanges/sqocr/SQOCR-001-v1.0/RAPPORT-FINAL.md"
     }
   ],
   "moteurs": [
