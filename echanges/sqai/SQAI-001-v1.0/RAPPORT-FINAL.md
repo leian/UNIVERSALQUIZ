@@ -1,7 +1,7 @@
 # SQAI-001 : rapport (1er janvier 2027)
 
 ## Réponse courte
-Le parcours « texte → lien prérempli → lien de retour » se généralise : **quatorze méthodes par lien et deux par copier-coller** sont prêtes dans le site de test, et SQAI-Router choisit entre elles. **Duck.ai et Lumo ont réussi en vrai sur Android** : 13 quiz reçus sur 13, sans copier-coller, une seule question jugée fausse sur les 11 quiz notés. Duck.ai avait déjà réussi avant (essais de Yannick sur Android avec le prototype ChatGPT : 20 questions sur 20 en V41, V42 et V44). Lumo est validé comme secours : 7 quiz sur 7. Perplexity, Grok, ChatGPT et « Duck.ai, envoi direct » ont réussi une fois chacun : ils servent de relais (voir « Chaîne de secours »). Les autres restent à essayer.
+Le parcours « texte → lien prérempli → lien de retour » se généralise : **quinze méthodes par lien et deux par copier-coller** sont prêtes dans le site de test, et SQAI-Router choisit entre elles. **Duck.ai et Lumo ont réussi en vrai sur Android** : 13 quiz reçus sur 13, sans copier-coller, une seule question jugée fausse sur les 11 quiz notés. Duck.ai avait déjà réussi avant (essais de Yannick sur Android avec le prototype ChatGPT : 20 questions sur 20 en V41, V42 et V44). Lumo est validé comme secours : 7 quiz sur 7. Perplexity, Grok, ChatGPT et « Duck.ai, envoi direct » ont réussi une fois chacun : ils servent de relais (voir « Chaîne de secours »). Les autres restent à essayer.
 
 ## Niveau de preuve
 | Mention | Sens |
@@ -58,7 +58,7 @@ Avantage propre à Lumo : la leçon est placée après `#`. Le navigateur ne l'e
 **Envoi sans validation** (souhait de Yannick). Observé avec Lumo, Ask Brave, Perplexity et Duck.ai. Annoncé par des tiers pour Le Chat. Pour Duck.ai, le paramètre `prompt=1` existe dans le [code de son application](https://github.com/duckduckgo/Android/blob/develop/duckchat/duckchat-impl/src/main/java/com/duckduckgo/duckchat/impl/RealDuckChat.kt), mais il n'est pas documenté pour les autres sites : méthode séparée « Duck.ai, envoi direct », réussie au premier essai de Yannick. ChatGPT avec compte et Claude gardent la validation du parent. Le clic dans SoccaQuiz, qui nomme le destinataire, reste toujours obligatoire.
 
 ## 3. Écartées
-- **Copilot** : [compte obligatoire](https://windowsreport.com/microsoft-copilot-seems-to-be-making-sign-in-mandatory-across-edge-bing-and-mobile-apps/), aucun paramètre confirmé.
+- **Copilot** : plus écarté, à la demande de Yannick. Lien prérempli non documenté ajouté au site de test, [connexion Microsoft probable](https://nottrackai.com/learn/which-ai-chats-work-without-an-account), à essayer.
 - **Gemini par lien** : [aucun paramètre](https://wpformation.com/boutons-ia-wordpress/) ; proposé avec une demande à coller.
 - **DeepSeek, Meta AI** : [compte obligatoire](https://nottrackai.com/learn/which-ai-chats-work-without-an-account).
 - **Kimi** : écarté par Yannick le 1er janvier 2027.
