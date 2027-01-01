@@ -1,5 +1,5 @@
 # mesure sur les mains françaises mises de côté (jamais vues) : CER simple
-import sys,re,zlib,pickle; JEU=('gnhk',) if sys.argv[1]=='photos' else ('enfants',) if sys.argv[1]=='enfants' else ('Copiste-d-un-jour','cremma-wikipedia'); sys.argv[1:]=[a for a in sys.argv[1:] if a not in('photos','enfants')]; from mesure import *
+import sys,re,zlib,pickle; JEU=('gnhk',) if sys.argv[1]=='photos' else (sys.argv[1],) if sys.argv[1] in('enfants','rimes') else ('Copiste-d-un-jour','cremma-wikipedia'); sys.argv[1:]=[a for a in sys.argv[1:] if a not in('photos','enfants','rimes')]; from mesure import *
 def dist(a,b):
     p=list(range(len(b)+1))
     for i,x in enumerate(a,1):
@@ -13,6 +13,7 @@ for s,m,c,t in pickle.load(open(TR+'corpus.pkl','rb')):
     if s in JEU and zlib.crc32((s+cle).encode())%10==0: Z.append((s+cle,c,t))
 Z=Z[::3] if JEU[0]=='gnhk' else Z[::2]; N=lambda t:unicodedata.normalize('NFC',t).replace('’',"'")
 if JEU==('enfants',): Z=[(e,g,t) for e,g,t,_ in pickle.load(open(TR+'cz.pkl','rb'))[0] if zlib.crc32(e.encode())%10==0]
+if JEU==('rimes',): Z=[(e,g,t) for e,g,t,_ in pickle.load(open(TR+'rimes.pkl','rb'))[1]][::2]
 for nom in sys.argv[1:]:
     n=modele(); nom!='-' and n.load_state_dict({k:sum(torch.load(a)[k] for a in nom.split('+'))/len(nom.split('+')) if v.is_floating_point() else v for k,v in torch.load(nom.split('+')[0]).items()}); n.eval(); H=96 if nom=='-' else 80; e=k=0; M={}
     with torch.no_grad():
