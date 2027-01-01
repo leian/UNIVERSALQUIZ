@@ -71,7 +71,7 @@ Avantage propre à Lumo : la leçon est placée après `#`. Le navigateur ne l'e
 | Ask Brave, réel, Android, 1 essai | demande envoyée sans validation, quiz dans un bloc à copier, lien de retour non cliquable : copier-coller nécessaire |
 | ChatGPT, réel, Android, 2 essais | appli ouverte sur le compte de Yannick, demande préremplie ; lien de retour cliquable depuis que sa forme a été simplifiée |
 | Duck.ai, envoi direct, réel, Android, 1 essai | demande partie sans validation, réussi |
-| Perplexity, réel, Android, 1 essai | demande partie sans validation, réussi sans compte |
+| Perplexity, réel, Android, 1 essai | demande partie sans validation, réussi sans compte ; ensuite, sans l'appli installée, lien de retour non fonctionnel (lien simplifié, à réessayer) |
 | Grok, réel, Android, 1 essai | demande partie sans validation, 20 questions sur 20, aucune jugée fausse |
 | Mode IA de Google, réel, Android, 1 essai | avertissement à valider, lien de retour non cliquable, quiz invisible ; depuis, la demande réclame un bloc à copier (non essayé) |
 | Lumo, réel, mêmes conditions, 7 essais sur 6 leçons | 7 quiz sur 7 créés seuls, 20 questions sur 20, aucune jugée fausse, environ 1 minute, 4 clics |
