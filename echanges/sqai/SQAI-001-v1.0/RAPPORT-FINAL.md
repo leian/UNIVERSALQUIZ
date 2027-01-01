@@ -1,7 +1,7 @@
 # SQAI-001 : rapport (1er janvier 2027)
 
 ## Réponse courte
-Le parcours « texte → lien prérempli → lien de retour » se généralise : **dix méthodes par lien** sont prêtes dans le site de test, et SQAI-Router choisit entre elles. **Duck.ai et Lumo ont réussi en vrai sur Android** : 13 quiz reçus sur 13, sans copier-coller, une seule question jugée fausse sur les 11 quiz notés. Duck.ai avait déjà réussi avant (essais de Yannick sur Android avec le prototype ChatGPT : 20 questions sur 20 en V41, V42 et V44). Lumo est validé comme secours : 7 quiz sur 7. Les autres restent à essayer sur de vrais appareils.
+Le parcours « texte → lien prérempli → lien de retour » se généralise : **quatorze méthodes par lien et deux par copier-coller** sont prêtes dans le site de test, et SQAI-Router choisit entre elles. **Duck.ai et Lumo ont réussi en vrai sur Android** : 13 quiz reçus sur 13, sans copier-coller, une seule question jugée fausse sur les 11 quiz notés. Duck.ai avait déjà réussi avant (essais de Yannick sur Android avec le prototype ChatGPT : 20 questions sur 20 en V41, V42 et V44). Lumo est validé comme secours : 7 quiz sur 7. Perplexity, Grok, ChatGPT et « Duck.ai, envoi direct » ont réussi une fois chacun : ils servent de relais (voir « Chaîne de secours »). Les autres restent à essayer.
 
 ## Niveau de preuve
 | Mention | Sens |
@@ -18,10 +18,25 @@ Claude n'a interrogé aucun service d'IA : ces sites sont bloqués depuis l'envi
 |---|---|---|---|---|---|
 | **Duck.ai** | `duckduckgo.com/?ia=chat&bang=1&q=` (adresse de la V59) | par le parent | 3 | réservé aux adultes, quota quotidien non publié | Réel |
 | **Lumo** | `lumo.proton.me/guest#q=` ([code Proton](https://github.com/ProtonMail/WebClients/blob/main/applications/lumo/src/app/hooks/useQueryParam.ts)) | automatique | 4 (mesurés) | avertissement avant le lien de retour, quota non publié | Réel (7 essais) |
-| Perplexity | `perplexity.ai/search?q=` | automatique | 2 | [connexion demandée sur iPhone](https://dev.to/davidgomezdev/how-to-open-chatgpt-claude-gemini-perplexity-and-mistral-with-a-prompt-from-a-link-tested-5db), [18 ans](https://www.perplexity.ai/hub/legal/terms-of-service) | Tiers |
+| **Perplexity** | `perplexity.ai/search?q=` | automatique | 2 (mesurés 3) | [connexion demandée sur iPhone](https://dev.to/davidgomezdev/how-to-open-chatgpt-claude-gemini-perplexity-and-mistral-with-a-prompt-from-a-link-tested-5db), [18 ans](https://www.perplexity.ai/hub/legal/terms-of-service) | Tiers |
 | ChatGPT | `chatgpt.com/?q=` | automatique sans compte, par le parent avec compte | 3 à 4 | [avertissement sur les liens non vérifiés](https://openai.com/index/ai-agent-link-safety) | Tiers |
-| Ask Brave | `search.brave.com/ask?q=` ([code Brave](https://github.com/brave/brave-core)) | automatique, à confirmer | 2 | moteur de recherche : format incertain | Code |
-| Grok | `grok.com/?q=` | à vérifier | 3 | accès sans compte selon le pays | Tiers |
+| Ask Brave | `search.brave.com/ask?q=` ([code Brave](https://github.com/brave/brave-core)) | automatique | 4 | lien de retour non cliquable, bloc à copier | Réel (échec du lien) |
+| **Grok** | `grok.com/?q=` | automatique | 2 (mesurés 3) | accès sans compte à confirmer | Réel (1 essai) |
+| Z.ai | `chat.z.ai/?q=` | par le parent | 3 | service chinois | Tiers |
+| Kimi | `kimi.com/_prefill_chat?prefill_prompt=` | automatique | 2 | service chinois, leçon plus courte (5 600 caractères) | Tiers |
+| Qwen | `chat.qwen.ai/?text=` | par le parent | 4 | service chinois, [année de naissance demandée](https://toolfolio.com/articles/is-qwen-chat-free-daily-limits-guest-access-new-paid-plans-and-best-free-alternatives) | Tiers |
+| Mode IA de Google | `google.com/search?udm=50&q=` | après un avertissement | 5 | bloc à copier | Réel (échec du lien) |
+| Euria | [sans compte](https://news.infomaniak.com/en/euria-sovereign-ai-assistant/), demande à coller | par le parent | 5 | aucun lien prérempli | Tiers |
+| Gemini | [sans compte](https://nottrackai.com/learn/which-ai-chats-work-without-an-account), demande à coller | par le parent | 6 | deux copier-coller | Tiers |
+
+### Chaîne de secours
+Demande de Yannick : beaucoup de solutions, pour passer les quotas et les pannes. Si une IA est indisponible, SoccaQuiz garde la leçon et propose la suivante ; le parent clique lui-même, rien n'est renvoyé en silence.
+1. Validées (5 essais réels) : Duck.ai, Lumo.
+2. Réussies au moins une fois en vrai : « Duck.ai, envoi direct », Perplexity, Grok, ChatGPT.
+3. Copier-coller vers l'IA de son choix.
+4. Jamais réussies : visibles sur le site de test seulement.
+
+« Duck.ai » et « Duck.ai, envoi direct » partagent le même quota : si Duck.ai est indisponible, les deux sont sautées. Les services chinois sont nommés comme tels et classés après les autres à égalité.
 
 Avantage propre à Lumo : la leçon est placée après `#`. Le navigateur ne l'envoie donc pas au serveur avec l'adresse. Avec `?q=`, elle peut figurer dans les journaux du service et dans l'historique du navigateur.
 
@@ -32,7 +47,7 @@ Avantage propre à Lumo : la leçon est placée après `#`. Le navigateur ne l'e
 | Claude | lien `claude.ai/new?q=` | préremplie ; perdue si non connecté (Tiers) | préremplie (Tiers) | préremplie (Tiers) |
 | Le Chat | lien | envoi automatique (Tiers) | demande non affichée si non connecté (Tiers) | envoi automatique (Tiers) |
 | HuggingChat | lien `?q=` | compte obligatoire (Code) | non testé | non testé |
-| Gemini | pas de lien ; partage des photos | non testé avec nos consignes | non testé | copier-coller |
+| Gemini | pas de lien ; demande à coller ou partage des photos | non testé avec nos consignes | non testé | copier-coller |
 
 **Photos directement dans l'appli (stratégie B).** Elle évite l'OCR, mais coûte plus de gestes : feuille de partage, choix de l'appli, envoi, retour. Essai réel de Yannick (28 nov. 2026, Android) : ChatGPT garde photos et texte ; Claude, Grok et Le Chat ne gardent que les photos, donc il faut coller les consignes. **À réserver aux leçons que l'OCR lit mal.**
 
@@ -44,10 +59,10 @@ Avantage propre à Lumo : la leçon est placée après `#`. Le navigateur ne l'e
 **Envoi sans validation** (souhait de Yannick). Observé avec Lumo, Ask Brave, Perplexity et Duck.ai. Annoncé par des tiers pour Le Chat. Pour Duck.ai, le paramètre `prompt=1` existe dans le [code de son application](https://github.com/duckduckgo/Android/blob/develop/duckchat/duckchat-impl/src/main/java/com/duckduckgo/duckchat/impl/RealDuckChat.kt), mais il n'est pas documenté pour les autres sites : méthode séparée « Duck.ai, envoi direct », réussie au premier essai de Yannick. ChatGPT avec compte et Claude gardent la validation du parent. Le clic dans SoccaQuiz, qui nomme le destinataire, reste toujours obligatoire.
 
 ## 3. Écartées
-- **Mode IA de Google** (essai réel, Android) : avertissement à faire défiler et à valider avant l'envoi, puis lien de retour non cliquable et quiz invisible dans la réponse.
 - **Copilot** : [compte obligatoire](https://windowsreport.com/microsoft-copilot-seems-to-be-making-sign-in-mandatory-across-edge-bing-and-mobile-apps/), aucun paramètre confirmé.
-- **Gemini par lien** : [aucun paramètre](https://wpformation.com/boutons-ia-wordpress/).
-- **DeepSeek, Qwen, ChatPDF** : aucun lien prérempli sans compte trouvé.
+- **Gemini par lien** : [aucun paramètre](https://wpformation.com/boutons-ia-wordpress/) ; proposé avec une demande à coller.
+- **DeepSeek, Meta AI** : [compte obligatoire](https://nottrackai.com/learn/which-ai-chats-work-without-an-account).
+- **ChatPDF** : fichier à déposer à la main.
 
 ## 4. Essais faits
 | Essai | Résultat |
@@ -57,9 +72,11 @@ Avantage propre à Lumo : la leçon est placée après `#`. Le navigateur ne l'e
 | ChatGPT, réel, Android, 2 essais | appli ouverte sur le compte de Yannick, demande préremplie ; lien de retour cliquable depuis que sa forme a été simplifiée |
 | Duck.ai, envoi direct, réel, Android, 1 essai | demande partie sans validation, réussi |
 | Perplexity, réel, Android, 1 essai | demande partie sans validation, réussi sans compte |
+| Grok, réel, Android, 1 essai | demande partie sans validation, 20 questions sur 20, aucune jugée fausse |
+| Mode IA de Google, réel, Android, 1 essai | avertissement à valider, lien de retour non cliquable, quiz invisible ; depuis, la demande réclame un bloc à copier (non essayé) |
 | Lumo, réel, mêmes conditions, 7 essais sur 6 leçons | 7 quiz sur 7 créés seuls, 20 questions sur 20, aucune jugée fausse, environ 1 minute, 4 clics |
-| Règles du routeur et du lien | 20 tests sur 20 |
-| Parcours dans Chrome, fausses IA (téléphone, ordinateur, panne, réponse coupée, mauvaise fenêtre, partage Android, photo) | 10 tests sur 10, simulés |
+| Règles du routeur et du lien | 23 tests sur 23 |
+| Parcours dans Chrome, fausses IA (téléphone, ordinateur, panne, réponse coupée, mauvaise fenêtre, partage Android, photo) | 11 tests sur 11, simulés |
 | Import par le vrai code de SoccaQuiz | vrai retour de Duck.ai (votre essai V44) : 20 questions sur 20 jouables |
 | Site publié : photo fabriquée lue sur l'appareil, rien d'envoyé | réussi |
 | Deux petits modèles ouverts sur ordinateur, 11 réponses, ancien format abandonné | 8 importables, 4 avec un lien cliquable, 2 avec le bon code |
@@ -85,7 +102,7 @@ Deux défauts de la V59 corrigés ici, à reporter dans le prototype ChatGPT :
 - **Additions** : l'espace s'écrit `+`, donc « 3 + 4 » revient sous la forme « 3 4 ». La demande impose maintenant « 3 plus 4 ».
 - **Téléphones masqués** : une suite « 0 1 2 3 4 5 6 7 8 9 » dans une leçon était prise pour un numéro et effacée.
 
-**Non testé :** iPhone, iPad et ordinateurs réels, Grok, Le Chat, Claude et HuggingChat, les quotas épuisés, la qualité des illustrations (absentes de ce prototype).
+**Non testé :** iPhone, iPad et ordinateurs réels, Z.ai, Kimi, Qwen, Euria, Gemini, Le Chat, Claude et HuggingChat, les quotas épuisés, la qualité des illustrations (absentes de ce prototype).
 
 ## 5. Coût de Cloud Vision
 [1 000 pages gratuites par mois, puis 1,50 $ les 1 000](https://cloud.google.com/vision/pricing). Hypothèse : 4 quiz par mois et par utilisateur actif, 1,5 page par quiz.
@@ -113,7 +130,7 @@ Les restrictions de la clé actuelle et les coûts facturés n'ont pas pu être 
 ## 6. Classement provisoire
 | Appareil | 1 | 2 | 3 |
 |---|---|---|---|
-| Android | Duck.ai (plus rapide, 3 clics) | Lumo (validé, 4 clics) | appli déjà installée, par lien |
+| Android | Duck.ai (plus rapide, 3 clics) | Lumo (validé, 4 clics) | Perplexity, Grok, ChatGPT (1 essai chacun) |
 | iPhone, iPad dans Safari | Duck.ai (à valider) | Lumo (à valider) | ChatGPT (à valider) |
 | iPhone, icône d'écran d'accueil | Duck.ai avec un copier-coller | – | – |
 | Ordinateur | Duck.ai (à valider) | Lumo (à valider) | Claude ou ChatGPT avec compte |

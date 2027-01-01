@@ -44,6 +44,9 @@ function refus(m, f, c, regles, demandeLongueur) {
   return '';
 }
 
+/** Validée (5 essais réels), puis réussie au moins une fois en vrai, puis copier-coller universel, puis jamais réussie (site de test seulement). */
+const rang = m => m.etat === 'valide' || m.mesure ? 0 : m.etat === 'reussi' ? 1 : m.etat === 'secours' ? 2 : 3;
+
 /**
  * Classe les méthodes. Renvoie { choisie, classement, ecartees, motif }.
  * Ordre : préférence du parent, dernière réussite, méthodes prouvées avant les méthodes à tester, puis les huit critères demandés par Yan, puis l'identifiant (résultat toujours identique).
@@ -56,7 +59,7 @@ export function choisir(registre, c, demandeLongueur = () => 0) {
     if (r) ecartees.push({ id: m.id, raison: r }); else gardees.push({ ...m, f });
   }
   const derniere = c.journal?.reussite, p = c.preference;
-  const cle = m => [m.id === p ? 0 : 1, m.id === derniere ? 0 : 1, m.etat === 'secours' || m.etat === 'essai' && !m.mesure ? 1 : 0, m.etat === 'secours' ? 1 : 0, m.clics, -(m.probabilite ?? 0), m.copier ? 1 : 0, -(m.qualite ?? 0), -m.f.confidentialite, -m.rapidite, m.coutCentimes || 0, -m.f.perennite];
+  const cle = m => [m.id === p ? 0 : 1, m.id === derniere ? 0 : 1, rang(m), m.clics, -(m.probabilite ?? 0), m.copier ? 1 : 0, -(m.qualite ?? 0), -m.f.confidentialite, -m.rapidite, m.coutCentimes || 0, -m.f.perennite];
   gardees.sort((x, y) => { const a = cle(x), b = cle(y); for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return a[i] - b[i]; return x.id < y.id ? -1 : 1; });
   const choisie = gardees[0] || null;
   return { choisie, classement: gardees, ecartees, motif: !choisie ? 'aucune' : choisie.id === p ? 'preference' : choisie.id === derniere ? 'derniere reussite' : 'classement' };

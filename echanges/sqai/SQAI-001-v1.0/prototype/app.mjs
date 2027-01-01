@@ -25,7 +25,7 @@ async function lirePhotos(fichiers) {
 for (const i of ['texte', 'relu', 'nombre', 'classe']) $(i).oninput = () => montrer();
 
 // --- choix de la méthode
-const texteDemande = (m, c = 'AAAAAAAA') => demande({ texte: $('texte').value, classe: $('classe').value, nombre: +$('nombre').value, code: c, retour: ACCUEIL, photos: !!m.photos, chevrons: m.chevrons !== false });
+const texteDemande = (m, c = 'AAAAAAAA') => demande({ texte: $('texte').value, classe: $('classe').value, nombre: +$('nombre').value, code: c, retour: ACCUEIL, photos: !!m.photos, chevrons: m.chevrons !== false, bloc: !!m.bloc });
 const contexte = () => ({ appareil, essais: true, maintenant: Date.now(), comptes: mem.lire('comptes', []), preference: mem.lire('preference', null), journal: mem.lire('journal', {}), resultats: mem.lire('essais', []), lecon: { texte: !!$('texte').value.trim(), photos: photos.length, aRelire: aRelire && !$('relu').checked } });
 function montrer() {
   const t = !!$('texte').value.trim(); $('zone-texte').hidden = !t && !photos.length; $('zone-relu').hidden = !(aRelire && t); $('choix').hidden = !t && !photos.length; if ($('choix').hidden) return;
@@ -34,12 +34,13 @@ function montrer() {
   $('bloque').textContent = choix ? '' : aRelire && !$('relu').checked && t ? 'Relisez le texte, puis cochez la case.' : 'Aucune méthode ne convient pour cette leçon.';
   $('methodes').replaceChildren(...r.classement.filter(m => m !== choix).map(m => { const b = el('button', m.nom || m.f.nom, 'methode'); b.append(el('small', (m.note || m.f.note) + (m.etat === 'essai' ? ' À tester.' : ''))); b.onclick = () => { mem.garder('preference', m.id); montrer(); $('creer').scrollIntoView({ block: 'center' }); }; return b; }), ...r.ecartees.map(x => el('p', `${M[x.id].nom || F[M[x.id].fournisseur].nom} : ${x.raison}.`)));
 }
-for (const [id, f] of Object.entries(F)) if (registre.methodes.some(m => m.fournisseur === id && m.canal === 'lien') && f.compte === 'requis') { const l = el('label'), c = Object.assign(el('input'), { type: 'checkbox', checked: mem.lire('comptes', []).includes(id) }); c.onchange = () => { const v = new Set(mem.lire('comptes', [])); c.checked ? v.add(id) : v.delete(id); mem.garder('comptes', [...v]); montrer(); }; l.append(c, ' ' + f.nom); $('comptes').append(l); }
+for (const [id, f] of Object.entries(F)) if (registre.methodes.some(m => m.fournisseur === id && m.canal !== 'partage') && f.compte === 'requis') { const l = el('label'), c = Object.assign(el('input'), { type: 'checkbox', checked: mem.lire('comptes', []).includes(id) }); c.onchange = () => { const v = new Set(mem.lire('comptes', [])); c.checked ? v.add(id) : v.delete(id); mem.garder('comptes', [...v]); montrer(); }; l.append(c, ' ' + f.nom); $('comptes').append(l); }
 
 // --- envoi : toujours après un clic du parent, avec le nom du service sur le bouton
 async function envoyer(m, s) {
-  const d = demande({ texte: s.texte, classe: s.classe, nombre: s.nombre, code: s.code, retour: ACCUEIL, photos: !!m.photos, chevrons: m.chevrons !== false });
+  const d = demande({ texte: s.texte, classe: s.classe, nombre: s.nombre, code: s.code, retour: ACCUEIL, photos: !!m.photos, chevrons: m.chevrons !== false, bloc: !!m.bloc });
   if (m.canal === 'lien') { window.open(adresse(m, d), '_blank', 'noopener,noreferrer'); return; }
+  if (m.canal === 'coller') { const ok = await navigator.clipboard.writeText(d).then(() => true, () => false); if (!ok) { $('a-etat').textContent = 'La copie a été refusée par le navigateur.'; return; } window.open(m.url, '_blank', 'noopener,noreferrer'); return; }
   const copie = navigator.clipboard?.writeText(d).then(() => true, () => false);
   if (m.canal === 'partage') await navigator.share({ files: photos.filter(p => p.type.startsWith('image/')), text: d });
   $('a-etat').textContent = await copie ? 'Demande copiée : collez-la dans l’IA.' : 'La copie a été refusée par le navigateur.';
@@ -50,24 +51,25 @@ $('creer').onclick = () => {
 };
 function attendre() {
   const m = M[session.methode], f = F[m.fournisseur]; $('creation').hidden = $('retour').hidden = true; $('attente').hidden = false; $('a-zone').hidden = true; $('a-etat').textContent = '';
-  $('a-titre').textContent = `Quiz en préparation avec ${f.nom}`; $('a-texte').textContent = `Dans ${f.nom}, ${m.envoi === 'auto' ? 'attendez la réponse' : 'envoyez la demande'}, puis ${m.copier ? 'copiez-la, revenez ici et cliquez sur « Coller la réponse »' : 'cliquez sur « Retourner sur SoccaQuiz »'}.`;
+  $('a-titre').textContent = `Quiz en préparation avec ${f.nom}`; $('a-texte').textContent = `Dans ${f.nom}, ${m.canal === 'coller' ? 'collez la demande déjà copiée et envoyez-la' : m.envoi === 'auto' ? 'attendez la réponse' : 'envoyez la demande'}, puis ${m.copier ? 'copiez-la, revenez ici et cliquez sur « Coller la réponse »' : 'cliquez sur « Retourner sur SoccaQuiz »'}.`;
 }
 $('a-rouvrir').onclick = () => envoyer(M[session.methode], session).catch(() => {});
 $('a-coller').onclick = async () => { let t = ''; try { t = await navigator.clipboard.readText(); } catch { /* refusé : champ visible */ } if (contientQuiz(t)) recevoir(t, 'colle'); else { $('a-zone').hidden = false; $('a-champ').focus(); } };
 $('a-champ').oninput = e => { if (/FIN\b/.test(e.target.value) && contientQuiz(e.target.value)) recevoir(e.target.value, 'colle'); };
-function echec(type) { const m = M[session.methode]; mem.garder('journal', noter(mem.lire('journal', {}), m.id, m.fournisseur, type, Date.now())); if (mem.lire('preference') === m.id) mem.garder('preference', null); consigner({ reussi: false, etat: type }); reprendre(); }
+function echec(type) { const m = M[session.methode]; mem.garder('journal', noter(mem.lire('journal', {}), m.id, m.fournisseur, type, Date.now())); if (mem.lire('preference') === m.id) mem.garder('preference', null); consigner({ reussi: false, etat: type }); S.abandonner(session.code); reprendre(); }
 $('a-echec').onclick = () => echec('echec'); $('a-indispo').onclick = () => echec('indisponible');
 /** La leçon est toujours là : aucune nouvelle photo. Le parent choisit lui-même l'IA suivante. */
 function reprendre() { if (session?.texte) { $('texte').value = session.texte; $('classe').value = session.classe; $('matiere').value = session.matiere || 'autre'; $('nombre').value = session.nombre; $('enfant').value = session.enfant; source = session.lecon; } $('attente').hidden = $('retour').hidden = true; $('creation').hidden = false; montrer(); if (choix) $('bloque').textContent = `Votre leçon est conservée. Vous pouvez essayer ${choix.nom ? `« ${choix.nom} »` : choix.f.nom}.`; }
 
 // --- retour
-function consigner(x) { const E = mem.lire('essais', []); E.push({ date: new Date().toISOString(), methode: session.methode, lecon: session.lecon, demandees: session.nombre, secondes: Math.round((Date.now() - session.creee) / 1000), clicsSite: session.clics, os: appareil.os.valeur, navigateur: appareil.navigateur.valeur, pwa: appareil.pwa.valeur, ...x }); mem.garder('essais', E.slice(-200)); journal(); }
+/** Une seule ligne par demande : un nouvel état remplace le précédent. */
+function consigner(x) { const E = mem.lire('essais', []).filter(e => !e.codeAttendu || e.codeAttendu !== session.code); E.push({ date: new Date().toISOString(), methode: session.methode, lecon: session.lecon, demandees: session.nombre, secondes: Math.round((Date.now() - session.creee) / 1000), clicsSite: session.clics, os: appareil.os.valeur, navigateur: appareil.navigateur.valeur, pwa: appareil.pwa.valeur, codeAttendu: session.code, ...x }); mem.garder('essais', E.slice(-200)); journal(); }
 function recevoir(entree, voie, confirme) {
   const t = Date.now(), lu = lire(entree), codeRecu = lu.code, attendue = S.derniere(t); if (confirme) lu.code = confirme; const profil = s => s.enfant === 'a' ? 'profil d’essai A' : 'profil d’essai B'; session = lu.code && S.trouver(lu.code, t) || session; const a = accepter(lu, lu.code ? S.trouver(lu.code, t) : null, t, !!confirme);
   $('creation').hidden = $('attente').hidden = true; $('retour').hidden = false; $('r-questions').replaceChildren(); $('r-note').hidden = $('r-autre').hidden = $('r-oui').hidden = true; quiz = lu.lignes?.length ? enLignes(lu) : null;
   const dire = (h, p) => { $('r-titre').textContent = h; $('r-texte').textContent = p; };
   if (a.etat === 'pret' && S.servir(session.code, t)) {
-    quiz = a.texte; mem.garder('journal', noter(mem.lire('journal', {}), session.methode, M[session.methode].fournisseur, 'reussi', t)); consigner({ reussi: true, etat: 'pret', voie, recues: a.nombre, ecartees: a.ecartees, surplus: a.surplus, raisons: lu.refusees.map(x => x.raison), motif: lu.motif, codeRecu: codeRecu === session.code ? 'exact' : codeRecu, codeAttendu: session.code, caracteres: String(entree).length });
+    quiz = a.texte; mem.garder('journal', noter(mem.lire('journal', {}), session.methode, M[session.methode].fournisseur, 'reussi', t)); consigner({ reussi: true, etat: 'pret', voie, recues: a.nombre, ecartees: a.ecartees, surplus: a.surplus, raisons: lu.refusees.map(x => x.raison), motif: lu.motif, codeRecu: codeRecu === session.code ? 'exact' : codeRecu, caracteres: String(entree).length });
     dire(`Quiz créé : ${lu.titre}`, `${a.nombre} questions pour le ${profil(a)}.`); $('r-note').hidden = false; $('r-note').reset();
   } else if (a.etat === 'incomplet') { consigner({ reussi: false, etat: 'incomplet', voie, recues: a.recues, raisons: lu.refusees.map(x => x.raison) }); dire('Quiz incomplet', `${a.recues} questions correctes sur ${a.attendues} demandées. Rien n’a été créé.`); $('r-autre').hidden = false; }
   else if (a.etat === 'deja-servie') dire('Quiz déjà créé', 'Ce lien a déjà servi. Rien n’a été créé en double.');
