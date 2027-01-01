@@ -31,9 +31,9 @@ Claude n'a interrogé aucun service d'IA : ces sites sont bloqués depuis l'envi
 ### Chaîne de secours
 Demande de Yannick : beaucoup de solutions, pour passer les quotas et les pannes. Si une IA est indisponible, SoccaQuiz garde la leçon et propose la suivante ; le parent clique lui-même, rien n'est renvoyé en silence.
 Ordre fixé par Yannick le 1er janvier 2027 (`ordre` dans `registre.json`) :
-1. Lumo, 2. Grok, 3. Perplexity, 4. Duck.ai (envoi direct, puis avec validation), 5. ChatGPT, 6. Z.ai, 7. Qwen, puis copier-coller vers l'IA de son choix.
+1. Grok, 2. Perplexity, 3. Duck.ai (envoi direct, puis avec validation), 4. ChatGPT, 5. Lumo, 6. Z.ai, 7. Qwen, puis copier-coller vers l'IA de son choix.
 
-Lumo et Duck.ai sont validés par au moins 5 essais ; les autres ont réussi une seule fois. Z.ai et Qwen sont très lents. Choisir une autre IA ne vaut que pour un quiz : le suivant repart de Lumo. Les IA jamais réussies restent visibles sur le site de test seulement.
+Lumo et Duck.ai sont validés par au moins 5 essais ; les autres ont réussi une seule fois. Z.ai et Qwen sont très lents. Choisir une autre IA ne vaut que pour un quiz : le suivant repart de Grok. Les IA jamais réussies restent visibles sur le site de test seulement.
 
 « Duck.ai » et « Duck.ai, envoi direct » partagent le même quota : si Duck.ai est indisponible, les deux sont sautées. Les services chinois sont nommés comme tels et classés après les autres à égalité.
 
@@ -130,14 +130,14 @@ Les restrictions de la clé actuelle et les coûts facturés n'ont pas pu être 
 ## 6. Classement provisoire
 | Appareil | 1 | 2 | 3 |
 |---|---|---|---|
-| Android | Lumo (validé, 4 clics) | Grok (1 essai) | Perplexity (1 essai), puis Duck.ai (validé) |
-| iPhone, iPad dans Safari | Lumo (à valider) | Grok (à valider) | Duck.ai (à valider) |
-| iPhone, icône d'écran d'accueil | Lumo avec un copier-coller | – | – |
-| Ordinateur | Lumo (à valider) | Grok (à valider) | Perplexity (à valider) |
+| Android | Grok (1 essai) | Perplexity (1 essai) | Duck.ai (validé), puis ChatGPT et Lumo |
+| iPhone, iPad dans Safari | Grok (à valider) | Duck.ai (à valider) | Lumo (à valider) |
+| iPhone, icône d'écran d'accueil | Grok avec un copier-coller | – | – |
+| Ordinateur | Grok (à valider) | Perplexity (à valider) | Duck.ai (à valider) |
 
 ## 7. Parcours recommandé
 1. Photo, lecture sur l'appareil, relecture rapide par le parent.
-2. Un seul bouton : « Créer le quiz avec Lumo », avec le nom du destinataire.
+2. Un seul bouton : « Créer le quiz avec Grok », avec le nom du destinataire.
 3. En cas d'échec, la leçon reste là et SoccaQuiz propose l'IA suivante. Le parent clique lui-même.
 4. Retour par le lien, création automatique seulement si tout est vérifié.
 
