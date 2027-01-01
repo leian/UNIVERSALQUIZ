@@ -51,6 +51,7 @@ Avantage propre à Lumo : la leçon est placée après `#`. Le navigateur ne l'e
 | Essai | Résultat |
 |---|---|
 | Duck.ai, réel, Android et Chrome, 6 leçons (Yannick, 1er janv.) | 6 quiz reçus sur 6 : 3 créés seuls (Sciences, Français, Anglais), 3 après confirmation |
+| ChatGPT, réel, Android, 1 essai | appli ouverte sur le compte de Yannick, demande préremplie, mais lien de retour non cliquable ; forme du lien changée, à réessayer |
 | Lumo, réel, mêmes conditions, 7 essais sur 6 leçons | 7 quiz sur 7 créés seuls, 20 questions sur 20, aucune jugée fausse, environ 1 minute, 4 clics |
 | Règles du routeur et du lien | 20 tests sur 20 |
 | Parcours dans Chrome, fausses IA (téléphone, ordinateur, panne, réponse coupée, mauvaise fenêtre, partage Android, photo) | 10 tests sur 10, simulés |
