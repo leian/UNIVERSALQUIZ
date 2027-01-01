@@ -53,6 +53,8 @@ Avantage propre à Lumo : la leçon est placée après `#`. Le navigateur ne l'e
 
 **Texte vers l'appli installée** (demande de Yannick : que cela marche avec l'appli ou le compte du parent). Le bouton « Envoyer à mon appli IA » ouvre le menu Partager du téléphone avec la demande complète ; le parent choisit son appli. C'est la voie prévue pour Copilot et Gemini, qui ignorent les liens préremplis. La demande est aussi copiée, au cas où l'appli ne la reprend pas. Essai réel de Yannick : la demande arrive dans Copilot, sans lien de retour. Les autres applis restent à essayer.
 
+**Site web plutôt que l'appli.** Case « Ouvrir le site web de l'IA, pas son appli » : SoccaQuiz passe par une page relais, car Android n'ouvre en principe une appli que juste après un clic. À vérifier sur un vrai téléphone. Solution sûre : désactiver l'ouverture des liens dans les réglages Android de l'appli.
+
 **Retour sans collage.** Quand l'IA ne donne pas de lien, le parent touche « Copier » dans l'IA puis revient : SoccaQuiz lit la réponse copiée et crée le quiz. Chrome demande l'autorisation une fois, au premier « Coller la réponse ». Lecture sur l'appareil, pendant une attente seulement, et tout texte sans le bon code est ignoré. Simulé ; Safari exige un geste à chaque fois. Un site ne peut ni choisir l'appli à la place du parent dans le menu Partager, ni lire la réponse à l'intérieur d'une autre appli.
 
 **Retour vers SoccaQuiz.**
@@ -81,7 +83,7 @@ Avantage propre à Lumo : la leçon est placée après `#`. Le navigateur ne l'e
 | Mode IA de Google, réel, Android, 1 essai | avertissement à valider, lien de retour non cliquable, quiz invisible ; depuis, la demande réclame un bloc à copier (non essayé) |
 | Lumo, réel, mêmes conditions, 7 essais sur 6 leçons | 7 quiz sur 7 créés seuls, 20 questions sur 20, aucune jugée fausse, environ 1 minute, 4 clics |
 | Règles du routeur et du lien | 25 tests sur 25 |
-| Parcours dans Chrome, fausses IA (téléphone, ordinateur, panne, réponse coupée, mauvaise fenêtre, partage Android, photo) | 18 tests sur 18, simulés |
+| Parcours dans Chrome, fausses IA (téléphone, ordinateur, panne, réponse coupée, mauvaise fenêtre, partage Android, photo) | 19 tests sur 19, simulés |
 | Import par le vrai code de SoccaQuiz | vrai retour de Duck.ai (votre essai V44) : 20 questions sur 20 jouables |
 | Site publié : photo fabriquée lue sur l'appareil, rien d'envoyé | réussi |
 | Deux petits modèles ouverts sur ordinateur, 11 réponses, ancien format abandonné | 8 importables, 4 avec un lien cliquable, 2 avec le bon code |
