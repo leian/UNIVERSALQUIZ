@@ -1,6 +1,6 @@
 import os,re,zlib,sys,time,random,pickle,json,numpy as np,cv2,torch
 from reseau import *; from mesure import *
-# CORPUS_LIGNES : corpus.pkl (corpus.py, ecole.py, photos.py). ENFANTS : cz.pkl (enfants.py). GRAINE : tirage.
+# CORPUS_LIGNES : corpus.pkl (corpus.py, ecole.py, photos.py). ENFANTS : cz.pkl (enfants.py). RIMES : rimes.pkl (rimes.py). GRAINE : tirage.
 # usage : entrainer.py nom depart|- lots taille lr [pages de test,…|-] [part réelle]
 FR=('Copiste-d-un-jour','cremma-wikipedia','moonshines','CREMMA-AN-TestamentDePoilus','peraire-ground-truth','CREMMA-MSS-20','dataset-celestine-doniau-danest')
 COTE=('Copiste-d-un-jour','cremma-wikipedia','gnhk'); PHOTO=('ecole','gnhk')
@@ -54,6 +54,9 @@ if os.environ.get('ENFANTS'):
             k=80/g_.shape[0]; g_=cv2.resize(g_,(int(g_.shape[1]*k),80),interpolation=cv2.INTER_AREA)
             if 60<g_.shape[1]<=1500: EN.append((g_,cod(t_)))
     print('lignes enfants',len(EN),flush=True)
+RI=[]
+if os.environ.get('RIMES'):
+    RI=[(g_,cod(t_)) for _,g_,t_,_ in pickle.load(open(os.environ['RIMES'],'rb'))[0] if g_.shape[1]<=1500]; print('lignes RIMES',len(RI),flush=True)
 def pioche(L,m,w): return [(x[0],x[1]) for x in sorted(rg.sample(L,min(len(L),m*6)),key=lambda x:abs(x[0].shape[1]-w))[:m]]
 if part:
     for l in D:
@@ -75,9 +78,10 @@ def lots():
         if RL:
             m=round(B*part); w=np.mean([x[0][0].shape[1] for x in b[m:]]) if m<B else 700; c=sorted(rg.sample(RL,min(len(RL),m*4)),key=lambda x:abs(x[0].shape[1]-w))[:m]; b=b[m:]+[(x,1) for x in c]
         if HC:
-            w=b[-1][0][0].shape[1] if rg.random()<.4 else rg.uniform(500,1400); f=round(B*(.33 if EN else .42)); e=round(B*(.08 if EN else .12)); ph=round(B*(.17 if EN else .21)); en=round(B*.25) if EN else 0
-            b=[(x,0) for x in pioche(CF,f,w)+pioche(CE,e,w)+pioche(EN,en,w)+pioche(CP,ph,w)+pioche(rg.sample(S,400),B-f-e-ph-en,w)]
-            b=[((reglure(g),y),z) if i<f+e+en and rg.random()<.6 else ((g,y),z) for i,((g,y),z) in enumerate(b)]
+            w=b[-1][0][0].shape[1] if rg.random()<.4 else rg.uniform(500,1400); f=round(B*(.33 if EN else .42)); e=round(B*(.08 if EN else .12)); ph=round(B*(.17 if EN else .21)); en=round(B*.25) if EN else 0; ri=0
+            if RI: f,ri,e,en,ph=[round(B*q) for q in (.25,.25,.08,.17,.17)]
+            b=[(x,0) for x in pioche(CF,f,w)+pioche(CE,e,w)+pioche(EN,en,w)+pioche(RI,ri,w)+pioche(CP,ph,w)+pioche(rg.sample(S,400),B-f-e-ph-en-ri,w)]
+            b=[((reglure(g),y),z) if i<f+e+en+ri and rg.random()<.6 else ((g,y),z) for i,((g,y),z) in enumerate(b)]
         yield b
 t0=time.time(); pe=0; L=lots()
 for it in range(N):

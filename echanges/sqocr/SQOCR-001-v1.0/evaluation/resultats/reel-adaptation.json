@@ -194,5 +194,48 @@
  "enfants_tcheques_autres": {
   "E": 0.2654,
   "prolongation_seule": 0.1168
+ },
+ "G": {
+  "entrainement": "F prolongé avec RIMES 2011 (CC BY-NC 4.0), moyenne des poids, élève jamais vue",
+  "navigateur_cer_lignes": {
+   "manuscrit": 0.0612,
+   "imprime": 0.0901,
+   "mixte": 0.028
+  },
+  "manuscrit_wer_lignes": 0.2723,
+  "manuscrit_erreurs_signalees": 0.9052,
+  "lecteur_seul": {
+   "eleve": 0.0588,
+   "mains_inconnues": {
+    "lignes": 283,
+    "mains": 46,
+    "cer": 0.0758,
+    "mediane_par_main": 0.072,
+    "pire_decile": 0.125
+   },
+   "rimes_test": {
+    "lignes": 377,
+    "courriers": 100,
+    "cer": 0.0754,
+    "mediane_par_courrier": 0.06,
+    "pire_decile": 0.157
+   },
+   "photos_gnhk": {
+    "lignes": 318,
+    "feuillets": 35,
+    "cer": 0.1215
+   },
+   "enfants_tcheques": {
+    "lignes": 178,
+    "enfants": 28,
+    "cer": 0.1216,
+    "reserve": "mêmes phrases que dans l’entraînement"
+   }
+  }
+ },
+ "rimes_test_autres": {
+  "avant_adaptation": 0.1335,
+  "F": 0.09,
+  "prolongation_seule": 0.0696
  }
 }

@@ -32,7 +32,7 @@ Le modèle A de référence est celui prévu au départ (fin des 600 pas). Les m
 Une élève, 7 pages, transcriptions faites par Claude et non vérifiées. Le jeu est trop petit pour promettre un taux aux familles. Durée sur téléphone non remesurée avec ce modèle (même taille, lignes moins hautes).
 
 ## Confidentialité
-Les modèles A, C, E et F n'ont vu aucune photo de l'élève : ils peuvent être essayés en ligne. Les modèles B ont vu le cahier d'une élève : ils restent **hors du dépôt et hors ligne**. Les photos n'ont servi que sur la machine de travail.
+Les modèles A, C, E, F et G n'ont vu aucune photo de l'élève : ils peuvent être essayés en ligne. Les modèles B ont vu le cahier d'une élève : ils restent **hors du dépôt et hors ligne**. Les photos n'ont servi que sur la machine de travail.
 
 ## Refaire l'essai
 Scripts dans `outils/adaptation/`, avec `TRAVAIL` (dossier de travail) et `CORPUS` (pages réelles privées) : `textes.py`, `generer-lignes.mjs`, `preparer.py`, `entrainer.py A - 600 16 4e-4`, `exporter.py`, puis `../compacter-poids.py` vers `prototype/composants/htr-adapte.onnx`. Prérequis : PyTorch, OpenCV, polices `@fontsource` et `an-array-of-french-words` (npm), code `kraken/lib/ppocr` (kraken 7.3) et poids `small.safetensors`. Le second lecteur s'active avec le modèle `sqocr+adapte`.
@@ -116,7 +116,7 @@ E est la moyenne des poids de C et d'une prolongation de 1 200 pas de 12 lignes 
 - [CATMuS Modern](https://huggingface.co/datasets/CATMuS/modern) : pour l'écriture actuelle, il reprend des corpus déjà utilisés.
 - [Handwritten ASAP](https://zenodo.org/records/8088866) : 350 réponses recopiées par des étudiants, CC BY 4.0, mais sans découpage en lignes. Réserve possible.
 - [GoBo](https://zenodo.org/records/8085511) : 37 000 mots isolés en anglais, CC BY 4.0, peu utile pour lire des lignes.
-- [CVL](https://zenodo.org/records/1492267), [IAM](https://zenodo.org/records/19003721), [RIMES](https://zenodo.org/records/10805048) : CC BY-NC 4.0. Décision de Yannick nécessaire.
+- [CVL](https://zenodo.org/records/1492267), [IAM](https://zenodo.org/records/19003721), [RIMES](https://zenodo.org/records/10805048) : CC BY-NC 4.0. Décision de Yannick nécessaire (RIMES autorisé le 1er janvier 2027).
 - Corpus payants (Nexdata) et corpus dont la licence n'est pas claire : écartés.
 
 **Constat** : 12 500 lignes de plus font gagner environ un point. Les corpus libres trouvés n'ont toujours aucun cahier d'enfant français. Le prochain gain important viendra de vraies pages d'élèves. Script ajouté : `photos.py`.
@@ -125,7 +125,7 @@ E est la moyenne des poids de C et d'une prolongation de 1 200 pas de 12 lignes 
 
 # Quatrième essai : écritures d'enfants non françaises (31 décembre 2026, nuit)
 
-**Le modèle F remplace le modèle E.** Il est stable sur les écritures françaises et nettement meilleur sur des enfants.
+**Le modèle F remplaçait le modèle E** (voir le cinquième essai plus bas). Il est stable sur les écritures françaises et nettement meilleur sur des enfants.
 
 | Lecteur seul | Élève, 7 pages | 46 mains françaises mises de côté | 35 photos mises de côté (anglais) | 28 enfants tchèques mis de côté |
 |---|---|---|---|---|
@@ -154,3 +154,26 @@ F est la moyenne à parts égales de E et d'une prolongation de 1 000 pas de 12 
 | [ClozeFormHandwriting](https://zenodo.org/records/18851954) | 3 000 mots en anglais, réponses en classe, CC BY 4.0 | 6 styles seulement, mots isolés, écriture d'allure adulte |
 | [SMHD](https://huggingface.co/datasets/marfberg/Student-Messy-Handwritten-Dataset) | étudiants australiens, anglais | CC BY-NC 4.0 |
 | [ExamHW-OCR](https://zenodo.org/records/19145349) | copies d'examen chinoises | aucune transcription |
+
+---
+
+# Cinquième essai : RIMES (1er janvier 2027)
+
+**Décision de Yannick, 1er janvier 2027** : RIMES, sous licence CC BY-NC 4.0, peut servir à l'entraînement, car SoccaQuiz ne sera jamais commercial.
+
+**Le modèle G remplace le modèle F.** C'est le premier gain net sur l'écriture française depuis le modèle C.
+
+| Lecteur seul | Élève, 7 pages | 46 mains françaises mises de côté | 100 courriers RIMES mis de côté | 35 photos mises de côté (anglais) | 28 enfants tchèques mis de côté |
+|---|---|---|---|---|---|
+| F | 6,1 % | 8,1 % | 9,0 % | 12,3 % | 15,4 % |
+| **G** | **5,9 %** | **7,6 %** | **7,5 %** | **12,2 %** | **12,2 %** |
+
+Moteur complet dans Chrome avec G : manuscrit **6,1 %** (F : 6,2 %), 27,2 % de mots faux (F : 28,0 %), mixte 2,8 %, imprimé 9,0 %. Erreurs signalées sur le manuscrit : 91 %.
+
+**Lecture prudente** : sur l'élève, l'écart est trop petit pour conclure. L'élève plafonne autour de 6 % depuis deux essais. Comme avant, le gain sur les enfants tchèques est surestimé (mêmes phrases). Ces jeux ont servi à comparer plusieurs modèles successifs, ce qui les rend un peu optimistes.
+
+**Corpus** : [RIMES 2011, lignes](https://zenodo.org/records/10805048), courriers fictifs écrits par des adultes, en français, 11 032 lignes retenues. Les 100 courriers de test officiels ne servent qu'à la mesure. Espaces avant point et virgule retirés des transcriptions. Script : `rimes.py`.
+
+G est la moyenne à parts égales de F et d'une prolongation de 1 400 pas de 12 lignes, dont un quart de lignes RIMES (environ 50 min, 0 €). La prolongation seule donnait 6,2 %, 8,0 %, 7,0 %, 12,5 % et 10,8 %.
+
+**Conséquence** : le modèle G ne doit pas être utilisé commercialement. Si SoccaQuiz devenait payant, revenir au modèle F, conservé hors du dépôt et entraîné sans corpus « non commercial » ajouté par SoccaQuiz.
