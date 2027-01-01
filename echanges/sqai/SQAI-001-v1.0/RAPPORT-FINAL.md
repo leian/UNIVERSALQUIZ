@@ -50,9 +50,9 @@ Avantage propre à Lumo : la leçon est placée après `#`. Le navigateur ne l'e
 ## 4. Essais faits
 | Essai | Résultat |
 |---|---|
-| Duck.ai, réel, Android et Chrome, Sciences (Yannick, 1er janv.) | 20 sur 20, 18 s, 3 clics en tout |
-| Lumo, réel, mêmes conditions | 20 sur 20, 58 s, 5 clics en tout (dont 1 pour choisir Lumo) |
-| Règles du routeur et du lien | 18 tests sur 18 |
+| Duck.ai, réel, Android et Chrome, 6 leçons (Yannick, 1er janv.) | 6 quiz reçus sur 6 : 3 créés seuls (Sciences, Français, Anglais), 3 après confirmation |
+| Lumo, réel, Sciences seulement | 20 sur 20, 58 s, 5 clics en tout (dont 1 pour choisir Lumo) |
+| Règles du routeur et du lien | 20 tests sur 20 |
 | Parcours dans Chrome, fausses IA (téléphone, ordinateur, panne, réponse coupée, mauvaise fenêtre, partage Android, photo) | 10 tests sur 10, simulés |
 | Import par le vrai code de SoccaQuiz | vrai retour de Duck.ai (votre essai V44) : 20 questions sur 20 jouables |
 | Site publié : photo fabriquée lue sur l'appareil, rien d'envoyé | réussi |
@@ -64,6 +64,13 @@ Avantage propre à Lumo : la leçon est placée après `#`. Le navigateur ne l'e
 - Les 3 réponses illisibles sont refusées. Les 8 autres donnent au moins 5 questions que le moteur sait jouer.
 - « Jouable » ne veut pas dire « juste » : j'y ai vu de mauvaises réponses marquées bonnes et des questions qui donnent la réponse. La relecture et les contrôles SQGE / SQKE restent nécessaires.
 - La lecture du lien a été assouplie après ces essais (titre, code ou compte oubliés). Les 8 réponses importables sont donc comptées avec des règles ajustées sur elles. Il n'y a pas eu plusieurs essais par leçon et par demande.
+
+### Les 3 confirmations de Duck.ai
+- **Maths** : 19 questions correctes, 2 écartées.
+- **Histoire** : 20 questions, mais le code de contrôle ne correspondait pas. 1 question jugée fausse.
+- **Manuscrit abîmé** : 9 questions sur 20, pour une leçon courte et mal lue.
+
+Corrigé ensuite : 2 questions de réserve demandées, et une petite faute dans le code est acceptée (même nombre, au moins 3 mots sur 4). La cause exacte n'était pas enregistrée ; elle l'est maintenant dans les résultats copiés. Ces corrections n'ont pas encore été essayées avec une vraie IA.
 
 ### Reprise de la V59
 La demande et le lien de retour provisoires sont remplacés par ceux de la V59, pour toutes les IA. Un seul essai avec gpt-oss-20b (Sciences, 10 questions demandées) : lien cliquable, code exact, structure correcte, mais 8 questions et au moins 2 mauvaises réponses. Le parent doit donc confirmer puis relire.
