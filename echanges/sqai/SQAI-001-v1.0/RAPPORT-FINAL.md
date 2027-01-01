@@ -42,7 +42,7 @@ Avantage propre à Lumo : la leçon est placée après `#`. Le navigateur ne l'e
 - Partager la réponse vers SoccaQuiz installé : Android seulement, [pas sur iPhone](https://caniuse.com/mdn-manifests_webapp_share_target). Simulé avec succès.
 - iPhone, icône d'écran d'accueil : elle a sa propre mémoire. Le lien s'ouvre ailleurs, sans la demande. Le site propose alors « Copier le quiz », à coller dans l'icône. **Sur iPhone, le parcours sans copier-coller suppose donc de rester dans Safari.** À confirmer sur un vrai appareil.
 
-**Envoi sans validation** (souhait de Yannick). Observé avec Lumo et Ask Brave. Annoncé par des tiers pour Perplexity et Le Chat. Pour Duck.ai, un paramètre `prompt=1` existe dans le [code de son application](https://github.com/duckduckgo/Android/blob/develop/duckchat/duckchat-impl/src/main/java/com/duckduckgo/duckchat/impl/RealDuckChat.kt), mais il n'est pas documenté pour les autres sites : méthode séparée « Duck.ai, envoi direct », à essayer. ChatGPT avec compte et Claude gardent la validation du parent. Le clic dans SoccaQuiz, qui nomme le destinataire, reste toujours obligatoire.
+**Envoi sans validation** (souhait de Yannick). Observé avec Lumo, Ask Brave, Perplexity et Duck.ai. Annoncé par des tiers pour Le Chat. Pour Duck.ai, le paramètre `prompt=1` existe dans le [code de son application](https://github.com/duckduckgo/Android/blob/develop/duckchat/duckchat-impl/src/main/java/com/duckduckgo/duckchat/impl/RealDuckChat.kt), mais il n'est pas documenté pour les autres sites : méthode séparée « Duck.ai, envoi direct », réussie au premier essai de Yannick. ChatGPT avec compte et Claude gardent la validation du parent. Le clic dans SoccaQuiz, qui nomme le destinataire, reste toujours obligatoire.
 
 ## 3. Écartées
 - **Copilot** : [compte obligatoire](https://windowsreport.com/microsoft-copilot-seems-to-be-making-sign-in-mandatory-across-edge-bing-and-mobile-apps/), aucun paramètre confirmé.
@@ -54,7 +54,9 @@ Avantage propre à Lumo : la leçon est placée après `#`. Le navigateur ne l'e
 |---|---|
 | Duck.ai, réel, Android et Chrome, 6 leçons (Yannick, 1er janv.) | 6 quiz reçus sur 6 : 3 créés seuls (Sciences, Français, Anglais), 3 après confirmation |
 | Ask Brave, réel, Android, 1 essai | demande envoyée sans validation, quiz dans un bloc à copier, lien de retour non cliquable : copier-coller nécessaire |
-| ChatGPT, réel, Android, 1 essai | appli ouverte sur le compte de Yannick, demande préremplie, mais lien de retour non cliquable ; forme du lien changée, à réessayer |
+| ChatGPT, réel, Android, 2 essais | appli ouverte sur le compte de Yannick, demande préremplie ; lien de retour cliquable depuis que sa forme a été simplifiée |
+| Duck.ai, envoi direct, réel, Android, 1 essai | demande partie sans validation, réussi |
+| Perplexity, réel, Android, 1 essai | demande partie sans validation, réussi ; connexion au compte non précisée |
 | Lumo, réel, mêmes conditions, 7 essais sur 6 leçons | 7 quiz sur 7 créés seuls, 20 questions sur 20, aucune jugée fausse, environ 1 minute, 4 clics |
 | Règles du routeur et du lien | 20 tests sur 20 |
 | Parcours dans Chrome, fausses IA (téléphone, ordinateur, panne, réponse coupée, mauvaise fenêtre, partage Android, photo) | 10 tests sur 10, simulés |
@@ -83,7 +85,7 @@ Deux défauts de la V59 corrigés ici, à reporter dans le prototype ChatGPT :
 - **Additions** : l'espace s'écrit `+`, donc « 3 + 4 » revient sous la forme « 3 4 ». La demande impose maintenant « 3 plus 4 ».
 - **Téléphones masqués** : une suite « 0 1 2 3 4 5 6 7 8 9 » dans une leçon était prise pour un numéro et effacée.
 
-**Non testé :** iPhone, iPad et ordinateurs réels, les huit autres IA, les quotas épuisés, la qualité des illustrations (absentes de ce prototype).
+**Non testé :** iPhone, iPad et ordinateurs réels, Mode IA de Google, Grok, Le Chat, Claude et HuggingChat, les quotas épuisés, la qualité des illustrations (absentes de ce prototype).
 
 ## 5. Coût de Cloud Vision
 [1 000 pages gratuites par mois, puis 1,50 $ les 1 000](https://cloud.google.com/vision/pricing). Hypothèse : 4 quiz par mois et par utilisateur actif, 1,5 page par quiz.
