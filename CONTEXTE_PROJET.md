@@ -1,5 +1,8 @@
 # SoccaQuiz — suivi synthétique
 
+## SQAI-001 · création multi-IA · 1er janv. 2027 (expérimental, rien en production)
+- Routeur déterministe, lien prérempli vers une IA et lien de retour qui transporte le quiz. Lot : [echanges/sqai/SQAI-001-v1.0](echanges/sqai/SQAI-001-v1.0/README.md), site de test séparé (branche `essai/sqai-prototype`). Seul Duck.ai a réussi en vrai (prototype ChatGPT V38 et V41). Attendu de Yan : essais sur téléphone et sources de la V50, dont le protocole doit remplacer celui du lot.
+
 ## Mise en production après recette · 27 déc. 2026
 - Recette isolée attestée (runs #323 et #324, `ce0f401`, essai Android de Yan). L'application est déjà sur Cloudflare : reste à livrer #198, #207, #208, #209 et #191. Risques, procédure, retour arrière et décisions : [plan](tests/recettes/migration-production-2026-12.md). #211 (clé de chiffrement) en production ; #212 (#191, #198, #207, #208, #209) publiée le 27/12 après accord de Yan. Restent iPhone, PC et le contrôle en famille réelle. Ne jamais fusionner `recette/application`.
 

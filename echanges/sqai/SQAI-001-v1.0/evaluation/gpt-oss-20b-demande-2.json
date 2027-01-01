@@ -1,0 +1,20 @@
+{
+ "modele": "gptoss20.gguf",
+ "graine": 1,
+ "essais": [
+  {
+   "lecon": "sciences",
+   "nombre": 5,
+   "etat": "inconnue",
+   "lienCliquable": true,
+   "annonce": 7,
+   "valides": 5,
+   "refusees": [],
+   "longueurLien": 1191,
+   "demande": 1899,
+   "demandeEncodee": 2749,
+   "secondes": 184,
+   "reponse": "[Retourner sur SoccaQuiz](https://soccaquiz-essai-ia.pages.dev/#sq1~Q|Le_trajet_des_aliments_dans_le_système_digestif_est_?|bouche_oesophage_estomac_intestin_grêle_gros_intestin|bouche_estomac_intestin_grêle_gros_intestin|mouillage_oesophage_estomac_intestin_grêle_gros_intestin|Le_trajet_décrit_le_déplacement_des_aliments_dans_le_système_digestif~Q|Dans_la_bouche,_les_dents_broient_les_aliments_et_la_salive_commence_la_transformation_de_l'amidon.|salivation|amidon|digestion|La_salive_commence_la_transformation_de_l'amidon~Q|Dans_l'estomac,_les_aliments_sont_brassés_et_mélangés_au_suc_gastrique.|suc_gastrique|suc_lymphatique|suc_bile|Le_suc_gastrique_est_le_liquide_acide_qui_aide_à_la_digestion~Q|La_digestion_se_termine_dans_l'intestin_grêle.|intestin_grêle|intestin_gros|estomac|La_digestion_se_termine_dans_l'intestin_grêle~Q|Les_nutriments_passent_dans_le_sang_à_travers_la_paroi_intestinale.|absorption_intestinale|excrétion|digestion|Les_nutriments_passent_dans_le_sang_à_travers_la_paroi_intestinale~Q|Les_restes_non_digérés_forment_les_excréments_dans_le_gros_intestin.|excréments|décès|décès_intestinal|Les_restes_non_digérés_forment_les_excréments_dans_le_gros_intestin~T|Digestion_5e|sciences~FIN|7)"
+  }
+ ]
+}

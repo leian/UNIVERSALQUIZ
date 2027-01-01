@@ -1,0 +1,106 @@
+{
+ "modele": "min8.gguf",
+ "graine": 1,
+ "essais": [
+  {
+   "lecon": "maths",
+   "nombre": 5,
+   "etat": "inconnue",
+   "lienCliquable": false,
+   "annonce": 7,
+   "valides": 6,
+   "refusees": [
+    {
+     "texte": "Le_numérateur_représente_le_nombre_de_parts_prenées,ici_5.",
+     "raison": "type inconnu"
+    },
+    {
+     "texte": "Le_dénominateur_indique_en_combien_de_parts_égales_l'unité_est_partagée,ici_4.",
+     "raison": "type inconnu"
+    },
+    {
+     "texte": "Quand_le_numérateur_et_le_dénominateur_sont_égaux,la_fraction_est_égale_à_1.",
+     "raison": "type inconnu"
+    },
+    {
+     "texte": "Si_7/4,_le_numérateur_7_est_supérieur_au_dénominateur_4,donc_7/4>1.",
+     "raison": "type inconnu"
+    },
+    {
+     "texte": "On_additionne_les_numérateurs_et_on_garde_le_même_dénominateur.",
+     "raison": "type inconnu"
+    },
+    {
+     "texte": "12>5,donc_12/5>1.",
+     "raison": "type inconnu"
+    }
+   ],
+   "demande": 2079,
+   "demandeEncodee": 3173,
+   "secondes": 99,
+   "reponse": "```\nhttps://soccaquiz-essai-ia.pages.dev/#sq1~Les_fractions|maths~Q|Dans_la_fraction_5/8,_quelle_part_indique_le_numérateur_?|5|8|3~Le_numérateur_représente_le_nombre_de_parts_prenées,ici_5.~Q|Quelle_part_représente_le_dénominateur_dans_la_fraction_3/4_?|4|3|le_nom_de_la_fraction~Le_dénominateur_indique_en_combien_de_parts_égales_l'unité_est_partagée,ici_4.~Q|Quelle_fraction_est_égale_à_1_?|5/5|2/2|4/3~Quand_le_numérateur_et_le_dénominateur_sont_égaux,la_fraction_est_égale_à_1.~Q|Si_une_fraction_a_un_numérateur_plus_grand_que_son_dénominateur,_elle_est_?|plus_grande_que_1|plus_petite_que_1|égale_à_1~Si_7/4,_le_numérateur_7_est_supérieur_au_dénominateur_4,donc_7/4>1.~S|Comment_s'appelle_le_resultat_de_2/7+3/7_?|5/7~On_additionne_les_numérateurs_et_on_garde_le_même_dénominateur.~V|Une_fraction_comme_12/5_représente_une_partie_inférieure_à_1.|F~12>5,donc_12/5>1.~FIN|7\n```"
+  },
+  {
+   "lecon": "francais",
+   "nombre": 5,
+   "etat": "illisible",
+   "lienCliquable": false,
+   "demande": 1950,
+   "demandeEncodee": 2937,
+   "secondes": 132,
+   "reponse": "```\n[T|l_imparfait_de_l_indicatif|français]\nQ|Dans_le_passé,_quel_temps_verbal_sert_à_décrire_une_action_qui_dure_ou_une_habitude_?|l_imparfait|le_passé_composé|le_futur_simple|L_imparfait_exprime_une_action_en_cours_ou_une_routine_passée.~V|Les_terminaisons_de_l_imparfait_sont_toujours_-ais_-ons_-iez_-aient.|F|Seulement_-ais_-ons_-iez_-aient_sont_corrects,_pas_-aient.~Q|Quelles_sont_les_terminaisons_de_l_imparfait_pour_tous_les_verbes_?|-ais_-ais_-ait_-ions_-iez_-aient|-ais_-ons_-iez_-ons_-aient|-ais_-ait_-ions_-ions_-aient|Les_terminaisons_identiques_sont_-ais_-ais_-ait_-ions_-iez_-aient.~S|Quel_radical_utilise_t_on_pour_former_l_imparfait_du_verbe_\"jouer\"_?|nous_jouons|nous_jouions|nous_jouons_ou_nous_jouions|Le_radical_est_obtenu_à_partir_de_\"nous_jouons\".~V|Le_verbe_\"être\"_prend_le_radical_\"ét-\"_à_l_imparfait.|V|Exemple:\"j_étais\".~Q|Comment_s_écrit_le_verbe_\"lancer\"_à_l_imparfait_au_singulier_?|je_lançais|je_lançais|je_lançaiss|Un_-c_avant_\"a\"_devient_une_cédille.~S|Quel_est_le_radical_du_verbe_\"manger\"_pour_l_imparfait_?|mange|mangeons|manger|Le_radical_est_\"mange\"_.~Q|Comment_s_écrit_le_verbe_\"grimper\"_à_l_imparfait_au_présent_du_verbe_\"nous_grimpions\"_?|je_grimpaissais|je_grimpaissais|je_grimpaissai|Un_-e_est_ajouté_avant_le_-a_du_-ger.~FIN|7\n```"
+  },
+  {
+   "lecon": "sciences",
+   "nombre": 5,
+   "etat": "illisible",
+   "lienCliquable": false,
+   "demande": 2002,
+   "demandeEncodee": 2942,
+   "secondes": 105,
+   "reponse": "```markdown\n[Retourner~La_digestion|sciences~Q|Où_se_termine_la_digestion_?|Dans_l'estomac|Dans_le_gros_intestin|Dans_les_dents|La_digestion_se_termine_dans_l_intestin_grêle_et_les_nutriments_passent_dans_le_sang.~Q|Quelle_partie_du_corps_commence_la_transformation_de_l'amidon_?|L'estomac|L'intestin_grêle|La_bouche|C'est_la_bouche_avec_la_salive.~Q|À_quel_endroit_les_aliments_sont-ils_brassés_et_mélangés_au_suc_gastrique_?|Dans_l'intestin_grêle|Dans_l'œsophage|Dans_l'estomac|Les_aliments_sont_brassés_dans_l'estomac.~Q|Qu'est-ce_que_les_enzymes_digestives_font_aux_aliments_?|Elles_les_transforment_en_eau|Elles_les_arrêtent_de_digérer|Elles_les_transforment_en_nutriments|Les_enzymes_digestives_transforment_les_aliments_en_nutriments.~V|Les_restes_non_digérés_sont_les_sucre.|F|Les_restes_non_digérés_sont_les_excréments_dans_le_gros_intestin.~S|Où_passent_les_nutriments_après_la_digestion_?|sang|Les_nutriments_passent_dans_le_sang_à_travers_l'intestin_grêle.~S|Quelle_partie_du_trajet_digestif_est_avant_l'estomac_?|oesophage|Les_aliments_passent_d'abord_par_l’œsophage_pour_arriver_à_l'estomac.~FIN|7\n```"
+  },
+  {
+   "lecon": "anglais",
+   "nombre": 5,
+   "etat": "illisible",
+   "lienCliquable": false,
+   "demande": 1920,
+   "demandeEncodee": 2953,
+   "secondes": 100,
+   "reponse": "```markdown\n[Retourner~T|Le_verbe_BE_au_présent|anglais~Q|Comment_écrit-on_\"je_suis_fatigué\"_?|I_am_tired|I_am_not_tired|I_have_tired~I_am_tired,_car_avec_\"be\"_on_utilise_\"am\"_pour_\"je\".~Q|Quelle_forme_est_utilisée_pour_\"tu_n'es_pas_en_retard\"_?|You_are_not_late|You_aren't_late|You_isn't_late~La_forme_négative_de_\"you_are\"_est_\"you_aren't\".~Q|Comment_pose-t-on_la_question_\"Elle_est-elle_contente\"_?|Is_she_happy|Are_she_happy|She_is_happy~On_inverse_le_sujet_et_\"is\"_pour_former_une_question.~Q|Que_répond-on_si_on_veut_dire_\"Non,_elle_n'est_pas_en_retard\"_?|No,she_isn't_late|No,she_is_late|No,she_aren't_late~La_forme_négative_courte_de_\"is\"_est_\"isn't\"_.~S|Comment_dit-on_\"j'ai_11_ans\"_?|I_am_eleven~Avec_\"be\"_on_utilise_\"am\"_pour_l'âge.~V|\"Je_suis_fatigué,_je_mange.\"_est_une_phrase_correcte.|F|\"Hungry\"_signifie_\"fatigué\"_,et_\"I_am_tired\"_ne_se_combine_pas_logiquement_avec_\"je_mange\"_.~S|Comment_dit-on_\"elle_est_de_France\"_?|she_is_from_France~Pour_l'origine,_on_utilise_\"be\"_avec_\"from\".~FIN|7\n```"
+  },
+  {
+   "lecon": "histoire",
+   "nombre": 5,
+   "etat": "inconnue",
+   "lienCliquable": false,
+   "annonce": 7,
+   "valides": 6,
+   "refusees": [
+    {
+     "texte": "S|Quel_est_le_nom_de_l'acte_adopte_en_août_1789?|Declaration_des_droits_de_l_homme_et_du_citoyen|C'est_la_base_des_droit",
+     "raison": "réponse trop longue à écrire"
+    }
+   ],
+   "demande": 2126,
+   "demandeEncodee": 3233,
+   "secondes": 134,
+   "reponse": "https://soccaquiz-essai-ia.pages.dev/#sq1~La_Revolution_francaise|histoire~Q|Qui_paie_presque_tous_les_impots_en_1789_dans_la_societe_francaise?|le_clerge|la_noblesse|le_tiers_etat|Le_tiers_etat_reunit_presque_tout_le_peuple_et_est_charge_principalement_des_impots.~Q|Que_decident_les_deputes_du_tiers_etat_le_20_juin_1789?|d'abolir_tous_les_impots|de_declarer_la_republique|de_jurer_de_donner_une_constitution_a_la_France|Ils_jurent_au_Jeu_de_paume_de_rediger_une_constitution.~Q|Que_representent_les_etats_generaux_en_1789?|une_assemblee_des_seuls_nobles|une_reunion_des_trois_ordres_de_la_societe|un_congres_international|Les_etats_generaux_reunissent_le_clerge_la_noblesse_et_le_tiers_etat.~V|La_Bastille_est_une_forteresse_moderne.|F|C'etait_une_prison_royale_prise_par_les_Parisiens_en_1789.~S|Quel_est_le_nom_de_l'acte_adopte_en_août_1789?|Declaration_des_droits_de_l_homme_et_du_citoyen|C'est_la_base_des_droits_fondamentaux_en_France.~Q|Que_se_passe-t-il_le_4_août_1789?|Louis_XVI_est_guillotine|la_Republique_est_proclamee|les_privileges_sont_abolis|La_nuit_du_4_août_met_fin_aux_privileges_feodaux.~Q|Pourquoi_la_France_est-elle_endettee_en_1789?|A_cause_des_guerres_avec_l'Angleterre|En_partie_a_cause_des_dépenses_royales|A_cause_des_mauvaises_récoltes|La_monarchie_absolue_a_engage_de_nombreuses_dépenses_inutiles_et_les_finances_ont_été_affaiblies.~FIN|7"
+  },
+  {
+   "lecon": "manuscrit",
+   "nombre": 5,
+   "etat": "inconnue",
+   "lienCliquable": true,
+   "annonce": 7,
+   "valides": 6,
+   "refusees": [],
+   "longueurLien": 935,
+   "demande": 1755,
+   "demandeEncodee": 2581,
+   "secondes": 93,
+   "reponse": "```markdown\n[Retourner~soccaQuiz](https://soccaquiz-essai-ia.pages.dev/#sq1~La_digestlon|sciences~Q|Quel_organe_transforme_les_aliments_grâce_au_suc_gastrique.|intestin_grelle|bouche|estomac|L'estomac_brasse_les_aliments_avec_le_suc_gastrique.~Q|Quel_trajet_les_aliments_font-ils_avant_d'arriver_à_l'intestin_grelle.|bouche_>estomac_>intestin_gros|bouche_>foie_>estomac|bouche_>oesophage_>estomac_>intestin_grelle|L'oesophage_et_l'estomac_sont_étapes_clés.~Q|Que_fait_la_paroi_de_l'_intestin_grelle.|elle_élimine_les_dechets|elle_mélange_les_aliments|elle_absorbe_les_nutriments_par_la_sang|L'absorbtion_des_nutriments_est_la_fonction_principale.~V|Les_enzymes_digestives_brassent_les_aliments.|F|Elles_transforment_les_aliments_en_nutriments.~S|Cite_le_premier_organe_du_trajet_digestif.|bouche|Premier_organe_où_sont_mâchés_les_aliments.~S|Comment_s'appelle_le_liquide_qui_brasse_les_aliments_dans_l'estomac.|suc_gastrique|Liquide_acide_facilitant_la_digestion.~FIN|7)\n```"
+  }
+ ]
+}
