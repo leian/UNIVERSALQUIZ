@@ -1,0 +1,61 @@
+# Publie le site de test multi-IA à une adresse d'essai séparée (projet Pages « soccaquiz-essai-multi-ia »), depuis sa branche seulement.
+# Livrable 4 de la mission de Yan du 1er janv. 2027 ; projet à supprimer après l'essai. Ne touche ni à l'application, ni au relais.
+name: Publier l'essai multi-IA (Cloudflare)
+
+on:
+  push:
+    branches: ['essai/sqai-prototype']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: essai-sqai
+  cancel-in-progress: false
+
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LOT: echanges/sqai/SQAI-001-v1.0
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5   # v4.3.1
+        with:
+          persist-credentials: false
+      - name: Récupérer la lecture locale SQOCR (branche d'essai, sans la modifier)
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5   # v4.3.1
+        with:
+          persist-credentials: false
+          ref: essai/sqocr-prototype
+          path: .sqocr
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020   # v4.4.0
+        with:
+          node-version: 22
+      - name: Tester le multi-IA
+        run: |
+          npm install --prefix "$RUNNER_TEMP/pw" --ignore-scripts --no-audit --no-fund playwright-core@1.63.0
+          node construire.mjs
+          PLAYWRIGHT="$RUNNER_TEMP/pw/node_modules/playwright-core" node --test "$LOT"/tests/*.test.mjs
+      - name: Préparer le site (prototype et lecture locale)
+        run: |
+          python3 -m venv "$RUNNER_TEMP/v" && "$RUNNER_TEMP/v/bin/pip" install -q numpy onnx
+          O=.sqocr/echanges/sqocr/SQOCR-001-v1.0; (cd "$O" && node outils/installer.mjs "$RUNNER_TEMP/v/bin/python")
+          cp -r "$LOT/prototype" "$RUNNER_TEMP/site" && cp -r "$O/prototype" "$RUNNER_TEMP/site/ocr" && cp .sqocr/essai-sqocr/LICENCES.txt "$RUNNER_TEMP/site/ocr/"
+          cd "$RUNNER_TEMP/site/ocr" && rm -f index.html banc.html app.mjs style.css sw.js composants/{det-v6,rec-v6,rec-fr32,htr32,htr-complet}.onnx composants/codec-htr.json composants/htr.onnx
+          cp "$GITHUB_WORKSPACE/.sqocr/essai-sqocr/htr-adapte.onnx" composants/ && sed -i 's/sqocr+htr/sqocr+adapte/g' lecture.mjs ouvrier.mjs && grep -q 'sqocr+adapte' ouvrier.mjs
+          cd .. && test -z "$(find . -size +25M)" && du -sh .
+      - name: Contrôler la lecture d'une page fabriquée, en local
+        run: PLAYWRIGHT="$RUNNER_TEMP/pw/node_modules/playwright-core" node "$LOT/tests/controle-photo.mjs" "$RUNNER_TEMP/site"
+      - name: Publier
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then echo "::error::Secrets Cloudflare absents."; exit 1; fi
+          npx --yes wrangler@4 pages project create soccaquiz-essai-multi-ia --production-branch=main 2>&1 | tail -3 || true
+          npx --yes wrangler@4 pages deploy "$RUNNER_TEMP/site" --project-name=soccaquiz-essai-multi-ia --branch=main --commit-dirty=true | tee "$RUNNER_TEMP/deploy.txt"
+      - name: Contrôler l'adresse publiée
+        run: |
+          sleep 20
+          PLAYWRIGHT="$RUNNER_TEMP/pw/node_modules/playwright-core" node "$LOT/tests/controle-photo.mjs" "$(grep -oE 'https://[a-z0-9-]+\.soccaquiz-essai-multi-ia[a-z0-9-]*\.pages\.dev' "$RUNNER_TEMP/deploy.txt" | tail -1 | sed -E 's#https://[a-z0-9]+\.#https://#')/"
