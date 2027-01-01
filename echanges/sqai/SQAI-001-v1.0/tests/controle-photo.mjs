@@ -1,0 +1,9 @@
+// Photo fabriquée → lecture sur l'appareil → demande prête, sans rien envoyer. Usage : node tests/controle-photo.mjs <dossier du site ou adresse https>
+import { createRequire } from 'node:module'; import { servir } from './serveur.mjs';
+const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT || 'playwright-core'), x = process.argv[2], s = /^https/.test(x) ? { url: x, fermer() {} } : await servir(0, x), o = new URL(s.url).origin;
+const n = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--no-sandbox'] }), q = await n.newPage({ viewport: { width: 900, height: 600 }, deviceScaleFactor: 2 });
+await q.setContent('<body style="font:30px/50px Arial;margin:60px"><h1>La Révolution française</h1><p>Le 14 juillet 1789, les Parisiens prennent la Bastille.<br>La République est proclamée en 1792.'); const png = await q.screenshot(), p = await n.newPage({ viewport: { width: 390, height: 844 } }), ailleurs = [], journal = [];
+p.on('request', r => { if (/^https?:/.test(r.url()) && (new URL(r.url()).origin !== o || r.method() !== 'GET')) ailleurs.push(r.url()); }); p.on('pageerror', e => journal.push(e.message)); p.on('console', m => m.type() === 'error' && journal.push(m.text()));
+await p.goto(s.url); await p.waitForSelector('#lecon option:nth-child(2)', { state: 'attached' }); await p.setInputFiles('#fichiers', { name: 'lecon.png', mimeType: 'image/png', buffer: png });
+await p.waitForFunction(() => /lue|n’est pas|Aucun/.test(document.getElementById('lecture').textContent), null, { timeout: 120000 }); const t = await p.inputValue('#texte'), e = await p.innerText('#lecture'); await p.check('#relu').catch(() => {}); const b = await p.innerText('#creer').catch(() => '');
+console.log({ t, e, b, ailleurs, journal }); await n.close(); s.fermer(); if (!/14 juillet 1789/.test(t) || !/Duck/.test(b) || ailleurs.length) { console.error('Contrôle non réussi'); process.exit(1); }
