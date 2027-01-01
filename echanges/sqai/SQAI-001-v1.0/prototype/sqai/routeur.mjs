@@ -44,8 +44,8 @@ function refus(m, f, c, regles, demandeLongueur) {
   return '';
 }
 
-/** Validée (5 essais réels), puis réussie au moins une fois en vrai, puis copier-coller universel, puis jamais réussie (site de test seulement). */
-const rang = m => m.etat === 'valide' || m.mesure ? 0 : m.etat === 'reussi' ? 1 : m.etat === 'secours' ? 2 : 3;
+/** Validée (5 essais réels), puis réussie au moins une fois en vrai, puis réussie mais lente, puis copier-coller universel, puis jamais réussie (site de test seulement). */
+const rang = m => m.etat === 'valide' || m.mesure ? 0 : m.etat === 'reussi' ? (m.lent ? 2 : 1) : m.etat === 'secours' ? 3 : 4;
 
 /**
  * Classe les méthodes. Renvoie { choisie, classement, ecartees, motif }.
