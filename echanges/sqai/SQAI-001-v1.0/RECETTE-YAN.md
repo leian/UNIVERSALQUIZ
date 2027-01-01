@@ -15,7 +15,7 @@ Site de test : https://soccaquiz-essai-multi-ia.pages.dev/ (aucun compte). Les l
 | 2 | Lumo | Sciences | envoi automatique, lien accepté malgré l'avertissement |
 | 3 | Ask Brave | Sciences | un moteur de recherche respecte-t-il le format ? |
 | 5 | Perplexity | Sciences | fonctionnement sans compte |
-| 4 | Qwen | Sciences | service chinois : sans compte, lien cliquable ? |
+| 4 | Euria | Sciences | demande à coller, lien cliquable ? |
 | 6 | ChatGPT | Sciences | appli ouverte ou non, avertissement sur le lien |
 
 Une IA qui échoue deux fois est abandonnée. Les deux meilleures passent au passage 2.

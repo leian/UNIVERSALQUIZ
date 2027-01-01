@@ -23,7 +23,7 @@ Claude n'a interrogé aucun service d'IA : ces sites sont bloqués depuis l'envi
 | Ask Brave | `search.brave.com/ask?q=` ([code Brave](https://github.com/brave/brave-core)) | automatique | 4 | lien de retour non cliquable, bloc à copier | Réel (échec du lien) |
 | **Grok** | `grok.com/?q=` | automatique | 2 (mesurés 3) | accès sans compte à confirmer | Réel (1 essai) |
 | Z.ai | `chat.z.ai/?q=` | par le parent | 3 | service chinois, très long | Réel (retour de Yannick) |
-| Qwen | `chat.qwen.ai/?text=` | par le parent | 4 | service chinois, [année de naissance demandée](https://toolfolio.com/articles/is-qwen-chat-free-daily-limits-guest-access-new-paid-plans-and-best-free-alternatives) | Tiers |
+| Qwen | `chat.qwen.ai/?text=` | par le parent | 4 | service chinois, très lent, [année de naissance demandée](https://toolfolio.com/articles/is-qwen-chat-free-daily-limits-guest-access-new-paid-plans-and-best-free-alternatives) | Réel (retour de Yannick) |
 | Mode IA de Google | `google.com/search?udm=50&q=` | après un avertissement | 5 | bloc à copier | Réel (échec du lien) |
 | Euria | [sans compte](https://news.infomaniak.com/en/euria-sovereign-ai-assistant/), demande à coller | par le parent | 5 | aucun lien prérempli | Tiers |
 | Gemini | [sans compte](https://nottrackai.com/learn/which-ai-chats-work-without-an-account), demande à coller | par le parent | 6 | deux copier-coller | Tiers |
@@ -32,7 +32,7 @@ Claude n'a interrogé aucun service d'IA : ces sites sont bloqués depuis l'envi
 Demande de Yannick : beaucoup de solutions, pour passer les quotas et les pannes. Si une IA est indisponible, SoccaQuiz garde la leçon et propose la suivante ; le parent clique lui-même, rien n'est renvoyé en silence.
 1. Validées (5 essais réels) : Duck.ai, Lumo.
 2. Réussies au moins une fois en vrai : « Duck.ai, envoi direct », Perplexity, Grok, ChatGPT.
-3. Réussie mais très longue : Z.ai.
+3. Réussies mais très lentes : Z.ai, Qwen.
 4. Copier-coller vers l'IA de son choix.
 5. Jamais réussies : visibles sur le site de test seulement.
 
@@ -103,7 +103,7 @@ Deux défauts de la V59 corrigés ici, à reporter dans le prototype ChatGPT :
 - **Additions** : l'espace s'écrit `+`, donc « 3 + 4 » revient sous la forme « 3 4 ». La demande impose maintenant « 3 plus 4 ».
 - **Téléphones masqués** : une suite « 0 1 2 3 4 5 6 7 8 9 » dans une leçon était prise pour un numéro et effacée.
 
-**Non testé :** iPhone, iPad et ordinateurs réels, Qwen, Euria, Gemini, Le Chat, Claude et HuggingChat, les quotas épuisés, la qualité des illustrations (absentes de ce prototype).
+**Non testé :** iPhone, iPad et ordinateurs réels, Euria, Gemini, Le Chat, Claude et HuggingChat, les quotas épuisés, la qualité des illustrations (absentes de ce prototype).
 
 ## 5. Coût de Cloud Vision
 [1 000 pages gratuites par mois, puis 1,50 $ les 1 000](https://cloud.google.com/vision/pricing). Hypothèse : 4 quiz par mois et par utilisateur actif, 1,5 page par quiz.
