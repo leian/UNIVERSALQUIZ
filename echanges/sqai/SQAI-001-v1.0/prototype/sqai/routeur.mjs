@@ -31,6 +31,7 @@ function refus(m, f, c, regles, demandeLongueur) {
   if (j.indisponibles?.[f.id] > t - regles.indispoHeures * H) return 'service indisponible';
   const E = (j.echecs?.[m.id] || []).filter(x => x > t - regles.pauseHeures * H); if (E.length >= regles.echecsPause) return 'plusieurs échecs récents';
   if (f.integration === 'interdite') return 'conditions du service';
+  if (m.navigateur && a.navigateur.valeur !== m.navigateur) return 'seulement dans le navigateur ' + m.navigateur[0].toUpperCase() + m.navigateur.slice(1);
   if (f.compte === 'requis' && m.canal === 'lien' && !(c.comptes || []).includes(f.id)) return 'compte non déclaré par le parent';
   if (m.canal === 'partage' && !a.partageFichiers.valeur) return 'partage impossible sur cet appareil';
   if (m.photos && !c.lecon.photos) return 'aucune photo à partager';
