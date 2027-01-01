@@ -9,6 +9,9 @@ const M = new Proxy(Object.fromEntries(registre.methodes.map(m => [m.id, m])), {
 let photos = [], source = '', aRelire = false, clics = 0, choix = null, session = null, quiz = null, lectureEnCours = 0;
 addEventListener('click', e => { if (e.isTrusted && e.target.closest('button,label.bouton')) clics++; }, true);
 
+// Un choix de dépannage ne vaut que pour un quiz ; un nouvel ordre efface l'ancien choix.
+if (mem.lire('ordre') !== registre.ordre.join()) { mem.garder('ordre', registre.ordre.join()); mem.garder('preference', null); }
+
 // --- leçon
 for (const l of lecons) $('lecon').append(Object.assign(el('option', l.nom), { value: l.id }));
 $('lecon').onchange = () => { const l = lecons.find(x => x.id === $('lecon').value); if (!l) return; photos = []; aRelire = false; source = l.id; $('texte').value = l.texte; $('classe').value = l.classe; $('matiere').value = l.matiere || 'autre'; $('lecture').textContent = ''; clics = 0; montrer(); };
@@ -70,7 +73,7 @@ function recevoir(entree, voie, confirme) {
   $('creation').hidden = $('attente').hidden = true; $('retour').hidden = false; $('r-questions').replaceChildren(); $('r-note').hidden = $('r-autre').hidden = $('r-oui').hidden = true; quiz = lu.lignes?.length ? enLignes(lu) : null;
   const dire = (h, p) => { $('r-titre').textContent = h; $('r-texte').textContent = p; };
   if (a.etat === 'pret' && S.servir(session.code, t)) {
-    quiz = a.texte; mem.garder('journal', noter(mem.lire('journal', {}), session.methode, M[session.methode].fournisseur, 'reussi', t)); consigner({ reussi: true, etat: 'pret', voie, recues: a.nombre, ecartees: a.ecartees, surplus: a.surplus, raisons: lu.refusees.map(x => x.raison), motif: lu.motif, codeRecu: codeRecu === session.code ? 'exact' : codeRecu, caracteres: String(entree).length });
+    quiz = a.texte; mem.garder('preference', null); mem.garder('journal', noter(mem.lire('journal', {}), session.methode, M[session.methode].fournisseur, 'reussi', t)); consigner({ reussi: true, etat: 'pret', voie, recues: a.nombre, ecartees: a.ecartees, surplus: a.surplus, raisons: lu.refusees.map(x => x.raison), motif: lu.motif, codeRecu: codeRecu === session.code ? 'exact' : codeRecu, caracteres: String(entree).length });
     dire(`Quiz créé : ${lu.titre}`, `${a.nombre} questions pour le ${profil(a)}.`); $('r-note').hidden = false; $('r-note').reset();
   } else if (a.etat === 'incomplet') { consigner({ reussi: false, etat: 'incomplet', voie, recues: a.recues, raisons: lu.refusees.map(x => x.raison) }); dire('Quiz incomplet', `${a.recues} questions correctes sur ${a.attendues} demandées. Rien n’a été créé.`); $('r-autre').hidden = false; }
   else if (a.etat === 'deja-servie') dire('Quiz déjà créé', 'Ce lien a déjà servi. Rien n’a été créé en double.');
