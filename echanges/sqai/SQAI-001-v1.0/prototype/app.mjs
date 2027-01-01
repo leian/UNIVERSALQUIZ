@@ -46,7 +46,7 @@ for (const [id, f] of Object.entries(F)) if (registre.methodes.some(m => m.fourn
 async function envoyer(m, s) {
   const d = demande({ texte: s.texte, classe: s.classe, nombre: s.nombre, code: s.code, retour: ACCUEIL, photos: !!m.photos, chevrons: m.chevrons !== false, bloc: !!m.bloc });
   if (m.canal === 'lien') { window.open(adresse(m, d), '_blank', 'noopener,noreferrer'); return; }
-  if (m.canal === 'coller') { const ok = await navigator.clipboard.writeText(d).then(() => true, () => false); if (!ok) { $('a-etat').textContent = 'La copie a été refusée par le navigateur.'; return; } window.open(m.url, '_blank', 'noopener,noreferrer'); return; }
+  if (m.canal === 'coller') { const ok = await navigator.clipboard.writeText(d).then(() => true, () => false); if (!ok) { $('a-etat').textContent = 'La copie a été refusée par le navigateur.'; return; } if (m.aide) $('a-etat').textContent = m.aide; if (m.url) window.open(m.url, '_blank', 'noopener,noreferrer'); return; }
   const copie = navigator.clipboard?.writeText(d).then(() => true, () => false);
   if (m.canal === 'partage') await navigator.share({ files: photos.filter(p => p.type.startsWith('image/')), text: d });
   $('a-etat').textContent = await copie ? 'Demande copiée : collez-la dans l’IA.' : 'La copie a été refusée par le navigateur.';
