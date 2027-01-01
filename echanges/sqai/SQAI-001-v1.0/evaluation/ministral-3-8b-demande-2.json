@@ -1,0 +1,50 @@
+{
+ "modele": "min8.gguf",
+ "graine": 1,
+ "essais": [
+  {
+   "lecon": "francais",
+   "nombre": 5,
+   "etat": "inconnue",
+   "lienCliquable": false,
+   "annonce": 7,
+   "valides": 5,
+   "refusees": [
+    {
+     "texte": "Français",
+     "raison": "type inconnu"
+    },
+    {
+     "texte": "S|Quelle_partie_du_verbe_utilise-t-on_pour_former_l_imparfait_du_verbe_\"être\"_?|ét-|es-|er-|Le verbe être garde le radic",
+     "raison": "champs manquants ou en trop"
+    },
+    {
+     "texte": "S|Quelle_lettre_est_ajoutée_avant_le_a_pour_un_verbe_en_-ger_comme_\"manger\"_?|e|i|a|Les verbes en -ger prennent un e dev",
+     "raison": "champs manquants ou en trop"
+    }
+   ],
+   "demande": 1826,
+   "demandeEncodee": 2715,
+   "secondes": 133,
+   "reponse": "[Retourner sur SoccaQuiz](https://soccaquiz-essai-ia.pages.dev/#sq1~L_imparfait_de_l_indicatif~Français~Q|Quel_temps_du_passé_décrit_l'imparfait_principalement_?|imparfait|passé_simple|futur|L'imparfait sert à décrire, raconter une habitude ou une action qui dure dans le passé.~Q|Quelles_sont_les_terminaisons_de_l_imparfait_pour_tous_les_verbes_?|-ais,-ait,-ions|-ais,-ons,-aient|-ait,-ons,-iez|Les terminaisons sont -ais, -ais, -ait, -ions, -iez, -aient.~Q|Comment_forme-t-on_l_imparfait_avec_le_verbe_\"finir\"_?|nous_finissons, je_finissais|nous_finissons, je_finis|nous_finissons, je_finir|On utilise le radical de la 1re personne du pluriel du présent: nous finissons, donc je finissais.~V|L_imparfait_est_un_temps_qui_sert_seulement_à_raconter_des_actions_brèves.|F|L'imparfait décrit aussi des actions duratives ou des habitudes dans le passé.~S|Quelle_partie_du_verbe_utilise-t-on_pour_former_l_imparfait_du_verbe_\"être\"_?|ét-|es-|er-|Le verbe être garde le radical \"ét-\".~O|Conjugue_le_verbe_\"commencer\"_à_l_imparfait.|Je_commençais|Tu_commençais|Nous_commençions|étape_1:Radical_commenc-;_étape_2:Ajoute_les_terminaisons_-ais,-ais,-ait,-ions,-iez,-aient;_étape_3:j_commençais;_~S|Quelle_lettre_est_ajoutée_avant_le_a_pour_un_verbe_en_-ger_comme_\"manger\"_?|e|i|a|Les verbes en -ger prennent un e devant a : je mangeais.~FIN|7)"
+  },
+  {
+   "lecon": "sciences",
+   "nombre": 5,
+   "etat": "pret",
+   "lienCliquable": false,
+   "annonce": 7,
+   "valides": 6,
+   "refusees": [
+    {
+     "texte": "S|Nommer_le_trajet_principal_des_aliments_à_partir_de_la_bouche.|bouche-œsophage-estomac-intestin|intestin-gros-intestin",
+     "raison": "champs manquants ou en trop"
+    }
+   ],
+   "demande": 1877,
+   "demandeEncodee": 2719,
+   "secondes": 138,
+   "reponse": "[Titre|**Quiz : La digestion en 5ᵉ**](https://soccaquiz-essai-ia.pages.dev/#sq1~melon-bateau-livre-panier-363~T|La_digestion_en_5e|Sciences~Q|Dans_la_bouche,_quelle_substance_commence_à_transformer_l'amidon_?|la_salive|le_suc_gastrique|la_bile|La_salive_est_la_substance_qui_agit_dès_la_bouche.~V|Les_enzymes_digestives_sont_produites_uniquement_dans_l'estomac.|F|Elles_agissent_dès_la_bouche, dans_l'estomac_et_dans_l'intestin_grêle.~S|Nommer_le_trajet_principal_des_aliments_à_partir_de_la_bouche.|bouche-œsophage-estomac-intestin|intestin-gros-intestin-estomac-bouche|la_voie_correcte_est_bouche→œsophage→estomac→intestin_grêle→gros_intestin.~Q|Où_les_nutriments_passent-ils_dans_le_sang_dès_qu'ils_sont_digérés_?|intestin_grêle|gros_intestin|œsophage|C'est_dans_l'intestin_grêle_qu'a_lieu_l'absorption.~V|Les_excréments_sont_formés_dans_l'intestin_grêle.|F|Ils_se_constituent_dans_le_gros_intestin.~Q|Quelle_est_la_fonction_principale_des_dents_dans_la_digestion_?|mélanger_les_aliments|briser_les_aliments|fabriquer_de_la_salive|Les_dents_broyent_les_aliments_pour_les_couper.~O|Classer_les_étapes_suivantes_dans_l'ordre_chronologique_de_la_digestion : (1) Absorption, (2) Brassage, (3) Mâchage, (4) Transformation_par_la_bile.|3,2,1,4|4,3,2,1|1,3,4,2|Mâchage→Brassage→Absorption→Transformation_par_la_bile_n'est_pas_correcte.~FIN|7)"
+  }
+ ]
+}

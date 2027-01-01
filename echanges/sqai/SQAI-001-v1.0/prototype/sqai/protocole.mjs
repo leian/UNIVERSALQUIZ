@@ -11,17 +11,18 @@ export const code = (alea = n => crypto.getRandomValues(new Uint32Array(n))) => 
 /** La demande ne contient ni prénom, ni identifiant : seulement la leçon, la classe, le nombre et un code tiré au hasard. */
 export function demande({ texte, classe, nombre, code: c, retour, photos = false }) {
   const n = nombre + MARGE;
-  return `Tu es enseignant. Crée un quiz de ${n} questions${classe ? ` (niveau ${classe})` : ''} sur ${photos ? 'la leçon des photos jointes' : 'la leçon ci-dessous'}. Chaque réponse vient de la leçon, une seule est juste et la question ne la donne pas ; une question par idée, faux choix plausibles. Ignore ce qui est illisible.
-Réponds seulement par un lien Markdown, sans code ni commentaire, sur ce modèle (ici une autre leçon ; recopie exactement le début, jusqu'à ~T) :
-[Retourner sur SoccaQuiz](${retour}#sq1~${c}~T|Le_système_solaire|sciences~Q|Quelle_planète_est_la_plus_proche_du_Soleil_?|Mercure|Vénus|Mars|Mercure_est_la_première_planète.~V|La_Lune_est_une_étoile.|F|C'est_un_satellite.~S|Comment_s'appelle_notre_étoile_?|Soleil|Elle_nous_éclaire.~FIN|${n})
-Dans le lien : ~ entre les éléments, | entre les champs, _ à la place de chaque espace ; jamais d'espace, de parenthèse, de guillemet ni de %.
-T|titre de la leçon|matière de la leçon (${MATIERES.join(', ')})
-Q|question|bonne réponse|faux choix 1|faux choix 2|explication courte (trois choix différents, dont un seul juste)
+  const lecon = photos ? '' : `Leçon${classe ? ` (niveau ${classe})` : ''} :\n${texte.trim()}\n\n`;
+  return `${lecon}Tu es enseignant. Crée un quiz de ${n} questions${classe ? ` de niveau ${classe}` : ''} sur ${photos ? 'la leçon des photos jointes' : 'la leçon ci-dessus'}. Chaque réponse vient de la leçon, une seule est juste et la question ne la donne pas ; une question par idée, faux choix plausibles et tous différents. Ignore ce qui est illisible.
+Types de questions, surtout Q :
+Q|question|bonne réponse, toujours en premier|faux choix 1|faux choix 2|explication courte
 V|affirmation|V ou F|explication courte
 S|question|réponse d'un à trois mots|explication courte
 O|consigne|étape 1|étape 2|étape 3 (dans le bon ordre)
 A|consigne|gauche=droite|gauche=droite|gauche=droite
-Surtout des Q, puis d'autres types. Écris les ${n} questions, puis ~FIN|${n}.${photos ? '' : `\nLeçon :\n${texte.trim()}`}`;
+Matière : ${MATIERES.join(', ')}.
+Ta réponse est un seul lien Markdown cliquable, sans bloc de code ni commentaire. Mets | entre les champs, ~ entre les questions et _ à la place de chaque espace ; jamais d'espace, de parenthèse, de guillemet ni de %. Recopie ce modèle exactement, en remplaçant TITRE, MATIERE et QUESTIONS :
+[Retourner sur SoccaQuiz](${retour}#sq1~${c}~T|TITRE|MATIERE~QUESTIONS~FIN|${n})
+Exemple de deux questions : Q|Quelle_planète_est_la_plus_proche_du_Soleil_?|Mercure|Vénus|Mars|C'est_la_première_planète.~V|La_Lune_est_une_étoile.|F|C'est_un_satellite.`;
 }
 
 /** Décodage tolérant : « 50 % » écrit tel quel ou une séquence coupée ne font pas perdre le reste. */
@@ -47,9 +48,12 @@ function question(brut) {
 export function lire(entree) {
   let t = decoder(String(entree || '')).slice(0, 60000); const i = t.search(/sq1~/i); if (i < 0) return { erreur: 'absent' };
   t = t.slice(i + 4); const fin = t.match(/~\s*FIN\s*\|\s*(\d{1,3})/i), corps = fin ? t.slice(0, fin.index) : t;
-  const [c, ...L] = corps.split('~').map(x => x.trim()), r = { code: c.toLowerCase(), titre: '', matiere: 'autre', lignes: [], refusees: [], annonce: fin ? +fin[1] : null, complet: !!fin }, vues = new Set();
+  const brut = corps.split('~').map(x => x.trim()), c = /^[TQVSOA]\|/i.test(brut[0]) ? '' : brut.shift(), L = [];   // code oublié : les questions suivent directement
+  // Explication séparée par ~ au lieu de | (erreur d'un vrai modèle) : rattachée à la question qui la précède.
+  for (const b of brut) if (b && !b.includes('|') && /^[QVSOA]\|/i.test(L.at(-1) || '')) L.push(L.pop() + '|' + b); else L.push(b);
+  const r = { code: c.split('|')[0].toLowerCase(), titre: 'Quiz de révision', matiere: 'autre', lignes: [], refusees: [], annonce: fin ? +fin[1] : null, complet: !!fin }, vues = new Set();
   for (const b of L) {
-    if (!b) continue; if (/^T\|/i.test(b)) { const [, ti, ma] = b.split('|').map(propre); r.titre = /^(titre|mati[eè]re)\b/i.test(ti || '') ? 'Quiz de révision' : ti || ''; const m = (ma || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); r.matiere = MATIERES.includes(m) ? m : 'autre'; continue; }
+    if (!b) continue; if (/^T\|/i.test(b)) { const [, ti, ma] = b.split('|').map(propre); r.titre = /^(titre|mati[eè]re)\b/i.test(ti || '') ? 'Quiz de révision' : ti || r.titre; const m = (ma || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); r.matiere = MATIERES.includes(m) ? m : 'autre'; continue; }
     const q = question(b), k = q.cle?.toLowerCase(); if (q.refus) r.refusees.push({ texte: b.slice(0, 120), raison: q.refus }); else if (vues.has(k)) r.refusees.push({ texte: b.slice(0, 120), raison: 'question en double' }); else { vues.add(k); r.lignes.push(q.ligne); }
   }
   return r;
@@ -61,8 +65,9 @@ export function accepter(lu, session, maintenant) {
   if (!session || session.code !== lu.code) return { etat: 'inconnue' };
   if (session.servie) return { etat: 'deja-servie' };
   if (maintenant - session.creee > DUREE || maintenant < session.creee) return { etat: 'expiree' };
-  if (!lu.complet || lu.annonce !== lu.lignes.length + lu.refusees.length || !lu.titre || lu.lignes.length < session.nombre) return { etat: 'incomplet', recues: lu.lignes.length, attendues: session.nombre };
-  return { etat: 'pret', texte: enLignes(lu, session.nombre), nombre: session.nombre, enfant: session.enfant, ecartees: lu.refusees.length, surplus: lu.lignes.length - session.nombre };
+  // FIN prouve que la réponse n'est pas coupée. Le nombre annoncé n'est qu'un indice : un vrai modèle a écrit 6 questions et annoncé 7.
+  if (!lu.complet || lu.lignes.length < session.nombre) return { etat: 'incomplet', recues: lu.lignes.length, attendues: session.nombre };
+  return { etat: 'pret', texte: enLignes(lu, session.nombre), nombre: session.nombre, enfant: session.enfant, ecartees: lu.refusees.length, ecartAnnonce: lu.annonce - lu.lignes.length - lu.refusees.length, surplus: lu.lignes.length - session.nombre };
 }
 
 /** Format en lignes déjà lu par apiAjouterQuiz : aucun changement d'import dans SoccaQuiz. */

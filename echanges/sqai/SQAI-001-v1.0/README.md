@@ -29,6 +29,6 @@ Origine des informations : détectée (partage, appli installée), déduite (sys
 ## Lien de retour « SQ1 »
 `https://…/#sq1~mot-mot-mot-mot-000~T|titre|matière~Q|…~V|…~FIN|nombre`, espaces écrits `_`. Types : Q, V, S, O, A. Après `#`, le navigateur n'envoie rien au serveur ; la page efface l'adresse dès la lecture.
 
-Le quiz n'est créé que si : code connu sur cet appareil, moins de 24 heures, jamais servi, ligne FIN présente, nombre annoncé = nombre reçu, questions bien formées ≥ nombre demandé. Deux questions de réserve sont demandées. Le profil de l'enfant reste sur l'appareil, lié au code ; il n'est ni dans la demande, ni dans le lien.
+Le quiz n'est créé que si : code connu sur cet appareil, moins de 24 heures, jamais servi, élément FIN présent (réponse entière), questions bien formées ≥ nombre demandé. Si l'IA a mal recopié le code, le parent doit confirmer. Deux questions de réserve sont demandées. Le profil de l'enfant reste sur l'appareil, lié au code ; il n'est ni dans la demande, ni dans le lien.
 
 **Provisoire** : les sources de la V50 n'étaient pas accessibles. Son protocole doit remplacer celui-ci dans `protocole.mjs`, sans toucher au reste.

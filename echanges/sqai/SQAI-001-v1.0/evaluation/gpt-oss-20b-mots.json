@@ -1,0 +1,20 @@
+{
+ "modele": "gptoss20.gguf",
+ "graine": 1,
+ "essais": [
+  {
+   "lecon": "maths",
+   "nombre": 5,
+   "etat": "incomplet",
+   "lienCliquable": true,
+   "annonce": 7,
+   "valides": 6,
+   "refusees": [],
+   "longueurLien": 1351,
+   "demande": 2079,
+   "demandeEncodee": 3173,
+   "secondes": 482,
+   "reponse": "[Retourner sur SoccaQuiz](https://soccaquiz-essai-ia.pages.dev/#sq1~renard-panier-pluie-pluie-321~T|Les_fractions|maths~Q|Qu'est-ce_qu'un_numérateur?|le_nombre_de_parts_prises|le_nombre_de_parts_totales|la_taille_de_l'unité|Le_numérateur_indique_combien_de_parts_on_prend~Q|Qu'est-ce_qu'un_dénominateur?|le_nombre_de_parts_égales|le_nombre_de_parts_prises|le_nombre_de_parts_totales|Le_dénominateur_indique_en_combien_de_parts_égales_l'unité_est_partagée~Q|Quand_une_fraction_est_égale_à_1?|numérateur_égal_dénominateur|numérateur_plus_grand|numérateur_plus_petit|Une_fraction_est_égale_à_1_quand_le_numérateur_est_égal_au_dénominateur~Q|Si_le_numérateur_est_plus_petit_que_le_dénominateur,_la_fraction_est?|plus_petite_que_1|plus_grande_que_1|égale_à_1|Si_le_numérateur_est_plus_petit_que_le_dénominateur,_la_fraction_est_plus_petite_que_1~Q|Si_le_numérateur_est_plus_grand_que_le_dénominateur,_la_fraction_est?|plus_grande_que_1|plus_petite_que_1|égale_à_1|Si_le_numérateur_est_plus_grand_que_le_dénominateur,_la_fraction_est_plus_grande_que_1~Q|Comment_additionner_deux_fraction_de_même_dénominateur?|additionner_les_numérateurs_et_garder_le_dénominateur|additionner_les_dénominateurs_et_garder_le_numérateur|additionner_les_numérateurs_et_les_dénominateurs|Pour_additionner_deux_fraction_de_même_dénominateur,_on_additionne_les_numérateurs_et_on_garde_le_dénominateur~FIN|7)"
+  }
+ ]
+}

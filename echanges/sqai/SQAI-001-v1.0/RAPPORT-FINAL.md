@@ -1,0 +1,111 @@
+# SQAI-001 : rapport (1er janvier 2027)
+
+## Réponse courte
+Le parcours « texte → lien prérempli → lien de retour » se généralise : **dix adresses d'IA** sont prêtes dans le site de test, et SQAI-Router choisit entre elles. **Seul Duck.ai a déjà réussi en vrai** (essais de Yannick avec le prototype ChatGPT, V38 et V41). **Lumo est le meilleur candidat** pour le seconder : son code public montre qu'il accepte la demande sans compte et l'envoie seul. Les autres restent à essayer sur de vrais appareils.
+
+## Niveau de preuve
+| Mention | Sens |
+|---|---|
+| Réel | essai de Yannick avec le vrai service |
+| Code | lu dans le code public de l'éditeur, pas essayé |
+| Tiers | essais publiés par d'autres, pas refaits |
+| Simulé | fausse IA ou modèle local sur ordinateur |
+
+Aucun service d'IA n'a été interrogé pendant cette mission : ces sites sont bloqués depuis l'environnement de Claude, et plusieurs interdisent l'usage automatisé ([Duck.ai](https://duckduckgo.com/duckai/privacy-terms), [OpenAI](https://openai.com/policies/eu-terms-of-use/)).
+
+## 1. IA sans compte
+| IA | Lien prérempli | Départ de la demande | Clics après la leçon, attendus | Point faible | Preuve |
+|---|---|---|---|---|---|
+| **Duck.ai** | `duck.ai/chat?q=` ([code DuckDuckGo](https://github.com/duckduckgo/Android)) | par le parent | 3 | réservé aux adultes, quota quotidien non publié | Réel |
+| **Lumo** | `lumo.proton.me/guest#q=` ([code Proton](https://github.com/ProtonMail/WebClients/blob/main/applications/lumo/src/app/hooks/useQueryParam.ts)) | automatique | 3 | avertissement avant le lien de retour, quota non publié | Code |
+| Perplexity | `perplexity.ai/search?q=` | automatique | 2 | [connexion demandée sur iPhone](https://dev.to/davidgomezdev/how-to-open-chatgpt-claude-gemini-perplexity-and-mistral-with-a-prompt-from-a-link-tested-5db), [18 ans](https://www.perplexity.ai/hub/legal/terms-of-service) | Tiers |
+| ChatGPT | `chatgpt.com/?q=` | automatique sans compte, par le parent avec compte | 3 à 4 | [avertissement sur les liens non vérifiés](https://openai.com/index/ai-agent-link-safety) | Tiers |
+| Ask Brave | `search.brave.com/ask?q=` ([code Brave](https://github.com/brave/brave-core)) | automatique, à confirmer | 2 | moteur de recherche : format incertain | Code |
+| Mode IA de Google | `google.com/search?udm=50&q=` | automatique, à confirmer | 2 | [adresses réduites au nom du site](https://discuss.ai.google.dev/t/why-are-urls-showing-incomplete-in-google-search-ai-mode/177323.md) : le retour risque d'échouer | Tiers |
+| Grok | `grok.com/?q=` | à vérifier | 3 | accès sans compte selon le pays | Tiers |
+
+Avantage propre à Lumo : la leçon est placée après `#`. Le navigateur ne l'envoie donc pas au serveur avec l'adresse. Avec `?q=`, elle peut figurer dans les journaux du service et dans l'historique du navigateur.
+
+## 2. Applications avec compte
+| IA | Solution | Android | iPhone / iPad | Ordinateur |
+|---|---|---|---|---|
+| ChatGPT | lien | ouvre l'appli, demande préremplie (Tiers) | pareil (Tiers) | site (Tiers) |
+| Claude | lien `claude.ai/new?q=` | préremplie ; perdue si non connecté (Tiers) | préremplie (Tiers) | préremplie (Tiers) |
+| Le Chat | lien | envoi automatique (Tiers) | demande non affichée si non connecté (Tiers) | envoi automatique (Tiers) |
+| HuggingChat | lien `?q=` | compte obligatoire (Code) | non testé | non testé |
+| Gemini | pas de lien ; partage des photos | non testé avec nos consignes | non testé | copier-coller |
+
+**Photos directement dans l'appli (stratégie B).** Elle évite l'OCR, mais coûte plus de gestes : feuille de partage, choix de l'appli, envoi, retour. Essai réel de Yannick (28 nov. 2026, Android) : ChatGPT garde photos et texte ; Claude, Grok et Le Chat ne gardent que les photos, donc il faut coller les consignes. **À réserver aux leçons que l'OCR lit mal.**
+
+**Retour vers SoccaQuiz.**
+- Lien de retour : toutes plateformes, à condition que la demande soit partie du même navigateur.
+- Partager la réponse vers SoccaQuiz installé : Android seulement, [pas sur iPhone](https://caniuse.com/mdn-manifests_webapp_share_target). Simulé avec succès.
+- iPhone, icône d'écran d'accueil : elle a sa propre mémoire. Le lien s'ouvre ailleurs, sans la demande. Le site propose alors « Copier le quiz », à coller dans l'icône. **Sur iPhone, le parcours sans copier-coller suppose donc de rester dans Safari.** À confirmer sur un vrai appareil.
+
+## 3. Écartées
+- **Copilot** : [compte obligatoire](https://windowsreport.com/microsoft-copilot-seems-to-be-making-sign-in-mandatory-across-edge-bing-and-mobile-apps/), aucun paramètre confirmé.
+- **Gemini par lien** : [aucun paramètre](https://wpformation.com/boutons-ia-wordpress/).
+- **DeepSeek, Qwen, ChatPDF** : aucun lien prérempli sans compte trouvé.
+
+## 4. Essais faits
+| Essai | Résultat |
+|---|---|
+| Règles du routeur et du lien | 16 tests sur 16 |
+| Parcours dans Chrome, fausses IA (téléphone, ordinateur, panne, réponse coupée, mauvaise fenêtre, partage Android, photo) | 9 tests sur 9, simulés |
+| Import par le vrai code de SoccaQuiz | réussi pour les 5 types de questions |
+| Site publié : photo fabriquée lue sur l'appareil, rien d'envoyé | réussi |
+| Deux petits modèles ouverts sur ordinateur, 11 réponses gardées | 8 importables, 4 avec un lien cliquable, 2 avec le bon code |
+
+**Ce que montrent ces 11 réponses** (gpt-oss-20b et Ministral 3 8B, compressés ; fichiers dans `evaluation/`) :
+- Ces modèles ne sont pas ceux de Duck.ai ou de Lumo. Le résultat ne prédit donc pas leur réussite.
+- Ils recopient mal le code de contrôle. SoccaQuiz demande alors au parent de confirmer, sans rien créer tout seul.
+- Les 3 réponses illisibles sont refusées. Les 8 autres donnent au moins 5 questions que le moteur sait jouer.
+- « Jouable » ne veut pas dire « juste » : j'y ai vu de mauvaises réponses marquées bonnes et des questions qui donnent la réponse. La relecture et les contrôles SQGE / SQKE restent nécessaires.
+- La lecture du lien a été assouplie après ces essais (titre, code ou compte oubliés). Les 8 réponses importables sont donc comptées avec des règles ajustées sur elles. Il n'y a pas eu plusieurs essais par leçon et par demande.
+
+La demande envoyée à l'IA est provisoire : celle de la V50, déjà éprouvée sur Duck.ai, doit la remplacer.
+
+**Non testé :** tous les appareils réels, les quotas épuisés, les vraies IA avec cette demande, la qualité des illustrations (absentes de ce prototype).
+
+## 5. Coût de Cloud Vision
+[1 000 pages gratuites par mois, puis 1,50 $ les 1 000](https://cloud.google.com/vision/pricing). Hypothèse : 4 quiz par mois et par utilisateur actif, 1,5 page par quiz.
+
+| Inscrits | Actifs | Pages par mois | Coût mensuel |
+|---|---|---|---|
+| 10 000 | 10 % | 6 000 | 7,50 $ |
+| 10 000 | 30 % | 18 000 | 25,50 $ |
+| 10 000 | 100 % | 60 000 | 88,50 $ |
+| 50 000 | 10 % | 30 000 | 43,50 $ |
+| 50 000 | 30 % | 90 000 | 133,50 $ |
+| 50 000 | 100 % | 300 000 | 448,50 $ |
+
+Avec 20 $, on lit environ 14 300 pages par mois. **Cloud Vision ne peut donc pas être la voie principale pour 50 000 inscrits.**
+
+**Plafond réel.** Les [plafonds de dépense de Google](https://docs.cloud.google.com/billing/docs/how-to/budgets-spend-caps) ne couvrent pas Cloud Vision, et ses [quotas](https://docs.cloud.google.com/vision/quotas) se règlent par minute, pas par mois. Il faut :
+1. garder la clé sur un serveur de SoccaQuiz, jamais dans la page ;
+2. compter les pages avant chaque appel et refuser au-delà de 450 par jour et 13 000 par mois ;
+3. abaisser le quota par minute, et prévoir la [coupure automatique de la facturation](https://docs.cloud.google.com/billing/docs/how-to/disable-billing-with-notifications) comme second filet.
+
+Les restrictions de la clé actuelle et les coûts facturés n'ont pas pu être vérifiés : ils sont visibles seulement dans le compte Google soccaquiz.
+
+**Alternative à 0 € :** la lecture locale SQOCR (PR #220), utilisée par le site de test. Imprimé net : 1,1 % de caractères faux. Manuscrit : environ 6 %, mais 27 % des mots touchés. Elle prend 16 à 20 s par page sur l'Android de Yannick. Comparaison avec Cloud Vision sur les mêmes pages : non faite.
+
+## 6. Classement provisoire
+| Appareil | 1 | 2 | 3 |
+|---|---|---|---|
+| Android | Duck.ai | Lumo (à valider) | appli déjà installée, par lien |
+| iPhone, iPad dans Safari | Duck.ai (à valider) | Lumo (à valider) | ChatGPT (à valider) |
+| iPhone, icône d'écran d'accueil | Duck.ai avec un copier-coller | – | – |
+| Ordinateur | Duck.ai (à valider) | Lumo (à valider) | Claude ou ChatGPT avec compte |
+
+## 7. Parcours recommandé
+1. Photo, lecture sur l'appareil, relecture rapide par le parent.
+2. Un seul bouton : « Créer le quiz avec Duck.ai », avec le nom du destinataire.
+3. En cas d'échec, la leçon reste là et SoccaQuiz propose l'IA suivante. Le parent clique lui-même.
+4. Retour par le lien, création automatique seulement si tout est vérifié.
+
+## 8. Intégration progressive
+1. **Maintenant :** essais de Yannick ([RECETTE-YAN.md](RECETTE-YAN.md)), sources de la V50 pour reprendre son protocole, ses illustrations et ses contrôles SQGE.
+2. **Recette SoccaQuiz :** bouton Duck.ai dans « Ajouter un quiz » derrière un réglage de test, import par `apiAjouterQuiz` sans le modifier.
+3. **Deuxième IA :** activée quand elle atteint 5 essais, 80 % de réussite et 90 % de questions justes.
+4. **Familles :** après accord de Yannick, avec l'aide et la politique de confidentialité mises à jour.
