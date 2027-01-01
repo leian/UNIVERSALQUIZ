@@ -50,7 +50,7 @@ $('creer').onclick = () => {
 };
 function attendre() {
   const m = M[session.methode], f = F[m.fournisseur]; $('creation').hidden = $('retour').hidden = true; $('attente').hidden = false; $('a-zone').hidden = true; $('a-etat').textContent = '';
-  $('a-titre').textContent = `Quiz en préparation avec ${f.nom}`; $('a-texte').textContent = `Dans ${f.nom}, ${m.envoi === 'auto' ? 'attendez la réponse' : 'envoyez la demande'}, puis cliquez sur « Retourner sur SoccaQuiz ».`;
+  $('a-titre').textContent = `Quiz en préparation avec ${f.nom}`; $('a-texte').textContent = `Dans ${f.nom}, ${m.envoi === 'auto' ? 'attendez la réponse' : 'envoyez la demande'}, puis ${m.copier ? 'copiez-la, revenez ici et cliquez sur « Coller la réponse »' : 'cliquez sur « Retourner sur SoccaQuiz »'}.`;
 }
 $('a-rouvrir').onclick = () => envoyer(M[session.methode], session).catch(() => {});
 $('a-coller').onclick = async () => { let t = ''; try { t = await navigator.clipboard.readText(); } catch { /* refusé : champ visible */ } if (contientQuiz(t)) recevoir(t, 'colle'); else { $('a-zone').hidden = false; $('a-champ').focus(); } };

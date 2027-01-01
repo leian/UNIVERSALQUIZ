@@ -42,6 +42,8 @@ Avantage propre à Lumo : la leçon est placée après `#`. Le navigateur ne l'e
 - Partager la réponse vers SoccaQuiz installé : Android seulement, [pas sur iPhone](https://caniuse.com/mdn-manifests_webapp_share_target). Simulé avec succès.
 - iPhone, icône d'écran d'accueil : elle a sa propre mémoire. Le lien s'ouvre ailleurs, sans la demande. Le site propose alors « Copier le quiz », à coller dans l'icône. **Sur iPhone, le parcours sans copier-coller suppose donc de rester dans Safari.** À confirmer sur un vrai appareil.
 
+**Envoi sans validation** (souhait de Yannick). Observé avec Lumo et Ask Brave. Annoncé par des tiers pour Perplexity et Le Chat. Pour Duck.ai, un paramètre `prompt=1` existe dans le [code de son application](https://github.com/duckduckgo/Android/blob/develop/duckchat/duckchat-impl/src/main/java/com/duckduckgo/duckchat/impl/RealDuckChat.kt), mais il n'est pas documenté pour les autres sites : méthode séparée « Duck.ai, envoi direct », à essayer. ChatGPT avec compte et Claude gardent la validation du parent. Le clic dans SoccaQuiz, qui nomme le destinataire, reste toujours obligatoire.
+
 ## 3. Écartées
 - **Copilot** : [compte obligatoire](https://windowsreport.com/microsoft-copilot-seems-to-be-making-sign-in-mandatory-across-edge-bing-and-mobile-apps/), aucun paramètre confirmé.
 - **Gemini par lien** : [aucun paramètre](https://wpformation.com/boutons-ia-wordpress/).
@@ -51,6 +53,7 @@ Avantage propre à Lumo : la leçon est placée après `#`. Le navigateur ne l'e
 | Essai | Résultat |
 |---|---|
 | Duck.ai, réel, Android et Chrome, 6 leçons (Yannick, 1er janv.) | 6 quiz reçus sur 6 : 3 créés seuls (Sciences, Français, Anglais), 3 après confirmation |
+| Ask Brave, réel, Android, 1 essai | demande envoyée sans validation, quiz dans un bloc à copier, lien de retour non cliquable : copier-coller nécessaire |
 | ChatGPT, réel, Android, 1 essai | appli ouverte sur le compte de Yannick, demande préremplie, mais lien de retour non cliquable ; forme du lien changée, à réessayer |
 | Lumo, réel, mêmes conditions, 7 essais sur 6 leçons | 7 quiz sur 7 créés seuls, 20 questions sur 20, aucune jugée fausse, environ 1 minute, 4 clics |
 | Règles du routeur et du lien | 20 tests sur 20 |
