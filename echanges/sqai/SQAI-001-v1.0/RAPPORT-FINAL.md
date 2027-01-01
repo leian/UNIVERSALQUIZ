@@ -1,7 +1,7 @@
 # SQAI-001 : rapport (1er janvier 2027)
 
 ## Réponse courte
-Le parcours « texte → lien prérempli → lien de retour » se généralise : **dix adresses d'IA** sont prêtes dans le site de test, et SQAI-Router choisit entre elles. **Seul Duck.ai a déjà réussi en vrai** (essais de Yannick sur Android avec le prototype ChatGPT : 20 questions sur 20 en V41, V42 et V44). **Lumo est le meilleur candidat** pour le seconder : son code public montre qu'il accepte la demande sans compte et l'envoie seul. Les autres restent à essayer sur de vrais appareils.
+Le parcours « texte → lien prérempli → lien de retour » se généralise : **dix adresses d'IA** sont prêtes dans le site de test, et SQAI-Router choisit entre elles. **Duck.ai et Lumo ont réussi en vrai sur Android** : 20 questions sur 20, sans copier-coller, aucune question jugée fausse. Duck.ai avait déjà réussi avant (essais de Yannick sur Android avec le prototype ChatGPT : 20 questions sur 20 en V41, V42 et V44). Lumo n'a qu'un seul essai : il en faut 5 pour le valider. Les autres restent à essayer sur de vrais appareils.
 
 ## Niveau de preuve
 | Mention | Sens |
@@ -11,13 +11,13 @@ Le parcours « texte → lien prérempli → lien de retour » se généralise :
 | Tiers | essais publiés par d'autres, pas refaits |
 | Simulé | fausse IA ou modèle local sur ordinateur |
 
-Aucun service d'IA n'a été interrogé pendant cette mission : ces sites sont bloqués depuis l'environnement de Claude, et plusieurs interdisent l'usage automatisé ([Duck.ai](https://duckduckgo.com/duckai/privacy-terms), [OpenAI](https://openai.com/policies/eu-terms-of-use/)).
+Claude n'a interrogé aucun service d'IA : ces sites sont bloqués depuis l'environnement de Claude, et plusieurs interdisent l'usage automatisé ([Duck.ai](https://duckduckgo.com/duckai/privacy-terms), [OpenAI](https://openai.com/policies/eu-terms-of-use/)).
 
 ## 1. IA sans compte
 | IA | Lien prérempli | Départ de la demande | Clics après la leçon, attendus | Point faible | Preuve |
 |---|---|---|---|---|---|
 | **Duck.ai** | `duckduckgo.com/?ia=chat&bang=1&q=` (adresse de la V59) | par le parent | 3 | réservé aux adultes, quota quotidien non publié | Réel |
-| **Lumo** | `lumo.proton.me/guest#q=` ([code Proton](https://github.com/ProtonMail/WebClients/blob/main/applications/lumo/src/app/hooks/useQueryParam.ts)) | automatique | 3 | avertissement avant le lien de retour, quota non publié | Code |
+| **Lumo** | `lumo.proton.me/guest#q=` ([code Proton](https://github.com/ProtonMail/WebClients/blob/main/applications/lumo/src/app/hooks/useQueryParam.ts)) | automatique | 4 (mesurés) | avertissement avant le lien de retour, quota non publié | Réel (1 essai) |
 | Perplexity | `perplexity.ai/search?q=` | automatique | 2 | [connexion demandée sur iPhone](https://dev.to/davidgomezdev/how-to-open-chatgpt-claude-gemini-perplexity-and-mistral-with-a-prompt-from-a-link-tested-5db), [18 ans](https://www.perplexity.ai/hub/legal/terms-of-service) | Tiers |
 | ChatGPT | `chatgpt.com/?q=` | automatique sans compte, par le parent avec compte | 3 à 4 | [avertissement sur les liens non vérifiés](https://openai.com/index/ai-agent-link-safety) | Tiers |
 | Ask Brave | `search.brave.com/ask?q=` ([code Brave](https://github.com/brave/brave-core)) | automatique, à confirmer | 2 | moteur de recherche : format incertain | Code |
@@ -50,6 +50,8 @@ Avantage propre à Lumo : la leçon est placée après `#`. Le navigateur ne l'e
 ## 4. Essais faits
 | Essai | Résultat |
 |---|---|
+| Duck.ai, réel, Android et Chrome, Sciences (Yannick, 1er janv.) | 20 sur 20, 18 s, 3 clics en tout |
+| Lumo, réel, mêmes conditions | 20 sur 20, 58 s, 5 clics en tout (dont 1 pour choisir Lumo) |
 | Règles du routeur et du lien | 18 tests sur 18 |
 | Parcours dans Chrome, fausses IA (téléphone, ordinateur, panne, réponse coupée, mauvaise fenêtre, partage Android, photo) | 10 tests sur 10, simulés |
 | Import par le vrai code de SoccaQuiz | vrai retour de Duck.ai (votre essai V44) : 20 questions sur 20 jouables |
@@ -70,7 +72,7 @@ Deux défauts de la V59 corrigés ici, à reporter dans le prototype ChatGPT :
 - **Additions** : l'espace s'écrit `+`, donc « 3 + 4 » revient sous la forme « 3 4 ». La demande impose maintenant « 3 plus 4 ».
 - **Téléphones masqués** : une suite « 0 1 2 3 4 5 6 7 8 9 » dans une leçon était prise pour un numéro et effacée.
 
-**Non testé :** tous les appareils réels, les quotas épuisés, les vraies IA avec cette demande, la qualité des illustrations (absentes de ce prototype).
+**Non testé :** iPhone, iPad et ordinateurs réels, les huit autres IA, les quotas épuisés, la qualité des illustrations (absentes de ce prototype).
 
 ## 5. Coût de Cloud Vision
 [1 000 pages gratuites par mois, puis 1,50 $ les 1 000](https://cloud.google.com/vision/pricing). Hypothèse : 4 quiz par mois et par utilisateur actif, 1,5 page par quiz.

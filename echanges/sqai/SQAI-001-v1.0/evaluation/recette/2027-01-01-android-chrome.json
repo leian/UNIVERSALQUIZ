@@ -1,0 +1,4 @@
+{"version":"2027-01-01","essais":[
+ {"date":"2027-01-01T11:00:30.465Z","methode":"duckai-lien","lecon":"sciences","demandees":20,"secondes":18,"clicsSite":1,"os":"android","navigateur":"chrome","pwa":false,"reussi":true,"etat":"pret","voie":"lien","recues":20,"ecartees":0,"surplus":1,"caracteres":5976,"clicsIA":2,"manuel":false,"qualite":1},
+ {"date":"2027-01-01T11:04:32.115Z","methode":"lumo-lien","lecon":"sciences","demandees":20,"secondes":58,"clicsSite":2,"os":"android","navigateur":"chrome","pwa":false,"reussi":true,"etat":"pret","voie":"lien","recues":20,"ecartees":0,"surplus":0,"caracteres":6028,"clicsIA":3,"manuel":false,"qualite":1}
+]}
