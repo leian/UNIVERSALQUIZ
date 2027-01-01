@@ -4,7 +4,8 @@ import { ouvrirSessions } from './sqai/sessions.mjs';
 const $ = i => document.getElementById(i), el = (t, x, c) => { const e = document.createElement(t); if (x != null) e.textContent = x; if (c) e.className = c; return e; };
 const mem = { lire: (k, d) => { try { return JSON.parse(localStorage.getItem('sqai-' + k)) ?? d; } catch { return d; } }, garder: (k, v) => localStorage.setItem('sqai-' + k, JSON.stringify(v)) };
 const S = ouvrirSessions(), appareil = lireAppareil(), [registre, lecons] = await Promise.all(['registre', 'lecons'].map(n => fetch(`sqai/${n}.json`).then(r => r.json())));
-const M = Object.fromEntries(registre.methodes.map(m => [m.id, m])), F = registre.fournisseurs, ACCUEIL = location.origin + '/';
+/* Une demande faite avec une IA retirée depuis reste lisible : elle devient un copier-coller. */
+const M = new Proxy(Object.fromEntries(registre.methodes.map(m => [m.id, m])), { get: (o, k) => o[k] || o.copier }), F = registre.fournisseurs, ACCUEIL = location.origin + '/';
 let photos = [], source = '', aRelire = false, clics = 0, choix = null, session = null, quiz = null, lectureEnCours = 0;
 addEventListener('click', e => { if (e.isTrusted && e.target.closest('button,label.bouton')) clics++; }, true);
 
