@@ -3,14 +3,14 @@ import test from 'node:test'; import assert from 'node:assert/strict'; import { 
 import { accepter, code, demande, DUREE, lire, MARGE } from '../prototype/sqai/protocole.mjs';
 import { adresse, choisir, encoder, lireAppareil, mesurer, noter } from '../prototype/sqai/routeur.mjs';
 import { ouvrirSessions } from '../prototype/sqai/sessions.mjs';
-const J = n => JSON.parse(readFileSync(new URL(`../prototype/sqai/${n}.json`, import.meta.url))), reg = J('registre'), lecons = J('lecons'), T = 1.8e12, C = 'ABCD2346', R = 'https://exemple.test/';
+const J = n => JSON.parse(readFileSync(new URL(`../prototype/sqai/${n}.json`, import.meta.url))), reg = J('registre'), lecons = J('lecons'), T = 1.8e12, C = 'lune-tigre-pomme-sable-427', R = 'https://exemple.test/';
 const Q = i => `Q|Question_${i}_?|juste_${i}|faux_a|faux_b|Parce_que.`, lien = (n, c = C, fin = n) => `${R}#sq1~${c}~T|Les_fractions|maths~${Array.from({ length: n }, (_, i) => Q(i)).join('~')}~FIN|${fin}`;
 const ses = (o = {}) => ({ code: C, nombre: 5, enfant: 'a', creee: T, ...o }), dec = (e, s = ses(), t = T + 1000) => accepter(lire(e), s, t);
 
 test('retour complet : quiz prêt au format déjà lu par SoccaQuiz', () => { const a = dec(lien(7)); assert.equal(a.etat, 'pret'); assert.equal(a.nombre, 5); assert.equal(a.surplus, 2); assert.match(a.texte, /^T\|Les fractions\|\|maths\nQ\|Question 0 \?\|juste 0\|faux a\|faux b\|exp=Parce que\.\n/); assert.match(a.texte, /\nFIN$/); });
 test('jamais créé : incomplet, coupé, mauvais compte, autre session, déjà servi, trop ancien', () => {
   assert.equal(dec(lien(4)).etat, 'incomplet'); assert.equal(dec(lien(7).replace(/~FIN.*/, '')).etat, 'incomplet'); assert.equal(dec(lien(7, C, 9)).etat, 'incomplet'); assert.equal(dec(lien(7).slice(0, -60)).etat, 'incomplet');
-  assert.equal(dec(lien(7, 'ZZZZ2222')).etat, 'inconnue'); assert.equal(dec(lien(7), null).etat, 'inconnue'); assert.equal(dec(lien(7), ses({ servie: T })).etat, 'deja-servie'); assert.equal(dec(lien(7), ses(), T + DUREE + 1).etat, 'expiree'); assert.equal(dec(lien(7), ses(), T - 1).etat, 'expiree'); assert.equal(dec('bonjour').etat, 'illisible');
+  assert.equal(dec(lien(7, 'lune-tigre-pomme-sable-428')).etat, 'inconnue'); assert.equal(dec(lien(7), null).etat, 'inconnue'); assert.equal(dec(lien(7), ses({ servie: T })).etat, 'deja-servie'); assert.equal(dec(lien(7), ses(), T + DUREE + 1).etat, 'expiree'); assert.equal(dec(lien(7), ses(), T - 1).etat, 'expiree'); assert.equal(dec('bonjour').etat, 'illisible');
 });
 test('encodages des IA et des navigateurs : accents, %, réponse entière collée', () => {
   assert.equal(dec(encodeURI(lien(7))).etat, 'pret'); assert.equal(dec(encodeURIComponent(lien(7))).etat, 'pret'); assert.equal(dec(`Voici !\n[Retourner sur SoccaQuiz](${lien(7)})\nBonne révision`).etat, 'pret');
@@ -21,7 +21,7 @@ test('questions refusées : choix ou question en double, explication à la place
   for (const q of ['Q|a_?|b|B|c|d', 'Q|a_?|b|c|C’est_b.', 'V|a|peut-être', 'S|a_?|un_deux_trois_quatre_cinq', 'O|a|x|x|y', 'A|a|x=y|z', 'Z|a|b', 'Q|a']) assert.equal(un(q).refusees.length, 1, q);
   assert.equal(un('Q|a_?|b|c|d~Q|A_?|b|c|d').refusees[0].raison, 'question en double'); assert.ok(!/[<>]/.test(un('Q|<img_src=x>_?|b|c|d').lignes[0])); assert.equal(un('V|a|vrai|b').lignes[0], 'V|a|V|b');
 });
-test('demande : aucune donnée personnelle, seulement la leçon, la classe, le nombre et le code', () => { const d = demande({ texte: 'Leçon X', classe: 'CM2', nombre: 5, code: C, retour: R }); assert.match(d, /quiz de 7 questions/); assert.match(d, /Leçon X$/); assert.ok(!/enfant|famille|profil/i.test(d)); assert.match(code(), /^[A-Z2-9]{8}$/); assert.equal(MARGE, 2); });
+test('demande : aucune donnée personnelle, seulement la leçon, la classe, le nombre et le code', () => { const d = demande({ texte: 'Leçon X', classe: 'CM2', nombre: 5, code: C, retour: R }); assert.match(d, /quiz de 7 questions/); assert.match(d, /Leçon X$/); assert.ok(!/enfant|famille|profil/i.test(d)); assert.match(code(), /^([a-z]+-){4}\d{3}$/); assert.equal(MARGE, 2); });
 test('les leçons d’essai tiennent dans un lien de 6 000 caractères avec 20 questions', () => { for (const l of lecons) { const n = encoder(demande({ ...l, nombre: 20, code: C, retour: 'https://soccaquiz-essai-multi-ia.pages.dev/' })).length; assert.ok(n < 6000, l.id + ' ' + n); } });
 test('encodage relu à l’identique, avec ou sans +', () => { const d = 'é + 50 % & (a) # ~ « b »\nc'; for (const p of [true, false]) assert.equal(new URLSearchParams('q=' + encoder(d, p)).get('q'), d); assert.equal(new URLSearchParams(new URL(adresse(reg.methodes.find(m => m.id === 'lumo-lien'), d)).hash.slice(1)).get('q'), d); });
 

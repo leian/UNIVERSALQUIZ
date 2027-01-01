@@ -1,0 +1,25 @@
+{
+ "modele": "gptoss20.gguf",
+ "graine": 1,
+ "essais": [
+  {
+   "lecon": "maths",
+   "nombre": 5,
+   "etat": "inconnue",
+   "lienCliquable": true,
+   "annonce": 7,
+   "valides": 5,
+   "refusees": [
+    {
+     "texte": "Q|Comment_additionner_deux_fractions_avec_le_même_dénominateur_|Additionner_les_numérateurs_et_garder_le_dénominateur|Ad",
+     "raison": "choix en double"
+    }
+   ],
+   "longueurLien": 873,
+   "demande": 2004,
+   "demandeEncodee": 3057,
+   "secondes": 190,
+   "reponse": "[Retourner sur SoccaQuiz](https://soccaquiz-essai-ia.pages.dev/#sq1~ABC12345~T|Les_fractions|sciences~Q|Qu'est-ce_que_une_fraction_|Une_partie_d'une_unité_partagée|Un_nombre_entier|Un_produit|Une_partie_d'une_unité_partagée~Q|Dans_la_fraction_3/4,_le_numérateur_est_3,_le_dénominateur_est_4_|3|4|7~Q|Quelle_fraction_est_égale_a_1_|5/5|5/4|4/5|5/5_est_égale_a_1~Q|Si_le_numérateur_est_plus_petit_que_le_dénominateur,_la_fraction_est_plus_petite_que_1_|2/3|3/2|4/4|2/3_est_plus_petit_que_1~Q|Si_le_numérateur_est_plus_grand_que_le_dénominateur,_la_fraction_est_plus_grande_que_1_|7/4|4/7|4/4|7/4_est_plus_grande_que_1~Q|Comment_additionner_deux_fractions_avec_le_même_dénominateur_|Additionner_les_numérateurs_et_garder_le_dénominateur|Additionner_les_numérateurs_et_garder_le_numérateur|Additionner_les_numérateurs_et_garder_le_dénominateur|Additionner_les_numérateurs_et_garder_le_dénominateur~FIN|7)"
+  }
+ ]
+}

@@ -63,8 +63,8 @@ function reprendre() { if (session?.texte) { $('texte').value = session.texte; $
 // --- retour
 function consigner(x) { const E = mem.lire('essais', []); E.push({ date: new Date().toISOString(), methode: session.methode, lecon: session.lecon, demandees: session.nombre, secondes: Math.round((Date.now() - session.creee) / 1000), clicsSite: session.clics, os: appareil.os.valeur, navigateur: appareil.navigateur.valeur, pwa: appareil.pwa.valeur, ...x }); mem.garder('essais', E.slice(-200)); journal(); }
 function recevoir(entree, voie) {
-  const t = Date.now(), lu = lire(entree); session = lu.code && S.trouver(lu.code, t) || session; const a = accepter(lu, lu.code ? S.trouver(lu.code, t) : null, t);
-  $('creation').hidden = $('attente').hidden = true; $('retour').hidden = false; $('r-questions').replaceChildren(); $('r-note').hidden = true; $('r-autre').hidden = true; quiz = lu.lignes?.length ? enLignes(lu) : null;
+  const t = Date.now(), lu = lire(entree), attendue = S.derniere(t); session = lu.code && S.trouver(lu.code, t) || session; const a = accepter(lu, lu.code ? S.trouver(lu.code, t) : null, t);
+  $('creation').hidden = $('attente').hidden = true; $('retour').hidden = false; $('r-questions').replaceChildren(); $('r-note').hidden = $('r-autre').hidden = $('r-oui').hidden = true; quiz = lu.lignes?.length ? enLignes(lu) : null;
   const dire = (h, p) => { $('r-titre').textContent = h; $('r-texte').textContent = p; };
   if (a.etat === 'pret' && S.servir(lu.code, t)) {
     quiz = a.texte; mem.garder('journal', noter(mem.lire('journal', {}), session.methode, M[session.methode].fournisseur, 'reussi', t)); consigner({ reussi: true, etat: 'pret', voie, recues: a.nombre, ecartees: a.ecartees, surplus: a.surplus, caracteres: String(entree).length });
@@ -72,7 +72,9 @@ function recevoir(entree, voie) {
   } else if (a.etat === 'incomplet') { consigner({ reussi: false, etat: 'incomplet', voie, recues: a.recues }); dire('Quiz incomplet', `${a.recues} questions correctes sur ${a.attendues} demandées. Rien n’a été créé.`); $('r-autre').hidden = false; }
   else if (a.etat === 'deja-servie') dire('Quiz déjà créé', 'Ce lien a déjà servi. Rien n’a été créé en double.');
   else if (a.etat === 'expiree') dire('Lien trop ancien', 'Ce quiz a été demandé il y a plus de 24 heures. Rien n’a été créé.');
-  else if (a.etat === 'inconnue') dire('Quiz demandé ailleurs', 'Ce quiz n’a pas été demandé depuis cette fenêtre. Copiez-le, ouvrez SoccaQuiz là où vous l’avez demandé, puis cliquez sur « Coller la réponse ».');
+  else if (a.etat === 'inconnue' && attendue && accepter({ ...lu, code: attendue.code }, attendue, t).etat === 'pret') { // code mal recopié : jamais automatique
+    dire('À confirmer', `Le quiz « ${lu.titre} » est-il bien celui que vous attendez pour le ${attendue.enfant === 'a' ? 'profil d’essai A' : 'profil d’essai B'} ?`); $('r-oui').hidden = false; $('r-oui').onclick = () => recevoir(String(entree).replace(/(sq1(?:~|%7e))[^~%|]*/i, `$1${attendue.code}`), voie + ' confirmé');
+  } else if (a.etat === 'inconnue') dire('Quiz demandé ailleurs', 'Ce quiz n’a pas été demandé depuis cette fenêtre. Copiez-le, ouvrez SoccaQuiz là où vous l’avez demandé, puis cliquez sur « Coller la réponse ».');
   else dire('Réponse illisible', 'Le lien ne contient pas de quiz. Rien n’a été créé.');
   $('r-copier').hidden = !quiz; $('r-copier').textContent = a.etat === 'inconnue' ? 'Copier le quiz' : 'Copier le quiz pour SoccaQuiz'; $('r-copier').dataset.brut = a.etat === 'inconnue' ? String(entree) : '';
   for (const l of (quiz || '').split('\n').filter(x => /^[QVSOA]\|/.test(x))) { const [s, q, ...c] = l.split('|'), li = el('li', q); li.append(el('small', s === 'Q' ? `✓ ${c[0]} · ✗ ${c.slice(1).filter(x => !x.startsWith('exp=')).join(' · ✗ ')}` : c.filter(x => x !== 'exp=').join(' · '))); $('r-questions').append(li); }
