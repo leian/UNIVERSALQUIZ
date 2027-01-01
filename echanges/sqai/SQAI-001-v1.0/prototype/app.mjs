@@ -25,7 +25,7 @@ async function lirePhotos(fichiers) {
 for (const i of ['texte', 'relu', 'nombre', 'classe']) $(i).oninput = () => montrer();
 
 // --- choix de la méthode
-const texteDemande = (m, c = 'AAAAAAAA') => demande({ texte: $('texte').value, classe: $('classe').value, nombre: +$('nombre').value, code: c, retour: ACCUEIL, photos: !!m.photos });
+const texteDemande = (m, c = 'AAAAAAAA') => demande({ texte: $('texte').value, classe: $('classe').value, nombre: +$('nombre').value, code: c, retour: ACCUEIL, photos: !!m.photos, chevrons: m.chevrons !== false });
 const contexte = () => ({ appareil, essais: true, maintenant: Date.now(), comptes: mem.lire('comptes', []), preference: mem.lire('preference', null), journal: mem.lire('journal', {}), resultats: mem.lire('essais', []), lecon: { texte: !!$('texte').value.trim(), photos: photos.length, aRelire: aRelire && !$('relu').checked } });
 function montrer() {
   const t = !!$('texte').value.trim(); $('zone-texte').hidden = !t && !photos.length; $('zone-relu').hidden = !(aRelire && t); $('choix').hidden = !t && !photos.length; if ($('choix').hidden) return;
@@ -38,7 +38,7 @@ for (const [id, f] of Object.entries(F)) if (registre.methodes.some(m => m.fourn
 
 // --- envoi : toujours après un clic du parent, avec le nom du service sur le bouton
 async function envoyer(m, s) {
-  const d = demande({ texte: s.texte, classe: s.classe, nombre: s.nombre, code: s.code, retour: ACCUEIL, photos: !!m.photos });
+  const d = demande({ texte: s.texte, classe: s.classe, nombre: s.nombre, code: s.code, retour: ACCUEIL, photos: !!m.photos, chevrons: m.chevrons !== false });
   if (m.canal === 'lien') { window.open(adresse(m, d), '_blank', 'noopener,noreferrer'); return; }
   const copie = navigator.clipboard?.writeText(d).then(() => true, () => false);
   if (m.canal === 'partage') await navigator.share({ files: photos.filter(p => p.type.startsWith('image/')), text: d });
