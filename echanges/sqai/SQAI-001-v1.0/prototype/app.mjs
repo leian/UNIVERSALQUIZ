@@ -1,4 +1,4 @@
-import { accepter, code, demande, enLignes, lire } from './sqai/protocole.mjs';
+import { accepter, code, contientQuiz, demande, enLignes, estRetour, lire } from './sqai/protocole.mjs';
 import { adresse, choisir, encoder, lireAppareil, mesurer, noter } from './sqai/routeur.mjs';
 import { ouvrirSessions } from './sqai/sessions.mjs';
 const $ = i => document.getElementById(i), el = (t, x, c) => { const e = document.createElement(t); if (x != null) e.textContent = x; if (c) e.className = c; return e; };
@@ -10,7 +10,7 @@ addEventListener('click', e => { if (e.isTrusted && e.target.closest('button,lab
 
 // --- leçon
 for (const l of lecons) $('lecon').append(Object.assign(el('option', l.nom), { value: l.id }));
-$('lecon').onchange = () => { const l = lecons.find(x => x.id === $('lecon').value); if (!l) return; photos = []; aRelire = false; source = l.id; $('texte').value = l.texte; $('classe').value = l.classe; $('lecture').textContent = ''; clics = 0; montrer(); };
+$('lecon').onchange = () => { const l = lecons.find(x => x.id === $('lecon').value); if (!l) return; photos = []; aRelire = false; source = l.id; $('texte').value = l.texte; $('classe').value = l.classe; $('matiere').value = l.matiere || 'autre'; $('lecture').textContent = ''; clics = 0; montrer(); };
 for (const i of ['camera', 'fichiers']) $(i).onchange = e => { const f = [...e.target.files]; e.target.value = ''; if (f.length) lirePhotos(f); };
 async function lirePhotos(fichiers) {
   const n = ++lectureEnCours; photos = [...photos, ...fichiers].slice(0, 8); source = 'photo'; clics = 0; $('texte').value = ''; aRelire = true; montrer();
@@ -45,7 +45,7 @@ async function envoyer(m, s) {
   $('a-etat').textContent = await copie ? 'Demande copiée : collez-la dans l’IA.' : 'La copie a été refusée par le navigateur.';
 }
 $('creer').onclick = () => {
-  const m = choix; if (!m) return; session = { code: code(), nombre: +$('nombre').value, enfant: $('enfant').value, classe: $('classe').value, texte: $('texte').value, methode: m.id, lecon: source, creee: Date.now(), clics };
+  const m = choix; if (!m) return; session = { code: code(), nombre: +$('nombre').value, enfant: $('enfant').value, classe: $('classe').value, matiere: $('matiere').value, texte: $('texte').value, methode: m.id, lecon: source, creee: Date.now(), clics };
   S.ajouter(session, Date.now()); attendre(); envoyer(m, session).catch(e => { $('a-etat').textContent = e.name === 'AbortError' ? 'Partage annulé.' : 'L’ouverture a échoué. Essayez une autre IA.'; });
 };
 function attendre() {
@@ -53,30 +53,32 @@ function attendre() {
   $('a-titre').textContent = `Quiz en préparation avec ${f.nom}`; $('a-texte').textContent = `Dans ${f.nom}, ${m.envoi === 'auto' ? 'attendez la réponse' : 'envoyez la demande'}, puis cliquez sur « Retourner sur SoccaQuiz ».`;
 }
 $('a-rouvrir').onclick = () => envoyer(M[session.methode], session).catch(() => {});
-$('a-coller').onclick = async () => { let t = ''; try { t = await navigator.clipboard.readText(); } catch { /* refusé : champ visible */ } if (/sq1(~|%7e)/i.test(t)) recevoir(t, 'colle'); else { $('a-zone').hidden = false; $('a-champ').focus(); } };
-$('a-champ').oninput = e => { if (/FIN\s*(\||%7c)\s*\d/i.test(e.target.value)) recevoir(e.target.value, 'colle'); };
+$('a-coller').onclick = async () => { let t = ''; try { t = await navigator.clipboard.readText(); } catch { /* refusé : champ visible */ } if (contientQuiz(t)) recevoir(t, 'colle'); else { $('a-zone').hidden = false; $('a-champ').focus(); } };
+$('a-champ').oninput = e => { if (/FIN\b/.test(e.target.value) && contientQuiz(e.target.value)) recevoir(e.target.value, 'colle'); };
 function echec(type) { const m = M[session.methode]; mem.garder('journal', noter(mem.lire('journal', {}), m.id, m.fournisseur, type, Date.now())); if (mem.lire('preference') === m.id) mem.garder('preference', null); consigner({ reussi: false, etat: type }); reprendre(); }
 $('a-echec').onclick = () => echec('echec'); $('a-indispo').onclick = () => echec('indisponible');
 /** La leçon est toujours là : aucune nouvelle photo. Le parent choisit lui-même l'IA suivante. */
-function reprendre() { if (session?.texte) { $('texte').value = session.texte; $('classe').value = session.classe; $('nombre').value = session.nombre; $('enfant').value = session.enfant; source = session.lecon; } $('attente').hidden = $('retour').hidden = true; $('creation').hidden = false; montrer(); if (choix) $('bloque').textContent = `Votre leçon est conservée. Vous pouvez essayer ${choix.nom ? `« ${choix.nom} »` : choix.f.nom}.`; }
+function reprendre() { if (session?.texte) { $('texte').value = session.texte; $('classe').value = session.classe; $('matiere').value = session.matiere || 'autre'; $('nombre').value = session.nombre; $('enfant').value = session.enfant; source = session.lecon; } $('attente').hidden = $('retour').hidden = true; $('creation').hidden = false; montrer(); if (choix) $('bloque').textContent = `Votre leçon est conservée. Vous pouvez essayer ${choix.nom ? `« ${choix.nom} »` : choix.f.nom}.`; }
 
 // --- retour
 function consigner(x) { const E = mem.lire('essais', []); E.push({ date: new Date().toISOString(), methode: session.methode, lecon: session.lecon, demandees: session.nombre, secondes: Math.round((Date.now() - session.creee) / 1000), clicsSite: session.clics, os: appareil.os.valeur, navigateur: appareil.navigateur.valeur, pwa: appareil.pwa.valeur, ...x }); mem.garder('essais', E.slice(-200)); journal(); }
 function recevoir(entree, voie, confirme) {
-  const t = Date.now(), lu = lire(entree), attendue = S.derniere(t); if (confirme) lu.code = confirme; session = lu.code && S.trouver(lu.code, t) || session; const a = accepter(lu, lu.code ? S.trouver(lu.code, t) : null, t);
+  const t = Date.now(), lu = lire(entree), attendue = S.derniere(t); if (confirme) lu.code = confirme; const profil = s => s.enfant === 'a' ? 'profil d’essai A' : 'profil d’essai B'; session = lu.code && S.trouver(lu.code, t) || session; const a = accepter(lu, lu.code ? S.trouver(lu.code, t) : null, t, !!confirme);
   $('creation').hidden = $('attente').hidden = true; $('retour').hidden = false; $('r-questions').replaceChildren(); $('r-note').hidden = $('r-autre').hidden = $('r-oui').hidden = true; quiz = lu.lignes?.length ? enLignes(lu) : null;
   const dire = (h, p) => { $('r-titre').textContent = h; $('r-texte').textContent = p; };
   if (a.etat === 'pret' && S.servir(lu.code, t)) {
     quiz = a.texte; mem.garder('journal', noter(mem.lire('journal', {}), session.methode, M[session.methode].fournisseur, 'reussi', t)); consigner({ reussi: true, etat: 'pret', voie, recues: a.nombre, ecartees: a.ecartees, surplus: a.surplus, caracteres: String(entree).length });
-    dire(`Quiz créé : ${lu.titre}`, `${a.nombre} questions pour le ${a.enfant === 'a' ? 'profil d’essai A' : 'profil d’essai B'}.`); $('r-note').hidden = false; $('r-note').reset();
+    dire(`Quiz créé : ${lu.titre}`, `${a.nombre} questions pour le ${profil(a)}.`); $('r-note').hidden = false; $('r-note').reset();
   } else if (a.etat === 'incomplet') { consigner({ reussi: false, etat: 'incomplet', voie, recues: a.recues }); dire('Quiz incomplet', `${a.recues} questions correctes sur ${a.attendues} demandées. Rien n’a été créé.`); $('r-autre').hidden = false; }
   else if (a.etat === 'deja-servie') dire('Quiz déjà créé', 'Ce lien a déjà servi. Rien n’a été créé en double.');
   else if (a.etat === 'expiree') dire('Lien trop ancien', 'Ce quiz a été demandé il y a plus de 24 heures. Rien n’a été créé.');
-  else if (a.etat === 'inconnue' && attendue && accepter({ ...lu, code: attendue.code }, attendue, t).etat === 'pret') { // code mal recopié : jamais automatique
-    dire('À confirmer', `Le quiz « ${lu.titre} » est-il bien celui que vous attendez pour le ${attendue.enfant === 'a' ? 'profil d’essai A' : 'profil d’essai B'} ?`); $('r-oui').hidden = false; $('r-oui').onclick = () => recevoir(entree, voie + ' confirmé', attendue.code);
+  else if (a.etat === 'reduit' || a.etat === 'inconnue' && attendue && accepter({ ...lu, code: attendue.code }, attendue, t, true).etat === 'pret') { // plus court ou code mal recopié : jamais automatique
+    const cible = a.etat === 'reduit' ? session : attendue, court = lu.lignes.length < cible.nombre;
+    dire('À confirmer', `${a.etat === 'inconnue' ? `Le quiz « ${lu.titre} » est-il bien celui que vous attendez` : `Le quiz « ${lu.titre} »`} pour le ${profil(cible)}${a.etat === 'inconnue' ? ' ?' : ' est plus court que prévu.'}${court ? ` Il a ${lu.lignes.length} questions correctes sur ${cible.nombre} demandées.` : ''}${court && lu.motif ? ` Raison donnée par l’IA : ${lu.motif}` : ''}`);
+    $('r-oui').hidden = false; $('r-autre').hidden = !court; $('r-oui').onclick = () => recevoir(entree, voie + ' confirmé', cible.code);
   } else if (a.etat === 'inconnue') dire('Quiz demandé ailleurs', 'Ce quiz n’a pas été demandé depuis cette fenêtre. Copiez-le, ouvrez SoccaQuiz là où vous l’avez demandé, puis cliquez sur « Coller la réponse ».');
-  else dire('Réponse illisible', 'Le lien ne contient pas de quiz. Rien n’a été créé.');
-  $('r-copier').hidden = !quiz; $('r-copier').textContent = a.etat === 'inconnue' ? 'Copier le quiz' : 'Copier le quiz pour SoccaQuiz'; $('r-copier').dataset.brut = a.etat === 'inconnue' ? String(entree) : '';
+  else dire('Réponse illisible', a.raison === 'plusieurs' ? 'Il y a plusieurs quiz. Copiez seulement le dernier. Rien n’a été créé.' : 'Le lien ne contient pas de quiz. Rien n’a été créé.');
+  $('r-copier').hidden = !quiz || a.etat === 'incomplet'; $('r-copier').textContent = a.etat === 'inconnue' ? 'Copier le quiz' : 'Copier le quiz pour SoccaQuiz'; $('r-copier').dataset.brut = a.etat === 'inconnue' ? String(entree) : '';
   for (const l of (quiz || '').split('\n').filter(x => /^[QVSOA]\|/.test(x))) { const [s, q, ...c] = l.split('|'), li = el('li', q); li.append(el('small', s === 'Q' ? `✓ ${c[0]} · ✗ ${c.slice(1).filter(x => !x.startsWith('exp=')).join(' · ✗ ')}` : c.filter(x => x !== 'exp=').join(' · '))); $('r-questions').append(li); }
 }
 $('r-copier').onclick = async e => { const b = e.currentTarget; try { await navigator.clipboard.writeText(b.dataset.brut || quiz); b.textContent = 'Quiz copié'; } catch { b.textContent = 'Copie refusée par le navigateur'; } };
@@ -96,7 +98,7 @@ journal(); montrer();
 
 /** Le quiz quitte l'adresse et l'historique dès sa lecture. */
 async function arrivee() {
-  const h = location.hash, partage = new URLSearchParams(location.search).has('partage'); if (/sq1(~|%7e)/i.test(h)) { history.replaceState(null, '', '/'); recevoir(h, 'lien'); return; }
+  const h = location.hash, partage = new URLSearchParams(location.search).has('partage'); if (estRetour(h)) { history.replaceState(null, '', '/'); if (contientQuiz(h) || !(session = S.derniere(Date.now()))) { recevoir(h, 'lien'); return; } attendre(); $('a-etat').textContent = 'Le lien était vide ou illisible. Copiez la réponse de l’IA, puis cliquez sur « Coller la réponse ».'; return; }
   if (partage) { history.replaceState(null, '', '/'); const c = await caches.open('sqai-partage'), r = await c.match('/partage-recu'); if (r) { const t = await r.text(); await c.delete('/partage-recu'); recevoir(t, 'partage'); return; } }
   session = S.derniere(Date.now()); if (session) attendre();
 }

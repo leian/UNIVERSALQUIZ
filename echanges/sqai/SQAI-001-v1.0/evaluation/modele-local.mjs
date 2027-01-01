@@ -8,7 +8,7 @@ const llama = await getLlama({ gpu: false, build: 'never', logLevel: 'error' }),
 for (const id of ids.split(',')) {
   const l = lecons.find(x => x.id === id), c = code(), texte = demande({ ...l, nombre, code: c, retour: 'https://soccaquiz-essai-ia.pages.dev/' }), ctx = await modele.createContext({ contextSize: 6144, threads: 4 }), s = new LlamaChatSession({ contextSequence: ctx.getSequence(), chatWrapper: resolveChatWrapper(modele) });
   const t = Date.now(), rep = await s.prompt(texte, { temperature: 0.6, seed: +graine, maxTokens: 4200, budgets: { thoughtTokens: 1000 }, onTextChunk: x => process.stderr.write(x) }), lu = lire(rep), a = accepter(lu, { code: c, nombre, creee: t }, Date.now());
-  const lien = rep.match(/\[[^\]]+\]\((https?:[^\s]*#sq1~[^\s]*)\)/i); // un lien Markdown valide n'a aucun espace
+  const lien = rep.match(/\[[^\]]+\]\(<?(https?:[^\s<>]*#retour\/b\/[^\s<>]*)>?\)/i); // un lien Markdown valide n'a aucun espace
   const e = { lecon: id, nombre, etat: a.etat, lienCliquable: !!lien, annonce: lu.annonce, valides: lu.lignes?.length, refusees: lu.refusees, longueurLien: lien?.[1].length, demande: texte.length, demandeEncodee: encoder(texte).length, secondes: Math.round((Date.now() - t) / 1000), reponse: rep };
   R.push(e); console.log(JSON.stringify({ ...e, reponse: undefined })); writeFileSync(sortie, JSON.stringify({ modele: fichier.split('/').pop(), graine: +graine, essais: R }, null, 1)); await ctx.dispose();
 }
