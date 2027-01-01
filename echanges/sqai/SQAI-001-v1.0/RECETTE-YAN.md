@@ -3,7 +3,7 @@
 Site de test : https://soccaquiz-essai-multi-ia.pages.dev/ (aucun compte). Les leçons d'essai ne contiennent aucune donnée d'enfant. Chaque essai est noté sur l'appareil seulement ; à la fin, « Résultats des essais » → « Copier les résultats », puis collez-les dans le fil Claude.
 
 ## Pour chaque essai
-1. Choisissez la leçon d'essai et **5 questions**.
+1. Choisissez la leçon d'essai et laissez **20 questions**.
 2. Cliquez sur « Créer le quiz avec … » (ou « Utiliser une autre IA »).
 3. Dans l'IA, envoyez la demande si elle ne part pas seule, puis cliquez sur « Retourner sur SoccaQuiz ».
 4. Notez les clics et les questions fausses. Si rien n'arrive : revenez, puis « Le quiz n'arrive pas ».
@@ -11,7 +11,7 @@ Site de test : https://soccaquiz-essai-multi-ia.pages.dev/ (aucun compte). Les l
 ## Passage 1 — Android avec Chrome, sans compte (environ 15 minutes)
 | Essai | IA | Leçon | Ce que l'on apprend |
 |---|---|---|---|
-| 1 | Duck.ai | Sciences | référence, même parcours que la V50 |
+| 1 | Duck.ai | Sciences | référence, même demande que la V59 |
 | 2 | Lumo | Sciences | envoi automatique, lien accepté malgré l'avertissement |
 | 3 | Ask Brave | Sciences | un moteur de recherche respecte-t-il le format ? |
 | 4 | Mode IA de Google | Sciences | le lien de retour est-il coupé ? |

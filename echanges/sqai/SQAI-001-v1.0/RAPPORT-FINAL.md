@@ -1,7 +1,7 @@
 # SQAI-001 : rapport (1er janvier 2027)
 
 ## Réponse courte
-Le parcours « texte → lien prérempli → lien de retour » se généralise : **dix adresses d'IA** sont prêtes dans le site de test, et SQAI-Router choisit entre elles. **Seul Duck.ai a déjà réussi en vrai** (essais de Yannick avec le prototype ChatGPT, V38 et V41). **Lumo est le meilleur candidat** pour le seconder : son code public montre qu'il accepte la demande sans compte et l'envoie seul. Les autres restent à essayer sur de vrais appareils.
+Le parcours « texte → lien prérempli → lien de retour » se généralise : **dix adresses d'IA** sont prêtes dans le site de test, et SQAI-Router choisit entre elles. **Seul Duck.ai a déjà réussi en vrai** (essais de Yannick sur Android avec le prototype ChatGPT : 20 questions sur 20 en V41, V42 et V44). **Lumo est le meilleur candidat** pour le seconder : son code public montre qu'il accepte la demande sans compte et l'envoie seul. Les autres restent à essayer sur de vrais appareils.
 
 ## Niveau de preuve
 | Mention | Sens |
@@ -16,7 +16,7 @@ Aucun service d'IA n'a été interrogé pendant cette mission : ces sites sont b
 ## 1. IA sans compte
 | IA | Lien prérempli | Départ de la demande | Clics après la leçon, attendus | Point faible | Preuve |
 |---|---|---|---|---|---|
-| **Duck.ai** | `duck.ai/chat?q=` ([code DuckDuckGo](https://github.com/duckduckgo/Android)) | par le parent | 3 | réservé aux adultes, quota quotidien non publié | Réel |
+| **Duck.ai** | `duckduckgo.com/?ia=chat&bang=1&q=` (adresse de la V59) | par le parent | 3 | réservé aux adultes, quota quotidien non publié | Réel |
 | **Lumo** | `lumo.proton.me/guest#q=` ([code Proton](https://github.com/ProtonMail/WebClients/blob/main/applications/lumo/src/app/hooks/useQueryParam.ts)) | automatique | 3 | avertissement avant le lien de retour, quota non publié | Code |
 | Perplexity | `perplexity.ai/search?q=` | automatique | 2 | [connexion demandée sur iPhone](https://dev.to/davidgomezdev/how-to-open-chatgpt-claude-gemini-perplexity-and-mistral-with-a-prompt-from-a-link-tested-5db), [18 ans](https://www.perplexity.ai/hub/legal/terms-of-service) | Tiers |
 | ChatGPT | `chatgpt.com/?q=` | automatique sans compte, par le parent avec compte | 3 à 4 | [avertissement sur les liens non vérifiés](https://openai.com/index/ai-agent-link-safety) | Tiers |
@@ -50,20 +50,25 @@ Avantage propre à Lumo : la leçon est placée après `#`. Le navigateur ne l'e
 ## 4. Essais faits
 | Essai | Résultat |
 |---|---|
-| Règles du routeur et du lien | 16 tests sur 16 |
-| Parcours dans Chrome, fausses IA (téléphone, ordinateur, panne, réponse coupée, mauvaise fenêtre, partage Android, photo) | 9 tests sur 9, simulés |
-| Import par le vrai code de SoccaQuiz | réussi pour les 5 types de questions |
+| Règles du routeur et du lien | 18 tests sur 18 |
+| Parcours dans Chrome, fausses IA (téléphone, ordinateur, panne, réponse coupée, mauvaise fenêtre, partage Android, photo) | 10 tests sur 10, simulés |
+| Import par le vrai code de SoccaQuiz | vrai retour de Duck.ai (votre essai V44) : 20 questions sur 20 jouables |
 | Site publié : photo fabriquée lue sur l'appareil, rien d'envoyé | réussi |
-| Deux petits modèles ouverts sur ordinateur, 11 réponses gardées | 8 importables, 4 avec un lien cliquable, 2 avec le bon code |
+| Deux petits modèles ouverts sur ordinateur, 11 réponses, ancien format abandonné | 8 importables, 4 avec un lien cliquable, 2 avec le bon code |
 
-**Ce que montrent ces 11 réponses** (gpt-oss-20b et Ministral 3 8B, compressés ; fichiers dans `evaluation/`) :
+**Ce que montrent ces 11 réponses** (gpt-oss-20b et Ministral 3 8B, compressés ; fichiers dans `evaluation/sq1-abandonne/`) :
 - Ces modèles ne sont pas ceux de Duck.ai ou de Lumo. Le résultat ne prédit donc pas leur réussite.
 - Ils recopient mal le code de contrôle. SoccaQuiz demande alors au parent de confirmer, sans rien créer tout seul.
 - Les 3 réponses illisibles sont refusées. Les 8 autres donnent au moins 5 questions que le moteur sait jouer.
 - « Jouable » ne veut pas dire « juste » : j'y ai vu de mauvaises réponses marquées bonnes et des questions qui donnent la réponse. La relecture et les contrôles SQGE / SQKE restent nécessaires.
 - La lecture du lien a été assouplie après ces essais (titre, code ou compte oubliés). Les 8 réponses importables sont donc comptées avec des règles ajustées sur elles. Il n'y a pas eu plusieurs essais par leçon et par demande.
 
-La demande envoyée à l'IA est provisoire : celle de la V50, déjà éprouvée sur Duck.ai, doit la remplacer.
+### Reprise de la V59
+La demande et le lien de retour provisoires sont remplacés par ceux de la V59, pour toutes les IA. Un seul essai avec gpt-oss-20b (Sciences, 10 questions demandées) : lien cliquable, code exact, structure correcte, mais 8 questions et au moins 2 mauvaises réponses. Le parent doit donc confirmer puis relire.
+
+Deux défauts de la V59 corrigés ici, à reporter dans le prototype ChatGPT :
+- **Additions** : l'espace s'écrit `+`, donc « 3 + 4 » revient sous la forme « 3 4 ». La demande impose maintenant « 3 plus 4 ».
+- **Téléphones masqués** : une suite « 0 1 2 3 4 5 6 7 8 9 » dans une leçon était prise pour un numéro et effacée.
 
 **Non testé :** tous les appareils réels, les quotas épuisés, les vraies IA avec cette demande, la qualité des illustrations (absentes de ce prototype).
 
@@ -105,7 +110,7 @@ Les restrictions de la clé actuelle et les coûts facturés n'ont pas pu être 
 4. Retour par le lien, création automatique seulement si tout est vérifié.
 
 ## 8. Intégration progressive
-1. **Maintenant :** essais de Yannick ([RECETTE-YAN.md](RECETTE-YAN.md)), sources de la V50 pour reprendre son protocole, ses illustrations et ses contrôles SQGE.
-2. **Recette SoccaQuiz :** bouton Duck.ai dans « Ajouter un quiz » derrière un réglage de test, import par `apiAjouterQuiz` sans le modifier.
+1. **Maintenant :** essais de Yannick ([RECETTE-YAN.md](RECETTE-YAN.md)), protocole de la V59 déjà repris.
+2. **Recette SoccaQuiz :** illustrations et SQGE déjà présents dans SoccaQuiz, matière choisie par le parent, bouton Duck.ai dans « Ajouter un quiz » derrière un réglage de test, import par `apiAjouterQuiz` sans le modifier.
 3. **Deuxième IA :** activée quand elle atteint 5 essais, 80 % de réussite et 90 % de questions justes.
 4. **Familles :** après accord de Yannick, avec l'aide et la politique de confidentialité mises à jour.

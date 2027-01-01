@@ -26,9 +26,11 @@ Entrée : registre, contexte (appareil, leçon, comptes déclarés, préférence
 
 Origine des informations : détectée (partage, appli installée), déduite (système, navigateur), déclarée (comptes). Une page web ne peut pas savoir si ChatGPT ou une autre appli est installée : [Chrome ne répond que pour les applis du même éditeur](https://developer.chrome.com/docs/capabilities/get-installed-related-apps).
 
-## Lien de retour « SQ1 »
-`https://…/#sq1~mot-mot-mot-mot-000~T|titre|matière~Q|…~V|…~FIN|nombre`, espaces écrits `_`. Types : Q, V, S, O, A. Après `#`, le navigateur n'envoie rien au serveur ; la page efface l'adresse dès la lecture.
+## Lien de retour (protocole de la V59)
+`https://…/#retour/b/T!Titre!mot-mot-mot-mot-000!20!Q!question!bonne!faux!faux!faux!explication!E!…!FIN`, espaces écrits `+`. C'est le format « safe » du prototype ChatGPT V59, éprouvé avec Duck.ai. Après `#`, le navigateur n'envoie rien au serveur ; la page efface l'adresse dès la lecture.
 
-Le quiz n'est créé que si : code connu sur cet appareil, moins de 24 heures, jamais servi, élément FIN présent (réponse entière), questions bien formées ≥ nombre demandé. Si l'IA a mal recopié le code, le parent doit confirmer. Deux questions de réserve sont demandées. Le profil de l'enfant reste sur l'appareil, lié au code ; il n'est ni dans la demande, ni dans le lien.
+- **Création automatique** : code connu sur cet appareil, moins de 24 heures, jamais servi, réponse entière (FIN, ou un E par question annoncée), nombre de questions atteint.
+- **Confirmation du parent** : réponse entière mais plus courte, ou code mal recopié.
+- **Refus** : réponse coupée, deux quiz dans la même réponse, lien déjà servi ou trop ancien.
 
-**Provisoire** : les sources de la V50 n'étaient pas accessibles. Son protocole doit remplacer celui-ci dans `protocole.mjs`, sans toucher au reste.
+Écarts volontaires avec la V59 : nombre de questions et classe au choix, code fait de mots, matière choisie par le parent, une question abîmée n'annule plus tout le quiz, « plus » écrit en lettres dans les additions, masquage des téléphones plus précis. Les illustrations et SQGE de la V59 ne sont pas recopiés : SoccaQuiz a déjà les siens. Le code du zip n'a pas été exécuté.
