@@ -1,7 +1,7 @@
 # SQAI-001 : rapport (1er janvier 2027)
 
 ## Réponse courte
-Le parcours « texte → lien prérempli → lien de retour » se généralise : **dix adresses d'IA** sont prêtes dans le site de test, et SQAI-Router choisit entre elles. **Duck.ai et Lumo ont réussi en vrai sur Android** : 20 questions sur 20, sans copier-coller, aucune question jugée fausse. Duck.ai avait déjà réussi avant (essais de Yannick sur Android avec le prototype ChatGPT : 20 questions sur 20 en V41, V42 et V44). Lumo n'a qu'un seul essai : il en faut 5 pour le valider. Les autres restent à essayer sur de vrais appareils.
+Le parcours « texte → lien prérempli → lien de retour » se généralise : **dix adresses d'IA** sont prêtes dans le site de test, et SQAI-Router choisit entre elles. **Duck.ai et Lumo ont réussi en vrai sur Android** : 13 quiz reçus sur 13, sans copier-coller, une seule question jugée fausse sur les 11 quiz notés. Duck.ai avait déjà réussi avant (essais de Yannick sur Android avec le prototype ChatGPT : 20 questions sur 20 en V41, V42 et V44). Lumo est validé comme secours : 7 quiz sur 7. Les autres restent à essayer sur de vrais appareils.
 
 ## Niveau de preuve
 | Mention | Sens |
@@ -17,7 +17,7 @@ Claude n'a interrogé aucun service d'IA : ces sites sont bloqués depuis l'envi
 | IA | Lien prérempli | Départ de la demande | Clics après la leçon, attendus | Point faible | Preuve |
 |---|---|---|---|---|---|
 | **Duck.ai** | `duckduckgo.com/?ia=chat&bang=1&q=` (adresse de la V59) | par le parent | 3 | réservé aux adultes, quota quotidien non publié | Réel |
-| **Lumo** | `lumo.proton.me/guest#q=` ([code Proton](https://github.com/ProtonMail/WebClients/blob/main/applications/lumo/src/app/hooks/useQueryParam.ts)) | automatique | 4 (mesurés) | avertissement avant le lien de retour, quota non publié | Réel (1 essai) |
+| **Lumo** | `lumo.proton.me/guest#q=` ([code Proton](https://github.com/ProtonMail/WebClients/blob/main/applications/lumo/src/app/hooks/useQueryParam.ts)) | automatique | 4 (mesurés) | avertissement avant le lien de retour, quota non publié | Réel (7 essais) |
 | Perplexity | `perplexity.ai/search?q=` | automatique | 2 | [connexion demandée sur iPhone](https://dev.to/davidgomezdev/how-to-open-chatgpt-claude-gemini-perplexity-and-mistral-with-a-prompt-from-a-link-tested-5db), [18 ans](https://www.perplexity.ai/hub/legal/terms-of-service) | Tiers |
 | ChatGPT | `chatgpt.com/?q=` | automatique sans compte, par le parent avec compte | 3 à 4 | [avertissement sur les liens non vérifiés](https://openai.com/index/ai-agent-link-safety) | Tiers |
 | Ask Brave | `search.brave.com/ask?q=` ([code Brave](https://github.com/brave/brave-core)) | automatique, à confirmer | 2 | moteur de recherche : format incertain | Code |
@@ -51,7 +51,7 @@ Avantage propre à Lumo : la leçon est placée après `#`. Le navigateur ne l'e
 | Essai | Résultat |
 |---|---|
 | Duck.ai, réel, Android et Chrome, 6 leçons (Yannick, 1er janv.) | 6 quiz reçus sur 6 : 3 créés seuls (Sciences, Français, Anglais), 3 après confirmation |
-| Lumo, réel, Sciences seulement | 20 sur 20, 58 s, 5 clics en tout (dont 1 pour choisir Lumo) |
+| Lumo, réel, mêmes conditions, 7 essais sur 6 leçons | 7 quiz sur 7 créés seuls, 20 questions sur 20, aucune jugée fausse, environ 1 minute, 4 clics |
 | Règles du routeur et du lien | 20 tests sur 20 |
 | Parcours dans Chrome, fausses IA (téléphone, ordinateur, panne, réponse coupée, mauvaise fenêtre, partage Android, photo) | 10 tests sur 10, simulés |
 | Import par le vrai code de SoccaQuiz | vrai retour de Duck.ai (votre essai V44) : 20 questions sur 20 jouables |
@@ -70,7 +70,7 @@ Avantage propre à Lumo : la leçon est placée après `#`. Le navigateur ne l'e
 - **Histoire** : 20 questions, mais le code de contrôle ne correspondait pas. 1 question jugée fausse.
 - **Manuscrit abîmé** : 9 questions sur 20, pour une leçon courte et mal lue.
 
-Corrigé ensuite : 2 questions de réserve demandées, et une petite faute dans le code est acceptée (même nombre, au moins 3 mots sur 4). La cause exacte n'était pas enregistrée ; elle l'est maintenant dans les résultats copiés. Ces corrections n'ont pas encore été essayées avec une vraie IA.
+Corrigé ensuite : 2 questions de réserve demandées, et une petite faute dans le code est acceptée (même nombre, au moins 3 mots sur 4). La cause exacte n'était pas enregistrée ; elle l'est maintenant dans les résultats copiés. Six des sept essais Lumo ont utilisé les 2 questions de réserve : toutes sont arrivées. Duck.ai n'a pas encore été réessayé avec ces corrections. La comparaison des deux IA n'est donc pas faite à conditions égales.
 
 ### Reprise de la V59
 La demande et le lien de retour provisoires sont remplacés par ceux de la V59, pour toutes les IA. Un seul essai avec gpt-oss-20b (Sciences, 10 questions demandées) : lien cliquable, code exact, structure correcte, mais 8 questions et au moins 2 mauvaises réponses. Le parent doit donc confirmer puis relire.
@@ -107,7 +107,7 @@ Les restrictions de la clé actuelle et les coûts facturés n'ont pas pu être 
 ## 6. Classement provisoire
 | Appareil | 1 | 2 | 3 |
 |---|---|---|---|
-| Android | Duck.ai | Lumo (à valider) | appli déjà installée, par lien |
+| Android | Duck.ai (plus rapide, 3 clics) | Lumo (validé, 4 clics) | appli déjà installée, par lien |
 | iPhone, iPad dans Safari | Duck.ai (à valider) | Lumo (à valider) | ChatGPT (à valider) |
 | iPhone, icône d'écran d'accueil | Duck.ai avec un copier-coller | – | – |
 | Ordinateur | Duck.ai (à valider) | Lumo (à valider) | Claude ou ChatGPT avec compte |
