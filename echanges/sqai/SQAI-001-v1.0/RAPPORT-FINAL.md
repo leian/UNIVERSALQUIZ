@@ -58,7 +58,7 @@ Avantage propre à Lumo : la leçon est placée après `#`. Le navigateur ne l'e
 **Envoi sans validation** (souhait de Yannick). Observé avec Lumo, Ask Brave, Perplexity et Duck.ai. Annoncé par des tiers pour Le Chat. Pour Duck.ai, le paramètre `prompt=1` existe dans le [code de son application](https://github.com/duckduckgo/Android/blob/develop/duckchat/duckchat-impl/src/main/java/com/duckduckgo/duckchat/impl/RealDuckChat.kt), mais il n'est pas documenté pour les autres sites : méthode séparée « Duck.ai, envoi direct », réussie au premier essai de Yannick. ChatGPT avec compte et Claude gardent la validation du parent. Le clic dans SoccaQuiz, qui nomme le destinataire, reste toujours obligatoire.
 
 ## 3. Écartées
-- **Copilot** : plus écarté, à la demande de Yannick. Lien prérempli non documenté ajouté au site de test, [connexion Microsoft probable](https://nottrackai.com/learn/which-ai-chats-work-without-an-account), à essayer.
+- **Copilot** : compte Microsoft ou appli exigés (essai réel de Yannick, 1er janvier 2027). Proposé seulement si le parent déclare avoir ce compte ; lien de retour non vérifié.
 - **Gemini par lien** : [aucun paramètre](https://wpformation.com/boutons-ia-wordpress/) ; proposé avec une demande à coller.
 - **DeepSeek, Meta AI** : [compte obligatoire](https://nottrackai.com/learn/which-ai-chats-work-without-an-account).
 - **Kimi** : écarté par Yannick le 1er janvier 2027.
