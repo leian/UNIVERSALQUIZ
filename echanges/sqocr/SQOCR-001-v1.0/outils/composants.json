@@ -1,0 +1,78 @@
+{
+ "rapidocr": {
+  "url": "https://files.pythonhosted.org/packages/95/6b/9867b4316ef83931a631470c9a79145a4f1206866085363b012b7bf58c75/rapidocr-3.10.1-py3-none-any.whl",
+  "licence": "Apache-2.0",
+  "sha256": "2ee479ab844a802aaffb22b8dd3ae05b5a5f73094578cfdd533c16bf8431a31d",
+  "fichiers": {
+   "rapidocr/models/PP-OCRv6_det_small.onnx": "det-v6.onnx",
+   "rapidocr/models/PP-OCRv6_rec_small.onnx": "rec-v6.onnx"
+  }
+ },
+ "ppocrv5": {
+  "url": "https://registry.npmjs.org/pdfmarkdown-ppocrv5-models/-/pdfmarkdown-ppocrv5-models-1.0.0.tgz",
+  "licence": "Apache-2.0",
+  "sha256": "524a37fee9b0955b4694f03dd4a3003535917a1087450024f4f92c8893e4430a",
+  "fichiers": {
+   "package/recognition/PP-OCRv5_mobile_rec_infer.onnx": "rec-v5.onnx",
+   "package/recognition/ppocrv5_dict.txt": "dict-v5.txt"
+  }
+ },
+ "onnxruntime-web": {
+  "url": "https://registry.npmjs.org/onnxruntime-web/-/onnxruntime-web-1.31.1.tgz",
+  "licence": "MIT",
+  "sha256": "bdccdb9fbb9ab537247c0c734e9b1d2b1b338b4f2a09faa58f0dc1cfa27c312c",
+  "fichiers": {
+   "package/dist/ort.wasm.min.mjs": "ort.wasm.min.mjs",
+   "package/dist/ort-wasm-simd-threaded.mjs": "ort-wasm-simd-threaded.mjs",
+   "package/dist/ort-wasm-simd-threaded.wasm": "ort-wasm-simd-threaded.wasm"
+  }
+ },
+ "pdfjs": {
+  "url": "https://registry.npmjs.org/pdfjs-dist/-/pdfjs-dist-6.5.438.tgz",
+  "licence": "Apache-2.0",
+  "sha256": "7461aefcd27c4ef0dd76f9ca5760f09466eb6b3f934432670c12132e7b3d6faa",
+  "fichiers": {
+   "package/build/pdf.min.mjs": "pdf.min.mjs",
+   "package/build/pdf.worker.min.mjs": "pdf.worker.min.mjs"
+  }
+ },
+ "tesseract.js": {
+  "url": "https://registry.npmjs.org/tesseract.js/-/tesseract.js-7.0.0.tgz",
+  "licence": "Apache-2.0",
+  "sha256": "9a93bf51c3387f945d10a24bf8b3a4bf2e45c7c7161b8242aafbaf9d3c4b606a",
+  "fichiers": {
+   "package/dist/tesseract.esm.min.js": "tesseract.esm.min.js",
+   "package/dist/worker.min.js": "tesseract.worker.min.js"
+  }
+ },
+ "tesseract-core": {
+  "url": "https://registry.npmjs.org/tesseract.js-core/-/tesseract.js-core-7.0.0.tgz",
+  "licence": "Apache-2.0",
+  "sha256": "ba584355515eaff877552022853c0e71f2cb70466e759d1d6940484929718ee0",
+  "fichiers": {
+   "package/tesseract-core-simd-lstm.wasm.js": "tesseract-core-simd-lstm.wasm.js",
+   "package/tesseract-core-relaxedsimd-lstm.wasm.js": "tesseract-core-relaxedsimd-lstm.wasm.js",
+   "package/tesseract-core-lstm.wasm.js": "tesseract-core-lstm.wasm.js"
+  }
+ },
+ "tesseract-fra": {
+  "url": "https://registry.npmjs.org/@tesseract.js-data/fra/-/fra-1.0.0.tgz",
+  "licence": "Apache-2.0 (tessdata_best, converti)",
+  "sha256": "ffcef66c64e763499d56ea3f8d7470215390b7c3ab8f33df19a2ab0f2d88c0e5",
+  "fichiers": {
+   "package/4.0.0_best_int/fra.traineddata.gz": "fra.traineddata.gz"
+  }
+ },
+ "htr": {
+  "url": "https://huggingface.co/Magn1mf/pp-ocrv6-small-htr-onnx/resolve/a1407c6f95a480177421d289d9d17df4f2e44d18/htr-small-fp32.onnx",
+  "licence": "Apache-2.0 (Kiessling, Inria, Zenodo 21788405 ; conversion ONNX Magn1mf)",
+  "sha256": "8a9442932438bd8b41506f863fd59e3d9708463472e403f8e1deef78e2b5c3a4",
+  "brut": "htr-complet.onnx"
+ },
+ "htr-codec": {
+  "url": "https://huggingface.co/Magn1mf/pp-ocrv6-small-htr-onnx/resolve/a1407c6f95a480177421d289d9d17df4f2e44d18/codec.json",
+  "licence": "Apache-2.0",
+  "sha256": "2e4a7f570276883c105eb9b12658e4ecf5fb094376d68080f56ee1e3684db39c",
+  "brut": "codec-htr.json"
+ }
+}

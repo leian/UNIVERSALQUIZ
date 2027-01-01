@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Lire une leçon (essai)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header><p class="essai">Essai SQOCR</p><h1>Lire une leçon</h1><p class="doux">La photo reste sur cet appareil.</p></header>
+  <section id="choix" class="actions">
+    <label class="bouton" for="photo">Photographier la leçon</label><input id="photo" type="file" accept="image/*" capture="environment">
+    <label class="bouton second" for="fichier">Choisir une image ou un PDF</label><input id="fichier" type="file" accept="image/*,application/pdf">
+  </section>
+  <section id="attente" class="carte" hidden><p id="etape" role="status" aria-live="polite">Préparation…</p><progress id="barre" max="1"></progress></section>
+  <p id="erreur" class="carte alerte" role="alert" hidden></p>
+  <section id="resultat" hidden>
+    <p id="bilan" class="carte"></p>
+    <div class="onglets" role="group" aria-label="Affichage"><button type="button" data-vue="texte" aria-pressed="true">Texte</button><button type="button" data-vue="photo" aria-pressed="false">Photo</button><button type="button" data-vue="deux" aria-pressed="false">Les deux</button></div>
+    <div id="vues" data-vue="texte"><article id="texte" class="carte" lang="fr"></article><div id="photos"></div></div>
+    <div class="actions ligne"><button type="button" class="bouton second" id="copier">Copier le texte</button><button type="button" class="bouton second" id="json">Enregistrer le résultat</button></div>
+    <details class="carte" id="technique"><summary>Mesures et comparaison (équipe SoccaQuiz)</summary><table id="mesures"></table><div class="actions ligne"><button type="button" class="bouton second" data-comparer="ppocrv5">Comparer avec PP-OCRv5</button><button type="button" class="bouton second" data-comparer="tesseract">Comparer avec Tesseract</button></div><div id="comparaisons"></div></details>
+  </section>
+</main>
+<dialog id="detail"><h2>Passage à vérifier</h2><canvas id="extrait"></canvas><p id="lu"></p><p id="autres" class="doux"></p><form method="dialog"><button class="bouton">Fermer</button></form></dialog>
+<script type="module" src="app.mjs"></script>
+</body>
+</html>
