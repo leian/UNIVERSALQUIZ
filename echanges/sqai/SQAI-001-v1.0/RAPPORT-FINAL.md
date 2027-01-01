@@ -51,7 +51,9 @@ Avantage propre à Lumo : la leçon est placée après `#`. Le navigateur ne l'e
 
 **Photos directement dans l'appli (stratégie B).** Elle évite l'OCR, mais coûte plus de gestes : feuille de partage, choix de l'appli, envoi, retour. Essai réel de Yannick (28 nov. 2026, Android) : ChatGPT garde photos et texte ; Claude, Grok et Le Chat ne gardent que les photos, donc il faut coller les consignes. **À réserver aux leçons que l'OCR lit mal.**
 
-**Texte vers l'appli installée** (demande de Yannick : que cela marche avec l'appli ou le compte du parent). Le bouton « Envoyer à mon appli IA » ouvre le menu Partager du téléphone avec la demande complète ; le parent choisit son appli. C'est la voie prévue pour Copilot et Gemini, qui ignorent les liens préremplis. La demande est aussi copiée, au cas où l'appli ne la reprend pas. Simulé ; à essayer appli par appli.
+**Texte vers l'appli installée** (demande de Yannick : que cela marche avec l'appli ou le compte du parent). Le bouton « Envoyer à mon appli IA » ouvre le menu Partager du téléphone avec la demande complète ; le parent choisit son appli. C'est la voie prévue pour Copilot et Gemini, qui ignorent les liens préremplis. La demande est aussi copiée, au cas où l'appli ne la reprend pas. Essai réel de Yannick : la demande arrive dans Copilot, sans lien de retour. Les autres applis restent à essayer.
+
+**Retour sans collage.** Quand l'IA ne donne pas de lien, le parent touche « Copier » dans l'IA puis revient : SoccaQuiz lit la réponse copiée et crée le quiz. Chrome demande l'autorisation une fois, au premier « Coller la réponse ». Lecture sur l'appareil, pendant une attente seulement, et tout texte sans le bon code est ignoré. Simulé ; Safari exige un geste à chaque fois. Un site ne peut ni choisir l'appli à la place du parent dans le menu Partager, ni lire la réponse à l'intérieur d'une autre appli.
 
 **Retour vers SoccaQuiz.**
 - Lien de retour : toutes plateformes, à condition que la demande soit partie du même navigateur.
@@ -79,7 +81,7 @@ Avantage propre à Lumo : la leçon est placée après `#`. Le navigateur ne l'e
 | Mode IA de Google, réel, Android, 1 essai | avertissement à valider, lien de retour non cliquable, quiz invisible ; depuis, la demande réclame un bloc à copier (non essayé) |
 | Lumo, réel, mêmes conditions, 7 essais sur 6 leçons | 7 quiz sur 7 créés seuls, 20 questions sur 20, aucune jugée fausse, environ 1 minute, 4 clics |
 | Règles du routeur et du lien | 25 tests sur 25 |
-| Parcours dans Chrome, fausses IA (téléphone, ordinateur, panne, réponse coupée, mauvaise fenêtre, partage Android, photo) | 15 tests sur 15, simulés |
+| Parcours dans Chrome, fausses IA (téléphone, ordinateur, panne, réponse coupée, mauvaise fenêtre, partage Android, photo) | 18 tests sur 18, simulés |
 | Import par le vrai code de SoccaQuiz | vrai retour de Duck.ai (votre essai V44) : 20 questions sur 20 jouables |
 | Site publié : photo fabriquée lue sur l'appareil, rien d'envoyé | réussi |
 | Deux petits modèles ouverts sur ordinateur, 11 réponses, ancien format abandonné | 8 importables, 4 avec un lien cliquable, 2 avec le bon code |

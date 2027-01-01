@@ -1,4 +1,4 @@
-import { accepter, code, contientQuiz, demande, enLignes, estRetour, lire } from './sqai/protocole.mjs';
+import { accepter, code, contientQuiz, demande, enLignes, estRetour, lire, memeCode } from './sqai/protocole.mjs';
 import { adresse, choisir, encoder, lireAppareil, mesurer, noter } from './sqai/routeur.mjs';
 import { ouvrirSessions } from './sqai/sessions.mjs';
 const $ = i => document.getElementById(i), el = (t, x, c) => { const e = document.createElement(t); if (x != null) e.textContent = x; if (c) e.className = c; return e; };
@@ -58,10 +58,18 @@ $('creer').onclick = () => {
 };
 function attendre() {
   const m = M[session.methode], f = F[m.fournisseur]; $('creation').hidden = $('retour').hidden = true; $('attente').hidden = false; $('a-zone').hidden = true; $('a-etat').textContent = '';
-  $('a-titre').textContent = `Quiz en préparation avec ${f.nom}`; $('a-texte').textContent = `Dans ${f.nom}, ${m.canal === 'coller' ? 'collez la demande déjà copiée et envoyez-la' : m.envoi === 'auto' ? 'attendez la réponse' : 'envoyez la demande'}, puis ${m.copier ? 'copiez-la, revenez ici et cliquez sur « Coller la réponse »' : 'cliquez sur « Retourner sur SoccaQuiz »'}.`;
+  $('a-titre').textContent = `Quiz en préparation avec ${f.nom}`; $('a-texte').textContent = `Dans ${f.nom}, ${m.canal === 'coller' ? 'collez la demande déjà copiée et envoyez-la' : m.envoi === 'auto' ? 'attendez la réponse' : 'envoyez la demande'}, puis ${m.copier ? 'copiez-la, revenez ici. Si rien ne se passe, cliquez sur « Coller la réponse »' : 'cliquez sur « Retourner sur SoccaQuiz »'}.`;
 }
 $('a-rouvrir').onclick = () => envoyer(M[session.methode], session).catch(() => {});
 $('a-coller').onclick = async () => { let t = ''; try { t = await navigator.clipboard.readText(); } catch { /* refusé : champ visible */ } if (contientQuiz(t)) recevoir(t, 'colle'); else { $('a-zone').hidden = false; $('a-champ').focus(); } };
+/** Retour sans collage : si le navigateur a déjà l'autorisation de lire le presse-papiers, la réponse copiée dans l'IA est lue au retour du parent.
+ * Seulement pendant une attente, sur l'appareil, et seulement si elle porte le code de cette demande ; tout autre texte est ignoré. */
+let lectureCopie = false;
+async function lireCopie() {
+  if (lectureCopie || $('attente').hidden || !session || document.visibilityState !== 'visible' || !document.hasFocus()) return; lectureCopie = true;
+  try { if ((await navigator.permissions.query({ name: 'clipboard-read' })).state !== 'granted') return; const t = await navigator.clipboard.readText(); if (!$('attente').hidden && contientQuiz(t) && memeCode(lire(t).code, session.code)) recevoir(t, 'copie'); } catch { /* navigateur sans cette autorisation : bouton « Coller la réponse » */ } finally { lectureCopie = false; }
+}
+addEventListener('focus', lireCopie); document.addEventListener('visibilitychange', lireCopie);
 $('a-champ').oninput = e => { if (/FIN\b/.test(e.target.value) && contientQuiz(e.target.value)) recevoir(e.target.value, 'colle'); };
 function echec(type) { const m = M[session.methode]; mem.garder('journal', noter(mem.lire('journal', {}), m.id, m.fournisseur, type, Date.now())); if (mem.lire('preference') === m.id) mem.garder('preference', null); consigner({ reussi: false, etat: type }); S.abandonner(session.code); reprendre(); }
 $('a-echec').onclick = () => echec('echec'); $('a-indispo').onclick = () => echec('indisponible');
