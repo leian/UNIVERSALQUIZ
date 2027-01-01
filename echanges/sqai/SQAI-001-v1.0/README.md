@@ -29,7 +29,7 @@ Origine des informations : détectée (partage, appli installée), déduite (sys
 ## Lien de retour (protocole de la V59)
 `https://…/#retour/b/T!Titre!mot-mot-mot-mot-000!20!Q!question!bonne!faux!faux!faux!explication!E!…!FIN`, espaces écrits `+`. C'est le format « safe » du prototype ChatGPT V59, éprouvé avec Duck.ai. Après `#`, le navigateur n'envoie rien au serveur ; la page efface l'adresse dès la lecture.
 
-- **Création automatique** : code connu sur cet appareil, moins de 24 heures, jamais servi, réponse entière (FIN, ou un E par question annoncée), nombre de questions atteint.
+- **Création automatique** : code connu sur cet appareil, moins de 24 heures, jamais servi, nombre de questions demandé atteint (2 de réserve sont demandées). Une petite faute dans le code est admise : même nombre, au moins 3 mots sur 4.
 - **Confirmation du parent** : réponse entière mais plus courte, ou code mal recopié.
 - **Refus** : réponse coupée, deux quiz dans la même réponse, lien déjà servi ou trop ancien.
 

@@ -63,13 +63,13 @@ function reprendre() { if (session?.texte) { $('texte').value = session.texte; $
 // --- retour
 function consigner(x) { const E = mem.lire('essais', []); E.push({ date: new Date().toISOString(), methode: session.methode, lecon: session.lecon, demandees: session.nombre, secondes: Math.round((Date.now() - session.creee) / 1000), clicsSite: session.clics, os: appareil.os.valeur, navigateur: appareil.navigateur.valeur, pwa: appareil.pwa.valeur, ...x }); mem.garder('essais', E.slice(-200)); journal(); }
 function recevoir(entree, voie, confirme) {
-  const t = Date.now(), lu = lire(entree), attendue = S.derniere(t); if (confirme) lu.code = confirme; const profil = s => s.enfant === 'a' ? 'profil d’essai A' : 'profil d’essai B'; session = lu.code && S.trouver(lu.code, t) || session; const a = accepter(lu, lu.code ? S.trouver(lu.code, t) : null, t, !!confirme);
+  const t = Date.now(), lu = lire(entree), codeRecu = lu.code, attendue = S.derniere(t); if (confirme) lu.code = confirme; const profil = s => s.enfant === 'a' ? 'profil d’essai A' : 'profil d’essai B'; session = lu.code && S.trouver(lu.code, t) || session; const a = accepter(lu, lu.code ? S.trouver(lu.code, t) : null, t, !!confirme);
   $('creation').hidden = $('attente').hidden = true; $('retour').hidden = false; $('r-questions').replaceChildren(); $('r-note').hidden = $('r-autre').hidden = $('r-oui').hidden = true; quiz = lu.lignes?.length ? enLignes(lu) : null;
   const dire = (h, p) => { $('r-titre').textContent = h; $('r-texte').textContent = p; };
-  if (a.etat === 'pret' && S.servir(lu.code, t)) {
-    quiz = a.texte; mem.garder('journal', noter(mem.lire('journal', {}), session.methode, M[session.methode].fournisseur, 'reussi', t)); consigner({ reussi: true, etat: 'pret', voie, recues: a.nombre, ecartees: a.ecartees, surplus: a.surplus, caracteres: String(entree).length });
+  if (a.etat === 'pret' && S.servir(session.code, t)) {
+    quiz = a.texte; mem.garder('journal', noter(mem.lire('journal', {}), session.methode, M[session.methode].fournisseur, 'reussi', t)); consigner({ reussi: true, etat: 'pret', voie, recues: a.nombre, ecartees: a.ecartees, surplus: a.surplus, raisons: lu.refusees.map(x => x.raison), motif: lu.motif, codeRecu: codeRecu === session.code ? 'exact' : codeRecu, codeAttendu: session.code, caracteres: String(entree).length });
     dire(`Quiz créé : ${lu.titre}`, `${a.nombre} questions pour le ${profil(a)}.`); $('r-note').hidden = false; $('r-note').reset();
-  } else if (a.etat === 'incomplet') { consigner({ reussi: false, etat: 'incomplet', voie, recues: a.recues }); dire('Quiz incomplet', `${a.recues} questions correctes sur ${a.attendues} demandées. Rien n’a été créé.`); $('r-autre').hidden = false; }
+  } else if (a.etat === 'incomplet') { consigner({ reussi: false, etat: 'incomplet', voie, recues: a.recues, raisons: lu.refusees.map(x => x.raison) }); dire('Quiz incomplet', `${a.recues} questions correctes sur ${a.attendues} demandées. Rien n’a été créé.`); $('r-autre').hidden = false; }
   else if (a.etat === 'deja-servie') dire('Quiz déjà créé', 'Ce lien a déjà servi. Rien n’a été créé en double.');
   else if (a.etat === 'expiree') dire('Lien trop ancien', 'Ce quiz a été demandé il y a plus de 24 heures. Rien n’a été créé.');
   else if (a.etat === 'reduit' || a.etat === 'inconnue' && attendue && accepter({ ...lu, code: attendue.code }, attendue, t, true).etat === 'pret') { // plus court ou code mal recopié : jamais automatique
