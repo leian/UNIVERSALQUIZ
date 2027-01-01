@@ -36,4 +36,6 @@ Les deux modèles ont été prolongés de 250 pas avec 140 lignes de ses ancienn
 5. Les pages d'élèves ne servent qu'à la mesure ou à des essais privés. Aucun modèle publié ne les a apprises.
 
 ## Réserve sur le modèle commercial
+**Correction du 1er janvier 2027 : ce modèle F ne doit pas servir à un usage commercial.** Il a appris sur BRESSAY. La fiche Zenodo de BRESSAY annonce CC BY 4.0, mais le fichier `README.md` livré dans son archive dit : « may be used for non-commercial research and teaching purposes only ». La restriction la plus stricte est retenue. Le modèle est reconstruit sans ce corpus dans SQOCR-002.
+
 « Commercial » décrit les corpus **ajoutés par SoccaQuiz**. Le modèle de départ de l'Inria est publié sous Apache-2.0, qui autorise l'usage commercial. Mais [sa fiche](https://zenodo.org/records/21788405) cite, parmi ses données d'entraînement, la base IAM, réservée à la recherche non commerciale, et des données privées. Avant toute vente, faire confirmer ce point par l'auteur ou un juriste.

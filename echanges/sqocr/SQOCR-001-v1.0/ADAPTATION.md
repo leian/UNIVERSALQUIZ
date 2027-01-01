@@ -64,7 +64,7 @@ En ajoutant à C les autres pages de l'élève (même validation croisée, lecte
 | [Copiste d'un jour](https://github.com/banq-dcn/Copiste-d-un-jour), BAnQ | français, plus de 260 copistes volontaires | 4 403 | CC BY 4.0 |
 | [CREMMA Wikipedia](https://github.com/HTR-United/cremma-wikipedia) | français, 343 feuillets | 1 531 | CC BY 4.0 |
 | [Moonshines](https://github.com/alix-tz/moonshines) | français, une main | 905 | CC BY 4.0 |
-| [BRESSAY](https://zenodo.org/records/11637681) | dissertations en portugais du Brésil, 1 000 scripteurs | 4 797 | CC BY 4.0 |
+| [BRESSAY](https://zenodo.org/records/11637681) | dissertations en portugais du Brésil, 1 000 scripteurs | 4 797 | CC BY 4.0 sur la fiche, mais **usage non commercial** dans le README de l'archive |
 | [ScaDS.AI](https://zenodo.org/records/18301532) | allemand | 5 378 | CC BY 4.0 |
 | [School Notebooks EN](https://huggingface.co/datasets/ai-forever/school_notebooks_EN) | photos de pages scolaires réglées, en anglais | 2 153 | MIT |
 
