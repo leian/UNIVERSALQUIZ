@@ -14,7 +14,6 @@ Site de test : https://soccaquiz-essai-multi-ia.pages.dev/ (aucun compte). Les l
 | 1 | Duck.ai | Sciences | référence, même demande que la V59 |
 | 2 | Lumo | Sciences | envoi automatique, lien accepté malgré l'avertissement |
 | 3 | Ask Brave | Sciences | un moteur de recherche respecte-t-il le format ? |
-| 4 | Mode IA de Google | Sciences | le lien de retour est-il coupé ? |
 | 5 | Perplexity | Sciences | fonctionnement sans compte |
 | 6 | ChatGPT | Sciences | appli ouverte ou non, avertissement sur le lien |
 
