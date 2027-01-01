@@ -11,6 +11,7 @@ export function lireAppareil(n = navigator, w = window) {
   return {
     os: { valeur: os, origine: 'deduite' }, navigateur: { valeur: navigateur, origine: 'deduite' },
     pwa: { valeur: !!(n.standalone || w.matchMedia?.('(display-mode: standalone)').matches), origine: 'detectee' },
+    partageTexte: { valeur: !!n.share && /android|ios|ipados/.test(os), origine: 'detectee' },
     partageFichiers: { valeur: fichiers, origine: 'detectee' }
   };
 }
@@ -33,6 +34,7 @@ function refus(m, f, c, regles, demandeLongueur) {
   if (f.integration === 'interdite') return 'conditions du service';
   if (m.navigateur && a.navigateur.valeur !== m.navigateur) return 'seulement dans le navigateur ' + m.navigateur[0].toUpperCase() + m.navigateur.slice(1);
   if (f.compte === 'requis' && m.canal === 'lien' && !(c.comptes || []).includes(f.id)) return 'compte non déclaré par le parent';
+  if (m.canal === 'partage-texte' && !a.partageTexte?.valeur) return 'seulement sur téléphone ou tablette';
   if (m.canal === 'partage' && !a.partageFichiers.valeur) return 'partage impossible sur cet appareil';
   if (m.photos && !c.lecon.photos) return 'aucune photo à partager';
   if (!m.photos && !c.lecon.texte) return 'texte de la leçon absent';

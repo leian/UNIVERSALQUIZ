@@ -51,6 +51,8 @@ Avantage propre à Lumo : la leçon est placée après `#`. Le navigateur ne l'e
 
 **Photos directement dans l'appli (stratégie B).** Elle évite l'OCR, mais coûte plus de gestes : feuille de partage, choix de l'appli, envoi, retour. Essai réel de Yannick (28 nov. 2026, Android) : ChatGPT garde photos et texte ; Claude, Grok et Le Chat ne gardent que les photos, donc il faut coller les consignes. **À réserver aux leçons que l'OCR lit mal.**
 
+**Texte vers l'appli installée** (demande de Yannick : que cela marche avec l'appli ou le compte du parent). Le bouton « Envoyer à mon appli IA » ouvre le menu Partager du téléphone avec la demande complète ; le parent choisit son appli. C'est la voie prévue pour Copilot et Gemini, qui ignorent les liens préremplis. La demande est aussi copiée, au cas où l'appli ne la reprend pas. Simulé ; à essayer appli par appli.
+
 **Retour vers SoccaQuiz.**
 - Lien de retour : toutes plateformes, à condition que la demande soit partie du même navigateur.
 - Partager la réponse vers SoccaQuiz installé : Android seulement, [pas sur iPhone](https://caniuse.com/mdn-manifests_webapp_share_target). Simulé avec succès.
@@ -59,7 +61,7 @@ Avantage propre à Lumo : la leçon est placée après `#`. Le navigateur ne l'e
 **Envoi sans validation** (souhait de Yannick). Observé avec Lumo, Ask Brave, Perplexity et Duck.ai. Annoncé par des tiers pour Le Chat. Pour Duck.ai, le paramètre `prompt=1` existe dans le [code de son application](https://github.com/duckduckgo/Android/blob/develop/duckchat/duckchat-impl/src/main/java/com/duckduckgo/duckchat/impl/RealDuckChat.kt), mais il n'est pas documenté pour les autres sites : méthode séparée « Duck.ai, envoi direct », réussie au premier essai de Yannick. ChatGPT avec compte et Claude gardent la validation du parent. Le clic dans SoccaQuiz, qui nomme le destinataire, reste toujours obligatoire.
 
 ## 3. Écartées
-- **Copilot** : écarté après essai réel de Yannick (1er janvier 2027, Android). Compte et appli exigés, et la demande préremplie ne lui est pas transmise.
+- **Copilot par lien** : écarté après essai réel de Yannick (1er janvier 2027, Android). Compte et appli exigés, et la demande préremplie ne lui est pas transmise. Remplacé par l'envoi depuis le menu Partager, à essayer.
 - **Gemini par lien** : [aucun paramètre](https://wpformation.com/boutons-ia-wordpress/) ; proposé avec une demande à coller.
 - **DeepSeek, Meta AI** : [compte obligatoire](https://nottrackai.com/learn/which-ai-chats-work-without-an-account).
 - **Kimi** : écarté par Yannick le 1er janvier 2027.
@@ -76,8 +78,8 @@ Avantage propre à Lumo : la leçon est placée après `#`. Le navigateur ne l'e
 | Grok, réel, Android, 1 essai | demande partie sans validation, 20 questions sur 20, aucune jugée fausse |
 | Mode IA de Google, réel, Android, 1 essai | avertissement à valider, lien de retour non cliquable, quiz invisible ; depuis, la demande réclame un bloc à copier (non essayé) |
 | Lumo, réel, mêmes conditions, 7 essais sur 6 leçons | 7 quiz sur 7 créés seuls, 20 questions sur 20, aucune jugée fausse, environ 1 minute, 4 clics |
-| Règles du routeur et du lien | 24 tests sur 24 |
-| Parcours dans Chrome, fausses IA (téléphone, ordinateur, panne, réponse coupée, mauvaise fenêtre, partage Android, photo) | 14 tests sur 14, simulés |
+| Règles du routeur et du lien | 25 tests sur 25 |
+| Parcours dans Chrome, fausses IA (téléphone, ordinateur, panne, réponse coupée, mauvaise fenêtre, partage Android, photo) | 15 tests sur 15, simulés |
 | Import par le vrai code de SoccaQuiz | vrai retour de Duck.ai (votre essai V44) : 20 questions sur 20 jouables |
 | Site publié : photo fabriquée lue sur l'appareil, rien d'envoyé | réussi |
 | Deux petits modèles ouverts sur ordinateur, 11 réponses, ancien format abandonné | 8 importables, 4 avec un lien cliquable, 2 avec le bon code |
