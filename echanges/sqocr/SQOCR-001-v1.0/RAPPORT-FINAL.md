@@ -3,7 +3,7 @@
 ## Réponse courte
 Un moteur de lecture local, gratuit et sans compte **fonctionne** dans le navigateur. Il est prometteur pour l'**imprimé net**, mais **pas encore fiable pour le cahier manuscrit** : 17,7 % de caractères faux, pour une cible de 8 %. Il ne doit pas alimenter seul la création de quiz.
 
-**Mise à jour : après adaptation sur des corpus libres, ce taux tombe à 6,1 % sans avoir jamais vu l'écriture de l'élève, et à 7,6 % sur 46 autres mains françaises (lecteur seul).** Voir [ADAPTATION.md](ADAPTATION.md). À confirmer sur des cahiers d'autres enfants.
+**Mise à jour : après adaptation sur des corpus libres, ce taux tombe à 6,1 % sans avoir jamais vu l'écriture de l'élève, et à 7,6 % sur 46 autres mains françaises (lecteur seul).** Voir [ADAPTATION.md](ADAPTATION.md). Deux modèles sont tenus à jour, commercial et non commercial : [MODELES.md](MODELES.md). À confirmer sur des cahiers d'autres enfants.
 
 ## Les cinq décisions demandées
 | Option | Constat mesuré | Recommandation |

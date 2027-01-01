@@ -237,5 +237,30 @@
   "avant_adaptation": 0.1335,
   "F": 0.09,
   "prolongation_seule": 0.0696
+ },
+ "pages_nouvelles_2027_01_01": {
+  "pages": 7,
+  "eleves": 1,
+  "moteur": "complet, Chrome",
+  "F_commercial": {
+   "cer_lignes": 0.0664,
+   "wer_lignes": 0.2829,
+   "erreurs_signalees": 0.8364
+  },
+  "G_non_commercial": {
+   "cer_lignes": 0.0648,
+   "wer_lignes": 0.2726,
+   "erreurs_signalees": 0.8555
+  },
+  "essai_prive_eleve_apprise": {
+   "F": {
+    "cer_lignes": 0.057,
+    "wer_lignes": 0.244
+   },
+   "G": {
+    "cer_lignes": 0.0611,
+    "wer_lignes": 0.2554
+   }
+  }
  }
 }
