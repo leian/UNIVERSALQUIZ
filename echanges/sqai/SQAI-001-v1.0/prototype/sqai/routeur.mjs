@@ -49,7 +49,7 @@ const rang = m => m.etat === 'valide' || m.mesure ? 0 : m.etat === 'reussi' ? (m
 
 /**
  * Classe les méthodes. Renvoie { choisie, classement, ecartees, motif }.
- * Ordre : préférence du parent, dernière réussite, méthodes prouvées avant les méthodes à tester, puis les huit critères demandés par Yan, puis l'identifiant (résultat toujours identique).
+ * Ordre : choix du parent pour ce quiz, ordre fixé par Yan (registre.ordre), puis pour les autres : dernière réussite, méthodes prouvées avant les méthodes à tester, puis les huit critères demandés par Yan, puis l'identifiant (résultat toujours identique).
  */
 export function choisir(registre, c, demandeLongueur = () => 0) {
   const regles = { ...registre.regles, ...c.regles }, gardees = [], ecartees = [];
@@ -58,11 +58,11 @@ export function choisir(registre, c, demandeLongueur = () => 0) {
     const f = { id: m.fournisseur, ...registre.fournisseurs[m.fournisseur] }, r = refus(m, f, c, regles, demandeLongueur);
     if (r) ecartees.push({ id: m.id, raison: r }); else gardees.push({ ...m, f });
   }
-  const derniere = c.journal?.reussite, p = c.preference;
-  const cle = m => [m.id === p ? 0 : 1, m.id === derniere ? 0 : 1, rang(m), m.clics, -(m.probabilite ?? 0), m.copier ? 1 : 0, -(m.qualite ?? 0), -m.f.confidentialite, -m.rapidite, m.coutCentimes || 0, -m.f.perennite];
+  const derniere = c.journal?.reussite, p = c.preference, ordre = registre.ordre || [], place = m => ordre.includes(m.id) ? ordre.indexOf(m.id) : ordre.length;
+  const cle = m => [m.id === p ? 0 : 1, place(m), m.id === derniere ? 0 : 1, rang(m), m.clics, -(m.probabilite ?? 0), m.copier ? 1 : 0, -(m.qualite ?? 0), -m.f.confidentialite, -m.rapidite, m.coutCentimes || 0, -m.f.perennite];
   gardees.sort((x, y) => { const a = cle(x), b = cle(y); for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return a[i] - b[i]; return x.id < y.id ? -1 : 1; });
   const choisie = gardees[0] || null;
-  return { choisie, classement: gardees, ecartees, motif: !choisie ? 'aucune' : choisie.id === p ? 'preference' : choisie.id === derniere ? 'derniere reussite' : 'classement' };
+  return { choisie, classement: gardees, ecartees, motif: !choisie ? 'aucune' : choisie.id === p ? 'preference' : ordre.includes(choisie.id) ? 'ordre' : choisie.id === derniere ? 'derniere reussite' : 'classement' };
 }
 
 /** Journal de l'appareil : réussites, échecs et indisponibilités. Renvoie un nouveau journal. */

@@ -1,6 +1,7 @@
 {
  "version": "2027-01-01",
  "regles": {"budgetCentimes": 0, "probabiliteMin": 0.5, "qualiteMin": 0.7, "essaisMin": 5, "echecsPause": 2, "pauseHeures": 24, "indispoHeures": 2},
+ "ordre": ["lumo-lien", "grok-lien", "perplexity-lien", "duckai-auto", "duckai-lien", "chatgpt-lien", "zai-lien", "qwen-lien"],
  "fournisseurs": {
   "duckai": {"nom": "Duck.ai", "editeur": "DuckDuckGo", "compte": "sans", "note": "Sans compte. Le texte de la leçon est envoyé à DuckDuckGo.", "conditions": "https://duckduckgo.com/duckai/privacy-terms", "integration": "parent", "confidentialite": 3, "perennite": 2},
   "lumo": {"nom": "Lumo", "editeur": "Proton", "compte": "sans", "note": "Sans compte. Le texte de la leçon est envoyé à Proton.", "conditions": "https://proton.me/lumo/terms", "integration": "parent", "confidentialite": 3, "perennite": 2},
