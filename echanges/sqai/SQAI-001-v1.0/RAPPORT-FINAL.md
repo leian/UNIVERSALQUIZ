@@ -1,7 +1,7 @@
 # SQAI-001 : rapport (1er janvier 2027)
 
 ## Réponse courte
-Le parcours « texte → lien prérempli → lien de retour » se généralise : **treize méthodes par lien et deux par copier-coller** sont prêtes dans le site de test, et SQAI-Router choisit entre elles. **Duck.ai et Lumo ont réussi en vrai sur Android** : 13 quiz reçus sur 13, sans copier-coller, une seule question jugée fausse sur les 11 quiz notés. Duck.ai avait déjà réussi avant (essais de Yannick sur Android avec le prototype ChatGPT : 20 questions sur 20 en V41, V42 et V44). Lumo est validé comme secours : 7 quiz sur 7. Perplexity, Grok, ChatGPT et « Duck.ai, envoi direct » ont réussi une fois chacun : ils servent de relais (voir « Chaîne de secours »). Les autres restent à essayer.
+Le parcours « texte → lien prérempli → lien de retour » se généralise : **quatorze méthodes par lien et deux par copier-coller** sont prêtes dans le site de test, et SQAI-Router choisit entre elles. **Duck.ai et Lumo ont réussi en vrai sur Android** : 13 quiz reçus sur 13, sans copier-coller, une seule question jugée fausse sur les 11 quiz notés. Duck.ai avait déjà réussi avant (essais de Yannick sur Android avec le prototype ChatGPT : 20 questions sur 20 en V41, V42 et V44). Lumo est validé comme secours : 7 quiz sur 7. Perplexity, Grok, ChatGPT et « Duck.ai, envoi direct » ont réussi une fois chacun : ils servent de relais (voir « Chaîne de secours »). Les autres restent à essayer.
 
 ## Niveau de preuve
 | Mention | Sens |
@@ -31,7 +31,7 @@ Claude n'a interrogé aucun service d'IA : ces sites sont bloqués depuis l'envi
 ### Chaîne de secours
 Demande de Yannick : beaucoup de solutions, pour passer les quotas et les pannes. Si une IA est indisponible, SoccaQuiz garde la leçon et propose la suivante ; le parent clique lui-même, rien n'est renvoyé en silence.
 Ordre fixé par Yannick le 1er janvier 2027 (`ordre` dans `registre.json`) :
-1. Grok, 2. Perplexity, 3. Duck.ai (envoi direct, puis avec validation), 4. ChatGPT, 5. Lumo, 6. Z.ai, 7. Qwen, puis copier-coller vers l'IA de son choix.
+1. Grok, 2. Duck.ai (envoi direct, puis avec validation), 3. ChatGPT, 4. Lumo, 5. Perplexity en réponse à copier (reculée après deux échecs du lien, à essayer), 6. Z.ai, 7. Qwen, puis copier-coller vers l'IA de son choix.
 
 Lumo et Duck.ai sont validés par au moins 5 essais ; les autres ont réussi une seule fois. Z.ai et Qwen sont très lents. Choisir une autre IA ne vaut que pour un quiz : le suivant repart de Grok. Les IA jamais réussies restent visibles sur le site de test seulement.
 
@@ -71,7 +71,7 @@ Avantage propre à Lumo : la leçon est placée après `#`. Le navigateur ne l'e
 | Ask Brave, réel, Android, 1 essai | demande envoyée sans validation, quiz dans un bloc à copier, lien de retour non cliquable : copier-coller nécessaire |
 | ChatGPT, réel, Android, 2 essais | appli ouverte sur le compte de Yannick, demande préremplie ; lien de retour cliquable depuis que sa forme a été simplifiée |
 | Duck.ai, envoi direct, réel, Android, 1 essai | demande partie sans validation, réussi |
-| Perplexity, réel, Android, 1 essai | demande partie sans validation, réussi sans compte ; ensuite, sans l'appli installée, lien de retour non fonctionnel (lien simplifié, à réessayer) |
+| Perplexity, réel, Android, 1 essai | demande partie sans validation, réussi sans compte ; ensuite, sans l'appli installée, lien de retour non fonctionnel deux fois, même simplifié |
 | Grok, réel, Android, 1 essai | demande partie sans validation, 20 questions sur 20, aucune jugée fausse |
 | Mode IA de Google, réel, Android, 1 essai | avertissement à valider, lien de retour non cliquable, quiz invisible ; depuis, la demande réclame un bloc à copier (non essayé) |
 | Lumo, réel, mêmes conditions, 7 essais sur 6 leçons | 7 quiz sur 7 créés seuls, 20 questions sur 20, aucune jugée fausse, environ 1 minute, 4 clics |
@@ -130,10 +130,10 @@ Les restrictions de la clé actuelle et les coûts facturés n'ont pas pu être 
 ## 6. Classement provisoire
 | Appareil | 1 | 2 | 3 |
 |---|---|---|---|
-| Android | Grok (1 essai) | Perplexity (1 essai) | Duck.ai (validé), puis ChatGPT et Lumo |
+| Android | Grok (1 essai) | Duck.ai (validé) | ChatGPT, puis Lumo (validé) |
 | iPhone, iPad dans Safari | Grok (à valider) | Duck.ai (à valider) | Lumo (à valider) |
 | iPhone, icône d'écran d'accueil | Grok avec un copier-coller | – | – |
-| Ordinateur | Grok (à valider) | Perplexity (à valider) | Duck.ai (à valider) |
+| Ordinateur | Grok (à valider) | Duck.ai (à valider) | ChatGPT (à valider) |
 
 ## 7. Parcours recommandé
 1. Photo, lecture sur l'appareil, relecture rapide par le parent.
