@@ -42,11 +42,15 @@ function montrer() {
 }
 for (const [id, f] of Object.entries(F)) if (registre.methodes.some(m => m.fournisseur === id && !/^partage/.test(m.canal)) && f.compte === 'requis') { const l = el('label'), c = Object.assign(el('input'), { type: 'checkbox', checked: mem.lire('comptes', []).includes(id) }); c.onchange = () => { const v = new Set(mem.lire('comptes', [])); c.checked ? v.add(id) : v.delete(id); mem.garder('comptes', [...v]); montrer(); }; l.append(c, ' ' + f.nom); $('comptes').append(l); }
 
+$('site').checked = !!mem.lire('site', false); $('site').onchange = () => mem.garder('site', $('site').checked);
+/** « Site web, pas l'appli » : passe par une page relais, voir ouvrir.mjs. */
+function ouvrir(u) { if ($('site').checked) { localStorage.setItem('sqai-ouvrir', u); u = '/ouvrir.html'; } window.open(u, '_blank', 'noopener,noreferrer'); }
+
 // --- envoi : toujours après un clic du parent, avec le nom du service sur le bouton
 async function envoyer(m, s) {
   const d = demande({ texte: s.texte, classe: s.classe, nombre: s.nombre, code: s.code, retour: ACCUEIL, photos: !!m.photos, chevrons: m.chevrons !== false, bloc: !!m.bloc });
-  if (m.canal === 'lien') { window.open(adresse(m, d), '_blank', 'noopener,noreferrer'); return; }
-  if (m.canal === 'coller') { const ok = await navigator.clipboard.writeText(d).then(() => true, () => false); if (!ok) { $('a-etat').textContent = 'La copie a été refusée par le navigateur.'; return; } if (m.aide) $('a-etat').textContent = m.aide; if (m.url) window.open(m.url, '_blank', 'noopener,noreferrer'); return; }
+  if (m.canal === 'lien') { ouvrir(adresse(m, d)); return; }
+  if (m.canal === 'coller') { const ok = await navigator.clipboard.writeText(d).then(() => true, () => false); if (!ok) { $('a-etat').textContent = 'La copie a été refusée par le navigateur.'; return; } if (m.aide) $('a-etat').textContent = m.aide; if (m.url) ouvrir(m.url); return; }
   if (m.canal === 'partage-texte') { navigator.clipboard?.writeText(d).catch(() => {}); await navigator.share({ text: d }); $('a-etat').textContent = 'Si la demande n’apparaît pas dans l’appli, collez-la : elle est déjà copiée.'; return; }
   const copie = navigator.clipboard?.writeText(d).then(() => true, () => false);
   if (m.canal === 'partage') await navigator.share({ files: photos.filter(p => p.type.startsWith('image/')), text: d });
