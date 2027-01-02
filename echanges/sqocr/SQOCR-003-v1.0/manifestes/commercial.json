@@ -1,0 +1,174 @@
+{
+ "filiere": "commerciale",
+ "utilisable_vente": false,
+ "raison": "réserve sur le modèle de départ non levée",
+ "depart": {
+  "nom": "PP-OCRv6 small HTR (Inria, kraken)",
+  "licence": "Apache-2.0",
+  "sha256": "3108259779f5abfed3908a1c9eafba64d17e4a2a169368c539ecfeff04c018f3",
+  "reserve": "modèle entraîné par ses auteurs sur un ensemble comprenant IAM (non commercial) et des données privées ; portée à confirmer avant toute vente"
+ },
+ "poids_interdits": [
+  "C",
+  "E",
+  "F (CF50)",
+  "G (CG50)",
+  "H",
+  "tout poids ÉMA, RIMES ou BRESSAY"
+ ],
+ "corpus": [
+  {
+   "corpus": "Copiste d'un jour",
+   "langue": "fr",
+   "licence": "CC BY 4.0",
+   "source": "https://github.com/banq-dcn/Copiste-d-un-jour"
+  },
+  {
+   "corpus": "Testaments de Poilus (CREMMA)",
+   "langue": "fr",
+   "licence": "CC BY 4.0",
+   "source": "https://github.com/HTR-United/CREMMA-AN-TestamentDePoilus"
+  },
+  {
+   "corpus": "Eugène Péraire",
+   "langue": "fr",
+   "licence": "CC BY 4.0",
+   "source": "https://github.com/alix-tz/peraire-ground-truth"
+  },
+  {
+   "corpus": "CREMMA Wikipedia",
+   "langue": "fr",
+   "licence": "CC BY 4.0",
+   "source": "https://github.com/HTR-United/cremma-wikipedia"
+  },
+  {
+   "corpus": "Moonshines",
+   "langue": "fr",
+   "licence": "CC BY 4.0",
+   "source": "https://github.com/alix-tz/moonshines"
+  },
+  {
+   "corpus": "CREMMA Manuscrits du 20e",
+   "langue": "fr",
+   "licence": "CC BY 4.0",
+   "source": "https://github.com/HTR-United/CREMMA-MSS-20"
+  },
+  {
+   "corpus": "Célestine Doniau-Danest",
+   "langue": "fr",
+   "licence": "CC BY 4.0",
+   "source": "https://github.com/alix-tz/dataset-celestine-doniau-danest"
+  },
+  {
+   "corpus": "GNHK",
+   "langue": "en",
+   "licence": "CC BY 4.0",
+   "source": "https://huggingface.co/datasets/radhakrishnadeshpande/gnhk-pagelevel"
+  },
+  {
+   "corpus": "ScaDS.AI German handwriting",
+   "langue": "de",
+   "licence": "CC BY 4.0",
+   "source": "https://zenodo.org/records/18301532"
+  },
+  {
+   "corpus": "School Notebooks EN",
+   "langue": "en",
+   "licence": "MIT",
+   "source": "https://huggingface.co/datasets/ai-forever/school_notebooks_EN"
+  },
+  {
+   "corpus": "DiaGraMo",
+   "langue": "cs",
+   "licence": "CC BY 4.0",
+   "source": "https://zenodo.org/records/21236910"
+  },
+  {
+   "corpus": "Lignes synthétiques",
+   "langue": "fr",
+   "licence": "polices OFL-1.1, Apache-2.0 ou MIT",
+   "source": "généré (SQOCR-001 outils/adaptation/generer-lignes.mjs)"
+  },
+  {
+   "corpus": "TIME US (2 000 lignes)",
+   "langue": "fr",
+   "licence": "CC BY 4.0",
+   "source": "https://github.com/HTR-United/timeuscorpus"
+  },
+  {
+   "corpus": "German Handwriting (FH-SWF)",
+   "langue": "de",
+   "licence": "AFL 3.0",
+   "source": "https://huggingface.co/datasets/fhswf/german_handwriting",
+   "lignes": 5719
+  },
+  {
+   "corpus": "BHMSDS",
+   "langue": "signes",
+   "licence": "MIT",
+   "source": "https://github.com/wblachowski/bhmsds",
+   "lignes": 8899
+  },
+  {
+   "corpus": "Calculs et phrases de maths synthétiques",
+   "langue": "fr",
+   "licence": "polices libres (SQOCR-001)",
+   "source": "généré (gen3.mjs, textes3.py)",
+   "lignes": 8954
+  }
+ ],
+ "exclus": [
+  "BRESSAY",
+  "RIMES",
+  "ÉMA",
+  "pages privées",
+  "MathWriting",
+  "SMHD",
+  "NIST SD19 (licence incertaine, test seulement)",
+  "DrawEduMath (test seulement)"
+ ],
+ "lots_sha256": {
+  "corpus.pkl": "19a64ddf9ba04ce1263a1cd0d7fee97551976649f765435f9370a56df72b2544",
+  "enfants (cz.pkl)": "e59166c725ea292a5a4067f91c5e1353d9379fe622569b0b01920b1ade9805d8",
+  "syn.pkl": "f994956a630ec6fbfaac8d6a50358156860cb561016d8f694fe5198300888e5a",
+  "timeus2k.pkl": "a420019b204d5c9e12a288beab1abff297a2de814a044e7303fc54269eea7370",
+  "de.pkl": "5634f7d66b072d0c0617b57c1344654c7bd4c7f8bdd9f082cffa1a0c90377049",
+  "bh-appr.pkl": "e78738c4577b086280085a6a40ddb685f1b54100fb9f08fe87e9997c356a9c44",
+  "synmath.pkl": "40b85e092a5ca362defe96b34b600733e038b1ae904edf4cf3fc8354607bdf8e"
+ },
+ "note": "corpus.pkl contient aussi BRESSAY, écarté au chargement par SANS=bressay",
+ "etapes": [
+  {
+   "poids": "K1",
+   "depart": "Inria",
+   "pas": 2400,
+   "sha256": "f1bee79cf434b27c46c5412ca4590017efe245e592fdbf8b1443680769616c20"
+  },
+  {
+   "poids": "K2 (sauvegarde du pas 800)",
+   "depart": "K1",
+   "pas": 800,
+   "sha256": "c99fd1b7189088673b36c47ef7e543aeb8526ea945a89d5aaa4d7ceb68a582b5"
+  },
+  {
+   "poids": "K3",
+   "depart": "K2",
+   "pas": 450,
+   "sha256": "ae732be31ed1ca5e7e161b5f7030d5106c24c968a09fe5571f0d50305d0fe575"
+  },
+  {
+   "poids": "KC (retenu)",
+   "depart": "moyenne K1 et K3",
+   "sha256": "0170b4745bd0a3b3a76d430143f72d74b60eca5e6e9e2636b0f2a258a8f28b93",
+   "onnx_sha256": "ce682dd0008db3f782d9654e6e56eda55196b9d0c6912b0d3a335fb064187cb0"
+  },
+  {
+   "poids": "K4 (candidat)",
+   "depart": "KC",
+   "pas": 2400,
+   "sha256": "4ff44cdf7b86418535f7e5d80a74eb3b4eff7f5db038baa2a8cc09611eb473f1",
+   "onnx_f16_sha256": "76a0e288b2cdddb41ef8762ad742e6331e5ffc6721df26993e1998399ac39559"
+  }
+ ],
+ "alphabet": "176 signes (173 de SQOCR-001, plus ≤, ≥ et la barre de ≠)"
+}
