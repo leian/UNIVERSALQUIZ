@@ -439,8 +439,8 @@
       "titre": "OCR local : écritures d'élèves français",
       "responsable": "Claude / Yan",
       "dependances": "SQOCR-001 (PR #220). Données et poids hors dépôt ; aucune page ni aucun moteur de SoccaQuiz modifié.",
-      "validation": "Décision de Yan sur l'adresse d'essai, puis mesure sur téléphone réel.",
-      "action": "Décider si le modèle non commercial H10 remplace G sur l'adresse d'essai, puis mesurer durée et fidélité sur Android.",
+      "validation": "Mesure sur téléphone réel, puis choix de Yan.",
+      "action": "Mesurer durée et fidélité du modèle H10 sur Android, à l'adresse d'essai.",
       "missions": [
         {
           "agent": "Claude",

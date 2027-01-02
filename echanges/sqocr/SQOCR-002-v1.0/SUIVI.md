@@ -8,4 +8,5 @@
   4. Le test final n'entre dans aucun réglage.
 - 2 janvier 2027, 0 h 14 UTC : choix figé, KC et H10. Le test final a ensuite été lu une seule fois par modèle retenu et par référence. Aucun réglage n'a suivi.
 - Incidents : mémoire insuffisante à 460 pas (programme corrigé) ; redémarrage de la machine pendant la prolongation commerciale (reprise au pas 800).
-- Reste à faire : décision de Yannick sur l'adresse d'essai, mesure sur téléphone, RésolCo et Mirror Writing.
+- 2 janvier 2027 : H10 publié sur l'adresse d'essai avec l'accord de Yannick, contrôle dans Chrome réussi.
+- Reste à faire : mesure sur téléphone, RésolCo et Mirror Writing.

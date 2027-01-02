@@ -9,13 +9,13 @@ Même architecture que SQOCR-001 : PP-OCRv6 small HTR, 173 signes, lignes de 80 
 | SHA-256 (PyTorch) | `0170b4745bd0a3b3a76d430143f72d74b60eca5e6e9e2636b0f2a258a8f28b93` | `bb7b6680f07b7c8581c344957bad20c1062eecb0dc87f79f1f75b5211ac6d8f6` |
 | Chaîne | Inria, K1, K2, K3, moyenne K1 et K3 | Inria, modèles de SQOCR-001 (dont C, E, F), G, H0, H9, H10 |
 | Provenance | `manifestes/commercial.json` | `manifestes/non-commercial.json` |
-| Statut | candidat ; **pas juridiquement sécurisé** | candidat, non publié |
+| Statut | candidat ; **pas juridiquement sécurisé** | **sur l'adresse d'essai** depuis le 2 janvier 2027 (accord de Yannick) |
 
 ## Anciens modèles
 | Modèle | SHA-256 (navigateur) | Statut |
 |---|---|---|
 | F, ancien commercial | `5ba76d7148250f742231779fc289f1190a44c177dca2a196e1724d7869f19dd4` | **retiré de la filière commerciale** (BRESSAY) |
-| G, ancien non commercial | `69373a4bf6c2a93643abeaf6f9c32b210ef5b9e1659f91d1932baa3eaf8ce4d3` | en service sur l'adresse d'essai jusqu'à décision de Yannick |
+| G, ancien non commercial | `69373a4bf6c2a93643abeaf6f9c32b210ef5b9e1659f91d1932baa3eaf8ce4d3` | remplacé par H10 sur l'adresse d'essai le 2 janvier 2027 |
 
 ## Règles
 - Aucun poids non commercial n'entre dans la filière commerciale. F, C et E comptent comme non commerciaux.
