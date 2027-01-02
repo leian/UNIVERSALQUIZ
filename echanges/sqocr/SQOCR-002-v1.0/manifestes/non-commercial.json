@@ -131,6 +131,19 @@
    "depart": "G",
    "pas": 500,
    "sha256": "bb3cd7466893b947d0379ce4ee4ccada2a37c7389fd12f93b3ff9138b2d1f2e1"
+  },
+  {
+   "poids": "H9",
+   "depart": "H0",
+   "pas": 1800,
+   "sha256": "865f3434aca412cd9b2f294623c58490ed7a389856a5583f38f6f5f9bd76dbea"
+  },
+  {
+   "poids": "H10 (retenu)",
+   "depart": "H9",
+   "pas": 1500,
+   "sha256": "bb7b6680f07b7c8581c344957bad20c1062eecb0dc87f79f1f75b5211ac6d8f6",
+   "onnx_sha256": "3fdd23035e90b8d9077e12d24ae06c6ef79749ec4bbf3d660350d63d48de12ee"
   }
  ]
 }

@@ -115,6 +115,24 @@
    "depart": "Inria",
    "pas": 2400,
    "sha256": "f1bee79cf434b27c46c5412ca4590017efe245e592fdbf8b1443680769616c20"
+  },
+  {
+   "poids": "K2 (sauvegarde du pas 800)",
+   "depart": "K1",
+   "pas": 800,
+   "sha256": "c99fd1b7189088673b36c47ef7e543aeb8526ea945a89d5aaa4d7ceb68a582b5"
+  },
+  {
+   "poids": "K3",
+   "depart": "K2",
+   "pas": 450,
+   "sha256": "ae732be31ed1ca5e7e161b5f7030d5106c24c968a09fe5571f0d50305d0fe575"
+  },
+  {
+   "poids": "KC (retenu)",
+   "depart": "moyenne K1 et K3",
+   "sha256": "0170b4745bd0a3b3a76d430143f72d74b60eca5e6e9e2636b0f2a258a8f28b93",
+   "onnx_sha256": "ce682dd0008db3f782d9654e6e56eda55196b9d0c6912b0d3a335fb064187cb0"
   }
  ]
 }

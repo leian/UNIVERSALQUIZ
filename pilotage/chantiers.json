@@ -433,6 +433,25 @@
       "priorite": "P2",
       "etat": "recette",
       "reference": "echanges/sqocr/SQOCR-001-v1.0/RAPPORT-FINAL.md"
+    },
+    {
+      "id": "SQOCR-002",
+      "titre": "OCR local : écritures d'élèves français",
+      "responsable": "Claude / Yan",
+      "dependances": "SQOCR-001 (PR #220). Données et poids hors dépôt ; aucune page ni aucun moteur de SoccaQuiz modifié.",
+      "validation": "Décision de Yan sur l'adresse d'essai, puis mesure sur téléphone réel.",
+      "action": "Décider si le modèle non commercial H10 remplace G sur l'adresse d'essai, puis mesurer durée et fidélité sur Android.",
+      "missions": [
+        {
+          "agent": "Claude",
+          "mode": "developpement",
+          "etat": "livree",
+          "preuve": "48 écoliers et collégiens jamais vus : caractères faux 12,1 % puis 9,4 % (non commercial), 12,8 % puis 13,0 % (commercial refait sans BRESSAY). Cible 5 % non atteinte."
+        }
+      ],
+      "priorite": "P2",
+      "etat": "recette",
+      "reference": "echanges/sqocr/SQOCR-002-v1.0/RAPPORT-FINAL.md"
     }
   ],
   "moteurs": [
