@@ -1,0 +1,149 @@
+{
+ "filiere": "non commerciale",
+ "utilisable_vente": false,
+ "raison": "corpus réservés à un usage non commercial",
+ "depart": {
+  "nom": "G (SQOCR-001)",
+  "sha256": "31c5f097e8d46f044fa190f347316ff7465f953b4abda0946df80f84f147c4ac",
+  "origine": "PP-OCRv6 small HTR (Inria, kraken)"
+ },
+ "corpus": [
+  {
+   "corpus": "Copiste d'un jour",
+   "langue": "fr",
+   "licence": "CC BY 4.0",
+   "source": "https://github.com/banq-dcn/Copiste-d-un-jour"
+  },
+  {
+   "corpus": "Testaments de Poilus (CREMMA)",
+   "langue": "fr",
+   "licence": "CC BY 4.0",
+   "source": "https://github.com/HTR-United/CREMMA-AN-TestamentDePoilus"
+  },
+  {
+   "corpus": "Eugène Péraire",
+   "langue": "fr",
+   "licence": "CC BY 4.0",
+   "source": "https://github.com/alix-tz/peraire-ground-truth"
+  },
+  {
+   "corpus": "CREMMA Wikipedia",
+   "langue": "fr",
+   "licence": "CC BY 4.0",
+   "source": "https://github.com/HTR-United/cremma-wikipedia"
+  },
+  {
+   "corpus": "Moonshines",
+   "langue": "fr",
+   "licence": "CC BY 4.0",
+   "source": "https://github.com/alix-tz/moonshines"
+  },
+  {
+   "corpus": "CREMMA Manuscrits du 20e",
+   "langue": "fr",
+   "licence": "CC BY 4.0",
+   "source": "https://github.com/HTR-United/CREMMA-MSS-20"
+  },
+  {
+   "corpus": "Célestine Doniau-Danest",
+   "langue": "fr",
+   "licence": "CC BY 4.0",
+   "source": "https://github.com/alix-tz/dataset-celestine-doniau-danest"
+  },
+  {
+   "corpus": "GNHK",
+   "langue": "en",
+   "licence": "CC BY 4.0",
+   "source": "https://huggingface.co/datasets/radhakrishnadeshpande/gnhk-pagelevel"
+  },
+  {
+   "corpus": "ScaDS.AI German handwriting",
+   "langue": "de",
+   "licence": "CC BY 4.0",
+   "source": "https://zenodo.org/records/18301532"
+  },
+  {
+   "corpus": "School Notebooks EN",
+   "langue": "en",
+   "licence": "MIT",
+   "source": "https://huggingface.co/datasets/ai-forever/school_notebooks_EN"
+  },
+  {
+   "corpus": "DiaGraMo",
+   "langue": "cs",
+   "licence": "CC BY 4.0",
+   "source": "https://zenodo.org/records/21236910"
+  },
+  {
+   "corpus": "Lignes synthétiques",
+   "langue": "fr",
+   "licence": "polices OFL-1.1, Apache-2.0 ou MIT",
+   "source": "généré (SQOCR-001 outils/adaptation/generer-lignes.mjs)"
+  },
+  {
+   "corpus": "BRESSAY",
+   "langue": "pt",
+   "licence": "non commercial (README de l'archive)",
+   "source": "https://zenodo.org/records/11637681"
+  },
+  {
+   "corpus": "RIMES",
+   "langue": "fr",
+   "licence": "CC BY-NC 4.0",
+   "source": "https://zenodo.org/records/10805048"
+  },
+  {
+   "corpus": "ÉMA, écrits scolaires",
+   "langue": "fr",
+   "licence": "CC BY-NC-SA 4.0",
+   "source": "https://huggingface.co/datasets/datasets-CNRS/ema-ecrits-scolaires",
+   "revision": "0be1af3cb04bf00b5e3094b457ce2cd0e39cf4fc",
+   "lignes_apprentissage": 7689,
+   "scripteurs_apprentissage": 164
+  }
+ ],
+ "exclus": [
+  "pages privées"
+ ],
+ "lots_sha256": {
+  "corpus.pkl": "19a64ddf9ba04ce1263a1cd0d7fee97551976649f765435f9370a56df72b2544",
+  "enfants (cz.pkl)": "e59166c725ea292a5a4067f91c5e1353d9379fe622569b0b01920b1ade9805d8",
+  "syn.pkl": "f994956a630ec6fbfaac8d6a50358156860cb561016d8f694fe5198300888e5a",
+  "rimes.pkl": "d1e61c49c4e7bc52e7c8b02af67bb66287eb2cf282239547d18b735d426aa4ff",
+  "ema.pkl (premier alignement)": "d6ce2e2470db765c29c55525c7d5351842e4057968c2b5bb5a4718c7fde23679",
+  "ema.pkl (second alignement)": "e05309b1cd1364503f464f0e786fed96cdcf7a8d762bfdbcac52863e638f333f"
+ },
+ "etapes": [
+  {
+   "poids": "H1000",
+   "depart": "G",
+   "pas": 500,
+   "sha256": "f61c7c1785cefad74699b3b0a7f3c7d78c47c2626c9ce99873e9680fea2f48b7"
+  },
+  {
+   "poids": "H5000",
+   "depart": "G",
+   "pas": 400,
+   "sha256": "d12253c4b84ae0c02e27cbf82b976fd5874aa6123732f0aed1d0c48cf227050f"
+  },
+  {
+   "poids": "H0",
+   "depart": "G",
+   "pas": 500,
+   "sha256": "bb3cd7466893b947d0379ce4ee4ccada2a37c7389fd12f93b3ff9138b2d1f2e1"
+  },
+  {
+   "poids": "H9",
+   "depart": "H0",
+   "pas": 1800,
+   "sha256": "865f3434aca412cd9b2f294623c58490ed7a389856a5583f38f6f5f9bd76dbea"
+  },
+  {
+   "poids": "H10 (retenu)",
+   "depart": "H9",
+   "pas": 1500,
+   "sha256": "bb7b6680f07b7c8581c344957bad20c1062eecb0dc87f79f1f75b5211ac6d8f6",
+   "onnx_sha256": "3fdd23035e90b8d9077e12d24ae06c6ef79749ec4bbf3d660350d63d48de12ee"
+  }
+ ]
+}
