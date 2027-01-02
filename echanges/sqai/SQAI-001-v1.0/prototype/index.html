@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SoccaQuiz · essai multi-IA</title><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone.svg"><link rel="stylesheet" href="style.css"></head>
+<body><header><b>SoccaQuiz</b> <span>Essai multi-IA</span></header>
+<main>
+<section id="retour" hidden aria-live="polite"><h1 id="r-titre"></h1><p id="r-texte"></p><ol id="r-questions"></ol>
+ <div class="actions"><button id="r-oui" class="principal" hidden>Oui, créer ce quiz</button><button id="r-copier" class="principal">Copier le quiz pour SoccaQuiz</button><button id="r-autre" hidden>Essayer une autre IA</button><button id="r-nouveau">Nouvel essai</button></div>
+ <form id="r-note" hidden><h2>Noter cet essai</h2>
+  <label>Clics faits dans l’IA (lien de retour compris) <input name="clicsIA" type="number" min="1" max="20" required></label>
+  <label>Questions fausses ou confuses <input name="fausses" type="number" min="0" max="40" required></label>
+  <label><input name="manuel" type="checkbox"> J’ai dû copier, coller ou joindre un fichier</label><button>Enregistrer la note</button></form></section>
+
+<section id="creation"><h1>Créer un quiz</h1>
+ <fieldset><legend>La leçon</legend>
+  <div class="actions"><label class="bouton">Prendre une photo<input id="camera" type="file" accept="image/*" capture="environment"></label><label class="bouton">Photos ou PDF<input id="fichiers" type="file" accept="image/*,application/pdf" multiple></label></div>
+  <label>Ou une leçon d’essai <select id="lecon"><option value="">Choisir…</option></select></label>
+  <p id="lecture" role="status"></p>
+  <label id="zone-texte" hidden>Texte lu <textarea id="texte" rows="9" spellcheck="false"></textarea></label>
+  <label id="zone-relu" hidden><input type="checkbox" id="relu"> J’ai relu ce texte</label></fieldset>
+ <div class="ligne"><label>Pour <select id="enfant"><option value="a">Profil d’essai A</option><option value="b">Profil d’essai B</option></select></label>
+  <label>Classe <select id="classe"><option value="">Non précisée</option><option>CP</option><option>CE1</option><option>CE2</option><option>CM1</option><option>CM2</option><option>6e</option><option>5e</option><option>4e</option><option>3e</option><option>lycée</option><option>adulte</option></select></label>
+  <label>Matière <select id="matiere"><option value="autre">Non précisée</option><option value="francais">Français</option><option value="maths">Maths</option><option value="sciences">Sciences</option><option value="anglais">Anglais</option><option value="histoire">Histoire</option><option value="geographie">Géographie</option><option value="musique">Musique</option></select></label>
+  <label>Questions <select id="nombre"><option>5</option><option>10</option><option>15</option><option selected>20</option></select></label></div>
+ <div id="choix" hidden><button id="creer" class="principal"></button><p id="note"></p>
+  <label><input type="checkbox" id="site"> Ouvrir le site web de l’IA, pas son appli</label>
+  <details id="autres"><summary>Utiliser une autre IA</summary><div id="methodes"></div><p>Comptes que vous avez déjà :</p><div id="comptes" class="ligne"></div></details></div>
+ <p id="bloque" role="status"></p></section>
+
+<section id="attente" hidden><h1 id="a-titre"></h1><p id="a-texte"></p>
+ <div class="actions"><button id="a-coller" class="principal">Coller la réponse</button><button id="a-rouvrir">Rouvrir l’IA</button><button id="a-echec">Le quiz n’arrive pas</button><button id="a-indispo">L’IA est indisponible ou limitée</button></div>
+ <label id="a-zone" hidden>Collez ici la réponse de l’IA <textarea id="a-champ" rows="5"></textarea></label><p id="a-etat" role="status"></p></section>
+
+<details id="labo"><summary>Résultats des essais</summary><p id="appareil"></p><div id="journal"></div><div class="actions"><button id="exporter">Copier les résultats</button><button id="effacer">Tout effacer sur cet appareil</button></div></details>
+</main><script type="module" src="app.mjs"></script></body></html>

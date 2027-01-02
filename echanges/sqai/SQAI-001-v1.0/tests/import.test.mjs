@@ -1,0 +1,7 @@
+// Le quiz reçu par le lien passe par le VRAI import de SoccaQuiz (build/Code.gs, après « node construire.mjs »). Aucun moteur modifié.
+import test from 'node:test'; import assert from 'node:assert/strict'; import vm from 'node:vm'; import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { accepter, lire } from '../prototype/sqai/protocole.mjs';
+const gs = new URL('../../../../build/Code.gs', import.meta.url), ctx = vm.createContext({ console }); vm.runInContext(readFileSync(gs, 'utf8'), ctx); const importer = t => vm.runInContext('construireQuiz_', ctx)(t);
+const D = new URL('../evaluation/', import.meta.url), verifier = (texte, nombre) => { const q = importer(texte); assert.ok(!q.erreur, q.erreur); assert.equal(q.jouables ?? q.nb, nombre, JSON.stringify(q).slice(0, 600)); };
+test('vrai retour de Duck.ai (Yan, V44) : 20 questions importées et jouables', () => { const v = JSON.parse(readFileSync(new URL('./retour-reel-v44.json', import.meta.url))), a = accepter(lire(v.lien), { code: v.code, nombre: 20, creee: 1 }, 2); verifier(a.texte, 20); });
+for (const f of readdirSync(D).filter(x => /\.json$/.test(x))) for (const e of JSON.parse(readFileSync(new URL(f, D))).essais) test(`modèle local (${f}, ${e.lecon})`, t => { const lu = lire(e.reponse), a = accepter(lu, { code: lu.code, nombre: e.nombre, creee: 1 }, 2, true); if (a.etat !== 'pret') return t.skip(`refusée avant l'import : ${a.etat}`); verifier(a.texte, a.nombre); });

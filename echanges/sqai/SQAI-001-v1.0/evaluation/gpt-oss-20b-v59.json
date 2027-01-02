@@ -1,0 +1,20 @@
+{
+ "modele": "gptoss20.gguf",
+ "graine": 1,
+ "essais": [
+  {
+   "lecon": "sciences",
+   "nombre": 10,
+   "etat": "reduit",
+   "lienCliquable": true,
+   "annonce": 10,
+   "valides": 8,
+   "refusees": [],
+   "longueurLien": 1794,
+   "demande": 2316,
+   "demandeEncodee": 3421,
+   "secondes": 212,
+   "reponse": "[🔴 Retourner sur SoccaQuiz](<https://soccaquiz-essai-ia.pages.dev/#retour/b/T!La+digestion!table-jardin-citron-canard-780!10!Q!Quel+organe+commence+la+digestion+des+aliments+dans+la+bouche?!L+estomac!L+œsophage!L+intestin+grêle!Le+gros+intestin!Explication+du+processus+de+broyage+et+de+salivation!E!Q!Quelle+substance+est+responsable+de+la+transformation+des+aliments+en+nutriments+dans+l’estomac?!Suc+gastrique!Enzymes+digestives!Salive!Acide+chlorhydrique!Explication+des+enzymes+digestives!E!Q!Dans+quelle+partie+du+corps+les+nutriments+passent+dans+le+sang+après+la+digestion?!Intestin+grêle!Estomac!Gros+intestin!Œsophage!Explication+de+l’absorption+intestinale!E!Q!Quel+est+le+rôle+des+restes+non+digérés+dans+l’organisme?!Ils+forment+les+excréments+dans+le+gros+intestin!Ils+sont+recyclés+par+l’estomac!Ils+sont+absorbés+par+l’intestin+grêle!Ils+sont+excrétés+par+l’œsophage!Explication+du+processus+de+formation+des+excréments!E!Q!Quel+organe+est+responsable+de+la+mélange+des+aliments+avec+le+suc+gastrique?!Estomac!Intestin+grêle!Intestin+gastro-duodénal!Œsophage!Explication+du+brassage+des+aliments!E!Q!Comment+la+salive+commence+la+digestion+de+l’amidon?!En+commençant+par+l’absorption+de+l’oxygène!En+commençant+par+l’absorption+de+l’eau!En+commençant+par+l’absorption+des+enzymes+salivaires!En+commençant+par+l’absorption+de+l’azote!Explication+des+enzymes+amidonases!E!Q!Quel+est+le+processus+qui+se+produit+dans+l’intestin+gros+pour+les+nutriments+non+absorbés?!Formation+des+excréments!Formation+des+globules+sanguins!Formation+des+enzymes+digestives!Formation+des+vitamines!Explication+de+la+concentration+des+nutriments!E!Q!Quel+organe+contient+le+plus+grand+nombre+de+enzymes+digestives?!Estomac!Intestin+grêle!Intestin+gros!Œsophage!Explication+de+l’importance+des+enzymes+dans+l’intestin+grêle!E!FIN>)"
+  }
+ ]
+}
