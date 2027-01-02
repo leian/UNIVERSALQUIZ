@@ -20,5 +20,5 @@ Même architecture que SQOCR-001 : PP-OCRv6 small HTR, 173 signes, lignes de 80 
 ## Règles
 - Aucun poids non commercial n'entre dans la filière commerciale. F, C et E comptent comme non commerciaux.
 - Réserve non levée : le modèle de départ de l'Inria a appris sur IAM (non commercial) et sur des données privées.
-- H10 a appris sur ÉMA (CC BY-NC-SA) : usage non commercial, mention du corpus. La question du partage à l'identique pour des poids publiés n'est pas tranchée (LICENCES.md).
+- H10 a appris sur ÉMA (CC BY-NC-SA) : par prudence, diffusion sous la même licence avec la citation demandée (LICENCES.md).
 - Aucune page privée n'a servi à apprendre.

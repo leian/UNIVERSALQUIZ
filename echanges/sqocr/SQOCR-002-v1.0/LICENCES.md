@@ -23,6 +23,3 @@ Corpus ÉMA, écrits scolaires (CC BY-NC-SA 4.0) ; RIMES (CC BY-NC 4.0) ; BRESSA
 
 ## Réserve maintenue sur la filière commerciale
 Le modèle de départ de l'Inria est publié sous Apache-2.0, mais [sa fiche](https://zenodo.org/records/21788405) cite la base IAM (recherche non commerciale) et des données privées. **La filière commerciale n'est donc pas juridiquement sécurisée** tant que l'auteur ou un juriste ne l'a pas confirmé.
-
-## Diffusion des poids H10
-ÉMA est sous CC BY-NC-SA 4.0. Savoir si des poids appris sur ce corpus en sont une « adaptation », à partager sous la même licence, n'est pas tranché. Par prudence : diffusion non commerciale seulement, avec mention d'ÉMA, de RIMES et de BRESSAY. Ceci n'est pas un avis juridique.

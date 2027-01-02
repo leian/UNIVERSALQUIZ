@@ -24,7 +24,7 @@ L'objectif de 10 000 lignes scolaires est atteint en tout, mais 7 689 servent à
 ## Règles de préparation (`outils/`)
 - Transcription **fidèle** : fautes de l'élève gardées. Mots barrés par l'élève retirés, corrections du professeur retirées.
 - Lignes écartées : nom masqué, mot illisible, flèche ou signe hors alphabet, plus de 30 % de ratures, association peu sûre (seuil plus sévère pour les lignes courtes).
-- 28 pages de GERLAUD 1 sont des transcriptions **dactylographiées** jointes au scan : écartées.
+- 28 pages de la classe de 2de sont des transcriptions **dactylographiées** jointes au scan : écartées.
 - Consignes et textes communs à 4 élèves ou plus : écartés. Une phrase présente dans un test est retirée de l'apprentissage.
 - **Un élève est dans un seul ensemble**, avec toutes ses versions et tous ses devoirs. Les devoirs de groupe (5e, 6e) comptent pour un scripteur et servent seulement à apprendre. Les deux séries de 3e, peut-être la même classe, ne sont jamais dans l'apprentissage.
 - Test final : deux classes entières (CM1-CM2 et 3e) et la classe de 2de n'ont aucun élève ni aucun devoir dans l'apprentissage.
