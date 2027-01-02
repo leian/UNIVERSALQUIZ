@@ -51,7 +51,7 @@ Avantage propre à Lumo : la leçon est placée après `#`. Le navigateur ne l'e
 
 **Photos directement dans l'appli (stratégie B).** Elle évite l'OCR, mais coûte plus de gestes : feuille de partage, choix de l'appli, envoi, retour. Essai réel de Yannick (28 nov. 2026, Android) : ChatGPT garde photos et texte ; Claude, Grok et Le Chat ne gardent que les photos, donc il faut coller les consignes. **À réserver aux leçons que l'OCR lit mal.**
 
-**Texte vers l'appli installée** (demande de Yannick : que cela marche avec l'appli ou le compte du parent). Le bouton « Envoyer à mon appli IA » ouvre le menu Partager du téléphone avec la demande complète ; le parent choisit son appli. C'est la voie prévue pour Copilot et Gemini, qui ignorent les liens préremplis. La demande est aussi copiée, au cas où l'appli ne la reprend pas. Essai réel de Yannick : la demande arrive dans Copilot, sans lien de retour. Une variante avec un lien court, à cliquer après la copie, est à essayer. Les autres applis restent à essayer.
+**Texte vers l'appli installée** (demande de Yannick : que cela marche avec l'appli ou le compte du parent). Le bouton « Envoyer à mon appli IA » ouvre le menu Partager du téléphone avec la demande complète ; le parent choisit son appli. C'est la voie prévue pour Copilot et Gemini, qui ignorent les liens préremplis. La demande est aussi copiée, au cas où l'appli ne la reprend pas. Essai réel de Yannick : la demande arrive dans Copilot, sans lien de retour. Essais de ChatGPT le 2 janvier 2027 sur Copilot Web (compte professionnel, leçons fictives) : si le lien est décrit en mots au lieu d'être montré en exemple, Copilot rend un vrai lien cliquable, et 5 puis 20 questions reviennent en un clic, sans copier-coller. Cette variante est ajoutée ; l'appli et la création automatique restent à vérifier. Secours : bloc à copier avec lien court. Les autres applis restent à essayer.
 
 **Site web plutôt que l'appli.** Case « Ouvrir le site web de l'IA, pas son appli » : SoccaQuiz passe par une page relais, car Android n'ouvre en principe une appli que juste après un clic. À vérifier sur un vrai téléphone. Solution sûre : désactiver l'ouverture des liens dans les réglages Android de l'appli.
 
@@ -82,7 +82,7 @@ Avantage propre à Lumo : la leçon est placée après `#`. Le navigateur ne l'e
 | Grok, réel, Android, 1 essai | demande partie sans validation, 20 questions sur 20, aucune jugée fausse |
 | Mode IA de Google, réel, Android, 1 essai | avertissement à valider, lien de retour non cliquable, quiz invisible ; depuis, la demande réclame un bloc à copier (non essayé) |
 | Lumo, réel, mêmes conditions, 7 essais sur 6 leçons | 7 quiz sur 7 créés seuls, 20 questions sur 20, aucune jugée fausse, environ 1 minute, 4 clics |
-| Règles du routeur et du lien | 26 tests sur 26 |
+| Règles du routeur et du lien | 27 tests sur 27 |
 | Parcours dans Chrome, fausses IA (téléphone, ordinateur, panne, réponse coupée, mauvaise fenêtre, partage Android, photo) | 20 tests sur 20, simulés |
 | Import par le vrai code de SoccaQuiz | vrai retour de Duck.ai (votre essai V44) : 20 questions sur 20 jouables |
 | Site publié : photo fabriquée lue sur l'appareil, rien d'envoyé | réussi |

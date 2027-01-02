@@ -29,7 +29,7 @@ async function lirePhotos(fichiers) {
 for (const i of ['texte', 'relu', 'nombre', 'classe']) $(i).oninput = () => montrer();
 
 // --- choix de la méthode
-const texteDemande = (m, c = 'AAAAAAAA') => demande({ texte: $('texte').value, classe: $('classe').value, nombre: +$('nombre').value, code: c, retour: ACCUEIL, photos: !!m.photos, chevrons: m.chevrons !== false, bloc: m.bloc || false });
+const texteDemande = (m, c = 'AAAAAAAA') => demande({ texte: $('texte').value, classe: $('classe').value, nombre: +$('nombre').value, code: c, retour: ACCUEIL, photos: !!m.photos, chevrons: m.chevrons !== false, bloc: m.bloc || false, decrit: !!m.decrit });
 const contexte = () => ({ appareil, essais: true, maintenant: Date.now(), comptes: mem.lire('comptes', []), preference: mem.lire('preference', null), journal: mem.lire('journal', {}), resultats: mem.lire('essais', []), lecon: { texte: !!$('texte').value.trim(), photos: photos.length, aRelire: aRelire && !$('relu').checked } });
 /** Une IA mise de côté après un échec n'est plus proposée d'office, mais le parent peut toujours la reprendre. */
 const enPause = x => x.raison === 'service indisponible' || x.raison === 'plusieurs échecs récents';
@@ -48,7 +48,7 @@ function ouvrir(u) { if ($('site').checked) { localStorage.setItem('sqai-ouvrir'
 
 // --- envoi : toujours après un clic du parent, avec le nom du service sur le bouton
 async function envoyer(m, s) {
-  const d = demande({ texte: s.texte, classe: s.classe, nombre: s.nombre, code: s.code, retour: ACCUEIL, photos: !!m.photos, chevrons: m.chevrons !== false, bloc: m.bloc || false });
+  const d = demande({ texte: s.texte, classe: s.classe, nombre: s.nombre, code: s.code, retour: ACCUEIL, photos: !!m.photos, chevrons: m.chevrons !== false, bloc: m.bloc || false, decrit: !!m.decrit });
   if (m.canal === 'lien') { ouvrir(adresse(m, d)); return; }
   if (m.canal === 'coller') { const ok = await navigator.clipboard.writeText(d).then(() => true, () => false); if (!ok) { $('a-etat').textContent = 'La copie a été refusée par le navigateur.'; return; } if (m.aide) $('a-etat').textContent = m.aide; if (m.url) ouvrir(m.url); return; }
   if (m.canal === 'partage-texte') { navigator.clipboard?.writeText(d).catch(() => {}); await navigator.share({ text: d }); $('a-etat').textContent = 'Si la demande n’apparaît pas dans l’appli, collez-la : elle est déjà copiée.'; return; }
