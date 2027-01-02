@@ -29,7 +29,7 @@ async function lirePhotos(fichiers) {
 for (const i of ['texte', 'relu', 'nombre', 'classe']) $(i).oninput = () => montrer();
 
 // --- choix de la méthode
-const texteDemande = (m, c = 'AAAAAAAA') => demande({ texte: $('texte').value, classe: $('classe').value, nombre: +$('nombre').value, code: c, retour: ACCUEIL, photos: !!m.photos, chevrons: m.chevrons !== false, bloc: !!m.bloc });
+const texteDemande = (m, c = 'AAAAAAAA') => demande({ texte: $('texte').value, classe: $('classe').value, nombre: +$('nombre').value, code: c, retour: ACCUEIL, photos: !!m.photos, chevrons: m.chevrons !== false, bloc: m.bloc || false });
 const contexte = () => ({ appareil, essais: true, maintenant: Date.now(), comptes: mem.lire('comptes', []), preference: mem.lire('preference', null), journal: mem.lire('journal', {}), resultats: mem.lire('essais', []), lecon: { texte: !!$('texte').value.trim(), photos: photos.length, aRelire: aRelire && !$('relu').checked } });
 /** Une IA mise de côté après un échec n'est plus proposée d'office, mais le parent peut toujours la reprendre. */
 const enPause = x => x.raison === 'service indisponible' || x.raison === 'plusieurs échecs récents';
@@ -48,7 +48,7 @@ function ouvrir(u) { if ($('site').checked) { localStorage.setItem('sqai-ouvrir'
 
 // --- envoi : toujours après un clic du parent, avec le nom du service sur le bouton
 async function envoyer(m, s) {
-  const d = demande({ texte: s.texte, classe: s.classe, nombre: s.nombre, code: s.code, retour: ACCUEIL, photos: !!m.photos, chevrons: m.chevrons !== false, bloc: !!m.bloc });
+  const d = demande({ texte: s.texte, classe: s.classe, nombre: s.nombre, code: s.code, retour: ACCUEIL, photos: !!m.photos, chevrons: m.chevrons !== false, bloc: m.bloc || false });
   if (m.canal === 'lien') { ouvrir(adresse(m, d)); return; }
   if (m.canal === 'coller') { const ok = await navigator.clipboard.writeText(d).then(() => true, () => false); if (!ok) { $('a-etat').textContent = 'La copie a été refusée par le navigateur.'; return; } if (m.aide) $('a-etat').textContent = m.aide; if (m.url) ouvrir(m.url); return; }
   if (m.canal === 'partage-texte') { navigator.clipboard?.writeText(d).catch(() => {}); await navigator.share({ text: d }); $('a-etat').textContent = 'Si la demande n’apparaît pas dans l’appli, collez-la : elle est déjà copiée.'; return; }
@@ -119,7 +119,7 @@ journal(); montrer();
 
 /** Le quiz quitte l'adresse et l'historique dès sa lecture. */
 async function arrivee() {
-  const h = location.hash, partage = new URLSearchParams(location.search).has('partage'); if (estRetour(h)) { history.replaceState(null, '', '/'); if (contientQuiz(h) || !(session = S.derniere(Date.now()))) { recevoir(h, 'lien'); return; } attendre(); $('a-etat').textContent = 'Le lien était vide ou illisible. Copiez la réponse de l’IA, puis cliquez sur « Coller la réponse ».'; return; }
+  const h = location.hash, partage = new URLSearchParams(location.search).has('partage'); if (estRetour(h)) { history.replaceState(null, '', '/'); if (contientQuiz(h) || !(session = S.derniere(Date.now()))) { recevoir(h, 'lien'); return; } attendre(); $('a-etat').textContent = 'Le lien était vide ou illisible. Copiez la réponse de l’IA, puis cliquez sur « Coller la réponse ».'; lireCopie(); return; }
   if (partage) { history.replaceState(null, '', '/'); const c = await caches.open('sqai-partage'), r = await c.match('/partage-recu'); if (r) { const t = await r.text(); await c.delete('/partage-recu'); recevoir(t, 'partage'); return; } }
   session = S.derniere(Date.now()); if (session) attendre();
 }
